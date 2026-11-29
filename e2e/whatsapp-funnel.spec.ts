@@ -50,7 +50,20 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
       const dialog = await openFunnel(page);
       const origin = page.url();
       await chooseResidential(dialog);
-      await dialog.getByRole("button", { name: /PC \/ Notebook/i }).click();
+      const pc = dialog.getByRole("button", { name: /PC \/ Notebook/i });
+      await expect(pc).toBeVisible();
+      // O clique manual durante o autoavanço deve ser idempotente. Dispare
+      // ações no mesmo task para testar a janela de 420 ms sem sleeps.
+      await pc.evaluate((equipment) => {
+        const modal = equipment.closest('[role="dialog"]');
+        const next = Array.from(modal?.querySelectorAll("button") ?? [])
+          .find((button) => button.textContent?.trim() === "Continuar");
+        if (!next) throw new Error("Botão Continuar ausente");
+        equipment.click();
+        equipment.click(); // toque repetido não cancela o autoavanço
+        next.click();
+      });
+      await expect(dialog.getByRole("radio", { name: /^Notebook$/i })).toBeVisible({ timeout: 5000 });
       await dialog.getByRole("radio", { name: /^Notebook$/i }).click();
       await dialog.getByRole("radio", { name: /Liga e inicia normalmente/i }).click();
 
