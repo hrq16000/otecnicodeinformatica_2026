@@ -71,8 +71,8 @@ export const HeroTriagem = () => {
       <div className="container mx-auto py-7 md:py-12">
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-12">
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--categoria)/0.12)] px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-[hsl(var(--categoria))]">
-              <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--categoria)/0.12)] px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-foreground">
+              <Wrench className="h-3.5 w-3.5 text-[hsl(var(--categoria))]" aria-hidden="true" />
               Central de soluções técnicas
             </p>
 
