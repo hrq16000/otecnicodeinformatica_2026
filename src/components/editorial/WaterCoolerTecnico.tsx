@@ -31,6 +31,7 @@ type VariantData = {
   title: string;
   intro: string;
   photo: string;
+  photoMobile?: string;
   photoAlt: string;
   photoTitle: string;
   photoText: string;
@@ -44,6 +45,8 @@ const DATA: Record<Variant, VariantData> = {
     intro:
       "Antes de escolher um serviço, vale observar o padrão. Esses detalhes ajudam a separar sintoma, causa provável e próximo passo sem transformar a página em um manual técnico.",
     photo: "/fotos/bancada-tecnica.jpg",
+    // Mesma fotografia otimizada usada pelo hero mobile; evita baixar o JPEG novamente.
+    photoMobile: "/fotos/bancada-tecnica-mobile.webp",
     photoAlt: "Bancada técnica com equipamentos de informática em manutenção",
     photoTitle: "O detalhe que parece pequeno costuma economizar tentativa",
     photoText:
@@ -221,15 +224,21 @@ export const WaterCoolerTecnico = ({ variant }: { variant: Variant }) => {
           <div className="mt-8 grid gap-5 lg:grid-cols-[0.9fr_1.5fr]">
             <FadeIn className="h-full">
               <div className="relative h-full min-h-[320px] overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-lg)]">
-                <img
-                  src={data.photo}
-                  alt={data.photoAlt}
-                  width={960}
-                  height={720}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
+                <picture className="absolute inset-0">
+                  {data.photoMobile && (
+                    <source media="(max-width: 1023px)" srcSet={data.photoMobile} type="image/webp" />
+                  )}
+                  <img
+                    src={data.photo}
+                    alt={data.photoAlt}
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                    fetchPriority={variant === "home" ? "low" : undefined}
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </picture>
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--hero-bg)/0.94)] via-[hsl(var(--hero-bg)/0.48)] to-transparent"
