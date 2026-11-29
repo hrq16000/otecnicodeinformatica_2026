@@ -276,6 +276,7 @@ export const WhatsAppFunnel = () => {
     doPulse();
     const delay = REDUCED_MOTION ? 0 : 420;
     advanceTimer.current = setTimeout(() => {
+      advanceTimer.current = null;
       setStep((s) => Math.min(s + 1, totalSteps - 1));
       setInvalidField(null);
       setInvalidMessage(null);
@@ -317,8 +318,9 @@ export const WhatsAppFunnel = () => {
   }, [step, answers, criteriosOk, coleta.ok]);
 
   const handleNext = useCallback(() => {
-    clearTimers();
+    // Um toque durante o autoavanço não pode cancelar o timer que libera a etapa.
     if (isTransitioning.current) return;
+    clearTimers();
     const v = validateStep(step, answers);
     if (!v.ok) {
       playErrorBeep();
@@ -347,6 +349,9 @@ export const WhatsAppFunnel = () => {
       const name = getStepName(step, nextAnswers);
       if (!AUTO_ADVANCE_STEPS.includes(name)) return;
       if (!validateStep(step, nextAnswers).ok) return;
+      // Seleções repetidas mantêm o avanço pendente. Cancelamentos deliberados
+      // (Voltar, fechar, trocar ramo) continuam nos seus handlers próprios.
+      if (isTransitioning.current) return;
       clearTimers();
       advance();
     },
