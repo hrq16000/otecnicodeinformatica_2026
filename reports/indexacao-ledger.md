@@ -1,6 +1,6 @@
 # Ledger de indexação e desempenho
 
-Gerado em 2026-11-28T16:08:16.736Z · janela 2026-10-29 → 2026-11-25
+Gerado em 2026-11-29T16:12:01.081Z · janela 2026-10-30 → 2026-11-26
 
 - Google: INDISPONÍVEL — Credenciais ausentes (LOVABLE_API_KEY + GOOGLE_SEARCH_CONSOLE_API_KEY).
 - Bing: INDISPONÍVEL — BING_WEBMASTER_API_KEY ausente — métricas do Bing ficam UNKNOWN.
