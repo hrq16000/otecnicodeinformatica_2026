@@ -2,6 +2,7 @@ import { siteConfig, whatsappLink, BRAND_LOGO_PATH } from "@/lib/siteConfig";
 import { brandConfig } from "@/lib/config";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { useMemo } from "react";
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 
 const trackFooterWhatsApp = (location: string) =>
   import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick("whatsapp", location));
@@ -70,7 +71,7 @@ const columns: Array<{ title: string; links: Array<{ label: string; to: string }
   },
 ];
 
-export const Footer = () => {
+export const Footer = ({ editorialContext }: { editorialContext?: string } = {}) => {
   const currentYear = new Date().getFullYear();
 
   // JSON-LD LocalBusiness — sem aggregateRating/review inventado. Telefone só aqui e em wa.me.
@@ -135,16 +136,26 @@ export const Footer = () => {
               computadores, redes e suporte empresarial em {siteConfig.primaryCity},
               São José dos Pinhais e Região Metropolitana.
             </p>
-            <a
-              href={whatsappLink("Olá! Encontrei vocês no site e gostaria de saber mais sobre os serviços.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackFooterWhatsApp("footer_primary")}
-              data-cta-location="footer_primary"
-              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
-            >
-              Iniciar atendimento
-            </a>
+            {editorialContext ? (
+              <EditorialFunnelButton
+                location="footer_primary"
+                message={`Olá! Encontrei vocês no site e gostaria de saber mais sobre os serviços. Contexto: ${editorialContext}.`}
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
+              >
+                Iniciar atendimento
+              </EditorialFunnelButton>
+            ) : (
+              <a
+                href={whatsappLink("Olá! Encontrei vocês no site e gostaria de saber mais sobre os serviços.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackFooterWhatsApp("footer_primary")}
+                data-cta-location="footer_primary"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
+              >
+                Iniciar atendimento
+              </a>
+            )}
           </div>
 
           {columns.map((col) => (
