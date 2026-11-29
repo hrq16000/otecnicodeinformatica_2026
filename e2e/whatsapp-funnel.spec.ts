@@ -35,6 +35,66 @@ async function chooseResidential(dialog: ReturnType<Page["getByRole"]>) {
   await expect(dialog.getByText(/Qual o equipamento/i)).toBeVisible({ timeout: 5000 });
 }
 
+test.describe("Entrada editorial da triagem", () => {
+  const article = "/blog/como-trocar-senha-wifi";
+
+  for (const { width, location } of [
+    { width: 390, location: "header_agendar" },
+    { width: 768, location: "final_cta_guide" },
+    { width: 1440, location: "footer_primary" },
+  ]) {
+    test(`artigo: ${location} abre modal contextual sem sair da rota — ${width}px`, async ({ page, context, request }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await installGtagSpy(page);
+      let external = 0;
+      await context.route("https://wa.me/**", (route) => { external++; return route.fulfill({ status: 204 }); });
+      const response = await request.get(article + UTM_QS);
+      expect(response.status()).toBe(200);
+      expect(await response.text()).not.toMatch(/href="https:\/\/wa\.me\//i);
+      await page.goto(article + UTM_QS);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const reject = page.getByRole("button", { name: /^Recusar$/i });
+      if (await reject.isVisible().catch(() => false)) await reject.click();
+      const entry = page.locator(`button[data-cta-location="${location}"]`);
+      await expect(entry).toHaveAttribute("data-wa-message", /Contexto:/);
+      const origin = page.url();
+      await entry.click();
+      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
+      await expect.poll(() => page.evaluate((loc) => {
+        const log = (window as unknown as { __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
+        return log.some((item) => item.cta_location === loc && item.has_preset);
+      }, location)).toBe(true);
+      expect(page.url()).toBe(origin);
+      expect(external).toBe(0);
+    });
+  }
+
+  test("toque antes da hidratação conserva mensagem e origem do artigo", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    let release!: () => void;
+    const hold = new Promise<void>((resolve) => { release = resolve; });
+    await page.route("**/assets/*.js", async (route) => { await hold; await route.continue(); });
+    try {
+      await page.goto(article + UTM_QS, { waitUntil: "commit" });
+      const entry = page.locator('button[data-cta-location="header_agendar"]');
+      await expect(entry).toBeVisible();
+      expect(await page.locator("html").getAttribute("data-hydrated")).not.toBe("1");
+      const preset = await entry.getAttribute("data-wa-message");
+      expect(preset).toContain("Contexto:");
+      await entry.click();
+      const queued = await page.evaluate(() => (window as unknown as {
+        __waFunnelQueue?: { location: string; message?: string }[];
+      }).__waFunnelQueue ?? []);
+      expect(queued).toContainEqual({ location: "header_agendar", message: preset });
+    } finally {
+      release();
+    }
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 15000 });
+    expect(new URL(page.url()).pathname).toBe(article);
+    expect(new URL(page.url()).search).toBe(UTM_QS);
+  });
+});
+
 test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test.beforeEach(async ({ page, context }) => {
     await installGtagSpy(page);
