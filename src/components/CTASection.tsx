@@ -1,5 +1,6 @@
 import { Building2, LifeBuoy, MapPin, MessageCircle, Search, UserSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { trackCTAClick } from "@/lib/analytics";
 import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
 
@@ -118,19 +119,28 @@ export const CTASection = ({
           </div>
 
           <div className="flex w-full flex-col gap-3 md:w-80">
-            <Button variant="heroWhatsapp" size="lg" className="w-full" asChild>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta-location={location}
-                data-wa-source="whatsapp_cta"
-                onClick={() => trackCTAClick("whatsapp", location)}
-              >
-                <MessageCircle className="h-5 w-5" />
-                {content.primaryLabel}
-              </a>
-            </Button>
+            {intent === "guide" ? (
+              <Button variant="heroWhatsapp" size="lg" className="w-full" asChild>
+                <EditorialFunnelButton location={location} message={message}>
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  {content.primaryLabel}
+                </EditorialFunnelButton>
+              </Button>
+            ) : (
+              <Button variant="heroWhatsapp" size="lg" className="w-full" asChild>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-location={location}
+                  data-wa-source="whatsapp_cta"
+                  onClick={() => trackCTAClick("whatsapp", location)}
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  {content.primaryLabel}
+                </a>
+              </Button>
+            )}
 
             <Button variant="outline" size="lg" className="w-full" onClick={openChatbot}>
               {content.secondaryLabel}

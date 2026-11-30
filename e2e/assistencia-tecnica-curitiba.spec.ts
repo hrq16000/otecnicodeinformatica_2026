@@ -208,3 +208,35 @@ test.describe("/assistencia-tecnica-curitiba — SEO, schema, meta, CTA tracking
     expect(relevant, `Schema/meta-related console errors: ${relevant.join(" | ")}`).toHaveLength(0);
   });
 });
+
+test.describe("SSR hero visibility without hydration", () => {
+  test("primary content is painted before scripts run at 390/768/1440", async ({ page }) => {
+    await page.route("**/*", (route) =>
+      route.request().resourceType() === "script" ? route.abort() : route.continue()
+    );
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const response = await page.goto(`${ROUTE}?utm_source=qa&utm_medium=ci&utm_campaign=ssr_hero`);
+      expect(response?.ok()).toBeTruthy();
+      const hero = page.locator("main h1");
+      await expect(hero).toHaveCount(1);
+      const visible = await hero.evaluate((element) => {
+        for (let el: Element | null = element; el; el = el.parentElement) {
+          const style = getComputedStyle(el);
+          if (Number(style.opacity) === 0 || style.visibility !== "visible" || style.display === "none") return false;
+        }
+        const rect = element.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight;
+      });
+      expect(visible, `SSR H1 must be painted at ${width}px without hydration`).toBe(true);
+      const link = page.getByRole("link", { name: "Chamar o técnico em Curitiba" });
+      await expect(link).toBeVisible();
+      const ctaOpacity = await link.evaluate((element) => {
+        let opacity = 1;
+        for (let el: Element | null = element; el; el = el.parentElement) opacity *= Number(getComputedStyle(el).opacity);
+        return opacity;
+      });
+      expect(ctaOpacity).toBe(1);
+    }
+  });
+});
