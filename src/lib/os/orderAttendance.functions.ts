@@ -15,7 +15,9 @@ export const respondToOrder = createServerFn({ method: "POST" })
     const etapas = [...(Array.isArray(order.etapas) ? order.etapas : []), { metric: "responded", at, titulo: "Resposta do atendimento", em: at, detalhe: data.text }];
     const { data: saved, error: saveError } = await context.supabase.from("ordens_servico")
       .update({ etapas, observacoes_publicas: data.text, updated_at: at })
-      .eq("id", data.id).eq("updated_at", order.updated_at).select("id").maybeSingle();
+      .eq("id", data.id).eq("updated_at", order.updated_at)
+      .select("etapas,observacoes_publicas,updated_at").maybeSingle();
     if (saveError || !saved) throw new Error("Resposta não salva; atualize a ordem e tente novamente");
-    return { etapas, observacoes_publicas: data.text, updated_at: at };
+    // Preserve a versão efetivamente confirmada, inclusive a precisão do banco.
+    return saved;
   });
