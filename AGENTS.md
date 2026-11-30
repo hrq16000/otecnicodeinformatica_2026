@@ -208,3 +208,6 @@ do sitemap.
 
 ## Padrão anti-site genérico — R8/10
 - Para trabalho visual autorizado, ler `docs/skills/ANTI_GENERIC_EXPERIENCE.md` antes do código. A diretriz integra TasteSkill, Transitions.dev, React Bits e Emil Kowalski; não substitui as regras específicas deste repositório.
+
+
+- Status operacional e conciliação de PRs: consultar [docs/STATUS_EXECUCAO.md](docs/STATUS_EXECUCAO.md) antes de retomar #476/#478/#447 ou iniciar nova frente R1.
