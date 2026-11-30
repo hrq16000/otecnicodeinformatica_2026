@@ -1,6 +1,6 @@
 # Vereditos de indexação — Onda 10C
 
-- Gerado em: 2026-11-29T16:12:01.198Z
+- Gerado em: 2026-11-30T20:10:53.645Z
 - Propriedade: `UNKNOWN` (Search Console INDISPONÍVEL — vereditos UNKNOWN)
 - Total: **71** · PUBLISHED 0 · PENDING 0 · PROBLEM 0 · UNKNOWN 71
 - Onda consolidada: **NÃO**
