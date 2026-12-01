@@ -14,8 +14,9 @@ import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
  * e gera mensagem pré-preenchida no WhatsApp.
  *
  * Política de preço:
- * - Mínimo: R$ 99,99 (diagnóstico/formatação rápida — até 30 min).
- * - Faixa é estimativa, sempre fechada após diagnóstico real.
+ * - A faixa é estimativa e não substitui o orçamento após avaliação.
+ * - Suporte remoto de R$ 99,99 é cobrado somente se o problema compatível for resolvido em até 20 minutos.
+ * - Visita presencial: R$ 199,99 por até 2 horas; peças não inclusas.
  */
 
 const WHATSAPP_NUMBER = WA_NUMBER;
@@ -106,8 +107,7 @@ export const ValorNotebookCalculator = ({
         </h3>
       </div>
       <p className="text-sm text-muted-foreground mb-5">
-        Em 3 cliques você vê a faixa estimada. A partir de{" "}
-        <strong>R$ 99,99 — formatação em até 30 minutos</strong>. valor fechado sempre após diagnóstico.
+        Em 3 cliques você vê uma faixa estimada para o reparo. Suporte remoto tem condição própria de R$ 99,99 quando o problema compatível é resolvido em até 20 minutos; visita presencial custa R$ 199,99 por até 2 horas.
       </p>
 
       <fieldset className="mb-5">

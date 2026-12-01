@@ -127,8 +127,8 @@ const ProblemasHub = () => {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Lentidão progressiva, travamento em um programa específico, Wi-Fi oscilante e atualização
             que não conclui raramente são emergência. Costumam ser resolvidos por acesso remoto ou em
-            uma visita técnica com janela de até 30 minutos para inspeção, diagnóstico e tentativa de
-            reparo rápido compatível, sem compromisso e sem peças inclusas.
+            uma visita técnica presencial de até 2 horas, por R$ 199,99, para avaliação e execução
+            compatíveis no endereço. Não há promessa de solução universal e peças não estão inclusas.
           </p>
         </section>
 

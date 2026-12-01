@@ -16,6 +16,7 @@
 import type { ServicoBairroData } from "@/pages/servico-bairro/ServicoBairroTemplate";
 import { BAIRROS_INDEXAVEIS } from "@/pages/servico-bairro/wifiTvBairroData";
 import { blocosServicoBairro, temBlocosProprios } from "@/lib/servicoBairroBlocos4s";
+import { VALOR_VISITA_LABEL, NOTA_VISITA_AVULSA } from "@/lib/precosConfig";
 
 /** Bairros-âncora do sitemap curado (política de poda). */
 export const BAIRROS_ANCORA = ["cic", "batel", "agua-verde", "centro", "portao"] as const;
@@ -35,9 +36,8 @@ interface ServicoDef {
   relacionados: { nome: string; slug: string }[];
 }
 
-const VISITA = "R$ 99,99";
-const VISITA_DESC =
-  "Visita técnica de inspeção sem compromisso a partir de R$ 99,99 por até 30 minutos (e a cada 30 minutos adicionais). Peças não inclusas. Condições completas na página de termos.";
+const VISITA = VALOR_VISITA_LABEL;
+const VISITA_DESC = NOTA_VISITA_AVULSA;
 
 export const SERVICOS_GERADOS: Record<string, ServicoDef> = {
   "formatacao-computador": {
@@ -331,7 +331,7 @@ export function buildServicoBairroData(
     // já aparece no domínio e no og:site_name, e "Curitiba" só é acrescentado
     // quando o nome do bairro ainda não o contém.
     metaTitle: `${servico.nome} — ${bairro.nome}${bairro.nome.includes("Curitiba") ? "" : ", Curitiba"}`,
-    metaDescription: `${servico.nome} no ${bairro.nome}, em Curitiba. Triagem por WhatsApp, atendimento agendado e condições por escrito. Visita de inspeção a partir de R$ 99,99.`,
+    metaDescription: `${servico.nome} no ${bairro.nome}, em Curitiba. Triagem por WhatsApp, atendimento agendado e condições por escrito. Visita presencial de até 2 horas por ${VALOR_VISITA_LABEL}.`,
     servico: servico.nome,
     servicoSlug: servico.slug,
     bairro: bairro.nome,

@@ -3,7 +3,7 @@
  * MÓDULO ORDEM DE SERVIÇO — ROTEAMENTO DE MODALIDADE E TERMOS
  * ============================================================================
  * Fonte única da lógica que decide entre:
- *   A) Visita técnica / inspeção (R$ 99,99 · até 30 min · item ligando)
+ *   A) Visita técnica presencial (R$ 199,99 · até 2 horas · equipamento funcional)
  *   B) Coleta, entrega e laboratório (mínimo pré-aprovado R$ 299,99)
  *
  * Regras puras e testáveis — a página só apresenta o resultado.
@@ -11,7 +11,13 @@
  * pagamento e o canal seguem exclusivamente pelo atendimento no WhatsApp.
  */
 
-import { VALOR_IMPRESSORA_3D_MINIMO_LABEL } from "@/lib/precosConfig";
+import {
+  VALOR_IMPRESSORA_3D_MINIMO_LABEL,
+  VALOR_VISITA_LABEL,
+  TEMPO_VISITA_LABEL,
+  VALOR_COLETA_MINIMO_LABEL,
+  VALOR_DIAGNOSTICO_LABEL,
+} from "@/lib/precosConfig";
 
 export type ModalidadeOsId = "visita" | "laboratorio" | "impressora-3d";
 
@@ -28,30 +34,30 @@ export interface ModalidadeOs {
 
 export const MODALIDADE_VISITA: ModalidadeOs = {
   id: "visita",
-  titulo: "Visita técnica de inspeção",
-  valorLabel: "R$ 99,99",
-  valorNota: "cada 30 minutos de atendimento no local",
+  titulo: "Visita técnica presencial",
+  valorLabel: VALOR_VISITA_LABEL,
+  valorNota: `atendimento técnico no endereço por ${TEMPO_VISITA_LABEL}`,
   prazo: "Agendamento conforme disponibilidade da agenda e da região.",
   escopo:
-    "Serviços rápidos, upgrades, atualização de sistema, montagem, configuração e inspeção técnica de até 30 minutos — válido apenas para equipamentos que ligam e funcionam.",
+    `Avaliação e execução de serviços compatíveis no endereço por ${TEMPO_VISITA_LABEL} — válido para equipamentos que ligam e funcionam.`,
   itens: [
-    "A inspeção serve para entender o problema no local e montar o orçamento.",
-    "Inspeção não tem garantia e não há compromisso de reparo imediato.",
-    "Peças, componentes e licenças não estão inclusos.",
-    "Se o caso exigir bancada, o atendimento migra para coleta e laboratório.",
+    "O atendimento inclui avaliação e execução do escopo compatível dentro do tempo contratado; não há promessa de solução universal.",
+    "Serviço executado tem garantia de mão de obra conforme a política comercial vigente.",
+    "Peças, componentes, licenças e materiais não estão inclusos.",
+    "Tempo adicional ou mudança de escopo exige nova proposta e autorização; casos de bancada migram para coleta e laboratório.",
   ],
 };
 
 export const MODALIDADE_LABORATORIO: ModalidadeOs = {
   id: "laboratorio",
   titulo: "Coleta, entrega e laboratório",
-  valorLabel: "Mínimo pré-aprovado R$ 299,99",
+  valorLabel: `Mínimo pré-aprovado ${VALOR_COLETA_MINIMO_LABEL}`,
   valorNota: "com garantia de 90 dias sobre o reparo executado",
   prazo: "Coleta e entrega entre 2 e 90 dias úteis, conforme fila e complexidade.",
   escopo:
     "Eletrônicos que exigem bancada (TV, computador, notebook, Surface, monitor, som, placas) ou problemas que não se resolvem em visita.",
   itens: [
-    "Diagnóstico inicial de R$ 99,99, abatido do reparo se o orçamento for aprovado.",
+    `Diagnóstico inicial de ${VALOR_DIAGNOSTICO_LABEL}, abatido do reparo se o orçamento for aprovado.`,
     "Cancelamento sem ônus apenas se manifestado em até 24 horas após a coleta.",
     "Peças e componentes não estão inclusos no valor mínimo.",
     "Reparo executado após aprovação do orçamento final.",
@@ -98,7 +104,7 @@ const EQUIPAMENTOS_LABORATORIO =
 const SINTOMAS_LABORATORIO =
   /(n[ãa]o liga|nao liga|sem imagem|imagem falha|molh|caiu na [áa]gua|queim|curto|cheiro de queimado|tela (quebrad|trincad|rachad)|n[ãa]o carrega|superaquec|desliga sozinho|reballing|chip|bga|solda|circuito|placa danificad)/i;
 
-/** Serviços tipicamente resolvidos em até 30 minutos no local. */
+/** Sintomas que podem ser compatíveis com atendimento presencial no endereço. */
 const SINTOMAS_VISITA =
   /(upgrade|mem[óo]ria|ssd|hd\b|formata|instal|atualiza|configur|montagem|montar|rede|wi-?fi|roteador|internet|impressora|backup|lentid|lento|v[íi]rus|senha|windows)/i;
 
@@ -196,7 +202,7 @@ export const TERMOS_VISITA: BlocoTermos[] = [
     titulo: "Escopo e expectativa da inspeção",
     aceite: "Entendi que a inspeção é diagnóstica, não tem garantia e serve para montar o orçamento.",
     paragrafos: [
-      "A visita técnica de inspeção custa R$ 99,99 a cada 30 minutos e é válida apenas para equipamentos que estão ligando e funcionando.",
+      `A visita técnica presencial custa ${VALOR_VISITA_LABEL} por até ${TEMPO_VISITA_LABEL} de atendimento no endereço, para equipamentos que ligam e funcionam.`,
       "Serviços cobertos: upgrades, atualização de sistema, montagem, configuração e inspeção técnica.",
       "A inspeção não possui garantia e não há compromisso de reparo no mesmo atendimento. O objetivo é entender o problema para montar o orçamento.",
       "Peças, componentes e licenças não estão inclusos.",
@@ -228,10 +234,10 @@ export const TERMOS_LABORATORIO: BlocoTermos[] = [
   {
     id: "lab-valores",
     titulo: "Valores, diagnóstico e garantia",
-    aceite: "Aceito o valor mínimo pré-aprovado de R$ 299,99 e o diagnóstico de R$ 99,99.",
+    aceite: `Aceito o valor mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL} e o diagnóstico de ${VALOR_DIAGNOSTICO_LABEL}.`,
     paragrafos: [
-      "Valor mínimo pré-aprovado: R$ 299,99, com garantia de 90 dias sobre o reparo executado.",
-      "Se aprovado, é pago o valor inicial de R$ 99,99, abatido do valor do reparo. Se o problema não for sanado, esse valor cobre o custo da tentativa e do diagnóstico.",
+      `Valor mínimo pré-aprovado: ${VALOR_COLETA_MINIMO_LABEL}, com garantia de 90 dias sobre o reparo executado.`,
+      `Se aprovado, é pago o valor inicial de ${VALOR_DIAGNOSTICO_LABEL}, abatido do valor do reparo. Se o problema não for sanado, esse valor cobre o custo da tentativa e do diagnóstico.`,
       "O pagamento (PIX) é combinado no atendimento pelo WhatsApp, com os dados enviados no momento da aprovação.",
       "Após o diagnóstico, o valor final é informado antes de qualquer execução.",
       "Este é um orçamento. Trabalhamos com prestadores especializados em várias regiões do Brasil; conforme a fila, o equipamento pode ser direcionado a laboratório especializado. Peças não inclusas.",
@@ -253,7 +259,7 @@ export const TERMOS_LABORATORIO: BlocoTermos[] = [
     aceite: "Aceito as taxas de tentativa e cancelamento, os prazos e a regra de equipamento abandonado.",
     paragrafos: [
       "1. Taxa de tentativa de reparo: se os processos não resolverem o problema ou mudarem o defeito, é cobrada uma taxa fixa por modelo, à vista ou PIX, referente a insumos e tempo dedicado.",
-      "2. Taxa de cancelamento: após a aprovação do orçamento, ou após 24 horas úteis da coleta, é cobrado R$ 299,99 (taxa mínima). Caso o orçamento não seja aprovado, a retirada do equipamento é feita via coleta. Não realizamos entregas em casos de desistência, cancelamento ou orçamento não aprovado.",
+      `2. Taxa de cancelamento: após a aprovação do orçamento, ou após 24 horas úteis da coleta, é cobrado ${VALOR_COLETA_MINIMO_LABEL} (taxa mínima). Caso o orçamento não seja aprovado, a retirada do equipamento é feita via coleta. Não realizamos entregas em casos de desistência, cancelamento ou orçamento não aprovado.`,
       "3. Equipamentos abandonados: se não retirados após notificação pelos canais de atendimento, serão reciclados ao exceder 90 dias de armazenamento.",
       "4. Tempo de reparo: após a aprovação do orçamento, de 15 a 45 dias.",
       "Coleta e entrega ocorrem entre 2 e 90 dias úteis. Desistência sem ônus somente em até 24 horas após a coleta.",
@@ -317,7 +323,7 @@ export function montarMensagemOs(dados: DadosOs): string {
     `Motivo da modalidade: ${dados.decisao.motivo}`,
     m.id === "laboratorio"
       ? "Ciente do mínimo pré-aprovado de R$ 299,99, do diagnóstico de R$ 99,99 abatido e da desistência sem ônus em até 24h após a coleta."
-      : "Ciente de que a inspeção é diagnóstica, sem garantia, cobrada a cada 30 minutos.",
+      : `Ciente de que a visita presencial custa ${VALOR_VISITA_LABEL} por até ${TEMPO_VISITA_LABEL}; não há promessa de solução universal, peças não estão inclusas e qualquer tempo adicional depende de nova proposta e autorização.`,
   ];
 
   return linhas

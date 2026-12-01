@@ -8,6 +8,7 @@ import {
   isColetaCategory,
   CATEGORIAS_COLETA_SLUGS,
 } from "@/lib/coletaConfig";
+import { TEMPO_VISITA_LABEL, REGRA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO } from "@/lib/precosConfig";
 
 interface PrecoVisitaTecnicaProps {
   tipo: "padrao" | "coleta";
@@ -49,10 +50,10 @@ export const PrecoVisitaTecnica = ({ tipo, className = "", showLink = true, comp
   return (
     <div className={`${className}`}>
       <span className={`${compact ? "text-sm" : "text-base"} text-foreground font-medium`}>
-        Visita técnica a partir de <span className="text-accent font-bold">{VISITA_MINIMA_LABEL}</span>
+        Visita técnica presencial por <span className="text-accent font-bold">{VISITA_MINIMA_LABEL}</span> para {TEMPO_VISITA_LABEL}
       </span>
       <p className={`${compact ? "text-xs" : "text-sm"} text-muted-foreground mt-0.5`}>
-        {REGRA_ESTIMATIVA_GRATIS}. Diagnóstico presencial é pago.
+        {REGRA_VISITA_PRESENCIAL} {POLITICA_DESLOCAMENTO} Peças e materiais não inclusos.
       </p>
       {showLink && (
         <Link to="/valores" className="text-accent text-sm hover:underline inline-flex items-center gap-1 mt-1">

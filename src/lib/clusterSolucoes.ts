@@ -1,3 +1,5 @@
+import { VALOR_VISITA_LABEL, TEMPO_VISITA_LABEL } from "@/lib/precosConfig";
+
 /**
  * Cluster SOLUÇÕES — entrada pelo procedimento técnico (diagnóstico,
  * formatação, SSD, backup, recuperação de dados).
@@ -76,7 +78,7 @@ export const CLUSTER_SOLUCOES: ClusterSolucao[] = [
       },
       {
         titulo: "Visita técnica",
-        desc: "Inspeção, diagnóstico, avaliação e tentativa de reparo rápido compatível, sem compromisso de conserto e sem peças inclusas. O tempo é contado em blocos de até 30 minutos.",
+        desc: `Atendimento presencial por até ${TEMPO_VISITA_LABEL} (${VALOR_VISITA_LABEL}), com avaliação e execução compatíveis no endereço. Não há promessa de solução universal; peças não inclusas.`,
       },
       {
         titulo: "Coleta com entrega",
@@ -143,7 +145,7 @@ export const CLUSTER_SOLUCOES: ClusterSolucao[] = [
     ],
     modalidades: [
       { titulo: "Remoto", desc: "Possível quando o sistema ainda inicia e a conexão é estável, com backup em mídia local sua." },
-      { titulo: "Visita técnica", desc: "Inspeção e execução no endereço, em blocos de até 30 minutos, sem compromisso de conserto e sem peças inclusas." },
+      { titulo: "Visita técnica", desc: `Atendimento no endereço por até ${TEMPO_VISITA_LABEL} (${VALOR_VISITA_LABEL}), com escopo aprovado antes da execução e peças não inclusas.` },
       { titulo: "Coleta com entrega", desc: "Indicada quando o volume de dados é grande ou o serviço passa de uma a duas horas. Coleta sem custo de deslocamento e mínimo pré-aprovado de R$ 299,99." },
     ],
     faq: [
@@ -196,7 +198,7 @@ export const CLUSTER_SOLUCOES: ClusterSolucao[] = [
       "Esperar ganho de desempenho em jogos pesados — SSD reduz carregamento, não substitui placa de vídeo.",
     ],
     modalidades: [
-      { titulo: "Visita técnica", desc: "Possível em desktops e notebooks de acesso simples, em blocos de até 30 minutos, sem peças inclusas no tempo de inspeção." },
+      { titulo: "Visita técnica", desc: `Possível em desktops e notebooks funcionais, com atendimento presencial por até ${TEMPO_VISITA_LABEL} (${VALOR_VISITA_LABEL}); peças não inclusas.` },
       { titulo: "Coleta com entrega", desc: "Indicada quando há clonagem de grande volume ou desmontagem mais profunda. Coleta sem custo de deslocamento, mínimo pré-aprovado de R$ 299,99." },
       { titulo: "Remoto", desc: "Não se aplica à troca física, mas o diagnóstico que confirma o gargalo pode ser feito remotamente." },
     ],
@@ -251,7 +253,7 @@ export const CLUSTER_SOLUCOES: ClusterSolucao[] = [
     ],
     modalidades: [
       { titulo: "Remoto", desc: "Adequado para organizar rotina, configurar destino e validar restauração de amostra." },
-      { titulo: "Visita técnica", desc: "Para ambientes com vários equipamentos ou rede local, em blocos de até 30 minutos, sem compromisso de conserto." },
+      { titulo: "Visita técnica", desc: `Para ambientes com vários equipamentos ou rede local, visita presencial por até ${TEMPO_VISITA_LABEL} (${VALOR_VISITA_LABEL}), conforme escopo aprovado.` },
       { titulo: "Coleta com entrega", desc: "Quando o volume é grande ou o disco de origem está instável. Coleta sem custo de deslocamento e mínimo pré-aprovado de R$ 299,99." },
     ],
     faq: [
@@ -305,7 +307,7 @@ export const CLUSTER_SOLUCOES: ClusterSolucao[] = [
     ],
     modalidades: [
       { titulo: "Coleta com entrega", desc: "Modalidade padrão: o trabalho exige bancada. Coleta sem custo de deslocamento, com mínimo pré-aprovado de R$ 299,99 e informação prévia se o caso exigir mais." },
-      { titulo: "Visita técnica", desc: "Serve para avaliação inicial e orientação de preservação, em blocos de até 30 minutos, sem compromisso de resultado." },
+      { titulo: "Visita técnica", desc: `Serve para avaliação inicial e orientação no endereço, dentro de até ${TEMPO_VISITA_LABEL} (${VALOR_VISITA_LABEL}), sem promessa de resultado universal.` },
       { titulo: "Remoto", desc: "Aplicável apenas para orientação imediata de preservação, antes da coleta." },
     ],
     faq: [
