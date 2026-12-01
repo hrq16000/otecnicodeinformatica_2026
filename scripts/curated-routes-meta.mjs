@@ -670,11 +670,11 @@ const BASE_ROUTES = [
     "title": "Suporte de Informática em Curitiba e RMC | Remoto e Presencial",
     "description": "Suporte remoto e atendimento presencial de informática em Curitiba e Região Metropolitana. Consulte compatibilidade, cobertura e disponibilidade pelo WhatsApp.",
     "faq": [
-      { "question": "Quando pago pelo suporte remoto?", "answer": "O valor de R$ 99,99 é cobrado somente se o problema compatível for resolvido em até 20 minutos, contados do início da sessão autorizada. Se não houver resolução nesse limite, a sessão é encerrada sem cobrança. Qualquer continuidade exige nova proposta e autorização prévia." },
-      { "question": "O que está incluído na visita presencial?", "answer": "A visita técnica presencial custa R$ 199,99 por até 2 horas de atendimento no endereço. O valor remunera o tempo técnico aplicado e não representa promessa de solução universal. Tempo adicional ou mudança de escopo só ocorre após nova proposta e autorização." },
+      { "question": "Quando pago pelo suporte remoto?", "answer": commercialConfig.remoteSupport.billingRule },
+      { "question": "O que está incluído na visita presencial?", "answer": commercialConfig.presentialVisit.billingRule },
       { "question": "O atendimento está disponível em toda a Região Metropolitana?", "answer": "A cobertura é confirmada conforme município, bairro, agenda e deslocamento. Curitiba e cidades metropolitanas atendidas pelo portal são consultadas no momento do contato; não há disponibilidade garantida em todos os locais." },
-      { "question": "Peças e componentes estão incluídos?", "answer": "Não. Peças, componentes, licenças e materiais não estão incluídos nos valores anunciados. Qualquer item adicional ou mudança de escopo depende de orçamento e aprovação prévios." },
-      { "question": "O atendimento garante que qualquer problema será resolvido?", "answer": "Não. O suporte remoto tem cobrança condicionada à resolução do problema compatível dentro do limite anunciado. A visita presencial remunera até duas horas de atendimento técnico e não representa promessa de solução universal." }
+      { "question": "Peças e componentes estão incluídos?", "answer": commercialConfig.pricingDisclaimer },
+      { "question": "O atendimento garante que qualquer problema será resolvido?", "answer": `Não. ${commercialConfig.remoteSupport.billingRule} ${commercialConfig.presentialVisit.billingRule}` }
     ]
   },
   {
