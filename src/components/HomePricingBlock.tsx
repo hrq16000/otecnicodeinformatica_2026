@@ -1,10 +1,10 @@
-import { TEMPO_VISITA_LABEL, VALOR_VISITA_LABEL, TEMPO_SUPORTE_REMOTO_LABEL, VALOR_SUPORTE_REMOTO_LABEL, REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO, VALOR_COLETA_MINIMO_LABEL } from "@/lib/precosConfig";
+import { TEMPO_VISITA_INICIAL_LABEL, VALOR_VISITA_INICIAL_LABEL, TEMPO_VISITA_LABEL, VALOR_VISITA_LABEL, TEMPO_SUPORTE_REMOTO_LABEL, VALOR_SUPORTE_REMOTO_LABEL, REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO, VALOR_COLETA_MINIMO_LABEL } from "@/lib/precosConfig";
 import { Link } from "@/lib/router-compat";
 import { DollarSign, Check, ArrowRight, Sparkles, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const precos = [
-  { servico: `Visita técnica (${TEMPO_VISITA_LABEL})`, valor: VALOR_VISITA_LABEL },
+  { servico: `Visita presencial (até ${TEMPO_VISITA_INICIAL_LABEL}; opção de ${TEMPO_VISITA_LABEL})`, valor: VALOR_VISITA_INICIAL_LABEL },
   { servico: "Formatação Completa (1h)", valor: "A partir de R$ 168,99" },
   { servico: "Remoção de Vírus", valor: "A partir de R$ 99,99" },
   { servico: `Suporte remoto (somente se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL})`, valor: VALOR_SUPORTE_REMOTO_LABEL },
@@ -80,12 +80,12 @@ export const HomePricingBlock = () => {
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {[
-                { regiao: "São José dos Pinhais", min: VALOR_VISITA_LABEL },
-                { regiao: "Curitiba Centro", min: VALOR_VISITA_LABEL },
-                { regiao: "Pinhais / Colombo", min: VALOR_VISITA_LABEL },
-                { regiao: "Araucária", min: VALOR_VISITA_LABEL },
-                { regiao: "Fazenda Rio Grande", min: VALOR_VISITA_LABEL },
-                { regiao: "Campo Largo", min: VALOR_VISITA_LABEL },
+                { regiao: "São José dos Pinhais", min: VALOR_VISITA_INICIAL_LABEL },
+                { regiao: "Curitiba Centro", min: VALOR_VISITA_INICIAL_LABEL },
+                { regiao: "Pinhais / Colombo", min: VALOR_VISITA_INICIAL_LABEL },
+                { regiao: "Araucária", min: VALOR_VISITA_INICIAL_LABEL },
+                { regiao: "Fazenda Rio Grande", min: VALOR_VISITA_INICIAL_LABEL },
+                { regiao: "Campo Largo", min: VALOR_VISITA_INICIAL_LABEL },
               ].map((r, i) => (
                 <div key={i} className="bg-background/80 rounded-lg p-2.5 text-center border border-border/50">
                   <span className="text-xs text-muted-foreground block mb-0.5">{r.regiao}</span>
