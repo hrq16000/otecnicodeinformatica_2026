@@ -40,10 +40,10 @@ export const MODALIDADE_VISITA: ModalidadeOs = {
   id: "visita",
   titulo: "Visita técnica presencial",
   valorLabel: `A partir de ${VALOR_VISITA_INICIAL_LABEL}`,
-  valorNota: `até ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}`,
+  valorNota: `até ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}`,
   prazo: "Agendamento conforme disponibilidade da agenda e da região.",
   escopo:
-    `Avaliação e execução de serviços compatíveis no endereço por até ${TEMPO_VISITA_INICIAL_LABEL}; atendimento estendido de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}. Válido para equipamentos que ligam e funcionam.`,
+    `Avaliação e execução de serviços compatíveis no endereço por até ${TEMPO_VISITA_INICIAL_LABEL}; atendimento estendido de ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}. Válido para equipamentos que ligam e funcionam.`,
   itens: [
     "O atendimento inclui avaliação e execução do escopo compatível dentro do tempo contratado; não há promessa de solução universal.",
     "Serviço executado tem garantia de mão de obra conforme a política comercial vigente.",
