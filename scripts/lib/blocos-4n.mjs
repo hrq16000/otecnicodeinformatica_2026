@@ -1,4 +1,4 @@
-import { commercialConfig } from "../../src/lib/config/commercial.ts";
+import { commercialConfig } from "./commercial-policy.mjs";
 // ─────────────────────────────────────────────────────────────
 // RODADA 4N — corpo estático autoral das rotas institucionais que ainda
 // chegavam ao crawler apenas com os blocos comuns (grau C no inventário

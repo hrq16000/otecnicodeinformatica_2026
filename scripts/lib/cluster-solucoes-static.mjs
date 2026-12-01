@@ -1,4 +1,4 @@
-import { commercialConfig } from "../../src/lib/config/commercial.ts";
+import { commercialConfig } from "./commercial-policy.mjs";
 /**
  * Espelho estático do cluster SOLUÇÕES (src/lib/clusterSolucoes.ts) para o
  * prerender pré-hidratação. Crawlers sem JS precisam ver H1, meta e conteúdo

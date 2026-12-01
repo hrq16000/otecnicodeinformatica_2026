@@ -1,4 +1,4 @@
-import { commercialConfig } from "../src/lib/config/commercial.ts";
+import { commercialConfig } from "./lib/commercial-policy.mjs";
 /**
  * Gera public/llms.txt e public/llms-full.txt a partir da fonte curada de rotas.
  *

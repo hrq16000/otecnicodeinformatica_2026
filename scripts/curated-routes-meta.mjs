@@ -1,4 +1,4 @@
-import { commercialConfig } from "../src/lib/config/commercial.ts";
+import { commercialConfig } from "./lib/commercial-policy.mjs";
 // AUTO-CURADO — metadata estática por rota para prerender pré-hidratação.
 // Fonte de verdade em runtime: componentes PageSEO/servicosCore/cidadesData (DOM hidratado).
 // Este mapa espelha os títulos/descrições curados apenas para crawlers SEM JS
