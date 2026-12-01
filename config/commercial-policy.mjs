@@ -13,7 +13,7 @@ export const commercialConfig = Object.freeze({
   },
   presentialVisit: {
     startingPriceValue: 99.99,
-    startingPriceLabel: "A partir de R$ 99,99",
+    startingPriceLabel: "R$ 99,99",
     startingMinutes: 20,
     startingTimeLabel: "20 minutos",
     priceValue: 199.99,
