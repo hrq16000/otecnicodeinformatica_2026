@@ -8,9 +8,14 @@ import { BancadaRealSection } from "@/components/home/BancadaRealSection";
 import { RegioesCuritibaSection } from "@/components/home/RegioesCuritibaSection";
 
 import {
+  VALOR_SUPORTE_REMOTO_LABEL,
+  TEMPO_SUPORTE_REMOTO_LABEL,
   VALOR_VISITA_LABEL,
-  VALOR_PACOTE_2H_LABEL,
+  TEMPO_VISITA_LABEL,
   VALOR_COLETA_MINIMO_LABEL,
+  REGRA_SUPORTE_REMOTO,
+  REGRA_VISITA_PRESENCIAL,
+  POLITICA_DESLOCAMENTO,
   REGRA_CANCELAMENTO,
   QUANDO_VISITA_COMPATIVEL,
 } from "@/lib/precosConfig";
@@ -345,24 +350,20 @@ export const HomeSections = () => {
               Como funciona o valor
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              Não publicamos preço fechado por serviço porque o mesmo sintoma pode ter causas de
-              custo muito diferente. O que publicamos é o ponto de partida e a regra: você aprova
-              antes de qualquer execução.
+              Publicamos duas modalidades com preço e limite definidos. Reparos complexos, coleta,
+              peças e serviços fora desses escopos recebem avaliação e orçamento antes da execução.
             </p>
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
               <li className="flex gap-3">
                 <span className="text-accent" aria-hidden="true">▸</span>
                 <span>
-                  Diagnóstico/visita a partir de <strong className="text-foreground">{VALOR_VISITA_LABEL}</strong> — no
-                  atendimento avulso é <strong className="text-foreground">visita técnica de inspeção sem compromisso</strong>,
-                  a partir de R$ 99,99 por até (ou a cada) 30 minutos de atendimento.
+                  Suporte remoto: <strong className="text-foreground">{VALOR_SUPORTE_REMOTO_LABEL}</strong> quando o problema compatível é resolvido em até {TEMPO_SUPORTE_REMOTO_LABEL}. {REGRA_SUPORTE_REMOTO}
                 </span>
               </li>
               <li className="flex gap-3">
                 <span className="text-accent" aria-hidden="true">▸</span>
                 <span>
-                  Pacote pré-acordado de visita técnica de até 2 horas por{" "}
-                  <strong className="text-foreground">{VALOR_PACOTE_2H_LABEL}</strong>, sem promessas e sem peças inclusas.
+                  Visita técnica presencial: <strong className="text-foreground">{VALOR_VISITA_LABEL}</strong> por até {TEMPO_VISITA_LABEL}. {REGRA_VISITA_PRESENCIAL} {POLITICA_DESLOCAMENTO}
                 </span>
               </li>
               <li className="flex gap-3">

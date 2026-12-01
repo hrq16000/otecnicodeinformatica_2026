@@ -17,6 +17,15 @@ import { ExperienciaBadge } from "@/components/social-proof/ExperienciaBadge";
 import { PageTableOfContents } from "@/components/ui/PageTableOfContents";
 
 import { PAGAMENTO, NOTA_FISCAL } from "@/lib/politicaComercial";
+import {
+  VALOR_SUPORTE_REMOTO_LABEL,
+  VALOR_VISITA_LABEL,
+  TEMPO_SUPORTE_REMOTO_LABEL,
+  TEMPO_VISITA_LABEL,
+  REGRA_SUPORTE_REMOTO,
+  REGRA_VISITA_PRESENCIAL,
+  POLITICA_DESLOCAMENTO,
+} from "@/lib/precosConfig";
 
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { 
@@ -51,23 +60,24 @@ import {
 } from "@/lib/coletaConfig";
 
 const WHATSAPP_NUMBER = WA_NUMBER;
+const DESCRICAO_PRECOS = `Suporte remoto por ${VALOR_SUPORTE_REMOTO_LABEL} quando o problema compatível é resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}; visita presencial por ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}. Coleta, peças e serviços complexos seguem condições próprias.`;
 
 const servicosPrecos = [
   {
     categoria: "Formatação e Sistema",
     icon: Monitor,
     servicos: [
-      { nome: "Formatação completa", valor: "a partir de R$ 99,99", obs: "Windows + drivers essenciais • Licença não inclusa" },
-      { nome: "Reinstalação de sistema", valor: "a partir de R$ 99,99", obs: "Mantendo dados do usuário quando possível" },
-      { nome: "Configuração de PC novo", valor: "a partir de R$ 99,99", obs: "Ajustes iniciais e programas essenciais" },
+      { nome: "Formatação completa", valor: "sob avaliação", obs: "Windows + drivers essenciais • Licença não inclusa" },
+      { nome: "Reinstalação de sistema", valor: "sob avaliação", obs: "Mantendo dados do usuário quando possível" },
+      { nome: "Configuração de PC novo", valor: "sob avaliação", obs: "Ajustes iniciais e programas essenciais" },
     ]
   },
   {
     categoria: "Segurança e Vírus",
     icon: Shield,
     servicos: [
-      { nome: "Remoção de vírus", valor: "a partir de R$ 99,99", obs: "Casos complexos podem exigir mais tempo" },
-      { nome: "Instalação de antivírus", valor: "a partir de R$ 99,99", obs: "Solução gratuita ou licenciada" },
+      { nome: "Remoção de vírus", valor: "sob avaliação", obs: "Casos complexos podem exigir mais tempo" },
+      { nome: "Instalação de antivírus", valor: "sob avaliação", obs: "Solução gratuita ou licenciada" },
       { nome: "Limpeza + proteção", valor: "sob avaliação", obs: "Escopo definido conforme o caso" },
     ]
   },
@@ -75,9 +85,9 @@ const servicosPrecos = [
     categoria: "Hardware e Upgrades",
     icon: HardDrive,
     servicos: [
-      { nome: "Upgrade de SSD (mão de obra)", valor: "a partir de R$ 99,99", obs: "Peça não inclusa" },
-      { nome: "Upgrade de memória RAM", valor: "a partir de R$ 99,99", obs: "Peça não inclusa" },
-      { nome: "Troca de HD por SSD", valor: "a partir de R$ 99,99", obs: "Clonagem conforme o volume de dados" },
+      { nome: "Upgrade de SSD (mão de obra)", valor: "sob avaliação", obs: "Peça não inclusa" },
+      { nome: "Upgrade de memória RAM", valor: "sob avaliação", obs: "Peça não inclusa" },
+      { nome: "Troca de HD por SSD", valor: "sob avaliação", obs: "Clonagem conforme o volume de dados" },
       { nome: "Limpeza interna + pasta térmica", valor: "sob avaliação", obs: "Notebook ou desktop" },
     ]
   },
@@ -85,8 +95,8 @@ const servicosPrecos = [
     categoria: "Redes e Wi-Fi",
     icon: Wifi,
     servicos: [
-      { nome: "Configuração de roteador", valor: "a partir de R$ 99,99", obs: "Wi-Fi + segurança básica" },
-      { nome: "Melhoria de sinal Wi-Fi", valor: "a partir de R$ 99,99", obs: "Repetidor / mesh" },
+      { nome: "Configuração de roteador", valor: "sob avaliação", obs: "Wi-Fi + segurança básica" },
+      { nome: "Melhoria de sinal Wi-Fi", valor: "sob avaliação", obs: "Repetidor / mesh" },
       { nome: "Rede cabeada", valor: "sob avaliação", obs: "Por ponto de rede" },
     ]
   },
@@ -96,14 +106,14 @@ const servicosPrecos = [
     servicos: [
       { nome: "Backup de dados", valor: "sob avaliação", obs: "Pode influenciar prazo e valor do atendimento" },
       { nome: "Recuperação de dados", valor: "sob avaliação", obs: "Somente após análise • Recuperação não garantida" },
-      { nome: "Configuração de backup em nuvem", valor: "a partir de R$ 99,99", obs: "OneDrive, Google Drive e similares" },
+      { nome: "Configuração de backup em nuvem", valor: "sob avaliação", obs: "OneDrive, Google Drive e similares" },
     ]
   },
   {
     categoria: "Suporte e Empresas",
     icon: Building2,
     servicos: [
-      { nome: "Suporte técnico remoto", valor: "a partir de R$ 99,99", obs: "Para problemas resolvíveis à distância" },
+      { nome: "Suporte técnico remoto", valor: VALOR_SUPORTE_REMOTO_LABEL, obs: `Cobrança somente se o problema compatível for resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}` },
       { nome: "Suporte técnico empresarial", valor: "sob consulta", obs: "Atendimento pontual ou escopo recorrente" },
       { nome: "Consultoria de TI", valor: "sob consulta", obs: "Projetos específicos" },
     ]
@@ -120,10 +130,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
     document.title = "Termos, Condições, Valores e Prazos | O Técnico de Informática";
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Ponto único de termos, condições, valores e prazos: visita técnica de inspeção a partir de R$ 99,99 por 30 min."
-      );
+      metaDescription.setAttribute("content", DESCRICAO_PRECOS);
     }
     trackPageView(path, "Termos, Condições, Valores e Prazos");
   }, [path]);
@@ -133,7 +140,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO title="Termos, Condições, Valores e Prazos | O Técnico de Informática" description="Ponto único de termos, condições, valores e prazos: visita técnica de inspeção a partir de R$ 99,99 por 30 min." path="/precos-e-politicas" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Termos, Condições, Valores e Prazos", path: "/precos-e-politicas" }]} />
+      <PageSEO title="Termos, Condições, Valores e Prazos | O Técnico de Informática" description={DESCRICAO_PRECOS} path="/precos-e-politicas" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Termos, Condições, Valores e Prazos", path: "/precos-e-politicas" }]} />
       <JsonLdSchema />
       <LocalBusinessJsonLd path="/precos-e-politicas" description="Termos, condições, valores e prazos do atendimento técnico de informática em Curitiba e Região Metropolitana." />
       <PrecosServiceSchema path="/precos-e-politicas" />
@@ -151,7 +158,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                 Termos, Condições, Valores e Prazos
               </h1>
               <p className="text-lg md:text-xl text-white/90 mb-6 reveal-text" data-reveal-delay="100">
-                Não vendemos preço fechado por serviço porque o mesmo sintoma pode ter causas de custo muito diferente. Aqui está a regra: modalidades, valores de partida, prazos e cancelamento
+                Há duas modalidades com preço e limite definidos. Reparos complexos, coleta, peças e serviços fora desses escopos recebem avaliação e orçamento antes de qualquer execução.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 {[
@@ -180,7 +187,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                   </a>
                 </Button>
                 <p className="mt-3 text-sm text-white/80">
-                  Diagnóstico a partir de R$ 99,99 • Valor aprovado antes de qualquer serviço
+                  Remoto: R$ 99,99 se resolvido em até 20 min • Presencial: R$ 199,99 por até 2 horas
                 </p>
               </div>
             </div>
@@ -193,7 +200,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
             <PageTableOfContents
               className="max-w-4xl mx-auto"
               items={[
-                { id: "visita-tecnica", label: "Visita técnica e serviços rápidos" },
+                { id: "visita-tecnica", label: "Suporte remoto e visita presencial" },
                 { id: "coleta-e-entrega", label: "Coleta e entrega de equipamentos" },
                 { id: "tabela-de-servicos", label: "Tabela completa de serviços" },
                 { id: "politicas-de-atendimento", label: "Políticas de atendimento" },
@@ -227,20 +234,20 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
           </div>
         </section>
 
-        {/* VISITA TÉCNICA — Serviços Rápidos */}
+        {/* SUPORTE REMOTO — oferta de resolução */}
         <section id="visita-tecnica" className="scroll-mt-24 py-8 md:py-10 bg-background relative overflow-hidden">
           <div className="absolute top-0 left-1/4 w-72 h-72 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
           <div className="container mx-auto relative z-10">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center reveal-text">
-                ⚡ Visita Técnica — Serviços Rápidos
+                ⚡ Suporte Remoto — Resolução Rápida
               </h2>
               <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto reveal-text" data-reveal-delay="100">
-                Ideal para serviços rápidos como formatação, upgrade, configuração de rede e remoção de vírus.
+                Para problemas de software e configuração compatíveis com acesso remoto, sem deslocamento e com cobrança condicionada à resolução.
               </p>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {[
-                  { tempo: "até 30 minutos", valor: "R$ 99,99" },
+                  { tempo: `problema resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}`, valor: VALOR_SUPORTE_REMOTO_LABEL },
                 ].map((t, i) => (
                   <div key={i} className={`bg-secondary rounded-xl p-6 text-center hover:-translate-y-1 transition-all stagger-item ${i === 0 ? "ring-2 ring-accent shadow-[0_0_20px_hsl(var(--accent)/0.15)]" : ""}`} style={{ animationDelay: `${i * 100}ms` }}>
                     <Zap className="h-6 w-6 text-accent mx-auto mb-2" />
@@ -250,6 +257,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                   </div>
                 ))}
               </div>
+              <p className="mt-4 text-center text-sm text-muted-foreground">{REGRA_SUPORTE_REMOTO}</p>
             </div>
           </div>
         </section>
@@ -259,15 +267,14 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
           <div className="container mx-auto">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">
-                🛠️ Serviços com Execução no Local
+                🛠️ Visita Técnica Presencial — até 2 horas
               </h2>
               <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Para serviços que exigem mais tempo no local: formatações, configurações de rede, upgrades com peça já em mãos.
+                Atendimento técnico no endereço, com avaliação e execução de serviços compatíveis dentro do limite contratado.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
-                  { tempo: "cada 30 minutos (avulso)", valor: "R$ 99,99" },
-                  { tempo: "pacote pré-acordado de até 2 horas", valor: "R$ 279,99" },
+                  { tempo: `atendimento no endereço por ${TEMPO_VISITA_LABEL}`, valor: VALOR_VISITA_LABEL },
                 ].map((t, i) => (
                   <div key={i} className="bg-background rounded-xl p-6 text-center">
                     <Clock className="h-6 w-6 text-primary mx-auto mb-2" />
@@ -278,7 +285,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
               </div>
               <div className="bg-accent/5 rounded-xl p-4 mt-6 border border-accent/20">
                 <p className="text-sm text-muted-foreground text-center">
-                  <strong className="text-foreground">Como funciona:</strong> a cobrança é pelo tempo técnico aplicado no endereço, sem promessa de solução no local e sem peças inclusas. O que não for resolvível em visita é convertido em coleta e entrega.
+                  <strong className="text-foreground">Como funciona:</strong> {REGRA_VISITA_PRESENCIAL} {POLITICA_DESLOCAMENTO} Peças, componentes, licenças e materiais não estão inclusos.
                 </p>
               </div>
             </div>

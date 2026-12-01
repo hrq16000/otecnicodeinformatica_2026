@@ -1,7 +1,12 @@
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { Link } from "@/lib/router-compat";
 import { PrecoModalidades } from "@/components/PrecoModalidades";
-import { REGRA_CANCELAMENTO } from "@/lib/precosConfig";
+import {
+  REGRA_CANCELAMENTO,
+  REGRA_SUPORTE_REMOTO,
+  REGRA_VISITA_PRESENCIAL,
+  POLITICA_DESLOCAMENTO,
+} from "@/lib/precosConfig";
 import {
   MessageCircle,
   Home,
@@ -20,12 +25,12 @@ import { SITE_BASE_URL } from "@/lib/siteConfig";
 
 export const TERMOS_FAQ = [
   {
-    q: "Quanto custa a visita técnica avulsa em Curitiba e região?",
-    a: "No atendimento avulso é visita técnica de inspeção sem compromisso, a partir de R$ 99,99 por até (ou a cada) 30 minutos de atendimento. Não inclui peças, componentes, licenças nem abertura de placas. O valor mínimo pode variar conforme a região de deslocamento.",
+    q: "Quanto custa o suporte remoto?",
+    a: `${REGRA_SUPORTE_REMOTO} O equipamento precisa ligar, iniciar o sistema e manter conexão estável.`,
   },
   {
-    q: "Existe pacote de visita técnica mais longo?",
-    a: "Sim. Existe o pacote pré-acordado de visita técnica de até 2 horas por R$ 279,99, sem promessas de resultado e sem peças inclusas. Ele precisa ser combinado antes do deslocamento.",
+    q: "Quanto custa a visita técnica presencial?",
+    a: `${REGRA_VISITA_PRESENCIAL} ${POLITICA_DESLOCAMENTO} Peças, componentes, licenças e materiais não estão inclusos.`,
   },
   {
     q: "Como funciona o diagnóstico com compromisso e coleta?",
