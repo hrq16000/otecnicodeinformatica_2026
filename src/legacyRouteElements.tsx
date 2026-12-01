@@ -58,6 +58,7 @@ const Index = comSinkDeJsonLd(IndexPage);
 const Servicos = lazyPagina(() => import("./pages/Servicos"));
 const AtendimentoDomicilio = lazyPagina(() => import("./pages/AtendimentoDomicilio"));
 const AtendimentoRemoto = lazyPagina(() => import("./pages/AtendimentoRemoto"));
+const OfertaSuporteCuritiba = lazyPagina(() => import("./pages/OfertaSuporteCuritiba"));
 
 const PrecosEPoliticas = lazyPagina(() => import("./pages/PrecosEPoliticas"));
 const TecnicoInformaticaCuritiba = lazyPagina(() => import("./pages/TecnicoInformaticaCuritiba"));
@@ -641,6 +642,7 @@ export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/servicos": () => <Servicos />,
   "/atendimento-domicilio": () => <AtendimentoDomicilio />,
   "/atendimento-remoto": () => <AtendimentoRemoto />,
+  "/oferta-suporte-curitiba": () => <OfertaSuporteCuritiba />,
   "/arrumar-pc": () => <ArrumarPC />,
   "/arrumar-pc/online": () => <ArrumarPC />,
   "/arrumar-pc/servico/:servico/:cidade": () => <ArrumarPCServicoCidade />,
