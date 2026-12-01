@@ -49,7 +49,7 @@ issue → branch → PR → validação (build + gates) → merge em main
 - Copiar conteúdo de outros portais.
 - Usar imagens geradas por IA (gate `npm run check:ai-images`).
 - Inserir CTA comercial dentro de conteúdo puramente educativo.
-- Alterar preços, prazos ou garantia sem a fonte oficial (`config/commercial-policy.json` (consumida por `src/lib/config/commercial.ts` e `scripts/lib/commercial-policy.mjs`), além de `src/lib/politicaComercial.ts`).
+- Alterar preços, prazos ou garantia sem a fonte oficial (`config/commercial-policy.mjs` (consumida por `src/lib/config/commercial.ts` e `scripts/lib/commercial-policy.mjs`), além de `src/lib/politicaComercial.ts`).
 
 ## 4. Regras editoriais
 
@@ -116,7 +116,7 @@ diagnóstico pontual.
 
 ## 8. Preços, garantia e promessas (fonte única)
 
-Fonte canônica: `config/commercial-policy.json`. O frontend consome a fachada `src/lib/config/commercial.ts`; scripts Node usam `scripts/lib/commercial-policy.mjs`. `src/lib/politicaComercial.ts` mantém as regras complementares/compatíveis.
+Fonte canônica: `config/commercial-policy.mjs`. O frontend consome a fachada `src/lib/config/commercial.ts`; scripts Node usam `scripts/lib/commercial-policy.mjs`. `src/lib/politicaComercial.ts` mantém as regras complementares/compatíveis.
 Nenhum valor, prazo ou condição pode ser redigitado em página, PDF ou schema.
 
 | Item | Valor oficial |

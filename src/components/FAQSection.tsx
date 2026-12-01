@@ -36,7 +36,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: "Vocês atendem empresas também?",
-    answer: "Sim, sob demanda. Suporte a estações, redes, impressoras e manutenção preventiva são avaliados caso a caso. Escopo, agenda, periodicidade e valor são apresentados por escrito antes da execução; não há mensalidade padrão incluída nesta oferta."
+    answer: "Sim, sob demanda. Suporte a estações, redes, impressoras e manutenção preventiva são avaliados caso a caso. Escopo, agenda e valor são apresentados por escrito para aprovação antes da execução."
   },
   {
     question: "Como funciona o atendimento remoto?",

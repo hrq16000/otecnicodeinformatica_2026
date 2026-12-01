@@ -50,7 +50,7 @@ Nenhuma PR deve ser integrada nem campanha enviada antes da homologação e apro
 - **Gate de homologação R1 permanece fechado.** Não integrar, publicar, iniciar R2 ou enviar mensagens. Próxima ação: ambiente de CI apto, validação segura dos testes integrais, build, deploy:check, QA e aprovação.
 
 ## Atualização de homologação R1 — 01/12/2026
-- Fonte comercial única: `config/commercial-policy.json`; `src/lib/config/commercial.ts` é a fachada consumida pelo frontend e `scripts/lib/commercial-policy.mjs` atende aos scripts Node.
+- Fonte comercial única: `config/commercial-policy.mjs`; `src/lib/config/commercial.ts` é a fachada consumida pelo frontend e `scripts/lib/commercial-policy.mjs` atende aos scripts Node.
 - Corrigida a causa raiz do build SSR: scripts Node não podem importar diretamente módulos `.ts` sem loader; os geradores de LLM/prerender agora leem o JSON canônico.
 - Inventário E-E-A-T atualizado após as mudanças de copy: 249 ocorrências (105 comprovadas, 21 institucionais, 123 condicionais, 0 removidas, 0 pendentes).
 - Dependência transitiva crítica `cross-spawn` atualizada de 7.0.6 para 7.1.2 em `package-lock.json` e `bun.lock`; aguardar Security audit e instalação congelada.

@@ -49,7 +49,7 @@ Listar/filtrar passos: `npm run verify:list`, `npm run verify -- --only <script>
 [`docs/comandos-oficiais.md`](./docs/comandos-oficiais.md). Os scripts
 individuais (`check:*`, `report:*`) seguem disponíveis para diagnóstico.
 
-Preços, garantias e promessas têm fonte canônica em `config/commercial-policy.json`, consumida pelo frontend via `src/lib/config/commercial.ts` e pelos scripts Node via `scripts/lib/commercial-policy.mjs`
+Preços, garantias e promessas têm fonte canônica em `config/commercial-policy.mjs`, consumida pelo frontend via `src/lib/config/commercial.ts` e pelos scripts Node via `scripts/lib/commercial-policy.mjs`
 (resumidos em [`AGENTS.md`](./AGENTS.md#8-preços-garantia-e-promessas-fonte-única)).
 As afirmações de confiança são inventariadas por `npm run report:afirmacoes` e
 acompanhadas em `/admin/afirmacoes`.

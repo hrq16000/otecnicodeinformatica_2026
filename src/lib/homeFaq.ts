@@ -40,7 +40,7 @@ export const HOME_FAQ: HomeFaqItem[] = [
   },
   {
     q: "Atendem empresas?",
-    a: "Sim, sob demanda. Estações de trabalho, rede, impressoras e incidentes operacionais são avaliados caso a caso. Escopo, agenda e valor são apresentados para aprovação antes da execução; não há mensalidade padrão incluída nesta oferta.",
+    a: "Sim, sob demanda. Estações de trabalho, rede, impressoras e incidentes operacionais são avaliados caso a caso. Escopo, agenda e valor são apresentados para aprovação antes da execução.",
   },
   {
     q: "Fazem atendimento remoto?",
