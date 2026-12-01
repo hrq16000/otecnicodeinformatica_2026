@@ -43,8 +43,16 @@ Curitiba e cidades metropolitanas já promovidas pelo portal: São José dos Pin
 Nenhuma PR deve ser integrada nem campanha enviada antes da homologação e aprovação correspondentes.
 
 ## Microrrodada R1 — reconciliação residual (01/12/2026)
-- PR oficial #479, preservados os quatro commits anteriores e a branch existente.
+- PR oficial #479 e branch existentes preservados; quatro commits anteriores aproveitados, seguidos de três commits de correção/hardening.
 - Corrigidos termos, políticas, FAQs locais, banners (incluindo condição de resolução no mobile), agendamento, chat, fichas de preço, conteúdo editorial diretamente contraditório e fontes SSR/LLMs; corrigido o texto duplicado "até até". As descrições serviço × bairro foram encurtadas, mantendo paridade estática/runtime.
 - Triagem e OS: visita com valor e limite canônicos, deslocamento e autorização de adicionais; mantidos os identificadores e fluxos existentes. A OS atual continua com visita, laboratório e impressora 3D; suporte remoto permanece na triagem, sem introdução de nova modalidade persistida nesta rodada. Mínimos de coleta e 3D mantidos, sem misturar visita no resumo de 3D.
 - Validação local: 51/51 testes direcionados (preços, triagem, migração de estado e OS); gates de política e ficha comercial aprovados; auditoria de metadados sem erros (74 avisos de tamanho). Biome e motion passaram na execução do verify. O verify integral foi interrompido por tentativa de acesso a endpoint externo não verificado; o build chegou à etapa que exige Bun, ausente no ambiente. Não houve confirmação de build, deploy:check, CI remoto ou QA visual.
 - **Gate de homologação R1 permanece fechado.** Não integrar, publicar, iniciar R2 ou enviar mensagens. Próxima ação: ambiente de CI apto, validação segura dos testes integrais, build, deploy:check, QA e aprovação.
+
+## Atualização de homologação R1 — 01/12/2026
+- Fonte comercial única: `config/commercial-policy.json`; `src/lib/config/commercial.ts` é a fachada consumida pelo frontend e `scripts/lib/commercial-policy.mjs` atende aos scripts Node.
+- Corrigida a causa raiz do build SSR: scripts Node não podem importar diretamente módulos `.ts` sem loader; os geradores de LLM/prerender agora leem o JSON canônico.
+- Inventário E-E-A-T atualizado após as mudanças de copy: 249 ocorrências (105 comprovadas, 21 institucionais, 123 condicionais, 0 removidas, 0 pendentes).
+- Dependência transitiva crítica `cross-spawn` atualizada de 7.0.6 para 7.1.2 em `package-lock.json` e `bun.lock`; aguardar Security audit e instalação congelada.
+- Commits de hardening: `88050ec`, `3dc2ffe`, `d4cb526`. A CI do último HEAD ainda precisa confirmar os gates.
+- R1 permanece sem homologação final até CI, build, gates locais e QA visual aprovados. Não houve merge, publicação nem disparo.
