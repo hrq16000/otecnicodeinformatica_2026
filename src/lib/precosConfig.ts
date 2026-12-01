@@ -75,7 +75,7 @@ export const MODALIDADES: ModalidadeAtendimento[] = [
     id: "visita-2h",
     titulo: "Visita técnica presencial",
     valorLabel: VALOR_VISITA_INICIAL_LABEL,
-    unidade: `atendimento no endereço por ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de ${TEMPO_VISITA_LABEL}`,
+    unidade: `atendimento no endereço por até ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de ${TEMPO_VISITA_LABEL}`,
     resumo:
       `${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; atendimento estendido de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}. Escopo e deslocamento são confirmados antes do agendamento.`,
     detalhes: [
