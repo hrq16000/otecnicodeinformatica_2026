@@ -24,6 +24,9 @@ export const TEMPO_SUPORTE_REMOTO_MINUTOS = commercialConfig.remoteSupport.maxRe
 export const TEMPO_SUPORTE_REMOTO_LABEL = `${TEMPO_SUPORTE_REMOTO_MINUTOS} minutos`;
 export const REGRA_SUPORTE_REMOTO = commercialConfig.remoteSupport.billingRule;
 
+export const VALOR_VISITA_INICIAL_LABEL = commercialConfig.presentialVisit.startingPriceLabel;
+export const TEMPO_VISITA_INICIAL_MINUTOS = commercialConfig.presentialVisit.startingMinutes;
+export const TEMPO_VISITA_INICIAL_LABEL = commercialConfig.presentialVisit.startingTimeLabel;
 export const VALOR_VISITA_LABEL = commercialConfig.presentialVisit.priceLabel;
 export const TEMPO_VISITA_MAX_MINUTOS = commercialConfig.presentialVisit.maxMinutes;
 export const TEMPO_VISITA_LABEL = commercialConfig.presentialVisit.timeLabel;
@@ -47,7 +50,7 @@ export const NOTA_VISITA_AVULSA = NOTA_VISITA_PRESENCIAL;
 
 /** Quando a visita técnica presencial é realmente compatível. */
 export const QUANDO_VISITA_COMPATIVEL =
-  `A visita presencial é compatível quando o equipamento liga e funciona e a necessidade permite avaliação e execução no endereço por ${TEMPO_VISITA_LABEL}. Reparos que exigem bancada, solda ou ferramenta específica seguem para coleta e entrega.`;
+  `A visita presencial começa em ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; o atendimento estendido de até ${TEMPO_VISITA_LABEL} custa ${VALOR_VISITA_LABEL}. É compatível quando o equipamento liga e funciona e a necessidade permite execução no endereço. Reparos que exigem bancada, solda ou ferramenta específica seguem para coleta e entrega.`;
 
 export const MODALIDADES: ModalidadeAtendimento[] = [
   {
@@ -71,12 +74,13 @@ export const MODALIDADES: ModalidadeAtendimento[] = [
   {
     id: "visita-2h",
     titulo: "Visita técnica presencial",
-    valorLabel: VALOR_VISITA_LABEL,
-    unidade: `atendimento no endereço por ${TEMPO_VISITA_LABEL}`,
+    valorLabel: VALOR_VISITA_INICIAL_LABEL,
+    unidade: `atendimento no endereço por ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de ${TEMPO_VISITA_LABEL}`,
     resumo:
-      `${VALOR_VISITA_LABEL} por ${TEMPO_VISITA_LABEL} de atendimento técnico no endereço, com escopo e deslocamento confirmados antes do agendamento.`,
+      `${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; atendimento estendido de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}. Escopo e deslocamento são confirmados antes do agendamento.`,
     detalhes: [
-      `Inclui avaliação e execução de serviços compatíveis por ${TEMPO_VISITA_LABEL}.`,
+      `Atendimento inicial a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}.`,
+      `Opção estendida de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}.`,
       "Não há promessa de solução universal; o valor remunera o tempo técnico aplicado.",
       POLITICA_DESLOCAMENTO,
       "Tempo adicional ou mudança de escopo exige nova proposta e autorização antes de continuar.",
