@@ -14,8 +14,9 @@
 - Elegibilidade: equipamento liga, sistema inicia e há conexão estável; foco em software e configuração.
 - Não inclui reparos físicos, peças ou recuperação de dados em mídia danificada.
 
-### Visita técnica presencial — R$ 199,99
-- Até 2 horas de atendimento técnico no endereço.
+### Visita técnica presencial — a partir de R$ 99,99
+- Atendimento inicial de até 20 minutos no endereço por R$ 99,99.
+- Opção estendida de até 2 horas por R$ 199,99.
 - O valor remunera o tempo técnico aplicado; não promete solução universal.
 - Tempo adicional ou mudança de escopo exige nova proposta e autorização.
 - Deslocamento de até 15 km conforme modalidade; excedente de R$ 2,00/km, informado e aprovado antes do agendamento.
@@ -30,7 +31,7 @@ Curitiba e cidades metropolitanas já promovidas pelo portal: São José dos Pin
 
 ## Direção da campanha
 - Não usar Black Friday: a oferta é permanente.
-- Mensagem principal: problema de informática? escolha suporte remoto com cobrança condicionada à resolução ou visita técnica com até 2 horas.
+- Mensagem principal: problema de informática? escolha suporte remoto por R$ 99,99 se resolvido em até 20 minutos ou atendimento presencial a partir de R$ 99,99 para até 20 minutos; opção presencial estendida de até 2 horas por R$ 199,99.
 - CTA principal: consultar compatibilidade, cobertura e disponibilidade pelo WhatsApp.
 - Preservar rastreamento de origem/campanha sem incluir dados pessoais em URLs ou analytics.
 - Não confirmar horário nem disponibilidade automaticamente.
@@ -60,6 +61,7 @@ Nenhuma PR deve ser integrada nem campanha enviada antes da homologação e apro
 
 ## Implementação da landing R2 — 01/12/2026
 - Criada a rota `src/routes/oferta-suporte-curitiba.tsx` na PR #479, com layout responsivo, modalidades remoto/presencial, regras comerciais derivadas da fonte canônica, cobertura Curitiba/RMC, processo de triagem, FAQ e CTA WhatsApp com tracking.
+- Conciliação comercial posterior: atendimento presencial passa a exibir entrada de R$ 99,99 para até 20 minutos, mantendo a opção estendida de até 2 horas por R$ 199,99; fonte canônica, OS, home, preços e landing devem refletir os dois níveis sem confundir tempo técnico com garantia de resolução.
 - Incluídos links relacionados para atendimento remoto, atendimento domiciliar, preços e áreas atendidas.
 - Adicionado link da landing ao rodapé público e incluída a URL no manifesto de sitemap curado e nos metadados estáticos de prerender.
 - Commit inicial da landing: `9d5a3a0`; complementos: rodapé `879fa8e`, sitemap `3e18798`, metadados `cf06dac`.
