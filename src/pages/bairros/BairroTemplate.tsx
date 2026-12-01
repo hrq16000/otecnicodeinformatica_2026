@@ -227,7 +227,7 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
               <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-5 py-3 reveal-text" data-reveal-delay="300">
                 <Zap className="h-5 w-5 text-accent" />
                 <p className="text-white/90 text-sm">
-                  Serviços a partir de <strong className="text-accent">R$ 99,99</strong> • Agenda confirmada após triagem
+                  Visita presencial: <strong className="text-accent">{VALOR_VISITA_LABEL}</strong> por até {TEMPO_VISITA_LABEL} • Agenda confirmada após triagem
                 </p>
               </div>
             </div>
@@ -242,16 +242,6 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
             </div>
           </div>
         </section>
-
-        <AnimatedSection>
-          <section className="py-6 bg-background">
-            <div className="container mx-auto">
-              <div className="max-w-3xl mx-auto">
-                <PricingBanner />
-              </div>
-            </div>
-          </section>
-        </AnimatedSection>
 
         {/* ═══ Main content with premium image & sidebar ═══ */}
         <AnimatedSection>
@@ -443,6 +433,16 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
                     </Link>
                   ))}
                 </div>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
+        <AnimatedSection>
+          <section className="py-6 bg-background">
+            <div className="container mx-auto">
+              <div className="max-w-3xl mx-auto">
+                <PricingBanner />
               </div>
             </div>
           </section>
