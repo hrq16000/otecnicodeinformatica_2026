@@ -12,11 +12,15 @@ export const commercialConfig = Object.freeze({
     scopeLabel: "Problemas compatíveis de software e configuração, com equipamento ligado, sistema iniciado e conexão estável à internet."
   },
   presentialVisit: {
+    startingPriceValue: 99.99,
+    startingPriceLabel: "A partir de R$ 99,99",
+    startingMinutes: 20,
+    startingTimeLabel: "até 20 minutos",
     priceValue: 199.99,
     priceLabel: "R$ 199,99",
     maxMinutes: 120,
     timeLabel: "até 2 horas",
-    billingRule: "A visita técnica presencial custa R$ 199,99 por até 2 horas de atendimento no endereço. O valor remunera o tempo técnico aplicado e não representa promessa de solução universal. Tempo adicional ou mudança de escopo só ocorre após nova proposta e autorização.",
+    billingRule: "A visita técnica presencial começa em R$ 99,99 para até 20 minutos de atendimento no endereço. Para atendimento estendido de até 2 horas, o valor é R$ 199,99. O valor remunera o tempo técnico aplicado e não representa promessa de solução universal. Tempo adicional ou mudança de escopo só ocorre após nova proposta e autorização.",
     travelPolicy: "Deslocamento de até 15 km conforme modalidade; excedente de R$ 2,00 por km, informado e aprovado antes do agendamento.",
     scopeLabel: "Avaliação e execução de serviços compatíveis no endereço, dentro do limite de tempo contratado."
   },
@@ -32,7 +36,7 @@ export const commercialConfig = Object.freeze({
   policies: {
     preAprovacao: "Nenhum serviço é executado sem aprovação prévia do valor.",
     remoto: "Suporte remoto por R$ 99,99, cobrado somente quando o problema compatível é resolvido em até 20 minutos; sem resolução, não há cobrança. Continuidade depende de nova proposta e autorização.",
-    visita: "Visita presencial por R$ 199,99 para até 2 horas no endereço. Deslocamento de até 15 km conforme modalidade; excedente de R$ 2,00 por km, informado e aprovado antes do agendamento. Peças e materiais não inclusos; tempo adicional depende de nova proposta e autorização.",
+    visita: "Visita presencial a partir de R$ 99,99 para até 20 minutos; atendimento estendido de até 2 horas por R$ 199,99. Deslocamento de até 15 km conforme modalidade; excedente de R$ 2,00 por km, informado e aprovado antes do agendamento. Peças e materiais não inclusos; tempo adicional depende de nova proposta e autorização.",
     coleta: "Coleta e entrega disponíveis conforme região e tipo de equipamento; mínimo pré-aprovado de R$ 299,99.",
     cancelamento: "Cancelamento sem custo até a confirmação do agendamento; após a coleta, aplica-se a regra específica da modalidade de coleta.",
     garantia: "Garantia sobre a mão de obra do serviço executado, registrada no orçamento aprovado. Peças seguem a garantia do fornecedor.",
