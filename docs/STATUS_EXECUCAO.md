@@ -43,8 +43,9 @@
   - Peças, componentes, licenças e materiais não inclusos.
   - Coleta e entrega: mínimo pré-aprovado de R$ 299,99 preservado; diagnóstico e política de cancelamento mantidos.
 - **Cobertura:** Curitiba e cidades metropolitanas já promovidas (São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo); demais municípios da RMC mediante consulta de agenda e deslocamento. Sem alegar filial local.
-- **R2 pendente:** landing comercial dedicada `/oferta-suporte-curitiba`, CTA e atribuição WhatsApp, cobertura e FAQ.
-- **R3 pendente:** CI, testes de preço/triagem/OS, QA responsivo e acessibilidade, smoke da landing, confirmação de publicação e homologação. Nenhum disparo real antes da página publicada e aprovada.
+- **R2 implementada na PR #479:** landing comercial `/oferta-suporte-curitiba`, CTA e atribuição WhatsApp, cobertura Curitiba/RMC, FAQ, metadados e interlinks; aguarda CI final e homologação.
+- **Política comercial consolidada:** remoto R$ 99,99 somente se resolvido em até 20 minutos; presencial a partir de R$ 99,99 por até 20 minutos e opção estendida de até 2 horas por R$ 199,99; deslocamento excedente e adicionais aprovados previamente.
+- **R3 pendente:** CI integral do HEAD final, QA responsivo/acessibilidade, smoke público, merge, publicação confirmada no Lovable e homologação. Nenhum disparo real antes da página publicada e aprovada.
 - **Estado desta branch:** implementação R1 preparada; ainda sem CI concluído, merge, deployment ou publicação.
 
 ### Campanha R1 — microrrodada de reconciliação (01/12/2026)
