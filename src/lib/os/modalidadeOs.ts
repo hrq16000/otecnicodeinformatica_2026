@@ -3,7 +3,7 @@
  * MÓDULO ORDEM DE SERVIÇO — ROTEAMENTO DE MODALIDADE E TERMOS
  * ============================================================================
  * Fonte única da lógica que decide entre:
- *   A) Visita técnica presencial (R$ 199,99 · até 2 horas · equipamento funcional)
+ *   A) Visita técnica presencial (a partir de R$ 99,99 · até 20 min; opção de 2h por R$ 199,99)
  *   B) Coleta, entrega e laboratório (mínimo pré-aprovado R$ 299,99)
  *
  * Regras puras e testáveis — a página só apresenta o resultado.
@@ -13,6 +13,8 @@
 
 import {
   VALOR_IMPRESSORA_3D_MINIMO_LABEL,
+  VALOR_VISITA_INICIAL_LABEL,
+  TEMPO_VISITA_INICIAL_LABEL,
   VALOR_VISITA_LABEL,
   TEMPO_VISITA_LABEL,
   VALOR_COLETA_MINIMO_LABEL,
@@ -37,11 +39,11 @@ export interface ModalidadeOs {
 export const MODALIDADE_VISITA: ModalidadeOs = {
   id: "visita",
   titulo: "Visita técnica presencial",
-  valorLabel: VALOR_VISITA_LABEL,
-  valorNota: `atendimento técnico no endereço por ${TEMPO_VISITA_LABEL}`,
+  valorLabel: VALOR_VISITA_INICIAL_LABEL,
+  valorNota: `até ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}`,
   prazo: "Agendamento conforme disponibilidade da agenda e da região.",
   escopo:
-    `Avaliação e execução de serviços compatíveis no endereço por ${TEMPO_VISITA_LABEL} — válido para equipamentos que ligam e funcionam.`,
+    `Avaliação e execução de serviços compatíveis no endereço por até ${TEMPO_VISITA_INICIAL_LABEL}; atendimento estendido de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}. Válido para equipamentos que ligam e funcionam.`,
   itens: [
     "O atendimento inclui avaliação e execução do escopo compatível dentro do tempo contratado; não há promessa de solução universal.",
     "Serviço executado tem garantia de mão de obra conforme a política comercial vigente.",
@@ -203,7 +205,7 @@ export const TERMOS_VISITA: BlocoTermos[] = [
   {
     id: "visita-escopo",
     titulo: "Escopo e condições da visita presencial",
-    aceite: `Aceito a visita por ${VALOR_VISITA_LABEL}, por ${TEMPO_VISITA_LABEL}, sem promessa de solução universal e com autorização prévia de qualquer adicional.`,
+    aceite: `Aceito a visita a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}, ou a opção estendida de ${VALOR_VISITA_LABEL} por ${TEMPO_VISITA_LABEL}, sem promessa de solução universal e com autorização prévia de qualquer adicional.`,
     paragrafos: [
       REGRA_VISITA_PRESENCIAL,
       POLITICA_DESLOCAMENTO,
