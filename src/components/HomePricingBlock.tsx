@@ -4,7 +4,7 @@ import { DollarSign, Check, ArrowRight, Sparkles, MapPin, Clock } from "lucide-r
 import { Button } from "@/components/ui/button";
 
 const precos = [
-  { servico: `Visita presencial (até ${TEMPO_VISITA_INICIAL_LABEL}; opção de ${TEMPO_VISITA_LABEL})`, valor: VALOR_VISITA_INICIAL_LABEL },
+  { servico: `Visita presencial (até ${TEMPO_VISITA_INICIAL_LABEL}; opção de ${TEMPO_VISITA_LABEL})`, valor: `A partir de ${VALOR_VISITA_INICIAL_LABEL}` },
   { servico: "Formatação Completa (1h)", valor: "A partir de R$ 168,99" },
   { servico: "Remoção de Vírus", valor: "A partir de R$ 99,99" },
   { servico: `Suporte remoto (somente se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL})`, valor: VALOR_SUPORTE_REMOTO_LABEL },
