@@ -2,8 +2,8 @@
 
 **Código:** `OTI-CAMPANHA-SUPORTE-RMC-R1-20261201`  
 **Portal:** O Técnico de Informática — https://otecnicodeinformatica.com.br  
-**Rota planejada para R2:** `/oferta-suporte-curitiba`  
-**Estado:** política R1 em revisão por PR; landing e disparo ainda não publicados.
+**Landing R2:** `/oferta-suporte-curitiba` (implementada na PR #479; aguardando gates e publicação).  
+**Estado:** política R1 em homologação; landing criada e incluída no sitemap curado e no rodapé; publicação ainda não realizada.
 
 ## Oferta permanente
 
@@ -56,3 +56,11 @@ Nenhuma PR deve ser integrada nem campanha enviada antes da homologação e apro
 - Dependência transitiva crítica `cross-spawn` atualizada de 7.0.6 para 7.1.2 em `package-lock.json` e `bun.lock`; aguardar Security audit e instalação congelada.
 - Commits de hardening: `88050ec`, `3dc2ffe`, `d4cb526`. A CI do último HEAD ainda precisa confirmar os gates.
 - R1 permanece sem homologação final até CI, build, gates locais e QA visual aprovados. Não houve merge, publicação nem disparo.
+
+
+## Implementação da landing R2 — 01/12/2026
+- Criada a rota `src/routes/oferta-suporte-curitiba.tsx` na PR #479, com layout responsivo, modalidades remoto/presencial, regras comerciais derivadas da fonte canônica, cobertura Curitiba/RMC, processo de triagem, FAQ e CTA WhatsApp com tracking.
+- Incluídos links relacionados para atendimento remoto, atendimento domiciliar, preços e áreas atendidas.
+- Adicionado link da landing ao rodapé público e incluída a URL no manifesto de sitemap curado e nos metadados estáticos de prerender.
+- Commit inicial da landing: `9d5a3a0`; complementos: rodapé `879fa8e`, sitemap `3e18798`, metadados `cf06dac`.
+- **Não declarar publicada:** a PR permanece aberta; aguardar regeneração de routeTree pelo build, CI completo, QA responsivo e publicação oficial.
