@@ -1,4 +1,4 @@
-import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
+import { VALOR_VISITA_LABEL, TEMPO_VISITA_LABEL } from "@/lib/precosConfig";
 import { SmartImage } from "@/components/SmartImage";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
@@ -524,7 +524,7 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
                 { question: `Vocês atendem a domicílio no ${data.nome}?`, answer: `Sim. Fazemos atendimento a domicílio no ${data.nome} (${data.cidade}) com horário agendado. Levamos ferramentas e fazemos diagnóstico no local sempre que possível.` },
                 { question: `Como é definido o horário de atendimento no ${data.nome}?`, answer: `O horário é combinado depois da triagem, considerando o endereço, o tipo de falha, a modalidade indicada e a disponibilidade da agenda.` },
                 { question: `Quais serviços vocês fazem no ${data.nome}?`, answer: `Os mais comuns são ${data.servicosDestaque.slice(0, 4).join(", ")}. Também realizamos diagnóstico e manutenção preventiva.` },
-                { question: `Qual o valor da visita técnica no ${data.nome}?`, answer: NOTA_VISITA_PRESENCIAL },
+                { question: `Qual o valor da visita técnica no ${data.nome}?`, answer: `Visita no ${data.nome}: ${VALOR_VISITA_LABEL} por até ${TEMPO_VISITA_LABEL}. Deslocamento excedente, peças e materiais são informados antes.` },
               ]}
             />
           )}
