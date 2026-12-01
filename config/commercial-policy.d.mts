@@ -12,6 +12,10 @@ export interface CommercialConfig {
     scopeLabel: string;
   };
   presentialVisit: {
+    startingPriceValue: number;
+    startingPriceLabel: string;
+    startingMinutes: number;
+    startingTimeLabel: string;
     priceValue: number;
     priceLabel: string;
     maxMinutes: number;
