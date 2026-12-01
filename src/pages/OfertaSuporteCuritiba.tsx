@@ -144,7 +144,7 @@ function OfertaSuporteCuritiba() {
                 </div>
                 <p className="mt-3 text-3xl font-bold">{visit.priceLabel}</p>
                 <p className="mt-1 text-sm text-white/80">
-                  Até {visit.timeLabel} de atendimento técnico no endereço.
+                  Atendimento técnico no endereço por {visit.timeLabel}.
                 </p>
               </div>
             </div>
@@ -218,7 +218,7 @@ function OfertaSuporteCuritiba() {
                 </div>
               </div>
               <p className="mt-6 text-3xl font-bold text-foreground">{visit.priceLabel}</p>
-              <p className="mt-1 text-sm font-semibold text-primary">Até {visit.timeLabel}</p>
+              <p className="mt-1 text-sm font-semibold text-primary">Atendimento por {visit.timeLabel}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{visit.billingRule}</p>
               <ul className="mt-5 space-y-3 text-sm text-foreground">
                 {[
