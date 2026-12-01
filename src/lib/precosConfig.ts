@@ -50,7 +50,7 @@ export const NOTA_VISITA_AVULSA = NOTA_VISITA_PRESENCIAL;
 
 /** Quando a visita técnica presencial é realmente compatível. */
 export const QUANDO_VISITA_COMPATIVEL =
-  `A visita presencial está disponível a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; o atendimento estendido de até ${TEMPO_VISITA_LABEL} custa ${VALOR_VISITA_LABEL}. É compatível quando o equipamento liga e funciona e a necessidade permite execução no endereço. Reparos que exigem bancada, solda ou ferramenta específica seguem para coleta e entrega.`;
+  `A visita presencial está disponível a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; o atendimento estendido de ${TEMPO_VISITA_LABEL} custa ${VALOR_VISITA_LABEL}. É compatível quando o equipamento liga e funciona e a necessidade permite execução no endereço. Reparos que exigem bancada, solda ou ferramenta específica seguem para coleta e entrega.`;
 
 export const MODALIDADES: ModalidadeAtendimento[] = [
   {
@@ -77,10 +77,10 @@ export const MODALIDADES: ModalidadeAtendimento[] = [
     valorLabel: `A partir de ${VALOR_VISITA_INICIAL_LABEL}`,
     unidade: `atendimento no endereço por até ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de ${TEMPO_VISITA_LABEL}`,
     resumo:
-      `A partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; atendimento estendido de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}. Escopo e deslocamento são confirmados antes do agendamento.`,
+      `A partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; atendimento estendido de ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}. Escopo e deslocamento são confirmados antes do agendamento.`,
     detalhes: [
       `Atendimento inicial a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}.`,
-      `Opção estendida de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}.`,
+      `Opção estendida de ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}.`,
       "Não há promessa de solução universal; o valor remunera o tempo técnico aplicado.",
       POLITICA_DESLOCAMENTO,
       "Tempo adicional ou mudança de escopo exige nova proposta e autorização antes de continuar.",
