@@ -3605,6 +3605,7 @@ export interface FileRoutesByTo {
   '/atendimento': typeof AtendimentoRoute
   '/atendimento-domicilio': typeof AtendimentoDomicilioRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/autoridade-tecnica': typeof AutoridadeTecnicaRoute
   '/avaliar': typeof AvaliarRoute
   '/bairros': typeof BairrosRoute
@@ -4095,6 +4096,7 @@ export interface FileRoutesById {
   '/atendimento': typeof AtendimentoRoute
   '/atendimento-domicilio': typeof AtendimentoDomicilioRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/autoridade-tecnica': typeof AutoridadeTecnicaRoute
   '/avaliar': typeof AvaliarRoute
   '/bairros': typeof BairrosRoute
@@ -5076,6 +5078,7 @@ export interface FileRouteTypes {
     | '/atendimento'
     | '/atendimento-domicilio'
     | '/atendimento-remoto'
+    | '/oferta-suporte-curitiba'
     | '/autoridade-tecnica'
     | '/avaliar'
     | '/bairros'
@@ -5565,6 +5568,7 @@ export interface FileRouteTypes {
     | '/atendimento'
     | '/atendimento-domicilio'
     | '/atendimento-remoto'
+    | '/oferta-suporte-curitiba'
     | '/autoridade-tecnica'
     | '/avaliar'
     | '/bairros'
