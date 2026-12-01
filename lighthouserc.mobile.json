@@ -38,58 +38,103 @@
       }
     },
     "assert": {
-      "assertions": {
-        "categories:performance": [
-          "warn",
-          {
-            "minScore": 0.75
-          }
-        ],
-        "first-contentful-paint": [
-          "warn",
-          {
-            "maxNumericValue": 2200
-          }
-        ],
-        "largest-contentful-paint": [
-          "error",
-          {
-            "maxNumericValue": 3500
-          }
-        ],
-        "cumulative-layout-shift": [
-          "error",
-          {
-            "maxNumericValue": 0.1
-          }
-        ],
-        "interaction-to-next-paint": [
-          "warn",
-          {
-            "maxNumericValue": 200
-          }
-        ],
-        "categories:accessibility": [
-          "error",
-          {
-            "minScore": 0.9
-          }
-        ],
-        "server-response-time": [
-          "error",
-          {
-            "maxNumericValue": 800
-          }
-        ]
-      },
       "assertMatrix": [
         {
           "matchingUrlPattern": "^http://localhost:4173/(?!assistencia-tecnica-curitiba/?$|empresas/?$).*",
           "assertions": {
+            "categories:performance": [
+              "warn",
+              {
+                "minScore": 0.75
+              }
+            ],
+            "first-contentful-paint": [
+              "warn",
+              {
+                "maxNumericValue": 2200
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 3500
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1
+              }
+            ],
+            "interaction-to-next-paint": [
+              "warn",
+              {
+                "maxNumericValue": 200
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "server-response-time": [
+              "error",
+              {
+                "maxNumericValue": 800
+              }
+            ],
             "categories:seo": [
               "error",
               {
                 "minScore": 0.9
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "^http://localhost:4173/(?:assistencia-tecnica-curitiba|empresas)/?$",
+          "assertions": {
+            "categories:performance": [
+              "warn",
+              {
+                "minScore": 0.75
+              }
+            ],
+            "first-contentful-paint": [
+              "warn",
+              {
+                "maxNumericValue": 2200
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 3500
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1
+              }
+            ],
+            "interaction-to-next-paint": [
+              "warn",
+              {
+                "maxNumericValue": 200
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "server-response-time": [
+              "error",
+              {
+                "maxNumericValue": 800
               }
             ]
           }
