@@ -1,7 +1,5 @@
-// Leitura Node da mesma fonte usada pelo frontend (config/commercial-policy.json).
-import { readFileSync } from "node:fs";
+// A mesma fonte comercial usada pelo frontend; sem importar módulos TypeScript no Node.
+import commercialPolicy from "../../config/commercial-policy.mjs";
 
-export const commercialConfig = JSON.parse(
-  readFileSync(new URL("../../config/commercial-policy.json", import.meta.url), "utf8"),
-);
+export const commercialConfig = commercialPolicy;
 export default commercialConfig;
