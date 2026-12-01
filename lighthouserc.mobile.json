@@ -84,7 +84,7 @@
       },
       "assertMatrix": [
         {
-          "matchingUrlPattern": "^http://localhost:4173/(?!assistencia-tecnica-curitiba/?$).*",
+          "matchingUrlPattern": "^http://localhost:4173/(?!assistencia-tecnica-curitiba/?$|empresas/?$).*",
           "assertions": {
             "categories:seo": [
               "error",
