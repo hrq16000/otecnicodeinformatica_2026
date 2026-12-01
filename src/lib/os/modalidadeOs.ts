@@ -39,7 +39,7 @@ export interface ModalidadeOs {
 export const MODALIDADE_VISITA: ModalidadeOs = {
   id: "visita",
   titulo: "Visita técnica presencial",
-  valorLabel: VALOR_VISITA_INICIAL_LABEL,
+  valorLabel: `A partir de ${VALOR_VISITA_INICIAL_LABEL}`,
   valorNota: `até ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de até ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}`,
   prazo: "Agendamento conforme disponibilidade da agenda e da região.",
   escopo:
