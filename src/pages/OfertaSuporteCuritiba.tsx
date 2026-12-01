@@ -223,8 +223,7 @@ function OfertaSuporteCuritiba() {
               <ul className="mt-5 space-y-3 text-sm text-foreground">
                 {[
                   "Avaliação e execução de serviços compatíveis no endereço.",
-                  "Deslocamento de até 15 km conforme modalidade.",
-                  "Excedente de R$ 2,00/km, informado e aprovado antes.",
+                  visit.travelPolicy,
                   "Peças, componentes, licenças e materiais não inclusos.",
                 ].map((item) => (
                   <li key={item} className="flex gap-2">
