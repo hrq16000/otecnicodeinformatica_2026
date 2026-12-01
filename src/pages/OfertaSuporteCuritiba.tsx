@@ -142,9 +142,9 @@ function OfertaSuporteCuritiba() {
                   <Wrench className="h-5 w-5" aria-hidden="true" />
                   Visita presencial
                 </div>
-                <p className="mt-3 text-3xl font-bold">{visit.priceLabel}</p>
+                <p className="mt-3 text-3xl font-bold">{visit.startingPriceLabel}</p>
                 <p className="mt-1 text-sm text-white/80">
-                  Atendimento técnico no endereço por {visit.timeLabel}.
+                  Atendimento presencial por {visit.startingTimeLabel}; opção estendida de {visit.timeLabel} por {visit.priceLabel}.
                 </p>
               </div>
             </div>
@@ -217,8 +217,9 @@ function OfertaSuporteCuritiba() {
                   <p className="text-sm text-muted-foreground">No endereço, conforme cobertura</p>
                 </div>
               </div>
-              <p className="mt-6 text-3xl font-bold text-foreground">{visit.priceLabel}</p>
-              <p className="mt-1 text-sm font-semibold text-primary">Atendimento por {visit.timeLabel}</p>
+              <p className="mt-6 text-3xl font-bold text-foreground">{visit.startingPriceLabel}</p>
+              <p className="mt-1 text-sm font-semibold text-primary">Atendimento inicial por {visit.startingTimeLabel}</p>
+              <p className="mt-2 text-sm font-medium text-foreground">Opção estendida: {visit.priceLabel} por {visit.timeLabel}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{visit.billingRule}</p>
               <ul className="mt-5 space-y-3 text-sm text-foreground">
                 {[
