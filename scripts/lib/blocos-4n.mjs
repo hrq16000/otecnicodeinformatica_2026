@@ -30,7 +30,7 @@ export const BLOCOS_4N = {
     {
       titulo: "Valores, aprovação e garantia — a mesma regra em todos os serviços",
       paragrafos: [
-        "Os atendimentos partem de R$ 99,99 para diagnóstico e serviços simples. Casos que vão para bancada têm coleta sem custo e mínimo pré-aprovado de R$ 299,99: se o reparo couber nesse valor, é executado sem custo adicional; se ultrapassar, o valor é informado antes e só segue com sua autorização.",
+        "O suporte remoto custa R$ 99,99 e só é cobrado quando o problema compatível é resolvido em até 20 minutos; se não resolver, a sessão termina sem cobrança. A visita presencial custa R$ 199,99 por até 2 horas no endereço. Casos de bancada seguem coleta e mínimo pré-aprovado de R$ 299,99, com autorização antes de qualquer valor adicional.",
         "Peças são cobradas à parte da mão de obra, com aprovação expressa. A mão de obra tem 90 dias de garantia no mesmo defeito tratado e as peças seguem a garantia do fornecedor ou fabricante. Não trabalhamos com balcão aberto ao público: tudo acontece por atendimento remoto, visita técnica ou coleta com entrega.",
       ],
     },
@@ -48,7 +48,7 @@ export const BLOCOS_4N = {
       titulo: "Três modalidades e um critério objetivo para escolher",
       paragrafos: [
         "Atendimento remoto resolve o que é software: lentidão por sistema, configuração, e-mail, impressora em rede, suporte a home office e limpeza de programas. É a via mais rápida porque não depende de deslocamento nem de agenda de rota.",
-        "Visita técnica é indicada quando é preciso ver o equipamento: não liga, não dá imagem, ruído anormal, rede física, ponto de energia. A visita é sem compromisso e tem janela de até 30 minutos para inspeção, diagnóstico, avaliação e tentativa de reparo rápido compatível — peças não estão inclusas.",
+        "Visita técnica presencial é indicada quando é preciso avaliar ou executar algo no equipamento: rede física, periféricos, configuração ou upgrade compatível. O atendimento custa R$ 199,99 por até 2 horas no endereço, sem promessa de solução universal e sem peças inclusas.",
         "Coleta e entrega entra quando o serviço passa de uma a duas horas de bancada: reparo de placa, recuperação de dados, troca de tela, limpeza com troca de pasta térmica. Nesses casos a coleta é sem custo, o mínimo pré-aprovado é R$ 299,99 e, se o reparo passar disso, o valor é informado antes de qualquer execução.",
       ],
     },
@@ -72,7 +72,7 @@ export const BLOCOS_4N = {
     {
       titulo: "Como o diagnóstico é conduzido na prática",
       paragrafos: [
-        "Na visita técnica, a janela de até 30 minutos cobre inspeção, diagnóstico, avaliação e tentativa de reparo rápido quando for compatível — sem compromisso e sem peças inclusas. Muitos casos de configuração, sistema travado, impressora ou rede se encerram aí mesmo.",
+        "Na visita técnica presencial, R$ 199,99 cobrem até 2 horas de avaliação e execução compatível no endereço. Não há promessa de solução universal; peças e materiais não estão inclusos e qualquer tempo adicional exige nova proposta e autorização.",
         "Quando o caso exige bancada — teste com fonte controlada, medição em placa, análise de disco em outro equipamento, recuperação de dados — o equipamento é coletado sem custo. A partir daí o mínimo pré-aprovado é R$ 299,99: se o reparo couber nesse valor, é executado sem custo adicional; se ultrapassar, você é informado antes e decide.",
         "O diagnóstico avulso, quando o cliente quer apenas o laudo do que está acontecendo, parte de R$ 99,99. Se o serviço for aprovado na sequência, esse valor é considerado dentro do atendimento.",
       ],
@@ -122,7 +122,7 @@ export const BLOCOS_4N = {
     {
       titulo: "O que acontece depois da primeira mensagem",
       paragrafos: [
-        "A triagem separa o que é software do que é hardware. Sendo software, na maioria das vezes o atendimento remoto começa no mesmo contato. Sendo hardware, a escolha é entre visita técnica — inspeção, diagnóstico e tentativa de reparo rápido em janela de até 30 minutos, sem compromisso e sem peças inclusas — ou coleta sem custo para bancada quando o serviço passa de uma a duas horas.",
+        "A triagem separa software de hardware. Para software compatível, o suporte remoto custa R$ 99,99 somente se o problema for resolvido em até 20 minutos; sem resolução, não há cobrança. Para avaliação e execução no endereço, a visita custa R$ 199,99 por até 2 horas. Casos de bancada seguem para coleta e entrega.",
         "Nenhum serviço é executado sem aprovação. O escopo e o valor são apresentados antes, o mínimo pré-aprovado para casos de bancada é R$ 299,99 e qualquer valor acima disso é informado previamente. Peças são cobradas à parte da mão de obra e também dependem de autorização expressa.",
       ],
     },

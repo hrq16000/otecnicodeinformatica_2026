@@ -29,3 +29,20 @@
 - Não instalar dependências/CLIs/binários automaticamente e não usar Vercel/Neon sem autorização específica.
 
 **Estado:** #463 integrada (documentação); #476 cancelada no CI; #478 falha nos shards E2E; #447 e #456 divergidas/reprovadas; R1 Home de runtime ainda pendente. Próxima micro-rodada: recuperar CI de #476/#478 ou reconciliar seus deltas, sem perder a evolução paralela.
+
+
+## Campanha permanente de suporte remoto e visita — R1
+- **Código:** `OTI-CAMPANHA-SUPORTE-RMC-R1-20261201`
+- **Base:** `a2837ea7deb22bc080de08299f9e438cb27b0198`
+- **Branch:** `feat/oti-campanha-suporte-rmc-r1-politica-20261201`
+- **Escopo R1:** consolidar a fonte comercial e propagar a política para preços, termos, Home, suporte remoto, triagem, ordem de serviço, banner e conteúdo gerado.
+- **Política aprovada:**
+  - Suporte remoto: R$ 99,99, cobrado somente se o problema compatível for resolvido em até 20 minutos do início da sessão autorizada; sem resolução, encerra sem cobrança; continuidade exige nova proposta e autorização.
+  - Visita presencial: R$ 199,99 por até 2 horas de atendimento no endereço; não é promessa de solução universal; tempo adicional ou mudança de escopo exige nova proposta e autorização.
+  - Deslocamento: até 15 km conforme modalidade; excedente de R$ 2,00/km, informado e aprovado antes do agendamento.
+  - Peças, componentes, licenças e materiais não inclusos.
+  - Coleta e entrega: mínimo pré-aprovado de R$ 299,99 preservado; diagnóstico e política de cancelamento mantidos.
+- **Cobertura:** Curitiba e cidades metropolitanas já promovidas (São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo); demais municípios da RMC mediante consulta de agenda e deslocamento. Sem alegar filial local.
+- **R2 pendente:** landing comercial dedicada `/oferta-suporte-curitiba`, CTA e atribuição WhatsApp, cobertura e FAQ.
+- **R3 pendente:** CI, testes de preço/triagem/OS, QA responsivo e acessibilidade, smoke da landing, confirmação de publicação e homologação. Nenhum disparo real antes da página publicada e aprovada.
+- **Estado desta branch:** implementação R1 preparada; ainda sem CI concluído, merge, deployment ou publicação.
