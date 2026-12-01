@@ -15,7 +15,7 @@ export const commercialConfig = Object.freeze({
     startingPriceValue: 99.99,
     startingPriceLabel: "A partir de R$ 99,99",
     startingMinutes: 20,
-    startingTimeLabel: "até 20 minutos",
+    startingTimeLabel: "20 minutos",
     priceValue: 199.99,
     priceLabel: "R$ 199,99",
     maxMinutes: 120,
