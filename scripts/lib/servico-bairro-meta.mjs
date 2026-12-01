@@ -1,4 +1,4 @@
-import { commercialConfig } from "../../src/lib/config/commercial.ts";
+import { commercialConfig } from "./commercial-policy.mjs";
 // ============================================================================
 // ESPELHO SEM DRIFT DAS LANDINGS SERVIÇO × BAIRRO (para o prerender estático)
 // ============================================================================
