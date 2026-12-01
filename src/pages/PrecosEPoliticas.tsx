@@ -61,7 +61,7 @@ import {
 } from "@/lib/coletaConfig";
 
 const WHATSAPP_NUMBER = WA_NUMBER;
-const DESCRICAO_PRECOS = `Suporte remoto por ${VALOR_SUPORTE_REMOTO_LABEL} quando o problema compatível é resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}; visita presencial por ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}. Coleta, peças e serviços complexos seguem condições próprias.`;
+const DESCRICAO_PRECOS = `Suporte remoto por ${VALOR_SUPORTE_REMOTO_LABEL} quando o problema compatível é resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}; visita presencial a partir de R$ 99,99 para até 20 minutos e opção estendida por ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}. Coleta, peças e serviços complexos seguem condições próprias.`;
 
 const servicosPrecos = [
   {
@@ -188,7 +188,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                   </a>
                 </Button>
                 <p className="mt-3 text-sm text-white/80">
-                  Remoto: {VALOR_SUPORTE_REMOTO_LABEL} somente se resolvido em até {TEMPO_SUPORTE_REMOTO_LABEL} • Presencial: {VALOR_VISITA_LABEL} por {TEMPO_VISITA_LABEL}
+                  Remoto: {VALOR_SUPORTE_REMOTO_LABEL} somente se resolvido em até {TEMPO_SUPORTE_REMOTO_LABEL} • Presencial: a partir de R$ 99,99 por até 20 minutos • opção de {TEMPO_VISITA_LABEL}: {VALOR_VISITA_LABEL}
                 </p>
               </div>
             </div>
