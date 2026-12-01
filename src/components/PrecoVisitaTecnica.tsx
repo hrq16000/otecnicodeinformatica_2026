@@ -2,7 +2,6 @@ import { Link } from "@/lib/router-compat";
 import { Truck, ArrowRight, MessageCircle } from "lucide-react";
 import {
   COLETA_TAXA_MINIMA_LABEL,
-  VISITA_MINIMA_LABEL,
   PRAZOS,
   REGRA_ESTIMATIVA_GRATIS,
   isColetaCategory,
