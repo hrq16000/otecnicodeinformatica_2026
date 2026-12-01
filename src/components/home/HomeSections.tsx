@@ -363,7 +363,7 @@ export const HomeSections = () => {
               <li className="flex gap-3">
                 <span className="text-accent" aria-hidden="true">▸</span>
                 <span>
-                  Visita técnica presencial: <strong className="text-foreground">{VALOR_VISITA_LABEL}</strong> por até {TEMPO_VISITA_LABEL}. {REGRA_VISITA_PRESENCIAL} {POLITICA_DESLOCAMENTO}
+                  Visita técnica presencial: <strong className="text-foreground">{VALOR_VISITA_LABEL}</strong> por {TEMPO_VISITA_LABEL}. {REGRA_VISITA_PRESENCIAL} {POLITICA_DESLOCAMENTO}
                 </span>
               </li>
               <li className="flex gap-3">

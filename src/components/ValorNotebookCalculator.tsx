@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -107,7 +108,7 @@ export const ValorNotebookCalculator = ({
         </h3>
       </div>
       <p className="text-sm text-muted-foreground mb-5">
-        Em 3 cliques você vê uma faixa estimada para o reparo. Suporte remoto tem condição própria de R$ 99,99 quando o problema compatível é resolvido em até 20 minutos; visita presencial custa R$ 199,99 por até 2 horas.
+        Em 3 cliques você vê uma faixa estimada para o reparo. {REGRA_SUPORTE_REMOTO} {NOTA_VISITA_PRESENCIAL}
       </p>
 
       <fieldset className="mb-5">

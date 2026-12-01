@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
@@ -126,9 +127,8 @@ const ProblemasHub = () => {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Lentidão progressiva, travamento em um programa específico, Wi-Fi oscilante e atualização
-            que não conclui raramente são emergência. Costumam ser resolvidos por acesso remoto ou em
-            uma visita técnica presencial de até 2 horas, por R$ 199,99, para avaliação e execução
-            compatíveis no endereço. Não há promessa de solução universal e peças não estão inclusas.
+            que não conclui raramente são emergência. Podem ser compatíveis com acesso remoto ou visita presencial, conforme avaliação.
+            {REGRA_SUPORTE_REMOTO} {NOTA_VISITA_PRESENCIAL}
           </p>
         </section>
 

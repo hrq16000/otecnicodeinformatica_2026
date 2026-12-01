@@ -260,8 +260,8 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
         : route === "coleta"
           ? `O equipamento da empresa precisa ser avaliado em bancada. O valor mínimo é de ${PRICING.coletaMin}, com peças não inclusas.`
           : route === "visita"
-            ? `${PRICING.visita}. ${PRICING.visitaObs} ${PRICING.visitaDeslocamento}`
-            : `${PRICING.remotoObs} ${PRICING.remotoTempo}. ${PRICING.remotoValor} somente para problema compatível resolvido no limite anunciado.`;
+            ? `${PRICING.visitaObs} ${PRICING.visitaDeslocamento}`
+            : `${PRICING.remotoObs}`;
 
     return {
       route,
@@ -279,7 +279,7 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
       `${PRICING.remotoObs} A triagem confirma se o problema é compatível com software/configuração, com equipamento ligado e internet estável.`;
   } else if (route === "visita") {
     explanation =
-      `${PRICING.visita}. ${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`;
+      `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`;
   } else if (meta?.category) {
     explanation = `Os sintomas informados têm indício de ${meta.category}. O valor depende de avaliação técnica e este equipamento precisa ser encaminhado por coleta e entrega. O valor mínimo é de ${PRICING.coletaMin}, com peças não inclusas.`;
   } else {
@@ -335,7 +335,7 @@ export function getTermsForRoute(route: ServiceRoute): TermItem[] {
       ...base,
       {
         id: "visita-valor",
-        text: `${PRICING.visita}. ${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`,
+        text: `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`,
       },
     ];
   }

@@ -17,6 +17,8 @@ import {
   TEMPO_VISITA_LABEL,
   VALOR_COLETA_MINIMO_LABEL,
   VALOR_DIAGNOSTICO_LABEL,
+  REGRA_VISITA_PRESENCIAL,
+  POLITICA_DESLOCAMENTO,
 } from "@/lib/precosConfig";
 
 export type ModalidadeOsId = "visita" | "laboratorio" | "impressora-3d";
@@ -43,6 +45,7 @@ export const MODALIDADE_VISITA: ModalidadeOs = {
   itens: [
     "O atendimento inclui avaliação e execução do escopo compatível dentro do tempo contratado; não há promessa de solução universal.",
     "Serviço executado tem garantia de mão de obra conforme a política comercial vigente.",
+    POLITICA_DESLOCAMENTO,
     "Peças, componentes, licenças e materiais não estão inclusos.",
     "Tempo adicional ou mudança de escopo exige nova proposta e autorização; casos de bancada migram para coleta e laboratório.",
   ],
@@ -199,13 +202,14 @@ export interface BlocoTermos {
 export const TERMOS_VISITA: BlocoTermos[] = [
   {
     id: "visita-escopo",
-    titulo: "Escopo e expectativa da inspeção",
-    aceite: "Entendi que a inspeção é diagnóstica, não tem garantia e serve para montar o orçamento.",
+    titulo: "Escopo e condições da visita presencial",
+    aceite: `Aceito a visita por ${VALOR_VISITA_LABEL}, por ${TEMPO_VISITA_LABEL}, sem promessa de solução universal e com autorização prévia de qualquer adicional.`,
     paragrafos: [
-      `A visita técnica presencial custa ${VALOR_VISITA_LABEL} por até ${TEMPO_VISITA_LABEL} de atendimento no endereço, para equipamentos que ligam e funcionam.`,
+      REGRA_VISITA_PRESENCIAL,
+      POLITICA_DESLOCAMENTO,
       "Serviços cobertos: upgrades, atualização de sistema, montagem, configuração e inspeção técnica.",
-      "A inspeção não possui garantia e não há compromisso de reparo no mesmo atendimento. O objetivo é entender o problema para montar o orçamento.",
-      "Peças, componentes e licenças não estão inclusos.",
+      "A avaliação isolada não é garantia de reparo; a mão de obra efetivamente executada segue a garantia comercial vigente.",
+      "Peças, componentes, licenças e materiais não estão inclusos.",
     ],
   },
   {
@@ -268,7 +272,17 @@ export const TERMOS_LABORATORIO: BlocoTermos[] = [
 ];
 
 export function termosDaModalidade(id: ModalidadeOsId): BlocoTermos[] {
-  return id === "visita" ? TERMOS_VISITA : TERMOS_LABORATORIO;
+  if (id === "visita") return TERMOS_VISITA;
+  if (id === "impressora-3d") {
+    return TERMOS_LABORATORIO.map((bloco) => ({
+      ...bloco,
+      aceite: bloco.aceite.replaceAll(VALOR_COLETA_MINIMO_LABEL, VALOR_IMPRESSORA_3D_MINIMO_LABEL),
+      paragrafos: bloco.paragrafos.map((texto) =>
+        texto.replaceAll(VALOR_COLETA_MINIMO_LABEL, VALOR_IMPRESSORA_3D_MINIMO_LABEL),
+      ),
+    }));
+  }
+  return TERMOS_LABORATORIO;
 }
 
 // ── CÓDIGO ÚNICO E MENSAGEM ──────────────────────────────────────────────
@@ -321,9 +335,9 @@ export function montarMensagemOs(dados: DadosOs): string {
     ...dados.aceites.map((a) => `• ${a}`),
     "",
     `Motivo da modalidade: ${dados.decisao.motivo}`,
-    m.id === "laboratorio"
-      ? "Ciente do mínimo pré-aprovado de R$ 299,99, do diagnóstico de R$ 99,99 abatido e da desistência sem ônus em até 24h após a coleta."
-      : `Ciente de que a visita presencial custa ${VALOR_VISITA_LABEL} por até ${TEMPO_VISITA_LABEL}; não há promessa de solução universal, peças não estão inclusas e qualquer tempo adicional depende de nova proposta e autorização.`,
+    m.id === "visita"
+      ? `Ciente: ${REGRA_VISITA_PRESENCIAL} ${POLITICA_DESLOCAMENTO} Peças, componentes, licenças e materiais não inclusos.`
+      : `Ciente do mínimo pré-aprovado de ${m.id === "impressora-3d" ? VALOR_IMPRESSORA_3D_MINIMO_LABEL : VALOR_COLETA_MINIMO_LABEL}, do diagnóstico de ${VALOR_DIAGNOSTICO_LABEL} abatido e da desistência sem ônus em até 24h após a coleta.`,
   ];
 
   return linhas

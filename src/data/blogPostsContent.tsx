@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import type { ReactNode } from "react";
 import { Link } from "@/lib/router-compat";
 import { EditorialReferences } from "@/components/BlogPostFAQ";
@@ -11273,8 +11274,8 @@ crontab -e
         <h2>Valores praticados</h2>
         <p>Os valores abaixo são os do projeto e valem para qualquer serviço, inclusive formatação. A tabela completa, com regras e condições, está em <Link to="/precos-e-politicas">preços e políticas</Link>.</p>
         <ul>
-          <li><strong>Visita técnica de inspeção (avulsa):</strong> a partir de R$ 99,99 por até 30 minutos de atendimento — e a cada 30 minutos adicionais.</li>
-          <li><strong>Pacote de visita de até 2 horas:</strong> R$ 279,99, pré-acordado antes do deslocamento.</li>
+          <li><strong>Suporte remoto:</strong> {REGRA_SUPORTE_REMOTO}</li>
+          <li><strong>Visita técnica presencial:</strong> {NOTA_VISITA_PRESENCIAL}</li>
           <li><strong>Diagnóstico com compromisso, com coleta e entrega inclusas:</strong> mínimo pré-aprovado de R$ 299,99.</li>
         </ul>
         <p>Peças, componentes, licenças e materiais não estão inclusos em nenhuma modalidade. Reparos acima do mínimo pré-aprovado dependem de autorização por escrito.</p>

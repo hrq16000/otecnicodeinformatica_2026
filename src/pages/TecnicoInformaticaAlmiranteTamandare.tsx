@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { CityServiceSchema } from "@/components/CityServiceSchema";
@@ -75,7 +76,7 @@ const localFaqs = [
   },
   {
     question: "Qual o valor da visita técnica em Almirante Tamandaré?",
-    answer: "A visita técnica começa em R$ 99,99. Fazemos diagnóstico no local e apresentamos o valor antes de qualquer execução.",
+    answer: NOTA_VISITA_PRESENCIAL,
   },
   {
     question: "Em quanto tempo conseguem atender?",

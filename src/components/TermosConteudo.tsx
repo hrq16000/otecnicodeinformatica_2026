@@ -3,6 +3,8 @@ import { Link } from "@/lib/router-compat";
 import { PrecoModalidades } from "@/components/PrecoModalidades";
 import {
   REGRA_CANCELAMENTO,
+  VALOR_COLETA_MINIMO_LABEL,
+  NOTA_VISITA_PRESENCIAL,
   REGRA_SUPORTE_REMOTO,
   REGRA_VISITA_PRESENCIAL,
   POLITICA_DESLOCAMENTO,
@@ -34,7 +36,7 @@ export const TERMOS_FAQ = [
   },
   {
     q: "Como funciona o diagnóstico com compromisso e coleta?",
-    a: "Na maioria dos casos o atendimento é com coleta e entrega: diagnóstico com compromisso e tentativa de reparos compatíveis, com coleta e entrega inclusas, valor mínimo pré-aprovado de R$ 299,99. Peças não estão inclusas e reparos acima do mínimo dependem de autorização por escrito.",
+    a: `Diagnóstico com compromisso e tentativa de reparos compatíveis, com coleta e entrega inclusas, valor mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}. Peças não estão inclusas e reparos acima do mínimo dependem de autorização por escrito.`,
   },
   {
     q: "Posso cancelar depois da coleta?",
@@ -106,9 +108,9 @@ export const TermosConteudo = ({
       <ol className="space-y-3">
         {[
           { icon: MessageCircle, title: "1. Triagem pelo WhatsApp", desc: "Você descreve o problema e envia fotos. A triagem define a modalidade adequada ao caso." },
-          { icon: Home, title: "2. Visita técnica de inspeção (avulsa)", desc: "A partir de R$ 99,99 por até (ou a cada) 30 minutos. Sem compromisso de solução no local e sem peças inclusas." },
-          { icon: Clock, title: "3. Pacote de até 2 horas (opcional)", desc: "R$ 279,99 pré-acordado antes do deslocamento, sem promessas de resultado e sem peças inclusas." },
-          { icon: Wrench, title: "4. Diagnóstico com compromisso + coleta", desc: "Caminho da maioria dos casos: coleta e entrega inclusas, valor mínimo pré-aprovado de R$ 299,99. Peças não inclusas." },
+          { icon: Clock, title: "2. Suporte remoto", desc: REGRA_SUPORTE_REMOTO },
+          { icon: Home, title: "3. Visita técnica presencial", desc: NOTA_VISITA_PRESENCIAL },
+          { icon: Wrench, title: "4. Diagnóstico com compromisso + coleta", desc: `Coleta e entrega inclusas, valor mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}. Peças não inclusas.` },
           { icon: AlertTriangle, title: "5. Cancelamento", desc: REGRA_CANCELAMENTO },
           { icon: CheckCircle2, title: "6. Garantia de 90 dias", desc: "Sobre a mão de obra do serviço executado. Peças seguem a garantia do fornecedor/fabricante." },
         ].map((s) => (
@@ -143,10 +145,9 @@ export const TermosConteudo = ({
       <div className="space-y-4 text-muted-foreground">
         <p>
           Não existe preço fechado por telefone para reparo, e isso não é falta de transparência: é o
-          contrário. O que temos publicado é o ponto de partida de cada modalidade — visita técnica de
-          inspeção a partir de R$ 99,99 por até (ou a cada) 30 minutos, pacote pré-acordado de até 2 horas por
-          R$ 279,99 e diagnóstico com compromisso, coleta e entrega inclusas, com mínimo pré-aprovado de
-          R$ 299,99. O valor final depende do que a avaliação confirmar.
+          contrário. As modalidades têm condições próprias. {REGRA_SUPORTE_REMOTO} {REGRA_VISITA_PRESENCIAL}
+          Diagnóstico com compromisso, coleta e entrega inclusas, tem mínimo pré-aprovado de
+          {VALOR_COLETA_MINIMO_LABEL}. O valor final depende do que a avaliação confirmar.
         </p>
         <p>
           Quatro fatores pesam no resultado: a causa real confirmada no diagnóstico, o modelo e o estado do
@@ -182,7 +183,7 @@ export const TermosConteudo = ({
           <h3 className="font-semibold text-foreground mb-2">Não incluído</h3>
           <ul className="space-y-1.5 text-sm text-muted-foreground">
             <li>• Peças, componentes, licenças de software e materiais.</li>
-            <li>• Abertura e reparo de placas na modalidade de visita avulsa.</li>
+            <li>• Abertura e reparo de placas na modalidade de visita presencial.</li>
             <li>• Garantia de recuperação de dados — é sempre uma tentativa.</li>
             <li>• Promessa de prazo fixo de chegada ou de conclusão sem avaliação.</li>
             <li>• Serviços fora do escopo de informática e redes.</li>

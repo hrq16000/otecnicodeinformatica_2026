@@ -52,7 +52,7 @@ export const TopOfferBanner = () => {
           </div>
           <div className="flex min-w-0 items-center justify-center gap-2 text-[12px] sm:gap-3 sm:text-sm">
             <span className="font-semibold sm:hidden">
-              ⚡ {TEMPO_SUPORTE_REMOTO_LABEL} · <span className="font-extrabold text-yellow-300">{VALOR_SUPORTE_REMOTO_LABEL}</span>
+              ⚡ Remoto: <span className="font-extrabold text-yellow-300">{VALOR_SUPORTE_REMOTO_LABEL}</span> só se resolver em até {TEMPO_SUPORTE_REMOTO_LABEL}
             </span>
             <a
               href={whatsappLinkComContexto(

@@ -1,3 +1,4 @@
+import { commercialConfig } from "../src/lib/config/commercial.ts";
 // AUTO-CURADO — metadata estática por rota para prerender pré-hidratação.
 // Fonte de verdade em runtime: componentes PageSEO/servicosCore/cidadesData (DOM hidratado).
 // Este mapa espelha os títulos/descrições curados apenas para crawlers SEM JS
@@ -408,7 +409,7 @@ const BASE_ROUTES = [
       {
         "titulo": "Como o valor do atendimento é definido",
         "paragrafos": [
-          "O suporte remoto custa R$ 99,99 e só é cobrado quando o problema compatível é resolvido em até 20 minutos; se não resolver, a sessão termina sem cobrança. A visita técnica presencial custa R$ 199,99 por até 2 horas no endereço, sem promessa de solução universal. Coleta e entrega seguem mínimo pré-aprovado de R$ 299,99. Peças, componentes, licenças, deslocamento excedente e serviços adicionais são informados e aprovados antes da execução.",
+          `O suporte remoto custa ${commercialConfig.remoteSupport.priceLabel} e só é cobrado quando o problema compatível é resolvido em até ${commercialConfig.remoteSupport.maxResolutionMinutes} minutos; se não resolver, a sessão termina sem cobrança. A visita técnica presencial custa ${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel} no endereço, sem promessa de solução universal. Coleta e entrega seguem mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}. Peças, componentes, licenças, deslocamento excedente e serviços adicionais são informados e aprovados antes da execução.`,
           "Quatro fatores pesam no resultado: a causa real confirmada no diagnóstico, o modelo e o estado do equipamento, a necessidade de bancada e ferramenta específica, e a disponibilidade de peça compatível. Um mesmo sintoma — o computador que não liga, por exemplo — pode terminar em uma verificação simples de alimentação ou em um reparo de placa, e cobrar o mesmo pelos dois seria injusto com quem tem o caso mais leve.",
           "Peças, componentes, licenças e materiais são sempre tratados à parte da mão de obra e só são adquiridos após a sua autorização. Nada além do que foi combinado é executado sem aprovação. Se o caminho técnico mudar durante o serviço, você é avisado antes, não depois."
         ]

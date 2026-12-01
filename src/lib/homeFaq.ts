@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 /**
  * Fonte única das perguntas frequentes da HOME.
  *
@@ -16,7 +17,7 @@ export interface HomeFaqItem {
 export const HOME_FAQ: HomeFaqItem[] = [
   {
     q: "Quanto custa o atendimento?",
-    a: "Os atendimentos começam a partir de R$ 99,99. Esse é um valor inicial, não um preço fechado: a modalidade (remoto, visita ou coleta), o equipamento e o problema mudam o total. Peças, componentes e licenças nunca estão inclusas.",
+    a: `${REGRA_SUPORTE_REMOTO} ${NOTA_VISITA_PRESENCIAL} Coleta e entrega têm condições próprias.`,
   },
   {
     q: "Preciso saber qual é o defeito antes de chamar?",

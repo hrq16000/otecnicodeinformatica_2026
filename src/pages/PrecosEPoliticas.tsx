@@ -24,6 +24,7 @@ import {
   TEMPO_VISITA_LABEL,
   REGRA_SUPORTE_REMOTO,
   REGRA_VISITA_PRESENCIAL,
+  VALOR_DIAGNOSTICO_LABEL,
   POLITICA_DESLOCAMENTO,
 } from "@/lib/precosConfig";
 
@@ -187,7 +188,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                   </a>
                 </Button>
                 <p className="mt-3 text-sm text-white/80">
-                  Remoto: R$ 99,99 se resolvido em até 20 min • Presencial: R$ 199,99 por até 2 horas
+                  Remoto: {VALOR_SUPORTE_REMOTO_LABEL} somente se resolvido em até {TEMPO_SUPORTE_REMOTO_LABEL} • Presencial: {VALOR_VISITA_LABEL} por {TEMPO_VISITA_LABEL}
                 </p>
               </div>
             </div>
@@ -452,15 +453,15 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                   <ul className="space-y-3">
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground">a partir de R$ 99,99 (serviços rápidos de até 15 minutos)</span>
+                      <span className="text-muted-foreground">{VALOR_VISITA_LABEL} por {TEMPO_VISITA_LABEL} de atendimento no endereço</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground">Serviços rápidos (formatação, vírus) geralmente 15-30 min</span>
+                      <span className="text-muted-foreground">Não há promessa de solução universal; tempo adicional ou mudança de escopo exige nova proposta e autorização.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground">Tempo cronometrado a partir da chegada do técnico</span>
+                      <span className="text-muted-foreground">{POLITICA_DESLOCAMENTO}</span>
                     </li>
                   </ul>
                 </div>
@@ -480,7 +481,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground">Valor do atendimento pré-aprovado de até R$ 300 em reparos</span>
+                      <span className="text-muted-foreground">Mínimo pré-aprovado de {COLETA_TAXA_MINIMA_LABEL}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
@@ -501,15 +502,14 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                     <div className="bg-accent/10 rounded-lg p-4">
                       <p className="font-semibold text-foreground mb-2">Desistência após agendamento de coleta:</p>
                       <p className="text-muted-foreground">
-                        Será cobrada taxa de diagnóstico de <strong className="text-accent">R$ 99,99</strong>, 
+                        Será cobrada taxa de diagnóstico de <strong className="text-accent">{VALOR_DIAGNOSTICO_LABEL}</strong>,
                         que inclui logística de coleta e entrega do equipamento.
                       </p>
                     </div>
                     <div className="bg-accent/10 rounded-lg p-4">
                       <p className="font-semibold text-foreground mb-2">Visita técnica presencial:</p>
                       <p className="text-muted-foreground">
-                        Cobrança proporcional ao tempo de atendimento 
-                        (a partir de <strong className="text-accent">R$ 99,99</strong>).
+                        {REGRA_VISITA_PRESENCIAL}
                       </p>
                     </div>
                   </div>

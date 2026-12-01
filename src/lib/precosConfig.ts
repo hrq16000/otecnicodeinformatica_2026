@@ -48,7 +48,7 @@ export const NOTA_VISITA_AVULSA = NOTA_VISITA_PRESENCIAL;
 
 /** Quando a visita técnica presencial é realmente compatível. */
 export const QUANDO_VISITA_COMPATIVEL =
-  "A visita presencial é compatível quando o equipamento liga e funciona e a necessidade permite avaliação e execução no endereço dentro de até 2 horas. Reparos que exigem bancada, solda ou ferramenta específica seguem para coleta e entrega.";
+  `A visita presencial é compatível quando o equipamento liga e funciona e a necessidade permite avaliação e execução no endereço por ${TEMPO_VISITA_LABEL}. Reparos que exigem bancada, solda ou ferramenta específica seguem para coleta e entrega.`;
 
 export const MODALIDADES: ModalidadeAtendimento[] = [
   {
@@ -60,7 +60,7 @@ export const MODALIDADES: ModalidadeAtendimento[] = [
       `O valor de ${VALOR_SUPORTE_REMOTO_LABEL} só é cobrado se o problema compatível for resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}. Se não houver resolução nesse limite, a sessão termina sem cobrança.`,
     detalhes: [
       "A cobrança depende da resolução do problema compatível dentro do limite anunciado.",
-      "Se não houver resolução em até 20 minutos, a sessão é encerrada sem cobrança.",
+      `Se não houver resolução em até ${TEMPO_SUPORTE_REMOTO_LABEL}, a sessão é encerrada sem cobrança.`,
       "Qualquer continuidade exige nova proposta e autorização prévia.",
       "O equipamento precisa ligar, iniciar o sistema e manter conexão estável com a internet.",
       "Não inclui reparos físicos, troca de peças ou recuperação de dados em mídia danificada.",
@@ -75,9 +75,9 @@ export const MODALIDADES: ModalidadeAtendimento[] = [
     valorLabel: VALOR_VISITA_LABEL,
     unidade: `atendimento no endereço por ${TEMPO_VISITA_LABEL}`,
     resumo:
-      `${VALOR_VISITA_LABEL} por até 2 horas de atendimento técnico no endereço, com escopo e deslocamento confirmados antes do agendamento.`,
+      `${VALOR_VISITA_LABEL} por ${TEMPO_VISITA_LABEL} de atendimento técnico no endereço, com escopo e deslocamento confirmados antes do agendamento.`,
     detalhes: [
-      "Inclui avaliação e execução de serviços compatíveis dentro do limite de até 2 horas.",
+      `Inclui avaliação e execução de serviços compatíveis por ${TEMPO_VISITA_LABEL}.`,
       "Não há promessa de solução universal; o valor remunera o tempo técnico aplicado.",
       POLITICA_DESLOCAMENTO,
       "Tempo adicional ou mudança de escopo exige nova proposta e autorização antes de continuar.",

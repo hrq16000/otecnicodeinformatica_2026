@@ -16,7 +16,7 @@
 import type { ServicoBairroData } from "@/pages/servico-bairro/ServicoBairroTemplate";
 import { BAIRROS_INDEXAVEIS } from "@/pages/servico-bairro/wifiTvBairroData";
 import { blocosServicoBairro, temBlocosProprios } from "@/lib/servicoBairroBlocos4s";
-import { VALOR_VISITA_LABEL, NOTA_VISITA_AVULSA } from "@/lib/precosConfig";
+import { VALOR_VISITA_LABEL, TEMPO_VISITA_LABEL, NOTA_VISITA_AVULSA } from "@/lib/precosConfig";
 
 /** Bairros-âncora do sitemap curado (política de poda). */
 export const BAIRROS_ANCORA = ["cic", "batel", "agua-verde", "centro", "portao"] as const;
@@ -318,7 +318,7 @@ export function buildServicoBairroData(
   const descricaoLonga = [
     `${servico.nome} no ${bairro.nome}, em Curitiba: ${bairro.descricaoLocal}`,
     servico.contexto,
-    `No ${bairro.nome} atendemos endereços próximos a ${referencias}, com ${bairro.tempoAtendimento}. O contato inicial é sempre pelo WhatsApp, com triagem que registra equipamento, sintoma e endereço aproximado antes de qualquer deslocamento — isso evita visita desnecessária e permite indicar a modalidade correta (visita de inspeção, pacote de até 2 horas ou coleta com diagnóstico). Nos bairros vizinhos ${bairro.bairrosProximos
+    `No ${bairro.nome} atendemos endereços próximos a ${referencias}, com ${bairro.tempoAtendimento}. O contato inicial é sempre pelo WhatsApp, com triagem que registra equipamento, sintoma e endereço aproximado antes de qualquer deslocamento — isso evita visita desnecessária e permite indicar a modalidade correta (suporte remoto, visita presencial ou coleta com diagnóstico). Nos bairros vizinhos ${bairro.bairrosProximos
       .map((b) => b.nome)
       .join(", ")} o atendimento segue as mesmas condições comerciais publicadas na página de termos.`,
     bairro.narrativaLocal ?? "",
@@ -331,7 +331,7 @@ export function buildServicoBairroData(
     // já aparece no domínio e no og:site_name, e "Curitiba" só é acrescentado
     // quando o nome do bairro ainda não o contém.
     metaTitle: `${servico.nome} — ${bairro.nome}${bairro.nome.includes("Curitiba") ? "" : ", Curitiba"}`,
-    metaDescription: `${servico.nome} no ${bairro.nome}, em Curitiba. Triagem por WhatsApp, atendimento agendado e condições por escrito. Visita presencial de até 2 horas por ${VALOR_VISITA_LABEL}.`,
+    metaDescription: `${servico.nome} no ${bairro.nome}, em Curitiba. Visita presencial: ${VALOR_VISITA_LABEL} por ${TEMPO_VISITA_LABEL}. Triagem e agendamento pelo WhatsApp.`,
     servico: servico.nome,
     servicoSlug: servico.slug,
     bairro: bairro.nome,

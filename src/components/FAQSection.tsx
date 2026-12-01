@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL, REGRA_SUPORTE_REMOTO } from "@/lib/precosConfig";
 import { useState } from "react";
 import { ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
 import { trackCTAClick, trackFaqToggle } from "@/lib/analytics";
@@ -15,7 +16,7 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     question: "Quanto custa o serviço de técnico de informática em Curitiba?",
-    answer: "O valor da visita técnica começa em R$ 99,99. O valor do atendimento é feito no local e você só paga se aprovar o serviço. Aceitamos PIX, cartão de crédito, débito e dinheiro. Não cobramos taxa de deslocamento dentro de Curitiba e região metropolitana."
+    answer: `${REGRA_SUPORTE_REMOTO} ${NOTA_VISITA_PRESENCIAL} Aceitamos PIX, cartão de crédito, débito e dinheiro.`
   },
   {
     question: "O técnico vai até minha casa ou empresa?",

@@ -6,7 +6,7 @@
  *  1. As páginas-âncora (layout de serviço + clusters) renderizam
  *     <PoliticaAtendimentoBloco />.
  *  2. Os textos-fonte (precosConfig) mantêm as regras obrigatórias:
- *     sem balcão, visita sem compromisso de 30 em 30 minutos,
+ *     sem balcão, suporte remoto condicionado à resolução, visita presencial,
  *     coleta e entrega e mínimo pré-aprovado de R$ 299,99.
  *
  * Fail-closed: qualquer ausência derruba o build.
@@ -26,7 +26,7 @@ const CONSUMIDORES = [
 
 const TERMOS_COMPONENTE = [
   "Sem balcão de atendimento",
-  "Visita técnica sem compromisso",
+  "Visita técnica presencial",
   "A gente busca",
   "NOTA_VISITA_AVULSA",
   "VALOR_COLETA_MINIMO_LABEL",
@@ -34,10 +34,14 @@ const TERMOS_COMPONENTE = [
 ];
 
 const TERMOS_CONFIG = [
-  ["src/lib/precosConfig.ts", "30 minutos"],
-  ["src/lib/precosConfig.ts", "sem compromisso"],
-  ["src/lib/precosConfig.ts", "R$ 299,99"],
-  ["src/lib/coletaConfig.ts", "R$ 299,99"],
+  ["src/lib/config/commercial.ts", "maxResolutionMinutes: 20"],
+  ["src/lib/config/commercial.ts", "maxMinutes: 120"],
+  ["src/lib/config/commercial.ts", "priceLabel: \"R$ 199,99\""],
+  ["src/lib/config/commercial.ts", "minimumLabel: \"R$ 299,99\""],
+  ["src/lib/config/commercial.ts", "sem cobrança"],
+  ["src/lib/config/commercial.ts", "nova proposta e autorização"],
+  ["src/lib/precosConfig.ts", "commercialConfig.remoteSupport.billingRule"],
+  ["src/lib/precosConfig.ts", "commercialConfig.presentialVisit.billingRule"],
 ];
 
 const erros = [];

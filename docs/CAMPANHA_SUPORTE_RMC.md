@@ -41,3 +41,10 @@ Curitiba e cidades metropolitanas já promovidas pelo portal: São José dos Pin
 3. **R3 — Homologação/publicação:** gates, QA 390/768/1440, acessibilidade, smoke, confirmação do deployment e aprovação do disparo.
 
 Nenhuma PR deve ser integrada nem campanha enviada antes da homologação e aprovação correspondentes.
+
+## Microrrodada R1 — reconciliação residual (01/12/2026)
+- PR oficial #479, preservados os quatro commits anteriores e a branch existente.
+- Corrigidos termos, políticas, FAQs locais, banners (incluindo condição de resolução no mobile), agendamento, chat, fichas de preço, conteúdo editorial diretamente contraditório e fontes SSR/LLMs; corrigido o texto duplicado "até até". As descrições serviço × bairro foram encurtadas, mantendo paridade estática/runtime.
+- Triagem e OS: visita com valor e limite canônicos, deslocamento e autorização de adicionais; mantidos os identificadores e fluxos existentes. A OS atual continua com visita, laboratório e impressora 3D; suporte remoto permanece na triagem, sem introdução de nova modalidade persistida nesta rodada. Mínimos de coleta e 3D mantidos, sem misturar visita no resumo de 3D.
+- Validação local: 51/51 testes direcionados (preços, triagem, migração de estado e OS); gates de política e ficha comercial aprovados; auditoria de metadados sem erros (74 avisos de tamanho). Biome e motion passaram na execução do verify. O verify integral foi interrompido por tentativa de acesso a endpoint externo não verificado; o build chegou à etapa que exige Bun, ausente no ambiente. Não houve confirmação de build, deploy:check, CI remoto ou QA visual.
+- **Gate de homologação R1 permanece fechado.** Não integrar, publicar, iniciar R2 ou enviar mensagens. Próxima ação: ambiente de CI apto, validação segura dos testes integrais, build, deploy:check, QA e aprovação.

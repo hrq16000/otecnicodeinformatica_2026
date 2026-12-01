@@ -1,14 +1,13 @@
+import { TEMPO_VISITA_LABEL, VALOR_VISITA_LABEL, TEMPO_SUPORTE_REMOTO_LABEL, VALOR_SUPORTE_REMOTO_LABEL, REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO, VALOR_COLETA_MINIMO_LABEL } from "@/lib/precosConfig";
 import { Link } from "@/lib/router-compat";
 import { DollarSign, Check, ArrowRight, Sparkles, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const precos = [
-  { servico: "Atendimento Flash (15min)", valor: "A partir de R$ 99,99" },
-  { servico: "Visita Técnica (30min)", valor: "A partir de R$ 99,99" },
+  { servico: `Visita técnica (${TEMPO_VISITA_LABEL})`, valor: VALOR_VISITA_LABEL },
   { servico: "Formatação Completa (1h)", valor: "A partir de R$ 168,99" },
   { servico: "Remoção de Vírus", valor: "A partir de R$ 99,99" },
-  { servico: "Suporte Remoto", valor: "A partir de R$ 99,99" },
-  { servico: "Hora Técnica Remota", valor: "A partir de R$ 79/hora" },
+  { servico: `Suporte remoto (somente se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL})`, valor: VALOR_SUPORTE_REMOTO_LABEL },
 ];
 
 export const HomePricingBlock = () => {
@@ -27,7 +26,7 @@ export const HomePricingBlock = () => {
               Preços <span className="gradient-text">Transparentes</span> e Sem Surpresas
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto reveal-text" data-reveal-delay="100">
-              Valores claros desde o primeiro contato. Diagnóstico é pago — serviço só é executado com sua aprovação.
+              {REGRA_SUPORTE_REMOTO} {NOTA_VISITA_PRESENCIAL}
             </p>
             <div className="glow-separator max-w-xs mx-auto mt-5" />
           </div>
@@ -74,19 +73,19 @@ export const HomePricingBlock = () => {
             <div className="flex items-center gap-2 mb-3">
               <MapPin className="h-4 w-4 text-primary" />
               <Clock className="h-4 w-4 text-primary" />
-              <strong className="text-sm text-foreground">Valor mínimo por região e horário</strong>
+              <strong className="text-sm text-foreground">Visita presencial por região</strong>
             </div>
             <p className="text-xs text-muted-foreground mb-3">
-              O custo do atendimento inclui deslocamento. Regiões mais distantes e horários de pico podem ter acréscimo.
+              {POLITICA_DESLOCAMENTO} Atendimento mediante disponibilidade.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {[
-                { regiao: "São José dos Pinhais", min: "R$ 99,99" },
-                { regiao: "Curitiba Centro", min: "R$ 99,99" },
-                { regiao: "Pinhais / Colombo", min: "R$ 99,99" },
-                { regiao: "Araucária", min: "R$ 99,99" },
-                { regiao: "Fazenda Rio Grande", min: "R$ 109,99" },
-                { regiao: "Campo Largo", min: "R$ 119,99" },
+                { regiao: "São José dos Pinhais", min: VALOR_VISITA_LABEL },
+                { regiao: "Curitiba Centro", min: VALOR_VISITA_LABEL },
+                { regiao: "Pinhais / Colombo", min: VALOR_VISITA_LABEL },
+                { regiao: "Araucária", min: VALOR_VISITA_LABEL },
+                { regiao: "Fazenda Rio Grande", min: VALOR_VISITA_LABEL },
+                { regiao: "Campo Largo", min: VALOR_VISITA_LABEL },
               ].map((r, i) => (
                 <div key={i} className="bg-background/80 rounded-lg p-2.5 text-center border border-border/50">
                   <span className="text-xs text-muted-foreground block mb-0.5">{r.regiao}</span>
@@ -103,8 +102,7 @@ export const HomePricingBlock = () => {
             <p className="text-sm text-muted-foreground flex items-center justify-center gap-2">
               <Sparkles className="h-4 w-4 text-accent flex-shrink-0" />
               <span>
-                <strong className="text-foreground">Importante:</strong> atendimento sem compromisso somente estimado via WhatsApp. 
-                valor preciso somente com compromisso. Para celular, TV, placa e ferramentas: Valor do atendimento somente após coleta (taxa mínima R$ 300).
+                <strong className="text-foreground">Importante:</strong> consulte a compatibilidade pelo WhatsApp. Para casos que exigem bancada, aplicam-se coleta e entrega com mínimo pré-aprovado de {VALOR_COLETA_MINIMO_LABEL}.
               </span>
             </p>
           </div>

@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL, VALOR_COLETA_MINIMO_LABEL, VALOR_DIAGNOSTICO_LABEL } from "@/lib/precosConfig";
 import { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Send, Bot, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -83,7 +84,7 @@ const chatFlow = {
 
   // ===== CLASSIFICAÇÃO POR COMPLEXIDADE =====
   triagem_lentidao: {
-    mensagem: "**Computador lento** — vamos classificar a complexidade:\n\n📋 **Perguntas rápidas:**\n• Há quanto tempo o equipamento está assim?\n• Qual a idade do equipamento?\n• Já tentou alguma solução?\n\n🟢 **Classificação provável: SIMPLES**\nGeralmente resolvido com limpeza de sistema, upgrade SSD ou otimização.\n\n**💰 Valores:**\n• Visita técnica: A partir de R$ 99,99\n• Upgrade SSD (mão de obra): a partir de R$ 80\n\nComo prefere ser atendido?",
+    mensagem: `**Computador lento** — vamos classificar a complexidade:\n\n📋 **Perguntas rápidas:**\n• Há quanto tempo o equipamento está assim?\n• Qual a idade do equipamento?\n• Já tentou alguma solução?\n\n🟢 **Classificação provável: SIMPLES**\nGeralmente resolvido com limpeza de sistema, upgrade SSD ou otimização.\n\n**💰 Valores:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Upgrade SSD (mão de obra): a partir de R$ 80\n\nComo prefere ser atendido?`,
     opcoes: [
       { label: "Agendar visita presencial", proximo: "perguntas_obrigatorias" },
       { label: "Tentar suporte remoto", proximo: "suporte_remoto" },
@@ -107,7 +108,7 @@ const chatFlow = {
   },
 
   triagem_hardware_grave: {
-    mensagem: "**Equipamento não liga / reinicia** — isso pode ser:\n\n🟡 **Médio:** Fonte defeituosa, carregador ruim, memória solta\n🔴 **Complexo:** Placa mãe com curto, capacitor queimado, GPU danificada\n\n⚠️ **Importante:** Só o diagnóstico profissional diferencia um problema de R$ 100 de um de R$ 800.\n\n**💰 Diagnóstico:** R$ 99,99 a R$ 100 (abatido do reparo se aprovado)\n**Pré-aprovado:** até R$ 300-400 (reparos dentro desse valor são executados automaticamente)\n\nComo prefere proceder?",
+    mensagem: `**Equipamento não liga / reinicia** — isso pode ser:\n\n🟡 **Médio:** Fonte defeituosa, carregador ruim, memória solta\n🔴 **Complexo:** Placa mãe com curto, capacitor queimado, GPU danificada\n\n⚠️ **Importante:** Só o diagnóstico profissional diferencia um problema de R$ 100 de um de R$ 800.\n\n**💰 Diagnóstico:** ${VALOR_DIAGNOSTICO_LABEL} (abatido do reparo se aprovado)\n**Pré-aprovado:** até ${VALOR_COLETA_MINIMO_LABEL} (reparos dentro desse valor são executados automaticamente)\n\nComo prefere proceder?`,
     opcoes: [
       { label: "Visita diagnóstica no local", proximo: "perguntas_obrigatorias" },
       { label: "Coleta para bancada", proximo: "perguntas_coleta" },
@@ -213,14 +214,14 @@ const chatFlow = {
 
   // ===== PERGUNTAS OBRIGATÓRIAS =====
   perguntas_obrigatorias: {
-    mensagem: "Para agendar, precisamos de algumas informações:\n\n📋 **Dados obrigatórios:**\n• Seu nome completo\n• Endereço com bairro e cidade\n• Marca e modelo do equipamento\n• Idade do equipamento (novo/usado)\n• Descrição detalhada do problema\n• Preferência de data/horário\n\n📸 **Se possível, envie também:**\n• Fotos ou vídeo do problema\n• Histórico de reparos anteriores\n\n**💰 Política:**\n• Visita técnica: A partir de R$ 99,99\n• Diagnóstico é pago e abatido do reparo\n• Não existe atendimento sem compromisso presencial",
+    mensagem: `Para agendar, precisamos de algumas informações:\n\n📋 **Dados obrigatórios:**\n• Seu nome completo\n• Endereço com bairro e cidade\n• Marca e modelo do equipamento\n• Idade do equipamento (novo/usado)\n• Descrição detalhada do problema\n• Preferência de data/horário\n\n📸 **Se possível, envie também:**\n• Fotos ou vídeo do problema\n• Histórico de reparos anteriores\n\n**💰 Política:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Diagnóstico é pago e abatido do reparo\n• Não existe atendimento sem compromisso presencial`,
     opcoes: [
       { label: "Enviar dados pelo WhatsApp", proximo: "whatsapp_visita" },
     ]
   },
 
   perguntas_coleta: {
-    mensagem: "Para agendar a **coleta**, precisamos de:\n\n📋 **Dados obrigatórios:**\n• Seu nome completo\n• Endereço completo (com CEP)\n• Marca e modelo do equipamento\n• Idade e origem (novo/usado)\n• Descrição detalhada do problema\n• Histórico de reparos\n\n📸 **Envie obrigatoriamente:**\n• Fotos do equipamento e do defeito\n• Vídeo do problema (se aplicável)\n\n**💰 Política:**\n• Pré-aprovado: R$ 300 a R$ 400\n• Acima: consultamos antes\n• Desistência: taxa de R$ 99,99 a R$ 100\n• Prazo: 15 a 60 dias",
+    mensagem: `Para agendar a **coleta**, precisamos de:\n\n📋 **Dados obrigatórios:**\n• Seu nome completo\n• Endereço completo (com CEP)\n• Marca e modelo do equipamento\n• Idade e origem (novo/usado)\n• Descrição detalhada do problema\n• Histórico de reparos\n\n📸 **Envie obrigatoriamente:**\n• Fotos do equipamento e do defeito\n• Vídeo do problema (se aplicável)\n\n**💰 Política:**\n• Pré-aprovado: ${VALOR_COLETA_MINIMO_LABEL}\n• Acima: consultamos antes\n• Desistência: taxa de ${VALOR_DIAGNOSTICO_LABEL}\n• Prazo: 15 a 60 dias`,
     opcoes: [
       { label: "Enviar dados pelo WhatsApp", proximo: "whatsapp_coleta" },
     ]
@@ -228,21 +229,21 @@ const chatFlow = {
 
   // ===== FLUXOS EXISTENTES MANTIDOS =====
   suporte_remoto: {
-    mensagem: "**Suporte Remoto**\n\n📋 **Como funciona:**\n• Atendimento via TeamViewer ou AnyDesk\n• Você compartilha a tela conosco\n• Resolvemos o problema em tempo real\n\n**💰 Valores:**\n• Suporte básico: a partir de R$ 79,99\n• Hora técnica: R$ 99,99/hora\n\n⚠️ **Não indicado para:** problemas de hardware ou quando o PC não liga.",
+    mensagem: `**Suporte Remoto**\n\n📋 **Como funciona:**\n• Atendimento via TeamViewer ou AnyDesk\n• Você compartilha a tela conosco\n• A resolução depende da compatibilidade do problema\n\n**💰 Valores:**\n${REGRA_SUPORTE_REMOTO}\n\n⚠️ **Não indicado para:** problemas de hardware ou quando o PC não liga.`,
     opcoes: [
       { label: "Iniciar suporte remoto", proximo: "whatsapp_remoto" },
     ]
   },
 
   diagnostico_coleta: {
-    mensagem: "**Diagnóstico com Coleta**\n\n📋 **Como funciona:**\n• Buscamos seu equipamento em casa\n• Diagnóstico completo em laboratório\n• Reparos até R$ 300 executados automaticamente\n• Acima de R$ 300 = consultamos antes\n• Coleta + entrega inclusas\n\n⚠️ **Em caso de desistência:**\nTaxa de diagnóstico: R$ 99,99 a R$ 100\n\n📸 **Precisamos de:** fotos/vídeo do defeito, marca e modelo, endereço completo.",
+    mensagem: `**Diagnóstico com Coleta**\n\n📋 **Como funciona:**\n• Buscamos seu equipamento em casa\n• Diagnóstico completo em laboratório\n• Reparos compatíveis dentro do mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}\n• Acima do mínimo = consultamos antes\n• Coleta + entrega inclusas\n\n⚠️ **Em caso de desistência:**\nTaxa de diagnóstico: ${VALOR_DIAGNOSTICO_LABEL}\n\n📸 **Precisamos de:** fotos/vídeo do defeito, marca e modelo, endereço completo.`,
     opcoes: [
       { label: "Agendar coleta pelo WhatsApp", proximo: "whatsapp_coleta" },
     ]
   },
 
   precos: {
-    mensagem: "**Tabela de Preços Resumida**\n\n💻 **Visita Técnica por Tempo:**\n• 15 min: R$ 69 | 30 min: R$ 99\n• 1h: R$ 169 | 2h: R$ 199 | 3h: R$ 369\n\n🔧 **Formatação:** a partir de R$ 150\n🛡️ **Remoção de Vírus:** a partir de R$ 99,99\n💾 **Upgrade SSD:** a partir de R$ 80 (mão de obra)\n📦 **Diagnóstico com Coleta:** R$ 99,99 a R$ 100 (abatido do reparo)\n🖥️ **Suporte Remoto:** a partir de R$ 79,99\n\n⚠️ **NÃO existe atendimento sem compromisso presencial.** Estimativas via WhatsApp são aproximadas.",
+    mensagem: `**Tabela de Preços Resumida**\n\n💻 **Visita técnica:**\n${NOTA_VISITA_PRESENCIAL}\n\n🔧 **Formatação:** a partir de R$ 150\n🛡️ **Remoção de Vírus:** a partir de R$ 99,99\n💾 **Upgrade SSD:** a partir de R$ 80 (mão de obra)\n📦 **Diagnóstico com Coleta:** ${VALOR_DIAGNOSTICO_LABEL} (abatido do reparo)\n🖥️ **Suporte remoto:** ${REGRA_SUPORTE_REMOTO}\n\n⚠️ **NÃO existe atendimento sem compromisso presencial.** Estimativas via WhatsApp são aproximadas.`,
     opcoes: [
       { label: "Ver tabela completa no site", proximo: "link_precos" },
       { label: "Quero agendar um serviço", proximo: "tipo_equipamento" },
@@ -332,8 +333,8 @@ const chatFlow = {
   },
 
   // ===== ESTADOS FINAIS (REDIRECT WHATSAPP) =====
-  whatsapp_visita: { redirect: true, mensagem: "Olá! Gostaria de agendar uma visita técnica.\n\nNome: [NOME]\nEndereço: [ENDEREÇO/BAIRRO]\nEquipamento: [MARCA/MODELO]\nIdade: [TEMPO DE USO]\nProblema: [DESCREVA]\nPreferência: [DATA/HORÁRIO]\n\nEstou ciente da política de preços (A partir de R$ 99,99)." },
-  whatsapp_coleta: { redirect: true, mensagem: "Olá! Gostaria de agendar diagnóstico com coleta.\n\nNome: [NOME]\nEndereço: [ENDEREÇO COMPLETO + CEP]\nEquipamento: [MARCA/MODELO]\nIdade: [TEMPO DE USO]\nOrigem: [NOVO/USADO]\nProblema: [DESCREVA]\nHistórico: [REPAROS ANTERIORES?]\n\nEstou ciente da taxa de R$ 99,99 a R$ 100 (desistência) e pré-aprovado até R$300-400." },
+  whatsapp_visita: { redirect: true, mensagem: `Olá! Gostaria de agendar uma visita técnica.\n\nNome: [NOME]\nEndereço: [ENDEREÇO/BAIRRO]\nEquipamento: [MARCA/MODELO]\nIdade: [TEMPO DE USO]\nProblema: [DESCREVA]\nPreferência: [DATA/HORÁRIO]\n\nEstou ciente: ${NOTA_VISITA_PRESENCIAL}` },
+  whatsapp_coleta: { redirect: true, mensagem: `Olá! Gostaria de agendar diagnóstico com coleta.\n\nNome: [NOME]\nEndereço: [ENDEREÇO COMPLETO + CEP]\nEquipamento: [MARCA/MODELO]\nIdade: [TEMPO DE USO]\nOrigem: [NOVO/USADO]\nProblema: [DESCREVA]\nHistórico: [REPAROS ANTERIORES?]\n\nEstou ciente da taxa de ${VALOR_DIAGNOSTICO_LABEL} (desistência) e pré-aprovado até ${VALOR_COLETA_MINIMO_LABEL}.` },
   whatsapp_remoto: { redirect: true, mensagem: "Olá! Preciso de suporte remoto.\n\nNome: [NOME]\nEquipamento: [MARCA/MODELO]\nProblema: [DESCREVA]\n\nEstou disponível agora." },
   whatsapp_geral: { redirect: true, mensagem: "Olá! Vim pelo site e gostaria de mais informações sobre os serviços de informática." },
   whatsapp_urgente: { redirect: true, mensagem: "🚨 URGENTE — Caiu líquido no meu notebook!\n\nMarca/Modelo: [MODELO]\nTipo de líquido: [ÁGUA/CAFÉ/OUTRO]\nQuanto tempo faz: [TEMPO]\n\nJá desliguei o equipamento. Preciso de atendimento urgente!" },

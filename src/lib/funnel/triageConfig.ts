@@ -42,7 +42,7 @@ export const PRICING = {
   visitaDeslocamento: commercialConfig.presentialVisit.travelPolicy,
   coletaMin: commercialConfig.collection.minimumLabel,
   coletaCancel: commercialConfig.diagnosis.priceLabel,
-  coletaTeto: "R$ 300,00",
+  coletaTeto: commercialConfig.collection.minimumLabel,
 } as const;
 
 export const PRAZO_COLETA = "3 a 60 dias úteis (pode ser maior se houver encomenda/importação de peças)";

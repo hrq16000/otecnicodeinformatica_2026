@@ -46,3 +46,11 @@
 - **R2 pendente:** landing comercial dedicada `/oferta-suporte-curitiba`, CTA e atribuição WhatsApp, cobertura e FAQ.
 - **R3 pendente:** CI, testes de preço/triagem/OS, QA responsivo e acessibilidade, smoke da landing, confirmação de publicação e homologação. Nenhum disparo real antes da página publicada e aprovada.
 - **Estado desta branch:** implementação R1 preparada; ainda sem CI concluído, merge, deployment ou publicação.
+
+### Campanha R1 — microrrodada de reconciliação (01/12/2026)
+- **PR única:** #479, draft. Base inicial a2837ea; HEAD anterior afeb995. Alterações estritamente comerciais e testes, sem mudanças de rotas, banco, credenciais ou DNS.
+- **Feito:** correções residuais em UI/FAQ/termos, triagem/OS, conteúdo local e fontes de prerender; gate de política atualizado, sem desativação; testes de OS e expectativa de visita empresarial atualizados.
+- **Validação:** 51/51 testes focados, gates comerciais aprovados, auditoria SEO 0 erros / 74 avisos, Biome e motion aprovados. Typecheck inicial aprovado. Verify integral interrompido quando tentou acesso externo não verificado; build bloqueado por Bun ausente. Nenhum envio real de WhatsApp.
+- **Pendente/bloqueado:** CI integral e confirmação de build, deploy:check e QA visual antes da homologação. R2 e R3 não iniciadas. 0/3 macro-rodadas homologadas; R1 implementada em revisão.
+- **Rollback:** manter main intocada; caso necessário, reverter apenas o commit de reconciliação desta PR.
+- **Checkpoint:** OTI-CAMPANHA-SUPORTE-RMC-R1-PR479-RECONCILIACAO-20261201.
