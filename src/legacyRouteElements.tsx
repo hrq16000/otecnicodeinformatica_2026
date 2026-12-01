@@ -5,7 +5,7 @@ import IndexPage from "./pages/Index";
 // Importações eager apenas no bundle SSR: evitam que os textos LCP destas
 // rotas medidas dependam da revelação de uma fronteira React.lazy em isolate frio.
 // No cliente, os mesmos módulos continuam divididos por rota.
-const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, aguaVerdeSsr, servicoCoreSsr] = import.meta.env.SSR
+const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, aguaVerdeSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr] = import.meta.env.SSR
   ? await Promise.all([
       import("./pages/TermosCondicoes"),
       import("./pages/problemas/ClusterProblemaPage"),
@@ -14,8 +14,9 @@ const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJo
       import("./pages/bairros/Batel"),
       import("./pages/bairros/AguaVerde"),
       import("./pages/servicos/ServicoCore"),
+      import("./pages/AssistenciaTecnicaCuritiba"),
     ])
-  : [null, null, null, null, null, null, null];
+  : [null, null, null, null, null, null, null, null];
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -95,7 +96,9 @@ const Empresas = lazyPagina(() => import("./pages/Empresas"));
 const Atendimento = lazyPagina(() => import("./pages/Atendimento"));
 const ValorizacaoTrabalhoTecnico = lazyPagina(() => import("./pages/ValorizacaoTrabalhoTecnico"));
 const NotFound = lazyPagina(() => import("./pages/NotFound"));
-const AssistenciaTecnicaCuritiba = lazyPagina(() => import("./pages/AssistenciaTecnicaCuritiba"));
+const AssistenciaTecnicaCuritiba = assistenciaTecnicaCuritibaSsr
+  ? comSinkDeJsonLd(assistenciaTecnicaCuritibaSsr.default)
+  : lazyPagina(() => import("./pages/AssistenciaTecnicaCuritiba"));
 const ArrumarPC = lazyPagina(() => import("./pages/ArrumarPC"));
 const ArrumarPCCity = lazyPagina(() => import("./pages/arrumar-pc/ArrumarPCCity"));
 const ArrumarPCServicoCidade = lazyPagina(() => import("./pages/arrumar-pc/ArrumarPCServicoCidade"));
