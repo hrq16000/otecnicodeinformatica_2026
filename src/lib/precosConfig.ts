@@ -36,8 +36,7 @@ export const VALOR_COLETA_MINIMO_LABEL = commercialConfig.collection.minimumLabe
 export const VALOR_DIAGNOSTICO_LABEL = commercialConfig.diagnosis.priceLabel;
 
 /** Regra de cancelamento — texto único usado em todo o site. */
-export const REGRA_CANCELAMENTO =
-  "Cancelamento válido somente até 24 horas corridas após a coleta. Após esse prazo não é compatível o cancelamento ou a desistência do diagnóstico.";
+export const REGRA_CANCELAMENTO = commercialConfig.collection.cancellationRule;
 
 /** Nota curta para qualquer valor de visita presencial. */
 export const NOTA_VISITA_PRESENCIAL =

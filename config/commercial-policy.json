@@ -26,7 +26,8 @@
   },
   "collection": {
     "minimumValue": 299.99,
-    "minimumLabel": "R$ 299,99"
+    "minimumLabel": "R$ 299,99",
+    "cancellationRule": "Cancelamento válido somente até 24 horas corridas após a coleta. Após esse prazo não é compatível o cancelamento ou a desistência do diagnóstico."
   },
   "specializedServices": {
     "printer3dMinimumValue": 500,
@@ -39,7 +40,7 @@
     "remoto": "Suporte remoto por R$ 99,99, cobrado somente quando o problema compatível é resolvido em até 20 minutos; sem resolução, não há cobrança. Continuidade depende de nova proposta e autorização.",
     "visita": "Visita presencial por R$ 199,99 para até 2 horas no endereço. Deslocamento de até 15 km conforme modalidade; excedente de R$ 2,00 por km, informado e aprovado antes do agendamento. Peças e materiais não inclusos; tempo adicional depende de nova proposta e autorização.",
     "coleta": "Coleta e entrega disponíveis conforme região e tipo de equipamento; mínimo pré-aprovado de R$ 299,99.",
-    "cancelamento": "Cancelamento sem custo até a confirmação do agendamento.",
+    "cancelamento": "Cancelamento sem custo até a confirmação do agendamento; após a coleta, aplica-se a regra específica da modalidade de coleta.",
     "garantia": "Garantia sobre a mão de obra do serviço executado, registrada no orçamento aprovado. Peças seguem a garantia do fornecedor.",
     "prazos": "O prazo é informado no diagnóstico, conforme peça e complexidade.",
     "faturamento": "Atendimento empresarial com emissão de nota fiscal de serviço.",
