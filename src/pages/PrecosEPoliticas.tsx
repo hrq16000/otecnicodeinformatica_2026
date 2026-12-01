@@ -20,8 +20,10 @@ import { PAGAMENTO, NOTA_FISCAL } from "@/lib/politicaComercial";
 import {
   VALOR_SUPORTE_REMOTO_LABEL,
   VALOR_VISITA_LABEL,
+  VALOR_VISITA_INICIAL_LABEL,
   TEMPO_SUPORTE_REMOTO_LABEL,
   TEMPO_VISITA_LABEL,
+  TEMPO_VISITA_INICIAL_LABEL,
   REGRA_SUPORTE_REMOTO,
   REGRA_VISITA_PRESENCIAL,
   VALOR_DIAGNOSTICO_LABEL,
@@ -61,7 +63,7 @@ import {
 } from "@/lib/coletaConfig";
 
 const WHATSAPP_NUMBER = WA_NUMBER;
-const DESCRICAO_PRECOS = `Suporte remoto por ${VALOR_SUPORTE_REMOTO_LABEL} quando o problema compatível é resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}; visita presencial a partir de R$ 99,99 para até 20 minutos e opção estendida por ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}. Coleta, peças e serviços complexos seguem condições próprias.`;
+const DESCRICAO_PRECOS = `Suporte remoto por ${VALOR_SUPORTE_REMOTO_LABEL} quando o problema compatível é resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}; visita presencial a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL} e opção estendida por ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}. Coleta, peças e serviços complexos seguem condições próprias.`;
 
 const servicosPrecos = [
   {
@@ -188,7 +190,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                   </a>
                 </Button>
                 <p className="mt-3 text-sm text-white/80">
-                  Remoto: {VALOR_SUPORTE_REMOTO_LABEL} somente se resolvido em até {TEMPO_SUPORTE_REMOTO_LABEL} • Presencial: a partir de R$ 99,99 por até 20 minutos • opção de {TEMPO_VISITA_LABEL}: {VALOR_VISITA_LABEL}
+                  Remoto: {VALOR_SUPORTE_REMOTO_LABEL} somente se resolvido em até {TEMPO_SUPORTE_REMOTO_LABEL} • Presencial: a partir de {VALOR_VISITA_INICIAL_LABEL} para até {TEMPO_VISITA_INICIAL_LABEL} • opção de {TEMPO_VISITA_LABEL}: {VALOR_VISITA_LABEL}
                 </p>
               </div>
             </div>
