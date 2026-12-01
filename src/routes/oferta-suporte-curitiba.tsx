@@ -114,6 +114,8 @@ function OfertaSuporteCuritiba() {
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsapp("oferta_suporte_curitiba_hero")}
                 data-cta-location="oferta_suporte_curitiba_hero"
+                data-wa-funnel="required"
+                data-wa-message={whatsappMessage}
                 className="mt-7 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[hsl(var(--accent))] px-6 py-3 font-bold text-accent-foreground shadow-lg transition-transform motion-safe:hover:-translate-y-0.5 sm:w-auto"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -198,6 +200,8 @@ function OfertaSuporteCuritiba() {
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsapp("oferta_suporte_curitiba_remoto")}
                 data-cta-location="oferta_suporte_curitiba_remoto"
+                data-wa-funnel="required"
+                data-wa-message={whatsappMessage}
                 className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-primary px-5 py-3 font-semibold text-primary transition-colors hover:bg-primary/5"
               >
                 Consultar suporte remoto <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -236,6 +240,8 @@ function OfertaSuporteCuritiba() {
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsapp("oferta_suporte_curitiba_presencial")}
                 data-cta-location="oferta_suporte_curitiba_presencial"
+                data-wa-funnel="required"
+                data-wa-message={whatsappMessage}
                 className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground transition-colors hover:opacity-90"
               >
                 Consultar visita técnica <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -317,6 +323,8 @@ function OfertaSuporteCuritiba() {
               rel="noopener noreferrer"
               onClick={() => trackWhatsapp("oferta_suporte_curitiba_final")}
               data-cta-location="oferta_suporte_curitiba_final"
+                data-wa-funnel="required"
+                data-wa-message={whatsappMessage}
               className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[hsl(var(--accent))] px-6 py-3 font-bold text-accent-foreground"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
