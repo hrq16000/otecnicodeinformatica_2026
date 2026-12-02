@@ -167,7 +167,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Cache Playwright browsers (Chromium)
+      - name: Cache Playwright browsers (Chromium + WebKit)
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
@@ -176,7 +176,7 @@ jobs:
         run: npm ci --no-audit --no-fund
       # como-funciona-mobile.spec.ts usa o perfil iPhone 13, que exige WebKit.
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Build
         run: npm run build
       - name: Start preview
