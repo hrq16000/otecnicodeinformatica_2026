@@ -146,4 +146,85 @@ test.describe("Contrato universal do CTA contextual", () => {
     const urls = await urlsWaCapturadas(page);
     expect(new URL(urls[0]).searchParams.get("text")).toContain("atendimento remoto de informática");
   });
+
+  test("formulário empresarial exige revisão antes do WhatsApp", async ({ page }) => {
+    await instalarCapturaWa(page);
+    await page.goto("/empresas", { waitUntil: "domcontentloaded" });
+
+    await page.getByLabel("Empresa").fill("ACME Serviços");
+    await page.getByLabel("Responsável").fill("Ana Silva");
+    await page.getByLabel("WhatsApp para contato").fill("41999998888");
+    await page.getByLabel("Equipamentos (aproximado)").fill("12");
+    await page.getByLabel("Região / bairro do atendimento").fill("Curitiba - Batel");
+    await page.getByLabel("O que está acontecendo").fill("Rede instável e estações sem acesso.");
+
+    await page.getByRole("button", { name: /Revisar solicitação/i }).click();
+    const review = page.getByRole("region", { name: /Revise a solicitação empresarial/i });
+    await expect(review).toBeVisible();
+    const preview = review.locator("pre");
+    await expect(preview).toContainText("ACME Serviços");
+    await expect(preview).toContainText("Ana Silva");
+    await expect(preview).toContainText("41999998888");
+
+    const link = review.getByRole("link", { name: /Confirmar e abrir WhatsApp/i });
+    await expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(await urlsWaCapturadas(page)).toHaveLength(0);
+    await review.getByRole("checkbox").check();
+    await expect(link).toHaveAttribute("aria-disabled", "false");
+    await page.getByLabel("Responsável").fill("Ana Souza");
+    await expect(preview).toContainText("Ana Souza");
+    await expect(link).toHaveAttribute("aria-disabled", "true");
+    await review.getByRole("checkbox").check();
+    await link.click();
+
+    await expect.poll(async () => (await urlsWaCapturadas(page)).length).toBe(1);
+    expect(new URL((await urlsWaCapturadas(page))[0]).searchParams.get("text")).toContain("Atendimento empresarial");
+  });
+
+  test("proposta de mídia exige revisão antes do WhatsApp", async ({ page }) => {
+    await instalarCapturaWa(page);
+    await page.goto("/anuncie", { waitUntil: "domcontentloaded" });
+
+    await page.getByLabel("Empresa ou marca").fill("ACME Serviços");
+    await page.getByRole("button", { name: /Revisar proposta de mídia/i }).click();
+
+    const review = page.getByRole("region", { name: /Revise a proposta de mídia/i });
+    await expect(review).toBeVisible();
+    await expect(review.locator("pre")).toContainText("ACME Serviços");
+    const link = review.getByRole("link", { name: /Confirmar e abrir WhatsApp/i });
+    await expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(await urlsWaCapturadas(page)).toHaveLength(0);
+
+    await review.getByRole("checkbox").check();
+    await expect(link).toHaveAttribute("aria-disabled", "false");
+    await page.getByLabel("Empresa ou marca").fill("ACME Atualizada");
+    await expect(review.locator("pre")).toContainText("ACME Atualizada");
+    await expect(link).toHaveAttribute("aria-disabled", "true");
+    await review.getByRole("checkbox").check();
+    await expect(link).toHaveAttribute("aria-disabled", "false");
+    await link.click();
+    await expect.poll(async () => (await urlsWaCapturadas(page)).length).toBe(1);
+    expect(new URL((await urlsWaCapturadas(page))[0]).searchParams.get("text")).toContain("proposta de mídia");
+  });
+
+  test("formulários mantêm fallback contextual SSR sem JavaScript", async ({ browser }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 },
+    });
+    const page = await context.newPage();
+
+    await page.goto("/empresas", { waitUntil: "domcontentloaded" });
+    const businessFallback = page.locator('a[data-cta-location="empresas_nojs_fallback"]');
+    await expect(businessFallback).toBeVisible();
+    await expect(businessFallback).toHaveAttribute("href", /wa\.me\//);
+    expect(new URL((await businessFallback.getAttribute("href"))!).searchParams.get("text")).not.toContain("ACME");
+
+    await page.goto("/anuncie", { waitUntil: "domcontentloaded" });
+    const mediaFallback = page.locator('a[data-cta-location="anuncie_nojs_fallback"]');
+    await expect(mediaFallback).toBeVisible();
+    await expect(mediaFallback).toHaveAttribute("href", /wa\.me\//);
+
+    await context.close();
+  });
 });

@@ -28,18 +28,25 @@ Para cada landing/comercial crítica, o E2E deve:
 
 - abrir a rota com UTMs e conferir o HTML SSR;
 - clicar no CTA primário em 390, 768 e 1440 px;
-- confirmar que o modal de triagem abre;
+- confirmar que o funil contextual (modal de triagem ou painel de revisão próprio) abre;
 - confirmar data-cta-location da página e presença do preset/contexto;
 - confirmar que a URL e a navegação permanecem na página de origem;
 - confirmar que o clique pré-hidratação é cancelado, enfileirado e retomado pelo modal sem navegar para wa.me;
 - confirmar que a prévia contém o contexto do CTA e que o botão final fica desabilitado até a confirmação explícita;
 - confirmar que nenhum request externo ao WhatsApp acontece antes da confirmação;
-- validar teclado, Escape, retorno do foco e scroll interno em viewport pequeno;
+- validar teclado, foco visível, Escape/retorno do foco em diálogos e scroll interno em viewport pequeno;
 - não concluir o funil nem disparar uma mensagem real em QA.
 
-## Exceções
+## Exceções documentadas
 
-Somente um fallback deliberado e documentado pode usar data-funnel-skip="1". Esse fallback não substitui o CTA primário da página.
+O atributo data-funnel-skip="1" só pode aparecer em dois casos: fallback SSR/sem JavaScript, ou link final de um funil local que já coletou os dados da intenção, exibiu a mensagem completa e exigiu confirmação explícita. Nunca pode ser usado para um CTA primário que salte a triagem ou a revisão.
+
+### Funis locais com revisão própria
+
+- **Rota /empresas — CTA empresas_solicitar_atendimento:** o formulário empresarial coleta empresa, responsável, contato, quantidade aproximada de equipamentos, região, prioridade e situação. A ação primária é “Revisar solicitação”; o painel ContextualWhatsAppReview exibe a mensagem integral e só habilita “Confirmar e abrir WhatsApp” após a caixa de confirmação. O link final usa data-wa-funnel="reviewed-exception" e data-funnel-skip="1". Sem JavaScript, o link empresas_nojs_fallback oferece uma mensagem genérica sem enviar dados do formulário.
+- **Rota /anuncie — CTA anuncie_form_proposta:** o formulário comercial coleta empresa/marca, segmento, região, formato, período e observações. A ação primária é “Revisar proposta de mídia”; o mesmo painel apresenta a mensagem integral e exige confirmação antes de abrir o WhatsApp comercial. O link final usa data-wa-funnel="reviewed-exception" e data-funnel-skip="1". Sem JavaScript, o link anuncie_nojs_fallback oferece uma mensagem genérica.
+
+**Evidência obrigatória:** os dois fluxos são cobertos por e2e/whatsapp-explicit-review.spec.ts. Qualquer novo uso de data-funnel-skip deve acrescentar rota, CTA, justificativa, fallback e teste nesta seção.
 
 ## Proibições
 

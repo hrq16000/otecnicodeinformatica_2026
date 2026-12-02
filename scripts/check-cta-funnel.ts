@@ -40,6 +40,10 @@ for (const file of files) {
   lines.forEach((line, idx) => {
     const l = line.toLowerCase();
     const opensWa = /window\.open\s*\(/.test(line) && (l.includes("wa.me") || l.includes("whatsapp_number") || l.includes("whatsapp"));
+    const directLocationWa = /window\.location\.(?:assign|replace)\s*\(/.test(line) && (l.includes("wa.me") || l.includes("whatsapp"));
+    if (directLocationWa) {
+      violations.push(`${file}:${idx + 1} window.location para WhatsApp contorna o funil e é proibido após hidratação`);
+    }
     if (opensWa) {
       const ctx = lines.slice(Math.max(0, idx - 12), idx + 1).join("\n").toLowerCase();
       if (!ctx.includes("trackctaclick") && !ctx.includes("wa-funnel:open") && !ctx.includes("data-cta-location")) {
@@ -107,6 +111,23 @@ if (!editorialFunnelButton.includes("href={whatsappLink(message)}")) {
 const whatsappFloat = readFileSync(join(ROOT, "src/components/WhatsAppFloat.tsx"), "utf8");
 if (!whatsappFloat.includes("href={whatsappLink(message)}")) {
   violations.push("WhatsAppFloat deve manter href contextual como fallback SSR/sem JavaScript");
+}
+
+const reviewComponent = readFileSync(join(ROOT, "src/components/ContextualWhatsAppReview.tsx"), "utf8");
+if (
+  !reviewComponent.includes('data-wa-funnel="reviewed-exception"') ||
+  !reviewComponent.includes('data-funnel-skip="1"') ||
+  !reviewComponent.includes("aria-disabled={!confirmed}") ||
+  !reviewComponent.includes("confirmedMessage === message") ||
+  !reviewComponent.includes('trackCTAClick("whatsapp", location)')
+) {
+  violations.push("ContextualWhatsAppReview deve exigir confirmação explícita e documentar o link final excepcional");
+}
+for (const file of ["src/pages/Empresas.tsx", "src/components/anuncie/PropostaMidiaForm.tsx"]) {
+  const source = readFileSync(join(ROOT, file), "utf8");
+  if (!source.includes("<ContextualWhatsAppReview") || !source.includes("<noscript>") || !source.includes('data-wa-funnel="fallback"') || !source.includes('data-funnel-skip="1"')) {
+    violations.push(`${file} deve usar revisão contextual própria e fallback SSR/sem JavaScript`);
+  }
 }
 
 if (violations.length) {

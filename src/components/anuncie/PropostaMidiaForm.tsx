@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { MessageCircle, Send } from "lucide-react";
+import { ContextualWhatsAppReview } from "@/components/ContextualWhatsAppReview";
 import { whatsappLink } from "@/lib/siteConfig";
-import { trackCTAClick } from "@/lib/analytics";
 
 /**
  * Formulário rápido de solicitação de proposta comercial (/anuncie).
- * Não persiste dados: monta a mensagem e continua no WhatsApp comercial,
- * mantendo o contato exclusivo por WhatsApp e sem coletar dados sensíveis.
+ * Não persiste dados: monta a mensagem contextual, exibe a prévia e só abre
+ * o WhatsApp comercial após confirmação explícita do visitante.
  */
 
 const SEGMENTOS = [
@@ -45,6 +45,7 @@ export const PropostaMidiaForm = () => {
   const [periodo, setPeriodo] = useState(PERIODOS[1]);
   const [observacao, setObservacao] = useState("");
   const [erro, setErro] = useState<string | null>(null);
+  const [revisaoAberta, setRevisaoAberta] = useState(false);
 
   const mensagem = useMemo(() => {
     const linhas = [
@@ -61,20 +62,22 @@ export const PropostaMidiaForm = () => {
     return linhas.join("\n");
   }, [empresa, segmento, regiao, formato, periodo, observacao]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleSubmit = () => {
     if (clean(empresa, 80).length < 2) {
-      setErro("Informe o nome da empresa ou marca para montarmos a proposta.");
+      setErro("Informe o nome da empresa ou marca.");
       return;
     }
     setErro(null);
-    trackCTAClick("whatsapp", "anuncie_form_proposta");
-    window.open(whatsappLink(mensagem), "_blank", "noopener,noreferrer");
+    setRevisaoAberta(true);
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
+    <>
+      <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        handleSubmit();
+      }}
       className="rounded-2xl border border-border bg-card p-6 md:p-8"
       aria-labelledby="proposta-midia-titulo"
     >
@@ -201,19 +204,43 @@ export const PropostaMidiaForm = () => {
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button
-          type="submit"
-          data-cta-location="anuncie_form_proposta"
+          type="button"
+          onClick={handleSubmit}
+          data-cta-location="anuncie_revisar_proposta"
           className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-accent px-7 text-base font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
         >
           <MessageCircle className="h-5 w-5" />
-          Enviar solicitação pelo WhatsApp
+          Revisar proposta de mídia
         </button>
         <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
           <Send className="h-4 w-4" aria-hidden="true" />
           Resposta com formatos livres, posições e período disponível.
         </span>
       </div>
+      {revisaoAberta && (
+        <ContextualWhatsAppReview
+          message={mensagem}
+          location="anuncie_form_proposta"
+          title="Revise a proposta de mídia"
+          description="Confira empresa, segmento, região, formato, período e observações. O WhatsApp só será aberto depois da sua confirmação."
+        />
+      )}
     </form>
+    <noscript>
+      <a
+        href={whatsappLink("Olá! Quero solicitar uma proposta de mídia no portal O Técnico de Informática. Preciso informar empresa, segmento, região, formato e período.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta-location="anuncie_nojs_fallback"
+        data-wa-funnel="fallback"
+        data-wa-message="Olá! Quero solicitar uma proposta de mídia no portal O Técnico de Informática. Preciso informar empresa, segmento, região, formato e período."
+        data-funnel-skip="1"
+        className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary"
+      >
+        Sem JavaScript? Continuar pelo WhatsApp comercial
+      </a>
+    </noscript>
+    </>
   );
 };
 
