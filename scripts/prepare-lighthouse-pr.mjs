@@ -51,6 +51,10 @@ function isDocumentationOrTest(file) {
     /^scripts\/__tests__\//.test(file) ||
     /^(AGENTS\.md|README\.md|\.gitignore)$/.test(file) ||
     [
+      // Alterações do runner/dependências são validadas pelo build + verify, sem matriz global de páginas.
+      "package.json",
+      "package-lock.json",
+      "scripts/run-ts.mjs",
       "scripts/prepare-lighthouse-pr.mjs",
       "scripts/check-performance-budgets.mjs",
       "scripts/check-perf-regression.mjs",
