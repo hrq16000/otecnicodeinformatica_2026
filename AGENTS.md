@@ -247,3 +247,22 @@ desatualização. O conteúdo precisa continuar coerente com
 sitemaps gerados; a publicação é condicionada a
 `npm run verify && npm run build && npm run deploy:check` e à confirmação
 efetiva em produção. Um gate não executado não é um gate verde.
+
+
+**Paridade da campanha comercial e similaridade SSR:** para a landing Curitiba,
+o espelho em `scripts/curated-routes-meta.mjs` deve acompanhar title e description
+reais do HTML SSR. FAQ e preços continuam derivados da política canônica;
+conferir pergunta × resposta visível × JSON-LD, inclusive quando a redação do
+espelho diferir semanticamente sem mudar condições. Nenhum `Offer`, promessa ou
+tipo Schema.org deve ser inventado. As checagens de similaridade exigem SSR ou
+snapshots com cobertura real; preservar todos os limiares e não aceitar zero
+páginas/pares como sucesso. Correções da copy em componentes são da F2;
+a F4 registra a evidência e não altera runtime de outra frente.
+
+**Curadoria de referências:** antes de avaliar ferramentas externas, consultar
+[docs/agent-tools-selection-2026-11-21.md](docs/agent-tools-selection-2026-11-21.md).
+Usar somente o método pertinente, subordinado às skills e contratos locais;
+licença, revisão e segurança de cada referência precisam ser confirmadas antes
+de qualquer adoção. Não instalar ou ativar automaticamente skills transversais,
+snippets, CLIs, agentes ou dependências. Esta regra substitui a proposta de
+roteamento do #460 nesta marca, sem importar instruções de outros projetos.
