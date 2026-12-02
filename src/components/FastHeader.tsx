@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import {
   Menu,
   X,
@@ -16,12 +17,10 @@ import {
   Search,
   type LucideIcon,
 } from "lucide-react";
-import { whatsappLink } from "@/lib/siteConfig";
 import { brandConfig } from "@/lib/config";
 import { MegaMenu, type MegaGrupo } from "@/components/MegaMenu";
 import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
-
-const WA_SCHEDULE = whatsappLink("Olá! Quero agendar um atendimento técnico.");
+import { resolveCtaPageContext } from "@/lib/ctaPageContext";
 
 const trackHeaderClick = (type: "whatsapp" | "chatbot") => {
   import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick(type, "header"));
@@ -203,6 +202,10 @@ const megaGrupos: MegaGrupo[] = [
 
 
 export const FastHeader = ({ editorialContext }: { editorialContext?: string } = {}) => {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pageContext = editorialContext?.trim() || resolveCtaPageContext(pathname);
+  const scheduleMessage = `Olá! Quero agendar um atendimento técnico. Contexto: ${pageContext}.`;
+
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
@@ -334,7 +337,7 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
           {editorialContext ? (
             <EditorialFunnelButton
               location="header_agendar"
-              message={`Olá! Quero agendar um atendimento técnico. Contexto: ${editorialContext}.`}
+              message={scheduleMessage}
               aria-label="Iniciar atendimento"
               className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-accent px-3 text-sm font-bold text-accent-foreground shadow-sm motion-surface sm:px-4 hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
             >
@@ -342,19 +345,16 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
               <span className="hidden sm:inline">Solicitar atendimento</span>
             </EditorialFunnelButton>
           ) : (
-            <a
-              href={WA_SCHEDULE}
-              target="_blank"
-              rel="noopener noreferrer"
+            <EditorialFunnelButton
               onClick={() => trackHeaderClick("chatbot")}
-              data-cta-location="header_agendar"
-              data-wa-source="whatsapp_cta"
+              location="header_agendar"
+              message={scheduleMessage}
               aria-label="Iniciar atendimento"
               className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-accent px-3 text-sm font-bold text-accent-foreground shadow-sm motion-surface sm:px-4 hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
             >
               <span className="sm:hidden">Ajuda</span>
               <span className="hidden sm:inline">Solicitar atendimento</span>
-            </a>
+            </EditorialFunnelButton>
           )}
 
           <div ref={menuRef} className="relative">
@@ -411,27 +411,24 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
                   {editorialContext ? (
                     <EditorialFunnelButton
                       location="header_mobile_agendar"
-                      message={`Olá! Quero agendar um atendimento técnico. Contexto: ${editorialContext}.`}
+                      message={scheduleMessage}
                       onClick={() => setMenuOpen(false)}
                       className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground"
                     >
                       Iniciar atendimento
                     </EditorialFunnelButton>
                   ) : (
-                    <a
-                      href={WA_SCHEDULE}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <EditorialFunnelButton
                       onClick={() => {
                         trackHeaderClick("chatbot");
                         setMenuOpen(false);
                       }}
-                      data-cta-location="header_mobile_agendar"
-                      data-wa-source="whatsapp_cta"
+                      location="header_mobile_agendar"
+                      message={scheduleMessage}
                       className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground"
                     >
                       Iniciar atendimento
-                    </a>
+                    </EditorialFunnelButton>
                   )}
                 </div>
               </nav>

@@ -1,6 +1,7 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { FileCheck, MapPin, ReceiptText, ShieldCheck } from "lucide-react";
 import { useMemo } from "react";
-import { siteConfig, whatsappLink } from "@/lib/siteConfig";
+import { siteConfig } from "@/lib/siteConfig";
 import { GARANTIA, NOTA_FISCAL } from "@/lib/politicaComercial";
 
 const track = (loc: string) =>
@@ -101,16 +102,14 @@ export const ProvasDeConfiancaSection = ({ className = "" }: { className?: strin
         </ul>
 
         <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-3 text-center">
-          <a
-            href={whatsappLink("Olá! Quero entender as condições de garantia e o valor para o meu caso.")}
-            target="_blank"
-            rel="noopener noreferrer"
+          <EditorialFunnelButton
+            message={"Olá! Quero entender as condições de garantia e o valor para o meu caso."}
             onClick={() => track("provas_confianca_cta")}
-            data-cta-location="provas_confianca_cta"
+            location="provas_confianca_cta"
             className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
           >
             Solicitar diagnóstico
-          </a>
+          </EditorialFunnelButton>
           <p className="text-xs text-muted-foreground">
             Condições completas em{" "}
             <a href="/precos-e-politicas" className="underline underline-offset-2 hover:text-foreground">

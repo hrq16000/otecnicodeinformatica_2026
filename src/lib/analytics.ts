@@ -1,3 +1,4 @@
+import { CONSENT_EVENT, readConsent } from "@/lib/consentStore";
 import { GA4_EVENTS, cityFromPath, neighborhoodSlugFromPath, normalizeTrackingLabel, routeTypeFromPath, serviceSlugFromPath, viewportBucket } from '@/lib/trackingTaxonomy';
 import { capturarEvento } from '@/lib/observability';
 
@@ -31,14 +32,32 @@ export const ADS_ENABLED = Boolean(ADS_ID);
  */
 export const initGoogleTags = () => {
   if (typeof window === 'undefined' || !GA4_ID) return;
-  if ((window as unknown as { __gtagLoaded?: boolean }).__gtagLoaded) return;
-  (window as unknown as { __gtagLoaded?: boolean }).__gtagLoaded = true;
-  window.gtag?.('config', GA4_ID, { anonymize_ip: true });
-  if (ADS_ID) window.gtag?.('config', ADS_ID);
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
-  document.head.appendChild(s);
+  const state = window as unknown as { __gtagConsentListener?: boolean; __gtagLoaded?: boolean; __gaConfigured?: boolean; __adsConfigured?: boolean; [key: string]: unknown };
+  const sync = () => {
+    const consent = readConsent();
+    state[`ga-disable-${GA4_ID}`] = consent?.analytics !== true;
+    if (ADS_ID) state[`ga-disable-${ADS_ID}`] = consent?.ads !== true;
+    if (consent?.analytics !== true && consent?.ads !== true) return;
+    if (consent.analytics && !state.__gaConfigured) {
+      state.__gaConfigured = true;
+      window.gtag?.('config', GA4_ID, { anonymize_ip: true });
+    }
+    if (ADS_ID && consent.ads && !state.__adsConfigured) {
+      state.__adsConfigured = true;
+      window.gtag?.('config', ADS_ID);
+    }
+    if (state.__gtagLoaded) return;
+    state.__gtagLoaded = true;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+    document.head.appendChild(s);
+  };
+  if (!state.__gtagConsentListener) {
+    state.__gtagConsentListener = true;
+    window.addEventListener(CONSENT_EVENT, sync);
+  }
+  sync();
 };
 
 
@@ -55,7 +74,7 @@ export const ADS_SEND_TO =
     : undefined;
 
 export const gtagReportConversion = (url?: string) => {
-  if (typeof window !== 'undefined' && window.gtag && ADS_SEND_TO) {
+  if (typeof window !== 'undefined' && window.gtag && ADS_SEND_TO && readConsent()?.ads === true) {
     const callback = () => {
       if (url) {
         window.location.href = url;
@@ -77,13 +96,17 @@ export const gtagReportConversion = (url?: string) => {
 const getUtmContext = () => {
   if (typeof window === 'undefined') return {};
   const p = new URLSearchParams(window.location.search);
+  const safe = (key: string) => {
+    const v = p.get(key)?.trim();
+    return v && /^[a-zA-Z0-9_.-]{1,80}$/.test(v) && !/(?:\d[ .()+-]*){10,}/.test(v) ? v : undefined;
+  };
   return {
-    utm_source: p.get('utm_source') || undefined,
-    utm_medium: p.get('utm_medium') || undefined,
-    utm_campaign: p.get('utm_campaign') || undefined,
-    utm_term: p.get('utm_term') || undefined,
-    utm_content: p.get('utm_content') || undefined,
-    gclid: p.get('gclid') || undefined,
+    utm_source: safe('utm_source'),
+    utm_medium: safe('utm_medium'),
+    utm_campaign: safe('utm_campaign'),
+    utm_term: safe('utm_term'),
+    utm_content: safe('utm_content'),
+    gclid: safe('gclid'),
   };
 };
 
@@ -132,7 +155,7 @@ export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLoca
       t: Date.now(),
     };
   }
-  if (typeof window !== 'undefined' && window.gtag) {
+  if (typeof window !== 'undefined' && window.gtag && readConsent()?.analytics === true) {
     const utm = getUtmContext();
     const deviceCtx = getDeviceContext();
     const { leadId, isNew } = ensureLeadId(ctaType);
@@ -228,7 +251,7 @@ export const trackFaqToggle = (
   section = 'faq',
   index?: number,
 ) => {
-  if (typeof window === 'undefined' || !window.gtag) return;
+  if (typeof window === 'undefined' || !window.gtag || readConsent()?.analytics !== true) return;
   const payload = {
     event_category: 'engagement',
     event_label: `${section}_${normalizeTrackingLabel(question)}`,
@@ -256,7 +279,7 @@ export const trackFaqLinkClick = (
   target: string,
   section = 'faq',
 ) => {
-  if (typeof window === 'undefined' || !window.gtag) return;
+  if (typeof window === 'undefined' || !window.gtag || readConsent()?.analytics !== true) return;
   window.gtag(
     'event',
     kind === 'anchor' ? GA4_EVENTS.faqAnchor : GA4_EVENTS.faqInternalLink,
@@ -286,7 +309,7 @@ export const trackFaqSectionDepth = (
   depth: number,
   pageScroll?: number,
 ) => {
-  if (typeof window === 'undefined' || !window.gtag) return;
+  if (typeof window === 'undefined' || !window.gtag || readConsent()?.analytics !== true) return;
   window.gtag('event', GA4_EVENTS.faqSectionDepth, {
     event_category: 'engagement',
     event_label: `${normalizeTrackingLabel(section)}_${depth}`,
@@ -309,7 +332,7 @@ export const trackFaqSectionDepth = (
  * o consentimento de analytics foi concedido (gtag ignora eventos negados).
  */
 export const trackFileDownload = (fileName: string, rawLocation: string) => {
-  if (typeof window === 'undefined' || !window.gtag) return;
+  if (typeof window === 'undefined' || !window.gtag || readConsent()?.analytics !== true) return;
   const location = normalizeTrackingLabel(rawLocation);
   window.gtag('event', GA4_EVENTS.fileDownload, {
     event_category: 'engagement',
@@ -328,7 +351,7 @@ export const trackFileDownload = (fileName: string, rawLocation: string) => {
 // Track page views
 
 export const trackPageView = (pagePath: string, pageTitle: string) => {
-  if (typeof window !== 'undefined' && window.gtag && GA4_ID) {
+  if (typeof window !== 'undefined' && window.gtag && GA4_ID && readConsent()?.analytics === true) {
     window.gtag('config', GA4_ID, {
       page_path: pagePath,
       page_title: pageTitle
@@ -350,7 +373,7 @@ export const trackTocInteraction = (
   headingText: string,
   position: number,
 ) => {
-  if (typeof window === 'undefined' || !window.gtag) return;
+  if (typeof window === 'undefined' || !window.gtag || readConsent()?.analytics !== true) return;
   window.gtag('event', action === 'navigate' ? 'toc_click' : 'toc_copy_link', {
     event_category: 'engagement',
     event_label: `${normalizeTrackingLabel(headingId)}_${action}`,

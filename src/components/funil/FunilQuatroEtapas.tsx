@@ -1,5 +1,6 @@
+import { readConsent } from "@/lib/consentStore";
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import {
   ESTADO_FUNIL4_INICIAL,
   EQUIPAMENTOS_FUNIL,
@@ -18,7 +19,8 @@ import {
   formatarBRL,
 } from "@/lib/deslocamentoConfig";
 import { whatsappLinkComContexto } from "@/lib/waContextLink";
-import { trackCTAClick } from "@/lib/analytics";
+import { ContextualWhatsAppReview } from "@/components/ContextualWhatsAppReview";
+import { captureUtmsFromUrl } from "@/lib/utmCapture";
 
 /**
  * ETAPA 4 — funil inteligente em 4 etapas.
@@ -29,7 +31,7 @@ import { trackCTAClick } from "@/lib/analytics";
  */
 
 const track = (evento: string, extra: Record<string, string> = {}) => {
-  if (typeof window === "undefined" || !window.gtag) return;
+  if (typeof window === "undefined" || !window.gtag || readConsent()?.analytics !== true) return;
   window.gtag("event", "funil4_etapa", {
     event_category: "engagement",
     click_location: evento,
@@ -76,11 +78,13 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
 
   const avancar = () => {
     if (!podeAvancar) return;
+    captureUtmsFromUrl();
     track(`avancar_${PASSOS_FUNIL4[passo].id}`);
     setPasso((p) => Math.min(p + 1, PASSOS_FUNIL4.length - 1));
   };
 
-  const href = whatsappLinkComContexto(montarMensagemFunil4(estado, custoTexto), {
+  const mensagem = `${montarMensagemFunil4(estado, custoTexto)}\nOrigem: /atendimento · CTA: funil4_conversao · Entrada: ${origem}`;
+  const href = whatsappLinkComContexto(mensagem, {
     medium: "funil4",
     servico: estado.sintomaId || "triagem",
     posicao: origem,
@@ -277,28 +281,17 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
             </div>
           )}
 
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-funnel-skip="1"
-            data-cta-location="funil4_conversao"
-            aria-disabled={!podeAvancar}
-            onClick={(e) => {
-              if (!podeAvancar) {
-                e.preventDefault();
-                return;
-              }
-              trackCTAClick("whatsapp", "funil4_conversao");
-              track("conversao", { modalidade: estado.modalidadeId || "indefinida" });
-            }}
-            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 font-heading text-base font-bold text-accent-foreground transition-transform ${
-              podeAvancar ? "" : "pointer-events-none opacity-50"
-            }`}
-          >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            Enviar meu atendimento
-          </a>
+          {podeAvancar && (
+            <ContextualWhatsAppReview
+              message={mensagem}
+              location="funil4_conversao"
+              title="Confira sua solicitação"
+              description="Revise a modalidade, os dados e os custos apresentados antes de abrir o WhatsApp."
+              buildHref={() => href}
+              focusOnMount={false}
+              onConfirmed={() => track("conversao", { modalidade: estado.modalidadeId || "indefinida" })}
+            />
+          )}
         </div>
       )}
 

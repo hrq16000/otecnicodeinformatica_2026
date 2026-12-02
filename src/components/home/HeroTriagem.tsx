@@ -1,3 +1,4 @@
+import { readConsent } from "@/lib/consentStore";
 import { useMemo, useState, type FormEvent } from "react";
 import { ArrowRight, Building2, MessagesSquare, ScanSearch, Search, Wrench } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
@@ -11,7 +12,7 @@ import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
  * em `generate_lead` nem nas conversões do Ads (isso é do funil WhatsApp).
  */
 const track = (loc: string) => {
-  if (typeof window === "undefined" || !window.gtag) return;
+  if (typeof window === "undefined" || !window.gtag || readConsent()?.analytics !== true) return;
   window.gtag("event", "home_navegacao", {
     event_category: "engagement",
     click_location: loc,
@@ -48,7 +49,7 @@ export const HeroTriagem = () => {
   const enviar = (e: FormEvent) => {
     e.preventDefault();
     const { href, intencaoId, confianca } = resolverBusca(consulta);
-    if (typeof window !== "undefined" && window.gtag) {
+    if (typeof window !== "undefined" && window.gtag && readConsent()?.analytics === true) {
       window.gtag("event", "home_busca_sintoma", {
         event_category: "engagement",
         click_location: "hero_triagem_busca",

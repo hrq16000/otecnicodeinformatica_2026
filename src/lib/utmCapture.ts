@@ -15,14 +15,22 @@ const UTM_KEYS = [
 
 export type UtmPayload = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
+function safeUtm(value: unknown): string | undefined {
+  if (typeof value !== "string") return;
+  const text = value.trim();
+  // UTMs are campaign tokens, not arbitrary visitor text or addresses.
+  if (!/^[a-zA-Z0-9_.-]{1,200}$/.test(text) || /(?:\d[ .()+-]*){10,}/.test(text)) return;
+  return text;
+}
+
 export function captureUtmsFromUrl(): UtmPayload {
   if (typeof window === "undefined") return {};
   try {
     const sp = new URLSearchParams(window.location.search);
     const incoming: UtmPayload = {};
     for (const k of UTM_KEYS) {
-      const v = sp.get(k);
-      if (v) incoming[k] = v.slice(0, 200);
+      const v = safeUtm(sp.get(k));
+      if (v) incoming[k] = v;
     }
     const existing = readUtms();
     // Primeiro hit ganha (atribuição); só sobrescreve se vier algo novo
@@ -40,7 +48,13 @@ export function readUtms(): UtmPayload {
   if (typeof window === "undefined") return {};
   try {
     const raw = sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as UtmPayload) : {};
+    const parsed = raw ? JSON.parse(raw) : null;
+    const result: UtmPayload = {};
+    for (const key of UTM_KEYS) {
+      const value = safeUtm(parsed?.[key]);
+      if (value) result[key] = value;
+    }
+    return result;
   } catch {
     return {};
   }

@@ -1,3 +1,4 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useEffect, useState } from "react";
 import { Star, MessageCircle, ShieldCheck, Truck, BadgeCheck, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -108,17 +109,21 @@ const TrustProofFallback = ({
 
         {whatsappCta && (
           <div className="text-center mt-8">
-            <Button
-              size="lg"
-              className="gap-2"
-              onClick={() =>
-                openFunnel(
-                  city ? `reviews_fallback_${city}` : "reviews_fallback",
-                )
-              }
-            >
-              <MessageCircle className="w-5 h-5" />
-              falar com o técnico pelo WhatsApp
+            <Button size="lg" className="gap-2" asChild>
+              <EditorialFunnelButton
+                location={city ? `reviews_fallback_${city}` : "reviews_fallback"}
+                message={city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento."}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openFunnel(
+                    city ? `reviews_fallback_${city}` : "reviews_fallback",
+                    city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento.",
+                  );
+                }}
+              >
+                <MessageCircle className="w-5 h-5" />
+                falar com o técnico pelo WhatsApp
+              </EditorialFunnelButton>
             </Button>
           </div>
         )}
@@ -283,17 +288,21 @@ export const ReviewsGrid = ({
 
         {whatsappCta && (
           <div className="text-center mt-8">
-            <Button
-              size="lg"
-              className="gap-2"
-              onClick={() =>
-                openFunnel(
-                  filter.city ? `reviews_grid_${filter.city}` : "reviews_grid",
-                )
-              }
-            >
-              <MessageCircle className="w-5 h-5" />
-              Quero o mesmo atendimento pelo WhatsApp
+            <Button size="lg" className="gap-2" asChild>
+              <EditorialFunnelButton
+                location={filter.city ? `reviews_grid_${filter.city}` : "reviews_grid"}
+                message={filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento."}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openFunnel(
+                    filter.city ? `reviews_grid_${filter.city}` : "reviews_grid",
+                    filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento.",
+                  );
+                }}
+              >
+                <MessageCircle className="w-5 h-5" />
+                Quero o mesmo atendimento pelo WhatsApp
+              </EditorialFunnelButton>
             </Button>
           </div>
         )}

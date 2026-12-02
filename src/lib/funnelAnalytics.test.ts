@@ -10,6 +10,7 @@ declare global {
 describe("funnelAnalytics", () => {
   beforeEach(() => {
     sessionStorage.clear();
+    localStorage.setItem("lgpd_consent_v2", JSON.stringify({ analytics: true, ads: false }));
     sessionStorage.setItem(
       "utm_payload_v1",
       JSON.stringify({ utm_source: "google", utm_campaign: "test", gclid: "abc" }),
