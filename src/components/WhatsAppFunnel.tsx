@@ -46,10 +46,12 @@ import {
 } from "@/lib/funnelAnalytics";
 import {
   resolveTriagePreset,
+  type TriagePreset,
   saveDeepLinkContext,
   readDeepLinkContext,
   clearDeepLinkContext,
 } from "@/lib/triagePreset";
+import { resolveCtaPageContext } from "@/lib/ctaPageContext";
 import { appendUtmsToUrl, captureUtmsFromUrl, readUtms } from "@/lib/utmCapture";
 import { geoSuggestion } from "@/lib/geoContext";
 import { getSessionId, recordSubmission } from "@/lib/funnelSubmission";
@@ -57,6 +59,7 @@ import { TriageErrorBoundary } from "@/components/funnel/TriageErrorBoundary";
 import { TriageField } from "@/components/funnel/TriageField";
 import { CriteriosAceiteCard } from "@/components/funnel/CriteriosAceiteCard";
 import { ColetaGateCard, type ColetaGateState } from "@/components/funnel/ColetaGateCard";
+import type { ConfirmedPcContext, FunnelIntent } from "@/components/WhatsAppFunnelOnDemand";
 import { categoriaPorEquipamento } from "@/lib/operacaoCategorias";
 
 import {
@@ -171,6 +174,28 @@ function primeiraEtapaIncompleta(a: TriageAnswers): number {
   return alvo;
 }
 
+/** Só completa campos ausentes a partir de presets já validados pelo catálogo.
+ * Nunca sobrescreve uma escolha do visitante nem aplica uma categoria PF ao PJ. */
+function applyEntryPreset(a: TriageAnswers, preset: TriagePreset | null, pc?: ConfirmedPcContext): TriageAnswers {
+  if (a.customerType !== "residential") return a;
+  // Uma escolha nova e explícita no assistente é mais recente que a seleção
+  // persistida. Preserva identificação/localidade, não detalhes de outro PC.
+  if (pc && (pc.kind === "desktop" || pc.kind === "notebook")) {
+    const differentType = a.equipment === "pc" && a.fields.tipo && a.fields.tipo !== pc.kind;
+    let next = differentType ? resetForEquipment(resetForEquipment(a, null), "pc") : resetForEquipment(a, "pc");
+    if (next.fields.tipo !== pc.kind) next = { ...next, fields: { ...next.fields, tipo: pc.kind } };
+    if (pc.symptom && getEquipment("pc")?.symptomField.options?.some((option) => option.value === pc.symptom)) {
+      if (next.symptom !== pc.symptom) next = next.symptom ? resetForSymptom(next, pc.symptom) : { ...next, symptom: pc.symptom };
+    }
+    return next;
+  }
+  if (!preset?.equipment) return a;
+  if (a.equipment && a.equipment !== preset.equipment) return a;
+  let next = a.equipment ? a : resetForEquipment(a, preset.equipment);
+  if (!next.symptom && preset.symptom) next = { ...next, symptom: preset.symptom };
+  return next;
+}
+
 /**
  * Preserva somente parâmetros de atribuição autorizados retornados por readUtms;
  * nunca copia query strings livres ou dados pessoais para a mensagem.
@@ -188,6 +213,7 @@ function buildFinalWhatsAppMessage({
   answers,
   triageId,
   originUrl,
+  originLocation,
   presetMessage,
   route,
   coleta,
@@ -195,6 +221,7 @@ function buildFinalWhatsAppMessage({
   answers: TriageAnswers;
   triageId: string;
   originUrl?: string;
+  originLocation: string;
   presetMessage?: string | null;
   route: string;
   coleta: ColetaGateState;
@@ -210,7 +237,7 @@ function buildFinalWhatsAppMessage({
           `*Pré-requisitos confirmados:* ${coleta.prerequisitos.length} itens aceitos na triagem`,
         ].join("\n")
       : "";
-  const withLogistica = `${base}${logistica}`;
+  const withLogistica = `${base}\n*CTA de origem:* ${originLocation}${logistica}`;
   return presetMessage ? `${presetMessage}\n\n---\n${withLogistica}` : withLogistica;
 }
 
@@ -220,6 +247,7 @@ export const WhatsAppFunnel = () => {
   const [answers, setAnswers] = useState<TriageAnswers>(EMPTY_ANSWERS);
   const [originLocation, setOriginLocation] = useState("cta");
   const [presetMessage, setPresetMessage] = useState<string | null>(null);
+  const [pageContext, setPageContext] = useState("");
   const [invalidField, setInvalidField] = useState<string | null>(null);
   const [invalidMessage, setInvalidMessage] = useState<string | null>(null);
   const [pulse, setPulse] = useState(false);
@@ -236,6 +264,8 @@ export const WhatsAppFunnel = () => {
   const fieldRefs = useRef<Map<string, HTMLElement | null>>(new Map());
   const openerRef = useRef<HTMLElement | null>(null);
   const originUrlRef = useRef<string | undefined>(undefined);
+  const routePresetRef = useRef<TriagePreset | null>(null);
+  const confirmedPcRef = useRef<ConfirmedPcContext | undefined>(undefined);
   const sessionId = useMemo(() => getSessionId(), []);
 
   // Espelho síncrono das respostas: o deep link abre o modal no mesmo tick da
@@ -286,11 +316,12 @@ export const WhatsAppFunnel = () => {
       answers,
       triageId: "[gerado após confirmação]",
       originUrl: originUrlRef.current,
-      presetMessage,
+      originLocation,
+      presetMessage: presetMessage || pageContext,
       route: rules.route,
       coleta,
     }),
-    [open, answers, presetMessage, rules.route, coleta],
+    [open, answers, originLocation, presetMessage, pageContext, rules.route, coleta],
   );
   const canAdvance = useMemo(() => validateStep(step, answers).ok, [step, answers]);
   const steps = useMemo(() => getSteps(answers), [answers]);
@@ -449,7 +480,8 @@ export const WhatsAppFunnel = () => {
         advance();
         return;
       }
-      const next = resetForCustomerType(answers, value);
+      const branch = resetForCustomerType(answers, value);
+      const next = applyEntryPreset(branch, routePresetRef.current, confirmedPcRef.current);
       commit(next);
       setFunnelBranchContext({ customer_type: value });
       setErrorContext({ funnel_customer_type: value });
@@ -457,7 +489,8 @@ export const WhatsAppFunnel = () => {
       // Troca real de ramo durante uma transição pendente: cancela e reagenda.
       clearTimers();
       isTransitioning.current = false;
-      advance();
+      if (next !== branch) setStep(primeiraEtapaIncompleta(next));
+      else advance();
     },
     [answers, commit, originLocation, advance, clearTimers],
   );
@@ -525,25 +558,35 @@ export const WhatsAppFunnel = () => {
   // ---------- open / close ----------
   const lastOpenRef = useRef(0);
 
-  const openFunnel = useCallback((loc: string, preset?: string, trigger?: HTMLElement | null) => {
+  const openFunnel = useCallback((loc: string, preset?: string, trigger?: HTMLElement | null, confirmedPc?: ConfirmedPcContext) => {
     const now = Date.now();
     if (now - lastOpenRef.current < 600) return;
     lastOpenRef.current = now;
     openerRef.current = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     captureUtmsFromUrl();
     originUrlRef.current = getOriginPageUrl();
+    const routePath = window.location.pathname;
+    routePresetRef.current = resolveTriagePreset(routePath);
+    confirmedPcRef.current = confirmedPc;
+    const restored = answersRef.current;
+    const next = applyEntryPreset(restored, routePresetRef.current, confirmedPc);
+    if (next !== restored) {
+      answersRef.current = next;
+      setAnswers(next);
+      persist(STORAGE_KEY, next);
+    }
     setOriginLocation(loc);
     setPresetMessage(preset ?? null);
+    setPageContext(`Contexto: ${resolveCtaPageContext(routePath)}.`);
     setFallback(null);
     setShowPreview(false);
     setReviewConfirmed(false);
-    setStep(primeiraEtapaIncompleta(answersRef.current));
+    setStep(primeiraEtapaIncompleta(next));
     setOpen(true);
     // Sugestão de bairro/cidade detectada (IP ou localização precisa).
     // Só preenche quando o campo está vazio — o usuário pode editar.
     // A rota é a fonte mais confiável de bairro: se o usuário já está numa
     // página de bairro, não faz sentido pedir que ele digite o mesmo dado.
-    const routePath = window.location.pathname;
     // A malha local é necessária só quando a triagem abre; não pesa no JS
     // inicial de todas as páginas. A rota continua prioritária sobre IP/GPS.
     void import("@/lib/bairrosMalha")
@@ -607,19 +650,19 @@ export const WhatsAppFunnel = () => {
     document.addEventListener("click", handler, true);
 
     const evHandler = (e: Event) => {
-      const detail = (e as CustomEvent<{ location?: string; message?: string; trigger?: HTMLElement | null }>).detail || {};
+      const detail = (e as CustomEvent<FunnelIntent>).detail || {};
       const loc = detail.location || "programmatic";
-      openFunnel(loc, detail.message, detail.trigger);
+      openFunnel(loc, detail.message, detail.trigger, detail.confirmedPc);
     };
     window.addEventListener("wa-funnel:open", evHandler as EventListener);
     (window as unknown as { __waFunnelBridgeReady?: boolean }).__waFunnelBridgeReady = true;
 
     // Drena cliques capturados antes da hidratação (buffer do __root).
-    const fila = (window as unknown as { __waFunnelQueue?: Array<{ location?: string; message?: string; trigger?: HTMLElement | null }> }).__waFunnelQueue;
+    const fila = (window as unknown as { __waFunnelQueue?: FunnelIntent[] }).__waFunnelQueue;
     if (fila && fila.length) {
       const primeiro = fila[0];
       (window as unknown as { __waFunnelQueue: unknown[] }).__waFunnelQueue = [];
-      openFunnel(primeiro?.location || "float", primeiro?.message, primeiro?.trigger);
+      openFunnel(primeiro?.location || "float", primeiro?.message, primeiro?.trigger, primeiro?.confirmedPc);
     }
 
 
@@ -669,14 +712,6 @@ export const WhatsAppFunnel = () => {
       openFunnel(loc);
 
       if (preset?.equipment) {
-        setAnswers((prev) => {
-          // Nunca sobrescreve resposta já dada pelo usuário.
-          if (prev.equipment) return prev;
-          let next = resetForEquipment(prev, preset.equipment!);
-          if (preset.symptom) next = resetForSymptom(next, preset.symptom);
-          persist(STORAGE_KEY, next);
-          return next;
-        });
         trackTriagePreset({
           equipamento: preset.equipment,
           sintoma: preset.symptom,
@@ -868,7 +903,8 @@ export const WhatsAppFunnel = () => {
         answers,
         triageId,
         originUrl,
-        presetMessage,
+        originLocation,
+        presetMessage: presetMessage || pageContext,
         route: rules.route,
         coleta,
       });
@@ -946,7 +982,7 @@ export const WhatsAppFunnel = () => {
     } finally {
       setTimeout(() => { submittingRef.current = false; }, 300);
     }
-  }, [answers, equipment, rules, originLocation, presetMessage, sessionId, focusFirstIncomplete, showPreview, reviewConfirmed]);
+  }, [answers, equipment, rules, originLocation, presetMessage, pageContext, sessionId, focusFirstIncomplete, showPreview, reviewConfirmed]);
 
   const copyMessage = useCallback(async () => {
     if (!fallback) return;
@@ -1050,6 +1086,12 @@ export const WhatsAppFunnel = () => {
               />
             ) : (
               <>
+                {(presetMessage || pageContext) && stepName !== "review" && (
+                  <details className="mb-4 rounded-lg border border-border bg-muted/40 p-3 text-sm">
+                    <summary className="cursor-pointer font-medium">Contexto desta solicitação</summary>
+                    <p className="mt-2 whitespace-pre-wrap break-words text-xs text-muted-foreground">{presetMessage || pageContext}</p>
+                  </details>
+                )}
                 {/* ETAPA 0 — PF × PJ */}
                 {stepName === "customer" && (
                   <div className="space-y-3">

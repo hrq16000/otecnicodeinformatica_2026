@@ -17,6 +17,9 @@ export const ConsentBanner = () => {
     if (!saved) {
       setOpen(true);
     } else {
+      // Uma decisão já registrada (incluindo recusa) não deve bloquear
+      // novamente a navegação ou sobrepor os CTAs a cada carregamento.
+      setOpen(false);
       applyConsent(saved);
       if (saved.ads) loadAdsScript();
     }

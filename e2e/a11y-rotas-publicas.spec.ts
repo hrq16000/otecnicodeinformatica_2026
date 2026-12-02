@@ -41,6 +41,24 @@ test.describe("Acessibilidade — rotas públicas", () => {
     await expect(page.locator("h1")).toHaveCount(1);
   });
 
+  // Regressão F4: os templates serviço × bairro/cidade não podem entregar
+  // conteúdo editorial fora do landmark main, nem depender de hidratação.
+  for (const rota of ["/servicos/formatacao-computador/cic", "/servicos/atendimento-remoto/curitiba"]) {
+    test(`landmark editorial SSR único em ${rota}`, async ({ request, page }) => {
+      const response = await request.get(rota);
+      expect(response.ok()).toBeTruthy();
+      const html = await response.text();
+      expect(html.match(/<main\b/gi)).toHaveLength(1);
+      expect(html).toMatch(/<main\b[^>]*>[\s\S]*?<h1\b[\s\S]*?<\/main>/i);
+      for (const width of [390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(rota, { waitUntil: "domcontentloaded" });
+        await expect(page.getByRole("main")).toHaveCount(1);
+        await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+      }
+    });
+  }
+
   test("primeiro elemento focável do hub recebe foco visível via teclado", async ({ page }) => {
     await page.goto("/problemas");
     await page.keyboard.press("Tab");

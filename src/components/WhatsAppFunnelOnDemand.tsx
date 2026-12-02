@@ -9,7 +9,8 @@ const DeferredFunnel = lazy(() =>
   })),
 );
 
-type FunnelIntent = { location?: string; message?: string; trigger?: HTMLElement | null };
+export type ConfirmedPcContext = { kind: "desktop" | "notebook"; symptom?: string };
+export type FunnelIntent = { location?: string; message?: string; trigger?: HTMLElement | null; confirmedPc?: ConfirmedPcContext };
 type FunnelWindow = Window & {
   __waFunnelQueue?: FunnelIntent[];
   __waFunnelBridgeReady?: boolean;
@@ -65,8 +66,8 @@ export function WhatsAppFunnelOnDemand() {
   useEffect(() => {
     const appWindow = window as FunnelWindow;
     const request = () => setRequested(true);
-    const queue = (location: string, message?: string, trigger?: HTMLElement | null) => {
-      (appWindow.__waFunnelQueue ||= []).push({ location, message, trigger });
+    const queue = (location: string, message?: string, trigger?: HTMLElement | null, confirmedPc?: ConfirmedPcContext) => {
+      (appWindow.__waFunnelQueue ||= []).push({ location, message, trigger, confirmedPc });
       request();
     };
 
@@ -114,7 +115,7 @@ export function WhatsAppFunnelOnDemand() {
     const onOpen = (event: Event) => {
       if (appWindow.__waFunnelBridgeReady) return;
       const detail = (event as CustomEvent<FunnelIntent>).detail || {};
-      queue(detail.location || "programmatic", detail.message, detail.trigger);
+      queue(detail.location || "programmatic", detail.message, detail.trigger, detail.confirmedPc);
     };
 
     const onHashChange = () => {

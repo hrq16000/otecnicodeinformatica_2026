@@ -3,6 +3,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { act, render, screen, cleanup, waitFor, within, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "@/lib/router-compat";
 import { WhatsAppFunnel } from "./WhatsAppFunnel";
+import { EMPTY_ANSWERS, STORAGE_KEY } from "@/lib/funnel/triageConfig";
+import { persist } from "@/lib/funnel/triageMachine";
 
 // Mock Supabase para o funil não bater na rede.
 vi.mock("@/integrations/supabase/client", () => ({
@@ -30,6 +32,7 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   sessionStorage.clear();
+  window.history.replaceState(null, "", "/");
 });
 
 function renderFunnel() {
@@ -129,6 +132,7 @@ describe("Triagem V5 — PC funcionando + instalação → REMOTO", () => {
     expect(text).toMatch(/PC \/ Notebook/);
     expect(text).toMatch(/Atendimento remoto/i);
     expect(text).toMatch(/72 horas úteis/i);
+    expect(text).toContain("*CTA de origem:* test");
   });
 });
 
@@ -193,5 +197,70 @@ describe("Triagem V5 — guard de submit", () => {
     await openFunnel();
     expect(dialog().textContent).not.toMatch(/Só o valor/i);
     expect(within(dialog()).getByText("Outro")).toBeInTheDocument();
+  });
+});
+
+describe("CTA contextual — rota e intenção", () => {
+  it("preserva o CTA e aproveita o equipamento inequívoco da rota sem repetir a pergunta", async () => {
+    window.history.replaceState(null, "", "/servicos/conserto-tv?utm_source=qa");
+    renderFunnel();
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent("wa-funnel:open", {
+        detail: { location: "tv_hero", message: "Quero avaliar o conserto da minha TV." },
+      }));
+    });
+    await screen.findByRole("dialog");
+    expect(within(dialog()).getByText("Quero avaliar o conserto da minha TV.")).toBeInTheDocument();
+    await clickText(/Para mim ou minha residência/i);
+    await waitFor(() => expect(dialog().textContent).toMatch(/O que aconteceu/i));
+    expect(dialog().textContent).not.toMatch(/Qual o equipamento\?/i);
+    expect(getWaUrl()).toBeNull();
+  });
+
+  it("mantém o equipamento e a identificação já escolhidos mesmo em outra rota", async () => {
+    window.history.replaceState(null, "", "/servicos/conserto-tv");
+    persist(STORAGE_KEY, { ...EMPTY_ANSWERS, customerType: "residential", equipment: "pc", fields: { nome: "QA Cliente", bairro: "Batel" } });
+    renderFunnel();
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "header" } }));
+    });
+    await screen.findByRole("dialog");
+    expect(dialog().textContent).toMatch(/principal objetivo/i);
+    expect(within(dialog()).getByDisplayValue("QA Cliente")).toBeInTheDocument();
+    expect(within(dialog()).getByText(/Contexto: serviço de informática: conserto tv/i)).toBeInTheDocument();
+    expect(getWaUrl()).toBeNull();
+  });
+
+  it("não presume atendimento residencial nem equipamento para o ramo empresarial", async () => {
+    window.history.replaceState(null, "", "/servicos/conserto-tv");
+    renderFunnel();
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "tv_empresa" } }));
+    });
+    await screen.findByRole("dialog");
+    await clickText(/Para uma empresa ou organização/i);
+    await waitFor(() => expect(dialog().textContent).toMatch(/Atendimento para empresa/i));
+    expect(dialog().textContent).not.toMatch(/O que aconteceu\?/i);
+    expect(getWaUrl()).toBeNull();
+  });
+
+  it("reaproveita tipo e sintoma explícitos do assistente mesmo na primeira montagem, sem dados de outro equipamento", async () => {
+    persist(STORAGE_KEY, {
+      ...EMPTY_ANSWERS, customerType: "residential", equipment: "tv", symptom: "nao-liga",
+      fields: { nome: "QA Cliente", bairro: "Batel", tipo: "led", modelo: "TV antiga" },
+    });
+    const appWindow = window as unknown as { __waFunnelQueue?: unknown[] };
+    appWindow.__waFunnelQueue = [{
+      location: "chatbot_whatsapp_tela",
+      message: "Escolhi Notebook e tela quebrada.",
+      confirmedPc: { kind: "notebook", symptom: "tela-teclado-bateria" },
+    }];
+    renderFunnel();
+    await screen.findByRole("dialog");
+    expect(within(dialog()).getByRole("radio", { name: /^Notebook$/ })).toHaveAttribute("aria-checked", "true");
+    expect(within(dialog()).getByRole("radio", { name: /Problema de tela, teclado ou bateria/i })).toHaveAttribute("aria-checked", "true");
+    expect(within(dialog()).getByDisplayValue("QA Cliente")).toBeInTheDocument();
+    expect(within(dialog()).queryByDisplayValue("TV antiga")).not.toBeInTheDocument();
+    expect(getWaUrl()).toBeNull();
   });
 });
