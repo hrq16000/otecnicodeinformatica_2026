@@ -4,7 +4,11 @@ import { join } from "node:path";
 
 const baseRef = process.env.GITHUB_BASE_REF || "main";
 const base = "origin/" + baseRef;
-const changedFiles = execFileSync("git", ["diff", "--name-only", base + "...HEAD"], {
+const prNumber = process.env.GITHUB_PR_NUMBER;
+const headRef = prNumber && /^\d+$/.test(prNumber) ? "origin/pr/" + prNumber : "HEAD";
+const diffRange = base + "..." + headRef;
+console.log(`[lighthouse-pr] changed-file range: ${diffRange}`);
+const changedFiles = execFileSync("git", ["diff", "--name-only", diffRange], {
   encoding: "utf8",
 })
   .split(/\r?\n/)

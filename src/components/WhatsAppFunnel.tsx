@@ -487,11 +487,11 @@ export const WhatsAppFunnel = () => {
   // ---------- open / close ----------
   const lastOpenRef = useRef(0);
 
-  const openFunnel = useCallback((loc: string, preset?: string) => {
+  const openFunnel = useCallback((loc: string, preset?: string, trigger?: HTMLElement | null) => {
     const now = Date.now();
     if (now - lastOpenRef.current < 600) return;
     lastOpenRef.current = now;
-    openerRef.current = (document.activeElement as HTMLElement) ?? null;
+    openerRef.current = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setOriginLocation(loc);
     setPresetMessage(preset ?? null);
     setFallback(null);
@@ -562,26 +562,26 @@ export const WhatsAppFunnel = () => {
         preset = a.dataset.waMessage || u.searchParams.get("text") || undefined;
       } catch { /* noop */ }
       trackCTAClick("whatsapp", loc);
-      openFunnel(loc, preset);
+      openFunnel(loc, preset, a);
     };
     document.addEventListener("click", handler, true);
 
     const evHandler = (e: Event) => {
-      const detail = (e as CustomEvent<{ location?: string; message?: string }>).detail || {};
+      const detail = (e as CustomEvent<{ location?: string; message?: string; trigger?: HTMLElement | null }>).detail || {};
       const loc = detail.location || "programmatic";
       trackCTAClick("whatsapp", loc);
-      openFunnel(loc, detail.message);
+      openFunnel(loc, detail.message, detail.trigger);
     };
     window.addEventListener("wa-funnel:open", evHandler as EventListener);
     (window as unknown as { __waFunnelBridgeReady?: boolean }).__waFunnelBridgeReady = true;
 
     // Drena cliques capturados antes da hidratação (buffer do __root).
-    const fila = (window as unknown as { __waFunnelQueue?: Array<{ location?: string; message?: string }> }).__waFunnelQueue;
+    const fila = (window as unknown as { __waFunnelQueue?: Array<{ location?: string; message?: string; trigger?: HTMLElement | null }> }).__waFunnelQueue;
     if (fila && fila.length) {
       const primeiro = fila[0];
       (window as unknown as { __waFunnelQueue: unknown[] }).__waFunnelQueue = [];
       trackCTAClick("whatsapp", primeiro?.location || "float");
-      openFunnel(primeiro?.location || "float", primeiro?.message);
+      openFunnel(primeiro?.location || "float", primeiro?.message, primeiro?.trigger);
     }
 
 
@@ -772,7 +772,7 @@ export const WhatsAppFunnel = () => {
       trackFunnelClose(step, answers.equipment);
       clearTimers();
       isTransitioning.current = false;
-      openerRef.current?.focus?.();
+      // A restauração ocorre em DialogContent.onCloseAutoFocus, após o teardown do focus trap.
     }
     setOpen(v);
   };
@@ -939,6 +939,14 @@ export const WhatsAppFunnel = () => {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         data-triage="1"
+        onCloseAutoFocus={(event) => {
+          const opener = openerRef.current;
+          if (opener?.isConnected) {
+            event.preventDefault();
+            opener.focus({ preventScroll: true });
+          }
+          openerRef.current = null;
+        }}
         onEscapeKeyDown={(event) => {
           if (event.target instanceof HTMLElement && event.target.closest("[data-localidade-search]")) {
             event.preventDefault();

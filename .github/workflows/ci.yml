@@ -460,8 +460,19 @@ jobs:
         id: lh_scope
         env:
           GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          git fetch --no-tags --filter=blob:none --depth=1 origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}"
+          git fetch --no-tags --filter=blob:none --depth=100 origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}"
+          if [ -n "${GITHUB_PR_NUMBER}" ]; then
+            git fetch --no-tags --filter=blob:none --depth=100 origin "+refs/pull/${GITHUB_PR_NUMBER}/head:refs/remotes/origin/pr/${GITHUB_PR_NUMBER}"
+            if ! git merge-base "origin/${GITHUB_BASE_REF}" "origin/pr/${GITHUB_PR_NUMBER}" >/dev/null; then
+              echo "::notice::Merge base ausente após depth 100; aprofundando histórico sem baixar blobs."
+              git fetch --no-tags --filter=blob:none --unshallow origin \
+                "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}" \
+                "+refs/pull/${GITHUB_PR_NUMBER}/head:refs/remotes/origin/pr/${GITHUB_PR_NUMBER}"
+            fi
+            git merge-base "origin/${GITHUB_BASE_REF}" "origin/pr/${GITHUB_PR_NUMBER}" >/dev/null
+          fi
           node scripts/prepare-lighthouse-pr.mjs
       - name: Lighthouse desktop (bloqueante; mesmas assertions)
         run: npx lhci autorun --config="$RUNNER_TEMP/lhci-pr-desktop.json"

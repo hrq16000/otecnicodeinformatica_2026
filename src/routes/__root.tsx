@@ -54,7 +54,7 @@ document.addEventListener('click', function (e) {
   if (document.documentElement.dataset.hydrated === '1') return;
   var t = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
   if (!t) return;
-  window.__waFunnelQueue.push({ location: t.getAttribute('data-cta-location') || 'float', message: t.getAttribute('data-wa-message') || undefined });
+  window.__waFunnelQueue.push({ location: t.getAttribute('data-cta-location') || 'float', message: t.getAttribute('data-wa-message') || undefined, trigger: t });
 }, true);
 `;
 

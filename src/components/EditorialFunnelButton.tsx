@@ -24,7 +24,7 @@ export const EditorialFunnelButton = forwardRef<HTMLButtonElement, Props>(
         onClick?.(event);
         if (event.defaultPrevented) return;
         window.dispatchEvent(new CustomEvent("wa-funnel:open", {
-          detail: { location, message },
+          detail: { location, message, trigger: event.currentTarget },
         }));
       }}
     >
