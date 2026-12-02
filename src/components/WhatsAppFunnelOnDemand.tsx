@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import type { TriageLead } from "@/lib/funnel/triageLead";
 import { contextualCtaId } from "@/components/funnel/contextualCtaLink";
 
 // A triagem completa só é necessária após uma intenção real do visitante.
@@ -11,7 +12,7 @@ const DeferredFunnel = lazy(() =>
 );
 
 export type ConfirmedPcContext = { kind: "desktop" | "notebook"; symptom?: string };
-export type FunnelIntent = { location?: string; message?: string; trigger?: HTMLElement | null; confirmedPc?: ConfirmedPcContext };
+export type FunnelIntent = { location?: string; message?: string; trigger?: HTMLElement | null; confirmedPc?: ConfirmedPcContext; diagnosis?: TriageLead };
 type FunnelWindow = Window & {
   __waFunnelQueue?: FunnelIntent[];
   __waFunnelBridgeReady?: boolean;
@@ -67,8 +68,8 @@ export function WhatsAppFunnelOnDemand() {
   useEffect(() => {
     const appWindow = window as FunnelWindow;
     const request = () => setRequested(true);
-    const queue = (location: string, message?: string, trigger?: HTMLElement | null, confirmedPc?: ConfirmedPcContext) => {
-      (appWindow.__waFunnelQueue ||= []).push({ location, message, trigger, confirmedPc });
+    const queue = (location: string, message?: string, trigger?: HTMLElement | null, confirmedPc?: ConfirmedPcContext, diagnosis?: TriageLead) => {
+      (appWindow.__waFunnelQueue ||= []).push({ location, message, trigger, confirmedPc, diagnosis });
       request();
     };
 
@@ -132,7 +133,7 @@ export function WhatsAppFunnelOnDemand() {
     const onOpen = (event: Event) => {
       if (appWindow.__waFunnelBridgeReady) return;
       const detail = (event as CustomEvent<FunnelIntent>).detail || {};
-      queue(detail.location || "programmatic", detail.message, detail.trigger, detail.confirmedPc);
+      queue(detail.location || "programmatic", detail.message, detail.trigger, detail.confirmedPc, detail.diagnosis);
     };
 
     const onHashChange = () => {

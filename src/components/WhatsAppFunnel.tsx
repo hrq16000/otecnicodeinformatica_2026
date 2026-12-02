@@ -101,6 +101,11 @@ import {
   validateStep,
 } from "@/lib/funnel/triageMachine";
 import { setErrorContext } from "@/lib/errorReporter";
+import {
+  buildDiagnosisMessage, buildReviewedWhatsAppUrl, clearTriageLead, leadSummary,
+  suggestedSymptomId, validateTriageLead,
+} from "../../js/funnel-bridge.js";
+import type { TriageLead } from "@/lib/funnel/triageLead";
 
 
 const WA_HOSTS = ["wa.me", "api.whatsapp.com"];
@@ -196,6 +201,20 @@ function applyEntryPreset(a: TriageAnswers, preset: TriagePreset | null, pc?: Co
   return next;
 }
 
+// Nunca inferir equipamento, modalidade ou preço pelo diagnóstico. A sugestão
+// só completa sintoma ausente depois de o visitante escolher PC residencial.
+function applyDiagnosisPreset(a: TriageAnswers, lead: TriageLead | null): TriageAnswers {
+  if (!lead || a.customerType !== "residential" || a.equipment !== "pc" || a.symptom) return a;
+  const symptom = suggestedSymptomId(lead.servicoId);
+  return symptom && getEquipment("pc")?.symptomField.options?.some((o) => o.value === symptom)
+    ? { ...a, symptom } : a;
+}
+
+function matchingDiagnosis(a: TriageAnswers, lead: TriageLead | null): TriageLead | null {
+  return lead && a.customerType === "residential" && a.equipment === "pc" &&
+    !!a.symptom && suggestedSymptomId(lead.servicoId) === a.symptom ? lead : null;
+}
+
 /**
  * Preserva somente parâmetros de atribuição autorizados retornados por readUtms;
  * nunca copia query strings livres ou dados pessoais para a mensagem.
@@ -217,14 +236,16 @@ function buildFinalWhatsAppMessage({
   presetMessage,
   route,
   coleta,
+  diagnosis,
 }: {
   answers: TriageAnswers;
   triageId: string;
   originUrl?: string;
   originLocation: string;
   presetMessage?: string | null;
-  route: string;
+  route: ReturnType<typeof getPricingRules>["route"];
   coleta: ColetaGateState;
+  diagnosis?: TriageLead | null;
 }): string {
   const base = buildWhatsAppMessage(answers, triageId, originUrl);
   const logistica =
@@ -238,7 +259,13 @@ function buildFinalWhatsAppMessage({
         ].join("\n")
       : "";
   const withLogistica = `${base}\n*CTA de origem:* ${originLocation}${logistica}`;
-  return presetMessage ? `${presetMessage}\n\n---\n${withLogistica}` : withLogistica;
+  const contextual = presetMessage ? `${presetMessage}\n\n---\n${withLogistica}` : withLogistica;
+  const lead = matchingDiagnosis(answers, diagnosis ?? null);
+  const symptomLabel = getEquipment("pc")?.symptomField.options?.find((o) => o.value === answers.symptom)?.label;
+  const prefix = lead && symptomLabel ? buildDiagnosisMessage(lead, {
+    symptomLabel, estimate: getPricingRules(answers).minPrice, route,
+  }) : "";
+  return prefix ? `${prefix}\n\n---\n${contextual}` : contextual;
 }
 
 export const WhatsAppFunnel = () => {
@@ -256,6 +283,9 @@ export const WhatsAppFunnel = () => {
   const [showPreview, setShowPreview] = useState(false);
   const [reviewConfirmed, setReviewConfirmed] = useState(false);
   const [previewCopied, setPreviewCopied] = useState(false);
+  const [diagnosis, setDiagnosis] = useState<TriageLead | null>(null);
+  const [diagnosisNoteEdited, setDiagnosisNoteEdited] = useState(false);
+  const diagnosisRef = useRef<TriageLead | null>(null);
 
   const submittingRef = useRef(false);
   const isTransitioning = useRef(false);
@@ -305,6 +335,13 @@ export const WhatsAppFunnel = () => {
   // ---------- derivations ----------
   const equipment = getEquipment(answers.equipment);
   const rules = useMemo(() => getPricingRules(answers), [answers]);
+  // A observação sugerida não é persistida no rascunho genérico. Se o visitante
+  // editar ou apagar a observação, essa escolha ganha prioridade.
+  const effectiveAnswers = useMemo(() => {
+    const matching = matchingDiagnosis(answers, diagnosis);
+    return matching && !diagnosisNoteEdited && !answers.finalNotes.trim()
+      ? { ...answers, finalNotes: leadSummary(matching) } : answers;
+  }, [answers, diagnosis, diagnosisNoteEdited]);
   const terms = useMemo(() => getTermsForAnswers(answers), [answers]);
   // Ciência dos critérios de aceite/recusa da categoria (Rodada 3X).
   const [criteriosOk, setCriteriosOk] = useState(false);
@@ -313,7 +350,8 @@ export const WhatsAppFunnel = () => {
   // A prévia usa o mesmo builder do envio, incluindo preset contextual e logística.
   const previewMessage = useMemo(
     () => buildFinalWhatsAppMessage({
-      answers,
+      answers: effectiveAnswers,
+      diagnosis,
       triageId: "[gerado após confirmação]",
       originUrl: originUrlRef.current,
       originLocation,
@@ -321,7 +359,7 @@ export const WhatsAppFunnel = () => {
       route: rules.route,
       coleta,
     }),
-    [open, answers, originLocation, presetMessage, pageContext, rules.route, coleta],
+    [open, effectiveAnswers, diagnosis, originLocation, presetMessage, pageContext, rules.route, coleta],
   );
   const canAdvance = useMemo(() => validateStep(step, answers).ok, [step, answers]);
   const steps = useMemo(() => getSteps(answers), [answers]);
@@ -481,7 +519,7 @@ export const WhatsAppFunnel = () => {
         return;
       }
       const branch = resetForCustomerType(answers, value);
-      const next = applyEntryPreset(branch, routePresetRef.current, confirmedPcRef.current);
+      const next = applyDiagnosisPreset(applyEntryPreset(branch, routePresetRef.current, confirmedPcRef.current), diagnosisRef.current);
       commit(next);
       setFunnelBranchContext({ customer_type: value });
       setErrorContext({ funnel_customer_type: value });
@@ -501,7 +539,7 @@ export const WhatsAppFunnel = () => {
   const setEquipment = useCallback(
     (id: EquipmentId) => {
       setInvalidField(null);
-      const next = resetForEquipment(answers, id);
+      const next = applyDiagnosisPreset(resetForEquipment(answers, id), diagnosisRef.current);
       commit(next);
       maybeAutoAdvance(next);
     },
@@ -533,6 +571,10 @@ export const WhatsAppFunnel = () => {
     commit(EMPTY_ANSWERS);
     clearPersisted(STORAGE_KEY);
     clearDeepLinkContext();
+    clearTriageLead(window);
+    diagnosisRef.current = null;
+    setDiagnosis(null);
+    setDiagnosisNoteEdited(false);
     setFallback(null);
     setStep(0);
     setInvalidField(null);
@@ -558,7 +600,7 @@ export const WhatsAppFunnel = () => {
   // ---------- open / close ----------
   const lastOpenRef = useRef(0);
 
-  const openFunnel = useCallback((loc: string, preset?: string, trigger?: HTMLElement | null, confirmedPc?: ConfirmedPcContext) => {
+  const openFunnel = useCallback((loc: string, preset?: string, trigger?: HTMLElement | null, confirmedPc?: ConfirmedPcContext, lead?: TriageLead) => {
     const now = Date.now();
     if (now - lastOpenRef.current < 600) return;
     lastOpenRef.current = now;
@@ -568,8 +610,12 @@ export const WhatsAppFunnel = () => {
     const routePath = window.location.pathname;
     routePresetRef.current = resolveTriagePreset(routePath);
     confirmedPcRef.current = confirmedPc;
+    const safeLead = loc === "home_diagnostico_ia" ? validateTriageLead(lead, routePath) : null;
+    diagnosisRef.current = safeLead;
+    setDiagnosis(safeLead);
+    setDiagnosisNoteEdited(false);
     const restored = answersRef.current;
-    const next = applyEntryPreset(restored, routePresetRef.current, confirmedPc);
+    const next = applyDiagnosisPreset(applyEntryPreset(restored, routePresetRef.current, confirmedPc), safeLead);
     if (next !== restored) {
       answersRef.current = next;
       setAnswers(next);
@@ -654,7 +700,7 @@ export const WhatsAppFunnel = () => {
     const evHandler = (e: Event) => {
       const detail = (e as CustomEvent<FunnelIntent>).detail || {};
       const loc = detail.location || "programmatic";
-      openFunnel(loc, detail.message, detail.trigger, detail.confirmedPc);
+      openFunnel(loc, detail.message, detail.trigger, detail.confirmedPc, detail.diagnosis);
     };
     window.addEventListener("wa-funnel:open", evHandler as EventListener);
     (window as unknown as { __waFunnelBridgeReady?: boolean }).__waFunnelBridgeReady = true;
@@ -664,7 +710,7 @@ export const WhatsAppFunnel = () => {
     if (fila && fila.length) {
       const primeiro = fila[0];
       (window as unknown as { __waFunnelQueue: unknown[] }).__waFunnelQueue = [];
-      openFunnel(primeiro?.location || "float", primeiro?.message, primeiro?.trigger, primeiro?.confirmedPc);
+      openFunnel(primeiro?.location || "float", primeiro?.message, primeiro?.trigger, primeiro?.confirmedPc, primeiro?.diagnosis);
     }
 
 
@@ -903,7 +949,8 @@ export const WhatsAppFunnel = () => {
         modalidade: rules.route,
       });
       const finalMessage = buildFinalWhatsAppMessage({
-        answers,
+        answers: effectiveAnswers,
+        diagnosis,
         triageId,
         originUrl,
         originLocation,
@@ -911,7 +958,13 @@ export const WhatsAppFunnel = () => {
         route: rules.route,
         coleta,
       });
-
+      const url = buildReviewedWhatsAppUrl(finalMessage, reviewConfirmed, getTriageWhatsappNumber());
+      if (!url) {
+        trackFunnelBlocked("whatsapp_unconfigured", answers.equipment);
+        setInvalidMessage("O canal de atendimento está indisponível no momento.");
+        return;
+      }
+      appendUtms(url);
 
       try {
         await recordSubmission({
@@ -928,10 +981,6 @@ export const WhatsAppFunnel = () => {
         console.warn("[triage] submission insert failed", err);
         trackFunnelBlocked("insert_failed", answers.equipment);
       }
-
-      const url = new URL(`https://wa.me/${getTriageWhatsappNumber()}`);
-      url.searchParams.set("text", finalMessage);
-      appendUtms(url);
 
       trackFunnelSubmit({
         ctaLocation: originLocation,
@@ -971,6 +1020,7 @@ export const WhatsAppFunnel = () => {
       } else {
         clearPersisted(STORAGE_KEY);
         clearDeepLinkContext();
+        if (diagnosis) clearTriageLead(window);
         trackTriagePreview("confirm", { equipamento: answers.equipment || undefined });
         setOpen(false);
         // Navega para /obrigado usando o mesmo mecanismo do InstantNavigation.
@@ -985,7 +1035,7 @@ export const WhatsAppFunnel = () => {
     } finally {
       setTimeout(() => { submittingRef.current = false; }, 300);
     }
-  }, [answers, equipment, rules, originLocation, presetMessage, pageContext, sessionId, focusFirstIncomplete, showPreview, reviewConfirmed]);
+  }, [answers, effectiveAnswers, diagnosis, equipment, rules, originLocation, presetMessage, pageContext, sessionId, focusFirstIncomplete, showPreview, reviewConfirmed, coleta]);
 
   const copyMessage = useCallback(async () => {
     if (!fallback) return;
@@ -1418,10 +1468,13 @@ export const WhatsAppFunnel = () => {
                     <Textarea
                       placeholder="Observação adicional (opcional)"
                       rows={2}
-                      value={answers.finalNotes}
+                      value={effectiveAnswers.finalNotes}
                       maxLength={500}
                       aria-label="Observação adicional"
-                      onChange={(e) => commit({ ...answers, finalNotes: e.target.value })}
+                      onChange={(e) => {
+                        setDiagnosisNoteEdited(true);
+                        commit({ ...answers, finalNotes: e.target.value });
+                      }}
                     />
 
                     {/* Prévia da mensagem: o usuário confere exatamente o que
@@ -1461,6 +1514,7 @@ export const WhatsAppFunnel = () => {
                       )}
                     </div>
 
+                    {invalidMessage && <p role="alert" className="text-sm text-destructive">{invalidMessage}</p>}
                     <div className="flex flex-wrap items-center gap-2">
                       <Button variant="outline" size="sm" onClick={back} className="gap-1">
                         <ArrowLeft className="h-4 w-4" /> Voltar

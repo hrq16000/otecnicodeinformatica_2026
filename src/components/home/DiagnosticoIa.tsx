@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import type {
@@ -6,6 +6,7 @@ import type {
   FunnelIntent,
 } from "@/components/WhatsAppFunnelOnDemand";
 import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoLocal";
+import type { TriageLead } from "@/lib/funnel/triageLead";
 
 const MODALIDADE: Record<Resultado["modalidade"], string> = {
   remoto: "Atendimento remoto",
@@ -13,17 +14,6 @@ const MODALIDADE: Record<Resultado["modalidade"], string> = {
   coleta: "Coleta para bancada",
 };
 
-// Somente equivalências exatas do catálogo. A seleção explícita do visitante
-// confirma o equipamento; modalidade, preço e urgência seguem o motor canônico.
-const SINTOMAS: Partial<Record<Resultado["servico"], string>> = {
-  "computador-lento": "virus-lentidao",
-  "computador-nao-liga": "nao-liga-placa",
-  "remocao-de-virus": "virus-lentidao",
-  formatacao: "windows-sistema",
-  "recuperacao-de-dados": "recuperar-arquivos",
-  "upgrade-ssd-ram": "trocar-componente",
-  "conserto-placa": "nao-liga-placa",
-};
 const LOCAL = "home_diagnostico_ia";
 const CONTEXTO =
   "Contexto: atendimento solicitado após a triagem inicial da Home.";
@@ -36,12 +26,43 @@ export function DiagnosticoIa() {
   const [res, setRes] = useState<Resultado | null>(null);
   const [tipo, setTipo] = useState<ConfirmedPcContext["kind"] | "">("");
   const inFlight = useRef(false);
+  const bridgeRef = useRef<typeof import("../../../js/funnel-bridge.js") | null>(null);
+
+  // Reload na mesma aba: restaurar somente a sugestão minimizada, sem
+  // reconstruir o relato. Nenhum import adicional no primeiro acesso vazio.
+  useEffect(() => {
+    try { if (!window.sessionStorage.getItem("triage_lead")) return; }
+    catch { return; }
+    let alive = true;
+    void Promise.all([
+      import("../../../js/funnel-bridge.js"),
+      import("@/lib/diagnosticoLocal"),
+      import("@/lib/diagnosticoCatalogo.js"),
+    ]).then(([bridge, { complete }, { GUIDANCE }]) => {
+      if (!alive || inFlight.current) return;
+      bridgeRef.current = bridge;
+      bridge.installFunnelBridge(window);
+      const lead = bridge.readTriageLead(window);
+      if (!lead) return;
+      const guidance = GUIDANCE[lead.servicoId];
+      setRes(complete({
+        servico: lead.servicoId,
+        motivo: lead.source === "local" ? `Análise local, sem IA: ${guidance.cause}` : guidance.cause,
+        verificacaoSegura: guidance.aiResponse,
+        modalidade: guidance.modality,
+        urgencia: lead.urgencia === "Baixa" ? "baixa" : lead.urgencia === "Média" ? "media" : "alta",
+      }));
+    }).catch(() => { /* sessão não recuperável; triagem manual permanece */ });
+    return () => { alive = false; };
+  }, []);
 
   async function enviar(e: FormEvent) {
     e.preventDefault();
     const texto = descricao.trim();
     if (texto.length < 10 || inFlight.current) return;
     inFlight.current = true;
+    if (bridgeRef.current) bridgeRef.current.clearTriageLead(window);
+    else { try { window.sessionStorage.removeItem("triage_lead"); } catch { /* storage blocked */ } }
     setRelato(texto);
     setCarregando(true);
     setErro(null);
@@ -49,11 +70,15 @@ export function DiagnosticoIa() {
     try {
       // A descrição é transmitida somente ao servidor de análise por POST.
       // Não registrar lead, transcript ou resposta automática neste estágio.
-      const [{ fetchAIDiagnosis }, { diagnosticoLocal, fromHybridDiagnosis }] =
+      const [{ fetchAIDiagnosis }, { diagnosticoLocal, fromHybridDiagnosis }, bridge] =
         await Promise.all([
           import("@/lib/fetchAIDiagnosis.js"),
           import("@/lib/diagnosticoLocal"),
+          import("../../../js/funnel-bridge.js"),
         ]);
+      bridgeRef.current = bridge;
+      bridge.installFunnelBridge(window);
+      bridge.clearTriageLead(window);
       const result = await fetchAIDiagnosis(texto, (symptom, reason) => {
         const fallback = diagnosticoLocal(symptom);
         if (reason === "rate_limit") {
@@ -67,11 +92,18 @@ export function DiagnosticoIa() {
         }
         return fallback;
       });
-      setRes(
-        result && "serviceName" in result
-          ? fromHybridDiagnosis(result)
-          : result,
-      );
+      const hybrid = result && "serviceName" in result ? result : null;
+      const resolved = hybrid ? fromHybridDiagnosis(hybrid) : result as Resultado | null;
+      setRes(resolved);
+      if (resolved) {
+        window.dispatchEvent(new CustomEvent(bridge.DIAGNOSIS_EVENT, {
+          detail: {
+            servicoId: resolved.servico,
+            urgencia: hybrid?.urgency ?? ({ baixa: "Baixa", media: "Média", alta: "Alta" } as const)[resolved.urgencia],
+            source: hybrid ? "ia" : "local",
+          },
+        }));
+      }
     } catch (err) {
       const message = err instanceof Error ? err.message : "";
       // Mensagens conhecidas e estáticas: nunca mostrar payload/stack do gateway.
@@ -89,8 +121,11 @@ export function DiagnosticoIa() {
   }
 
   function continuar(e: MouseEvent<HTMLButtonElement>) {
+    const bridge = bridgeRef.current;
+    const diagnosis: TriageLead | null = res && bridge ? bridge.readTriageLead(window) : null;
     const confirmedPc: ConfirmedPcContext | undefined =
-      res && tipo ? { kind: tipo, symptom: SINTOMAS[res.servico] } : undefined;
+      res && tipo ? { kind: tipo, symptom: bridge?.suggestedSymptomId(res.servico) } : undefined;
+    if (diagnosis) bridge?.syncInlineForm(window, diagnosis);
     // Nenhum texto livre, transcript, motivo ou extração da IA no evento:
     // apenas contexto estático e IDs do catálogo explicitamente confirmados.
     const detail: FunnelIntent = {
@@ -98,6 +133,7 @@ export function DiagnosticoIa() {
       message: CONTEXTO,
       trigger: e.currentTarget,
       ...(confirmedPc ? { confirmedPc } : {}),
+      ...(diagnosis ? { diagnosis } : {}),
     };
     window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail }));
   }
@@ -244,7 +280,8 @@ export function DiagnosticoIa() {
             >
               A descrição pode ser enviada ao provedor de IA para análise. Não
               informe senhas nem dados pessoais. Nesta etapa, não é registrada
-              uma solicitação de atendimento.{" "}
+              uma solicitação de atendimento. Somente a sugestão de serviço e
+              prioridade ficam nesta aba, com validade de até 30 minutos.{" "}
               <a href="/politica-de-privacidade" className="underline">
                 Política de privacidade
               </a>
