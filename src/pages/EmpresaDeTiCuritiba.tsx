@@ -1,3 +1,4 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useEffect, useMemo } from "react";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
@@ -68,7 +69,7 @@ const servicos = [
   {
     icon: HardDrive,
     title: "Manutenção preventiva",
-    desc: "Rotinas para antecipar falhas e reduzir surpresas, no formato pontual ou recorrente sob consulta.",
+    desc: "Rotinas para antecipar falhas e reduzir surpresas, com escopo e condições avaliados por chamado.",
   },
   {
     icon: Printer,
@@ -114,7 +115,6 @@ const relacionados = [
 ];
 
 const EmpresaDeTiCuritiba = () => {
-  const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
   const faqs = useMemo(
     () => [
@@ -124,9 +124,9 @@ const EmpresaDeTiCuritiba = () => {
           "Cuida da parte de tecnologia do seu negócio: manutenção de computadores e notebooks, rede e Wi-Fi, servidores locais, impressoras, backup de dados e segurança. O objetivo é manter a operação funcionando com o mínimo de paradas.",
       },
       {
-        question: "Vocês atendem suporte de TI recorrente ou só emergência?",
+        question: "Vocês atendem manutenção preventiva ou só emergências?",
         answer:
-          "Os dois. Atendemos chamados pontuais quando algo para de funcionar e também manutenção preventiva recorrente sob consulta, que costuma sair mais barato do que resolver tudo no modo emergência.",
+          "Atendemos chamados pontuais e avaliações para manutenção preventiva. O escopo e o valor são definidos após avaliação, sem pressupor contratação recorrente.",
       },
       {
         question: "Atendem empresas de qual porte?",
@@ -147,7 +147,7 @@ const EmpresaDeTiCuritiba = () => {
       {
         question: "O suporte pode ser avulso?",
         answer:
-          "Pode. Muitas empresas começam com um chamado único — uma máquina parada, um usuário sem acesso, a impressora fora da rede — e só depois avaliam um acompanhamento recorrente. Não exigimos vínculo para atender.",
+          "Pode. Muitas empresas começam com um chamado único — uma máquina parada, um usuário sem acesso, a impressora fora da rede — e podem solicitar novas avaliações conforme a necessidade. Não exigimos vínculo para atender.",
       },
       {
         question: "Vocês atendem computadores de funcionários?",
@@ -276,10 +276,10 @@ const EmpresaDeTiCuritiba = () => {
                   asChild
                   onClick={() => trackCTAClick("whatsapp", "empresa_ti_hub_hero")}
                 >
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <EditorialFunnelButton location="empresa_ti_hub_hero" message={`${whatsappMessage} Intenção: avaliar o ambiente de TI da empresa.`}>
                     <MessageCircle className="h-5 w-5" />
                     {EMPRESARIAL_HUB_HERO.ctaPrimario}
-                  </a>
+                  </EditorialFunnelButton>
                 </Button>
                 <Link
                   to={EMPRESARIAL_HUB_HERO.ctaSecundario.to}
@@ -353,7 +353,7 @@ const EmpresaDeTiCuritiba = () => {
                   a rede e as reais necessidades antes de propor qualquer solução. A partir daí,
                   organizamos as prioridades, a manutenção preventiva e a orientação para
                   substituição ou melhoria de equipamentos. Você aprova o escopo antes da execução
-                  e escolhe entre atendimento pontual ou acompanhamento recorrente sob consulta.
+                  e confirma as condições do atendimento conforme a necessidade.
                   Para resolver problemas técnicos específicos do dia a dia, o
                   {" "}
                   <Link to="/servicos/suporte-tecnico-empresarial" className="text-accent underline underline-offset-2">
@@ -389,7 +389,7 @@ const EmpresaDeTiCuritiba = () => {
 
         {/* ═══ Sinais + CTA de meio de página ═══ */}
         <AnimatedSection>
-          <EmpresaSinaisSection whatsappUrl={whatsappUrl} />
+          <EmpresaSinaisSection />
         </AnimatedSection>
 
         {/* ═══ Como funciona em 4 passos ═══ */}
@@ -544,10 +544,10 @@ const EmpresaDeTiCuritiba = () => {
               asChild
               onClick={() => trackCTAClick("whatsapp", "empresa_ti_hub_footer")}
             >
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <EditorialFunnelButton location="empresa_ti_hub_footer" message={`${whatsappMessage} Intenção: conversar sobre a estrutura de TI.`}>
                 <MessageCircle className="h-5 w-5" />
                 Conversar sobre a estrutura de TI
-              </a>
+              </EditorialFunnelButton>
             </Button>
           </div>
         </section>

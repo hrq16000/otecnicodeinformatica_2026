@@ -1,11 +1,10 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useMemo } from "react";
 import { Link } from "@/lib/router-compat";
 import { MessageCircle, CheckCircle, Zap, Shield, Clock, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackCTAClick } from "@/lib/analytics";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
 
-const WHATSAPP_NUMBER = WA_NUMBER;
 
 const benefits = [
   { icon: Clock, text: "Diagnóstico técnico antes do orçamento", description: "Você sabe a causa e o valor antes de autorizar" },
@@ -39,7 +38,8 @@ const headlines: { text: string; path: string }[] = [
 
 export const PainSection = () => {
   const headline = useMemo(() => headlines[Math.floor(Math.random() * headlines.length)], []);
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Meu computador está com problema e preciso de ajuda técnica urgente.")}`;
+  const whatsappMessage = `Olá! ${headline.text} Contexto: ${headline.path}.`;
+
 
   const handleWhatsAppClick = () => {
     trackCTAClick("whatsapp", "pain_section");
@@ -101,10 +101,14 @@ export const PainSection = () => {
             asChild
             onClick={handleWhatsAppClick}
           >
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Resolver problema pelo WhatsApp">
+            <EditorialFunnelButton
+              aria-label="Resolver problema pelo WhatsApp"
+              location="pain_section"
+              message={whatsappMessage}
+            >
               <MessageCircle className="h-5 w-5" />
               Resolver meu problema agora
-            </a>
+            </EditorialFunnelButton>
           </Button>
 
           <p className="text-sm text-muted-foreground mt-4 flex items-center justify-center gap-2">

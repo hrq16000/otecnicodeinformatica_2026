@@ -2,11 +2,10 @@ import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL, VALOR_COLETA_MINIMO_LABEL
 import { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Send, Bot, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { trackCTAClick } from "@/lib/analytics";
 import DOMPurify from "dompurify";
-import { WHATSAPP_NUMBER as WA_NUMBER, SITE_DOMAIN } from "@/lib/siteConfig";
-
-const WHATSAPP_NUMBER = WA_NUMBER;
+import { commercialConfig } from "@/lib/config/commercial";
+import { SITE_DOMAIN } from "@/lib/siteConfig";
+import type { ConfirmedPcContext } from "@/components/WhatsAppFunnelOnDemand";
 
 // Fluxo do chatbot com triagem profissional completa
 const chatFlow = {
@@ -84,7 +83,7 @@ const chatFlow = {
 
   // ===== CLASSIFICAÇÃO POR COMPLEXIDADE =====
   triagem_lentidao: {
-    mensagem: `**Computador lento** — vamos classificar a complexidade:\n\n📋 **Perguntas rápidas:**\n• Há quanto tempo o equipamento está assim?\n• Qual a idade do equipamento?\n• Já tentou alguma solução?\n\n🟢 **Classificação provável: SIMPLES**\nGeralmente resolvido com limpeza de sistema, upgrade SSD ou otimização.\n\n**💰 Valores:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Upgrade SSD (mão de obra): a partir de R$ 80\n\nComo prefere ser atendido?`,
+    mensagem: `**Computador lento** — vamos classificar a complexidade:\n\n📋 **Perguntas rápidas:**\n• Há quanto tempo o equipamento está assim?\n• Qual a idade do equipamento?\n• Já tentou alguma solução?\n\n🟢 **Classificação provável: SIMPLES**\nGeralmente resolvido com limpeza de sistema, upgrade SSD ou otimização.\n\n**💰 Valores:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Upgrade SSD: orçamento após avaliação\n\nComo prefere ser atendido?`,
     opcoes: [
       { label: "Agendar visita presencial", proximo: "perguntas_obrigatorias" },
       { label: "Tentar suporte remoto", proximo: "suporte_remoto" },
@@ -108,7 +107,7 @@ const chatFlow = {
   },
 
   triagem_hardware_grave: {
-    mensagem: `**Equipamento não liga / reinicia** — isso pode ser:\n\n🟡 **Médio:** Fonte defeituosa, carregador ruim, memória solta\n🔴 **Complexo:** Placa mãe com curto, capacitor queimado, GPU danificada\n\n⚠️ **Importante:** Só o diagnóstico profissional diferencia um problema de R$ 100 de um de R$ 800.\n\n**💰 Diagnóstico:** ${VALOR_DIAGNOSTICO_LABEL} (abatido do reparo se aprovado)\n**Pré-aprovado:** até ${VALOR_COLETA_MINIMO_LABEL} (reparos dentro desse valor são executados automaticamente)\n\nComo prefere proceder?`,
+    mensagem: `**Equipamento não liga / reinicia** — isso pode ser:\n\n🟡 **Médio:** Fonte defeituosa, carregador ruim, memória solta\n🔴 **Complexo:** Placa mãe com curto, capacitor queimado, GPU danificada\n\n⚠️ **Importante:** Só o diagnóstico profissional diferencia um problema de R$ 100 de um de R$ 800.\n\n**💰 Diagnóstico:** ${VALOR_DIAGNOSTICO_LABEL} \n**Coleta:** mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}, conforme modalidade e aceite. Nenhum serviço é executado sem aprovação prévia do valor.\n\nComo prefere proceder?`,
     opcoes: [
       { label: "Visita diagnóstica no local", proximo: "perguntas_obrigatorias" },
       { label: "Coleta para bancada", proximo: "perguntas_coleta" },
@@ -116,7 +115,7 @@ const chatFlow = {
   },
 
   triagem_upgrade: {
-    mensagem: "**Upgrade de componentes:**\n\n🟢 **SIMPLES** — Instalação de SSD, memória RAM\n\n⚠️ **ATENÇÃO:** Instalar peças incompatíveis pode causar **curto-circuito** e danos permanentes. Sempre consulte um técnico antes de comprar.\n\n**💰 Mão de obra:**\n• Upgrade SSD: a partir de R$ 80\n• Upgrade RAM: a partir de R$ 60\n• Combo SSD + RAM: a partir de R$ 120\n\nPeças por conta do cliente ou fornecemos com nota fiscal.",
+    mensagem: "**Upgrade de componentes:**\n\n🟢 **SIMPLES** — Instalação de SSD, memória RAM\n\n⚠️ **ATENÇÃO:** Instalar peças incompatíveis pode causar **curto-circuito** e danos permanentes. Sempre consulte um técnico antes de comprar.\n\n**💰 Mão de obra:**\n• Upgrade SSD, RAM ou ambos: orçamento conforme compatibilidade, escopo e peças, com aprovação prévia.\n\nPeças por conta do cliente ou fornecemos com nota fiscal.",
     opcoes: [
       { label: "Agendar upgrade", proximo: "perguntas_obrigatorias" },
       { label: "Consultar compatibilidade antes", proximo: "whatsapp_upgrade" },
@@ -214,7 +213,7 @@ const chatFlow = {
 
   // ===== PERGUNTAS OBRIGATÓRIAS =====
   perguntas_obrigatorias: {
-    mensagem: `Para agendar, precisamos de algumas informações:\n\n📋 **Dados obrigatórios:**\n• Seu nome completo\n• Endereço com bairro e cidade\n• Marca e modelo do equipamento\n• Idade do equipamento (novo/usado)\n• Descrição detalhada do problema\n• Preferência de data/horário\n\n📸 **Se possível, envie também:**\n• Fotos ou vídeo do problema\n• Histórico de reparos anteriores\n\n**💰 Política:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Diagnóstico é pago e abatido do reparo\n• Não existe atendimento sem compromisso presencial`,
+    mensagem: `Para agendar, precisamos de algumas informações:\n\n📋 **Dados obrigatórios:**\n• Seu nome completo\n• Endereço com bairro e cidade\n• Marca e modelo do equipamento\n• Idade do equipamento (novo/usado)\n• Descrição detalhada do problema\n• Preferência de data/horário\n\n📸 **Se possível, envie também:**\n• Fotos ou vídeo do problema\n• Histórico de reparos anteriores\n\n**💰 Política:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Diagnóstico é uma etapa paga, com valor e condições informados antes da execução\n• Não existe atendimento sem compromisso presencial`,
     opcoes: [
       { label: "Enviar dados pelo WhatsApp", proximo: "whatsapp_visita" },
     ]
@@ -236,14 +235,14 @@ const chatFlow = {
   },
 
   diagnostico_coleta: {
-    mensagem: `**Diagnóstico com Coleta**\n\n📋 **Como funciona:**\n• Buscamos seu equipamento em casa\n• Diagnóstico completo em laboratório\n• Reparos compatíveis dentro do mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}\n• Acima do mínimo = consultamos antes\n• Coleta + entrega inclusas\n\n⚠️ **Em caso de desistência:**\nTaxa de diagnóstico: ${VALOR_DIAGNOSTICO_LABEL}\n\n📸 **Precisamos de:** fotos/vídeo do defeito, marca e modelo, endereço completo.`,
+    mensagem: `**Diagnóstico com Coleta**\n\n📋 **Como funciona:**\n• Buscamos seu equipamento em casa\n• Diagnóstico completo em laboratório\n• Reparos compatíveis dentro do mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}\n• Acima do mínimo = consultamos antes\n• Coleta e entrega conforme região e tipo de equipamento\n\n⚠️ **Em caso de desistência:**\nTaxa de diagnóstico: ${VALOR_DIAGNOSTICO_LABEL}\n\n📸 **Precisamos de:** fotos/vídeo do defeito, marca e modelo, endereço completo.`,
     opcoes: [
       { label: "Agendar coleta pelo WhatsApp", proximo: "whatsapp_coleta" },
     ]
   },
 
   precos: {
-    mensagem: `**Tabela de Preços Resumida**\n\n💻 **Visita técnica:**\n${NOTA_VISITA_PRESENCIAL}\n\n🔧 **Formatação:** a partir de R$ 150\n🛡️ **Remoção de Vírus:** a partir de R$ 99,99\n💾 **Upgrade SSD:** a partir de R$ 80 (mão de obra)\n📦 **Diagnóstico com Coleta:** ${VALOR_DIAGNOSTICO_LABEL} (abatido do reparo)\n🖥️ **Suporte remoto:** ${REGRA_SUPORTE_REMOTO}\n\n⚠️ **NÃO existe atendimento sem compromisso presencial.** Estimativas via WhatsApp são aproximadas.`,
+    mensagem: `**Tabela de Preços Resumida**\n\n💻 **Visita técnica:**\n${NOTA_VISITA_PRESENCIAL}\n\n🔧 **Formatação:** a partir de R$ 150\n🛡️ **Remoção de Vírus:** a partir de R$ 99,99\n💾 **Upgrade SSD:** orçamento após avaliação\n📦 **Diagnóstico com Coleta:** ${VALOR_DIAGNOSTICO_LABEL}\n🖥️ **Suporte remoto:** ${REGRA_SUPORTE_REMOTO}\n\n⚠️ **NÃO existe atendimento sem compromisso presencial.** Estimativas via WhatsApp são aproximadas.`,
     opcoes: [
       { label: "Ver tabela completa no site", proximo: "link_precos" },
       { label: "Quero agendar um serviço", proximo: "tipo_equipamento" },
@@ -271,7 +270,7 @@ const chatFlow = {
   },
 
   duvida_diagnostico: {
-    mensagem: "**Por que o diagnóstico é pago?**\n\n🔍 O diagnóstico envolve:\n• Tempo técnico dedicado (30 min a várias horas)\n• Ferramentas profissionais (multímetro, fonte de teste, etc.)\n• Conhecimento especializado\n• Responsabilidade técnica\n\n💡 **Sem diagnóstico correto:**\n• Peças trocadas desnecessariamente\n• Risco de piorar o problema\n• Gasto duplo ou triplo\n\n✅ **O valor do diagnóstico é abatido do reparo** quando aprovado.",
+    mensagem: "**Por que o diagnóstico é pago?**\n\n🔍 O diagnóstico envolve:\n• Tempo técnico dedicado (30 min a várias horas)\n• Ferramentas profissionais (multímetro, fonte de teste, etc.)\n• Conhecimento especializado\n• Responsabilidade técnica\n\n💡 **Sem diagnóstico correto:**\n• Peças trocadas desnecessariamente\n• Risco de piorar o problema\n• Gasto duplo ou triplo\n\n✅ **O valor e as condições do diagnóstico são informados antes da execução.**",
     opcoes: [
       { label: "Entendi, quero agendar", proximo: "tipo_equipamento" },
       { label: "Ler mais no site", proximo: "link_diagnostico" },
@@ -287,7 +286,7 @@ const chatFlow = {
   },
 
   garantia: {
-    mensagem: "**A garantia é registrada por escrito, conforme o serviço executado.** ✅\n\n• Mão de obra: 90 dias sobre o ponto reparado\n• Peças: garantia do fabricante\n• Nota fiscal emitida\n\nSe tiver qualquer problema no período de garantia, voltamos sem custo adicional.",
+    mensagem: `**Garantia do serviço**\n\n${commercialConfig.policies.garantia}`,
     opcoes: [
       { label: "Quero agendar um serviço", proximo: "tipo_equipamento" },
       { label: "Falar com técnico", proximo: "whatsapp_geral" },
@@ -295,7 +294,7 @@ const chatFlow = {
   },
 
   pagamento: {
-    mensagem: "**Formas de pagamento aceitas:**\n\n• PIX (preferencial)\n• Dinheiro\n• Cartão de débito\n• Cartão de crédito\n• Faturado (empresas com contrato)\n\n💡 Pagamento após conclusão do serviço.",
+    mensagem: `**Formas de pagamento aceitas:**\n\n${commercialConfig.policies.pagamentos}\n\n${commercialConfig.policies.faturamento}`,
     opcoes: [
       { label: "Quero agendar um serviço", proximo: "tipo_equipamento" },
       { label: "Voltar ao início", proximo: "inicio" },
@@ -347,6 +346,11 @@ const chatFlow = {
 
 type ChatFlowKey = keyof typeof chatFlow;
 
+// Compartilha o espaço de segurança do CTA flutuante sem sobrepor suas ações.
+const assistantBase = "max(var(--assistant-base, 6rem), var(--consent-banner-h, 0px) + 24px)";
+const assistantBottom = `calc(${assistantBase} + 4.5rem + env(safe-area-inset-bottom, 0px))`;
+const panelBottom = `calc(${assistantBase} + 9rem + env(safe-area-inset-bottom, 0px))`;
+
 interface Mensagem {
   tipo: "bot" | "user";
   texto: string;
@@ -359,6 +363,7 @@ export const WhatsAppChatbot = () => {
   const [mensagens, setMensagens] = useState<Mensagem[]>([]);
   const [estadoAtual, setEstadoAtual] = useState<ChatFlowKey>("inicio");
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const confirmedPcRef = useRef<ConfirmedPcContext | undefined>(undefined);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -391,22 +396,41 @@ export const WhatsAppChatbot = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [mensagens]);
 
-  const handleOpcaoClick = (opcao: { label: string; proximo: string }) => {
+  const handleOpcaoClick = (opcao: { label: string; proximo: string }, trigger: HTMLButtonElement) => {
     const proximoEstado = chatFlow[opcao.proximo as ChatFlowKey];
+    if (["inicio", "tipo_equipamento", "problema_tv", "problema_rede", "outro_equipamento"].includes(opcao.proximo)) {
+      confirmedPcRef.current = undefined;
+    } else if (opcao.proximo === "problema_desktop" || opcao.proximo === "problema_notebook") {
+      confirmedPcRef.current = { kind: opcao.proximo === "problema_desktop" ? "desktop" : "notebook" };
+    } else if (confirmedPcRef.current) {
+      // Mapeia apenas escolhas inequívocas para os valores do catálogo atual.
+      const symptoms: Record<string, string> = {
+        triagem_lentidao: "virus-lentidao", triagem_virus: "virus-lentidao",
+        triagem_tela: "tela-teclado-bateria", triagem_upgrade: "trocar-componente",
+      };
+      if (symptoms[opcao.proximo]) confirmedPcRef.current = { ...confirmedPcRef.current, symptom: symptoms[opcao.proximo] };
+    }
+
+    // A saída do assistente é uma intenção de triagem, não um link externo.
+    // Mantém as escolhas anteriores disponíveis para a revisão e para retornar
+    // ao assistente se o visitante fechar o funil.
+    if (proximoEstado && 'redirect' in proximoEstado && proximoEstado.redirect) {
+      const escolhas = [...mensagens.filter((msg) => msg.tipo === "user").map((msg) => msg.texto), opcao.label];
+      // O restante dos templates legados contém placeholders e afirmações ainda
+      // não confirmadas. O funil canônico coleta os dados reais, sem duplicá-los.
+      const intencao = proximoEstado.mensagem.split("\n\n", 1)[0];
+      const message = `${intencao}\n\nEscolhas no assistente:\n${escolhas.map((label) => `• ${label}`).join("\n")}`;
+      window.dispatchEvent(new CustomEvent("wa-funnel:open", {
+        detail: { location: `chatbot_${opcao.proximo}`, message, trigger, confirmedPc: confirmedPcRef.current },
+      }));
+      return;
+    }
     
     // Adiciona resposta do usuário
     setMensagens(prev => [...prev.slice(0, -1), 
       { ...prev[prev.length - 1], opcoes: undefined },
       { tipo: "user", texto: opcao.label }
     ]);
-
-    // Verifica se é redirect para WhatsApp
-    if (proximoEstado && 'redirect' in proximoEstado && proximoEstado.redirect) {
-      trackCTAClick("whatsapp", `chatbot_${opcao.proximo}`);
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(proximoEstado.mensagem)}`;
-      window.open(url, "_blank");
-      return;
-    }
 
     // Adiciona resposta do bot após delay
     setTimeout(() => {
@@ -422,6 +446,7 @@ export const WhatsAppChatbot = () => {
   };
 
   const reiniciarChat = () => {
+    confirmedPcRef.current = undefined;
     setMensagens([]);
     setEstadoAtual("inicio");
     const estadoInicial = chatFlow.inicio;
@@ -446,7 +471,7 @@ export const WhatsAppChatbot = () => {
     <>
       {/* Chat Widget */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[70vh] bg-background rounded-xl shadow-2xl border border-border overflow-hidden animate-in slide-in-from-bottom-5 duration-300 flex flex-col">
+        <div id="oti-assistant-panel" className="fixed right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 [--assistant-base:6rem] sm:[--assistant-base:1.5rem] bg-background rounded-xl shadow-2xl border border-border overflow-hidden animate-in slide-in-from-bottom-5 duration-300 flex flex-col" style={{ bottom: panelBottom, maxHeight: `min(70dvh, calc(100dvh - ${panelBottom} - 1rem))` }}>
           {/* Header */}
           <div className="bg-whatsapp p-4 text-white flex-shrink-0">
             <div className="flex items-center justify-between">
@@ -477,7 +502,7 @@ export const WhatsAppChatbot = () => {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-[200px] max-h-[400px]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-0 max-h-[400px]">
             {mensagens.map((msg, index) => (
               <div key={index} className={`flex ${msg.tipo === "user" ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[85%] ${msg.tipo === "user" ? "order-1" : ""}`}>
@@ -512,7 +537,7 @@ export const WhatsAppChatbot = () => {
                       {msg.opcoes.map((opcao, i) => (
                         <button
                           key={i}
-                          onClick={() => handleOpcaoClick(opcao)}
+                          onClick={(event) => handleOpcaoClick(opcao, event.currentTarget)}
                           className="w-full text-left p-3 bg-background border border-border rounded-lg hover:border-accent hover:bg-accent/5 transition-all group flex items-center justify-between"
                         >
                           <span className="text-sm text-foreground">{opcao.label}</span>
@@ -537,7 +562,7 @@ export const WhatsAppChatbot = () => {
       )}
 
       {/* Toggle Button with Label */}
-      <div className="fixed bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end gap-2">
+      <div className="fixed right-4 sm:right-6 z-50 flex flex-col items-end gap-2 [--assistant-base:6rem] sm:[--assistant-base:1.5rem]" style={{ bottom: assistantBottom }}>
         {!isOpen && (
           <div className="bg-background border border-border rounded-lg px-3 py-2 shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-300">
             <p className="text-xs font-medium text-foreground whitespace-nowrap">
@@ -553,7 +578,9 @@ export const WhatsAppChatbot = () => {
           className={`bg-whatsapp hover:bg-whatsapp-hover text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 ${
             !isOpen ? "" : ""
           }`}
-          aria-label="Abrir assistente virtual"
+          aria-label={isOpen ? "Fechar assistente virtual" : "Abrir assistente virtual"}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? "oti-assistant-panel" : undefined}
         >
           {isOpen ? (
             <X className="h-7 w-7" />

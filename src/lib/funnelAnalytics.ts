@@ -5,6 +5,7 @@
  * (Supabase) para alimentar o dashboard admin por bairro/serviço.
  */
 import { readUtms } from "./utmCapture";
+import { readConsent } from "./consentStore";
 import { readAttribution } from "./attribution";
 import { getSessionId } from "./funnelSubmission";
 import {
@@ -46,7 +47,7 @@ function getDeviceContext() {
 }
 
 function gtag(): GtagFn | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined" || readConsent()?.analytics !== true) return null;
   const g = (window as unknown as { gtag?: GtagFn }).gtag;
   return typeof g === "function" ? g : null;
 }
@@ -146,7 +147,8 @@ export const BLOCKED_TELEMETRY_KEYS = [
   "descricao", "description", "biz-descricao", "detalhes", "observacao", "final_notes",
   "mensagem", "message", "wa_message", "text",
   "telefone", "phone", "whatsapp", "email",
-  "endereco", "address", "rua", "numero", "complemento", "cep",
+  "endereco", "address", "rua", "numero", "complemento", "cep", "bairro", "neighborhood",
+  "origin_url", "originurl", "triage_id", "triageid",
   "lat", "lng", "latitude", "longitude", "ip",
   "marca", "modelo", "serial", "patrimonio",
   "foto", "fotos", "photo", "photos",
@@ -164,6 +166,7 @@ export function sanitizeTelemetry(input: Record<string, unknown>): Record<string
     if (BLOCKED_SET.has(k.toLowerCase())) continue;
     if (v === undefined || v === null) continue;
     if (typeof v === "string") {
+      if (/@|https?:\/\/|(?:\d[ .()+-]*){10,}|[?&](?:email|telefone|phone|nome)=/i.test(v)) continue;
       out[k] = v.length > MAX_VALUE_LEN ? v.slice(0, MAX_VALUE_LEN) : v;
       continue;
     }
@@ -187,12 +190,13 @@ export function track(name: string, params: Record<string, unknown> = {}) {
   if (typeof window !== "undefined") {
     window.__waFunnelEvents = window.__waFunnelEvents || [];
     window.__waFunnelEvents.push({ name, payload });
+    if (window.__waFunnelEvents.length > 200) window.__waFunnelEvents.shift();
   }
   g?.("event", name, payload);
   // Espelho no sink de observabilidade (fail-closed: só sai se houver env).
-  if (name === "wa_click" || name === "call_click" || name === "funnel_open") {
+  if (readConsent()?.analytics === true && (name === "wa_click" || name === "call_click" || name === "funnel_open")) {
     void import("@/lib/observability").then(({ registrarEtapaFunil }) =>
-      registrarEtapaFunil(name, {
+      readConsent()?.analytics === true && registrarEtapaFunil(name, {
         "funnel.path": String(payload.path ?? ""),
         "funnel.cta_position": String(payload.cta_position ?? ""),
         "funnel.variant": String(payload.variant ?? ""),
@@ -500,7 +504,7 @@ function registrarConversaoClique(
     return;
   }
   persistClickEvent(eventType, location, ctx, extra);
-  if (eventType === "wa_click") {
+  if (eventType === "wa_click" && readConsent()?.analytics === true) {
     window.__lovableEvents?.track?.("project.whatsapp_opened", {
       route_family: buildRouteContext().route_family,
     });
@@ -619,10 +623,11 @@ export const trackCtaVisible = (params: {
 
 
 /**
- * Qualificação curta (nome, bairro, urgência e sintoma) enviada imediatamente
- * antes de abrir o WhatsApp. Envia ao GA4 e ao buffer global de observabilidade
- * (`window.__APP_ERRORS__` / evento `app:error` — consumido pelo Sentry quando
- * habilitado). Não inclui telefone nem qualquer contato direto.
+ * Qualificação curta enviada antes de abrir o WhatsApp.
+ * GA4, Sentry e eventos globais recebem somente indicadores de preenchimento
+ * e dimensões categóricas. Nome, bairro, ID da triagem e URL completa de origem
+ * permanecem fora da telemetria; os dados necessários seguem apenas no registro
+ * privado da solicitação e na mensagem revisada pelo visitante.
  */
 export const trackFunnelQualification = (params: {
   nome?: string;
@@ -631,21 +636,17 @@ export const trackFunnelQualification = (params: {
   sintoma?: string | null;
   categoria?: string | null;
   modalidade?: string | null;
-  triageId?: string;
-  originUrl?: string;
 }) => {
-  const payload = {
-    // nome não é enviado em claro ao analytics: só o indicador de preenchimento.
+  const payload = sanitizeTelemetry({
     has_nome: Boolean(params.nome?.trim()),
-    bairro: params.bairro?.trim() || "unknown",
+    has_bairro: Boolean(params.bairro?.trim()),
     urgencia: params.urgencia || "unknown",
     sintoma: params.sintoma || "unknown",
     categoria: params.categoria || "unknown",
     modalidade: params.modalidade || "unknown",
-    triage_id: params.triageId || "unknown",
-    origin_url: params.originUrl || "unknown",
-  };
+  });
   track("wa_funnel_qualification", payload);
+  if (readConsent()?.analytics !== true) return;
   try {
     const w = window as unknown as {
       Sentry?: { addBreadcrumb?: (b: Record<string, unknown>) => void };
@@ -655,10 +656,10 @@ export const trackFunnelQualification = (params: {
       category: "funnel",
       level: "info",
       message: "wa_funnel_qualification",
-      data: sanitizeTelemetry(payload),
+      data: payload,
     });
     w.__APP_ERRORS__ = w.__APP_ERRORS__ || [];
-    w.__APP_ERRORS__.push({ kind: "funnel_qualification", ...sanitizeTelemetry(payload), ts: Date.now() });
+    w.__APP_ERRORS__.push({ kind: "funnel_qualification", ...payload, ts: Date.now() });
     window.dispatchEvent(
       new CustomEvent("app:funnel-qualification", { detail: payload }),
     );

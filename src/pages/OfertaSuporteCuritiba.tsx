@@ -1,3 +1,4 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useEffect } from "react";
 import {
   ArrowRight,
@@ -21,7 +22,7 @@ import { PageSEO } from "@/components/PageSEO";
 import { TrustStrip } from "@/components/TrustStrip";
 import { commercialConfig } from "@/lib/config/commercial";
 import { trackPageView } from "@/lib/analytics";
-import { absoluteUrl, whatsappLink } from "@/lib/siteConfig";
+import { absoluteUrl } from "@/lib/siteConfig";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 
 const PATH = "/oferta-suporte-curitiba";
@@ -120,9 +121,9 @@ const cities = [
 ];
 
 function OfertaSuporteCuritiba() {
-  const whatsappMessage =
-    "Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nQuero consultar a compatibilidade do meu problema, se o atendimento indicado é remoto ou presencial, cobertura e disponibilidade.";
-  const whatsappHref = whatsappLink(whatsappMessage);
+  const whatsappMessage = (intent: string) =>
+    `Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nIntenção inicial: ${intent}. A triagem confirma compatibilidade, modalidade, cobertura e disponibilidade; esta intenção não substitui suas respostas.`;
+
 
   useEffect(() => {
     trackPageView(PATH, "Oferta de suporte Curitiba e RMC");
@@ -155,7 +156,7 @@ function OfertaSuporteCuritiba() {
           { name: "Suporte Curitiba e RMC", path: PATH },
         ]}
       />
-      <Header />
+      <Header editorialContext="Oferta de suporte Curitiba e RMC" />
       <Breadcrumbs
         items={[
           { label: "Atendimento", href: "/atendimento" },
@@ -203,19 +204,15 @@ function OfertaSuporteCuritiba() {
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cta-location="oferta_suporte_curitiba_hero"
-                    data-wa-funnel="required"
-                    data-wa-message={whatsappMessage}
+                  <EditorialFunnelButton
+                    location="oferta_suporte_curitiba_hero"
+                    message={whatsappMessage("entender o problema e avaliar a modalidade adequada")}
                     className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-[0_14px_35px_rgba(13,148,136,0.24)] transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
                   >
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                     Falar com um técnico
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  </EditorialFunnelButton>
                   <a
                     href="#modalidades"
                     className="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/30 bg-white/5 px-7 py-4 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
@@ -270,7 +267,7 @@ function OfertaSuporteCuritiba() {
                       {remote.priceLabel}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                      Cobrança somente se o problema compatível for resolvido dentro do limite.
+                      Você só paga {remote.priceLabel} se o problema compatível for resolvido em até {remote.maxResolutionMinutes} minutos, contados do início da sessão autorizada. Se não houver resolução nesse prazo, a sessão é encerrada sem cobrança.
                     </p>
                   </div>
 
@@ -382,18 +379,14 @@ function OfertaSuporteCuritiba() {
                   ))}
                 </ul>
 
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-location="oferta_suporte_curitiba_remoto"
-                  data-wa-funnel="required"
-                  data-wa-message={whatsappMessage}
+                <EditorialFunnelButton
+                  location="oferta_suporte_curitiba_remoto"
+                  message={whatsappMessage("consultar suporte remoto")}
                   className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-sky-700 px-5 py-3.5 font-bold text-sky-800 transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
                 >
                   Consultar suporte remoto
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </EditorialFunnelButton>
               </article>
 
               <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-800 bg-[#0b1c2b] p-6 text-white shadow-[0_18px_55px_rgba(15,23,42,0.16)] transition-transform motion-safe:hover:-translate-y-1 sm:p-8">
@@ -445,22 +438,18 @@ function OfertaSuporteCuritiba() {
                   ))}
                 </ul>
 
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-location="oferta_suporte_curitiba_presencial"
-                  data-wa-funnel="required"
-                  data-wa-message={whatsappMessage}
+                <EditorialFunnelButton
+                  location="oferta_suporte_curitiba_presencial"
+                  message={whatsappMessage("consultar visita técnica presencial no endereço")}
                   className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3.5 font-bold text-slate-950 transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1c2b]"
                 >
                   Consultar visita técnica
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </EditorialFunnelButton>
               </article>
             </div>
 
-            <p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-slate-500">
+            <p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-slate-600">
               {policy.pricingDisclaimer}
             </p>
           </div>
@@ -546,18 +535,14 @@ function OfertaSuporteCuritiba() {
                 deslocamento. Não há promessa de chegada imediata ou disponibilidade garantida em
                 todos os locais.
               </p>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta-location="oferta_suporte_curitiba_cobertura"
-                data-wa-funnel="required"
-                data-wa-message={whatsappMessage}
+              <EditorialFunnelButton
+                location="oferta_suporte_curitiba_cobertura"
+                message={whatsappMessage("consultar cobertura e deslocamento para minha cidade ou bairro")}
                 className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Consultar minha região
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </EditorialFunnelButton>
             </div>
 
             <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.07)] sm:p-8">
@@ -633,19 +618,15 @@ function OfertaSuporteCuritiba() {
               Fale com a equipe para consultar compatibilidade, cobertura e disponibilidade. Você
               recebe as condições antes de decidir.
             </p>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta-location="oferta_suporte_curitiba_final"
-              data-wa-funnel="required"
-              data-wa-message={whatsappMessage}
+            <EditorialFunnelButton
+              location="oferta_suporte_curitiba_final"
+              message={whatsappMessage("iniciar a triagem e confirmar a modalidade adequada")}
               className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               Consultar pelo WhatsApp
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </EditorialFunnelButton>
           </div>
         </section>
 
@@ -672,7 +653,7 @@ function OfertaSuporteCuritiba() {
           </p>
         </section>
       </main>
-      <Footer />
+      <Footer editorialContext="Oferta de suporte Curitiba e RMC" />
     </div>
   );
 }

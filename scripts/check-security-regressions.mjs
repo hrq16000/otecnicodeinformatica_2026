@@ -8,14 +8,14 @@
  *                                                 → GRANT EXECUTE de função definer
  *                                                   administrativa para anon/authenticated
  *
- * Varredura estática do repositório (src/, supabase/, scripts/), sem rede.
+ * Varredura estática do repositório (src/, api/, supabase/, scripts/), sem rede.
  * Uso: node scripts/check-security-regressions.mjs
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 
 const ROOT = process.cwd();
-const DIRS = ["src", "supabase", "scripts"];
+const DIRS = ["src", "api", "supabase", "scripts"];
 const IGNORAR = new Set(["node_modules", "dist", ".output", ".nitro", "__snapshots__"]);
 const EXT = new Set([".ts", ".tsx", ".js", ".mjs", ".sql", ".json"]);
 
