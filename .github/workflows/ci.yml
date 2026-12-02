@@ -193,13 +193,17 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.2
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
+      # A imagem Playwright não inclui unzip, exigido por setup-bun@v2.
+      # Instalação oficial via npm, isolada do projeto e sem apt/sudo.
+      - name: Install Bun 1.4.2 (npm, sem unzip)
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          test "$("$RUNNER_TEMP/oti-bun/bin/bun" --version)" = "1.4.2"
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
       - name: Install deps
         run: npm ci --no-audit --no-fund
       # A imagem fornece Chromium e WebKit, inclusive o perfil iPhone 13.
