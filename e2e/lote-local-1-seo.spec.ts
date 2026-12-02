@@ -48,12 +48,12 @@ function carregarSitemap(): Set<string> {
   if (sitemapPaths) return sitemapPaths;
   const paths = new Set<string>();
   const arquivos = existsSync(PUBLIC_DIR)
-    ? readdirSync(PUBLIC_DIR).filter((f) => /^sitemap.*\\.xml$/.test(f) && !/images|news|index/.test(f))
+    ? readdirSync(PUBLIC_DIR).filter((f) => /^sitemap.*\.xml$/.test(f) && !/images|news|index/.test(f))
     : [];
   for (const arquivo of arquivos) {
-    for (const m of readFileSync(resolve(PUBLIC_DIR, arquivo), "utf8").matchAll(/<loc>([^<]+)<\\/loc>/g)) {
+    for (const m of readFileSync(resolve(PUBLIC_DIR, arquivo), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
       try {
-        paths.add(new URL(m[1]).pathname.replace(/\\/$/, "") || "/");
+        paths.add(new URL(m[1]).pathname.replace(/\/$/, "") || "/");
       } catch {
         /* ignora loc inválido */
       }
@@ -64,8 +64,6 @@ function carregarSitemap(): Set<string> {
 }
 for (const caso of LOTE_LOCAL_1) {
   test(`contrato SEO — ${caso.path}`, async ({ page, request, baseURL }) => {
-    const base = baseURL ?? "http://localhost:8080";
-
     const base = baseURL ?? "http://localhost:8080";
     const url = new URL(caso.path, base).toString();
     const response = await request.get(url);
