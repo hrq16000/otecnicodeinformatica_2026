@@ -10,6 +10,12 @@ Complementa `AGENTS.md` e os contratos específicos deste repositório; em confl
 5. Antes de excluir **cada** branch: provar ausência de commits exclusivos (comparação com `main` e branches/PRs relevantes), proteção, PR aberta, workflows pendentes e dependências operacionais; conferir SHA imediatamente antes da operação. Branches de backup, sincronização e histórico não são descartáveis pelo nome. Se houver dúvida, preservar.
 6. Publicação é operação separada e requer autorização, SHA validado, ambiente correto, rollback e confirmação no domínio. CI verde ou deployment READY isoladamente não provam publicação funcional.
 
+## Contrato de commits, PRs e issues
+- Commit descreve uma única unidade de trabalho (por exemplo, `fix(seo): ...` ou `docs(governanca): ...`); não incluir mudanças incidentais, segredos ou dados pessoais.
+- Descrição da PR inclui objetivo, escopo/arquivos, base/HEAD, evidência dos testes executados, dependências, riscos e rollback. Informar explicitamente testes não executados.
+- Vincular issue existente (Refs #n ou Closes #n somente quando a PR de fato resolve a issue); quando não houver issue vinculável, declarar isso em vez de fabricar vínculo.
+- Classificar cada PR antes da ação: integrável após validação, necessita correção, substituída por implementação mais recente, ou obsoleta com evidência. Manter as duas últimas abertas até documentar a substituição/incompatibilidade com SHA ou decisão verificável. Não fechar por idade ou divergência isolada.
+
 ## Evidência e reporte
 - Registrar por projeto: PR/branch, HEAD e base SHAs, URLs dos runs, status dos gates, ação **executada** versus apenas **verificada**, contagem antes/depois, bloqueio concreto e próximo passo.
 - Contagens globais só com paginação completa e escopo autenticado. Não deduzir merge a partir de redução da fila; confirmar evento e merge SHA.

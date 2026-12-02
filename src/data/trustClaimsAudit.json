@@ -1,10 +1,10 @@
 {
-  "geradoEm": "2026-11-10",
-  "total": 272,
+  "geradoEm": "2026-12-01",
+  "total": 249,
   "porClasse": {
-    "COMPROVADA": 109,
+    "COMPROVADA": 105,
     "INSTITUCIONAL": 21,
-    "CONDICIONAL": 142,
+    "CONDICIONAL": 123,
     "REMOVIDA": 0,
     "PENDENTE": 0
   },
@@ -14,19 +14,13 @@
       "id": "garantia",
       "titulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "total": 109
+      "total": 105
     },
     {
       "id": "prazo-prometido",
       "titulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "total": 87
-    },
-    {
-      "id": "todos-os-portes",
-      "titulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "total": 27
+      "total": 76
     },
     {
       "id": "identificacao-tecnico",
@@ -35,10 +29,16 @@
       "total": 20
     },
     {
+      "id": "todos-os-portes",
+      "titulo": "Cobertura empresarial irrestrita",
+      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
+      "total": 20
+    },
+    {
       "id": "experiencia-tempo",
       "titulo": "Tempo de experiência / atuação",
       "risco": "Anos de mercado divergentes entre páginas e sem fonte única.",
-      "total": 11
+      "total": 10
     },
     {
       "id": "depoimento",
@@ -5781,19 +5781,6 @@
   ],
   "ocorrencias": [
     {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/components/CityServiceSchema.tsx",
-      "linha": 39,
-      "trecho": "description: `Assistência técnica em informática em ${city}: formatação, conserto de PC e notebook, remoção de vírus, upgrade de SSD/RAM e configuração de redes Wi-Fi. Atendimento ",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
       "familia": "identificacao-tecnico",
       "familiaTitulo": "Identificação do técnico",
       "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
@@ -5843,19 +5830,6 @@
       "criterio": "Schema de avaliação só é emitido quando existem avaliações reais acima do mínimo",
       "evidencia": "src/lib/schemaValidation.ts (MIN_REVIEWS_FOR_AGGREGATE) e src/hooks/useAggregateRating.ts — fail-closed sem dados",
       "acao": "Nunca declarar ratingValue estático. Depoimentos fabricados nas páginas de CFTV foram removidos.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/components/FAQSection.tsx",
-      "linha": 30,
-      "trecho": "answer: \"Sim! Trabalhamos com todas as marcas de notebooks: Dell, HP, Lenovo, Acer, Asus, Samsung, LG, Positivo, Apple (MacBook), entre outras. Realizamos desde limpeza, formatação",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
       "urls": []
     },
     {
@@ -5937,45 +5911,6 @@
       "urls": []
     },
     {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/components/TermosConteudo.tsx",
-      "linha": 108,
-      "trecho": "{ icon: CheckCircle2, title: \"6. Garantia de 90 dias\", desc: \"Sobre a mão de obra do serviço executado. Peças seguem a garantia do fornecedor/fabricante.\" },",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/components/TermosConteudo.tsx",
-      "linha": 173,
-      "trecho": "<li>• Garantia de 90 dias sobre a mão de obra do serviço executado.</li>",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/components/TermosConteudo.tsx",
-      "linha": 256,
-      "trecho": "A garantia de 90 dias cobre a mão de obra do serviço que foi executado, no mesmo defeito tratado.",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
       "familia": "identificacao-tecnico",
       "familiaTitulo": "Identificação do técnico",
       "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
@@ -6002,19 +5937,6 @@
       "urls": []
     },
     {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/components/ValorNotebookCalculator.tsx",
-      "linha": 110,
-      "trecho": "<strong>R$ 99,99 — formatação em até 30 minutos</strong>. valor fechado sempre após diagnóstico.",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
       "familia": "identificacao-tecnico",
       "familiaTitulo": "Identificação do técnico",
       "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
@@ -6028,38 +5950,12 @@
       "urls": []
     },
     {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/components/home/HomeSections.tsx",
-      "linha": 336,
-      "trecho": "{/* 5B. PROVA REAL — bancada, técnico identificado e atendimento (fail-closed) */}",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": []
-    },
-    {
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/components/home/ProvasDeConfiancaSection.tsx",
       "linha": 22,
       "trecho": "titulo: \"Garantia por escrito, com escopo definido\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/components/scheduling/SchedulingSection.tsx",
-      "linha": 37,
-      "trecho": "{ icon: Shield, text: \"Garantia em todos os serviços\" },",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
@@ -6090,279 +5986,6 @@
       "criterio": "Compromisso operacional do negócio, não métrica",
       "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
       "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1557,
-      "trecho": "<p className=\"text-muted-foreground mb-0\">O Técnico de Informática instala câmeras Intelbras em <strong>Itapoá, Guaratuba e todo o litoral do PR</strong>. Kit completo com 4 câmera",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1595,
-      "trecho": "<p>No Brasil, a <strong>Intelbras</strong> é líder absoluta em CFTV. Oferece equipamentos de qualidade, suporte nacional, garantia real e app de acesso remoto estável. Evite marcas",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1608,
-      "trecho": "<p className=\"text-muted-foreground mb-0\">Kit completo com 4 câmeras HD, DVR 4 canais, HD de gravação, cabos, conectores e <strong>instalação profissional inclusa</strong> por R$ 1",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1683,
-      "trecho": "<p className=\"text-muted-foreground mb-0\">Kit 4 câmeras Intelbras com instalação especializada por <strong>R$ 1.350</strong>. Atendimento no litoral do Paraná conforme disponibilid",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "experiencia-tempo",
-      "familiaTitulo": "Tempo de experiência / atuação",
-      "risco": "Anos de mercado divergentes entre páginas e sem fonte única.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1804,
-      "trecho": "um problema detectado desde 2025. A empresa afirma estar trabalhando em uma correção, mas ainda não divulgou prazo.",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Data de início da atuação técnica vem da configuração única do site, não de certificação externa",
-      "evidencia": "src/lib/siteConfig.ts (foundingDate 1998)",
-      "acao": "Só usar a data da fonte única. 'Mais de 20 anos de experiência' foi removido do copy de home por ser reivindicação solta.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 5965,
-      "trecho": "<p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico ",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6173,
-      "trecho": "<p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico ",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6288,
-      "trecho": "<p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico ",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6403,
-      "trecho": "<p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico ",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6522,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6642,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6762,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6882,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 7002,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 7122,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 7242,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8343,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8469,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8672,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8798,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8924,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
       "urls": []
     },
     {
@@ -6424,45 +6047,6 @@
       "arquivo": "src/lib/atlasPonteServicos.ts",
       "linha": 49,
       "trecho": "\"Backup que nunca foi restaurado é promessa, não cópia. A trilha empresarial do Atlas explica inventário, prioridade por impacto na operação e o teste de restauração que transforma",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/lib/cidadesData.ts",
-      "linha": 115,
-      "trecho": "\"Curitiba concentra muita gente que depende do computador todos os dias: home office, faculdade, profissionais liberais e empresas de todos os portes. Quando o notebook trava, o PC",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/cidadesData.ts",
-      "linha": 178,
-      "trecho": "\"Para empresas de São José dos Pinhais, chamados repetidos no mesmo equipamento são tratados como um caso só: se o sintoma retorna dentro da garantia de 90 dias da mão de obra e se",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/cidadesData.ts",
-      "linha": 321,
-      "trecho": "\"Entre os equipamentos, aparecem com frequência desktops de uso familiar prolongado e notebooks que passaram por reparos anteriores mal executados — parafusos faltando, pasta térmi",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
@@ -6590,71 +6174,6 @@
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/fichaComercial.ts",
-      "linha": 248,
-      "trecho": "\"Garantia de 90 dias cobre a mão de obra do ponto reparado, não o aparelho inteiro.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/fichaComercial.ts",
-      "linha": 260,
-      "trecho": "\"Garantia de 90 dias cobre a mão de obra do serviço executado, não o conjunto inteiro.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/fichaComercial.ts",
-      "linha": 270,
-      "trecho": "\"Garantia de 90 dias cobre a mão de obra do ponto reparado.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/fichaComercial.ts",
-      "linha": 280,
-      "trecho": "\"Garantia de 90 dias cobre a mão de obra do ponto reparado.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/fichaComercial.ts",
-      "linha": 298,
-      "trecho": "\"Garantia de 90 dias cobre a mão de obra do ponto reparado, não a máquina inteira.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/lib/guiasDecisao.ts",
       "linha": 860,
       "trecho": "\"Cada componente mantém a garantia do próprio fabricante, e a montagem/configuração tem a garantia do serviço. É mais granular: troca-se apenas a peça que falhou, mas alguém precis",
@@ -6688,84 +6207,6 @@
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
       "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 49,
-      "trecho": "valorNota: \"com garantia de 90 dias sobre o reparo executado\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 55,
-      "trecho": "\"Cancelamento sem ônus apenas se manifestado em até 24 horas após a coleta.\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 70,
-      "trecho": "valorNota: \"com garantia de 90 dias sobre a mão de obra do ponto reparado\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 233,
-      "trecho": "\"Valor mínimo pré-aprovado: R$ 299,99, com garantia de 90 dias sobre o reparo executado.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 259,
-      "trecho": "\"Coleta e entrega ocorrem entre 2 e 90 dias úteis. Desistência sem ônus somente em até 24 horas após a coleta.\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 319,
-      "trecho": "? \"Ciente do mínimo pré-aprovado de R$ 299,99, do diagnóstico de R$ 99,99 abatido e da desistência sem ônus em até 24h após a coleta.\"",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
       "urls": []
     },
     {
@@ -7886,81 +7327,6 @@
       ]
     },
     {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 782,
-      "trecho": "{ icon: Shield, title: \"Garantia do Serviço\", text: \"Todo serviço inclui garantia por escrito de 90 dias em mão de obra sobre o ponto reparado\" },",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/como-funciona"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 842,
-      "trecho": "\"Garantia por escrito de 90 dias em mão de obra sobre o serviço executado\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/como-funciona"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 888,
-      "trecho": "{ icon: Shield, title: \"Garantia por Escrito em Todo Serviço\", desc: \"Todos os serviços possuem garantia de 90 dias em mão de obra sobre o ponto reparado. Se algo der errado dentro",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/como-funciona"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 900,
-      "trecho": "{ question: \"O serviço tem garantia?\", answer: \"Sim. Todos os serviços possuem garantia por escrito de 90 dias em mão de obra sobre o ponto reparado ou o serviço executado. Peças p",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/como-funciona"
-      ]
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 902,
-      "trecho": "{ question: \"Atende empresas?\", answer: \"Sim. Temos planos específicos para empresas de todos os portes. Oferecemos suporte contínuo, manutenção preventiva, gestão de TI e atendime",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": [
-        "/como-funciona"
-      ]
-    },
-    {
       "familia": "depoimento",
       "familiaTitulo": "Depoimento, avaliação ou estrela",
       "risco": "Prova social só pode existir se for verificável e atribuível.",
@@ -8081,201 +7447,6 @@
       ]
     },
     {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/pages/TecnicoInformaticaAlmiranteTamandare.tsx",
-      "linha": 36,
-      "trecho": "description: \"Profissional identificado, com registro do atendimento por escrito.\",",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": [
-        "/tecnico-informatica-almirante-tamandare"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/TecnicoInformaticaAlmiranteTamandare.tsx",
-      "linha": 41,
-      "trecho": "description: \"Diagnóstico transparente, valor antes da execução e garantia por escrito.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/tecnico-informatica-almirante-tamandare"
-      ]
-    },
-    {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/pages/TecnicoInformaticaCampoMagro.tsx",
-      "linha": 25,
-      "trecho": "{ icon: Shield, title: \"Técnico Identificado\", description: \"Profissional identificado na chegada, com ferramentas próprias e registro do atendimento.\" },",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": [
-        "/tecnico-informatica-campo-magro"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/TecnicoInformaticaCampoMagro.tsx",
-      "linha": 26,
-      "trecho": "{ icon: Wrench, title: \"Garantia por Escrito\", description: \"Valor informado antes da execução. Garantia conforme o serviço executado.\" },",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/tecnico-informatica-campo-magro"
-      ]
-    },
-    {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/pages/TecnicoInformaticaFazendaRioGrande.tsx",
-      "linha": 35,
-      "trecho": "title: \"Profissional identificado\",",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": [
-        "/tecnico-informatica-fazenda-rio-grande"
-      ]
-    },
-    {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/pages/TecnicoInformaticaFazendaRioGrande.tsx",
-      "linha": 36,
-      "trecho": "description: \"Técnico identificado, com equipamento profissional e registro do atendimento.\",",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": [
-        "/tecnico-informatica-fazenda-rio-grande"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/TecnicoInformaticaFazendaRioGrande.tsx",
-      "linha": 41,
-      "trecho": "description: \"Valor antes da execução. Garantia por escrito em todos os reparos realizados.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/tecnico-informatica-fazenda-rio-grande"
-      ]
-    },
-    {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/pages/TecnicoInformaticaPiraquara.tsx",
-      "linha": 25,
-      "trecho": "{ icon: Shield, title: \"Técnico identificado\", description: \"Técnico identificado, com equipamento profissional e registro do atendimento.\" },",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": [
-        "/tecnico-informatica-piraquara"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/TecnicoInformaticaPiraquara.tsx",
-      "linha": 26,
-      "trecho": "{ icon: Wrench, title: \"Garantia em Todo Serviço\", description: \"Diagnóstico transparente, valor antes da execução e garantia por escrito.\" },",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/tecnico-informatica-piraquara"
-      ]
-    },
-    {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/pages/TecnicoInformaticaQuatroBarras.tsx",
-      "linha": 25,
-      "trecho": "{ icon: Shield, title: \"Profissional identificado\", description: \"Técnico identificado e equipado profissionalmente.\" },",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": [
-        "/tecnico-informatica-quatro-barras"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/TecnicoInformaticaQuatroBarras.tsx",
-      "linha": 26,
-      "trecho": "{ icon: Wrench, title: \"Serviço Garantido\", description: \"Valor antes da execução. Garantia por escrito em todos os serviços.\" },",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/tecnico-informatica-quatro-barras"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/TecnicoInformaticaQuatroBarras.tsx",
-      "linha": 80,
-      "trecho": "<p>Nosso técnico atende Quatro Barras com o mesmo padrão de qualidade de Curitiba: diagnóstico transparente, valor antes da execução e garantia por escrito. Para casos que exigem b",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/tecnico-informatica-quatro-barras"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/ads/TecnicoInformaticaCuritibaAds.tsx",
-      "linha": 103,
-      "trecho": "<h3 className=\"font-bold text-foreground\">Garantia por Escrito</h3>",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/ads/tecnico-informatica-curitiba"
-      ]
-    },
-    {
       "familia": "prazo-prometido",
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
@@ -8304,32 +7475,6 @@
       "urls": [
         "/bairros/alto-da-gloria"
       ]
-    },
-    {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/pages/bairros/BairroTemplate.tsx",
-      "linha": 107,
-      "trecho": "title: \"Profissional Identificado\",",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": []
-    },
-    {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/pages/bairros/BairroTemplate.tsx",
-      "linha": 108,
-      "trecho": "description: \"Técnico identificado, com equipamentos profissionais e registro do atendimento. Segurança para sua família.\",",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": []
     },
     {
       "familia": "prazo-prometido",
@@ -9585,6 +8730,562 @@
       "urls": [
         "/servicos/montagem-pc"
       ]
+    },
+    {
+      "familia": "todos-os-portes",
+      "familiaTitulo": "Cobertura empresarial irrestrita",
+      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
+      "arquivo": "src/components/FAQSection.tsx",
+      "linha": 31,
+      "trecho": "answer: \"Sim! Trabalhamos com todas as marcas de notebooks: Dell, HP, Lenovo, Acer, Asus, Samsung, LG, Positivo, Apple (MacBook), entre outras. Realizamos desde limpeza, formatação",
+      "classificacao": "CONDICIONAL",
+      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
+      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
+      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/components/TermosConteudo.tsx",
+      "linha": 115,
+      "trecho": "{ icon: CheckCircle2, title: \"6. Garantia de 90 dias\", desc: \"Sobre a mão de obra do serviço executado. Peças seguem a garantia do fornecedor/fabricante.\" },",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/components/TermosConteudo.tsx",
+      "linha": 179,
+      "trecho": "<li>• Garantia de 90 dias sobre a mão de obra do serviço executado.</li>",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/components/TermosConteudo.tsx",
+      "linha": 262,
+      "trecho": "A garantia de 90 dias cobre a mão de obra do serviço que foi executado, no mesmo defeito tratado.",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/components/home/HomeSections.tsx",
+      "linha": 341,
+      "trecho": "{/* 5B. PROVA REAL — bancada, técnico identificado e atendimento (fail-closed) */}",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/components/scheduling/SchedulingSection.tsx",
+      "linha": 38,
+      "trecho": "{ icon: Shield, text: \"Garantia em todos os serviços\" },",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "todos-os-portes",
+      "familiaTitulo": "Cobertura empresarial irrestrita",
+      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
+      "arquivo": "src/lib/cidadesData.ts",
+      "linha": 116,
+      "trecho": "\"Curitiba concentra muita gente que depende do computador todos os dias: home office, faculdade, profissionais liberais e empresas de todos os portes. Quando o notebook trava, o PC",
+      "classificacao": "CONDICIONAL",
+      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
+      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
+      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/cidadesData.ts",
+      "linha": 179,
+      "trecho": "\"Para empresas de São José dos Pinhais, chamados repetidos no mesmo equipamento são tratados como um caso só: se o sintoma retorna dentro da garantia de 90 dias da mão de obra e se",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/cidadesData.ts",
+      "linha": 322,
+      "trecho": "\"Entre os equipamentos, aparecem com frequência desktops de uso familiar prolongado e notebooks que passaram por reparos anteriores mal executados — parafusos faltando, pasta térmi",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/fichaComercial.ts",
+      "linha": 249,
+      "trecho": "\"Garantia de 90 dias cobre a mão de obra do ponto reparado, não o aparelho inteiro.\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/fichaComercial.ts",
+      "linha": 261,
+      "trecho": "\"Garantia de 90 dias cobre a mão de obra do serviço executado, não o conjunto inteiro.\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/fichaComercial.ts",
+      "linha": 271,
+      "trecho": "\"Garantia de 90 dias cobre a mão de obra do ponto reparado.\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/fichaComercial.ts",
+      "linha": 281,
+      "trecho": "\"Garantia de 90 dias cobre a mão de obra do ponto reparado.\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/fichaComercial.ts",
+      "linha": 299,
+      "trecho": "\"Garantia de 90 dias cobre a mão de obra do ponto reparado, não a máquina inteira.\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/os/modalidadeOs.ts",
+      "linha": 58,
+      "trecho": "valorNota: \"com garantia de 90 dias sobre o reparo executado\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "prazo-prometido",
+      "familiaTitulo": "Prazo de atendimento prometido",
+      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
+      "arquivo": "src/lib/os/modalidadeOs.ts",
+      "linha": 64,
+      "trecho": "\"Cancelamento sem ônus apenas se manifestado em até 24 horas após a coleta.\",",
+      "classificacao": "CONDICIONAL",
+      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
+      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
+      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/os/modalidadeOs.ts",
+      "linha": 79,
+      "trecho": "valorNota: \"com garantia de 90 dias sobre a mão de obra do ponto reparado\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/lib/os/modalidadeOs.ts",
+      "linha": 243,
+      "trecho": "`Valor mínimo pré-aprovado: ${VALOR_COLETA_MINIMO_LABEL}, com garantia de 90 dias sobre o reparo executado.`,",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "prazo-prometido",
+      "familiaTitulo": "Prazo de atendimento prometido",
+      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
+      "arquivo": "src/lib/os/modalidadeOs.ts",
+      "linha": 269,
+      "trecho": "\"Coleta e entrega ocorrem entre 2 e 90 dias úteis. Desistência sem ônus somente em até 24 horas após a coleta.\",",
+      "classificacao": "CONDICIONAL",
+      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
+      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
+      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
+      "urls": []
+    },
+    {
+      "familia": "prazo-prometido",
+      "familiaTitulo": "Prazo de atendimento prometido",
+      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
+      "arquivo": "src/lib/os/modalidadeOs.ts",
+      "linha": 340,
+      "trecho": ": `Ciente do mínimo pré-aprovado de ${m.id === \"impressora-3d\" ? VALOR_IMPRESSORA_3D_MINIMO_LABEL : VALOR_COLETA_MINIMO_LABEL}, do diagnóstico de ${VALOR_DIAGNOSTICO_LABEL} abatido",
+      "classificacao": "CONDICIONAL",
+      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
+      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
+      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/ComoFunciona.tsx",
+      "linha": 783,
+      "trecho": "{ icon: Shield, title: \"Garantia do Serviço\", text: \"Todo serviço inclui garantia por escrito de 90 dias em mão de obra sobre o ponto reparado\" },",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/como-funciona"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/ComoFunciona.tsx",
+      "linha": 843,
+      "trecho": "\"Garantia por escrito de 90 dias em mão de obra sobre o serviço executado\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/como-funciona"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/ComoFunciona.tsx",
+      "linha": 889,
+      "trecho": "{ icon: Shield, title: \"Garantia por Escrito em Todo Serviço\", desc: \"Todos os serviços possuem garantia de 90 dias em mão de obra sobre o ponto reparado. Se algo der errado dentro",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/como-funciona"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/ComoFunciona.tsx",
+      "linha": 901,
+      "trecho": "{ question: \"O serviço tem garantia?\", answer: \"Sim. Todos os serviços possuem garantia por escrito de 90 dias em mão de obra sobre o ponto reparado ou o serviço executado. Peças p",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/como-funciona"
+      ]
+    },
+    {
+      "familia": "todos-os-portes",
+      "familiaTitulo": "Cobertura empresarial irrestrita",
+      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
+      "arquivo": "src/pages/ComoFunciona.tsx",
+      "linha": 903,
+      "trecho": "{ question: \"Atende empresas?\", answer: \"Sim. Temos planos específicos para empresas de todos os portes. Oferecemos suporte contínuo, manutenção preventiva, gestão de TI e atendime",
+      "classificacao": "CONDICIONAL",
+      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
+      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
+      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
+      "urls": [
+        "/como-funciona"
+      ]
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/pages/TecnicoInformaticaAlmiranteTamandare.tsx",
+      "linha": 37,
+      "trecho": "description: \"Profissional identificado, com registro do atendimento por escrito.\",",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": [
+        "/tecnico-informatica-almirante-tamandare"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/TecnicoInformaticaAlmiranteTamandare.tsx",
+      "linha": 42,
+      "trecho": "description: \"Diagnóstico transparente, valor antes da execução e garantia por escrito.\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/tecnico-informatica-almirante-tamandare"
+      ]
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/pages/TecnicoInformaticaCampoMagro.tsx",
+      "linha": 26,
+      "trecho": "{ icon: Shield, title: \"Técnico Identificado\", description: \"Profissional identificado na chegada, com ferramentas próprias e registro do atendimento.\" },",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": [
+        "/tecnico-informatica-campo-magro"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/TecnicoInformaticaCampoMagro.tsx",
+      "linha": 27,
+      "trecho": "{ icon: Wrench, title: \"Garantia por Escrito\", description: \"Valor informado antes da execução. Garantia conforme o serviço executado.\" },",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/tecnico-informatica-campo-magro"
+      ]
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/pages/TecnicoInformaticaFazendaRioGrande.tsx",
+      "linha": 36,
+      "trecho": "title: \"Profissional identificado\",",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": [
+        "/tecnico-informatica-fazenda-rio-grande"
+      ]
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/pages/TecnicoInformaticaFazendaRioGrande.tsx",
+      "linha": 37,
+      "trecho": "description: \"Técnico identificado, com equipamento profissional e registro do atendimento.\",",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": [
+        "/tecnico-informatica-fazenda-rio-grande"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/TecnicoInformaticaFazendaRioGrande.tsx",
+      "linha": 42,
+      "trecho": "description: \"Valor antes da execução. Garantia por escrito em todos os reparos realizados.\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/tecnico-informatica-fazenda-rio-grande"
+      ]
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/pages/TecnicoInformaticaPiraquara.tsx",
+      "linha": 26,
+      "trecho": "{ icon: Shield, title: \"Técnico identificado\", description: \"Técnico identificado, com equipamento profissional e registro do atendimento.\" },",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": [
+        "/tecnico-informatica-piraquara"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/TecnicoInformaticaPiraquara.tsx",
+      "linha": 27,
+      "trecho": "{ icon: Wrench, title: \"Garantia em Todo Serviço\", description: \"Diagnóstico transparente, valor antes da execução e garantia por escrito.\" },",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/tecnico-informatica-piraquara"
+      ]
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/pages/TecnicoInformaticaQuatroBarras.tsx",
+      "linha": 26,
+      "trecho": "{ icon: Shield, title: \"Profissional identificado\", description: \"Técnico identificado e equipado profissionalmente.\" },",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": [
+        "/tecnico-informatica-quatro-barras"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/TecnicoInformaticaQuatroBarras.tsx",
+      "linha": 27,
+      "trecho": "{ icon: Wrench, title: \"Serviço Garantido\", description: \"Valor antes da execução. Garantia por escrito em todos os serviços.\" },",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/tecnico-informatica-quatro-barras"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/TecnicoInformaticaQuatroBarras.tsx",
+      "linha": 81,
+      "trecho": "<p>Nosso técnico atende Quatro Barras com o mesmo padrão de qualidade de Curitiba: diagnóstico transparente, valor antes da execução e garantia por escrito. Para casos que exigem b",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/tecnico-informatica-quatro-barras"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/ads/TecnicoInformaticaCuritibaAds.tsx",
+      "linha": 104,
+      "trecho": "<h3 className=\"font-bold text-foreground\">Garantia por Escrito</h3>",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/ads/tecnico-informatica-curitiba"
+      ]
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/pages/bairros/BairroTemplate.tsx",
+      "linha": 108,
+      "trecho": "title: \"Profissional Identificado\",",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": []
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/pages/bairros/BairroTemplate.tsx",
+      "linha": 109,
+      "trecho": "description: \"Técnico identificado, com equipamentos profissionais e registro do atendimento. Segurança para sua família.\",",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": []
     }
   ]
 }

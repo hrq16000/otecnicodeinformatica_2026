@@ -33,3 +33,10 @@
 - [ ] Publicação bloqueada: verify passou 37/37 e prévia compilou; deploy:check exige dist/ indisponível. Build manual proibido neste ambiente.
 - [x] Painel aberto com sessão administrativa e filtros; páginas reais computador-lento e Batel abertas com HTTP 200 (versão já publicada).
 - [ ] Fluxo completo real: descrição QA enviada e botão WhatsApp abriu triagem; OS disponível é teste antigo. Falta chamado real confirmado para criar/concluir OS sem inflar atendimentos semanais.
+
+## Rodada 20 — checkpoint de evolução visual (30/11/2026)
+
+- [x] Contratos AGENTS.md e motor/CRM integrados. PRs #445, #471, #473 e [#474](https://github.com/hrq16000/otecnicodeinformatica_2026/pull/474) integradas; HEAD testado da #474 `18ed5efd9abb40c7b9e892a8155b22079b6d7ca3`; main consultada `876fb8146185e2d953269adcd952b0a251b73f61` (delta após merge exclusivamente AGENTS.md). CI, security, scan recorrente, gates SSR locais e performance-servicos da #474 PASS.
+- [x] Evidência direta anterior: domínio oficial https://otecnicodeinformatica.com.br/ respondeu e exibiu bloco editorial; /problemas/notebook-nao-liga abriu modal e sugeriu Água Verde, Curitiba por digitação sem acento, seleção via teclado e fechamento preservaram origem; /blog/windows-reparo-automatico-em-loop confirmou CTA contextual e localidade preservada. Sem envio de lead ou WhatsApp. [Registro de QA/publicação](https://github.com/hrq16000/otecnicodeinformatica_2026/pull/474#issuecomment-7267408826).
+- [ ] Fechamento formal: SHA de produção ainda não comprovado independentemente no Lovable; meta app-version observada anteriormente `dev @ 2026-11-29T23:22:49.820Z`, histórico do editor reportou build falho apesar da página pública atualizada. Confirmar revisão publicada/READY equivalente e executar smoke dirigido, sem repetir publicação ou consumir fila. Não declarar Gate final integralmente aprovado só pela página pública.
+- [ ] Manter rollback anterior disponível, preservar gates e identidade exclusiva deste projeto. M1–M6 somente após gate visual. Este é um checkpoint documental; não altera runtime nem autoriza deploy adicional.

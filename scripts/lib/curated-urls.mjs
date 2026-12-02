@@ -34,6 +34,7 @@ export const MAIN = [
   { path: "/anuncie", changefreq: "monthly", priority: "0.5" },
   { path: "/atendimento-domicilio", changefreq: "monthly", priority: "0.7" },
   { path: "/atendimento-remoto", changefreq: "monthly", priority: "0.7" },
+  { path: "/oferta-suporte-curitiba", changefreq: "weekly", priority: "0.8" },
   { path: "/equipamentos-atendidos", changefreq: "monthly", priority: "0.6" },
   { path: "/areas-atendidas", changefreq: "monthly", priority: "0.7" },
   { path: "/diagnostico-tecnico", changefreq: "monthly", priority: "0.6" },

@@ -1,3 +1,4 @@
+import { commercialConfig } from "./commercial-policy.mjs";
 /**
  * Espelho estático do cluster SOLUÇÕES (src/lib/clusterSolucoes.ts) para o
  * prerender pré-hidratação. Crawlers sem JS precisam ver H1, meta e conteúdo
@@ -91,7 +92,7 @@ export const CLUSTER_SOLUCOES_ROUTES = [
         "titulo": "Modalidade indicada para cada caso",
         "paragrafos": [
           "Remoto: Serve para casos de sistema, lentidão por software, e-mail, contas e programas. Começa na hora marcada, sem deslocamento.",
-          "Visita técnica: Inspeção, diagnóstico, avaliação e tentativa de reparo rápido compatível, sem compromisso de conserto e sem peças inclusas. O tempo é contado em blocos de até 30 minutos.",
+          `Visita técnica: Atendimento presencial por ${commercialConfig.presentialVisit.timeLabel}, por ${commercialConfig.presentialVisit.priceLabel}, com avaliação e execução compatíveis no endereço. Sem promessa de solução universal e sem peças inclusas.`,
           "Coleta com entrega: Quando o caso passa de uma a duas horas de trabalho, a coleta é oferecida sem custo de deslocamento, com mínimo pré-aprovado de R$ 299,99. O que couber nesse valor já é executado; o que passar é informado antes."
         ]
       }
@@ -149,7 +150,7 @@ export const CLUSTER_SOLUCOES_ROUTES = [
         "titulo": "Modalidade indicada para cada caso",
         "paragrafos": [
           "Remoto: Possível quando o sistema ainda inicia e a conexão é estável, com backup em mídia local sua.",
-          "Visita técnica: Inspeção e execução no endereço, em blocos de até 30 minutos, sem compromisso de conserto e sem peças inclusas.",
+          `Visita técnica: Atendimento no endereço por ${commercialConfig.presentialVisit.timeLabel}, por ${commercialConfig.presentialVisit.priceLabel}, com escopo aprovado antes da execução e peças não inclusas.`,
           "Coleta com entrega: Indicada quando o volume de dados é grande ou o serviço passa de uma a duas horas. Coleta sem custo de deslocamento e mínimo pré-aprovado de R$ 299,99."
         ]
       }
@@ -206,7 +207,7 @@ export const CLUSTER_SOLUCOES_ROUTES = [
       {
         "titulo": "Modalidade indicada para cada caso",
         "paragrafos": [
-          "Visita técnica: Possível em desktops e notebooks de acesso simples, em blocos de até 30 minutos, sem peças inclusas no tempo de inspeção.",
+          `Visita técnica: Possível em desktops e notebooks funcionais, com atendimento presencial por ${commercialConfig.presentialVisit.timeLabel}, por ${commercialConfig.presentialVisit.priceLabel}; peças não inclusas.`,
           "Coleta com entrega: Indicada quando há clonagem de grande volume ou desmontagem mais profunda. Coleta sem custo de deslocamento, mínimo pré-aprovado de R$ 299,99.",
           "Remoto: Não se aplica à troca física, mas o diagnóstico que confirma o gargalo pode ser feito remotamente."
         ]
@@ -265,7 +266,7 @@ export const CLUSTER_SOLUCOES_ROUTES = [
         "titulo": "Modalidade indicada para cada caso",
         "paragrafos": [
           "Remoto: Adequado para organizar rotina, configurar destino e validar restauração de amostra.",
-          "Visita técnica: Para ambientes com vários equipamentos ou rede local, em blocos de até 30 minutos, sem compromisso de conserto.",
+          `Visita técnica: Para ambientes com vários equipamentos ou rede local, atendimento presencial por ${commercialConfig.presentialVisit.timeLabel}, por ${commercialConfig.presentialVisit.priceLabel}, conforme escopo aprovado.`,
           "Coleta com entrega: Quando o volume é grande ou o disco de origem está instável. Coleta sem custo de deslocamento e mínimo pré-aprovado de R$ 299,99."
         ]
       }
@@ -323,7 +324,7 @@ export const CLUSTER_SOLUCOES_ROUTES = [
         "titulo": "Modalidade indicada para cada caso",
         "paragrafos": [
           "Coleta com entrega: Modalidade padrão: o trabalho exige bancada. Coleta sem custo de deslocamento, com mínimo pré-aprovado de R$ 299,99 e informação prévia se o caso exigir mais.",
-          "Visita técnica: Serve para avaliação inicial e orientação de preservação, em blocos de até 30 minutos, sem compromisso de resultado.",
+          `Visita técnica: Serve para avaliação inicial e orientação no endereço, por ${commercialConfig.presentialVisit.timeLabel} e ${commercialConfig.presentialVisit.priceLabel}, sem promessa de resultado universal.`,
           "Remoto: Aplicável apenas para orientação imediata de preservação, antes da coleta."
         ]
       }

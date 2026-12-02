@@ -35,11 +35,183 @@ async function chooseResidential(dialog: ReturnType<Page["getByRole"]>) {
   await expect(dialog.getByText(/Qual o equipamento/i)).toBeVisible({ timeout: 5000 });
 }
 
+test.describe("Entrada editorial da triagem", () => {
+  const article = "/blog/como-trocar-senha-wifi";
+
+  for (const { width, location } of [
+    { width: 390, location: "header_agendar" },
+    { width: 768, location: "final_cta_guide" },
+    { width: 1440, location: "footer_primary" },
+  ]) {
+    test(`artigo: ${location} abre modal contextual sem sair da rota — ${width}px`, async ({ page, context, request }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await installGtagSpy(page);
+      let external = 0;
+      await context.route("https://wa.me/**", (route) => { external++; return route.fulfill({ status: 204 }); });
+      const response = await request.get(article + UTM_QS);
+      expect(response.status()).toBe(200);
+      expect(await response.text()).not.toMatch(/href="https:\/\/wa\.me\//i);
+      await page.goto(article + UTM_QS);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const reject = page.getByRole("button", { name: /^Recusar$/i });
+      if (await reject.isVisible().catch(() => false)) await reject.click();
+      const entry = page.locator(`button[data-cta-location="${location}"]`);
+      await expect(entry).toHaveAttribute("data-wa-message", /Contexto:/);
+      const origin = page.url();
+      await entry.click();
+      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
+      await expect.poll(() => page.evaluate((loc) => {
+        const log = (window as unknown as { __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
+        return log.some((item) => item.cta_location === loc && item.has_preset);
+      }, location)).toBe(true);
+      expect(page.url()).toBe(origin);
+      expect(external).toBe(0);
+    });
+  }
+
+  test("toque antes da hidratação conserva mensagem e origem do artigo", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    let release!: () => void;
+    const hold = new Promise<void>((resolve) => { release = resolve; });
+    await page.route("**/assets/*.js", async (route) => { await hold; await route.continue(); });
+    try {
+      await page.goto(article + UTM_QS, { waitUntil: "commit" });
+      const entry = page.locator('button[data-cta-location="header_agendar"]');
+      await expect(entry).toBeVisible();
+      expect(await page.locator("html").getAttribute("data-hydrated")).not.toBe("1");
+      const preset = await entry.getAttribute("data-wa-message");
+      expect(preset).toContain("Contexto:");
+      await entry.click();
+      const queued = await page.evaluate(() => (window as unknown as {
+        __waFunnelQueue?: { location: string; message?: string }[];
+      }).__waFunnelQueue ?? []);
+      expect(queued).toContainEqual({ location: "header_agendar", message: preset });
+    } finally {
+      release();
+    }
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 15000 });
+    expect(new URL(page.url()).pathname).toBe(article);
+    expect(new URL(page.url()).search).toBe(UTM_QS);
+  });
+});
+
+test.describe("CTA comercial contextual por página", () => {
+  for (const width of [390, 768, 1440]) {
+    test("oferta de suporte abre o funil da própria página sem navegar ao WhatsApp — " + width + "px", async ({ page, context, request }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await installGtagSpy(page);
+      let external = 0;
+      await context.route("https://wa.me/**", (route) => {
+        external += 1;
+        return route.fulfill({ status: 204, body: "" });
+      });
+
+      const route = "/oferta-suporte-curitiba" + UTM_QS;
+      const response = await request.get(route);
+      expect(response.status()).toBe(200);
+      const html = await response.text();
+      expect(html).toContain('data-wa-funnel="required"');
+      expect(html).toContain("Contexto: Oferta de suporte de informática");
+
+      await page.goto(route);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const reject = page.getByRole("button", { name: /^Recusar$/i });
+      if (await reject.isVisible().catch(() => false)) await reject.click();
+
+      const cta = page.locator('a[data-cta-location="oferta_suporte_curitiba_hero"]');
+      await expect(cta).toHaveAttribute("data-wa-funnel", "required");
+      await expect(cta).toHaveAttribute("data-wa-message", /oferta-suporte-curitiba/);
+      const origin = page.url();
+
+      await cta.click();
+      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
+      await expect.poll(() => page.evaluate(() => {
+        const log = (window as unknown as {
+          __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
+        }).__waFunnelOpenLog ?? [];
+        return log.some((item) =>
+          item.cta_location === "oferta_suporte_curitiba_hero" && item.has_preset
+        );
+      })).toBe(true);
+
+      expect(page.url()).toBe(origin);
+      expect(external).toBe(0);
+    });
+  }
+});
+
 test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test.beforeEach(async ({ page, context }) => {
     await installGtagSpy(page);
     await context.route("https://wa.me/**", (route) => route.fulfill({ status: 204, body: "" }));
   });
+
+
+  for (const width of [390, 768, 1440]) {
+    test(`localidade pesquisável mantém o contexto e foco — ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : width === 768 ? 1024 : 900 });
+      await page.goto(`${HOME}${UTM_QS}`);
+      await page.waitForLoadState("networkidle");
+      const dialog = await openFunnel(page);
+      const origin = page.url();
+      await chooseResidential(dialog);
+      const pc = dialog.getByRole("button", { name: /PC \/ Notebook/i });
+      await expect(pc).toBeVisible();
+      // O clique manual durante o autoavanço deve ser idempotente. Dispare
+      // ações no mesmo task para testar a janela de 420 ms sem sleeps.
+      await pc.evaluate((equipment) => {
+        const modal = equipment.closest('[role="dialog"]');
+        const next = Array.from(modal?.querySelectorAll("button") ?? [])
+          .find((button) => button.textContent?.trim() === "Continuar");
+        if (!next) throw new Error("Botão Continuar ausente");
+        equipment.click();
+        equipment.click(); // toque repetido não cancela o autoavanço
+        next.click();
+      });
+      await expect(dialog.getByRole("radio", { name: /^Notebook$/i })).toBeVisible({ timeout: 5000 });
+      await dialog.getByRole("radio", { name: /^Notebook$/i }).click();
+      await dialog.getByRole("radio", { name: /Liga e inicia normalmente/i }).click();
+
+      const field = dialog.locator("#bairro");
+      const trigger = dialog.getByRole("button", { name: /Escolher bairro ou cidade/i });
+      await expect(field).toBeVisible();
+      await trigger.click();
+      const search = dialog.getByRole("searchbox", { name: "Pesquisar bairro ou cidade" });
+      await expect(search).toBeFocused();
+      await search.fill("inexistente");
+      await expect(dialog.getByText(/Nenhuma opção encontrada/)).toBeVisible();
+      await search.fill("pinhais");
+      await search.press("ArrowDown");
+      const pinhais = dialog.getByRole("button", { name: "Pinhais, PR", exact: true });
+      await expect(pinhais).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(field).toHaveValue("Pinhais, PR");
+      await expect(trigger).toBeFocused();
+      await expect(search).toHaveCount(0);
+      await expect.poll(() => page.evaluate(() => {
+        const item = sessionStorage.getItem("__geo_ctx__");
+        return item ? JSON.parse(item).city : null;
+      })).toBe("Pinhais");
+
+      await trigger.click();
+      await search.fill("agua verde");
+      await dialog.getByRole("button", { name: "Água Verde, Curitiba", exact: true }).click();
+      await expect(field).toHaveValue("Água Verde, Curitiba");
+      await expect(search).toHaveCount(0);
+
+      await trigger.click();
+      await search.fill("batel");
+      await search.press("Escape");
+      await expect(dialog).toBeVisible();
+      await expect(field).toHaveValue("Água Verde, Curitiba");
+      await expect(trigger).toBeFocused();
+      expect(page.url()).toBe(origin);
+      const rect = await dialog.boundingBox();
+      expect(rect).not.toBeNull();
+      expect(rect!.x).toBeGreaterThanOrEqual(0);
+      expect(rect!.x + rect!.width).toBeLessThanOrEqual(width + 1);
+    });
+  }
 
   test("categoria 'Outro' substitui 'Outro / Só orçamento' e não há remoto para TV", async ({ page }) => {
     await page.goto(`${HOME}${UTM_QS}`);
@@ -175,17 +347,30 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   });
 
   test("toque pré-hidratação é enfileirado e gera UMA única abertura lógica (float)", async ({ page }) => {
-    // Atrasa o bundle do cliente para garantir clique antes da hidratação.
-    await page.route(/\/_build\/.*\.js|\/src\/client.*\.tsx?/, async (route) => {
-      await new Promise((r) => setTimeout(r, 1200));
+    // Bloqueia os bundles reais do build até comprovar o clique antes da hidratação.
+    let liberarScripts!: () => void;
+    const scriptsLiberados = new Promise<void>((resolve) => {
+      liberarScripts = resolve;
+    });
+    await page.route(/\/(?:_build|assets)\/.*\.js(?:\?.*)?$/, async (route) => {
+      await scriptsLiberados;
       await route.continue();
     });
-    await page.goto(`${HOME}${UTM_QS}`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${HOME}${UTM_QS}`, { waitUntil: "commit" });
 
     const float = page.getByTestId("whatsapp-float");
     await float.waitFor({ state: "visible" });
     const hidratado = await page.evaluate(() => document.documentElement.dataset.hydrated === "1");
-    await float.click({ force: true });
+    try {
+      expect(hidratado).toBe(false);
+      await float.click({ force: true });
+      const fila = await page.evaluate(
+        () => (window as unknown as { __waFunnelQueue?: unknown[] }).__waFunnelQueue?.length ?? 0,
+      );
+      expect(fila).toBe(1);
+    } finally {
+      liberarScripts();
+    }
 
     // Há também um diálogo de consentimento no HTML inicial. O sinal correto
     // para a drenagem da fila é o diálogo da triagem, não qualquer dialog.
@@ -205,7 +390,6 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     const open = evs.find((e) => e.name === "wa_funnel_open");
     expect(open?.payload.click_location).toBe("float");
     // Diagnóstico: registra se o clique realmente ocorreu pré-hidratação.
-    expect(typeof hidratado).toBe("boolean");
   });
 
 

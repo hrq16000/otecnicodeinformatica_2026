@@ -191,20 +191,30 @@ export default function AssistenciaTecnicaCuritiba() {
   }, []);
 
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>("[data-atc-reveal]");
+    // SSR and the initial viewport remain visible without hydration. Only
+    // sections below the viewport opt into scroll reveals after JS is ready.
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-atc-reveal]"))
+      .filter((el) => el.getBoundingClientRect().top >= window.innerHeight);
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            (e.target as HTMLElement).classList.add("atc-in");
+            (e.target as HTMLElement).classList.remove("atc-pending");
             io.unobserve(e.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -60px 0px" }
+      { threshold: 0.08 }
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    els.forEach((el) => {
+      el.classList.add("atc-pending");
+      io.observe(el);
+    });
+    return () => {
+      io.disconnect();
+      els.forEach((el) => el.classList.remove("atc-pending"));
+    };
   }, []);
 
 
@@ -329,17 +339,23 @@ export default function AssistenciaTecnicaCuritiba() {
 
 
       <style>{`
-        [data-atc-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
-        [data-atc-reveal].atc-in{opacity:1;transform:translateY(0);}
-        [data-atc-stagger] > *{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
-        [data-atc-stagger].atc-in > *{opacity:1;transform:translateY(0);}
-        ${Array.from({ length: 12 }).map((_, i) => `[data-atc-stagger].atc-in > *:nth-child(${i + 1}){transition-delay:${i * 70}ms;}`).join("")}
+        [data-atc-reveal]{transition:opacity .7s ease, transform .7s ease;}
+        [data-atc-reveal].atc-pending:not(:focus-within){opacity:0;transform:translateY(24px);}
+        [data-atc-stagger] > *{transition:opacity .5s ease, transform .5s ease;}
+        [data-atc-stagger].atc-pending:not(:focus-within) > *{opacity:0;transform:translateY(14px);}
+        ${Array.from({ length: 12 }).map((_, i) => `[data-atc-stagger]:not(.atc-pending) > *:nth-child(${i + 1}){transition-delay:${i * 70}ms;}`).join("")}
         @keyframes atcPulse{0%,100%{box-shadow:0 0 0 0 hsl(var(--accent)/.45);}50%{box-shadow:0 0 0 14px hsl(var(--accent)/0);}}
         .atc-pulse{animation:atcPulse 2.2s ease-out infinite;}
         .atc-card{transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;}
         .atc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:hsl(var(--accent)/.5);}
         .atc-card:hover .atc-card-icon{transform:translateY(-3px) rotate(-4deg);}
         .atc-card-icon{transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+        [data-atc-reveal]:focus-within,[data-atc-stagger]:focus-within > *{transition:none;}
+        @media (prefers-reduced-motion: reduce){
+          [data-atc-reveal],[data-atc-reveal].atc-pending:not(:focus-within),[data-atc-stagger] > *,[data-atc-stagger].atc-pending:not(:focus-within) > *{opacity:1;transform:none;transition:none;}
+          .atc-pulse{animation:none;}
+          .atc-card,.atc-card:hover,.atc-card-icon,.atc-card:hover .atc-card-icon{transform:none;transition:none;}
+        }
       `}</style>
 
       <Header />
@@ -367,7 +383,7 @@ export default function AssistenciaTecnicaCuritiba() {
           />
 
           <div className="container mx-auto px-4 pt-10 pb-16 md:pt-16 md:pb-24 grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-center">
-            <div data-atc-reveal>
+            <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
                 <Sparkles className="h-3.5 w-3.5" /> Especialistas em eletrônica e games
               </span>
@@ -410,7 +426,7 @@ export default function AssistenciaTecnicaCuritiba() {
             </div>
 
             {/* Rating card */}
-            <div data-atc-reveal className="relative lg:justify-self-end">
+            <div className="relative lg:justify-self-end">
               <div className="relative rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md shadow-[var(--shadow-xl)] max-w-sm">
                 <div className="flex items-center gap-3">
                   <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-accent to-primary flex items-center justify-center shadow-lg">

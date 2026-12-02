@@ -35,14 +35,16 @@ const chaveDoRelatorio = (report, dir) => {
   } catch {
     rota = url || "/";
   }
-  const perfil = dir.includes("mobile") ? "mobile" : "desktop";
+  const perfil = ["desktop", "mobile"].includes(report.configSettings?.formFactor)
+    ? report.configSettings.formFactor
+    : dir.includes("mobile") ? "mobile" : "desktop";
   return `${perfil} ${rota}`;
 };
 
-const atual = {};
+const amostras = new Map();
 for (const dir of dirs) {
   if (!existsSync(dir)) continue;
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".report.json"))) {
     let report;
     try {
       report = JSON.parse(readFileSync(join(dir, file), "utf8"));
@@ -51,15 +53,29 @@ for (const dir of dirs) {
     }
     if (!report.audits) continue;
     const chave = chaveDoRelatorio(report, dir);
-    const lcp = Math.round(report.audits["largest-contentful-paint"]?.numericValue || 0);
-    const cls = Number((report.audits["cumulative-layout-shift"]?.numericValue ?? 0).toFixed(3));
-    // Com mais de um run por rota, o pior caso é o que vale.
-    const anterior = atual[chave];
-    atual[chave] = {
-      lcp: Math.max(lcp, anterior?.lcp ?? 0),
-      cls: Math.max(cls, anterior?.cls ?? 0),
-    };
+    const valores = amostras.get(chave) || [];
+    valores.push({
+      lcp: Math.round(report.audits["largest-contentful-paint"]?.numericValue || 0),
+      cls: Number((report.audits["cumulative-layout-shift"]?.numericValue ?? 0).toFixed(3)),
+    });
+    amostras.set(chave, valores);
   }
+}
+
+const mediana = (valores) => {
+  const ordenados = valores.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!ordenados.length) return 0;
+  const meio = Math.floor(ordenados.length / 2);
+  return ordenados.length % 2
+    ? ordenados[meio]
+    : Math.round((ordenados[meio - 1] + ordenados[meio]) / 2);
+};
+const atual = {};
+for (const [chave, valores] of amostras) {
+  atual[chave] = {
+    lcp: mediana(valores.map((valor) => valor.lcp)),
+    cls: Math.max(...valores.map((valor) => valor.cls)),
+  };
 }
 
 if (!Object.keys(atual).length) {

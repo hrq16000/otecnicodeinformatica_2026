@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
@@ -126,9 +127,8 @@ const ProblemasHub = () => {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Lentidão progressiva, travamento em um programa específico, Wi-Fi oscilante e atualização
-            que não conclui raramente são emergência. Costumam ser resolvidos por acesso remoto ou em
-            uma visita técnica com janela de até 30 minutos para inspeção, diagnóstico e tentativa de
-            reparo rápido compatível, sem compromisso e sem peças inclusas.
+            que não conclui raramente são emergência. Podem ser compatíveis com acesso remoto ou visita presencial, conforme avaliação.
+            {REGRA_SUPORTE_REMOTO} {NOTA_VISITA_PRESENCIAL}
           </p>
         </section>
 

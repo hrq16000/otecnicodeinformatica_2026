@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { SITE_URL } from "./site-env";
 
 /**
  * Guarda de regressão estrutural do JSON-LD LocalBusiness (NAP, área atendida,
@@ -72,12 +73,17 @@ function assertLocalBusiness(node: Json | undefined, path: string) {
   // NAP — telefone (canônico, só no schema)
   expect(lb.telephone, `telephone divergente em ${path}`).toBe(EXPECTED_PHONE);
 
-  // Geo
+  // Geo é opcional: só existe quando coordenadas reais da operação
+  // foram configuradas. Se presente, precisa ser numericamente válida.
   const geo = lb.geo as Json | undefined;
-  expect(geo, `geo ausente em ${path}`).toBeTruthy();
-  expect(Number(geo!.latitude)).toBeLessThan(0);
-  expect(Number(geo!.longitude)).toBeLessThan(0);
-
+  if (geo) {
+    const latitude = Number(geo.latitude);
+    const longitude = Number(geo.longitude);
+    expect(Number.isFinite(latitude), "latitude inválida").toBe(true);
+    expect(Number.isFinite(longitude), "longitude inválida").toBe(true);
+    expect(latitude).toBeLessThan(0);
+    expect(longitude).toBeLessThan(0);
+  }
   // Área atendida
   const area = lb.areaServed as Array<Json> | undefined;
   expect(Array.isArray(area), `areaServed deve ser lista em ${path}`).toBe(true);
@@ -123,7 +129,8 @@ test.describe("JSON-LD LocalBusiness", () => {
       items.forEach((item, i) => {
         expect(item.position).toBe(i + 1);
         expect(String(item.name ?? "").length).toBeGreaterThan(1);
-        expect(String(item.item ?? "")).toMatch(/^https:\/\/tecnico\.curitiba\.br/);
+        expect(SITE_URL, "domínio oficial ausente na configuração E2E").not.toBe("");
+        expect(String(item.item ?? "").startsWith(SITE_URL)).toBe(true);
       });
       expect(String(items[items.length - 1].item)).toContain(path);
     });
