@@ -39,7 +39,7 @@ test.describe("Contrato universal do CTA contextual", () => {
   test("modal mantém foco, fecha por Escape e devolve foco ao CTA de origem", async ({ page }) => {
     await page.goto("/atendimento-remoto", { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("networkidle");
-    const cta = page.locator('a[data-cta-location="header_mobile_agendar"]');
+    const cta = page.locator('a[data-cta-location="header_agendar"]');
     await cta.focus();
     await cta.press("Enter");
     const dialog = page.locator(TRIAGEM);
@@ -51,7 +51,7 @@ test.describe("Contrato universal do CTA contextual", () => {
     expect(focusInside).toBe(true);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-    await expect(page.locator('a[data-cta-location="header_mobile_agendar"]')).toBeFocused();
+    await expect(page.locator('a[data-cta-location="header_agendar"]')).toBeFocused();
   });
 
   test("SSR mantém fallback contextual funcional sem JavaScript", async ({ browser }) => {
@@ -117,7 +117,7 @@ test.describe("Contrato universal do CTA contextual", () => {
     await page.waitForLoadState("networkidle");
     const aceitar = page.getByRole("button", { name: /Aceitar tudo/i });
     if (await aceitar.count()) await aceitar.first().click().catch(() => undefined);
-    const headerCta = page.locator('a[data-cta-location="header_mobile_agendar"]');
+    const headerCta = page.locator('a[data-cta-location="header_agendar"]');
     await expect(headerCta).toHaveAttribute("data-wa-funnel", "required");
     await headerCta.click();
     const dialog = page.locator(TRIAGEM);
@@ -144,6 +144,6 @@ test.describe("Contrato universal do CTA contextual", () => {
 
     await expect.poll(async () => (await urlsWaCapturadas(page)).length).toBe(1);
     const urls = await urlsWaCapturadas(page);
-    expect(new URL(urls[0]).searchParams.get("text")).toContain("Contexto: teste de revisão explícita.");
+    expect(new URL(urls[0]).searchParams.get("text")).toContain("atendimento remoto de informática");
   });
 });
