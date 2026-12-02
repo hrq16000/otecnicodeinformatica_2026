@@ -79,7 +79,7 @@ Nenhuma PR deve ser integrada nem campanha enviada antes da homologação e apro
 
 
 ## 02/12/2026 — refinamento UX, responsividade e acessibilidade da landing
-- O resumo de suporte remoto no Hero agora declara o preço canônico, o limite de remote.maxResolutionMinutes minutos contado do início da sessão autorizada e a ausência de cobrança quando não houver resolução. A fonte `config/commercial-policy.mjs` não foi alterada.
+- O resumo de suporte remoto no Hero agora declara o preço canônico, o limite de 20 minutos contado do início da sessão autorizada e a ausência de cobrança quando não houver resolução. A fonte `config/commercial-policy.mjs` não foi alterada.
 - O aviso comercial abaixo das modalidades usa `text-slate-600` sobre o fundo claro, corrigindo o contraste do texto pequeno.
 - O E2E da landing percorre os cinco CTAs reais (Hero, remoto, presencial, cobertura e final) em 390, 768 e 1440 px; exige abertura do mesmo funil, origem correta, preset contextual, URL/UTMs preservadas e nenhuma navegação externa antecipada ao WhatsApp.
 - A mesma suíte verifica ausência de overflow horizontal nos três viewports. A rota foi incluída na auditoria axe-core de rotas públicas.
