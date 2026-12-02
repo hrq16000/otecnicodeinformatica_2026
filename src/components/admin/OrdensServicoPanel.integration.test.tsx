@@ -123,6 +123,28 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     expect(row.etapas).toHaveLength(2);
   });
 
+  it("recarrega o prazo persistido e mantém a versão canônica após remontagem", async () => {
+    const mounted = render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    const deadline = screen.getByLabelText("Previsão de conclusão");
+    fireEvent.change(deadline, { target: { value: "2026-12-05" } });
+    fireEvent.blur(deadline);
+    await waitFor(() => expect(receipts).toHaveLength(1));
+
+    mounted.unmount();
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    expect((screen.getByLabelText("Previsão de conclusão") as HTMLInputElement).value).toBe("2026-12-05");
+
+    fireEvent.click(screen.getByRole("button", { name: "Atender ordem" }));
+    const response = screen.getByLabelText("Resposta ao cliente (pública na consulta da OS)");
+    fireEvent.change(response, { target: { value: "Resposta após recarregar" } });
+    fireEvent.click(screen.getByRole("button", { name: "Publicar resposta" }));
+    await waitFor(() => expect(receipts).toHaveLength(2));
+    expect(appliedTokens).toEqual([initial.updated_at, receipts[0]]);
+    await screen.findByText("Resposta após recarregar", { selector: "p" });
+  });
+
   it("devolve versão exata e rejeita versões realmente antigas", async () => {
     const saved = await invoke(initial.updated_at, "Primeira resposta sintética");
     expect(saved.updated_at).toBe(receipts[0]);
