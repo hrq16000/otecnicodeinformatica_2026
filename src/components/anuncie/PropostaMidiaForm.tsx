@@ -77,7 +77,9 @@ export const PropostaMidiaForm = () => {
     <>
       <form
       onChange={(event) => {
-        if ((event.target as HTMLInputElement).type !== "checkbox") setRevisaoAberta(false);
+        if (!(event.target instanceof HTMLInputElement && event.target.type === "checkbox")) {
+          setRevisaoAberta(false);
+        }
       }}
       onSubmit={(event) => {
         event.preventDefault();
