@@ -36,6 +36,7 @@ issue → branch → PR → validação (build + gates) → merge em main
 ```
 
 - Nada entra em `main` sem PR validado.
+- Para adotar ferramentas abertas de mídia, voz, pesquisa ou agentes, consultar `docs/integrations/open-source-editorial-workflow-2026-11-18.md` antes de instalar ou integrar; a curadoria não aprova execução automática.
 - Commit apenas das alterações da rodada em curso.
 - Build verde **não** é deploy público (ver seção 7).
 - Em triagem de segurança, autenticação, RLS, segredos ou achados de PR, aplicar `.agents/skills/security-evidence-triage/SKILL.md` como método complementar, sem substituir `SECURITY.md` nem os gates.
@@ -211,3 +212,38 @@ do sitemap.
 
 
 - Status operacional e conciliação de PRs: consultar [docs/STATUS_EXECUCAO.md](docs/STATUS_EXECUCAO.md) antes de retomar #476/#478/#447 ou iniciar nova frente R1.
+
+## Concorrência isolada — Frentes 1 a 4 (02/12/2026)
+
+As frentes são unidades independentes; nenhuma absorve alterações de outra sem PR,
+diff revisado e gates relevantes aprovados. Registrar base/HEAD SHAs em cada PR.
+
+| Frente | Responsabilidade | Limites desta operação |
+| --- | --- | --- |
+| F1 — Build/Infra | Hidratação, SSR, lógica de OS e tipos de rotas | Não alterar `.github/workflows/` ou dependências globais |
+| F2 — Produto/UX | CTAs, modais, funil contextual e landing de Curitiba | Não alterar CI, lockfiles ou política estrutural de SEO |
+| F3 — Performance/CI | Workflows, Playwright/Lighthouse e scripts de pipeline | Não alterar lógica, copy ou componentes de `src/` |
+| F4 — Governança/SEO | `docs/`, `AGENTS.md`, `README.md`, `src/lib/seo/` e auditoria SEO | Não alterar OS, funil, workflows, dependências ou thresholds |
+
+A F4 não deve integrar PRs antigas por idade ou por ausência de conflito textual.
+PRs que misturem escopos precisam ser desmembradas; documentos duplicados só
+podem ser encerrados após substituição confirmada em `main` com SHA e evidência.
+Consultar [protocolo de saneamento](docs/GITHUB_QUEUE_SAFETY.md) e
+[relatório F4 de 02/12/2026](docs/OTI-F4-GOV-SEO-20261202.md).
+
+**Contrato universal de CTA** (complementa a seção anterior): cada CTA comercial
+abre primeiro o funil **específico da rota e da intenção**, preservando
+`data-cta-location`, `data-wa-funnel="required"`,
+`data-wa-message`, rota, UTMs e origem autorizada. Nunca transformar o
+WhatsApp genérico em destino primário; após triagem, resumo e revisão explícita
+é permitido prosseguir ao canal. O link direto só serve como fallback SSR/sem
+JavaScript ou exceção deliberada e documentada. As frentes de SEO devem auditar
+este contrato sem modificar os componentes da F2.
+
+**Gates editoriais**: `npm run report:afirmacoes` gera o inventário
+`src/data/trustClaimsAudit.json`; `npm run check:afirmacoes` confere
+desatualização. O conteúdo precisa continuar coerente com
+`config/commercial-policy.mjs`. Não editar à mão `public/robots.txt` nem
+sitemaps gerados; a publicação é condicionada a
+`npm run verify && npm run build && npm run deploy:check` e à confirmação
+efetiva em produção. Um gate não executado não é um gate verde.

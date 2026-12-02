@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
 import { Button } from "@/components/ui/button";
@@ -21,24 +21,14 @@ import {
 } from "@/lib/os/modalidadeOs";
 import { ConsultaOsPorCodigo } from "@/components/os/ConsultaOsPorCodigo";
 import { saveOsRecord } from "@/lib/osRegistry";
-import { abaPorDeepLink, consumirIntencaoOs } from "@/lib/os/osPrehydration";
-
-interface OsForm {
-  nome: string;
-  local: string;
-  equipamento: string;
-  marcaModelo: string;
-  acessorios: string;
-  problema: string;
-  liga: "sim" | "nao";
-}
+import { abaPorDeepLink, consumirIntencaoOs, restaurarCamposOs, type OsForm } from "@/lib/os/osPrehydration";
 
 const OS_DRAFT_KEY = "os_draft_v1";
 
 const OrdemDeServico = () => {
   const [form, setForm] = useState<OsForm>(() => ({
     nome: "",
-    local: geoSuggestion(),
+    local: "",
     equipamento: "",
     marcaModelo: "",
     acessorios: "",
@@ -50,73 +40,40 @@ const OrdemDeServico = () => {
   const [restaurado, setRestaurado] = useState(false);
   const [aba, setAba] = useState<"abrir" | "consultar">("abrir");
 
-  // Pré-hidratação: o que foi digitado/clicado antes do React assumir o DOM
-  // é reaplicado assim que o componente monta — nada se perde na hidratação.
+  const localEditado = useRef(false);
+  const restauracaoIniciada = useRef(false);
+
+  // Reaplica a intenção antes da restauração do rascunho, em uma atualização.
+  // Um campo explicitamente apagado ou rádio selecionado também tem prioridade.
   useEffect(() => {
+    // O StrictMode pode repetir o efeito: não reaplicar o rascunho após consumir o buffer.
+    if (restauracaoIniciada.current) return;
+    restauracaoIniciada.current = true;
     const pre = consumirIntencaoOs();
     const alvo = pre?.aba ?? abaPorDeepLink();
     if (alvo) setAba(alvo);
-    if (!pre) return;
+    if (typeof pre?.campos["os-local"] === "string") localEditado.current = true;
 
-    const mapa: Record<string, keyof OsForm> = {
-      "os-nome": "nome",
-      "os-local": "local",
-      "os-equip": "equipamento",
-      "os-modelo": "marcaModelo",
-      "os-acess": "acessorios",
-      "os-problema": "problema",
-    };
-    const temCampo = Object.keys(pre.campos).length > 0 || Boolean(pre.radios.liga);
-    if (temCampo) {
-      setForm((p) => {
-        const proximo = { ...p };
-        for (const [id, chave] of Object.entries(mapa)) {
-          const valor = pre.campos[id];
-          if (typeof valor === "string" && valor.trim()) {
-            (proximo as Record<string, string>)[chave] = valor;
-          }
-        }
-        if (pre.radios.liga) proximo.liga = pre.radios.liga;
-        return proximo;
-      });
-    }
-    if (Object.keys(pre.aceites).length) setAceitos((p) => ({ ...p, ...pre.aceites }));
-  }, []);
-
-
-  // Rascunho local: recarregar a página não pode apagar o que já foi digitado.
-  useEffect(() => {
+    let salvo: {
+      form?: Partial<OsForm>;
+      aceitos?: Record<string, boolean>;
+      codigo?: string | null;
+    } | null = null;
     try {
       const bruto = window.localStorage.getItem(OS_DRAFT_KEY);
-      if (bruto) {
-        const salvo = JSON.parse(bruto) as {
-          form?: Partial<OsForm>;
-          aceitos?: Record<string, boolean>;
-          codigo?: string | null;
-        };
-        // Restaura só o que ainda está vazio: quem já começou a digitar
-        // (inclusive antes da hidratação) nunca perde o que escreveu.
-        if (salvo.form) {
-          setForm((p) => {
-            const merged = { ...p };
-            const intacto = !p.nome.trim() && !p.equipamento.trim() && !p.problema.trim();
-            if (intacto && salvo.form?.liga) merged.liga = salvo.form.liga;
-            for (const [chave, valor] of Object.entries(salvo.form ?? {})) {
-              if (chave === "liga") continue;
-              const atual = merged[chave as keyof OsForm];
-              if (typeof valor === "string" && valor && !String(atual ?? "").trim()) {
-                (merged as Record<string, string>)[chave] = valor;
-              }
-            }
-            return merged;
-          });
-        }
-        if (salvo.aceitos) setAceitos((p) => (Object.keys(p).length ? p : salvo.aceitos!));
-        if (salvo.codigo) setCodigo((p) => p ?? salvo.codigo!);
-      }
+      if (bruto) salvo = JSON.parse(bruto);
     } catch {
       /* rascunho corrompido é descartado em silêncio */
     }
+
+    if (pre || salvo?.form) setForm((p) => restaurarCamposOs(p, salvo?.form, pre));
+    if (pre && Object.keys(pre.aceites).length) {
+      setAceitos((p) => ({ ...p, ...pre.aceites }));
+    } else if (salvo?.aceitos) {
+      const aceitesSalvos = salvo.aceitos;
+      setAceitos((p) => (Object.keys(p).length ? p : aceitesSalvos));
+    }
+    if (salvo?.codigo) setCodigo((p) => p ?? salvo?.codigo ?? null);
     setRestaurado(true);
   }, []);
 
@@ -130,17 +87,24 @@ const OrdemDeServico = () => {
   }, [restaurado, form, aceitos, codigo]);
 
   useEffect(() => {
-    const unsubscribe = subscribeGeo(() => {
+    // sessionStorage só existe no cliente: aplicar a sugestão depois da hidratação
+    // mantém o HTML inicial idêntico e não sobrescreve digitação/rascunho.
+    const aplicarSugestao = () => {
       const sugestao = geoSuggestion();
-      if (!sugestao) return;
-      setForm((p) => (p.local.trim() ? p : { ...p, local: sugestao }));
-    });
+      if (!sugestao || localEditado.current) return;
+      setForm((p) => (p.local.trim() || localEditado.current ? p : { ...p, local: sugestao }));
+    };
+    aplicarSugestao();
+    const unsubscribe = subscribeGeo(aplicarSugestao);
     return () => {
       unsubscribe();
     };
   }, []);
 
-  const set = (k: keyof OsForm) => (v: string) => setForm((p) => ({ ...p, [k]: v } as OsForm));
+  const set = (k: keyof OsForm) => (v: string) => {
+    if (k === "local") localEditado.current = true;
+    setForm((p) => ({ ...p, [k]: v } as OsForm));
+  };
 
   const decisao = useMemo(
     () =>
