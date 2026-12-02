@@ -184,3 +184,76 @@ for (const width of [390, 768, 1440]) {
     })).toBe(expected);
   });
 }
+
+/** Motion cinematográfico — mantém o gate visual obrigatório e os snapshots existentes. */
+const widths = [390, 768, 1440] as const;
+
+for (const width of widths) {
+  test(`Home: fotografia cinematográfica mantém conteúdo estável em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    const section = page.getByRole("region", { name: "Como o trabalho técnico acontece" });
+    await section.scrollIntoViewIfNeeded();
+    const frame = section.locator("figure.home-cinematic-frame").first();
+    await frame.scrollIntoViewIfNeeded();
+    const image = frame.locator("img");
+    const caption = frame.locator("figcaption");
+    await expect(section.locator("figure.home-cinematic-frame")).toHaveCount(3);
+    await expect(image).toBeVisible();
+    await expect(caption).toBeVisible();
+    await expect.poll(() => image.evaluate((el) => {
+      const img = el as HTMLImageElement;
+      return img.complete && img.naturalWidth > 0;
+    })).toBe(true);
+    await expect(image).toHaveAttribute("data-loaded", "true");
+
+    const sizeBefore = await frame.evaluate((el) => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }));
+    const metrics = await image.evaluate((el) => ({
+      animation: getComputedStyle(el).animationName,
+      supportsScroll: CSS.supports("view-timeline-name: --home-photo-view") &&
+        CSS.supports("animation-timeline: --home-photo-view") &&
+        CSS.supports("animation-range: entry 0% exit 100%") &&
+        CSS.supports("scale: 1.08"),
+      finePointer: matchMedia("(hover: hover) and (pointer: fine)").matches,
+    }));
+
+    expect(metrics.animation).toBe(metrics.supportsScroll ? "homePhotoDrift" : "none");
+
+    if (metrics.supportsScroll) {
+      const scrollToPhase = async (fraction: number) => {
+        await frame.evaluate((el, phase) => {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: top - window.innerHeight * phase, behavior: "instant" });
+        }, fraction);
+        await page.evaluate(() => new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }));
+        return image.evaluate((el) => getComputedStyle(el).translate);
+      };
+      const entering = await scrollToPhase(0.8);
+      expect(await scrollToPhase(0.15)).not.toBe(entering);
+    }
+
+    if (metrics.finePointer) {
+      await image.hover();
+      await expect.poll(() => image.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+    }
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(() => image.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        animation: style.animationName,
+        transform: style.transform,
+        translate: style.getPropertyValue("translate") || "none",
+        scale: style.getPropertyValue("scale") || "none",
+      };
+    })).toEqual({ animation: "none", transform: "none", translate: "none", scale: "none" });
+
+    await expect(caption).toBeVisible();
+    await expect(caption.getByRole("link").first()).toHaveAttribute("href", /^https?:\/\//);
+    expect(await frame.evaluate((el) => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }))).toEqual(sizeBefore);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+  });
+}
