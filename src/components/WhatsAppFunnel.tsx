@@ -559,7 +559,7 @@ export const WhatsAppFunnel = () => {
       let preset: string | undefined;
       try {
         const u = new URL(href!, window.location.origin);
-        preset = u.searchParams.get("text") || undefined;
+        preset = a.dataset.waMessage || u.searchParams.get("text") || undefined;
       } catch { /* noop */ }
       trackCTAClick("whatsapp", loc);
       openFunnel(loc, preset);

@@ -102,7 +102,7 @@ export function WhatsAppFunnelOnDemand() {
       } else if (anchor.getAttribute("aria-label")?.toLowerCase().includes("whatsapp")) {
         location = "float";
       }
-      queue(location, getPreset(href));
+      queue(location, anchor.dataset.waMessage || getPreset(href));
     };
 
     const onOpen = (event: Event) => {

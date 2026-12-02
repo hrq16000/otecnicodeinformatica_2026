@@ -96,12 +96,12 @@ test.describe("Entrada editorial da triagem", () => {
 });
 
 test.describe("CTA comercial contextual por página", () => {
-  const offerCtaLocations = [
-    "oferta_suporte_curitiba_hero",
-    "oferta_suporte_curitiba_remoto",
-    "oferta_suporte_curitiba_presencial",
-    "oferta_suporte_curitiba_cobertura",
-    "oferta_suporte_curitiba_final",
+  const offerCtaContexts = [
+    { location: "oferta_suporte_curitiba_hero", intent: "entender o problema e avaliar a modalidade adequada" },
+    { location: "oferta_suporte_curitiba_remoto", intent: "consultar suporte remoto" },
+    { location: "oferta_suporte_curitiba_presencial", intent: "consultar visita técnica presencial no endereço" },
+    { location: "oferta_suporte_curitiba_cobertura", intent: "consultar cobertura e deslocamento para minha cidade ou bairro" },
+    { location: "oferta_suporte_curitiba_final", intent: "iniciar a triagem e confirmar a modalidade adequada" },
   ];
 
   for (const width of [390, 768, 1440]) {
@@ -131,11 +131,12 @@ test.describe("CTA comercial contextual por página", () => {
       const origin = page.url();
       const dialog = page.locator('[role="dialog"][data-triage="1"]');
 
-      for (const location of offerCtaLocations) {
+      for (const { location, intent } of offerCtaContexts) {
         const cta = page.locator(`a[data-cta-location="${location}"]`);
         await expect(cta).toHaveCount(1);
         await expect(cta).toHaveAttribute("data-wa-funnel", "required");
-        await expect(cta).toHaveAttribute("data-wa-message", /Contexto: Oferta de suporte de informática/);
+        const message = await cta.getAttribute("data-wa-message");
+        expect(message).toContain(`Intenção inicial: ${intent}.`);
         await cta.click();
         await expect(dialog).toBeVisible({ timeout: 10000 });
         await expect.poll(() => page.evaluate((expected) => {
