@@ -1,0 +1,138 @@
+/* Home e oferta Curitiba: movimento editorial, não transacional.
+   A fotografia e os sinais de capítulo são a camada animada; texto, preço,
+   foco e alvos de toque mantêm as coordenadas originais, inclusive no SSR. */
+.oti-cinema-shot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Moldura de foco inspirada em fotografia técnica. Não é controle clicável. */
+.oti-cinema-shot::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 12px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 8px;
+  background:
+    linear-gradient(#fff, #fff) left top / 22px 2px no-repeat,
+    linear-gradient(#fff, #fff) left top / 2px 22px no-repeat,
+    linear-gradient(#fff, #fff) right bottom / 22px 2px no-repeat,
+    linear-gradient(#fff, #fff) right bottom / 2px 22px no-repeat;
+  pointer-events: none;
+}
+
+.oti-cinema-shot > picture {
+  display: block;
+  transform-origin: center center;
+}
+
+.oti-cinema-chapter,
+.oti-cinema-stage {
+  position: relative;
+}
+
+/* Acentos visíveis mesmo em SSR, sem JS ou em navegadores antigos. */
+.oti-cinema-chapter::before,
+.oti-cinema-stage::before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, hsl(var(--accent)), #22d3ee);
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+.oti-cinema-chapter::before {
+  top: -12px;
+  left: 0;
+  width: 44px;
+}
+
+.oti-cinema-chapter-center::before {
+  inset-inline: 0;
+  margin-inline: auto;
+  transform-origin: center;
+}
+
+.oti-cinema-stage::before {
+  top: 0;
+  inset-inline: 1.25rem;
+}
+
+.oti-cinema-thumbnail {
+  isolation: isolate;
+}
+
+/* Sem JS de scroll, sem requestAnimationFrame, sem animações contínuas.
+   Scroll-driven somente quando o motor realmente oferece suporte. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(block)) and (animation-range: entry 0% cover 40%) {
+    :root:not([data-reduced-motion="true"]) .oti-cinema-chapter::before,
+    :root:not([data-reduced-motion="true"]) .oti-cinema-stage::before {
+      animation: otiCinemaChapter 1ms linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 40%;
+    }
+  }
+
+  /* Parallax discreto apenas em telas amplas: não anima a primeira dobra
+     com opacity/atrasos, nem faz o visitante aguardar a ação comercial. */
+  @media (min-width: 1024px) {
+    @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 600px) {
+      :root:not([data-reduced-motion="true"]) .oti-cinema-shot > picture {
+        animation: otiCinemaPhoto 1ms linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 600px;
+      }
+
+      :root:not([data-reduced-motion="true"]) .oti-cinema-campaign-image {
+        animation: otiCinemaBackdrop 1ms linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 600px;
+      }
+    }
+  }
+
+  /* A profundidade 3D afeta só a fotografia ou o ícone (o link/card não
+     inclina). Touch, teclado e reduced-motion têm composição estática. */
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-reduced-motion="true"]) .oti-cinema-thumbnail img,
+    :root:not([data-reduced-motion="true"]) .oti-cinema-offer-icon {
+      transition: transform var(--motion-duration-slow, 300ms) var(--motion-ease-spring);
+    }
+
+    :root:not([data-reduced-motion="true"]) .oti-cinema-context:hover .oti-cinema-thumbnail img {
+      transform: perspective(900px) scale(1.065) rotateX(2deg) rotateY(-3deg);
+    }
+
+    :root:not([data-reduced-motion="true"]) .oti-cinema-offer:hover .oti-cinema-offer-icon {
+      transform: perspective(500px) rotateY(-4deg) rotateX(3deg) translateY(-2px);
+    }
+
+    :root:not([data-reduced-motion="true"]) .oti-cinema-cta .oti-cinema-arrow {
+      transition: transform var(--motion-duration-fast, 160ms) var(--motion-ease-standard);
+    }
+
+    :root:not([data-reduced-motion="true"]) .oti-cinema-cta:hover .oti-cinema-arrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+@keyframes otiCinemaChapter {
+  from { transform: scaleX(.2); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes otiCinemaPhoto {
+  from { transform: scale(1.025); }
+  to { transform: translateY(1.2%) scale(1.075); }
+}
+
+@keyframes otiCinemaBackdrop {
+  from { transform: scale(1.035); }
+  to { transform: translateY(2%) scale(1.09); }
+}

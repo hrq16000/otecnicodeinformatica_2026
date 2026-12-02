@@ -1,3 +1,4 @@
+import "@/components/motion/editorial-cinema.css";
 import { readConsent } from "@/lib/consentStore";
 import { useMemo, useState, type FormEvent } from "react";
 import { ArrowRight, Building2, MessagesSquare, ScanSearch, Search, Wrench } from "lucide-react";
@@ -114,10 +115,10 @@ export const HeroTriagem = () => {
                 <button
                   type="submit"
                   data-cta-location="hero_triagem_busca"
-                  className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-4 font-heading text-sm font-bold text-accent-foreground motion-surface hover:bg-accent/90 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="oti-cinema-cta inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-4 font-heading text-sm font-bold text-accent-foreground motion-surface hover:bg-accent/90 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   Diagnosticar meu problema
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  <ArrowRight className="oti-cinema-arrow h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -139,20 +140,22 @@ export const HeroTriagem = () => {
 
           {/* A foto licenciada existente fica em painel próprio; mobile mantém a busca primeiro. */}
           <figure className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card">
-            <picture>
-              <source media="(min-width: 1024px)" srcSet="/fotos/estacao-trabalho-desktop.webp" type="image/webp" />
-              <source srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
-              <img
-                src="/fotos/bancada-tecnica.jpg"
-                alt="Exemplo de ambiente de diagnóstico e manutenção de computadores"
-                width={1024}
-                height={735}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-[16/9] w-full object-cover object-[65%_center] lg:aspect-[4/3]"
-              />
-            </picture>
+            <div className="oti-cinema-shot">
+              <picture>
+                <source media="(min-width: 1024px)" srcSet="/fotos/estacao-trabalho-desktop.webp" type="image/webp" />
+                <source srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
+                <img
+                  src="/fotos/bancada-tecnica.jpg"
+                  alt="Exemplo de ambiente de diagnóstico e manutenção de computadores"
+                  width={1024}
+                  height={735}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-[16/9] w-full object-cover object-[65%_center] lg:aspect-[4/3]"
+                />
+              </picture>
+            </div>
             <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-4 py-3 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">Diagnóstico técnico começa pela causa.</span>
               <a href="/creditos-de-imagens" className="font-medium text-accent underline underline-offset-4">Créditos das imagens</a>

@@ -1,3 +1,4 @@
+import "@/components/motion/editorial-cinema.css";
 import { readConsent } from "@/lib/consentStore";
 import { ArrowUpRight, HardDrive, Laptop, MonitorCog, Router, Building2 } from "lucide-react";
 
@@ -38,7 +39,7 @@ export const ContextosBento = () => (
   <>
   <section className="border-b border-border bg-secondary/40 py-12 md:py-16" aria-labelledby="contextos-h2">
     <div className="container mx-auto">
-      <header className="max-w-2xl">
+      <header className="oti-cinema-chapter max-w-2xl">
         <h2
           id="contextos-h2"
           className="font-heading text-2xl font-bold tracking-tight text-foreground md:text-3xl"
@@ -60,12 +61,12 @@ export const ContextosBento = () => (
             key={c.id}
             href={c.href}
             onClick={() => track(`contexto_${c.id}`)}
-            className={`group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 motion-surface hover:border-accent hover:shadow-[var(--shadow-lg)] active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`oti-cinema-context oti-cinema-cta group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 motion-surface hover:border-accent hover:shadow-[var(--shadow-lg)] active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               PESO_CLASSES[c.peso] ?? "md:col-span-2"
             }`}
           >
             <div>
-              <div className="relative mb-5 h-28 overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 via-background to-accent/15 md:h-32">
+              <div className="oti-cinema-thumbnail relative mb-5 h-28 overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 via-background to-accent/15 md:h-32">
                 {visual?.foto ? (
                   <img
                     src={visual.foto}
@@ -74,13 +75,13 @@ export const ContextosBento = () => (
                     height={256}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out "
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 ) : (
                   <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,hsl(var(--accent)/0.13),transparent_58%)]" />
                 )}
                 <span className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-border/70 bg-background/95 shadow-sm backdrop-blur-sm">
-                  <Icon className="h-6 w-6 text-primary motion-safe:transition-transform motion-safe:duration-500 " aria-hidden="true" strokeWidth={1.7} />
+                  <Icon className="h-6 w-6 text-primary" aria-hidden="true" strokeWidth={1.7} />
                 </span>
               </div>
               <span className="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[hsl(var(--categoria))]">
@@ -104,7 +105,7 @@ export const ContextosBento = () => (
             <span className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold text-accent">
               {c.cta}
               <ArrowUpRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="oti-cinema-arrow h-4 w-4"
                 aria-hidden="true"
               />
             </span>
