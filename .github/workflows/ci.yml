@@ -459,7 +459,7 @@ jobs:
           GITHUB_BASE_REF: ${{ github.base_ref }}
         run: |
           # prepare-lighthouse-pr.mjs compares origin/<base>...HEAD; unshallow the base ref so git can resolve the merge-base.
-git fetch --no-tags --filter=blob:none --unshallow origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}"
+          git fetch --no-tags --filter=blob:none --unshallow origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}"
           node scripts/prepare-lighthouse-pr.mjs
       - name: Lighthouse desktop (bloqueante; mesmas assertions)
         run: npx lhci autorun --config="$RUNNER_TEMP/lhci-pr-desktop.json"
