@@ -38,31 +38,22 @@ const LOTE_LOCAL_1: Caso[] = [
 
 ];
 
-// O contrato de indexação vive no HTML estático publicado (dist), não no
-// runtime: a trava VITE_SITE_INDEXING_ENABLED remove canonical/robots no
-// preview local. Por isso robots, canonical e JSON-LD são lidos do artefato.
-const DIST = process.env.E2E_DIST_DIR ?? "dist";
-
-function lerArtefato(path: string): string | null {
-  const clean = path === "/" ? "/index" : path.replace(/\/$/, "");
-  for (const candidato of [resolve(DIST, `.${clean}.html`), resolve(DIST, `.${clean}/index.html`)]) {
-    if (existsSync(candidato)) return readFileSync(candidato, "utf8");
-  }
-  return null;
-}
+// O projeto entrega as páginas indexáveis por SSR. Validamos o HTML HTTP
+// servido pelo preview e lemos os sitemaps gerados no diretório público.
+const PUBLIC_DIR = resolve("public");
 
 let sitemapPaths: Set<string> | null = null;
 
 function carregarSitemap(): Set<string> {
   if (sitemapPaths) return sitemapPaths;
   const paths = new Set<string>();
-  const arquivos = existsSync(DIST)
-    ? readdirSync(DIST).filter((f) => /^sitemap.*\.xml$/.test(f) && !/images|news|index/.test(f))
+  const arquivos = existsSync(PUBLIC_DIR)
+    ? readdirSync(PUBLIC_DIR).filter((f) => /^sitemap.*\\.xml$/.test(f) && !/images|news|index/.test(f))
     : [];
   for (const arquivo of arquivos) {
-    for (const m of readFileSync(resolve(DIST, arquivo), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    for (const m of readFileSync(resolve(PUBLIC_DIR, arquivo), "utf8").matchAll(/<loc>([^<]+)<\\/loc>/g)) {
       try {
-        paths.add(new URL(m[1]).pathname.replace(/\/$/, "") || "/");
+        paths.add(new URL(m[1]).pathname.replace(/\\/$/, "") || "/");
       } catch {
         /* ignora loc inválido */
       }
@@ -71,38 +62,23 @@ function carregarSitemap(): Set<string> {
   sitemapPaths = paths;
   return paths;
 }
-
 for (const caso of LOTE_LOCAL_1) {
-  test(`contrato SEO — ${caso.path}`, async ({ page, baseURL }) => {
+  test(`contrato SEO — ${caso.path}`, async ({ page, request, baseURL }) => {
     const base = baseURL ?? "http://localhost:8080";
 
-    // Artefato publicado: fonte de verdade do contrato de indexação.
-    const html = lerArtefato(caso.path);
-
-    if (!html) {
-      // Rota SPA canonicalizada (sem HTML próprio, por decisão da política):
-      // o contrato é verificado no documento renderizado.
-      expect(caso.indexavel, `${caso.path} é indexável e precisa de HTML estático`).toBe(false);
-      await page.goto(caso.path, { waitUntil: "domcontentloaded" });
-      await page.waitForLoadState("networkidle");
-      const robotsRuntime = (await page.locator('meta[name="robots"]').first().getAttribute("content")) ?? "";
-      expect(/noindex/i.test(robotsRuntime), `${caso.path}: robots "${robotsRuntime}"`).toBe(true);
-      const canonicalRuntime = await page.locator('link[rel="canonical"]').first().getAttribute("href");
-      if (canonicalRuntime) {
-        expect(new URL(canonicalRuntime, base).pathname.replace(/\/$/, "")).toBe(caso.canonical);
-      }
-      expect(carregarSitemap().has(caso.path), `${caso.path} fora do sitemap`).toBe(false);
-      await expect(page.locator(`a[href="${caso.pai}"]`).first()).toHaveCount(1);
-      return;
-    }
+    const base = baseURL ?? "http://localhost:8080";
+    const url = new URL(caso.path, base).toString();
+    const response = await request.get(url);
+    expect(response.status(), `${caso.path}: HTTP ${response.status()}`).toBe(200);
+    const html = await response.text();
 
     // 1. meta robots coerente com a política
-    const robots = html!.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i)?.[1] ?? "";
+    const robots = html.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i)?.[1] ?? "";
     expect(robots, `${caso.path} sem meta robots`).not.toBe("");
     expect(/noindex/i.test(robots), `${caso.path}: robots "${robots}"`).toBe(!caso.indexavel);
 
     // 2. canonical apontando para o alvo declarado
-    const canonical = html!.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1];
+    const canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1];
     expect(canonical, `${caso.path} sem canonical`).toBeTruthy();
     expect(new URL(canonical!, base).pathname.replace(/\/$/, "") || "/").toBe(caso.canonical);
 
@@ -112,7 +88,7 @@ for (const caso of LOTE_LOCAL_1) {
 
     // 4. JSON-LD com BreadcrumbList e um nó de página/negócio
     const tipos: string[] = [];
-    for (const bloco of html!.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const bloco of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
       try {
         const coleta = (n: unknown): void => {
           if (Array.isArray(n)) return n.forEach(coleta);
