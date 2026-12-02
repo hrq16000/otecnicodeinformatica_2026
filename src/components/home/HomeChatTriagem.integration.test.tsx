@@ -11,6 +11,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TriagemChatOutput } from "@/lib/triagemChat.functions";
 import { HomeChatTriagem } from "./HomeChatTriagem";
 import { DiagnosticoIa } from "./DiagnosticoIa";
+import {
+  AI_USER_MESSAGE,
+  AI_DIAGNOSTICO_CONCLUIDO,
+} from "@/lib/ai-triage-engine.js";
 
 const resultado: TriagemChatOutput = {
   pronto: true,
@@ -143,6 +147,56 @@ describe("Home: chat estruturado, SSR e handoff", () => {
       expect(popup).not.toHaveBeenCalled();
     } finally {
       window.removeEventListener("wa-funnel:open", abrir);
+    }
+  });
+
+  it("publica uma orientação local por turno aceito e recebe o contrato F1 sem expor o relato", async () => {
+    const analisar = vi.fn().mockResolvedValue(resultado);
+    const diagnostic = vi.fn();
+    const incoming = vi.fn();
+    const funnel = vi.fn();
+    window.addEventListener(AI_DIAGNOSTICO_CONCLUIDO, diagnostic);
+    window.addEventListener(AI_USER_MESSAGE, incoming);
+    window.addEventListener("wa-funnel:open", funnel);
+    try {
+      const { unmount } = render(
+        <HomeChatTriagem analisar={analisar} onFallback={vi.fn()} />,
+      );
+      fireEvent.change(screen.getByRole("textbox"), {
+        target: { value: "notebook quente  QA-RELATO-SINTETICO" },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Enviar mensagem" }));
+      expect(diagnostic).toHaveBeenCalledTimes(1);
+      expect((diagnostic.mock.calls[0][0] as CustomEvent).detail).toMatchObject(
+        {
+          serviceId: "manutencao_preventiva",
+          priceRange: "A definir após avaliação",
+        },
+      );
+      expect(
+        JSON.stringify((diagnostic.mock.calls[0][0] as CustomEvent).detail),
+      ).not.toContain("QA-RELATO-SINTETICO");
+      expect(incoming).not.toHaveBeenCalled();
+      expect(funnel).not.toHaveBeenCalled();
+      expect(analisar).toHaveBeenCalledTimes(1);
+      await screen.findByRole("button", {
+        name: "Confirmar sugestões e continuar",
+      });
+      window.dispatchEvent(
+        new CustomEvent(AI_USER_MESSAGE, { detail: { text: "tela azul" } }),
+      );
+      expect(diagnostic).toHaveBeenCalledTimes(2);
+      expect(analisar).toHaveBeenCalledTimes(1);
+      expect(funnel).not.toHaveBeenCalled();
+      unmount();
+      window.dispatchEvent(
+        new CustomEvent(AI_USER_MESSAGE, { detail: { text: "tela azul" } }),
+      );
+      expect(diagnostic).toHaveBeenCalledTimes(2);
+    } finally {
+      window.removeEventListener(AI_DIAGNOSTICO_CONCLUIDO, diagnostic);
+      window.removeEventListener(AI_USER_MESSAGE, incoming);
+      window.removeEventListener("wa-funnel:open", funnel);
     }
   });
 

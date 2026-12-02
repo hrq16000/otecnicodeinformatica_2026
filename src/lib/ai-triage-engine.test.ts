@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 import AITriageEngine, {
   hasImmediateRisk,
+  analyzeAndDispatch,
+  installAITriageEvents,
+  AI_USER_MESSAGE,
+  AI_DIAGNOSTICO_CONCLUIDO,
   type TriageResult,
 } from "./ai-triage-engine.js";
 import { triage } from "./triage-engine.js";
+import StandaloneEngine from "../../js/ai-triage-engine.js";
 
 const engine = new AITriageEngine();
 const expected = {
@@ -19,6 +24,8 @@ describe("AITriageEngine: matriz técnica, pesos e contrato", () => {
     ["notebook esquentando e desligando", "manutencao_preventiva"],
     ["O cooler faz barulho", "manutencao_preventiva"],
     ["está fervendo", "manutencao_preventiva"],
+    ["notebook quente", "manutencao_preventiva"],
+    ["barulho", "manutencao_preventiva"],
     ["desliga sozinho", "manutencao_preventiva"],
     ["ventoinha alta", "manutencao_preventiva"],
     ["computador lento", "upgrade_desempenho"],
@@ -27,6 +34,7 @@ describe("AITriageEngine: matriz técnica, pesos e contrato", () => {
     ["pouco espaço", "upgrade_desempenho"],
     ["travando muito", "upgrade_desempenho"],
     ["quero um SSD NVMe", "upgrade_desempenho"],
+    ["HD", "upgrade_desempenho"],
     ["tela azul quando abro jogo", "sistema_formatacao"],
     ["vírus no Windows", "sistema_formatacao"],
     ["propaganda toda hora", "sistema_formatacao"],
@@ -41,6 +49,9 @@ describe("AITriageEngine: matriz técnica, pesos e contrato", () => {
     ["caiu água", "placa_mae_energia"],
     ["raio", "placa_mae_energia"],
     ["tela preta com som", "tela_carcaca_dobradica"],
+    ["tela preta", "tela_carcaca_dobradica"],
+    ["notebook liga mas tela preta", "placa_mae_energia"],
+    ["tampa quebrada", "tela_carcaca_dobradica"],
     ["display quebrado", "tela_carcaca_dobradica"],
     ["linha na tela", "tela_carcaca_dobradica"],
     ["dobradiça solta", "tela_carcaca_dobradica"],
@@ -56,6 +67,7 @@ describe("AITriageEngine: matriz técnica, pesos e contrato", () => {
       urgencyColor,
       aiFeedbackText: expect.any(String),
       estimatedHours: "A definir após avaliação",
+      priceRange: "A definir após avaliação",
       confidenceScore: expect.any(Number),
     });
     expect(r.confidenceScore).toBeGreaterThan(0.5);
@@ -67,6 +79,8 @@ describe("AITriageEngine: matriz técnica, pesos e contrato", () => {
     "preciso de ajuda",
     "por favor",
     "não está esquentando",
+    "não está quente",
+    "não tem HD",
     "não tem cheiro de queimado",
     "não trava",
     "curto jogar",
@@ -124,6 +138,25 @@ describe("AITriageEngine: matriz técnica, pesos e contrato", () => {
     expect(r.estimatedHours).toBe("A definir após avaliação");
   });
 
+  it("exports legado e standalone apontam à mesma classe", () => {
+    expect(StandaloneEngine).toBe(AITriageEngine);
+    expect(engine.analyze("esquentando").serviceName).toBe(
+      "Manutenção Preventiva Térmica",
+    );
+    expect(engine.analyze("lento").serviceName).toBe(
+      "Upgrade para SSD NVMe + Otimização",
+    );
+    expect(engine.analyze("tela azul").serviceName).toBe(
+      "Formatação Limpa com Backup Seguro",
+    );
+    expect(engine.analyze("não liga").serviceName).toBe(
+      "Reparo Avançado de Placa-Mãe / Energia",
+    );
+    expect(engine.analyze("tela preta").serviceName).toBe(
+      "Troca de Tela / Reparo de Carcaça",
+    );
+  });
+
   it("compatibilidade sem segundo classificador", () => {
     const label = "tela preta com som";
     const r = engine.analyze(label);
@@ -135,5 +168,87 @@ describe("AITriageEngine: matriz técnica, pesos e contrato", () => {
       aiResponseText: r.aiFeedbackText,
       confidence: r.confidenceScore,
     });
+  });
+});
+
+describe("ponte de eventos local e standalone", () => {
+  it("processa ai:user-message e dispara resultado síncrono sem relato/PII", () => {
+    const target = new EventTarget();
+    const results: TriageResult[] = [];
+    target.addEventListener(AI_DIAGNOSTICO_CONCLUIDO, (event) => {
+      results.push((event as CustomEvent<TriageResult>).detail);
+    });
+    const release = installAITriageEvents(target);
+    try {
+      target.dispatchEvent(
+        new CustomEvent(AI_USER_MESSAGE, {
+          detail: { text: "tela azul, contato exemplo@example.invalid" },
+        }),
+      );
+      expect(results).toHaveLength(1);
+      expect(results[0]).toMatchObject({
+        serviceId: "sistema_formatacao",
+        priceRange: "A definir após avaliação",
+      });
+      expect(JSON.stringify(results[0])).not.toContain("example.invalid");
+      expect(Object.isFrozen(results[0])).toBe(true);
+      target.dispatchEvent(
+        new CustomEvent("chat:user-submit", { detail: { text: "quente" } }),
+      );
+      expect(results[1].serviceId).toBe("manutencao_preventiva");
+      target.dispatchEvent(
+        new CustomEvent(AI_USER_MESSAGE, { detail: "preciso de ajuda" }),
+      );
+      expect(results[2]).toMatchObject({
+        serviceId: "avaliacao_tecnica",
+        confidenceScore: 0,
+      });
+    } finally {
+      release();
+    }
+  });
+
+  it("ignora payload inválido e não duplica listeners em remount", () => {
+    const target = new EventTarget();
+    const results: Event[] = [];
+    target.addEventListener(AI_DIAGNOSTICO_CONCLUIDO, (event) =>
+      results.push(event),
+    );
+    const releaseFirst = installAITriageEvents(target);
+    const releaseSecond = installAITriageEvents(target);
+    const emit = (detail: unknown) =>
+      target.dispatchEvent(new CustomEvent(AI_USER_MESSAGE, { detail }));
+    try {
+      emit(undefined);
+      emit({ text: 123 });
+      emit({ text: " " });
+      expect(results).toHaveLength(0);
+      emit({ text: "HD lento" });
+      expect(results).toHaveLength(1);
+      releaseFirst();
+      releaseFirst();
+      emit("lento");
+      expect(results).toHaveLength(2);
+      releaseSecond();
+      emit("lento");
+      expect(results).toHaveLength(2);
+    } finally {
+      releaseFirst();
+      releaseSecond();
+    }
+  });
+
+  it("funciona em SSR/Node sem window e permite envio explícito ao EventTarget", () => {
+    expect(analyzeAndDispatch("tela azul")).toEqual(
+      engine.analyze("tela azul"),
+    );
+    expect(() => installAITriageEvents()()).not.toThrow();
+    const target = new EventTarget();
+    const results: TriageResult[] = [];
+    target.addEventListener(AI_DIAGNOSTICO_CONCLUIDO, (event) => {
+      results.push((event as CustomEvent<TriageResult>).detail);
+    });
+    expect(analyzeAndDispatch("caiu água", target)).toEqual(results[0]);
+    expect(results[0].urgency).toBe("Crítica");
   });
 });

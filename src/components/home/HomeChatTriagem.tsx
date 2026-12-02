@@ -12,7 +12,11 @@ import type {
   TriagemChatInput,
   TriagemChatOutput,
 } from "@/lib/triagemChat.functions";
-import { triage } from "@/lib/triage-engine.js";
+import {
+  analyzeAndDispatch,
+  installAITriageEvents,
+  type TriageResult,
+} from "@/lib/ai-triage-engine.js";
 import { EQUIPMENTS } from "@/lib/funnel/triageConfig";
 import { CHAT_LOCATION, confirmedChatContext } from "@/lib/funnel/chatBridge";
 import type { FunnelIntent } from "@/components/WhatsAppFunnelOnDemand";
@@ -75,6 +79,7 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [resultado, setResultado] = useState<TriagemChatOutput | null>(null);
+  const [local, setLocal] = useState<TriageResult | null>(null);
   const busy = useRef(false);
   const chat = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -86,7 +91,6 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
   const descricao = descricaoDoVisitante(transcript);
   const remaining = MAX_DESCRICAO - descricao.length - (turns ? 1 : 0);
   const finished = Boolean(turns >= 3 || resultado !== null || erro);
-  const local = descricao ? triage(descricao) : null;
   const extracted = resultado
     ? confirmedChatContext(resultado.extracao)
     : undefined;
@@ -112,6 +116,8 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
     };
   }, []);
 
+  useEffect(() => installAITriageEvents(), []);
+
   // Não mover o scroll da página quando a seção carrega ou chega uma resposta.
   useEffect(() => {
     if (thread.current) thread.current.scrollTop = thread.current.scrollHeight;
@@ -134,6 +140,9 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
     busy.current = true;
     setDraft("");
     setTranscript(next);
+    // Uma análise por mensagem aceita; o relato permanece dentro do chat.
+    // Somente o resultado local estruturado é emitido para integração.
+    setLocal(analyzeAndDispatch(descricaoDoVisitante(next)));
     setLoading(true);
     try {
       // A saudação não é um turno de IA. Extrações ainda não confirmadas
@@ -247,13 +256,12 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
           </div>
         )}
 
-        {local?.serviceId &&
-          (loading || erro || local.urgency === "Crítica") && (
-            <div className="rounded-xl border border-border bg-muted p-3 text-sm text-foreground">
-              <p className="font-medium">Orientação local preliminar</p>
-              <p>{local.aiResponseText}</p>
-            </div>
-          )}
+        {local && (loading || erro || local.urgency === "Crítica") && (
+          <div className="rounded-xl border border-border bg-muted p-3 text-sm text-foreground">
+            <p className="font-medium">Orientação local preliminar</p>
+            <p>{local.aiFeedbackText}</p>
+          </div>
+        )}
         {resultado && (
           <div className="space-y-3 rounded-xl border border-primary/30 bg-background p-4 text-sm leading-relaxed text-foreground">
             <p className="text-xs font-medium text-muted-foreground">
