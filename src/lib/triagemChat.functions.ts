@@ -11,7 +11,7 @@ import {
   type EquipmentConfig,
 } from "./funnel/triageConfig";
 import { determineServiceRoute } from "./funnel/triageMachine";
-import { triage } from "./triage-engine.js";
+import { hasImmediateRisk } from "./ai-triage-engine.js";
 
 const values = (items: string[]) =>
   [...new Set(items)] as [string, ...string[]];
@@ -248,8 +248,9 @@ export const triagemChat = createServerFn({ method: "POST" })
       );
       // O servidor, não o modelo, tem a palavra final sobre IDs e dados confirmados.
       const extracao = Extraction.parse({ ...extracted, ...data.known });
-      const lastUser = data.mensagens.at(-1)?.content ?? "";
-      const danger = triage(lastUser).urgency === "Crítica";
+      const danger = data.mensagens.some(
+        ({ role, content }) => role === "user" && hasImmediateRisk(content),
+      );
       if (danger) extracao.urgencia = "alta";
 
       const asked = new Set(

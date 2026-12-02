@@ -279,4 +279,42 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
     expect(result.extracao.urgencia).toBe("alta");
     expect(result.motivo).toContain("Interrompa o uso");
   });
+  it("não confunde prioridade crítica local com perigo elétrico confirmado", async () => {
+    mocks.streamText.mockReturnValue({
+      output: Promise.resolve(
+        model({
+          equipment: "pc",
+          symptom: "nao-liga-placa",
+          liga: "nao-liga",
+          urgencia: "media",
+        }),
+      ),
+    });
+    const result = await invoke("notebook não liga");
+    expect(result.extracao.urgencia).toBe("media");
+    expect(result.motivo).not.toContain("Interrompa o uso");
+  });
+  it("preserva alerta de risco mencionado no primeiro turno", async () => {
+    mocks.streamText.mockReturnValue({
+      output: Promise.resolve(
+        model({
+          equipment: "pc",
+          symptom: "nao-liga-placa",
+          urgencia: "media",
+        }),
+      ),
+    });
+    const result = await triagemChat({
+      data: {
+        mensagens: [
+          user("caiu água"),
+          assistant("Qual equipamento está apresentando o problema?"),
+          user("notebook"),
+        ],
+        known: {},
+      },
+    });
+    expect(result.extracao.urgencia).toBe("alta");
+    expect(result.motivo).toContain("Interrompa o uso");
+  });
 });

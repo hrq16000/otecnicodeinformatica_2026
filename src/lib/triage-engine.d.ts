@@ -8,7 +8,7 @@ export interface TriageResult {
     | null;
   serviceName: string;
   estimatedCategory: "Hardware" | "Software" | "Indefinida";
-  urgency: "Média" | "Alta" | "Crítica";
+  urgency: "Baixa" | "Média" | "Alta" | "Crítica";
   aiResponseText: string;
   confidence: number;
 }
