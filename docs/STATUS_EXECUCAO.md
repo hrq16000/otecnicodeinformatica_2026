@@ -111,3 +111,26 @@
 - **Causa comprovada no clone da main:** TanStack/Nitro não garante HTML estático por rota no dist; scripts programático e cruzado, executados contra diretório vazio, retornaram código 0 e zero páginas/pares. O workflow diário tampouco iniciava um servidor SSR ou explicitava indexação; regressão local sem --strict apenas informava a falha.
 - **Correção isolada:** branch `fix/oti-f4-local-similarity-ssr-20261202`. Usa harness SSR existente em uma instância, exige cobertura mínima do inventário/manifesto, bloqueia ausência de HTML/conteúdo e noindex indevido, preserva todos os limiares (programático 0,70/0,80/0,90; cruzado 0,50/0,62; Jaccard 5-gramas) e torna a regressão diária estrita. Não modifica copy, canonicals, schema, sitemap, preços, banco ou gates Lighthouse. Testes isolados 5/5 (fixtures HTML e servidor HTTP local; ainda não são QA do portal real).
 - **Feito:** triagem do backlog e reprodução do falso verde; patch e testes focados. **Em andamento:** CI automático da micro-PR e validação do conteúdo SSR real; **pendente:** reconciliação individual das PRs, causa dos demais monitores por logs agendados, healthcheck de produção e QA 390/768/1440. Não alterar thresholds, snapshots nem disparar reruns manuais. Nenhum Max Mode ou envio real de WhatsApp.
+
+## 02/12/2026 — Frente 4, OTI-EXEC-SIMULTANEO-F4-GOV-SEO-20261202
+
+- **Feito:** #496 integrada em `ec9689b` (similaridade SSR sem falso verde);
+  #505 integrada em `72edad1` (GSC + extração documental), #451 integrada,
+  #456 substituída/encerrada. Reenvio de sitemap.xml e sitemap-main.xml aceito
+  no GSC; landing detectada, ainda sem confirmação de indexação.
+- **Validação local da base ec9689b:** brand-isolation exit 0 (2013 arquivos);
+  report:afirmacoes exit 0 (270 afirmações/476 URLs/404 curadas); build exit 0;
+  deploy:check 38/38, zero falhas. Similaridade programática 100 páginas/4950
+  pares, máximo 0,427; introdução 0,120/0,400; cruzada 0,069. 404 HTMLs com
+  2848 JSON-LD válidos; E-E-A-T 103 páginas; 2225 FAQs em 427 FAQPage.
+- **Em andamento:** branch `feat/f4-gov-seo-saneamento` (base `72edad1`);
+  sincroniza title/description do espelho da campanha ao SSR sem alterar FAQ
+  derivado da política. AGENTS já continha quatro frentes e CTA universal;
+  reforço da paridade e referência adaptada #460 apenas em docs. Evidência
+  detalhada: [relatório F4](OTI-F4-GOV-SEO-20261202.md). Gate automático do
+  novo HEAD exigido; não publicar ou fechar #460 antes de integração comprovada.
+- **Pendente:** #429 requer separar os deltas de conteúdo/aplicação e CI;
+  #447 preservada sob #501/F2; #497/#503 dependem de frente proprietária.
+  Duas FAQs da campanha têm redação distinta no espelho, mas concordam com
+  política e FAQ visível; F2 pode unificar copy. Não presumir indexação efetiva.
+- **Diagnóstico adicional:** `check:seo:curated` legado reprovou em snapshots modernos (570 diagnósticos; 199 links de shell antigo, 179 IDs institucionais, outros a investigar); não integra o pipeline oficial. Não declarar esse validador aprovado. Correção específica posterior, mantendo critérios e testes de regressão.
