@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
-const START_DIRS = ["src", "public"].filter((d) => existsSync(join(ROOT, d)));
+const START_DIRS = ["src", "js", "public"].filter((d) => existsSync(join(ROOT, d)));
 const EXTRA_FILES = ["index.html"].filter((f) => existsSync(join(ROOT, f)));
 const EXT = /\.(ts|tsx|js|jsx|html)$/;
 const ALLOWLIST = ["src/components/WhatsAppFunnel.tsx", "src/pages/FunilIndisponivel.tsx", "src/pages/admin/", "src/components/admin/"];

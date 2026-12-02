@@ -112,6 +112,9 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
           credentials: "omit",
         }),
       );
+      const lead = JSON.parse(sessionStorage.getItem("triage_lead")!);
+      expect(lead.servicoId).toBe("computador-lento");
+      expect(lead.urgencia).toBe("Média");
       expect(recordMock).not.toHaveBeenCalled();
       expect(openMock).not.toHaveBeenCalled();
       expect(window.location.href).not.toContain("QA-TRANSCRIPT");
@@ -185,6 +188,8 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
       expect(screen.getByRole("dialog").textContent).not.toContain(
         "QA-TRANSCRIPT-527",
       );
+      expect((dialog().getByRole("textbox", { name: "Observação adicional" }) as HTMLTextAreaElement).value).toContain("Sugestão preliminar: Computador lento");
+      expect(dialog().getByText(/Solicitação de Atendimento - O Técnico de Informática/)).toBeInTheDocument();
       expect(
         dialog().getByRole("button", { name: "Confirmar e abrir WhatsApp" }),
       ).toBeDisabled();
@@ -204,6 +209,10 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
       const message = url.searchParams.get("text") ?? "";
       expect(url.hostname).toBe("wa.me");
       expect(message).toContain(ROUTE_MIN_PRICE.visita);
+      expect(message).toContain("*Diagnóstico IA:* Computador lento");
+      expect(message).toContain("#" + lead.timestamp);
+      expect(message).toContain("Gostaria de agendar o diagnóstico presencial.");
+      expect(sessionStorage.getItem("triage_lead")).toBeNull();
       expect(message).toMatch(/Visita técnica/i);
       expect(message).not.toContain("QA-TRANSCRIPT-527");
       expect(recordMock).toHaveBeenCalledTimes(1);
@@ -212,6 +221,20 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
       );
     },
   );
+
+  it("restaura somente a sugestão válida após reload, sem relato nem rede", async () => {
+    sessionStorage.setItem("triage_lead", JSON.stringify({
+      version: 1, servicoId: "computador-lento", urgencia: "Média", source: "ia",
+      timestamp: Date.now(), originPath: "/",
+    }));
+    montar();
+    await screen.findByText("Diagnóstico preliminar");
+    expect(screen.getByRole("textbox", { name: "Descreva o problema" })).toHaveValue("");
+    expect(screen.getByRole("button", { name: "Continuar com este diagnóstico" })).toBeEnabled();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(recordMock).not.toHaveBeenCalled();
+    expect(openMock).not.toHaveBeenCalled();
+  });
 
   it.each([429, 503])(
     "fallback local sem perder rascunho: HTTP %s",

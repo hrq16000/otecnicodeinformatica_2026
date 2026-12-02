@@ -118,6 +118,9 @@ for (const viewport of viewports) {
       await expect(
         section.getByText("Computador lento", { exact: true }),
       ).toBeVisible();
+      const lead = await page.evaluate(() => JSON.parse(sessionStorage.getItem("triage_lead") ?? "null"));
+      expect(lead?.servicoId).toBe("computador-lento");
+      expect(JSON.stringify(lead)).not.toContain(marker);
       const axe = await new AxeBuilder({ page })
         .include("section[aria-labelledby='diag-ia-titulo']")
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -195,6 +198,9 @@ for (const viewport of viewports) {
       await expect(dialog).toContainText(
         commercialConfig.presentialVisit.timeLabel,
       );
+      await expect(dialog.getByRole("textbox", { name: "Observação adicional" })).toHaveValue(/Sugestão preliminar: Computador lento/);
+      await expect(dialog).toContainText("*Diagnóstico IA:* Computador lento");
+      await expect(dialog).toContainText("#" + lead.timestamp);
       await expect(dialog).not.toContainText(marker);
       await expect(
         dialog.getByRole("button", { name: "Confirmar e abrir WhatsApp" }),
