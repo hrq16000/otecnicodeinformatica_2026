@@ -119,6 +119,9 @@ test.describe("CTA comercial contextual por página", () => {
       expect(response.status()).toBe(200);
       const html = await response.text();
       expect(html).toContain("Contexto: Oferta de suporte de informática");
+      const normalizedHtml = html.replace(/<!-- -->/g, " ").replace(/\\s+/g, " ");
+      expect(normalizedHtml).toContain("Você só paga R$ 99,99 se o problema compatível for resolvido em até 20 minutos");
+      expect(normalizedHtml).toContain("a sessão é encerrada sem cobrança.");
       for (const { location } of offerCtaContexts) {
         expect(html).toContain(`data-cta-location="${location}"`);
         expect(html).toContain('data-wa-funnel="required"');
@@ -128,6 +131,12 @@ test.describe("CTA comercial contextual por página", () => {
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
       const reject = page.getByRole("button", { name: /^Recusar$/i });
       if (await reject.isVisible().catch(() => false)) await reject.click();
+      const viewportLayout = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+      }));
+      expect(Math.max(viewportLayout.document, viewportLayout.body)).toBeLessThanOrEqual(viewportLayout.viewport + 1);
       const origin = page.url();
       const dialog = page.locator('[role="dialog"][data-triage="1"]');
 
@@ -152,10 +161,52 @@ test.describe("CTA comercial contextual por página", () => {
         await page.keyboard.press("Escape");
         await expect(dialog).toBeHidden();
         await expect(cta).toBeFocused();
+        await page.waitForTimeout(650);
       }
+
+      const contextualLocations = width >= 1024
+        ? ["header_agendar", "footer_primary"] as const
+        : ["header_mobile_agendar", "footer_primary"] as const;
+      for (const location of contextualLocations) {
+        if (location === "header_mobile_agendar") {
+          await page.getByRole("button", { name: "Abrir menu" }).click();
+        }
+        const entry = page.locator(`[data-cta-location="${location}"]`);
+        await expect(entry).toBeVisible();
+        await expect(entry).toHaveAttribute("data-wa-funnel", "required");
+        await expect(entry).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
+        await entry.click();
+        await expect(dialog).toBeVisible({ timeout: 10000 });
+        await expect.poll(() => page.evaluate((ctaLocation) => {
+          const log = (window as unknown as {
+            __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
+          }).__waFunnelOpenLog ?? [];
+          return log.some((item) => item.cta_location === ctaLocation && item.has_preset);
+        }, location)).toBe(true);
+        expect(page.url()).toBe(origin);
+        expect(external).toBe(0);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+        await expect(entry).toBeFocused();
+        await page.waitForTimeout(650);
+        if (location === "header_mobile_agendar") {
+          const closeMenu = page.getByRole("button", { name: "Fechar menu" });
+          if (await closeMenu.isVisible().catch(() => false)) await closeMenu.click();
+        }
+      }
+      expect(external).toBe(0);
     });
   }
 });
+
+  test("landing Curitiba não injeta pop-ups genéricos de urgência ou disponibilidade", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/oferta-suporte-curitiba" + UTM_QS);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await page.waitForTimeout(8500);
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    await expect(page.getByText(/Solicitações recentes de atendimento|Profissionais em atendimento neste momento|Alta demanda por serviços técnicos hoje|Técnicos disponíveis para|Volume elevado de solicitações registradas|OFERTA EXCLUSIVA|Resposta em 5min/i)).toHaveCount(0);
+  });
 
 test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test.beforeEach(async ({ page, context }) => {

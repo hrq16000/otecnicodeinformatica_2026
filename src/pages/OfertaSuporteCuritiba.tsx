@@ -155,7 +155,7 @@ function OfertaSuporteCuritiba() {
           { name: "Suporte Curitiba e RMC", path: PATH },
         ]}
       />
-      <Header />
+      <Header editorialContext="Oferta de suporte Curitiba e RMC" />
       <Breadcrumbs
         items={[
           { label: "Atendimento", href: "/atendimento" },
@@ -270,7 +270,7 @@ function OfertaSuporteCuritiba() {
                       {remote.priceLabel}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                      Cobrança somente se o problema compatível for resolvido dentro do limite.
+                      Você só paga {remote.priceLabel} se o problema compatível for resolvido em até {remote.maxResolutionMinutes} minutos, contados do início da sessão autorizada. Se não houver resolução nesse prazo, a sessão é encerrada sem cobrança.
                     </p>
                   </div>
 
@@ -460,7 +460,7 @@ function OfertaSuporteCuritiba() {
               </article>
             </div>
 
-            <p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-slate-500">
+            <p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-slate-600">
               {policy.pricingDisclaimer}
             </p>
           </div>
@@ -672,7 +672,7 @@ function OfertaSuporteCuritiba() {
           </p>
         </section>
       </main>
-      <Footer />
+      <Footer editorialContext="Oferta de suporte Curitiba e RMC" />
     </div>
   );
 }
