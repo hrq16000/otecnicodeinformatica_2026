@@ -95,6 +95,51 @@ test.describe("Entrada editorial da triagem", () => {
   });
 });
 
+test.describe("CTA comercial contextual por página", () => {
+  for (const width of [390, 768, 1440]) {
+    test("oferta de suporte abre o funil da própria página sem navegar ao WhatsApp — " + width + "px", async ({ page, context, request }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await installGtagSpy(page);
+      let external = 0;
+      await context.route("https://wa.me/**", (route) => {
+        external += 1;
+        return route.fulfill({ status: 204, body: "" });
+      });
+
+      const route = "/oferta-suporte-curitiba" + UTM_QS;
+      const response = await request.get(route);
+      expect(response.status()).toBe(200);
+      const html = await response.text();
+      expect(html).toContain('data-wa-funnel="required"');
+      expect(html).toContain("Contexto: Oferta de suporte de informática");
+
+      await page.goto(route);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const reject = page.getByRole("button", { name: /^Recusar$/i });
+      if (await reject.isVisible().catch(() => false)) await reject.click();
+
+      const cta = page.locator('a[data-cta-location="oferta_suporte_curitiba_hero"]');
+      await expect(cta).toHaveAttribute("data-wa-funnel", "required");
+      await expect(cta).toHaveAttribute("data-wa-message", /oferta-suporte-curitiba/);
+      const origin = page.url();
+
+      await cta.click();
+      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
+      await expect.poll(() => page.evaluate(() => {
+        const log = (window as unknown as {
+          __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
+        }).__waFunnelOpenLog ?? [];
+        return log.some((item) =>
+          item.cta_location === "oferta_suporte_curitiba_hero" && item.has_preset
+        );
+      })).toBe(true);
+
+      expect(page.url()).toBe(origin);
+      expect(external).toBe(0);
+    });
+  }
+});
+
 test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test.beforeEach(async ({ page, context }) => {
     await installGtagSpy(page);

@@ -429,13 +429,16 @@ jobs:
 
   lighthouse:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     # Executa seu próprio build; diagnóstico não depende do deploy:check,
     # que permanece bloqueante na PR para segurança/publicação.
     needs: unit
     if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          filter: blob:none
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
@@ -449,35 +452,44 @@ jobs:
       - name: Build
         run: npm run build
       - name: Limpar relatórios Lighthouse anteriores
-        run: rm -rf .lighthouseci .lighthouseci-mobile
-      - name: Lighthouse desktop (bloqueante)
-        run: npm run lh:desktop
-      - name: Lighthouse mobile (bloqueante)
-        run: npm run lh:mobile
+        run: rm -rf .lighthouseci .lighthouseci-mobile .lighthouseci-local reports/lcp-traces reports/lighthouse-summary.md reports/lighthouse-summary.html
+      - name: Preparar escopo Lighthouse por rotas alteradas
+        id: lh_scope
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --filter=blob:none --depth=1 origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}"
+          node scripts/prepare-lighthouse-pr.mjs
+      - name: Lighthouse desktop (bloqueante; mesmas assertions)
+        run: npx lhci autorun --config="$RUNNER_TEMP/lhci-pr-desktop.json"
+      - name: Lighthouse mobile (bloqueante; mesmas assertions)
+        run: npx lhci autorun --config="$RUNNER_TEMP/lhci-pr-mobile.json"
       - name: Resumo Lighthouse (LCP/CLS/TTFB/A11y)
         if: always()
         run: node scripts/report-lighthouse-summary.mjs
       - name: Budgets de performance (FCP/LCP/CLS/TTFB/TBT/INP/A11y)
         run: node scripts/check-performance-budgets.mjs
-      # Diagnóstico independente: não modifica os três runs LHCI bloqueantes.
-      - name: Capturar trace Chromium LCP (Home/Batel)
-        if: failure()
+      # Trace extra somente da rota alterada; o relatório LHCI completo já é anexado.
+      - name: Capturar trace Chromium LCP da rota alterada
+        if: failure() && steps.lh_scope.outputs.diagnostic == 'true'
         continue-on-error: true
         run: |
           npm run preview -- --port 4173 &
           npx wait-on http-get://127.0.0.1:4173/ --timeout 90000
           mkdir -p reports/lcp-traces
-          for page in home batel; do
-            if [ "$page" = home ]; then route=/; else route=/bairros/batel; fi
+          while IFS= read -r route; do
+            [ -n "$route" ] || continue
+            name="$(printf '%s' "$route" | sed 's#^/##; s#/#_#g')"
+            [ -n "$name" ] || name=home
             npx lighthouse "http://127.0.0.1:4173$route" \
-              --save-assets --output=json --output-path="reports/lcp-traces/$page" \
+              --save-assets --output=json --output-path="reports/lcp-traces/$name" \
               --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
               --form-factor=mobile \
               --screenEmulation.mobile=true --screenEmulation.width=412 \
               --screenEmulation.height=915 --screenEmulation.deviceScaleFactor=1.75 \
               --throttling.rttMs=150 --throttling.throughputKbps=1638.4 \
               --throttling.cpuSlowdownMultiplier=4
-          done
+          done < "$RUNNER_TEMP/lighthouse-pr-diagnostic-routes.txt"
       - name: Regressão de LCP/CLS contra o baseline versionado
         run: npm run perf:regression
       - name: Upload trace bruto LCP (diagnóstico)

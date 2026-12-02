@@ -68,3 +68,23 @@
 - O verify avançou até `check:trust-claims` e encontrou duas ocorrências de copy negativo sobre mensalidade/plano inexistente. A redação foi removida para não acionar falsos positivos nem sugerir oferta recorrente.
 - O CI gerou o inventário real: 270 afirmações e 476 URLs (403 curadas). O artefato será incorporado à branch após a correção do copy e nova geração.
 - R1 continua pendente de verify completo, gates SSR/SEO, E2E, Lighthouse e QA visual; nenhum merge, deploy ou disparo foi feito.
+
+
+## 02/12/2026 — PR #482: funil contextual, LCP mobile e redução de CI
+- **Base confirmada:** PR #479 foi integrada à main em 02/12/2026 no commit 91bc37e8; a política comercial canônica já está na base deste trabalho.
+- **Frente:** PR #482, branch feat/oti-landing-visual-restore-r1-20261201. HEAD de entrada desta microrrodada: 1e8ddf5b.
+- **Falha Lighthouse diagnosticada:** rota /oferta-suporte-curitiba no mobile marcou LCP de 4.530 ms, 4.525 ms e 5.801 ms, acima do limite bloqueante de 3.500 ms. FCP ficou em aproximadamente 1.075–1.080 ms, TTFB em 11–12 ms, TBT em 36–73 ms e CLS em 0. O gargalo está no recurso de maior conteúdo da primeira dobra, não em resposta SSR ou bloqueio de JavaScript.
+- **Evidência de mídia:** a foto desktop bancada-tecnica.jpg tem 275.154 bytes; a variante mobile bancada-tecnica-mobile.webp já existente tem 40.658 bytes. A página passa a selecionar a variante WebP no mobile e mantém a foto desktop como fallback, sem alterar a direção visual.
+- **Funil da página:** os cinco CTAs da landing permanecem ligados ao interceptador canônico. O preset passa a declarar explicitamente a origem e a intenção da oferta Curitiba/RMC. O E2E novo cobre 390/768/1440 px, exige modal, origem/preset, URL preservada e zero navegação externa ao WhatsApp antes da revisão.
+- **Regra de produto:** AGENTS.md e docs/CONTRATO_CTA_FUNIL_POR_PAGINA.md reforçam que CTA comercial abre o funil contextual da própria página; WhatsApp é etapa final após triagem e revisão. O motor pode ser compartilhado, o contexto não pode ser genérico.
+- **Redução de espera:** Lighthouse de PR passa a selecionar a rota alterada quando a mudança é isolada e mapeada, mantendo 3 repetições e as assertions oficiais. Mudanças compartilhadas ou não mapeadas continuam rodando a matriz completa. A matriz E2E observacional de 12 shards fica para push/main, depois do gate E2E bloqueante da PR. O Lighthouse de serviços só dispara para arquivos/rotas que ele realmente mede.
+- **Estado:** implementação e documentação preparadas nesta PR; CI, merge, publicação e smoke oficial ainda pendentes. Não declarar go-live até confirmação do deployment e do domínio.
+
+
+## 02/12/2026 — Conciliação pós-PR #482 e saneamento CI
+- **PR #482 integrada:** commit de merge f24df67cee00b737935fdb7e64ba86a6f0257da5. A landing /oferta-suporte-curitiba, a imagem mobile WebP, o contexto do CTA e o E2E contextual estão na main.
+- **Publicação:** ainda não confirmada. O conector Lovable falhou internamente em get_project e deploy_project; o runbook exige Publish/Update no projeto existente e smoke no domínio oficial. Não declarar go-live sem esse passo.
+- **PR #481:** consolidada como frente principal de estabilização do CI, preservando concurrency cancel-in-progress, testes separados, rerun seletivo e budgets por mediana. O teste contextual da landing foi incorporado à suíte.
+- **Relatórios antigos:** 145 arquivos rastreados em .lighthouseci somavam 173.805.881 bytes (aprox. 174 MB). Remover do Git, ignorar .lighthouseci*/ e limpar antes da coleta. Evidências permanecem nos artifacts do Actions.
+- **Lighthouse PR:** manter as assertions oficiais e 3 execuções, mas coletar apenas a rota alterada; alterações compartilhadas/não mapeadas continuam com matriz completa. PRs só de docs/CI usam Home como smoke. Checkout raso/partial clone evita baixar blobs históricos não necessários.
+- **Estado:** PR #481 atualizada com a base f24df67 e estas conciliações; aguardar gates antes de merge. Publicação Lovable e smoke da rota oficial permanecem pendentes.
