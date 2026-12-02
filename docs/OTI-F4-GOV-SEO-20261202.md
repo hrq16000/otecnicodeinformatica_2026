@@ -46,3 +46,12 @@ Branch isolada: `feat/f4-gov-seo-saneamento`. Não altera rotas, workflows, CI o
 - F1: `src/routes/os/`, lógica SSR e hidratação. F2: componentes de conversão e landing de Curitiba. F3: `.github/workflows/`, dependências e Playwright/CI. F4: documentação, auditoria SEO e semântica fora das rotas funcionais.
 - Preservar CTA contextual: origem/UTMs, dados já confirmados, resumo e revisão antes do WhatsApp; fallback sem JS documentado; não expor PII.
 - Rollback focal da F4: reverter somente o commit documental consolidado. Não reverter de forma cruzada as outras frentes ou desfazer correções técnicas já integradas.
+
+
+## Homologação CI e reconciliação — 02/12/2026
+
+- Base atual na consulta: `f21e6031e121e59578e92dd328be1ecddc66402e`. #451 integrada com blob idêntico; remover redundância do delta da F4 pela conciliação da base. #456 tem documento idêntico e agora a regra de roteamento explícita no AGENTS; manter aberta até comprovação na main.
+- [CI do HEAD anterior d1c90c9](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/46815918391): build, verify 36/36 e deploy:check 38/38 passaram; metadados, H1, canonical, SEO, sitemap, robots, interlinking e indexação aprovados no ambiente de teste. Auditoria inicial sem erros e 75 avisos. E-E-A-T: 103 páginas aprovadas; inventário gerado com 270 afirmações, 476 URLs mapeadas (404 curadas). O gate check:trust-claims passou; não sobrescrever o inventário em src/data nesta frente.
+- Schema.org: 1.317 nós dos tipos LocalBusiness/Service/FAQPage/BreadcrumbList em 404 páginas curadas; snapshots SSR: 404 HTMLs e 2.848 blocos JSON-LD, zero erros. Paridade: 486 HTMLs, 2.225 perguntas em 427 FAQPage, 110 ofertas, 486 LocalBusiness. Gate cross-cluster: 206 páginas, máximo 0,069.
+- Bloqueio transversal: [Lighthouse job](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/46815918391/job/143237898497) reprovou exclusivamente no budget identificado de LCP mobile Home (mediana 4922 ms, limite 3500 ms). A diff F4 não contém runtime nem CI; causa exata não isolada, encaminhar evidência à frente responsável. Não modificar thresholds nem repetir CI aprovado manualmente. E2E ainda em andamento na consulta.
+- Evidências acima pertencem ao HEAD anterior, não ao commit desta conciliação nem ao domínio público. Aguardar validação do novo HEAD e não publicar antes de homologação integral.
