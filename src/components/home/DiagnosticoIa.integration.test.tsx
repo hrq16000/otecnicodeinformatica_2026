@@ -169,6 +169,9 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
       for (const box of dialog().getAllByRole("checkbox")) fireEvent.click(box);
       await click("Continuar");
       await dialog().findByText("Triagem completa");
+      expect(
+        dialog().getByText(/tentamos registrar os dados da solicitação/i),
+      ).toBeInTheDocument();
       const preview = dialog().getByRole("button", {
         name: /Prévia da mensagem do WhatsApp/i,
       });

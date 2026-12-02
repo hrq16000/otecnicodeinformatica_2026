@@ -1397,6 +1397,10 @@ export const WhatsAppFunnel = () => {
                       <div className="text-xs leading-snug">
                         <p className="font-semibold text-foreground">Triagem completa</p>
                         <p className="mt-0.5 text-foreground/70">Confira o resumo e agende pelo WhatsApp.</p>
+                        <p className="mt-2 text-foreground">
+                          Suas respostas ficam nesta aba para retomar a triagem. Ao confirmar, tentamos registrar os dados da solicitação para acompanhamento antes de abrir o WhatsApp. A abertura não confirma o recebimento nem o início do atendimento.{" "}
+                          <a href="/politica-de-privacidade" className="underline focus-visible:ring-2 focus-visible:ring-ring">Política de privacidade</a>.
+                        </p>
                       </div>
                     </div>
 
