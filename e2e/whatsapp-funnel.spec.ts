@@ -112,7 +112,7 @@ test.describe("CTA comercial contextual por página", () => {
       const html = await response.text();
       expect(html).toContain('data-wa-funnel="required"');
       expect(html).toContain("Contexto: Oferta de suporte de informática");
-      const normalizedHtml = html.replace(/<!-- -->/g, " ");
+      const normalizedHtml = html.replace(/<!-- -->/g, " ").replace(/\s+/g, " ");
       expect(normalizedHtml).toContain("Você só paga R$ 99,99 se o problema compatível for resolvido em até 20 minutos");
       expect(normalizedHtml).toContain("a sessão é encerrada sem cobrança.");
 
