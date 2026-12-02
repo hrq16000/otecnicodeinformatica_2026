@@ -13,6 +13,7 @@ import type {
   TriagemChatOutput,
 } from "@/lib/triagemChat.functions";
 import { EQUIPMENTS } from "@/lib/funnel/triageConfig";
+import { LOCALIDADES } from "@/lib/bairrosSelect";
 import {
   openFunilComChat,
   readChatResult,
@@ -82,8 +83,42 @@ function descricaoDoVisitante(transcript: Mensagem[]) {
     .join("\n");
 }
 
+// Aceita apenas a localidade canônica fornecida explicitamente em uma frase
+// afirmativa. Uma sugestão do modelo não constitui confirmação de endereço.
+function localidadeConfirmada(value: string | undefined, description: string) {
+  if (!value || !LOCALIDADES.includes(value)) return undefined;
+  const normalize = (text: string) =>
+    text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  const expected = normalize(value);
+  const assertions = normalize(description)
+    .split(/[.!?;\n]+/)
+    .map((sentence) => sentence.trim())
+    .map((sentence) =>
+      sentence
+        .match(
+          /^(?:localidade\s*:|bairro\s*:|moro\s+(?:no|na|em)|estou\s+(?:no|na|em)|atendimento\s+(?:no|na|em))\s*(.+)$/,
+        )?.[1]
+        ?.trim(),
+    )
+    .filter((sentence): sentence is string => Boolean(sentence));
+  // Mais de uma localidade ou uma afirmação contraditória fica para revisão.
+  const occurrences = LOCALIDADES.filter((location) =>
+    normalize(description).includes(normalize(location)),
+  );
+  return assertions.length === 1 &&
+    assertions[0] === expected &&
+    occurrences.length === 1
+    ? value
+    : undefined;
+}
+
 function completar(result: TriagemChatOutput, description: string): Resultado {
   const e = result.extracao;
+  const bairro = localidadeConfirmada(e.localidade, description);
   const service = e.servicoSlug
     ? SERVICOS_IA[e.servicoSlug as keyof typeof SERVICOS_IA]
     : undefined;
@@ -105,6 +140,7 @@ function completar(result: TriagemChatOutput, description: string): Resultado {
       fields: {
         ...(e.liga ? { liga: e.liga } : {}),
         ...(e.tipo ? { tipo: e.tipo } : {}),
+        ...(bairro ? { bairro } : {}),
       },
       description,
       diagnosis: nome,

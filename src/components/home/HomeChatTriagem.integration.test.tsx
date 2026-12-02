@@ -206,6 +206,35 @@ describe("Home: conversa curta, SSR e handoff", () => {
     }
   });
 
+  it.each([
+    ["Notebook não liga. Moro no Batel, Curitiba.", "Batel, Curitiba"],
+    ["Notebook não liga.", undefined],
+    ["Notebook não liga. Não moro no Batel, Curitiba.", undefined],
+    [
+      "Notebook não liga. Moro no Batel, Curitiba. Estou no Hauer, Curitiba.",
+      undefined,
+    ],
+  ])(
+    "só reaproveita localidade inequivocamente informada: %s",
+    async (descricao, bairro) => {
+      const analisar = vi.fn().mockResolvedValue({
+        ...resultado,
+        extracao: { ...resultado.extracao, localidade: "Batel, Curitiba" },
+      });
+      render(<HomeChatTriagem analisar={analisar} onFallback={vi.fn()} />);
+      fireEvent.change(screen.getByRole("textbox"), {
+        target: { value: descricao },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Enviar mensagem" }));
+      fireEvent.click(
+        await screen.findByRole("button", {
+          name: "Avançar com este diagnóstico",
+        }),
+      );
+      expect(consumeChatIntent()?.fields?.bairro).toBe(bairro);
+    },
+  );
+
   it("descrição completa usa uma única chamada e oferece retorno preservando texto", async () => {
     const analisar = vi.fn().mockRejectedValue(new Error("IA não configurada"));
     const onFallback = vi.fn();
