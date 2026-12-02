@@ -1,11 +1,10 @@
-import type { MouseEvent } from "react";
 import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { trackCTAClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useRouterState } from "@tanstack/react-router";
 import { resolveCtaPageContext } from "@/lib/ctaPageContext";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappLink } from "@/lib/siteConfig";
 
 /**
  * Botão flutuante de WhatsApp.
@@ -16,7 +15,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 export const WhatsAppFloat = () => {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const message = `Olá! Quero iniciar a triagem de suporte técnico. Contexto: ${resolveCtaPageContext(pathname)}.`;
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     trackCTAClick("whatsapp", "float");
     // Confirmação imediata do toque (mobile): o usuário sabe que o clique funcionou.

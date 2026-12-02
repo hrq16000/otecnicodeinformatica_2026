@@ -1,5 +1,5 @@
 import { forwardRef, type AnchorHTMLAttributes } from "react";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappLink } from "@/lib/siteConfig";
 
 /**
  * Entrada contextual de triagem para páginas editoriais.

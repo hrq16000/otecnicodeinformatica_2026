@@ -6,7 +6,7 @@ import {
   type CtaBranch,
 } from "@/lib/editorialClusters";
 import { isEditorialApproved, getApprovedSlugs } from "@/lib/blogEditorialRegistry";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappLink } from "@/lib/siteConfig";
 
 /**
  * CTA editorial da Rodada 4F.

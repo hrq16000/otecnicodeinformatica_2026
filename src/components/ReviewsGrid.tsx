@@ -3,7 +3,7 @@ import { Star, MessageCircle, ShieldCheck, Truck, BadgeCheck, Clock } from "luci
 import { supabase } from "@/integrations/supabase/client";
 import { useAggregateRating } from "@/hooks/useAggregateRating";
 import { Button } from "@/components/ui/button";
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappLink } from "@/lib/siteConfig";
 
 interface Review {
   id: string;
