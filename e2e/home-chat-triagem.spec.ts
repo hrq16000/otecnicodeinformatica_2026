@@ -186,6 +186,15 @@ for (const viewport of viewports) {
         commercialConfig.presentialVisit.startingPriceLabel,
       );
       await expect(dialog).toContainText(/Visita técnica/i);
+      await expect(dialog).toContainText(
+        commercialConfig.presentialVisit.startingTimeLabel,
+      );
+      await expect(dialog).toContainText(
+        commercialConfig.presentialVisit.priceLabel,
+      );
+      await expect(dialog).toContainText(
+        commercialConfig.presentialVisit.timeLabel,
+      );
       await expect(dialog).not.toContainText(marker);
       await expect(
         dialog.getByRole("button", { name: "Confirmar e abrir WhatsApp" }),
