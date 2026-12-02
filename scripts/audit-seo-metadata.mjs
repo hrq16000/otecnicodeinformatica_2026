@@ -84,8 +84,8 @@ if (!offerRoute) {
   err(OFFER_PATH, `fonte runtime ausente: ${OFFER_SOURCE}`);
 } else {
   const source = readFileSync(OFFER_SOURCE, "utf8");
-  const runtimeTitle = source.match(/const TITLE\\s*=\\s*["']([^"']+)["'];/)?.[1] ?? "";
-  const runtimeDescription = source.match(/const DESCRIPTION\\s*=\\s*["']([^"']+)["'];/)?.[1] ?? "";
+  const runtimeTitle = source.match(/const TITLE\s*=\s*["']([^"']+)["'];/)?.[1] ?? "";
+  const runtimeDescription = source.match(/const DESCRIPTION\s*=\s*["']([^"']+)["'];/)?.[1] ?? "";
 
   if (!runtimeTitle || !runtimeDescription) {
     err(OFFER_PATH, "TITLE/DESCRIPTION literais não encontrados na fonte runtime");
