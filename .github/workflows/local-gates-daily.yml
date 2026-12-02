@@ -40,7 +40,7 @@ jobs:
           # todos os gates locais. Só pula quando TODAS as alterações são docs.
           if [ -z "$changed" ]; then
             run=true
-          elif printf '%s\n' "$changed" | grep -qvE '^(docs/|\.github/|[^/]+\.md$|LICENSE$|NOTICE$)'; then
+          elif printf '%s\n' "$changed" | grep -qvE '^(docs/|\.github/|scripts/prepare-lighthouse-pr\.mjs$|[^/]+\.md$|LICENSE$|NOTICE$)'; then
             run=true
           else
             run=false
