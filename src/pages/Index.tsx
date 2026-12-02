@@ -113,7 +113,7 @@ const Index = () => {
         <section className="border-y border-border/60 bg-secondary/50 py-6" aria-labelledby="home-discovery-title">
           <div className="container mx-auto">
             <div className="mx-auto max-w-6xl">
-              <h2 id="home-discovery-title" className="mb-4 text-center text-lg font-bold text-foreground md:text-xl">
+              <h2 id="home-discovery-title" className="oti-cinema-chapter oti-cinema-chapter-center mb-4 text-center text-lg font-bold text-foreground md:text-xl">
                 Encontre rápido a informação certa para o atendimento
               </h2>
               <nav aria-label="Páginas essenciais do atendimento" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -139,7 +139,7 @@ const Index = () => {
         {/* Intenções já observadas no Search Console: respostas úteis e rotas existentes, sem páginas duplicadas. */}
         <section className="border-b border-border bg-secondary/30 py-12 md:py-16" aria-labelledby="buscas-reais-titulo">
           <div className="container mx-auto">
-            <div className="max-w-3xl">
+            <div className="oti-cinema-chapter max-w-3xl">
               <p className="text-xs font-bold uppercase tracking-widest text-accent">Central de informações</p>
               <h2 id="buscas-reais-titulo" className="mt-2 font-heading text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                 Pesquisou um problema no Google? Comece por aqui.

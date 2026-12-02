@@ -1,3 +1,4 @@
+import "@/components/motion/editorial-cinema.css";
 import { useEffect } from "react";
 import {
   ArrowRight,
@@ -166,7 +167,7 @@ function OfertaSuporteCuritiba() {
       <main>
         <figure className="m-0">
           <section className="relative isolate overflow-hidden bg-[#071521] text-white">
-            <picture className="absolute inset-0 -z-20 block h-full w-full">
+            <picture className="oti-cinema-campaign-image absolute inset-0 -z-20 block h-full w-full">
               <source
                 media="(max-width: 640px)"
                 srcSet="/fotos/bancada-tecnica-mobile.webp"
@@ -210,11 +211,11 @@ function OfertaSuporteCuritiba() {
                     data-cta-location="oferta_suporte_curitiba_hero"
                     data-wa-funnel="required"
                     data-wa-message={whatsappMessage("entender o problema e avaliar a modalidade adequada")}
-                    className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-[0_14px_35px_rgba(13,148,136,0.24)] transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
+                    className="oti-cinema-cta inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-[0_14px_35px_rgba(13,148,136,0.24)] motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
                   >
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                     Falar com um técnico
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
                     href="#modalidades"
@@ -327,7 +328,7 @@ function OfertaSuporteCuritiba() {
 
         <section id="modalidades" className="scroll-mt-24 bg-[#f5f7fb] py-16 md:py-20">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="mx-auto mb-10 max-w-3xl text-center">
+            <div className="oti-cinema-chapter oti-cinema-chapter-center mx-auto mb-10 max-w-3xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary sm:text-sm">
                 Duas modalidades
               </p>
@@ -341,11 +342,11 @@ function OfertaSuporteCuritiba() {
             </div>
 
             <div className="grid items-stretch gap-6 lg:grid-cols-2">
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.07)] transition-transform motion-safe:hover:-translate-y-1 sm:p-8">
+              <article className="oti-cinema-offer group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.07)] motion-surface sm:p-8">
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-sky-500 to-cyan-400" />
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="rounded-2xl bg-sky-50 p-3 text-sky-700">
+                    <span className="oti-cinema-offer-icon rounded-2xl bg-sky-50 p-3 text-sky-700">
                       <Laptop className="h-7 w-7" aria-hidden="true" />
                     </span>
                     <div>
@@ -389,18 +390,18 @@ function OfertaSuporteCuritiba() {
                   data-cta-location="oferta_suporte_curitiba_remoto"
                   data-wa-funnel="required"
                   data-wa-message={whatsappMessage("consultar suporte remoto")}
-                  className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-sky-700 px-5 py-3.5 font-bold text-sky-800 transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
+                  className="oti-cinema-cta mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-sky-700 px-5 py-3.5 font-bold text-sky-800 transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
                 >
                   Consultar suporte remoto
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
                 </a>
               </article>
 
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-800 bg-[#0b1c2b] p-6 text-white shadow-[0_18px_55px_rgba(15,23,42,0.16)] transition-transform motion-safe:hover:-translate-y-1 sm:p-8">
+              <article className="oti-cinema-offer group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-800 bg-[#0b1c2b] p-6 text-white shadow-[0_18px_55px_rgba(15,23,42,0.16)] motion-surface sm:p-8">
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 to-cyan-400" />
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="rounded-2xl bg-emerald-300/10 p-3 text-emerald-200">
+                    <span className="oti-cinema-offer-icon rounded-2xl bg-emerald-300/10 p-3 text-emerald-200">
                       <Wrench className="h-7 w-7" aria-hidden="true" />
                     </span>
                     <div>
@@ -452,10 +453,10 @@ function OfertaSuporteCuritiba() {
                   data-cta-location="oferta_suporte_curitiba_presencial"
                   data-wa-funnel="required"
                   data-wa-message={whatsappMessage("consultar visita técnica presencial no endereço")}
-                  className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3.5 font-bold text-slate-950 transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1c2b]"
+                  className="oti-cinema-cta mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3.5 font-bold text-slate-950 transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1c2b]"
                 >
                   Consultar visita técnica
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
                 </a>
               </article>
             </div>
@@ -468,7 +469,7 @@ function OfertaSuporteCuritiba() {
 
         <section className="bg-[#071521] py-16 text-white md:py-20">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="mx-auto mb-10 max-w-3xl text-center">
+            <div className="oti-cinema-chapter oti-cinema-chapter-center mx-auto mb-10 max-w-3xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300 sm:text-sm">
                 Diagnóstico começa pela conversa
               </p>
@@ -500,7 +501,7 @@ function OfertaSuporteCuritiba() {
 
         <section className="bg-white py-16 md:py-20">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="mx-auto mb-10 max-w-3xl text-center">
+            <div className="oti-cinema-chapter oti-cinema-chapter-center mx-auto mb-10 max-w-3xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary sm:text-sm">
                 Simples e transparente
               </p>
@@ -516,7 +517,7 @@ function OfertaSuporteCuritiba() {
               {steps.map((step) => (
                 <li
                   key={step.number}
-                  className="relative rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-7"
+                  className="oti-cinema-stage relative rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-7"
                 >
                   <span className="text-sm font-black tracking-[0.18em] text-primary">{step.number}</span>
                   <h3 className="mt-4 text-xl font-extrabold text-slate-950">{step.title}</h3>
@@ -553,10 +554,10 @@ function OfertaSuporteCuritiba() {
                 data-cta-location="oferta_suporte_curitiba_cobertura"
                 data-wa-funnel="required"
                 data-wa-message={whatsappMessage("consultar cobertura e deslocamento para minha cidade ou bairro")}
-                className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="oti-cinema-cta mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Consultar minha região
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
@@ -640,11 +641,11 @@ function OfertaSuporteCuritiba() {
               data-cta-location="oferta_suporte_curitiba_final"
               data-wa-funnel="required"
               data-wa-message={whatsappMessage("iniciar a triagem e confirmar a modalidade adequada")}
-              className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
+              className="oti-cinema-cta mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-lg motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               Consultar pelo WhatsApp
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </section>
