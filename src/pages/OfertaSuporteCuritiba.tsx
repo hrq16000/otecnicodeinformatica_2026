@@ -155,7 +155,7 @@ function OfertaSuporteCuritiba() {
           { name: "Suporte Curitiba e RMC", path: PATH },
         ]}
       />
-      <Header />
+      <Header editorialContext="Oferta de suporte Curitiba e RMC" />
       <Breadcrumbs
         items={[
           { label: "Atendimento", href: "/atendimento" },
@@ -672,7 +672,7 @@ function OfertaSuporteCuritiba() {
           </p>
         </section>
       </main>
-      <Footer />
+      <Footer editorialContext="Oferta de suporte Curitiba e RMC" />
     </div>
   );
 }

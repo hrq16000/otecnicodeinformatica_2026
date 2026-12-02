@@ -92,7 +92,7 @@
 
 ## 02/12/2026 — campanha Curitiba/RMC: homologação do funil e contenção de pop-ups
 - **Main:** `f7e1139936f9d1e0bb93073893a265176daccd0f`; PR #479 integrada em `91bc37e8`; PR #482 integrada em `f24df67c`; PR #481 integrada em `f7e11399`.
-- **Landing:** `/oferta-suporte-curitiba` responde no domínio oficial. O código da main contém cinco CTAs de campanha com `data-wa-funnel="required"`, presets e origens específicas; E2E valida o funil em 390/768/1440 px. O href `wa.me` é fallback SSR/sem JavaScript e é interceptado pelo funil após hidratação; não remover esse fallback sem substituição acessível.
+- **Landing:** `/oferta-suporte-curitiba` responde no domínio oficial. Os cinco CTAs próprios, header desktop/mobile e CTA primário do rodapé passam a receber contexto de campanha e abrir o funil; o href `wa.me` permanece apenas como fallback SSR/sem JavaScript nos anchors próprios e é interceptado após hidratação.
 - **Defeito em produção:** o componente global `SocialProofProvider` exibe na landing um pop-up com diagnóstico grátis, desconto, cronômetro e promessa de resposta em cinco minutos, além de avisos aleatórios de atividade/escassez. Essas afirmações não têm fonte de campanha/agenda validada.
 - **Correção em andamento:** suprimir o provider exclusivamente na landing Curitiba/RMC; preservar as outras páginas; reforçar E2E para os cinco CTAs e ausência das mensagens genéricas.
 - **CI main observado:** run `46798940234`; unit, build e E2E bloqueante SUCCESS; Lighthouse SKIPPED conforme workflow; shards observacionais ainda ativos, com falhas já registradas em alguns navegadores. Reconsultar antes do merge.

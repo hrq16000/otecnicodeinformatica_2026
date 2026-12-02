@@ -139,6 +139,11 @@ test.describe("CTA comercial contextual por página", () => {
       expect(campaignCtas.every((item) =>
         item.funnel === "required" && item.message?.includes("/oferta-suporte-curitiba")
       )).toBe(true);
+      for (const location of ["header_agendar", "header_mobile_agendar", "footer_primary"]) {
+        const chromeCta = page.locator(`button[data-cta-location="${location}"]`);
+        await expect(chromeCta).toHaveAttribute("data-wa-funnel", "required");
+        await expect(chromeCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
+      }
       const origin = page.url();
 
       await cta.click();
