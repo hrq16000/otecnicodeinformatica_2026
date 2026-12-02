@@ -1933,6 +1933,50 @@ html[data-reduced-motion="true"] *::after {
   transition-duration: 0.01ms !important;
 }
 
+/* Home — fotografia editorial em movimento.
+   O enquadramento e a legenda ficam imóveis; só a imagem decodificada
+   percorre a cena. Sem JS, scroll listener, loop ou alteração de layout. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) .home-cinematic-frame > span {
+    overflow: hidden;
+  }
+
+  @supports (view-timeline-name: --home-photo-view) and (animation-timeline: --home-photo-view) and (animation-range: entry 0% exit 100%) and (scale: 1.08) {
+    /* A trilha vem do frame, não da imagem recortada por overflow. */
+    html:not([data-reduced-motion="true"]) .home-cinematic-frame {
+      view-timeline-name: --home-photo-view;
+      view-timeline-axis: block;
+    }
+
+    html:not([data-reduced-motion="true"]) .home-cinematic-frame img[data-loaded="true"] {
+      animation-name: homePhotoDrift;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --home-photo-view;
+      animation-range: entry 0% exit 100%;
+    }
+
+    @keyframes homePhotoDrift {
+      from { translate: 0 -2.5%; scale: 1.08; }
+      to { translate: 0 2.5%; scale: 1.08; }
+    }
+  }
+}
+
+/* Tilt localizado: apenas ponteiro preciso. A legenda e os links
+   conservam seus hit targets e touch/teclado não dependem do efeito. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html:not([data-reduced-motion="true"]) .home-cinematic-frame img {
+    transition: opacity 320ms var(--anim-ease-out),
+                transform var(--motion-duration-slow) var(--motion-ease-standard);
+  }
+
+  html:not([data-reduced-motion="true"]) .home-cinematic-frame > span:hover img[data-loaded="true"] {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) scale(1.07);
+  }
+}
+
 /* ══════════════════════════════════════════════════════════════════
    ÍNDICE DO ARTIGO (Rodada 9B.1)
    Mobile: recolhível via <details> nativo. Desktop: sempre aberto,

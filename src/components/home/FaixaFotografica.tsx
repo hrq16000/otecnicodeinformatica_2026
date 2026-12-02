@@ -32,7 +32,12 @@ export const FaixaFotografica = () => {
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {DESTAQUES.map((d) => (
-            <FotoLicenciadaImg key={d.slug} slug={d.slug} legenda={d.legenda} />
+            <FotoLicenciadaImg
+              key={d.slug}
+              slug={d.slug}
+              legenda={d.legenda}
+              className="home-cinematic-frame"
+            />
           ))}
         </div>
 

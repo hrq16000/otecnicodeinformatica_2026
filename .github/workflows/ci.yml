@@ -19,8 +19,28 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      run_heavy: ${{ steps.doc_scope.outputs.run_heavy }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      # Somente PRs estritamente documentais dispensam E2E/Lighthouse.
+      # Diff incerto, código, scripts, lockfiles ou workflows => gates completos.
+      - name: Detectar escopo documental para E2E e Lighthouse
+        id: doc_scope
+        shell: bash
+        run: |
+          run_heavy=true
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]] && git rev-parse HEAD^1 >/dev/null 2>&1; then
+            if changed="$(git diff --name-only HEAD^1 HEAD)"; then
+              if [[ -n "$changed" ]] && ! printf '%s\n' "$changed" | grep -qvE '^(docs/.*\.md|README\.md|AGENTS\.md|CHANGELOG\.md|CONTRIBUTING\.md|LICENSE|NOTICE)$'; then
+                run_heavy=false
+                echo "::notice::PR documental: E2E/Lighthouse dispensados; build, verify e segurança continuam obrigatórios."
+              fi
+            fi
+          fi
+          echo "run_heavy=$run_heavy" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -156,31 +176,60 @@ jobs:
           path: reports/local-audit.html
           retention-days: 30
 
-  e2e:
+  e2e-functional:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # O job compila o próprio candidato; o gate de publicação strict continua
-    # bloqueante no job build, sem impedir diagnóstico E2E independente.
+    # Testes funcionais e axe-core no container homologado; o gate e2e
+    # abaixo exige seu sucesso e conserva o ambiente histórico dos snapshots.
     needs: unit
+    if: needs.unit.outputs.run_heavy != 'false'
+    # Imagem oficial com browsers e bibliotecas de sistema pré-instalados.
+    # Manter a tag alinhada ao @playwright/test fixado no lockfile.
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.2
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
-      - name: Cache Playwright browsers (Chromium + WebKit)
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
+      # A imagem Playwright não inclui unzip, exigido por setup-bun@v2.
+      # Instalação oficial via npm, isolada do projeto e sem apt/sudo.
+      - name: Install Bun 1.4.2 (npm, sem unzip)
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          test "$("$RUNNER_TEMP/oti-bun/bin/bun" --version)" = "1.4.2"
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
       - name: Install deps
         run: npm ci --no-audit --no-fund
-      # como-funciona-mobile.spec.ts usa o perfil iPhone 13, que exige WebKit.
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium webkit
+      # A imagem fornece Chromium e Firefox; WebKit é exclusivo da matriz agendada.
+      # Não baixar via apt/CDN silenciosamente: versão ou executável divergente
+      # é erro explícito de infraestrutura e bloqueia o mesmo gate E2E.
+      - name: Validar browsers pré-instalados (Chromium + Firefox)
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const { chromium, firefox } = require('@playwright/test');
+          assert.equal(require('@playwright/test/package.json').version, '1.56.1',
+            'Atualize a imagem Playwright junto com a versão fixada no lockfile.');
+          (async () => {
+            for (const [name, engine] of Object.entries({ chromium, firefox })) {
+              const executable = engine.executablePath();
+              fs.accessSync(executable, fs.constants.X_OK);
+              const browser = await engine.launch({ headless: true });
+              try {
+                console.log(name + ': ' + browser.version());
+              } finally {
+                await browser.close();
+              }
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
       - name: Build
         run: npm run build
       - name: Start preview
@@ -200,6 +249,13 @@ jobs:
           # Se ausentes, o bloco autenticado é pulado (o bloco anon sempre roda).
           E2E_NONADMIN_EMAIL: ${{ secrets.E2E_NONADMIN_EMAIL }}
           E2E_NONADMIN_PASSWORD: ${{ secrets.E2E_NONADMIN_PASSWORD }}
+      # Reutiliza o mesmo build e os browsers pré-instalados; não duplica
+      # as verificações HTTP de segurança nem os snapshots exclusivos Chromium.
+      - name: E2E Firefox obrigatório (WhatsApp, termos, SEO e mobile)
+        run: npx playwright test --config=playwright.ci.config.ts e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts
+        env:
+          PW_BROWSER: firefox
+          E2E_BASE_URL: http://localhost:8080
       - name: Acessibilidade axe-core (páginas empresariais 3T/3U)
         run: npx playwright test e2e/a11y-empresarial.spec.ts
         env:
@@ -208,6 +264,52 @@ jobs:
         run: npx playwright test e2e/a11y-rotas-publicas.spec.ts
         env:
           E2E_BASE_URL: http://localhost:8080
+
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # A referência visual foi capturada no runner Ubuntu, não no container.
+    # Mantém o nome do gate e exige sucesso do funcional, inclusive se ele falhar.
+    needs: [unit, e2e-functional]
+    if: ${{ always() && (needs.unit.result != 'success' || needs.unit.outputs.run_heavy != 'false') }}
+    steps:
+      - name: Exigir sucesso unitário e E2E funcional (fail-closed)
+        env:
+          UNIT_RESULT: ${{ needs.unit.result }}
+          FUNCTIONAL_RESULT: ${{ needs.e2e-functional.result }}
+        run: |
+          if [[ "$UNIT_RESULT" != "success" || "$FUNCTIONAL_RESULT" != "success" ]]; then
+            echo "::error::Pré-requisitos do gate E2E não aprovados: unit=$UNIT_RESULT functional=$FUNCTIONAL_RESULT"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Cache Playwright browsers (referência visual Chromium)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-visual
+          restore-keys: |
+            playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+      # Este job executa exclusivamente --project=chromium; WebKit roda na agenda.
+      - name: Install Playwright browser (Chromium)
+        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+      - name: Start preview
+        run: npm run preview -- --port 8080 &
+        env:
+          CI: "true"
+      - name: Wait for server
+        run: npx wait-on http-get://127.0.0.1:8080/ --timeout 90000
       - name: Regressão visual com prefers-reduced-motion (sem animação, sem CLS)
         run: npx playwright test e2e/visual-reduced-motion.spec.ts --project=chromium
         env:
@@ -254,15 +356,13 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ matrix.browser }}-${{ hashFiles('package-lock.json') }}
           restore-keys: |
-            playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
             playwright-${{ runner.os }}-${{ matrix.browser }}-
-            playwright-${{ runner.os }}-
       - name: Install deps
         run: npm ci --no-audit --no-fund
-# iPhone 13 device preset launches WebKit in the mobile E2E spec, even under Chromium/Firefox projects; keep WebKit available in every shard.
-      - name: Install Playwright browsers (${{ matrix.browser }} + WebKit)
+      # As specs mobile seguem o motor do shard; nenhum precisa instalar outro motor.
+      - name: Install Playwright browser (${{ matrix.browser }})
         # Instalação oficial com dependências de sistema — sem LD_LIBRARY_PATH custom.
-        run: npx playwright install --with-deps ${{ matrix.browser }} webkit
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Build (uma única vez por job)
         run: npm run build
       - name: Start preview
@@ -439,7 +539,7 @@ jobs:
     # Executa seu próprio build; diagnóstico não depende do deploy:check,
     # que permanece bloqueante na PR para segurança/publicação.
     needs: unit
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && needs.unit.outputs.run_heavy != 'false'
     steps:
       - uses: actions/checkout@v4
         with:
