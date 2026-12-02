@@ -14,8 +14,9 @@ import { DiagnosticoIa } from "./DiagnosticoIa";
 import { ROUTE_MIN_PRICE } from "@/lib/funnel/triageConfig";
 import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoIa.functions";
 
-const { sugerirMock, recordMock, openMock } = vi.hoisted(() => ({
+const { sugerirMock, chatMock, recordMock, openMock } = vi.hoisted(() => ({
   sugerirMock: vi.fn(),
+  chatMock: vi.fn(),
   recordMock: vi.fn().mockResolvedValue(undefined),
   openMock: vi.fn((_url?: string | URL) => ({}) as Window),
 }));
@@ -23,6 +24,7 @@ const { sugerirMock, recordMock, openMock } = vi.hoisted(() => ({
 vi.mock("@/lib/diagnosticoIa.functions", () => ({
   sugerirServico: sugerirMock,
 }));
+vi.mock("@/lib/triagemChat.functions", () => ({ triagemChat: chatMock }));
 vi.mock("@/lib/funnelSubmission", () => ({
   getSessionId: () => "qa-synthetic-session",
   recordSubmission: recordMock,
@@ -56,6 +58,8 @@ const resultado: Resultado = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubEnv("VITE_HOME_CHAT_ENABLED", "false");
+  chatMock.mockReset();
   sugerirMock.mockReset();
   vi.stubGlobal("open", openMock);
   vi.stubGlobal(
@@ -68,6 +72,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   delete (window as Window & { __waFunnelQueue?: unknown[] }).__waFunnelQueue;
   window.history.replaceState(null, "", "/");
 });
@@ -203,6 +208,115 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
       expect(url.hostname).toBe("wa.me");
       expect(message).toContain(ROUTE_MIN_PRICE.visita);
       expect(message).toMatch(/Visita técnica/i);
+      expect(message).not.toContain("QA-TRANSCRIPT-527");
+      expect(recordMock).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify(recordMock.mock.calls)).not.toContain(
+        "QA-TRANSCRIPT-527",
+      );
+    },
+  );
+
+  it(
+    "chat estruturado confirma IDs, aplica no modal real e conserva revisão",
+    { timeout: 20000 },
+    async () => {
+      vi.stubEnv("VITE_HOME_CHAT_ENABLED", "true");
+      vi.stubGlobal("IntersectionObserver", undefined);
+      window.history.replaceState(null, "", "/?utm_source=qa");
+      chatMock.mockResolvedValue({
+        pronto: true,
+        proximaPergunta: null,
+        extracao: {
+          equipment: "pc",
+          symptom: "virus-lentidao",
+          tipo: "notebook",
+          liga: "liga-normal",
+          urgencia: "alta",
+          modalidade: "visita",
+        },
+        motivo: "O relato indica lentidão.",
+      });
+      montar();
+      await screen.findByText("Triagem por IA");
+      fireEvent.change(
+        screen.getByRole("textbox", { name: "Descreva o problema" }),
+        { target: { value: relato } },
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Enviar mensagem" }));
+      const cta = await screen.findByRole("button", {
+        name: "Confirmar sugestões e continuar",
+      });
+      expect(openMock).not.toHaveBeenCalled();
+      expect(recordMock).not.toHaveBeenCalled();
+      fireEvent.click(cta);
+      await screen.findByRole("dialog");
+      await click(/Para mim ou minha residência/i);
+      await waitFor(() =>
+        expect(
+          dialog().getByRole("radio", { name: /^Notebook$/ }),
+        ).toHaveAttribute("aria-checked", "true"),
+      );
+      expect(
+        dialog().getByRole("radio", { name: /Remover vírus ou lentidão/i }),
+      ).toHaveAttribute("aria-checked", "true");
+      expect(
+        dialog().getByRole("radio", { name: /Liga e inicia normalmente/i }),
+      ).toHaveAttribute("aria-checked", "true");
+      const inputs = screen
+        .getByRole("dialog")
+        .querySelectorAll<HTMLInputElement>(
+          "input[type='text'], input:not([type])",
+        );
+      for (const [i, value] of ["Cliente QA", "Batel"].entries()) {
+        fireEvent.change(inputs[i], { target: { value } });
+      }
+      await click("Continuar");
+      await waitFor(() =>
+        expect(screen.getByRole("dialog").textContent).toMatch(/urgência/i),
+      );
+      await click("Há poucos dias");
+      await click(/Próximas 72 horas úteis/i);
+      await waitFor(() =>
+        expect(screen.getByRole("dialog").textContent).toMatch(
+          /Visita técnica/i,
+        ),
+      );
+      expect(screen.getByRole("dialog").textContent).toContain(
+        ROUTE_MIN_PRICE.visita,
+      );
+      await click("Continuar");
+      await waitFor(() =>
+        expect(dialog().getAllByRole("checkbox").length).toBeGreaterThan(0),
+      );
+      for (const box of dialog().getAllByRole("checkbox")) fireEvent.click(box);
+      await click("Continuar");
+      await dialog().findByText("Triagem completa");
+      const preview = dialog().getByRole("button", {
+        name: /Prévia da mensagem do WhatsApp/i,
+      });
+      if (preview.getAttribute("aria-expanded") !== "true")
+        fireEvent.click(preview);
+      expect(screen.getByRole("dialog").textContent).toContain(
+        ROUTE_MIN_PRICE.visita,
+      );
+      expect(
+        dialog().getByRole("button", { name: "Confirmar e abrir WhatsApp" }),
+      ).toBeDisabled();
+      expect(window.location.search).toBe("?utm_source=qa");
+      expect(JSON.stringify(sessionStorage)).not.toContain("QA-TRANSCRIPT-527");
+      expect(openMock).not.toHaveBeenCalled();
+      expect(recordMock).not.toHaveBeenCalled();
+      fireEvent.click(
+        dialog().getByRole("checkbox", {
+          name: /Li e revisei a prévia acima/i,
+        }),
+      );
+      await click("Confirmar e abrir WhatsApp");
+      await waitFor(() => expect(openMock).toHaveBeenCalledTimes(1));
+      const message =
+        new URL(String(openMock.mock.calls[0][0])).searchParams.get("text") ??
+        "";
+      expect(message).toContain(ROUTE_MIN_PRICE.visita);
       expect(message).not.toContain("QA-TRANSCRIPT-527");
       expect(recordMock).toHaveBeenCalledTimes(1);
       expect(JSON.stringify(recordMock.mock.calls)).not.toContain(

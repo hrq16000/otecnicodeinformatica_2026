@@ -60,6 +60,7 @@ import { TriageErrorBoundary } from "@/components/funnel/TriageErrorBoundary";
 import { TriageField } from "@/components/funnel/TriageField";
 import { CriteriosAceiteCard } from "@/components/funnel/CriteriosAceiteCard";
 import { ColetaGateCard, type ColetaGateState } from "@/components/funnel/ColetaGateCard";
+import { CHAT_LOCATION, applyConfirmedChat, confirmedChatContext, type ConfirmedChatContext } from "@/lib/funnel/chatBridge";
 import type { ConfirmedPcContext, FunnelIntent } from "@/components/WhatsAppFunnelOnDemand";
 import { categoriaPorEquipamento } from "@/lib/operacaoCategorias";
 
@@ -176,7 +177,7 @@ function primeiraEtapaIncompleta(a: TriageAnswers): number {
 
 /** Só completa campos ausentes a partir de presets já validados pelo catálogo.
  * Nunca sobrescreve uma escolha do visitante nem aplica uma categoria PF ao PJ. */
-function applyEntryPreset(a: TriageAnswers, preset: TriagePreset | null, pc?: ConfirmedPcContext): TriageAnswers {
+function applyEntryPreset(a: TriageAnswers, preset: TriagePreset | null, pc?: ConfirmedPcContext, chat?: ConfirmedChatContext): TriageAnswers {
   if (a.customerType !== "residential") return a;
   // Uma escolha nova e explícita no assistente é mais recente que a seleção
   // persistida. Preserva identificação/localidade, não detalhes de outro PC.
@@ -189,6 +190,7 @@ function applyEntryPreset(a: TriageAnswers, preset: TriagePreset | null, pc?: Co
     }
     return next;
   }
+  if (chat) return applyConfirmedChat(a, chat, preset);
   if (!preset?.equipment) return a;
   if (a.equipment && a.equipment !== preset.equipment) return a;
   let next = a.equipment ? a : resetForEquipment(a, preset.equipment);
@@ -266,6 +268,7 @@ export const WhatsAppFunnel = () => {
   const originUrlRef = useRef<string | undefined>(undefined);
   const routePresetRef = useRef<TriagePreset | null>(null);
   const confirmedPcRef = useRef<ConfirmedPcContext | undefined>(undefined);
+  const confirmedChatRef = useRef<ConfirmedChatContext | undefined>(undefined);
   const sessionId = useMemo(() => getSessionId(), []);
 
   // Espelho síncrono das respostas: o deep link abre o modal no mesmo tick da
@@ -481,7 +484,7 @@ export const WhatsAppFunnel = () => {
         return;
       }
       const branch = resetForCustomerType(answers, value);
-      const next = applyEntryPreset(branch, routePresetRef.current, confirmedPcRef.current);
+      const next = applyEntryPreset(branch, routePresetRef.current, confirmedPcRef.current, confirmedChatRef.current);
       commit(next);
       setFunnelBranchContext({ customer_type: value });
       setErrorContext({ funnel_customer_type: value });
@@ -558,7 +561,7 @@ export const WhatsAppFunnel = () => {
   // ---------- open / close ----------
   const lastOpenRef = useRef(0);
 
-  const openFunnel = useCallback((loc: string, preset?: string, trigger?: HTMLElement | null, confirmedPc?: ConfirmedPcContext) => {
+  const openFunnel = useCallback((loc: string, preset?: string, trigger?: HTMLElement | null, confirmedPc?: ConfirmedPcContext, confirmedChat?: ConfirmedChatContext) => {
     const now = Date.now();
     if (now - lastOpenRef.current < 600) return;
     lastOpenRef.current = now;
@@ -568,8 +571,9 @@ export const WhatsAppFunnel = () => {
     const routePath = window.location.pathname;
     routePresetRef.current = resolveTriagePreset(routePath);
     confirmedPcRef.current = confirmedPc;
+    confirmedChatRef.current = loc === CHAT_LOCATION ? confirmedChatContext(confirmedChat) : undefined;
     const restored = answersRef.current;
-    const next = applyEntryPreset(restored, routePresetRef.current, confirmedPc);
+    const next = applyEntryPreset(restored, routePresetRef.current, confirmedPc, confirmedChatRef.current);
     if (next !== restored) {
       answersRef.current = next;
       setAnswers(next);
@@ -654,7 +658,7 @@ export const WhatsAppFunnel = () => {
     const evHandler = (e: Event) => {
       const detail = (e as CustomEvent<FunnelIntent>).detail || {};
       const loc = detail.location || "programmatic";
-      openFunnel(loc, detail.message, detail.trigger, detail.confirmedPc);
+      openFunnel(loc, detail.message, detail.trigger, detail.confirmedPc, detail.confirmedChat);
     };
     window.addEventListener("wa-funnel:open", evHandler as EventListener);
     (window as unknown as { __waFunnelBridgeReady?: boolean }).__waFunnelBridgeReady = true;
@@ -664,7 +668,7 @@ export const WhatsAppFunnel = () => {
     if (fila && fila.length) {
       const primeiro = fila[0];
       (window as unknown as { __waFunnelQueue: unknown[] }).__waFunnelQueue = [];
-      openFunnel(primeiro?.location || "float", primeiro?.message, primeiro?.trigger, primeiro?.confirmedPc);
+      openFunnel(primeiro?.location || "float", primeiro?.message, primeiro?.trigger, primeiro?.confirmedPc, primeiro?.confirmedChat);
     }
 
 
