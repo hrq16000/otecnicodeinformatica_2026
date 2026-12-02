@@ -20,7 +20,7 @@ import { Header } from "@/components/Header";
 import { PageSEO } from "@/components/PageSEO";
 import { TrustStrip } from "@/components/TrustStrip";
 import { commercialConfig } from "@/lib/config/commercial";
-import { trackCTAClick, trackPageView } from "@/lib/analytics";
+import { trackPageView } from "@/lib/analytics";
 import { absoluteUrl, whatsappLink } from "@/lib/siteConfig";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 
@@ -121,7 +121,7 @@ const cities = [
 
 function OfertaSuporteCuritiba() {
   const whatsappMessage =
-    "Olá! Vim pela campanha de suporte em Curitiba e RMC. Quero consultar a compatibilidade do meu problema, cobertura e disponibilidade.";
+    "Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nQuero consultar a compatibilidade do meu problema, se o atendimento indicado é remoto ou presencial, cobertura e disponibilidade.";
   const whatsappHref = whatsappLink(whatsappMessage);
 
   useEffect(() => {
@@ -142,10 +142,6 @@ function OfertaSuporteCuritiba() {
     },
     SLOT_PRIORITY.page,
   );
-
-  const trackWhatsapp = (location: string) => {
-    trackCTAClick("whatsapp", location);
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -170,15 +166,22 @@ function OfertaSuporteCuritiba() {
       <main>
         <figure className="m-0">
           <section className="relative isolate overflow-hidden bg-[#071521] text-white">
-            <img
-              src="/fotos/bancada-tecnica.jpg"
-              alt=""
-              aria-hidden="true"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55"
-            />
+            <picture className="absolute inset-0 -z-20 block h-full w-full">
+              <source
+                media="(max-width: 640px)"
+                srcSet="/fotos/bancada-tecnica-mobile.webp"
+                type="image/webp"
+              />
+              <img
+                src="/fotos/bancada-tecnica.jpg"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55"
+              />
+            </picture>
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06111c] via-[#071521]/90 to-[#071521]/65" />
             <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.22),transparent_48%)]" />
 
@@ -204,7 +207,6 @@ function OfertaSuporteCuritiba() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackWhatsapp("oferta_suporte_curitiba_hero")}
                     data-cta-location="oferta_suporte_curitiba_hero"
                     data-wa-funnel="required"
                     data-wa-message={whatsappMessage}
@@ -384,7 +386,6 @@ function OfertaSuporteCuritiba() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackWhatsapp("oferta_suporte_curitiba_remoto")}
                   data-cta-location="oferta_suporte_curitiba_remoto"
                   data-wa-funnel="required"
                   data-wa-message={whatsappMessage}
@@ -448,7 +449,6 @@ function OfertaSuporteCuritiba() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackWhatsapp("oferta_suporte_curitiba_presencial")}
                   data-cta-location="oferta_suporte_curitiba_presencial"
                   data-wa-funnel="required"
                   data-wa-message={whatsappMessage}
@@ -550,7 +550,6 @@ function OfertaSuporteCuritiba() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackWhatsapp("oferta_suporte_curitiba_cobertura")}
                 data-cta-location="oferta_suporte_curitiba_cobertura"
                 data-wa-funnel="required"
                 data-wa-message={whatsappMessage}
@@ -638,7 +637,6 @@ function OfertaSuporteCuritiba() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackWhatsapp("oferta_suporte_curitiba_final")}
               data-cta-location="oferta_suporte_curitiba_final"
               data-wa-funnel="required"
               data-wa-message={whatsappMessage}
