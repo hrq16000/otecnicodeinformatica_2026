@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect } from "react";
-import { errorContent, recoveryCss, recoveryLinks, type RecoveryKind } from "@/lib/error-recovery.mjs";
+import { errorContent, recoveryCss, recoveryLinks } from "@/lib/error-recovery.mjs";
 import { BRAND_NAME } from "@/lib/config/brand";
 import { useSuppressJsonLd } from "@/lib/jsonLdSlots";
+
+type RecoveryKind = keyof typeof errorContent;
 
 export const ErrorRecoveryContext = createContext<((active: boolean) => void) | null>(null);
 
