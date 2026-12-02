@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { whatsappLinkComContexto } from "@/lib/waContextLink";
+import { VALOR_SUPORTE_REMOTO_LABEL, TEMPO_SUPORTE_REMOTO_LABEL } from "@/lib/precosConfig";
 
 const STORAGE_KEY = "top_offer_banner_dismissed_v1";
 
 /**
- * Banner topo da home com a oferta-âncora "Serviço Rápido até 30 min — R$ 99,99".
+ * Banner topo da home com a oferta permanente de suporte remoto com resolução.
  * Dispara o WhatsAppFunnel via custom event. Pode ser dispensado (sessionStorage).
  */
 export const TopOfferBanner = () => {
@@ -37,7 +38,7 @@ export const TopOfferBanner = () => {
       <div
         role="region"
         data-testid="top-offer-banner"
-        aria-label="Oferta: serviço rápido até 30 minutos por R$ 99,99"
+        aria-label={`Oferta: suporte remoto ${VALOR_SUPORTE_REMOTO_LABEL} se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}`}
         style={{ zIndex: "var(--z-top-offer)" as unknown as number }}
         className="fixed left-0 right-0 top-[var(--site-header-height)] flex min-h-[var(--top-offer-height)] w-full items-center overflow-hidden bg-gradient-to-r from-accent via-accent to-primary text-white shadow-md"
       >
@@ -45,17 +46,17 @@ export const TopOfferBanner = () => {
           <div className="hidden min-w-0 items-center gap-2 sm:flex">
             <span className="flex-shrink-0 text-yellow-300" aria-hidden="true">⚡</span>
             <p className="text-sm font-semibold tracking-tight">
-              Serviço Rápido até <span className="underline decoration-2 underline-offset-2">30 min</span> — apenas{" "}
-              <span className="text-yellow-300 font-extrabold">R$ 99,99</span>
+              Suporte remoto: problema compatível resolvido em até <span className="underline decoration-2 underline-offset-2">{TEMPO_SUPORTE_REMOTO_LABEL}</span> —{" "}
+              <span className="text-yellow-300 font-extrabold">{VALOR_SUPORTE_REMOTO_LABEL}</span>
             </p>
           </div>
           <div className="flex min-w-0 items-center justify-center gap-2 text-[12px] sm:gap-3 sm:text-sm">
             <span className="font-semibold sm:hidden">
-              ⚡ 30 min · <span className="font-extrabold text-yellow-300">R$ 99,99</span>
+              ⚡ Remoto: <span className="font-extrabold text-yellow-300">{VALOR_SUPORTE_REMOTO_LABEL}</span> só se resolver em até {TEMPO_SUPORTE_REMOTO_LABEL}
             </span>
             <a
               href={whatsappLinkComContexto(
-                "Olá! Vim pelo banner de serviço rápido (até 30 min, R$ 99,99) do site e preciso de atendimento técnico.",
+                `Olá! Vim pelo banner de suporte remoto (${VALOR_SUPORTE_REMOTO_LABEL} se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}) e preciso verificar se meu problema é compatível.`,
                 { medium: "cta_banner", servico: "servico-rapido", posicao: "top_banner", etapa: "triagem" },
               )}
               onClick={openFunnel}

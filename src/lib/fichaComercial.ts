@@ -23,6 +23,7 @@ import {
 
   VALOR_PACOTE_2H_LABEL,
   VALOR_VISITA_LABEL,
+  POLITICA_DESLOCAMENTO,
 } from "@/lib/precosConfig";
 
 export type RotaAtendimento = "visita" | "coleta";
@@ -47,9 +48,9 @@ const NAO_INCLUSO_BASE = [
 ];
 
 const ACRESCIMOS_BASE = [
-  "Tempo adicional no endereço é contado a cada 30 minutos.",
-  "Deslocamento fora de Curitiba pode alterar o valor mínimo.",
-  `Pacote pré-acordado de até 2 horas: ${VALOR_PACOTE_2H_LABEL}.`,
+  `Atendimento presencial de até 2 horas: ${VALOR_PACOTE_2H_LABEL}.`,
+  POLITICA_DESLOCAMENTO,
+  "Tempo adicional ou mudança de escopo somente após nova proposta e autorização.",
 ];
 
 const OBSERVACOES_BASE = [
@@ -62,9 +63,9 @@ const VISITA: Pick<
   "rota" | "valorInicialLabel" | "valorInicialNota" | "tempoEstimado"
 > = {
   rota: "visita",
-  valorInicialLabel: `A partir de ${VALOR_VISITA_LABEL}`,
+  valorInicialLabel: VALOR_VISITA_LABEL,
   valorInicialNota: NOTA_VISITA_AVULSA,
-  tempoEstimado: "Até 30 minutos de atendimento por bloco, contados no endereço.",
+  tempoEstimado: "Até 2 horas de atendimento técnico no endereço, conforme agendamento e disponibilidade.",
 };
 
 const COLETA: Pick<

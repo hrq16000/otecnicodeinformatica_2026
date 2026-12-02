@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
@@ -166,7 +167,7 @@ const TecnicoInformaticaCuritibaAds = () => {
           <div className="container mx-auto">
             <div className="max-w-2xl mx-auto text-center">
               <p className="text-lg text-foreground">
-                💰 <strong>Serviços a partir de R$ 99,99</strong> (30 min de visita técnica)
+                💰 <strong>{NOTA_VISITA_PRESENCIAL}</strong>
               </p>
               <p className="text-sm text-muted-foreground mt-2">
                 Pagamento após o serviço • Aceitamos PIX, cartão e dinheiro

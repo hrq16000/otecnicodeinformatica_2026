@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL, REGRA_SUPORTE_REMOTO } from "@/lib/precosConfig";
 import { useMemo } from "react";
 import { isEditorialApproved } from "@/lib/blogEditorialRegistry";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
@@ -11,7 +12,7 @@ type FAQItem = { q: string; a: string };
 const BASE_FAQ: FAQItem[] = [
   {
     q: "Quanto custa o atendimento em Curitiba?",
-    a: "A visita técnica em Curitiba começa em R$ 99,99 e o valor do atendimento do serviço é apresentado antes da execução. Você só aprova se concordar.",
+    a: `${REGRA_SUPORTE_REMOTO} ${NOTA_VISITA_PRESENCIAL}`,
   },
   {
     q: "Em quanto tempo o técnico atende?",

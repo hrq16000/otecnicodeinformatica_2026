@@ -1,3 +1,11 @@
+import {
+  REGRA_SUPORTE_REMOTO,
+  NOTA_VISITA_PRESENCIAL,
+  VALOR_VISITA_LABEL,
+  TEMPO_VISITA_LABEL,
+  VALOR_COLETA_MINIMO_LABEL,
+  REGRA_CANCELAMENTO,
+} from "@/lib/precosConfig";
 /**
  * Fonte única das perguntas frequentes da HOME.
  *
@@ -16,7 +24,7 @@ export interface HomeFaqItem {
 export const HOME_FAQ: HomeFaqItem[] = [
   {
     q: "Quanto custa o atendimento?",
-    a: "Os atendimentos começam a partir de R$ 99,99. Esse é um valor inicial, não um preço fechado: a modalidade (remoto, visita ou coleta), o equipamento e o problema mudam o total. Peças, componentes e licenças nunca estão inclusas.",
+    a: `${REGRA_SUPORTE_REMOTO} ${NOTA_VISITA_PRESENCIAL} Coleta e entrega têm condições próprias.`,
   },
   {
     q: "Preciso saber qual é o defeito antes de chamar?",
@@ -24,23 +32,23 @@ export const HOME_FAQ: HomeFaqItem[] = [
   },
   {
     q: "Vocês atendem em casa?",
-    a: "Sim, quando a visita é compatível com o caso. Ela funciona bem quando a máquina liga e a necessidade é configuração, sistema ou instalação de peça. Falha de hardware costuma exigir bancada, e aí o caminho é a coleta.",
+    a: `Sim, quando a visita é compatível e há disponibilidade na região. ${NOTA_VISITA_PRESENCIAL} A cobertura e a janela de atendimento são confirmadas antes do agendamento.`,
   },
   {
     q: "Quanto tempo demora para o técnico chegar?",
-    a: "Depende da agenda, da sua localização, da modalidade e do trânsito. O horário só é confirmado na triagem depois de verificar a disponibilidade real; não usamos uma janela fixa de chegada para todos os atendimentos.",
+    a: "Depende da agenda, da sua localização, da modalidade e do deslocamento. A janela só é confirmada após verificar a disponibilidade real; não prometemos prazo fixo de chegada. Os 20 minutos do suporte remoto são o limite para resolver o problema compatível, não o tempo de chegada ou resposta.",
   },
   {
     q: "Atendem empresas?",
-    a: "Sim. Estações de trabalho, rede, impressoras, incidentes que param o time e manutenção programada. A triagem empresarial prioriza o que impede as pessoas de trabalhar.",
+    a: "Sim, sob demanda. Estações de trabalho, rede, impressoras e incidentes operacionais são avaliados caso a caso. Escopo, agenda e valor são apresentados para aprovação antes da execução.",
   },
   {
     q: "Fazem atendimento remoto?",
-    a: "Em parte dos casos de software — sistema, configuração, e-mail, programas — o acesso remoto resolve sem deslocamento. Problema físico não se resolve remotamente, e dizemos isso na triagem.",
+    a: `${REGRA_SUPORTE_REMOTO} O equipamento precisa ligar, iniciar o sistema e manter conexão estável. O acesso é autorizado e acompanhado pelo cliente; reparos físicos, peças e recuperação de dados em mídia danificada não entram nesta modalidade.`,
   },
   {
     q: "Trabalham com notebook?",
-    a: "Sim, é a maior parte da demanda: lentidão, superaquecimento, não liga, tela, teclado, bateria, carga e upgrades. Atendemos Dell, HP, Lenovo, Acer, Asus, Samsung, LG, Positivo e outras marcas.",
+    a: "Atendemos diversas marcas e modelos, conforme compatibilidade, disponibilidade de peças e viabilidade técnica confirmadas na triagem. Lentidão, superaquecimento, falhas de inicialização, tela, teclado, bateria e upgrades podem exigir modalidades diferentes; peças são orçadas à parte.",
   },
   {
     q: "Fazem upgrade para SSD?",
@@ -56,7 +64,7 @@ export const HOME_FAQ: HomeFaqItem[] = [
   },
   {
     q: "O diagnóstico tem custo?",
-    a: "Sim, o diagnóstico é trabalho técnico e está dentro do valor da modalidade escolhida. O que não acontece é execução de serviço sem você aprovar antes.",
+    a: `O diagnóstico segue a modalidade aprovada: suporte remoto por R$ 99,99 somente se o problema compatível for resolvido em até 20 minutos; visita por ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}; coleta e entrega com mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}. Nenhuma execução começa sem sua aprovação.`,
   },
   {
     q: "Peças estão incluídas?",
@@ -64,7 +72,7 @@ export const HOME_FAQ: HomeFaqItem[] = [
   },
   {
     q: "Como funciona a coleta?",
-    a: "Na modalidade de diagnóstico com compromisso, a coleta e a entrega estão inclusas no valor mínimo pré-aprovado de R$ 299,99. O cancelamento vale até 24 horas corridas após a coleta.",
+    a: `Na modalidade de diagnóstico com compromisso, coleta e entrega seguem o mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}. ${REGRA_CANCELAMENTO}`,
   },
   {
     q: "Os serviços têm garantia?",

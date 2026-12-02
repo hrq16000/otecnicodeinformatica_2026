@@ -86,6 +86,16 @@ jobs:
       # Os testes já rodam no job `unit`, por isso ficam de fora aqui.
       - name: verify (gates essenciais — comando oficial)
         run: npm run verify -- --skip=test
+      - name: Snapshot do inventário de afirmações (diagnóstico)
+        if: always()
+        run: npm run report:afirmacoes
+      - name: Upload do inventário de afirmações atualizado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trust-claims-inventory
+          path: src/data/trustClaimsAudit.json
+          if-no-files-found: error
       # Comando oficial: gates essenciais de publicação (exigem dist/).
       # Os passos opcionais (GSC/rede) não bloqueiam o CI.
       - name: deploy:check (gates de publicação — comando oficial)
@@ -144,7 +154,7 @@ jobs:
 
   e2e:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     # O job compila o próprio candidato; o gate de publicação strict continua
     # bloqueante no job build, sem impedir diagnóstico E2E independente.
     needs: unit
@@ -156,10 +166,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+      - name: Cache Playwright browsers (Chromium + WebKit)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
       - name: Install deps
         run: npm ci --no-audit --no-fund
+      # como-funciona-mobile.spec.ts usa o perfil iPhone 13, que exige WebKit.
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Build
         run: npm run build
       - name: Start preview
@@ -206,7 +223,7 @@ jobs:
     # o gate bloqueante continua sendo o job `e2e`.
     name: e2e ${{ matrix.browser }} shard ${{ matrix.shard }}/${{ matrix.totalShards }} (observacional)
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     # Só consome 12 shards quando o gate E2E menor estiver verde.
     needs: [build, e2e]
     continue-on-error: true
@@ -225,11 +242,20 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.browser }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
+            playwright-${{ runner.os }}-${{ matrix.browser }}-
+            playwright-${{ runner.os }}-
       - name: Install deps
         run: npm ci --no-audit --no-fund
       - name: Install Playwright browser (${{ matrix.browser }})
         # Instalação oficial com dependências de sistema — sem LD_LIBRARY_PATH custom.
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.browser }} webkit
       - name: Build (uma única vez por job)
         run: npm run build
       - name: Start preview
@@ -237,6 +263,7 @@ jobs:
       - name: Wait for server (healthcheck HTTP)
         run: npx wait-on http-get://127.0.0.1:8080/ --timeout 90000
       - name: Run shard ${{ matrix.shard }}/${{ matrix.totalShards }} (${{ matrix.browser }})
+        id: run_shard
         run: npx playwright test --config=playwright.ci.config.ts --shard=${{ matrix.shard }}/${{ matrix.totalShards }}
         env:
           PW_BROWSER: ${{ matrix.browser }}
@@ -245,17 +272,38 @@ jobs:
           E2E_BASE_URL: http://localhost:8080
           E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
-      - name: Rerun seletivo apenas das specs que falharam (evidência de flakiness)
-        # Não substitui o resultado original: gera blob separado, claramente rotulado.
-        # Limite a repetição diagnóstica: não deixe o job observacional expirar
-        # antes de preservar os relatórios da execução inicial.
-        if: failure()
-        run: timeout --signal=TERM --kill-after=15s 180s npx playwright test --config=playwright.ci.config.ts --last-failed
+      - name: Rerun seletivo apenas dos testes que falharam (evidência de flakiness)
+        # Preserva o resultado original, estado e evidências em diretórios separados.
+        # Não agenda a suíte inteira se o estado de falhas não estiver disponível.
+        if: failure() && steps.run_shard.outcome == 'failure'
+        run: |
+          origem="test-results/${PW_BROWSER}-${PW_ORIGINAL_SHARD_TAG}/.last-run.json"
+          destino="test-results/${PW_BROWSER}-${PW_SHARD_TAG}/.last-run.json"
+          if [[ ! -f "$origem" ]]; then
+            echo "::warning::Estado do shard indisponível; sem rerun diagnóstico."
+            exit 0
+          fi
+          falhas=$(node -e '
+            const { failedTests } = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+            if (!Array.isArray(failedTests) || failedTests.some(id => typeof id !== "string" || !id)) {
+              throw new Error("Estado de falhas do shard inválido");
+            }
+            console.log(failedTests.length);
+          ' "$origem")
+          if [[ "$falhas" == "0" ]]; then
+            echo "Nenhum teste falho identificado no shard original; sem rerun."
+            exit 0
+          fi
+          mkdir -p "$(dirname "$destino")"
+          cp -- "$origem" "$destino"
+          timeout --signal=TERM --kill-after=15s 180s npx playwright test --config=playwright.ci.config.ts --shard="$PW_ORIGINAL_SHARD_TAG/$PW_TOTAL_SHARDS" --last-failed
         continue-on-error: true
         env:
           PW_BROWSER: ${{ matrix.browser }}
           PW_REPORT_MODE: blob
           PW_SHARD_TAG: ${{ matrix.shard }}-rerun
+          PW_ORIGINAL_SHARD_TAG: ${{ matrix.shard }}
+          PW_TOTAL_SHARDS: ${{ matrix.totalShards }}
           E2E_BASE_URL: http://localhost:8080
           E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}

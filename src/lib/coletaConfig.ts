@@ -1,19 +1,14 @@
 /**
- * Configuração centralizada de Coleta e Entrega
- * 
- * ATUALIZE SOMENTE ESTE ARQUIVO para propagar mudanças em todo o site:
- * - PrecoVisitaTecnica.tsx
- * - PrecosEPoliticas.tsx
- * - ColetaEntrega.tsx
- * - HomePricingBlock.tsx
- * - Todas as páginas de serviços (ConsertoCelular, ConsertoTV, ManutencaoTV, ConsertoPlaca, etc.)
+ * Fachada de compatibilidade para consumidores de coleta, diagnóstico e visita.
+ * Os valores oficiais são definidos exclusivamente em config/commercial.ts.
  */
+import { commercialConfig } from "@/lib/config/commercial";
 
-// === VALORES ===
-export const COLETA_TAXA_MINIMA = 299.99;
-export const COLETA_TAXA_MINIMA_LABEL = "R$ 299,99";
-export const DIAGNOSTICO_VALOR = 99.99;
-export const DIAGNOSTICO_VALOR_LABEL = "R$ 99,99";
+// === VALORES — aliases compatíveis da fonte comercial canônica ===
+export const COLETA_TAXA_MINIMA = commercialConfig.collection.minimumValue;
+export const COLETA_TAXA_MINIMA_LABEL = commercialConfig.collection.minimumLabel;
+export const DIAGNOSTICO_VALOR = commercialConfig.diagnosis.priceValue;
+export const DIAGNOSTICO_VALOR_LABEL = commercialConfig.diagnosis.priceLabel;
 
 // === PRAZOS ===
 export const PRAZO_RAPIDO = "2 a 3 dias úteis"; // Celular, Rádio, Caixa de Som
@@ -51,9 +46,9 @@ export const REGRA_ESTIMATIVA_GRATIS = "Estimativa gratuita somente via WhatsApp
 export const REGRA_VALOR_PRECISO = `Valor preciso somente com compromisso — taxa mínima ${COLETA_TAXA_MINIMA_LABEL} pré-aprovada`;
 export const REGRA_COLETA_SEM_VISITA = "Sem visita técnica a domicílio. Serviço realizado em laboratório com coleta e entrega.";
 
-// === VISITA TÉCNICA (serviços rápidos) ===
-export const VISITA_MINIMA = 99.99;
-export const VISITA_MINIMA_LABEL = "R$ 99,99";
+// === VISITA TÉCNICA PRESENCIAL — aliases compatíveis ===
+export const VISITA_MINIMA = commercialConfig.presentialVisit.priceValue;
+export const VISITA_MINIMA_LABEL = commercialConfig.presentialVisit.priceLabel;
 
 // === MENSAGENS PADRONIZADAS ===
 export const MSG_COLETA_RESUMO = `Sem visita técnica. Coleta e entrega inclusa — taxa mínima ${COLETA_TAXA_MINIMA_LABEL} pré-aprovada.`;

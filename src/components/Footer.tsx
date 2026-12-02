@@ -34,6 +34,7 @@ const columns: Array<{ title: string; links: Array<{ label: string; to: string }
       { label: "Suporte empresarial", to: "/servicos/suporte-tecnico-empresarial" },
       { label: "Atendimento a domicílio", to: "/atendimento-domicilio" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
+      { label: "Oferta de suporte Curitiba e RMC", to: "/oferta-suporte-curitiba" },
       { label: "Diagnóstico técnico", to: "/diagnostico-tecnico" },
       { label: "Equipamentos atendidos", to: "/equipamentos-atendidos" },
       { label: "Coleta e entrega", to: "/coleta-e-entrega" },
