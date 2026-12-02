@@ -14,6 +14,7 @@ import {
   STEPS,
 } from "./triageMachine";
 import { EMPTY_ANSWERS, type TriageAnswers } from "./triageConfig";
+import { commercialConfig } from "@/lib/config/commercial";
 
 function base(patch: Partial<TriageAnswers>): TriageAnswers {
   return { ...EMPTY_ANSWERS, customerType: "residential", ...patch, fields: { ...(patch.fields ?? {}) } };
@@ -188,6 +189,10 @@ describe("triageMachine — preços e limites comerciais", () => {
     const a = base({ equipment: "pc", fields: { liga: "liga-normal" }, symptom: "impressora-periferico" });
     const pricing = getPricingRules(a);
     const terms = getTermsForRoute("visita").map((item) => item.text).join(" ");
+    expect(pricing.minPrice).toContain(commercialConfig.presentialVisit.startingPriceLabel);
+    expect(pricing.minPrice).toContain(commercialConfig.presentialVisit.startingTimeLabel);
+    expect(pricing.minPrice).toContain(commercialConfig.presentialVisit.priceLabel);
+    expect(pricing.minPrice).toContain(commercialConfig.presentialVisit.timeLabel);
     expect(pricing.explanation).toContain("R$ 199,99");
     expect(pricing.explanation).toContain("2 horas");
     expect(terms).toContain("R$ 199,99");

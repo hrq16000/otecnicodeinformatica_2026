@@ -83,6 +83,24 @@ export default {
       if (canonicalRedirect) return canonicalRedirect;
       const aliasRedirect = legacyAliasRedirect(request);
       if (aliasRedirect) return aliasRedirect;
+      // API same-origin no Worker existente, carregada apenas no POST/preflight.
+      if (new URL(request.url).pathname === "/api/diagnostico") {
+        const { handleDiagnosis } = await import("../api/diagnostico.js");
+        const bindings =
+          env && typeof env === "object"
+            ? (env as Record<string, unknown>)
+            : {};
+        return await handleDiagnosis(request, {
+          env: {
+            DIAGNOSTICO_AI_ENABLED:
+              bindings.DIAGNOSTICO_AI_ENABLED ??
+              process.env["DIAGNOSTICO_AI_ENABLED"],
+            DIAGNOSTICO_OPENAI_API_KEY:
+              bindings.DIAGNOSTICO_OPENAI_API_KEY ??
+              process.env["DIAGNOSTICO_OPENAI_API_KEY"],
+          },
+        });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

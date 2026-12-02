@@ -5,7 +5,7 @@ import type {
   ConfirmedPcContext,
   FunnelIntent,
 } from "@/components/WhatsAppFunnelOnDemand";
-import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoIa.functions";
+import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoLocal";
 
 const MODALIDADE: Record<Resultado["modalidade"], string> = {
   remoto: "Atendimento remoto",
@@ -49,8 +49,29 @@ export function DiagnosticoIa() {
     try {
       // A descrição é transmitida somente ao servidor de análise por POST.
       // Não registrar lead, transcript ou resposta automática neste estágio.
-      const { sugerirServico } = await import("@/lib/diagnosticoIa.functions");
-      setRes(await sugerirServico({ data: { descricao: texto } }));
+      const [{ fetchAIDiagnosis }, { diagnosticoLocal, fromHybridDiagnosis }] =
+        await Promise.all([
+          import("@/lib/fetchAIDiagnosis.js"),
+          import("@/lib/diagnosticoLocal"),
+        ]);
+      const result = await fetchAIDiagnosis(texto, (symptom, reason) => {
+        const fallback = diagnosticoLocal(symptom);
+        if (reason === "rate_limit") {
+          setErro("Muitas consultas agora. Tente novamente em instantes.");
+        } else if (!fallback) {
+          setErro(
+            reason === "unconfigured"
+              ? "Serviço de IA não configurado."
+              : "A análise automática está indisponível no momento.",
+          );
+        }
+        return fallback;
+      });
+      setRes(
+        result && "serviceName" in result
+          ? fromHybridDiagnosis(result)
+          : result,
+      );
     } catch (err) {
       const message = err instanceof Error ? err.message : "";
       // Mensagens conhecidas e estáticas: nunca mostrar payload/stack do gateway.
@@ -221,9 +242,9 @@ export function DiagnosticoIa() {
               id="diag-ia-privacidade"
               className="text-sm text-muted-foreground"
             >
-              A descrição é enviada para análise automática. Não informe senhas
-              nem dados pessoais. Nesta etapa, não é registrada uma solicitação
-              de atendimento.{" "}
+              A descrição pode ser enviada ao provedor de IA para análise. Não
+              informe senhas nem dados pessoais. Nesta etapa, não é registrada
+              uma solicitação de atendimento.{" "}
               <a href="/politica-de-privacidade" className="underline">
                 Política de privacidade
               </a>
