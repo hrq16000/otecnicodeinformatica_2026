@@ -159,7 +159,7 @@ jobs:
       - name: Install deps
         run: npm ci --no-audit --no-fund
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium webkit
+        run: npx playwright install --with-deps chromium
       - name: Build
         run: npm run build
       - name: Start preview
@@ -229,7 +229,7 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Install Playwright browser (${{ matrix.browser }})
         # Instalação oficial com dependências de sistema — sem LD_LIBRARY_PATH custom.
-        run: npx playwright install --with-deps ${{ matrix.browser }} webkit
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Build (uma única vez por job)
         run: npm run build
       - name: Start preview
@@ -380,6 +380,7 @@ jobs:
 
   lighthouse:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     # Executa seu próprio build; diagnóstico não depende do deploy:check,
     # que permanece bloqueante na PR para segurança/publicação.
     needs: unit
@@ -398,6 +399,8 @@ jobs:
       # Do not install a fresh global release outside Bun's 24h age policy.
       - name: Build
         run: npm run build
+      - name: Limpar relatórios Lighthouse anteriores
+        run: rm -rf .lighthouseci .lighthouseci-mobile
       - name: Lighthouse desktop (bloqueante)
         run: npm run lh:desktop
       - name: Lighthouse mobile (bloqueante)

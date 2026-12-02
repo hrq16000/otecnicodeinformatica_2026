@@ -16,7 +16,7 @@ const rows = [];
 
 for (const { dir, label } of SOURCES) {
   if (!existsSync(dir)) continue;
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".report.json"))) {
     let report;
     try {
       report = JSON.parse(readFileSync(join(dir, file), "utf8"));

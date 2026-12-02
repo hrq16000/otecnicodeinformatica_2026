@@ -302,17 +302,30 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   });
 
   test("toque pré-hidratação é enfileirado e gera UMA única abertura lógica (float)", async ({ page }) => {
-    // Atrasa o bundle do cliente para garantir clique antes da hidratação.
-    await page.route(/\/_build\/.*\.js|\/src\/client.*\.tsx?/, async (route) => {
-      await new Promise((r) => setTimeout(r, 1200));
+    // Bloqueia os bundles reais do build até comprovar o clique antes da hidratação.
+    let liberarScripts!: () => void;
+    const scriptsLiberados = new Promise<void>((resolve) => {
+      liberarScripts = resolve;
+    });
+    await page.route(/\/(?:_build|assets)\/.*\.js(?:\?.*)?$/, async (route) => {
+      await scriptsLiberados;
       await route.continue();
     });
-    await page.goto(`${HOME}${UTM_QS}`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${HOME}${UTM_QS}`, { waitUntil: "commit" });
 
     const float = page.getByTestId("whatsapp-float");
     await float.waitFor({ state: "visible" });
     const hidratado = await page.evaluate(() => document.documentElement.dataset.hydrated === "1");
-    await float.click({ force: true });
+    try {
+      expect(hidratado).toBe(false);
+      await float.click({ force: true });
+      const fila = await page.evaluate(
+        () => (window as unknown as { __waFunnelQueue?: unknown[] }).__waFunnelQueue?.length ?? 0,
+      );
+      expect(fila).toBe(1);
+    } finally {
+      liberarScripts();
+    }
 
     // Há também um diálogo de consentimento no HTML inicial. O sinal correto
     // para a drenagem da fila é o diálogo da triagem, não qualquer dialog.
@@ -332,7 +345,6 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     const open = evs.find((e) => e.name === "wa_funnel_open");
     expect(open?.payload.click_location).toBe("float");
     // Diagnóstico: registra se o clique realmente ocorreu pré-hidratação.
-    expect(typeof hidratado).toBe("boolean");
   });
 
 
