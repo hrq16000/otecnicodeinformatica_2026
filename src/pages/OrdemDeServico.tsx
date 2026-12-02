@@ -38,7 +38,7 @@ const OS_DRAFT_KEY = "os_draft_v1";
 const OrdemDeServico = () => {
   const [form, setForm] = useState<OsForm>(() => ({
     nome: "",
-    local: geoSuggestion(),
+    local: "",
     equipamento: "",
     marcaModelo: "",
     acessorios: "",
@@ -130,11 +130,15 @@ const OrdemDeServico = () => {
   }, [restaurado, form, aceitos, codigo]);
 
   useEffect(() => {
-    const unsubscribe = subscribeGeo(() => {
+    // sessionStorage só existe no cliente: aplicar a sugestão depois da hidratação
+    // mantém o HTML inicial idêntico e não sobrescreve digitação/rascunho.
+    const aplicarSugestao = () => {
       const sugestao = geoSuggestion();
       if (!sugestao) return;
       setForm((p) => (p.local.trim() ? p : { ...p, local: sugestao }));
-    });
+    };
+    aplicarSugestao();
+    const unsubscribe = subscribeGeo(aplicarSugestao);
     return () => {
       unsubscribe();
     };
