@@ -3,9 +3,9 @@ import {
   GUIDANCE,
   slugForName,
   hasElectricalRisk,
-  type ServicoSlug,
-  type HybridDiagnosis,
 } from "./diagnosticoCatalogo.js";
+type ServicoSlug = keyof typeof SERVICOS_IA;
+type HybridDiagnosis = import("./diagnosticoCatalogo.js").HybridDiagnosis;
 
 export type DiagnosticoIa = {
   servico: ServicoSlug;

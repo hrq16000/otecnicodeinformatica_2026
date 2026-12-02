@@ -4,7 +4,8 @@ import { streamText, Output } from "ai";
 import { z } from "zod";
 
 /** Serviços existentes no portal — a IA só pode indicar um destes (nenhuma URL nova). */
-import { SERVICOS_IA, type ServicoSlug } from "./diagnosticoCatalogo.js";
+import { SERVICOS_IA } from "./diagnosticoCatalogo.js";
+type ServicoSlug = keyof typeof SERVICOS_IA;
 import {
   complete,
   diagnosticoLocal,
