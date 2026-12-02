@@ -150,20 +150,46 @@ test.describe("CTA comercial contextual por página", () => {
       const footerCta = page.locator('button[data-cta-location="footer_primary"]');
       await expect(footerCta).toHaveAttribute("data-wa-funnel", "required");
       await expect(footerCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
+      const viewportLayout = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+      }));
+      expect(Math.max(viewportLayout.document, viewportLayout.body)).toBeLessThanOrEqual(
+        viewportLayout.viewport + 1,
+      );
+
       const origin = page.url();
+      const campaignLocations = [
+        "oferta_suporte_curitiba_hero",
+        "oferta_suporte_curitiba_remoto",
+        "oferta_suporte_curitiba_presencial",
+        "oferta_suporte_curitiba_cobertura",
+        "oferta_suporte_curitiba_final",
+      ] as const;
+      const dialog = page.locator('[role="dialog"][data-triage="1"]');
 
-      await cta.click();
-      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
-      await expect.poll(() => page.evaluate(() => {
-        const log = (window as unknown as {
-          __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
-        }).__waFunnelOpenLog ?? [];
-        return log.some((item) =>
-          item.cta_location === "oferta_suporte_curitiba_hero" && item.has_preset
-        );
-      })).toBe(true);
+      for (const location of campaignLocations) {
+        const entry = page.locator(`main a[data-cta-location="${location}"]`);
+        await expect(entry).toBeVisible();
+        await entry.click();
+        await expect(dialog).toBeVisible({ timeout: 10000 });
+        await expect(dialog.getByRole("heading", { name: "Triagem antes do atendimento" })).toBeVisible();
+        await expect.poll(() => page.evaluate((ctaLocation) => {
+          const log = (window as unknown as {
+            __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
+          }).__waFunnelOpenLog ?? [];
+          return log.some((item) =>
+            item.cta_location === ctaLocation && item.has_preset
+          );
+        }, location)).toBe(true);
+        expect(page.url()).toBe(origin);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+        // openFunnel intentionally deduplicates repeated opens within 600 ms.
+        await page.waitForTimeout(650);
+      }
 
-      expect(page.url()).toBe(origin);
       expect(external).toBe(0);
     });
   }
