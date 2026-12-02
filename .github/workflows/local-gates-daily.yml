@@ -54,10 +54,8 @@ jobs:
       always() &&
       (
         github.event_name != 'pull_request' ||
-        (
-          needs.detect-local-scope.result == 'success' &&
-          needs.detect-local-scope.outputs.run == 'true'
-        )
+        needs.detect-local-scope.result != 'success' ||
+        needs.detect-local-scope.outputs.run != 'false'
       )
     runs-on: ubuntu-24.04
     timeout-minutes: 30
