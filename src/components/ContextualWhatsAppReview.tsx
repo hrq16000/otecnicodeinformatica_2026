@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { whatsappLink } from "@/lib/siteConfig";
@@ -18,7 +18,12 @@ type Props = {
  */
 export function ContextualWhatsAppReview({ message, location, title, description }: Props) {
   const checkboxId = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const [confirmedMessage, setConfirmedMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
   const confirmed = confirmedMessage === message;
 
   return (
@@ -27,7 +32,7 @@ export function ContextualWhatsAppReview({ message, location, title, description
       aria-labelledby={`${checkboxId}-title`}
       className="mt-6 rounded-2xl border border-accent/30 bg-accent/5 p-4 sm:p-5"
     >
-      <h4 id={`${checkboxId}-title`} className="font-heading text-lg font-bold text-foreground">
+      <h4 ref={headingRef} tabIndex={-1} id={`${checkboxId}-title`} className="font-heading text-lg font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {title}
       </h4>
       <p className="mt-2 text-sm text-muted-foreground">{description}</p>

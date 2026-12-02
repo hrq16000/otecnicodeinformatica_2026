@@ -161,6 +161,7 @@ test.describe("Contrato universal do CTA contextual", () => {
     await page.getByRole("button", { name: /Revisar solicitação/i }).click();
     const review = page.getByRole("region", { name: /Revise a solicitação empresarial/i });
     await expect(review).toBeVisible();
+    await expect(review.getByRole("heading", { name: /Revise a solicitação empresarial/i })).toBeFocused();
     const preview = review.locator("pre");
     await expect(preview).toContainText("ACME Serviços");
     await expect(preview).toContainText("Ana Silva");
@@ -190,6 +191,7 @@ test.describe("Contrato universal do CTA contextual", () => {
 
     const review = page.getByRole("region", { name: /Revise a proposta de mídia/i });
     await expect(review).toBeVisible();
+    await expect(review.getByRole("heading", { name: /Revise a proposta de mídia/i })).toBeFocused();
     await expect(review.locator("pre")).toContainText("ACME Serviços");
     const link = review.getByRole("link", { name: /Confirmar e abrir WhatsApp/i });
     await expect(link).toHaveAttribute("aria-disabled", "true");

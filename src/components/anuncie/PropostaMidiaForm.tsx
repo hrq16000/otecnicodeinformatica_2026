@@ -85,8 +85,8 @@ export const PropostaMidiaForm = () => {
         Solicitar proposta de mídia
       </h3>
       <p className="mt-2 text-sm text-muted-foreground">
-        Preencha em menos de um minuto. A mensagem é montada automaticamente e a conversa continua no
-        WhatsApp comercial — nada é salvo neste formulário.
+        Preencha em menos de um minuto. Revise a mensagem completa antes de abrir o WhatsApp comercial.
+        Os dados não são salvos neste formulário.
       </p>
 
       <div className="mt-6 grid gap-5 md:grid-cols-2">

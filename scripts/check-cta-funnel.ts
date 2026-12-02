@@ -134,4 +134,4 @@ if (violations.length) {
   console.error("\nCTA funnel gate failed:\n" + violations.map((v) => `- ${v}`).join("\n"));
   process.exit(1);
 }
-console.log("CTA funnel gate passed: pré-hidratação protegida, revisão explícita, CTAs compartilhados contextualizados, sem tel:, click_location/app_version e mínimo R$ 99,99 validados.");
+console.log("CTA funnel gate passed: pré-hidratação protegida, CTAs compartilhados contextualizados, revisão explícita, funis locais documentados, fallback SSR/sem JS, sem tel:, click_location/app_version e mínimo R$ 99,99 validados.");
