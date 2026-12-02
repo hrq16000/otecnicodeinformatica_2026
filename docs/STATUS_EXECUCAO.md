@@ -129,3 +129,65 @@
 - **Similaridade:** #496 integrada, último relatório homologado 100 locais indexáveis, 4950 pares, máximo 0,427; 69 introduções/2346 pares máximo 0,120 vs 0,400, cruzado 0,069/206 páginas. Nenhum limiar reduzido. #497 editorial monitor 10C e #508 governança ainda bloqueados por LCP 4573/4634 ms >3500 ms em Curitiba; validar em base atual um por vez. Não importar delta obsoleto de CI, nem confundir diagnóstico com execução agendada aprovada.
 - **Matriz remanescente (11):** #503 necessita correção/validação de HEAD reconciliado; #497 necessita correção/validação de monitor editorial; #508 necessita correção/validação (Lighthouse vermelho); #460 necessita correção, candidata a substituição parcial por #505/#508 só após prova integral; #429 necessita correção seletiva dos cinco artigos, sem hunks CI legados; #447/#484/#489/#493/#501/#512 necessitam reconciliação F2 e checks próprios, sem fechamento prematuro (#484 tem CI histórico verde mas depende de reconciliação; #512 empilhada em #501). Preservar PRs ativas. A matriz não autoriza integrar com checks pendentes/cancelados.
 - **Checkpoint:** `OTI-F4-PR503-RECONCILIADA-BACKLOG11-20261202`. Não emitir código master OK/0 rodadas antes do fechamento íntegro.
+
+## 02/12/2026 — Frente 4, OTI-EXEC-SIMULTANEO-F4-GOV-SEO-20261202
+
+- **Feito:** #496 integrada em `ec9689b` (similaridade SSR sem falso verde);
+  #505 integrada em `72edad1` (GSC + extração documental), #451 integrada,
+  #456 substituída/encerrada. Reenvio de sitemap.xml e sitemap-main.xml aceito
+  no GSC; landing detectada, ainda sem confirmação de indexação.
+- **Validação local da base ec9689b:** brand-isolation exit 0 (2013 arquivos);
+  report:afirmacoes exit 0 (270 afirmações/476 URLs/404 curadas); build exit 0;
+  deploy:check 38/38, zero falhas. Similaridade programática 100 páginas/4950
+  pares, máximo 0,427; introdução 0,120/0,400; cruzada 0,069. 404 HTMLs com
+  2848 JSON-LD válidos; E-E-A-T 103 páginas; 2225 FAQs em 427 FAQPage.
+- **Em andamento:** branch `feat/f4-gov-seo-saneamento` (base `72edad1`);
+  sincroniza title/description do espelho da campanha ao SSR sem alterar FAQ
+  derivado da política. AGENTS já continha quatro frentes e CTA universal;
+  reforço da paridade e referência adaptada #460 apenas em docs. Evidência
+  detalhada: [relatório F4](OTI-F4-GOV-SEO-20261202.md). Gate automático do
+  novo HEAD exigido; não publicar ou fechar #460 antes de integração comprovada.
+- **Pendente:** #429 requer separar os deltas de conteúdo/aplicação e CI;
+  #447 preservada sob #501/F2; #497/#503 dependem de frente proprietária.
+  Duas FAQs da campanha têm redação distinta no espelho, mas concordam com
+  política e FAQ visível; F2 pode unificar copy. Não presumir indexação efetiva.
+- **Diagnóstico adicional:** `check:seo:curated` legado reprovou em snapshots modernos (570 diagnósticos; 199 links de shell antigo, 179 IDs institucionais, outros a investigar); não integra o pipeline oficial. Não declarar esse validador aprovado. Correção específica posterior, mantendo critérios e testes de regressão.
+
+## 02/12/2026 — Frente 4: desmembramento documental / #508
+
+- **Feito:** #508 anterior `0523be3` integralmente verde; conciliação #506 preservou checkpoints. No novo HEAD `ff7cbc8`, review Codex, unidade, build, segurança, SSR e E2E aprovados; Lighthouse mobile reprovou em /oferta-suporte-curitiba (LCP mediano 4634 ms > 3500 ms; run 46825578122, job 143270326723). Não afirmar regressão causal nem reduzir o orçamento.
+- **Em andamento:** micro-PR somente dos quatro Markdown sobre `20c04d44`, sem a alteração do espelho `scripts/curated-routes-meta.mjs`. Validação automática documental vigente; #508 permanece aberta com o script e gate completo. Relatório [F4](OTI-F4-GOV-SEO-20261202.md). #499/#507/#510/#513 já integradas independentemente.
+- **Pendente:** verificar merge do delta documental antes de encerrar #460; preservar #429/#447/#511 nas frentes respectivas; #497/#503 e #508 dependem do diagnóstico de LCP pela frente responsável. Validador auxiliar #509 permanece aberto, sem falso verde. Produção observada no manifesto `b214b89`, não na main `20c04d44`. Sem Lovable Max, rerun ou mudança de aplicação/CI.
+- **Produção atualizada:** reconsulta confirmou manifesto `20c04d4` e a main sincronizada, Home/campanha index/follow com H1 único e 7/6 JSON-LD sintaticamente válidos, 404 real noindex/nofollow e sem schema. Robots e sitemaps principais HTTP 200; campanha entre 70 URLs comerciais. Não equivale a merge/publicação do novo delta documental.
+- **Achado semântico:** issue #516, Home/campanha usam dois tipos adicionais inadequados (ProfessionalService depreciado e ComputerRepairService ausente na hierarquia oficial). JSON-LD parseável não comprova vocabulário válido; corrigir na fonte única pela frente de runtime e preservar IDs, dados reais e gates. #476 encerrada pela frente paralela por substituição comprovada #499; #503 reconciliada em `b1fd885d`, preservar seu apêndice de status. Evidência de LCP encaminhada à #383.
+
+## 02/12/2026 — Reconciliação F4 #514 após #503
+
+- **Feito:** #503 integrada na main `9e9f4bb243100453cf8c1cab11af4f225ae785a5`. A reconciliação da #514 preserva ambos os apêndices anteriores e todos os blobs de runtime, CI e dependências da main.
+- **Em andamento:** #514, branch `docs/f4-governanca-seo-isolada-20261202`, mantém somente quatro Markdown. Checks do HEAD anterior não estavam disponíveis; não herdar aprovação. Confirmar os checks do HEAD reconciliado e a publicação real antes de encerrar #460. #508 e #509 continuam independentes.
+
+## 02/12/2026 — Frente 4: validação integral e etapa 2 do verificador auxiliar
+
+- **Feito:** base oficial `9e9f4bb243100453cf8c1cab11af4f225ae785a5` publicada (manifesto `9e9f4bb`, buildTime 17:37:11 UTC), smoke 7 URLs, oito sitemaps e robots HTTP 200. Nenhum redeploy ou envio GSC redundante.
+- **Gates do checkout exato #523 `09774b1`:** 75 suítes/1021 testes, isolamento de marca 2022 arquivos, claims e segurança aprovados; verify 36/37, única falha `check:afirmacoes`. Build exit 0 e deploy:check 38/38 sem falhas, incluindo 404 HTMLs/2848 JSON-LD, 103 páginas E-E-A-T, 2225 perguntas/427 FAQPage com paridade. Não equiparar sintaxe/vocabulário parcial à validação semântica integral (#516).
+- **Bloqueio compartilhado #524:** inventário versionado 249 afirmações (105 comprovadas, 21 institucionais, 123 condicionais), regenerado 270 (109/21/140), zero pendentes. Relatório 476 URLs mapeadas, 404 curadas, inclui campanha; rechecagem do JSON gerado exit 0. Artefatos não comitados: `src/data/trustClaimsAudit.json` fora do bounding box F4. Encaminhado à frente proprietária sem alterar código, claims ou CI.
+- **Em andamento #523:** HEAD `6017f32e3ab7fc5166f1b41168b39cfb56c59f89`, mesma base, apenas 5 arquivos de script/teste. #509, mesma amostra 199 rotas: 569 diagnósticos legado → 374 etapa 1 → 178 etapa 2, mantendo mínimo 3 links distintos e inspeção real de objetos JSON-LD. 16 testes focais, suíte completa 76/1027, marca exit 0 (5172 arquivos incluindo artefatos locais). Exceção LocalBusiness somente identidade institucional exata da Home; 81 grafos agora percorridos, 69 Service sem ID detectados e 12 com ID. Restam 85 slots, 69 Service sem ID, 17 links de breadcrumb, 3 BreadcrumbList sem ID e 4 páginas com links insuficientes. Não declarar gate auxiliar verde, não fechar #509.
+- **Pendente:** checks automáticos dos HEADs reconciliados #514/#523, correção #524 compartilhada, homologação de #508 após LCP e reconciliação, fechamento justificado de #460 somente após absorção documental. #429 segue desmembramento seletivo, #447/#511 sob F2. Nenhuma modificação em runtime, CI, dependências, thresholds ou política de indexação. Não presumir publicação de um HEAD apenas por build verde.
+- **Checkpoint:** `F4-PR523-6017F32-DEPLOYCHECK38-CLAIMS524-20261202`.
+
+## 02/12/2026 — Frente 4: cobertura integral do inventário curado
+
+- **Feito #523:** HEAD `b1df161e6493a71815a20bc862b13ad65ecbd0d6`, cinco arquivos no delta total script/teste. Substitui a lista auxiliar histórica de 199 rotas pelo manifesto oficial de 404, com falha fechada se inventário vazio, duplicado, sem Home ou HTML ausente. Preserva critérios anteriores e reconhece omissão da URL somente no último ListItem conforme documentação oficial Google (objeto com @id também aceito). Coleta dos DOMs descartados em lotes Bun resolveu limite de memória sem omitir rotas; fragmento alternativo perdeu legacy noscript no teste e não foi adotado.
+- **Evidência:** 76 suítes/1030 testes, 19 focais, marca exit 0 (5172 arquivos incluindo artefatos locais), fixture CLI positiva/negativa. Auditoria 404/404, exit 1: 242 diagnósticos em 156 páginas, 178 preservados da etapa anterior e 64 novos por aumento de cobertura. Não comparar contagens sem denominador nem declarar gate auxiliar verde.
+- **Handoff runtime #509:** 148 slots ausentes (67 FAQPage, 80 FAQPage+Service, 1 Service); 69 Service sem ID; 3 BreadcrumbList sem ID; 17 destinos de breadcrumb fora do inventário (5 URLs 301 e 2 URLs 200 noindex); 5 páginas sem mínimo de links contextuais. Preservar noindex, markup, CTA e fontes reais; nenhuma correção de aplicação/CI/dependência/sitemap pela F4. #516 continua pendente de vocabulário; #524 continua aberto com JSON derivado desatualizado na main.
+- **Em andamento:** #514 e #523, sem registros novos de checks automáticos; não integrar sem gates. #508 ainda tem espelho de title/description divergente confirmado em snapshot da campanha, sem alterar FAQ derivado; preservar até reconciliação validada. #460 somente fechar após absorção verificável de governança. Main `9e9f4bb` ainda publicada conforme última prova. Nenhum pedido de indexação redundante.
+- **Checkpoint:** `F4-PR523-B1DF161-COBERTURA404-HANDOFF509-20261202`.
+
+## 02/12/2026 — Frente 4: reconciliação final do delta da #508
+
+- **Feito:** #523, HEAD `c66b325bee43c0def49f42f6491e5d8f60cf1b1d`, recebeu somente as duas linhas de title/description do espelho da campanha de #508. Blob idêntico `110cdb3dc51dcb1147dce7c8a69b45952fa3e097`; árvore validada `dbdf996778e75c1b291888c059ce19eebc098343`. FAQ derivado inalterado. HTML SSR da campanha confirma title/description, canonical, index/follow, H1 único e 5 perguntas em FAQPage. Quatro documentos de #508 preservados em #514: AGENTS e curadoria idênticos, relatório e status ampliados somente por apêndices. #508 é candidata a substituição por #514 + #523, **não fechar até ambos os deltas incorporados em main**.
+- **Validação local:** 76 suítes/1030 testes; marca aprovada (2022 arquivos); verify 36/37 (somente inventário de afirmações desatualizado #524); build exit 0 e deploy:check 38/38; 404 HTMLs/2848 blocos JSON-LD sem erros sintáticos; 103 páginas E-E-A-T; 2225 perguntas/427 FAQPage em paridade; robots coerente com 404 URLs indexáveis e 5 áreas privadas bloqueadas. Cross-cluster máximo 0,069 em 206 páginas. Nenhum threshold reduzido. `report:afirmacoes` + `check:afirmacoes` passam localmente após regenerar 270 ocorrências/476 URLs (404 curadas); blob `d867f7f4417c738319c563bed09a7daa8c50659a`. Artefato gerado em src/data fora do bounding box da F4: não incluído no commit. Gate auxiliar #509 não declarado verde; #516 sem correção de runtime.
+- **Em andamento/bloqueado:** #514 e #523 aguardam checks automáticos dos HEADs; #524 aguarda correção do inventário gerado por frente autorizada. #460 permanece aberta até absorção documental; #429 requer extração seletiva das revisões editoriais exclusivas (CI e código de aplicação não autorizados). Main observada `9e9f4bb243100453cf8c1cab11af4f225ae785a5`; sem merge ou deploy dos novos HEADs, sem rerun, Lovable ou pedido de indexação redundante.
+- **Checkpoint:** `F4-PR523-C66B325-META508-DEPLOYCHECK38-CLAIMS524-20261202`.
+
+- **Correção adicional do relatório FAQ #509/#523:** HEAD `c53beda86e94397f3e85a94a8563c09389ee9125`. Sete falsos positivos em 76 localidades de conserto de celular causados pelo apóstrofo HTML SSR `&#x27;` (perguntas e respostas presentes no DOM). Normalização de entidades numéricas no relatório igual à do gate obrigatório, sem modificar o gate, conteúdo, schema, thresholds ou aplicação. Fixture real do CLI: antes 1 falha / 2 aprovados, depois 3/3 (hexadecimal, decimal e pergunta realmente ausente); `test:unit` 73 suítes/1021 testes; relatório 76/76 sem divergência; `check:faq-parity` 2225 perguntas/427 FAQPage aprovado sobre o build validado do HEAD anterior. Deploy:check completo 38/38 no HEAD `c66b325`; gate completo do novo HEAD não executado novamente nesta micro-rodada. Similaridade SSR confirmada antes desse delta restrito: 69 introduções/2346 pares, máximo 0,120 ≤ 0,400; programática 100 páginas/4950 pares, máximo 0,427; cruzada 206 páginas, máximo 0,069. Sem merge até check remoto e inventário #524 corrigidos. Checkpoint `F4-PR523-C53BEDA-FAQ76-CLAIMS524-20261202`.
