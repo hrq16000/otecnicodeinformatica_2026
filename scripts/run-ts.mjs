@@ -14,7 +14,7 @@ process.argv = [process.argv[0], target, ...args];
 
 const jiti = createJiti(import.meta.url, {
   alias: {
-    "@/*": `${resolve(process.cwd(), "src")}/*`,
+    "@": resolve(process.cwd(), "src"),
   },
 });
 
