@@ -12,17 +12,14 @@ import { MemoryRouter } from "@/lib/router-compat";
 import { WhatsAppFunnelOnDemand } from "@/components/WhatsAppFunnelOnDemand";
 import { DiagnosticoIa } from "./DiagnosticoIa";
 import { ROUTE_MIN_PRICE } from "@/lib/funnel/triageConfig";
-import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoIa.functions";
+import { GUIDANCE, type HybridDiagnosis } from "@/lib/diagnosticoCatalogo.js";
 
-const { sugerirMock, recordMock, openMock } = vi.hoisted(() => ({
-  sugerirMock: vi.fn(),
+const { fetchMock, recordMock, openMock } = vi.hoisted(() => ({
+  fetchMock: vi.fn(),
   recordMock: vi.fn().mockResolvedValue(undefined),
   openMock: vi.fn((_url?: string | URL) => ({}) as Window),
 }));
 
-vi.mock("@/lib/diagnosticoIa.functions", () => ({
-  sugerirServico: sugerirMock,
-}));
 vi.mock("@/lib/funnelSubmission", () => ({
   getSessionId: () => "qa-synthetic-session",
   recordSubmission: recordMock,
@@ -44,23 +41,21 @@ vi.mock("@/integrations/supabase/client", () => ({
 }));
 
 const relato = "Notebook está lento ao abrir programas QA-TRANSCRIPT-527";
-const resultado: Resultado = {
-  servico: "computador-lento",
-  nome: "Computador lento",
-  href: "/servicos/computador-lento",
-  motivo: "O sintoma pode estar relacionado ao sistema.",
-  verificacaoSegura: "Observe quais programas estão abertos.",
-  modalidade: "domicilio",
-  urgencia: "media",
+const resultado: HybridDiagnosis = {
+  serviceName: "Computador lento",
+  urgency: "Média",
+  cause: GUIDANCE["computador-lento"].cause,
+  aiResponse: GUIDANCE["computador-lento"].aiResponse,
 };
 
 beforeEach(() => {
   vi.clearAllMocks();
-  sugerirMock.mockReset();
+  fetchMock.mockReset();
   vi.stubGlobal("open", openMock);
-  vi.stubGlobal(
-    "fetch",
-    vi.fn().mockRejectedValue(new Error("Rede proibida em QA")),
+  vi.stubGlobal("fetch", (url: string, init?: RequestInit) =>
+    url === "/api/diagnostico"
+      ? fetchMock(url, init)
+      : Promise.reject(new Error("Rede proibida em QA")),
   );
   (window as Window & { __waFunnelQueue?: unknown[] }).__waFunnelQueue = [];
 });
@@ -81,10 +76,10 @@ function montar() {
   );
 }
 
-async function enviar() {
+async function enviar(value = relato) {
   fireEvent.change(
     screen.getByRole("textbox", { name: "Descreva o problema" }),
-    { target: { value: relato } },
+    { target: { value } },
   );
   fireEvent.click(screen.getByRole("button", { name: "Indicar serviço" }));
 }
@@ -104,12 +99,19 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
     { timeout: 20000 },
     async () => {
       window.history.replaceState(null, "", "/?utm_source=qa");
-      sugerirMock.mockResolvedValue(resultado);
+      fetchMock.mockResolvedValue(Response.json(resultado));
       montar();
       await enviar();
       await screen.findByText("Diagnóstico preliminar");
       expect(screen.getByRole("log")).toHaveAttribute("aria-live", "polite");
-      expect(sugerirMock).toHaveBeenCalledWith({ data: { descricao: relato } });
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/diagnostico",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({ symptom: relato }),
+          credentials: "omit",
+        }),
+      );
       expect(recordMock).not.toHaveBeenCalled();
       expect(openMock).not.toHaveBeenCalled();
       expect(window.location.href).not.toContain("QA-TRANSCRIPT");
@@ -211,24 +213,50 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
     },
   );
 
-  it.each([
-    "Muitas consultas agora. Tente novamente em instantes.",
-    "Serviço de IA não configurado.",
-  ])(
-    "mantém o rascunho editável e oferece triagem manual: %s",
-    async (message) => {
-      sugerirMock.mockRejectedValue(new Error(message));
+  it.each([429, 503])(
+    "fallback local sem perder rascunho: HTTP %s",
+    async (status) => {
+      fetchMock.mockResolvedValue(
+        Response.json({ error: "fixture" }, { status }),
+      );
       montar();
       await enviar();
-      expect(await screen.findByRole("alert")).toHaveTextContent(message);
+      expect(
+        await screen.findByText(/Análise local, sem IA/),
+      ).toBeInTheDocument();
+      if (status === 429)
+        expect(screen.getByRole("alert")).toHaveTextContent(
+          "Muitas consultas agora. Tente novamente em instantes.",
+        );
       expect(
         screen.getByRole("textbox", { name: "Descreva o problema" }),
       ).toHaveValue(relato);
       expect(
-        screen.getByRole("button", { name: "Continuar com a triagem manual" }),
+        screen.getByRole("button", { name: "Continuar com este diagnóstico" }),
       ).toBeEnabled();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
       expect(recordMock).not.toHaveBeenCalled();
       expect(openMock).not.toHaveBeenCalled();
     },
   );
+
+  it("sem chave e sintoma ambíguo: triagem manual sem diagnóstico inventado", async () => {
+    fetchMock.mockResolvedValue(
+      Response.json({ error: "fixture" }, { status: 503 }),
+    );
+    montar();
+    const ambiguous = "Uma situação estranha sem detalhes";
+    await enviar(ambiguous);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Serviço de IA não configurado.",
+    );
+    expect(
+      screen.getByRole("textbox", { name: "Descreva o problema" }),
+    ).toHaveValue(ambiguous);
+    expect(
+      screen.getByRole("button", { name: "Continuar com a triagem manual" }),
+    ).toBeEnabled();
+    expect(recordMock).not.toHaveBeenCalled();
+    expect(openMock).not.toHaveBeenCalled();
+  });
 });

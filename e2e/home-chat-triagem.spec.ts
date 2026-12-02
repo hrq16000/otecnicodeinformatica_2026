@@ -1,19 +1,16 @@
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { toCrossJSONAsync } from "seroval";
+import { GUIDANCE } from "../src/lib/diagnosticoCatalogo.js";
 import { commercialConfig } from "../config/commercial-policy.mjs";
 
 const symptom = "Notebook lento ao abrir programas QA-TRANSCRIPT-527";
 const marker = "QA-TRANSCRIPT-527";
 const query = "?utm_source=qa&utm_campaign=home-chat-triagem";
 const result = {
-  servico: "computador-lento",
-  nome: "Computador lento",
-  href: "/servicos/computador-lento",
-  motivo: "O sintoma pode estar associado ao sistema.",
-  verificacaoSegura: "Observe quais programas estão abertos.",
-  modalidade: "domicilio",
-  urgencia: "media",
+  serviceName: "Computador lento",
+  urgency: "Média",
+  cause: GUIDANCE["computador-lento"].cause,
+  aiResponse: GUIDANCE["computador-lento"].aiResponse,
 };
 const viewports = [
   { width: 390, height: 844 },
@@ -21,13 +18,13 @@ const viewports = [
   { width: 1440, height: 900 },
 ];
 
-// Fronteira RPC real do TanStack, substituindo apenas a resposta do serviço
+// Fronteira HTTP real da API, substituindo apenas a resposta do serviço
 // de IA. O gateway nunca recebe tráfego; o restante do app é o build real.
 async function isolate(
   context: BrowserContext,
   page: Page,
   baseURL: string,
-  failure?: string,
+  failure?: number,
 ) {
   const origin = new URL(baseURL).origin;
   const seen = { requests: 0, whatsapp: 0, leaks: 0, writes: 0 };
@@ -50,22 +47,16 @@ async function isolate(
     if (url.href.includes(marker)) seen.leaks++;
     if (
       url.origin === origin &&
-      url.pathname.startsWith("/_serverFn/") &&
+      url.pathname === "/api/diagnostico" &&
       request.method() === "POST" &&
       payload.includes(marker)
     ) {
       seen.requests++;
-      const serialized = await toCrossJSONAsync(
-        failure ? { error: new Error(failure) } : { result },
-        { refs: new Map() },
-      );
+      expect(JSON.parse(payload)).toEqual({ symptom: expect.any(String) });
       await route.fulfill({
-        status: failure ? 500 : 200,
-        headers: {
-          "content-type": "application/json",
-          "x-tss-serialized": "true",
-        },
-        body: JSON.stringify(serialized),
+        status: failure ?? 200,
+        contentType: "application/json",
+        body: JSON.stringify(failure ? { error: "fixture" } : result),
       });
       return;
     }
@@ -95,12 +86,12 @@ async function openHome(page: Page) {
   });
 }
 
-async function send(page: Page) {
+async function send(page: Page, text = symptom) {
   const section = await openHome(page);
   const description = section.getByRole("textbox", {
     name: "Descreva o problema",
   });
-  await description.fill(symptom);
+  await description.fill(text);
   const submit = section.getByRole("button", { name: "Indicar serviço" });
   await submit.focus();
   await expect(submit).toBeFocused();
@@ -227,24 +218,25 @@ for (const viewport of viewports) {
       // escrita ou envio sai do navegador, inclusive se código legado tentar.
     });
 
-    for (const failure of [
-      "Muitas consultas agora. Tente novamente em instantes.",
-      "Serviço de IA não configurado.",
-    ]) {
-      test(`falha controlada: ${failure}`, async ({
+    for (const failure of [429, 503]) {
+      test(`fallback local controlado: HTTP ${failure}`, async ({
         context,
         page,
         baseURL,
       }) => {
         const seen = await isolate(context, page, baseURL!, failure);
         const section = await send(page);
-        await expect(section.getByRole("alert")).toHaveText(failure);
+        await expect(section.getByText(/Análise local, sem IA/)).toBeVisible();
+        if (failure === 429)
+          await expect(section.getByRole("alert")).toHaveText(
+            "Muitas consultas agora. Tente novamente em instantes.",
+          );
         await expect(
           section.getByRole("textbox", { name: "Descreva o problema" }),
         ).toHaveValue(symptom);
         await expect(
           section.getByRole("button", {
-            name: "Continuar com a triagem manual",
+            name: "Continuar com este diagnóstico",
           }),
         ).toBeEnabled();
         expect(seen.requests).toBe(1);
@@ -252,6 +244,28 @@ for (const viewport of viewports) {
         expect(seen.whatsapp).toBe(0);
       });
     }
+
+    test("sem chave e sintoma ambíguo oferece triagem manual", async ({
+      context,
+      page,
+      baseURL,
+    }) => {
+      const seen = await isolate(context, page, baseURL!, 503);
+      const text = "Uma situação estranha QA-TRANSCRIPT-527";
+      const section = await send(page, text);
+      await expect(section.getByRole("alert")).toHaveText(
+        "Serviço de IA não configurado.",
+      );
+      await expect(
+        section.getByRole("textbox", { name: "Descreva o problema" }),
+      ).toHaveValue(text);
+      await expect(
+        section.getByRole("button", { name: "Continuar com a triagem manual" }),
+      ).toBeEnabled();
+      expect(seen.requests).toBe(1);
+      expect(seen.leaks).toBe(0);
+      expect(seen.whatsapp).toBe(0);
+    });
 
     test("pré-hidratação mantém o textarea SSR e não dispara análise", async ({
       context,
