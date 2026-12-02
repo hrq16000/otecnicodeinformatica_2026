@@ -36,7 +36,7 @@ describe("Home: conversa curta, SSR e handoff", () => {
     expect(html).toContain("Descreva o sintoma com suas palavras.");
     expect(html).toContain("textarea");
     expect(html).toContain("Indicar serviço");
-    expect(html).not.toContain("Triagem por IA");
+    expect(html).not.toContain("Técnico Virtual Online");
   });
 
   it("sem flag mantém single-shot e não monta a conversa", () => {
@@ -57,12 +57,19 @@ describe("Home: conversa curta, SSR e handoff", () => {
     let complete!: (value: Resultado) => void;
     const analisar = vi.fn(() => new Promise<Resultado>((resolve) => { complete = resolve; }));
     const abrir = vi.fn();
+    const submit = vi.fn();
     const popup = vi.spyOn(window, "open").mockReturnValue(null);
     window.addEventListener("wa-funnel:open", abrir);
+    window.addEventListener("chat:user-submit", submit);
     try {
       render(<HomeChatTriagem analisar={analisar} onFallback={vi.fn()} />);
       const log = screen.getByRole("log");
       expect(log).toHaveAttribute("aria-live", "polite");
+      expect(screen.getByText("Técnico Virtual Online")).toBeVisible();
+      expect(screen.getByText("Olá! Sou o assistente de triagem.", { exact: false })).toBeVisible();
+      for (const name of ["Lentidão / Vírus", "Tela Azul / Travando", "Aquecimento / Barulho", "Upgrade de SSD", "Notebook molhou", "Wi-Fi caindo"]) {
+        expect(screen.getByRole("button", { name })).toBeVisible();
+      }
       fireEvent.click(screen.getByRole("button", { name: "Não liga" }));
       expect(screen.getByText("Quando isso acontece?", { exact: false })).toBeVisible();
       expect(analisar).not.toHaveBeenCalled();
@@ -73,12 +80,17 @@ describe("Home: conversa curta, SSR e handoff", () => {
       expect(analisar).not.toHaveBeenCalled();
       fireEvent.keyDown(input, { key: "Enter" });
       expect(analisar).toHaveBeenCalledExactlyOnceWith("Não liga\nDesde ontem, a luz do carregador não acende.");
+      expect(submit).toHaveBeenCalledTimes(2);
+      expect((submit.mock.calls[0][0] as CustomEvent).detail).toEqual({ text: "Não liga" });
+      expect((submit.mock.calls[1][0] as CustomEvent).detail).toEqual({ text: "Desde ontem, a luz do carregador não acende." });
       expect(screen.getByRole("status")).toHaveTextContent("Digitando…");
       expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
 
       await act(async () => complete(resultado));
-      const cta = screen.getByRole("button", { name: "Gerar minha proposta" });
+      const cta = screen.getByRole("button", { name: "Avançar com este diagnóstico" });
       expect(screen.getByText(resultado.nome)).toBeVisible();
+      expect(screen.getByText("Atenção", { exact: true })).toBeVisible();
+      expect(cta).toHaveAttribute("id", "btn-chat-continue");
       expect(cta).toHaveFocus();
       expect(cta).toHaveAttribute("data-wa-funnel", "required");
       fireEvent.click(cta);
@@ -91,6 +103,7 @@ describe("Home: conversa curta, SSR e handoff", () => {
       expect(analisar).toHaveBeenCalledTimes(1);
     } finally {
       window.removeEventListener("wa-funnel:open", abrir);
+      window.removeEventListener("chat:user-submit", submit);
     }
   });
 
@@ -103,7 +116,7 @@ describe("Home: conversa curta, SSR e handoff", () => {
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensagem" }));
     await waitFor(() => expect(screen.getByRole("alert")).toBeVisible());
     expect(analisar).toHaveBeenCalledExactlyOnceWith(descricao);
-    expect(screen.queryByRole("button", { name: "Gerar minha proposta" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Avançar com este diagnóstico" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Voltar ao formulário" }));
     expect(onFallback).toHaveBeenCalledExactlyOnceWith(descricao);
   });
