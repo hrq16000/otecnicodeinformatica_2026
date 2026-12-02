@@ -49,6 +49,50 @@ export interface OsIntencaoPreHidratacao {
   aba: "abrir" | "consultar" | null;
 }
 
+/** Campos controlados pelo formulário público da OS. */
+export interface OsForm {
+  nome: string;
+  local: string;
+  equipamento: string;
+  marcaModelo: string;
+  acessorios: string;
+  problema: string;
+  liga: "sim" | "nao";
+}
+
+const CAMPOS_OS = {
+  "os-nome": "nome",
+  "os-local": "local",
+  "os-equip": "equipamento",
+  "os-modelo": "marcaModelo",
+  "os-acess": "acessorios",
+  "os-problema": "problema",
+} as const;
+
+/** Intenção explícita (inclusive apagar um campo) precede o rascunho antigo. */
+export function restaurarCamposOs(
+  atual: OsForm,
+  salvo: Partial<OsForm> | undefined,
+  pre: OsIntencaoPreHidratacao | null,
+): OsForm {
+  const proximo = { ...atual };
+  for (const [id, chave] of Object.entries(CAMPOS_OS)) {
+    const valor = pre?.campos[id];
+    if (typeof valor === "string") proximo[chave] = valor;
+    else if (!proximo[chave].trim() && typeof salvo?.[chave] === "string") {
+      proximo[chave] = salvo[chave]!;
+    }
+  }
+  const ligaPre = pre?.radios.liga;
+  const intacto = !atual.nome.trim() && !atual.equipamento.trim() && !atual.problema.trim()
+    && !Object.keys(pre?.campos ?? {}).some((id) =>
+      (id === "os-nome" || id === "os-equip" || id === "os-problema") && Boolean(pre?.campos[id]?.trim()),
+    );
+  if (ligaPre === "sim" || ligaPre === "nao") proximo.liga = ligaPre;
+  else if (intacto && (salvo?.liga === "sim" || salvo?.liga === "nao")) proximo.liga = salvo.liga;
+  return proximo;
+}
+
 /** Lê e limpa a intenção capturada antes da hidratação (só no cliente). */
 export const consumirIntencaoOs = (): OsIntencaoPreHidratacao | null => {
   if (typeof window === "undefined") return null;
