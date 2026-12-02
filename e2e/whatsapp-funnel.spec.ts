@@ -119,7 +119,7 @@ test.describe("CTA comercial contextual por página", () => {
       expect(response.status()).toBe(200);
       const html = await response.text();
       expect(html).toContain("Contexto: Oferta de suporte de informática");
-      for (const location of offerCtaLocations) {
+      for (const { location } of offerCtaContexts) {
         expect(html).toContain(`data-cta-location="${location}"`);
         expect(html).toContain('data-wa-funnel="required"');
       }
