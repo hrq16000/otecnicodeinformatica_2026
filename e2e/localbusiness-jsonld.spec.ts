@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { SITE_URL } from "./site-env";
 
 /**
  * Guarda de regressão estrutural do JSON-LD LocalBusiness (NAP, área atendida,
