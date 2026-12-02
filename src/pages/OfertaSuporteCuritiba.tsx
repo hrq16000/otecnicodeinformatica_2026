@@ -122,7 +122,7 @@ const cities = [
 function OfertaSuporteCuritiba() {
   const whatsappMessage = (intent: string) =>
     `Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nIntenção inicial: ${intent}. A triagem confirma compatibilidade, modalidade, cobertura e disponibilidade; esta intenção não substitui suas respostas.`;
-  const whatsappHref = whatsappLink(whatsappMessage("entender o problema e avaliar a modalidade adequada"));
+  const whatsappHref = (intent: string) => whatsappLink(whatsappMessage(intent));
 
   useEffect(() => {
     trackPageView(PATH, "Oferta de suporte Curitiba e RMC");
@@ -204,7 +204,7 @@ function OfertaSuporteCuritiba() {
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a
-                    href={whatsappHref}
+                    href={whatsappHref("entender o problema e avaliar a modalidade adequada")}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cta-location="oferta_suporte_curitiba_hero"
@@ -383,7 +383,7 @@ function OfertaSuporteCuritiba() {
                 </ul>
 
                 <a
-                  href={whatsappHref}
+                  href={whatsappHref("consultar suporte remoto")}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-location="oferta_suporte_curitiba_remoto"
@@ -446,7 +446,7 @@ function OfertaSuporteCuritiba() {
                 </ul>
 
                 <a
-                  href={whatsappHref}
+                  href={whatsappHref("consultar visita técnica presencial no endereço")}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-location="oferta_suporte_curitiba_presencial"
@@ -547,7 +547,7 @@ function OfertaSuporteCuritiba() {
                 todos os locais.
               </p>
               <a
-                href={whatsappHref}
+                href={whatsappHref("consultar cobertura e deslocamento para minha cidade ou bairro")}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta-location="oferta_suporte_curitiba_cobertura"
@@ -634,7 +634,7 @@ function OfertaSuporteCuritiba() {
               recebe as condições antes de decidir.
             </p>
             <a
-              href={whatsappHref}
+              href={whatsappHref("iniciar a triagem e confirmar a modalidade adequada")}
               target="_blank"
               rel="noopener noreferrer"
               data-cta-location="oferta_suporte_curitiba_final"

@@ -137,6 +137,8 @@ test.describe("CTA comercial contextual por página", () => {
         await expect(cta).toHaveAttribute("data-wa-funnel", "required");
         const message = await cta.getAttribute("data-wa-message");
         expect(message).toContain(`Intenção inicial: ${intent}.`);
+        const fallbackHref = await cta.getAttribute("href");
+        expect(decodeURIComponent(fallbackHref ?? "")).toContain(`Intenção inicial: ${intent}.`);
         await cta.click();
         await expect(dialog).toBeVisible({ timeout: 10000 });
         await expect.poll(() => page.evaluate((expected) => {
