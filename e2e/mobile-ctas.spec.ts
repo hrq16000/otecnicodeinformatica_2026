@@ -1,6 +1,7 @@
-import { test, expect, devices } from "@playwright/test";
+import { test, expect } from "@playwright/test";
+import { mobileDevice } from "./fixtures/mobile-device";
 
-test.use({ ...devices["iPhone 13"] });
+test.use({ ...mobileDevice });
 
 test.describe("Mobile CTAs", () => {
   test("home: WhatsApp CTA é visível e clicável; nenhum link 'Ligar Agora' tel: ativo", async ({ page }) => {
