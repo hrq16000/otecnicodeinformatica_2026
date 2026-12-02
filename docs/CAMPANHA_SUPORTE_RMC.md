@@ -76,3 +76,11 @@ Nenhuma PR deve ser integrada nem campanha enviada antes da homologação e apro
 - **CI observado na main:** run `46798940234`; unit, build e E2E bloqueante concluídos com sucesso; Lighthouse skipado por regra do workflow; shards E2E observacionais ainda em execução, com falhas observacionais já registradas. Não transformar falha observacional em falha do gate bloqueante sem evidência.
 - **Publicação:** a rota responde no domínio oficial, mas o conteúdo público observado ainda contém o pop-up indevido. O projeto Lovable existente mostra builds falhos/prévia desatualizada para pushes recentes; Vercel não reconhece projeto ligado a este repositório. Não declarar deploy da main atual até confirmar SHA de produção e smoke.
 - **Sem disparo:** nenhuma mensagem foi enviada aos grupos de WhatsApp.
+
+
+## 02/12/2026 — refinamento UX, responsividade e acessibilidade da landing
+- O resumo de suporte remoto no Hero agora declara o preço canônico, o limite de remote.maxResolutionMinutes minutos contado do início da sessão autorizada e a ausência de cobrança quando não houver resolução. A fonte `config/commercial-policy.mjs` não foi alterada.
+- O aviso comercial abaixo das modalidades usa `text-slate-600` sobre o fundo claro, corrigindo o contraste do texto pequeno.
+- O E2E da landing percorre os cinco CTAs reais (Hero, remoto, presencial, cobertura e final) em 390, 768 e 1440 px; exige abertura do mesmo funil, origem correta, preset contextual, URL/UTMs preservadas e nenhuma navegação externa antecipada ao WhatsApp.
+- A mesma suíte verifica ausência de overflow horizontal nos três viewports. A rota foi incluída na auditoria axe-core de rotas públicas.
+- A PR #484 reúne a supressão de pop-ups não comprovados, o contexto do Header/Footer e estes refinamentos. Aguardar CI do novo HEAD; merge e publicação continuam bloqueados até gates e smoke oficial.
