@@ -35,17 +35,22 @@ jobs:
       - name: Detectar alterações que exigem regressão de segurança
         id: scope
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          if [[ ! "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Base SHA indisponível; executando regressão completa (fail-closed)."
-            exit 0
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            # Compare PR-only changes against the current base (first parent).
+            changed="$(git diff --name-only HEAD^1 HEAD)"
+          else
+            if [[ ! "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::Base SHA indisponível; executando regressão completa (fail-closed)."
+              exit 0
+            fi
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            changed="$(git diff --name-only "$BASE_SHA" HEAD)"
           fi
-
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          changed="$(git diff --name-only "$BASE_SHA" HEAD)"
           printf '%s\n' "$changed"
 
           # Só pula quando TODAS as mudanças são documentação ou mídia estática.
