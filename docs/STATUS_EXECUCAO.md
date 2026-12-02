@@ -1,9 +1,9 @@
 # O Técnico de Informática — status de execução
 
-**Atualizado:** 30/11/2026  
+**Atualizado:** 02/12/2026  
 **Repositório:** `hrq16000/otecnicodeinformatica_2026`  
 **Branch oficial:** `main`  
-**HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
+**HEAD consultado:** `f7e1139936f9d1e0bb93073893a265176daccd0f`
 
 ## Feito / integrado
 - **PR #463 — padrão anti-site genérico:** MERGED em `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`. Alterações documentais em `AGENTS.md` e `docs/skills/ANTI_GENERIC_EXPERIENCE.md`; Security, CI e gates locais SUCCESS. As referências TasteSkill, Transitions.dev e React Bits estão documentadas. Isso não equivale a implementação visual no runtime.
@@ -88,3 +88,20 @@
 - **Relatórios antigos:** 145 arquivos rastreados em .lighthouseci somavam 173.805.881 bytes (aprox. 174 MB). Remover do Git, ignorar .lighthouseci*/ e limpar antes da coleta. Evidências permanecem nos artifacts do Actions.
 - **Lighthouse PR:** manter as assertions oficiais e 3 execuções, mas coletar apenas a rota alterada; alterações compartilhadas/não mapeadas continuam com matriz completa. PRs só de docs/CI usam Home como smoke. Checkout raso/partial clone evita baixar blobs históricos não necessários.
 - **Estado:** PR #481 atualizada com a base f24df67 e estas conciliações; aguardar gates antes de merge. Publicação Lovable e smoke da rota oficial permanecem pendentes.
+
+
+## 02/12/2026 — campanha Curitiba/RMC: homologação do funil e contenção de pop-ups
+- **Main:** `f7e1139936f9d1e0bb93073893a265176daccd0f`; PR #479 integrada em `91bc37e8`; PR #482 integrada em `f24df67c`; PR #481 integrada em `f7e11399`.
+- **Landing:** `/oferta-suporte-curitiba` responde no domínio oficial. Os cinco CTAs próprios, header desktop/mobile e CTA primário do rodapé passam a receber contexto de campanha e abrir o funil; o href `wa.me` permanece apenas como fallback SSR/sem JavaScript nos anchors próprios e é interceptado após hidratação.
+- **Defeito em produção:** o componente global `SocialProofProvider` exibe na landing um pop-up com diagnóstico grátis, desconto, cronômetro e promessa de resposta em cinco minutos, além de avisos aleatórios de atividade/escassez. Essas afirmações não têm fonte de campanha/agenda validada.
+- **Correção em andamento:** suprimir o provider exclusivamente na landing Curitiba/RMC; preservar as outras páginas; reforçar E2E para os cinco CTAs e ausência das mensagens genéricas.
+- **CI main observado:** run `46798940234`; unit, build e E2E bloqueante SUCCESS; Lighthouse SKIPPED conforme workflow; shards observacionais ainda ativos, com falhas já registradas em alguns navegadores. Reconsultar antes do merge.
+- **Publicação:** o site oficial responde, mas a versão pública observada ainda mostra o pop-up. O projeto Lovable conectado indica build falho/prévia desatualizada em pushes recentes; a consulta de deployment Vercel não encontrou projeto ligado ao repositório. O SHA atualmente servido em produção não foi confirmado.
+- **Gate:** não liberar disparo até PR de correção integrada, build/deploy Lovable recuperado, SHA de produção confirmado e smoke real do funil. Nenhuma mensagem real foi enviada.
+
+
+## 02/12/2026 — PR #484: refinamento UX da oferta Curitiba/RMC
+- Copy do Hero explicita R$ 99,99, resolução em até 20 minutos desde o início da sessão autorizada e ausência de cobrança sem resolução; política comercial canônica preservada.
+- Corrigido contraste do aviso comercial; axe-core passa a incluir a rota da oferta.
+- E2E ampliado para clicar nos cinco CTAs da landing em 390/768/1440 px, validar contexto/preset/origem, impedir navegação direta ao WhatsApp e detectar overflow horizontal.
+- Aguardar os workflows disparados pelo novo HEAD da PR #484. Não declarar merge, deploy ou go-live antes dos gates e smoke de produção.

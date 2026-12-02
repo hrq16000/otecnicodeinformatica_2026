@@ -15,6 +15,7 @@ const ROTAS_PUBLICAS = [
   "/empresas",
   "/servicos",
   "/como-funciona",
+  "/oferta-suporte-curitiba",
   // Fase 3 — biblioteca técnica (glossário + ferramentas)
   "/glossario",
   "/glossario/bsod",
