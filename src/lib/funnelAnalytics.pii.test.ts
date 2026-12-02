@@ -55,7 +55,6 @@ describe("telemetria da triagem — bloqueio de PII", () => {
     expect(Object.keys(out).sort()).toEqual(
       [
         "abandoned_step",
-        "bairro",
         "business_device_range",
         "business_engagement",
         "business_impact",
