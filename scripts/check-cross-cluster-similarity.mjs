@@ -12,6 +12,8 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { CURATED_PATHS } from "./lib/curated-urls.mjs";
+import { prepararSsr, htmlDaRota, abortarSeBloqueado } from "./lib/ssr-harness.mjs";
 
 const args = process.argv.slice(2);
 const DIST = path.resolve(args.find((a) => !a.startsWith("--")) || "dist");
@@ -20,7 +22,7 @@ const REPORT = args.includes("--report");
 const BLOQUEIO = 0.62;
 const AVISO = 0.5;
 
-if (!existsSync(DIST)) {
+if (!existsSync(DIST) && !process.env.SSR_BASE_URL) {
   console.error(`BLOQUEADO: ${DIST} não existe — rode "npm run build" antes.`);
   process.exit(1);
 }
@@ -63,26 +65,59 @@ const jaccard = (a, b) => {
   return inter / (a.size + b.size - inter);
 };
 
-const arquivos = [];
-(function walk(dir) {
-  for (const e of readdirSync(dir)) {
-    const full = path.join(dir, e);
-    if (statSync(full).isDirectory()) walk(full);
-    else if (e === "index.html") arquivos.push(full);
-  }
-})(DIST);
+// O build TanStack/Nitro não garante um index.html estático por rota.
+// O manifesto curado define a cobertura mínima; o modo offline também
+// mantém a inspeção das demais páginas HTML presentes no dist legado.
+const esperadas = new Set(CURATED_PATHS.filter((rota) => clusterDe(rota)));
+const usarSsr = Boolean(process.env.SSR_BASE_URL);
+const rotas = new Set(esperadas);
+if (existsSync(DIST)) {
+  (function walk(dir) {
+    for (const e of readdirSync(dir)) {
+      const full = path.join(dir, e);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (e === "index.html") {
+        const rota = ("/" + path.relative(DIST, full).replace(/index\.html$/, "").replace(/\\/g, "/")).replace(/\/$/, "") || "/";
+        if (clusterDe(rota)) rotas.add(rota);
+      }
+    }
+  })(DIST);
+}
+if (usarSsr) {
+  await prepararSsr([...rotas], { dist: DIST });
+  abortarSeBloqueado("check-cross-cluster-similarity");
+}
 
 const paginas = [];
-for (const file of arquivos) {
-  const rota =
-    ("/" + path.relative(DIST, file).replace(/index\.html$/, "").replace(/\\/g, "/")).replace(/\/$/, "") || "/";
+const lacunas = [];
+for (const rota of rotas) {
   const cluster = clusterDe(rota);
-  if (!cluster) continue;
-  const html = readFileSync(file, "utf8");
-  if (/noindex/i.test(html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] ?? "")) continue;
+  const file = path.join(DIST, rota.slice(1), "index.html");
+  const html = usarSsr ? htmlDaRota(rota, DIST) : existsSync(file) ? readFileSync(file, "utf8") : null;
+  if (!html) {
+    lacunas.push(`${rota}: HTML ausente`);
+    continue;
+  }
+  const robots = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0];
+  if (/noindex/i.test(robots ?? "")) {
+    if (esperadas.has(rota)) lacunas.push(`${rota}: noindex em URL curada`);
+    continue;
+  }
+  if (esperadas.has(rota) && !/<main\b[\s\S]*?<\/main>/i.test(html)) {
+    lacunas.push(`${rota}: sem conteúdo principal SSR`);
+    continue;
+  }
   const texto = editorial(html);
-  if (texto.split(" ").length < 80) continue;
+  if (texto.split(" ").length < 80) {
+    if (esperadas.has(rota)) lacunas.push(`${rota}: menos de 80 palavras editoriais`);
+    continue;
+  }
   paginas.push({ rota, cluster, sh: shingles(texto) });
+}
+const clusters = new Set(paginas.map((p) => p.cluster));
+if (lacunas.length || clusters.size !== 3) {
+  console.error("BLOQUEADO — cobertura incompleta da similaridade cruzada:", lacunas.join(", "), `(${clusters.size}/3 clusters)`);
+  process.exit(1);
 }
 
 const pares = [];
