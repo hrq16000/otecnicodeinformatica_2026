@@ -55,8 +55,19 @@ test.describe("TOC — acessibilidade", () => {
     expect(page.url()).toContain(`#${id}`);
   });
 
-  test("copiar link mantém foco no botão e anuncia via aria-live", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  test("copiar link mantém foco no botão e anuncia via aria-live", async ({ page }) => {
+    // O teste verifica o comportamento acessível do componente; a permissão
+    // nativa clipboard-write não é suportada por todos os engines do Playwright.
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (text: string) => {
+            (window as Window & { __tocCopiedText?: string }).__tocCopiedText = text;
+          },
+        },
+      });
+    });
     await page.setViewportSize({ width: 430, height: 932 });
     await page.goto(ARTIGO);
     await page.locator("details.article-toc > summary").click();
@@ -66,5 +77,8 @@ test.describe("TOC — acessibilidade", () => {
     await botao.click();
     await expect(botao).toBeFocused();
     await expect(page.locator("[data-toc-live-status]")).toContainText("copiado");
+    await expect.poll(() =>
+      page.evaluate(() => (window as Window & { __tocCopiedText?: string }).__tocCopiedText ?? ""),
+    ).toContain("#");
   });
 });
