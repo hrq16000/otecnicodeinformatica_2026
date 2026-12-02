@@ -176,6 +176,7 @@ test.describe("Contrato universal do CTA contextual", () => {
     await expect(preview).toContainText("Ana Souza");
     await expect(link).toHaveAttribute("aria-disabled", "true");
     await review.getByRole("checkbox").check();
+    await expect(link).toHaveAttribute("aria-disabled", "false");
     await link.click();
 
     await expect.poll(async () => (await urlsWaCapturadas(page)).length).toBe(1);
