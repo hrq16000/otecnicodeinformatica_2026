@@ -47,8 +47,15 @@ const routesByFile = new Map([
 function isDocumentationOrTest(file) {
   return /^(docs|e2e)\//.test(file) ||
     /^\.github\/workflows\//.test(file) ||
-    /^(AGENTS\.md|README\.md)$/.test(file) ||
-    file === "scripts/prepare-lighthouse-pr.mjs";
+    /^\.lighthouseci/.test(file) ||
+    /^scripts\/__tests__\//.test(file) ||
+    /^(AGENTS\.md|README\.md|\.gitignore)$/.test(file) ||
+    [
+      "scripts/prepare-lighthouse-pr.mjs",
+      "scripts/check-performance-budgets.mjs",
+      "scripts/check-perf-regression.mjs",
+      "scripts/report-lighthouse-summary.mjs",
+    ].includes(file);
 }
 
 const selectedRoutes = new Set();
@@ -65,7 +72,8 @@ for (const file of changedFiles) {
   fullMatrix = true;
 }
 
-if (!fullMatrix && selectedRoutes.size === 0) fullMatrix = true;
+// PRs exclusivamente documentais/CI usam Home como smoke barato, sem auditar todas as rotas.
+if (!fullMatrix && selectedRoutes.size === 0) selectedRoutes.add("/");
 
 const runnerTemp = process.env.RUNNER_TEMP || process.cwd();
 mkdirSync(runnerTemp, { recursive: true });
