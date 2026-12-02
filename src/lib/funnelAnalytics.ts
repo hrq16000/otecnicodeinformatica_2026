@@ -146,7 +146,8 @@ export const BLOCKED_TELEMETRY_KEYS = [
   "descricao", "description", "biz-descricao", "detalhes", "observacao", "final_notes",
   "mensagem", "message", "wa_message", "text",
   "telefone", "phone", "whatsapp", "email",
-  "endereco", "address", "rua", "numero", "complemento", "cep",
+  "endereco", "address", "rua", "numero", "complemento", "cep", "bairro", "neighborhood",
+  "origin_url", "originurl", "triage_id", "triageid",
   "lat", "lng", "latitude", "longitude", "ip",
   "marca", "modelo", "serial", "patrimonio",
   "foto", "fotos", "photo", "photos",
@@ -619,10 +620,11 @@ export const trackCtaVisible = (params: {
 
 
 /**
- * Qualificação curta (nome, bairro, urgência e sintoma) enviada imediatamente
- * antes de abrir o WhatsApp. Envia ao GA4 e ao buffer global de observabilidade
- * (`window.__APP_ERRORS__` / evento `app:error` — consumido pelo Sentry quando
- * habilitado). Não inclui telefone nem qualquer contato direto.
+ * Qualificação curta enviada antes de abrir o WhatsApp.
+ * GA4, Sentry e eventos globais recebem somente indicadores de preenchimento
+ * e dimensões categóricas. Nome, bairro, ID da triagem e URL completa de origem
+ * permanecem fora da telemetria; os dados necessários seguem apenas no registro
+ * privado da solicitação e na mensagem revisada pelo visitante.
  */
 export const trackFunnelQualification = (params: {
   nome?: string;
@@ -631,20 +633,15 @@ export const trackFunnelQualification = (params: {
   sintoma?: string | null;
   categoria?: string | null;
   modalidade?: string | null;
-  triageId?: string;
-  originUrl?: string;
 }) => {
-  const payload = {
-    // nome não é enviado em claro ao analytics: só o indicador de preenchimento.
+  const payload = sanitizeTelemetry({
     has_nome: Boolean(params.nome?.trim()),
-    bairro: params.bairro?.trim() || "unknown",
+    has_bairro: Boolean(params.bairro?.trim()),
     urgencia: params.urgencia || "unknown",
     sintoma: params.sintoma || "unknown",
     categoria: params.categoria || "unknown",
     modalidade: params.modalidade || "unknown",
-    triage_id: params.triageId || "unknown",
-    origin_url: params.originUrl || "unknown",
-  };
+  });
   track("wa_funnel_qualification", payload);
   try {
     const w = window as unknown as {
@@ -655,10 +652,10 @@ export const trackFunnelQualification = (params: {
       category: "funnel",
       level: "info",
       message: "wa_funnel_qualification",
-      data: sanitizeTelemetry(payload),
+      data: payload,
     });
     w.__APP_ERRORS__ = w.__APP_ERRORS__ || [];
-    w.__APP_ERRORS__.push({ kind: "funnel_qualification", ...sanitizeTelemetry(payload), ts: Date.now() });
+    w.__APP_ERRORS__.push({ kind: "funnel_qualification", ...payload, ts: Date.now() });
     window.dispatchEvent(
       new CustomEvent("app:funnel-qualification", { detail: payload }),
     );
