@@ -15,6 +15,7 @@ const changedFiles = execFileSync("git", ["diff", "--name-only", base, "HEAD"], 
 
 const routesByFile = new Map([
   ["src/routes/index.tsx", ["/"]],
+  ["src/lib/os/osPrehydration.ts", ["/ordem-de-servico"]],
   ["src/pages/Index.tsx", ["/"]],
   ["src/routes/problemas.tsx", ["/problemas"]],
   ["src/pages/problemas/ProblemasHub.tsx", ["/problemas"]],
@@ -47,7 +48,8 @@ const routesByFile = new Map([
 ]);
 
 function isDocumentationOrTest(file) {
-  return /^(docs|e2e)\//.test(file) ||
+  return /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(file) ||
+    /^(docs|e2e)\//.test(file) ||
     /^\.github\/workflows\//.test(file) ||
     /^\.lighthouseci/.test(file) ||
     /^scripts\/__tests__\//.test(file) ||
@@ -94,7 +96,12 @@ for (const [device, source] of configFiles) {
   const sourceUrls = config.ci.collect.url;
   const selectedUrls = fullMatrix
     ? sourceUrls
-    : sourceUrls.filter((url) => selectedRoutes.has(new URL(url).pathname));
+    : [
+        ...sourceUrls.filter((url) => selectedRoutes.has(new URL(url).pathname)),
+        ...[...selectedRoutes]
+          .filter((route) => !sourceUrls.some((url) => new URL(url).pathname === route))
+          .map((route) => new URL(route, sourceUrls[0]).toString()),
+      ];
 
   if (selectedUrls.length === 0) {
     throw new Error("No Lighthouse URL matched the changed route scope for " + device + ".");
