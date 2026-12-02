@@ -1,3 +1,4 @@
+import { commercialConfig } from "./lib/commercial-policy.mjs";
 /**
  * Gera public/llms.txt e public/llms-full.txt a partir da fonte curada de rotas.
  *
@@ -81,7 +82,7 @@ const FATOS = `## Fatos verificáveis
 
 - Site oficial: ${SITE}
 - Cidade-base: Curitiba (PR), com atendimento na Região Metropolitana
-- Visita técnica a partir de R$ 99,99 (valor final varia com equipamento, deslocamento, peças e complexidade)
+- ${commercialConfig.presentialVisit.billingRule} ${commercialConfig.presentialVisit.travelPolicy}
 - Garantia de 90 dias no serviço executado, escopada ao reparo realizado
 - Horário: Seg–Sex 08h–18h · Sáb 09h–13h
 - Pagamento: PIX, cartão de crédito, cartão de débito e dinheiro
@@ -95,8 +96,8 @@ diagnóstico e sempre com aprovação prévia do cliente.
 
 | Item | Referência |
 | --- | --- |
-| Visita técnica / atendimento no local | a partir de R$ 99,99 |
-| Suporte remoto (sessão) | a partir de R$ 99,99 |
+| Visita técnica / atendimento no local | ${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel} |
+| Suporte remoto | ${commercialConfig.remoteSupport.billingRule} |
 | Serviço em bancada (com coleta e entrega) | a partir de R$ 99,99 + deslocamento |
 | Deslocamento | R$ 2,00/km fora do raio de 15 km da base |
 | Atendimento empresarial por diária | mínimo de R$ 200,00 |
@@ -183,7 +184,7 @@ ${PRECOS}
 
 ## Política comercial
 
-- Visita técnica a partir de R$ 99,99; o valor final depende do caso real
+- ${commercialConfig.presentialVisit.billingRule}
 - Orçamento sempre aprovado antes da execução
 - Garantia de 90 dias limitada ao reparo executado
 - Recusa explícita de casos sem viabilidade técnica (ex.: troca de painel de monitor)

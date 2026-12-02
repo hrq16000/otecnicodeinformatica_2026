@@ -1,3 +1,4 @@
+import { commercialConfig } from "./lib/commercial-policy.mjs";
 // AUTO-CURADO — metadata estática por rota para prerender pré-hidratação.
 // Fonte de verdade em runtime: componentes PageSEO/servicosCore/cidadesData (DOM hidratado).
 // Este mapa espelha os títulos/descrições curados apenas para crawlers SEM JS
@@ -408,7 +409,7 @@ const BASE_ROUTES = [
       {
         "titulo": "Como o valor do atendimento é definido",
         "paragrafos": [
-          "Não existe preço fechado por telefone para reparo, e isso não é falta de transparência: é o contrário. O que temos publicado é o ponto de partida de cada modalidade — visita técnica de inspeção a partir de R$ 99,99 por até (ou a cada) 30 minutos, pacote pré-acordado de até 2 horas por R$ 279,99 e diagnóstico com compromisso, coleta e entrega inclusas, com mínimo pré-aprovado de R$ 299,99. O valor final depende do que a avaliação confirmar.",
+          `O suporte remoto custa ${commercialConfig.remoteSupport.priceLabel} e só é cobrado quando o problema compatível é resolvido em até ${commercialConfig.remoteSupport.maxResolutionMinutes} minutos; se não resolver, a sessão termina sem cobrança. A visita técnica presencial custa ${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel} no endereço, sem promessa de solução universal. Coleta e entrega seguem mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}. Peças, componentes, licenças, deslocamento excedente e serviços adicionais são informados e aprovados antes da execução.`,
           "Quatro fatores pesam no resultado: a causa real confirmada no diagnóstico, o modelo e o estado do equipamento, a necessidade de bancada e ferramenta específica, e a disponibilidade de peça compatível. Um mesmo sintoma — o computador que não liga, por exemplo — pode terminar em uma verificação simples de alimentação ou em um reparo de placa, e cobrar o mesmo pelos dois seria injusto com quem tem o caso mais leve.",
           "Peças, componentes, licenças e materiais são sempre tratados à parte da mão de obra e só são adquiridos após a sua autorização. Nada além do que foi combinado é executado sem aprovação. Se o caminho técnico mudar durante o serviço, você é avisado antes, não depois."
         ]
@@ -662,6 +663,18 @@ const BASE_ROUTES = [
         "pergunta": "O valor é informado antes do início?",
         "resposta": "Sim. Depois da triagem, confirmamos se o caso é compatível com acesso remoto e apresentamos o valor do atendimento. A sessão só começa após a sua aprovação."
       }
+    ]
+  },
+  {
+    "path": "/oferta-suporte-curitiba",
+    "title": "Suporte de Informática em Curitiba e RMC | Remoto e Presencial",
+    "description": "Suporte remoto e atendimento presencial de informática em Curitiba e Região Metropolitana. Consulte compatibilidade, cobertura e disponibilidade pelo WhatsApp.",
+    "faq": [
+      { "question": "Quando pago pelo suporte remoto?", "answer": commercialConfig.remoteSupport.billingRule },
+      { "question": "O que está incluído na visita presencial?", "answer": commercialConfig.presentialVisit.billingRule },
+      { "question": "O atendimento está disponível em toda a Região Metropolitana?", "answer": "A cobertura é confirmada conforme município, bairro, agenda e deslocamento. Curitiba e cidades metropolitanas atendidas pelo portal são consultadas no momento do contato; não há disponibilidade garantida em todos os locais." },
+      { "question": "Peças e componentes estão incluídos?", "answer": commercialConfig.pricingDisclaimer },
+      { "question": "O atendimento garante que qualquer problema será resolvido?", "answer": `Não. ${commercialConfig.remoteSupport.billingRule} ${commercialConfig.presentialVisit.billingRule}` }
     ]
   },
   {

@@ -206,7 +206,7 @@ describe("PJ recorrente — verdade comercial", () => {
     expect(msg).not.toMatch(/or[çc]amento fechado/i);
   });
 
-  it("PJ avulso mantém o mínimo oficial de R$ 99,99 como referência", () => {
+  it("PJ avulso com visita informa R$ 199,99 por até 2 horas", () => {
     const avulso: TriageAnswers = {
       ...recorrente,
       business: {
@@ -218,7 +218,7 @@ describe("PJ recorrente — verdade comercial", () => {
       },
     };
     const msg = buildWhatsAppMessage(avulso, "T-TESTE");
-    expect(msg).toMatch(/R\$ 99,99/);
+    expect(msg).toMatch(/R\$ 199,99 por até 2 horas/);
     expect(msg).not.toMatch(/or[çc]amento fechado/i);
   });
 

@@ -22,6 +22,7 @@ import { absoluteUrl, whatsappLink } from "@/lib/siteConfig";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { MessageCircle, Zap, Download, MapPinOff, ShieldCheck, ArrowRight, Lock } from "lucide-react";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
+import { VALOR_SUPORTE_REMOTO_LABEL, TEMPO_SUPORTE_REMOTO_LABEL, REGRA_SUPORTE_REMOTO } from "@/lib/precosConfig";
 
 const PATH = "/atendimento-remoto";
 const TITLE = "Atendimento Remoto de Informática em Curitiba";
@@ -77,7 +78,7 @@ const faqs = [
   {
     question: "O valor é informado antes do início?",
     answer:
-      "Sim. Depois da triagem, confirmamos se o caso é compatível com acesso remoto e apresentamos o valor do atendimento. A sessão só começa após a sua aprovação.",
+      `${REGRA_SUPORTE_REMOTO} A sessão só começa após a sua aprovação.`,
   },
 ];
 
@@ -173,13 +174,12 @@ const AtendimentoRemoto = () => {
               Atendimento remoto de informática em Curitiba
             </h1>
             <p className="mb-3 text-sm font-semibold opacity-95 md:text-base">
-              A partir de R$ 99,99 (diagnóstico incluso). O valor final pode variar conforme o
-              equipamento, a complexidade e a condição real do problema.
+              {VALOR_SUPORTE_REMOTO_LABEL} quando o problema compatível é resolvido em até {TEMPO_SUPORTE_REMOTO_LABEL}. Se não houver resolução nesse limite, a sessão termina sem cobrança.
             </p>
             <p className="mb-5 text-sm leading-relaxed opacity-95 md:text-base">
-              Modalidade indicada quando o equipamento liga, o sistema carrega e há internet: configurações,
-              sistema, programas, e-mail, impressora já conectada e orientação — com a sua autorização e o seu
-              acompanhamento na tela.
+              Modalidade indicada quando o equipamento liga, o sistema carrega e há internet estável: configurações,
+              Windows, programas, e-mail, impressora já conectada e orientação. O acesso é autorizado por você e
+              acompanhado na tela; qualquer continuidade exige nova proposta e aprovação.
             </p>
             <a
               href={waHref}

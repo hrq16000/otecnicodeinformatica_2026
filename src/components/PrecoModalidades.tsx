@@ -1,5 +1,5 @@
 import { Link } from "@/lib/router-compat";
-import { Home, Timer, Truck } from "lucide-react";
+import { Monitor, Home, Truck } from "lucide-react";
 import {
   MODALIDADES,
   REGRA_CANCELAMENTO,
@@ -8,8 +8,8 @@ import {
 } from "@/lib/precosConfig";
 
 const icons = {
-  "visita-avulsa": Home,
-  "pacote-2h": Timer,
+  "suporte-remoto": Monitor,
+  "visita-2h": Home,
   "coleta-diagnostico": Truck,
 } as const;
 

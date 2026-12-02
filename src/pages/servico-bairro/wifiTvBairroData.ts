@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import type { ServicoBairroData } from "@/pages/servico-bairro/ServicoBairroTemplate";
 
 /**
@@ -294,7 +295,7 @@ export function buildWifiBairroData(bairroSlug: string): ServicoBairroData {
     faq: [
       { pergunta: `Vocês atendem no ${b.nome}?`, resposta: `Sim, atendemos a região próxima a ${b.pontosReferencia.slice(0, 2).join(" e ")}. A data e a modalidade são confirmadas na triagem — ${b.tempoAtendimento}.` },
       { pergunta: "O Wi-Fi não pega em alguns cômodos. Resolve?", resposta: "Sim. Avaliamos o ambiente e indicamos mesh, repetidor ou reposicionamento do roteador. Antes da visita, teste desligar o roteador por 60 segundos e religá-lo para descartar travamento momentâneo." },
-      { pergunta: "Quanto custa?", resposta: "A visita começa em R$ 99,99 e cobre configuração básica. Mesh, cabeamento e rede empresarial recebem valor do atendimento próprio antes de qualquer execução." },
+      { pergunta: "Quanto custa?", resposta: NOTA_VISITA_PRESENCIAL },
       { pergunta: "Precisa comprar equipamento novo?", resposta: "Só se realmente for necessário. Muitas vezes o roteador da operadora atende após reconfiguração e ajuste de canais. Quando trocar compensa, indicamos o modelo certo antes da compra." },
     ],
     pontosReferencia: b.pontosReferencia,

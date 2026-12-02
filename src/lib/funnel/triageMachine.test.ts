@@ -170,3 +170,28 @@ describe("triageMachine — mensagem de WhatsApp", () => {
     expect(urg?.value).toMatch(/72 horas úteis/i);
   });
 });
+
+
+describe("triageMachine — preços e limites comerciais", () => {
+  it("explica a cobrança condicional do suporte remoto", () => {
+    const a = base({ equipment: "pc", fields: { liga: "liga-normal" }, symptom: "instalar-configurar" });
+    const pricing = getPricingRules(a);
+    const terms = getTermsForRoute("remoto").map((item) => item.text).join(" ");
+    expect(pricing.explanation).toContain("R$ 99,99");
+    expect(pricing.explanation).toContain("20 minutos");
+    expect(pricing.explanation).toMatch(/sem cobrança/i);
+    expect(terms).toContain("20 minutos");
+    expect(terms).toMatch(/sem cobrança/i);
+  });
+
+  it("apresenta visita presencial por até 2 horas e elimina cobrança por bloco antigo", () => {
+    const a = base({ equipment: "pc", fields: { liga: "liga-normal" }, symptom: "impressora-periferico" });
+    const pricing = getPricingRules(a);
+    const terms = getTermsForRoute("visita").map((item) => item.text).join(" ");
+    expect(pricing.explanation).toContain("R$ 199,99");
+    expect(pricing.explanation).toContain("2 horas");
+    expect(terms).toContain("R$ 199,99");
+    expect(terms).toContain("2 horas");
+    expect(terms).not.toContain("30 minutos");
+  });
+});

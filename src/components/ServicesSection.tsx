@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, VALOR_SUPORTE_REMOTO_LABEL, TEMPO_SUPORTE_REMOTO_LABEL } from "@/lib/precosConfig";
 import { Link } from "@/lib/router-compat";
 import { useMemo } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -132,10 +133,10 @@ const allServices: Service[] = [
     title: "Atendimento Remoto",
     problem: "Problema de software simples que dá para resolver online.",
     solution: "Acesso remoto assistido (AnyDesk) com sua autorização.",
-    benefit: "Resolve em minutos, sem precisar sair de casa.",
+    benefit: REGRA_SUPORTE_REMOTO,
     link: "/atendimento-remoto",
-    preco: "R$ 79,99",
-    tempo: "~15 min",
+    preco: VALOR_SUPORTE_REMOTO_LABEL,
+    tempo: `somente se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}`,
     waMessage: "Olá! Quero atendimento remoto agora. Pode me ajudar pelo AnyDesk?",
     details: { what: "Acesso remoto assistido para ajustes, vírus leves e programas.", bring: "Internet ativa e autorização para acesso remoto." },
   },

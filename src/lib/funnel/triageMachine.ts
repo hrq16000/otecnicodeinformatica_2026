@@ -260,8 +260,8 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
         : route === "coleta"
           ? `O equipamento da empresa precisa ser avaliado em bancada. O valor mínimo é de ${PRICING.coletaMin}, com peças não inclusas.`
           : route === "visita"
-            ? `O atendimento no endereço da empresa custa ${PRICING.visita} por até 30 minutos. Se for identificada necessidade de bancada, coleta ou peças, você será informado antes.`
-            : `A demanda pode ser compatível com atendimento remoto. A confirmação é feita no WhatsApp e o valor mínimo é de ${PRICING.minGeral}.`;
+            ? `${PRICING.visitaObs} ${PRICING.visitaDeslocamento}`
+            : `${PRICING.remotoObs}`;
 
     return {
       route,
@@ -276,10 +276,10 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
 
   if (route === "remoto") {
     explanation =
-      "Pelas informações fornecidas, o serviço pode ser compatível com atendimento remoto, pois o computador está funcionando e a solicitação envolve instalação ou configuração. A confirmação será feita no WhatsApp.";
+      `${PRICING.remotoObs} A triagem confirma se o problema é compatível com software/configuração, com equipamento ligado e internet estável.`;
   } else if (route === "visita") {
     explanation =
-      "Pelas informações fornecidas, seu caso pode ser avaliado por visita técnica. O atendimento custa R$ 99,99 por até 30 minutos. Se for identificada necessidade de bancada, coleta ou peças, você será informado antes.";
+      `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`;
   } else if (meta?.category) {
     explanation = `Os sintomas informados têm indício de ${meta.category}. O valor depende de avaliação técnica e este equipamento precisa ser encaminhado por coleta e entrega. O valor mínimo é de ${PRICING.coletaMin}, com peças não inclusas.`;
   } else {
@@ -335,7 +335,7 @@ export function getTermsForRoute(route: ServiceRoute): TermItem[] {
       ...base,
       {
         id: "visita-valor",
-        text: `Estou ciente de que a visita técnica para PC / Notebook custa ${PRICING.visita}, com nova cobrança a cada período adicional de até 30 minutos. A visita não garante o reparo e peças não estão inclusas.`,
+        text: `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`,
       },
     ];
   }
@@ -355,7 +355,7 @@ export function getTermsForRoute(route: ServiceRoute): TermItem[] {
     ...base,
     {
       id: "remoto-valor",
-      text: `Estou ciente de que o valor mínimo do atendimento é de ${PRICING.minGeral} e que o serviço remoto depende de o equipamento estar ligado, com acesso e conexão à internet.`,
+      text: `${PRICING.remotoObs} O equipamento precisa estar ligado, com o sistema iniciado e conexão estável à internet.`,
     },
   ];
 }

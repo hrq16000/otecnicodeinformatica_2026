@@ -86,6 +86,16 @@ jobs:
       # Os testes já rodam no job `unit`, por isso ficam de fora aqui.
       - name: verify (gates essenciais — comando oficial)
         run: npm run verify -- --skip=test
+      - name: Snapshot do inventário de afirmações (diagnóstico)
+        if: always()
+        run: npm run report:afirmacoes
+      - name: Upload do inventário de afirmações atualizado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trust-claims-inventory
+          path: src/data/trustClaimsAudit.json
+          if-no-files-found: error
       # Comando oficial: gates essenciais de publicação (exigem dist/).
       # Os passos opcionais (GSC/rede) não bloqueiam o CI.
       - name: deploy:check (gates de publicação — comando oficial)

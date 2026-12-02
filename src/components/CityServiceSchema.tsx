@@ -24,7 +24,7 @@ export const CityServiceSchema = ({
   city,
   citySameAs,
   path,
-  priceFrom = 99.99,
+  priceFrom = 199.99,
 }: CityServiceSchemaProps) => {
   useEffect(() => {
     const url = `${BASE_URL}${path}`;
@@ -36,7 +36,7 @@ export const CityServiceSchema = ({
       "@type": "Service",
       "@id": `${url}#service`,
       name: `Técnico de Informática em ${city}`,
-      description: `Assistência técnica em informática em ${city}: formatação, conserto de PC e notebook, remoção de vírus, upgrade de SSD/RAM e configuração de redes Wi-Fi. Atendimento em domicílio em até 30 minutos.`,
+      description: `Assistência técnica em informática em ${city}: formatação, conserto de PC e notebook, remoção de vírus, upgrade de SSD/RAM e configuração de redes Wi-Fi. Atendimento em domicílio mediante agendamento e confirmação de disponibilidade e deslocamento.`,
       serviceType: "Assistência Técnica de Informática",
       category: "Assistência Técnica de Informática",
       url,
