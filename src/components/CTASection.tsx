@@ -134,6 +134,8 @@ export const CTASection = ({
                   rel="noopener noreferrer"
                   data-cta-location={location}
                   data-wa-source="whatsapp_cta"
+                  data-wa-funnel="required"
+                  data-wa-message={message}
                   onClick={() => trackCTAClick("whatsapp", location)}
                 >
                   <MessageCircle className="h-5 w-5" />
@@ -142,8 +144,22 @@ export const CTASection = ({
               </Button>
             )}
 
-            <Button variant="outline" size="lg" className="w-full" onClick={openChatbot}>
-              {content.secondaryLabel}
+            <Button variant="outline" size="lg" className="w-full" asChild>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta-location={`${location}_secondary`}
+                data-wa-funnel="required"
+                data-wa-message={message}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openChatbot();
+                }}
+              >
+                <MessageCircle className="h-5 w-5" />
+                {content.secondaryLabel}
+              </a>
             </Button>
           </div>
         </div>

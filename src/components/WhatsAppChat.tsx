@@ -9,19 +9,19 @@ const WHATSAPP_NUMBER = WA_NUMBER;
 const presetMessages = [
   {
     label: "Visita técnica presencial",
-    message: "Olá, sou [NOME]. Preciso de atendimento técnico em [ENDEREÇO/BAIRRO]. Serviço: [SERVIÇO]. Preferência de data/hora: [DIA/HH]. Li e concordo com a política de preços (A partir de R$ 99,99)."
+    message: "Olá! Quero solicitar uma visita técnica presencial. Preciso confirmar a modalidade e informar os detalhes do atendimento."
   },
   {
     label: "Diagnóstico com coleta",
-    message: "Olá, sou [NOME]. Solicito diagnóstico com coleta. Endereço: [ENDEREÇO]. Preferência de data: [DIA]. Estou ciente da taxa de diagnóstico de R$99 em caso de desistência."
+    message: "Olá! Quero verificar a possibilidade de diagnóstico com coleta e entrega para meu equipamento."
   },
   {
     label: "Suporte remoto",
-    message: "Olá! Preciso de suporte remoto. Meu computador está [DESCREVA O PROBLEMA]."
+    message: "Olá! Quero verificar se meu problema pode ser resolvido por suporte remoto."
   },
   {
     label: "Valor do atendimento geral",
-    message: "Olá! Gostaria de solicitar um valor para [DESCREVA O SERVIÇO]."
+    message: "Olá! Quero solicitar uma avaliação técnica e explicar o serviço de que preciso."
   }
 ];
 
@@ -37,11 +37,11 @@ export const WhatsAppChat = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleMessageClick = (message: string) => {
-    trackCTAClick("whatsapp", "chat_widget");
+  const handleMessageClick = (message: string, location: string) => {
+    trackCTAClick("whatsapp", location);
     // Route through the global funnel so the 3-4 questions modal always shows
     window.dispatchEvent(
-      new CustomEvent("wa-funnel:open", { detail: { location: "chat_widget", message } })
+      new CustomEvent("wa-funnel:open", { detail: { location, message } })
     );
     setIsOpen(false);
   };
@@ -83,7 +83,10 @@ export const WhatsAppChat = () => {
               {presetMessages.map((item, index) => (
                 <button
                   key={index}
-                  onClick={() => handleMessageClick(item.message)}
+                  onClick={() => handleMessageClick(item.message, `chat_widget_${index + 1}`)}
+                  data-cta-location={`chat_widget_${index + 1}`}
+                  data-wa-funnel="required"
+                  data-wa-message={item.message}
                   className="w-full text-left p-3 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors group"
                 >
                   <div className="flex items-center justify-between">

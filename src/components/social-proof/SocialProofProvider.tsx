@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { ExitIntentPopup } from "./ExitIntentPopup";
 import { X, Users, Clock, MapPin, Activity, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,12 @@ const getScarcityData = () => {
 type ProofType = "notification" | "scarcity";
 
 export const SocialProofProvider = () => {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  if (pathname.replace(/\/+$/, "") === "/oferta-suporte-curitiba") return null;
+  return <ActiveSocialProof />;
+};
+
+const ActiveSocialProof = () => {
   const [activeType, setActiveType] = useState<ProofType | null>(null);
   const [isExiting, setIsExiting] = useState(false);
   const [messageIndex, setMessageIndex] = useState(0);
@@ -41,6 +48,8 @@ export const SocialProofProvider = () => {
 
   // Tick every second to manage show/hide
   useEffect(() => {
+    // A landing da campanha confirma disponibilidade individualmente no funil.
+    // Não exibir prova social aleatória, escassez ou exit-intent sem fonte comercial validada.
     if (!settings.enabled) return;
     if (!settings.showActivityNotifications && !settings.showScarcityMessages) return;
 

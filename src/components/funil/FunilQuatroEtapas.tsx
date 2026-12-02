@@ -1,3 +1,4 @@
+import { readConsent } from "@/lib/consentStore";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
 import {
@@ -29,7 +30,7 @@ import { trackCTAClick } from "@/lib/analytics";
  */
 
 const track = (evento: string, extra: Record<string, string> = {}) => {
-  if (typeof window === "undefined" || !window.gtag) return;
+  if (typeof window === "undefined" || !window.gtag || readConsent()?.analytics !== true) return;
   window.gtag("event", "funil4_etapa", {
     event_category: "engagement",
     click_location: evento,
@@ -47,8 +48,12 @@ type Props = {
 export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) => {
   const [passo, setPasso] = useState(0);
   const [estado, setEstado] = useState<EstadoFunil4>(ESTADO_FUNIL4_INICIAL);
+  const [revisado, setRevisado] = useState(false);
 
-  const set = (patch: Partial<EstadoFunil4>) => setEstado((e) => ({ ...e, ...patch }));
+  const set = (patch: Partial<EstadoFunil4>) => {
+    setRevisado(false);
+    setEstado((e) => ({ ...e, ...patch }));
+  };
 
   const sugestoes = useMemo(
     () => filtrarSintomasFunil(estado.descricaoLivre),
@@ -80,7 +85,8 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
     setPasso((p) => Math.min(p + 1, PASSOS_FUNIL4.length - 1));
   };
 
-  const href = whatsappLinkComContexto(montarMensagemFunil4(estado, custoTexto), {
+  const mensagem = `${montarMensagemFunil4(estado, custoTexto)}\nOrigem: /atendimento · CTA: ${origem}`;
+  const href = whatsappLinkComContexto(mensagem, {
     medium: "funil4",
     servico: estado.sintomaId || "triagem",
     posicao: origem,
@@ -277,15 +283,25 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
             </div>
           )}
 
+          {podeAvancar && (
+            <div className="rounded-xl border border-border bg-muted/40 p-4">
+              <h3 className="font-heading font-bold text-foreground">Confira sua solicitação</h3>
+              <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words text-sm text-foreground">{mensagem}</pre>
+              <label className="mt-3 flex items-start gap-2 text-sm">
+                <input type="checkbox" checked={revisado} onChange={(e) => setRevisado(e.target.checked)} />
+                Revisei os dados e confirmo o envio.
+              </label>
+            </div>
+          )}
           <a
-            href={href}
+            href={podeAvancar && revisado ? href : undefined}
             target="_blank"
             rel="noopener noreferrer"
             data-funnel-skip="1"
             data-cta-location="funil4_conversao"
-            aria-disabled={!podeAvancar}
+            aria-disabled={!podeAvancar || !revisado}
             onClick={(e) => {
-              if (!podeAvancar) {
+              if (!podeAvancar || !revisado) {
                 e.preventDefault();
                 return;
               }
@@ -293,7 +309,7 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
               track("conversao", { modalidade: estado.modalidadeId || "indefinida" });
             }}
             className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 font-heading text-base font-bold text-accent-foreground transition-transform ${
-              podeAvancar ? "" : "pointer-events-none opacity-50"
+              podeAvancar && revisado ? "" : "pointer-events-none opacity-50"
             }`}
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />

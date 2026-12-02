@@ -9,10 +9,11 @@ const DeferredFunnel = lazy(() =>
   })),
 );
 
-type FunnelIntent = { location?: string; message?: string };
+type FunnelIntent = { location?: string; message?: string; trigger?: HTMLElement | null };
 type FunnelWindow = Window & {
   __waFunnelQueue?: FunnelIntent[];
   __waFunnelBridgeReady?: boolean;
+  __waFunnelBootstrapReady?: boolean;
   __lastCtaType?: string;
   __lastCtaLocation?: string;
 };
@@ -23,7 +24,7 @@ function isWhatsAppHref(href: string | null | undefined) {
   if (!href) return false;
   try {
     const url = new URL(href, window.location.origin);
-    return ["wa.me", "api.whatsapp.com"].some((host) => url.hostname.endsWith(host));
+    return ["wa.me", "api.whatsapp.com"].some((host) => url.hostname === host || url.hostname.endsWith("." + host));
   } catch {
     return false;
   }
@@ -64,8 +65,8 @@ export function WhatsAppFunnelOnDemand() {
   useEffect(() => {
     const appWindow = window as FunnelWindow;
     const request = () => setRequested(true);
-    const queue = (location: string, message?: string) => {
-      (appWindow.__waFunnelQueue ||= []).push({ location, message });
+    const queue = (location: string, message?: string, trigger?: HTMLElement | null) => {
+      (appWindow.__waFunnelQueue ||= []).push({ location, message, trigger });
       request();
     };
 
@@ -79,6 +80,11 @@ export function WhatsAppFunnelOnDemand() {
 
     const onClick = (event: MouseEvent) => {
       if (appWindow.__waFunnelBridgeReady) return;
+      // O bootstrap inline já cancelou/enfileirou o clique: não duplicar a intenção.
+      if (event.defaultPrevented) {
+        if (appWindow.__waFunnelQueue?.length) request();
+        return;
+      }
       const anchor = (event.target as Element | null)?.closest?.("a") as HTMLAnchorElement | null;
       if (!anchor) return;
       const href = anchor.getAttribute("href");
@@ -102,13 +108,13 @@ export function WhatsAppFunnelOnDemand() {
       } else if (anchor.getAttribute("aria-label")?.toLowerCase().includes("whatsapp")) {
         location = "float";
       }
-      queue(location, getPreset(href));
+      queue(location, anchor.dataset.waMessage || getPreset(href), anchor);
     };
 
     const onOpen = (event: Event) => {
       if (appWindow.__waFunnelBridgeReady) return;
       const detail = (event as CustomEvent<FunnelIntent>).detail || {};
-      queue(detail.location || "programmatic", detail.message);
+      queue(detail.location || "programmatic", detail.message, detail.trigger);
     };
 
     const onHashChange = () => {
@@ -134,7 +140,11 @@ export function WhatsAppFunnelOnDemand() {
     document.addEventListener("click", onClick, true);
     window.addEventListener("wa-funnel:open", onOpen);
     window.addEventListener("hashchange", onHashChange);
+    // A partir daqui o listener React já captura cliques; o bootstrap SSR pode parar.
+    appWindow.__waFunnelBootstrapReady = true;
+    if (appWindow.__waFunnelQueue?.length) request();
     return () => {
+      appWindow.__waFunnelBootstrapReady = false;
       document.removeEventListener("click", onClick, true);
       window.removeEventListener("wa-funnel:open", onOpen);
       window.removeEventListener("hashchange", onHashChange);

@@ -1,3 +1,4 @@
+import { readConsent } from "@/lib/consentStore";
 import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -10,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { commercialConfig } from "@/lib/config/commercial";
+import { appendUtmsToUrl, captureUtmsFromUrl } from "@/lib/utmCapture";
 import { abrirTriagemWhatsApp, eutBridgeConfig } from "@/lib/config/eutBridge";
 
 type DadosTriagem = {
@@ -50,9 +52,12 @@ const fieldClass =
  */
 export const RedeETriagemSection = () => {
   const [dados, setDados] = useState<DadosTriagem>(DADOS_INICIAIS);
+  const [revisao, setRevisao] = useState<string | null>(null);
 
-  const alterar = (campo: keyof DadosTriagem, valor: string) =>
+  const alterar = (campo: keyof DadosTriagem, valor: string) => {
+    setRevisao(null);
     setDados((anterior) => ({ ...anterior, [campo]: valor }));
+  };
 
   const abrirTriagem = (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
@@ -60,6 +65,7 @@ export const RedeETriagemSection = () => {
       "Olá! Vim pelo portal O Técnico de Informática e preciso de triagem.",
       "",
       "*SOLICITAÇÃO DE ATENDIMENTO*",
+      "Origem: Home (/) · CTA: home_triagem_whatsapp",
       `Nome: ${dados.nome.trim()}`,
       `Cidade: ${dados.cidade.trim()}`,
       `Bairro/região: ${dados.bairro.trim() || "Não informado"}`,
@@ -75,16 +81,22 @@ export const RedeETriagemSection = () => {
       "Gostaria de saber as opções de atendimento e o orçamento antes de confirmar.",
     ].join("\n");
 
+    setRevisao(mensagem);
+  };
+
+  const confirmarEnvio = () => {
+    if (!revisao) return;
     // Nunca registrar nome, bairro, modelo ou descrição em analytics.
     if (typeof window === "undefined") return;
-    if (window.gtag) {
+    if (window.gtag && readConsent()?.analytics === true) {
       window.gtag("event", "home_triagem_rede", {
         event_category: "engagement",
         click_location: "home_triagem_whatsapp",
         page_path: window.location.pathname,
       });
     }
-    window.location.assign(abrirTriagemWhatsApp(mensagem));
+    captureUtmsFromUrl();
+    window.location.assign(appendUtmsToUrl(new URL(abrirTriagemWhatsApp(revisao))).toString());
   };
 
   return (
@@ -298,9 +310,19 @@ export const RedeETriagemSection = () => {
               className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-xl bg-accent px-5 py-3 text-center font-heading text-base font-bold text-accent-foreground shadow-lg transition-[box-shadow,transform] duration-300 hover:shadow-[0_14px_32px_-12px_hsl(var(--accent)/0.65)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              Ajuda, quero um técnico rápido
+              Revisar solicitação de atendimento
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
+            {revisao && (
+              <section className="mt-4 rounded-xl border border-border bg-muted/40 p-4" aria-label="Revisão da solicitação">
+                <h4 className="font-heading font-bold text-foreground">Revise os dados antes de enviar</h4>
+                <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap break-words text-sm text-foreground">{revisao}</pre>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button type="button" onClick={() => setRevisao(null)} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">Editar dados</button>
+                  <button type="button" onClick={confirmarEnvio} className="min-h-11 rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground">Confirmar e abrir WhatsApp</button>
+                </div>
+              </section>
+            )}
             <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
               Você revisa a mensagem antes de enviar. Disponibilidade e orçamento são confirmados na conversa.
             </p>

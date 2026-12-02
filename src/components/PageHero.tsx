@@ -23,7 +23,8 @@ interface PageHeroProps {
 }
 
 export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whatsappMessage = WHATSAPP_MESSAGE, heroImage, heroImageAlt }: PageHeroProps) => {
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+  const contextualMessage = `${whatsappMessage} Contexto: ${title}.`;
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(contextualMessage)}`;
 
   const handleWhatsAppClick = () => {
     trackCTAClick('whatsapp', 'page_hero');
@@ -61,7 +62,14 @@ export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whats
             asChild
             onClick={handleWhatsAppClick}
           >
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta-location="page_hero"
+              data-wa-funnel="required"
+              data-wa-message={contextualMessage}
+            >
               <MessageCircle className="h-5 w-5" />
               {ctaText}
             </a>

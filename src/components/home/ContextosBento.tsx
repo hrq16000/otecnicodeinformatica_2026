@@ -1,3 +1,4 @@
+import { readConsent } from "@/lib/consentStore";
 import { ArrowUpRight, HardDrive, Laptop, MonitorCog, Router, Building2 } from "lucide-react";
 
 const VISUAIS = {
@@ -12,7 +13,7 @@ import { ALEM_DA_INFORMATICA, CONTEXTOS } from "@/lib/homeContextos";
 import { RedeETriagemSection } from "@/components/home/RedeETriagemSection";
 
 const track = (loc: string) => {
-  if (typeof window === "undefined" || !window.gtag) return;
+  if (typeof window === "undefined" || !window.gtag || readConsent()?.analytics !== true) return;
   window.gtag("event", "home_navegacao", {
     event_category: "engagement",
     click_location: loc,
