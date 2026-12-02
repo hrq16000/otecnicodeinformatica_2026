@@ -28,6 +28,8 @@ import { CURATED_ROUTES } from "./curated-routes-meta.mjs";
 import { BASE_URL } from "./lib/site-env.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (extração estrutural de HTML)
 import { curatedContextLinks } from "./lib/curated-context-links.mjs";
+// @ts-expect-error - módulo .mjs sem tipos (entidades e identidade JSON-LD)
+import { jsonLdEntities, jsonLdTypes, sharedHomeLocalBusiness, isSharedLocalBusiness } from "./lib/curated-jsonld.mjs";
 
 // Sem VITE_SITE_DOMAIN o remix é fail-closed: URLs relativas, nunca domínio herdado.
 const SITE: string = BASE_URL;
@@ -82,9 +84,9 @@ function checkCurated(distDir: string) {
   const seen = new Map<string, string>();
   // H1 real da home no build atual — nenhuma rota interna pode repeti-lo.
   const homeFile = join(distDir, "index.html");
-  const homeH1 = existsSync(homeFile)
-    ? textOf(readFileSync(homeFile, "utf8").match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "")
-    : "";
+  const homeHtml = existsSync(homeFile) ? readFileSync(homeFile, "utf8") : "";
+  const homeH1 = textOf(homeHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
+  const homeLocalBusiness = sharedHomeLocalBusiness(homeHtml, SITE);
   const failures: string[] = [];
   const fail = (p: string, msg: string) => failures.push(`${p} → ${msg}`);
 
@@ -140,23 +142,33 @@ function checkCurated(distDir: string) {
     for (const b of blocks) {
       let parsed: unknown;
       try { parsed = JSON.parse(b); } catch (e) { fail(route.path, `JSON-LD inválido: ${(e as Error).message}`); continue; }
-      const flat = Array.isArray(parsed) ? parsed : [parsed];
-      for (const node of flat as Array<Record<string, unknown>>) {
-        if (!node["@type"]) fail(route.path, "JSON-LD sem @type");
-        if (JSON.stringify(node).includes("aggregateRating")) fail(route.path, "aggregateRating proibido");
-        const types = Array.isArray(node["@type"]) ? (node["@type"] as string[]) : [String(node["@type"])];
+      const { nodes, errors } = jsonLdEntities(parsed);
+      for (const error of errors) fail(route.path, error);
+      if (JSON.stringify(parsed).includes("aggregateRating")) fail(route.path, "aggregateRating proibido");
+      for (const node of nodes as Array<Record<string, unknown>>) {
+        const types: string[] = jsonLdTypes(node);
+        if (!types.length) fail(route.path, "JSON-LD sem @type válido");
         const id = typeof node["@id"] === "string" ? (node["@id"] as string) : "";
         if (id) idSeen.set(id, (idSeen.get(id) ?? 0) + 1);
         if (types.some((t) => ID_REQUIRED.has(t))) {
           if (!id) fail(route.path, `entidade ${types[0]} sem @id estável`);
           else if (!id.startsWith(SITE) || !id.includes("#")) fail(route.path, `@id fora do padrão canônico: ${id}`);
-          else if (!/#(organization|website)$/.test(id) && !id.startsWith(`${expected}#`) && !(route.path === "/" && id.startsWith(`${SITE}/#`))) {
+          else if (!/#(organization|website)$/.test(id) && !id.startsWith(`${expected}#`) && !(route.path === "/" && id.startsWith(`${SITE}/#`)) && !isSharedLocalBusiness(node, SITE, homeLocalBusiness)) {
             fail(route.path, `@id "${id}" não é coerente com o canonical "${expected}"`);
           }
         }
         if (types.includes("BreadcrumbList")) {
           hasBreadcrumb = true;
-          for (const item of (node.itemListElement as Array<Record<string, unknown>>) ?? []) {
+          const items = node.itemListElement;
+          if (!Array.isArray(items) || items.length === 0) {
+            fail(route.path, "BreadcrumbList sem itemListElement válido");
+            continue;
+          }
+          for (const item of items) {
+            if (!item || typeof item !== "object") {
+              fail(route.path, "BreadcrumbList contém item inválido");
+              continue;
+            }
             const url = String(item.item ?? "");
             const p = url.replace(SITE, "") || "/";
             if (!known.has(p === "" ? "/" : p)) fail(route.path, `breadcrumb aponta para URL inexistente: ${url}`);
