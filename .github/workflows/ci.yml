@@ -169,16 +169,16 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Cache Playwright browsers (Chromium)
+      - name: Cache Playwright browsers (Chromium + WebKit)
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
       - name: Install deps
         run: npm ci --no-audit --no-fund
-      # iPhone 13 é emulação de viewport/UA; o engine segue o projeto Chromium/mobile.
+      # como-funciona-mobile.spec.ts usa o perfil iPhone 13, que exige WebKit.
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Build
         run: npm run build
       - name: Start preview
