@@ -174,6 +174,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
 
       
       <Header />
+      <main id="conteudo-principal">
       <Breadcrumbs
         items={[
           { label: "Serviços", href: "/servicos" },
@@ -477,6 +478,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
       </AnimatedSection>
 
       <BlocoInteligencia />
+      </main>
       <Footer />
     </div>
   );

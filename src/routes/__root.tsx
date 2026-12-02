@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { Suspense, useEffect, useMemo, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   createRootRouteWithContext,
   HeadContent,
@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { OS_PREHYDRATION_SCRIPT } from "@/lib/os/osPrehydration";
 
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
-import { ErrorRecovery } from "@/components/ErrorRecovery";
+import { ErrorRecovery, ErrorRecoveryContext } from "@/components/ErrorRecovery";
 import { MotionProvider } from "@/components/MotionProvider";
 import { GeoAutoDetect } from "@/components/GeoAutoDetect";
 import { InstitutionalJsonLd } from "@/components/InstitutionalJsonLd";
@@ -182,6 +182,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const routeFailed = useRouterState({ select: (s) => s.statusCode >= 400 });
+  const [recoveryActive, setRecoveryActive] = useState(false);
+  // A rota raiz conhece o status HTTP; o contexto cobre também fallbacks
+  // de slugs legados que renderizam NotFound dentro de um componente.
+  const recovering = routeFailed || recoveryActive;
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.
   const jsonLdCollector = useMemo(() => createJsonLdCollector(), [pathname]);
 
@@ -213,19 +218,27 @@ function RootComponent() {
                 fronteira, publicava o shell antes de a rota lazy registrar
                 seus slots — origem do P0 SSR_JSONLD_INTERMITENTE. */}
             <InstitutionalJsonLd />
-            <RouteTransition routeKey={pathname}>
-              <Suspense fallback={<RouteLoader />}>
-                <Outlet />
-              </Suspense>
-            </RouteTransition>
+            <ErrorRecoveryContext.Provider value={setRecoveryActive}>
+              <RouteTransition routeKey={pathname}>
+                <Suspense fallback={<RouteLoader />}>
+                  <Outlet />
+                </Suspense>
+              </RouteTransition>
+            </ErrorRecoveryContext.Provider>
           </JsonLdCollectorContext.Provider>
 
 
-          <WhatsAppFunnelOnDemand />
-          <GlobalSmartSearch />
-          <WhatsAppFloat />
+          {!recovering && (
+            <>
+              <WhatsAppFunnelOnDemand />
+              <GlobalSmartSearch />
+              <WhatsAppFloat />
+              <IdleEnhancements />
+            </>
+          )}
+          {/* Consentimento continua acessível; recuperação não deve ter
+              chat, popup promocional ou botão flutuante competindo com links. */}
           <ConsentBanner />
-          <IdleEnhancements />
         </MotionProvider>
       </AppErrorBoundary>
     </QueryClientProvider>

@@ -31,6 +31,8 @@ test.describe("404 do SPA", () => {
 
     await expect(page.getByRole("link", { name: /página inicial/i })).toBeVisible();
     await expect(page.getByRole("link", { name: /serviços disponíveis/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /falar com técnico pelo WhatsApp|abrir assistente virtual/i })).toHaveCount(0);
+    await expect(page.getByText("Espere! Não vá embora ainda...", { exact: true })).toHaveCount(0);
   });
 
   for (const width of [390, 768, 1440]) {

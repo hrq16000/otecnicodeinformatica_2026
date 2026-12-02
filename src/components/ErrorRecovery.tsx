@@ -1,12 +1,20 @@
+import { createContext, useContext, useEffect } from "react";
 import { errorContent, recoveryCss, recoveryLinks, type RecoveryKind } from "@/lib/error-recovery.mjs";
 import { BRAND_NAME } from "@/lib/config/brand";
 import { useSuppressJsonLd } from "@/lib/jsonLdSlots";
+
+export const ErrorRecoveryContext = createContext<((active: boolean) => void) | null>(null);
 
 /** Links HTML intencionais: a recuperação não depende do roteador ou do funil já montado. */
 export function ErrorRecovery({ kind }: { kind: RecoveryKind }) {
   const content = errorContent[kind];
   const retry = kind === "unavailable";
   useSuppressJsonLd();
+  const setRecoveryActive = useContext(ErrorRecoveryContext);
+  useEffect(() => {
+    setRecoveryActive?.(true);
+    return () => setRecoveryActive?.(false);
+  }, [setRecoveryActive]);
 
   return (
     <div className="oti-recovery">
