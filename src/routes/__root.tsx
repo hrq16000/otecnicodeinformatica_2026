@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { OS_PREHYDRATION_SCRIPT } from "@/lib/os/osPrehydration";
 
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
+import { ErrorRecovery } from "@/components/ErrorRecovery";
 import { MotionProvider } from "@/components/MotionProvider";
 import { GeoAutoDetect } from "@/components/GeoAutoDetect";
 import { InstitutionalJsonLd } from "@/components/InstitutionalJsonLd";
@@ -258,38 +259,11 @@ function RootNotFound() {
   );
 }
 
-function RootErrorComponent({ error, reset }: ErrorComponentProps) {
-  const router = useRouter();
-
+function RootErrorComponent({ error }: ErrorComponentProps) {
   useEffect(() => {
     console.error(error);
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center text-foreground">
-      <h1 className="text-2xl font-semibold">Esta página não carregou</h1>
-      <p className="max-w-md text-sm text-muted-foreground">
-        Algo deu errado ao carregar esta página. Tente novamente ou volte para a página inicial.
-      </p>
-      <div className="flex gap-3">
-        <button
-          type="button"
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          onClick={() => {
-            router.invalidate();
-            reset();
-          }}
-        >
-          Tentar novamente
-        </button>
-        <a
-          href="/"
-          className="rounded-md border border-border px-4 py-2 text-sm font-medium"
-        >
-          Ir para a home
-        </a>
-      </div>
-    </div>
-  );
+  return <ErrorRecovery kind="unavailable" />;
 }
