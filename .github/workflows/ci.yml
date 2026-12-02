@@ -212,9 +212,10 @@ jobs:
 
   e2e-full-matrix:
     # Suíte completa por navegador, PARTICIONADA em shards oficiais do Playwright.
-    # OBSERVACIONAL: registra o baseline de cada engine sem bloquear o merge —
-    # o gate bloqueante continua sendo o job `e2e`.
+    # OBSERVACIONAL: executa após merge/main; o gate bloqueante de PR é o job `e2e`.
+    # Evita consumir 12 runners e centenas de MB de evidências em cada atualização de PR.
     name: e2e ${{ matrix.browser }} shard ${{ matrix.shard }}/${{ matrix.totalShards }} (observacional)
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     # Só consome 12 shards quando o gate E2E menor estiver verde.
@@ -287,13 +288,12 @@ jobs:
           if-no-files-found: ignore
 
   e2e-matrix-report:
-    # Consolida os blobs de todos os shards/engines. Roda mesmo com shards falhando,
-    # mas NÃO converte falha em sucesso: o relatório mostra o resultado real.
+    # Consolida os blobs de todos os shards/engines depois da execução em main.
     name: e2e matriz — relatório consolidado (observacional)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: e2e-full-matrix
-    if: always()
+    if: always() && github.event_name != 'pull_request'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -390,12 +390,15 @@ jobs:
 
   lighthouse:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     # Executa seu próprio build; diagnóstico não depende do deploy:check,
     # que permanece bloqueante na PR para segurança/publicação.
     needs: unit
     if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
@@ -408,34 +411,43 @@ jobs:
       # Do not install a fresh global release outside Bun's 24h age policy.
       - name: Build
         run: npm run build
-      - name: Lighthouse desktop (bloqueante)
-        run: npm run lh:desktop
-      - name: Lighthouse mobile (bloqueante)
-        run: npm run lh:mobile
+      - name: Preparar escopo Lighthouse por rotas alteradas
+        id: lh_scope
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags origin "${GITHUB_BASE_REF}"
+          node scripts/prepare-lighthouse-pr.mjs
+      - name: Lighthouse desktop (bloqueante; mesmas assertions)
+        run: npx lhci autorun --config="$RUNNER_TEMP/lhci-pr-desktop.json"
+      - name: Lighthouse mobile (bloqueante; mesmas assertions)
+        run: npx lhci autorun --config="$RUNNER_TEMP/lhci-pr-mobile.json"
       - name: Resumo Lighthouse (LCP/CLS/TTFB/A11y)
         if: always()
         run: node scripts/report-lighthouse-summary.mjs
       - name: Budgets de performance (FCP/LCP/CLS/TTFB/TBT/INP/A11y)
         run: node scripts/check-performance-budgets.mjs
-      # Diagnóstico independente: não modifica os três runs LHCI bloqueantes.
-      - name: Capturar trace Chromium LCP (Home/Batel)
-        if: failure()
+      # Trace extra somente da rota alterada; o relatório LHCI completo já é anexado.
+      - name: Capturar trace Chromium LCP da rota alterada
+        if: failure() && steps.lh_scope.outputs.diagnostic == 'true'
         continue-on-error: true
         run: |
           npm run preview -- --port 4173 &
           npx wait-on http-get://127.0.0.1:4173/ --timeout 90000
           mkdir -p reports/lcp-traces
-          for page in home batel; do
-            if [ "$page" = home ]; then route=/; else route=/bairros/batel; fi
+          while IFS= read -r route; do
+            [ -n "$route" ] || continue
+            name="$(printf '%s' "$route" | sed 's#^/##; s#/#_#g')"
+            [ -n "$name" ] || name=home
             npx lighthouse "http://127.0.0.1:4173$route" \
-              --save-assets --output=json --output-path="reports/lcp-traces/$page" \
+              --save-assets --output=json --output-path="reports/lcp-traces/$name" \
               --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
               --form-factor=mobile \
               --screenEmulation.mobile=true --screenEmulation.width=412 \
               --screenEmulation.height=915 --screenEmulation.deviceScaleFactor=1.75 \
               --throttling.rttMs=150 --throttling.throughputKbps=1638.4 \
               --throttling.cpuSlowdownMultiplier=4
-          done
+          done < "$RUNNER_TEMP/lighthouse-pr-diagnostic-routes.txt"
       - name: Regressão de LCP/CLS contra o baseline versionado
         run: npm run perf:regression
       - name: Upload trace bruto LCP (diagnóstico)
