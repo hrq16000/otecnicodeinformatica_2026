@@ -80,3 +80,81 @@ Branch isolada: `feat/f4-gov-seo-saneamento`. Não altera rotas, workflows, CI o
 - Nova inspeção por URL da landing `/oferta-suporte-curitiba`: **Detectada, mas não indexada no momento** (verdict NEUTRAL). Google associa a URL aos sitemaps sitemap-index.xml, sitemap-main.xml e sitemap.xml. Evolução frente à inspeção anterior (URL desconhecida); não há confirmação de rastreamento ou indexação. [Inspeção](https://search.google.com/search-console/inspect?resource_id=https://otecnicodeinformatica.com.br/&id=6oDnbCx0ZsMsB0scxLZ_Ew&utm_medium=link&utm_source=api).
 - Nenhum pedido de indexação individual foi realizado: a API de inspeção apenas consulta e a submissão de sitemaps é mecanismo de descoberta, não garantia de inclusão. Acompanhar o relatório de indexação, sem repetir envios ou promover rascunhos/admin/OS ao sitemap.
 - CI do HEAD documental anterior [46819596250](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/46819596250) concluída com sucesso; jobs Lighthouse/E2E não executados pela política vigente de diff exclusivamente documental. Preservar as mudanças concorrentes da main `ec9689bc06df166ecbec19cee4d463eb403e065f` integralmente; nova validação exigida para o HEAD reconciliado. Nenhuma alteração F4 em aplicação, CI, dependências, configuração ou limiares.
+
+## 02/12/2026 — OTI-EXEC-SIMULTANEO-F4-GOV-SEO-20261202
+
+**Base de validação local:** `ec9689bc06df166ecbec19cee4d463eb403e065f`; branch
+`feat/f4-gov-seo-saneamento` atualizada sem força a partir de
+`72edad118e92b47187e4dddc2bc92491aa14eef2` (merge #505). Conteúdo runtime da
+base é idêntico ao da #505 (somente três documentos integrados). A PR #505 foi
+validada pelo [CI 46821215659](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/46821215659),
+com unit/build, segurança e gates locais aprovados; E2E e Lighthouse dispensados
+pela regra documental vigente. Não herdar aprovação para novo HEAD com delta de script.
+
+### Evidência local real (base ec9689b)
+
+| Comando | Resultado |
+| --- | --- |
+| `npm run check:brand-isolation` | Exit 0: 2013 arquivos, nenhum identificador herdado. |
+| `npm run report:afirmacoes` | Exit 0: 270 afirmações, 476 URLs mapeadas, 404 curadas. Inventário local gerado, não comitado pela F4. |
+| `npm run build` | Exit 0, build Nitro/Vite com avisos não bloqueantes. |
+| `npm run deploy:check` | Exit 0: 38/38, zero falhas; snapshots SSR. |
+| `npm run check:programmatic-similarity` | Exit 0: 100 páginas locais indexáveis, 4950 pares, máximo 0,427. |
+| `node scripts/with-ssr-server.mjs npm run check:local-intro-similarity` | Exit 0: 69 rotas, 2346 pares, máximo 0,120; limite 0,400. Execução sem servidor corretamente falhou; repetição apenas local com o harness existente. |
+| `npm run check:cross-cluster` | Exit 0: 206 páginas, máximo 0,069, sem duplicidade acima do limite. |
+
+A #496 já resolveu o falso verde de cobertura e os gates reais aprovaram
+([run 46815935555, job 143237568547](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/46815935555/job/143237568547)).
+O resultado local confirma: não há falha ativa de similaridade que justifique
+reescrever páginas. Preservados Jaccard 5-gramas, limites programáticos
+0,70/0,80/0,90, cruzado 0,50/0,62 e introdução 0,400; nenhum limiar alterado.
+
+### SEO estruturado e divergência de espelho
+
+- SSR real: 404 páginas curadas, 2848 blocos JSON-LD válidos, 1317 nós auditados
+  dos tipos LocalBusiness/Service/FAQPage/BreadcrumbList; 486 HTMLs com paridade,
+  2225 perguntas em 427 FAQPage, 110 ofertas, 103 páginas aprovadas em E-E-A-T.
+- Cinco snapshots examinados: Home, oferta Curitiba, cidade Curitiba, Batel e
+  guia de HD/SSD. Todos com H1 único, um main, canonical próprio, index/follow,
+  description e JSON-LD parseável (34 blocos).
+- Campanha: 6 blocos JSON-LD, 1 H1, 7 H2, 5/5 FAQs correspondem literalmente
+  ao texto renderizado. As duas condições de cobrança e a cobertura coincidem
+  também com o espelho curado; as respostas de adicionais e de garantia têm
+  redação diferente (não uma divergência comercial constatada). Não alterar
+  componentes da F2; manter a fonte canônica derivada pelo commit
+  [0eaf298](https://github.com/hrq16000/otecnicodeinformatica_2026/commit/0eaf2984af59a08f0f600b4dbed52af8245f53b2).
+- Corrigido apenas title/description do espelho em
+  `scripts/curated-routes-meta.mjs` para igualdade com o HTML SSR. FAQ derivado
+  de `commercialConfig` mantido. Não inserir tipos não verificados ou claims
+  fictícios, não modificar markup de aplicação. F2 pode posteriormente unificar
+  a redação das duas respostas sem criar uma nova fonte de política.
+- Smoke do domínio durante deploy:check: manifesto `ec9689b`, sete rotas HTTP
+  200, oito filhos XML e robots/índice acessíveis. Não equivale ao deployment
+  do novo commit nem comprova indexação individual. Search Console permanece
+  conforme evidência anterior; nenhum novo envio redundante.
+- Dependências instaladas somente no checkout transitório via lockfile; Bun
+  1.4.2 em prefixo temporário. Arquivos gerados pelos comandos não integram o delta.
+
+### Saneamento e classificação
+
+| PR | Classificação | Ação e evidência |
+| --- | --- | --- |
+| #456 | SUBSTITUÍDA | Encerrada anteriormente após documento e regra AGENTS equivalentes na main (#500, `6179163`). |
+| #451 | INTEGRÁVEL / INTEGRADA | Merge `f21e6031e121e59578e92dd328be1ecddc66402e`; protocolo preservado. |
+| #460 | INTEGRÁVEL PARCIAL | Documento original incorporado pela #505; adaptar o método específico da marca em docs e roteamento AGENTS nesta branch. Proposta de skill transversal não deve ser ativada nem importar regras de outros projetos. Após integração comprovada do delta sanitizado, classificar como substituída e fechar preservando branch. |
+| #429 | NECESSITA CORREÇÃO | Rascunho USB-C integrado documentalmente pela #505. Arquivos restantes incluem CI, testes, conteúdo e registros de aplicação; desmembrar e reconciliar em PR editorial dedicada, sem merge bruto e sem apagar. Nenhuma nova URL ou aprovação editorial. |
+| #447 | NECESSITA CORREÇÃO | Home em src/pages/Index.tsx, pertencente à F2; #501 referencia o trabalho. Preservar original até comparação do delta aprovado, sem interferir em componentes. |
+| #505 | INTEGRÁVEL / INTEGRADA | Merge `72edad118e92b47187e4dddc2bc92491aa14eef2`. Sitemaps submetidos e evidências documentadas. |
+
+Demais PRs observadas abertas no início: #499/#502/#476 (F1, OS/SSR),
+#501/#493/#489/#484 (F2, funil), #504 (F3, otimização E2E),
+#497/#503 (monitores com workflow, requerem F3; não integrar na F4) e #506
+(recuperação de páginas de erro, execução dedicada). Classificação conservadora:
+necessitam validação/reconciliação pela frente proprietária; nenhum fechamento
+por idade. Nenhuma modificação de CI, aplicação, dependências, thresholds ou
+sitemaps gerados nesta micro-rodada.
+
+### Checagens auxiliares e limite de homologação
+
+- Auditoria `npm run audit:seo` após correção dos metadados: exit 0, 74 avisos não bloqueantes.
+- O comando auxiliar legado `npm run check:seo:curated` (não integra pipelines oficiais) retornou exit 1 com 570 diagnósticos em 199 rotas sobre snapshots SSR. Causas comprovadas de incompatibilidade: procura links apenas no antigo `data-static-shell`/noscript, inexistente no SSR moderno (199 diagnósticos), e rejeita a entidade LocalBusiness institucional compartilhada no domínio raiz (179 diagnósticos). Há ainda slots, grafos JSON-LD, breadcrumbs e possível duplicidade H1/introdução a classificar; não presumir todos falsos positivos. `scripts/check-curated-meta.mjs`, também não registrado como comando oficial, depende do antigo index.html inexistente. Não desativar, flexibilizar ou mascarar esses diagnósticos; abrir micro-rodada específica para adaptar o validador ao SSR e confirmar os achados restantes. O resultado 38/38 refere-se exclusivamente ao pipeline oficial executado na base informada.

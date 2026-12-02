@@ -119,3 +119,26 @@
 - **Bloqueado:** #503/497 por Lighthouse mobile em /oferta-suporte-curitiba: 4593/4573 ms > 3500 ms. Unit/build/Security e gates locais verdes; não inferir regressão causada por PR documental/script-only nem forçar aprovação. #501 F2 e #499/#502 F1 preservadas para suas validações; #504 F3 CI e #505 documentação paralela sem sobrescrever. #429/#460 necessitam reconciliação editorial/skills seletiva; #447/#484/#489/#493 e #476 dependem de substituições reais verificadas, não fechar por idade.
 - **Produção:** navegador em /build-version.json observou `6179163` (buildTime 2026-12-02T05:36:54.074Z); /rota-inexistente-001 ainda UI antiga, dois schemas institucionais no DOM e pop-up/assistente competindo. A nova recuperação NÃO publicada. Verificar SHA, HTTP, metadados e QA efetivo após CI e publicação normal. Nenhum Lovable Max, rerun manual ou envio de WhatsApp.
 - **Checkpoint:** `OTI-F4-ERROR-RECOVERY-PR506-CI-PENDING-20261202`; não emitir fechamento master OK/0 rodadas.
+
+## 02/12/2026 — Frente 4, OTI-EXEC-SIMULTANEO-F4-GOV-SEO-20261202
+
+- **Feito:** #496 integrada em `ec9689b` (similaridade SSR sem falso verde);
+  #505 integrada em `72edad1` (GSC + extração documental), #451 integrada,
+  #456 substituída/encerrada. Reenvio de sitemap.xml e sitemap-main.xml aceito
+  no GSC; landing detectada, ainda sem confirmação de indexação.
+- **Validação local da base ec9689b:** brand-isolation exit 0 (2013 arquivos);
+  report:afirmacoes exit 0 (270 afirmações/476 URLs/404 curadas); build exit 0;
+  deploy:check 38/38, zero falhas. Similaridade programática 100 páginas/4950
+  pares, máximo 0,427; introdução 0,120/0,400; cruzada 0,069. 404 HTMLs com
+  2848 JSON-LD válidos; E-E-A-T 103 páginas; 2225 FAQs em 427 FAQPage.
+- **Em andamento:** branch `feat/f4-gov-seo-saneamento` (base `72edad1`);
+  sincroniza title/description do espelho da campanha ao SSR sem alterar FAQ
+  derivado da política. AGENTS já continha quatro frentes e CTA universal;
+  reforço da paridade e referência adaptada #460 apenas em docs. Evidência
+  detalhada: [relatório F4](OTI-F4-GOV-SEO-20261202.md). Gate automático do
+  novo HEAD exigido; não publicar ou fechar #460 antes de integração comprovada.
+- **Pendente:** #429 requer separar os deltas de conteúdo/aplicação e CI;
+  #447 preservada sob #501/F2; #497/#503 dependem de frente proprietária.
+  Duas FAQs da campanha têm redação distinta no espelho, mas concordam com
+  política e FAQ visível; F2 pode unificar copy. Não presumir indexação efetiva.
+- **Diagnóstico adicional:** `check:seo:curated` legado reprovou em snapshots modernos (570 diagnósticos; 199 links de shell antigo, 179 IDs institucionais, outros a investigar); não integra o pipeline oficial. Não declarar esse validador aprovado. Correção específica posterior, mantendo critérios e testes de regressão.
