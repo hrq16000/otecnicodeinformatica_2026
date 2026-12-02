@@ -100,7 +100,16 @@ describe("telemetria da triagem — bloqueio de PII", () => {
     expect(payload.has_nome).toBe(true);
     expect(payload.has_bairro).toBe(true);
     for (const key of ["nome", "bairro", "triage_id", "origin_url"]) expect(payload[key]).toBeUndefined();
-    expect(received).toEqual([payload]);
+    expect(received).toHaveLength(1);
+    expect(received[0]).toMatchObject({
+      has_nome: true,
+      has_bairro: true,
+      urgencia: "today",
+      sintoma: "instalar_programa",
+      categoria: "notebook",
+      modalidade: "remoto",
+    });
+    expect(JSON.stringify(received)).not.toMatch(/Ana Souza|Batel|T-12345|example\\.com/);
     const buffer = (window as unknown as { __APP_ERRORS__?: Array<Record<string, unknown>> }).__APP_ERRORS__ ?? [];
     const item = buffer.find((entry) => entry.kind === "funnel_qualification");
     expect(item?.has_bairro).toBe(true);
