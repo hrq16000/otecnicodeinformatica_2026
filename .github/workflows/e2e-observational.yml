@@ -52,7 +52,7 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Install Playwright browser (${{ matrix.browser }})
         # Instalação oficial com dependências de sistema — sem LD_LIBRARY_PATH custom.
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.browser }} webkit
       - name: Build (uma única vez por job)
         run: npm run build
       - name: Start preview
