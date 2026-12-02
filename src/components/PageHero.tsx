@@ -1,11 +1,10 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FloatingParticles } from "@/components/FloatingParticles";
 import { trackCTAClick } from "@/lib/analytics";
 import type { HeroImageSet } from "@/pages/arrumar-pc/cityImages";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
 
-const WHATSAPP_NUMBER = WA_NUMBER;
 const WHATSAPP_MESSAGE = "Olá! Preciso de suporte técnico.";
 
 interface PageHeroProps {
@@ -24,7 +23,7 @@ interface PageHeroProps {
 
 export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whatsappMessage = WHATSAPP_MESSAGE, heroImage, heroImageAlt }: PageHeroProps) => {
   const contextualMessage = `${whatsappMessage} Contexto: ${title}.`;
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(contextualMessage)}`;
+
 
   const handleWhatsAppClick = () => {
     trackCTAClick('whatsapp', 'page_hero');
@@ -62,17 +61,13 @@ export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whats
             asChild
             onClick={handleWhatsAppClick}
           >
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta-location="page_hero"
-              data-wa-funnel="required"
-              data-wa-message={contextualMessage}
+            <EditorialFunnelButton
+              location="page_hero"
+              message={contextualMessage}
             >
               <MessageCircle className="h-5 w-5" />
               {ctaText}
-            </a>
+            </EditorialFunnelButton>
           </Button>
 
           {heroSrc && (

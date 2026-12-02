@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { runInNewContext } from "node:vm";
-import { consumirIntencaoOs, OS_PREHYDRATION_SCRIPT } from "./osPrehydration";
+import { consumirIntencaoOs, OS_PREHYDRATION_SCRIPT, restaurarCamposOs, type OsForm } from "./osPrehydration";
 
 function abrir(pathname = "/ordem-de-servico") {
   const location = { pathname };
@@ -86,5 +86,37 @@ describe("buffer pré-hidratação da OS", () => {
     env.location.pathname = "/ordem-de-servico";
     env.input("os-equip", "Não capturar");
     expect(consumirIntencaoOs()?.campos).toEqual({});
+  });
+});
+
+describe("precedência de restauração da OS", () => {
+  const vazio: OsForm = {
+    nome: "", local: "", equipamento: "", marcaModelo: "", acessorios: "", problema: "", liga: "sim",
+  };
+
+  it("não sobrescreve o rádio escolhido antes da hidratação com rascunho antigo", () => {
+    const env = abrir();
+    env.click("liga-nao");
+    expect(restaurarCamposOs(vazio, { liga: "sim", local: "Curitiba" }, consumirIntencaoOs()))
+      .toMatchObject({ liga: "nao", local: "Curitiba" });
+    const outro = abrir();
+    outro.click("liga-sim");
+    expect(restaurarCamposOs(vazio, { liga: "nao" }, consumirIntencaoOs()))
+      .toMatchObject({ liga: "sim" });
+  });
+
+  it("preserva campo explicitamente apagado e texto digitado", () => {
+    const env = abrir();
+    env.input("os-local", "");
+    env.input("os-equip", "Notebook novo");
+    expect(restaurarCamposOs(vazio, { local: "Curitiba", equipamento: "Notebook antigo", nome: "Cliente QA" }, consumirIntencaoOs()))
+      .toMatchObject({ local: "", equipamento: "Notebook novo", nome: "Cliente QA" });
+  });
+
+  it("restaura rascunho intacto sem perder edição já presente", () => {
+    expect(restaurarCamposOs(vazio, { liga: "nao", local: "Curitiba" }, null))
+      .toMatchObject({ liga: "nao", local: "Curitiba" });
+    expect(restaurarCamposOs({ ...vazio, nome: "Nome atual" }, { nome: "Antigo", liga: "nao" }, null))
+      .toMatchObject({ nome: "Nome atual", liga: "sim" });
   });
 });

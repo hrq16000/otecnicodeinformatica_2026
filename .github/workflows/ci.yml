@@ -206,19 +206,19 @@ jobs:
           echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
       - name: Install deps
         run: npm ci --no-audit --no-fund
-      # A imagem fornece Chromium e WebKit, inclusive o perfil iPhone 13.
+      # A imagem fornece Chromium e Firefox; WebKit é exclusivo da matriz agendada.
       # Não baixar via apt/CDN silenciosamente: versão ou executável divergente
       # é erro explícito de infraestrutura e bloqueia o mesmo gate E2E.
-      - name: Validar browsers pré-instalados (Chromium + WebKit)
+      - name: Validar browsers pré-instalados (Chromium + Firefox)
         run: |
           node <<'NODE'
           const assert = require('node:assert/strict');
           const fs = require('node:fs');
-          const { chromium, webkit } = require('@playwright/test');
+          const { chromium, firefox } = require('@playwright/test');
           assert.equal(require('@playwright/test/package.json').version, '1.56.1',
             'Atualize a imagem Playwright junto com a versão fixada no lockfile.');
           (async () => {
-            for (const [name, engine] of Object.entries({ chromium, webkit })) {
+            for (const [name, engine] of Object.entries({ chromium, firefox })) {
               const executable = engine.executablePath();
               fs.accessSync(executable, fs.constants.X_OK);
               const browser = await engine.launch({ headless: true });
@@ -249,6 +249,13 @@ jobs:
           # Se ausentes, o bloco autenticado é pulado (o bloco anon sempre roda).
           E2E_NONADMIN_EMAIL: ${{ secrets.E2E_NONADMIN_EMAIL }}
           E2E_NONADMIN_PASSWORD: ${{ secrets.E2E_NONADMIN_PASSWORD }}
+      # Reutiliza o mesmo build e os browsers pré-instalados; não duplica
+      # as verificações HTTP de segurança nem os snapshots exclusivos Chromium.
+      - name: E2E Firefox obrigatório (WhatsApp, termos, SEO e mobile)
+        run: npx playwright test --config=playwright.ci.config.ts e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts
+        env:
+          PW_BROWSER: firefox
+          E2E_BASE_URL: http://localhost:8080
       - name: Acessibilidade axe-core (páginas empresariais 3T/3U)
         run: npx playwright test e2e/a11y-empresarial.spec.ts
         env:
@@ -292,7 +299,7 @@ jobs:
             playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
       - name: Install deps
         run: npm ci --no-audit --no-fund
-      # Este job executa exclusivamente --project=chromium; WebKit está no funcional.
+      # Este job executa exclusivamente --project=chromium; WebKit roda na agenda.
       - name: Install Playwright browser (Chromium)
         run: npx playwright install --with-deps chromium
       - name: Build
@@ -349,15 +356,13 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ matrix.browser }}-${{ hashFiles('package-lock.json') }}
           restore-keys: |
-            playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
             playwright-${{ runner.os }}-${{ matrix.browser }}-
-            playwright-${{ runner.os }}-
       - name: Install deps
         run: npm ci --no-audit --no-fund
-# iPhone 13 device preset launches WebKit in the mobile E2E spec, even under Chromium/Firefox projects; keep WebKit available in every shard.
-      - name: Install Playwright browsers (${{ matrix.browser }} + WebKit)
+      # As specs mobile seguem o motor do shard; nenhum precisa instalar outro motor.
+      - name: Install Playwright browser (${{ matrix.browser }})
         # Instalação oficial com dependências de sistema — sem LD_LIBRARY_PATH custom.
-        run: npx playwright install --with-deps ${{ matrix.browser }} webkit
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Build (uma única vez por job)
         run: npm run build
       - name: Start preview

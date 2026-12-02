@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { contextualCtaId } from "@/components/funnel/contextualCtaLink";
 
 // A triagem completa só é necessária após uma intenção real do visitante.
 // Seu formulário, diálogos e catálogos não devem ocupar a thread principal
@@ -71,6 +72,21 @@ export function WhatsAppFunnelOnDemand() {
       request();
     };
 
+    const openContextualHash = () => {
+      const location = contextualCtaId(window.location.hash);
+      if (!location) return;
+      const trigger = Array.from(document.querySelectorAll<HTMLElement>(
+        '[data-wa-funnel="required"][data-cta-location]',
+      )).find((element) => element.dataset.ctaLocation === location);
+      const detail = { location: trigger ? location : "contextual_deeplink", message: trigger?.dataset.waMessage, trigger };
+      if (appWindow.__waFunnelBridgeReady) {
+        window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail }));
+      } else {
+        queue(detail.location, detail.message, trigger);
+      }
+    };
+
+    if (!appWindow.__waFunnelQueue?.length) openContextualHash();
     if (
       appWindow.__waFunnelQueue?.length ||
       SCHEDULING_HASHES.has(window.location.hash.toLowerCase()) ||
@@ -120,6 +136,7 @@ export function WhatsAppFunnelOnDemand() {
     };
 
     const onHashChange = () => {
+      openContextualHash();
       if (SCHEDULING_HASHES.has(window.location.hash.toLowerCase())) request();
     };
 

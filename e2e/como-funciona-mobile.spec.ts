@@ -1,8 +1,9 @@
-import { test, expect, devices } from "@playwright/test";
+import { test, expect } from "@playwright/test";
+import { mobileDevice } from "./fixtures/mobile-device";
 
 const BASE = process.env.E2E_BASE_URL || "http://localhost:8080";
 
-test.use({ ...devices["iPhone 13"] });
+test.use({ ...mobileDevice });
 
 test.describe("Home mobile — triagem, WhatsApp e CLS", () => {
   test("CTAs WhatsApp permanecem clicáveis e sem links tel:", async ({ page }) => {

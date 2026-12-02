@@ -1,10 +1,10 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { trackCTAClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useRouterState } from "@tanstack/react-router";
 import { resolveCtaPageContext } from "@/lib/ctaPageContext";
-import { whatsappLink } from "@/lib/siteConfig";
 
 /**
  * Botão flutuante de WhatsApp.
@@ -27,14 +27,10 @@ export const WhatsAppFloat = () => {
 
 
   return (
-    <a
-      href={whatsappLink(message)}
-      target="_blank"
-      rel="noopener noreferrer"
+    <EditorialFunnelButton
       onClick={handleClick}
-      data-cta-location="float"
-      data-wa-funnel="required"
-      data-wa-message={message}
+      location="float"
+      message={message}
       data-testid="whatsapp-float"
       aria-label="Falar com técnico pelo WhatsApp"
       className={cn(
@@ -49,6 +45,6 @@ export const WhatsAppFloat = () => {
     >
       <MessageCircle className="h-6 w-6 transition-transform group-hover:rotate-12" />
       <span className="hidden whitespace-nowrap text-sm font-semibold sm:inline">Fale com Técnico</span>
-    </a>
+    </EditorialFunnelButton>
   );
 };

@@ -35,19 +35,16 @@ export function ContextualWhatsAppReview({ message, location, title, description
   // até confirmar o conteúdo exato. Preserva somente atribuição autorizada.
   let href: string | undefined;
   if (confirmed) {
-    const destination = buildHref(message);
     try {
-      const url = new URL(destination);
-      if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") {
+      const url = new URL(buildHref(message));
+      if (url.protocol === "https:" && !url.username && !url.password && (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com")) {
         for (const [key, value] of Object.entries(readUtms())) {
           if (value) url.searchParams.set(key, value);
         }
         href = appendUtmsToUrl(url).toString();
-      } else {
-        href = destination;
       }
     } catch {
-      href = destination;
+      // Destino não configurado / inválido: não liberar uma saída arbitrária.
     }
   }
 
@@ -81,16 +78,16 @@ export function ContextualWhatsAppReview({ message, location, title, description
         <a
           href={href}
           role="link"
-          tabIndex={confirmed ? 0 : -1}
+          tabIndex={href ? 0 : -1}
           target="_blank"
           rel="noopener noreferrer"
           data-cta-location={location}
           data-wa-funnel="reviewed-exception"
           data-funnel-skip="1"
-          aria-disabled={!confirmed}
-          className={!confirmed ? "pointer-events-none opacity-50" : ""}
+          aria-disabled={!href}
+          className={!href ? "pointer-events-none opacity-50" : ""}
           onClick={(event) => {
-            if (!confirmed) {
+            if (!href) {
               event.preventDefault();
               return;
             }
@@ -101,8 +98,9 @@ export function ContextualWhatsAppReview({ message, location, title, description
           Confirmar e abrir WhatsApp
         </a>
       </Button>
+      {confirmed && !href && <p role="alert" className="mt-3 text-sm text-destructive">O canal de atendimento está indisponível. Preserve os dados e tente novamente mais tarde.</p>}
       <p className="sr-only" aria-live="polite">
-        {confirmed
+        {href
           ? "Confirmação registrada. O WhatsApp pode ser aberto."
           : "Revise a mensagem e confirme antes de abrir o WhatsApp."}
       </p>

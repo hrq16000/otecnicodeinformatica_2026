@@ -74,4 +74,15 @@ describe("ContextualWhatsAppReview — contrato de saída local", () => {
     rerender(<ContextualWhatsAppReview {...props} />);
     expect(link).not.toHaveAttribute("href");
   });
+  it("não libera saída não autorizada mesmo após confirmar", () => {
+    render(<ContextualWhatsAppReview {...props} buildHref={() => "https://example.test/redirect"} />);
+    fireEvent.click(screen.getByRole("checkbox"));
+    const link = screen.getByRole("link", { name: /Confirmar e abrir WhatsApp/i });
+    expect(link).not.toHaveAttribute("href");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("alert")).toHaveTextContent("indisponível");
+    fireEvent.click(link);
+    expect(track).not.toHaveBeenCalled();
+  });
+
 });

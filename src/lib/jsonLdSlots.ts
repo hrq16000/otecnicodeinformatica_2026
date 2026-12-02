@@ -65,6 +65,7 @@ const registry = new Map<SchemaSlot, SlotEntry[]>();
 /** HTML original do nó estático adotado, para restauração no unmount. */
 const staticSnapshot = new Map<SchemaSlot, string>();
 let seqCounter = 0;
+let suppressionCount = 0;
 
 // O nó pode ter vindo do SSR dentro do <body> (JSON-LD renderizado em JSX);
 // procuramos no documento inteiro para adotá-lo em vez de duplicar.
@@ -86,6 +87,10 @@ function renderSlot(slot: SchemaSlot) {
   if (typeof document === "undefined") return;
   const entries = registry.get(slot) ?? [];
   const node = adoptStaticNode(slot);
+  if (suppressionCount > 0) {
+    node?.remove();
+    return;
+  }
 
   if (entries.length === 0) {
     const snapshot = staticSnapshot.get(slot);
@@ -176,6 +181,27 @@ export function useJsonLdSlot(
     registerJsonLdSlot(slot, owner, JSON.parse(serialized) as JsonLdObject, priority);
     return () => releaseJsonLdSlot(slot, owner);
   }, [slot, owner, serialized, priority]);
+}
+
+/**
+ * O documento de erro não publica dados estruturados, inclusive os
+ * institucionais da raiz. No SSR o sink é suprimido antes de emitir;
+ * no cliente os donos existentes são preservados para a rota seguinte.
+ */
+export function useSuppressJsonLd() {
+  const collector = useJsonLdCollector();
+  if (collector) collector.suppressed = true;
+
+  useEffect(() => {
+    suppressionCount++;
+    for (const slot of Object.values(SCHEMA_SLOTS)) renderSlot(slot);
+    return () => {
+      suppressionCount--;
+      if (suppressionCount === 0) {
+        for (const slot of registry.keys()) renderSlot(slot);
+      }
+    };
+  }, [collector]);
 }
 
 /** `@id` estável para entidades ancoradas em uma URL do site. */

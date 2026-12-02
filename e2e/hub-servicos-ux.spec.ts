@@ -62,3 +62,51 @@ for (const vp of viewports) {
     ).toHaveLength(0);
   });
 }
+
+for (const width of [390, 768, 1440]) {
+  test(`hub /servicos: motion contextual preserva destino e geometria (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(HUB, { waitUntil: "domcontentloaded" });
+    const card = page.locator("a.context-motion-card[href^='/servicos/']").first();
+    const arrow = card.locator(".context-motion-arrow");
+    await expect(card).toBeVisible();
+    await card.scrollIntoViewIfNeeded();
+    const href = await card.getAttribute("href");
+    const size = await card.evaluate((el) => [el.clientWidth, el.clientHeight]);
+    const transform = () => arrow.evaluate((el) => getComputedStyle(el).transform);
+    await expect(arrow).toHaveAttribute("aria-hidden", "true");
+
+    await card.focus();
+    // Keyboard focus offers the same directional cue without moving the hit target.
+    await expect.poll(() => card.evaluate((el) => el.matches(":focus-visible"))).toBe(true);
+    await expect.poll(transform).toBe("matrix(1, 0, 0, 1, 4, 0)");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(transform).toBe("none");
+    await expect(card).toHaveAttribute("href", href!);
+    expect(await card.evaluate((el) => [el.clientWidth, el.clientHeight])).toEqual(size);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+  });
+}
+
+test("mega menu: cue contextual não altera abertura, Escape e destino", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(HUB, { waitUntil: "domcontentloaded" });
+  const trigger = page.locator("button.context-menu-trigger").first();
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  const panel = page.locator(".context-menu-link").first();
+  await expect(panel).toBeVisible();
+  const href = await panel.getAttribute("href");
+  await panel.hover();
+  await expect.poll(() => panel.evaluate((el) => getComputedStyle(el, "::before").transform)).toBe("matrix(1, 0, 0, 1, 0, 0)");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => panel.evaluate((el) => getComputedStyle(el, "::before").content)).toBe("none");
+  await expect(panel).toHaveAttribute("href", href!);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(panel).toHaveCount(0);
+});

@@ -28,6 +28,7 @@ import { siteConfig, whatsappLink, absoluteUrl } from "@/lib/siteConfig";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { SERVICOS_CORE } from "@/lib/servicosCore";
 import { ECOSSISTEMAS } from "@/lib/encontreSolucao";
+import "@/components/contextual-navigation-motion.css";
 
 const FAQS = [
   {
@@ -238,10 +239,10 @@ const Servicos = () => {
                         <Link
                           key={slug}
                           to={`/servicos/${slug}`}
-                          className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-[hsl(var(--accent))]"
+                          className="context-motion-card motion-surface group flex flex-col rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
                           <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[hsl(var(--accent))]/10 text-[hsl(var(--accent))]">
-                            <Icon className="h-6 w-6" />
+                            <Icon className="context-motion-symbol h-6 w-6" aria-hidden="true" />
                           </div>
                           <h4 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                             {data.serviceName}
@@ -249,7 +250,7 @@ const Servicos = () => {
                           <p className="mt-2 flex-1 text-sm text-muted-foreground">{blurb}</p>
                           <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
                             Ver serviço
-                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                            <ArrowRight className="context-motion-arrow h-4 w-4" aria-hidden="true" />
                           </span>
                         </Link>
                       );
@@ -319,7 +320,7 @@ const Servicos = () => {
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               <Link
                 to="/empresa-de-ti-curitiba"
-                className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-[hsl(var(--accent))]"
+                className="context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                   Empresa de TI em Curitiba
@@ -328,12 +329,12 @@ const Servicos = () => {
                   Suporte técnico empresarial, manutenção preventiva, redes e backup — pontual ou recorrente.
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
-                  Ver atendimento PJ <ArrowRight className="h-4 w-4" />
+                  Ver atendimento PJ <ArrowRight className="context-motion-arrow h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
               <Link
                 to="/atendimento-remoto"
-                className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-[hsl(var(--accent))]"
+                className="context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                   Suporte técnico remoto
@@ -342,7 +343,7 @@ const Servicos = () => {
                   O que dá para resolver por acesso remoto, o que exige presença e como a sessão é conduzida.
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
-                  Ver atendimento remoto <ArrowRight className="h-4 w-4" />
+                  Ver atendimento remoto <ArrowRight className="context-motion-arrow h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
             </div>

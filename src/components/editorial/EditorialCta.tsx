@@ -1,3 +1,4 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, MessageSquare } from "lucide-react";
 import {
@@ -6,7 +7,6 @@ import {
   type CtaBranch,
 } from "@/lib/editorialClusters";
 import { isEditorialApproved, getApprovedSlugs } from "@/lib/blogEditorialRegistry";
-import { whatsappLink } from "@/lib/siteConfig";
 
 /**
  * CTA editorial da Rodada 4F.
@@ -97,23 +97,19 @@ export function EditorialCta({
         só é informado depois da avaliação técnica — nada é executado sem sua aprovação.
       </p>
       <div className="flex flex-col sm:flex-row gap-3">
-        <a
-          href={whatsappLink(contexto)}
-          target="_blank"
-          rel="noopener noreferrer"
+        <EditorialFunnelButton
           onClick={(event) => {
             event.preventDefault();
             abrirTriagem();
           }}
           data-editorial-cta={branch}
-          data-cta-location={`blog/${slug}`}
-          data-wa-funnel="required"
-          data-wa-message={contexto}
+          location={`blog/${slug}`}
+          message={contexto}
           className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6 py-3 rounded-xl transition-colors"
         >
           <MessageSquare className="h-4 w-4" />
           {rotulo}
-        </a>
+        </EditorialFunnelButton>
         <Link
           to={cluster.pilar}
           data-editorial-pilar={cluster.pilar}
