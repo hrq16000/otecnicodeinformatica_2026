@@ -111,13 +111,16 @@ export const OrdensServicoPanel = () => {
     const { error, data } = await supabase
       .from("ordens_servico")
       .update({ ...updated, updated_at: at })
-      .eq("id", id).eq("status",anterior.status).eq("updated_at",anterior.updated_at).select("id").maybeSingle();
+      .eq("id", id).eq("status",anterior.status).eq("updated_at",anterior.updated_at)
+      .select("status,previsao_conclusao,observacoes_publicas,etapas,updated_at").maybeSingle();
     setSalvando(null);
     if (error || !data) {
       toast.error(`Falha ao atualizar: ${error?.message ?? "Ordem alterada por outra pessoa; atualize a lista"}`);
       return;
     }
-    setOrdens((prev) => prev.map((o) => (o.id === id ? { ...o, ...updated, updated_at:at } : o)));
+    // O banco pode normalizar o timestamp ou atribuir outra precisão.
+    // Reutilize o recibo persistido como token da próxima edição.
+    setOrdens((prev) => prev.map((o) => (o.id === id ? { ...o, ...data } : o)));
     if(metric) window.__lovableEvents?.track?.("project.order_service_progressed",{stage:metric});
     toast.success("Ordem atualizada.");
   };
@@ -303,3 +306,4 @@ export const OrdensServicoPanel = () => {
 };
 
 export default OrdensServicoPanel;
+
