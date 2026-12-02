@@ -14,6 +14,14 @@ async function installGtagSpy(page: Page) {
   });
 }
 
+async function allowAnalyticsForTest(page: Page) {
+  // Consentimento explícito e sintético; anúncios continuam desabilitados.
+  await page.addInitScript(() => localStorage.setItem(
+    "lgpd_consent_v2",
+    JSON.stringify({ analytics: true, ads: false }),
+  ));
+}
+
 async function openFunnel(page: Page) {
   await page.evaluate(() => {
     window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "test" } }));
@@ -50,13 +58,32 @@ test.describe("Entrada editorial da triagem", () => {
       await context.route("https://wa.me/**", (route) => { external++; return route.fulfill({ status: 204 }); });
       const response = await request.get(article + UTM_QS);
       expect(response.status()).toBe(200);
-      expect(await response.text()).not.toMatch(/href="https:\/\/wa\.me\//i);
+      const ssrHtml = await response.text();
       await page.goto(article + UTM_QS);
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
       const reject = page.getByRole("button", { name: /^Recusar$/i });
       if (await reject.isVisible().catch(() => false)) await reject.click();
-      const entry = page.locator(`button[data-cta-location="${location}"]`);
+      // SSR mantém fallback sem JS, mas somente com o contrato de contexto.
+      const fallback = await page.evaluate(({ html, loc }) => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const anchor = doc.querySelector(`a[data-wa-funnel="required"][data-cta-location="${loc}"]`);
+        const href = anchor?.getAttribute("href");
+        const message = anchor?.getAttribute("data-wa-message");
+        const unqualified = Array.from(doc.querySelectorAll<HTMLAnchorElement>("a[href]"))
+          .filter((link) => {
+            const value = link.getAttribute("href") || "";
+            if (!/^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(value)) return false;
+            return link.dataset.waFunnel !== "required" || !link.dataset.ctaLocation || !link.dataset.waMessage;
+          }).length;
+        return { href, message, unqualified };
+      }, { html: ssrHtml, loc: location });
+      expect(fallback.unqualified).toBe(0);
+      expect(fallback.href).toMatch(/^https:\/\/wa\.me\//i);
+      expect(fallback.message).toMatch(/Contexto:/);
+      expect(new URL(fallback.href!).searchParams.get("text")).toContain(fallback.message);
+      const entry = page.locator(`[data-wa-funnel="required"][data-cta-location="${location}"]`);
       await expect(entry).toHaveAttribute("data-wa-message", /Contexto:/);
+      await expect(entry).toHaveAttribute("href", `#triagem-cta=${location}`);
       const origin = page.url();
       await entry.click();
       await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
@@ -69,14 +96,16 @@ test.describe("Entrada editorial da triagem", () => {
     });
   }
 
-  test("toque antes da hidratação conserva mensagem e origem do artigo", async ({ page }) => {
+  test("toque antes da hidratação conserva mensagem e origem do artigo", async ({ page, context }) => {
+    let external = 0;
+    await context.route("https://wa.me/**", (route) => { external++; return route.fulfill({ status: 204 }); });
     await page.setViewportSize({ width: 390, height: 844 });
     let release!: () => void;
     const hold = new Promise<void>((resolve) => { release = resolve; });
     await page.route("**/assets/*.js", async (route) => { await hold; await route.continue(); });
     try {
       await page.goto(article + UTM_QS, { waitUntil: "commit" });
-      const entry = page.locator('button[data-cta-location="header_agendar"]');
+      const entry = page.locator('[data-wa-funnel="required"][data-cta-location="header_agendar"]');
       await expect(entry).toBeVisible();
       expect(await page.locator("html").getAttribute("data-hydrated")).not.toBe("1");
       const preset = await entry.getAttribute("data-wa-message");
@@ -92,6 +121,7 @@ test.describe("Entrada editorial da triagem", () => {
     await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 15000 });
     expect(new URL(page.url()).pathname).toBe(article);
     expect(new URL(page.url()).search).toBe(UTM_QS);
+    expect(external).toBe(0);
   });
 });
 
@@ -280,6 +310,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   });
 
   test("GA4: wa_funnel_open + triage_start com contrato completo, UTMs, sem PII e sem duplicação", async ({ page }) => {
+    await allowAnalyticsForTest(page);
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("networkidle");
     await page.getByTestId("whatsapp-float").click();
@@ -347,6 +378,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   });
 
   test("toque pré-hidratação é enfileirado e gera UMA única abertura lógica (float)", async ({ page }) => {
+    await allowAnalyticsForTest(page);
     // Bloqueia os bundles reais do build até comprovar o clique antes da hidratação.
     let liberarScripts!: () => void;
     const scriptsLiberados = new Promise<void>((resolve) => {
