@@ -39,7 +39,7 @@ test.describe("Contrato universal do CTA contextual", () => {
   test("modal mantém foco, fecha por Escape e devolve foco ao CTA de origem", async ({ page }) => {
     await page.goto("/atendimento-remoto", { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("networkidle");
-    const cta = page.locator('a[data-cta-location="header_agendar"]');
+    const cta = page.locator('a[data-cta-location="float"]');
     await cta.focus();
     await cta.press("Enter");
     const dialog = page.locator(TRIAGEM);
@@ -51,14 +51,14 @@ test.describe("Contrato universal do CTA contextual", () => {
     expect(focusInside).toBe(true);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-    await expect(page.locator('a[data-cta-location="header_agendar"]')).toBeFocused();
+    await expect(page.locator('a[data-cta-location="float"]')).toBeFocused();
   });
 
   test("SSR mantém fallback contextual funcional sem JavaScript", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
     await page.goto("/atendimento-remoto", { waitUntil: "domcontentloaded" });
-    const cta = page.locator('a[data-cta-location="header_mobile_agendar"]');
+    const cta = page.locator('a[data-cta-location="float"]');
     const href = await cta.getAttribute("href");
     expect(href).toContain("wa.me");
     expect(new URL(href!).searchParams.get("text")).toContain("atendimento remoto de informática");
@@ -84,7 +84,7 @@ test.describe("Contrato universal do CTA contextual", () => {
 
     try {
       await page.goto("/atendimento-remoto", { waitUntil: "commit" });
-      const cta = page.locator('a[data-cta-location="header_mobile_agendar"]');
+      const cta = page.locator('a[data-cta-location="float"]');
       await expect(cta).toBeVisible();
       await expect(cta).toHaveAttribute("data-wa-funnel", "required");
       await expect(cta).toHaveAttribute("data-wa-message", /atendimento remoto de informática/i);
@@ -100,7 +100,7 @@ test.describe("Contrato universal do CTA contextual", () => {
         __waFunnelQueue?: { location: string; message?: string }[];
       }).__waFunnelQueue ?? []);
       expect(queued).toContainEqual({
-        location: "header_mobile_agendar",
+        location: "float",
         message: await cta.getAttribute("data-wa-message"),
       });
     } finally {
@@ -117,7 +117,7 @@ test.describe("Contrato universal do CTA contextual", () => {
     await page.waitForLoadState("networkidle");
     const aceitar = page.getByRole("button", { name: /Aceitar tudo/i });
     if (await aceitar.count()) await aceitar.first().click().catch(() => undefined);
-    const headerCta = page.locator('a[data-cta-location="header_agendar"]');
+    const headerCta = page.locator('a[data-cta-location="float"]');
     await expect(headerCta).toHaveAttribute("data-wa-funnel", "required");
     await headerCta.click();
     const dialog = page.locator(TRIAGEM);
