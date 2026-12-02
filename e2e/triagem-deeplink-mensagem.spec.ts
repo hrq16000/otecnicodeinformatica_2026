@@ -163,7 +163,7 @@ async function avancarAteWhatsApp(page: Page): Promise<string> {
     await page.waitForTimeout(400);
 
     const avancar = dialog
-      .getByRole("button", { name: /^(Continuar|Revisar|Confirmar|Agendar agora)$/i })
+      .getByRole("button", { name: /^(Continuar|Revisar|Confirmar|Agendar agora|Confirmar e abrir WhatsApp)$/i })
       .first();
     if (await avancar.count()) {
       await avancar.click({ force: true }).catch(() => undefined);

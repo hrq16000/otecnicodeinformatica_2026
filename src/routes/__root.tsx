@@ -52,9 +52,28 @@ const WA_PREHYDRATION_SCRIPT = `
 window.__waFunnelQueue = window.__waFunnelQueue || [];
 document.addEventListener('click', function (e) {
   if (document.documentElement.dataset.hydrated === '1') return;
-  var t = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
-  if (!t) return;
-  window.__waFunnelQueue.push({ location: t.getAttribute('data-cta-location') || 'float', message: t.getAttribute('data-wa-message') || undefined });
+  var target = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
+  var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (anchor && anchor.getAttribute('data-funnel-skip') === '1') return;
+  var href = anchor ? anchor.getAttribute('href') : '';
+  var waUrl = null;
+  try { if (href) waUrl = new URL(href, window.location.href); } catch (_) {}
+  var isWhatsApp = !!waUrl && (waUrl.hostname === 'wa.me' || waUrl.hostname.endsWith('.wa.me') || waUrl.hostname === 'api.whatsapp.com');
+  if (!target && !isWhatsApp) return;
+  if (isWhatsApp && anchor) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  var source = target || anchor;
+  var locationNode = source && source.closest ? source.closest('[data-cta-location]') : null;
+  var location = locationNode ? locationNode.getAttribute('data-cta-location') : null;
+  if (!location && source && source.closest) {
+    if (source.closest('header')) location = 'header';
+    else if (source.closest('footer')) location = 'footer';
+  }
+  var message = source ? source.getAttribute('data-wa-message') : null;
+  if (!message && isWhatsApp && waUrl) message = waUrl.searchParams.get('text');
+  window.__waFunnelQueue.push({ location: location || 'cta', message: message || undefined });
 }, true);
 `;
 

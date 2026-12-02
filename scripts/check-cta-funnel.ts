@@ -67,8 +67,38 @@ if (!analytics.includes("click_location") || !analytics.includes("app_version"))
   violations.push("src/lib/funnelAnalytics.ts deve enviar click_location e app_version em todos os eventos do wa-funnel");
 }
 
+// Contrato de runtime: o clique pré-hidratação deve ser cancelado e enfileirado;
+// a saída do funil exige prévia visível e confirmação explícita.
+const rootRoute = readFileSync(join(ROOT, "src/routes/__root.tsx"), "utf8");
+if (!rootRoute.includes("e.preventDefault()") || !rootRoute.includes("window.__waFunnelQueue.push")) {
+  violations.push("src/routes/__root.tsx deve cancelar a navegação WhatsApp pré-hidratação e enfileirar o CTA");
+}
+if (!funnel.includes("!showPreview || !reviewConfirmed") || !funnel.includes("Confirmar e abrir WhatsApp") || !funnel.includes("buildFinalWhatsAppMessage")) {
+  violations.push("src/components/WhatsAppFunnel.tsx deve exigir prévia contextual e confirmação explícita antes de abrir WhatsApp");
+}
+
+const REQUIRED_CTA_COMPONENTS = [
+  "src/components/FastHeader.tsx",
+  "src/components/Footer.tsx",
+  "src/components/CTASection.tsx",
+  "src/components/TopOfferBanner.tsx",
+  "src/components/WhatsAppFloat.tsx",
+  "src/components/WhatsAppChat.tsx",
+  "src/components/editorial/EditorialCta.tsx",
+  "src/components/EditorialFunnelButton.tsx",
+  "src/components/PageHero.tsx",
+  "src/components/PainSection.tsx",
+  "src/components/ReviewsGrid.tsx",
+];
+for (const file of REQUIRED_CTA_COMPONENTS) {
+  const source = readFileSync(join(ROOT, file), "utf8");
+  if (!source.includes('data-wa-funnel="required"') || !source.includes("data-wa-message")) {
+    violations.push(`${file} deve expor data-wa-funnel="required" e data-wa-message em seus CTAs de atendimento`);
+  }
+}
+
 if (violations.length) {
   console.error("\nCTA funnel gate failed:\n" + violations.map((v) => `- ${v}`).join("\n"));
   process.exit(1);
 }
-console.log("CTA funnel gate passed: CTAs protegidos, sem tel:, click_location/app_version e mínimo R$ 99,99 validados.");
+console.log("CTA funnel gate passed: pré-hidratação protegida, revisão explícita, CTAs compartilhados contextualizados, sem tel:, click_location/app_version e mínimo R$ 99,99 validados.");

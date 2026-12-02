@@ -121,7 +121,8 @@ describe("Triagem V5 — PC funcionando + instalação → REMOTO", () => {
 
     // revisão
     await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i), { timeout: 3000 });
-    await clickText("Agendar agora");
+    await within(dialog()).getByRole("checkbox", { name: /Li e revisei a prévia acima/i }).click();
+    await clickText("Confirmar e abrir WhatsApp");
 
     await waitFor(() => expect(getWaUrl()).not.toBeNull(), { timeout: 3000 });
     const text = getWaUrl()!.searchParams.get("text") || "";
@@ -170,7 +171,8 @@ describe("Triagem V5 — TV não liga → COLETA", () => {
 
 
     await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i), { timeout: 3000 });
-    await clickText("Agendar agora");
+    await within(dialog()).getByRole("checkbox", { name: /Li e revisei a prévia acima/i }).click();
+    await clickText("Confirmar e abrir WhatsApp");
 
     await waitFor(() => expect(getWaUrl()).not.toBeNull(), { timeout: 3000 });
     const text = getWaUrl()!.searchParams.get("text") || "";

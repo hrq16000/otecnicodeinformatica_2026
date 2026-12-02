@@ -28,7 +28,7 @@ Reescrita completa do funil obrigatório de WhatsApp. Substitui o antigo `equipm
 - Categoria **"Outro"** (não mais "Outro / Só orçamento").
 - Urgência: **"Próximas 72 horas úteis — até 3 dias úteis"** / "Esta semana" / "Sem pressa" (removido "Hoje").
 - Evento temporal contextual: `quando_aconteceu` (queda/líquido/tela) vs `quando_comecou` (progressivo) vs `frequencia` (só intermitente).
-- CTA final: **"Agendar agora"**. Sem "Abrir WhatsApp/Finalizar/Enviar".
+- CTA final: **"Confirmar e abrir WhatsApp"**, habilitado somente após abrir a prévia e marcar a confirmação explícita.
 - Faixas de preço são estimativas informativas ("indício"/"possível"), nunca diagnóstico/reparo prometido.
 
 ## Robustez (causa raiz da tela de erro anterior)

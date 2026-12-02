@@ -6,6 +6,7 @@ import {
   type CtaBranch,
 } from "@/lib/editorialClusters";
 import { isEditorialApproved, getApprovedSlugs } from "@/lib/blogEditorialRegistry";
+import { whatsappLink } from "@/lib/whatsapp";
 
 /**
  * CTA editorial da Rodada 4F.
@@ -68,11 +69,12 @@ export function EditorialCta({
       ? "Verificar a modalidade adequada"
       : "Solicitar avaliação técnica";
 
+  const contexto =
+    branch === "pj"
+      ? `Olá! Li o conteúdo "${titulo}" e preciso de suporte de TI para a minha empresa.`
+      : `Olá! Li o conteúdo "${titulo}" e quero explicar o problema do meu equipamento.`;
+
   const abrirTriagem = () => {
-    const contexto =
-      branch === "pj"
-        ? `Olá! Li o conteúdo "${titulo}" e preciso de suporte de TI para a minha empresa.`
-        : `Olá! Li o conteúdo "${titulo}" e quero explicar o problema do meu equipamento.`;
     window.dispatchEvent(
       new CustomEvent("wa-funnel:open", {
         detail: { location: `blog/${slug}`, message: contexto },
@@ -95,16 +97,23 @@ export function EditorialCta({
         só é informado depois da avaliação técnica — nada é executado sem sua aprovação.
       </p>
       <div className="flex flex-col sm:flex-row gap-3">
-        <button
-          type="button"
-          onClick={abrirTriagem}
+        <a
+          href={whatsappLink(contexto)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(event) => {
+            event.preventDefault();
+            abrirTriagem();
+          }}
           data-editorial-cta={branch}
           data-cta-location={`blog/${slug}`}
+          data-wa-funnel="required"
+          data-wa-message={contexto}
           className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6 py-3 rounded-xl transition-colors"
         >
           <MessageSquare className="h-4 w-4" />
           {rotulo}
-        </button>
+        </a>
         <Link
           to={cluster.pilar}
           data-editorial-pilar={cluster.pilar}

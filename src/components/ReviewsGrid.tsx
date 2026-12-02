@@ -3,6 +3,7 @@ import { Star, MessageCircle, ShieldCheck, Truck, BadgeCheck, Clock } from "luci
 import { supabase } from "@/integrations/supabase/client";
 import { useAggregateRating } from "@/hooks/useAggregateRating";
 import { Button } from "@/components/ui/button";
+import { whatsappLink } from "@/lib/whatsapp";
 
 interface Review {
   id: string;
@@ -108,17 +109,25 @@ const TrustProofFallback = ({
 
         {whatsappCta && (
           <div className="text-center mt-8">
-            <Button
-              size="lg"
-              className="gap-2"
-              onClick={() =>
-                openFunnel(
-                  city ? `reviews_fallback_${city}` : "reviews_fallback",
-                )
-              }
-            >
-              <MessageCircle className="w-5 h-5" />
-              falar com o técnico pelo WhatsApp
+            <Button size="lg" className="gap-2" asChild>
+              <a
+                href={whatsappLink(city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta-location={city ? `reviews_fallback_${city}` : "reviews_fallback"}
+                data-wa-funnel="required"
+                data-wa-message={city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento."}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openFunnel(
+                    city ? `reviews_fallback_${city}` : "reviews_fallback",
+                    city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento.",
+                  );
+                }}
+              >
+                <MessageCircle className="w-5 h-5" />
+                falar com o técnico pelo WhatsApp
+              </a>
             </Button>
           </div>
         )}
@@ -283,17 +292,25 @@ export const ReviewsGrid = ({
 
         {whatsappCta && (
           <div className="text-center mt-8">
-            <Button
-              size="lg"
-              className="gap-2"
-              onClick={() =>
-                openFunnel(
-                  filter.city ? `reviews_grid_${filter.city}` : "reviews_grid",
-                )
-              }
-            >
-              <MessageCircle className="w-5 h-5" />
-              Quero o mesmo atendimento pelo WhatsApp
+            <Button size="lg" className="gap-2" asChild>
+              <a
+                href={whatsappLink(filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta-location={filter.city ? `reviews_grid_${filter.city}` : "reviews_grid"}
+                data-wa-funnel="required"
+                data-wa-message={filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento."}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openFunnel(
+                    filter.city ? `reviews_grid_${filter.city}` : "reviews_grid",
+                    filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento.",
+                  );
+                }}
+              >
+                <MessageCircle className="w-5 h-5" />
+                Quero o mesmo atendimento pelo WhatsApp
+              </a>
             </Button>
           </div>
         )}
