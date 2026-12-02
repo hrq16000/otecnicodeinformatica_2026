@@ -81,6 +81,7 @@ export function WhatsAppFunnelOnDemand() {
 
     const onClick = (event: MouseEvent) => {
       if (appWindow.__waFunnelBridgeReady) return;
+      if (event.type === "auxclick" && event.button !== 1) return;
       // O bootstrap inline já cancelou/enfileirou o clique: não duplicar a intenção.
       if (event.defaultPrevented) {
         if (appWindow.__waFunnelQueue?.length) request();
@@ -139,6 +140,7 @@ export function WhatsAppFunnelOnDemand() {
     }) as typeof window.open;
 
     document.addEventListener("click", onClick, true);
+    document.addEventListener("auxclick", onClick, true);
     window.addEventListener("wa-funnel:open", onOpen);
     window.addEventListener("hashchange", onHashChange);
     // A partir daqui o listener React já captura cliques; o bootstrap SSR pode parar.
@@ -147,6 +149,7 @@ export function WhatsAppFunnelOnDemand() {
     return () => {
       appWindow.__waFunnelBootstrapReady = false;
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("auxclick", onClick, true);
       window.removeEventListener("wa-funnel:open", onOpen);
       window.removeEventListener("hashchange", onHashChange);
       window.open = originalOpen;

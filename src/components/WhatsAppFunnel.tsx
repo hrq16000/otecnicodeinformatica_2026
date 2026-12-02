@@ -53,6 +53,7 @@ import {
 } from "@/lib/triagePreset";
 import { resolveCtaPageContext } from "@/lib/ctaPageContext";
 import { appendUtmsToUrl, captureUtmsFromUrl, readUtms } from "@/lib/utmCapture";
+import { TEMPO_VISITA_INICIAL_LABEL, VALOR_COLETA_MINIMO_LABEL } from "@/lib/precosConfig";
 import { geoSuggestion } from "@/lib/geoContext";
 import { getSessionId, recordSubmission } from "@/lib/funnelSubmission";
 import { TriageErrorBoundary } from "@/components/funnel/TriageErrorBoundary";
@@ -66,7 +67,6 @@ import {
   EQUIPMENTS,
   EMPTY_ANSWERS,
   CUSTOMER_TYPE_OPTIONS,
-  RECURRING_NOTICE,
   URGENCY_OPTIONS,
   getTriageWhatsappNumber,
   STORAGE_KEY,
@@ -625,6 +625,7 @@ export const WhatsAppFunnel = () => {
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (submittingRef.current) return;
+      if (e.type === "auxclick" && e.button !== 1) return;
       const target = e.target as HTMLElement | null;
       const a = target?.closest("a") as HTMLAnchorElement | null;
       if (!a) return;
@@ -648,6 +649,7 @@ export const WhatsAppFunnel = () => {
       openFunnel(loc, preset, a);
     };
     document.addEventListener("click", handler, true);
+    document.addEventListener("auxclick", handler, true);
 
     const evHandler = (e: Event) => {
       const detail = (e as CustomEvent<FunnelIntent>).detail || {};
@@ -687,6 +689,7 @@ export const WhatsAppFunnel = () => {
 
     return () => {
       document.removeEventListener("click", handler, true);
+      document.removeEventListener("auxclick", handler, true);
       window.removeEventListener("wa-funnel:open", evHandler as EventListener);
       (window as unknown as { __waFunnelBridgeReady?: boolean }).__waFunnelBridgeReady = false;
       window.open = originalOpen;
@@ -1139,7 +1142,7 @@ export const WhatsAppFunnel = () => {
                     ))}
                     {isRecurring(answers) && (
                       <p className="rounded-lg border border-border bg-card/50 p-2.5 text-xs leading-snug text-foreground/80">
-                        {RECURRING_NOTICE}
+                        A avaliação de demandas frequentes não contrata um plano de suporte. Escopo, disponibilidade e valores são definidos por solicitação, após avaliação e aprovação.
                       </p>
                     )}
                     <FunnelNav onBack={back} onNext={handleNext} canNext={canAdvance} blockedMessage={invalidMessage} />
@@ -1557,8 +1560,7 @@ const FallbackView = ({
 // Backward-compat export (componentes legados podem importar isto).
 export const TransparencyNote = ({ className = "" }: { className?: string }) => (
   <p className={`text-xs text-muted-foreground leading-relaxed ${className}`}>
-    📌 <strong>Transparência:</strong> Valor do atendimento inicial por WhatsApp. Visita técnica para PC/Notebook a partir de
-    {" "}R$ 99,99 (30 min) · coleta e entrega a partir de R$ 299,99.{" "}
+    📌 <strong>Transparência:</strong> Visita técnica inicial para PC/Notebook: a partir de R$ 99,99 para até {TEMPO_VISITA_INICIAL_LABEL}; coleta e entrega conforme modalidade, mínimo pré-aprovado de {VALOR_COLETA_MINIMO_LABEL}.{" "}
     <a href="/termos-e-condicoes" className="underline hover:text-foreground">Ver termos</a>
   </p>
 );

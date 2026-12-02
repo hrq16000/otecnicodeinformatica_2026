@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Send, Bot, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DOMPurify from "dompurify";
+import { commercialConfig } from "@/lib/config/commercial";
 import { SITE_DOMAIN } from "@/lib/siteConfig";
 import type { ConfirmedPcContext } from "@/components/WhatsAppFunnelOnDemand";
 
@@ -82,7 +83,7 @@ const chatFlow = {
 
   // ===== CLASSIFICAÇÃO POR COMPLEXIDADE =====
   triagem_lentidao: {
-    mensagem: `**Computador lento** — vamos classificar a complexidade:\n\n📋 **Perguntas rápidas:**\n• Há quanto tempo o equipamento está assim?\n• Qual a idade do equipamento?\n• Já tentou alguma solução?\n\n🟢 **Classificação provável: SIMPLES**\nGeralmente resolvido com limpeza de sistema, upgrade SSD ou otimização.\n\n**💰 Valores:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Upgrade SSD (mão de obra): a partir de R$ 80\n\nComo prefere ser atendido?`,
+    mensagem: `**Computador lento** — vamos classificar a complexidade:\n\n📋 **Perguntas rápidas:**\n• Há quanto tempo o equipamento está assim?\n• Qual a idade do equipamento?\n• Já tentou alguma solução?\n\n🟢 **Classificação provável: SIMPLES**\nGeralmente resolvido com limpeza de sistema, upgrade SSD ou otimização.\n\n**💰 Valores:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Upgrade SSD: orçamento após avaliação\n\nComo prefere ser atendido?`,
     opcoes: [
       { label: "Agendar visita presencial", proximo: "perguntas_obrigatorias" },
       { label: "Tentar suporte remoto", proximo: "suporte_remoto" },
@@ -106,7 +107,7 @@ const chatFlow = {
   },
 
   triagem_hardware_grave: {
-    mensagem: `**Equipamento não liga / reinicia** — isso pode ser:\n\n🟡 **Médio:** Fonte defeituosa, carregador ruim, memória solta\n🔴 **Complexo:** Placa mãe com curto, capacitor queimado, GPU danificada\n\n⚠️ **Importante:** Só o diagnóstico profissional diferencia um problema de R$ 100 de um de R$ 800.\n\n**💰 Diagnóstico:** ${VALOR_DIAGNOSTICO_LABEL} (abatido do reparo se aprovado)\n**Pré-aprovado:** até ${VALOR_COLETA_MINIMO_LABEL} (reparos dentro desse valor são executados automaticamente)\n\nComo prefere proceder?`,
+    mensagem: `**Equipamento não liga / reinicia** — isso pode ser:\n\n🟡 **Médio:** Fonte defeituosa, carregador ruim, memória solta\n🔴 **Complexo:** Placa mãe com curto, capacitor queimado, GPU danificada\n\n⚠️ **Importante:** Só o diagnóstico profissional diferencia um problema de R$ 100 de um de R$ 800.\n\n**💰 Diagnóstico:** ${VALOR_DIAGNOSTICO_LABEL} \n**Coleta:** mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}, conforme modalidade e aceite. Nenhum serviço é executado sem aprovação prévia do valor.\n\nComo prefere proceder?`,
     opcoes: [
       { label: "Visita diagnóstica no local", proximo: "perguntas_obrigatorias" },
       { label: "Coleta para bancada", proximo: "perguntas_coleta" },
@@ -114,7 +115,7 @@ const chatFlow = {
   },
 
   triagem_upgrade: {
-    mensagem: "**Upgrade de componentes:**\n\n🟢 **SIMPLES** — Instalação de SSD, memória RAM\n\n⚠️ **ATENÇÃO:** Instalar peças incompatíveis pode causar **curto-circuito** e danos permanentes. Sempre consulte um técnico antes de comprar.\n\n**💰 Mão de obra:**\n• Upgrade SSD: a partir de R$ 80\n• Upgrade RAM: a partir de R$ 60\n• Combo SSD + RAM: a partir de R$ 120\n\nPeças por conta do cliente ou fornecemos com nota fiscal.",
+    mensagem: "**Upgrade de componentes:**\n\n🟢 **SIMPLES** — Instalação de SSD, memória RAM\n\n⚠️ **ATENÇÃO:** Instalar peças incompatíveis pode causar **curto-circuito** e danos permanentes. Sempre consulte um técnico antes de comprar.\n\n**💰 Mão de obra:**\n• Upgrade SSD, RAM ou ambos: orçamento conforme compatibilidade, escopo e peças, com aprovação prévia.\n\nPeças por conta do cliente ou fornecemos com nota fiscal.",
     opcoes: [
       { label: "Agendar upgrade", proximo: "perguntas_obrigatorias" },
       { label: "Consultar compatibilidade antes", proximo: "whatsapp_upgrade" },
@@ -212,7 +213,7 @@ const chatFlow = {
 
   // ===== PERGUNTAS OBRIGATÓRIAS =====
   perguntas_obrigatorias: {
-    mensagem: `Para agendar, precisamos de algumas informações:\n\n📋 **Dados obrigatórios:**\n• Seu nome completo\n• Endereço com bairro e cidade\n• Marca e modelo do equipamento\n• Idade do equipamento (novo/usado)\n• Descrição detalhada do problema\n• Preferência de data/horário\n\n📸 **Se possível, envie também:**\n• Fotos ou vídeo do problema\n• Histórico de reparos anteriores\n\n**💰 Política:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Diagnóstico é pago e abatido do reparo\n• Não existe atendimento sem compromisso presencial`,
+    mensagem: `Para agendar, precisamos de algumas informações:\n\n📋 **Dados obrigatórios:**\n• Seu nome completo\n• Endereço com bairro e cidade\n• Marca e modelo do equipamento\n• Idade do equipamento (novo/usado)\n• Descrição detalhada do problema\n• Preferência de data/horário\n\n📸 **Se possível, envie também:**\n• Fotos ou vídeo do problema\n• Histórico de reparos anteriores\n\n**💰 Política:**\n• ${NOTA_VISITA_PRESENCIAL}\n• Diagnóstico é uma etapa paga, com valor e condições informados antes da execução\n• Não existe atendimento sem compromisso presencial`,
     opcoes: [
       { label: "Enviar dados pelo WhatsApp", proximo: "whatsapp_visita" },
     ]
@@ -234,14 +235,14 @@ const chatFlow = {
   },
 
   diagnostico_coleta: {
-    mensagem: `**Diagnóstico com Coleta**\n\n📋 **Como funciona:**\n• Buscamos seu equipamento em casa\n• Diagnóstico completo em laboratório\n• Reparos compatíveis dentro do mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}\n• Acima do mínimo = consultamos antes\n• Coleta + entrega inclusas\n\n⚠️ **Em caso de desistência:**\nTaxa de diagnóstico: ${VALOR_DIAGNOSTICO_LABEL}\n\n📸 **Precisamos de:** fotos/vídeo do defeito, marca e modelo, endereço completo.`,
+    mensagem: `**Diagnóstico com Coleta**\n\n📋 **Como funciona:**\n• Buscamos seu equipamento em casa\n• Diagnóstico completo em laboratório\n• Reparos compatíveis dentro do mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}\n• Acima do mínimo = consultamos antes\n• Coleta e entrega conforme região e tipo de equipamento\n\n⚠️ **Em caso de desistência:**\nTaxa de diagnóstico: ${VALOR_DIAGNOSTICO_LABEL}\n\n📸 **Precisamos de:** fotos/vídeo do defeito, marca e modelo, endereço completo.`,
     opcoes: [
       { label: "Agendar coleta pelo WhatsApp", proximo: "whatsapp_coleta" },
     ]
   },
 
   precos: {
-    mensagem: `**Tabela de Preços Resumida**\n\n💻 **Visita técnica:**\n${NOTA_VISITA_PRESENCIAL}\n\n🔧 **Formatação:** a partir de R$ 150\n🛡️ **Remoção de Vírus:** a partir de R$ 99,99\n💾 **Upgrade SSD:** a partir de R$ 80 (mão de obra)\n📦 **Diagnóstico com Coleta:** ${VALOR_DIAGNOSTICO_LABEL} (abatido do reparo)\n🖥️ **Suporte remoto:** ${REGRA_SUPORTE_REMOTO}\n\n⚠️ **NÃO existe atendimento sem compromisso presencial.** Estimativas via WhatsApp são aproximadas.`,
+    mensagem: `**Tabela de Preços Resumida**\n\n💻 **Visita técnica:**\n${NOTA_VISITA_PRESENCIAL}\n\n🔧 **Formatação:** a partir de R$ 150\n🛡️ **Remoção de Vírus:** a partir de R$ 99,99\n💾 **Upgrade SSD:** orçamento após avaliação\n📦 **Diagnóstico com Coleta:** ${VALOR_DIAGNOSTICO_LABEL}\n🖥️ **Suporte remoto:** ${REGRA_SUPORTE_REMOTO}\n\n⚠️ **NÃO existe atendimento sem compromisso presencial.** Estimativas via WhatsApp são aproximadas.`,
     opcoes: [
       { label: "Ver tabela completa no site", proximo: "link_precos" },
       { label: "Quero agendar um serviço", proximo: "tipo_equipamento" },
@@ -269,7 +270,7 @@ const chatFlow = {
   },
 
   duvida_diagnostico: {
-    mensagem: "**Por que o diagnóstico é pago?**\n\n🔍 O diagnóstico envolve:\n• Tempo técnico dedicado (30 min a várias horas)\n• Ferramentas profissionais (multímetro, fonte de teste, etc.)\n• Conhecimento especializado\n• Responsabilidade técnica\n\n💡 **Sem diagnóstico correto:**\n• Peças trocadas desnecessariamente\n• Risco de piorar o problema\n• Gasto duplo ou triplo\n\n✅ **O valor do diagnóstico é abatido do reparo** quando aprovado.",
+    mensagem: "**Por que o diagnóstico é pago?**\n\n🔍 O diagnóstico envolve:\n• Tempo técnico dedicado (30 min a várias horas)\n• Ferramentas profissionais (multímetro, fonte de teste, etc.)\n• Conhecimento especializado\n• Responsabilidade técnica\n\n💡 **Sem diagnóstico correto:**\n• Peças trocadas desnecessariamente\n• Risco de piorar o problema\n• Gasto duplo ou triplo\n\n✅ **O valor e as condições do diagnóstico são informados antes da execução.**",
     opcoes: [
       { label: "Entendi, quero agendar", proximo: "tipo_equipamento" },
       { label: "Ler mais no site", proximo: "link_diagnostico" },
@@ -285,7 +286,7 @@ const chatFlow = {
   },
 
   garantia: {
-    mensagem: "**A garantia é registrada por escrito, conforme o serviço executado.** ✅\n\n• Mão de obra: 90 dias sobre o ponto reparado\n• Peças: garantia do fabricante\n• Nota fiscal emitida\n\nSe tiver qualquer problema no período de garantia, voltamos sem custo adicional.",
+    mensagem: `**Garantia do serviço**\n\n${commercialConfig.policies.garantia}`,
     opcoes: [
       { label: "Quero agendar um serviço", proximo: "tipo_equipamento" },
       { label: "Falar com técnico", proximo: "whatsapp_geral" },
@@ -293,7 +294,7 @@ const chatFlow = {
   },
 
   pagamento: {
-    mensagem: "**Formas de pagamento aceitas:**\n\n• PIX (preferencial)\n• Dinheiro\n• Cartão de débito\n• Cartão de crédito\n• Faturado (empresas com contrato)\n\n💡 Pagamento após conclusão do serviço.",
+    mensagem: `**Formas de pagamento aceitas:**\n\n${commercialConfig.policies.pagamentos}\n\n${commercialConfig.policies.faturamento}`,
     opcoes: [
       { label: "Quero agendar um serviço", proximo: "tipo_equipamento" },
       { label: "Voltar ao início", proximo: "inicio" },

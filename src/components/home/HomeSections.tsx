@@ -286,7 +286,7 @@ export const HomeSections = () => {
                 Empresarial e profissional
               </h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                Estações de trabalho, rede e cabeamento, suporte técnico contínuo,
+                Estações de trabalho, rede e cabeamento, suporte técnico por demanda,
                 manutenção preventiva e resposta a urgências operacionais. A triagem
                 empresarial prioriza o que impede a equipe de trabalhar.
               </p>
@@ -301,7 +301,7 @@ export const HomeSections = () => {
                   <a href="/servicos/suporte-tecnico-empresarial" className="font-semibold text-accent hover:underline">
                     Suporte técnico empresarial
                   </a>{" "}
-                  — atendimento recorrente sob demanda.
+                  — diagnóstico e atendimento conforme a necessidade da equipe.
                 </li>
                 <li>
                   <a href="/servicos/redes-e-wifi" className="font-semibold text-accent hover:underline">

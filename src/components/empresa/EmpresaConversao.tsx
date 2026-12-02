@@ -157,7 +157,7 @@ const contextos = [
   },
   {
     titulo: "Rotinas com fechamento e período de pico",
-    desc: "Operações que concentram trabalho em datas fixas e não podem descobrir disco cheio ou máquina travada no dia do fechamento. Manutenção preventiva antes do pico, verificação de armazenamento e cópias, e prioridade combinada previamente no atendimento recorrente.",
+    desc: "Operações que concentram trabalho em datas fixas e não podem descobrir disco cheio ou máquina travada no dia do fechamento. Manutenção preventiva antes do pico, verificação de armazenamento e cópias, conforme avaliação e disponibilidade.",
   },
   {
     titulo: "Estações de trabalho pesadas",
@@ -169,7 +169,7 @@ const contextos = [
   },
   {
     titulo: "Operação pequena sem TI interna",
-    desc: "De duas a algumas dezenas de máquinas, sem ninguém responsável por informática. Chamado avulso quando algo para, ou acompanhamento recorrente com escopo e periodicidade definidos — nunca suporte ilimitado.",
+    desc: "De duas a algumas dezenas de máquinas, sem ninguém responsável por informática. Chamados avulsos quando algo para, com avaliação das demandas frequentes e definição do escopo de cada atendimento.",
   },
 ];
 

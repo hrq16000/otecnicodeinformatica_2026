@@ -2,7 +2,9 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { act, render, screen, cleanup, waitFor, within, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "@/lib/router-compat";
-import { WhatsAppFunnel } from "./WhatsAppFunnel";
+import { TransparencyNote, WhatsAppFunnel } from "./WhatsAppFunnel";
+import { commercialConfig } from "@/lib/config/commercial";
+import { WhatsAppFunnelOnDemand } from "./WhatsAppFunnelOnDemand";
 import { EMPTY_ANSWERS, STORAGE_KEY } from "@/lib/funnel/triageConfig";
 import { persist } from "@/lib/funnel/triageMachine";
 
@@ -201,6 +203,31 @@ describe("Triagem V5 — guard de submit", () => {
 });
 
 describe("CTA contextual — rota e intenção", () => {
+  it("exibe prazo e valor de visita alinhados à política comercial", () => {
+    render(<TransparencyNote />);
+    const note = screen.getByText(/Visita técnica inicial para PC\/Notebook/);
+    expect(note).toHaveTextContent(commercialConfig.presentialVisit.startingPriceLabel);
+    expect(note).toHaveTextContent(commercialConfig.presentialVisit.startingTimeLabel);
+    expect(note).toHaveTextContent(commercialConfig.collection.minimumLabel);
+    expect(note).not.toHaveTextContent("30 min");
+  });
+
+  it.each([false, true])("intercepta clique do meio do CTA antes do WhatsApp (carregado=%s)", async (loaded) => {
+    const preset = "Quero avaliar o conserto da minha TV.";
+    render(
+      <MemoryRouter>
+        <a href="https://wa.me/5500000000000" data-cta-location="tv_hero" data-wa-message={preset}>Avaliar TV</a>
+        {loaded ? <WhatsAppFunnel /> : <WhatsAppFunnelOnDemand />}
+      </MemoryRouter>,
+    );
+    const event = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
+    await act(async () => { screen.getByRole("link", { name: "Avaliar TV" }).dispatchEvent(event); });
+    expect(event.defaultPrevented).toBe(true);
+    await screen.findByRole("dialog");
+    expect(within(dialog()).getByText(preset)).toBeInTheDocument();
+    expect(getWaUrl()).toBeNull();
+  });
+
   it("preserva o CTA e aproveita o equipamento inequívoco da rota sem repetir a pergunta", async () => {
     window.history.replaceState(null, "", "/servicos/conserto-tv?utm_source=qa");
     renderFunnel();
