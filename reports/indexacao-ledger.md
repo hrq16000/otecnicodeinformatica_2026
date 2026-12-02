@@ -1,17 +1,17 @@
 # Ledger de indexação e desempenho
 
-Gerado em 2026-11-30T20:10:53.517Z · janela 2026-10-31 → 2026-11-27
+Gerado em 2026-12-02T04:20:05.822Z · janela 2026-11-02 → 2026-11-29
 
 - Google: INDISPONÍVEL — Credenciais ausentes (LOVABLE_API_KEY + GOOGLE_SEARCH_CONSOLE_API_KEY).
 - Bing: INDISPONÍVEL — BING_WEBMASTER_API_KEY ausente — métricas do Bing ficam UNKNOWN.
-- URLs curadas: 403 · inspecionadas: 0 · indexadas (PASS): 0
+- URLs curadas: 404 · inspecionadas: 0 · indexadas (PASS): 0
 - Impressões Google: UNKNOWN (Δ UNKNOWN) · cliques: UNKNOWN
 
 ## Segmentos
 
 | Segmento | URLs | Impressões | Cliques | Δ impressões | Com impressão |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| pilar | 18 | 0 | 0 | 0 | 0 |
+| pilar | 19 | 0 | 0 | 0 | 0 |
 | servico | 99 | 0 | 0 | 0 | 0 |
 | equipamento | 6 | 0 | 0 | 0 | 0 |
 | bairro | 95 | 0 | 0 | 0 | 0 |

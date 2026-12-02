@@ -1,14 +1,14 @@
 {
-  "geradoEm": "2026-11-30T20:10:53.517Z",
+  "geradoEm": "2026-12-02T04:20:05.822Z",
   "base": "",
   "janela": {
     "atual": {
-      "inicio": "2026-10-31",
-      "fim": "2026-11-27"
+      "inicio": "2026-11-02",
+      "fim": "2026-11-29"
     },
     "anterior": {
-      "inicio": "2026-10-03",
-      "fim": "2026-10-30"
+      "inicio": "2026-10-05",
+      "fim": "2026-11-01"
     }
   },
   "fontes": {
@@ -25,7 +25,7 @@
     }
   },
   "cobertura": {
-    "urlsCuradas": 403,
+    "urlsCuradas": 404,
     "inspecionadas": 0,
     "indexadas": 0,
     "percentualInspecionado": 0,
@@ -42,7 +42,7 @@
   "segmentos": [
     {
       "nome": "pilar",
-      "urls": 18,
+      "urls": 19,
       "impressoes": 0,
       "cliques": 0,
       "deltaImpressoes": 0,
@@ -383,6 +383,30 @@
     },
     {
       "path": "/atendimento-remoto",
+      "sitemap": "sitemap-main.xml",
+      "segmento": "pilar",
+      "google": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null,
+        "ctr": null,
+        "posicao": null,
+        "deltaImpressoes": null,
+        "deltaCliques": null,
+        "cobertura": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "ultimoRastreio": null,
+        "canonicalGoogle": null
+      },
+      "bing": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null
+      },
+      "consultas": []
+    },
+    {
+      "path": "/oferta-suporte-curitiba",
       "sitemap": "sitemap-main.xml",
       "segmento": "pilar",
       "google": {

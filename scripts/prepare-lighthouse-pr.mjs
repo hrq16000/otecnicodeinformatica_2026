@@ -4,7 +4,9 @@ import { join } from "node:path";
 
 const baseRef = process.env.GITHUB_BASE_REF || "main";
 const base = "origin/" + baseRef;
-const changedFiles = execFileSync("git", ["diff", "--name-only", base + "...HEAD"], {
+// O checkout de pull_request no Actions usa o merge commit como HEAD.
+// O diff base→HEAD evita depender de merge-base, que pode não existir em clones rasos.
+const changedFiles = execFileSync("git", ["diff", "--name-only", base, "HEAD"], {
   encoding: "utf8",
 })
   .split(/\r?\n/)
@@ -13,6 +15,7 @@ const changedFiles = execFileSync("git", ["diff", "--name-only", base + "...HEAD
 
 const routesByFile = new Map([
   ["src/routes/index.tsx", ["/"]],
+  ["src/lib/os/osPrehydration.ts", ["/ordem-de-servico"]],
   ["src/pages/Index.tsx", ["/"]],
   ["src/routes/problemas.tsx", ["/problemas"]],
   ["src/pages/problemas/ProblemasHub.tsx", ["/problemas"]],
@@ -45,12 +48,17 @@ const routesByFile = new Map([
 ]);
 
 function isDocumentationOrTest(file) {
-  return /^(docs|e2e)\//.test(file) ||
+  return /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(file) ||
+    /^(docs|e2e)\//.test(file) ||
     /^\.github\/workflows\//.test(file) ||
     /^\.lighthouseci/.test(file) ||
     /^scripts\/__tests__\//.test(file) ||
     /^(AGENTS\.md|README\.md|\.gitignore)$/.test(file) ||
     [
+      // Alterações do runner/dependências são validadas pelo build + verify, sem matriz global de páginas.
+      "package.json",
+      "package-lock.json",
+      "scripts/run-ts.mjs",
       "scripts/prepare-lighthouse-pr.mjs",
       "scripts/check-performance-budgets.mjs",
       "scripts/check-perf-regression.mjs",
@@ -88,7 +96,12 @@ for (const [device, source] of configFiles) {
   const sourceUrls = config.ci.collect.url;
   const selectedUrls = fullMatrix
     ? sourceUrls
-    : sourceUrls.filter((url) => selectedRoutes.has(new URL(url).pathname));
+    : [
+        ...sourceUrls.filter((url) => selectedRoutes.has(new URL(url).pathname)),
+        ...[...selectedRoutes]
+          .filter((route) => !sourceUrls.some((url) => new URL(url).pathname === route))
+          .map((route) => new URL(route, sourceUrls[0]).toString()),
+      ];
 
   if (selectedUrls.length === 0) {
     throw new Error("No Lighthouse URL matched the changed route scope for " + device + ".");
