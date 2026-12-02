@@ -24,11 +24,12 @@ export interface ExtracaoDoChat {
 }
 
 type Campo = "equipment" | "symptom" | "liga" | "tipo" | "urgency";
-type Origem = "route" | "chat";
+type Origem = "route" | "chat" | "user_confirmed";
 
 /**
  * Metadado transitório. Sem marca de origem, um valor preenchido é
- * considerado confirmado pelo visitante. Remover a marca ao confirmar.
+ * considerado confirmado pelo visitante. A confirmação explícita pode
+ * remover a marca provisória ou registrá-la como "user_confirmed".
  */
 export type ChatBridgeAnswers = TriageAnswers & {
   triagePreset?: {
@@ -57,7 +58,10 @@ export function applyChatExtraction(
   let originChanged = false;
 
   const podePreencher = (field: Campo, current?: string | null) =>
-    !current?.trim() || origins[field] === "route" || origins[field] === "chat";
+    origins[field] !== "user_confirmed" &&
+    (!current?.trim() ||
+      origins[field] === "route" ||
+      origins[field] === "chat");
 
   const marcar = (field: Campo, valueChanged: boolean) => {
     origins[field] = "chat";
@@ -145,7 +149,7 @@ export function firstMissingStep(answers: TriageAnswers): number {
 function limparResumo(text: string): string {
   return text
     .replace(/https?:\/\/\S+/gi, "[link removido]")
-    .replace(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi, "[e-mail removido]")
+    .replace(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi, "[email]")
     .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[documento removido]")
     .replace(
       /(?:\+55\s*)?(?:\(\d{2}\)\s*|\b\d{2}\s*)?\d{4,5}[-\s]?\d{4}\b/g,

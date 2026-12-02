@@ -19,6 +19,25 @@ function answers(overrides: Partial<TriageAnswers> = {}): TriageAnswers {
 }
 
 describe("chatBridge", () => {
+  it("aplica extração válida sobre estado vazio e marca origem chat", () => {
+    const current = answers();
+    const next = applyChatExtraction(current, {
+      equipment: "pc",
+      symptom: "virus-lentidao",
+      urgencia: "semana",
+    });
+    expect(next.equipment).toBe("pc");
+    expect(next.symptom).toBe("virus-lentidao");
+    expect(next.urgency).toBe("semana");
+    expect(next.triagePreset?.source).toBe("chat_ia");
+    expect(next.triagePreset?.fieldOrigins).toMatchObject({
+      equipment: "chat",
+      symptom: "chat",
+      urgency: "chat",
+    });
+    expect(current.equipment).toBeNull();
+  });
+
   it("aplica extração válida e pula identity/details somente quando completos", () => {
     const current = answers({
       customerType: "residential",
@@ -51,10 +70,10 @@ describe("chatBridge", () => {
   });
 
   it("ignora equipamento inválido e respectivos campos", () => {
-    const current = answers({ equipment: "pc" });
+    const current = answers({ equipment: "tv" });
     expect(
       applyChatExtraction(current, {
-        equipment: "tablet-inventado",
+        equipment: "tablet-falso",
         urgencia: "72h",
         symptom: "virus-lentidao",
         liga: "liga-normal",
@@ -76,6 +95,23 @@ describe("chatBridge", () => {
         liga: "liga-normal",
       }),
     ).toEqual(current);
+  });
+
+  it("preserva escolha explícita com origem user_confirmed sem cast", () => {
+    const current: ChatBridgeAnswers = {
+      ...answers({ equipment: "tv" }),
+      triagePreset: {
+        source: "user",
+        fieldOrigins: { equipment: "user_confirmed" },
+      },
+    };
+    const next = applyChatExtraction(current, {
+      equipment: "pc",
+      symptom: "virus-lentidao",
+    });
+    expect(next).toEqual(current);
+    expect(next.equipment).toBe("tv");
+    expect(next.triagePreset?.fieldOrigins?.equipment).toBe("user_confirmed");
   });
 
   it("troca pc provisório da rota por tv e limpa dependências pelo motor", () => {
@@ -168,7 +204,7 @@ describe("chatBridge", () => {
     });
     expect(next.fields.bairro).toBe("Bairro confirmado");
     expect(
-      applyChatExtraction(answers(), { localidade: "São José dos Pinhais" })
+      applyChatExtraction(answers(), { equipment: "pc", localidade: "Rua X" })
         .fields.bairro,
     ).toBeUndefined();
     expect(next.business).toEqual({});
@@ -232,6 +268,17 @@ describe("chatBridge", () => {
     );
     expect(next.symptom).toBe("Equipamento apresenta ruído e não responde.");
     expect(next.triagePreset?.source).toBe("chat_ia");
+  });
+
+  it("sanitiza PII no transcript para outro usando marcador [email]", () => {
+    const { answers: next } = prepareFunilForChat(
+      { equipment: "outro" },
+      "Email: teste@test.com Tel: 99999-9999",
+    );
+    expect(next.symptom).not.toContain("teste@test.com");
+    expect(next.symptom).not.toContain("99999-9999");
+    expect(next.symptom).toContain("[email]");
+    expect(next.finalNotes).toBe("");
   });
 
   it("não deixa identificadores comuns no resumo", () => {
