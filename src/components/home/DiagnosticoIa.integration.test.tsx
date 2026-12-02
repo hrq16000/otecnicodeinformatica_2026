@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WhatsAppFunnelOnDemand } from "@/components/WhatsAppFunnelOnDemand";
 import { MemoryRouter } from "@/lib/router-compat";
-import { CHAT_LOCATION, CHAT_SESSION_KEY, consumeChatIntent, openFunilComChat } from "@/lib/funnel/chatBridge";
+import { CHAT_LOCATION, CHAT_RESULT_KEY, CHAT_SESSION_KEY, consumeChatIntent, openFunilComChat } from "@/lib/funnel/chatBridge";
 import { EMPTY_ANSWERS, STORAGE_KEY } from "@/lib/funnel/triageConfig";
 import { loadPersisted, persist } from "@/lib/funnel/triageMachine";
 import { DiagnosticoIa } from "./DiagnosticoIa";
@@ -57,6 +57,10 @@ async function runDiagnostic() {
   fireEvent.change(screen.getByRole("textbox", { name: "Descreva o problema" }), { target: { value: relato } });
   fireEvent.click(screen.getByRole("button", { name: "Indicar serviço" }));
   const next = await screen.findByRole("button", { name: "Continuar para agendamento" });
+  await waitFor(() => expect(JSON.parse(sessionStorage.getItem(CHAT_RESULT_KEY) ?? "null")).toMatchObject({
+    description: relato, diagnosis: result.nome, category: result.servico,
+  }));
+  expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(next);
   return screen.findByRole("dialog", {}, { timeout: 5000 });
 }
@@ -95,6 +99,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(openSpy).not.toHaveBeenCalled();
     expect(loadPersisted(STORAGE_KEY)?.finalNotes).toContain(relato);
     expect(sessionStorage.getItem(CHAT_SESSION_KEY)).toBeNull();
+    expect(sessionStorage.getItem(CHAT_RESULT_KEY)).toBeNull();
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(relato);
 
     fireEvent.change(within(dialog).getByLabelText(/Faixa de distância/i), { target: { value: "f1" } });

@@ -30,6 +30,10 @@ export function DiagnosticoIa() {
       const r = await sugerir({ data: { descricao: textoAnalisado } });
       setDescricaoAnalisada(textoAnalisado);
       setRes(r);
+      // Persist before any continuation; this does not open the modal or send data.
+      void import("@/lib/funnel/chatBridge").then(({ saveChatResult, extractDiagnosticChat }) => {
+        saveChatResult(extractDiagnosticChat(r, textoAnalisado), textoAnalisado);
+      }).catch(() => {});
       // Grava a descrição em /admin/funnel (best-effort, sem bloquear a tela).
       import("@/lib/funnelSubmission").then(({ recordSubmission, getSessionId }) =>
         recordSubmission({
@@ -59,7 +63,13 @@ export function DiagnosticoIa() {
         <form onSubmit={enviar} className="mt-6 space-y-3">
           <Textarea
             value={descricao}
-            onChange={(e) => { setDescricao(e.target.value); setRes(null); }}
+            onChange={(e) => {
+              setDescricao(e.target.value);
+              if (res) {
+                setRes(null);
+                void import("@/lib/funnel/chatBridge").then(({ clearChatResult }) => clearChatResult()).catch(() => {});
+              }
+            }}
             disabled={carregando}
             maxLength={1200}
             rows={4}

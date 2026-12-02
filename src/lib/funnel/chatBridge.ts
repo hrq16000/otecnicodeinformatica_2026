@@ -10,6 +10,7 @@ import {
 
 export const CHAT_LOCATION = "home_diagnostico_ia";
 export const CHAT_SESSION_KEY = "wa-funnel:chat-intent:v1";
+export const CHAT_RESULT_KEY = "wa-funnel:chat-result:v1";
 const TTL = 30 * 60 * 1000;
 
 /** Chat extraction is untrusted input, never a quote or consent. */
@@ -221,6 +222,26 @@ export function extractDiagnosticChat(result: DiagnosticoIa, description: string
 type ChatIntent = { path: string; savedAt: number; extraction: ChatExtraction };
 let pending: ChatIntent | null = null;
 
+/** Diagnostic result is saved immediately, even before the Continue click.
+ * A separate key prevents a completed diagnosis from opening the modal by itself. */
+export function saveChatResult(extraction: ChatExtraction, transcriptResumido: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(CHAT_RESULT_KEY, JSON.stringify({
+      path: window.location.pathname,
+      savedAt: Date.now(),
+      description: bounded(transcriptResumido),
+      diagnosis: bounded(extraction.diagnosis, 200),
+      category: bounded(extraction.category, 100),
+    }));
+  } catch { /* storage unavailable; explicit click still works in memory */ }
+}
+
+export function clearChatResult(): void {
+  if (typeof window === "undefined") return;
+  try { window.sessionStorage.removeItem(CHAT_RESULT_KEY); } catch { /* optional storage */ }
+}
+
 /** One explicit click; only the intent marker reaches the lazy bridge.
  * The transcript remains session-local until canonical reviewed submission. */
 export function openFunilComChat(extraction: ChatExtraction, transcriptResumido: string): void {
@@ -256,6 +277,7 @@ export function consumeChatIntent(): ChatExtraction | null {
   if (!intent || intent.path !== window.location.pathname ||
       !Number.isFinite(intent.savedAt) || Date.now() - intent.savedAt > TTL ||
       intent.savedAt > Date.now() || !intent.extraction || typeof intent.extraction !== "object") return null;
+  clearChatResult(); // canonical persisted answers now own the transcript
   return intent.extraction;
 }
 

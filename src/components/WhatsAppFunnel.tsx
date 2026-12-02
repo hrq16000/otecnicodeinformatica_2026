@@ -99,7 +99,7 @@ import {
 } from "@/lib/funnel/triageMachine";
 import { setErrorContext } from "@/lib/errorReporter";
 import {
-  applyChatExtraction, catalogSymptom, CHAT_LOCATION, consumeChatIntent,
+  applyChatExtraction, catalogSymptom, CHAT_LOCATION, clearChatResult, consumeChatIntent,
   firstMissingStep, generateWhatsAppLink,
 } from "@/lib/funnel/chatBridge";
 
@@ -479,6 +479,8 @@ export const WhatsAppFunnel = () => {
   const reset = useCallback(() => {
     clearTimers();
     isTransitioning.current = false;
+    chatDescriptionRef.current = "";
+    clearChatResult();
     commit(EMPTY_ANSWERS);
     clearPersisted(STORAGE_KEY);
     clearDeepLinkContext();
