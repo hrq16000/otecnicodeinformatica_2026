@@ -88,3 +88,34 @@
 - **Relatórios antigos:** 145 arquivos rastreados em .lighthouseci somavam 173.805.881 bytes (aprox. 174 MB). Remover do Git, ignorar .lighthouseci*/ e limpar antes da coleta. Evidências permanecem nos artifacts do Actions.
 - **Lighthouse PR:** manter as assertions oficiais e 3 execuções, mas coletar apenas a rota alterada; alterações compartilhadas/não mapeadas continuam com matriz completa. PRs só de docs/CI usam Home como smoke. Checkout raso/partial clone evita baixar blobs históricos não necessários.
 - **Estado:** PR #481 atualizada com a base f24df67 e estas conciliações; aguardar gates antes de merge. Publicação Lovable e smoke da rota oficial permanecem pendentes.
+
+## 02/12/2026 — Frente 4: governança, SEO e similaridade local
+
+- **Checkpoint:** OTI-GIT-F4-GOV-SEO-HOMOLOG-20261202. Base consultada e confirmada por Git: `b245980b92866ab8c8e716ee7667f9d2f80e6ec2` (merge #478).
+- **Produção observada:** `/build-version.json` informa `b245980` (build 2026-12-02T05:01:09.901Z); landing Curitiba acessível, canonical próprio, robots index/follow e seis blocos JSON-LD no DOM. CTA hero abre triagem na origem. Header/footer ainda não têm data-wa-funnel/message contextuais; homologação integral depende das frentes #493/#484/#489. QA nos três viewports ainda não comprovada.
+- **Integradas, conforme registro das PRs:** #442 `502d94bb`, #443 `e84c4642`, #481 `f7e11399`, #478 `b245980b`, #486 `cbb276ae`, #488 `48853c0d` (os dois últimos têm CI próprio verde; reconferir ancestralidade e deltas no SHA consolidado).
+- **Inventário de entrada:** nove PRs abertas, não 14. Destino técnico abaixo, sem encerramento/merge prematuro. Nenhum trabalho exclusivo descartado.
+
+| PR | Classificação | Evidência e destino |
+| --- | --- | --- |
+| #451 | Necessita correção | 1 documento, 145 commits atrás; CI 44092731452 falhou no orçamento Lighthouse e shards. Recuperar apenas protocolo, conciliar só com regras atuais e validar. |
+| #456 | Necessita correção | Documentação/AGENTS, 145 atrás; CI 44205963971 e Security 44205963972 falharam (audit high/critical). Rebase/reconciliação sem reintroduzir dependências antigas. |
+| #460 | Necessita correção | Draft; 3 arquivos, 144 atrás; CI 44971917127 falhou em saúde de indexação, servidor E2E e Lighthouse. Preservar apenas referências úteis específicas desta marca. |
+| #447 | Necessita correção | 87 linhas na Home, 188 atrás; CI 43980616878 falhou em regressão visual e budgets. Conferir consulta histórica, links e CTA contextual frente à Home atual, sem recriar blocos duplicados. |
+| #429 | Necessita correção | Draft, 18 arquivos, 278 atrás; mistura conteúdo, testes e workflow. Sem runs no HEAD 48e7b174. Separar revisão dos guias e conciliar CI/inventário/FAQ antes de homologar. |
+| #476 | Necessita correção | Código administrativo de OS ainda exclusivo; CI 46356860029 cancelado, embora unit/build/E2E principal/Lighthouse verdes. Reconciliar sobre base atual sem mexer no banco. |
+| #484 | Necessita correção | CI 46811252363 cancelado; sobreposição #489/#493. Preservar gate a11y e deltas exclusivos após conciliação. |
+| #489 | Necessita correção | Divergida e sem runs no HEAD 03974123. Dependências do funil #493 e oferta #484; preservar SEO/E-E-A-T e privacidade. |
+| #493 | Necessita correção | CI 46813451641: unit/build passaram, E2E falhou e Lighthouse cancelou. Corrigir sem alterar snapshots/limites. |
+
+- **Causa comprovada no clone da main:** TanStack/Nitro não garante HTML estático por rota no dist; scripts programático e cruzado, executados contra diretório vazio, retornaram código 0 e zero páginas/pares. O workflow diário tampouco iniciava um servidor SSR ou explicitava indexação; regressão local sem --strict apenas informava a falha.
+- **Correção isolada:** branch `fix/oti-f4-local-similarity-ssr-20261202`. Usa harness SSR existente em uma instância, exige cobertura mínima do inventário/manifesto, bloqueia ausência de HTML/conteúdo e noindex indevido, preserva todos os limiares (programático 0,70/0,80/0,90; cruzado 0,50/0,62; Jaccard 5-gramas) e torna a regressão diária estrita. Não modifica copy, canonicals, schema, sitemap, preços, banco ou gates Lighthouse. Testes isolados 5/5 (fixtures HTML e servidor HTTP local; ainda não são QA do portal real).
+- **Feito:** triagem do backlog e reprodução do falso verde; patch e testes focados. **Em andamento:** CI automático da micro-PR e validação do conteúdo SSR real; **pendente:** reconciliação individual das PRs, causa dos demais monitores por logs agendados, healthcheck de produção e QA 390/768/1440. Não alterar thresholds, snapshots nem disparar reruns manuais. Nenhum Max Mode ou envio real de WhatsApp.
+
+
+## Frente 4 — recuperação de navegação de erros e saneamento (02/12/2026)
+- **Feito/integrado:** #451 protocolo `f21e6031`; #500 governança `6179163d`, confirma absorção de #456 (encerrada sem merge); #498 F3 CI docs-only `5c3d92e7`; #496 similaridade local/landmarks `ec9689bc06df166ecbec19cee4d463eb403e065f` (unit, build, E2E, Lighthouse, Security e gates locais completos verdes — CI 46815935501). Sem alterar thresholds. Não deduzir publicação de merge.
+- **Em andamento:** #506, base `ec9689bc06df166ecbec19cee4d463eb403e065f`, branch `fix/oti-f4-error-recovery-20261202`: 404 e 500 de recuperação, navegação nativa, SSR noindex/nofollow, sem schema, sem popups ou CTA flutuante no erro; preservar consentimento. Contrato e evidência em [ERROR_RECOVERY_CONTRACT.md](ERROR_RECOVERY_CONTRACT.md); testes do HTML independente 6/6 viewports, sem JS, destinos simulados. CI completo e QA do aplicativo pendentes; revalidar a base antes de merge.
+- **Bloqueado:** #503/497 por Lighthouse mobile em /oferta-suporte-curitiba: 4593/4573 ms > 3500 ms. Unit/build/Security e gates locais verdes; não inferir regressão causada por PR documental/script-only nem forçar aprovação. #501 F2 e #499/#502 F1 preservadas para suas validações; #504 F3 CI e #505 documentação paralela sem sobrescrever. #429/#460 necessitam reconciliação editorial/skills seletiva; #447/#484/#489/#493 e #476 dependem de substituições reais verificadas, não fechar por idade.
+- **Produção:** navegador em /build-version.json observou `6179163` (buildTime 2026-12-02T05:36:54.074Z); /rota-inexistente-001 ainda UI antiga, dois schemas institucionais no DOM e pop-up/assistente competindo. A nova recuperação NÃO publicada. Verificar SHA, HTTP, metadados e QA efetivo após CI e publicação normal. Nenhum Lovable Max, rerun manual ou envio de WhatsApp.
+- **Checkpoint:** `OTI-F4-ERROR-RECOVERY-PR506-CI-PENDING-20261202`; não emitir fechamento master OK/0 rodadas.

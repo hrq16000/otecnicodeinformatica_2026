@@ -23,6 +23,7 @@ export interface JsonLdCollectorEntry {
 
 export interface JsonLdCollector {
   entries: JsonLdCollectorEntry[];
+  suppressed?: boolean;
 }
 
 export const JsonLdCollectorContext = createContext<JsonLdCollector | null>(null);
@@ -38,7 +39,7 @@ export function useJsonLdCollector() {
 /** Emite um <script> por slot, mantendo o de maior prioridade. */
 export function JsonLdSsrSink() {
   const collector = useContext(JsonLdCollectorContext);
-  if (!collector || collector.entries.length === 0) return null;
+  if (!collector || collector.suppressed || collector.entries.length === 0) return null;
 
   const vencedores = new Map<string, JsonLdCollectorEntry>();
   for (const entry of collector.entries) {
