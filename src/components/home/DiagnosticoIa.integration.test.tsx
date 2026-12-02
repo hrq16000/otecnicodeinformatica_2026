@@ -99,7 +99,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(openSpy).not.toHaveBeenCalled();
     expect(loadPersisted(STORAGE_KEY)?.finalNotes).toContain(relato);
     expect(sessionStorage.getItem(CHAT_SESSION_KEY)).toBeNull();
-    expect(sessionStorage.getItem(CHAT_RESULT_KEY)).toBeNull();
+    expect(JSON.parse(sessionStorage.getItem(CHAT_RESULT_KEY) ?? "null")).toMatchObject({ description: relato });
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(relato);
 
     fireEvent.change(within(dialog).getByLabelText(/Faixa de distância/i), { target: { value: "f1" } });
@@ -121,6 +121,24 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(message).toContain("Diagnóstico provável (IA)");
     expect(mock.record).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(relato);
+  });
+
+  it("recupera diagnóstico após reload sem repetir IA ou registro e mantém revisão obrigatória", async () => {
+    const first = render(<MemoryRouter><DiagnosticoIa /></MemoryRouter>);
+    fireEvent.change(screen.getByRole("textbox", { name: "Descreva o problema" }), { target: { value: relato } });
+    fireEvent.click(screen.getByRole("button", { name: "Indicar serviço" }));
+    await screen.findByRole("button", { name: "Continuar para agendamento" });
+    first.unmount();
+    render(<MemoryRouter><DiagnosticoIa /><WhatsAppFunnelOnDemand /></MemoryRouter>);
+    const next = await screen.findByRole("button", { name: "Continuar para agendamento" });
+    expect(screen.getByRole("textbox", { name: "Descreva o problema" })).toHaveValue(relato);
+    expect(mock.server).toHaveBeenCalledTimes(1);
+    expect(mock.record).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(next);
+    await screen.findByRole("dialog");
+    expect(loadPersisted(STORAGE_KEY)?.symptom).toBe("nao-liga-placa");
+    expect(openSpy).not.toHaveBeenCalled();
   });
 
   it("intenção guarda apenas dados na sessão, sem transcript no evento ou URL", () => {

@@ -10,7 +10,8 @@ import {
 
 export const CHAT_LOCATION = "home_diagnostico_ia";
 export const CHAT_SESSION_KEY = "wa-funnel:chat-intent:v1";
-export const CHAT_RESULT_KEY = "wa-funnel:chat-result:v1";
+export const CHAT_RESULT_KEY = "triage_data";
+const LEGACY_CHAT_RESULT_KEY = "wa-funnel:chat-result:v1";
 const TTL = 30 * 60 * 1000;
 
 /** Chat extraction is untrusted input, never a quote or consent. */
@@ -151,13 +152,13 @@ export function applyChatExtraction(
     : undefined;
   const category = bounded(extraction.category, 100);
   const notes = [
-    "Olá! Fiz a triagem no site.",
+    "🛠️ *Solicitação via Triagem IA - Site*",
     description && !(next.equipment === "outro" && next.symptom === description)
-      ? `Sintoma: ${description}` : "",
-    diagnosis ? `Diagnóstico provável (IA): ${diagnosis}` : "",
+      ? `• *Sintoma relatado:* ${description}` : "",
+    diagnosis ? `• Diagnóstico provável (IA): ${diagnosis}` : "",
     category && /^[a-z0-9-]+$/.test(category) ? `Categoria indicada: ${category}` : "",
-    priority ? `Nível de urgência estimado (IA): ${priority}` : "",
-    "Gostaria de agendar o atendimento.",
+    priority ? `• Nível de urgência estimado (IA): ${priority}` : "",
+    "Gostaria de confirmar o diagnóstico e agendar o atendimento.",
   ].filter(Boolean).join("\n");
   if ((description || diagnosis) && !next.finalNotes.includes(notes)) {
     next = { ...next, finalNotes: [next.finalNotes, notes].filter(Boolean).join("\n\n") };
@@ -222,24 +223,92 @@ export function extractDiagnosticChat(result: DiagnosticoIa, description: string
 type ChatIntent = { path: string; savedAt: number; extraction: ChatExtraction };
 let pending: ChatIntent | null = null;
 
-/** Diagnostic result is saved immediately, even before the Continue click.
- * A separate key prevents a completed diagnosis from opening the modal by itself. */
-export function saveChatResult(extraction: ChatExtraction, transcriptResumido: string): void {
-  if (typeof window === "undefined") return;
+export type CompletedChatResult = {
+  version: 1;
+  path: string;
+  savedAt: number;
+  description: string;
+  diagnosis: string;
+  category: string;
+  extraction: ChatExtraction;
+  diagnostic?: DiagnosticoIa;
+};
+
+/** Keep only bounded inputs needed to resume the same session. The canonical
+ * machine validates the actual catalog/combination again when opening. */
+function boundedExtraction(value: ChatExtraction, transcript: string): ChatExtraction {
+  const fields = Object.fromEntries(Object.entries(value.fields ?? {}).slice(0, 32)
+    .filter(([key, val]) => /^[a-zA-Z0-9_-]{1,80}$/.test(key) && typeof val === "string")
+    .map(([key, val]) => [key, bounded(val, 1200)]));
+  return {
+    customerType: bounded(value.customerType, 32),
+    equipment: bounded(value.equipment, 80) || undefined,
+    symptom: bounded(value.symptom) || undefined,
+    fields,
+    urgency: bounded(value.urgency, 80),
+    description: bounded(transcript || value.description),
+    diagnosis: bounded(value.diagnosis, 200),
+    category: bounded(value.category, 100),
+    estimatedUrgency: bounded(value.estimatedUrgency, 20),
+  };
+}
+
+function safeDiagnostic(value: unknown, category: string): DiagnosticoIa | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const d = value as DiagnosticoIa;
+  if (!category || !/^[a-z0-9-]+$/.test(category) || d.servico !== category ||
+      d.href !== `/servicos/${category}` ||
+      !["remoto", "domicilio", "coleta"].includes(d.modalidade) ||
+      !["baixa", "media", "alta"].includes(d.urgencia) ||
+      !bounded(d.nome, 200)) return undefined;
+  return {
+    servico: d.servico, href: d.href, nome: bounded(d.nome, 200),
+    motivo: bounded(d.motivo), verificacaoSegura: bounded(d.verificacaoSegura),
+    modalidade: d.modalidade, urgencia: d.urgencia,
+  };
+}
+
+/** Diagnosis is saved before Continuar. No modal opens merely by completing
+ * the chat; a restored diagnosis is only resumed on an explicit click. */
+export function saveChatResult(
+  extraction: ChatExtraction, transcriptResumido: string, diagnostic?: DiagnosticoIa,
+): CompletedChatResult | null {
+  if (typeof window === "undefined") return null;
+  const data = boundedExtraction(extraction, transcriptResumido);
+  const result: CompletedChatResult = {
+    version: 1, path: window.location.pathname, savedAt: Date.now(),
+    description: bounded(data.description), diagnosis: bounded(data.diagnosis, 200),
+    category: bounded(data.category, 100), extraction: data,
+    diagnostic: safeDiagnostic(diagnostic, bounded(data.category, 100)),
+  };
+  try { window.sessionStorage.setItem(CHAT_RESULT_KEY, JSON.stringify(result)); } catch { /* optional storage */ }
+  return result;
+}
+
+export function readChatResult(): CompletedChatResult | null {
+  if (typeof window === "undefined") return null;
   try {
-    window.sessionStorage.setItem(CHAT_RESULT_KEY, JSON.stringify({
-      path: window.location.pathname,
-      savedAt: Date.now(),
-      description: bounded(transcriptResumido),
-      diagnosis: bounded(extraction.diagnosis, 200),
-      category: bounded(extraction.category, 100),
-    }));
-  } catch { /* storage unavailable; explicit click still works in memory */ }
+    const raw = window.sessionStorage.getItem(CHAT_RESULT_KEY);
+    if (!raw) return null;
+    const result = JSON.parse(raw) as CompletedChatResult;
+    if (!result || result.version !== 1 || result.path !== window.location.pathname ||
+        !Number.isFinite(result.savedAt) || result.savedAt > Date.now() ||
+        Date.now() - result.savedAt > TTL ||
+        !result.extraction || typeof result.extraction !== "object" ||
+        !bounded(result.description)) return null;
+    const extraction = boundedExtraction(result.extraction, result.description);
+    return { ...result, extraction, description: bounded(extraction.description),
+      diagnosis: bounded(extraction.diagnosis, 200), category: bounded(extraction.category, 100),
+      diagnostic: safeDiagnostic(result.diagnostic, bounded(extraction.category, 100)) };
+  } catch { return null; }
 }
 
 export function clearChatResult(): void {
   if (typeof window === "undefined") return;
-  try { window.sessionStorage.removeItem(CHAT_RESULT_KEY); } catch { /* optional storage */ }
+  try {
+    window.sessionStorage.removeItem(CHAT_RESULT_KEY);
+    window.sessionStorage.removeItem(LEGACY_CHAT_RESULT_KEY);
+  } catch { /* optional storage */ }
 }
 
 /** One explicit click; only the intent marker reaches the lazy bridge.
@@ -277,7 +346,7 @@ export function consumeChatIntent(): ChatExtraction | null {
   if (!intent || intent.path !== window.location.pathname ||
       !Number.isFinite(intent.savedAt) || Date.now() - intent.savedAt > TTL ||
       intent.savedAt > Date.now() || !intent.extraction || typeof intent.extraction !== "object") return null;
-  clearChatResult(); // canonical persisted answers now own the transcript
+  // Keep the completed card recoverable until explicit reset or successful handoff.
   return intent.extraction;
 }
 

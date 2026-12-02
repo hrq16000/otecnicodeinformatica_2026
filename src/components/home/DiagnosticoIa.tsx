@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
@@ -19,21 +19,61 @@ export function DiagnosticoIa() {
   const [res, setRes] = useState<Resultado | null>(null);
   const [descricaoAnalisada, setDescricaoAnalisada] = useState("");
 
+  const interacted = useRef(false);
+
+  useEffect(() => {
+    let disposed = false;
+    let loading = false;
+    let initialEvent: Event | undefined;
+    let cleanup: (() => void) | undefined;
+    // Do not fetch the triage catalog on the first paint of a new visit.
+    // Bootstrap only for a saved session or an actual completed-chat event.
+    const loadBridge = (event?: Event) => {
+      if (event) initialEvent = event;
+      if (loading) return;
+      loading = true;
+      void import("@/lib/funnel/ai-funnel-bridge.js").then(({ installAiFunnelBridge }) => {
+        if (disposed) return;
+        window.removeEventListener("chat:triage-completed", loadBridge);
+        cleanup = installAiFunnelBridge((saved, restored) => {
+          if ((restored && interacted.current) || !saved.diagnostic) return;
+          setDescricao(saved.description);
+          setDescricaoAnalisada(saved.description);
+          setRes(saved.diagnostic);
+        }, initialEvent);
+        initialEvent = undefined;
+      }).catch(() => { loading = false; });
+    };
+    window.addEventListener("chat:triage-completed", loadBridge);
+    try {
+      if (window.sessionStorage.getItem("triage_data")) loadBridge();
+    } catch { /* current chat remains usable if storage is blocked */ }
+    return () => {
+      disposed = true;
+      window.removeEventListener("chat:triage-completed", loadBridge);
+      cleanup?.();
+    };
+  }, []);
+
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     if (descricao.trim().length < 10 || carregando) return;
+    interacted.current = true;
     setCarregando(true);
     setErro(null);
     setRes(null);
     try {
       const textoAnalisado = descricao.trim();
       const r = await sugerir({ data: { descricao: textoAnalisado } });
+      // Persist before displaying Continue; this does not open the modal.
+      await Promise.all([
+        import("@/lib/funnel/chatBridge"),
+        import("@/lib/funnel/ai-funnel-bridge.js"),
+      ]).then(([{ extractDiagnosticChat }, { publishCompletedTriage }]) => {
+        publishCompletedTriage(extractDiagnosticChat(r, textoAnalisado), textoAnalisado, r);
+      }).catch(() => {});
       setDescricaoAnalisada(textoAnalisado);
       setRes(r);
-      // Persist before any continuation; this does not open the modal or send data.
-      void import("@/lib/funnel/chatBridge").then(({ saveChatResult, extractDiagnosticChat }) => {
-        saveChatResult(extractDiagnosticChat(r, textoAnalisado), textoAnalisado);
-      }).catch(() => {});
       // Grava a descrição em /admin/funnel (best-effort, sem bloquear a tela).
       import("@/lib/funnelSubmission").then(({ recordSubmission, getSessionId }) =>
         recordSubmission({
@@ -64,6 +104,7 @@ export function DiagnosticoIa() {
           <Textarea
             value={descricao}
             onChange={(e) => {
+              interacted.current = true;
               setDescricao(e.target.value);
               if (res) {
                 setRes(null);
@@ -99,8 +140,13 @@ export function DiagnosticoIa() {
                 data-cta-location="home_diagnostico_ia"
                 onClick={async () => {
                   try {
-                    const { extractDiagnosticChat, openFunilComChat } = await import("@/lib/funnel/chatBridge");
-                    openFunilComChat(extractDiagnosticChat(res, descricaoAnalisada), descricaoAnalisada);
+                    const [{ extractDiagnosticChat }, { continueTriage }] = await Promise.all([
+                      import("@/lib/funnel/chatBridge"),
+                      import("@/lib/funnel/ai-funnel-bridge.js"),
+                    ]);
+                    if (!continueTriage(extractDiagnosticChat(res, descricaoAnalisada), descricaoAnalisada)) {
+                      setErro("Não foi possível recuperar a triagem. Tente novamente.");
+                    }
                   } catch {
                     setErro("Não foi possível abrir a triagem. Tente continuar novamente.");
                   }

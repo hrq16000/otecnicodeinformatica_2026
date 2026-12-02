@@ -98,9 +98,10 @@ import {
   validateStep,
 } from "@/lib/funnel/triageMachine";
 import { setErrorContext } from "@/lib/errorReporter";
+import { buildWhatsAppLink, scrollToFunnelStep } from "@/lib/funnel/ai-funnel-bridge.js";
 import {
   applyChatExtraction, catalogSymptom, CHAT_LOCATION, clearChatResult, consumeChatIntent,
-  firstMissingStep, generateWhatsAppLink,
+  firstMissingStep,
 } from "@/lib/funnel/chatBridge";
 
 
@@ -577,6 +578,10 @@ export const WhatsAppFunnel = () => {
 
   }, [clearTimers]);
 
+  useEffect(() => {
+    if (open && originLocation === CHAT_LOCATION) scrollToFunnelStep();
+  }, [open, originLocation, step]);
+
   // Esconde botões flutuantes / rodapé WhatsApp enquanto o modal está aberto.
   useEffect(() => {
     if (open) document.body.setAttribute("data-triage-open", "1");
@@ -899,7 +904,7 @@ export const WhatsAppFunnel = () => {
         trackFunnelBlocked("insert_failed", answers.equipment);
       }
 
-      const url = generateWhatsAppLink({ message: finalMessage, reviewConfirmed: true }, getTriageWhatsappNumber());
+      const url = buildWhatsAppLink({ message: finalMessage, reviewConfirmed: true }, getTriageWhatsappNumber());
       appendUtms(url);
 
       trackFunnelSubmit({
@@ -939,6 +944,7 @@ export const WhatsAppFunnel = () => {
         setFallback({ message: finalMessage, url: url.toString() });
       } else {
         clearPersisted(STORAGE_KEY);
+        clearChatResult();
         clearDeepLinkContext();
         trackTriagePreview("confirm", { equipamento: answers.equipment || undefined });
         setOpen(false);
@@ -1036,7 +1042,7 @@ export const WhatsAppFunnel = () => {
         </DialogHeader>
 
         {/* Conteúdo rolável */}
-        <div className="max-h-[calc(92dvh-8.5rem)] overflow-y-auto px-4 py-4 sm:px-5">
+        <div data-chat-step-scroll className="max-h-[calc(92dvh-8.5rem)] overflow-y-auto px-4 py-4 sm:px-5">
           <TriageErrorBoundary onReset={reset}>
             {fallback ? (
               <FallbackView
