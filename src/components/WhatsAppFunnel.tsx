@@ -289,7 +289,7 @@ export const WhatsAppFunnel = () => {
       route: rules.route,
       coleta,
     }),
-    [answers, presetMessage, rules.route, coleta],
+    [open, answers, presetMessage, rules.route, coleta],
   );
   const canAdvance = useMemo(() => validateStep(step, answers).ok, [step, answers]);
   const steps = useMemo(() => getSteps(answers), [answers]);
@@ -751,7 +751,7 @@ export const WhatsAppFunnel = () => {
   // Qualquer alteração nas respostas invalida a confirmação anterior.
   useEffect(() => {
     setReviewConfirmed(false);
-  }, [answers]);
+  }, [previewMessage]);
 
   useEffect(() => {
     if (!open) return;

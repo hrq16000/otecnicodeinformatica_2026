@@ -8,6 +8,52 @@ import {
 } from "./utils/triagem";
 
 test.describe("Contrato universal do CTA contextual", () => {
+  test("CTAs compartilhados mantêm contexto e cabem nos viewports principais", async ({ page }) => {
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/atendimento-remoto", { waitUntil: "domcontentloaded" });
+      await page.waitForLoadState("networkidle");
+      const ctas = page.locator('[data-wa-funnel="required"][data-wa-message]');
+      const count = await ctas.count();
+      expect(count).toBeGreaterThan(2);
+      let contextualMessageFound = false;
+      for (let index = 0; index < count; index += 1) {
+        const cta = ctas.nth(index);
+        expect(await cta.getAttribute("data-cta-location")).toBeTruthy();
+        const message = await cta.getAttribute("data-wa-message");
+        expect(message?.trim().length).toBeGreaterThan(0);
+        if (/atendimento remoto de informática/i.test(message || "")) contextualMessageFound = true;
+        const bounds = await cta.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, width: rect.width };
+        });
+        if (bounds.width > 0) {
+          expect(bounds.left).toBeGreaterThanOrEqual(-1);
+          expect(bounds.right).toBeLessThanOrEqual(width + 1);
+        }
+      }
+      expect(contextualMessageFound).toBe(true);
+    }
+  });
+
+  test("modal mantém foco, fecha por Escape e devolve foco ao CTA de origem", async ({ page }) => {
+    await page.goto("/atendimento-remoto", { waitUntil: "domcontentloaded" });
+    await page.waitForLoadState("networkidle");
+    const cta = page.locator('a[data-cta-location="header_agendar"]');
+    await cta.focus();
+    await cta.press("Enter");
+    const dialog = page.locator(TRIAGEM);
+    await expect(dialog).toBeVisible();
+    const focusInside = await page.evaluate(() => {
+      const modal = document.querySelector('[role="dialog"]');
+      return !!modal && modal.contains(document.activeElement);
+    });
+    expect(focusInside).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('a[data-cta-location="header_agendar"]')).toBeFocused();
+  });
+
   test("clique em âncora WhatsApp antes da hidratação é cancelado e retomado pelo funil", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     let release!: () => void;
