@@ -18,7 +18,7 @@ O motor de triagem pode ser compartilhado entre páginas, mas o contexto de entr
 5. O funil reaproveita dados já confirmados, pergunta apenas o que falta e permite corrigir o contexto.
 6. O resumo e a mensagem final são apresentados para revisão. WhatsApp só abre após a conclusão da triagem e a ação explícita de envio.
 7. O link wa.me no HTML pode permanecer como fallback SSR/sem JavaScript, mas nunca pode ser o comportamento primário após a hidratação.
-8. Analytics registra rota (`page_path`), CTA e UTMs allowlist separadamente; nunca transmite nome, bairro, telefone, e-mail, respostas, endereço, ID de triagem, URL completa ou texto livre. A mensagem final pode conter dados necessários ao atendimento somente após revisão e confirmação explícita.
+8. Analytics registra rota (`page_path`), CTA e UTMs allowlist separadamente; nunca transmite nome, bairro, telefone, e-mail, endereço, ID de triagem, URL completa ou campos livres. Dimensões categóricas de funil só podem ser usadas quando não identificam o visitante. A mensagem final pode conter dados necessários ao atendimento somente após revisão e confirmação explícita.
 
 ## Contrato de teste por página
 

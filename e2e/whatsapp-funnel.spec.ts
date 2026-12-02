@@ -96,8 +96,16 @@ test.describe("Entrada editorial da triagem", () => {
 });
 
 test.describe("CTA comercial contextual por página", () => {
+  const offerCtaLocations = [
+    "oferta_suporte_curitiba_hero",
+    "oferta_suporte_curitiba_remoto",
+    "oferta_suporte_curitiba_presencial",
+    "oferta_suporte_curitiba_cobertura",
+    "oferta_suporte_curitiba_final",
+  ];
+
   for (const width of [390, 768, 1440]) {
-    test("oferta de suporte abre o funil da própria página sem navegar ao WhatsApp — " + width + "px", async ({ page, context, request }) => {
+    test("todos os CTAs da oferta abrem o funil contextual sem sair da origem — " + width + "px", async ({ page, context, request }) => {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
       await installGtagSpy(page);
       let external = 0;
@@ -110,32 +118,38 @@ test.describe("CTA comercial contextual por página", () => {
       const response = await request.get(route);
       expect(response.status()).toBe(200);
       const html = await response.text();
-      expect(html).toContain('data-wa-funnel="required"');
       expect(html).toContain("Contexto: Oferta de suporte de informática");
+      for (const location of offerCtaLocations) {
+        expect(html).toContain(`data-cta-location="${location}"`);
+        expect(html).toContain('data-wa-funnel="required"');
+      }
 
       await page.goto(route);
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
       const reject = page.getByRole("button", { name: /^Recusar$/i });
       if (await reject.isVisible().catch(() => false)) await reject.click();
-
-      const cta = page.locator('a[data-cta-location="oferta_suporte_curitiba_hero"]');
-      await expect(cta).toHaveAttribute("data-wa-funnel", "required");
-      await expect(cta).toHaveAttribute("data-wa-message", /oferta-suporte-curitiba/);
       const origin = page.url();
+      const dialog = page.locator('[role="dialog"][data-triage="1"]');
 
-      await cta.click();
-      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
-      await expect.poll(() => page.evaluate(() => {
-        const log = (window as unknown as {
-          __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
-        }).__waFunnelOpenLog ?? [];
-        return log.some((item) =>
-          item.cta_location === "oferta_suporte_curitiba_hero" && item.has_preset
-        );
-      })).toBe(true);
-
-      expect(page.url()).toBe(origin);
-      expect(external).toBe(0);
+      for (const location of offerCtaLocations) {
+        const cta = page.locator(`a[data-cta-location="${location}"]`);
+        await expect(cta).toHaveCount(1);
+        await expect(cta).toHaveAttribute("data-wa-funnel", "required");
+        await expect(cta).toHaveAttribute("data-wa-message", /Contexto: Oferta de suporte de informática/);
+        await cta.click();
+        await expect(dialog).toBeVisible({ timeout: 10000 });
+        await expect.poll(() => page.evaluate((expected) => {
+          const log = (window as unknown as {
+            __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
+          }).__waFunnelOpenLog ?? [];
+          return log.some((item) => item.cta_location === expected && item.has_preset);
+        }, location)).toBe(true);
+        expect(page.url()).toBe(origin);
+        expect(external).toBe(0);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+        await expect(cta).toBeFocused();
+      }
     });
   }
 });

@@ -94,7 +94,7 @@ test.describe("Qualificação curta antes do WhatsApp", () => {
     expect(openedBeforeConfirmation).toHaveLength(0);
     await dialog.getByRole("button", { name: /Agendar agora/i }).click();
 
-    // 1) Analytics recebeu a qualificação com URL de origem
+    // 1) Analytics recebeu apenas rota, atribuição e indicadores sem PII
     await expect
       .poll(async () =>
         page.evaluate(() => {
