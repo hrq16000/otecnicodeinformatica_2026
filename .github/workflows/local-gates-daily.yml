@@ -34,13 +34,13 @@ jobs:
           set -euo pipefail
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
           changed="$(git diff --name-only "$BASE_SHA" HEAD)"
-          printf '%s\\n' "$changed"
+          printf '%s\n' "$changed"
 
           # Fail-closed: qualquer arquivo fora das áreas documentais/CI executa
           # todos os gates locais. Só pula quando TODAS as alterações são docs.
           if [ -z "$changed" ]; then
             run=true
-          elif printf '%s\\n' "$changed" | grep -qvE '^(docs/|\\.github/|[^/]+\\.md$|LICENSE$|NOTICE$)'; then
+          elif printf '%s\n' "$changed" | grep -qvE '^(docs/|\.github/|[^/]+\.md$|LICENSE$|NOTICE$)'; then
             run=true
           else
             run=false
