@@ -1,6 +1,6 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { jsonLdEntities, jsonLdTypes, isSharedLocalBusiness, sharedHomeLocalBusiness } from "../lib/curated-jsonld.mjs";
+import { jsonLdEntities, jsonLdTypes, isSharedLocalBusiness, sharedHomeLocalBusiness, canonicalBreadcrumbPath, breadcrumbDestinationPath } from "../lib/curated-jsonld.mjs";
 
 const site = "https://example.test";
 const business = { "@type": ["LocalBusiness"], "@id": site + "/#localbusiness", name: "Marca", url: site + "/" };
@@ -53,4 +53,33 @@ test("home ausente, ambígua ou contexto inválido falha fechado", () => {
   assert.equal(sharedHomeLocalBusiness(block({ "@graph": [business, null] }), site), null);
   assert.equal(isSharedLocalBusiness(business, site, null), false);
   assert.equal(sharedHomeLocalBusiness(block(business), ""), null);
+});
+
+test("breadcrumbs aceitam URL canônica própria no inventário atual, inclusive objeto com @id", () => {
+  const known = new Set(["/", "/pagina", "/artigo-novo"]);
+  assert.equal(canonicalBreadcrumbPath(site, site, known), "/");
+  assert.equal(canonicalBreadcrumbPath(site + "/", site, known), "/");
+  assert.equal(canonicalBreadcrumbPath(site + "/pagina", site, known), "/pagina");
+  assert.equal(canonicalBreadcrumbPath({ "@id": site + "/artigo-novo", name: "Artigo" }, site, known), "/artigo-novo");
+});
+
+test("breadcrumbs rejeitam ausentes, aliases, externos, relativos e URLs não canônicas", () => {
+  const known = new Set(["/", "/pagina"]);
+  for (const item of [null, "", {}, { "@id": "" }, "/pagina", site + "/alias", "https://other.test/pagina",
+    site + ".other.test/pagina", site + "/pagina?utm_source=x", site + "/pagina#top", site + "/pagina/",
+    site + "/a/../pagina", "https://user@example.test/pagina", "https://example.test:443/pagina"]) {
+    assert.equal(canonicalBreadcrumbPath(item, site, known), null, String(item));
+  }
+  assert.equal(canonicalBreadcrumbPath(site + "/pagina", "", known), null);
+  assert.equal(canonicalBreadcrumbPath(site + "/pagina", site, new Set()), null);
+});
+
+test("URL omitida é válida apenas no último breadcrumb da própria rota inventariada", () => {
+  const known = new Set(["/", "/pagina"]);
+  const item = { "@type": "ListItem", position: 2, name: "Página" };
+  assert.equal(breadcrumbDestinationPath(item, site, known, "/pagina", true), "/pagina");
+  assert.equal(breadcrumbDestinationPath(item, site, known, "/pagina", false), null);
+  assert.equal(breadcrumbDestinationPath(item, site, known, "/nao-curada", true), null);
+  assert.equal(breadcrumbDestinationPath({ ...item, item: null }, site, known, "/pagina", true), null);
+  assert.equal(breadcrumbDestinationPath({ ...item, item: site + "/alias" }, site, known, "/pagina", true), null);
 });

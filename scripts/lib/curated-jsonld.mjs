@@ -63,3 +63,32 @@ export function isSharedLocalBusiness(node, site, home) {
   const identity = rootIdentity(node, site);
   return Boolean(home && identity && identity.id === home.id && identity.name === home.name && identity.url === home.url);
 }
+
+/** Destino BreadcrumbList: URL absoluta própria do inventário atual, sem alias/query/hash. */
+export function canonicalBreadcrumbPath(item, site, known) {
+  const raw = typeof item === "string" ? item : item && typeof item === "object" && !Array.isArray(item) ? item["@id"] : null;
+  if (!site || typeof raw !== "string" || !raw) return null;
+  try {
+    const base = new URL(site);
+    const url = new URL(raw);
+    if (url.origin !== base.origin || url.username || url.password || url.search || url.hash || !known.has(url.pathname)) return null;
+    // Não aceitar formas normalizadas implicitamente pelo parser (dot segments, porta, host etc.).
+    if (raw !== `${site}${url.pathname}` && !(url.pathname === "/" && raw === site)) return null;
+    return url.pathname;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * O último ListItem pode omitir item (Google usa a URL da página).
+ * Ausência nos níveis anteriores e valor explícito inválido continuam falhas.
+ * https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+ */
+export function breadcrumbDestinationPath(listItem, site, known, pagePath, last) {
+  if (!listItem || typeof listItem !== "object" || Array.isArray(listItem)) return null;
+  if (last && !Object.hasOwn(listItem, "item")) {
+    return canonicalBreadcrumbPath(`${site}${pagePath}`, site, known);
+  }
+  return canonicalBreadcrumbPath(listItem.item, site, known);
+}

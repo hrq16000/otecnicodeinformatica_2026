@@ -8,7 +8,7 @@
  *   O modo --ssr valida o HTML servido em SSR_BASE_URL.
  *
  * Modo 2 (rotas curadas):  bun scripts/check-seo-basics.ts --curated [dist]
- *   Percorre a lista deduplicada de rotas curadas dentro do dist/ e falha se:
+ *   Percorre TODO o manifesto indexável curado atual dentro do dist/ e falha se:
  *   - a rota não tiver exatamente um H1
  *   - uma rota não-home usar o H1 ou o parágrafo fallback da homepage
  *   - não houver canonical self-referente
@@ -22,20 +22,18 @@
  */
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
-// @ts-expect-error - módulo .mjs sem tipos (fonte curada compartilhada com o prerender)
-import { CURATED_ROUTES } from "./curated-routes-meta.mjs";
+// @ts-expect-error - módulo .mjs sem tipos (fonte única do sitemap indexável)
+import { CURATED_PATHS } from "./lib/curated-urls.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (fonte única de domínio do remix)
 import { BASE_URL } from "./lib/site-env.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (extração estrutural de HTML)
 import { curatedContextLinks } from "./lib/curated-context-links.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (entidades e identidade JSON-LD)
-import { jsonLdEntities, jsonLdTypes, sharedHomeLocalBusiness, isSharedLocalBusiness } from "./lib/curated-jsonld.mjs";
+import { jsonLdEntities, jsonLdTypes, sharedHomeLocalBusiness, isSharedLocalBusiness, breadcrumbDestinationPath } from "./lib/curated-jsonld.mjs";
 
 // Sem VITE_SITE_DOMAIN o remix é fail-closed: URLs relativas, nunca domínio herdado.
 const SITE: string = BASE_URL;
 const LEGACY_FALLBACK_INTRO = "Conserto de PC e notebook, formatação, remoção de vírus e SSD";
-
-interface CuratedRoute { path: string; title: string; description: string }
 
 function checkSingleFile(target: string) {
   const path = resolve(process.cwd(), target);
@@ -79,8 +77,13 @@ function textOf(fragment: string) {
 }
 
 function checkCurated(distDir: string) {
-  const routes = CURATED_ROUTES as CuratedRoute[];
-  const known = new Set(routes.map((r) => r.path));
+  const paths = CURATED_PATHS as string[];
+  const known = new Set(paths);
+  if (!paths.length || known.size !== paths.length || !known.has("/")) {
+    console.error("❌ [seo-check curated] manifesto curado vazio, duplicado ou sem Home");
+    process.exit(1);
+  }
+  const routes = paths.map((path) => ({ path }));
   const seen = new Map<string, string>();
   // H1 real da home no build atual — nenhuma rota interna pode repeti-lo.
   const homeFile = join(distDir, "index.html");
@@ -90,7 +93,12 @@ function checkCurated(distDir: string) {
   const failures: string[] = [];
   const fail = (p: string, msg: string) => failures.push(`${p} → ${msg}`);
 
-  for (const route of routes) {
+  // JSDOM já fecha cada Window; no Bun, coletar os DOMs descartados entre
+  // lotes evita que uma auditoria completa cresça até o limite de memória.
+  // Nenhuma rota é pulada e o modo Node não depende deste recurso.
+  const runtime = globalThis as typeof globalThis & { Bun?: { gc: (sync: boolean) => void } };
+  for (const [index, route] of routes.entries()) {
+    if (index > 0 && index % 16 === 0) runtime.Bun?.gc(true);
     const file = route.path === "/"
       ? join(distDir, "index.html")
       : join(distDir, ...route.path.split("/").filter(Boolean), "index.html");
@@ -164,14 +172,15 @@ function checkCurated(distDir: string) {
             fail(route.path, "BreadcrumbList sem itemListElement válido");
             continue;
           }
-          for (const item of items) {
+          for (const [index, item] of items.entries()) {
             if (!item || typeof item !== "object") {
               fail(route.path, "BreadcrumbList contém item inválido");
               continue;
             }
-            const url = String(item.item ?? "");
-            const p = url.replace(SITE, "") || "/";
-            if (!known.has(p === "" ? "/" : p)) fail(route.path, `breadcrumb aponta para URL inexistente: ${url}`);
+            if (!breadcrumbDestinationPath(item, SITE, known, route.path, index === items.length - 1)) {
+              const url = typeof item.item === "string" ? item.item : JSON.stringify(item.item ?? null);
+              fail(route.path, `breadcrumb aponta para destino não canônico/fora do inventário: ${url}`);
+            }
           }
         }
       }
