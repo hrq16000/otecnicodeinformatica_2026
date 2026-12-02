@@ -50,12 +50,15 @@ test.describe("Entrada editorial da triagem", () => {
       await context.route("https://wa.me/**", (route) => { external++; return route.fulfill({ status: 204 }); });
       const response = await request.get(article + UTM_QS);
       expect(response.status()).toBe(200);
-      expect(await response.text()).not.toMatch(/href="https:\/\/wa\.me\//i);
+      const ssrHtml = await response.text();
+      expect(ssrHtml).toMatch(/href="https:\/\/wa\.me\//i);
+      expect(ssrHtml).toMatch(/data-wa-funnel="required"/);
+      expect(ssrHtml).toMatch(/data-wa-message=/);
       await page.goto(article + UTM_QS);
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
       const reject = page.getByRole("button", { name: /^Recusar$/i });
       if (await reject.isVisible().catch(() => false)) await reject.click();
-      const entry = page.locator(`button[data-cta-location="${location}"]`);
+      const entry = page.locator(`a[data-cta-location="${location}"]`);
       await expect(entry).toHaveAttribute("data-wa-message", /Contexto:/);
       const origin = page.url();
       await entry.click();
@@ -76,7 +79,7 @@ test.describe("Entrada editorial da triagem", () => {
     await page.route("**/assets/*.js", async (route) => { await hold; await route.continue(); });
     try {
       await page.goto(article + UTM_QS, { waitUntil: "commit" });
-      const entry = page.locator('button[data-cta-location="header_agendar"]');
+      const entry = page.locator('a[data-cta-location="header_agendar"]');
       await expect(entry).toBeVisible();
       expect(await page.locator("html").getAttribute("data-hydrated")).not.toBe("1");
       const preset = await entry.getAttribute("data-wa-message");
@@ -343,7 +346,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
         expect(Object.keys(p).map((k) => k.toLowerCase())).not.toContain(proibido);
       }
     }
-    expect(legado[0].payload.has_preset).toBe(false);
+    expect(legado[0].payload.has_preset).toBe(true);
   });
 
   test("toque pré-hidratação é enfileirado e gera UMA única abertura lógica (float)", async ({ page }) => {
