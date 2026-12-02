@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "0 8 * * *"
 
 # Mantém somente a execução mais recente de cada workflow por PR/ref.
 # Commits superados deixam de consumir runner enquanto a PR evolui.
@@ -219,12 +221,13 @@ jobs:
 
   e2e-full-matrix:
     # Suíte completa por navegador, PARTICIONADA em shards oficiais do Playwright.
-    # OBSERVACIONAL: registra o baseline de cada engine sem bloquear o merge —
-    # o gate bloqueante continua sendo o job `e2e`.
+    # OBSERVACIONAL: registra o baseline de cada engine sem bloquear o merge.
+    # Para não alongar cada push/PR, roda apenas na agenda diária (05:00 BRT).
+    # O gate bloqueante em PR/main continua sendo o job `e2e`.
     name: e2e ${{ matrix.browser }} shard ${{ matrix.shard }}/${{ matrix.totalShards }} (observacional)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'schedule'
     # Só consome 12 shards quando o gate E2E menor estiver verde.
     needs: [build, e2e]
     continue-on-error: true
@@ -256,7 +259,7 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Install Playwright browser (${{ matrix.browser }})
         # Instalação oficial com dependências de sistema — sem LD_LIBRARY_PATH custom.
-        run: npx playwright install --with-deps ${{ matrix.browser }} webkit
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Build (uma única vez por job)
         run: npm run build
       - name: Start preview
@@ -332,7 +335,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: e2e-full-matrix
-    if: always() && github.event_name != 'pull_request'
+    if: always() && github.event_name == 'schedule'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
