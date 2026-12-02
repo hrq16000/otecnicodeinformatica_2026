@@ -172,8 +172,8 @@ function primeiraEtapaIncompleta(a: TriageAnswers): number {
 }
 
 /**
- * URL de origem sem query string: a atribuição autorizada é transportada
- * separadamente por appendUtmsToUrl, sem copiar parâmetros livres/PII para a mensagem.
+ * Preserva somente parâmetros de atribuição autorizados retornados por readUtms;
+ * nunca copia query strings livres ou dados pessoais para a mensagem.
  */
 function getOriginPageUrl(): string | undefined {
   if (typeof window === "undefined") return undefined;

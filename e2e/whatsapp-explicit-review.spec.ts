@@ -54,6 +54,18 @@ test.describe("Contrato universal do CTA contextual", () => {
     await expect(page.locator('a[data-cta-location="header_agendar"]')).toBeFocused();
   });
 
+  test("SSR mantém fallback contextual funcional sem JavaScript", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await page.goto("/atendimento-remoto", { waitUntil: "domcontentloaded" });
+    const cta = page.locator('a[data-cta-location="header_agendar"]');
+    const href = await cta.getAttribute("href");
+    expect(href).toContain("wa.me");
+    expect(new URL(href!).searchParams.get("text")).toContain("atendimento remoto de informática");
+    await expect(cta).toHaveAttribute("data-wa-funnel", "required");
+    await context.close();
+  });
+
   test("clique em âncora WhatsApp antes da hidratação é cancelado e retomado pelo funil", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     let release!: () => void;

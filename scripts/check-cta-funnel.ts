@@ -100,6 +100,10 @@ const editorialFunnelButton = readFileSync(join(ROOT, "src/components/EditorialF
 if (!editorialFunnelButton.includes("href={whatsappLink(message)}")) {
   violations.push("EditorialFunnelButton deve manter href contextual como fallback SSR/sem JavaScript");
 }
+const whatsappFloat = readFileSync(join(ROOT, "src/components/WhatsAppFloat.tsx"), "utf8");
+if (!whatsappFloat.includes("href={whatsappLink(message)}")) {
+  violations.push("WhatsAppFloat deve manter href contextual como fallback SSR/sem JavaScript");
+}
 
 if (violations.length) {
   console.error("\nCTA funnel gate failed:\n" + violations.map((v) => `- ${v}`).join("\n"));
