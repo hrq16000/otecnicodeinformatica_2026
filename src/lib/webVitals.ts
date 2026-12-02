@@ -5,6 +5,7 @@
 import { onLCP, onCLS, onINP, onFCP, onTTFB, type Metric } from "web-vitals";
 import { estourouBudget, budgetDe, formatarMetrica } from "@/lib/uiPerformanceBudgets";
 import { registrarLog, capturarErro, observabilidadeAtiva } from "@/lib/observability";
+import { readConsent } from "@/lib/consentStore";
 
 const fmt = (v: number) => Math.round(v * 100) / 100;
 let started = false;
@@ -116,7 +117,7 @@ function alertarSeEstourouBudget(entry: WebVitalEntry) {
 
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent("web-vital-alert", { detail: alerta }));
-    (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "web_vital_budget_exceeded", {
+    if (readConsent()?.analytics === true) (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "web_vital_budget_exceeded", {
       metric_name: entry.name,
       metric_value: Math.round(entry.name === "CLS" ? entry.value * 1000 : entry.value),
       budget_value: Math.round(entry.name === "CLS" ? budget * 1000 : budget),
@@ -176,8 +177,8 @@ function report(metric: Metric) {
   );
 
   // GA4
-  const w = window as unknown as { gtag?: (...args: unknown[]) => void; __APP_VERSION__?: string };
-  if (typeof window !== "undefined" && w.gtag) {
+  const w = typeof window === "undefined" ? undefined : window as unknown as { gtag?: (...args: unknown[]) => void; __APP_VERSION__?: string };
+  if (w?.gtag && readConsent()?.analytics === true) {
     w.gtag("event", metric.name, {
       event_category: "Web Vitals",
       event_label: entry.path,

@@ -1,3 +1,4 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -22,7 +23,7 @@ import { ServicosCorrelatos } from "@/components/informatica/ServicosCorrelatos"
 import { EeatProofsSection } from "@/components/EeatProofsSection";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
-import { siteConfig, whatsappLink, absoluteUrl } from "@/lib/siteConfig";
+import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 
@@ -221,7 +222,7 @@ const FAQS = [
   {
     question: "O atendimento cobre empresas?",
     answer:
-      "Atendimentos pontuais de pequenos negócios são feitos por esta página. Necessidades mais amplas — vários usuários, rede estruturada ou avaliação de suporte recorrente — são tratadas na página empresarial.",
+      "Atendimentos pontuais de pequenos negócios são feitos por esta página. Necessidades mais amplas — vários usuários, rede estruturada ou avaliação técnica do ambiente empresarial — são tratadas na página empresarial.",
   },
   // ── Formatação em Curitiba (cluster piloto, Rodada 8F) ──────────
   // Perguntas ancoradas na decisão local, sem repetir as do guia
@@ -245,7 +246,6 @@ const FAQS = [
 
 
 const TecnicoInformaticaCuritiba = () => {
-  const waHref = whatsappLink(WA_MESSAGE);
 
   useEffect(() => {
     trackPageView(PATH, "Técnico de Informática em Curitiba");
@@ -314,18 +314,15 @@ const TecnicoInformaticaCuritiba = () => {
                 que o problema realmente exige.
               </p>
               <div className="mt-8">
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-location="tecnico_curitiba_hero"
-                  data-wa-source="whatsapp_cta"
+                <EditorialFunnelButton
+                  location="tecnico_curitiba_hero"
+                  message={`${WA_MESSAGE} Intenção: descrever o problema do computador ou notebook em Curitiba.`}
                   onClick={() => handleCta("tecnico_curitiba_hero")}
                   className={CTA_CLASS}
                 >
                   <MessageCircle className="h-5 w-5" />
                   Descrever meu problema
-                </a>
+                </EditorialFunnelButton>
               </div>
             </div>
           </div>
@@ -776,18 +773,15 @@ const TecnicoInformaticaCuritiba = () => {
               agendamento. Peças e serviços adicionais dependem de diagnóstico e aprovação.
             </p>
             <div className="mt-8">
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta-location="tecnico_curitiba_final"
-                data-wa-source="whatsapp_cta"
+              <EditorialFunnelButton
+                  location="tecnico_curitiba_final"
+                  message={`${WA_MESSAGE} Intenção: iniciar a triagem do equipamento e avaliar a modalidade de atendimento em Curitiba.`}
                 onClick={() => handleCta("tecnico_curitiba_final")}
                 className={CTA_CLASS}
               >
                 <MessageCircle className="h-5 w-5" />
                 Iniciar triagem
-              </a>
+              </EditorialFunnelButton>
             </div>
             <nav className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
               <Link to="/servicos" className="text-accent hover:underline">

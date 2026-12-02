@@ -143,9 +143,9 @@ const allServices: Service[] = [
   {
     icon: Building2,
     title: "Suporte para Empresas",
-    problem: "Equipe parada por falha de TI, sem suporte recorrente confiável.",
+    problem: "Equipe parada por falha de TI e precisa de avaliação técnica.",
     solution: "Suporte remoto/presencial, rede, backup e estações.",
-    benefit: "Atendimento prioritário para manter a operação rodando.",
+    benefit: "Atendimento por demanda, conforme escopo, urgência e disponibilidade.",
     link: "/servicos/suporte-tecnico-empresarial",
     preco: "Sob consulta",
     tempo: "Prazo combinado",

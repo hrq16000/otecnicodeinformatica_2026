@@ -1,3 +1,4 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useState } from "react";
 import { whatsappLinkComContexto } from "@/lib/waContextLink";
 import { VALOR_SUPORTE_REMOTO_LABEL, TEMPO_SUPORTE_REMOTO_LABEL } from "@/lib/precosConfig";
@@ -23,10 +24,11 @@ export const TopOfferBanner = () => {
     try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch { /* noop */ }
   };
 
+  const message = `Olá! Vim pelo banner de suporte remoto (${VALOR_SUPORTE_REMOTO_LABEL} se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}) e preciso verificar se meu problema é compatível.`;
   const openFunnel = (e: React.MouseEvent) => {
     e.preventDefault();
     window.dispatchEvent(
-      new CustomEvent("wa-funnel:open", { detail: { location: "top_banner" } }),
+      new CustomEvent("wa-funnel:open", { detail: { location: "top_banner", message } }),
     );
   };
 
@@ -54,18 +56,19 @@ export const TopOfferBanner = () => {
             <span className="font-semibold sm:hidden">
               ⚡ Remoto: <span className="font-extrabold text-yellow-300">{VALOR_SUPORTE_REMOTO_LABEL}</span> só se resolver em até {TEMPO_SUPORTE_REMOTO_LABEL}
             </span>
-            <a
-              href={whatsappLinkComContexto(
-                `Olá! Vim pelo banner de suporte remoto (${VALOR_SUPORTE_REMOTO_LABEL} se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}) e preciso verificar se meu problema é compatível.`,
+            <EditorialFunnelButton
+              ssrHref={whatsappLinkComContexto(
+                message,
                 { medium: "cta_banner", servico: "servico-rapido", posicao: "top_banner", etapa: "triagem" },
               )}
               onClick={openFunnel}
               data-wa-medium="top_banner"
-              data-cta-location="top_banner"
+              location="top_banner"
+              message={message}
               className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1 font-extrabold text-[hsl(var(--whatsapp))] shadow-sm motion-surface hover:shadow-lg"
             >
               Chamar agora <span aria-hidden="true">→</span>
-            </a>
+            </EditorialFunnelButton>
             <a
               href="/termos-e-condicoes"
               className="hidden truncate text-[11px] font-medium text-white/70 underline underline-offset-2 hover:text-white sm:inline"

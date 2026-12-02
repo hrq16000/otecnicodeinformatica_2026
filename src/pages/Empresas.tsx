@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
@@ -10,8 +10,9 @@ import { CalculadoraDeslocamento } from "@/components/CalculadoraDeslocamento";
 import { BlocosB2b4d } from "@/components/b2b/BlocosB2b4d";
 import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { Button } from "@/components/ui/button";
+import { ContextualWhatsAppReview } from "@/components/ContextualWhatsAppReview";
 import { whatsappLink } from "@/lib/siteConfig";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
+import { trackPageView } from "@/lib/analytics";
 import { AlertTriangle, Building2, Network, Printer, ShieldCheck } from "lucide-react";
 
 /**
@@ -69,7 +70,11 @@ const Empresas = () => {
     regiao: "",
     problema: "",
   });
-  const [prioridade, setPrioridade] = useState("parado");
+  const [prioridade, setPrioridade] = useState("");
+  const [revisaoAberta, setRevisaoAberta] = useState(false);
+  const [erro, setErro] = useState("");
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
 
   useEffect(() => {
     trackPageView("/empresas", "Empresas");
@@ -77,27 +82,42 @@ const Empresas = () => {
 
   const campo = (k: keyof typeof form) => ({
     value: form[k],
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      setForm((f) => ({ ...f, [k]: e.target.value.slice(0, 1200) })),
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setRevisaoAberta(false);
+      setErro("");
+      setForm((f) => ({ ...f, [k]: e.target.value.slice(0, 1200) }));
+    },
   });
 
-  const enviar = (e: FormEvent) => {
-    e.preventDefault();
+  const mensagem = useMemo(() => {
     const prio = PRIORIDADES.find((p) => p.id === prioridade)?.label ?? "";
-    const msg = [
-      "Atendimento empresarial",
+    return [
+      "Atendimento empresarial — /empresas (empresas_solicitar_atendimento)",
       `Empresa: ${form.empresa}`,
       `Responsável: ${form.responsavel}`,
       `Contato: ${form.contato}`,
-      `Equipamentos (aprox.): ${form.equipamentos}`,
+      form.equipamentos.trim() && `Equipamentos (aprox.): ${form.equipamentos.trim()}`,
       `Região: ${form.regiao}`,
       `Prioridade: ${prio}`,
       `Situação: ${form.problema}`,
     ]
       .filter(Boolean)
       .join("\n");
-    trackCTAClick("whatsapp", "empresas_solicitar_atendimento");
-    window.location.assign(whatsappLink(msg));
+  }, [form, prioridade]);
+
+  const abrirRevisao = () => {
+    if (![form.empresa, form.responsavel, form.contato, form.regiao, form.problema].every((value) => value.trim()) || !prioridade) {
+      setErro("Preencha os campos obrigatórios e escolha a prioridade real da operação.");
+      setRevisaoAberta(false);
+      return;
+    }
+    setErro("");
+    setRevisaoAberta(true);
+  };
+
+  const enviar = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    abrirRevisao();
   };
 
   const inputClass =
@@ -125,7 +145,7 @@ const Empresas = () => {
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
               A triagem empresarial é diferente da residencial: primeiro medimos o impacto na
-              operação, depois o equipamento. Quem está parado entra na frente.
+              operação, depois o equipamento. Informe a prioridade real para avaliarmos a disponibilidade.
             </p>
             <Button asChild size="lg" className="mt-8">
               <a href="#solicitar">Organizar atendimento empresarial</a>
@@ -196,7 +216,7 @@ const Empresas = () => {
                       <li key={p.id}>
                         <button
                           type="button"
-                          onClick={() => setPrioridade(p.id)}
+                          onClick={() => { setPrioridade(p.id); setRevisaoAberta(false); setErro(""); }}
                           aria-pressed={prioridade === p.id}
                           className={`min-h-11 rounded-full border px-4 text-sm ${
                             prioridade === p.id
@@ -216,10 +236,38 @@ const Empresas = () => {
                   <textarea required rows={5} maxLength={1200} className={`${inputClass} py-3`} {...campo("problema")} />
                 </label>
 
-                <Button type="submit" size="lg" data-cta-location="empresas_solicitar_atendimento">
-                  Enviar cenário da empresa
+                {erro && <p role="alert" className="text-sm text-destructive">{erro}</p>}
+                <Button
+                  type="submit"
+                  disabled={!hydrated}
+                  size="lg"
+                  data-cta-location="empresas_revisar_solicitacao"
+                >
+                  Revisar solicitação
                 </Button>
               </form>
+              {revisaoAberta && (
+                <ContextualWhatsAppReview
+                  message={mensagem}
+                  location="empresas_solicitar_atendimento"
+                  title="Revise a solicitação empresarial"
+                  description="Confira empresa, responsável, contato, equipamentos, região, prioridade e situação antes de abrir o WhatsApp."
+                />
+              )}
+              <noscript>
+                <a
+                  href={whatsappLink("Olá! Quero solicitar atendimento empresarial. Preciso informar empresa, responsável, equipamentos, região e prioridade.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-location="empresas_nojs_fallback"
+                  data-wa-funnel="fallback"
+                  data-wa-message="Olá! Quero solicitar atendimento empresarial. Preciso informar empresa, responsável, equipamentos, região e prioridade."
+                  data-funnel-skip="1"
+                  className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-accent px-4 py-2 text-sm font-semibold text-accent"
+                >
+                  Sem JavaScript? Continuar pelo WhatsApp
+                </a>
+              </noscript>
             </div>
 
             <div className="space-y-6">

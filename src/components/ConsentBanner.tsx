@@ -11,12 +11,16 @@ export const ConsentBanner = () => {
   // SSR: mostrar o aviso sem aguardar a hidratação; preferências existentes
   // são aplicadas pelo layout effect antes da primeira pintura no cliente.
   const [open, setOpen] = useState(true);
+  const [triageOpen, setTriageOpen] = useState(false);
 
   useLayoutEffect(() => {
     const saved = readConsent();
     if (!saved) {
       setOpen(true);
     } else {
+      // Uma decisão já registrada (incluindo recusa) não deve bloquear
+      // novamente a navegação ou sobrepor os CTAs a cada carregamento.
+      setOpen(false);
       applyConsent(saved);
       if (saved.ads) loadAdsScript();
     }
@@ -26,6 +30,17 @@ export const ConsentBanner = () => {
     };
     window.addEventListener(CONSENT_EVENT, onChange);
     return () => window.removeEventListener(CONSENT_EVENT, onChange);
+  }, []);
+
+  // A triagem tem prioridade visual enquanto estiver aberta. Suspender o
+  // aviso não equivale a consentir: nenhum valor é salvo e a decisão volta
+  // a ser oferecida ao fechar o funil.
+  useLayoutEffect(() => {
+    const sync = () => setTriageOpen(document.body.getAttribute("data-triage-open") === "1");
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["data-triage-open"] });
+    return () => observer.disconnect();
   }, []);
 
   const decide = (analytics: boolean, ads: boolean) => {
@@ -38,7 +53,7 @@ export const ConsentBanner = () => {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const root = document.documentElement;
-    if (!open) {
+    if (!open || triageOpen) {
       root.style.removeProperty("--consent-banner-h");
       root.removeAttribute("data-consent-banner");
       return;
@@ -58,9 +73,9 @@ export const ConsentBanner = () => {
       root.style.removeProperty("--consent-banner-h");
       root.removeAttribute("data-consent-banner");
     };
-  }, [open]);
+  }, [open, triageOpen]);
 
-  if (!open) return null;
+  if (!open || triageOpen) return null;
 
   const secondaryBtn: React.CSSProperties = {
     minHeight: 44,

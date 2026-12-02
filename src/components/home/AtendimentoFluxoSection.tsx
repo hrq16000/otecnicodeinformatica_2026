@@ -1,4 +1,4 @@
-import { whatsappLink } from "@/lib/siteConfig";
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 
 const track = (loc: string) =>
   import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick("whatsapp", loc));
@@ -63,16 +63,14 @@ export const AtendimentoFluxoSection = () => (
           aparece antes da aprovação, nunca depois.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">
-          <a
-            href={whatsappLink("Olá! Quero iniciar a triagem do meu equipamento.")}
-            target="_blank"
-            rel="noopener noreferrer"
+          <EditorialFunnelButton
+            message={"Olá! Quero iniciar a triagem do meu equipamento."}
             onClick={() => track("fluxo_atendimento_cta")}
-            data-cta-location="fluxo_atendimento_cta"
+            location="fluxo_atendimento_cta"
             className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
           >
             Solicitar diagnóstico
-          </a>
+          </EditorialFunnelButton>
           <a
             href="/como-funciona"
             className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"

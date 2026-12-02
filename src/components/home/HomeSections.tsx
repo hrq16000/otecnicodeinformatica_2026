@@ -1,6 +1,7 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { lazy, Suspense } from "react";
 import { BookOpen, Building2, Search, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
-import { siteConfig, whatsappLink } from "@/lib/siteConfig";
+import { siteConfig } from "@/lib/siteConfig";
 import { EeatProofsSection } from "@/components/EeatProofsSection";
 import { ProvasDeConfiancaSection } from "@/components/home/ProvasDeConfiancaSection";
 import { AtendimentoFluxoSection } from "@/components/home/AtendimentoFluxoSection";
@@ -25,7 +26,6 @@ const ReviewsGrid = lazy(() =>
   import("@/components/ReviewsGrid").then((m) => ({ default: m.ReviewsGrid })),
 );
 
-const wa = (msg: string) => whatsappLink(msg);
 const track = (loc: string) =>
   import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick("whatsapp", loc));
 
@@ -140,12 +140,10 @@ const TermosLink = ({ className = "" }: { className?: string }) => (
 
 const FunnelButton = ({ loc, msg, children, variant = "accent" }: { loc: string; msg: string; children: React.ReactNode; variant?: "accent" | "ghost" }) => (
 
-  <a
-    href={wa(msg)}
-    target="_blank"
-    rel="noopener noreferrer"
+  <EditorialFunnelButton
+    message={msg}
     onClick={() => track(loc)}
-    data-cta-location={loc}
+    location={loc}
     className={
       variant === "accent"
         ? "inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
@@ -153,7 +151,7 @@ const FunnelButton = ({ loc, msg, children, variant = "accent" }: { loc: string;
     }
   >
     {children}
-  </a>
+  </EditorialFunnelButton>
 );
 
 export const HomeSections = () => {
@@ -286,7 +284,7 @@ export const HomeSections = () => {
                 Empresarial e profissional
               </h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                Estações de trabalho, rede e cabeamento, suporte técnico contínuo,
+                Estações de trabalho, rede e cabeamento, suporte técnico por demanda,
                 manutenção preventiva e resposta a urgências operacionais. A triagem
                 empresarial prioriza o que impede a equipe de trabalhar.
               </p>
@@ -301,7 +299,7 @@ export const HomeSections = () => {
                   <a href="/servicos/suporte-tecnico-empresarial" className="font-semibold text-accent hover:underline">
                     Suporte técnico empresarial
                   </a>{" "}
-                  — atendimento recorrente sob demanda.
+                  — diagnóstico e atendimento conforme a necessidade da equipe.
                 </li>
                 <li>
                   <a href="/servicos/redes-e-wifi" className="font-semibold text-accent hover:underline">
@@ -592,16 +590,14 @@ export const HomeSections = () => {
             indicada, o prazo estimado e as condições antes de qualquer execução.
           </p>
           <div className="mt-7 flex justify-center">
-            <a
-              href={wa("Olá! Preciso resolver um problema técnico hoje. Pode me ajudar?")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <EditorialFunnelButton
+              message={"Olá! Preciso resolver um problema técnico hoje. Pode me ajudar?"}
               onClick={() => track("cta_final")}
-              data-cta-location="cta_final"
+              location="cta_final"
               className="inline-flex min-h-14 items-center justify-center rounded-lg bg-accent px-8 text-base font-bold text-accent-foreground shadow-[0_14px_34px_-10px_hsl(var(--accent)/0.6)] motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
             >
               Iniciar atendimento
-            </a>
+            </EditorialFunnelButton>
           </div>
           <p className="mt-4 text-xs text-white/70">
             Antes de agendar, confira os{" "}

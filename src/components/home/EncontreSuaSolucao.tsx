@@ -1,3 +1,4 @@
+import { readConsent } from "@/lib/consentStore";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import {
@@ -8,7 +9,7 @@ import {
 } from "@/lib/encontreSolucao";
 
 const track = (loc: string, extra?: Record<string, string>) => {
-  if (typeof window === "undefined" || !window.gtag) return;
+  if (typeof window === "undefined" || !window.gtag || readConsent()?.analytics !== true) return;
   window.gtag("event", "home_exploracao", {
     event_category: "engagement",
     click_location: loc,

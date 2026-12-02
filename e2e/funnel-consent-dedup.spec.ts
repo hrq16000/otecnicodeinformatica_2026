@@ -7,7 +7,7 @@ import { test, expect, type Page } from "@playwright/test";
  *
  * O risco real é o banner de consentimento reinicializar o gtag e o buffer
  * de pré-hidratação reenviar o mesmo toque. Por isso cada cenário abre o
- * funil uma única vez e exige exatamente um disparo de cada evento.
+ * funil uma única vez e exige exatamente um evento técnico; GA4 só com consentimento.
  */
 
 const CONSENT_KEY = "lgpd_consent_v2";
@@ -18,6 +18,8 @@ const CENARIOS: Cenario[] = [
   { nome: "sem decisão (banner visível)", consentimento: null },
   { nome: "aceitou análise e anúncios", consentimento: { analytics: true, ads: true } },
   { nome: "recusou tudo", consentimento: { analytics: false, ads: false } },
+  { nome: "aceitou só análise", consentimento: { analytics: true, ads: false } },
+  { nome: "aceitou só anúncios", consentimento: { analytics: false, ads: true } },
 ];
 
 async function installGtagSpy(page: Page) {
@@ -49,17 +51,21 @@ for (const cenario of CENARIOS) {
     }
     await context.route("https://wa.me/**", (route) => route.fulfill({ status: 204, body: "" }));
 
-    await page.goto("/");
+    await page.goto("/?utm_source=ci&utm_medium=qa&utm_campaign=consent_dedup_e2e");
     await page.waitForLoadState("networkidle");
 
     await page.evaluate(() => {
       window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "test" } }));
     });
-    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 5000 });
-    await page.waitForTimeout(500);
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 5000 });
+    await expect.poll(() => page.evaluate(() => {
+      const events = (window as unknown as { __waFunnelEvents?: { name: string }[] }).__waFunnelEvents ?? [];
+      return events.filter((event) => event.name === "wa_funnel_open").length;
+    })).toBe(1);
+    const expected = cenario.consentimento?.analytics === true ? 1 : 0;
 
     const nomes = await nomesDeEvento(page);
-    expect(nomes.filter((n) => n === "wa_funnel_open")).toHaveLength(1);
-    expect(nomes.filter((n) => n === "triage_start")).toHaveLength(1);
+    expect(nomes.filter((n) => n === "wa_funnel_open")).toHaveLength(expected);
+    expect(nomes.filter((n) => n === "triage_start")).toHaveLength(expected);
   });
 }

@@ -52,10 +52,31 @@ import { runClientInit } from "@/lib/clientInit";
 const WA_PREHYDRATION_SCRIPT = `
 window.__waFunnelQueue = window.__waFunnelQueue || [];
 document.addEventListener('click', function (e) {
-  if (document.documentElement.dataset.hydrated === '1') return;
-  var t = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
-  if (!t) return;
-  window.__waFunnelQueue.push({ location: t.getAttribute('data-cta-location') || 'float', message: t.getAttribute('data-wa-message') || undefined });
+  if (window.__waFunnelBootstrapReady === true) return;
+  var target = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
+  var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (anchor && anchor.getAttribute('data-funnel-skip') === '1') return;
+  var href = anchor ? anchor.getAttribute('href') : '';
+  var waUrl = null;
+  try { if (href) waUrl = new URL(href, window.location.href); } catch (_) {}
+  var isWhatsApp = !!waUrl && (waUrl.hostname === 'wa.me' || waUrl.hostname.endsWith('.wa.me') || waUrl.hostname === 'api.whatsapp.com');
+  if (!target && !isWhatsApp) return;
+  if (isWhatsApp && anchor) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  var source = target || anchor;
+  var locationNode = source && source.closest ? source.closest('[data-cta-location]') : null;
+  var location = locationNode ? locationNode.getAttribute('data-cta-location') : null;
+  if (!location && source && source.closest) {
+    if (source.closest('header')) location = 'header';
+    else if (source.closest('footer')) location = 'footer';
+  }
+  var message = source ? source.getAttribute('data-wa-message') : null;
+  if (!message && isWhatsApp && waUrl) message = waUrl.searchParams.get('text');
+  var intent = { location: location || 'cta', message: message || undefined };
+  Object.defineProperty(intent, 'trigger', { value: source });
+  window.__waFunnelQueue.push(intent);
 }, true);
 `;
 
@@ -65,7 +86,18 @@ window.dataLayer = window.dataLayer || [];
 // tag manager carregado antes). Sem declaração \`function gtag\` — uma
 // declaração global de mesmo nome clobbaria o gtag existente na hoist.
 if (typeof window.gtag !== 'function') {
-  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag = function () {
+    if (arguments[0] === 'event') {
+      try {
+        var raw = localStorage.getItem('lgpd_consent_v2');
+        var consent = raw ? JSON.parse(raw) : null;
+        var analytics = raw ? consent && consent.analytics === true && typeof consent.ads === 'boolean' : localStorage.getItem('lgpd_consent_v1') === 'granted';
+        var ads = raw ? consent && consent.ads === true && typeof consent.analytics === 'boolean' : localStorage.getItem('lgpd_consent_v1') === 'granted';
+        if (arguments[1] === 'conversion' ? !ads : !analytics) return;
+      } catch (_) { return; }
+    }
+    window.dataLayer.push(arguments);
+  };
 }
 window.gtag('consent', 'default', {
   ad_storage: 'denied',
@@ -77,8 +109,16 @@ window.gtag('consent', 'default', {
   wait_for_update: 500
 });
 try {
-  var saved = localStorage.getItem('lgpd_consent_v1');
-  if (saved === 'granted') {
+  var raw = localStorage.getItem('lgpd_consent_v2');
+  var saved = raw ? JSON.parse(raw) : null;
+  if (saved && typeof saved.analytics === 'boolean' && typeof saved.ads === 'boolean') {
+    window.gtag('consent', 'update', {
+      ad_storage: saved.ads ? 'granted' : 'denied',
+      ad_user_data: saved.ads ? 'granted' : 'denied',
+      ad_personalization: saved.ads ? 'granted' : 'denied',
+      analytics_storage: saved.analytics ? 'granted' : 'denied'
+    });
+  } else if (!raw && localStorage.getItem('lgpd_consent_v1') === 'granted') {
     window.gtag('consent', 'update', {
       ad_storage: 'granted',
       ad_user_data: 'granted',
@@ -182,9 +222,12 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const routeFailed = useRouterState({ select: (s) => s.statusCode >= 400 });
+  const routeFailed = useRouterState({
+    select: (s) =>
+      s.matches.some((match) => match.status === "error" || match.status === "notFound" || match._notFound === true),
+  });
   const [recoveryActive, setRecoveryActive] = useState(false);
-  // A rota raiz conhece o status HTTP; o contexto cobre também fallbacks
+  // A rota raiz conhece as falhas nos matches; o contexto cobre também fallbacks
   // de slugs legados que renderizam NotFound dentro de um componente.
   const recovering = routeFailed || recoveryActive;
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.

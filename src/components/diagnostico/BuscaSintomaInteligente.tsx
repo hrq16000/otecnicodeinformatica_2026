@@ -1,3 +1,4 @@
+import { readConsent } from "@/lib/consentStore";
 import { useMemo, useState, type FormEvent } from "react";
 import { ArrowRight, Search, HelpCircle } from "lucide-react";
 import { useNavigate } from "@/lib/router-compat";
@@ -24,7 +25,7 @@ export const BuscaSintomaInteligente = () => {
   const sugestoes = useMemo(() => sugerir(consulta, 5), [consulta]);
 
   const medir = (evento: string, extra: Record<string, unknown>) => {
-    if (typeof window === "undefined" || !window.gtag) return;
+    if (typeof window === "undefined" || !window.gtag || readConsent()?.analytics !== true) return;
     window.gtag("event", evento, {
       event_category: "engagement",
       click_location: "diagnostico_busca",
