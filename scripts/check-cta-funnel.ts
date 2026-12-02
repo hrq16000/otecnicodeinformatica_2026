@@ -70,7 +70,7 @@ if (!analytics.includes("click_location") || !analytics.includes("app_version"))
 // Contrato de runtime: o clique pré-hidratação deve ser cancelado e enfileirado;
 // a saída do funil exige prévia visível e confirmação explícita.
 const rootRoute = readFileSync(join(ROOT, "src/routes/__root.tsx"), "utf8");
-if (!rootRoute.includes("e.preventDefault()") || !rootRoute.includes("window.__waFunnelQueue.push")) {
+if (!rootRoute.includes("e.preventDefault()") || !rootRoute.includes("e.stopPropagation()") || !rootRoute.includes("window.__waFunnelQueue.push")) {
   violations.push("src/routes/__root.tsx deve cancelar a navegação WhatsApp pré-hidratação e enfileirar o CTA");
 }
 if (!funnel.includes("!showPreview || !reviewConfirmed") || !funnel.includes("Confirmar e abrir WhatsApp") || !funnel.includes("buildFinalWhatsAppMessage")) {
@@ -95,6 +95,10 @@ for (const file of REQUIRED_CTA_COMPONENTS) {
   if (!source.includes('data-wa-funnel="required"') || !source.includes("data-wa-message")) {
     violations.push(`${file} deve expor data-wa-funnel="required" e data-wa-message em seus CTAs de atendimento`);
   }
+}
+const editorialFunnelButton = readFileSync(join(ROOT, "src/components/EditorialFunnelButton.tsx"), "utf8");
+if (!editorialFunnelButton.includes("href={whatsappLink(message)}")) {
+  violations.push("EditorialFunnelButton deve manter href contextual como fallback SSR/sem JavaScript");
 }
 
 if (violations.length) {

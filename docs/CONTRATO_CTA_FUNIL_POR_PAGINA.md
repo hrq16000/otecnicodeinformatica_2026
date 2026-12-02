@@ -19,7 +19,8 @@ O motor de triagem pode ser compartilhado entre páginas, mas o contexto de entr
 6. O resumo e a mensagem final são apresentados para revisão. WhatsApp só abre após a conclusão da triagem e a ação explícita de envio.
 7. O link wa.me no HTML pode permanecer como fallback SSR/sem JavaScript. Se o JavaScript estiver carregado, o listener de bootstrap deve executar preventDefault, enfileirar a intenção e impedir a navegação direta até a hidratação concluir e a ponte do funil assumir os cliques.
 8. Na etapa final, a prévia deve refletir a mensagem efetiva (preset da página, respostas e logística). A confirmação explícita do visitante é obrigatória; sem a caixa de confirmação marcada, o botão de abertura permanece desabilitado.
-9. Analytics registra página, CTA e origem sem PII, respostas, endereço, telefone, e-mail ou texto livre.
+9. O dialog deve manter foco visível e contido, permitir fechamento por Escape, devolver o foco ao CTA de origem, usar scroll interno e respeitar prefers-reduced-motion.
+10. Analytics registra página, CTA e origem sem PII, respostas, endereço, telefone, e-mail ou texto livre.
 
 ## Contrato de teste por página
 
@@ -33,6 +34,7 @@ Para cada landing/comercial crítica, o E2E deve:
 - confirmar que o clique pré-hidratação é cancelado, enfileirado e retomado pelo modal sem navegar para wa.me;
 - confirmar que a prévia contém o contexto do CTA e que o botão final fica desabilitado até a confirmação explícita;
 - confirmar que nenhum request externo ao WhatsApp acontece antes da confirmação;
+- validar teclado, Escape, retorno do foco e scroll interno em viewport pequeno;
 - não concluir o funil nem disparar uma mensagem real em QA.
 
 ## Exceções
