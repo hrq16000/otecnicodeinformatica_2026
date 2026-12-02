@@ -119,7 +119,7 @@ test.describe("CTA comercial contextual por página", () => {
       expect(response.status()).toBe(200);
       const html = await response.text();
       expect(html).toContain("Contexto: Oferta de suporte de informática");
-      const normalizedHtml = html.replace(/<!-- -->/g, " ").replace(/\\s+/g, " ");
+      const normalizedHtml = html.replace(/<!-- -->/g, " ").replace(/\s+/g, " ");
       expect(normalizedHtml).toContain("Você só paga R$ 99,99 se o problema compatível for resolvido em até 20 minutos");
       expect(normalizedHtml).toContain("a sessão é encerrada sem cobrança.");
       for (const { location } of offerCtaContexts) {
@@ -138,6 +138,16 @@ test.describe("CTA comercial contextual por página", () => {
       }));
       expect(Math.max(viewportLayout.document, viewportLayout.body)).toBeLessThanOrEqual(viewportLayout.viewport + 1);
       const origin = page.url();
+      const campaignCtas = await page.locator('main a[data-cta-location^="oferta_suporte_curitiba_"]').evaluateAll((anchors) =>
+        anchors.map((anchor) => ({
+          location: anchor.getAttribute("data-cta-location"),
+          funnel: anchor.getAttribute("data-wa-funnel"),
+          message: anchor.getAttribute("data-wa-message"),
+        })),
+      );
+      expect(campaignCtas).toHaveLength(5);
+      expect(campaignCtas.map((item) => item.location)).toEqual(offerCtaContexts.map((item) => item.location));
+      expect(campaignCtas.every((item) => item.funnel === "required" && item.message?.includes("/oferta-suporte-curitiba"))).toBe(true);
       const dialog = page.locator('[role="dialog"][data-triage="1"]');
 
       for (const { location, intent } of offerCtaContexts) {
@@ -164,9 +174,7 @@ test.describe("CTA comercial contextual por página", () => {
         await page.waitForTimeout(650);
       }
 
-      const contextualLocations = width >= 1024
-        ? ["header_agendar", "footer_primary"] as const
-        : ["header_mobile_agendar", "footer_primary"] as const;
+      const contextualLocations = ["header_agendar", "header_mobile_agendar", "footer_primary"] as const;
       for (const location of contextualLocations) {
         if (location === "header_mobile_agendar") {
           await page.getByRole("button", { name: "Abrir menu" }).click();
