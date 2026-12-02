@@ -443,7 +443,7 @@ test.describe("Landing Curitiba — responsividade e CTAs do Header/Footer", () 
       const route = "/oferta-suporte-curitiba" + UTM_QS;
       const response = await request.get(route);
       expect(response.status()).toBe(200);
-      const html = (await response.text()).replace(/<!-- -->/g, " ").replace(/\\s+/g, " ");
+      const html = (await response.text()).replace(/<!-- -->/g, " ").replace(/\s+/g, " ");
       expect(html).toContain("Você só paga R$ 99,99 se o problema compatível for resolvido em até 20 minutos");
       expect(html).toContain("a sessão é encerrada sem cobrança.");
 
