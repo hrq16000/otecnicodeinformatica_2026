@@ -6,7 +6,7 @@ import type {
   FunnelIntent,
 } from "@/components/WhatsAppFunnelOnDemand";
 import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoLocal";
-import type { TriageLead } from "../../../js/funnel-bridge.js";
+import type { TriageLead } from "@/lib/funnel/triageLead";
 
 const MODALIDADE: Record<Resultado["modalidade"], string> = {
   remoto: "Atendimento remoto",

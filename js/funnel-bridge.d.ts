@@ -1,11 +1,7 @@
-import type { ServicoSlug, UrgenciaIA } from "../src/lib/diagnosticoCatalogo.js";
+import type { TriageLead } from "../src/lib/funnel/triageLead.js";
 export const WHATSAPP_NUMBER: string;
 export const STORAGE_KEY: "triage_lead";
 export const DIAGNOSIS_EVENT: "ai:diagnostico-concluido";
-export type TriageLead = {
-  version: 1; servicoId: ServicoSlug; urgencia: UrgenciaIA;
-  source: "ia" | "local"; timestamp: number; originPath: string;
-};
 export function suggestedSymptomId(serviceId: unknown): string | undefined;
 export function validateTriageLead(value: unknown, path: string, now?: number): TriageLead | null;
 export function clearTriageLead(host: Window): void;

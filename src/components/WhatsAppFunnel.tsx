@@ -103,8 +103,9 @@ import {
 import { setErrorContext } from "@/lib/errorReporter";
 import {
   buildDiagnosisMessage, buildReviewedWhatsAppUrl, clearTriageLead, leadSummary,
-  suggestedSymptomId, validateTriageLead, type TriageLead,
+  suggestedSymptomId, validateTriageLead,
 } from "../../js/funnel-bridge.js";
+import type { TriageLead } from "@/lib/funnel/triageLead";
 
 
 const WA_HOSTS = ["wa.me", "api.whatsapp.com"];

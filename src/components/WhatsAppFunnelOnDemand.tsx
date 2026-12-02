@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import type { TriageLead } from "../../js/funnel-bridge.js";
+import type { TriageLead } from "@/lib/funnel/triageLead";
 import { contextualCtaId } from "@/components/funnel/contextualCtaLink";
 
 // A triagem completa só é necessária após uma intenção real do visitante.
