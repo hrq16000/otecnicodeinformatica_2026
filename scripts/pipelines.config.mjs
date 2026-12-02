@@ -65,6 +65,7 @@ export const deployCheckSteps = [
   { name: 'Governança editorial pós-build', script: 'check:editorial-governance:dist' },
   { name: 'Sitemap editorial sincronizado', script: 'check:editorial-sitemap' },
   { name: 'Sitemap dinâmico (curado, fail-closed)', script: 'sitemap:dynamic:check' },
+  { name: 'Manifesto curado × sitemap XML', script: 'check:sitemap-source' },
   { name: 'robots.txt e X-Robots-Tag', script: 'check:robots' },
   { name: 'Cabeçalhos de indexação', script: 'check:index-headers' },
   { name: 'Conformidade GEO (meta, OG/Twitter, canonical)', script: 'check:geo' },
