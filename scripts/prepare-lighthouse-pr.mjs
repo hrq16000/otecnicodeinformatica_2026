@@ -46,7 +46,8 @@ const routesByFile = new Map([
 ]);
 
 function isDocumentationOrTest(file) {
-  return /^(docs|e2e)\//.test(file) ||
+  return /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(file) ||
+    /^(docs|e2e)\//.test(file) ||
     /^\.github\/workflows\//.test(file) ||
     /^\.lighthouseci/.test(file) ||
     /^scripts\/__tests__\//.test(file) ||
