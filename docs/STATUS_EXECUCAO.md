@@ -98,3 +98,10 @@
 - **CI main observado:** run `46798940234`; unit, build e E2E bloqueante SUCCESS; Lighthouse SKIPPED conforme workflow; shards observacionais ainda ativos, com falhas já registradas em alguns navegadores. Reconsultar antes do merge.
 - **Publicação:** o site oficial responde, mas a versão pública observada ainda mostra o pop-up. O projeto Lovable conectado indica build falho/prévia desatualizada em pushes recentes; a consulta de deployment Vercel não encontrou projeto ligado ao repositório. O SHA atualmente servido em produção não foi confirmado.
 - **Gate:** não liberar disparo até PR de correção integrada, build/deploy Lovable recuperado, SHA de produção confirmado e smoke real do funil. Nenhuma mensagem real foi enviada.
+
+
+## 02/12/2026 — PR #484: refinamento UX da oferta Curitiba/RMC
+- Copy do Hero explicita R$ 99,99, resolução em até 20 minutos desde o início da sessão autorizada e ausência de cobrança sem resolução; política comercial canônica preservada.
+- Corrigido contraste do aviso comercial; axe-core passa a incluir a rota da oferta.
+- E2E ampliado para clicar nos cinco CTAs da landing em 390/768/1440 px, validar contexto/preset/origem, impedir navegação direta ao WhatsApp e detectar overflow horizontal.
+- Aguardar os workflows disparados pelo novo HEAD da PR #484. Não declarar merge, deploy ou go-live antes dos gates e smoke de produção.
