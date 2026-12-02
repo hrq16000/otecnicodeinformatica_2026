@@ -4,7 +4,9 @@ import { join } from "node:path";
 
 const baseRef = process.env.GITHUB_BASE_REF || "main";
 const base = "origin/" + baseRef;
-const changedFiles = execFileSync("git", ["diff", "--name-only", base + "...HEAD"], {
+// O checkout de pull_request no Actions usa o merge commit como HEAD.
+// O diff base→HEAD evita depender de merge-base, que pode não existir em clones rasos.
+const changedFiles = execFileSync("git", ["diff", "--name-only", base, "HEAD"], {
   encoding: "utf8",
 })
   .split(/\r?\n/)

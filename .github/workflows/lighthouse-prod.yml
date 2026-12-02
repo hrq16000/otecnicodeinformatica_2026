@@ -3,6 +3,13 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    # Auditoria de produção não precisa consumir runner em PRs/merges só documentais
+    # ou alterações de configuração de CI.
+    paths-ignore:
+      - "docs/**"
+      - ".github/**"
+      - "*.md"
+      - "**/*.md"
 
 jobs:
   audit:
