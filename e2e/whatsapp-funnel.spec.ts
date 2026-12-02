@@ -121,6 +121,24 @@ test.describe("CTA comercial contextual por página", () => {
       const cta = page.locator('a[data-cta-location="oferta_suporte_curitiba_hero"]');
       await expect(cta).toHaveAttribute("data-wa-funnel", "required");
       await expect(cta).toHaveAttribute("data-wa-message", /oferta-suporte-curitiba/);
+      const campaignCtas = await page.locator('main a[data-cta-location^="oferta_suporte_curitiba_"]').evaluateAll((anchors) =>
+        anchors.map((anchor) => ({
+          location: anchor.getAttribute("data-cta-location"),
+          funnel: anchor.getAttribute("data-wa-funnel"),
+          message: anchor.getAttribute("data-wa-message"),
+        })),
+      );
+      expect(campaignCtas).toHaveLength(5);
+      expect(campaignCtas.map((item) => item.location)).toEqual([
+        "oferta_suporte_curitiba_hero",
+        "oferta_suporte_curitiba_remoto",
+        "oferta_suporte_curitiba_presencial",
+        "oferta_suporte_curitiba_cobertura",
+        "oferta_suporte_curitiba_final",
+      ]);
+      expect(campaignCtas.every((item) =>
+        item.funnel === "required" && item.message?.includes("/oferta-suporte-curitiba")
+      )).toBe(true);
       const origin = page.url();
 
       await cta.click();
@@ -138,6 +156,17 @@ test.describe("CTA comercial contextual por página", () => {
       expect(external).toBe(0);
     });
   }
+
+  test("landing Curitiba não injeta pop-ups genéricos de urgência ou disponibilidade", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/oferta-suporte-curitiba" + UTM_QS);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    // IdleEnhancements é carregado após 6s; aguarda a janela para garantir que
+    // o SocialProofProvider teria sido montado em páginas sem a exceção de rota.
+    await page.waitForTimeout(8500);
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    await expect(page.getByText(/Solicitações recentes de atendimento|Profissionais em atendimento neste momento|Alta demanda por serviços técnicos hoje|Técnicos disponíveis para|Volume elevado de solicitações registradas|OFERTA EXCLUSIVA|Resposta em 5min/i)).toHaveCount(0);
+  });
 });
 
 test.describe("Triagem V5 — funil ramificado por equipamento", () => {
