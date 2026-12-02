@@ -1,21 +1,24 @@
-import { forwardRef, type ButtonHTMLAttributes } from "react";
+import { forwardRef, type AnchorHTMLAttributes } from "react";
+import { whatsappLink } from "@/lib/siteConfig";
 
 /**
  * Entrada contextual de triagem para páginas editoriais.
- * O HTML não contém link direto de WhatsApp; o buffer pré-hidratação e
- * o mesmo funil obrigatório preservam o CTA e a mensagem da página.
+ * O href mantém o fallback SSR/sem JavaScript; com JavaScript, o listener
+ * intercepta a navegação e encaminha a intenção ao funil obrigatório.
  */
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
+type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   location: string;
   message: string;
 };
 
-export const EditorialFunnelButton = forwardRef<HTMLButtonElement, Props>(
-  ({ location, message, onClick, children, ...props }, ref) => (
-    <button
+export const EditorialFunnelButton = forwardRef<HTMLAnchorElement, Props>(
+  ({ location, message, onClick, children, target, rel, ...props }, ref) => (
+    <a
       {...props}
       ref={ref}
-      type="button"
+      href={whatsappLink(message)}
+      target={target || "_blank"}
+      rel={rel || "noopener noreferrer"}
       data-wa-funnel="required"
       data-wa-source="whatsapp_cta"
       data-cta-location={location}
@@ -29,7 +32,7 @@ export const EditorialFunnelButton = forwardRef<HTMLButtonElement, Props>(
       }}
     >
       {children}
-    </button>
+    </a>
   ),
 );
 EditorialFunnelButton.displayName = "EditorialFunnelButton";

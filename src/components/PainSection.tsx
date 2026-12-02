@@ -39,7 +39,8 @@ const headlines: { text: string; path: string }[] = [
 
 export const PainSection = () => {
   const headline = useMemo(() => headlines[Math.floor(Math.random() * headlines.length)], []);
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Meu computador está com problema e preciso de ajuda técnica urgente.")}`;
+  const whatsappMessage = `Olá! ${headline.text} Contexto: ${headline.path}.`;
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
   const handleWhatsAppClick = () => {
     trackCTAClick("whatsapp", "pain_section");
@@ -101,7 +102,15 @@ export const PainSection = () => {
             asChild
             onClick={handleWhatsAppClick}
           >
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Resolver problema pelo WhatsApp">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Resolver problema pelo WhatsApp"
+              data-cta-location="pain_section"
+              data-wa-funnel="required"
+              data-wa-message={whatsappMessage}
+            >
               <MessageCircle className="h-5 w-5" />
               Resolver meu problema agora
             </a>

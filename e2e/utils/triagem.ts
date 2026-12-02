@@ -93,6 +93,44 @@ export async function preencherTriagemPf(page: Page, nome = "Cliente Teste", bai
   return dialog;
 }
 
+/**
+ * Avança até a etapa final sem confirmar o encaminhamento ao WhatsApp.
+ * Útil para validar que a prévia e a autorização são gates independentes.
+ */
+export async function avancarAteRevisao(page: Page) {
+  const dialog = page.locator(TRIAGEM);
+  for (let i = 0; i < 14; i += 1) {
+    if (await dialog.getByRole("button", { name: /Confirmar e abrir WhatsApp/i }).count()) return;
+
+    await dialog.evaluate((root) => {
+      const grupos = new Map<string, HTMLInputElement[]>();
+      root.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((el) => {
+        const lista = grupos.get(el.name) ?? [];
+        lista.push(el);
+        grupos.set(el.name, lista);
+      });
+      grupos.forEach((lista) => {
+        if (!lista.some((el) => el.checked)) lista[0]?.click();
+      });
+      root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((el) => {
+        if (!el.checked) el.click();
+      });
+    }).catch(() => undefined);
+
+    for (const cb of await dialog.getByRole("checkbox").all()) {
+      if ((await cb.getAttribute("aria-checked")) !== "true") {
+        await cb.click({ force: true }).catch(() => undefined);
+        await page.waitForTimeout(200);
+      }
+    }
+
+    const avancar = dialog.getByRole("button", { name: /^Continuar$/i }).first();
+    if (await avancar.count()) await avancar.click({ force: true }).catch(() => undefined);
+    await page.waitForTimeout(900);
+  }
+  await expect(dialog.getByRole("button", { name: /Confirmar e abrir WhatsApp/i })).toBeVisible();
+}
+
 export async function avancarAteWhatsApp(page: Page): Promise<string> {
   const dialog = page.locator(TRIAGEM);
   for (let i = 0; i < 14; i += 1) {
@@ -130,7 +168,7 @@ export async function avancarAteWhatsApp(page: Page): Promise<string> {
     await page.waitForTimeout(400);
 
     const avancar = dialog
-      .getByRole("button", { name: /^(Continuar|Revisar|Confirmar|Agendar agora)$/i })
+      .getByRole("button", { name: /^(Continuar|Revisar|Confirmar|Agendar agora|Confirmar e abrir WhatsApp)$/i })
       .first();
     if (await avancar.count()) {
       await avancar.click({ force: true }).catch(() => undefined);

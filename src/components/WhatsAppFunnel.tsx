@@ -50,7 +50,7 @@ import {
   readDeepLinkContext,
   clearDeepLinkContext,
 } from "@/lib/triagePreset";
-import { appendUtmsToUrl, captureUtmsFromUrl } from "@/lib/utmCapture";
+import { appendUtmsToUrl, captureUtmsFromUrl, readUtms } from "@/lib/utmCapture";
 import { geoSuggestion } from "@/lib/geoContext";
 import { getSessionId, recordSubmission } from "@/lib/funnelSubmission";
 import { TriageErrorBoundary } from "@/components/funnel/TriageErrorBoundary";
@@ -171,6 +171,49 @@ function primeiraEtapaIncompleta(a: TriageAnswers): number {
   return alvo;
 }
 
+/**
+ * Preserva somente parâmetros de atribuição autorizados retornados por readUtms;
+ * nunca copia query strings livres ou dados pessoais para a mensagem.
+ */
+function getOriginPageUrl(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const origin = new URL(`${window.location.origin}${window.location.pathname}`);
+  for (const [key, value] of Object.entries(readUtms())) {
+    if (value) origin.searchParams.set(key, value);
+  }
+  return origin.toString();
+}
+
+function buildFinalWhatsAppMessage({
+  answers,
+  triageId,
+  originUrl,
+  presetMessage,
+  route,
+  coleta,
+}: {
+  answers: TriageAnswers;
+  triageId: string;
+  originUrl?: string;
+  presetMessage?: string | null;
+  route: string;
+  coleta: ColetaGateState;
+}): string {
+  const base = buildWhatsAppMessage(answers, triageId, originUrl);
+  const logistica =
+    route === "coleta" && coleta.faixa
+      ? [
+          "",
+          `*Coleta:* ${coleta.faixa.nome} · ${coleta.faixa.taxaLabel}`,
+          `*Janelas:* ${coleta.faixa.janelas} · retirada em até ${coleta.faixa.prazoColetaDias} dia(s) útil(eis)`,
+          `*Status inicial:* ${coleta.status}`,
+          `*Pré-requisitos confirmados:* ${coleta.prerequisitos.length} itens aceitos na triagem`,
+        ].join("\n")
+      : "";
+  const withLogistica = `${base}${logistica}`;
+  return presetMessage ? `${presetMessage}\n\n---\n${withLogistica}` : withLogistica;
+}
+
 export const WhatsAppFunnel = () => {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
@@ -183,6 +226,7 @@ export const WhatsAppFunnel = () => {
   const [fallback, setFallback] = useState<{ message: string; url: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const [reviewConfirmed, setReviewConfirmed] = useState(false);
   const [previewCopied, setPreviewCopied] = useState(false);
 
   const submittingRef = useRef(false);
@@ -231,21 +275,22 @@ export const WhatsAppFunnel = () => {
   const equipment = getEquipment(answers.equipment);
   const rules = useMemo(() => getPricingRules(answers), [answers]);
   const terms = useMemo(() => getTermsForAnswers(answers), [answers]);
-  // Prévia da mensagem (mesmo builder do envio; id definitivo é gerado no submit).
-  const previewMessage = useMemo(
-    () =>
-      buildWhatsAppMessage(
-        answers,
-        "—",
-        typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : undefined,
-      ),
-    [answers],
-  );
   // Ciência dos critérios de aceite/recusa da categoria (Rodada 3X).
   const [criteriosOk, setCriteriosOk] = useState(false);
   // Gate de coleta e entrega premium: faixa de raio + pré-requisitos + status.
   const [coleta, setColeta] = useState<ColetaGateState>({ prerequisitos: [], status: "", ok: false });
-
+  // A prévia usa o mesmo builder do envio, incluindo preset contextual e logística.
+  const previewMessage = useMemo(
+    () => buildFinalWhatsAppMessage({
+      answers,
+      triageId: "[gerado após confirmação]",
+      originUrl: getOriginPageUrl(),
+      presetMessage,
+      route: rules.route,
+      coleta,
+    }),
+    [open, answers, presetMessage, rules.route, coleta],
+  );
   const canAdvance = useMemo(() => validateStep(step, answers).ok, [step, answers]);
   const steps = useMemo(() => getSteps(answers), [answers]);
   const totalSteps = steps.length;
@@ -487,6 +532,8 @@ export const WhatsAppFunnel = () => {
     setOriginLocation(loc);
     setPresetMessage(preset ?? null);
     setFallback(null);
+    setShowPreview(false);
+    setReviewConfirmed(false);
     setStep(primeiraEtapaIncompleta(answersRef.current));
     setOpen(true);
     // Sugestão de bairro/cidade detectada (IP ou localização precisa).
@@ -693,6 +740,18 @@ export const WhatsAppFunnel = () => {
 
   const stepName = getStepName(step, answers);
 
+  // A revisão é obrigatória e abre automaticamente ao concluir a triagem.
+  useEffect(() => {
+    if (!open || stepName !== "review") return;
+    setShowPreview(true);
+    setReviewConfirmed(false);
+    trackTriagePreview("open", { equipamento: answers.equipment || undefined });
+  }, [open, stepName, answers.equipment]);
+
+  // Qualquer alteração nas respostas invalida a confirmação anterior.
+  useEffect(() => {
+    setReviewConfirmed(false);
+  }, [previewMessage]);
 
   useEffect(() => {
     if (!open) return;
@@ -772,6 +831,10 @@ export const WhatsAppFunnel = () => {
   // ---------- submit ----------
   const submit = useCallback(async () => {
     if (submittingRef.current) return;
+    if (!showPreview || !reviewConfirmed) {
+      trackFunnelBlocked("review_not_confirmed", answers.equipment);
+      return;
+    }
     // Emitido antes da validação: reflete a *intenção* de agendar do usuário,
     // independentemente de a triagem estar completa. Assim conseguimos medir
     // desistência entre "clicou em Agendar agora" e "efetivamente abriu o WhatsApp".
@@ -793,10 +856,7 @@ export const WhatsAppFunnel = () => {
     submittingRef.current = true;
     try {
       const triageId = makeTriageId();
-      const originUrl =
-        typeof window !== "undefined"
-          ? `${window.location.origin}${window.location.pathname}${window.location.search}`
-          : undefined;
+      const originUrl = getOriginPageUrl();
       trackFunnelQualification({
         nome: answers.fields.nome,
         bairro: answers.fields.bairro,
@@ -807,19 +867,14 @@ export const WhatsAppFunnel = () => {
         triageId,
         originUrl,
       });
-      const base = buildWhatsAppMessage(answers, triageId, originUrl);
-      const logistica =
-        rules.route === "coleta" && coleta.faixa
-          ? [
-              "",
-              `*Coleta:* ${coleta.faixa.nome} · ${coleta.faixa.taxaLabel}`,
-              `*Janelas:* ${coleta.faixa.janelas} · retirada em até ${coleta.faixa.prazoColetaDias} dia(s) útil(eis)`,
-              `*Status inicial:* ${coleta.status}`,
-              `*Pré-requisitos confirmados:* ${coleta.prerequisitos.length} itens aceitos na triagem`,
-            ].join("\n")
-          : "";
-      const withLogistica = `${base}${logistica}`;
-      const finalMessage = presetMessage ? `${presetMessage}\n\n---\n${withLogistica}` : withLogistica;
+      const finalMessage = buildFinalWhatsAppMessage({
+        answers,
+        triageId,
+        originUrl,
+        presetMessage,
+        route: rules.route,
+        coleta,
+      });
 
 
       try {
@@ -894,7 +949,7 @@ export const WhatsAppFunnel = () => {
     } finally {
       setTimeout(() => { submittingRef.current = false; }, 300);
     }
-  }, [answers, equipment, rules, originLocation, presetMessage, sessionId, focusFirstIncomplete]);
+  }, [answers, equipment, rules, originLocation, presetMessage, sessionId, focusFirstIncomplete, showPreview, reviewConfirmed]);
 
   const copyMessage = useCallback(async () => {
     if (!fallback) return;
@@ -1322,15 +1377,29 @@ export const WhatsAppFunnel = () => {
                           const next = !showPreview;
                           setShowPreview(next);
                           if (next) trackTriagePreview("open", { equipamento: answers.equipment || undefined });
+                          else setReviewConfirmed(false);
                         }}
                       >
                         <span>Prévia da mensagem do WhatsApp</span>
                         <span className="text-muted-foreground">{showPreview ? "ocultar" : "ver"}</span>
                       </button>
                       {showPreview && (
-                        <pre className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-md bg-background/70 p-2 text-[11px] leading-snug text-foreground/85">
-                          {previewMessage}
-                        </pre>
+                        <>
+                          <pre className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-md bg-background/70 p-2 text-[11px] leading-snug text-foreground/85">
+                            {previewMessage}
+                          </pre>
+                          <label
+                            htmlFor="triage-review-confirmed"
+                            className="mt-3 flex cursor-pointer items-start gap-2 text-xs leading-relaxed text-foreground"
+                          >
+                            <Checkbox
+                              id="triage-review-confirmed"
+                              checked={reviewConfirmed}
+                              onCheckedChange={(checked) => setReviewConfirmed(checked === true)}
+                            />
+                            <span>Li e revisei a prévia acima. Confirmo abrir o WhatsApp com estas informações.</span>
+                          </label>
+                        </>
                       )}
                     </div>
 
@@ -1351,9 +1420,10 @@ export const WhatsAppFunnel = () => {
                       <Button
                         ref={agendarBtnRef}
                         onClick={submit}
+                        disabled={!showPreview || !reviewConfirmed}
                         className="ml-auto gap-2 bg-[hsl(var(--whatsapp))] text-white hover:bg-[hsl(var(--whatsapp-hover))]"
                       >
-                        <MessageCircle className="h-4 w-4" /> Agendar agora
+                        <MessageCircle className="h-4 w-4" /> Confirmar e abrir WhatsApp
                       </Button>
                     </div>
                   </div>

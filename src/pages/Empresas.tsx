@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
@@ -10,8 +10,9 @@ import { CalculadoraDeslocamento } from "@/components/CalculadoraDeslocamento";
 import { BlocosB2b4d } from "@/components/b2b/BlocosB2b4d";
 import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { Button } from "@/components/ui/button";
+import { ContextualWhatsAppReview } from "@/components/ContextualWhatsAppReview";
 import { whatsappLink } from "@/lib/siteConfig";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
+import { trackPageView } from "@/lib/analytics";
 import { AlertTriangle, Building2, Network, Printer, ShieldCheck } from "lucide-react";
 
 /**
@@ -70,6 +71,8 @@ const Empresas = () => {
     problema: "",
   });
   const [prioridade, setPrioridade] = useState("parado");
+  const [revisaoAberta, setRevisaoAberta] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     trackPageView("/empresas", "Empresas");
@@ -81,10 +84,9 @@ const Empresas = () => {
       setForm((f) => ({ ...f, [k]: e.target.value.slice(0, 1200) })),
   });
 
-  const enviar = (e: FormEvent) => {
-    e.preventDefault();
+  const mensagem = useMemo(() => {
     const prio = PRIORIDADES.find((p) => p.id === prioridade)?.label ?? "";
-    const msg = [
+    return [
       "Atendimento empresarial",
       `Empresa: ${form.empresa}`,
       `Responsável: ${form.responsavel}`,
@@ -95,9 +97,17 @@ const Empresas = () => {
       `Situação: ${form.problema}`,
     ]
       .filter(Boolean)
-      .join("\n");
-    trackCTAClick("whatsapp", "empresas_solicitar_atendimento");
-    window.location.assign(whatsappLink(msg));
+      .join("\\n");
+  }, [form, prioridade]);
+
+  const abrirRevisao = () => {
+    if (!formRef.current?.reportValidity()) return;
+    setRevisaoAberta(true);
+  };
+
+  const enviar = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    abrirRevisao();
   };
 
   const inputClass =
@@ -165,7 +175,7 @@ const Empresas = () => {
                 real. O restante é conversado direto com o técnico.
               </p>
 
-              <form onSubmit={enviar} className="mt-8 space-y-5">
+              <form ref={formRef} onSubmit={enviar} className="mt-8 space-y-5">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-sm font-semibold text-foreground">
                     Empresa
@@ -216,10 +226,37 @@ const Empresas = () => {
                   <textarea required rows={5} maxLength={1200} className={`${inputClass} py-3`} {...campo("problema")} />
                 </label>
 
-                <Button type="submit" size="lg" data-cta-location="empresas_solicitar_atendimento">
-                  Enviar cenário da empresa
+                <Button
+                  type="button"
+                  size="lg"
+                  onClick={abrirRevisao}
+                  data-cta-location="empresas_revisar_solicitacao"
+                >
+                  Revisar solicitação
                 </Button>
               </form>
+              {revisaoAberta && (
+                <ContextualWhatsAppReview
+                  message={mensagem}
+                  location="empresas_solicitar_atendimento"
+                  title="Revise a solicitação empresarial"
+                  description="Confira empresa, responsável, contato, equipamentos, região, prioridade e situação antes de abrir o WhatsApp."
+                />
+              )}
+              <noscript>
+                <a
+                  href={whatsappLink("Olá! Quero solicitar atendimento empresarial. Preciso informar empresa, responsável, equipamentos, região e prioridade.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-location="empresas_nojs_fallback"
+                  data-wa-funnel="fallback"
+                  data-wa-message="Olá! Quero solicitar atendimento empresarial. Preciso informar empresa, responsável, equipamentos, região e prioridade."
+                  data-funnel-skip="1"
+                  className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-accent px-4 py-2 text-sm font-semibold text-accent"
+                >
+                  Sem JavaScript? Continuar pelo WhatsApp
+                </a>
+              </noscript>
             </div>
 
             <div className="space-y-6">
