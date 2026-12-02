@@ -24,6 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
       - name: Install deps
         run: npm ci --no-audit --no-fund
       - name: Inventário de testes (isolamento de runners, fail-closed)
@@ -56,6 +57,7 @@ jobs:
         with:
           # Supabase Realtime SSR requires native WebSocket in Node 22+.
           node-version: "22"
+          cache: npm
       - name: Install deps
         run: npm ci --no-audit --no-fund
       # Advisory lint must not starve mandatory verify/build/deploy checks.
@@ -449,6 +451,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
       - name: Install deps
         run: npm ci --no-audit --no-fund
       # Lighthouse CI is installed from the npm/Bun-validated project lockfiles.
