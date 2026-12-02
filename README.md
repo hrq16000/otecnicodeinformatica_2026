@@ -7,6 +7,9 @@ Portal técnico de informática. Domínio canônico:
 - Branch principal: **main**
 - Contrato operacional do repositório: [`AGENTS.md`](./AGENTS.md)
 - Runbook de publicação: [`docs/runbook-deploy.md`](./docs/runbook-deploy.md)
+- Governança das quatro frentes e diagnóstico SEO: [`docs/OTI-F4-GOV-SEO-20261202.md`](./docs/OTI-F4-GOV-SEO-20261202.md)
+- Protocolo para PRs antigas: [`docs/GITHUB_QUEUE_SAFETY.md`](./docs/GITHUB_QUEUE_SAFETY.md)
+- Curadoria opcional de ferramentas editoriais: [`docs/integrations/open-source-editorial-workflow-2026-11-18.md`](./docs/integrations/open-source-editorial-workflow-2026-11-18.md)
 
 ## Como o código chega ao ar
 
