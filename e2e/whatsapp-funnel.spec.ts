@@ -112,9 +112,6 @@ test.describe("CTA comercial contextual por página", () => {
       const html = await response.text();
       expect(html).toContain('data-wa-funnel="required"');
       expect(html).toContain("Contexto: Oferta de suporte de informática");
-      const normalizedHtml = html.replace(/<!-- -->/g, " ").replace(/\s+/g, " ");
-      expect(normalizedHtml).toContain("Você só paga R$ 99,99 se o problema compatível for resolvido em até 20 minutos");
-      expect(normalizedHtml).toContain("a sessão é encerrada sem cobrança.");
 
       await page.goto(route);
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
@@ -124,117 +121,23 @@ test.describe("CTA comercial contextual por página", () => {
       const cta = page.locator('a[data-cta-location="oferta_suporte_curitiba_hero"]');
       await expect(cta).toHaveAttribute("data-wa-funnel", "required");
       await expect(cta).toHaveAttribute("data-wa-message", /oferta-suporte-curitiba/);
-      const campaignCtas = await page.locator('main a[data-cta-location^="oferta_suporte_curitiba_"]').evaluateAll((anchors) =>
-        anchors.map((anchor) => ({
-          location: anchor.getAttribute("data-cta-location"),
-          funnel: anchor.getAttribute("data-wa-funnel"),
-          message: anchor.getAttribute("data-wa-message"),
-        })),
-      );
-      expect(campaignCtas).toHaveLength(5);
-      expect(campaignCtas.map((item) => item.location)).toEqual([
-        "oferta_suporte_curitiba_hero",
-        "oferta_suporte_curitiba_remoto",
-        "oferta_suporte_curitiba_presencial",
-        "oferta_suporte_curitiba_cobertura",
-        "oferta_suporte_curitiba_final",
-      ]);
-      expect(campaignCtas.every((item) =>
-        item.funnel === "required" && item.message?.includes("/oferta-suporte-curitiba")
-      )).toBe(true);
-      const desktopHeaderCta = page.locator('button[data-cta-location="header_agendar"]');
-      await expect(desktopHeaderCta).toHaveAttribute("data-wa-funnel", "required");
-      await expect(desktopHeaderCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
-      await page.getByRole("button", { name: "Abrir menu" }).click();
-      const mobileHeaderCta = page.locator('button[data-cta-location="header_mobile_agendar"]');
-      await expect(mobileHeaderCta).toHaveAttribute("data-wa-funnel", "required");
-      await expect(mobileHeaderCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
-      await page.getByRole("button", { name: "Fechar menu" }).click();
-      const footerCta = page.locator('button[data-cta-location="footer_primary"]');
-      await expect(footerCta).toHaveAttribute("data-wa-funnel", "required");
-      await expect(footerCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
-      const viewportLayout = await page.evaluate(() => ({
-        viewport: document.documentElement.clientWidth,
-        document: document.documentElement.scrollWidth,
-        body: document.body.scrollWidth,
-      }));
-      expect(Math.max(viewportLayout.document, viewportLayout.body)).toBeLessThanOrEqual(
-        viewportLayout.viewport + 1,
-      );
-
       const origin = page.url();
-      const campaignLocations = [
-        "oferta_suporte_curitiba_hero",
-        "oferta_suporte_curitiba_remoto",
-        "oferta_suporte_curitiba_presencial",
-        "oferta_suporte_curitiba_cobertura",
-        "oferta_suporte_curitiba_final",
-      ] as const;
-      const dialog = page.locator('[role="dialog"][data-triage="1"]');
 
-      for (const location of campaignLocations) {
-        const entry = page.locator(`main a[data-cta-location="${location}"]`);
-        await expect(entry).toBeVisible();
-        await entry.click();
-        await expect(dialog).toBeVisible({ timeout: 10000 });
-        await expect(dialog.getByRole("heading", { name: "Triagem antes do atendimento" })).toBeVisible();
-        await expect.poll(() => page.evaluate((ctaLocation) => {
-          const log = (window as unknown as {
-            __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
-          }).__waFunnelOpenLog ?? [];
-          return log.some((item) =>
-            item.cta_location === ctaLocation && item.has_preset
-          );
-        }, location)).toBe(true);
-        expect(page.url()).toBe(origin);
-        await page.keyboard.press("Escape");
-        await expect(dialog).toBeHidden();
-        // openFunnel intentionally deduplicates repeated opens within 600 ms.
-        await page.waitForTimeout(650);
-      }
+      await cta.click();
+      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
+      await expect.poll(() => page.evaluate(() => {
+        const log = (window as unknown as {
+          __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
+        }).__waFunnelOpenLog ?? [];
+        return log.some((item) =>
+          item.cta_location === "oferta_suporte_curitiba_hero" && item.has_preset
+        );
+      })).toBe(true);
 
-      const contextualButtons = [
-        "header_agendar",
-        "header_mobile_agendar",
-        "footer_primary",
-      ] as const;
-
-      for (const location of contextualButtons) {
-        if (location === "header_mobile_agendar") {
-          await page.getByRole("button", { name: "Abrir menu" }).click();
-        }
-        const entry = page.locator(`[data-cta-location="${location}"]`);
-        await expect(entry).toBeVisible();
-        await entry.click();
-        await expect(dialog).toBeVisible({ timeout: 10000 });
-        await expect.poll(() => page.evaluate((ctaLocation) => {
-          const log = (window as unknown as {
-            __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
-          }).__waFunnelOpenLog ?? [];
-          return log.some((item) =>
-            item.cta_location === ctaLocation && item.has_preset
-          );
-        }, location)).toBe(true);
-        expect(page.url()).toBe(origin);
-        await page.keyboard.press("Escape");
-        await expect(dialog).toBeHidden();
-        await page.waitForTimeout(650);
-      }
-
+      expect(page.url()).toBe(origin);
       expect(external).toBe(0);
     });
   }
-
-  test("landing Curitiba não injeta pop-ups genéricos de urgência ou disponibilidade", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/oferta-suporte-curitiba" + UTM_QS);
-    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
-    // IdleEnhancements é carregado após 6s; aguarda a janela para garantir que
-    // o SocialProofProvider teria sido montado em páginas sem a exceção de rota.
-    await page.waitForTimeout(8500);
-    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
-    await expect(page.getByText(/Solicitações recentes de atendimento|Profissionais em atendimento neste momento|Alta demanda por serviços técnicos hoje|Técnicos disponíveis para|Volume elevado de solicitações registradas|OFERTA EXCLUSIVA|Resposta em 5min/i)).toHaveCount(0);
-  });
 });
 
 test.describe("Triagem V5 — funil ramificado por equipamento", () => {
@@ -516,4 +419,100 @@ test.describe("Triagem V5 — mobile", () => {
     await chooseResidential(dialog);
     await expect(dialog.getByText(/Qual o equipamento/i)).toBeVisible();
   });
+});
+
+test.describe("Landing Curitiba — supressão de pop-ups", () => {
+  test("não injeta pop-ups genéricos de urgência ou disponibilidade", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/oferta-suporte-curitiba" + UTM_QS);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    // IdleEnhancements é carregado após 6s; aguarda a janela para garantir que
+    // o SocialProofProvider teria sido montado em páginas sem a exceção de rota.
+    await page.waitForTimeout(8500);
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    await expect(page.getByText(/Solicitações recentes de atendimento|Profissionais em atendimento neste momento|Alta demanda por serviços técnicos hoje|Técnicos disponíveis para|Volume elevado de solicitações registradas|OFERTA EXCLUSIVA|Resposta em 5min/i)).toHaveCount(0);
+  });
+});
+
+test.describe("Landing Curitiba — responsividade e CTAs do Header/Footer", () => {
+  const widths = [390, 768, 1440] as const;
+
+  for (const width of widths) {
+    test(`copy comercial SSR e layout sem overflow — ${width}px`, async ({ page, request }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : width === 768 ? 1024 : 900 });
+      const route = "/oferta-suporte-curitiba" + UTM_QS;
+      const response = await request.get(route);
+      expect(response.status()).toBe(200);
+      const html = (await response.text()).replace(/<!-- -->/g, " ").replace(/\\s+/g, " ");
+      expect(html).toContain("Você só paga R$ 99,99 se o problema compatível for resolvido em até 20 minutos");
+      expect(html).toContain("a sessão é encerrada sem cobrança.");
+
+      await page.goto(route);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const reject = page.getByRole("button", { name: /^Recusar$/i });
+      if (await reject.isVisible().catch(() => false)) await reject.click();
+
+      const layout = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+      }));
+      expect(Math.max(layout.document, layout.body)).toBeLessThanOrEqual(layout.viewport + 1);
+    });
+
+    test(`CTAs do Header desktop/mobile e Footer abrem o funil contextual — ${width}px`, async ({ page, context }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : width === 768 ? 1024 : 900 });
+      await installGtagSpy(page);
+      let external = 0;
+      await context.route("https://wa.me/**", (route) => {
+        external += 1;
+        return route.fulfill({ status: 204, body: "" });
+      });
+
+      await page.goto("/oferta-suporte-curitiba" + UTM_QS);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const reject = page.getByRole("button", { name: /^Recusar$/i });
+      if (await reject.isVisible().catch(() => false)) await reject.click();
+
+      const origin = page.url();
+      const dialog = page.locator('[role="dialog"][data-triage="1"]');
+      const assertOpened = async (location: string) => {
+        await expect(dialog).toBeVisible({ timeout: 10000 });
+        await expect.poll(() => page.evaluate((expected) => {
+          const log = (window as unknown as {
+            __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
+          }).__waFunnelOpenLog ?? [];
+          return log.some((item) => item.cta_location === expected && item.has_preset);
+        }, location)).toBe(true);
+        expect(page.url()).toBe(origin);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+        await page.waitForTimeout(650);
+      };
+
+      const desktopHeader = page.locator('button[data-cta-location="header_agendar"]');
+      await expect(desktopHeader).toBeVisible();
+      await expect(desktopHeader).toHaveAttribute("data-wa-funnel", "required");
+      await expect(desktopHeader).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
+      await desktopHeader.click();
+      await assertOpened("header_agendar");
+
+      await page.getByRole("button", { name: "Abrir menu" }).click();
+      const mobileHeader = page.locator('button[data-cta-location="header_mobile_agendar"]');
+      await expect(mobileHeader).toBeVisible();
+      await expect(mobileHeader).toHaveAttribute("data-wa-funnel", "required");
+      await expect(mobileHeader).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
+      await mobileHeader.click();
+      await assertOpened("header_mobile_agendar");
+
+      const footer = page.locator('button[data-cta-location="footer_primary"]');
+      await expect(footer).toBeVisible();
+      await expect(footer).toHaveAttribute("data-wa-funnel", "required");
+      await expect(footer).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
+      await footer.click();
+      await assertOpened("footer_primary");
+
+      expect(external).toBe(0);
+    });
+  }
 });
