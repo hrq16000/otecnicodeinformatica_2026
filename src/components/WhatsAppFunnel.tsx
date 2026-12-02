@@ -138,6 +138,14 @@ function appendUtms(url: URL) {
   }
 }
 
+/** Rota + UTMs/gclid capturados na entrada; nunca replica query arbitrária/PII. */
+function buildOriginAttributionUrl(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const url = new URL(window.location.pathname, window.location.origin);
+  appendUtms(url);
+  return url.toString();
+}
+
 /** Bip curtíssimo, apenas após tentativa explícita de avançar com erro. */
 function playErrorBeep() {
   if (REDUCED_MOTION) return;
@@ -551,7 +559,7 @@ export const WhatsAppFunnel = () => {
       let preset: string | undefined;
       try {
         const u = new URL(href!, window.location.origin);
-        preset = u.searchParams.get("text") || undefined;
+        preset = a.dataset.waMessage || u.searchParams.get("text") || undefined;
       } catch { /* noop */ }
       trackCTAClick("whatsapp", loc);
       openFunnel(loc, preset);
@@ -793,10 +801,7 @@ export const WhatsAppFunnel = () => {
     submittingRef.current = true;
     try {
       const triageId = makeTriageId();
-      const originUrl =
-        typeof window !== "undefined"
-          ? `${window.location.origin}${window.location.pathname}${window.location.search}`
-          : undefined;
+      const originUrl = buildOriginAttributionUrl();
       trackFunnelQualification({
         nome: answers.fields.nome,
         bairro: answers.fields.bairro,
@@ -804,8 +809,6 @@ export const WhatsAppFunnel = () => {
         sintoma: answers.symptom,
         categoria: answers.equipment,
         modalidade: rules.route,
-        triageId,
-        originUrl,
       });
       const base = buildWhatsAppMessage(answers, triageId, originUrl);
       const logistica =

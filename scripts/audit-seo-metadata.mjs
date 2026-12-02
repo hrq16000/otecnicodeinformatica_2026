@@ -14,7 +14,7 @@
  *
  * Uso: node scripts/audit-seo-metadata.mjs
  */
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { CURATED_ROUTES } from "./curated-routes-meta.mjs";
 import { BASE_URL, INDEXING_ENABLED, SITE_CONFIGURED } from "./lib/site-env.mjs";
 
@@ -70,6 +70,33 @@ for (const rota of CURATED_ROUTES) {
 
   if (rota.noindex) err(path, "rota curada marcada como noindex — remova do sitemap ou remova o noindex");
   if (!path.startsWith("/")) err(path, "path curado precisa começar com /");
+}
+
+// Paridade obrigatória entre PageSEO em runtime e metadados estáticos de prerender.
+// Evita que crawlers com e sem JavaScript recebam títulos/descrições diferentes.
+const OFFER_PATH = "/oferta-suporte-curitiba";
+const OFFER_SOURCE = "src/pages/OfertaSuporteCuritiba.tsx";
+const offerRoute = CURATED_ROUTES.find((rota) => rota.path === OFFER_PATH);
+
+if (!offerRoute) {
+  err(OFFER_PATH, "rota ausente em CURATED_ROUTES; metadados estáticos não podem ser auditados");
+} else if (!existsSync(OFFER_SOURCE)) {
+  err(OFFER_PATH, `fonte runtime ausente: ${OFFER_SOURCE}`);
+} else {
+  const source = readFileSync(OFFER_SOURCE, "utf8");
+  const runtimeTitle = source.match(/const TITLE\s*=\s*["']([^"']+)["'];/)?.[1] ?? "";
+  const runtimeDescription = source.match(/const DESCRIPTION\s*=\s*["']([^"']+)["'];/)?.[1] ?? "";
+
+  if (!runtimeTitle || !runtimeDescription) {
+    err(OFFER_PATH, "TITLE/DESCRIPTION literais não encontrados na fonte runtime");
+  } else {
+    if (runtimeTitle !== offerRoute.title) {
+      err(OFFER_PATH, "title divergente entre PageSEO runtime e curated-routes-meta.mjs");
+    }
+    if (runtimeDescription !== offerRoute.description) {
+      err(OFFER_PATH, "meta description divergente entre PageSEO runtime e curated-routes-meta.mjs");
+    }
+  }
 }
 
 const relatorio = {

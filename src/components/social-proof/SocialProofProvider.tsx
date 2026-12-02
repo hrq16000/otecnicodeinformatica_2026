@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { ExitIntentPopup } from "./ExitIntentPopup";
 import { X, Users, Clock, MapPin, Activity, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,8 @@ const getScarcityData = () => {
 type ProofType = "notification" | "scarcity";
 
 export const SocialProofProvider = () => {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isCampaignLanding = pathname === "/oferta-suporte-curitiba";
   const [activeType, setActiveType] = useState<ProofType | null>(null);
   const [isExiting, setIsExiting] = useState(false);
   const [messageIndex, setMessageIndex] = useState(0);
@@ -41,7 +44,9 @@ export const SocialProofProvider = () => {
 
   // Tick every second to manage show/hide
   useEffect(() => {
-    if (!settings.enabled) return;
+    // A landing da campanha confirma disponibilidade individualmente no funil.
+    // Não exibir prova social aleatória, escassez ou exit-intent sem fonte comercial validada.
+    if (isCampaignLanding || !settings.enabled) return;
     if (!settings.showActivityNotifications && !settings.showScarcityMessages) return;
 
     const INITIAL_DELAY = 3000; // 3s before first
@@ -104,7 +109,7 @@ export const SocialProofProvider = () => {
       clearInterval(interval);
       clearTimeout(firstTimer);
     };
-  }, [settings.enabled, settings.showActivityNotifications, settings.showScarcityMessages]);
+  }, [isCampaignLanding, settings.enabled, settings.showActivityNotifications, settings.showScarcityMessages]);
 
   const handleClose = () => {
     setIsExiting(true);
@@ -115,6 +120,7 @@ export const SocialProofProvider = () => {
     dismissedUntil.current = Date.now() + 30000; // suppress for 30s
   };
 
+  if (isCampaignLanding) return null;
   if (!activeType) return <ExitIntentPopup />;
 
   const messages = getActivityMessages(cityRef.current || "sua região");

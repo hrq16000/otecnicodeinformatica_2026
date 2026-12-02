@@ -5,8 +5,8 @@
  * Falha o build quando a página-mãe, as páginas comerciais P0 ou as páginas
  * locais indexáveis ficam sem os mínimos de confiança:
  *
- *   1. Componente de provas E-E-A-T montado na página (data-eeat-section).
- *   2. Identidade verificável no HTML: marca + ano de atuação + praça.
+ *   1. Componente de confiança/provas montado na página (EeatProofsSection ou TrustStrip).
+ *   2. Identidade verificável no HTML: marca + praça (ano só quando houver evidência).
  *      (Razão social, CNPJ e e-mail são PROIBIDOS no HTML público.)
  *   3. Organization/LocalBusiness com o @id institucional canônico.
  *   4. Caminho de verificação: link para /gestor-responsavel e para
@@ -28,7 +28,7 @@ const ORG_ID = `${BASE}/#organization`;
 const WA = `wa.me/${WHATSAPP_NUMBER}`;
 const SITEMAPS = ["public/sitemap-bairros.xml", "public/sitemap-regioes.xml"];
 
-const P0 = ["/", "/tecnico-informatica-curitiba", "/atendimento-domicilio", "/empresa-de-ti-curitiba"];
+const P0 = ["/", "/tecnico-informatica-curitiba", "/atendimento-domicilio", "/empresa-de-ti-curitiba", "/oferta-suporte-curitiba"];
 
 // Identidade verificável da nova operação: marca + praça (nenhum ano de
 // fundação é publicado enquanto não houver evidência documental).
@@ -71,6 +71,16 @@ const SOURCES = {
   "/tecnico-informatica-curitiba": "src/pages/TecnicoInformaticaCuritiba.tsx",
   "/atendimento-domicilio": "src/pages/AtendimentoDomicilio.tsx",
   "/empresa-de-ti-curitiba": "src/pages/EmpresaDeTiCuritiba.tsx",
+  "/oferta-suporte-curitiba": "src/pages/OfertaSuporteCuritiba.tsx",
+};
+
+// A landing já apresenta compromissos verificáveis pelo TrustStrip compacto.
+// Exigimos também sua presença no HTML SSR, não apenas o import no código.
+const PROOF_COMPONENTS = {
+  "/oferta-suporte-curitiba": {
+    component: "TrustStrip",
+    htmlMarker: 'aria-label="Compromissos do atendimento"',
+  },
 };
 
 for (const path of [...P0, ...localPaths]) {
@@ -82,11 +92,15 @@ for (const path of [...P0, ...localPaths]) {
   const isP0 = P0.includes(path);
   const row = { path, tier: isP0 ? "P0" : "local", issues: 0 };
 
-  // 1. componente de provas (só exigido nas P0)
+  // 1. componente de confiança/provas (só exigido nas P0)
   if (isP0) {
     const src = SOURCES[path];
-    if (!src || !existsSync(src) || !/EeatProofsSection/.test(readFileSync(src, "utf8"))) {
-      errors.push(`${path}: EeatProofsSection não montado em ${src ?? "(fonte desconhecida)"}`);
+    const proof = PROOF_COMPONENTS[path] ?? { component: "EeatProofsSection" };
+    if (!src || !existsSync(src) || !readFileSync(src, "utf8").includes(proof.component)) {
+      errors.push(`${path}: ${proof.component} não montado em ${src ?? "(fonte desconhecida)"}`);
+      row.issues++;
+    } else if (proof.htmlMarker && !html.includes(proof.htmlMarker)) {
+      errors.push(`${path}: ${proof.component} não encontrado no HTML SSR (${proof.htmlMarker})`);
       row.issues++;
     }
   }
@@ -94,7 +108,7 @@ for (const path of [...P0, ...localPaths]) {
   // 2. identidade verificável
   const missingIdentity = IDENTITY.filter((re) => !re.test(html));
   if (missingIdentity.length) {
-    errors.push(`${path}: identidade verificável incompleta no HTML (${missingIdentity.length} item[ns] ausente[s]: marca/ano/praça)`);
+    errors.push(`${path}: identidade verificável incompleta no HTML (${missingIdentity.length} item[ns] ausente[s]: marca/praça)`);
     row.issues++;
   }
 
