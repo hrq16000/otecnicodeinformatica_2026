@@ -21,7 +21,9 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_SITE_DOMAIN: ${{ secrets.VITE_SITE_DOMAIN }}
+          # Domínio e flag são públicos: o monitor precisa gerar o mesmo sitemap curado da produção.
+          VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
+          VITE_SITE_INDEXING_ENABLED: "true"
           VITE_WHATSAPP_NUMBER: ${{ secrets.VITE_WHATSAPP_NUMBER }}
       - name: Similaridade entre páginas locais
         run: node scripts/check-programmatic-similarity.mjs dist --report
