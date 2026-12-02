@@ -1,4 +1,5 @@
 import "@/components/motion/editorial-cinema.css";
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useEffect } from "react";
 import {
   ArrowRight,
@@ -22,7 +23,7 @@ import { PageSEO } from "@/components/PageSEO";
 import { TrustStrip } from "@/components/TrustStrip";
 import { commercialConfig } from "@/lib/config/commercial";
 import { trackPageView } from "@/lib/analytics";
-import { absoluteUrl, whatsappLink } from "@/lib/siteConfig";
+import { absoluteUrl } from "@/lib/siteConfig";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 
 const PATH = "/oferta-suporte-curitiba";
@@ -123,7 +124,7 @@ const cities = [
 function OfertaSuporteCuritiba() {
   const whatsappMessage = (intent: string) =>
     `Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nIntenção inicial: ${intent}. A triagem confirma compatibilidade, modalidade, cobertura e disponibilidade; esta intenção não substitui suas respostas.`;
-  const whatsappHref = (intent: string) => whatsappLink(whatsappMessage(intent));
+
 
   useEffect(() => {
     trackPageView(PATH, "Oferta de suporte Curitiba e RMC");
@@ -204,19 +205,15 @@ function OfertaSuporteCuritiba() {
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    href={whatsappHref("entender o problema e avaliar a modalidade adequada")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cta-location="oferta_suporte_curitiba_hero"
-                    data-wa-funnel="required"
-                    data-wa-message={whatsappMessage("entender o problema e avaliar a modalidade adequada")}
+                  <EditorialFunnelButton
+                    location="oferta_suporte_curitiba_hero"
+                    message={whatsappMessage("entender o problema e avaliar a modalidade adequada")}
                     className="oti-cinema-cta inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-[0_14px_35px_rgba(13,148,136,0.24)] motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
                   >
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                     Falar com um técnico
                     <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
-                  </a>
+                  </EditorialFunnelButton>
                   <a
                     href="#modalidades"
                     className="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/30 bg-white/5 px-7 py-4 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
@@ -383,18 +380,14 @@ function OfertaSuporteCuritiba() {
                   ))}
                 </ul>
 
-                <a
-                  href={whatsappHref("consultar suporte remoto")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-location="oferta_suporte_curitiba_remoto"
-                  data-wa-funnel="required"
-                  data-wa-message={whatsappMessage("consultar suporte remoto")}
+                <EditorialFunnelButton
+                  location="oferta_suporte_curitiba_remoto"
+                  message={whatsappMessage("consultar suporte remoto")}
                   className="oti-cinema-cta mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-sky-700 px-5 py-3.5 font-bold text-sky-800 transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
                 >
                   Consultar suporte remoto
                   <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
-                </a>
+                </EditorialFunnelButton>
               </article>
 
               <article className="oti-cinema-offer group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-800 bg-[#0b1c2b] p-6 text-white shadow-[0_18px_55px_rgba(15,23,42,0.16)] motion-surface sm:p-8">
@@ -446,18 +439,14 @@ function OfertaSuporteCuritiba() {
                   ))}
                 </ul>
 
-                <a
-                  href={whatsappHref("consultar visita técnica presencial no endereço")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-location="oferta_suporte_curitiba_presencial"
-                  data-wa-funnel="required"
-                  data-wa-message={whatsappMessage("consultar visita técnica presencial no endereço")}
+                <EditorialFunnelButton
+                  location="oferta_suporte_curitiba_presencial"
+                  message={whatsappMessage("consultar visita técnica presencial no endereço")}
                   className="oti-cinema-cta mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3.5 font-bold text-slate-950 transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1c2b]"
                 >
                   Consultar visita técnica
                   <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
-                </a>
+                </EditorialFunnelButton>
               </article>
             </div>
 
@@ -547,18 +536,14 @@ function OfertaSuporteCuritiba() {
                 deslocamento. Não há promessa de chegada imediata ou disponibilidade garantida em
                 todos os locais.
               </p>
-              <a
-                href={whatsappHref("consultar cobertura e deslocamento para minha cidade ou bairro")}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta-location="oferta_suporte_curitiba_cobertura"
-                data-wa-funnel="required"
-                data-wa-message={whatsappMessage("consultar cobertura e deslocamento para minha cidade ou bairro")}
+              <EditorialFunnelButton
+                location="oferta_suporte_curitiba_cobertura"
+                message={whatsappMessage("consultar cobertura e deslocamento para minha cidade ou bairro")}
                 className="oti-cinema-cta mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Consultar minha região
                 <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
-              </a>
+              </EditorialFunnelButton>
             </div>
 
             <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.07)] sm:p-8">
@@ -634,19 +619,15 @@ function OfertaSuporteCuritiba() {
               Fale com a equipe para consultar compatibilidade, cobertura e disponibilidade. Você
               recebe as condições antes de decidir.
             </p>
-            <a
-              href={whatsappHref("iniciar a triagem e confirmar a modalidade adequada")}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta-location="oferta_suporte_curitiba_final"
-              data-wa-funnel="required"
-              data-wa-message={whatsappMessage("iniciar a triagem e confirmar a modalidade adequada")}
+            <EditorialFunnelButton
+              location="oferta_suporte_curitiba_final"
+              message={whatsappMessage("iniciar a triagem e confirmar a modalidade adequada")}
               className="oti-cinema-cta mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-lg motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               Consultar pelo WhatsApp
               <ArrowRight className="oti-cinema-arrow h-4 w-4" aria-hidden="true" />
-            </a>
+            </EditorialFunnelButton>
           </div>
         </section>
 

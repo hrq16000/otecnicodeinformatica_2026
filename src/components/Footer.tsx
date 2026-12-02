@@ -78,7 +78,7 @@ export const Footer = ({ editorialContext }: { editorialContext?: string } = {})
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const pageContext = editorialContext?.trim() || resolveCtaPageContext(pathname);
   const footerMessage = `Olá! Encontrei vocês no site e gostaria de saber mais sobre os serviços. Contexto: ${pageContext}.`;
-  const footerHref = whatsappLink(footerMessage);
+
   const currentYear = new Date().getFullYear();
 
   // JSON-LD LocalBusiness — sem aggregateRating/review inventado. Telefone só aqui e em wa.me.
@@ -152,18 +152,14 @@ export const Footer = ({ editorialContext }: { editorialContext?: string } = {})
                 Iniciar atendimento
               </EditorialFunnelButton>
             ) : (
-              <a
-                href={footerHref}
-                target="_blank"
-                rel="noopener noreferrer"
+              <EditorialFunnelButton
                 onClick={() => trackFooterWhatsApp("footer_primary")}
-                data-cta-location="footer_primary"
-                data-wa-funnel="required"
-                data-wa-message={footerMessage}
+                location="footer_primary"
+                message={footerMessage}
                 className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
               >
                 Iniciar atendimento
-              </a>
+              </EditorialFunnelButton>
             )}
           </div>
 

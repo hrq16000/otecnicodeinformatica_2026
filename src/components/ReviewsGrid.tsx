@@ -1,9 +1,9 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useEffect, useState } from "react";
 import { Star, MessageCircle, ShieldCheck, Truck, BadgeCheck, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAggregateRating } from "@/hooks/useAggregateRating";
 import { Button } from "@/components/ui/button";
-import { whatsappLink } from "@/lib/siteConfig";
 
 interface Review {
   id: string;
@@ -110,13 +110,9 @@ const TrustProofFallback = ({
         {whatsappCta && (
           <div className="text-center mt-8">
             <Button size="lg" className="gap-2" asChild>
-              <a
-                href={whatsappLink(city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta-location={city ? `reviews_fallback_${city}` : "reviews_fallback"}
-                data-wa-funnel="required"
-                data-wa-message={city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento."}
+              <EditorialFunnelButton
+                location={city ? `reviews_fallback_${city}` : "reviews_fallback"}
+                message={city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento."}
                 onClick={(event) => {
                   event.preventDefault();
                   openFunnel(
@@ -127,7 +123,7 @@ const TrustProofFallback = ({
               >
                 <MessageCircle className="w-5 h-5" />
                 falar com o técnico pelo WhatsApp
-              </a>
+              </EditorialFunnelButton>
             </Button>
           </div>
         )}
@@ -293,13 +289,9 @@ export const ReviewsGrid = ({
         {whatsappCta && (
           <div className="text-center mt-8">
             <Button size="lg" className="gap-2" asChild>
-              <a
-                href={whatsappLink(filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta-location={filter.city ? `reviews_grid_${filter.city}` : "reviews_grid"}
-                data-wa-funnel="required"
-                data-wa-message={filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento."}
+              <EditorialFunnelButton
+                location={filter.city ? `reviews_grid_${filter.city}` : "reviews_grid"}
+                message={filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento."}
                 onClick={(event) => {
                   event.preventDefault();
                   openFunnel(
@@ -310,7 +302,7 @@ export const ReviewsGrid = ({
               >
                 <MessageCircle className="w-5 h-5" />
                 Quero o mesmo atendimento pelo WhatsApp
-              </a>
+              </EditorialFunnelButton>
             </Button>
           </div>
         )}

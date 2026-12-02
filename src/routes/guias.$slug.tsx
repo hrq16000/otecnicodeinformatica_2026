@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { ErrorRecovery } from "@/components/ErrorRecovery";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { absoluteUrl } from "@/lib/siteConfig";
@@ -17,12 +18,7 @@ export const Route = createFileRoute("/guias/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
-      return {
-        meta: [
-          { title: "Página indisponível" },
-          { name: "robots", content: "noindex, follow" },
-        ],
-      };
+      return {}; // O fallback compartilhado emite os metadados de erro no SSR.
     }
     const { pagina } = loaderData;
     const url = absoluteUrl(`/guias/${params.slug}`);
@@ -48,25 +44,10 @@ export const Route = createFileRoute("/guias/$slug")({
       links: [{ rel: "canonical", href: url }],
     };
   },
-  notFoundComponent: PaginaAusente,
-  errorComponent: PaginaAusente,
+  notFoundComponent: () => <ErrorRecovery kind="notFound" />,
+  errorComponent: () => <ErrorRecovery kind="unavailable" />,
   component: PaginaIntencao,
 });
-
-function PaginaAusente() {
-  return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      <main className="flex-1 container mx-auto px-4 py-16 max-w-2xl">
-        <h1 className="text-2xl font-bold mb-2">Conteúdo não encontrado</h1>
-        <p className="text-muted-foreground">
-          Esta página não existe ou ainda não foi publicada.
-        </p>
-      </main>
-      <Footer />
-    </div>
-  );
-}
 
 /** Renderiza títulos (## ), itens (- ) e parágrafos do conteúdo autoral. */
 function Corpo({ texto }: { texto: string }) {

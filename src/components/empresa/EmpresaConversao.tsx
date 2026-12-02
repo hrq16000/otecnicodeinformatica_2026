@@ -1,3 +1,4 @@
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/siteConfig";
@@ -19,8 +20,8 @@ import {
 
 /**
  * Blocos de conversão do hub /empresa-de-ti-curitiba.
- * Estritamente apresentacional: reaproveita `trackCTAClick` e os links wa.me já
- * existentes na página — não toca no funil de triagem PF × PJ.
+ * Estritamente apresentacional: usa o CTA contextual compartilhado,
+ * sem alterar o motor de triagem PF × PJ.
  */
 
 // Provas verificáveis apenas. Proibido prometer prazo, SLA ou "Conforme agenda" —
@@ -42,7 +43,7 @@ const sinais = [
 ];
 
 const passos = [
-  { n: "1", t: "Você conta a situação", d: "Pelo WhatsApp, em poucos minutos, sem formulário longo nem visita comercial." },
+  { n: "1", t: "Você conta a situação", d: "Pela triagem contextual, antes de revisar e encaminhar a solicitação pelo WhatsApp." },
   { n: "2", t: "Diagnóstico do ambiente", d: `Avaliação de equipamentos, rede e rotinas a partir de ${siteConfig.minPriceLabel}.` },
   { n: "3", t: "Valor do atendimento e prioridades", d: "Você recebe o que é urgente, o que pode esperar e quanto custa cada frente." },
   { n: "4", t: "Execução e acompanhamento", d: "Presencial ou remoto, com registro do que foi feito em cada máquina." },
@@ -75,7 +76,7 @@ export const EmpresaTrustBar = () => (
 );
 
 /** Dor + CTA intermediário: o ponto de conversão do meio da página. */
-export const EmpresaSinaisSection = ({ whatsappUrl }: { whatsappUrl: string }) => (
+export const EmpresaSinaisSection = () => (
   <section className="bg-background py-12 md:py-14">
     <div className="container mx-auto px-4">
       <div className="mx-auto max-w-4xl">
@@ -107,10 +108,10 @@ export const EmpresaSinaisSection = ({ whatsappUrl }: { whatsappUrl: string }) =
             asChild
             onClick={() => trackCTAClick("whatsapp", "empresa_ti_hub_meio")}
           >
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <EditorialFunnelButton location="empresa_ti_hub_meio" message="Contexto: empresa de TI em Curitiba (/empresa-de-ti-curitiba). Intenção: avaliar problemas no ambiente de informática da empresa.">
               <MessageCircle className="h-5 w-5" />
               Pedir avaliação do ambiente
-            </a>
+            </EditorialFunnelButton>
           </Button>
         </div>
       </div>

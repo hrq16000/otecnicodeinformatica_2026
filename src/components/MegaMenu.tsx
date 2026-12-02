@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, type LucideIcon } from "lucide-react";
+import "./contextual-navigation-motion.css";
 
 /**
  * MEGA-MENU CONTEXTUAL (desktop).
@@ -66,9 +67,9 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
             <a
               key={g.id}
               href={g.href}
-              className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-foreground/80 transition-colors hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="context-menu-trigger motion-surface inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-foreground/80 hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              {g.icon ? <g.icon className="h-4 w-4 text-accent/70" aria-hidden="true" /> : null}
+              {g.icon ? <g.icon className="context-motion-symbol h-4 w-4 text-accent/70" aria-hidden="true" /> : null}
               {g.label}
             </a>
           );
@@ -87,14 +88,14 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
                 // assim o clique continua sendo um toggle previsível.
                 setAberto((atual) => (atual ? g.id : atual));
               }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`context-menu-trigger motion-surface inline-flex items-center gap-1.5 rounded-md px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 ativo ? "bg-accent/10 text-accent" : "text-foreground/80 hover:bg-accent/10 hover:text-accent"
               }`}
             >
-              {g.icon ? <g.icon className="h-4 w-4 text-accent/70" aria-hidden="true" /> : null}
+              {g.icon ? <g.icon className="context-motion-symbol h-4 w-4 text-accent/70" aria-hidden="true" /> : null}
               {g.label}
               <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${ativo ? "rotate-180" : ""}`}
+                className={`context-menu-chevron h-3.5 w-3.5 ${ativo ? "rotate-180" : ""}`}
                 aria-hidden="true"
               />
             </button>
@@ -117,7 +118,7 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
                             <a
                               href={l.href}
                               onClick={() => setAberto(null)}
-                              className="block rounded-lg px-2 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-accent/10 hover:text-accent"
+                              className="context-menu-link motion-surface relative block rounded-lg px-2 py-2 text-sm font-medium text-foreground/85 hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                             >
                               {l.label}
                               {l.hint ? (
