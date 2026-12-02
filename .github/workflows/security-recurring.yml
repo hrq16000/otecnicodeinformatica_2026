@@ -121,9 +121,25 @@ jobs:
         run: node scripts/check-security-findings-baseline.mjs
 
       # 5) Segredos/credenciais vazados no diff.
+      # PR checkout usa merge commit; seu primeiro pai é a base atual real,
+      # evitando depender de um SHA de base antigo no payload do webhook.
+      - name: Resolver base do diff Gitleaks
+        id: gitleaks-base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            base="$(git rev-parse HEAD^1)"
+          else
+            base="$EVENT_BEFORE"
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
       - name: Gitleaks secret scan
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_SHA: ${{ steps.gitleaks-base.outputs.sha }}
         run: bash scripts/run-gitleaks-ci.sh
 
       # 6) Notificação (Slack/e-mail) quando qualquer etapa acima falhar.
