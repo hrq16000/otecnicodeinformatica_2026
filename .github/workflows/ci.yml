@@ -19,8 +19,28 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      run_heavy: ${{ steps.doc_scope.outputs.run_heavy }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      # Somente PRs estritamente documentais dispensam E2E/Lighthouse.
+      # Diff incerto, código, scripts, lockfiles ou workflows => gates completos.
+      - name: Detectar escopo documental para E2E e Lighthouse
+        id: doc_scope
+        shell: bash
+        run: |
+          run_heavy=true
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]] && git rev-parse HEAD^1 >/dev/null 2>&1; then
+            if changed="$(git diff --name-only HEAD^1 HEAD)"; then
+              if [[ -n "$changed" ]] && ! printf '%s\n' "$changed" | grep -qvE '^(docs/.*\.md|README\.md|AGENTS\.md|CHANGELOG\.md|CONTRIBUTING\.md|LICENSE|NOTICE)$'; then
+                run_heavy=false
+                echo "::notice::PR documental: E2E/Lighthouse dispensados; build, verify e segurança continuam obrigatórios."
+              fi
+            fi
+          fi
+          echo "run_heavy=$run_heavy" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -162,6 +182,7 @@ jobs:
     # O job compila o próprio candidato; o gate de publicação strict continua
     # bloqueante no job build, sem impedir diagnóstico E2E independente.
     needs: unit
+    if: needs.unit.outputs.run_heavy != 'false'
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -439,7 +460,7 @@ jobs:
     # Executa seu próprio build; diagnóstico não depende do deploy:check,
     # que permanece bloqueante na PR para segurança/publicação.
     needs: unit
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && needs.unit.outputs.run_heavy != 'false'
     steps:
       - uses: actions/checkout@v4
         with:
