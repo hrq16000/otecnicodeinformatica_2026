@@ -17,6 +17,7 @@ export function DiagnosticoIa() {
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [res, setRes] = useState<Resultado | null>(null);
+  const [descricaoAnalisada, setDescricaoAnalisada] = useState("");
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -25,7 +26,9 @@ export function DiagnosticoIa() {
     setErro(null);
     setRes(null);
     try {
-      const r = await sugerir({ data: { descricao } });
+      const textoAnalisado = descricao.trim();
+      const r = await sugerir({ data: { descricao: textoAnalisado } });
+      setDescricaoAnalisada(textoAnalisado);
       setRes(r);
       // Grava a descrição em /admin/funnel (best-effort, sem bloquear a tela).
       import("@/lib/funnelSubmission").then(({ recordSubmission, getSessionId }) =>
@@ -56,7 +59,8 @@ export function DiagnosticoIa() {
         <form onSubmit={enviar} className="mt-6 space-y-3">
           <Textarea
             value={descricao}
-            onChange={(e) => setDescricao(e.target.value)}
+            onChange={(e) => { setDescricao(e.target.value); setRes(null); }}
+            disabled={carregando}
             maxLength={1200}
             rows={4}
             placeholder="Ex.: meu notebook liga, mas a tela fica preta e a ventoinha faz barulho alto."
@@ -79,9 +83,25 @@ export function DiagnosticoIa() {
             <p className="mt-1 text-sm text-muted-foreground">
               Prioridade estimada: {{ baixa: "baixa", media: "média", alta: "alta — evite usar o equipamento até a avaliação" }[res.urgencia]}
             </p>
-            <Button asChild variant="outline" className="mt-4">
-              <Link to={res.href as "/"}>Ver o serviço</Link>
-            </Button>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button
+                type="button"
+                data-cta-location="home_diagnostico_ia"
+                onClick={async () => {
+                  try {
+                    const { extractDiagnosticChat, openFunilComChat } = await import("@/lib/funnel/chatBridge");
+                    openFunilComChat(extractDiagnosticChat(res, descricaoAnalisada), descricaoAnalisada);
+                  } catch {
+                    setErro("Não foi possível abrir a triagem. Tente continuar novamente.");
+                  }
+                }}
+              >
+                Continuar para agendamento
+              </Button>
+              <Button asChild variant="outline">
+                <Link to={res.href as "/"}>Ver o serviço</Link>
+              </Button>
+            </div>
           </div>
         )}
       </div>

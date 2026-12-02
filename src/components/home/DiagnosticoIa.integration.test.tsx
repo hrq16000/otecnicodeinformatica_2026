@@ -1,0 +1,137 @@
+import "@testing-library/jest-dom/vitest";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { WhatsAppFunnelOnDemand } from "@/components/WhatsAppFunnelOnDemand";
+import { MemoryRouter } from "@/lib/router-compat";
+import { CHAT_LOCATION, CHAT_SESSION_KEY, consumeChatIntent, openFunilComChat } from "@/lib/funnel/chatBridge";
+import { EMPTY_ANSWERS, STORAGE_KEY } from "@/lib/funnel/triageConfig";
+import { loadPersisted, persist } from "@/lib/funnel/triageMachine";
+import { DiagnosticoIa } from "./DiagnosticoIa";
+
+const mock = vi.hoisted(() => ({ server: vi.fn(), record: vi.fn().mockResolvedValue(undefined) }));
+vi.mock("@tanstack/react-start", () => ({ useServerFn: () => mock.server }));
+vi.mock("@/lib/diagnosticoIa.functions", () => ({ sugerirServico: vi.fn() }));
+vi.mock("@/lib/funnelSubmission", () => ({
+  getSessionId: () => "qa-chat-bridge",
+  recordSubmission: mock.record,
+}));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    from: () => ({ insert: vi.fn().mockResolvedValue({ error: null, data: null }) }),
+    auth: { getSession: vi.fn().mockResolvedValue({ data: { session: null } }),
+      onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })) },
+  },
+}));
+vi.mock("@tanstack/react-router", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@tanstack/react-router")>();
+  return { ...actual, Link: ({ to, children, ...rest }: { to: string; children: React.ReactNode }) => <a href={to} {...rest}>{children}</a> };
+});
+
+const relato = "notebook não liga e cheira queimado";
+const result = {
+  servico: "computador-nao-liga", nome: "Computador não liga", href: "/servicos/computador-nao-liga",
+  motivo: "Possível falha elétrica", verificacaoSegura: "Não energizar", modalidade: "coleta", urgencia: "alta",
+};
+const openSpy = vi.fn();
+
+beforeEach(() => {
+  sessionStorage.clear();
+  mock.server.mockReset().mockResolvedValue(result);
+  mock.record.mockClear();
+  openSpy.mockClear();
+  vi.stubGlobal("open", openSpy);
+  vi.stubGlobal("gtag", vi.fn());
+  window.history.replaceState(null, "", "/?utm_source=qa-chat&utm_medium=test");
+});
+
+afterEach(() => {
+  cleanup();
+  consumeChatIntent();
+  sessionStorage.clear();
+  vi.unstubAllGlobals();
+  window.history.replaceState(null, "", "/");
+});
+
+async function runDiagnostic() {
+  render(<MemoryRouter><DiagnosticoIa /><WhatsAppFunnelOnDemand /></MemoryRouter>);
+  fireEvent.change(screen.getByRole("textbox", { name: "Descreva o problema" }), { target: { value: relato } });
+  fireEvent.click(screen.getByRole("button", { name: "Indicar serviço" }));
+  const next = await screen.findByRole("button", { name: "Continuar para agendamento" });
+  fireEvent.click(next);
+  return screen.findByRole("dialog", {}, { timeout: 5000 });
+}
+
+describe("Diagnóstico IA → modal canônico", () => {
+  it("continua sem nova chamada, preserva URL e exige confirmação real do ramo/localidade", async () => {
+    const original = window.location.href;
+    const dialog = await runDiagnostic();
+    expect(mock.server).toHaveBeenCalledTimes(1);
+    expect(window.location.href).toBe(original);
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(mock.record).toHaveBeenCalledTimes(1);
+    expect(loadPersisted(STORAGE_KEY)).toMatchObject({
+      customerType: null, equipment: "pc", symptom: "nao-liga-placa",
+      fields: { tipo: "notebook", liga: "nao-liga" }, urgency: null,
+    });
+    expect(loadPersisted(STORAGE_KEY)?.fields).not.toHaveProperty("bairro");
+    await act(async () => { fireEvent.click(within(dialog).getByRole("radio", { name: /Para mim ou minha residência/i })); });
+    await waitFor(() => expect(dialog.textContent).toMatch(/principal objetivo/i));
+    expect(dialog.textContent).not.toMatch(/Qual o equipamento\?/i);
+    expect(loadPersisted(STORAGE_KEY)?.fields).toMatchObject({ tipo: "notebook", liga: "nao-liga" });
+    expect(openSpy).not.toHaveBeenCalled();
+  });
+
+  it("com dados já confirmados abre termos reais e mantém gate de coleta, sem WhatsApp", async () => {
+    persist(STORAGE_KEY, {
+      ...EMPTY_ANSWERS, customerType: "residential", equipment: "pc", symptom: "nao-liga-placa",
+      fields: { nome: "Cliente QA", bairro: "Batel, Curitiba", tipo: "notebook", liga: "nao-liga", __event: "hoje" },
+      urgency: "72h",
+    });
+    const dialog = await runDiagnostic();
+    expect(dialog.textContent).toMatch(/ciência e aceite/i);
+    expect(dialog.textContent).toMatch(/R\$ 299,99/);
+    expect(dialog.textContent).toMatch(/pré-requisitos/i);
+    expect(within(dialog).getByRole("button", { name: "Continuar" })).toHaveAttribute("aria-disabled", "true");
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(loadPersisted(STORAGE_KEY)?.finalNotes).toContain(relato);
+    expect(sessionStorage.getItem(CHAT_SESSION_KEY)).toBeNull();
+    expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(relato);
+
+    fireEvent.change(within(dialog).getByLabelText(/Faixa de distância/i), { target: { value: "f1" } });
+    for (const box of within(dialog).getAllByRole("checkbox")) {
+      await act(async () => { fireEvent.click(box); });
+    }
+    fireEvent.click(within(dialog).getByRole("button", { name: "Continuar" }));
+    await waitFor(() => expect(dialog.textContent).toMatch(/Triagem completa/i), { timeout: 3000 });
+    expect(dialog.textContent).toContain(relato);
+    expect(openSpy).not.toHaveBeenCalled();
+    mock.record.mockClear();
+    fireEvent.click(within(dialog).getByRole("button", { name: /Agendar agora/i }));
+    await waitFor(() => expect(openSpy).toHaveBeenCalledTimes(1));
+    const url = new URL(String(openSpy.mock.calls[0][0]));
+    const message = url.searchParams.get("text");
+    expect(url.hostname).toBe("wa.me");
+    expect(message).toContain(relato);
+    expect(message).toContain("R$ 299,99");
+    expect(message).toContain("Diagnóstico provável (IA)");
+    expect(mock.record).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(relato);
+  });
+
+  it("intenção guarda apenas dados na sessão, sem transcript no evento ou URL", () => {
+    const listen = vi.fn();
+    window.addEventListener("wa-funnel:open", listen);
+    try {
+      const before = window.location.href;
+      openFunilComChat({ equipment: "pc", diagnosis: result.nome, category: result.servico }, relato);
+      expect(JSON.parse(sessionStorage.getItem(CHAT_SESSION_KEY)!)).toMatchObject({
+        extraction: { equipment: "pc", description: relato, diagnosis: result.nome, category: result.servico },
+      });
+      expect(listen.mock.calls[0][0].detail).toEqual({ location: CHAT_LOCATION });
+      expect(window.location.href).toBe(before);
+      expect(consumeChatIntent()?.description).toBe(relato);
+      expect(consumeChatIntent()).toBeNull();
+      expect(openSpy).not.toHaveBeenCalled();
+    } finally { window.removeEventListener("wa-funnel:open", listen); }
+  });
+});
