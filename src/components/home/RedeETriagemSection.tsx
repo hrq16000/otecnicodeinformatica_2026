@@ -11,7 +11,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { commercialConfig } from "@/lib/config/commercial";
-import { appendUtmsToUrl, captureUtmsFromUrl } from "@/lib/utmCapture";
+import { captureUtmsFromUrl } from "@/lib/utmCapture";
+import { ContextualWhatsAppReview } from "@/components/ContextualWhatsAppReview";
 import { abrirTriagemWhatsApp, eutBridgeConfig } from "@/lib/config/eutBridge";
 
 type DadosTriagem = {
@@ -81,6 +82,7 @@ export const RedeETriagemSection = () => {
       "Gostaria de saber as opções de atendimento e o orçamento antes de confirmar.",
     ].join("\n");
 
+    captureUtmsFromUrl();
     setRevisao(mensagem);
   };
 
@@ -95,8 +97,7 @@ export const RedeETriagemSection = () => {
         page_path: window.location.pathname,
       });
     }
-    captureUtmsFromUrl();
-    window.location.assign(appendUtmsToUrl(new URL(abrirTriagemWhatsApp(revisao))).toString());
+
   };
 
   return (
@@ -314,14 +315,17 @@ export const RedeETriagemSection = () => {
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
             {revisao && (
-              <section className="mt-4 rounded-xl border border-border bg-muted/40 p-4" aria-label="Revisão da solicitação">
-                <h4 className="font-heading font-bold text-foreground">Revise os dados antes de enviar</h4>
-                <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap break-words text-sm text-foreground">{revisao}</pre>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <button type="button" onClick={() => setRevisao(null)} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">Editar dados</button>
-                  <button type="button" onClick={confirmarEnvio} className="min-h-11 rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground">Confirmar e abrir WhatsApp</button>
-                </div>
-              </section>
+              <div>
+                <ContextualWhatsAppReview
+                  message={revisao}
+                  location="home_triagem_whatsapp"
+                  title="Revise os dados antes de enviar"
+                  description="Confirme o conteúdo da solicitação antes de abrir a conversa. Nenhum dado foi enviado."
+                  buildHref={abrirTriagemWhatsApp}
+                  onConfirmed={confirmarEnvio}
+                />
+                <button type="button" onClick={() => setRevisao(null)} className="mt-3 min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">Editar dados</button>
+              </div>
             )}
             <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
               Você revisa a mensagem antes de enviar. Disponibilidade e orçamento são confirmados na conversa.
