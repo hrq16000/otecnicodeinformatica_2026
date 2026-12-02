@@ -26,6 +26,8 @@ import { resolve, join } from "node:path";
 import { CURATED_ROUTES } from "./curated-routes-meta.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (fonte única de domínio do remix)
 import { BASE_URL } from "./lib/site-env.mjs";
+// @ts-expect-error - módulo .mjs sem tipos (extração estrutural de HTML)
+import { curatedContextLinks } from "./lib/curated-context-links.mjs";
 
 // Sem VITE_SITE_DOMAIN o remix é fail-closed: URLs relativas, nunca domínio herdado.
 const SITE: string = BASE_URL;
@@ -168,13 +170,10 @@ function checkCurated(distDir: string) {
     }
 
 
-    // Corpo estático real dentro do #root (promovido do antigo <noscript>).
-    const staticShell =
-      html.match(/<div data-static-shell="1">([\s\S]*?)<\/div>\s*<\/div>/i)?.[1] ??
-      html.match(/<noscript>\s*<div style="min-height:100vh([\s\S]*?)<\/noscript>/i)?.[1] ??
-      "";
-    const internal = [...staticShell.matchAll(/href=["'](\/[^"'#]*)["']/g)].map((m) => m[1]).filter((h) => h !== "/logo.webp");
-    if (new Set(internal).size < 3) fail(route.path, `links internos contextuais insuficientes (${new Set(internal).size})`);
+    // HTML SSR atual, com fallback explícito para o shell histórico.
+    // O mínimo de três destinos distintos permanece inalterado.
+    const internal = curatedContextLinks(html);
+    if (internal.length < 3) fail(route.path, `links internos contextuais insuficientes (${internal.length})`);
 
     if (/\b1999\b/.test(html)) fail(route.path, "ano institucional 1999 presente no build final");
 
