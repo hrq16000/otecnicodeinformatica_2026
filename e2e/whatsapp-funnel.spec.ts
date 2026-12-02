@@ -139,11 +139,17 @@ test.describe("CTA comercial contextual por página", () => {
       expect(campaignCtas.every((item) =>
         item.funnel === "required" && item.message?.includes("/oferta-suporte-curitiba")
       )).toBe(true);
-      for (const location of ["header_agendar", "header_mobile_agendar", "footer_primary"]) {
-        const chromeCta = page.locator(`button[data-cta-location="${location}"]`);
-        await expect(chromeCta).toHaveAttribute("data-wa-funnel", "required");
-        await expect(chromeCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
-      }
+      const desktopHeaderCta = page.locator('button[data-cta-location="header_agendar"]');
+      await expect(desktopHeaderCta).toHaveAttribute("data-wa-funnel", "required");
+      await expect(desktopHeaderCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
+      await page.getByRole("button", { name: "Abrir menu" }).click();
+      const mobileHeaderCta = page.locator('button[data-cta-location="header_mobile_agendar"]');
+      await expect(mobileHeaderCta).toHaveAttribute("data-wa-funnel", "required");
+      await expect(mobileHeaderCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
+      await page.getByRole("button", { name: "Fechar menu" }).click();
+      const footerCta = page.locator('button[data-cta-location="footer_primary"]');
+      await expect(footerCta).toHaveAttribute("data-wa-funnel", "required");
+      await expect(footerCta).toHaveAttribute("data-wa-message", /Oferta de suporte Curitiba e RMC/);
       const origin = page.url();
 
       await cta.click();
