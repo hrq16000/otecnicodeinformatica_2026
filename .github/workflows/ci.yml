@@ -398,7 +398,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
+          filter: blob:none
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
@@ -411,12 +412,14 @@ jobs:
       # Do not install a fresh global release outside Bun's 24h age policy.
       - name: Build
         run: npm run build
+      - name: Limpar relatórios Lighthouse anteriores
+        run: rm -rf .lighthouseci .lighthouseci-mobile .lighthouseci-local reports/lcp-traces reports/lighthouse-summary.md reports/lighthouse-summary.html
       - name: Preparar escopo Lighthouse por rotas alteradas
         id: lh_scope
         env:
-          GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_BASE_REF: ${{ github.base_ref || github.ref_name }}
         run: |
-          git fetch --no-tags origin "${GITHUB_BASE_REF}"
+          git fetch --no-tags --filter=blob:none --depth=1 origin "+refs/heads/${GITHUB_BASE_REF}:refs/remotes/origin/${GITHUB_BASE_REF}"
           node scripts/prepare-lighthouse-pr.mjs
       - name: Lighthouse desktop (bloqueante; mesmas assertions)
         run: npx lhci autorun --config="$RUNNER_TEMP/lhci-pr-desktop.json"

@@ -211,3 +211,8 @@ do sitemap.
 
 
 - Status operacional e conciliação de PRs: consultar [docs/STATUS_EXECUCAO.md](docs/STATUS_EXECUCAO.md) antes de retomar #476/#478/#447 ou iniciar nova frente R1.
+
+
+## Artefatos de performance e CI
+
+- Nunca versionar relatórios Lighthouse gerados. As pastas `.lighthouseci*/` são temporárias e devem ser limpas antes de cada coleta; guardar evidências em artefatos do GitHub Actions. Baselines versionadas devem ser arquivos JSON próprios, nunca diretórios de relatórios brutos.

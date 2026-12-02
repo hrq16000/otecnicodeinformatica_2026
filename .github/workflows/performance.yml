@@ -35,7 +35,6 @@ on:
       - "package.json"
       - "package-lock.json"
       - "lighthouserc.servicos.json"
-      - ".github/workflows/performance.yml"
   workflow_dispatch:
 
 concurrency:

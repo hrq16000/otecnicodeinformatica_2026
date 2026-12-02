@@ -29,3 +29,6 @@ reports/
 redirects/rollback/
 .stryker-tmp/
 dist-jsonld/
+
+# Relatórios Lighthouse são efêmeros; manter somente como artefatos do CI.
+.lighthouseci*/

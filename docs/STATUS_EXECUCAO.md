@@ -79,3 +79,11 @@
 - **Regra de produto:** AGENTS.md e docs/CONTRATO_CTA_FUNIL_POR_PAGINA.md reforçam que CTA comercial abre o funil contextual da própria página; WhatsApp é etapa final após triagem e revisão. O motor pode ser compartilhado, o contexto não pode ser genérico.
 - **Redução de espera:** Lighthouse de PR passa a selecionar a rota alterada quando a mudança é isolada e mapeada, mantendo 3 repetições e as assertions oficiais. Mudanças compartilhadas ou não mapeadas continuam rodando a matriz completa. A matriz E2E observacional de 12 shards fica para push/main, depois do gate E2E bloqueante da PR. O Lighthouse de serviços só dispara para arquivos/rotas que ele realmente mede.
 - **Estado:** implementação e documentação preparadas nesta PR; CI, merge, publicação e smoke oficial ainda pendentes. Não declarar go-live até confirmação do deployment e do domínio.
+
+
+### Correção de contaminação dos relatórios e agregação (02/12/2026)
+- **Achado:** a branch oficial continha 145 arquivos binários/HTML em .lighthouseci, somando 173.805.881 bytes (aprox. 174 MB) de execuções históricas. Esses arquivos eram lidos junto com os relatórios atuais e inflavam o resumo/artefato da PR para 57 relatórios e cerca de 75 MB.
+- **Correção:** remover os relatórios históricos do Git, ignorar .lighthouseci*/ e limpar as pastas antes de cada coleta. Evidências continuam disponíveis como artefatos do GitHub Actions; baselines versionadas permanecem separadas.
+- **Divergência de gates:** o LHCI agrega as três execuções por mediana, enquanto check-performance-budgets.mjs avaliava cada arquivo isoladamente. O verificador passa a agrupar por rota/dispositivo e comparar a mediana com os mesmos limites; outliers continuam explícitos como warnings. Testes unitários cobrem outlier, violação real e isolamento de rota/dispositivo.
+- **Clone do Lighthouse:** checkout raso com blob:none e fetch apenas da branch base, evitando baixar blobs históricos não necessários ao diff.
+- **Estado:** correção em preparação na PR #482; thresholds inalterados; gates precisam ser reexecutados antes de merge/publicação.

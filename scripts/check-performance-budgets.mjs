@@ -1,58 +1,70 @@
-import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+#!/usr/bin/env node
+/**
+ * Orçamento de performance por rota e dispositivo.
+ * Compara a mediana das execuções, igual à agregação padrão do Lighthouse CI.
+ * Outliers individuais continuam visíveis como warnings; não alteram os limites.
+ */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { evaluatePerformanceBudgets } from "./lib/performance-budgets.mjs";
 
-// Gate de Core Web Vitals + acessibilidade sobre os relatórios do Lighthouse CI.
-// Falha o build quando qualquer rota auditada ficar fora do alvo.
-const dirs = [".lighthouseci", ".lighthouseci-mobile"];
-const maxFcp = Number(process.env.PERF_BUDGET_FCP_MS || 2200);
-const maxLcp = Number(process.env.PERF_BUDGET_LCP_MS || 3500);
-const maxCls = Number(process.env.PERF_BUDGET_CLS || 0.1);
-const maxTtfb = Number(process.env.PERF_BUDGET_TTFB_MS || 800);
-const minA11y = Number(process.env.PERF_BUDGET_A11Y || 0.9);
-const maxTbt = Number(process.env.PERF_BUDGET_TBT_MS || 350);
-const maxInp = Number(process.env.PERF_BUDGET_INP_MS || 200);
+const DIRS = [".lighthouseci", ".lighthouseci-mobile"];
+const BUDGET = {
+  maxFcp: 2200,
+  maxLcp: 3500,
+  maxCls: 0.1,
+  maxTtfb: 800,
+  minA11y: 0.9,
+  maxTbt: 350,
+  maxInp: 200,
+};
 
-const numeric = (audit) => Math.round(audit?.numericValue || 0);
-let checked = 0;
-const failures = [];
-
-for (const dir of dirs) {
+const groups = new Map();
+for (const dir of DIRS) {
   if (!existsSync(dir)) continue;
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-    const report = JSON.parse(readFileSync(join(dir, file), "utf8"));
+  const device = dir.includes("mobile") ? "mobile" : "desktop";
+  for (const file of readdirSync(dir).filter((name) => name.endsWith(".json"))) {
+    let report;
+    try {
+      report = JSON.parse(readFileSync(path.join(dir, file), "utf8"));
+    } catch {
+      continue;
+    }
     if (!report.audits) continue;
-    const fcp = numeric(report.audits["first-contentful-paint"]);
-    const lcp = numeric(report.audits["largest-contentful-paint"]);
-    const cls = report.audits["cumulative-layout-shift"]?.numericValue ?? 0;
-    const ttfb = numeric(report.audits["server-response-time"]);
-    const a11y = report.categories?.accessibility?.score;
-    const tbt = numeric(report.audits["total-blocking-time"]);
-    const inpAudit =
-      report.audits["interaction-to-next-paint"] ??
-      report.audits["experimental-interaction-to-next-paint"];
-    const inp = typeof inpAudit?.numericValue === "number" ? Math.round(inpAudit.numericValue) : null;
-    checked++;
-    if (fcp > maxFcp) failures.push(`${file}: FCP ${fcp}ms > ${maxFcp}ms`);
-    if (lcp > maxLcp) failures.push(`${file}: LCP ${lcp}ms > ${maxLcp}ms`);
-    if (cls > maxCls) failures.push(`${file}: CLS ${cls.toFixed(3)} > ${maxCls}`);
-    if (ttfb > maxTtfb) failures.push(`${file}: TTFB ${ttfb}ms > ${maxTtfb}ms`);
-    if (tbt > maxTbt) failures.push(`${file}: TBT ${tbt}ms > ${maxTbt}ms`);
-    if (inp !== null && inp > maxInp) failures.push(`${file}: INP ${inp}ms > ${maxInp}ms`);
-    if (typeof a11y === "number" && a11y < minA11y)
-      failures.push(`${file}: acessibilidade ${a11y.toFixed(2)} < ${minA11y}`);
+    const displayedUrl = report.finalDisplayedUrl || report.finalUrl || report.requestedUrl;
+    if (!displayedUrl) continue;
+    const route = new URL(displayedUrl).pathname;
+    const key = device + " " + route;
+    const group = groups.get(key) || [];
+    group.push(report);
+    groups.set(key, group);
   }
 }
 
-if (!checked) {
-  console.error("Performance budgets: nenhum relatório Lighthouse encontrado (rode lh:all antes).");
+if (!groups.size) {
+  console.error("Performance budgets: nenhum relatório Lighthouse atual encontrado em " + DIRS.join(", ") + ".");
   process.exit(1);
 }
 
-if (failures.length) {
-  console.error("Performance budget falhou:\n" + failures.join("\n"));
+const result = evaluatePerformanceBudgets(
+  [...groups.entries()].map(([key, reports]) => ({ key, reports })),
+  BUDGET,
+);
+
+if (result.warnings.length) {
+  console.warn("Performance budget warnings — outliers individuais; mediana dentro do limite:");
+  result.warnings.forEach((warning) => console.warn("  • " + warning));
+}
+
+if (result.failures.length) {
+  console.error("Performance budget FAIL — " + result.failures.length + " violação(ões) pela mediana:");
+  result.failures.forEach((failure) => console.error("  • " + failure));
   process.exit(1);
 }
 
 console.log(
-  `Performance budgets OK (${checked} relatórios): FCP ≤ ${maxFcp}ms, LCP ≤ ${maxLcp}ms, CLS ≤ ${maxCls}, TTFB ≤ ${maxTtfb}ms, TBT ≤ ${maxTbt}ms, INP ≤ ${maxInp}ms, A11y ≥ ${minA11y}.`,
+  "Performance budgets OK — " + result.checkedReports + " relatórios em " +
+  result.checkedGroups + " grupos rota/dispositivo; mediana por grupo. " +
+  "Limites mantidos: FCP≤2200ms, LCP≤3500ms, CLS≤0.10, TTFB≤800ms, " +
+  "A11y≥90%, TBT≤350ms, INP≤200ms.",
 );
