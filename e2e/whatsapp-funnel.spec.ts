@@ -193,6 +193,34 @@ test.describe("CTA comercial contextual por página", () => {
         await page.waitForTimeout(650);
       }
 
+      const contextualButtons = [
+        "header_agendar",
+        "header_mobile_agendar",
+        "footer_primary",
+      ] as const;
+
+      for (const location of contextualButtons) {
+        if (location === "header_mobile_agendar") {
+          await page.getByRole("button", { name: "Abrir menu" }).click();
+        }
+        const entry = page.locator(`[data-cta-location="${location}"]`);
+        await expect(entry).toBeVisible();
+        await entry.click();
+        await expect(dialog).toBeVisible({ timeout: 10000 });
+        await expect.poll(() => page.evaluate((ctaLocation) => {
+          const log = (window as unknown as {
+            __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[];
+          }).__waFunnelOpenLog ?? [];
+          return log.some((item) =>
+            item.cta_location === ctaLocation && item.has_preset
+          );
+        }, location)).toBe(true);
+        expect(page.url()).toBe(origin);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+        await page.waitForTimeout(650);
+      }
+
       expect(external).toBe(0);
     });
   }
