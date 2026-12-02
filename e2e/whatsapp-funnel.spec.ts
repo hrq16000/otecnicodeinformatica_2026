@@ -112,6 +112,8 @@ test.describe("CTA comercial contextual por página", () => {
       const html = await response.text();
       expect(html).toContain('data-wa-funnel="required"');
       expect(html).toContain("Contexto: Oferta de suporte de informática");
+      expect(html).toContain("Você só paga R$ 99,99 se o problema compatível for resolvido em até 20 minutos");
+      expect(html).toContain("a sessão é encerrada sem cobrança.");
 
       await page.goto(route);
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
