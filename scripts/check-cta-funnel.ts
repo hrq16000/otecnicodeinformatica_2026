@@ -52,6 +52,10 @@ for (const file of files) {
   });
 }
 
+const onDemand = readFileSync(join(ROOT, "src/components/WhatsAppFunnelOnDemand.tsx"), "utf8");
+if (!onDemand.includes("__waFunnelBootstrapReady = true") || !onDemand.includes("event.defaultPrevented")) {
+  violations.push("WhatsAppFunnelOnDemand deve assumir o bootstrap sem duplicar intenções enfileiradas");
+}
 const funnel = readFileSync(join(ROOT, "src/components/WhatsAppFunnel.tsx"), "utf8");
 const analytics = readFileSync(join(ROOT, "src/lib/funnelAnalytics.ts"), "utf8");
 // V6 semantics (PF × PJ): valor mínimo R$ 99,99 é confirmado via etapa de termos (validateStep)
@@ -70,7 +74,7 @@ if (!analytics.includes("click_location") || !analytics.includes("app_version"))
 // Contrato de runtime: o clique pré-hidratação deve ser cancelado e enfileirado;
 // a saída do funil exige prévia visível e confirmação explícita.
 const rootRoute = readFileSync(join(ROOT, "src/routes/__root.tsx"), "utf8");
-if (!rootRoute.includes("e.preventDefault()") || !rootRoute.includes("e.stopPropagation()") || !rootRoute.includes("window.__waFunnelQueue.push")) {
+if (!rootRoute.includes("e.preventDefault()") || !rootRoute.includes("e.stopPropagation()") || !rootRoute.includes("window.__waFunnelQueue.push") || !rootRoute.includes("window.__waFunnelBootstrapReady === true")) {
   violations.push("src/routes/__root.tsx deve cancelar a navegação WhatsApp pré-hidratação e enfileirar o CTA");
 }
 if (!funnel.includes("!showPreview || !reviewConfirmed") || !funnel.includes("Confirmar e abrir WhatsApp") || !funnel.includes("buildFinalWhatsAppMessage")) {

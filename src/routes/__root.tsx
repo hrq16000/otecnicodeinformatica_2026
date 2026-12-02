@@ -51,7 +51,7 @@ import { runClientInit } from "@/lib/clientInit";
 const WA_PREHYDRATION_SCRIPT = `
 window.__waFunnelQueue = window.__waFunnelQueue || [];
 document.addEventListener('click', function (e) {
-  if (document.documentElement.dataset.hydrated === '1') return;
+  if (window.__waFunnelBootstrapReady === true) return;
   var target = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
   var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
   if (anchor && anchor.getAttribute('data-funnel-skip') === '1') return;

@@ -17,7 +17,7 @@ O motor de triagem pode ser compartilhado entre páginas, mas o contexto de entr
 4. O contexto inequívoco da página/ação é transportado como preset, inclusive em data-wa-message para a captura pré-hidratação. Não inventar respostas nem sobrescrever escolhas do visitante.
 5. O funil reaproveita dados já confirmados, pergunta apenas o que falta e permite corrigir o contexto.
 6. O resumo e a mensagem final são apresentados para revisão. WhatsApp só abre após a conclusão da triagem e a ação explícita de envio.
-7. O link wa.me no HTML pode permanecer como fallback SSR/sem JavaScript. Se o JavaScript estiver carregado, o listener de bootstrap deve executar preventDefault, enfileirar a intenção e impedir a navegação direta até a hidratação concluir e a ponte do funil assumir os cliques.
+7. O link wa.me no HTML pode permanecer como fallback SSR/sem JavaScript. Se o JavaScript estiver carregado, o listener de bootstrap deve executar preventDefault, enfileirar a intenção e impedir a navegação direta até o listener React do funil estar registrado e assumir os cliques.
 8. Na etapa final, a prévia deve refletir a mensagem efetiva (preset da página, respostas e logística). A confirmação explícita do visitante é obrigatória; sem a caixa de confirmação marcada, o botão de abertura permanece desabilitado.
 9. O dialog deve manter foco visível e contido, permitir fechamento por Escape, devolver o foco ao CTA de origem, usar scroll interno e respeitar prefers-reduced-motion.
 10. Analytics registra página, CTA e origem sem PII, respostas, endereço, telefone, e-mail ou texto livre.
