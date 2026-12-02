@@ -10,21 +10,27 @@
 export const OS_PREHYDRATION_SCRIPT = `
 (function () {
   var ROTAS = ['/ordem-de-servico', '/status-da-ordem-de-servico'];
-  var estado = { campos: {}, radios: {}, aceites: {}, aba: null };
+  var estado = { campos: {}, radios: {}, aceites: {}, aba: null, consumido: false };
+  var rotaInicial = location.pathname.replace(/\\/$/, '');
   window.__osPre = estado;
-  function ativo() {
-    if (document.documentElement.dataset.hydrated === '1') return false;
+  function ativo(permiteRotaPendente) {
+    if (estado.consumido) return false;
     var p = location.pathname.replace(/\\/$/, '');
+    // A raiz pode hidratar antes da rota lazy de OS. Só a entrada direta
+    // na OS prolonga a captura até seu próprio primeiro efeito.
+    if (document.documentElement.dataset.hydrated === '1' &&
+        !(permiteRotaPendente && rotaInicial === '/ordem-de-servico' && p === rotaInicial)) return false;
     return ROTAS.indexOf(p) !== -1;
   }
   document.addEventListener('input', function (e) {
-    if (!ativo()) return;
+    if (!ativo(true)) return;
     var t = e.target;
     if (!t || !t.id || t.id.indexOf('os-') !== 0) return;
     estado.campos[t.id] = t.value;
   }, true);
   document.addEventListener('click', function (e) {
-    if (!ativo()) return;
+    // Não estender o replay de cliques/aceites além da hidratação global.
+    if (!ativo(false)) return;
     var t = e.target && e.target.closest
       ? e.target.closest('[data-os-tab],[id^="aceite-"],#liga-sim,#liga-nao')
       : null;
@@ -46,8 +52,9 @@ export interface OsIntencaoPreHidratacao {
 /** Lê e limpa a intenção capturada antes da hidratação (só no cliente). */
 export const consumirIntencaoOs = (): OsIntencaoPreHidratacao | null => {
   if (typeof window === "undefined") return null;
-  const bruto = (window as unknown as { __osPre?: OsIntencaoPreHidratacao }).__osPre;
-  if (!bruto) return null;
+  const bruto = (window as unknown as { __osPre?: OsIntencaoPreHidratacao & { consumido?: boolean } }).__osPre;
+  if (!bruto || bruto.consumido) return null;
+  bruto.consumido = true;
   const copia: OsIntencaoPreHidratacao = {
     campos: { ...(bruto.campos ?? {}) },
     radios: { ...(bruto.radios ?? {}) },
