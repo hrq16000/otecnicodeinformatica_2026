@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { act, render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 
 const mocks = vi.hoisted(() => ({
@@ -43,6 +43,16 @@ let sequence: number;
 const receipts: string[] = [];
 const appliedTokens: unknown[] = [];
 const selectedFields: string[] = [];
+type PageResult = { data: Record<string, unknown>[] | null; error: { message: string; code?: string } | null; status?: number };
+let nextPage: (() => Promise<PageResult>) | undefined;
+
+function deferPage() {
+  const snapshot = { ...row };
+  let release!: (value: PageResult) => void;
+  const pending = new Promise<PageResult>(resolve => { release = resolve; });
+  nextPage = () => pending;
+  return () => release({ data: [snapshot], error: null });
+}
 
 function fields(columns: string) {
   return Object.fromEntries(columns.split(",").map(key => [key.trim(), row[key.trim()]]));
@@ -52,7 +62,11 @@ function mockTable() {
     select: (columns: string) => {
       const query = {
         order: () => query,
-        range: async () => ({ data: [{ ...row }], error: null }),
+        range: async () => {
+          const page = nextPage;
+          nextPage = undefined;
+          return page ? page() : { data: [{ ...row }], error: null };
+        },
         eq: () => query,
         single: async () => ({ data: fields(columns), error: null }),
       };
@@ -92,6 +106,7 @@ const invoke = (expectedUpdatedAt: string, text: string) =>
 beforeEach(() => {
   row = { ...initial };
   sequence = 0;
+  nextPage = undefined;
   receipts.length = appliedTokens.length = selectedFields.length = 0;
   mocks.from.mockReset().mockImplementation(mockTable);
   mocks.rpc.mockReset().mockResolvedValue({ data: true, error: null });
@@ -143,6 +158,55 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     await waitFor(() => expect(receipts).toHaveLength(2));
     expect(appliedTokens).toEqual([initial.updated_at, receipts[0]]);
     await screen.findByText("Resposta após recarregar", { selector: "p" });
+  });
+
+  it("ignora leitura anterior à resposta e preserva o recibo para a próxima gravação", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    fireEvent.click(screen.getByRole("button", { name: "Atender ordem" }));
+
+    const release = deferPage();
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    await screen.findByText("Carregando ordens…");
+
+    const response = screen.getByLabelText("Resposta ao cliente (pública na consulta da OS)");
+    fireEvent.change(response, { target: { value: "Resposta durante leitura" } });
+    fireEvent.click(screen.getByRole("button", { name: "Publicar resposta" }));
+    await screen.findByText("Resposta durante leitura", { selector: "p" });
+
+    await act(async () => { release(); });
+    await waitFor(() => expect(screen.queryByText("Carregando ordens…")).toBeNull());
+    expect(screen.getByText("Resposta durante leitura", { selector: "p" })).toBeTruthy();
+
+    fireEvent.change(response, { target: { value: "Resposta após leitura antiga" } });
+    fireEvent.click(screen.getByRole("button", { name: "Publicar resposta" }));
+    await screen.findByText("Resposta após leitura antiga", { selector: "p" });
+    expect(appliedTokens).toEqual([initial.updated_at, receipts[0]]);
+    expect(row.etapas).toHaveLength(2);
+  });
+
+  it("mantém a lista confirmada quando a atualização não consegue completar a leitura", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    nextPage = async () => ({ data: null, error: { message: "Leitura sintética indisponível" } });
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    await screen.findByRole("alert");
+    expect(screen.getByText("OS-QA-SINTETICA")).toBeTruthy();
+    expect(screen.queryByText("Nenhuma ordem encontrada com esses filtros.")).toBeNull();
+  });
+
+  it("limpa o snapshot quando o servidor nega acesso explicitamente", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    nextPage = async () => ({
+      data: null,
+      error: { message: "Acesso negado", code: "42501" },
+      status: 403,
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    await screen.findByRole("alert");
+    expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
+    expect(screen.queryByText("Nenhuma ordem encontrada com esses filtros.")).toBeNull();
   });
 
   it("devolve versão exata e rejeita versões realmente antigas", async () => {
