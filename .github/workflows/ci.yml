@@ -183,6 +183,14 @@ jobs:
     # bloqueante no job build, sem impedir diagnóstico E2E independente.
     needs: unit
     if: needs.unit.outputs.run_heavy != 'false'
+    # Imagem oficial com browsers e bibliotecas de sistema pré-instalados.
+    # Manter a tag alinhada ao @playwright/test fixado no lockfile.
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -192,16 +200,32 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Cache Playwright browsers (Chromium + WebKit)
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
       - name: Install deps
         run: npm ci --no-audit --no-fund
-      # como-funciona-mobile.spec.ts usa o perfil iPhone 13, que exige WebKit.
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium webkit
+      # A imagem fornece Chromium e WebKit, inclusive o perfil iPhone 13.
+      # Não baixar via apt/CDN silenciosamente: versão ou executável divergente
+      # é erro explícito de infraestrutura e bloqueia o mesmo gate E2E.
+      - name: Validar browsers pré-instalados (Chromium + WebKit)
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const { chromium, webkit } = require('@playwright/test');
+          assert.equal(require('@playwright/test/package.json').version, '1.56.1',
+            'Atualize a imagem Playwright junto com a versão fixada no lockfile.');
+          (async () => {
+            for (const [name, engine] of Object.entries({ chromium, webkit })) {
+              const executable = engine.executablePath();
+              fs.accessSync(executable, fs.constants.X_OK);
+              const browser = await engine.launch({ headless: true });
+              try {
+                console.log(name + ': ' + browser.version());
+              } finally {
+                await browser.close();
+              }
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
       - name: Build
         run: npm run build
       - name: Start preview
