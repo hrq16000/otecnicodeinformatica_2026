@@ -129,3 +129,42 @@
 - **Similaridade:** #496 integrada, último relatório homologado 100 locais indexáveis, 4950 pares, máximo 0,427; 69 introduções/2346 pares máximo 0,120 vs 0,400, cruzado 0,069/206 páginas. Nenhum limiar reduzido. #497 editorial monitor 10C e #508 governança ainda bloqueados por LCP 4573/4634 ms >3500 ms em Curitiba; validar em base atual um por vez. Não importar delta obsoleto de CI, nem confundir diagnóstico com execução agendada aprovada.
 - **Matriz remanescente (11):** #503 necessita correção/validação de HEAD reconciliado; #497 necessita correção/validação de monitor editorial; #508 necessita correção/validação (Lighthouse vermelho); #460 necessita correção, candidata a substituição parcial por #505/#508 só após prova integral; #429 necessita correção seletiva dos cinco artigos, sem hunks CI legados; #447/#484/#489/#493/#501/#512 necessitam reconciliação F2 e checks próprios, sem fechamento prematuro (#484 tem CI histórico verde mas depende de reconciliação; #512 empilhada em #501). Preservar PRs ativas. A matriz não autoriza integrar com checks pendentes/cancelados.
 - **Checkpoint:** `OTI-F4-PR503-RECONCILIADA-BACKLOG11-20261202`. Não emitir código master OK/0 rodadas antes do fechamento íntegro.
+
+## 02/12/2026 — Rodada 1: home-chat-triagem, validação e governança (#527)
+
+**Checkpoint:** `OTI-HOME-CHAT-527-R1-NO-GO-20261202`. Main observada: `9e9f4bb243100453cf8c1cab11af4f225ae785a5`; base funcional da pilha: PR #501 (draft), `0f1cc599dbcab24ea0e75023a95e7ed850e9e8f3`. A ordem de revisão/integração é F2 → F3 → F1 → F4. Não substituir trabalho das outras frentes, nem integrar uma base pendente. As PRs empilhadas devem ser reconciliadas com a main e passar pelo CI obrigatório no SHA candidato; checks locais não equivalem a checks remotos nem a publicação.
+
+### Ledger de rodadas
+
+| Frente | Entrega | Estado |
+| --- | --- | --- |
+| F2 — #531 (`1fe9e757`) | Diagnóstico single-shot acessível na Home; handoff explícito de IDs confirmados ao funil canônico, revisão e aviso factual; 3 testes de integração com WhatsApp/registro simulados | Feito no candidato; homologação de navegador pendente |
+| F3 — #533 (`e8232decb`) | `e2e/home-chat-triagem.spec.ts`, 390/768/1440 px × Chromium/Firefox/WebKit, mock de RPC, revisão/preço, Escape/foco/rascunho, reduced-motion/axe, 429, fallback, SSR e pré-hidratação | 45 casos coletados; execução bloqueada neste ambiente |
+| F1 — #534 (`776a82cb`) | Gateway com resposta limitada a esquema canônico, sem retries ou armazenamento solicitado, erro seguro, fallback local single-shot explícito sem env e triagem manual quando ambíguo; 13 testes com gateway mockado | Feito no candidato; testes 13/13 |
+| F4 — #535 (`docs/f4-home-chat-qa-527`) | Inventário E-E-A-T regenerado pela fonte canônica, registro desta rodada e checklist de publicação | Feito no candidato; PR draft e aprovação pendentes |
+
+Rodada 1: **execução técnica parcial, 0/1 rodadas homologadas**. Resta uma rodada de homologação do candidato consolidado, sem contagem artificial de reruns. Status feito/em andamento/pendente abaixo.
+
+### Evidência local e limitações
+
+- **Feito:** fluxo de integração confirma o contexto e a modalidade/preço pela política comercial existente, não pelo texto da IA. Testes focados 16/16; mensagem final e registro simulados, sem envio real, sem lead real. Texto livre permanece em memória da aba/é enviado no corpo para análise quando gateway configurado; nem transcript nem extração livre vão para URL, analytics, logs da aplicação ou mensagem/registro comercial. IDs canônicos confirmados seguem a lógica existente. Sem persistir thread em storage. Sem novos endpoints/RLS/policy/credenciais.
+- **Feito:** primeira execução de `verify` bloqueou em `check:afirmacoes` por inventário desatualizado da base; regenerado com `npm run report:afirmacoes` (270 afirmações, 476 URLs, 404 curadas), sem afrouxar gate.
+- **Feito:** sequência oficial no candidato consolidado F1 + inventário F4: `npm run verify` exit 0 (37/37, 81 suítes, 1.054 testes), `npm run build` exit 0, `npm run deploy:check` exit 0 (38/38, 404 HTML com JSON-LD, 2.848 blocos, zero erros). Smoke opcional de pós-deploy verificou 7 URLs/manifesto da versão já publicada; **não** valida a nova branch. Relatório editorial opcional produziu UNKNOWN por credenciais ausentes, não comprova indexação. Nenhum deploy executado.
+- **Feito:** `check:security`, `check:brand-isolation`, `check:trust-claims`, `check:ai-images` e `check:cta-funnel` verdes; anon leu colunas públicas permitidas (200), não leu client_phone, wildcard ou status OG e não inseriu no status OG (401). Nenhum acesso indevido liberado; 26 imagens IA herdadas no baseline permanecem, 684 sem assinatura IA/placeholder.
+- **Em andamento:** CI obrigatório ainda não iniciado nas quatro micro-PRs: consulta dos respectivos HEADs retornou zero runs do evento pull_request. Workflows filtrados para a main não executam automaticamente em bases empilhadas. Typecheck independente do candidato encontrou TS2339 em `src/routes/__root.tsx:225` (RouterState.statusCode, herdado; #520). Reconciliar antes de liberar; build verde não é typecheck verde.
+- **Pendente:** browsers Playwright não instalados no executor; launcher Chromium do sistema aponta para binário ausente. Cenário novo coleta 45 testes (15 por navegador); tentativa focal com `playwright.ci.config.ts`, um worker e max-failures=1 em cada motor abortou no launch (Executable doesn't exist), sem executar os corpos dos testes. `npm run test:a11y -- --project=chromium --workers=1` exit 1 ao iniciar servidor (`uv_interface_addresses`, falha de infraestrutura); axe/contraste, teclado e reduced-motion não homologados no navegador. Sem JS e pré-hidratação ainda precisam da execução real no build. Evidência parcial: parse do HTML SSR da Home gerado pelo deploy:check confirmou textarea `diag-ia-descricao`, role=log com aria-live=polite e link noscript para /diagnostico-60s.
+- **Pendente:** `npm run lh:mobile` exit 1 por erro de inicialização do Wrangler (`uv_interface_addresses`); nenhum LCP/TBT medido. Preservados LCP mobile 3500 ms e TBT mediana 350 ms, três repetições, sem alegar baseline inexistente no clone (`perf-baseline.json` ausente). Import do diagnóstico/gateway adiado até submissão; validar performance real.
+- **Pendente — contrato M4:** aviso de revisão distingue respostas temporárias na aba, tentativa de registro somente ao confirmar e abertura do WhatsApp de confirmação de entrega. Persistência durável anterior à revisão e sincronização de planilha/CRM **não implementadas** nesta rodada; não declarar aderência integral M4 até conciliação e validação do contrato. Nenhuma nova gravação de produção autorizada.
+- **Smoke preview Lovable:** consulta somente leitura ao projeto existente falhou no conector; acesso à UI bloqueado por política do navegador. Nenhuma interação com preview, Max mode, prompt ou publicação. Candidato em PRs draft, sem confirmação de SHA da prévia. Validar Home, análise mockada, revisão, ausência de abertura/POST real, estado visual e três viewports na prévia do candidato; não reutilizar smoke do domínio publicado como evidência.
+
+### Go/no-go
+
+- [x] Sequência oficial local verde no candidato testado, segurança/invariantes e isolamento intactos.
+- [x] Testes unitários e integração focal com mocks, sem envio WhatsApp real.
+- [ ] Reconciliar #501/#520 e as quatro frentes sobre base vigente, confirmar CI obrigatório/testes remotos no SHA final (sem gates cancelados/pendentes).
+- [ ] E2E 45 casos (três viewports × três motores) e a11y completos; validar contraste, foco, Escape e pré-hidratação/SSR.
+- [ ] Obter baseline LCP da Home e resultados Lighthouse mobile, TBT dentro do orçamento existente, sem regressão.
+- [ ] Conciliar M4 e comprovar fronteira de persistência; aviso factual acima não substitui a implementação integral.
+- [ ] Smoke do preview Lovable no SHA final e revisão do dono. Merge somente após gates; publicação somente mediante autorização explícita do dono e confirmação por manifesto/domínio.
+
+**Decisão: NO-GO para publicação.** Nenhum merge, deploy, envio real de WhatsApp ou alteração de banco/analytics realizado nesta rodada.
