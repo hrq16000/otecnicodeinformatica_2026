@@ -11,7 +11,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "@/lib/router-compat";
 import { WhatsAppFunnelOnDemand } from "@/components/WhatsAppFunnelOnDemand";
 import { DiagnosticoIa } from "./DiagnosticoIa";
-import { ROUTE_MIN_PRICE } from "@/lib/funnel/triageConfig";
+import {
+  EMPTY_ANSWERS,
+  ROUTE_MIN_PRICE,
+  STORAGE_KEY,
+} from "@/lib/funnel/triageConfig";
+import { persist } from "@/lib/funnel/triageMachine";
 import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoIa.functions";
 
 const { sugerirMock, chatMock, recordMock, openMock } = vi.hoisted(() => ({
@@ -71,6 +76,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  sessionStorage.clear();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   delete (window as Window & { __waFunnelQueue?: unknown[] }).__waFunnelQueue;
@@ -215,6 +221,46 @@ describe("Home: triagem preliminar e handoff sem dados livres", () => {
       );
     },
   );
+
+  it("handoff já qualificado mostra modalidade antes dos termos e não abre WhatsApp", async () => {
+    persist(STORAGE_KEY, {
+      ...EMPTY_ANSWERS,
+      customerType: "residential",
+      equipment: "pc",
+      symptom: "nao-liga-placa",
+      fields: {
+        nome: "Cliente QA",
+        bairro: "Batel, Curitiba",
+        tipo: "notebook",
+        liga: "nao-liga",
+        __event: "hoje",
+      },
+      urgency: "72h",
+    });
+    montar();
+    window.dispatchEvent(
+      new CustomEvent("wa-funnel:open", {
+        detail: {
+          location: "home_diagnostico_ia",
+          confirmedChat: {
+            equipment: "pc",
+            symptom: "nao-liga-placa",
+            fields: { tipo: "notebook", liga: "nao-liga" },
+          },
+        },
+      }),
+    );
+    const modal = await screen.findByRole("dialog");
+    expect(modal.textContent).toContain(ROUTE_MIN_PRICE.coleta);
+    expect(modal.textContent).toMatch(/coleta/i);
+    expect(within(modal).queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(openMock).not.toHaveBeenCalled();
+    expect(recordMock).not.toHaveBeenCalled();
+    await click("Continuar");
+    await waitFor(() =>
+      expect(within(modal).getAllByRole("checkbox").length).toBeGreaterThan(0),
+    );
+  });
 
   it(
     "chat estruturado confirma IDs, aplica no modal real e conserva revisão",

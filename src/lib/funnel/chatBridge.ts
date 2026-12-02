@@ -1,6 +1,7 @@
 import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
 import type { TriagePreset } from "@/lib/triagePreset";
 import {
+  EMPTY_ANSWERS,
   EQUIPMENTS,
   URGENCY_OPTIONS,
   getEquipment,
@@ -19,6 +20,26 @@ import {
 
 export const CHAT_LOCATION = "home_diagnostico_ia";
 
+/** Contrato plano do assistente. Modalidade/localidade são apenas informativas. */
+export interface ExtracaoDoChat {
+  equipment?: string;
+  symptom?: string;
+  liga?: string;
+  tipo?: string;
+  urgencia?: string;
+  modalidade?: "remoto" | "domicilio" | "coleta";
+  localidade?: string;
+  servicoSlug?: string;
+}
+
+export type FieldOrigin = "chat" | "route_preset" | "user_confirmed";
+export type ChatBridgeAnswers = TriageAnswers & {
+  triagePreset?: {
+    source: string;
+    fieldOrigins?: Record<string, FieldOrigin>;
+  };
+};
+
 /** Chat extraction is untrusted input, never a quote or consent. */
 export interface ChatExtraction {
   customerType?: unknown;
@@ -30,6 +51,12 @@ export interface ChatExtraction {
   diagnosis?: unknown;
   category?: unknown;
   estimatedUrgency?: unknown;
+  liga?: unknown;
+  tipo?: unknown;
+  urgencia?: unknown;
+  modalidade?: unknown;
+  localidade?: unknown;
+  servicoSlug?: unknown;
 }
 
 /** Dados sugeridos e exibidos antes de o visitante confirmar o CTA.
@@ -85,7 +112,12 @@ export function applyConfirmedChat(
       answers.fields.tipo !== verified.fields.tipo)
   )
     return answers;
-  return applyChatExtraction(answers, verified, { routePreset }).answers;
+  // The visitor explicitly confirmed these IDs in the Home CTA. Never carry
+  // replaceable suggestion metadata into the canonical editable/persisted form.
+  return normalizeAnswers(
+    applyChatExtraction(normalizeAnswers(answers), verified, { routePreset })
+      .answers,
+  );
 }
 
 type Suggestions = Pick<TriagePreset, "equipment" | "symptom">;
@@ -134,17 +166,49 @@ export function applyChatExtraction(
   extraction: ChatExtraction,
   options: MergeOptions = {},
 ): {
-  answers: TriageAnswers;
+  answers: ChatBridgeAnswers;
   triagePreset: TriagePreset;
   suggested: Suggestions;
 } {
   let next = normalizeAnswers(answers);
+  const previousOrigins = (answers as ChatBridgeAnswers).triagePreset
+    ?.fieldOrigins;
+  const origins: Record<string, FieldOrigin> = {};
+  for (const [key, value] of Object.entries(previousOrigins ?? {})) {
+    if (
+      value === "chat" ||
+      value === "route_preset" ||
+      value === "user_confirmed"
+    ) {
+      origins[key] = value;
+    }
+  }
+  // Sem prova de origem, uma resposta existente é do visitante.
+  const replaceable = (key: string) =>
+    origins[key] === "chat" || origins[key] === "route_preset";
+  const inputs = { ...extraction.fields };
+  for (const key of ["liga", "tipo"] as const) {
+    if (extraction[key] !== undefined && inputs[key] === undefined)
+      inputs[key] = extraction[key];
+  }
+  // Só o enum de agenda aceito pela máquina; nunca converter severidade IA.
+  const urgency = extraction.urgency ?? extraction.urgencia;
   const suggested: Suggestions = {};
   const chatEq = validEquipment(extraction.equipment);
   const routeEq = validEquipment(options.routePreset?.equipment);
   const prior = options.suggested;
-  const canReplaceEq = matchesSuggestion(next.equipment, prior?.equipment);
-  const canReplaceSymptom = matchesSuggestion(next.symptom, prior?.symptom);
+  const canReplaceEq =
+    origins.equipment !== "user_confirmed" &&
+    (replaceable("equipment") ||
+      matchesSuggestion(next.equipment, prior?.equipment));
+  const canReplaceSymptom =
+    origins.symptom !== "user_confirmed" &&
+    (replaceable("symptom") || matchesSuggestion(next.symptom, prior?.symptom));
+  const forgetRemoved = (before: TriageAnswers, after: TriageAnswers) => {
+    for (const key of Object.keys(before.fields)) {
+      if (!Object.hasOwn(after.fields, key)) delete origins[key];
+    }
+  };
 
   if (
     !next.customerType &&
@@ -164,10 +228,14 @@ export function applyChatExtraction(
       if (changed) {
         // Preserve notes written independently of equipment; machine clears
         // all equipment-dependent selections and acceptance.
+        const before = next;
         next = {
           ...resetForEquipment(next, chosen.id),
           finalNotes: next.finalNotes,
         };
+        forgetRemoved(before, next);
+        delete origins.symptom;
+        origins.equipment = chatEq?.id === chosen.id ? "chat" : "route_preset";
         suggested.equipment = chosen.id;
       } else if (canReplaceEq) {
         suggested.equipment = chosen.id;
@@ -191,14 +259,19 @@ export function applyChatExtraction(
       if (!currentSymptom || canReplaceSymptom || changed) {
         const symptom = chatSymptom || currentSymptom || routeSymptom;
         if (symptom && symptom !== next.symptom) {
+          const before = next;
           next = resetForSymptom(next, symptom);
+          forgetRemoved(before, next);
+          origins.symptom = chatSymptom === symptom ? "chat" : "route_preset";
           suggested.symptom = symptom;
         } else if (symptom && canReplaceSymptom) {
           suggested.symptom = symptom;
         }
       }
-      if (!allowed(chosen.symptomField, next.symptom))
+      if (!allowed(chosen.symptomField, next.symptom)) {
         next = { ...next, symptom: null };
+        delete origins.symptom;
+      }
 
       const fields = { ...next.fields };
       next = { ...next, fields };
@@ -206,17 +279,23 @@ export function applyChatExtraction(
         compatible && (!extraction.symptom || chatSymptom === next.symptom);
       for (const field of getIdentityFields(next)) {
         if (field.id === "symptom") continue;
-        if (fields[field.id]?.trim()) continue;
+        if (fields[field.id]?.trim() && !replaceable(field.id)) continue;
         if (!compatible && field.id !== "nome" && field.id !== "bairro")
           continue;
-        const value = allowed(field, extraction.fields?.[field.id]);
-        if (value) fields[field.id] = value;
+        const value = allowed(field, inputs[field.id]);
+        if (value) {
+          fields[field.id] = value;
+          origins[field.id] = "chat";
+        }
       }
       if (mayApplyDetails) {
         for (const field of getDetailsFields(next)) {
-          if (fields[field.id]?.trim()) continue;
-          const value = allowed(field, extraction.fields?.[field.id]);
-          if (value) fields[field.id] = value;
+          if (fields[field.id]?.trim() && !replaceable(field.id)) continue;
+          const value = allowed(field, inputs[field.id]);
+          if (value) {
+            fields[field.id] = value;
+            origins[field.id] = "chat";
+          }
         }
       }
     }
@@ -229,13 +308,15 @@ export function applyChatExtraction(
     const value = bounded(extraction.fields?.[key], 160);
     if (!next.fields[key]?.trim() && value.length >= min) {
       next = { ...next, fields: { ...next.fields, [key]: value } };
+      origins[key] = "chat";
     }
   }
   if (
-    !next.urgency &&
-    URGENCY_OPTIONS.some((o) => o.value === extraction.urgency)
+    (!next.urgency || replaceable("urgency")) &&
+    URGENCY_OPTIONS.some((o) => o.value === urgency)
   ) {
-    next = { ...next, urgency: extraction.urgency as string };
+    next = { ...next, urgency: urgency as string };
+    origins.urgency = "chat";
   }
 
   const description = bounded(extraction.description);
@@ -274,7 +355,9 @@ export function applyChatExtraction(
   // to the dialog and must also be revisited.
   next = { ...next, termsAccepted: {} };
   return {
-    answers: next,
+    answers: Object.keys(origins).length
+      ? { ...next, triagePreset: { source: "chat_ia", fieldOrigins: origins } }
+      : next,
     triagePreset: {
       equipment: next.equipment ?? undefined,
       symptom: catalogSymptom(next),
@@ -284,13 +367,76 @@ export function applyChatExtraction(
   };
 }
 
-/** Index understood by the canonical dialog, not a second step machine. */
+/** Ponto de abertura de um novo handoff: a modalidade calculada é uma
+ * etapa informativa obrigatória; não pular diretamente a termos/revisão. */
 export function firstMissingStep(answers: TriageAnswers): number {
   const steps = getSteps(answers);
   const missing = steps.findIndex(
-    (_, index) => !validateStep(index, answers).ok,
+    (name, index) =>
+      name === "modality" ||
+      name === "review" ||
+      !validateStep(index, answers).ok,
   );
   return missing < 0 ? steps.length - 1 : missing;
+}
+
+/** Melhor esforço para retirar identificadores típicos, não anonimização
+ * garantida. Usar somente no resumo técnico que o visitante poderá revisar. */
+function limparPII(text: string): string {
+  return text
+    .replace(/(?:https?:\/\/|www\.)\S+/gi, "[link]")
+    .replace(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi, "[email]")
+    .replace(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, "[doc]")
+    .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[doc]")
+    .replace(
+      /(?:\+?55[\s.-]*)?(?:\(\d{2}\)|\b\d{2})[\s.-]*9?\d{4}[\s.-]*\d{4}\b/g,
+      "[telefone]",
+    )
+    .trim()
+    .slice(0, 600);
+}
+
+/** Prepara um rascunho puro, sem navegação, storage, analytics ou WhatsApp.
+ * O ramo, a localidade e a modalidade continuam a ser decididos no funil. */
+export function prepareFunilForChat(
+  ext: ExtracaoDoChat,
+  transcript: string,
+): {
+  answers: ChatBridgeAnswers;
+  startStep: number;
+} {
+  // Lista explícita de propriedades: mesmo callers JS não podem enviar
+  // localidade, modalidade, termos, preços ou campos não previstos pelo DTO.
+  const { answers: prepared } = applyChatExtraction(EMPTY_ANSWERS, {
+    equipment: ext.equipment,
+    symptom: ext.equipment === "outro" ? undefined : ext.symptom,
+    liga: ext.liga,
+    tipo: ext.tipo,
+    urgencia: ext.urgencia,
+  });
+  let answers: ChatBridgeAnswers = {
+    ...prepared,
+    triagePreset: prepared.triagePreset ?? {
+      source: "chat_ia",
+      fieldOrigins: {},
+    },
+  };
+  const resumo = limparPII(transcript);
+  if (resumo) {
+    if (answers.equipment === "outro") {
+      const preset = answers.triagePreset;
+      answers = {
+        ...resetForSymptom(answers, resumo),
+        triagePreset: {
+          source: "chat_ia",
+          fieldOrigins: { ...preset?.fieldOrigins, symptom: "chat" },
+        },
+      };
+    } else {
+      answers = { ...answers, finalNotes: resumo };
+    }
+  }
+  return { answers, startStep: firstMissingStep(answers) };
 }
 
 const SERVICE_SYMPTOM: Partial<Record<DiagnosticoIa["servico"], string>> = {

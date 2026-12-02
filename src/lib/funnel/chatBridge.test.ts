@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
 import {
   applyChatExtraction,
+  applyConfirmedChat,
   catalogSymptom,
   extractDiagnosticChat,
   firstMissingStep,
   generateWhatsAppLink,
+  prepareFunilForChat,
+  type ChatBridgeAnswers,
 } from "./chatBridge";
 import { EMPTY_ANSWERS, PRICING, type TriageAnswers } from "./triageConfig";
 import {
@@ -47,7 +50,7 @@ describe("chatBridge — contrato canônico", () => {
       liga: "nao-liga",
     });
     expect(answers.symptom).toBe("nao-liga-placa");
-    expect(stage(answers)).toBe("terms");
+    expect(stage(answers)).toBe("modality");
     expect(triagePreset).toEqual({
       equipment: "pc",
       symptom: "nao-liga-placa",
@@ -68,7 +71,7 @@ describe("chatBridge — contrato canônico", () => {
         getTermsForAnswers(answers).map((t) => [t.id, true]),
       ),
     };
-    expect(stage(accepted)).toBe("review");
+    expect(stage(accepted)).toBe("modality");
     const message = buildWhatsAppMessage(accepted, "QA-CHAT");
     expect(message).toContain("Diagnóstico provável (IA): Computador não liga");
     expect(message).toContain(PRICING.coletaMin);
@@ -231,6 +234,154 @@ describe("chatBridge — contrato canônico", () => {
     expect(
       extractDiagnosticChat(ai, "computador não liga a tela").fields,
     ).not.toHaveProperty("liga");
+  });
+
+  it("aceita DTO plano, valida as opções, não presume localidade/modalidade e marca origem", () => {
+    const { answers, startStep } = prepareFunilForChat(
+      {
+        equipment: "pc",
+        symptom: "nao-liga-placa",
+        tipo: "notebook",
+        liga: "nao-liga",
+        urgencia: "72h",
+        modalidade: "remoto",
+        localidade: "Curitiba",
+        servicoSlug: "inventado",
+      },
+      "Notebook não liga",
+    );
+    expect(answers).toMatchObject({
+      equipment: "pc",
+      symptom: "nao-liga-placa",
+      fields: { tipo: "notebook", liga: "nao-liga" },
+      urgency: "72h",
+      finalNotes: "Notebook não liga",
+      termsAccepted: {},
+      triagePreset: {
+        source: "chat_ia",
+        fieldOrigins: {
+          equipment: "chat",
+          symptom: "chat",
+          tipo: "chat",
+          liga: "chat",
+          urgency: "chat",
+        },
+      },
+    });
+    expect(answers.fields).not.toHaveProperty("bairro");
+    expect(getPricingRules(answers).route).toBe("coleta");
+    expect(getSteps(answers)[startStep]).toBe("customer");
+  });
+
+  it("preserva valores sem origem e user_confirmed; preenche campos ausentes do mesmo equipamento", () => {
+    const prior: ChatBridgeAnswers = {
+      ...EMPTY_ANSWERS,
+      customerType: "residential",
+      equipment: "pc",
+      fields: { tipo: "desktop" },
+      urgency: "sem-pressa",
+      triagePreset: {
+        source: "chat_ia",
+        fieldOrigins: { equipment: "user_confirmed", tipo: "user_confirmed" },
+      },
+    };
+    const { answers } = applyChatExtraction(prior, {
+      equipment: "pc",
+      symptom: "nao-liga-placa",
+      tipo: "notebook",
+      liga: "nao-liga",
+      urgencia: "72h",
+    });
+    expect(answers).toMatchObject({
+      equipment: "pc",
+      symptom: "nao-liga-placa",
+      fields: { tipo: "desktop", liga: "nao-liga" },
+      urgency: "sem-pressa",
+      triagePreset: {
+        fieldOrigins: {
+          equipment: "user_confirmed",
+          tipo: "user_confirmed",
+          symptom: "chat",
+          liga: "chat",
+        },
+      },
+    });
+  });
+
+  it("troca somente sugestões de origem conhecida e remove metadados dependentes", () => {
+    const prior: ChatBridgeAnswers = {
+      ...EMPTY_ANSWERS,
+      equipment: "tv",
+      symptom: "nao-liga",
+      fields: { tipo: "led", __event: "hoje", bairro: "Centro" },
+      triagePreset: {
+        source: "chat_ia",
+        fieldOrigins: {
+          equipment: "chat",
+          symptom: "chat",
+          tipo: "chat",
+          __event: "chat",
+        },
+      },
+    };
+    const { answers } = applyChatExtraction(prior, {
+      equipment: "pc",
+      symptom: "nao-liga-placa",
+      tipo: "notebook",
+      liga: "nao-liga",
+    });
+    expect(answers).toMatchObject({
+      equipment: "pc",
+      fields: { tipo: "notebook", liga: "nao-liga", bairro: "Centro" },
+    });
+    expect(answers.triagePreset?.fieldOrigins).not.toHaveProperty("__event");
+    expect(answers.fields).not.toHaveProperty("__event");
+    expect(prior.equipment).toBe("tv");
+  });
+
+  it("relato técnico limitado e dados típicos removidos também para equipamento outro", () => {
+    const transcript =
+      "Não inicia. teste@example.invalid, https://example.invalid/x, 123.456.789-00, (41) 99999-9999. " +
+      "x".repeat(700);
+    const { answers } = prepareFunilForChat({ equipment: "outro" }, transcript);
+    expect(answers.symptom).toContain("Não inicia");
+    expect(answers.symptom).toContain("[email]");
+    expect(answers.symptom).toContain("[link]");
+    expect(answers.symptom).toContain("[doc]");
+    expect(answers.symptom).toContain("[telefone]");
+    expect(answers.symptom?.length).toBeLessThanOrEqual(600);
+    expect(answers.finalNotes).toBe("");
+    expect(catalogSymptom(answers)).toBe("outro");
+    expect(
+      prepareFunilForChat(
+        { equipment: "pc", liga: "ficticio", urgencia: "alta" },
+        "",
+      ).answers,
+    ).toMatchObject({ equipment: "pc", fields: {}, urgency: null });
+  });
+
+  it("hand-off confirmado não persiste metadados substituíveis nem sobrescreve edição de energia", () => {
+    const selected = applyConfirmedChat(
+      { ...EMPTY_ANSWERS, customerType: "residential" },
+      {
+        equipment: "pc",
+        symptom: "nao-liga-placa",
+        tipo: "notebook",
+        liga: "nao-liga",
+      },
+    );
+    expect(selected.fields.liga).toBe("nao-liga");
+    expect(selected).not.toHaveProperty("triagePreset");
+    const edited = {
+      ...selected,
+      fields: { ...selected.fields, liga: "liga-normal" },
+    };
+    const next = applyConfirmedChat(edited, {
+      equipment: "pc",
+      symptom: "nao-liga-placa",
+      liga: "nao-liga",
+    });
+    expect(next.fields.liga).toBe("liga-normal");
   });
 
   it("gera somente URL codificada da mensagem revisada sem abertura automática", () => {

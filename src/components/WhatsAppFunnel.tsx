@@ -60,7 +60,7 @@ import { TriageErrorBoundary } from "@/components/funnel/TriageErrorBoundary";
 import { TriageField } from "@/components/funnel/TriageField";
 import { CriteriosAceiteCard } from "@/components/funnel/CriteriosAceiteCard";
 import { ColetaGateCard, type ColetaGateState } from "@/components/funnel/ColetaGateCard";
-import { CHAT_LOCATION, applyConfirmedChat, confirmedChatContext, type ConfirmedChatContext } from "@/lib/funnel/chatBridge";
+import { CHAT_LOCATION, applyConfirmedChat, catalogSymptom, confirmedChatContext, firstMissingStep, type ConfirmedChatContext } from "@/lib/funnel/chatBridge";
 import type { ConfirmedPcContext, FunnelIntent } from "@/components/WhatsAppFunnelOnDemand";
 import { categoriaPorEquipamento } from "@/lib/operacaoCategorias";
 
@@ -173,6 +173,21 @@ function primeiraEtapaIncompleta(a: TriageAnswers): number {
   let alvo = 0;
   while (alvo < total - 1 && validateStep(alvo, a).ok) alvo += 1;
   return alvo;
+}
+
+/** Não envia valores livres, nome, bairro ou o transcript. */
+function trackConfirmedChatPreset(before: TriageAnswers, after: TriageAnswers) {
+  if (
+    before.equipment === after.equipment &&
+    before.symptom === after.symptom &&
+    before.fields.tipo === after.fields.tipo &&
+    before.fields.liga === after.fields.liga
+  ) return;
+  trackTriagePreset({
+    equipamento: after.equipment ?? undefined,
+    sintoma: catalogSymptom(after),
+    presetSource: "chat_ia",
+  });
 }
 
 /** Só completa campos ausentes a partir de presets já validados pelo catálogo.
@@ -486,13 +501,14 @@ export const WhatsAppFunnel = () => {
       const branch = resetForCustomerType(answers, value);
       const next = applyEntryPreset(branch, routePresetRef.current, confirmedPcRef.current, confirmedChatRef.current);
       commit(next);
+      if (confirmedChatRef.current && value === "residential") trackConfirmedChatPreset(branch, next);
       setFunnelBranchContext({ customer_type: value });
       setErrorContext({ funnel_customer_type: value });
       trackFunnelBranch({ customerType: value, ctaLocation: originLocation });
       // Troca real de ramo durante uma transição pendente: cancela e reagenda.
       clearTimers();
       isTransitioning.current = false;
-      if (next !== branch) setStep(primeiraEtapaIncompleta(next));
+      if (next !== branch) setStep(confirmedChatRef.current ? firstMissingStep(next) : primeiraEtapaIncompleta(next));
       else advance();
     },
     [answers, commit, originLocation, advance, clearTimers],
@@ -575,6 +591,7 @@ export const WhatsAppFunnel = () => {
     const restored = answersRef.current;
     const next = applyEntryPreset(restored, routePresetRef.current, confirmedPc, confirmedChatRef.current);
     if (next !== restored) {
+      if (confirmedChatRef.current) trackConfirmedChatPreset(restored, next);
       answersRef.current = next;
       setAnswers(next);
       persist(STORAGE_KEY, next);
@@ -585,7 +602,7 @@ export const WhatsAppFunnel = () => {
     setFallback(null);
     setShowPreview(false);
     setReviewConfirmed(false);
-    setStep(primeiraEtapaIncompleta(next));
+    setStep(confirmedChatRef.current ? firstMissingStep(next) : primeiraEtapaIncompleta(next));
     setOpen(true);
     // Sugestão de bairro/cidade detectada (IP ou localização precisa).
     // Só preenche quando o campo está vazio — o usuário pode editar.
