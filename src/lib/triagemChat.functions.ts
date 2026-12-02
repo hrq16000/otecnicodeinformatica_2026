@@ -9,9 +9,12 @@ import {
   EMPTY_ANSWERS,
   ROUTE_LABEL,
   type EquipmentConfig,
+  type ServiceRoute,
 } from "./funnel/triageConfig";
 import { determineServiceRoute } from "./funnel/triageMachine";
 import { hasImmediateRisk } from "./ai-triage-engine.js";
+
+export { sugerirServico } from "./diagnosticoIa.functions";
 
 const values = (items: string[]) =>
   [...new Set(items)] as [string, ...string[]];
@@ -46,6 +49,34 @@ const fields = {
   servicoSlug: z.enum(values(Object.keys(SERVICOS_IA))),
 };
 
+// A modalidade é uma consequência do catálogo e da máquina canônica, não
+// uma decisão do modelo. Sem informação de partida, só exponha a rota de PC
+// se todas as respostas válidas conduzirem à mesma modalidade.
+function canonicalRoute(data: {
+  equipment?: string;
+  symptom?: string;
+  liga?: string;
+}): ServiceRoute | undefined {
+  const entry = catalog.find((item) => item.equipment === data.equipment);
+  if (!entry) return undefined;
+  if (entry.forcedRoute) return entry.forcedRoute;
+  if (entry.equipment !== "pc" || !data.symptom || data.symptom === "outro")
+    return undefined;
+  const symptom = data.symptom;
+  const routes = new Set(
+    (data.liga ? [data.liga] : entry.liga).map((liga) =>
+      determineServiceRoute({
+        ...EMPTY_ANSWERS,
+        customerType: "residential",
+        equipment: "pc",
+        symptom,
+        fields: { liga },
+      }),
+    ),
+  );
+  return routes.size === 1 ? routes.values().next().value : undefined;
+}
+
 const compatible = (
   data: Partial<Record<keyof typeof fields, string>>,
   ctx: z.RefinementCtx,
@@ -65,16 +96,7 @@ const compatible = (
       });
     }
   }
-  const expectedRoute =
-    entry.forcedRoute ??
-    (entry.equipment === "pc" && data.symptom
-      ? determineServiceRoute({
-          ...EMPTY_ANSWERS,
-          equipment: "pc",
-          symptom: data.symptom,
-          fields: data.liga ? { liga: data.liga } : {},
-        })
-      : undefined);
+  const expectedRoute = canonicalRoute(data);
   if (data.modalidade && expectedRoute && data.modalidade !== expectedRoute) {
     ctx.addIssue({
       code: "custom",
@@ -139,7 +161,7 @@ export const TriagemChatInputSchema = z
           });
         }
       }),
-    known: Extraction,
+    known: Extraction.optional(),
   })
   .strict();
 
@@ -151,6 +173,10 @@ export const TriagemChatOutputSchema = z
     motivo: reasonEnum,
   })
   .strict();
+
+// Aliases para consumidores que importam os schemas em camelCase.
+export const triagemChatInputSchema = TriagemChatInputSchema;
+export const triagemChatOutputSchema = TriagemChatOutputSchema;
 
 export type TriagemChatInput = z.infer<typeof TriagemChatInputSchema>;
 export type TriagemChatOutput = z.infer<typeof TriagemChatOutputSchema>;
@@ -190,7 +216,7 @@ const system = [
   "Não cite preço, prazo, garantia, nem prometa resultado ou diagnóstico definitivo.",
   "Nunca recomende desativar antivírus, Secure Boot ou UAC, nem abrir equipamento.",
   "Urgência técnica: alta se uso impedido ou risco, media se prejudicado, baixa para melhoria sem impacto.",
-  "Modalidade: respeite a rota fixa e as condições de funcionamento do equipamento. Se incerto, null.",
+  "Modalidade é calculada no servidor pelo catálogo; devolva null para esse campo, sem presumir uma rota.",
   "Perguntas e motivos: escolha apenas uma das frases autorizadas pelo schema.",
   "Catálogo de equipamentos e opções: " + JSON.stringify(catalog),
   "Serviços: " + JSON.stringify(SERVICOS_IA),
@@ -209,6 +235,7 @@ export const triagemChat = createServerFn({ method: "POST" })
     const key = process.env["LOVABLE_API_KEY"]?.trim();
     if (!key) throw new Error("Serviço de IA não configurado.");
 
+    const known = data.known ?? {};
     const turn = data.mensagens.filter(({ role }) => role === "user").length;
     try {
       const lovable = createOpenAI({
@@ -225,7 +252,7 @@ export const triagemChat = createServerFn({ method: "POST" })
         system,
         prompt: JSON.stringify({
           mensagens: data.mensagens,
-          known: data.known,
+          known,
           turno: turn,
         }),
         maxOutputTokens: 1200,
@@ -247,7 +274,12 @@ export const triagemChat = createServerFn({ method: "POST" })
         Object.entries(model.extracao).filter(([, value]) => value !== null),
       );
       // O servidor, não o modelo, tem a palavra final sobre IDs e dados confirmados.
-      const extracao = Extraction.parse({ ...extracted, ...data.known });
+      const extracao = Extraction.parse({ ...extracted, ...known });
+      // A validação acima continua rejeitando IDs e combinações inválidas.
+      // Mesmo uma modalidade válida sugerida pela IA jamais é autoridade.
+      delete extracao.modalidade;
+      const route = canonicalRoute(extracao);
+      if (route) extracao.modalidade = route;
       const danger = data.mensagens.some(
         ({ role, content }) => role === "user" && hasImmediateRisk(content),
       );
@@ -299,11 +331,15 @@ export const triagemChat = createServerFn({ method: "POST" })
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : "";
-      if (message.includes("429"))
+      const status =
+        typeof error === "object" && error !== null && "statusCode" in error
+          ? error.statusCode
+          : undefined;
+      if (status === 429 || message.includes("429"))
         throw new Error(
           "Muitas consultas agora. Tente novamente em instantes.",
         );
-      if (message.includes("402"))
+      if (status === 402 || message.includes("402"))
         throw new Error("A análise automática está indisponível no momento.");
       throw new Error(
         "Não foi possível analisar agora. Revise os dados no funil e tente novamente.",

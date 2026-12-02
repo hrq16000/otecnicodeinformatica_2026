@@ -25,7 +25,12 @@ import {
   triagemChat,
   TriagemChatInputSchema,
   TriagemChatOutputSchema,
+  triagemChatInputSchema,
+  triagemChatOutputSchema,
+  sugerirServico,
 } from "./triagemChat.functions";
+
+import { sugerirServico as originalSugerirServico } from "./diagnosticoIa.functions";
 
 const reason =
   "O sintoma informado corresponde a uma opção do catálogo. A classificação é preliminar.";
@@ -145,6 +150,94 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
     ).toBe("alta");
   });
 
+  it("aceita known ausente e mantém os aliases e fallback originais", async () => {
+    expect(triagemChatInputSchema).toBe(TriagemChatInputSchema);
+    expect(triagemChatOutputSchema).toBe(TriagemChatOutputSchema);
+    expect(sugerirServico).toBe(originalSugerirServico);
+    mocks.streamText.mockReturnValue({
+      output: Promise.resolve(model({}, false)),
+    });
+    expect(
+      await triagemChat({ data: { mensagens: [user("ajuda")] } }),
+    ).toMatchObject({ pronto: false, extracao: {} });
+    expect(JSON.parse(mocks.streamText.mock.calls[0][0].prompt).known).toEqual(
+      {},
+    );
+  });
+
+  it.each([
+    [
+      { equipment: "pc", symptom: "instalar-configurar", liga: "liga-normal" },
+      "remoto",
+    ],
+    [
+      { equipment: "pc", symptom: "virus-lentidao", liga: "liga-normal" },
+      "visita",
+    ],
+    [
+      { equipment: "pc", symptom: "virus-lentidao", liga: "nao-liga" },
+      "coleta",
+    ],
+    [{ equipment: "pc", symptom: "nao-liga-placa" }, "coleta"],
+    [{ equipment: "tv" }, "coleta"],
+  ])(
+    "calcula modalidade no servidor com saída do modelo null (%o)",
+    async (extracao, modalidade) => {
+      mocks.streamText.mockReturnValue({
+        output: Promise.resolve(model({ ...extracao, urgencia: "media" })),
+      });
+      const result = await invoke("descrição sintética");
+      expect(result.extracao.modalidade).toBe(modalidade);
+    },
+  );
+
+  it("não usa a modalidade sugerida quando a partida ainda é desconhecida", async () => {
+    mocks.streamText.mockReturnValue({
+      output: Promise.resolve(
+        model({
+          equipment: "pc",
+          symptom: "virus-lentidao",
+          urgencia: "media",
+          modalidade: "visita",
+        }),
+      ),
+    });
+    const result = await invoke("computador lento");
+    expect(result.extracao.modalidade).toBeUndefined();
+    expect(result.proximaPergunta).toBe("O computador liga normalmente?");
+    expect(result.pronto).toBe(false);
+  });
+
+  it("usa a partida confirmada para calcular modalidade", async () => {
+    mocks.streamText.mockReturnValue({
+      output: Promise.resolve(
+        model({
+          equipment: "pc",
+          symptom: "instalar-configurar",
+          urgencia: "baixa",
+        }),
+      ),
+    });
+    const result = await invoke("configurar aplicativo", {
+      equipment: "pc",
+      liga: "liga-normal",
+    });
+    expect(result.extracao.modalidade).toBe("remoto");
+  });
+
+  it.each([
+    [429, "Muitas consultas agora."],
+    [402, "A análise automática está indisponível"],
+  ])(
+    "interpreta status HTTP estruturado %s sem expor o erro bruto",
+    async (statusCode, expected) => {
+      mocks.streamText.mockReturnValue({
+        output: Promise.reject({ statusCode }),
+      });
+      await expect(invoke("computador lento")).rejects.toThrow(expected);
+    },
+  );
+
   it("descrição vaga: encerra na terceira chamada mesmo se modelo insistir em perguntar", async () => {
     mocks.streamText.mockImplementation(() => ({
       output: Promise.resolve(model({}, false)),
@@ -197,6 +290,8 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
     },
     { servicoSlug: "servico-inventado" },
     { urgencia: "critica" },
+    { urgencia: "72h" },
+    { modalidade: "domicilio" },
     { localidade: "endereço livre" },
   ])(
     "rejeita valores incompatíveis ou fora do catálogo (%o)",
