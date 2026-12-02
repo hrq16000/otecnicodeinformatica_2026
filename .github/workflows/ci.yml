@@ -257,9 +257,10 @@ jobs:
             playwright-${{ runner.os }}-
       - name: Install deps
         run: npm ci --no-audit --no-fund
-      - name: Install Playwright browser (${{ matrix.browser }})
+# iPhone 13 device preset launches WebKit in the mobile E2E spec, even under Chromium/Firefox projects; keep WebKit available in every shard.
+      - name: Install Playwright browsers (${{ matrix.browser }} + WebKit)
         # Instalação oficial com dependências de sistema — sem LD_LIBRARY_PATH custom.
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.browser }} webkit
       - name: Build (uma única vez por job)
         run: npm run build
       - name: Start preview
