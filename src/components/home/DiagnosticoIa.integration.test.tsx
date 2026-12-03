@@ -161,7 +161,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensagem" }));
     const cta = await screen.findByRole("button", {
-      name: "Avançar com este diagnóstico",
+      name: "Continuar Atendimento com este Diagnóstico",
     });
     expect(mock.record).not.toHaveBeenCalled();
     expect(openSpy).not.toHaveBeenCalled();
