@@ -1,3 +1,4 @@
+import pwaRegisterUrl from "../../assets/js/pwa-register.js?url&no-inline";
 import tokensUrl from "../a11y/design-tokens.css?url&no-inline";
 import accessibilityUrl from "../a11y/accessibility.css?url&no-inline";
 import controllerUrl from "../a11y/a11y-controller.js?url&no-inline";
@@ -130,6 +131,14 @@ export function runClientInit() {
       window.setTimeout(fn, 1200);
     }
   };
+
+  // PWA opcional: módulo estático local, após hidratação, sem acionar
+  // o recovery global de chunks se o navegador não conseguir carregá-lo.
+  if (import.meta.env.PROD && window.isSecureContext && "serviceWorker" in navigator) {
+    runWhenIdle(() => {
+      void import(/* @vite-ignore */ pwaRegisterUrl).catch(() => { /* noop */ });
+    });
+  }
 
   runWhenIdle(() => {
     void import("@/lib/whatsappUtm").then(({ initWhatsAppUtm }) => initWhatsAppUtm());

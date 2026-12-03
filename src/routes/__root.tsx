@@ -161,7 +161,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", sizes: "192x192", href: "/apple-touch-icon.png" },
-      { rel: "manifest", href: "/manifest.json", crossOrigin: "use-credentials" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
     scripts: [
       // Versão do build no HTML servido: permite ao smoke pós-deploy e ao
