@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { ArrowRight, CircuitBoard, Home, Search, Terminal, RotateCcw } from "lucide-react";
-import { errorContent, recoveryCss, recoveryLinks, recoverySymptoms, recoveryScenes, findRecoverySymptom } from "@/lib/error-recovery.mjs";
+import { errorContent, recoveryCss, recoveryLinks, recoverySymptoms, recoveryScenes, findRecoverySymptom, emergencyProfiles, emergencyMessage } from "@/lib/error-recovery.mjs";
 import { BRAND_NAME, brandConfig } from "@/lib/config/brand";
+import { WHATSAPP_NUMBER } from "@/lib/config/contact";
+import { BASE_URL } from "@/lib/config/domain";
 import { useSuppressJsonLd } from "@/lib/jsonLdSlots";
 import { ConversationalEntry, canonicalEntryAdapter } from "@/components/ConversationalEntry";
 import "./ConversationalEntry/error-entry.css";
@@ -121,10 +123,34 @@ function RecoverySearch() {
   );
 }
 
+/** Contingência de 5xx: não monta outro modal nem depende de handlers React. */
+function EmergencyRecoveryContact() {
+  if (!WHATSAPP_NUMBER) return null;
+  return (
+    <section className="oti-recovery__emergency" id="recovery-atendimento" aria-labelledby="recovery-atendimento-title">
+      <h2 id="recovery-atendimento-title">Atendimento de emergência</h2>
+      <p>Escolha o perfil, complete e revise a mensagem. Nada é enviado automaticamente.</p>
+      {emergencyProfiles.map(({ id, label }) => (
+        <details key={id}>
+          <summary>{label}</summary>
+          <form method="get" action={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" autoComplete="off" aria-label={`Triagem emergencial — ${label}`}>
+            <label htmlFor={`recovery-message-${id}`}>1. Preencha e revise sua mensagem</label>
+            <textarea id={`recovery-message-${id}`} name="text" rows={7} maxLength={1000} required defaultValue={emergencyMessage("unavailable", label)} />
+            <p>Não informe senhas, documentos, endereço completo ou dados sensíveis. O orçamento e a disponibilidade serão confirmados pelo técnico.</p>
+            <label><input type="checkbox" required />2. Revisei a mensagem e autorizo abrir o WhatsApp do atendimento.</label>
+            <button className="oti-recovery__primary" type="submit">3. Abrir WhatsApp com a mensagem revisada <ArrowRight size={16} aria-hidden="true" /></button>
+          </form>
+        </details>
+      ))}
+    </section>
+  );
+}
+
 /** Links HTML intencionais: a recuperação não depende do roteador ou do funil já montado. */
 export function ErrorRecovery({ kind }: { kind: RecoveryKind }) {
   const content = errorContent[kind];
   const retry = kind === "unavailable";
+  const contactHref = retry && WHATSAPP_NUMBER ? "#recovery-atendimento" : "/contato";
   useSuppressJsonLd();
   const setRecoveryActive = useContext(ErrorRecoveryContext);
   useEffect(() => {
@@ -195,20 +221,21 @@ export function ErrorRecovery({ kind }: { kind: RecoveryKind }) {
               <a className="oti-recovery__primary" href={retry ? "" : "/"}>{retry ? <RotateCcw size={20} aria-hidden="true" /> : <Home size={20} aria-hidden="true" />}{retry ? "Tentar novamente" : "Voltar para a Base (Home)"} <ArrowRight size={17} aria-hidden="true" /></a>
               <a className="oti-recovery__secondary" href={retry ? "/" : ""}>{retry ? "Ir para a página inicial" : "Tentar reconectar"}</a>
             </div>
-            <a className="oti-recovery__contact" href="/contato">Chamar o técnico pelo canal oficial <ArrowRight size={16} aria-hidden="true" /></a>
+            <a className="oti-recovery__contact" href={contactHref}>Chamar o técnico pelo canal oficial <ArrowRight size={16} aria-hidden="true" /></a>
+            {retry && <p className="oti-recovery__escape"><a className="oti-recovery__secondary" href={`${BASE_URL}/`} target="_blank" rel="noopener noreferrer">Abrir site oficial em nova aba <ArrowRight size={16} aria-hidden="true" /></a></p>}
           </div>
           <div className="oti-recovery__options" aria-labelledby="recovery-options">
             {!retry && <RecoveryTerminal retry={retry} />}
             <h2 id="recovery-options">Como podemos orientar você?</h2>
             <p className="oti-recovery__hint">Escolha o caminho que mais se aproxima do que você procura.</p>
             <nav aria-label="Caminhos para continuar"><ul className="oti-recovery__list">
-              {recoveryLinks.map((link) => <li key={link.href}><a className="oti-recovery__link motion-surface" href={link.href}>
+              {recoveryLinks.map((link) => <li key={link.href}><a className="oti-recovery__link motion-surface" href={link.href === "/contato" ? contactHref : link.href}>
                 <span className="oti-recovery__step" aria-hidden="true">{link.number}</span>
                 <span><strong>{link.label}</strong><small>{link.description}</small></span>
                 <ArrowRight className="oti-recovery__arrow" size={18} aria-hidden="true" />
               </a></li>)}
             </ul></nav>
-            {!retry && <RecoverySearch />}
+            {retry ? <EmergencyRecoveryContact /> : <RecoverySearch />}
           </div>
         </section>
         {!retry && <section className="oti-recovery__journey" aria-labelledby="recovery-journey-title">
