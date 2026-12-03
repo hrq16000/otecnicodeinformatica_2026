@@ -9,11 +9,17 @@
       typeof document === "undefined" || !window.isSecureContext ||
       window.top !== window.self || !("serviceWorker" in navigator)) return;
 
+  // Idempotent across repeated script inclusion/hydration.
+  const key = Symbol.for("oti.pwa.registration.v1");
+  if (window[key]) return;
+  window[key] = true;
+
   let installPrompt = null;
   let prompting = false;
   let registration = null;
   let waiting = null;
   let initialController = navigator.serviceWorker.controller;
+  const observedWorkers = new WeakSet();
   const emit = (type, detail = {}) => window.dispatchEvent(new CustomEvent("oti:pwa:" + type, { detail }));
   const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const publishState = () => {
@@ -72,17 +78,22 @@
     // Explicit UI can choose when to reload. Never interrupt an appointment.
   });
 
+  function observeInstalling(worker) {
+    if (!worker || observedWorkers.has(worker)) return;
+    observedWorkers.add(worker);
+    worker.addEventListener("statechange", () => {
+      if (worker.state === "installed" || worker.state === "redundant") announceWaiting();
+    });
+    // register() may resolve after installation has already begun.
+    if (worker.state === "installed" || worker.state === "redundant") announceWaiting();
+  }
+
   async function register() {
     try {
       registration = await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
+      registration.addEventListener("updatefound", () => observeInstalling(registration.installing));
+      observeInstalling(registration.installing);
       announceWaiting();
-      registration.addEventListener("updatefound", () => {
-        const installing = registration.installing;
-        if (!installing) return;
-        installing.addEventListener("statechange", () => {
-          if (installing.state === "installed" || installing.state === "redundant") announceWaiting();
-        });
-      });
       emit("registered");
     } catch {
       emit("registration-unavailable");

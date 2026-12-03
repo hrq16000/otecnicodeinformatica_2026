@@ -3,7 +3,7 @@
 
 const PREFIX = "cache-";
 const SUFFIX = "-otecnico-2026";
-const VERSION = PREFIX + "v1" + SUFFIX;
+const VERSION = PREFIX + "v2" + SUFFIX;
 const CACHE = {
   offline: VERSION + ":offline",
   assets: VERSION + ":assets",
@@ -18,7 +18,7 @@ const ASSETS = { cache: CACHE.assets, limit: 96, mime: /^(?:text|application)\/(
 const STYLES = { cache: CACHE.styles, limit: 40, mime: /^(?:text\/css|font\/|application\/(?:font-woff|x-font-woff|octet-stream|vnd.ms-fontobject))/i };
 const CACHE_NAMES = new Set(Object.values(CACHE));
 
-const PUBLIC_PAGE = /^(?:\/$|\/(?:servicos|bairros|blog|problemas|equipamentos|solucoes|marcas|guias|cftv|arrumar-pc|glossario)(?:\/[a-z0-9-]+)*\/?$|\/(?:areas-atendidas|atendimento|atendimento-remoto|atendimento-domicilio|assistencia-tecnica-curitiba|oferta-suporte-curitiba|empresas|sobre|faq|como-funciona|tecnico-informatica-[a-z0-9-]+)\/?$)/;
+const PUBLIC_PAGE = /^(?:\/$|\/(?:servicos|bairros|blog|problemas|equipamentos|solucoes|marcas|guias|cftv|arrumar-pc|glossario|decisoes|entidades|ferramentas)(?:\/[a-z0-9-]+)*\/?$|\/(?:areas-atendidas|atendimento|atendimento-remoto|atendimento-domicilio|assistencia-tecnica-curitiba|oferta-suporte-curitiba|empresas|sobre|faq|como-funciona|precos-e-politicas|contato|anuncie|equipamentos-atendidos|diagnostico-tecnico|coleta-e-entrega|quando-nao-compensa|seguranca-dos-dados|politica-de-pecas-do-cliente|empresa-de-ti-curitiba|guia-tecnico-informatica|autoridade-tecnica|conserto-impressora-curitiba|tecnico-informatica-[a-z0-9-]+)\/?$)/;
 const PUBLIC_IMAGE = /^(?:\/(?:assets|blog|editorial|lovable-uploads|fotos)\/[^?#]+\.(?:avif|webp|png|jpe?g|svg|gif|ico)$|\/(?:logo(?:-dark(?:-320|-500)?)?\.(?:png|webp)|favicon(?:-32)?(?:-20260624)?\.(?:png|ico)|apple-touch-icon(?:-20260624)?\.png|icon-512\.png|og-image\.png|placeholder\.svg)$)/i;
 const PUBLIC_STYLE = /^\/(?:assets\/[^?#]+\.css|(?:assets|fonts)\/[^?#]+\.(?:woff2?|ttf|otf))$/i;
 // Vite's content-hashed assets are safe across app builds; mutable scripts bypass.
@@ -26,8 +26,27 @@ const HASHED_SCRIPT = /^\/assets\/(?:[^/]+\/)*[^/]+-[a-z0-9_-]{8,}\.m?js$/i;
 
 function eligible(request, url) {
   return request.method === "GET" && url.origin === self.location.origin &&
-    !url.search && !url.hash && !request.headers.has("authorization") &&
+    !url.hash && !request.headers.has("authorization") &&
     !request.headers.has("range");
+}
+
+// Only public document navigations can carry campaign query strings. They
+// remain network-only: never cache the URL, attribution or response.
+// Unknown/sensitive query keys and all queried subresources bypass the SW.
+const CAMPAIGN_PARAMS = new Set([
+  "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
+  "utm_source_platform", "utm_creative_format", "utm_marketing_tactic",
+]);
+function publicNavigationQuery(url) {
+  if (!url.search) return true;
+  if (url.search.length > 1024) return false;
+  const seen = new Set();
+  for (const [key, value] of url.searchParams) {
+    if (!CAMPAIGN_PARAMS.has(key) || seen.has(key) ||
+        value.length > 160 || /[\u0000-\u001f\u007f]/.test(value)) return false;
+    seen.add(key);
+  }
+  return seen.size > 0;
 }
 
 function mayCache(response, spec) {
@@ -139,7 +158,7 @@ async function offlineResponse() {
     "Cache-Control": "no-store",
     "X-Robots-Tag": "noindex, nofollow",
   };
-  let html = "<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>Sem conexão</title><h1>Você está sem conexão</h1><p><a href=\"/\">Tentar novamente</a></p></html>";
+  let html = "<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>Sem conexão</title><h1>Você está sem conexão</h1><p><a href=\"\">Tentar novamente</a> <a href=\"/\">Início</a></p></html>";
   try {
     const response = await caches.match(OFFLINE, { cacheName: CACHE.offline });
     if (response) html = await response.text();
@@ -175,14 +194,14 @@ self.addEventListener("fetch", event => {
   if (!eligible(request, url)) return;
   const path = url.pathname;
   if (request.mode === "navigate") {
-    if (PUBLIC_PAGE.test(path)) {
+    if (PUBLIC_PAGE.test(path) && publicNavigationQuery(url)) {
       // Network-first: preserve real status/redirects and never cache SSR/PII.
       event.respondWith(fetch(request).catch(offlineResponse));
     }
     return;
   }
-  // Explicit browser reload/no-cache requests must reach the network unchanged.
-  if (["no-store", "reload", "no-cache"].includes(request.cache)) return;
+  // Explicit browser reload/no-cache and queried downloads are not cached.
+  if (url.search || ["no-store", "reload", "no-cache"].includes(request.cache)) return;
   if (["style", "font"].includes(request.destination) && PUBLIC_STYLE.test(path)) {
     staleWhileRevalidate(event, request, STYLES);
   } else if (request.destination === "image" && PUBLIC_IMAGE.test(path)) {
