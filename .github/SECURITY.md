@@ -42,8 +42,14 @@ correção, preservando a privacidade das pessoas afetadas.
   validação de compatibilidade com SSR, ativos e integrações. A regra existente
   exige X-Frame-Options DENY (mais restritivo que SAMEORIGIN). A ativação em
   produção depende do host; não declarar proteção efetiva sem evidência HTTP.
-- Lighthouse: acessibilidade e SEO >= 90 em cada URL/perfil auditado, usando
-  mediana das três coletas; performance e boas práticas também são registradas.
+- Lighthouse: acessibilidade >= 90 em cada URL/perfil e SEO bruto >= 90 nas
+  rotas indexáveis, usando a mediana das três coletas. As duas rotas com
+  noindex deliberado já excluídas da asserção SEO bruta das matrizes oficiais
+  (`/empresas` e `/assistencia-tecnica-curitiba`) exigem evidência de noindex
+  em cada coleta e aprovação integral de todos os demais audits SEO pontuados.
+  O SEO bruto (inclusive quando inferior a 90) é mantido no log, separado do
+  resultado técnico. Nenhuma nova exceção automática. Performance e boas
+  práticas também são registradas.
 - A proteção de branch deve exigir os checks novos e atuais antes de merge.
   Não autorizar bypass, redução de thresholds ou desativação de scans por timeout.
 
