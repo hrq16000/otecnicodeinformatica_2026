@@ -52,12 +52,17 @@ const optional = (value, catalog) => (owns(catalog, value) ? value : "");
 /** Sanitização de texto plano, não um sanitizador de HTML. */
 export function sanitizeText(value, limit = 160) {
   if (typeof value !== "string") return "";
-  return value
-    .normalize("NFC")
-    .replace(
-      /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,
-      " ",
-    )
+  const clean = Array.from(value.normalize("NFC"), (char) => {
+    const code = char.codePointAt(0);
+    const blocked =
+      code <= 0x1f ||
+      (code >= 0x7f && code <= 0x9f) ||
+      (code >= 0x200b && code <= 0x200f) ||
+      (code >= 0x202a && code <= 0x202e) ||
+      (code >= 0x2060 && code <= 0x206f);
+    return blocked ? " " : char;
+  }).join("");
+  return clean
     .replace(/[<>]/g, "")
     .replace(/\s+/g, " ")
     .trim()

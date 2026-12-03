@@ -74,7 +74,7 @@ const editoriais = (() => {
     };
     const out = [];
     for (const m of reg.matchAll(
-      /slug:\s*"([a-z0-9-]+)",([\s\S]{0,600}?)\n  \},/g,
+      /slug:\s*"([a-z0-9-]+)",([\s\S]{0,600}?)\n {2}\},/g,
     )) {
       if (!m[2].includes('status: "approved"')) continue;
       const t = m[2].match(/title:\s*"([^"]+)"/);

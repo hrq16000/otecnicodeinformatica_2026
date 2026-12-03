@@ -89,34 +89,194 @@ export const CATEGORIES = [
 
 /** Faixas logísticas — espelha src/lib/logisticaColeta.ts. */
 export const FAIXAS = {
-  f1: { nome: "Faixa 1", raio: "até 8 km", taxa: "sem custo adicional de deslocamento", janelas: "segunda a sexta, sob agendamento", prazoColetaDias: 1 },
-  f2: { nome: "Faixa 2", raio: "de 8 a 15 km", taxa: "taxa reduzida informada no aceite", janelas: "terças e quintas", prazoColetaDias: 2 },
-  f3: { nome: "Faixa 3", raio: "de 15 a 30 km", taxa: "taxa por distância informada no aceite", janelas: "quartas, em janela única consolidada", prazoColetaDias: 3 },
+  f1: {
+    nome: "Faixa 1",
+    raio: "até 8 km",
+    taxa: "sem custo adicional de deslocamento",
+    janelas: "segunda a sexta, sob agendamento",
+    prazoColetaDias: 1,
+  },
+  f2: {
+    nome: "Faixa 2",
+    raio: "de 8 a 15 km",
+    taxa: "taxa reduzida informada no aceite",
+    janelas: "terças e quintas",
+    prazoColetaDias: 2,
+  },
+  f3: {
+    nome: "Faixa 3",
+    raio: "de 15 a 30 km",
+    taxa: "taxa por distância informada no aceite",
+    janelas: "quartas, em janela única consolidada",
+    prazoColetaDias: 3,
+  },
 };
 
 export const LOCAIS = [
-  { slug: "curitiba", nome: "Curitiba", kind: "cidade", uf: "PR", faixa: "f1", referencia: "Centro, Batel e Água Verde" },
-  { slug: "sao-jose-dos-pinhais", nome: "São José dos Pinhais", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Afonso Pena e Costeira" },
-  { slug: "araucaria", nome: "Araucária", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Fazenda Velha e Costeira" },
-  { slug: "pinhais", nome: "Pinhais", kind: "cidade", uf: "PR", faixa: "f2", referencia: "Centro, Weissópolis e Emiliano Perneta" },
-  { slug: "colombo", nome: "Colombo", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Guaraituba e Maracanã" },
-  { slug: "campo-largo", nome: "Campo Largo", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Jardim Itália e Ferraria" },
-  { slug: "almirante-tamandare", nome: "Almirante Tamandaré", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Tanguá e Cachoeira" },
-  { slug: "fazenda-rio-grande", nome: "Fazenda Rio Grande", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Eucaliptos e Nações" },
-  { slug: "piraquara", nome: "Piraquara", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Guarituba e Vila Macedo" },
-  { slug: "quatro-barras", nome: "Quatro Barras", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Jardim Menino Deus e Borda do Campo" },
-  { slug: "campo-magro", nome: "Campo Magro", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro e Jardim Cecília" },
-  { slug: "batel", nome: "Batel", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f1", referencia: "Praça do Japão e Avenida do Batel" },
-  { slug: "centro", nome: "Centro", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f1", referencia: "Praça Osório e Rua XV de Novembro" },
-  { slug: "cic", nome: "CIC", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f2", referencia: "Cidade Industrial e Avenida Juscelino Kubitschek" },
-  { slug: "portao", nome: "Portão", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f1", referencia: "Avenida República Argentina e Parque do Portão" },
-  { slug: "santa-felicidade", nome: "Santa Felicidade", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f2", referencia: "Avenida Manoel Ribas e Bosque do Papa" },
-  { slug: "boqueirao", nome: "Boqueirão", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f2", referencia: "Avenida Marechal Floriano e Terminal do Boqueirão" },
-  { slug: "cajuru", nome: "Cajuru", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f2", referencia: "Avenida Prefeito Maurício Fruet e Terminal do Cajuru" },
-  { slug: "agua-verde", nome: "Água Verde", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f1", referencia: "Avenida República Argentina e Parque da Barigui" },
+  {
+    slug: "curitiba",
+    nome: "Curitiba",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Centro, Batel e Água Verde",
+  },
+  {
+    slug: "sao-jose-dos-pinhais",
+    nome: "São José dos Pinhais",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Afonso Pena e Costeira",
+  },
+  {
+    slug: "araucaria",
+    nome: "Araucária",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Fazenda Velha e Costeira",
+  },
+  {
+    slug: "pinhais",
+    nome: "Pinhais",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Centro, Weissópolis e Emiliano Perneta",
+  },
+  {
+    slug: "colombo",
+    nome: "Colombo",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Guaraituba e Maracanã",
+  },
+  {
+    slug: "campo-largo",
+    nome: "Campo Largo",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Jardim Itália e Ferraria",
+  },
+  {
+    slug: "almirante-tamandare",
+    nome: "Almirante Tamandaré",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Tanguá e Cachoeira",
+  },
+  {
+    slug: "fazenda-rio-grande",
+    nome: "Fazenda Rio Grande",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Eucaliptos e Nações",
+  },
+  {
+    slug: "piraquara",
+    nome: "Piraquara",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Guarituba e Vila Macedo",
+  },
+  {
+    slug: "quatro-barras",
+    nome: "Quatro Barras",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Jardim Menino Deus e Borda do Campo",
+  },
+  {
+    slug: "campo-magro",
+    nome: "Campo Magro",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro e Jardim Cecília",
+  },
+  {
+    slug: "batel",
+    nome: "Batel",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Praça do Japão e Avenida do Batel",
+  },
+  {
+    slug: "centro",
+    nome: "Centro",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Praça Osório e Rua XV de Novembro",
+  },
+  {
+    slug: "cic",
+    nome: "CIC",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Cidade Industrial e Avenida Juscelino Kubitschek",
+  },
+  {
+    slug: "portao",
+    nome: "Portão",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Avenida República Argentina e Parque do Portão",
+  },
+  {
+    slug: "santa-felicidade",
+    nome: "Santa Felicidade",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Avenida Manoel Ribas e Bosque do Papa",
+  },
+  {
+    slug: "boqueirao",
+    nome: "Boqueirão",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Avenida Marechal Floriano e Terminal do Boqueirão",
+  },
+  {
+    slug: "cajuru",
+    nome: "Cajuru",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Avenida Prefeito Maurício Fruet e Terminal do Cajuru",
+  },
+  {
+    slug: "agua-verde",
+    nome: "Água Verde",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Avenida República Argentina e Parque da Barigui",
+  },
 ];
 
-export const findCategory = (slug) => CATEGORIES.find((c) => c.slug === slug || c.id === slug);
+export const findCategory = (slug) =>
+  CATEGORIES.find((c) => c.slug === slug || c.id === slug);
 export const findLocal = (slug) => LOCAIS.find((l) => l.slug === slug);
 
 export const cityLabel = (local) =>
@@ -145,15 +305,23 @@ export function categoryLocalMeta(cat, local) {
   const [s1] = sintomasDoLocal(cat, local);
   // Sufixo longo só quando cabe no limite de 70 chars do gate de meta.
   const base = `${cat.tituloCurto} em ${shortLabel(local)}`;
-  const title = `${base} | Coleta e Bancada`.length <= TITLE_MAX
-    ? `${base} | Coleta e Bancada`
-    : `${base} | Coleta`;
+  const title =
+    `${base} | Coleta e Bancada`.length <= TITLE_MAX
+      ? `${base} | Coleta e Bancada`
+      : `${base} | Coleta`;
   const description = clamp(
     `${cat.titlePrefix} em ${cityLabel(local)}/PR: coleta ${faixa.raio}, diagnóstico em bancada de ` +
       `${s1} e coleta com mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}.`,
     DESC_MAX,
   );
-  return { path, url: path, title, description, cityLabel: cityLabel(local), faixa };
+  return {
+    path,
+    url: path,
+    title,
+    description,
+    cityLabel: cityLabel(local),
+    faixa,
+  };
 }
 
 export function categoryHubMeta(cat) {
@@ -209,7 +377,10 @@ export function offerFor(cat, local, site) {
     description: commercialConfig.policies.coleta,
     priceCurrency: "BRL",
     url,
-    areaServed: { "@type": local.kind === "bairro" ? "Place" : "City", name: cityLabel(local) },
+    areaServed: {
+      "@type": local.kind === "bairro" ? "Place" : "City",
+      name: cityLabel(local),
+    },
     priceSpecification: {
       "@type": "PriceSpecification",
       name: "Mínimo pré-aprovado da modalidade de coleta e entrega",
@@ -260,8 +431,18 @@ export function categoryLocalJsonLd(cat, local, site) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Início", item: `${site}/` },
-          { "@type": "ListItem", position: 2, name: cat.titlePrefix, item: `${site}/${cat.slug}-curitiba` },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Início",
+            item: `${site}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: cat.titlePrefix,
+            item: `${site}/${cat.slug}-curitiba`,
+          },
           { "@type": "ListItem", position: 3, name: label, item: url },
         ],
       },
@@ -294,7 +475,10 @@ export function categoryLocalStaticBody(cat, local) {
   const faqs = localizedFaqs(cat, local);
   const outros = LOCAIS.filter((l) => l.slug !== local.slug)
     .slice(0, 6)
-    .map((l) => `<li style="margin:4px 0"><a href="/${cat.slug}/${l.slug}" style="color:#7fd4ec">${esc(cat.tituloCurto)} em ${esc(cityLabel(l))}</a></li>`)
+    .map(
+      (l) =>
+        `<li style="margin:4px 0"><a href="/${cat.slug}/${l.slug}" style="color:#7fd4ec">${esc(cat.tituloCurto)} em ${esc(cityLabel(l))}</a></li>`,
+    )
     .join("");
   const faqHtml = faqs
     .map(
@@ -396,11 +580,19 @@ export function coberturaLista() {
 export function serviceAreaSchema(local) {
   const [lat, lng] = geoDe(local);
   const faixa = faixaDe(local);
-  const raioKm = faixa.raio.includes("30") ? 30000 : faixa.raio.includes("15") ? 15000 : 8000;
+  const raioKm = faixa.raio.includes("30")
+    ? 30000
+    : faixa.raio.includes("15")
+      ? 15000
+      : 8000;
   return {
     "@type": "GeoCircle",
     name: `Área de coleta — ${faixa.nome} (${faixa.raio})`,
-    geoMidpoint: { "@type": "GeoCoordinates", latitude: String(lat), longitude: String(lng) },
+    geoMidpoint: {
+      "@type": "GeoCoordinates",
+      latitude: String(lat),
+      longitude: String(lng),
+    },
     geoRadius: String(raioKm),
   };
 }
@@ -426,11 +618,18 @@ export function localBusinessNode(cat, local, site) {
       addressRegion: "PR",
       addressCountry: "BR",
     },
-    geo: { "@type": "GeoCoordinates", latitude: String(lat), longitude: String(lng) },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: String(lat),
+      longitude: String(lng),
+    },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
     areaServed: [
       ...cidades.map((c) => ({ "@type": "City", name: c.nome })),
-      ...bairros.map((b) => ({ "@type": "Place", name: `${b.nome}, ${b.cidadeMae}` })),
+      ...bairros.map((b) => ({
+        "@type": "Place",
+        name: `${b.nome}, ${b.cidadeMae}`,
+      })),
     ],
     serviceArea: serviceAreaSchema(local),
     priceRange: `R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")}+`,
