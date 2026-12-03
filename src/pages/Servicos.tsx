@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import {
   Monitor,
@@ -29,8 +29,12 @@ import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { SERVICOS_CORE } from "@/lib/servicosCore";
 import { ECOSSISTEMAS } from "@/lib/encontreSolucao";
 import "@/components/contextual-navigation-motion.css";
+import { createCatalogModel, matchesCatalogFaq } from "@/features/service-catalog/js/catalog-renderer.js";
+import { buildCatalogFaqSchema } from "@/features/service-catalog/js/schema-ldjson.js";
+import { commercialConfig } from "@/lib/config/commercial";
+import "@/features/service-catalog/css/catalog-faq.css";
 
-const FAQS = [
+const EXISTING_FAQS = [
   {
     question: "Como começa o atendimento e em quanto tempo tenho retorno?",
     answer:
@@ -64,6 +68,35 @@ const FAQS = [
 ];
 
 
+// Preserve published questions, enrich overlapping topics and keep one FAQ owner.
+type CatalogFaq = ReturnType<typeof createCatalogModel>["faq"][number];
+const CATALOG = createCatalogModel();
+const catalogFaq = (id: string) => {
+  const item = CATALOG.faq.find((faq) => faq.id === id);
+  if (!item) throw new Error("Pergunta ausente no catálogo");
+  return item;
+};
+const FAQS: CatalogFaq[] = [
+  ...EXISTING_FAQS.map((faq, index) => {
+    const overlap = [null, null, "diagnostico", "regiao-modalidade", "empresas", "prazos-garantia"][index];
+    const item = overlap ? catalogFaq(overlap) : null;
+    const additional = index === 5
+      ? commercialConfig.policies.prazos + " " + commercialConfig.policies.pagamentos
+      : item?.answer ?? "";
+    return { id: "hub-" + (index + 1), question: faq.question,
+      answer: [faq.answer, additional].filter(Boolean).join(" "), keywords: item?.keywords ?? [] };
+  }),
+  ...["valor-atendimento", "backup-formatacao", "upgrade-lentidao", "temperatura", "wifi", "ransomware"].map(catalogFaq),
+];
+const CATEGORIES = [...CATALOG.categories, { id: "correlatos", label: "Eletrônicos e reparos correlatos" }];
+const SERVICE_DETAILS = new Map(CATALOG.services.map((item) => [item.path, item]));
+const OTHER_CATEGORIES: Record<string, string> = {
+  "manutencao-de-computador": "hardware", "montagem-de-pc": "hardware", "pc-gamer": "hardware",
+  "recuperacao-de-dados": "sistema-dados", "conserto-tv": "correlatos", "conserto-placa": "correlatos",
+  "conserto-monitor": "correlatos", "conserto-impressora-3d": "correlatos",
+};
+const categoryFor = (slug: string) => SERVICE_DETAILS.get("/servicos/" + slug)?.category ?? OTHER_CATEGORIES[slug];
+
 const CTA_BASE =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[hsl(var(--accent))] px-7 text-base font-bold text-accent-foreground shadow-[0_14px_34px_-10px_hsl(var(--accent)/0.6)] motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]";
 
@@ -89,26 +122,56 @@ const TITLE = "Serviços de Informática em Curitiba | PC e Notebook";
 const DESCRIPTION =
   "Conheça os serviços de formatação, manutenção de computadores e notebooks, SSD, vírus, recuperação de dados, Wi-Fi e suporte empresarial.";
 
+function ServiceFaq({ hydrated, query, setQuery, filteredQuery, count, accordion }: {
+  hydrated: boolean; query: string; setQuery: (value: string) => void; filteredQuery: string;
+  count: number; accordion: "single" | "multiple";
+}) {
+  return (
+    <div data-oti-catalog data-accordion={accordion} className="oti-catalog--integrated">
+      <div className="oti-catalog__controls" hidden={!hydrated}>
+        <label htmlFor="servicos-faq-busca">Buscar nas perguntas frequentes</label>
+        <input id="servicos-faq-busca" type="search" autoComplete="off" maxLength={160}
+          placeholder="Ex.: backup, garantia ou Wi-Fi" aria-controls="servicos-faq-lista"
+          value={query} onChange={(event) => setQuery(event.target.value)} />
+        <p role="status" className="oti-catalog__results">{count ? count + (count === 1 ? " pergunta encontrada." : " perguntas encontradas.") : "Nenhuma pergunta encontrada. Tente outro termo."}</p>
+      </div>
+      <div className="oti-catalog__questions" id="servicos-faq-lista">
+        {FAQS.map((faq) => (
+          <details key={faq.id} data-faq-id={faq.id} className="oti-catalog__question"
+            name={accordion === "single" ? "servicos-faq" : undefined} hidden={!matchesCatalogFaq(faq, filteredQuery)}>
+            <summary><span data-faq-question>{faq.question}</span></summary>
+            <p data-faq-answer>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const Servicos = () => {
   useEffect(() => {
     trackPageView("/servicos", "Serviços");
   }, []);
 
-  const waHref = whatsappLink("Olá! Gostaria de saber mais sobre os serviços.");
+  const [hydrated, setHydrated] = useState(false);
+  const [category, setCategory] = useState("");
+  const [faqInput, setFaqInput] = useState("");
+  const [faqQuery, setFaqQuery] = useState("");
+  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    const timer = setTimeout(() => setFaqQuery(faqInput), 180);
+    return () => clearTimeout(timer);
+  }, [faqInput]);
+  const matchesService = (slug: string) => !category || categoryFor(slug) === category;
+  const serviceCount = CARDS.filter((card) => matchesService(card.slug)).length;
+  const faqCount = FAQS.filter((item) => matchesCatalogFaq(item, faqQuery)).length;
+  const waMessage = "Olá! Gostaria de iniciar a triagem de um serviço de informática em Curitiba e região.";
+  const waHref = whatsappLink(waMessage);
   const handleCta = () => trackCTAClick("whatsapp", "servicos-hub");
 
   useJsonLdSlot(
     SCHEMA_SLOTS.faq,
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "@id": `${absoluteUrl("/servicos")}#faq`,
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
-    },
+    buildCatalogFaqSchema(FAQS, { canonicalUrl: absoluteUrl("/servicos") }),
     SLOT_PRIORITY.page,
   );
 
@@ -165,6 +228,8 @@ const Servicos = () => {
                 rel="noopener noreferrer"
                 onClick={handleCta}
                 data-cta-location="servicos_hub_hero"
+                data-wa-funnel="required"
+                data-wa-message={waMessage}
                 className={CTA_BASE}
               >
                 Iniciar atendimento no WhatsApp
@@ -217,12 +282,23 @@ const Servicos = () => {
             </Link>
             .
           </p>
+          <div data-oti-catalog className="oti-catalog--integrated">
+            <div className="oti-catalog__controls" hidden={!hydrated}>
+              <label htmlFor="servicos-categoria">Filtrar por categoria</label>
+              <select id="servicos-categoria" aria-controls="servicos-lista" value={category} onChange={(event) => setCategory(event.target.value)}>
+                <option value="">Todas as categorias</option>
+                {CATEGORIES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+              <p role="status" className="oti-catalog__results">{serviceCount} {serviceCount === 1 ? "serviço" : "serviços"}.</p>
+            </div>
+          </div>
           {/* Ecossistemas: informática domina; correlatos fecham em peso secundário. */}
-          <div className="space-y-12">
+          <div className="space-y-12" id="servicos-lista">
             {ECOSSISTEMAS.map((eco) => {
               const cards = eco.slugs
                 .map((slug) => CARDS.find((c) => c.slug === slug))
-                .filter((c): c is (typeof CARDS)[number] => Boolean(c));
+                .filter((c): c is (typeof CARDS)[number] => Boolean(c))
+                .filter((c) => matchesService(c.slug));
               if (cards.length === 0) return null;
               return (
                 <div key={eco.id}>
@@ -235,10 +311,13 @@ const Servicos = () => {
                   <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {cards.map(({ slug, icon: Icon, blurb }) => {
                       const data = SERVICOS_CORE[slug];
+                      const detail = SERVICE_DETAILS.get("/servicos/" + slug);
                       return (
                         <Link
                           key={slug}
                           to={`/servicos/${slug}`}
+                          data-service-id={slug}
+                          data-category={categoryFor(slug)}
                           className="context-motion-card motion-surface group flex flex-col rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
                           <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[hsl(var(--accent))]/10 text-[hsl(var(--accent))]">
@@ -247,8 +326,17 @@ const Servicos = () => {
                           <h4 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                             {data.serviceName}
                           </h4>
-                          <p className="mt-2 flex-1 text-sm text-muted-foreground">{blurb}</p>
-                          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
+                          <p className="mt-2 text-sm text-muted-foreground">{blurb}</p>
+                          {detail && (
+                            <div className="mt-3 space-y-2 text-sm text-muted-foreground">
+                              <p>{detail.description}</p>
+                              <p><strong>Prazo:</strong> {detail.duration}</p>
+                              <p><strong>Garantia:</strong> {detail.warranty}</p>
+                              <p><strong>Assuntos:</strong> {detail.tags.join(" · ")}</p>
+                              <span className="inline-block rounded-md border border-border px-2 py-1 text-xs font-medium text-foreground">{detail.statusLabel}</span>
+                            </div>
+                          )}
+                          <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
                             Ver serviço
                             <ArrowRight className="context-motion-arrow h-4 w-4" aria-hidden="true" />
                           </span>
@@ -362,13 +450,8 @@ const Servicos = () => {
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
               Perguntas frequentes sobre os serviços
             </h2>
-            <div className="mt-8 space-y-6">
-              {FAQS.map((f) => (
-                <div key={f.question} className="rounded-xl border border-border bg-card p-6">
-                  <h3 className="font-heading text-lg font-bold text-foreground">{f.question}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.answer}</p>
-                </div>
-              ))}
+            <div className="mt-8">
+              <ServiceFaq hydrated={hydrated} query={faqInput} setQuery={setFaqInput} filteredQuery={faqQuery} count={faqCount} accordion="multiple" />
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
               Mais dúvidas em{" "}
@@ -401,6 +484,8 @@ const Servicos = () => {
             rel="noopener noreferrer"
             onClick={handleCta}
             data-cta-location="servicos_hub_final"
+            data-wa-funnel="required"
+            data-wa-message={waMessage}
             className={`${CTA_BASE} mt-7`}
           >
             Iniciar atendimento no WhatsApp
