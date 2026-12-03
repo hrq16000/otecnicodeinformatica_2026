@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TriagemChatOutput as Resultado } from "@/lib/triagemChat.functions";
 import { consumeChatIntent } from "@/lib/funnel/chatBridge";
+import { commercialConfig } from "@/lib/config/commercial";
 import { HomeChatTriagem } from "./HomeChatTriagem";
 import { DiagnosticoIa } from "./DiagnosticoIa";
 
@@ -73,7 +74,7 @@ describe("Home: conversa curta, SSR e handoff", () => {
     expect(html).toContain("Descreva o sintoma com suas palavras.");
     expect(html).toContain("textarea");
     expect(html).toContain("Indicar serviço");
-    expect(html).not.toContain("Técnico Virtual Online");
+    expect(html).not.toContain("Técnico Virtual IA");
   });
 
   it("sem flag mantém single-shot e não monta a conversa", () => {
@@ -119,22 +120,27 @@ describe("Home: conversa curta, SSR e handoff", () => {
       );
     const abrir = vi.fn();
     const submit = vi.fn();
+    const aiSubmit = vi.fn();
+    const completed = vi.fn();
     const popup = vi.spyOn(window, "open").mockReturnValue(null);
     window.addEventListener("wa-funnel:open", abrir);
     window.addEventListener("chat:user-submit", submit);
+    window.addEventListener("ai:user-message", aiSubmit);
+    window.addEventListener("ai:diagnostico-concluido", completed);
     try {
       render(<HomeChatTriagem analisar={analisar} onFallback={vi.fn()} />);
       const log = screen.getByRole("log");
       expect(log).toHaveAttribute("aria-live", "polite");
-      expect(screen.getByText("Técnico Virtual Online")).toBeVisible();
+      expect(screen.getByText("Técnico Virtual IA")).toBeVisible();
+      expect(screen.getByText("Online agora")).toBeVisible();
       expect(
-        screen.getByText("Olá! Sou o assistente de triagem.", { exact: false }),
+        screen.getByText("Olá! Descreva o que está acontecendo", { exact: false }),
       ).toBeVisible();
       for (const name of [
-        "Lentidão / Vírus",
-        "Tela Azul / Travando",
-        "Aquecimento / Barulho",
-        "Upgrade de SSD",
+        "Lentidão/Vírus",
+        "Tela Azul",
+        "Superaquecendo",
+        "Upgrade SSD",
         "Notebook molhou",
         "Wi-Fi caindo",
       ]) {
@@ -174,13 +180,28 @@ describe("Home: conversa curta, SSR e handoff", () => {
       expect(screen.getByRole("status")).toHaveTextContent("Digitando…");
       expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
 
+      expect(aiSubmit).toHaveBeenCalledTimes(2);
+      expect((aiSubmit.mock.calls[0][0] as CustomEvent).detail).toEqual({ text: "Não liga" });
+      expect(completed).not.toHaveBeenCalled();
       await act(async () => complete(resultado));
+      expect(completed).toHaveBeenCalledOnce();
+      expect((completed.mock.calls[0][0] as CustomEvent).detail).toEqual({
+        source: "chat_ia",
+        servicoId: "computador-nao-liga",
+        servico: "Computador não liga",
+        urgencia: "media",
+        modalidade: "coleta",
+        precoEstimado: `A partir de ${commercialConfig.collection.minimumLabel}`,
+        resumo: resultado.motivo,
+      });
+      expect(screen.getByText(`A partir de ${commercialConfig.collection.minimumLabel}`)).toBeVisible();
+      expect(screen.getByRole("article", { name: "Diagnóstico preliminar" })).toBeVisible();
       const cta = screen.getByRole("button", {
-        name: "Avançar com este diagnóstico",
+        name: "Continuar Atendimento com este Diagnóstico",
       });
       expect(screen.getByText("Computador não liga")).toBeVisible();
       expect(screen.getByText("Atenção", { exact: true })).toBeVisible();
-      expect(cta).toHaveAttribute("id", "btn-chat-continue");
+      expect(cta).toHaveAttribute("id", "btn-continuar-funil");
       expect(cta).toHaveFocus();
       expect(cta).toHaveAttribute("data-wa-funnel", "required");
       fireEvent.click(cta);
@@ -203,7 +224,18 @@ describe("Home: conversa curta, SSR e handoff", () => {
     } finally {
       window.removeEventListener("wa-funnel:open", abrir);
       window.removeEventListener("chat:user-submit", submit);
+      window.removeEventListener("ai:user-message", aiSubmit);
+      window.removeEventListener("ai:diagnostico-concluido", completed);
     }
+  });
+
+  it("ignora evento de conclusão externo sem uma resposta viva", () => {
+    render(<HomeChatTriagem analisar={vi.fn()} onFallback={vi.fn()} />);
+    act(() => window.dispatchEvent(new CustomEvent("ai:diagnostico-concluido", {
+      detail: { source: "chat_ia", servico: "Falso diagnóstico", precoEstimado: "R$ 1" },
+    })));
+    expect(screen.queryByRole("article", { name: "Diagnóstico preliminar" })).not.toBeInTheDocument();
+    expect(consumeChatIntent()).toBeNull();
   });
 
   it.each([
@@ -228,7 +260,7 @@ describe("Home: conversa curta, SSR e handoff", () => {
       fireEvent.click(screen.getByRole("button", { name: "Enviar mensagem" }));
       fireEvent.click(
         await screen.findByRole("button", {
-          name: "Avançar com este diagnóstico",
+          name: "Continuar Atendimento com este Diagnóstico",
         }),
       );
       expect(consumeChatIntent()?.fields?.bairro).toBe(bairro);
@@ -251,7 +283,7 @@ describe("Home: conversa curta, SSR e handoff", () => {
       known: {},
     });
     expect(
-      screen.queryByRole("button", { name: "Avançar com este diagnóstico" }),
+      screen.queryByRole("button", { name: "Continuar Atendimento com este Diagnóstico" }),
     ).not.toBeInTheDocument();
     fireEvent.click(
       screen.getByRole("button", { name: "Voltar ao formulário" }),
