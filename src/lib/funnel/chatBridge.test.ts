@@ -12,14 +12,18 @@ const ai: DiagnosticoIa = {
   verificacaoSegura: "Não energizar", modalidade: "coleta", urgencia: "alta",
 };
 const diagnostic = extractDiagnosticChat(ai, reported);
-const known = { customerType: "residential", fields: { nome: "Cliente QA", bairro: "Batel, Curitiba", __event: "hoje" }, urgency: "72h" } as const;
+const known = { customerType: "residential", fields: { nome: "Cliente QA", __event: "hoje" }, urgency: "72h" } as const;
 const stage = (a: TriageAnswers) => getSteps(a)[firstMissingStep(a)];
 
 describe("chatBridge — contrato canônico", () => {
   it("aproveita diagnóstico completo, pula somente etapas válidas e usa preço oficial", () => {
-    const { answers, triagePreset } = applyChatExtraction(EMPTY_ANSWERS, {
-      ...diagnostic, ...known, fields: { ...diagnostic.fields, ...known.fields },
-    });
+    const confirmedLocation: TriageAnswers = { ...EMPTY_ANSWERS, fields: { bairro: "Batel, Curitiba" } };
+    const extraction = { ...diagnostic, ...known, fields: { ...diagnostic.fields, ...known.fields, bairro: "Bairro QA inferido" } };
+    const withoutLocation = applyChatExtraction(EMPTY_ANSWERS, extraction).answers;
+    expect(withoutLocation.fields).not.toHaveProperty("bairro");
+    expect(stage(withoutLocation)).toBe("identity");
+    const { answers, triagePreset } = applyChatExtraction(confirmedLocation, extraction);
+    expect(answers.fields.bairro).toBe("Batel, Curitiba");
     expect(answers.equipment).toBe("pc");
     expect(answers.fields).toMatchObject({ tipo: "notebook", liga: "nao-liga" });
     expect(answers.symptom).toBe("nao-liga-placa");
