@@ -1,0 +1,166 @@
+name: Lighthouse CI - score gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: lighthouse-score-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse-scores:
+    name: Lighthouse accessibility and SEO >= 90
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Match existing CI's document-only exemption
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD^1 >/dev/null
+          git diff --name-only -z HEAD^1 HEAD > "$RUNNER_TEMP/lighthouse-changed"
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const changes = readFileSync(`${process.env.RUNNER_TEMP}/lighthouse-changed`, 'utf8').split('\0').filter(Boolean);
+          const docs = changes.length > 0 && changes.every(file => /^(?:docs\/.*\.md|README\.md|AGENTS\.md|CHANGELOG\.md|CONTRIBUTING\.md|LICENSE|NOTICE)$/.test(file));
+          appendFileSync(process.env.GITHUB_OUTPUT, `audit=${!docs}\n`);
+          if (docs) console.log('Document-only PR: existing CI exempts Lighthouse.');
+          NODE
+      - name: Recompute the expected URL scope from the canonical CI script
+        if: steps.scope.outputs.audit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git update-ref refs/remotes/origin/main "$(git rev-parse HEAD^1)"
+          GITHUB_BASE_REF=main node scripts/prepare-lighthouse-pr.mjs
+      # ci.yml already runs the lockfile-pinned Lighthouse CI CLI on SSR desktop/mobile.
+      # Never rebuild or run a second browser suite here; reuse only the matching PR run.
+      - name: Await matching Lighthouse CI job and download reports
+        if: steps.scope.outputs.audit == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          PR_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BASE: ${{ github.event.pull_request.base.ref }}
+          PR_CREATED: ${{ github.event.pull_request.created_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR_HEAD" =~ ^[a-f0-9]{40}$ && "$PR_NUMBER" =~ ^[0-9]+$ && "$PR_BASE" == main ]]
+          # GitHub sometimes returns an empty pull_requests array on workflow runs.
+          # In that case require exactly one open PR for the exact head repository,
+          # branch and SHA; never accept reports from an ambiguous target branch.
+          open_prs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="${PR_REPO%%/*}:$PR_BRANCH" -f per_page=100)
+          unique=$(jq -r --arg sha "$PR_HEAD" --arg repo "$PR_REPO" --argjson pr "$PR_NUMBER" '
+            [.[] | select(.head.sha == $sha and .head.repo.full_name == $repo)]
+            | length == 1 and .[0].number == $pr and .[0].base.ref == "main"' <<< "$open_prs")
+          deadline=$((SECONDS + 2800))
+          while (( SECONDS < deadline )); do
+            runs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" -f event=pull_request -f head_sha="$PR_HEAD" -f per_page=100)
+            run_id=$(jq -r --arg sha "$PR_HEAD" --arg branch "$PR_BRANCH" --arg repo "$PR_REPO" --argjson pr "$PR_NUMBER" --argjson unique "$unique" --arg created "$PR_CREATED" '
+              [.workflow_runs[] | select(.head_sha == $sha and .head_branch == $branch and .head_repository.full_name == $repo and .event == "pull_request" and .created_at >= $created)
+                | select(any(.pull_requests[]?; .number == $pr and .base.ref == "main") or ($unique and (.pull_requests | length) == 0))]
+              | sort_by(.created_at) | last | .id // empty' <<< "$runs")
+            if [[ -n "$run_id" ]]; then
+              jobs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs" -f filter=latest -f per_page=100)
+              conclusion=$(jq -r '[.jobs[] | select(.name == "lighthouse")] | last | .conclusion // empty' <<< "$jobs")
+              case "$conclusion" in
+                success)
+                  gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name lighthouse-reports --dir "$RUNNER_TEMP/lighthouse-reports"
+                  printf 'Lighthouse reports from CI run %s, PR head %s\n' "$run_id" "$PR_HEAD"
+                  exit 0
+                  ;;
+                failure|cancelled|skipped|timed_out|action_required|startup_failure|stale|neutral)
+                  echo "::error::Canonical Lighthouse job did not pass ($conclusion)."
+                  exit 1
+                  ;;
+              esac
+              status=$(jq -r --argjson id "$run_id" '.workflow_runs[] | select(.id == $id) | .status' <<< "$runs")
+              if [[ "$status" == completed ]]; then
+                echo '::error::Matching CI finished without a successful Lighthouse job.'
+                exit 1
+              fi
+            fi
+            sleep 30
+          done
+          echo '::error::Timed out waiting for an associated Lighthouse CI run; cannot verify scores.'
+          exit 1
+      - name: Assert accessibility and SEO scores on every audited route/device
+        if: steps.scope.outputs.audit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { readdirSync, readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const root = join(process.env.RUNNER_TEMP, 'lighthouse-reports');
+          const devices = ['desktop', 'mobile'];
+          const categories = ['performance', 'accessibility', 'best-practices', 'seo'];
+          const groups = new Map();
+          function walk(dir) {
+            for (const entry of readdirSync(dir, { withFileTypes: true })) {
+              const path = join(dir, entry.name);
+              if (entry.isDirectory()) walk(path);
+              else if (entry.isFile() && entry.name.endsWith('.report.json')) {
+                const report = JSON.parse(readFileSync(path, 'utf8'));
+                const device = report.configSettings?.formFactor;
+                if (!devices.includes(device)) throw new Error('Missing/invalid Lighthouse form factor');
+                const url = new URL(report.requestedUrl);
+                if (url.origin !== 'http://localhost:4173' || !report.fetchTime) throw new Error('Unexpected Lighthouse target or incomplete report');
+                if (report.runtimeError) throw new Error('Lighthouse runtime error');
+                const scores = Object.fromEntries(categories.map(category => {
+                  const score = report.categories?.[category]?.score;
+                  if (typeof score !== 'number' || !Number.isFinite(score) || score < 0 || score > 1) throw new Error(`Missing/invalid ${category} score`);
+                  return [category, score];
+                }));
+                const key = `${device} ${url.href}`;
+                if (!groups.has(key)) groups.set(key, new Map());
+                groups.get(key).set(report.fetchTime, scores);
+              }
+            }
+          }
+          walk(root);
+          if (!groups.size) throw new Error('Lighthouse reports missing');
+          const expected = new Map();
+          for (const device of devices) {
+            const config = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, `lhci-pr-${device}.json`), 'utf8'));
+            if (!Array.isArray(config.ci.collect.url) || !config.ci.collect.url.length) throw new Error('Missing expected URL scope');
+            if (!Number.isInteger(config.ci.collect.numberOfRuns) || config.ci.collect.numberOfRuns < 3) throw new Error('Expected >= 3 samples per URL');
+            for (const url of config.ci.collect.url) expected.set(`${device} ${new URL(url).href}`, config.ci.collect.numberOfRuns);
+          }
+          const routes = new Set([...expected.keys()].map(key => key.slice(key.indexOf(' ') + 1)));
+          for (const key of groups.keys()) if (!expected.has(key)) throw new Error(`Unexpected report: ${key}`);
+          const median = values => {
+            const sorted = [...values].sort((a, b) => a - b);
+            const middle = Math.floor(sorted.length / 2);
+            return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+          };
+          let failed = false;
+          for (const url of [...routes].sort()) {
+            for (const device of devices) {
+              const key = `${device} ${url}`;
+              const required = expected.get(key);
+              if (!required) throw new Error(`Missing profile in expected scope: ${key}`);
+              const samples = [...(groups.get(key)?.values() ?? [])];
+              if (samples.length !== required) throw new Error(`Unexpected sample count: ${key} (${samples.length}/${required})`);
+              const scores = Object.fromEntries(categories.map(category => [category, median(samples.map(sample => sample[category]))]));
+              console.log(`${device} ${url}: ${JSON.stringify(scores)}`);
+              if (scores.accessibility < 0.90 || scores.seo < 0.90) failed = true;
+            }
+          }
+          if (failed) throw new Error('Lighthouse accessibility or SEO median below 90');
+          console.log(`Validated ${routes.size} routes on both device profiles.`);
+          NODE
