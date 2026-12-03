@@ -18,7 +18,6 @@ import { Route as AssistenciaTecnicaCuritibaRouteImport } from './routes/assiste
 import { Route as AtendimentoRouteImport } from './routes/atendimento'
 import { Route as AtendimentoDomicilioRouteImport } from './routes/atendimento-domicilio'
 import { Route as AtendimentoRemotoRouteImport } from './routes/atendimento-remoto'
-import { Route as OfertaSuporteCuritibaRouteImport } from './routes/oferta-suporte-curitiba'
 import { Route as AutoridadeTecnicaRouteImport } from './routes/autoridade-tecnica'
 import { Route as AvaliarRouteImport } from './routes/avaliar'
 import { Route as BairrosRouteImport } from './routes/bairros'
@@ -53,6 +52,7 @@ import { Route as GlossarioRouteImport } from './routes/glossario'
 import { Route as GuiaTecnicoInformaticaRouteImport } from './routes/guia-tecnico-informatica'
 import { Route as MarcasRouteImport } from './routes/marcas'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as OfertaSuporteCuritibaRouteImport } from './routes/oferta-suporte-curitiba'
 import { Route as OrdemDeServicoRouteImport } from './routes/ordem-de-servico'
 import { Route as ParceiroRouteImport } from './routes/parceiro'
 import { Route as PedidoRouteImport } from './routes/pedido'
@@ -545,11 +545,6 @@ const AtendimentoRemotoRoute = AtendimentoRemotoRouteImport.update({
   path: '/atendimento-remoto',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OfertaSuporteCuritibaRoute = OfertaSuporteCuritibaRouteImport.update({
-  id: '/oferta-suporte-curitiba',
-  path: '/oferta-suporte-curitiba',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AutoridadeTecnicaRoute = AutoridadeTecnicaRouteImport.update({
   id: '/autoridade-tecnica',
   path: '/autoridade-tecnica',
@@ -720,6 +715,11 @@ const MarcasRoute = MarcasRouteImport.update({
 const ObrigadoRoute = ObrigadoRouteImport.update({
   id: '/obrigado',
   path: '/obrigado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaSuporteCuritibaRoute = OfertaSuporteCuritibaRouteImport.update({
+  id: '/oferta-suporte-curitiba',
+  path: '/oferta-suporte-curitiba',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdemDeServicoRoute = OrdemDeServicoRouteImport.update({
@@ -3115,7 +3115,6 @@ export interface FileRoutesByFullPath {
   '/atendimento': typeof AtendimentoRoute
   '/atendimento-domicilio': typeof AtendimentoDomicilioRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
-  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/autoridade-tecnica': typeof AutoridadeTecnicaRoute
   '/avaliar': typeof AvaliarRoute
   '/bairros': typeof BairrosRoute
@@ -3150,6 +3149,7 @@ export interface FileRoutesByFullPath {
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -3605,7 +3605,6 @@ export interface FileRoutesByTo {
   '/atendimento': typeof AtendimentoRoute
   '/atendimento-domicilio': typeof AtendimentoDomicilioRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
-  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/autoridade-tecnica': typeof AutoridadeTecnicaRoute
   '/avaliar': typeof AvaliarRoute
   '/bairros': typeof BairrosRoute
@@ -3640,6 +3639,7 @@ export interface FileRoutesByTo {
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -4096,7 +4096,6 @@ export interface FileRoutesById {
   '/atendimento': typeof AtendimentoRoute
   '/atendimento-domicilio': typeof AtendimentoDomicilioRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
-  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/autoridade-tecnica': typeof AutoridadeTecnicaRoute
   '/avaliar': typeof AvaliarRoute
   '/bairros': typeof BairrosRoute
@@ -4131,6 +4130,7 @@ export interface FileRoutesById {
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -4588,7 +4588,6 @@ export interface FileRouteTypes {
     | '/atendimento'
     | '/atendimento-domicilio'
     | '/atendimento-remoto'
-    | '/oferta-suporte-curitiba'
     | '/autoridade-tecnica'
     | '/avaliar'
     | '/bairros'
@@ -4623,6 +4622,7 @@ export interface FileRouteTypes {
     | '/guia-tecnico-informatica'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -5078,7 +5078,6 @@ export interface FileRouteTypes {
     | '/atendimento'
     | '/atendimento-domicilio'
     | '/atendimento-remoto'
-    | '/oferta-suporte-curitiba'
     | '/autoridade-tecnica'
     | '/avaliar'
     | '/bairros'
@@ -5113,6 +5112,7 @@ export interface FileRouteTypes {
     | '/guia-tecnico-informatica'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -5568,7 +5568,6 @@ export interface FileRouteTypes {
     | '/atendimento'
     | '/atendimento-domicilio'
     | '/atendimento-remoto'
-    | '/oferta-suporte-curitiba'
     | '/autoridade-tecnica'
     | '/avaliar'
     | '/bairros'
@@ -5603,6 +5602,7 @@ export interface FileRouteTypes {
     | '/guia-tecnico-informatica'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -6059,7 +6059,6 @@ export interface RootRouteChildren {
   AtendimentoRoute: typeof AtendimentoRoute
   AtendimentoDomicilioRoute: typeof AtendimentoDomicilioRoute
   AtendimentoRemotoRoute: typeof AtendimentoRemotoRoute
-  OfertaSuporteCuritibaRoute: typeof OfertaSuporteCuritibaRoute
   AutoridadeTecnicaRoute: typeof AutoridadeTecnicaRoute
   AvaliarRoute: typeof AvaliarRoute
   BairrosRoute: typeof BairrosRoute
@@ -6094,6 +6093,7 @@ export interface RootRouteChildren {
   GuiaTecnicoInformaticaRoute: typeof GuiaTecnicoInformaticaRoute
   MarcasRoute: typeof MarcasRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  OfertaSuporteCuritibaRoute: typeof OfertaSuporteCuritibaRoute
   OrdemDeServicoRoute: typeof OrdemDeServicoRoute
   ParceiroRoute: typeof ParceiroRoute
   PedidoRoute: typeof PedidoRoute
@@ -6605,13 +6605,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AtendimentoRemotoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/oferta-suporte-curitiba': {
-      id: '/oferta-suporte-curitiba'
-      path: '/oferta-suporte-curitiba'
-      fullPath: '/oferta-suporte-curitiba'
-      preLoaderRoute: typeof OfertaSuporteCuritibaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/autoridade-tecnica': {
       id: '/autoridade-tecnica'
       path: '/autoridade-tecnica'
@@ -6848,6 +6841,13 @@ declare module '@tanstack/react-router' {
       path: '/obrigado'
       fullPath: '/obrigado'
       preLoaderRoute: typeof ObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-suporte-curitiba': {
+      id: '/oferta-suporte-curitiba'
+      path: '/oferta-suporte-curitiba'
+      fullPath: '/oferta-suporte-curitiba'
+      preLoaderRoute: typeof OfertaSuporteCuritibaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ordem-de-servico': {
@@ -9972,7 +9972,6 @@ const rootRouteChildren: RootRouteChildren = {
   AtendimentoRoute: AtendimentoRoute,
   AtendimentoDomicilioRoute: AtendimentoDomicilioRoute,
   AtendimentoRemotoRoute: AtendimentoRemotoRoute,
-  OfertaSuporteCuritibaRoute: OfertaSuporteCuritibaRoute,
   AutoridadeTecnicaRoute: AutoridadeTecnicaRoute,
   AvaliarRoute: AvaliarRoute,
   BairrosRoute: BairrosRoute,
@@ -10007,6 +10006,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuiaTecnicoInformaticaRoute: GuiaTecnicoInformaticaRoute,
   MarcasRoute: MarcasRoute,
   ObrigadoRoute: ObrigadoRoute,
+  OfertaSuporteCuritibaRoute: OfertaSuporteCuritibaRoute,
   OrdemDeServicoRoute: OrdemDeServicoRoute,
   ParceiroRoute: ParceiroRoute,
   PedidoRoute: PedidoRoute,
