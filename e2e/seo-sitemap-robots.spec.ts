@@ -24,25 +24,30 @@ test.describe("SEO — sitemap & robots", () => {
     expect(urls).not.toContain(`${SITE_URL}/termos-e-condicoes`);
   });
 
-  test("/empresas: noindex e descrição presentes no head SSR, sem JavaScript", async ({ request }) => {
-    // Não aceitar tags reveladas apenas durante a hidratação ou em um template
-    // suspenso do body. Repetir a leitura para exercitar também a resposta quente.
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const response = await request.get(`${BASE}/empresas?utm_source=qa&utm_medium=e2e&utm_campaign=ssr_metadata`);
-      expect(response.status()).toBe(200);
-      const html = await response.text();
-      const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? "";
-      expect(head).not.toBe("");
-      const meta = (name: string) => [...head.matchAll(/<meta\b[^>]*>/gi)]
-        .map(([tag]) => tag)
-        .filter(tag => new RegExp(`\\bname=["']${name}["']`, "i").test(tag))
-        .map(tag => tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] ?? "");
-      expect(meta("robots")).toHaveLength(1);
-      expect(meta("robots")[0]).toMatch(/^noindex,\s*follow$/i);
-      expect(meta("description")).toHaveLength(1);
-      expect(meta("description")[0]).toContain("Solicite atendimento técnico empresarial");
-    }
-  });
+  for (const { path, robots, description } of [
+    { path: "/empresas", robots: "noindex, follow", description: "Solicite atendimento técnico empresarial" },
+    { path: "/oferta-suporte-curitiba", robots: "index, follow", description: "Suporte remoto e atendimento presencial de informática em Curitiba e RMC." },
+  ]) {
+    test(`${path}: robots e descrição presentes no head SSR, sem JavaScript`, async ({ request }) => {
+      // Não aceitar tags reveladas apenas durante a hidratação ou em um template
+      // suspenso do body. Repetir a leitura para exercitar também a resposta quente.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const response = await request.get(`${BASE}${path}?utm_source=qa&utm_medium=e2e&utm_campaign=ssr_metadata`);
+        expect(response.status()).toBe(200);
+        const html = await response.text();
+        const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? "";
+        expect(head).not.toBe("");
+        const meta = (name: string) => [...head.matchAll(/<meta\b[^>]*>/gi)]
+          .map(([tag]) => tag)
+          .filter(tag => new RegExp(`\\bname=["']${name}["']`, "i").test(tag))
+          .map(tag => tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] ?? "");
+        expect(meta("robots")).toHaveLength(1);
+        expect(meta("robots")[0]).toBe(robots);
+        expect(meta("description")).toHaveLength(1);
+        expect(meta("description")[0]).toContain(description);
+      }
+    });
+  }
 
   test("/assistencia-tecnica-curitiba canonical self-references", async ({ page }) => {
     await page.goto(`${BASE}/assistencia-tecnica-curitiba`, { waitUntil: "domcontentloaded" });
