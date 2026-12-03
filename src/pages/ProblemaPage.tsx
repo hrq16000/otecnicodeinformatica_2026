@@ -1,6 +1,8 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect, useState } from "react";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { useParams } from "@/lib/router-compat";
+import { useLocation, useParams } from "@/lib/router-compat";
 import { Link } from "@/lib/router-compat";
 import { AlertCircle, MessageCircle, ArrowRight, CheckCircle, Wrench, Shield, Search, TrendingDown, Microscope, Zap, ThermometerSun, Cpu, ClipboardCheck, Truck, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -68,6 +70,7 @@ const diagnosticoSteps = [
 
 const ProblemaPage = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { pathname } = useLocation();
   const [data, setData] = useState<ProblemaPageData | undefined>(undefined);
   const [loading, setLoading] = useState(true);
 
@@ -217,6 +220,13 @@ const ProblemaPage = () => {
     return <NotFound />;
   }
 
+  const entry = pathname.startsWith("/problemas/") && /^[a-z0-9-]+$/.test(data.slug)
+    ? createPortalEntry({
+        surface: "problem", route: `/problemas/${data.slug}`, ctaLocation: "problema_legacy_hero",
+        title: data.h1, intent: "triage",
+        examples: [`Estou com este problema: ${data.h1.split("—")[0].trim()}`, "Quero explicar o que mudou antes da falha"],
+      })
+    : undefined;
   const handleWhatsApp = () => {
     if (data) trackWaClick(`problema:${data.slug}`, { problema_slug: data.slug });
     window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: `problema:${data?.slug || "unknown"}` } }));
@@ -241,10 +251,19 @@ const ProblemaPage = () => {
             <span className="inline-block bg-accent/20 text-white px-4 py-1.5 rounded-full text-sm font-medium mb-4">{data.categoria}</span>
             <h1 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6">{data.h1}</h1>
             <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">{data.intro.split("\n")[0]}</p>
+            {entry && <PortalEntry entry={entry} />}
             <div ref={heroCtaRef} className="inline-block">
-              <Button size="lg" variant="cta" onClick={handleWhatsApp}>
-                <MessageCircle className="mr-2 h-5 w-5" /> Falar com Técnico Agora
-              </Button>
+              {entry ? (
+                <Button size="lg" variant="cta" asChild>
+                  <a {...portalCta(entry)}>
+                    <MessageCircle className="mr-2 h-5 w-5" /> Falar com Técnico Agora
+                  </a>
+                </Button>
+              ) : (
+                <Button size="lg" variant="cta" onClick={handleWhatsApp}>
+                  <MessageCircle className="mr-2 h-5 w-5" /> Falar com Técnico Agora
+                </Button>
+              )}
             </div>
           </div>
         </div>
@@ -579,9 +598,17 @@ const ProblemaPage = () => {
           <h2 className="text-2xl md:text-3xl font-bold mb-4">{data.h1.split("—")[0].trim()}?</h2>
           <p className="text-white/80 mb-6 max-w-xl mx-auto">Nosso técnico identifica o problema com diagnóstico preciso. Atendimento em Curitiba e região metropolitana.</p>
           <div ref={finalCtaRef} className="inline-block">
-            <Button size="lg" variant="cta" onClick={handleWhatsApp}>
-              <MessageCircle className="mr-2 h-5 w-5" /> Falar com Técnico Agora
-            </Button>
+            {entry ? (
+              <Button size="lg" variant="cta" asChild>
+                <a {...portalCta({ ...entry, ctaLocation: "problema_legacy_final" })}>
+                  <MessageCircle className="mr-2 h-5 w-5" /> Falar com Técnico Agora
+                </a>
+              </Button>
+            ) : (
+              <Button size="lg" variant="cta" onClick={handleWhatsApp}>
+                <MessageCircle className="mr-2 h-5 w-5" /> Falar com Técnico Agora
+              </Button>
+            )}
           </div>
         </div>
       </section>

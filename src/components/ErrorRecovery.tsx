@@ -1,8 +1,10 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { ArrowRight, CircuitBoard, Home, Search, Terminal, RotateCcw } from "lucide-react";
 import { errorContent, recoveryCss, recoveryLinks, recoverySymptoms, recoveryScenes, findRecoverySymptom } from "@/lib/error-recovery.mjs";
-import { BRAND_NAME } from "@/lib/config/brand";
+import { BRAND_NAME, brandConfig } from "@/lib/config/brand";
 import { useSuppressJsonLd } from "@/lib/jsonLdSlots";
+import { ConversationalEntry, canonicalEntryAdapter } from "@/components/ConversationalEntry";
+import "./ConversationalEntry/error-entry.css";
 
 type RecoveryKind = keyof typeof errorContent;
 export const ErrorRecoveryContext = createContext<((active: boolean) => void) | null>(null);
@@ -159,7 +161,7 @@ export function ErrorRecovery({ kind }: { kind: RecoveryKind }) {
       <style>{recoveryCss}</style>
       <header className="oti-recovery__header">
         <div className="oti-recovery__header-inner">
-          <a className="oti-recovery__brand" href="/" aria-label={`${BRAND_NAME} — início`}><CircuitBoard size={23} aria-hidden="true" />{BRAND_NAME}</a>
+          <a className="oti-recovery__brand" href="/" aria-label={`${BRAND_NAME} — início`}><img src={brandConfig.logo} alt={brandConfig.logoAlt} width={304} height={68} decoding="async" /></a>
           <nav aria-label="Navegação principal">
             <a href="/servicos">Serviços</a><a href="/blog">Guias e artigos</a><a href="/contato">Contato</a>
           </nav>
@@ -174,6 +176,21 @@ export function ErrorRecovery({ kind }: { kind: RecoveryKind }) {
             <h1 id="recovery-title">{content.title}</h1>
             <p>{content.description}</p>
             {!retry && <p className="oti-recovery__subcopy">Parece que um cabo se desconectou do caminho. Mas suas opções de atendimento continuam aqui.</p>}
+          </div>
+          <div className="oti-recovery__entry">
+            <ConversationalEntry
+              context={{ surface: "error", ctaLocation: retry ? "recovery_unavailable_entry" : "recovery_not_found_entry", message: "Quero orientação técnica pela página de recuperação." }}
+              adapter={retry ? undefined : canonicalEntryAdapter}
+              title="Vamos recuperar seu caminho"
+              suggestions={[
+                { label: "Notebook não liga", text: "Meu notebook não liga." },
+                { label: "Computador lento", text: "Meu computador está muito lento." },
+                { label: "Sem conexão", text: "Não consigo conectar ao Wi-Fi." },
+              ]}
+              fallbackHref="/contato" fallbackLabel="Continuar pelo canal oficial"
+            />
+          </div>
+          <div className="oti-recovery__navigation" aria-label="Recuperar navegação">
             <div className="oti-recovery__actions">
               <a className="oti-recovery__primary" href={retry ? "" : "/"}>{retry ? <RotateCcw size={20} aria-hidden="true" /> : <Home size={20} aria-hidden="true" />}{retry ? "Tentar novamente" : "Voltar para a Base (Home)"} <ArrowRight size={17} aria-hidden="true" /></a>
               <a className="oti-recovery__secondary" href={retry ? "/" : ""}>{retry ? "Ir para a página inicial" : "Tentar reconectar"}</a>

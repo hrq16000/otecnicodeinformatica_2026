@@ -63,6 +63,17 @@ export const ConsentBanner = () => {
   if (!open) return null;
 
   const secondaryBtn: React.CSSProperties = {
+    boxSizing: "border-box",
+    margin: 0,
+    fontFamily: "inherit",
+    fontStyle: "normal",
+    fontVariant: "normal",
+    letterSpacing: "normal",
+    textAlign: "center",
+    textTransform: "none",
+    appearance: "none",
+    whiteSpace: "nowrap",
+    lineHeight: "1.4",
     minHeight: 44,
     padding: "0 16px",
     borderRadius: 10,
@@ -82,6 +93,9 @@ export const ConsentBanner = () => {
       role="dialog"
       aria-label="Aviso de privacidade e cookies"
       style={{
+        // Geometria SSR explícita: independe da chegada do reset global de CSS.
+        // Evita a troca de largura/linhas do diálogo durante o primeiro paint.
+        boxSizing: "border-box",
         position: "fixed",
         zIndex: 9999,
         left: "12px",
@@ -94,13 +108,21 @@ export const ConsentBanner = () => {
         padding: "10px 12px",
         boxShadow: "0 14px 30px rgba(0,0,0,.35)",
         border: "1px solid rgba(255,255,255,.12)",
-        fontFamily: "Inter, system-ui, sans-serif",
+        fontFamily: "system-ui, sans-serif",
         fontSize: "12.5px",
+        fontWeight: 400,
+        fontStyle: "normal",
+        fontVariant: "normal",
+        letterSpacing: "normal",
+        wordSpacing: "normal",
+        textTransform: "none",
+        overflowWrap: "break-word",
+        WebkitTextSizeAdjust: "100%",
         lineHeight: 1.4,
       }}
     >
       <p style={{ margin: 0 }}>
-        Usamos <strong>cookies opcionais</strong> de análise e anúncios.
+        Usamos <strong style={{ fontWeight: 700 }}>cookies opcionais</strong> de análise e anúncios.
       </p>
       <p style={{ margin: "4px 0 8px" }}>
         Mesmo sem aceitá-los, o site registra diretamente dados técnicos mínimos das interações no
@@ -132,6 +154,17 @@ export const ConsentBanner = () => {
           type="button"
           onClick={() => decide(true, true)}
           style={{
+            boxSizing: "border-box",
+            margin: 0,
+            fontFamily: "inherit",
+            fontStyle: "normal",
+            fontVariant: "normal",
+            letterSpacing: "normal",
+            textAlign: "center",
+            textTransform: "none",
+            appearance: "none",
+            whiteSpace: "nowrap",
+            lineHeight: "1.4",
             minHeight: 44,
             padding: "0 16px",
             borderRadius: 10,

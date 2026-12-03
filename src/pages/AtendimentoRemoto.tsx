@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { BlocosRedes4e } from "@/components/redes/BlocosRedes4e";
@@ -25,6 +27,13 @@ import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 import { VALOR_SUPORTE_REMOTO_LABEL, TEMPO_SUPORTE_REMOTO_LABEL, REGRA_SUPORTE_REMOTO } from "@/lib/precosConfig";
 
 const PATH = "/atendimento-remoto";
+const entry = createPortalEntry({
+  surface: "service", route: PATH, ctaLocation: "atendimento-remoto_hero",
+  title: "Atendimento remoto de informática", intent: "remote",
+  coverage: "Curitiba e Região Metropolitana",
+  examples: ["O Windows inicia, mas os programas travam", "Preciso de ajuda para configurar a impressora"],
+});
+
 const TITLE = "Atendimento Remoto de Informática em Curitiba";
 const DESCRIPTION =
   "Suporte remoto de informática em Curitiba para configurações, sistema, programas, e-mail, impressora já conectada, orientação e home office.";
@@ -181,12 +190,12 @@ const AtendimentoRemoto = () => {
               Windows, programas, e-mail, impressora já conectada e orientação. O acesso é autorizado por você e
               acompanhado na tela; qualquer continuidade exige nova proposta e aprovação.
             </p>
+            <PortalEntry entry={entry} />
             <a
-              href={waHref}
+              {...portalCta(entry, waHref)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleHeroCta}
-              data-cta-location="atendimento-remoto_hero"
               className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[hsl(var(--accent))] px-7 text-base font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)] sm:w-auto"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />

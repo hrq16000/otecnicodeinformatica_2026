@@ -59,7 +59,7 @@ export function installAiFunnelBridge(onCompleted, initialEvent) {
 
 /** Explicit Continue click. React's canonical machine performs auto-selection
  * and opens at firstMissingStep; empty state never opens an unrelated form. */
-export function continueTriage(extraction, transcript) {
+export function continueTriage(extraction, transcript, location) {
   const saved = readChatResult();
   const useSaved =
     saved &&
@@ -68,7 +68,7 @@ export function continueTriage(extraction, transcript) {
         saved.category === extraction.category));
   const result = useSaved ? saved.extraction : extraction;
   if (!result) return false;
-  openFunilComChat(result, transcript || (useSaved ? saved.description : ""));
+  openFunilComChat(result, transcript || (useSaved ? saved.description : ""), location);
   return true;
 }
 

@@ -1,4 +1,9 @@
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { useEffect } from "react";
+import { useLocation } from "@/lib/router-compat";
+import { CampaignQuickEntry } from "@/components/cinematic/CampaignQuickEntry";
+import { CAMPAIGNS, campaignId } from "@/components/cinematic/campaignModel";
 import {
   ArrowRight,
   BadgeCheck,
@@ -21,7 +26,8 @@ import { PageSEO } from "@/components/PageSEO";
 import { TrustStrip } from "@/components/TrustStrip";
 import { commercialConfig } from "@/lib/config/commercial";
 import { trackPageView } from "@/lib/analytics";
-import { absoluteUrl, whatsappLink } from "@/lib/siteConfig";
+import { absoluteUrl } from "@/lib/siteConfig";
+import { curitibaEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 
 const PATH = "/oferta-suporte-curitiba";
@@ -120,9 +126,15 @@ const cities = [
 ];
 
 function OfertaSuporteCuritiba() {
-  const whatsappMessage =
-    "Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nQuero consultar a compatibilidade do meu problema, se o atendimento indicado é remoto ou presencial, cobertura e disponibilidade.";
-  const whatsappHref = whatsappLink(whatsappMessage);
+  const { search } = useLocation();
+  const campaign = campaignId(new URLSearchParams(search.replace(/^\?+/, "")).get("campanha"));
+  const variant = CAMPAIGNS[campaign];
+  const baseEntry = curitibaEntry("hero");
+  const heroEntry = campaign === "geral" ? baseEntry : {
+    ...baseEntry,
+    examples: [variant.suggestion, ...baseEntry.examples.slice(0, 2)],
+    message: `${baseEntry.message}\nTema do anúncio: ${variant.headline} (contexto sugerido, não confirmado).`,
+  };
 
   useEffect(() => {
     trackPageView(PATH, "Oferta de suporte Curitiba e RMC");
@@ -155,7 +167,7 @@ function OfertaSuporteCuritiba() {
           { name: "Suporte Curitiba e RMC", path: PATH },
         ]}
       />
-      <Header />
+      <Header editorialContext="Oferta de suporte Curitiba e RMC" />
       <Breadcrumbs
         items={[
           { label: "Atendimento", href: "/atendimento" },
@@ -165,51 +177,37 @@ function OfertaSuporteCuritiba() {
 
       <main>
         <figure className="m-0">
-          <section className="relative isolate overflow-hidden bg-[#071521] text-white">
-            <picture className="absolute inset-0 -z-20 block h-full w-full">
-              <source
-                media="(max-width: 640px)"
-                srcSet="/fotos/bancada-tecnica-mobile.webp"
-                type="image/webp"
-              />
-              <img
-                src="/fotos/bancada-tecnica.jpg"
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55"
-              />
-            </picture>
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06111c] via-[#071521]/90 to-[#071521]/65" />
+          <section className="oti-campaign-hero relative isolate overflow-hidden text-white" data-accent={variant.accent} data-campaign={campaign}>
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06111c] via-[#071521] to-[#12353d]" />
             <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.22),transparent_48%)]" />
 
+            <div className="oti-campaign-radar" aria-hidden="true" />
             <div className="container relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-24">
-              <div className="max-w-3xl">
+              <div data-ai-entry-slot="campaign" className="min-w-0 max-w-3xl">
                 <p className="inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-cyan-100/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200 sm:text-sm">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
                   Suporte técnico · Curitiba e RMC
                 </p>
                 <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
-                  Seu computador precisa de ajuda?
-                  <span className="mt-2 block text-cyan-300">
-                    Encontre o suporte certo para o seu problema.
-                  </span>
+                  {variant.headline}
+                  <span className="oti-campaign-accent mt-2 block">{variant.subtitle}</span>
                 </h1>
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
                   Conte o que está acontecendo. Avaliamos se o caso combina com suporte remoto ou
                   atendimento presencial, com condições explicadas antes de começar.
                 </p>
 
+                <div className="mt-5 min-w-0 max-w-3xl text-left">
+                  <CampaignQuickEntry key={campaign} campaign={campaign} />
+                </div>
+                <div className="mt-5 min-w-0 max-w-3xl text-left">
+                  <ConversationalEntry key={`${heroEntry.route}:${campaign}`} {...portalComposerProps(heroEntry)} />
+                </div>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a
-                    href={whatsappHref}
+                    {...portalCta(heroEntry)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-cta-location="oferta_suporte_curitiba_hero"
-                    data-wa-funnel="required"
-                    data-wa-message={whatsappMessage}
                     className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-[0_14px_35px_rgba(13,148,136,0.24)] transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
                   >
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -240,7 +238,7 @@ function OfertaSuporteCuritiba() {
                 </div>
               </div>
 
-              <aside className="relative mx-auto w-full max-w-xl rounded-[1.75rem] border border-white/20 bg-[#071521]/75 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-7">
+              <aside className="relative mx-auto w-full max-w-xl rounded-[1.75rem] border border-white/20 bg-[#071521] p-5 shadow-2xl shadow-black/30 sm:p-7">
                 <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-5">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">
@@ -298,6 +296,22 @@ function OfertaSuporteCuritiba() {
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                   Nenhum serviço começa sem confirmação do escopo e sua aprovação do valor.
                 </p>
+                {/* Foto editorial preservada, sem ocupar toda a altura do hero
+                    ou concorrer pela prioridade de LCP da triagem. */}
+                <picture className="mt-5 block aspect-[16/9] overflow-hidden rounded-xl border border-white/15">
+                  <source media="(max-width: 1023px)" srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
+                  <img
+                    src="/fotos/bancada-tecnica.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                    className="block h-full w-full object-cover object-center"
+                  />
+                </picture>
               </aside>
             </div>
           </section>
@@ -383,12 +397,9 @@ function OfertaSuporteCuritiba() {
                 </ul>
 
                 <a
-                  href={whatsappHref}
+                  {...portalCta(curitibaEntry("remoto"))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cta-location="oferta_suporte_curitiba_remoto"
-                  data-wa-funnel="required"
-                  data-wa-message={whatsappMessage}
                   className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-sky-700 px-5 py-3.5 font-bold text-sky-800 transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
                 >
                   Consultar suporte remoto
@@ -446,12 +457,9 @@ function OfertaSuporteCuritiba() {
                 </ul>
 
                 <a
-                  href={whatsappHref}
+                  {...portalCta(curitibaEntry("presencial"))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cta-location="oferta_suporte_curitiba_presencial"
-                  data-wa-funnel="required"
-                  data-wa-message={whatsappMessage}
                   className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3.5 font-bold text-slate-950 transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1c2b]"
                 >
                   Consultar visita técnica
@@ -547,12 +555,9 @@ function OfertaSuporteCuritiba() {
                 todos os locais.
               </p>
               <a
-                href={whatsappHref}
+                {...portalCta(curitibaEntry("cobertura"))}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cta-location="oferta_suporte_curitiba_cobertura"
-                data-wa-funnel="required"
-                data-wa-message={whatsappMessage}
                 className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Consultar minha região
@@ -634,12 +639,9 @@ function OfertaSuporteCuritiba() {
               recebe as condições antes de decidir.
             </p>
             <a
-              href={whatsappHref}
+              {...portalCta(curitibaEntry("final"))}
               target="_blank"
               rel="noopener noreferrer"
-              data-cta-location="oferta_suporte_curitiba_final"
-              data-wa-funnel="required"
-              data-wa-message={whatsappMessage}
               className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -672,7 +674,7 @@ function OfertaSuporteCuritiba() {
           </p>
         </section>
       </main>
-      <Footer />
+      <Footer editorialContext="Oferta de suporte Curitiba e RMC" />
     </div>
   );
 }
