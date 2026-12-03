@@ -1,0 +1,180 @@
+import { describe, expect, it } from "vitest";
+import {
+  applyChatExtraction,
+  catalogSymptom,
+  firstMissingStep,
+  type ChatExtraction,
+} from "../chatBridge";
+import { EMPTY_ANSWERS, PRICING, getEquipment, type TriageAnswers } from "../triageConfig";
+import { getPricingRules, getSteps, getTermsForAnswers, validateStep } from "../triageMachine";
+
+// Fixtures strictly synthetic. No session, network, gateway, analytics or WhatsApp.
+const fresh = (): TriageAnswers => structuredClone(EMPTY_ANSWERS);
+const confirmed = (): TriageAnswers => ({
+  ...fresh(),
+  customerType: "residential",
+  fields: { nome: "Cliente QA", bairro: "Bairro QA" },
+  urgency: "72h",
+});
+const pcExtraction: ChatExtraction = {
+  equipment: "pc",
+  symptom: "nao-liga-placa",
+  fields: { tipo: "notebook", liga: "nao-liga", __event: "hoje" },
+};
+const completePc = (): TriageAnswers =>
+  applyChatExtraction(confirmed(), pcExtraction).answers;
+
+describe("F3 — contrato unitário de chatBridge", () => {
+  it("01: extração válida atualiza answers e pula identity/details completos, sem pular aceites", () => {
+    const initial = confirmed();
+    const before = structuredClone(initial);
+    const { answers, triagePreset } = applyChatExtraction(initial, pcExtraction);
+
+    expect(initial).toEqual(before);
+    expect(answers).toMatchObject({
+      customerType: "residential",
+      equipment: "pc",
+      symptom: "nao-liga-placa",
+      fields: {
+        nome: "Cliente QA",
+        bairro: "Bairro QA",
+        tipo: "notebook",
+        liga: "nao-liga",
+        __event: "hoje",
+      },
+      urgency: "72h",
+      termsAccepted: {},
+    });
+    expect(triagePreset).toMatchObject({ equipment: "pc", symptom: "nao-liga-placa", source: "chat_ia" });
+    const steps = getSteps(answers);
+    const startStep = firstMissingStep(answers);
+    expect(validateStep(steps.indexOf("identity"), answers).ok).toBe(true);
+    expect(validateStep(steps.indexOf("details"), answers).ok).toBe(true);
+    expect(startStep).toBeGreaterThan(steps.indexOf("details"));
+    expect(steps[startStep]).toBe("terms");
+    expect(getPricingRules(answers)).toMatchObject({ route: "coleta", minPrice: PRICING.coletaMin });
+    const accepted = {
+      ...answers,
+      termsAccepted: Object.fromEntries(getTermsForAnswers(answers).map(({ id }) => [id, true])),
+    };
+    expect(getSteps(accepted)[firstMissingStep(accepted)]).toBe("review");
+  });
+
+  it("02: tablet-falso é ignorado completamente, inclusive em um rascunho confirmado", () => {
+    const initial = fresh();
+    const invalid = { equipment: "tablet-falso" };
+    expect(applyChatExtraction(initial, invalid).answers).toEqual(initial);
+
+    const draft = completePc();
+    const reviewed = {
+      ...draft,
+      termsAccepted: Object.fromEntries(getTermsForAnswers(draft).map(({ id }) => [id, true])),
+      finalNotes: "Observação técnica já revisada",
+    };
+    const before = structuredClone(reviewed);
+    expect(applyChatExtraction(reviewed, invalid).answers).toEqual(before);
+    expect(reviewed).toEqual(before);
+  });
+
+  it("03: fieldOrigins user_confirmed (ausente de suggested) preserva TV contra extração PC", () => {
+    const previous: TriageAnswers = {
+      ...confirmed(),
+      equipment: "tv",
+      symptom: "nao-liga",
+      fields: { ...confirmed().fields, tipo: "led" },
+    };
+    // Na API efetiva da main, a confirmação do usuário é representada por
+    // ausência da chave em options.suggested; fieldOrigins não é um campo
+    // consumido pelo runtime. Testar a precedência da API real, não um mock.
+    const { answers, suggested } = applyChatExtraction(previous, pcExtraction, {
+      suggested: {},
+      routePreset: { equipment: "pc", source: "rota" },
+    });
+    expect(answers).toEqual(previous);
+    expect(suggested.equipment).toBeUndefined();
+    expect(answers.fields).not.toHaveProperty("liga");
+  });
+
+  it("04: troca PC sugerido por TV reseta symptom, campos dependentes e aceites", () => {
+    const previous = {
+      ...completePc(),
+      termsAccepted: { "qa-aceite": true },
+      finalNotes: "Nota independente do equipamento",
+    };
+    const { answers, suggested } = applyChatExtraction(previous, { equipment: "tv" }, {
+      suggested: { equipment: "pc", symptom: "nao-liga-placa" },
+    });
+    expect(answers).toMatchObject({
+      customerType: "residential",
+      equipment: "tv",
+      symptom: null,
+      fields: { nome: "Cliente QA", bairro: "Bairro QA" },
+      urgency: "72h",
+      termsAccepted: {},
+      finalNotes: previous.finalNotes,
+    });
+    expect(answers.fields).toEqual({ nome: "Cliente QA", bairro: "Bairro QA" });
+    expect(suggested.equipment).toBe("tv");
+  });
+
+  it("05: localidade da extração nunca preenche bairro; preserva apenas a confirmação anterior", () => {
+    const extraction: ChatExtraction & { localidade: string } = {
+      ...pcExtraction,
+      localidade: "Localidade QA não confirmada",
+      fields: { ...pcExtraction.fields, bairro: "Bairro QA inferido" },
+    };
+    const withoutLocation = applyChatExtraction(fresh(), extraction).answers;
+    expect.soft(withoutLocation.fields).not.toHaveProperty("bairro");
+    expect(applyChatExtraction(confirmed(), extraction).answers.fields.bairro).toBe("Bairro QA");
+  });
+
+  it("06: ramo empresarial não recebe equipamento, sintoma ou campos residenciais", () => {
+    const previous: TriageAnswers = {
+      ...fresh(),
+      customerType: "business",
+      business: { "biz-intent": "pontual", "biz-engagement": "one_off" },
+      fields: { nome: "Cliente QA" },
+    };
+    const { answers } = applyChatExtraction(previous, {
+      ...pcExtraction,
+      customerType: "residential",
+    });
+    expect(answers).toEqual(previous);
+    expect(answers.equipment).toBeNull();
+    expect(answers.symptom).toBeNull();
+    expect(answers.fields).not.toHaveProperty("tipo");
+    expect(answers.fields).not.toHaveProperty("liga");
+    expect(answers.fields).not.toHaveProperty("__event");
+  });
+
+  it("07: sanitiza e-mail e telefone sintéticos em finalNotes sem apagar o resumo técnico", () => {
+    const mail = "email@test.com";
+    const phone = "99999-9999";
+    const description = `Notebook não liga. Contato: ${mail} / ${phone}.`;
+    const { answers } = applyChatExtraction(fresh(), {
+      ...pcExtraction,
+      description,
+      diagnosis: `Possível falha elétrica. Contato: ${mail} / ${phone}.`,
+    });
+    expect(answers.finalNotes).toContain("Notebook não liga");
+    expect(answers.finalNotes).toContain("Possível falha elétrica");
+    // Não despejar o conteúdo do transcript nas mensagens de falha.
+    expect.soft(answers.finalNotes.toLowerCase().includes(mail)).toBe(false);
+    expect(answers.finalNotes.replace(/\D/g, "").includes(phone.replace(/\D/g, ""))).toBe(false);
+  });
+
+  it("08: Outro usa resumo textual no textarea, não enum/ID inventado", () => {
+    const summary = "Impressora 3D interrompe a impressão após alguns minutos.";
+    const { answers, triagePreset } = applyChatExtraction(fresh(), {
+      equipment: "outro",
+      description: summary,
+      diagnosis: "Necessita avaliação técnica",
+      fields: { "equip-nome": "Impressora 3D", marca: "Marca QA", liga: "liga-normal" },
+    });
+    expect(getEquipment(answers.equipment)?.symptomField.type).toBe("textarea");
+    expect(answers.symptom).toBe(summary);
+    expect(catalogSymptom(answers)).toBe("outro");
+    expect(triagePreset.symptom).toBe("outro");
+    expect(answers.finalNotes).not.toContain(summary);
+  });
+});
