@@ -20,7 +20,12 @@ import { BASE_URL } from "./site-env.mjs";
 import { BLOCOS_4S_PATHS } from "./blocos-4s.mjs";
 // RODADA 5: cidades, bairros e serviço × bairro deixam de ter lista própria
 // aqui — a fonte única é src/lib/localIndexPolicy.json.
-import { ENTIDADES, BAIRROS_ANCORA, SERVICO_BAIRRO_INDEXAVEIS, SERVICO_CIDADE_INDEXAVEIS } from "./local-index-policy.mjs";
+import {
+  ENTIDADES,
+  BAIRROS_ANCORA,
+  SERVICO_BAIRRO_INDEXAVEIS,
+  SERVICO_CIDADE_INDEXAVEIS,
+} from "./local-index-policy.mjs";
 export { BASE_URL };
 
 export const MAIN = [
@@ -44,12 +49,15 @@ export const MAIN = [
   { path: "/coleta-e-entrega", changefreq: "monthly", priority: "0.6" },
   { path: "/quando-nao-compensa", changefreq: "monthly", priority: "0.5" },
   { path: "/seguranca-dos-dados", changefreq: "monthly", priority: "0.6" },
-  { path: "/politica-de-pecas-do-cliente", changefreq: "monthly", priority: "0.6" },
+  {
+    path: "/politica-de-pecas-do-cliente",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
   // /termos-e-condicoes continua público (exigido pelo contrato de O.S.), mas
   // é alias com canonical para /precos-e-politicas — por isso fica fora do
   // sitemap curado (nada de URL canonicalizada para outra no sitemap).
 ];
-
 
 /** Hubs de SEO temáticos (entram no sitemap-main). */
 export const HUBS = [
@@ -158,7 +166,6 @@ export const BIBLIOTECA = [
   })),
 ];
 
-
 /** Serviços essenciais — slugs canônicos (nunca variações com redirect). */
 export const SERVICOS = [
   "/servicos/formatacao",
@@ -179,7 +186,6 @@ export const SERVICOS = [
   "/servicos/conserto-monitor",
   "/servicos/conserto-impressora-3d",
   "/conserto-impressora-curitiba",
-
 ].map((path) => ({ path, changefreq: "weekly", priority: "0.85" }));
 
 /** Hubs de cidade reais — derivados da política local (Rodada 5). */
@@ -230,22 +236,74 @@ export const SERVICO_CIDADE = SERVICO_CIDADE_INDEXAVEIS.map((path) => ({
  * URLs com conteúdo próprio de sintoma, distinto da página de serviço-mãe.
  */
 export const PROBLEMAS = [
-  { path: "/problemas/notebook-nao-liga", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/computador-lento", changefreq: "monthly", priority: "0.6" },
+  {
+    path: "/problemas/notebook-nao-liga",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/computador-lento",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
   { path: "/problemas", changefreq: "monthly", priority: "0.7" },
   { path: "/problemas/wifi-instavel", changefreq: "monthly", priority: "0.6" },
   { path: "/problemas/tela-azul", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/arquivos-apagados", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/computador-desliga-sozinho", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/notebook-nao-carrega", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/hd-fazendo-barulho", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/computador-nao-da-imagem", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/cheiro-de-queimado", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/notebook-molhado", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/windows-nao-inicia", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/computador-esquentando", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/impressora-nao-imprime", changefreq: "monthly", priority: "0.6" },
-  { path: "/problemas/teclado-notebook-nao-funciona", changefreq: "monthly", priority: "0.6" },
+  {
+    path: "/problemas/arquivos-apagados",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/computador-desliga-sozinho",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/notebook-nao-carrega",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/hd-fazendo-barulho",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/computador-nao-da-imagem",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/cheiro-de-queimado",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/notebook-molhado",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/windows-nao-inicia",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/computador-esquentando",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/impressora-nao-imprime",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
+  {
+    path: "/problemas/teclado-notebook-nao-funciona",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
 ];
 
 /**
@@ -270,7 +328,11 @@ export const SOLUCOES = [
   { path: "/solucoes/formatacao", changefreq: "monthly", priority: "0.6" },
   { path: "/solucoes/ssd", changefreq: "monthly", priority: "0.6" },
   { path: "/solucoes/backup", changefreq: "monthly", priority: "0.6" },
-  { path: "/solucoes/recuperacao-de-dados", changefreq: "monthly", priority: "0.6" },
+  {
+    path: "/solucoes/recuperacao-de-dados",
+    changefreq: "monthly",
+    priority: "0.6",
+  },
 ];
 
 /**
@@ -287,7 +349,6 @@ export const EDITORIAL = [
   })),
 ];
 
-
 /** Sub-sitemaps ativos, na ordem em que aparecem no índice. */
 export const ACTIVE_SITEMAPS = [
   ["sitemap-main.xml", [...MAIN, ...HUBS, ...BIBLIOTECA]],
@@ -303,6 +364,7 @@ export const ACTIVE_SITEMAPS = [
 /** Sub-sitemaps herdados, mantidos vazios de propósito. */
 export const EMPTY_SITEMAPS = ["sitemap-marcas.xml", "sitemap-news.xml"];
 
-
 /** Conjunto plano de todas as URLs indexáveis declaradas. */
-export const CURATED_PATHS = ACTIVE_SITEMAPS.flatMap(([, entries]) => entries.map((e) => e.path));
+export const CURATED_PATHS = ACTIVE_SITEMAPS.flatMap(([, entries]) =>
+  entries.map((e) => e.path),
+);
