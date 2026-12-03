@@ -182,9 +182,9 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const routeFailed = useRouterState({ select: (s) => s.statusCode >= 400 });
+  const routeFailed = useRouterState({ select: (s) => s.matches.some((match) => match.status === "error" || match.status === "notFound") });
   const [recoveryActive, setRecoveryActive] = useState(false);
-  // A rota raiz conhece o status HTTP; o contexto cobre também fallbacks
+  // Os matches indicam erros de rota; o contexto cobre também fallbacks
   // de slugs legados que renderizam NotFound dentro de um componente.
   const recovering = routeFailed || recoveryActive;
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.
