@@ -20,7 +20,28 @@ test.describe("SEO — sitemap & robots", () => {
     expect(urls).toContain(`${SITE_URL}/precos-e-politicas`);
     expect(urls).toContain(`${SITE_URL}/`);
     expect(urls).not.toContain(`${SITE_URL}/assistencia-tecnica-curitiba`);
+    expect(urls).not.toContain(`${SITE_URL}/empresas`);
     expect(urls).not.toContain(`${SITE_URL}/termos-e-condicoes`);
+  });
+
+  test("/empresas: noindex e descrição presentes no head SSR, sem JavaScript", async ({ request }) => {
+    // Não aceitar tags reveladas apenas durante a hidratação ou em um template
+    // suspenso do body. Repetir a leitura para exercitar também a resposta quente.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const response = await request.get(`${BASE}/empresas?utm_source=qa&utm_medium=e2e&utm_campaign=ssr_metadata`);
+      expect(response.status()).toBe(200);
+      const html = await response.text();
+      const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? "";
+      expect(head).not.toBe("");
+      const meta = (name: string) => [...head.matchAll(/<meta\b[^>]*>/gi)]
+        .map(([tag]) => tag)
+        .filter(tag => new RegExp(`\\bname=["']${name}["']`, "i").test(tag))
+        .map(tag => tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] ?? "");
+      expect(meta("robots")).toHaveLength(1);
+      expect(meta("robots")[0]).toMatch(/^noindex,\s*follow$/i);
+      expect(meta("description")).toHaveLength(1);
+      expect(meta("description")[0]).toContain("Solicite atendimento técnico empresarial");
+    }
   });
 
   test("/assistencia-tecnica-curitiba canonical self-references", async ({ page }) => {
