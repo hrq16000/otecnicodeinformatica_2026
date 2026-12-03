@@ -34,14 +34,34 @@ test.beforeEach(async ({ page }) => {
 
 async function observarLayoutShift(page: Page) {
   await page.addInitScript(() => {
-    (window as unknown as { __CLS__: number }).__CLS__ = 0;
+    type ShiftSource = { node?: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly };
+    const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: Array<{ value: number; time: number; sources: unknown[] }> };
+    qa.__CLS__ = 0;
+    qa.__CLS_SOURCES__ = [];
+    const rect = (r: DOMRectReadOnly) => [r.x, r.y, r.width, r.height].map(Math.round);
     new PerformanceObserver((lista) => {
       for (const entrada of lista.getEntries() as (PerformanceEntry & {
         value: number;
         hadRecentInput: boolean;
+        sources?: ShiftSource[];
       })[]) {
         if (!entrada.hadRecentInput) {
-          (window as unknown as { __CLS__: number }).__CLS__ += entrada.value;
+          qa.__CLS__ += entrada.value;
+          // Diagnóstico local de layout: somente seletores estruturais, geometria
+          // e instante; nunca texto, dados do cliente ou eventos externos.
+          if (qa.__CLS_SOURCES__.length < 30) {
+            qa.__CLS_SOURCES__.push({
+              value: entrada.value,
+              time: entrada.startTime,
+              sources: (entrada.sources ?? []).map(({ node, previousRect, currentRect }) => ({
+                element: node instanceof Element
+                  ? [node.tagName, node.id, node.getAttribute("class")?.slice(0, 160), node.getAttribute("data-testid")]
+                  : null,
+                previous: rect(previousRect),
+                current: rect(currentRect),
+              })),
+            });
+          }
         }
       }
     }).observe({ type: "layout-shift", buffered: true });
@@ -87,8 +107,11 @@ for (const rota of rotas) {
       });
       expect(emMovimento, `elementos animando sob reduced-motion em ${rota.path}`).toEqual([]);
 
-      const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
-      expect(cls, `CLS em ${rota.path}`).toBeLessThanOrEqual(CLS_MAX);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      expect(cls, `CLS em ${rota.path}: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
 
       // Regiões voláteis por natureza (consentimento, botão flutuante e
       // imagens remotas) são mascaradas: o contrato aqui é layout, não pixel.
@@ -160,8 +183,11 @@ for (const rota of rotasComLoading) {
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(400);
 
-      const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
-      expect(cls, `CLS na troca esqueleto → conteúdo em ${rota.path}`).toBeLessThanOrEqual(CLS_MAX);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      expect(cls, `CLS na troca esqueleto → conteúdo em ${rota.path}: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
     });
   });
 }
