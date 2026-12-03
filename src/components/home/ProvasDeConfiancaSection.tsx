@@ -1,6 +1,6 @@
-import { FileCheck, MapPin, ReceiptText, ShieldCheck } from "lucide-react";
+import { FileCheck, ReceiptText, ShieldCheck } from "lucide-react";
 import { useMemo } from "react";
-import { siteConfig, whatsappLink } from "@/lib/siteConfig";
+import { whatsappLink } from "@/lib/siteConfig";
 import { GARANTIA, NOTA_FISCAL } from "@/lib/politicaComercial";
 
 const track = (loc: string) =>
@@ -38,16 +38,6 @@ export const ProvasDeConfiancaSection = ({ className = "" }: { className?: strin
         ressalva: "Atendimento para pessoa física e pessoa jurídica, com os dados confirmados antes do fechamento.",
       },
       {
-        icon: MapPin,
-        titulo: `Atendimento local em ${siteConfig.primaryCity} e RMC`,
-        linhas: [
-          "Curitiba e São José dos Pinhais como área principal de atendimento presencial.",
-          "Demais municípios da Região Metropolitana conforme a modalidade e a agenda.",
-          "Casos de software podem ser resolvidos remotamente, sem deslocamento.",
-        ],
-        ressalva: "Não anunciamos loja física nem equipe fixa em cada bairro — a logística é combinada na triagem.",
-      },
-      {
         icon: FileCheck,
         titulo: "Registro do atendimento do início ao fim",
         linhas: [
@@ -73,8 +63,8 @@ export const ProvasDeConfiancaSection = ({ className = "" }: { className?: strin
             O que você pode cobrar da gente
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
-            Sem selo inventado e sem nota média. Abaixo estão apenas compromissos publicados nas
-            condições comerciais — os mesmos que ficam registrados no seu atendimento.
+            Somente condições documentadas de garantia, faturamento e aprovação prévia.
+            Confira os detalhes antes de autorizar qualquer serviço.
           </p>
         </div>
 
@@ -103,8 +93,8 @@ export const ProvasDeConfiancaSection = ({ className = "" }: { className?: strin
         <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-3 text-center">
           <a
             href={whatsappLink("Olá! Quero entender as condições de garantia e o valor para o meu caso.")}
-            target="_blank"
-            rel="noopener noreferrer"
+            data-wa-funnel="required"
+            data-wa-message="Home: revisar condições, preço e escopo na triagem antes de solicitar atendimento."
             onClick={() => track("provas_confianca_cta")}
             data-cta-location="provas_confianca_cta"
             className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
