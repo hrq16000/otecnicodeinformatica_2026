@@ -1,7 +1,21 @@
 {
-  "geradoEm": "2026-11-16T17:06:53.230Z",
+  "geradoEm": "2026-12-03T18:20:45.122Z",
   "host": "otecnicodeinformatica.com.br",
-  "totalRastreadas": 0,
-  "totalNoSitemap": 403,
-  "ondas": []
+  "totalRastreadas": 3,
+  "totalNoSitemap": 406,
+  "ondas": [
+    {
+      "id": "2026-12-03T18:20:45.122Z",
+      "geradoEm": "2026-12-03T18:20:45.122Z",
+      "modo": "generate",
+      "total": 3,
+      "urls": [
+        "/lp4",
+        "/lp5",
+        "/oferta-suporte-curitiba"
+      ],
+      "indexNow": "NOT_REQUESTED",
+      "googleSearchConsole": "NOT_REQUESTED"
+    }
+  ]
 }

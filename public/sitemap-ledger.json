@@ -1,10 +1,10 @@
 {
-  "geradoEm": "2026-11-16T17:06:53.230Z",
+  "geradoEm": "2026-12-03T18:20:45.122Z",
   "host": "otecnicodeinformatica.com.br",
   "modo": "generate",
   "sitemap": {
     "url": "https://otecnicodeinformatica.com.br/sitemap.xml",
-    "totalUrls": 403,
+    "totalUrls": 406,
     "googleSearchConsole": "NOT_REQUESTED",
     "indexNow": "NOT_REQUESTED"
   },
@@ -662,7 +662,11 @@
     ]
   },
   "diff": {
-    "adicionadas": [],
+    "adicionadas": [
+      "/lp4",
+      "/lp5",
+      "/oferta-suporte-curitiba"
+    ],
     "removidas": [],
     "regressoes": []
   },
@@ -2901,6 +2905,46 @@
         "adicionadas": [],
         "removidas": [],
         "total": 403
+      },
+      "error": null
+    },
+    {
+      "id": "eec81f5a-6f41-4c97-959c-41af097ca84f",
+      "action": "sync_approved",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T18:20:45.177Z",
+      "details": {
+        "modo": "write",
+        "saida": "sitemap editorial: em dia (108 artigos indexáveis)"
+      },
+      "error": null
+    },
+    {
+      "id": "19f624e8-3405-4c2b-b37b-06aa2f1b78ae",
+      "action": "generate_sitemaps",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T18:20:45.239Z",
+      "details": {
+        "saida": "sitemap curado: index + 8 sub-sitemaps (406 urls)"
+      },
+      "error": null
+    },
+    {
+      "id": "7f7b983a-faa7-4581-b395-7bfe096b6148",
+      "action": "diff_no_regression",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T18:20:45.245Z",
+      "details": {
+        "adicionadas": [
+          "/lp4",
+          "/lp5",
+          "/oferta-suporte-curitiba"
+        ],
+        "removidas": [],
+        "total": 406
       },
       "error": null
     }
