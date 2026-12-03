@@ -33,6 +33,7 @@ function payloads(): Record<string, unknown>[] {
 describe("determinismo GA4 — wa_funnel_open", () => {
   beforeEach(() => {
     sessionStorage.clear();
+    localStorage.setItem("lgpd_consent_v2", JSON.stringify({ analytics: true, ads: false }));
     insert.mockClear();
     globalThis.gtag = vi.fn() as never;
     vi.useFakeTimers();

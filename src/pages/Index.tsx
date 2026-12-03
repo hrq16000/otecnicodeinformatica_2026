@@ -42,7 +42,16 @@ const Index = () => {
     };
     const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => number })
       .requestIdleCallback;
-    const idleId = ric ? ric(prefetch) : window.setTimeout(prefetch, 1200);
+    let idleId: number | undefined;
+    let delay: number | undefined;
+    const schedulePrefetch = () => {
+      // Esperar os recursos iniciais e não disputar a rede do hero no mobile.
+      delay = window.setTimeout(() => {
+        idleId = ric ? ric(prefetch) : window.setTimeout(prefetch, 0);
+      }, 1600);
+    };
+    if (document.readyState === "complete") schedulePrefetch();
+    else window.addEventListener("load", schedulePrefetch, { once: true });
 
     const id = window.setTimeout(() => {
       import("@/lib/analytics").then(({ trackPageView }) => trackPageView("/", "Home"));
@@ -51,8 +60,12 @@ const Index = () => {
       window.clearTimeout(id);
       const cic = (window as unknown as { cancelIdleCallback?: (h: number) => void })
         .cancelIdleCallback;
-      if (ric && cic) cic(idleId);
-      else window.clearTimeout(idleId);
+      window.removeEventListener("load", schedulePrefetch);
+      window.clearTimeout(delay);
+      if (idleId !== undefined) {
+        if (ric && cic) cic(idleId);
+        else window.clearTimeout(idleId);
+      }
     };
   }, []);
 

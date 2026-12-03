@@ -83,6 +83,7 @@ import {
   getDetailsFields,
   getIdentityFields,
   getPricingRules,
+  getSymptomLabel,
   getStepName,
   getSteps,
   getTermsForAnswers,
@@ -104,6 +105,17 @@ import {
   firstMissingStep,
 } from "@/lib/funnel/chatBridge";
 
+
+import { buildDiagnosisMessage, readTriageLead, suggestedSymptomId } from "../../js/funnel-bridge.js";
+
+function withDiagnosisPrefix(a: TriageAnswers, origin: string, message: string) {
+  if (origin !== CHAT_LOCATION || typeof window === "undefined" || a.equipment !== "pc" || isBusiness(a)) return message;
+  const lead = readTriageLead(window);
+  if (!lead || suggestedSymptomId(lead.servicoId) !== a.symptom) return message;
+  const rules = getPricingRules(a);
+  const prefix = buildDiagnosisMessage(lead, { symptomLabel: getSymptomLabel(a), estimate: rules.minPrice, route: rules.route });
+  return prefix ? `${prefix}\n\n${message}` : message;
+}
 
 const WA_HOSTS = ["wa.me", "api.whatsapp.com"];
 // O catálogo usa somente estes sete ícones. Importar `* as Icons` fazia o
@@ -245,12 +257,12 @@ export const WhatsAppFunnel = () => {
   // Prévia da mensagem (mesmo builder do envio; id definitivo é gerado no submit).
   const previewMessage = useMemo(
     () =>
-      buildWhatsAppMessage(
+      withDiagnosisPrefix(answers, originLocation, buildWhatsAppMessage(
         answers,
         "—",
         typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : undefined,
-      ),
-    [answers],
+      )),
+    [answers, originLocation],
   );
   // Ciência dos critérios de aceite/recusa da categoria (Rodada 3X).
   const [criteriosOk, setCriteriosOk] = useState(false);
@@ -592,7 +604,7 @@ export const WhatsAppFunnel = () => {
   // Global click interception for any WhatsApp anchor.
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (submittingRef.current) return;
+      if (submittingRef.current || e.defaultPrevented) return;
       const target = e.target as HTMLElement | null;
       const a = target?.closest("a") as HTMLAnchorElement | null;
       if (!a) return;
@@ -861,7 +873,7 @@ export const WhatsAppFunnel = () => {
       const triageId = makeTriageId();
       const originUrl =
         typeof window !== "undefined"
-          ? `${window.location.origin}${window.location.pathname}${window.location.search}`
+          ? `${window.location.origin}${window.location.pathname}`
           : undefined;
       trackFunnelQualification({
         nome: answers.fields.nome,
@@ -870,10 +882,8 @@ export const WhatsAppFunnel = () => {
         sintoma: catalogSymptom(answers),
         categoria: answers.equipment,
         modalidade: rules.route,
-        triageId,
-        originUrl: originLocation === CHAT_LOCATION ? window.location.pathname : originUrl,
       });
-      const base = buildWhatsAppMessage(answers, triageId, originUrl);
+      const base = withDiagnosisPrefix(answers, originLocation, buildWhatsAppMessage(answers, triageId, originUrl));
       const logistica =
         rules.route === "coleta" && coleta.faixa
           ? [
@@ -900,7 +910,7 @@ export const WhatsAppFunnel = () => {
           waMessage: finalMessage,
         });
       } catch (err) {
-        console.warn("[triage] submission insert failed", err);
+        console.warn("[triage] submission insert failed");
         trackFunnelBlocked("insert_failed", answers.equipment);
       }
 
@@ -1354,6 +1364,10 @@ export const WhatsAppFunnel = () => {
                       <div className="text-xs leading-snug">
                         <p className="font-semibold text-foreground">Triagem completa</p>
                         <p className="mt-0.5 text-foreground/70">Confira o resumo e agende pelo WhatsApp.</p>
+                        <p className="mt-2 text-foreground">
+                          Suas respostas ficam nesta aba para retomar a triagem. Ao confirmar, tentamos registrar os dados da solicitação para acompanhamento antes de abrir o WhatsApp. A abertura não confirma o recebimento nem o início do atendimento.{" "}
+                          <a href="/politica-de-privacidade" className="underline focus-visible:ring-2 focus-visible:ring-ring">Política de privacidade</a>.
+                        </p>
                       </div>
                     </div>
 

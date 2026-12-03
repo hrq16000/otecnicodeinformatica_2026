@@ -7,7 +7,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 import { LEGACY_TOKENS } from "./lib/site-env.mjs";
 
-const ROOTS = ["index.html", "src", "public", "dist", "docs"].filter((p) => existsSync(p));
+const ROOTS = ["index.html", "src", "api", "js", "public", "dist", "docs"].filter((p) => existsSync(p));
 const ROOT_MARKDOWN = readdirSync(".")
   .filter((entry) => extname(entry).toLowerCase() === ".md")
   .filter((entry) => statSync(entry).isFile());

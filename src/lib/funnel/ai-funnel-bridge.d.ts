@@ -12,6 +12,7 @@ export function publishCompletedTriage(
   extraction: ChatExtraction,
   transcript: string,
   diagnostic?: DiagnosticoIa,
+  source?: "ia" | "local",
 ): CompletedChatResult | null;
 export function installAiFunnelBridge(
   onCompleted: (result: CompletedChatResult, restored: boolean) => void,

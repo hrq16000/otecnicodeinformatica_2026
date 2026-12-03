@@ -1,9 +1,9 @@
 # O Técnico de Informática — status de execução
 
-**Atualizado:** 30/11/2026  
+**Atualizado:** 02/12/2026
 **Repositório:** `hrq16000/otecnicodeinformatica_2026`  
 **Branch oficial:** `main`  
-**HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
+**HEAD consultado:** `384affb3d31fe139b33b19b32c0bbeb7ed5c13ba`
 
 ## Feito / integrado
 - **PR #463 — padrão anti-site genérico:** MERGED em `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`. Alterações documentais em `AGENTS.md` e `docs/skills/ANTI_GENERIC_EXPERIENCE.md`; Security, CI e gates locais SUCCESS. As referências TasteSkill, Transitions.dev e React Bits estão documentadas. Isso não equivale a implementação visual no runtime.
@@ -129,3 +129,10 @@
 - **Similaridade:** #496 integrada, último relatório homologado 100 locais indexáveis, 4950 pares, máximo 0,427; 69 introduções/2346 pares máximo 0,120 vs 0,400, cruzado 0,069/206 páginas. Nenhum limiar reduzido. #497 editorial monitor 10C e #508 governança ainda bloqueados por LCP 4573/4634 ms >3500 ms em Curitiba; validar em base atual um por vez. Não importar delta obsoleto de CI, nem confundir diagnóstico com execução agendada aprovada.
 - **Matriz remanescente (11):** #503 necessita correção/validação de HEAD reconciliado; #497 necessita correção/validação de monitor editorial; #508 necessita correção/validação (Lighthouse vermelho); #460 necessita correção, candidata a substituição parcial por #505/#508 só após prova integral; #429 necessita correção seletiva dos cinco artigos, sem hunks CI legados; #447/#484/#489/#493/#501/#512 necessitam reconciliação F2 e checks próprios, sem fechamento prematuro (#484 tem CI histórico verde mas depende de reconciliação; #512 empilhada em #501). Preservar PRs ativas. A matriz não autoriza integrar com checks pendentes/cancelados.
 - **Checkpoint:** `OTI-F4-PR503-RECONCILIADA-BACKLOG11-20261202`. Não emitir código master OK/0 rodadas antes do fechamento íntegro.
+
+## 02/12/2026 — Reconciliação do diagnóstico híbrido (issue #543)
+- **Base:** main `384affb3` (inclui PR #542). A PR #544 não deve ser integrada diretamente: seus gates oficiais de build e verify passaram, porém 12 dos E2E falharam (88 passaram; 4 pulados) e a Home mobile excedeu o LCP (3.574 ms vs. 3.500 ms). Run [46950746939](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/46950746939).
+- **Feito nesta rodada:** preservar o chat e a máquina de triagem da #542; reconciliar os CTAs contextuais e seu fallback SSR, consentimento e telemetria sem texto livre; endpoint `api/diagnostico.js` com catálogo fechado, adapter 1,8 s e fallback local; evento e chave de sessão `triage_lead` minimizados, integração com o modal e revisão; aviso factual de persistência; carregamento abaixo da dobra adiado; spec dedicada nas três larguras e Chromium/Firefox/WebKit. A chave de sessão canônica `triage_data` permanece para recuperação do rascunho e não é exportada à telemetria; WhatsApp só recebe a mensagem confirmada. Não alterar href público com texto do chat.
+- **Validado localmente:** TypeScript e 1.135 testes (83 arquivos); `npm run verify`: 37/37, inclusive security (anon e payloads sintéticos), brand-isolation, trust-claims, ai-images e PII. Inventário de afirmações regenerado; `npm run build` concluiu com avisos de tamanho de chunks. Sem ativar IA externa nem configurar chave. A confirmação dos gates do HEAD final é responsabilidade do CI.
+- **Em andamento:** branch `fix/home-triage-publish-reconciliation-20261203`, issue #543; `deploy:check` em execução no momento do registro. O launcher Chromium local não tem executável instalado, e o CDN do Playwright recusou o download. A matriz e Lighthouse seguem obrigatórios; sem alterar orçamento nem tornar falhas opcionais.
+- **Pendente / no-go:** validar os três comandos no HEAD final, matriz E2E, A11y, LCP/TBT com baseline, smoke do preview Lovable do projeto correto e confirmação do manifesto público após publicação. Lovable retornou erro de acesso/listagem nesta rodada; manifesto público observado `9e9f4bb`. Sem merge/deploy efetuado nesta rodada, sem contato real via WhatsApp. Ativação externa de IA condicionada a limite distribuído, configuração servidor e homologação. Rollback após eventual publicação: reverter somente o commit integrado, recompilar e homologar a última versão válida.

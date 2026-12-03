@@ -17,6 +17,7 @@ function eventsOf(name: string): Record<string, unknown>[] {
 describe("trackCTAClick — dedup de lead por sessão", () => {
   beforeEach(() => {
     sessionStorage.clear();
+    localStorage.setItem("lgpd_consent_v2", JSON.stringify({ analytics: true, ads: false }));
     (window as any).gtag = vi.fn();
   });
 

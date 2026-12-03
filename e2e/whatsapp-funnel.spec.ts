@@ -4,7 +4,10 @@ const HOME = "/";
 const UTM_QS = "?utm_source=ci&utm_medium=cpc&utm_campaign=triage_v5_e2e&gclid=CI_GCLID_777";
 
 async function installGtagSpy(page: Page) {
+  await page.context().route("https://www.googletagmanager.com/**", route => route.abort());
+  await page.context().route("https://*.google-analytics.com/**", route => route.abort());
   await page.addInitScript(() => {
+    localStorage.setItem("lgpd_consent_v2", JSON.stringify({ analytics: true, ads: false, ts: new Date().toISOString(), version: "2026-08-08" }));
     (window as unknown as { __gtagCalls: unknown[][] }).__gtagCalls = [];
     (window as unknown as { dataLayer: unknown[] }).dataLayer = [];
     (window as unknown as { gtag: (...a: unknown[]) => void }).gtag = function (...args: unknown[]) {
@@ -50,12 +53,15 @@ test.describe("Entrada editorial da triagem", () => {
       await context.route("https://wa.me/**", (route) => { external++; return route.fulfill({ status: 204 }); });
       const response = await request.get(article + UTM_QS);
       expect(response.status()).toBe(200);
-      expect(await response.text()).not.toMatch(/href="https:\/\/wa\.me\//i);
+      const html = await response.text();
+      expect(html.includes('data-wa-funnel="required"')).toBe(true);
+      expect(/href="https:\/\/wa\.me\//i.test(html)).toBe(true);
       await page.goto(article + UTM_QS);
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
       const reject = page.getByRole("button", { name: /^Recusar$/i });
       if (await reject.isVisible().catch(() => false)) await reject.click();
-      const entry = page.locator(`button[data-cta-location="${location}"]`);
+      const entry = page.locator(`[data-wa-funnel="required"][data-cta-location="${location}"]`);
+      await expect(entry).toHaveAttribute("href", /^#triagem-cta=/);
       await expect(entry).toHaveAttribute("data-wa-message", /Contexto:/);
       const origin = page.url();
       await entry.click();
@@ -76,7 +82,7 @@ test.describe("Entrada editorial da triagem", () => {
     await page.route("**/assets/*.js", async (route) => { await hold; await route.continue(); });
     try {
       await page.goto(article + UTM_QS, { waitUntil: "commit" });
-      const entry = page.locator('button[data-cta-location="header_agendar"]');
+      const entry = page.locator('[data-wa-funnel="required"][data-cta-location="header_agendar"]');
       await expect(entry).toBeVisible();
       expect(await page.locator("html").getAttribute("data-hydrated")).not.toBe("1");
       const preset = await entry.getAttribute("data-wa-message");

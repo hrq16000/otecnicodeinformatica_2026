@@ -2,6 +2,7 @@
  * Thin browser adapter. The catalog, selected service, fields, proposal and
  * final submission remain owned by chatBridge/WhatsAppFunnel, not by DOM writes.
  */
+import { DIAGNOSIS_EVENT, installFunnelBridge, readTriageLead, syncInlineForm } from "../../../js/funnel-bridge.js";
 import { getTriageWhatsappNumber } from "./triageConfig";
 import {
   clearChatResult,
@@ -22,8 +23,15 @@ export const AI_FUNNEL_CONFIG = Object.freeze({
 });
 
 /** Publish without exposing the transcript in the event, URL or analytics. */
-export function publishCompletedTriage(extraction, transcript, diagnostic) {
-  const result = saveChatResult(extraction, transcript, diagnostic);
+export function publishCompletedTriage(extraction, transcript, diagnostic, source = "ia") {
+  const result = saveChatResult({ ...extraction, diagnosisSource: source }, transcript, diagnostic);
+  if (result) {
+    installFunnelBridge(window);
+    const urgency = { baixa: "Baixa", media: "Média", alta: "Alta", critica: "Crítica" }[extraction.estimatedUrgency];
+    window.dispatchEvent(new CustomEvent(DIAGNOSIS_EVENT, {
+      detail: { servicoId: extraction.category, urgencia: urgency, source },
+    }));
+  }
   if (result)
     window.dispatchEvent(
       new CustomEvent(AI_FUNNEL_CONFIG.event, {
@@ -68,6 +76,7 @@ export function continueTriage(extraction, transcript) {
         saved.category === extraction.category));
   const result = useSaved ? saved.extraction : extraction;
   if (!result) return false;
+  syncInlineForm(window, readTriageLead(window));
   openFunilComChat(result, transcript || (useSaved ? saved.description : ""));
   return true;
 }

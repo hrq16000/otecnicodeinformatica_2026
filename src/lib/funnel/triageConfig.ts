@@ -37,7 +37,7 @@ export const PRICING = {
   remotoValor: commercialConfig.remoteSupport.priceLabel,
   remotoTempo: `${commercialConfig.remoteSupport.maxResolutionMinutes} minutos`,
   remotoObs: commercialConfig.remoteSupport.billingRule,
-  visita: `${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel}`,
+  visita: `A partir de ${commercialConfig.presentialVisit.startingPriceLabel} para até ${commercialConfig.presentialVisit.startingTimeLabel}; ${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel}`,
   visitaObs: commercialConfig.presentialVisit.billingRule,
   visitaDeslocamento: commercialConfig.presentialVisit.travelPolicy,
   coletaMin: commercialConfig.collection.minimumLabel,
