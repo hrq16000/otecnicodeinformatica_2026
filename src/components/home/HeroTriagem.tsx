@@ -126,7 +126,7 @@ export const HeroTriagem = () => {
             />
           </div>
 
-          {/* Uma única cena: fotografia licenciada e núcleo vetorial/canvas já existente. */}
+          {/* Uma única cena, secundária ao H1/triagem: não disputar a primeira pintura com texto e estilos. */}
           <figure className="oti-home-premium__scene">
             <picture>
               <source
@@ -140,8 +140,8 @@ export const HeroTriagem = () => {
                 alt="Exemplo de ambiente de diagnóstico e manutenção de computadores"
                 width={1024}
                 height={735}
-                loading="eager"
-                fetchPriority="high"
+                loading="lazy"
+                fetchPriority="low"
                 decoding="async"
               />
             </picture>

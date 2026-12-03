@@ -141,7 +141,7 @@ export const Footer = ({ editorialContext }: { editorialContext?: string } = {})
         <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.35fr_repeat(5,minmax(0,1fr))]">
           <div className="space-y-4">
             <div className="inline-flex w-fit rounded-md bg-white/95 px-2 py-1">
-              <img alt={brandConfig.logoAlt} className="h-auto max-h-12 w-auto max-w-[190px] object-contain" src={brandConfig.logo} width="200" height="45" />
+              <img alt={brandConfig.logoAlt} className="h-auto max-h-12 w-auto max-w-[190px] object-contain" src={brandConfig.logo} width="200" height="45" loading="lazy" decoding="async" />
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-white/80">
               {brandConfig.brandName} — assistência técnica em informática para notebooks,
