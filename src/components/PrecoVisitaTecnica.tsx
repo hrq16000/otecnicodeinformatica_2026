@@ -7,7 +7,7 @@ import {
   isColetaCategory,
   CATEGORIAS_COLETA_SLUGS,
 } from "@/lib/coletaConfig";
-import { VALOR_VISITA_INICIAL_LABEL, TEMPO_VISITA_INICIAL_LABEL, VALOR_VISITA_LABEL, TEMPO_VISITA_LABEL, REGRA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO } from "@/lib/precosConfig";
+import { VALOR_VISITA_INICIAL_LABEL, TEMPO_VISITA_INICIAL_LABEL, HORARIO_NORMAL_LABEL, REGRA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO } from "@/lib/precosConfig";
 
 interface PrecoVisitaTecnicaProps {
   tipo: "padrao" | "coleta";
@@ -49,7 +49,7 @@ export const PrecoVisitaTecnica = ({ tipo, className = "", showLink = true, comp
   return (
     <div className={`${className}`}>
       <span className={`${compact ? "text-sm" : "text-base"} text-foreground font-medium`}>
-        Visita técnica presencial a partir de <span className="text-accent font-bold">{VALOR_VISITA_INICIAL_LABEL}</span> para até {TEMPO_VISITA_INICIAL_LABEL}; opção estendida de {TEMPO_VISITA_LABEL} por {VALOR_VISITA_LABEL}.
+        Visita técnica presencial a partir de <span className="text-accent font-bold">{VALOR_VISITA_INICIAL_LABEL}</span> para até {TEMPO_VISITA_INICIAL_LABEL}, no horário normal ({HORARIO_NORMAL_LABEL}).
       </span>
       <p className={`${compact ? "text-xs" : "text-sm"} text-muted-foreground mt-0.5`}>
         {REGRA_VISITA_PRESENCIAL} {POLITICA_DESLOCAMENTO} Peças e materiais não inclusos.

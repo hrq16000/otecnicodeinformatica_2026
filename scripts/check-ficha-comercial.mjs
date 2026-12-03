@@ -21,12 +21,17 @@ const componente = read("src/components/servico/FichaComercialServico.tsx");
 const servicoCore = read("src/pages/servicos/ServicoCore.tsx");
 
 // 1 — todo slug core precisa de ficha
-const slugs = [...core.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*\{/gm)].map((m) => m[1]);
-const fichaSlugs = [...ficha.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*ficha\(/gm)].map((m) => m[1]);
+const slugs = [...core.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*\{/gm)].map(
+  (m) => m[1],
+);
+const fichaSlugs = [
+  ...ficha.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*ficha\(/gm),
+].map((m) => m[1]);
 for (const s of slugs) {
   if (!fichaSlugs.includes(s)) errors.push(`Serviço sem ficha comercial: ${s}`);
 }
-if (!slugs.length) errors.push("Nenhum slug de serviço encontrado em servicosCore.ts");
+if (!slugs.length)
+  errors.push("Nenhum slug de serviço encontrado em servicosCore.ts");
 
 // 2 — campos obrigatórios presentes no modelo e renderizados
 const CAMPOS = [
@@ -40,18 +45,23 @@ const CAMPOS = [
   "limitacoes",
 ];
 for (const campo of CAMPOS) {
-  if (!ficha.includes(campo)) errors.push(`Campo obrigatório ausente no modelo: ${campo}`);
-  if (!componente.includes(campo)) errors.push(`Campo obrigatório não renderizado: ${campo}`);
+  if (!ficha.includes(campo))
+    errors.push(`Campo obrigatório ausente no modelo: ${campo}`);
+  if (!componente.includes(campo))
+    errors.push(`Campo obrigatório não renderizado: ${campo}`);
 }
 for (const s of fichaSlugs) {
-  const bloco = ficha.split(`${s.includes("-") ? `"${s}"` : s}: ficha(`)[1] ?? "";
+  const bloco =
+    ficha.split(`${s.includes("-") ? `"${s}"` : s}: ficha(`)[1] ?? "";
   const corpo = bloco.slice(0, bloco.indexOf("}),"));
   if (!/incluso:\s*\[/.test(corpo)) errors.push(`${s}: sem "incluso"`);
   if (!/limitacoes:\s*\[/.test(corpo)) errors.push(`${s}: sem "limitacoes"`);
 }
 
 // 3 — preços só podem vir da fonte única
-const precoLiterais = [...ficha.matchAll(/R\$\s?[\d.]+,\d{2}/g)].map((m) => m[0]);
+const precoLiterais = [...ficha.matchAll(/R\$\s?[\d.]+,\d{2}/g)].map(
+  (m) => m[0],
+);
 if (precoLiterais.length) {
   errors.push(
     `Preço escrito à mão em fichaComercial.ts (use precosConfig): ${[...new Set(precoLiterais)].join(", ")}`,
@@ -59,13 +69,16 @@ if (precoLiterais.length) {
 }
 for (const token of [
   "VALOR_VISITA_LABEL",
-  "VALOR_PACOTE_2H_LABEL",
+  "REGRA_HORARIOS_ATENDIMENTO",
+  "TEMPO_VISITA_LABEL",
   "VALOR_COLETA_MINIMO_LABEL",
   "REGRA_CANCELAMENTO",
   "NOTA_VISITA_AVULSA",
 ]) {
-  if (!precos.includes(`export const ${token}`)) errors.push(`Fonte única sem ${token}`);
-  if (!ficha.includes(token)) errors.push(`Ficha não consome ${token} da fonte única`);
+  if (!precos.includes(`export const ${token}`))
+    errors.push(`Fonte única sem ${token}`);
+  if (!ficha.includes(token))
+    errors.push(`Ficha não consome ${token} da fonte única`);
 }
 if (!componente.includes("fichaComercialDoServico")) {
   errors.push("Componente não lê a ficha da fonte única");
@@ -98,7 +111,10 @@ for (const linha of fichaCode.split("\n")) {
 }
 
 if (errors.length) {
-  console.error("❌ check:ficha-comercial falhou:\n" + errors.map((e) => ` - ${e}`).join("\n"));
+  console.error(
+    "❌ check:ficha-comercial falhou:\n" +
+      errors.map((e) => ` - ${e}`).join("\n"),
+  );
   process.exit(1);
 }
 console.log(

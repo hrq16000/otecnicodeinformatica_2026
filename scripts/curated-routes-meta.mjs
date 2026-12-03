@@ -453,13 +453,12 @@ const BASE_ROUTES = [
   {
     path: "/precos-e-politicas",
     title: "Preços e Políticas | O Técnico de Informática",
-    description:
-      "Preços e políticas do atendimento de informática em Curitiba: mão de obra a partir de R$ 99,99, valor após avaliação e regras claras sobre peças, prazos e dados.",
+    description: `Preços de informática em Curitiba: atendimento normal a partir de ${commercialConfig.attendanceRates.normal.priceLabel} por até ${commercialConfig.attendanceRates.normal.unitMinutes} min, das ${commercialConfig.attendanceRates.normal.windowLabel}; demais horários sob condições específicas.`,
     blocos: [
       {
         titulo: "Como o valor do atendimento é definido",
         paragrafos: [
-          `O suporte remoto custa ${commercialConfig.remoteSupport.priceLabel} e só é cobrado quando o problema compatível é resolvido em até ${commercialConfig.remoteSupport.maxResolutionMinutes} minutos; se não resolver, a sessão termina sem cobrança. A visita técnica presencial custa ${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel} no endereço, sem promessa de solução universal. Coleta e entrega seguem mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}. Peças, componentes, licenças, deslocamento excedente e serviços adicionais são informados e aprovados antes da execução.`,
+          `Normal: ${commercialConfig.remoteSupport.billingRule} ${commercialConfig.presentialVisit.billingRule} Coleta e entrega seguem mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}. ${commercialConfig.pricingDisclaimer}`,
           "Quatro fatores pesam no resultado: a causa real confirmada no diagnóstico, o modelo e o estado do equipamento, a necessidade de bancada e ferramenta específica, e a disponibilidade de peça compatível. Um mesmo sintoma — o computador que não liga, por exemplo — pode terminar em uma verificação simples de alimentação ou em um reparo de placa, e cobrar o mesmo pelos dois seria injusto com quem tem o caso mais leve.",
           "Peças, componentes, licenças e materiais são sempre tratados à parte da mão de obra e só são adquiridos após a sua autorização. Nada além do que foi combinado é executado sem aprovação. Se o caminho técnico mudar durante o serviço, você é avisado antes, não depois.",
         ],
@@ -507,10 +506,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/contato",
-    title:
-      "Contato | O Técnico de Informática | Atendimento a partir de R$ 99,99",
+    title: "Contato | O Técnico de Informática | Curitiba e RMC",
     description:
-      "Fale com técnico de informática em Curitiba pelo WhatsApp. Atendimento hoje para PC, notebook, vírus, formatação e SSD a partir de R$ 99,99.",
+      "Fale com técnico de informática em Curitiba pelo WhatsApp. Atendimento para PC, notebook, vírus, formatação e SSD conforme triagem, orçamento e disponibilidade.",
   },
   {
     path: "/tecnico-informatica-curitiba",
@@ -803,7 +801,7 @@ const BASE_ROUTES = [
         paragrafos: [
           "A coleta e entrega está inclusa no valor do reparo quando o serviço é aprovado. A taxa mínima pré-aprovada dessa modalidade é de R$ 299,99, e ela existe porque envolve deslocamento em duas pontas, transporte com responsabilidade sobre o equipamento e ocupação de bancada.",
           "Estimativa gratuita somente via WhatsApp: pelo relato do sintoma conseguimos indicar o cenário provável e a faixa de trabalho, mas valor preciso só existe com compromisso, depois que o equipamento é aberto e testado. Preferimos dizer isso antes a inventar um número por telefone e corrigir depois.",
-          "Se você desistir após o diagnóstico, paga apenas o valor do diagnóstico, R$ 99,99, e agendamos a devolução do equipamento no mesmo estado em que foi recebido, com os acessórios registrados na coleta. As regras completas de pagamento e emissão de nota fiscal estão descritas na página de preços e políticas.",
+          `O cancelamento segue a condição da coleta: ${commercialConfig.collection.cancellationRule} Qualquer cobrança e devolução seguem as condições aprovadas; os acessórios são conferidos na entrega.`,
         ],
       },
       {
@@ -850,8 +848,7 @@ const BASE_ROUTES = [
       },
       {
         pergunta: "E se eu desistir após o diagnóstico?",
-        resposta:
-          "Você paga apenas o valor do diagnóstico (R$ 99,99) e agendamos a devolução do equipamento.",
+        resposta: `Aplicam-se as condições da coleta: ${commercialConfig.collection.cancellationRule} A cobrança e a devolução seguem o contrato aprovado.`,
       },
     ],
   },

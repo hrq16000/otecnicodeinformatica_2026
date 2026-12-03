@@ -27,8 +27,6 @@ export const MODALITIES = Object.freeze({
 
 export const VISIT_OPTIONS = Object.freeze({
   [commercialConfig.presentialVisit.startingMinutes]:
-    "Até " + commercialConfig.presentialVisit.startingTimeLabel,
-  [commercialConfig.presentialVisit.maxMinutes]:
     commercialConfig.presentialVisit.timeLabel,
 });
 
@@ -212,10 +210,7 @@ export function validateLead(raw = {}) {
   const visitMinutes = modality === "visita" ? Number(raw.visitMinutes) : null;
   if (
     modality === "visita" &&
-    ![
-      commercialConfig.presentialVisit.startingMinutes,
-      commercialConfig.presentialVisit.maxMinutes,
-    ].includes(visitMinutes)
+    visitMinutes !== commercialConfig.presentialVisit.startingMinutes
   ) {
     errors.visitMinutes = "Selecione o escopo de tempo da visita.";
   }
@@ -255,13 +250,6 @@ export function calculateQuickQuote(input = {}) {
     input.visitMinutes === c.presentialVisit.startingMinutes
   ) {
     value = c.presentialVisit.startingPriceValue;
-    conditions =
-      c.presentialVisit.billingRule + " " + c.presentialVisit.travelPolicy;
-  } else if (
-    input.modality === "visita" &&
-    input.visitMinutes === c.presentialVisit.maxMinutes
-  ) {
-    value = c.presentialVisit.priceValue;
     conditions =
       c.presentialVisit.billingRule + " " + c.presentialVisit.travelPolicy;
   } else if (input.modality === "coleta") {
@@ -379,10 +367,8 @@ export function createLeadDraft(context, storage, now = Date.now) {
       modality,
       visitMinutes:
         modality === "visita" &&
-        [
-          commercialConfig.presentialVisit.startingMinutes,
-          commercialConfig.presentialVisit.maxMinutes,
-        ].includes(Number(raw.visitMinutes))
+        Number(raw.visitMinutes) ===
+          commercialConfig.presentialVisit.startingMinutes
           ? Number(raw.visitMinutes)
           : null,
       remoteCompatible: modality === "remoto" && raw.remoteCompatible === true,

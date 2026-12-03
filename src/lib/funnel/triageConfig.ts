@@ -33,11 +33,11 @@ export const STORAGE_KEY = `triage_state_${TRIAGE_VERSION}`;
 // ─────────────────────────────────────────────────────────────
 export const PRICING = {
   minGeral: commercialConfig.minPriceLabel,
-  remoto: `${commercialConfig.remoteSupport.priceLabel} se resolvido em até ${commercialConfig.remoteSupport.maxResolutionMinutes} minutos`,
+  remoto: `A partir de ${commercialConfig.remoteSupport.priceLabel} se resolvido em até ${commercialConfig.remoteSupport.maxResolutionMinutes} minutos (${commercialConfig.attendanceRates.normal.windowLabel})`,
   remotoValor: commercialConfig.remoteSupport.priceLabel,
   remotoTempo: `${commercialConfig.remoteSupport.maxResolutionMinutes} minutos`,
   remotoObs: commercialConfig.remoteSupport.billingRule,
-  visita: `${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel}`,
+  visita: `A partir de ${commercialConfig.presentialVisit.startingPriceLabel} por ${commercialConfig.presentialVisit.timeLabel}`,
   visitaObs: commercialConfig.presentialVisit.billingRule,
   visitaDeslocamento: commercialConfig.presentialVisit.travelPolicy,
   coletaMin: commercialConfig.collection.minimumLabel,

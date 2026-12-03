@@ -209,7 +209,7 @@ describe("PJ recorrente — verdade comercial", () => {
     expect(msg).not.toMatch(/or[çc]amento fechado/i);
   });
 
-  it("PJ avulso com visita informa R$ 199,99 por até 2 horas", () => {
+  it("PJ avulso com visita informa a entrada normal e a janela", () => {
     const avulso: TriageAnswers = {
       ...recorrente,
       business: {
@@ -221,7 +221,9 @@ describe("PJ recorrente — verdade comercial", () => {
       },
     };
     const msg = buildWhatsAppMessage(avulso, "T-TESTE");
-    expect(msg).toMatch(/R\$ 199,99 por até 2 horas/);
+    expect(msg).toContain("A partir de R$ 99,99 por até 20 minutos (10h–17h)");
+    expect(msg).not.toContain("R$ 199,99");
+    expect(msg).not.toContain("2 horas");
     expect(msg).not.toMatch(/or[çc]amento fechado/i);
   });
 
