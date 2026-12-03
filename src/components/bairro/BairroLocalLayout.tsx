@@ -1,3 +1,5 @@
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -15,7 +17,8 @@ import { bairroAncora, isNoindex } from "@/lib/localIndexPolicy";
 import { FastHeader } from "@/components/FastHeader";
 import { Footer } from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { siteConfig, whatsappLink, absoluteUrl } from "@/lib/siteConfig";
+import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { MODALIDADES_ATENDIMENTO } from "@/lib/cidadesData";
 import { servicoByPath, type BairroLocalData } from "@/lib/bairrosData";
@@ -35,7 +38,12 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
   const ancora = bairroAncora(data.slug);
   const cidade = ancora?.cidade ?? data.cidade ?? CIDADE_PADRAO.cidade;
   const cidadePath = ancora?.parent ?? CIDADE_PADRAO.parent;
-  const waHref = whatsappLink(data.whatsappMessage);
+  const routeCity = ancora?.cidade ?? data.cidade;
+  const heroEntry = createPortalEntry({
+    surface: "neighborhood", route: path, ctaLocation: "bairro_hero",
+    title: `Atendimento no bairro ${data.nome}`, intent: "triage",
+    suggestedArea: routeCity ? { city: routeCity, uf: "PR", neighborhood: data.nome } : undefined,
+  });
 
   useEffect(() => {
     trackPageView(path, data.h1);
@@ -165,12 +173,14 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
               <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
                 {data.introducaoLocal[0]}
               </p>
-              <div className="mt-8">
+              <div className="mt-5 min-w-0 max-w-3xl text-left">
+                <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
+              </div>
+              <div data-ai-entry-slot="neighborhood" className="mt-8 min-w-0">
                 <a
-                  href={waHref}
+                  {...portalCta(heroEntry)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cta-location="bairro_hero"
                   data-wa-source="whatsapp_cta"
                   data-city={cidade}
                   data-neighborhood={data.nome}
@@ -489,10 +499,9 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
               </p>
               <div className="mt-7">
                 <a
-                  href={waHref}
+                  {...portalCta({ ...heroEntry, ctaLocation: "bairro_final" })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cta-location="bairro_final"
                   data-wa-source="whatsapp_cta"
                   data-city={cidade}
                   data-neighborhood={data.nome}

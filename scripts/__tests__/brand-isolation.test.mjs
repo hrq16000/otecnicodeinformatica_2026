@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+
+const gate = fileURLToPath(new URL("../check-brand-isolation.mjs", import.meta.url));
+const number = "5541997452053";
+const source = "src/lib/config/eutBridge.ts";
+const sourceText = `export const config = { triagemWhatsApp: "${number}" };\n`;
+const chunk = `const config = {triagemWhatsApp:"${number}"};\n`;
+
+function run(files) {
+  const root = mkdtempSync(join(tmpdir(), "oti-brand-gate-"));
+  try {
+    for (const [path, content] of Object.entries({ [source]: sourceText, ...files })) {
+      const output = join(root, path);
+      mkdirSync(dirname(output), { recursive: true });
+      writeFileSync(output, content);
+    }
+    return spawnSync(process.execPath, [gate], { cwd: root, encoding: "utf8" });
+  } finally { rmSync(root, { recursive: true, force: true }); }
+}
+describe("brand isolation: explicit network bridge", () => {
+  it("accepts only the dedicated bridge once per target", () => {
+    expect(run({"dist/client/assets/eutBridge-abc123.js": chunk, "dist/server/_ssr/eutBridge-def456.mjs": chunk}).status).toBe(0);
+  });
+  it.each(["dist/client/assets/Index-abc123.js", "dist/client/assets/index-abc123.js", "dist/server/_ssr/legacyRouteElements-abc123.mjs", "src/components/home/Other.tsx"])("blocks the identifier outside the dedicated bridge: %s", path => {
+    expect(run({[path]: chunk}).status).toBe(1);
+  });
+  it("blocks duplicated contact inside separate bridge chunks and multiple source lines", () => {
+    expect(run({"dist/client/assets/eutBridge-abc123.js": chunk, "dist/client/assets/eutBridge-def456.js": chunk}).status).toBe(1);
+    expect(run({[source]: sourceText + sourceText}).status).toBe(1);
+  });
+  it("rejects another legacy identifier even in the dedicated chunk", () => {
+    expect(run({"dist/client/assets/eutBridge-abc123.js": chunk + "const domain = 'tecnico.curitiba.br';\n"}).status).toBe(1);
+  });
+});

@@ -4,11 +4,11 @@ import { FastHeader } from "@/components/FastHeader";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { HeroTriagem } from "@/components/home/HeroTriagem";
 import { ContextosBento } from "@/components/home/ContextosBento";
+import { PerformanceSimulator } from "@/components/cinematic/PerformanceSimulator";
 import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { FaixaFotografica } from "@/components/home/FaixaFotografica";
 import { HomeFaqSsr } from "@/components/home/HomeFaqSsr";
 import { EncontreSuaSolucao } from "@/components/home/EncontreSuaSolucao";
-import { DiagnosticoIa } from "@/components/home/DiagnosticoIa";
 import { CondicoesAtendimento } from "@/components/home/CondicoesAtendimento";
 
 
@@ -93,9 +93,9 @@ const Index = () => {
         </section>
 
         <ContextosBento />
+        <PerformanceSimulator />
         <WaterCoolerTecnico variant="home" />
         <EncontreSuaSolucao />
-        <DiagnosticoIa />
         <CondicoesAtendimento />
         <FaixaFotografica />
         {/* FAQ no HTML servido: paridade obrigatória com o FAQPage JSON-LD. */}

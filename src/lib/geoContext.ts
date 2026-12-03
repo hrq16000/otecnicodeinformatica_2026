@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 // GEO CONTEXTO (uso interno)
 // 1) Aproximação por IP (cidade/UF) logo no carregamento.
-// 2) Após 3s, pede localização precisa e refina cidade + bairro.
+// 2) Localização precisa somente após ação explicitamente autorizada.
 // Regra: se não houver confiança, NÃO exibir nada. Melhor ocultar
 // do que errar. O valor é usado apenas para pré-sugerir campos.
 // ─────────────────────────────────────────────────────────────
@@ -33,17 +33,10 @@ let current: GeoContext | null = null;
 const listeners = new Set<(g: GeoContext | null) => void>();
 
 function read(): GeoContext | null {
-  if (current) return current;
-  try {
-    const raw = sessionStorage.getItem(KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as GeoContext;
-    if (!parsed?.at || Date.now() - parsed.at > TTL) return null;
-    current = parsed;
-    return parsed;
-  } catch {
-    return null;
-  }
+  if (current && Date.now() - current.at <= TTL) return current;
+  current = null;
+  try { sessionStorage.removeItem(KEY); } catch { /* unavailable */ }
+  return null;
 }
 
 function write(next: GeoContext) {
@@ -51,11 +44,8 @@ function write(next: GeoContext) {
   // Nunca rebaixa confiança (ex.: IP não sobrescreve CEP, GPS ou escolha manual).
   if (prev && CONFIANCA[next.source] < CONFIANCA[prev.source]) return;
   current = next;
-  try {
-    sessionStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    /* noop */
-  }
+  // Location remains in memory; do not persist a visitor’s location.
+  try { sessionStorage.removeItem(KEY); } catch { /* unavailable */ }
   listeners.forEach((fn) => fn(next));
 }
 
@@ -156,7 +146,9 @@ async function reverseGeocode(lat: number, lng: number): Promise<GeoContext | nu
 }
 
 /** Pede localização precisa (só se ainda não houver permissão negada). */
-export async function requestPreciseLocation(): Promise<GeoContext | null> {
+export async function requestPreciseLocation(authorized = false): Promise<GeoContext | null> {
+  // Legacy automatic callers must not trigger a browser permission prompt.
+  if (!authorized) return null;
   if (typeof navigator === "undefined" || !navigator.geolocation) return null;
   if (read()?.source === "precise") return read();
   try {
@@ -178,4 +170,118 @@ export async function requestPreciseLocation(): Promise<GeoContext | null> {
   const geo = await reverseGeocode(pos.coords.latitude, pos.coords.longitude);
   if (geo) write(geo);
   return geo;
+}
+
+// Localidade de atendimento escrita pelo visitante. Não usa IP, GPS,
+// busca externa ou inferência do modelo. Cobertura limitada ao catálogo local.
+import { CURITIBA_BAIRROS_NOMES, CIDADES_RMC_NOMES } from "./bairrosSelect";
+import type { EntryLocality, EntryPrivateAddress } from "./funnel/entryContract";
+import type { ServiceRoute } from "./funnel/triageConfig";
+import { normalizeEntryText } from "./funnel/entryPrivacy";
+
+const municipalityIds: Record<string, string> = {
+  Curitiba: "4106902",
+  "Almirante Tamandaré": "4100400",
+  "Araucária": "4101804",
+  "Campina Grande do Sul": "4104006",
+  "Campo Largo": "4104204",
+  "Campo Magro": "4104253",
+  Colombo: "4105805",
+  "Fazenda Rio Grande": "4107652",
+  Pinhais: "4119152",
+  Piraquara: "4119509",
+  "Quatro Barras": "4120804",
+  "São José dos Pinhais": "4125506",
+};
+const cities = ["Curitiba", ...CIDADES_RMC_NOMES];
+const UFS = "ac al ap am ba ce df es go ma mt ms mg pa pb pr pe pi rj rn rs ro rr sc sp se to".split(" ");
+const localityNormalize = (value: string) => normalizeEntryText(value)
+  .replace(/\b(?:em|no|na)\s+/g, " ")
+  .replace(/(?:^|[,/])\s*(?:cidade|municipio|estado|uf)\s+/g, " ")
+  .replace(/\bbairro\s+(?!alto(?:\s*[,/]|\s+curitiba\b|$))/g, "")
+  .replace(/parana/g, "pr").replace(/[,/–-]/g, " ").replace(/\s+/g, " ").trim();
+const cityByName = (value: string) => cities.find(city => normalizeEntryText(city) === value);
+const neighborhoodByName = (value: string) =>
+  CURITIBA_BAIRROS_NOMES.find(bairro => normalizeEntryText(bairro) === value);
+
+function resolveLocality(city: string, neighborhood?: string): EntryLocality {
+  return { city, uf: "PR", ibge: municipalityIds[city], ...(neighborhood ? { neighborhood } : {}),
+    label: neighborhood ? `${neighborhood}, ${city}` : `${city}, PR` };
+}
+
+/** Strict canonical label adapter used by LocalidadeInput and the bridge. */
+export function validateEntryLocality(value: unknown): EntryLocality | undefined {
+  if (!value || typeof value !== "object") return;
+  const v = value as Partial<EntryLocality>;
+  const city = cities.find(item => item === v.city);
+  if (!city || v.uf !== "PR" || v.ibge !== municipalityIds[city]) return;
+  if (v.neighborhood && (city !== "Curitiba" || !CURITIBA_BAIRROS_NOMES.includes(v.neighborhood))) return;
+  return resolveLocality(city, v.neighborhood);
+}
+
+export function parseExplicitLocality(text: string): { locality?: EntryLocality; localityPending: boolean } {
+  const normalized = normalizeEntryText(text.slice(0, 7200));
+  const fragments: string[] = [];
+  // A geographic name in a product, provider, route or question is not an assertion.
+  const assertion = /(?:^|[.!;\n,]\s*|\bmas\s+)(?:(?:moro|estou|resido|fico|sou|atendimento\s+(?:sera|deve ser))\s+(?:em|no|na|de|do|da)\s+|(?:localidade|bairro|cidade|municipio|uf|estado)\s*:\s*|bairro\s+(?!alto(?:\s*[,/]|\s+curitiba\b|$)))([^.!?;\n]+)(?=$|[.!?;\n])/g;
+  for (const m of normalized.matchAll(assertion)) {
+    if (normalized[m.index! + m[0].length] === "?") continue;
+    const fragment = m[1].split(/\s+(?:mas|e\s+(?:preciso|quero|gostaria|meu|minha|o|a)|para\s+(?:atender|conserto))\b/)[0];
+    fragments.push(fragment.split(/,\s*(?:(?:rua|avenida|travessa|alameda|rodovia)\s+|cep\s*:)/)[0]);
+  }
+  // Standalone canonical answers and address-free "Bairro, Cidade, UF".
+  for (const line of normalized.split(/[.!;\n]/)) {
+    const v = localityNormalize(line);
+    if (cityByName(v) || neighborhoodByName(v) || cities.some(c => UFS.some(uf => v === normalizeEntryText(c) + " " + uf)) ||
+        CURITIBA_BAIRROS_NOMES.some(b => v === normalizeEntryText(b) + " curitiba" || v === normalizeEntryText(b) + " curitiba pr")) {
+      fragments.push(line);
+    }
+  }
+  if (!fragments.length) return { localityPending: false };
+  if (/\bnao\s+(?:moro|estou|resido|fico|sou)\s+(?:em|no|na|de|do|da)\b/.test(normalized)) return { localityPending: true };
+  const foundCities = new Set<string>();
+  const foundNeighborhoods = new Set<string>();
+  let conflict = false;
+  for (const fragment of fragments) {
+    let remaining = localityNormalize(fragment);
+    const uf = remaining.split(" ").filter(word => UFS.includes(word));
+    if (uf.some(code => code !== "pr")) conflict = true;
+    remaining = remaining.replace(/\bpr\b/g, "").trim();
+    // Consume complete catalog names; prefer the longest match.
+    const matchingCities = cities.filter(city => {
+      const name = normalizeEntryText(city);
+      return remaining === name || remaining.startsWith(name + " ") || remaining.endsWith(" " + name);
+    }).sort((a,b) => b.length-a.length);
+    const city = matchingCities[0];
+    if (city) {
+      foundCities.add(city);
+      const name = normalizeEntryText(city);
+      remaining = remaining.startsWith(name) ? remaining.slice(name.length).trim() : remaining.slice(0, -name.length).trim();
+    }
+    const neighborhood = neighborhoodByName(remaining);
+    if (neighborhood) foundNeighborhoods.add(neighborhood);
+    else if (remaining) conflict = true;
+  }
+  if (conflict || foundCities.size !== 1 || foundNeighborhoods.size > 1) return { localityPending: true };
+  const city = [...foundCities][0];
+  const neighborhood = [...foundNeighborhoods][0];
+  if (neighborhood && city !== "Curitiba") return { localityPending: true };
+  return { locality: resolveLocality(city, neighborhood), localityPending: false };
+}
+
+/** Only an explicitly written full street/number is eligible, never inferred.
+ * No lookup or address enrichment; syntax validation, not deliverability. */
+export function parsePrivateAddress(text: string, route?: ServiceRoute): EntryPrivateAddress | undefined {
+  if (route !== "visita" && route !== "coleta") return;
+  const matches = [...text.slice(0, 7200).matchAll(/\b((?:rua|avenida|travessa|alameda|rodovia)\s+[\p{L}][\p{L} .'-]{1,79}?)\s*,?\s+(?:n[º°o.]?\s*)?(\d{1,6}[a-z]?)(?=\s*[,.;!?\n]|\s*$)/giu)];
+  if (matches.length !== 1) return;
+  const [, street, number] = matches[0];
+  const postalCodes = [...text.matchAll(/\bcep\s*:?\s*(\d{5}-?\d{3})\b/gi)];
+  if (postalCodes.length > 1) return;
+  const complements = [...text.matchAll(/\bcomplemento\s*:\s*([\p{L}\d][\p{L}\d ./-]{0,39})(?=[,;!?\n]|$)/giu)];
+  if (complements.length > 1) return;
+  return { street: street.trim(), number,
+    ...(postalCodes[0] ? { postalCode: postalCodes[0][1].replace(/^(\d{5})(\d{3})$/, "$1-$2") } : {}),
+    ...(complements[0] ? { complement: complements[0][1].trim().replace(/\.$/, "") } : {}),
+  };
 }

@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 
 interface ProximosPassosProps {
   waHref: string;
+  /** Public contextual message; optional for existing editorial consumers. */
+  waMessage?: string;
   onCta?: () => void;
   ctaLocation?: string;
   passos?: string[];
@@ -24,6 +26,7 @@ const ATALHOS_PADRAO = [
 
 export const ProximosPassos = ({
   waHref,
+  waMessage,
   onCta,
   ctaLocation = "proximos_passos",
   passos = PASSOS_PADRAO,
@@ -43,7 +46,7 @@ export const ProximosPassos = ({
     </ol>
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
       <Button asChild size="lg" className="min-h-14">
-        <a href={waHref} onClick={onCta} data-cta-location={ctaLocation}>
+        <a href={waHref} onClick={onCta} data-cta-location={ctaLocation} data-wa-funnel={waMessage ? "required" : undefined} data-wa-message={waMessage}>
           <MessageCircle className="mr-2 h-5 w-5" /> Descrever meu caso agora
         </a>
       </Button>

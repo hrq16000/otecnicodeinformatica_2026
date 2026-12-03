@@ -1,0 +1,89 @@
+import { describe, expect, it, vi } from "vitest";
+import { parseExplicitLocality, parsePrivateAddress, requestPreciseLocation } from "../geoContext";
+import { resolveEntry } from "./entryExtraction";
+import { technicalPrompt } from "./entryPrivacy";
+
+describe("F1 parser — localidade determinística", () => {
+  it.each([
+    ["Notebook lento. Estou no Água Verde, em Curitiba, PR, e preciso nesta semana.", "Água Verde, Curitiba"],
+    ["Moro em São José dos Pinhais, PR", "São José dos Pinhais, PR"],
+    ["Localidade: Pinhais", "Pinhais, PR"],
+    ["Curitiba, PR", "Curitiba, PR"],
+    ["Batel, Curitiba", "Batel, Curitiba"],
+    ["Moro em Curitiba. Bairro: Batel", "Batel, Curitiba"],
+    ["Bairro Alto, Curitiba", "Bairro Alto, Curitiba"],
+    ["Sou de Curitiba, PR", "Curitiba, PR"],
+    ["Moro em Curitiba, Rua Exemplo, 123.", "Curitiba, PR"],
+  ])("%s", (text, label) => expect(parseExplicitLocality(text)).toMatchObject({ localityPending: false, locality: { label, uf: "PR" } }));
+
+  it.each([
+    "Moro em Campo Largo, PI",
+    "Curitiba, SP",
+    "Moro no Batel, em Pinhais, PR",
+    "Estou em Curitiba. Moro em Colombo",
+    "Bairro: Centro",
+    "Estou no Rio de Janeiro, RJ",
+    "Moro no Centro, em Curitiba. Bairro: Batel",
+  ])("não atribui %s", text => expect(parseExplicitLocality(text)).toEqual({ localityPending: true }));
+
+  it("não confunde contexto de página ou menção com localização", () => {
+    expect(parseExplicitLocality("Estou procurando técnico de Curitiba")).toEqual({ localityPending: false });
+    expect(parseExplicitLocality("Vocês atendem em Curitiba?")).toEqual({ localityPending: false });
+  });
+
+  it("endereço somente para visita/coleta, com rua e número explícitos", () => {
+    const text = "Rua Exemplo, 123. CEP: 80000-000.";
+    expect(parsePrivateAddress(text, "remoto")).toBeUndefined();
+    expect(parsePrivateAddress(text, "orientacao")).toBeUndefined();
+    expect(parsePrivateAddress(text, "coleta")).toEqual({ street: "Rua Exemplo", number: "123", postalCode: "80000-000" });
+    expect(parsePrivateAddress("Rua Exemplo", "visita")).toBeUndefined();
+    expect(parsePrivateAddress("Rua Exemplo, 123. Rua Outra, 456.", "visita")).toBeUndefined();
+  });
+
+  it("não solicita GPS sem ação autorizada", async () => {
+    const getCurrentPosition = vi.fn();
+    vi.stubGlobal("navigator", { geolocation: { getCurrentPosition } });
+    try {
+      expect(await requestPreciseLocation()).toBeNull();
+      expect(getCurrentPosition).not.toHaveBeenCalled();
+    } finally { vi.unstubAllGlobals(); }
+  });
+});
+
+describe("F1 classificação canônica e privacidade", () => {
+  it("PF/PJ não se misturam e janela explícita não é severidade", () => {
+    const result = resolveEntry("Preciso de suporte recorrente para minha empresa. Sem pressa.", {});
+    expect(result.technical).toMatchObject({ customerType: "business", business: { "biz-intent": "recorrente", "biz-engagement": "recurring_evaluation" }, urgency: "sem-pressa", modality: "orientacao" });
+    expect(result.technical.equipment).toBeUndefined();
+  });
+  it("não inventa modalidade de PC sem funcionamento e não liga é coleta", () => {
+    expect(resolveEntry("Computador lento", {}).technical.modality).toBeUndefined();
+    expect(resolveEntry("Notebook não liga", {}).technical.modality).toBe("coleta");
+    expect(resolveEntry("Notebook liga normalmente e preciso instalar um programa", {}).technical.modality).toBe("remoto");
+  });
+  it("não substitui confirmado por modelo, relato, preset nem severidade comercial", () => {
+    const result = resolveEntry("TV sem som. Preciso nesta semana.", { equipment: "pc", symptom: "virus-lentidao", liga: "liga-normal", urgency: "sem-pressa" }, { equipment: "tv", symptom: "sem-som", urgencia: "alta" });
+    expect(result.technical).toMatchObject({ equipment: "pc", symptom: "virus-lentidao", fields: { liga: "liga-normal" }, urgency: "sem-pressa", modality: "visita" });
+    expect(result.provenance.equipment).toEqual({ source: "confirmed", confirmed: true });
+  });
+  it("não decide entre dois equipamentos", () => {
+    expect(resolveEntry("Meu notebook e a TV não ligam", {}, { equipment: "pc" }).technical.equipment).toBeUndefined();
+  });
+  it("projeção fechada não transmite dados privados nem texto livre ao gateway", () => {
+    const prompt = technicalPrompt("Notebook lento. Nome: Pessoa Exemplo. Rua Particular, 123. CPF 123.456.789-00. senha: secreto. pessoa@exemplo.invalid. Curitiba. https://exemplo.invalid/privado.");
+    expect(prompt).toContain("notebook lento");
+    for (const token of ["pessoa", "exemplo", "particular", "123", "secreto", "curitiba", "privado"]) expect(prompt).not.toContain(token);
+  });
+});
+
+describe("F1 locality conflicts and address", () => {
+  it("UF explicit in separate statement overrides no catalog fact", () => {
+    expect(parseExplicitLocality("Moro em Curitiba. UF: SP")).toEqual({ localityPending: true });
+  });
+  it("complemento explícito não é inferido", () => {
+    expect(parsePrivateAddress("Rua Exemplo, 123. Complemento: apto 2; CEP: 80000-000.", "visita")).toMatchObject({ complement: "apto 2", postalCode: "80000-000" });
+  });
+  it("não trata uma negação de lentidão como sintoma explícito", () => {
+    expect(resolveEntry("Notebook não está lento", {}).technical.symptom).toBeUndefined();
+  });
+});

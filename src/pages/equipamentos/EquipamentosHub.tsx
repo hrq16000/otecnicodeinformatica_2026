@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
@@ -12,6 +14,11 @@ const PATH = "/equipamentos";
 const TITLE = "Equipamentos atendidos: notebook, PC, impressora e roteador | O Técnico de Informática";
 const DESCRIPTION =
   "Entre pelo equipamento: notebook, desktop, impressora ou roteador. Cada página mostra os sintomas mais comuns, o que é verificado na avaliação e a modalidade indicada.";
+
+const entry = createPortalEntry({
+  surface: "hub", route: PATH, ctaLocation: "equipamentos_hub_hero",
+  title: "Equipamentos atendidos", intent: "triage", examples: ["Meu notebook não carrega", "A impressora não imprime", "O roteador perde conexão"],
+});
 
 /** Hub do cluster EQUIPAMENTOS: entrada por aparelho, ligando sintoma → solução. */
 const EquipamentosHub = () => {
@@ -42,6 +49,8 @@ const EquipamentosHub = () => {
           mais frequentes por equipamento, o que é verificado na avaliação técnica, o que evitar
           antes do atendimento e qual modalidade resolve — remoto, visita ou coleta.
         </p>
+
+        <PortalEntry entry={entry} />
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {CLUSTER_EQUIPAMENTOS.map((e) => (

@@ -1,0 +1,35 @@
+/* OTI Home — technical workbench, using the recovery page's navy/mint palette.
+   Static circuitry keeps the composer quiet and the first paint deterministic. */
+.oti-home-entry__stage {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #31545d;
+  border-radius: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: radial-gradient(ellipse at 85% 0%, #17464b 0%, transparent 57%), #0b2733;
+  color: #f3f8f6;
+  min-width: 0;
+}
+.oti-home-entry__stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: linear-gradient(90deg, #8fd1c315 1px, transparent 1px), linear-gradient(#8fd1c315 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(100deg, transparent 30%, #000 100%);
+  pointer-events: none;
+  content: "";
+}
+.oti-home-entry__stage h1 { color: #f3f8f6; }
+.oti-home-entry__intro, .oti-home-entry__caption, .oti-home-entry__catalog-label { color: #c2d8d4; }
+.oti-home-entry__kicker { color: #b5e4d7; }
+.oti-home-entry__side { min-width: 0; background: #102e38; border-color: #4b7779; }
+.oti-home-entry__caption { border-color: #4b7779; }
+.oti-home-entry__caption strong { color: #f3f8f6; }
+.oti-home-entry__stage a { color: #b5e4d7; }
+.oti-home-entry__stage a:focus-visible { outline: 3px solid #f2c792; outline-offset: 3px; }
+.oti-home-entry__stage :where(.oti-entry) { box-shadow: none; border-color: #588a86; }
+@media (min-width: 1024px) {
+  .oti-home-entry__stage { grid-template-columns: minmax(0, 1.38fr) minmax(0, .62fr); align-items: center; }
+}

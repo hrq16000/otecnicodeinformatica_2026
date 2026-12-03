@@ -1,0 +1,146 @@
+[
+  {
+    "width": 390,
+    "surface": "home",
+    "status": 200,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "1e-05s",
+    "logo": null,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "surface": "404",
+    "status": 404,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "0s",
+    "logo": true,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "surface": "500",
+    "status": 500,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "0s",
+    "logo": true,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "surface": "home",
+    "status": 200,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "1e-05s",
+    "logo": null,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "surface": "404",
+    "status": 404,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "0s",
+    "logo": true,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "surface": "500",
+    "status": 500,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "0s",
+    "logo": true,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "surface": "home",
+    "status": 200,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "1e-05s",
+    "logo": null,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "surface": "404",
+    "status": 404,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "0s",
+    "logo": true,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "surface": "500",
+    "status": 500,
+    "keyboard": true,
+    "submit": true,
+    "overflow": {
+      "page": 0,
+      "composer": 0
+    },
+    "reduced": "0s",
+    "logo": true,
+    "hydrationFailed": null,
+    "axe": [],
+    "errors": []
+  }
+]

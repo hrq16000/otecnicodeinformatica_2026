@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
+import { useEffect, useMemo } from "react";
 import { Link, useLocation, useParams } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, MessageCircle, XCircle } from "lucide-react";
 import { PageSEO } from "@/components/PageSEO";
@@ -14,7 +16,6 @@ import { ServicosCorrelatos } from "@/components/informatica/ServicosCorrelatos"
 import { AtlasPonteProblema } from "@/components/informatica/AtlasPonteProblema";
 import { ProximosPassos } from "@/components/informatica/ProximosPassos";
 import InterlinksContextuais from "@/components/problemas/InterlinksContextuais";
-import { TriagemContexto } from "@/components/problemas/TriagemContexto";
 import NotFound from "@/pages/NotFound";
 import {
   RespostaRapida,
@@ -35,7 +36,6 @@ import {
   buildProblemaWaHref,
   buildProblemaWaFallbackHref,
   rotuloEvento,
-  type ContextoTriagem,
 } from "@/lib/problemasWaTemplates";
 import { useScrollBucket } from "@/hooks/useScrollBucket";
 import { useFaqSectionDepth } from "@/hooks/useFaqSectionDepth";
@@ -190,7 +190,6 @@ const ClusterProblemaPage = () => {
     SLOT_PRIORITY.page,
   );
 
-  const [contexto, setContexto] = useState<ContextoTriagem>({});
   const rolagem = useScrollBucket();
   // Mesma variante do A/B durante toda a navegação (localStorage + cookie).
   const variante = useVarianteWa();
@@ -202,14 +201,13 @@ const ClusterProblemaPage = () => {
    * (conversão por sessão, com variante e sintoma) — alimenta /admin/experimento-wa.
    */
   const registrarWa = (ctx: { secao: string }) => {
-    const rotulo = rotuloEvento({ ...contexto, sintoma: sintomaSlug, secao: ctx.secao, rolagem, variante });
+    const rotulo = rotuloEvento({ sintoma: sintomaSlug, secao: ctx.secao, rolagem, variante });
     trackCTAClick("whatsapp", rotulo);
     trackWaClick(rotulo, {
       variant: `msg_${variante}_cta_${varianteBotao}`,
       servico: sintomaSlug,
       cta_position: `problema_${ctx.secao}`,
       utm_medium: "cta",
-      bairro: contexto.bairro ?? null,
     });
   };
 
@@ -219,13 +217,12 @@ const ClusterProblemaPage = () => {
   const waHref = useMemo(
     () =>
       buildProblemaWaHref(baseMsg, {
-        ...contexto,
         sintoma: sintomaSlug,
         secao: "topo",
         rolagem,
         variante,
       }),
-    [baseMsg, contexto, sintomaSlug, rolagem, variante],
+    [baseMsg, sintomaSlug, rolagem, variante],
   );
 
   const faqIds = useMemo(
@@ -239,10 +236,19 @@ const ClusterProblemaPage = () => {
   });
 
   if (!dados) return <NotFound />;
+  const entry = createPortalEntry({
+    surface: "problem", route: dados.path, ctaLocation: "cluster_problema_topo",
+    title: dados.titulo, intent: "triage",
+    examples: [`Estou com este problema: ${dados.titulo}`, "O sintoma aparece de forma intermitente"],
+  });
+  const ctaFor = (location: string, href: string, detail?: string) =>
+    portalCta({ ...entry, ctaLocation: location,
+      message: detail ? `${entry.message}\nContexto editorial: ${detail}` : entry.message }, href);
+
 
   /**
-   * CTA contextual por seção: mensagem pré-preenchida (sintoma + equipamento +
-   * bairro + urgência) e link com UTM/identificadores de rota, seção e rolagem,
+   * CTA contextual por seção: intenção pública e link de fallback com
+   * UTM/identificadores de rota, seção e rolagem,
    * para atribuição precisa no GA4/Google Ads.
    *
    * O microcopy, o rótulo e a POSIÇÃO do bloco vêm do experimento cta_1/cta_2
@@ -261,7 +267,7 @@ const ClusterProblemaPage = () => {
   }) => {
     const copy = copyCta(secao, varianteBotao);
     if (copy.posicao !== quando) return null;
-    const ctx = { ...contexto, sintoma: sintomaSlug, secao, rolagem, complemento: mensagem, variante };
+    const ctx = { sintoma: sintomaSlug, secao, rolagem, complemento: mensagem, variante };
     return (
     <div
       className={`${quando === "antes" ? "mb-6" : "mt-6"} flex flex-col gap-3 rounded-xl border border-border bg-secondary/30 p-5 sm:flex-row sm:items-center sm:justify-between animate-fade-in`}
@@ -269,7 +275,7 @@ const ClusterProblemaPage = () => {
       <p className="text-sm leading-relaxed text-muted-foreground">{copy.texto}</p>
       <Button asChild className="shrink-0 transition-transform duration-200 hover:-translate-y-0.5">
         <a
-          href={buildProblemaWaHref(baseMsg, ctx)}
+          {...ctaFor(`problema_${secao}`, buildProblemaWaHref(baseMsg, ctx), mensagem)}
           onClick={() => registrarWa({ secao })}
           rel="noopener noreferrer"
           target="_blank"
@@ -327,7 +333,7 @@ const ClusterProblemaPage = () => {
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild size="lg">
             <a
-              href={waHref}
+              {...ctaFor("cluster_problema_topo", waHref)}
               onClick={() => trackCTAClick("whatsapp", "cluster_problema_topo")}
               rel="noopener noreferrer"
               target="_blank"
@@ -347,12 +353,11 @@ const ClusterProblemaPage = () => {
         <p className="mt-3 text-xs text-muted-foreground">
           Sem o aplicativo instalado?{" "}
           <a
-            href={buildProblemaWaFallbackHref(baseMsg, {
-              ...contexto,
+            {...ctaFor("cluster_problema_topo_web", buildProblemaWaFallbackHref(baseMsg, {
               sintoma: sintomaSlug,
               secao: "topo_web",
               rolagem,
-            })}
+            }))}
             onClick={() =>
               trackCTAClick("whatsapp", `problema_${sintomaSlug}_topo_web`)
             }
@@ -365,7 +370,7 @@ const ClusterProblemaPage = () => {
           com a mesma mensagem.
         </p>
 
-        <TriagemContexto valor={contexto} onChange={setContexto} />
+        <PortalEntry entry={entry} />
 
         {dados.foto && (
           <FotoLicenciadaImg slug={dados.foto} className="mt-8" />
@@ -517,7 +522,6 @@ const ClusterProblemaPage = () => {
               const rel = dados.relacionados[i % dados.relacionados.length];
               const ancora = `faq-${i + 1}`;
               const ctxFaq = {
-                ...contexto,
                 sintoma: sintomaSlug,
                 secao: ancora,
                 rolagem,
@@ -548,7 +552,7 @@ const ClusterProblemaPage = () => {
                       </Link>
                     )}
                     <a
-                      href={buildProblemaWaHref(baseMsg, ctxFaq)}
+                      {...ctaFor(`problema_${ancora}`, buildProblemaWaHref(baseMsg, ctxFaq), f.q)}
                       onClick={() => registrarWa({ secao: ancora })}
                       rel="noopener noreferrer"
                       target="_blank"
@@ -575,6 +579,7 @@ const ClusterProblemaPage = () => {
           />
           <ProximosPassos
             waHref={waHref}
+            waMessage={entry.message}
             ctaLocation="cluster_problema_passos"
             onCta={() => trackCTAClick("whatsapp", "cluster_problema_passos")}
           />
