@@ -1,5 +1,6 @@
 import { FotoLicenciadaImg } from "@/components/FotoLicenciadaImg";
 import { FOTOS_LICENCIADAS } from "@/lib/fotosLicenciadas";
+import "./home-editorial-motion.css";
 
 const DESTAQUES = [
   { slug: "bancada-tecnica", legenda: "Diagnóstico começa com o equipamento aberto e o defeito confirmado." },
