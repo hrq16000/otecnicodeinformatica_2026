@@ -15,6 +15,7 @@ import {
   CHAT_LOCATION,
   CHAT_RESULT_KEY,
   CHAT_SESSION_KEY,
+  clearChatResult,
   consumeChatIntent,
   openFunilComChat,
 } from "@/lib/funnel/chatBridge";
@@ -84,6 +85,7 @@ const openSpy = vi.fn();
 
 beforeEach(() => {
   vi.stubEnv("VITE_HOME_CHAT_ENABLED", "false");
+  clearChatResult();
   sessionStorage.clear();
   mock.server.mockReset().mockResolvedValue(result);
   mock.record.mockClear();
@@ -96,6 +98,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   consumeChatIntent();
+  clearChatResult();
   sessionStorage.clear();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
@@ -121,11 +124,14 @@ async function runDiagnostic() {
     expect(
       JSON.parse(sessionStorage.getItem(CHAT_RESULT_KEY) ?? "null"),
     ).toMatchObject({
-      description: relato,
-      diagnosis: result.nome,
-      category: result.servico,
+      extraction: {
+        diagnosis: result.nome,
+        category: result.servico,
+        equipment: "pc",
+      },
     }),
   );
+  expect(sessionStorage.getItem(CHAT_RESULT_KEY)).not.toContain(relato);
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(next);
   return screen.findByRole("dialog", {}, { timeout: 5000 });
@@ -240,7 +246,8 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(sessionStorage.getItem(CHAT_SESSION_KEY)).toBeNull();
     expect(
       JSON.parse(sessionStorage.getItem(CHAT_RESULT_KEY) ?? "null"),
-    ).toMatchObject({ description: relato });
+    ).toMatchObject({ extraction: { category: result.servico } });
+    expect(sessionStorage.getItem(CHAT_RESULT_KEY)).not.toContain(relato);
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(
       relato,
     );
@@ -311,7 +318,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(openSpy).not.toHaveBeenCalled();
   });
 
-  it("intenção guarda apenas dados na sessão, sem transcript no evento ou URL", () => {
+  it("intenção guarda o relato só em memória, sem transcript na sessão, evento ou URL", () => {
     const listen = vi.fn();
     window.addEventListener("wa-funnel:open", listen);
     try {
@@ -320,16 +327,7 @@ describe("Diagnóstico IA → modal canônico", () => {
         { equipment: "pc", diagnosis: result.nome, category: result.servico },
         relato,
       );
-      expect(
-        JSON.parse(sessionStorage.getItem(CHAT_SESSION_KEY)!),
-      ).toMatchObject({
-        extraction: {
-          equipment: "pc",
-          description: relato,
-          diagnosis: result.nome,
-          category: result.servico,
-        },
-      });
+      expect(sessionStorage.getItem(CHAT_SESSION_KEY)).toBeNull();
       expect(listen.mock.calls[0][0].detail).toEqual({
         location: CHAT_LOCATION,
       });

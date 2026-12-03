@@ -7,7 +7,11 @@ import {
   publishCompletedTriage,
   scrollToFunnelStep,
 } from "./ai-funnel-bridge.js";
-import { consumeChatIntent, readChatResult } from "./chatBridge";
+import {
+  clearChatResult,
+  consumeChatIntent,
+  readChatResult,
+} from "./chatBridge";
 
 const extraction = {
   equipment: "pc",
@@ -19,10 +23,12 @@ const extraction = {
   fields: { tipo: "notebook", liga: "nao-liga" },
 };
 beforeEach(() => {
+  clearChatResult();
   sessionStorage.clear();
 });
 afterEach(() => {
   consumeChatIntent();
+  clearChatResult();
   sessionStorage.clear();
   document.body.innerHTML = "";
   vi.unstubAllGlobals();
@@ -30,17 +36,13 @@ afterEach(() => {
 });
 
 describe("ai-funnel-bridge.js", () => {
-  it("persiste o evento externo, restaura após remontagem e abre apenas no continuar", () => {
+  it("persiste apenas o catálogo, restaura após remontagem e abre apenas no continuar", () => {
     const onCompleted = vi.fn();
     const unsubscribe = installAiFunnelBridge(onCompleted);
     const opened = vi.fn();
     window.addEventListener("wa-funnel:open", opened);
     try {
-      window.dispatchEvent(
-        new CustomEvent(AI_FUNNEL_CONFIG.event, {
-          detail: { extraction, transcriptResumido: extraction.description },
-        }),
-      );
+      publishCompletedTriage(extraction, extraction.description);
       expect(onCompleted).toHaveBeenCalledWith(
         expect.objectContaining({
           extraction: expect.objectContaining(extraction),
@@ -48,9 +50,14 @@ describe("ai-funnel-bridge.js", () => {
         false,
       );
       expect(JSON.parse(sessionStorage.getItem("triage_data")!)).toMatchObject({
-        category: extraction.category,
-        description: extraction.description,
+        extraction: {
+          category: extraction.category,
+          equipment: extraction.equipment,
+        },
       });
+      expect(sessionStorage.getItem("triage_data")).not.toContain(
+        extraction.description,
+      );
       expect(opened).not.toHaveBeenCalled();
       unsubscribe();
       const restored = vi.fn();
@@ -92,6 +99,57 @@ describe("ai-funnel-bridge.js", () => {
     } finally {
       window.removeEventListener(AI_FUNNEL_CONFIG.event, event);
     }
+  });
+
+  it("não persiste relato, campos pessoais ou resposta livre do modelo", () => {
+    const relato =
+      "Notebook não liga. Email: qa@example.invalid; tel (41) 99999-9999; CPF 123.456.789-00";
+    publishCompletedTriage(
+      {
+        ...extraction,
+        description: relato,
+        fields: {
+          ...extraction.fields,
+          nome: "Pessoa QA",
+          bairro: "Rua QA 123",
+        },
+        diagnosis: "Pessoa QA",
+      },
+      relato,
+      {
+        servico: "computador-nao-liga",
+        nome: "Pessoa QA",
+        href: "/servicos/computador-nao-liga",
+        motivo: "qa@example.invalid",
+        verificacaoSegura: "Rua QA 123",
+        modalidade: "coleta",
+        urgencia: "alta",
+      },
+    );
+    const raw = sessionStorage.getItem("triage_data")!;
+    expect(raw).not.toContain("qa@example.invalid");
+    expect(raw).not.toContain("99999-9999");
+    expect(raw).not.toContain("123.456.789-00");
+    expect(raw).not.toContain("Pessoa QA");
+    expect(raw).not.toContain("Rua QA");
+    expect(raw).not.toContain("description");
+    expect(continueTriage()).toBe(true);
+    expect(sessionStorage.getItem("wa-funnel:chat-intent:v1")).toBeNull();
+    expect(consumeChatIntent()?.description).toBe(
+      "Notebook não liga. Email: [email]; tel [telefone removido]; CPF [documento removido]",
+    );
+    // O reload perde a memória, mas restaura o snapshot da mesma aba.
+    clearChatResult();
+    sessionStorage.setItem("triage_data", raw);
+    const restored = readChatResult();
+    expect(restored?.description).toBe("");
+    expect(restored?.extraction.fields).toEqual({
+      tipo: "notebook",
+      liga: "nao-liga",
+    });
+    expect(restored?.extraction.equipment).toBe("pc");
+    expect(restored?.diagnostic?.nome).toBe("Computador não liga");
+    expect(restored?.diagnostic?.motivo).not.toContain("qa@example.invalid");
   });
 
   it("sem sessionStorage ainda permite continuação explícita pelo resultado vivo", () => {

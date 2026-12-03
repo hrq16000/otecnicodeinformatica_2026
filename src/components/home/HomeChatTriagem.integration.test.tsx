@@ -134,7 +134,9 @@ describe("Home: conversa curta, SSR e handoff", () => {
       expect(screen.getByText("Técnico Virtual IA")).toBeVisible();
       expect(screen.getByText("Online agora")).toBeVisible();
       expect(
-        screen.getByText("Olá! Descreva o que está acontecendo", { exact: false }),
+        screen.getByText("Olá! Descreva o que está acontecendo", {
+          exact: false,
+        }),
       ).toBeVisible();
       for (const name of [
         "Lentidão/Vírus",
@@ -172,16 +174,18 @@ describe("Home: conversa curta, SSR e handoff", () => {
       });
       expect(submit).toHaveBeenCalledTimes(2);
       expect((submit.mock.calls[0][0] as CustomEvent).detail).toEqual({
-        text: "Não liga",
+        source: "chat_ia",
       });
       expect((submit.mock.calls[1][0] as CustomEvent).detail).toEqual({
-        text: "Desde ontem, a luz do carregador não acende.",
+        source: "chat_ia",
       });
       expect(screen.getByRole("status")).toHaveTextContent("Digitando…");
       expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
 
       expect(aiSubmit).toHaveBeenCalledTimes(2);
-      expect((aiSubmit.mock.calls[0][0] as CustomEvent).detail).toEqual({ text: "Não liga" });
+      expect((aiSubmit.mock.calls[0][0] as CustomEvent).detail).toEqual({
+        source: "chat_ia",
+      });
       expect(completed).not.toHaveBeenCalled();
       await act(async () => complete(resultado));
       expect(completed).toHaveBeenCalledOnce();
@@ -192,10 +196,16 @@ describe("Home: conversa curta, SSR e handoff", () => {
         urgencia: "media",
         modalidade: "coleta",
         precoEstimado: `A partir de ${commercialConfig.collection.minimumLabel}`,
-        resumo: resultado.motivo,
+        resumo: "Diagnóstico preliminar. Confirme os dados no funil.",
       });
-      expect(screen.getByText(`A partir de ${commercialConfig.collection.minimumLabel}`)).toBeVisible();
-      expect(screen.getByRole("article", { name: "Diagnóstico preliminar" })).toBeVisible();
+      expect(
+        screen.getByText(
+          `A partir de ${commercialConfig.collection.minimumLabel}`,
+        ),
+      ).toBeVisible();
+      expect(
+        screen.getByRole("article", { name: "Diagnóstico preliminar" }),
+      ).toBeVisible();
       const cta = screen.getByRole("button", {
         name: "Continuar Atendimento com este Diagnóstico",
       });
@@ -241,8 +251,15 @@ describe("Home: conversa curta, SSR e handoff", () => {
       fireEvent.click(screen.getByRole("button", { name: "Não liga" }));
       const label = `A partir de ${commercialConfig.presentialVisit.startingPriceLabel}`;
       expect(await screen.findByText(label)).toBeVisible();
-      expect(screen.getByText("Modalidade sugerida: Visita técnica")).toBeVisible();
-      expect(screen.getByText(`Até ${commercialConfig.presentialVisit.startingTimeLabel} de atendimento inicial`, { exact: false })).toBeVisible();
+      expect(
+        screen.getByText("Modalidade sugerida: Visita técnica"),
+      ).toBeVisible();
+      expect(
+        screen.getByText(
+          `Até ${commercialConfig.presentialVisit.startingTimeLabel} de atendimento inicial`,
+          { exact: false },
+        ),
+      ).toBeVisible();
       expect(completed).toHaveBeenCalledOnce();
       expect((completed.mock.calls[0][0] as CustomEvent).detail).toMatchObject({
         modalidade: "visita",
@@ -255,10 +272,20 @@ describe("Home: conversa curta, SSR e handoff", () => {
 
   it("ignora evento de conclusão externo sem uma resposta viva", () => {
     render(<HomeChatTriagem analisar={vi.fn()} onFallback={vi.fn()} />);
-    act(() => window.dispatchEvent(new CustomEvent("ai:diagnostico-concluido", {
-      detail: { source: "chat_ia", servico: "Falso diagnóstico", precoEstimado: "R$ 1" },
-    })));
-    expect(screen.queryByRole("article", { name: "Diagnóstico preliminar" })).not.toBeInTheDocument();
+    act(() =>
+      window.dispatchEvent(
+        new CustomEvent("ai:diagnostico-concluido", {
+          detail: {
+            source: "chat_ia",
+            servico: "Falso diagnóstico",
+            precoEstimado: "R$ 1",
+          },
+        }),
+      ),
+    );
+    expect(
+      screen.queryByRole("article", { name: "Diagnóstico preliminar" }),
+    ).not.toBeInTheDocument();
     expect(consumeChatIntent()).toBeNull();
   });
 
@@ -307,7 +334,9 @@ describe("Home: conversa curta, SSR e handoff", () => {
       known: {},
     });
     expect(
-      screen.queryByRole("button", { name: "Continuar Atendimento com este Diagnóstico" }),
+      screen.queryByRole("button", {
+        name: "Continuar Atendimento com este Diagnóstico",
+      }),
     ).not.toBeInTheDocument();
     fireEvent.click(
       screen.getByRole("button", { name: "Voltar ao formulário" }),
