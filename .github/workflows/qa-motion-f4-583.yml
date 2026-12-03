@@ -1,0 +1,45 @@
+name: QA Motion F4 isolated matrix
+on:
+  push:
+    branches:
+      - qa/motion-f4-583-9a600750
+permissions:
+  contents: read
+jobs:
+  motion-layouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a600750407474eaa2514657055e35350ffbdb88
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global bun@1.4.2
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint:motion
+      - run: npm run build
+      - name: Start official SSR preview
+        run: bash scripts/start-ci-preview.sh
+      - name: Chromium — 390/768/1440, SSR, a11y
+        run: PW_BROWSER=chromium E2E_BASE_URL=http://localhost:8080 npx playwright test --config=playwright.ci.config.ts e2e/commercial-layout-motion.spec.ts --workers=2
+      - name: Firefox — 390/768/1440 and SSR
+        if: always()
+        run: PW_BROWSER=firefox E2E_BASE_URL=http://localhost:8080 npx playwright test --config=playwright.ci.config.ts e2e/commercial-layout-motion.spec.ts --workers=2
+      - name: WebKit — 390/768/1440 and SSR
+        if: always()
+        run: PW_BROWSER=webkit E2E_BASE_URL=http://localhost:8080 npx playwright test --config=playwright.ci.config.ts e2e/commercial-layout-motion.spec.ts --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-f4-matrix
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
