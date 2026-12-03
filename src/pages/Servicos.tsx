@@ -1,3 +1,5 @@
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { useEffect, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -24,7 +26,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExperienciaBadge } from "@/components/social-proof/ExperienciaBadge";
 import { GarantiaNotaFiscalPagamento } from "@/components/comercial/GarantiaNotaFiscalPagamento";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
-import { siteConfig, whatsappLink, absoluteUrl } from "@/lib/siteConfig";
+import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { SERVICOS_CORE } from "@/lib/servicosCore";
 import { ECOSSISTEMAS } from "@/lib/encontreSolucao";
@@ -165,8 +168,11 @@ const Servicos = () => {
   const matchesService = (slug: string) => !category || categoryFor(slug) === category;
   const serviceCount = CARDS.filter((card) => matchesService(card.slug)).length;
   const faqCount = FAQS.filter((item) => matchesCatalogFaq(item, faqQuery)).length;
-  const waMessage = "Olá! Gostaria de iniciar a triagem de um serviço de informática em Curitiba e região.";
-  const waHref = whatsappLink(waMessage);
+  const heroEntry = createPortalEntry({
+    surface: "services", route: "/servicos", ctaLocation: "servicos_hub_hero",
+    title: "Serviços de informática em Curitiba e região", intent: "triage",
+    coverage: "Curitiba e região",
+  });
   const handleCta = () => trackCTAClick("whatsapp", "servicos-hub");
 
   useJsonLdSlot(
@@ -210,7 +216,7 @@ const Servicos = () => {
           aria-hidden="true"
         />
         <div className="container relative z-10 mx-auto py-14 md:py-20">
-          <div className="max-w-3xl">
+          <div data-ai-entry-slot="services" className="min-w-0 max-w-3xl">
             <ExperienciaBadge tone="hero" suffix="Serviços em Curitiba" />
 
             <h1 className="mt-5 font-heading text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl">
@@ -221,15 +227,15 @@ const Servicos = () => {
               começa por uma triagem no WhatsApp: você descreve o problema, recebe orientação e o
               valor é aprovado antes de qualquer serviço.
             </p>
+            <div className="mt-5 min-w-0 max-w-3xl text-left">
+              <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
+            </div>
             <div className="mt-7">
               <a
-                href={waHref}
+                {...portalCta(heroEntry)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleCta}
-                data-cta-location="servicos_hub_hero"
-                data-wa-funnel="required"
-                data-wa-message={waMessage}
                 className={CTA_BASE}
               >
                 Iniciar atendimento no WhatsApp
@@ -479,13 +485,10 @@ const Servicos = () => {
             qualquer serviço.
           </p>
           <a
-            href={waHref}
+            {...portalCta({ ...heroEntry, ctaLocation: "servicos_hub_final" })}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleCta}
-            data-cta-location="servicos_hub_final"
-            data-wa-funnel="required"
-            data-wa-message={waMessage}
             className={`${CTA_BASE} mt-7`}
           >
             Iniciar atendimento no WhatsApp

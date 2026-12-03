@@ -30,7 +30,7 @@ import {
 } from "../triagemChat.functions";
 
 const input = (): TriagemChatInput => ({
-  mensagens: [{ role: "user", content: "Notebook com teclado falhando." }],
+  mensagens: [{ role: "user", content: "Notebook com comportamento estranho." }],
   known: {},
 });
 
@@ -93,9 +93,10 @@ describe("triagemChat — fronteira entre severidade técnica e janela comercial
         output: Promise.resolve(modelOutput(urgencia)),
       });
 
-      await expect(triagemChat({ data: input() })).rejects.toThrow(
-        "Não foi possível analisar agora. Revise os dados no funil e tente novamente.",
-      );
+      const result = await triagemChat({ data: input() });
+      expect(result).toMatchObject({ pronto: true, entrada: { status: "invalid-response" } });
+      expect(result.extracao.urgencia).toBeUndefined();
+      expect(result.extracao.urgency).toBeUndefined();
       expect(mocks.streamText).toHaveBeenCalledTimes(1);
     },
   );
@@ -117,9 +118,8 @@ describe("triagemChat — fronteira entre severidade técnica e janela comercial
     vi.stubEnv("LOVABLE_API_KEY", "   ");
 
     expect(await triagemChatDisponivel({ data: {} })).toBe(false);
-    await expect(triagemChat({ data: input() })).rejects.toThrow(
-      "Serviço de IA não configurado.",
-    );
+    const result = await triagemChat({ data: input() });
+    expect(result).toMatchObject({ pronto: true, entrada: { status: "unavailable" }, extracao: { equipment: "pc" } });
     expect(mocks.createOpenAI).not.toHaveBeenCalled();
     expect(mocks.responses).not.toHaveBeenCalled();
     expect(mocks.streamText).not.toHaveBeenCalled();

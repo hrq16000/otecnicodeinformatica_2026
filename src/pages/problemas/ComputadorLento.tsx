@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, Gauge, MessageCircle, ShieldCheck } from "lucide-react";
@@ -29,6 +31,10 @@ import { whatsappLink, absoluteUrl } from "@/lib/siteConfig";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 
 const PATH = "/problemas/computador-lento";
+const entry = createPortalEntry({
+  surface: "problem", route: PATH, ctaLocation: "problema_hero",
+  title: "Computador ou notebook lento", intent: "triage", examples: ["Meu computador demora para iniciar", "Os programas travam depois de alguns minutos"],
+});
 const TITLE = "Computador lento: causas, testes e quando SSD ou RAM ajudam";
 const DESCRIPTION =
   "Computador ou notebook lento? Veja como separar armazenamento, memória, temperatura e software antes de formatar ou fazer upgrade.";
@@ -240,8 +246,9 @@ const ComputadorLento = () => {
             antes de qualquer atendimento, quando SSD ou memória fazem diferença real, quando formatar resolve e em que
             momento investir no equipamento deixa de compensar.
           </p>
+          <PortalEntry entry={entry} />
           <Button asChild size="lg" className="min-h-14">
-            <a href={waHref} onClick={cta("hero")} data-cta-location="problema_hero">
+            <a {...portalCta({ ...entry, ctaLocation: "problema_hero" }, waHref)} onClick={cta("hero")}>
               <MessageCircle className="mr-2 h-5 w-5" /> Iniciar diagnóstico
             </a>
           </Button>
@@ -565,7 +572,7 @@ const ComputadorLento = () => {
             queda de energia ou instalação recente. Com isso a triagem indica a modalidade e o próximo passo.
           </p>
           <Button asChild size="lg" className="min-h-14">
-            <a href={waHref} onClick={cta("final")} data-cta-location="problema_final">
+            <a {...portalCta({ ...entry, ctaLocation: "problema_final" }, waHref)} onClick={cta("final")}>
               <MessageCircle className="mr-2 h-5 w-5" /> Iniciar diagnóstico
             </a>
           </Button>

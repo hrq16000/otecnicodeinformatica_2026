@@ -134,6 +134,7 @@ export function getIdentityFields(a: TriageAnswers): Field[] {
     ...QUALIFICATION_FIELDS,
     ...visible(eq.identityFields, a),
     eq.symptomField,
+    ...privateAddressFields(a),
   ];
 }
 
@@ -147,6 +148,24 @@ export function getDetailsFields(a: TriageAnswers): Field[] {
   if (ev) out.push(ev);
   out.push(...visible(eq.contextFields, a));
   return out;
+}
+
+
+/** Only expose the explicitly provided address if the selected route needs
+ * logistics. It stays editable and is never a required remote field. */
+function privateAddressFields(a: TriageAnswers): Field[] {
+  const route = determineServiceRoute(a);
+  return a.fields["private-address"] && (route === "visita" || route === "coleta")
+    ? [{ id: "private-address", type: "text", label: "Endereço informado (opcional)", required: false }]
+    : [];
+}
+
+export function removeUnneededAddress(a: TriageAnswers): TriageAnswers {
+  const route = determineServiceRoute(a);
+  if (!a.fields["private-address"] || route === "coleta" || route === "visita") return a;
+  const fields = { ...a.fields };
+  delete fields["private-address"];
+  return { ...a, fields };
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -184,6 +203,7 @@ export function getBusinessModalityFields(a: TriageAnswers): Field[] {
   return [
     { ...BUSINESS_FIELDS.modality, options },
     QUALIFICATION_BAIRRO,
+    ...privateAddressFields(a),
   ];
 }
 
@@ -403,6 +423,8 @@ function fieldComplete(a: TriageAnswers, f: Field): boolean {
   const v = fieldValue(a, f).trim();
   if (!v) return false;
   if (f.minLength && v.length < f.minLength) return false;
+  if (f.options) return (f.type === "multi" ? v.split(",").map(s => s.trim()) : [v])
+    .every(value => f.options?.some(option => option.value === value));
   return true;
 }
 
@@ -495,6 +517,7 @@ export function resetForEquipment(a: TriageAnswers, next: TriageAnswers["equipme
     fields: {
       ...(a.fields.nome ? { nome: a.fields.nome } : {}),
       ...(a.fields.bairro ? { bairro: a.fields.bairro } : {}),
+      ...(a.fields["private-address"] ? { "private-address": a.fields["private-address"] } : {}),
     },
   };
 }
@@ -513,6 +536,7 @@ export function resetForCustomerType(a: TriageAnswers, next: CustomerType): Tria
     fields: {
       ...(a.fields.nome ? { nome: a.fields.nome } : {}),
       ...(a.fields.bairro ? { bairro: a.fields.bairro } : {}),
+      ...(a.fields["private-address"] ? { "private-address": a.fields["private-address"] } : {}),
     },
   };
 }
@@ -593,6 +617,7 @@ export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
       rows.push({ label: "Descrição", value: a.business["biz-descricao"].trim() });
     }
     if (a.fields.bairro) rows.push({ label: "Bairro/cidade", value: a.fields.bairro });
+  if (privateAddressFields(a).length) rows.push({ label: "Endereço informado", value: a.fields["private-address"] });
     if (a.urgency) {
       const u = URGENCY_LABEL(a.urgency);
       if (u) rows.push({ label: "Urgência", value: u });
@@ -607,6 +632,7 @@ export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
 
   if (a.fields.nome) rows.push({ label: "Nome", value: a.fields.nome });
   if (a.fields.bairro) rows.push({ label: "Bairro/cidade", value: a.fields.bairro });
+  if (privateAddressFields(a).length) rows.push({ label: "Endereço informado", value: a.fields["private-address"] });
   if (eq) rows.push({ label: "Equipamento", value: eq.label });
 
 
@@ -778,6 +804,7 @@ export function normalizeAnswers(input: unknown): TriageAnswers {
       fields: {
         ...(fields.nome ? { nome: fields.nome } : {}),
         ...(fields.bairro ? { bairro: fields.bairro } : {}),
+        ...(fields["private-address"] ? { "private-address": fields["private-address"] } : {}),
       },
     };
   }
@@ -802,7 +829,9 @@ export function loadPersisted(key: string): TriageAnswers | null {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistShape>;
       if (parsed && parsed.version === TRIAGE_VERSION && isPlainObject(parsed.answers)) {
-        return normalizeAnswers(parsed.answers);
+        const restored = canonicalPersistedAnswers(normalizeAnswers(parsed.answers));
+        persist(key, restored); // remove legacy private payload from storage
+        return restored;
       }
       // Versão desconhecida/futura na chave atual: fallback seguro.
       sessionStorage.removeItem(key);
@@ -825,7 +854,7 @@ function migrateFromLegacy(currentKey: string): TriageAnswers | null {
       try {
         const parsed = JSON.parse(raw) as Partial<PersistShape>;
         const answers = isPlainObject(parsed?.answers) ? parsed.answers : parsed;
-        const candidate = migrateLegacyAnswers(answers);
+        const candidate = canonicalPersistedAnswers(migrateLegacyAnswers(answers));
         const hasContent =
           !!candidate.equipment ||
           !!candidate.symptom ||
@@ -842,9 +871,26 @@ function migrateFromLegacy(currentKey: string): TriageAnswers | null {
 }
 
 
+function canonicalPersistedAnswers(answers: TriageAnswers): TriageAnswers {
+    const fields = Object.fromEntries([...getIdentityFields(answers), ...getDetailsFields(answers)]
+      .filter(f => f.options && f.id !== "symptom" && (f.type === "multi" ? (answers.fields[f.id] ?? "").split(",") : [answers.fields[f.id]]).every(v => f.options?.some(o => o.value === v)))
+      .flatMap(f => answers.fields[f.id] ? [[f.id, answers.fields[f.id]]] : []));
+    const business = Object.fromEntries([...getBusinessNeedFields(answers), ...getBusinessContextFields(answers), ...getBusinessModalityFields(answers)]
+      .filter(f => f.options && f.id.startsWith("biz-") && (f.type === "multi" ? (answers.business[f.id] ?? "").split(",") : [answers.business[f.id]]).every(v => f.options?.some(o => o.value === v)))
+      .flatMap(f => answers.business[f.id] ? [[f.id, answers.business[f.id]]] : []));
+    const eq = getEquipment(answers.equipment);
+    const symptom = eq?.symptomField.options?.some(o => o.value === answers.symptom) ? answers.symptom : null;
+    return {
+      ...EMPTY_ANSWERS, customerType: answers.customerType, equipment: answers.equipment, symptom, urgency: answers.urgency,
+      fields, business,
+      // Review, logistics and legal acceptance are session-local.
+      termsAccepted: {},
+    };
+}
+
 export function persist(key: string, answers: TriageAnswers): void {
   try {
-    const payload: PersistShape = { version: TRIAGE_VERSION, answers };
+    const payload: PersistShape = { version: TRIAGE_VERSION, answers: canonicalPersistedAnswers(answers) };
     sessionStorage.setItem(key, JSON.stringify(payload));
   } catch {
     /* noop */
