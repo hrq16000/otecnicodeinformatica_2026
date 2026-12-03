@@ -21,26 +21,44 @@ import {
   type ChatExtraction,
 } from "@/lib/funnel/chatBridge";
 import { publishCompletedTriage } from "@/lib/funnel/ai-funnel-bridge.js";
+import { commercialConfig } from "@/lib/config/commercial";
 
 const MAX_DESCRICAO = 1200;
 const ATALHOS = [
   "Não liga",
-  "Lentidão / Vírus",
-  "Tela Azul / Travando",
-  "Aquecimento / Barulho",
-  "Upgrade de SSD",
+  "Superaquecendo",
+  "Lentidão/Vírus",
+  "Tela Azul",
+  "Upgrade SSD",
   "Notebook molhou",
   "Wi-Fi caindo",
 ];
 const SAUDACAO =
-  "Olá! Sou o assistente de triagem. Me conte o que está acontecendo com o seu computador ou notebook (ex: travando, tela azul, esquentando, não liga)...";
+  "Olá! Descreva o que está acontecendo com seu computador ou notebook. Ex: está travando, tela azul, ventoinha barulhenta ou não liga.";
 const LOCAL = "home_diagnostico_ia";
 
 const MODALIDADE: Record<string, string> = {
   remoto: "Atendimento remoto",
-  domicilio: "Visita técnica",
+  visita: "Visita técnica",
   coleta: "Coleta para bancada",
 };
+/** Referência de modalidade, nunca orçamento de reparo inventado pela IA. */
+function referenciaComercial(modalidade?: string): { label: string; scope: string } {
+  if (modalidade === "remoto") return {
+    label: commercialConfig.remoteSupport.priceLabel,
+    scope: commercialConfig.policies.remoto,
+  };
+  if (modalidade === "visita") return {
+    label: `A partir de ${commercialConfig.presentialVisit.startingPriceLabel}`,
+    scope: `Até ${commercialConfig.presentialVisit.startingTimeLabel} de atendimento inicial; extensão e deslocamento seguem a política comercial.`,
+  };
+  if (modalidade === "coleta") return {
+    label: `A partir de ${commercialConfig.collection.minimumLabel}`,
+    scope: "Mínimo pré-aprovado da modalidade, conforme região e equipamento.",
+  };
+  return { label: "Sob consulta", scope: "A modalidade e o valor serão confirmados durante a triagem." };
+}
+
 const PRIORIDADE: Record<string, string> = {
   baixa: "baixa",
   media: "média",
@@ -159,6 +177,7 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
   const [erro, setErro] = useState(false);
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const busy = useRef(false);
+  const pendingResult = useRef<Resultado | null>(null);
   const chat = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const thread = useRef<HTMLDivElement>(null);
@@ -170,6 +189,20 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
   const remaining = MAX_DESCRICAO - descricao.length - (turns ? 1 : 0);
   const finished = turns >= 2 || resultado !== null || erro;
   const canSend = !loading && !finished && draft.trim().length > 0;
+  const referencia = resultado ? referenciaComercial(resultado.modalidade) : null;
+
+  // O evento confirma apenas o resultado da solicitação viva deste chat.
+  // Eventos externos arbitrários não podem inserir dados no funil.
+  useEffect(() => {
+    function onCompleted(event: Event) {
+      if ((event as CustomEvent<{ source?: unknown }>).detail?.source !== "chat_ia" || !pendingResult.current) return;
+      const completed = pendingResult.current;
+      pendingResult.current = null;
+      setResultado(completed);
+    }
+    window.addEventListener("ai:diagnostico-concluido", onCompleted);
+    return () => window.removeEventListener("ai:diagnostico-concluido", onCompleted);
+  }, []);
 
   useEffect(() => {
     mounted.current = true;
@@ -226,6 +259,7 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
         bubbles: true,
       }),
     );
+    window.dispatchEvent(new CustomEvent("ai:user-message", { detail: { text } }));
     setDraft("");
     setTranscript(next);
     setLoading(true);
@@ -253,7 +287,20 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
         // No máximo dois relatos; qualquer lacuna permanece para confirmação.
         const completed = completar(result, full);
         publishCompletedTriage(completed.extraction, full);
-        setResultado(completed);
+        pendingResult.current = completed;
+        // Só informação canônica de diagnóstico: nunca o relato, endereço,
+        // identificadores de sessão ou outros dados do visitante.
+        window.dispatchEvent(new CustomEvent("ai:diagnostico-concluido", {
+          detail: {
+            source: "chat_ia",
+            servicoId: completed.extraction.category,
+            servico: completed.nome,
+            urgencia: completed.urgencia,
+            modalidade: completed.modalidade,
+            precoEstimado: referenciaComercial(completed.modalidade).label,
+            resumo: completed.motivo,
+          },
+        }));
       }
     } catch {
       if (mounted.current) setErro(true);
@@ -301,15 +348,10 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
           </svg>
         </span>
         <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-x-2 font-semibold text-slate-100">
-            <span
-              aria-hidden="true"
-              className={`h-2 w-2 shrink-0 rounded-full ${erro ? "bg-slate-400" : "bg-emerald-400 motion-status-live"}`}
-            />
-            {erro ? "Técnico Virtual indisponível" : "Técnico Virtual Online"}
-          </p>
-          <p className="text-xs text-slate-400">
-            Assistente automatizado · Diagnóstico preliminar
+          <p className="font-semibold text-slate-100">Técnico Virtual IA</p>
+          <p className={`mt-1 flex items-center gap-2 text-xs font-medium ${erro ? "text-slate-400" : "text-emerald-300"}`}>
+            <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${erro ? "bg-slate-400" : "bg-emerald-400 motion-status-live"}`} />
+            {erro ? "Indisponível agora" : "Online agora"}
           </p>
         </div>
         <span className="ml-auto shrink-0 text-xs tabular-nums text-slate-400">
@@ -324,7 +366,7 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
         aria-live="polite"
         aria-relevant="additions"
         tabIndex={0}
-        className="max-h-[min(420px,55vh)] min-h-32 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-300 sm:px-5"
+        className="max-h-[min(480px,60vh)] min-h-32 space-y-3 overflow-y-auto overscroll-contain motion-safe:scroll-smooth px-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-300 sm:px-5"
       >
         {transcript.map((m, i) => (
           <div
@@ -363,7 +405,7 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
         )}
 
         {resultado && (
-          <div className="space-y-3 rounded-xl border border-slate-600 bg-slate-900 p-4 text-sm leading-relaxed text-slate-100">
+          <article aria-label="Diagnóstico preliminar" className="space-y-3 rounded-xl border border-slate-600 bg-slate-900 p-4 text-sm leading-relaxed text-slate-100">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-medium text-slate-300">
                 Diagnóstico preliminar · Serviço mais adequado
@@ -388,7 +430,33 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
                 Prioridade estimada: {PRIORIDADE[resultado.urgencia]}
               </p>
             )}
-          </div>
+            {referencia && (
+              <div className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3">
+                <p className="text-xs font-medium text-slate-300">Valor estimado · referência da modalidade</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-emerald-300">{referencia.label}</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">{referencia.scope}</p>
+                <p className="mt-2 text-xs text-slate-400">Não é um orçamento de reparo. O valor final depende de avaliação, peças, deslocamento e aprovação prévia.</p>
+              </div>
+            )}
+            <Button
+              ref={cta}
+              id="btn-continuar-funil"
+              type="button"
+              data-wa-funnel="required"
+              data-wa-source="whatsapp_cta"
+              data-cta-location={LOCAL}
+              data-wa-message="Continuar com o diagnóstico preliminar da Home."
+              onClick={() =>
+                openFunilComChat(
+                  resultado.extraction,
+                  descricaoDoVisitante(transcript),
+                )
+              }
+              className="w-full min-h-12 justify-between whitespace-normal rounded-xl bg-emerald-300 text-slate-950 hover:bg-emerald-200 focus-visible:ring-emerald-300"
+            >
+              Continuar Atendimento com este Diagnóstico <span aria-hidden="true">→</span>
+            </Button>
+          </article>
         )}
         {erro && (
           <p
@@ -438,7 +506,7 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
                     ? "Acrescente um detalhe…"
                     : "Ex.: meu notebook liga, mas a tela fica preta…"
                 }
-                className="min-h-12 min-w-0 resize-y rounded-xl border-slate-600 bg-slate-900 text-slate-100 placeholder:text-slate-400 focus-visible:ring-emerald-300"
+                className="min-h-12 min-w-0 resize-y rounded-xl border-slate-600 bg-slate-900 text-base text-slate-100 placeholder:text-slate-400 focus-visible:ring-emerald-300"
               />
               <Button
                 type="submit"
@@ -466,26 +534,6 @@ export function HomeChatTriagem({ analisar, onFallback }: Props) {
               dados pessoais.
             </p>
           </>
-        )}
-        {resultado && (
-          <Button
-            ref={cta}
-            id="btn-chat-continue"
-            type="button"
-            data-wa-funnel="required"
-            data-wa-source="whatsapp_cta"
-            data-cta-location={LOCAL}
-            data-wa-message="Continuar com o diagnóstico preliminar da Home."
-            onClick={() =>
-              openFunilComChat(
-                resultado.extraction,
-                descricaoDoVisitante(transcript),
-              )
-            }
-            className="w-full min-h-12 justify-between whitespace-normal rounded-xl bg-emerald-300 text-slate-950 hover:bg-emerald-200 focus-visible:ring-emerald-300"
-          >
-            Avançar com este diagnóstico <span aria-hidden="true">→</span>
-          </Button>
         )}
         <button
           ref={fallback}
