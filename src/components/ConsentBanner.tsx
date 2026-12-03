@@ -63,6 +63,10 @@ export const ConsentBanner = () => {
   if (!open) return null;
 
   const secondaryBtn: React.CSSProperties = {
+    boxSizing: "border-box",
+    margin: 0,
+    fontFamily: "inherit",
+    lineHeight: "inherit",
     minHeight: 44,
     padding: "0 16px",
     borderRadius: 10,
@@ -82,6 +86,9 @@ export const ConsentBanner = () => {
       role="dialog"
       aria-label="Aviso de privacidade e cookies"
       style={{
+        // Geometria SSR explícita: independe da chegada do reset global de CSS.
+        // Evita a troca de largura/linhas do diálogo durante o primeiro paint.
+        boxSizing: "border-box",
         position: "fixed",
         zIndex: 9999,
         left: "12px",
@@ -94,7 +101,7 @@ export const ConsentBanner = () => {
         padding: "10px 12px",
         boxShadow: "0 14px 30px rgba(0,0,0,.35)",
         border: "1px solid rgba(255,255,255,.12)",
-        fontFamily: "Inter, system-ui, sans-serif",
+        fontFamily: "system-ui, sans-serif",
         fontSize: "12.5px",
         lineHeight: 1.4,
       }}
@@ -132,6 +139,10 @@ export const ConsentBanner = () => {
           type="button"
           onClick={() => decide(true, true)}
           style={{
+            boxSizing: "border-box",
+            margin: 0,
+            fontFamily: "inherit",
+            lineHeight: "inherit",
             minHeight: 44,
             padding: "0 16px",
             borderRadius: 10,

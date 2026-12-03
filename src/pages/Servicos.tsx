@@ -33,7 +33,7 @@ import { createCatalogModel, matchesCatalogFaq } from "@/features/service-catalo
 import { buildCatalogFaqSchema } from "@/features/service-catalog/js/schema-ldjson.js";
 import { commercialConfig } from "@/lib/config/commercial";
 import "@/features/service-catalog/css/catalog-faq.css";
-
+import "@/features/motion-f3/commercial-editorial.css";
 const EXISTING_FAQS = [
   {
     question: "Como começa o atendimento e em quanto tempo tenho retorno?",
@@ -195,7 +195,7 @@ const Servicos = () => {
       />
       <Header />
       <Breadcrumbs items={[{ label: "Serviços" }]} />
-      <main id="conteudo">
+      <main id="conteudo" className="f3-servicos">
 
       {/* Hero — identidade "centro técnico local premium" */}
       <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
@@ -301,14 +301,16 @@ const Servicos = () => {
                 .filter((c) => matchesService(c.slug));
               if (cards.length === 0) return null;
               return (
-                <div key={eco.id}>
-                  <h3 className="font-heading text-xl font-bold tracking-tight text-foreground md:text-2xl">
-                    {eco.titulo}
-                  </h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                    {eco.descricao}
-                  </p>
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div key={eco.id} className="f3-catalog-group">
+                  <div className="f3-catalog-heading">
+                    <h3 className="font-heading text-xl font-bold tracking-tight text-foreground md:text-2xl">
+                      {eco.titulo}
+                    </h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                      {eco.descricao}
+                    </p>
+                  </div>
+                  <div className="f3-catalog-grid mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {cards.map(({ slug, icon: Icon, blurb }) => {
                       const data = SERVICOS_CORE[slug];
                       const detail = SERVICE_DETAILS.get("/servicos/" + slug);
@@ -318,7 +320,7 @@ const Servicos = () => {
                           to={`/servicos/${slug}`}
                           data-service-id={slug}
                           data-category={categoryFor(slug)}
-                          className="context-motion-card motion-surface group flex flex-col rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          className="f3-catalog-card context-motion-card motion-surface group flex flex-col rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
                           <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[hsl(var(--accent))]/10 text-[hsl(var(--accent))]">
                             <Icon className="context-motion-symbol h-6 w-6" aria-hidden="true" />
@@ -328,7 +330,7 @@ const Servicos = () => {
                           </h4>
                           <p className="mt-2 text-sm text-muted-foreground">{blurb}</p>
                           {detail && (
-                            <div className="mt-3 space-y-2 text-sm text-muted-foreground">
+                            <div className="f3-catalog-detail mt-3 space-y-2 text-sm text-muted-foreground">
                               <p>{detail.description}</p>
                               <p><strong>Prazo:</strong> {detail.duration}</p>
                               <p><strong>Garantia:</strong> {detail.warranty}</p>
@@ -336,7 +338,7 @@ const Servicos = () => {
                               <span className="inline-block rounded-md border border-border px-2 py-1 text-xs font-medium text-foreground">{detail.statusLabel}</span>
                             </div>
                           )}
-                          <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
+                          <span className="f3-catalog-action mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
                             Ver serviço
                             <ArrowRight className="context-motion-arrow h-4 w-4" aria-hidden="true" />
                           </span>
@@ -352,7 +354,7 @@ const Servicos = () => {
       </section>
 
       {/* Como o atendimento começa */}
-      <section className="py-14 md:py-16 bg-secondary">
+      <section className="f3-triagem-band py-14 md:py-16 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
@@ -408,7 +410,7 @@ const Servicos = () => {
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               <Link
                 to="/empresa-de-ti-curitiba"
-                className="context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="f3-context-card context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                   Empresa de TI em Curitiba
@@ -422,7 +424,7 @@ const Servicos = () => {
               </Link>
               <Link
                 to="/atendimento-remoto"
-                className="context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="f3-context-card context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                   Suporte técnico remoto
