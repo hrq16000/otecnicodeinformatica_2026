@@ -4,7 +4,7 @@ import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 // Importações eager apenas no bundle SSR: evitam que os textos LCP destas
 // rotas medidas dependam da revelação de uma fronteira React.lazy em isolate frio.
 // No cliente, os mesmos módulos continuam divididos por rota.
-const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, aguaVerdeSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr] = import.meta.env.SSR
+const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, aguaVerdeSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr, empresasSsr, ofertaSuporteCuritibaSsr] = import.meta.env.SSR
   ? await Promise.all([
       import("./pages/TermosCondicoes"),
       import("./pages/problemas/ClusterProblemaPage"),
@@ -14,8 +14,10 @@ const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJo
       import("./pages/bairros/AguaVerde"),
       import("./pages/servicos/ServicoCore"),
       import("./pages/AssistenciaTecnicaCuritiba"),
+      import("./pages/Empresas"),
+      import("./pages/OfertaSuporteCuritiba"),
     ])
-  : [null, null, null, null, null, null, null, null];
+  : [null, null, null, null, null, null, null, null, null, null];
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -59,7 +61,9 @@ const Index = lazyPagina(() => import("./pages/Index"));
 const Servicos = lazyPagina(() => import("./pages/Servicos"));
 const AtendimentoDomicilio = lazyPagina(() => import("./pages/AtendimentoDomicilio"));
 const AtendimentoRemoto = lazyPagina(() => import("./pages/AtendimentoRemoto"));
-const OfertaSuporteCuritiba = lazyPagina(() => import("./pages/OfertaSuporteCuritiba"));
+const OfertaSuporteCuritiba = ofertaSuporteCuritibaSsr
+  ? comSinkDeJsonLd(ofertaSuporteCuritibaSsr.default)
+  : lazyPagina(() => import("./pages/OfertaSuporteCuritiba"));
 
 const PrecosEPoliticas = lazyPagina(() => import("./pages/PrecosEPoliticas"));
 const TecnicoInformaticaCuritiba = lazyPagina(() => import("./pages/TecnicoInformaticaCuritiba"));
@@ -92,7 +96,9 @@ const PerfilProfissional = lazyPagina(() => import("./pages/profissionais/Perfil
 const CadastroParceiro = lazyPagina(() => import("./pages/profissionais/CadastroParceiro"));
 const AreaParceiro = lazyPagina(() => import("./pages/profissionais/AreaParceiro"));
 const ProfissionaisLocal = lazyPagina(() => import("./pages/profissionais/ProfissionaisLocal"));
-const Empresas = lazyPagina(() => import("./pages/Empresas"));
+const Empresas = empresasSsr
+  ? comSinkDeJsonLd(empresasSsr.default)
+  : lazyPagina(() => import("./pages/Empresas"));
 const Atendimento = lazyPagina(() => import("./pages/Atendimento"));
 const ValorizacaoTrabalhoTecnico = lazyPagina(() => import("./pages/ValorizacaoTrabalhoTecnico"));
 const NotFound = lazyPagina(() => import("./pages/NotFound"));
