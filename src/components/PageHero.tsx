@@ -1,7 +1,11 @@
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FloatingParticles } from "@/components/FloatingParticles";
 import { trackCTAClick } from "@/lib/analytics";
+import { useLocation } from "@/lib/router-compat";
+import { createPortalEntry, isCommercialHeroRoute, portalCta } from "@/components/commercial/portalEntryContext";
 import type { HeroImageSet } from "@/pages/arrumar-pc/cityImages";
 import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
 
@@ -23,6 +27,13 @@ interface PageHeroProps {
 }
 
 export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whatsappMessage = WHATSAPP_MESSAGE, heroImage, heroImageAlt }: PageHeroProps) => {
+  const { pathname } = useLocation();
+  // Only the known commercial consumers of PageHero are enhanced.
+  // The legal and informational pages keep their existing behavior.
+  const entry = isCommercialHeroRoute(pathname) ? createPortalEntry({
+    surface: "hub", route: pathname.replace(/\/$/, ""), ctaLocation: "page_hero",
+    title, intent: pathname === "/atendimento-domicilio" ? "onsite" : "triage",
+  }) : undefined;
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
   const handleWhatsAppClick = () => {
@@ -45,13 +56,18 @@ export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whats
       <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: '32px 32px' }} />
       
       <div className="container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
-        <div className="max-w-3xl mx-auto text-center">
+        <div data-ai-entry-slot={entry?.surface} className="min-w-0 max-w-3xl mx-auto text-center">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
             {title}
           </h1>
           <p className="text-lg md:text-xl text-white/70 mb-8 leading-relaxed max-w-2xl mx-auto">
             {subtitle}
           </p>
+          {entry && (
+            <div className="mt-5 mb-8 min-w-0 max-w-3xl text-left">
+              <ConversationalEntry key={entry.route} {...portalComposerProps(entry)} />
+            </div>
+          )}
           <div className="glow-separator max-w-[160px] mx-auto mb-8" />
           
           <Button
@@ -61,7 +77,7 @@ export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whats
             asChild
             onClick={handleWhatsAppClick}
           >
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <a {...(entry ? portalCta(entry) : { href: whatsappUrl })} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-5 w-5" />
               {ctaText}
             </a>
