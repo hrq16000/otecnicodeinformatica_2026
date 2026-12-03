@@ -16,24 +16,18 @@ import {
   Search,
   type LucideIcon,
 } from "lucide-react";
-import { whatsappLink } from "@/lib/siteConfig";
 import { brandConfig } from "@/lib/config";
 import { MegaMenu, type MegaGrupo } from "@/components/MegaMenu";
 import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
-
-const WA_SCHEDULE = whatsappLink("Olá! Quero agendar um atendimento técnico.");
-
-const trackHeaderClick = (type: "whatsapp" | "chatbot") => {
-  import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick(type, "header"));
-};
 
 type NavItem = { label: string; href: string; icon: LucideIcon };
 
 // Navegação enxuta — foco em informática/PC/notebook/empresarial.
 const primaryNav: NavItem[] = [
   { label: "Guias", href: "/blog", icon: BookOpen },
+  { label: "Problemas", href: "/problemas", icon: HelpCircle },
   { label: "Serviços", href: "/servicos", icon: Wrench },
-  { label: "Empresas", href: "/servicos/suporte-tecnico-empresarial", icon: Building2 },
+  { label: "Empresas", href: "/empresas", icon: Building2 },
   { label: "Como funciona", href: "/como-funciona", icon: Route },
   { label: "Preços", href: "/precos-e-politicas", icon: Tag },
   { label: "FAQ", href: "/faq", icon: HelpCircle },
@@ -202,6 +196,53 @@ const megaGrupos: MegaGrupo[] = [
 
 
 
+// Cinco entradas diretas; os destinos editoriais e institucionais continuam acessíveis.
+const desktopGrupos: MegaGrupo[] = [
+  {
+    id: "servicos",
+    label: "Serviços",
+    icon: Wrench,
+    colunas: [
+      { titulo: "Assistência técnica", links: [
+        { label: "Todos os serviços", href: "/servicos" },
+        { label: "Formatação", href: "/servicos/formatacao" },
+        { label: "Manutenção de notebook", href: "/servicos/manutencao-de-notebook" },
+        { label: "Recuperação de dados", href: "/servicos/recuperacao-de-dados" },
+        { label: "Redes e Wi-Fi", href: "/servicos/redes-e-wifi" },
+      ] },
+      { titulo: "Modalidades", links: [
+        { label: "Atendimento remoto", href: "/atendimento-remoto" },
+        { label: "Atendimento a domicílio", href: "/atendimento-domicilio" },
+        { label: "Oferta Curitiba e RMC", href: "/oferta-suporte-curitiba" },
+        { label: "Diagnóstico técnico", href: "/diagnostico-tecnico" },
+      ] },
+    ],
+    destaque: { titulo: "Atendimento com triagem", texto: "Escolha o serviço ou descreva seu problema para iniciar pelo contexto certo.", cta: "Explorar serviços", href: "/servicos" },
+  },
+  ...megaGrupos.filter((g) => ["problemas", "empresas", "profissionais"].includes(g.id)).map((g) =>
+    g.id === "problemas" ? { ...g, label: "Problemas" } : g
+  ),
+  {
+    id: "explorar",
+    label: "Explorar",
+    icon: BookOpen,
+    colunas: [
+      { titulo: "Guias e aprendizado", links: [
+        { label: "Todos os guias", href: "/blog" },
+        ...megaGrupos[0].colunas!.flatMap((col) => col.links),
+      ] },
+      { titulo: "Informações", links: [
+        { label: "Como funciona", href: "/como-funciona" },
+        { label: "Preços e políticas", href: "/precos-e-politicas" },
+        { label: "Perguntas frequentes", href: "/faq" },
+        { label: "Sobre", href: "/sobre" },
+        { label: "Contato", href: "/contato" },
+      ] },
+    ],
+    destaque: megaGrupos[0].destaque,
+  },
+];
+
 export const FastHeader = ({ editorialContext }: { editorialContext?: string } = {}) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -210,18 +251,7 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
   // Quando o menu abre por teclado, focar o primeiro item.
   const focusFirstOnOpen = useRef(false);
 
-  // Shrink-on-scroll sem re-render do React.
-  if (typeof window !== "undefined" && !(window as any).__hdrScrollBound) {
-    (window as any).__hdrScrollBound = true;
-    const sync = () => {
-      const scrolled = window.scrollY > 24 ? "1" : "0";
-      if (document.documentElement.dataset.scrolled !== scrolled) {
-        document.documentElement.dataset.scrolled = scrolled;
-      }
-    };
-    window.addEventListener("scroll", sync, { passive: true });
-    sync();
-  }
+  // Cabeçalho fixo, sem efeitos globais durante a renderização.
 
   // Fecha ao clicar fora ou pressionar Esc (devolvendo o foco ao botão).
   useEffect(() => {
@@ -251,13 +281,13 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
   useEffect(() => {
     if (menuOpen && focusFirstOnOpen.current) {
       focusFirstOnOpen.current = false;
-      const first = listRef.current?.querySelector<HTMLElement>('[role="menuitem"]');
+      const first = listRef.current?.querySelector<HTMLElement>('a[href], summary');
       first?.focus();
     }
   }, [menuOpen]);
 
   const itemsEls = () =>
-    Array.from(listRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+    Array.from(listRef.current?.querySelectorAll<HTMLElement>('a[href], summary') ?? []);
 
   // Navegação por setas / Home / End dentro do menu.
   const onMenuKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -294,7 +324,7 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
   return (
     <header
       data-testid="site-header"
-      className="fixed left-0 right-0 top-0 h-[var(--site-header-height)] border-b border-border/80 bg-background/95 backdrop-blur-md transition-[height] duration-200"
+      className="fixed inset-x-0 top-0 h-[var(--site-header-height)] border-b border-border/80 bg-background/95 shadow-sm backdrop-blur-md"
       style={{ zIndex: "var(--z-header)" as unknown as number }}
     >
       <div className="container mx-auto flex h-full items-center justify-between gap-3">
@@ -315,11 +345,11 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
             fetchpriority="high"
             // A redução no scroll usa transform (composição), não altura:
             // animar `height` aqui reflui a barra inteira e gerava CLS.
-            className="h-9 w-auto origin-left object-scale-down transition-transform duration-200 will-change-transform sm:h-12 md:h-14 [html[data-scrolled='1']_&]:scale-[0.82]"
+            className="block h-9 w-auto max-w-[148px] object-contain sm:h-11 sm:max-w-[210px] lg:h-11 xl:h-12 xl:max-w-[230px]"
           />
         </a>
 
-        <MegaMenu grupos={megaGrupos} />
+        <MegaMenu grupos={desktopGrupos} />
 
 
         <div className="flex items-center gap-2">
@@ -327,37 +357,23 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("openSmartSearch"))}
             aria-label="Buscar no portal"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors duration-150 hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
             <Search className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
           </button>
-          {editorialContext ? (
-            <EditorialFunnelButton
-              location="header_agendar"
-              message={`Olá! Quero agendar um atendimento técnico. Contexto: ${editorialContext}.`}
-              aria-label="Iniciar atendimento"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-accent px-3 text-sm font-bold text-accent-foreground shadow-sm motion-surface sm:px-4 hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
-            >
-              <span className="sm:hidden">Ajuda</span>
-              <span className="hidden sm:inline">Solicitar atendimento</span>
-            </EditorialFunnelButton>
-          ) : (
-            <a
-              href={WA_SCHEDULE}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackHeaderClick("chatbot")}
-              data-cta-location="header_agendar"
-              data-wa-source="whatsapp_cta"
-              aria-label="Iniciar atendimento"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-accent px-3 text-sm font-bold text-accent-foreground shadow-sm motion-surface sm:px-4 hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
-            >
-              <span className="sm:hidden">Ajuda</span>
-              <span className="hidden sm:inline">Solicitar atendimento</span>
-            </a>
-          )}
+          <EditorialFunnelButton
+            location="header_agendar"
+            message={editorialContext
+              ? `Olá! Quero iniciar atendimento técnico. Contexto da página: ${editorialContext}.`
+              : "Olá! Quero iniciar atendimento técnico pela página que estou consultando."}
+            aria-label="Iniciar atendimento técnico"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-3 text-sm font-bold text-accent-foreground shadow-sm transition-[background-color,box-shadow] duration-150 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 motion-reduce:transition-none sm:px-4"
+          >
+            <span className="sm:hidden">Ajuda</span>
+            <span className="hidden sm:inline">Iniciar atendimento</span>
+          </EditorialFunnelButton>
 
-          <div ref={menuRef} className="relative">
+          <div ref={menuRef} className="relative lg:hidden">
             <button
               ref={buttonRef}
               type="button"
@@ -365,7 +381,7 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
               onKeyDown={onButtonKeyDown}
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={menuOpen}
-              aria-haspopup="menu"
+              aria-haspopup="true"
               aria-controls="site-menu"
               className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
@@ -380,59 +396,63 @@ export const FastHeader = ({ editorialContext }: { editorialContext?: string } =
               <nav
                 id="site-menu"
                 aria-label="Menu de navegação"
-                className="menu-panel absolute right-0 top-[calc(100%+8px)] z-50 max-h-[calc(100dvh-var(--site-header-height)-16px)] w-[min(90vw,320px)] origin-top-right overflow-y-auto rounded-2xl border border-border bg-background p-2 text-foreground opacity-100 shadow-[var(--shadow-xl)]"
+                className="menu-panel absolute right-0 top-[calc(100%+8px)] z-50 max-h-[calc(100dvh-var(--site-header-height)-16px)] w-[min(92vw,360px)] origin-top-right overflow-y-auto overscroll-contain rounded-2xl border border-border bg-background p-3 text-foreground shadow-[var(--shadow-xl)]"
               >
-                <div
-                  ref={listRef}
-                  role="menu"
-                  aria-label="Páginas do site"
-                  onKeyDown={onMenuKeyDown}
-                  className="grid gap-0.5"
-                >
-                  {[...primaryNav, ...mobileExtra].map((item, i) => (
+                <div ref={listRef} onKeyDown={onMenuKeyDown} className="space-y-2">
+                  <p className="px-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Navegação</p>
+                  {[...primaryNav, ...mobileExtra].map((item) => (
                     <a
                       key={item.href}
                       href={item.href}
-                      role="menuitem"
                       onClick={() => setMenuOpen(false)}
-                      style={{ animationDelay: `${i * 35}ms` }}
-                      className="menu-item group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/85 transition-colors hover:bg-accent/10 hover:text-accent focus-visible:bg-accent/10 focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                      className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
                     >
-                      <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent transition-transform duration-200">
-                        <item.icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                      </span>
+                      <item.icon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                       {item.label}
                     </a>
                   ))}
+                  <div className="border-t border-border pt-2">
+                    {megaGrupos.filter((g) => g.colunas?.length).map((g) => (
+                      <details key={g.id} className="group rounded-lg border border-border/70">
+                        <summary className="min-h-11 cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
+                          {g.label} — explorar
+                        </summary>
+                        <div className="space-y-3 px-3 pb-3">
+                          {g.colunas?.map((col) => (
+                            <div key={col.titulo}>
+                              <p className="py-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{col.titulo}</p>
+                              {col.links.map((link) => (
+                                <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}
+                                   className="block min-h-10 rounded-md px-2 py-2 text-sm text-foreground/85 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                                  {link.label}
+                                </a>
+                              ))}
+                            </div>
+                          ))}
+                          {g.destaque && <a href={g.destaque.href} onClick={() => setMenuOpen(false)}
+                            className="block min-h-10 rounded-md px-2 py-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                            {g.destaque.cta}
+                          </a>}
+                        </div>
+                      </details>
+                    ))}
+                  </div>
                 </div>
-
-
-                <div className="mt-2 border-t border-border p-2">
-                  {editorialContext ? (
-                    <EditorialFunnelButton
-                      location="header_mobile_agendar"
-                      message={`Olá! Quero agendar um atendimento técnico. Contexto: ${editorialContext}.`}
-                      onClick={() => setMenuOpen(false)}
-                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground"
-                    >
-                      Iniciar atendimento
-                    </EditorialFunnelButton>
-                  ) : (
-                    <a
-                      href={WA_SCHEDULE}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => {
-                        trackHeaderClick("chatbot");
-                        setMenuOpen(false);
-                      }}
-                      data-cta-location="header_mobile_agendar"
-                      data-wa-source="whatsapp_cta"
-                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground"
-                    >
-                      Iniciar atendimento
-                    </a>
-                  )}
+                <div className="mt-3 border-t border-border pt-3">
+                  <EditorialFunnelButton
+                    location="header_mobile_agendar"
+                    message={editorialContext
+                      ? `Olá! Quero iniciar atendimento técnico. Contexto da página: ${editorialContext}.`
+                      : "Olá! Quero iniciar atendimento técnico pela página que estou consultando."}
+                    onClick={() => setMenuOpen(false)}
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    Iniciar atendimento
+                  </EditorialFunnelButton>
+                  <a href="/contato" onClick={() => setMenuOpen(false)}
+                    className="mt-2 block rounded-md p-2 text-center text-sm font-medium text-foreground/80 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    Atendimento manual
+                  </a>
                 </div>
               </nav>
             )}
