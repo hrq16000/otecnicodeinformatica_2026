@@ -35,6 +35,25 @@ test.describe("Acessibilidade — rotas públicas", () => {
     });
   }
 
+  test("cartões de serviço em /como-funciona têm contraste estável desde a primeira pintura", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/como-funciona", { waitUntil: "domcontentloaded" });
+    const card = page.getByRole("link", { name: /Montagem de PC.*PCs personalizados/i });
+    await expect(card).toBeVisible();
+    await expect(card).toHaveCSS("opacity", "1");
+    await expect(card).toHaveCSS("animation-name", "none");
+    await card.scrollIntoViewIfNeeded();
+    await card.focus();
+    await expect(card).toBeFocused();
+    const results = await new AxeBuilder({ page }).include('a[href$="montagem-pc"]').withRules(["color-contrast"]).analyze();
+    expect(results.violations).toEqual([]);
+    if (await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)) {
+      await card.hover();
+      const hover = await new AxeBuilder({ page }).include('a[href$="montagem-pc"]').withRules(["color-contrast"]).analyze();
+      expect(hover.violations).toEqual([]);
+    }
+  });
+
   test("hub /problemas tem H1 único e landmark main único", async ({ page }) => {
     await page.goto("/problemas");
     await expect(page.locator("main")).toHaveCount(1);
