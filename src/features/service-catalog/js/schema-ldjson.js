@@ -97,6 +97,25 @@ function localNode(business, canonical) {
   return node;
 }
 
+/** Single FAQ owner for the SSR route, using the site's existing slot. */
+export function buildCatalogFaqSchema(faq, { canonicalUrl, fragment = "faq" } = {}) {
+  const canonical = canonicalOf(canonicalUrl);
+  if (!/^[a-z][a-z0-9-]*$/.test(fragment) || !Array.isArray(faq) || !faq.length ||
+      !faq.every((q) => text(q.question) && text(q.answer))) {
+    throw new TypeError("FAQ inválida para JSON-LD");
+  }
+  return {
+    "@context": SCHEMA,
+    "@type": "FAQPage",
+    "@id": `${canonical.href}#${fragment}`,
+    url: canonical.href,
+    mainEntity: faq.map((q) => ({
+      "@type": "Question", name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  };
+}
+
 /** All questions are the exact resolved, visible catalogue questions/answers. */
 export function buildCatalogJsonLd(model, { business, canonicalUrl } = {}) {
   const canonical = canonicalOf(canonicalUrl);
@@ -107,15 +126,8 @@ export function buildCatalogJsonLd(model, { business, canonicalUrl } = {}) {
     throw new TypeError("Catálogo inválido para JSON-LD");
   }
   const local = localNode(business, canonical);
-  const faq = {
-    "@type": "FAQPage",
-    "@id": `${canonical.href}#faq-catalog`,
-    url: canonical.href,
-    mainEntity: model.faq.map((q) => ({
-      "@type": "Question", name: q.question,
-      acceptedAnswer: { "@type": "Answer", text: q.answer },
-    })),
-  };
+  const faq = buildCatalogFaqSchema(model.faq, { canonicalUrl: canonical.href, fragment: "faq-catalog" });
+  delete faq["@context"];
   const services = {
     "@type": "ItemList",
     "@id": `${canonical.href}#services-catalog`,

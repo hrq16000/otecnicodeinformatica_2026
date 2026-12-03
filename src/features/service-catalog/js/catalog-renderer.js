@@ -5,7 +5,7 @@
  * The CSS is loaded by the page's normal asset pipeline.
  */
 import catalogSource from "../data/services-catalog.json" with { type: "json" };
-import { commercialConfig } from "../../config/commercial-policy.mjs";
+import { commercialConfig } from "../../../../config/commercial-policy.mjs";
 import { injectCatalogSchema } from "./schema-ldjson.js";
 
 const ID = /^[a-z][a-z0-9-]*$/;
@@ -166,6 +166,12 @@ const normalize = (value) => String(value).normalize("NFD")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const tokens = (query) => normalize(query).split(/\s+/).filter(Boolean);
 
+/** Shared with the React route: read-only filtering, no storage or tracking. */
+export function matchesCatalogFaq(item, query) {
+  const corpus = normalize([item.question, item.answer, ...item.keywords].join(" "));
+  return tokens(query).every((token) => corpus.includes(token));
+}
+
 /**
  * Mount an empty, dedicated host or enhance existing SSR markup. Refuse to
  * replace unrelated/partial markup (especially React-owned content).
@@ -231,12 +237,10 @@ export function mountCatalog(host, options = {}) {
     serviceCount.textContent = count ? `${count} ${count === 1 ? "serviço" : "serviços"}.` : "Nenhum serviço nesta categoria.";
   };
   const filterFaq = () => {
-    const query = tokens(search.value);
     let count = 0;
     for (const question of questions) {
       const data = faqMap.get(question.dataset.faqId);
-      const corpus = normalize([data.question, data.answer, ...data.keywords].join(" "));
-      question.hidden = !query.every((token) => corpus.includes(token));
+      question.hidden = !matchesCatalogFaq(data, search.value);
       if (!question.hidden) count++;
     }
     faqCount.textContent = count ? `${count} ${count === 1 ? "pergunta encontrada" : "perguntas encontradas"}.` : "Nenhuma pergunta encontrada. Tente outro termo.";
