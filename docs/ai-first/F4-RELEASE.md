@@ -53,3 +53,10 @@ Primeira regressão E2E: 2/7 PASS, falha real de chunk provocava reload global, 
 ## Publicação/rollback
 
 **Não publicada.** Nenhuma ação Lovable/Cloudflare ou merge na MAIN nesta micro-rodada. Seguir [runbook](../runbook-deploy.md): PR aprovada (SHA esperado) → MAIN → Lovable sincronizado ao mesmo SHA, Publish/Update sem agente ou Max → Cloudflare edge → smoke/versão efetiva. Só declarar `OTI-IA-FIRST-PUBLISHED-[SHA]` após confirmação explícita da versão pública. Para regressão, revert focal via PR e restauração da versão anteriormente homologada pelo runbook; sem force push, perda de dados, deploy paralelo ou redução de gate.
+
+## R2 — reforço da regressão de integração (PR #594)
+
+- PR [#594](https://github.com/hrq16000/otecnicodeinformatica_2026/pull/594) draft criada no primeiro commit `ba16ef34632b1524edfd9a6535c3a3b857a75110`; árvore conferida `5b1fe0e303141b43eed2cfce05e31a69782ec573`.
+- R2 exclusivo de testes/documentação: 3 casos adicionais (pré-hidratação 404 real e bifurcação manual PF/PJ) e uma expectativa de integração antiga em `e2e/whatsapp-funnel.spec.ts`: o float contextual Home passa a **exigir** `has_preset=true` e mensagem pública da Home, mantendo todas as assertions de deduplicação, UTMs e privacidade. Não afrouxa timeout, budget ou requisito comercial.
+- Evidência cumulativa local: 7/7 na execução F4 inicial corrigida; novo teste pré-hidratação e PF PASS no run ampliado, PJ PASS em execução focal separada. O run ampliado foi interrompido após crashes/fechamentos de página Chromium e falhas de navegação/assertion com cerca de 1,1 GiB de memória disponível. Não declarar 10/10 em uma execução. A regressão histórica GA4 selecionada falhou antes da assertion nova (modal não visível em 5 s); investigar em CI, sem classificar como verde. Nenhuma mudança em runtime após o primeiro commit.
+- Consulta das branches: F1 ainda contrato inicial, F2 #593 ainda `d47bd4aa`, F3 sem branch/PR localizada; MAIN e #586 HEAD inalterados. Gates remotos da primeira F4 iniciados, Security e Security recurring verdes; novo HEAD exige todos os checks novamente. HOLD.

@@ -343,7 +343,11 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
         expect(Object.keys(p).map((k) => k.toLowerCase())).not.toContain(proibido);
       }
     }
-    expect(legado[0].payload.has_preset).toBe(false);
+    // IA First F4: o CTA flutuante da Home agora traz mensagem contextual
+    // pública. Exigir o preset, mantendo toda a validação de privacidade,
+    // origem, eventos únicos e UTMs acima.
+    await expect(page.getByTestId("whatsapp-float")).toHaveAttribute("data-wa-message", /página inicial/i);
+    expect(legado[0].payload.has_preset).toBe(true);
   });
 
   test("toque pré-hidratação é enfileirado e gera UMA única abertura lógica (float)", async ({ page }) => {

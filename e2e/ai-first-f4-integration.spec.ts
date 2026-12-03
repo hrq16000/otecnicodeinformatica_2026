@@ -127,3 +127,48 @@ test("falha real do chunk da triagem conserva rota e caminho HTML independente",
   await expect(page.locator(TRIAGE)).toHaveCount(0);
   expect(page.url()).toBe(origin);
 });
+
+test("404: primeiro toque antes da hidratação abre uma única triagem contextual sem sair da rota", async ({ page }) => {
+  await prepare(page);
+  let release!: () => void;
+  const scripts = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/assets/*.js", async (route) => { await scripts; await route.continue(); });
+  try {
+    expect((await page.goto(UNKNOWN + QA, { waitUntil: "commit" }))?.status()).toBe(404);
+    const float = page.getByTestId("whatsapp-float");
+    await expect(float).toBeVisible();
+    expect(await page.locator("html").getAttribute("data-hydrated")).not.toBe("1");
+    const preset = await float.getAttribute("data-wa-message");
+    await float.click();
+    expect(await page.evaluate(() => {
+      const w = window as unknown as { __waFunnelQueue?: { location: string; message?: string }[] };
+      return w.__waFunnelQueue;
+    })).toEqual([{ location: "float", message: preset }]);
+  } finally {
+    release();
+  }
+  await expect(page.locator(TRIAGE)).toBeVisible();
+  await expect(page.locator(TRIAGE)).toHaveCount(1);
+  expect(new URL(page.url()).pathname).toBe(UNKNOWN);
+  await expect.poll(() => page.evaluate(() => {
+    const w = window as unknown as { __waFunnelQueue?: unknown[] };
+    return w.__waFunnelQueue?.length;
+  })).toBe(0);
+});
+
+for (const [label, heading] of [
+  [/Para mim ou minha residência/i, /Qual o equipamento/i],
+  [/Para uma empresa ou organização/i, /Atendimento para empresa/i],
+] as const) {
+  test(`CTA de recuperação preserva bifurcação manual ${label.source}`, async ({ page }) => {
+    await prepare(page);
+    await page.goto(UNKNOWN + QA);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await openFloat(page);
+    const dialog = page.locator(TRIAGE);
+    await dialog.getByRole("radio", { name: label }).click();
+    await expect(dialog.getByText(heading)).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe(UNKNOWN);
+    await expect(page.locator(TRIAGE)).toHaveCount(1);
+  });
+}
