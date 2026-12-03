@@ -1,33 +1,33 @@
-import { useState, useEffect } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { MessageCircle, X, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { trackCTAClick } from "@/lib/analytics";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
-
-const WHATSAPP_NUMBER = WA_NUMBER;
 
 const presetMessages = [
   {
     label: "Visita técnica presencial",
-    message: "Olá, sou [NOME]. Preciso de atendimento técnico em [ENDEREÇO/BAIRRO]. Serviço: [SERVIÇO]. Preferência de data/hora: [DIA/HH]. Li e concordo com a política de preços (A partir de R$ 99,99)."
+    message: "Olá! Quero solicitar uma visita técnica presencial. Preciso confirmar a modalidade e informar os detalhes do atendimento."
   },
   {
     label: "Diagnóstico com coleta",
-    message: "Olá, sou [NOME]. Solicito diagnóstico com coleta. Endereço: [ENDEREÇO]. Preferência de data: [DIA]. Estou ciente da taxa de diagnóstico de R$99 em caso de desistência."
+    message: "Olá! Quero verificar a possibilidade de diagnóstico com coleta e entrega para meu equipamento."
   },
   {
     label: "Suporte remoto",
-    message: "Olá! Preciso de suporte remoto. Meu computador está [DESCREVA O PROBLEMA]."
+    message: "Olá! Quero verificar se meu problema pode ser resolvido por suporte remoto."
   },
   {
     label: "Valor do atendimento geral",
-    message: "Olá! Gostaria de solicitar um valor para [DESCREVA O SERVIÇO]."
+    message: "Olá! Quero solicitar uma avaliação técnica e explicar o serviço de que preciso."
   }
 ];
 
 export const WhatsAppChat = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const panelId = useId();
+  const titleId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -37,11 +37,20 @@ export const WhatsAppChat = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleMessageClick = (message: string) => {
-    trackCTAClick("whatsapp", "chat_widget");
+  useEffect(() => {
+    if (isOpen) closeRef.current?.focus();
+  }, [isOpen]);
+
+  const closePanel = () => {
+    setIsOpen(false);
+    toggleRef.current?.focus();
+  };
+
+  const handleMessageClick = (message: string, location: string) => {
+    trackCTAClick("whatsapp", location);
     // Route through the global funnel so the 3-4 questions modal always shows
     window.dispatchEvent(
-      new CustomEvent("wa-funnel:open", { detail: { location: "chat_widget", message } })
+      new CustomEvent("wa-funnel:open", { detail: { location, message } })
     );
     setIsOpen(false);
   };
@@ -52,24 +61,38 @@ export const WhatsAppChat = () => {
     <>
       {/* Chat Widget */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-80 bg-background rounded-xl shadow-2xl border border-border overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
+        <div
+          id={panelId}
+          role="region"
+          aria-labelledby={titleId}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation();
+              closePanel();
+            }
+          }}
+          className="fixed bottom-24 right-4 z-50 w-80 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-xl border border-border bg-background shadow-2xl sm:right-6 motion-safe:animate-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
+        >
           {/* Header */}
           <div className="bg-whatsapp p-4 text-white">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                  <MessageCircle className="h-5 w-5" />
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="w-10 h-10 shrink-0 bg-white/20 rounded-full flex items-center justify-center">
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="font-semibold">O Técnico de Informática</p>
-                  <p className="text-sm text-white/80">Geralmente responde em minutos</p>
+                  <p id={titleId} className="font-semibold">O Técnico de Informática</p>
+                  <p className="text-sm text-white">Escolha o tipo de atendimento</p>
                 </div>
               </div>
               <button
-                onClick={() => setIsOpen(false)}
-                className="text-white/80 hover:text-white transition-colors"
+                ref={closeRef}
+                type="button"
+                aria-label="Fechar chat"
+                onClick={closePanel}
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-white hover:bg-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-safe:transition-colors motion-safe:duration-150"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -82,15 +105,19 @@ export const WhatsAppChat = () => {
             <div className="space-y-2">
               {presetMessages.map((item, index) => (
                 <button
-                  key={index}
-                  onClick={() => handleMessageClick(item.message)}
-                  className="w-full text-left p-3 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors group"
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleMessageClick(item.message, `chat_widget_${index + 1}`)}
+                  data-cta-location={`chat_widget_${index + 1}`}
+                  data-wa-funnel="required"
+                  data-wa-message={item.message}
+                  className="group min-h-11 w-full rounded-lg bg-secondary p-3 text-left hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:transition-colors motion-safe:duration-150"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-medium text-foreground">
                       {item.label}
                     </span>
-                    <Send className="h-4 w-4 text-accent opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <Send className="h-4 w-4 shrink-0 text-accent motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
                   </div>
                 </button>
               ))}
@@ -100,7 +127,7 @@ export const WhatsAppChat = () => {
           {/* Footer */}
           <div className="p-3 bg-secondary/50 border-t border-border">
             <p className="text-xs text-center text-muted-foreground">
-              💬 Atendimento rápido via WhatsApp
+              Revise sua triagem antes de continuar ao WhatsApp.
             </p>
           </div>
         </div>
@@ -108,16 +135,18 @@ export const WhatsAppChat = () => {
 
       {/* Toggle Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={`fixed bottom-6 right-6 z-50 bg-whatsapp hover:bg-whatsapp-hover text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 ${
-          !isOpen ? "" : ""
-        }`}
-        aria-label="Abrir chat WhatsApp"
+        ref={toggleRef}
+        type="button"
+        onClick={() => (isOpen ? closePanel() : setIsOpen(true))}
+        className="fixed bottom-6 right-4 z-50 rounded-full bg-whatsapp p-4 text-white shadow-lg hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:right-6 motion-safe:transition-colors motion-safe:duration-150"
+        aria-label={isOpen ? "Fechar chat WhatsApp" : "Abrir chat WhatsApp"}
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? panelId : undefined}
       >
         {isOpen ? (
-          <X className="h-7 w-7" />
+          <X className="h-7 w-7" aria-hidden="true" />
         ) : (
-          <MessageCircle className="h-7 w-7" />
+          <MessageCircle className="h-7 w-7" aria-hidden="true" />
         )}
       </button>
     </>
