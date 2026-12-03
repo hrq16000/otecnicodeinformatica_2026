@@ -247,3 +247,9 @@ desatualização. O conteúdo precisa continuar coerente com
 sitemaps gerados; a publicação é condicionada a
 `npm run verify && npm run build && npm run deploy:check` e à confirmação
 efetiva em produção. Um gate não executado não é um gate verde.
+
+## Entrada conversacional universal de IA — 03/12/2026
+
+- Norma permanente do proprietário: [docs/CONTRATO_ENTRADA_CONVERSACIONAL_IA.md](docs/CONTRATO_ENTRADA_CONVERSACIONAL_IA.md) (issue #591). Entrada central em linguagem natural nas páginas comerciais/de atendimento, com marca oficial, acabamento autoral à altura da 404 e CTA flutuante contextual inclusive na recuperação saudável; preservar intenção educativa, SSR, links de recuperação e status HTTP.
+- Reutilizar o único motor/funil existente: texto → extração validada → campos editáveis com procedência → primeira pendência/revisão. Não perguntar dados já válidos, máximo uma pergunta por turno e duas complementares no chat, não inventar respostas nem saltar requisitos legais/comerciais ou revisão. Seleção explícita > relato validado > sugestão técnica > preset; localidade não é extraída por IA. Cidade/UF/bairro explicitamente informados entram por validador e LocalidadeInput; sugestão de área revisável, endereço preciso só necessário e fornecido/autorizado, sem solicitação automática de GPS. Sem PII em URLs/logs/analytics/storage não autorizado; WhatsApp apenas depois da revisão e ação explícita.
+- Aplicar o contrato em micro-PRs dedicadas, primeiro conciliar o motor existente e frentes concorrentes. Replicação por projeto requer identidade, catálogos, regras e dados isolados; não copiar interfaces externas. Documentação não ativa recursos, não autoriza mudanças no banco/CI nem substitui gates ou confirmação de deploy.
