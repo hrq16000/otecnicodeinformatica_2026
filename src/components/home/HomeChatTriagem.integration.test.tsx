@@ -229,6 +229,30 @@ describe("Home: conversa curta, SSR e handoff", () => {
     }
   });
 
+  it("exibe e publica a referência comercial da modalidade canônica visita", async () => {
+    const analisar = vi.fn().mockResolvedValue({
+      ...resultado,
+      extracao: { ...resultado.extracao, modalidade: "visita" },
+    });
+    const completed = vi.fn();
+    window.addEventListener("ai:diagnostico-concluido", completed);
+    try {
+      render(<HomeChatTriagem analisar={analisar} onFallback={vi.fn()} />);
+      fireEvent.click(screen.getByRole("button", { name: "Não liga" }));
+      const label = `A partir de ${commercialConfig.presentialVisit.startingPriceLabel}`;
+      expect(await screen.findByText(label)).toBeVisible();
+      expect(screen.getByText("Modalidade sugerida: Visita técnica")).toBeVisible();
+      expect(screen.getByText(`Até ${commercialConfig.presentialVisit.startingTimeLabel} de atendimento inicial`, { exact: false })).toBeVisible();
+      expect(completed).toHaveBeenCalledOnce();
+      expect((completed.mock.calls[0][0] as CustomEvent).detail).toMatchObject({
+        modalidade: "visita",
+        precoEstimado: label,
+      });
+    } finally {
+      window.removeEventListener("ai:diagnostico-concluido", completed);
+    }
+  });
+
   it("ignora evento de conclusão externo sem uma resposta viva", () => {
     render(<HomeChatTriagem analisar={vi.fn()} onFallback={vi.fn()} />);
     act(() => window.dispatchEvent(new CustomEvent("ai:diagnostico-concluido", {
