@@ -1,8 +1,8 @@
+import "@/components/editorial/f5-editorial.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { PageSEO } from "@/components/PageSEO";
-import { AnimatedSection } from "@/components/AnimatedSection";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Cpu, Flame, RefreshCw, Smartphone, Zap, Wrench, MessageCircle } from "lucide-react";
@@ -91,27 +91,27 @@ const ProcedimentosPlaca = () => {
         { label: "Procedimentos Técnicos" },
       ]} />
 
-      <main className="py-10 md:py-16">
+      <main className="py-10 md:py-16 f5-editorial-main">
         <div className="container mx-auto max-w-5xl px-4">
           {/* Hero */}
-          <AnimatedSection>
+          <div>
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-2 bg-accent/10 text-accent px-4 py-1.5 rounded-full text-sm font-medium mb-4">
                 <Wrench className="h-4 w-4" /> Procedimentos Especializados
               </div>
-              <h1 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+              <h1 className="f5-editorial-title text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
                 Procedimentos Técnicos em{" "}
                 <span className="gradient-text">Placa Eletrônica</span>
               </h1>
-              <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+              <p className="f5-editorial-lead text-muted-foreground max-w-2xl mx-auto text-lg">
                 Cada tipo de defeito exige um procedimento específico. Conheça as técnicas que utilizamos
                 para reparar placas de notebook, celular, TV, console e outros equipamentos.
               </p>
             </div>
-          </AnimatedSection>
+          </div>
 
           {/* Hierarchy / Flow */}
-          <AnimatedSection delay={0.1}>
+          <div>
             <div className="glass-card rounded-xl p-6 mb-10">
               <h2 className="text-lg font-bold text-foreground mb-4 text-center">
                 📊 Comparativo Rápido — Qual Procedimento Para Cada Caso?
@@ -145,14 +145,14 @@ const ProcedimentosPlaca = () => {
                 </table>
               </div>
             </div>
-          </AnimatedSection>
+          </div>
 
           {/* Cards */}
           <div className="grid gap-6">
-            {PROCEDIMENTOS.map((proc, i) => {
+            {PROCEDIMENTOS.map((proc) => {
               const Icon = proc.icon;
               return (
-                <AnimatedSection key={proc.slug} delay={0.1 * (i + 1)}>
+                <div key={proc.slug}>
                   <div className="glass-card gradient-border rounded-xl p-6 md:p-8 hover:shadow-lg transition-shadow">
                     <div className="flex flex-col md:flex-row gap-6">
                       <div className="flex-shrink-0">
@@ -181,13 +181,13 @@ const ProcedimentosPlaca = () => {
                       </div>
                     </div>
                   </div>
-                </AnimatedSection>
+                </div>
               );
             })}
           </div>
 
           {/* CTA */}
-          <AnimatedSection delay={0.6}>
+          <div>
             <div className="mt-12 glass-card rounded-xl p-8 text-center space-y-4 bg-accent/5">
               <h2 className="text-xl font-bold text-foreground">
                 Não sabe qual procedimento seu equipamento precisa?
@@ -213,10 +213,10 @@ const ProcedimentosPlaca = () => {
                 </Link>
               </div>
             </div>
-          </AnimatedSection>
+          </div>
 
           {/* Related links */}
-          <AnimatedSection delay={0.7}>
+          <div>
             <div className="mt-10 glass-card rounded-xl p-6">
               <h2 className="text-lg font-bold text-foreground mb-4 text-center">Páginas Relacionadas</h2>
               <div className="grid sm:grid-cols-3 gap-3">
@@ -241,7 +241,7 @@ const ProcedimentosPlaca = () => {
                 ))}
               </div>
             </div>
-          </AnimatedSection>
+          </div>
         </div>
       </main>
       <Footer />

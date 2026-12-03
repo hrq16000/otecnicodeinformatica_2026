@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link, useLocation, useParams } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, MessageCircle, OctagonX } from "lucide-react";
@@ -91,16 +92,16 @@ const DecisaoGuia = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Guias de decisão", href: "/decisoes" }, { label: guia.nomeCurto }]} />
 
-      <main className="container mx-auto max-w-3xl px-4 py-8 sm:py-10">
+      <main className="container mx-auto max-w-3xl px-4 py-8 sm:py-10 f5-editorial-main">
         <header>
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Guia de decisão · critério técnico
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+          <h1 className="f5-editorial-title mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
             {guia.h1}
           </h1>
           {card?.risco && (
-            <p className="mt-4">
+            <p className="f5-editorial-lead mt-4">
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${RISCO_BADGE_CLASSES[card.risco]}`}
               >

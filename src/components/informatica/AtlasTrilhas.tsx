@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, BookOpen, ExternalLink, ListChecks, Scale, Stethoscope, Wrench } from "lucide-react";
 import {
@@ -25,7 +26,7 @@ const TemaCard = ({ tema }: { tema: AtlasTema }) => {
     <article
       id={`tema-${tema.id}`}
       aria-labelledby={`tema-${tema.id}-titulo`}
-      className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 md:p-8"
+      className="f5-editorial-card scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-7"
     >
       <h3
         id={`tema-${tema.id}-titulo`}
@@ -52,7 +53,7 @@ const TemaCard = ({ tema }: { tema: AtlasTema }) => {
         </div>
       </aside>
 
-      <ol className="mt-5 grid gap-3 md:grid-cols-5" aria-label={`Trilha do tema ${tema.titulo}`}>
+      <ol className="f5-editorial-atlas-lanes mt-5 grid gap-3" aria-label={`Trilha do tema ${tema.titulo}`}>
         {tema.trilha.map((passo, i) => (
           <li
             key={passo.etapa}
@@ -61,7 +62,7 @@ const TemaCard = ({ tema }: { tema: AtlasTema }) => {
             <span className="text-[0.65rem] font-bold uppercase tracking-wide text-accent">
               {i + 1}. {ATLAS_ETAPA_LABEL[passo.etapa]}
             </span>
-            <p className="mt-2 flex-1 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
               {passo.desc}
             </p>
             <Link

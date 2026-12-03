@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
 import { useEffect } from "react";
@@ -98,10 +99,10 @@ const QuandoNaoCompensa = () => {
         <section className="relative hero-gradient pt-10 pb-10 md:pt-12 md:pb-12">
           <div className="container mx-auto relative z-10">
             <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
+              <h1 className="f5-editorial-title text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
                 Quando NÃO Compensa Reparar Seu Equipamento
               </h1>
-              <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
+              <p className="f5-editorial-lead text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
                 Um técnico honesto sabe dizer quando não vale a pena gastar com reparo. Este guia completo ajuda você a tomar a melhor decisão — com transparência e sem pressão comercial.
               </p>
               <Button variant="heroWhatsapp" size="lg" asChild onClick={() => handleCTA("hero")}>

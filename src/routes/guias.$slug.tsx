@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ErrorRecovery } from "@/components/ErrorRecovery";
 import { Header } from "@/components/Header";
@@ -87,17 +88,17 @@ function PaginaIntencao() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
-      <main className="flex-1 container mx-auto px-4 py-10 max-w-3xl">
+      <main className="f5-editorial-main flex-1 container mx-auto px-4 py-10 max-w-3xl">
         <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
           {pagina.tipo === "sintoma" ? "Sintoma" : pagina.tipo === "cidade" ? "Cidade" : "Solução"}
         </p>
-        <h1 className="text-3xl font-bold leading-tight mb-4">{pagina.titulo}</h1>
+        <h1 className="f5-editorial-title text-3xl font-bold leading-tight mb-4">{pagina.titulo}</h1>
         {pagina.resumo && (
-          <p className="text-base rounded-xl border border-border bg-card p-4 mb-6">
+          <p className="f5-editorial-lead text-base rounded-xl border border-border bg-card p-4 mb-6">
             {pagina.resumo}
           </p>
         )}
-        <article>
+        <article className="f5-editorial-reading">
           <Corpo texto={pagina.conteudo} />
         </article>
       </main>

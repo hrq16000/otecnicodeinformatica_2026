@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, BookOpenText, MessageCircle, Wrench } from "lucide-react";
@@ -88,15 +89,15 @@ const GlossarioHub = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Glossário técnico" }]} />
 
-      <section className="bg-[hsl(var(--hero-bg))] text-white">
-        <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
+      <section className="f5-editorial-masthead bg-[hsl(var(--hero-bg))] text-white">
+        <div className="f5-editorial-masthead-inner container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark sm:mb-3 sm:text-sm">
             Biblioteca técnica · entender antes de decidir
           </p>
-          <h1 className="mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
+          <h1 className="f5-editorial-title mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
             Glossário técnico de informática
           </h1>
-          <p className="mb-4 max-w-3xl text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">
+          <p className="f5-editorial-lead mb-4 max-w-3xl text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">
             Quinze termos que aparecem em toda conversa técnica — de BSOD a NVMe — explicados em
             linguagem direta. Cada termo traz a definição, por que importa no dia a dia, os
             sintomas relacionados, o que é seguro verificar por conta própria e, principalmente,
@@ -118,8 +119,8 @@ const GlossarioHub = () => {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
-        <nav aria-label="Categorias do glossário" className="mb-10 rounded-xl border border-border bg-card p-5">
+      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12 f5-editorial-main">
+        <nav aria-label="Categorias do glossário" className="f5-editorial-card mb-10 rounded-xl border border-border bg-card p-5">
           <h2 className="font-heading text-lg font-bold text-foreground">Navegue por categoria</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {CATEGORIAS_GLOSSARIO.map((c) => (
@@ -146,7 +147,7 @@ const GlossarioHub = () => {
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {termos.map((t) => (
-                  <article key={t.slug} className="flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/50">
+                  <article key={t.slug} className="f5-editorial-card flex flex-col rounded-xl border border-border bg-card p-5">
                     <h3 className="font-heading text-lg font-bold text-foreground">
                       <Link
                         to={`/glossario/${t.slug}`}
@@ -198,7 +199,7 @@ const GlossarioHub = () => {
           </p>
         </section>
 
-        <section aria-labelledby="cta-final" className="rounded-xl border border-border bg-card p-6 text-center">
+        <section aria-labelledby="cta-final" className="f5-editorial-card rounded-xl border border-border bg-card p-6 text-center">
           <h2 id="cta-final" className="font-heading text-xl font-bold text-foreground">
             O termo explicou, mas o problema continua?
           </h2>
