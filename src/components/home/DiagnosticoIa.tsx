@@ -165,7 +165,7 @@ export function DiagnosticoIa() {
       const r = await sugerir({ data: { descricao: textoAnalisado } });
       // Persist before displaying Continue; this does not open the modal.
       await Promise.all([
-        import("@/lib/funnel/chatBridge"),
+        import("@/lib/funnel/chatBridge.browser"),
         import("@/lib/funnel/ai-funnel-bridge.js"),
       ])
         .then(([{ extractDiagnosticChat }, { publishCompletedTriage }]) => {
@@ -221,7 +221,7 @@ export function DiagnosticoIa() {
                   setDescricao(e.target.value);
                   if (res) {
                     setRes(null);
-                    void import("@/lib/funnel/chatBridge")
+                    void import("@/lib/funnel/chatBridge.browser")
                       .then(({ clearChatResult }) => clearChatResult())
                       .catch(() => {});
                   }
@@ -286,7 +286,7 @@ export function DiagnosticoIa() {
                       try {
                         const [{ extractDiagnosticChat }, { continueTriage }] =
                           await Promise.all([
-                            import("@/lib/funnel/chatBridge"),
+                            import("@/lib/funnel/chatBridge.browser"),
                             import("@/lib/funnel/ai-funnel-bridge.js"),
                           ]);
                         if (
