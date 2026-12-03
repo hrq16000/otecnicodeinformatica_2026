@@ -1189,7 +1189,7 @@ export function staticBodyFor(route) {
           <h1 style="font-size:1.6rem;line-height:1.25;margin:8px 0 12px">${esc(h1)}</h1>
           <p style="margin:0 0 16px;font-size:1rem;opacity:.94">${esc(route.description)}</p>
           ${subHtml}
-          ${route.path === "/diagnostico-360" ? `<p><a href="/diagnostico360/v2/demo.html" style="color:#7fd4ec">Explorar laudo interativo com dados fictícios</a></p>` : `<p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>`}
+          ${route.path === "/diagnostico-360" ? `<p><a href="/diagnostico360/v2/laudo.html" style="color:#7fd4ec">Criar laudo técnico</a></p>` : `<p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>`}
           ${visual3qHtml(route.path)}
           ${visual3sHtml(route.path)}
           ${visual3tHtml(route.path)}

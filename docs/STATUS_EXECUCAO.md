@@ -241,3 +241,5 @@
 - A demonstração foi testada em Chromium; runtime Windows, C# e hardware ainda exigem homologação controlada. Não anunciar como certificado/EXE assinado.
 - Publicação e solicitação de rastreamento dependem de validação dos gates, merge, confirmação do domínio em produção e indexação permitida. Não se confunde solicitação com indexação concluída.
 - Conciliação: preservada integralmente a release Home Premium #613 e identificada exclusivamente como QA a navegação automatizada do diagnóstico.
+
+- **R4 / #619 — editor de laudos em uso:** página inicial sem dados fictícios; identificação, achados, conclusão e orçamento editáveis, importação local do JSON R2 e exportação HTML/JSON/PDF via impressão. Mantido aviso somente se importar dados de exemplo ou coleta parcial; dados permanecem na aba até exportação, sem upload. URL de entrada preservada; editor `/diagnostico360/v2/laudo.html` (noindex), compatibilidade do caminho antigo. Kit R2 inalterado; coleta nativa ainda exige homologação.

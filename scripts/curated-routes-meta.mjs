@@ -860,13 +860,13 @@ const BASE_ROUTES = [
     path: "/diagnostico-360",
     title: "OTI Diagnóstico 360° | Laudo técnico para computadores",
     description:
-      "OTI Diagnóstico 360°: ferramenta portátil em beta para inventário de computadores Windows, laudo técnico, evidências e orçamento. Teste a demonstração.",
+      "OTI Diagnóstico 360°: crie laudos técnicos, importe evidências do coletor Windows R2, registre achados, orçamento e exporte PDF, HTML ou JSON.",
     h1: "OTI Diagnóstico 360°",
     blocos: [
       {
         titulo: "Da observação à decisão técnica",
         paragrafos: [
-          "Inventário de hardware, armazenamento, evidências e observações são organizados em laudo revisável. A demonstração usa dados fictícios, não consulta o hardware e permite comparar relatórios e revisar o orçamento.",
+          "Preencha o laudo com achados e conclusão do atendimento ou importe o JSON do coletor R2. O editor no navegador não consulta o hardware automaticamente; permite comparar relatórios, revisar o orçamento e exportar os resultados.",
         ],
       },
       {
