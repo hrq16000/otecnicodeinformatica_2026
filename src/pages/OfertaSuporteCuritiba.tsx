@@ -23,6 +23,7 @@ import { commercialConfig } from "@/lib/config/commercial";
 import { trackPageView } from "@/lib/analytics";
 import { absoluteUrl, whatsappLink } from "@/lib/siteConfig";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
+import "@/components/commercial/commercial-layouts.css";
 
 const PATH = "/oferta-suporte-curitiba";
 const TITLE = "Suporte de Informática em Curitiba e Região Metropolitana";
@@ -597,7 +598,7 @@ function OfertaSuporteCuritiba() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary sm:text-sm">
                 Antes de contratar
               </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              <h2 className="commercial-chapter commercial-chapter--center mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                 Dúvidas frequentes
               </h2>
             </div>

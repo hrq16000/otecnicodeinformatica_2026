@@ -110,6 +110,7 @@ const TecnicoInformaticaAlmiranteTamandare = () => {
       <Breadcrumbs items={[{ label: "Técnico de Informática", href: "/servicos" }, { label: "Almirante Tamandaré" }]} />
       <main>
         <PageHero
+          commercialLayout
           title="Técnico de Informática em Almirante Tamandaré"
           subtitle="Assistência técnica profissional em Almirante Tamandaré e região. Atendimento a domicílio com garantia e transparência."
           ctaText="Falar com Técnico"

@@ -236,6 +236,7 @@ const AtendimentoDomicilio = () => {
       <Breadcrumbs items={[{ label: "Serviços", href: "/servicos" }, { label: "Atendimento a Domicílio" }]} />
       <main>
         <PageHero
+          commercialLayout
           title="Atendimento técnico de informática em domicílio em Curitiba"
           subtitle="Atendimento na sua casa ou escritório para o que pode ser avaliado no local — com triagem prévia pelo WhatsApp para indicar a melhor modalidade."
           ctaText="Verificar atendimento em domicílio"
