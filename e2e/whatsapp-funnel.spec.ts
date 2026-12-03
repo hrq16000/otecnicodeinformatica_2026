@@ -15,10 +15,11 @@ async function installGtagSpy(page: Page) {
 }
 
 async function openFunnel(page: Page) {
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
   await page.evaluate(() => {
     window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "test" } }));
   });
-  const dialog = page.getByRole("dialog");
+  const dialog = page.locator('[role="dialog"][data-triage="1"]');
   await expect(dialog).toBeVisible({ timeout: 5000 });
   return dialog;
 }
@@ -269,7 +270,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await page.waitForLoadState("domcontentloaded");
     await page.getByTestId("whatsapp-float").click();
 
-    const dialog = page.getByRole("dialog");
+    const dialog = page.locator('[role="dialog"][data-triage="1"]');
     await expect(dialog).toBeVisible({ timeout: 5000 });
     await expect(dialog.getByText(/Triagem antes do atendimento/i)).toBeVisible();
 
@@ -282,6 +283,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test("GA4: wa_funnel_open + triage_start com contrato completo, UTMs, sem PII e sem duplicação", async ({ page }) => {
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("networkidle");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     await page.getByTestId("whatsapp-float").click();
     // O banner LGPD também tem role=dialog; aguardar a triagem carregada sob demanda.
     await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 5000 });
@@ -423,4 +425,27 @@ test.describe("Triagem V5 — mobile", () => {
     await chooseResidential(dialog);
     await expect(dialog.getByText(/Qual o equipamento/i)).toBeVisible();
   });
+});
+
+test("gatilho legado converge no modal canônico e não monta segundo chatbot após idle", async ({ page, context }) => {
+  await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+  await context.route(/^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/, (route) => route.abort());
+  await page.goto("/servicos" + UTM_QS);
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  const float = page.getByTestId("whatsapp-float");
+  const triage = page.locator('[role="dialog"][data-triage="1"]');
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("openChatbot")));
+  await expect(triage).toHaveCount(1);
+  await expect(float).toBeHidden();
+  // O widget legado montava após 6s de idle; exit intent armava 15s depois.
+  await page.waitForTimeout(24_000);
+  await page.evaluate(() => document.dispatchEvent(new MouseEvent("mouseleave", { clientY: 0 })));
+  await expect(triage).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Abrir assistente virtual" })).toHaveCount(0);
+  await expect(page.getByTestId("exit-intent-dialog")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(triage).toHaveCount(0);
+  await expect(float).toBeVisible();
+  await expect(float).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Abrir assistente virtual" })).toHaveCount(0);
 });

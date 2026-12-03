@@ -198,6 +198,15 @@ export function WhatsAppFunnelOnDemand() {
       queue(detail.location || "programmatic", detail.message);
     };
 
+    // Compatibilidade com gatilhos antigos: não montar um segundo chatbot
+    // nem criar outra sessão. O preset vem da origem pública conhecida.
+    const onLegacyChatbot = () => {
+      const message = document.querySelector<HTMLElement>('[data-testid="whatsapp-float"]')?.dataset.waMessage;
+      window.dispatchEvent(new CustomEvent("wa-funnel:open", {
+        detail: { location: "hero", message },
+      }));
+    };
+
     const onHashChange = () => {
       if (!appWindow.__waFunnelBridgeReady && !hasBlockingOverlay() &&
           SCHEDULING_HASHES.has(window.location.hash.toLowerCase())) request();
@@ -243,6 +252,7 @@ export function WhatsAppFunnelOnDemand() {
     // Capture antecede os listeners do modal canônico depois do import lazy.
     window.addEventListener("click", onClick, true);
     window.addEventListener("wa-funnel:open", onOpen, true);
+    window.addEventListener("openChatbot", onLegacyChatbot);
     window.addEventListener("openSmartSearch", blockSearch, true);
     window.addEventListener("vite:preloadError", onFunnelPreloadError, true);
     window.addEventListener("keydown", onShortcut, true);
@@ -253,6 +263,7 @@ export function WhatsAppFunnelOnDemand() {
       clearPending();
       window.removeEventListener("click", onClick, true);
       window.removeEventListener("wa-funnel:open", onOpen, true);
+      window.removeEventListener("openChatbot", onLegacyChatbot);
       window.removeEventListener("openSmartSearch", blockSearch, true);
       window.removeEventListener("vite:preloadError", onFunnelPreloadError, true);
       window.removeEventListener("keydown", onShortcut, true);

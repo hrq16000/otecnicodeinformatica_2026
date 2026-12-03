@@ -590,7 +590,6 @@ const CFTVAraucaria = lazyPagina(() => import("./pages/cftv/CFTVAraucaria"));
 const CFTVCampoLargo = lazyPagina(() => import("./pages/cftv/CFTVCampoLargo"));
 const CFTVPinhais = lazyPagina(() => import("./pages/cftv/CFTVPinhais"));
 
-const WhatsAppChatbot = lazy(() => import("@/components/WhatsAppChatbot").then((m) => ({ default: m.WhatsAppChatbot })));
 const SocialProofProvider = lazy(() => import("@/components/social-proof").then((m) => ({ default: m.SocialProofProvider })));
 const GA4ChecklistPanel = lazy(() => import("@/components/GA4ChecklistPanel").then((m) => ({ default: m.GA4ChecklistPanel })));
 const Toaster = lazy(() => import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })));
@@ -599,6 +598,7 @@ const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ defaul
 
 export const IdleEnhancements = () => {
   const [enabled, setEnabled] = useState(false);
+  const [triageActive, setTriageActive] = useState(false);
 
   useEffect(() => {
     const activate = () => setEnabled(true);
@@ -620,14 +620,30 @@ export const IdleEnhancements = () => {
     };
   }, []);
 
+  // Promoções legadas não podem roubar o foco ou sobrepor a triagem.
+  // Os toasts e o diagnóstico GA4 permanecem montados.
+  useEffect(() => {
+    if (!enabled) return;
+    const update = () => setTriageActive(
+      document.body.hasAttribute("data-f4-funnel-pending") ||
+      document.body.hasAttribute("data-triage-open")
+    );
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-f4-funnel-pending", "data-triage-open"],
+    });
+    return () => observer.disconnect();
+  }, [enabled]);
+
   if (!enabled) return null;
 
   return (
     <Suspense fallback={null}>
       <Toaster />
       <Sonner />
-      <WhatsAppChatbot />
-      <SocialProofProvider />
+      {!triageActive && <SocialProofProvider />}
       <GA4ChecklistPanel />
     </Suspense>
   );
