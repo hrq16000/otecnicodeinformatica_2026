@@ -1,10 +1,10 @@
 {
-  "geradoEm": "2026-12-03T18:20:45.122Z",
+  "geradoEm": "2026-12-03T20:47:39.727Z",
   "host": "otecnicodeinformatica.com.br",
   "modo": "generate",
   "sitemap": {
     "url": "https://otecnicodeinformatica.com.br/sitemap.xml",
-    "totalUrls": 406,
+    "totalUrls": 407,
     "googleSearchConsole": "NOT_REQUESTED",
     "indexNow": "NOT_REQUESTED"
   },
@@ -663,9 +663,7 @@
   },
   "diff": {
     "adicionadas": [
-      "/lp4",
-      "/lp5",
-      "/oferta-suporte-curitiba"
+      "/diagnostico-360"
     ],
     "removidas": [],
     "regressoes": []
@@ -2945,6 +2943,44 @@
         ],
         "removidas": [],
         "total": 406
+      },
+      "error": null
+    },
+    {
+      "id": "09daab68-41c9-4af1-b59e-61d612bc6cfe",
+      "action": "sync_approved",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T20:47:39.788Z",
+      "details": {
+        "modo": "write",
+        "saida": "sitemap editorial: em dia (108 artigos indexáveis)"
+      },
+      "error": null
+    },
+    {
+      "id": "5c8240be-f908-47d5-b3b9-fd7ca5fc841b",
+      "action": "generate_sitemaps",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T20:47:39.836Z",
+      "details": {
+        "saida": "sitemap curado: index + 8 sub-sitemaps (407 urls)"
+      },
+      "error": null
+    },
+    {
+      "id": "90ea441a-a066-43f5-ac26-30c864368b77",
+      "action": "diff_no_regression",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T20:47:39.841Z",
+      "details": {
+        "adicionadas": [
+          "/diagnostico-360"
+        ],
+        "removidas": [],
+        "total": 407
       },
       "error": null
     }
