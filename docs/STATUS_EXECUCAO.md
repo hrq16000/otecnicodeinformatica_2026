@@ -1,8 +1,8 @@
 # O Técnico de Informática — status de execução
 
-**Atualizado:** 30/11/2026  
-**Repositório:** `hrq16000/otecnicodeinformatica_2026`  
-**Branch oficial:** `main`  
+**Atualizado:** 30/11/2026
+**Repositório:** `hrq16000/otecnicodeinformatica_2026`
+**Branch oficial:** `main`
 **HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
 
 ## Feito / integrado
@@ -133,6 +133,14 @@
 
 ## Rodada Home — contrato visual do Técnico Virtual IA (03/12/2026 UTC)
 - **Feito / integrado:** PR #542, merge `384affb3d31fe139b33b19b32c0bbeb7ed5c13ba`; CI [46949110051](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/46949110051) SUCCESS (unit, build/verify/deploy:check, Lighthouse desktop/mobile, E2E funcional e visual), Security e SSR verdes. #537 sobreposta e com CI vermelho; não integrar o delta bruto. Publicação do merge ainda não confirmada.
-- **Em andamento:** issue #545, branch `feat/home-chat-contrato-visual-20261203` a partir desse merge. Refino focal do chat existente: título/status, saudação, cinco atalhos solicitados (mantidos dois complementares), scroll interno com reduced-motion, evento ai:user-message, alias ai:diagnostico-concluido sem relato livre, card com referência comercial canônica por modalidade e CTA btn-continuar-funil. Mesmo funil e bridge; nenhuma nova chamada de IA ou mudança de preço. Testes de integração atualizados, incluindo evento externo não confiável e ausência de WhatsApp antes da revisão. SSR/single-shot preservados como fallback. 
+- **Em andamento:** issue #545, branch `feat/home-chat-contrato-visual-20261203` a partir desse merge. Refino focal do chat existente: título/status, saudação, cinco atalhos solicitados (mantidos dois complementares), scroll interno com reduced-motion, evento ai:user-message, alias ai:diagnostico-concluido sem relato livre, card com referência comercial canônica por modalidade e CTA btn-continuar-funil. Mesmo funil e bridge; nenhuma nova chamada de IA ou mudança de preço. Testes de integração atualizados, incluindo evento externo não confiável e ausência de WhatsApp antes da revisão. SSR/single-shot preservados como fallback.
 - **Pendente:** CI oficial deste novo HEAD, conferência de preview/SHA, QA da Home com UTMs de QA (390/768/1440) sem envio real, publicação/homologação no host autorizado. Nenhuma alegação de testes executados para o novo delta antes da evidência remota; checkout local autenticado não disponível. Sem Lovable Max ou créditos de agente. Rollback = não integrar o delta ou revert focal após merge.
 - **Checkpoint:** `OTI-HOME-CHAT-UI-R2-CONTRATO-20261203`.
+
+## 03/12 — micro-rodada privacidade de chat e publicação #542
+
+- **Feito:** #542 integrada em `384affb3d31fe139b33b19b32c0bbeb7ed5c13ba`; CI oficial [46949110051](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/46949110051) verde (verify, build, deploy:check, E2E, Lighthouse e a11y). Manifesto público conferido no navegador: `384affb`, buildTime 2026-12-03T00:37:09.594Z; Home com chat lazy, chips e campo de relato, sem envio real.
+- **Em andamento:** micro-PR empilhada sobre #546 HEAD `ffe5a5aec42d2e5967dcdfc72a6e3d322ff76eb1`, sem alterar a branch visual. Snapshot v2 da sessão contém apenas IDs/opções fechadas; relato vivo em memória, sem texto em eventos, resumo de evento fixo; handoff explícito com defesa básica de e-mail, telefone e CPF (não equivale a anonimização integral). Retém revisão final, catálogos e sessão canônica existente, sem mudança de preços/CI/banco.
+- **Evidência focal:** 53/53 testes em 5 suítes, mocks de IA/backend/WhatsApp; checkout esparso, nenhuma afirmação de build ou verify integral. TypeScript global anteriormente bloqueado pelo erro herdado #520 (RouterState.statusCode); não houve erro nos arquivos focais.
+- **Pendente:** CI exato da micro-PR, reconciliar mudanças posteriores da #546 e retarget para main somente depois da integração da frente visual; confirmar preview e deploy do novo SHA. Não reintegrar #541/#537/#540 como implementações concorrentes. Rollback: manter a micro-PR em draft até homologação.
+- **Checkpoint:** `OTI-PR542-PROD-384AFFB-PRIVACIDADE-FOLLOWUP-20261203`.

@@ -39,18 +39,8 @@ export function publishCompletedTriage(extraction, transcript, diagnostic) {
 export function installAiFunnelBridge(onCompleted, initialEvent) {
   if (typeof window === "undefined") return () => {};
   const sync = (event) => {
-    // Also accept a completion from another chat implementation. The
-    // preferred publisher above sends only a marker, not personal text.
-    const detail = event?.detail;
-    const result =
-      detail?.extraction && typeof detail.extraction === "object"
-        ? saveChatResult(
-            detail.extraction,
-            detail.transcriptResumido,
-            detail.diagnostic,
-          )
-        : readChatResult();
-    if (result && result.description) onCompleted(result, !event);
+    const result = readChatResult();
+    if (result) onCompleted(result, !event);
   };
   window.addEventListener(AI_FUNNEL_CONFIG.event, sync);
   sync(initialEvent);
