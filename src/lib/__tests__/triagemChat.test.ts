@@ -4,6 +4,9 @@ const mocks = vi.hoisted(() => ({
   streamText: vi.fn(),
   createOpenAI: vi.fn(),
   responses: vi.fn(),
+  fetch: vi.fn(() => {
+    throw new Error("Rede proibida nesta suíte unitária.");
+  }),
 }));
 vi.mock("@tanstack/react-start", () => ({
   createServerFn: () => ({
@@ -26,7 +29,7 @@ import {
   triagemChatDisponivel,
   TriagemChatInputSchema,
   TriagemChatOutputSchema,
-} from "./triagemChat.functions";
+} from "../triagemChat.functions";
 
 const reason =
   "O sintoma informado corresponde a uma opção do catálogo. A classificação é preliminar.";
@@ -56,57 +59,63 @@ const invoke = (content: string, known = {}) =>
 
 beforeEach(() => {
   vi.stubEnv("LOVABLE_API_KEY", "synthetic-key");
+  vi.stubGlobal("fetch", mocks.fetch);
   mocks.createOpenAI.mockReturnValue({ responses: mocks.responses });
   mocks.responses.mockReturnValue("mock-model");
   mocks.streamText.mockReset();
 });
 afterEach(() => {
+  expect(mocks.fetch).not.toHaveBeenCalled();
+  vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   vi.clearAllMocks();
 });
 
 describe("triagemChat, com gateway inteiramente mockado", () => {
-  it("notebook liga mas tela preta: classificação pronta sem pergunta", async () => {
-    mocks.streamText.mockReturnValue({
-      output: Promise.resolve(
-        model({
+  it.each(["notebook tela preta", "notebook liga mas tela preta"])(
+    "%s: classificação pronta sem pergunta",
+    async (description) => {
+      mocks.streamText.mockReturnValue({
+        output: Promise.resolve(
+          model({
+            equipment: "pc",
+            symptom: "nao-liga-placa",
+            tipo: "notebook",
+            liga: "liga-nao-inicia",
+            urgencia: "alta",
+            modalidade: "coleta",
+            servicoSlug: "computador-nao-liga",
+          }),
+        ),
+      });
+      const result = await invoke(description);
+      expect(result).toMatchObject({
+        pronto: true,
+        proximaPergunta: null,
+        extracao: {
           equipment: "pc",
           symptom: "nao-liga-placa",
-          tipo: "notebook",
           liga: "liga-nao-inicia",
           urgencia: "alta",
-          modalidade: "coleta",
-          servicoSlug: "computador-nao-liga",
-        }),
-      ),
-    });
-    const result = await invoke("notebook liga mas tela preta");
-    expect(result).toMatchObject({
-      pronto: true,
-      proximaPergunta: null,
-      extracao: {
-        equipment: "pc",
-        symptom: "nao-liga-placa",
-        liga: "liga-nao-inicia",
-        urgencia: "alta",
-      },
-    });
-    expect(result.motivo).toContain("possível defeito de placa");
-    expect(mocks.streamText).toHaveBeenCalledWith(
-      expect.objectContaining({
-        maxOutputTokens: 1200,
-        maxRetries: 0,
-        experimental_telemetry: { isEnabled: false },
-        providerOptions: {
-          openai: {
-            forceReasoning: true,
-            reasoningEffort: "low",
-            store: false,
-          },
         },
-      }),
-    );
-  });
+      });
+      expect(result.motivo).toContain("possível defeito de placa");
+      expect(mocks.streamText).toHaveBeenCalledWith(
+        expect.objectContaining({
+          maxOutputTokens: 1200,
+          maxRetries: 0,
+          experimental_telemetry: { isEnabled: false },
+          providerOptions: {
+            openai: {
+              forceReasoning: true,
+              reasoningEffort: "low",
+              store: false,
+            },
+          },
+        }),
+      );
+    },
+  );
 
   it("computador lento: uma pergunta sobre partida, sem perguntar dados já conhecidos", async () => {
     mocks.streamText.mockReturnValue({
@@ -146,17 +155,46 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
     ).toBe("alta");
   });
 
+  it("known confirmado prevalece sobre equipamento sugerido incompatível", async () => {
+    // O modelo propõe TV, mas não fornece dados dependentes desse equipamento.
+    mocks.streamText.mockReturnValue({
+      output: Promise.resolve(model({ equipment: "tv", urgencia: "media" })),
+    });
+    const known = {
+      equipment: "pc",
+      symptom: "virus-lentidao",
+      liga: "liga-normal",
+      tipo: "notebook",
+      urgencia: "alta",
+    };
+    const result = await invoke("computador lento", known);
+    expect(result).toMatchObject({
+      pronto: true,
+      proximaPergunta: null,
+      extracao: known,
+    });
+  });
+
+  it("recusa merge se dados dependentes do modelo forem incompatíveis com known", async () => {
+    mocks.streamText.mockReturnValue({
+      output: Promise.resolve(model({ equipment: "pc", tipo: "notebook" })),
+    });
+    await expect(
+      invoke("descrição sintética", { equipment: "tv" }),
+    ).rejects.toThrow("Não foi possível analisar agora.");
+  });
+
   it("descrição vaga: encerra na terceira chamada mesmo se modelo insistir em perguntar", async () => {
     mocks.streamText.mockImplementation(() => ({
       output: Promise.resolve(model({}, false)),
     }));
-    const first = await invoke("preciso de ajuda");
+    const first = await invoke("está quebrado");
     expect(first).toMatchObject({
       pronto: false,
       proximaPergunta: "Qual equipamento está apresentando o problema?",
     });
     const secondMessages = [
-      user("preciso de ajuda"),
+      user("está quebrado"),
       assistant(first.proximaPergunta!),
       user("não sei"),
     ];
@@ -185,6 +223,53 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
     expect(third.motivo).toContain("confirme os dados restantes");
   });
 
+  it("terceiro relato: aceita outro quando classificado pelo modelo, sem inventar sintoma", async () => {
+    mocks.streamText.mockReturnValue({
+      output: Promise.resolve(model({ equipment: "outro" }, false)),
+    });
+    const result = await triagemChat({
+      data: {
+        mensagens: [
+          user("está quebrado"),
+          assistant("Qual equipamento está apresentando o problema?"),
+          user("é outro tipo de equipamento"),
+          assistant("O que acontece quando você tenta usar o equipamento?"),
+          user("não consigo explicar"),
+        ],
+        known: {},
+      },
+    });
+    expect(result).toMatchObject({
+      pronto: true,
+      proximaPergunta: null,
+      extracao: { equipment: "outro" },
+    });
+    expect(result.extracao.symptom).toBeUndefined();
+    expect(result.extracao.urgencia).toBeUndefined();
+  });
+
+  it("severidade técnica alta é válida e null significa desconhecida", async () => {
+    mocks.streamText
+      .mockReturnValueOnce({
+        output: Promise.resolve(
+          model({
+            equipment: "pc",
+            symptom: "nao-liga-placa",
+            urgencia: "alta",
+          }),
+        ),
+      })
+      .mockReturnValueOnce({
+        output: Promise.resolve(
+          model({ equipment: "pc", symptom: "virus-lentidao" }),
+        ),
+      });
+    expect((await invoke("notebook não liga")).extracao.urgencia).toBe("alta");
+    const result = await invoke("computador lento");
+    expect(result.extracao.urgencia).toBeUndefined();
+    expect(result.extracao).not.toHaveProperty("urgencia");
+  });
+
   it.each([
     { equipment: "fabricado" },
     { equipment: "pc", symptom: "tela-quebrada" },
@@ -198,6 +283,8 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
     },
     { servicoSlug: "servico-inventado" },
     { urgencia: "critica" },
+    { urgencia: "72h" },
+    { urgencia: "sem-pressa" },
     { localidade: "endereço livre" },
   ])(
     "rejeita valores incompatíveis ou fora do catálogo (%o)",
@@ -242,17 +329,25 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
   });
 
   it.each([
-    ["429", "Muitas consultas agora."],
-    ["402", "A análise automática está indisponível"],
+    [
+      "429: detalhe interno sintético@example.invalid",
+      "Muitas consultas agora. Tente novamente em instantes.",
+    ],
+    [
+      "402: detalhe interno sintético@example.invalid",
+      "A análise automática está indisponível no momento.",
+    ],
     [
       "erro com dado sintético@example.invalid",
-      "Não foi possível analisar agora.",
+      "Não foi possível analisar agora. Revise os dados no funil e tente novamente.",
     ],
   ])("mensagens de falha saneadas: %s", async (message, expected) => {
     mocks.streamText.mockImplementation(() => ({
       output: Promise.reject(new Error(message)),
     }));
-    await expect(invoke("computador lento")).rejects.toThrow(expected);
+    await expect(invoke("computador lento")).rejects.toEqual(
+      new Error(expected),
+    );
   });
 
   it("recusa motivo e pergunta livres, sem ecoar PII", async () => {
