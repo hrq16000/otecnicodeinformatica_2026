@@ -116,7 +116,14 @@ export const canonicalEntryAdapter: EntryAdapter = {
     if (edited?.provenance.symptom?.confirmed && edited.technical.symptom) known.symptom = edited.technical.symptom;
     if (edited?.provenance["fields.liga"]?.confirmed && edited.technical.fields.liga) known.liga = edited.technical.fields.liga;
     if (edited?.provenance["fields.tipo"]?.confirmed && edited.technical.fields.tipo) known.tipo = edited.technical.fields.tipo;
-    const result: Result = await triagemChat({ data: { mensagens: messages, known } });
+    if (edited?.provenance.customerType?.confirmed && edited.technical.customerType) known.customerType = edited.technical.customerType;
+    if (edited?.provenance.urgency?.confirmed && edited.technical.urgency) known.urgency = edited.technical.urgency;
+    if (edited?.provenance["business.biz-intent"]?.confirmed && edited.technical.business["biz-intent"]) known.businessIntent = edited.technical.business["biz-intent"];
+    if (edited?.provenance["business.biz-engagement"]?.confirmed && edited.technical.business["biz-engagement"]) known.businessEngagement = edited.technical.business["biz-engagement"];
+    const preset = (request.context.surface === "commercial" || request.context.surface === "campaign") && request.context.route
+      ? (await import("@/lib/triagePreset")).resolveTriagePreset(request.context.route) : null;
+    if (request.signal.aborted) throw new Error("cancelled");
+    const result: Result = await triagemChat({ data: { mensagens: messages, known, ...(preset ? { preset } : {}) } });
     if (request.signal.aborted) throw new Error("cancelled");
     if (!result.entrada || result.entrada.version !== 1) throw new Error("F1 contract unavailable");
     const catalog = await import("@/lib/funnel/triageConfig");
@@ -124,6 +131,7 @@ export const canonicalEntryAdapter: EntryAdapter = {
     // DTO; the engine owns the remaining questions and all validation.
     return {
       summary: result.motivo,
+      status: result.entrada.status,
       fields: fieldsFor(result.entrada, catalog),
       question: result.proximaPergunta || undefined,
       state: { entry: result.entrada, messages } satisfies ViewState,
@@ -132,27 +140,27 @@ export const canonicalEntryAdapter: EntryAdapter = {
   async continue(request) {
     const previous = stateFor(request.previous);
     if (request.signal.aborted) return "unavailable";
-    // On pre-F1 builds and real errors, never pretend the bridge opened a
-    // dialog. Independent HTML recovery remains visible on every surface.
-    if (!previous) {
-      if (request.context.surface === "error") return "unavailable";
-      window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: request.context.ctaLocation, message: request.context.message } }));
+    // A real runtime failure must keep recovery independent of the bridge.
+    // A recoverable 404 uses the same canonical dialog as every healthy route.
+    if (request.context.surface === "error" && request.context.ctaLocation !== "recovery_not_found_entry") return "unavailable";
+    const transcript = previous
+      ? [...previous.messages.filter(({ role }) => role === "user").map(({ content }) => content), request.reply].filter(Boolean).join("\n")
+      : request.description;
+    if (!previous && !transcript.trim()) {
+      // Manual entry without a relato uses the existing contextual route preset.
+      // Only static context is emitted, never visitor input.
+      window.dispatchEvent(new CustomEvent("wa-funnel:open", {
+        detail: { location: request.context.ctaLocation, message: request.context.message },
+      }));
       return "requested";
     }
-    const entry = withCorrections(previous.entry, request);
     const { openFunilComChat } = await import("@/lib/funnel/chatBridge");
     if (request.signal.aborted) return "unavailable";
-    // F1 owns the versioned extension. Do not send free text or the arbitrary
-    // failed URL through the legacy session/analytics pathway.
-    const extraction = {
-      entrada: entry,
-      equipment: entry.technical.equipment,
-      symptom: entry.technical.symptom,
-      customerType: entry.technical.customerType,
-      urgency: entry.technical.urgency,
-      fields: Object.fromEntries(Object.entries(entry.technical.fields).filter(([key]) => key === "liga" || key === "tipo")),
-    };
-    openFunilComChat(extraction, "");
+    // The F1 bridge revalidates explicit locality/address from the visitor's
+    // own words in memory. Only the bounded CTA ID goes into the open event.
+    // Never serialize the transcript or the failed URL here.
+    const extraction = previous ? { entrada: withCorrections(previous.entry, request) } : {};
+    openFunilComChat(extraction, transcript, request.context.ctaLocation);
     return "requested";
   },
 };

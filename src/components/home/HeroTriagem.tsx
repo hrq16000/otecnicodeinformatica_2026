@@ -1,9 +1,13 @@
+import type { FormEvent } from "react";
 import { ArrowRight, Building2, MessagesSquare, ScanSearch, Wrench } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { brandConfig } from "@/lib/config";
 import { CAMINHOS_ENTRADA } from "@/lib/homeContextos";
 import { ConversationalEntry, canonicalEntryAdapter } from "@/components/ConversationalEntry";
-import { sugerir } from "@/lib/buscaInteligente";
+import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
+import { readUtms } from "@/lib/utmCapture";
+import { readAttribution } from "@/lib/attribution";
+import "./hero-entry.css";
 
 const ENTRY_CONTEXT = { surface: "home", route: "/", ctaLocation: "home_conversational_entry", message: "Quero iniciar a triagem técnica pela página inicial." } as const;
 const ENTRY_SUGGESTIONS = [
@@ -19,14 +23,53 @@ const ENTRY_SUGGESTIONS = [
  * Navegação interna não é lead: registramos apenas engajamento, sem tocar
  * em `generate_lead` nem nas conversões do Ads (isso é do funil WhatsApp).
  */
-const track = (loc: string) => {
-  if (typeof window === "undefined" || !window.gtag) return;
-  window.gtag("event", "home_navegacao", {
+const safeTag = (value: unknown, max = 80) =>
+  typeof value === "string" && value.length <= max && /^[a-zA-Z0-9_-]+$/.test(value) && !/\d{8,}/.test(value)
+    ? value
+    : undefined;
+
+function navigationContext(loc: string) {
+  const utms = readUtms();
+  const attribution = readAttribution();
+  return {
     event_category: "engagement",
     click_location: loc,
-    page_path: window.location.pathname,
-  });
+    cta_location: loc,
+    page_path: "/",
+    app_version: safeTag(window.__APP_VERSION__) ?? "dev",
+    attribution_channel: safeTag(attribution.channel),
+    attribution_source: safeTag(attribution.source),
+    utm_source: safeTag(utms.utm_source),
+    utm_medium: safeTag(utms.utm_medium),
+    utm_campaign: safeTag(utms.utm_campaign),
+    utm_term: safeTag(utms.utm_term),
+    utm_content: safeTag(utms.utm_content),
+    // Ad click IDs are opaque tokens rather than phone/document identifiers.
+    gclid: typeof utms.gclid === "string" && /^[a-zA-Z0-9_-]{8,200}$/.test(utms.gclid) &&
+      /[a-zA-Z]/.test(utms.gclid) ? utms.gclid : undefined,
+  };
+}
+
+const track = (loc: string) => {
+  if (typeof window === "undefined" || !window.gtag) return;
+  window.gtag("event", "home_navegacao", navigationContext(loc));
 };
+
+/** Retain the historical GA4 search event, not a lead or an AI classification.
+ * The old catalogue resolver supplies only closed intent/confidence dimensions
+ * for continuity of navigation reports; no description leaves this callback. */
+function trackAnalysis(event: FormEvent<HTMLDivElement>) {
+  if (typeof window === "undefined" || !window.gtag || !(event.target instanceof HTMLFormElement)) return;
+  const description = event.target.querySelector("textarea")?.value;
+  if (!description?.trim()) return;
+  const { intencaoId, confianca } = resolverBusca(description);
+  window.gtag("event", "home_busca_sintoma", {
+    ...navigationContext("hero_triagem_busca"),
+    intencao: intencaoId ?? "sem_correspondencia",
+    confianca,
+  });
+  track("hero_triagem_busca");
+}
 
 /** Ícones vetoriais decorativos para os quatro caminhos de entrada da Home. */
 const ICONES_CAMINHO = {
@@ -52,39 +95,39 @@ export const HeroTriagem = () => {
     >
       {/* A bancada e a busca ficam lado a lado, sem sobrepor a fotografia ao texto. */}
       <div className="container mx-auto py-7 md:py-12">
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-12">
+        <div className="oti-home-entry__stage grid items-start gap-7 lg:gap-10">
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--categoria)/0.12)] px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-foreground">
-              <Wrench className="h-3.5 w-3.5 text-[hsl(var(--categoria))]" aria-hidden="true" />
+            <p className="oti-home-entry__kicker inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-wider">
+              <Wrench className="h-4 w-4" aria-hidden="true" />
               Central de soluções técnicas
             </p>
 
-            <h1 className="mt-4 max-w-[19ch] font-heading text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-[clamp(2.8rem,4.1vw,3.75rem)]">
+            <h1 className="mt-4 max-w-[19ch] font-heading text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-[clamp(2.8rem,4.1vw,3.75rem)]">
               Qual problema de tecnologia precisamos resolver hoje?
             </h1>
 
-            <p className="mt-3 max-w-2xl text-base md:mt-5 leading-relaxed text-muted-foreground md:text-lg">
+            <p className="oti-home-entry__intro mt-3 max-w-2xl text-base leading-relaxed md:mt-5 md:text-lg">
               Computadores, notebooks, redes, Wi-Fi, sistemas, dados e suporte para pessoas e
               empresas. Conte o que aconteceu com suas palavras — a parte técnica fica com a gente.
             </p>
 
 
-            <div id="diagnostico-ia" className="mt-6 scroll-mt-28 md:mt-8">
+            <div id="diagnostico-ia" className="mt-6 scroll-mt-28 md:mt-8" onSubmitCapture={trackAnalysis}>
               <ConversationalEntry context={ENTRY_CONTEXT} suggestions={ENTRY_SUGGESTIONS}
                 adapter={canonicalEntryAdapter} title="Conte o que o computador está fazendo" fallbackHref="/contato" fallbackLabel="Outros canais de atendimento" />
             </div>
             <nav className="mt-4" aria-label="Orientações de problemas no catálogo">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Prefere explorar as orientações?</p>
+              <p className="oti-home-entry__catalog-label text-xs font-semibold uppercase tracking-wider">Prefere explorar as orientações?</p>
               <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                 {sugerir("").map((item) => <li key={item.id}>
-                  <a href={item.href} onClick={() => track("hero_sintoma_catalogo")} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{item.label}</a>
+                  <a href={item.href} onClick={() => track("hero_sintoma_chip")} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{item.label}</a>
                 </li>)}
               </ul>
             </nav>
           </div>
 
           {/* A foto licenciada existente fica em painel próprio; mobile mantém a busca primeiro. */}
-          <figure className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card">
+          <figure className="oti-home-entry__side min-w-0 overflow-hidden rounded-2xl border">
             <picture>
               <source media="(min-width: 1024px)" srcSet="/fotos/estacao-trabalho-desktop.webp" type="image/webp" />
               <source srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
@@ -99,8 +142,8 @@ export const HeroTriagem = () => {
                 className="aspect-[16/9] w-full object-cover object-[65%_center] lg:aspect-[4/3]"
               />
             </picture>
-            <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-4 py-3 text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">Diagnóstico técnico começa pela causa.</span>
+            <figcaption className="oti-home-entry__caption flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t px-4 py-3 text-sm">
+              <strong>Diagnóstico técnico começa pela causa.</strong>
               <a href="/creditos-de-imagens" className="font-medium text-accent underline underline-offset-4">Créditos das imagens</a>
             </figcaption>
           </figure>

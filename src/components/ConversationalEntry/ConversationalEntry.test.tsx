@@ -38,7 +38,7 @@ describe("ConversationalEntry / F2", () => {
     expect(analyze).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("button", { name: "Analisar e preparar atendimento" })).toHaveProperty("disabled", true);
     fireEvent.change(screen.getByLabelText("Equipamento"), { target: { value: "tv" } });
-    expect(screen.getByText("confirmado pelo visitante")).toBeTruthy();
+    expect(screen.getByText("Confirmado pelo visitante")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Revisar e continuar" }));
     await waitFor(() => expect(continueFn).toHaveBeenCalledTimes(1));
     expect(continueFn.mock.calls[0][0]).toMatchObject({

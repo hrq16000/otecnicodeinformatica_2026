@@ -180,7 +180,7 @@ export function ErrorRecovery({ kind }: { kind: RecoveryKind }) {
           <div className="oti-recovery__entry">
             <ConversationalEntry
               context={{ surface: "error", ctaLocation: retry ? "recovery_unavailable_entry" : "recovery_not_found_entry", message: "Quero orientação técnica pela página de recuperação." }}
-              adapter={canonicalEntryAdapter}
+              adapter={retry ? undefined : canonicalEntryAdapter}
               title="Vamos recuperar seu caminho"
               suggestions={[
                 { label: "Notebook não liga", text: "Meu notebook não liga." },

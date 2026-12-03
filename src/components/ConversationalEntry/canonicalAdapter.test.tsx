@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
 import type { ConversationalEntry as CanonicalEntry } from "@/lib/funnel/entryContract";
 import type { EntryRequest } from "./ConversationalEntry";
@@ -30,19 +31,60 @@ const request: EntryRequest = {
 };
 
 describe("canonicalEntryAdapter / F1 extension", () => {
-  it("uses the existing triagemChat DTO and transfers only the structured v1 entry", async () => {
+  it("uses the existing triagemChat DTO and transfers the v1 entry and private transcript with contextual origin", async () => {
     mocks.analyze.mockResolvedValueOnce({ entrada: entry, extracao: {}, pronto: true,
       proximaPergunta: null, motivo: "Classificação preliminar." });
     const result = await adapter.analyze(request);
     expect(mocks.analyze).toHaveBeenCalledWith({ data: { mensagens: [{ role: "user", content: request.description }], known: {} } });
     expect(result.fields.find((field) => field.id === "equipment")?.source).toBe("reported");
     expect(await adapter.continue({ ...request, previous: result, edits: { equipment: "tv" } })).toBe("requested");
-    const [extraction, transcript] = mocks.open.mock.calls.at(-1)!;
+    const [extraction, transcript, location] = mocks.open.mock.calls.at(-1)!;
     expect(extraction.entrada.technical.equipment).toBe("tv");
     expect(extraction.entrada.technical.symptom).toBeUndefined();
     expect(extraction.entrada.provenance.equipment).toEqual({ source: "confirmed", confirmed: true });
-    expect(transcript).toBe("");
+    expect(transcript).toBe(request.description);
+    expect(location).toBe(request.context.ctaLocation);
+    expect(result.status).toBe("local");
     expect(JSON.stringify(extraction)).not.toContain(request.description);
+  });
+
+  it("keeps the user's locality evidence when proceeding without analysis", async () => {
+    const description = "Notebook não liga em Curitiba, PR.";
+    const context = { ...request.context, surface: "error" as const, ctaLocation: "recovery_not_found_entry" };
+    expect(await adapter.continue({ ...request, context, description })).toBe("requested");
+    expect(mocks.open).toHaveBeenLastCalledWith({}, description, "recovery_not_found_entry");
+  });
+
+  it("uses the F3 commercial route only as a preset and retains its dynamic CTA after analysis", async () => {
+    const context = {
+      surface: "commercial" as const,
+      route: "/servicos/conserto-tv",
+      ctaLocation: "servico_tv_composer",
+      message: "Contexto público de conserto de TV",
+    };
+    mocks.analyze.mockResolvedValueOnce({ entrada: entry, extracao: {}, pronto: true,
+      proximaPergunta: null, motivo: "Classificação preliminar." });
+    const result = await adapter.analyze({ ...request, context });
+    expect(mocks.analyze).toHaveBeenLastCalledWith({ data: {
+      mensagens: [{ role: "user", content: request.description }],
+      known: {}, preset: { equipment: "tv", symptom: undefined, source: "servico_tv" },
+    } });
+    expect(await adapter.continue({ ...request, context, previous: result })).toBe("requested");
+    expect(mocks.open).toHaveBeenLastCalledWith({ entrada: entry }, request.description, context.ctaLocation);
+  });
+
+  it("keeps public commercial attribution on an empty manual entry", async () => {
+    const context = {
+      surface: "commercial" as const, route: "/servicos/conserto-tv",
+      ctaLocation: "servico_tv_composer", message: "Contexto público de conserto de TV",
+    };
+    const listener = vi.fn();
+    window.addEventListener("wa-funnel:open", listener);
+    try {
+      expect(await adapter.continue({ ...request, context, description: "" })).toBe("requested");
+      expect(listener).toHaveBeenCalledOnce();
+      expect(listener.mock.calls[0][0].detail).toEqual({ location: context.ctaLocation, message: context.message });
+    } finally { window.removeEventListener("wa-funnel:open", listener); }
   });
 
   it("fails closed when the v1 extension has not yet been deployed", async () => {

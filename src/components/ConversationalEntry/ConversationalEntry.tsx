@@ -21,6 +21,7 @@ export interface EntryField {
 }
 export interface EntryAssessment {
   summary: string;
+  status?: "local" | "ai" | "unavailable" | "rate-limited" | "quota" | "invalid-response";
   fields: readonly EntryField[];
   question?: string;
   /** Opaque state owned by the canonical adapter; never persisted by this view. */
@@ -207,12 +208,14 @@ export function ConversationalEntry({
           <div className="oti-entry__result" aria-labelledby={uid + "-summary"}>
             <h3 id={uid + "-summary"}>O que compreendemos</h3>
             <p>{assessment.summary}</p>
+            {assessment.status && assessment.status !== "ai" && assessment.status !== "local" &&
+              <p>Orientação local disponível. A análise assistida está temporariamente indisponível; revise as informações antes de continuar.</p>}
             {Boolean(visibleFields?.length) && <div className="oti-entry__fields">
               {visibleFields?.map((field, index) => {
                 const id = uid + "-field-" + index;
                 const value = edits[field.id] ?? field.value;
                 const source = Object.prototype.hasOwnProperty.call(edits, field.id)
-                  ? "confirmado pelo visitante" : SOURCE_LABEL[field.source];
+                  ? (value ? "Confirmado pelo visitante" : "A confirmar") : SOURCE_LABEL[field.source];
                 return <div key={field.id}>
                   {field.readOnly ? <span className="oti-entry__label">{field.label}</span> : <label htmlFor={id}>{field.label}</label>}
                   {field.readOnly ? <p id={id}>{value || "A confirmar"}</p> : field.options ? <select id={id} value={value} disabled={Boolean(busy)}

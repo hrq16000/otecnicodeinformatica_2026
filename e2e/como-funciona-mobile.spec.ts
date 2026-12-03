@@ -23,7 +23,7 @@ test.describe("Home mobile — triagem, WhatsApp e CLS", () => {
       }).observe({ type: "layout-shift", buffered: true });
     });
 
-    await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+    await page.goto(BASE + "/?utm_source=qa-ai-first-f2&utm_medium=test", { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
 
     // Hidratação básica do hero antes do fallback
@@ -34,8 +34,16 @@ test.describe("Home mobile — triagem, WhatsApp e CLS", () => {
     expect(telCount).toBe(0);
 
     // O redesign usa triagem na home e o botão flutuante abre o funil.
-    await expect(page.getByRole("search")).toBeVisible();
-    await expect(page.getByRole("button", { name: /diagnosticar meu problema/i })).toBeEnabled();
+    const composer = page.locator('section[data-entry-surface="home"]');
+    await expect(composer).toHaveCount(1);
+    await expect(composer).toBeVisible();
+    const analyze = composer.getByRole("button", { name: /analisar e preparar atendimento/i });
+    await expect(analyze).toBeDisabled();
+    await composer.getByRole("button", { name: "Não liga", exact: true }).click();
+    await expect(composer.getByRole("textbox", { name: "O que está acontecendo?" })).toHaveValue("Meu computador não liga.");
+    await expect(analyze).toBeEnabled();
+    await expect(composer.getByRole("button", { name: /continuar sem análise/i })).toBeEnabled();
+    await expect(composer.getByRole("link", { name: /outros canais de atendimento/i })).toHaveAttribute("href", "/contato");
     const floating = page.getByTestId("whatsapp-float");
     await expect(floating).toBeVisible();
     await floating.click();

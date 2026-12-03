@@ -7,7 +7,7 @@ import {
   publishCompletedTriage,
   scrollToFunnelStep,
 } from "./ai-funnel-bridge.js";
-import { consumeChatIntent, readChatResult } from "./chatBridge";
+import { clearChatResult, consumeChatIntent, readChatResult } from "./chatBridge";
 
 const extraction = {
   equipment: "pc",
@@ -20,9 +20,11 @@ const extraction = {
 };
 beforeEach(() => {
   sessionStorage.clear();
+  clearChatResult();
 });
 afterEach(() => {
   consumeChatIntent();
+  clearChatResult();
   sessionStorage.clear();
   document.body.innerHTML = "";
   vi.unstubAllGlobals();
@@ -30,7 +32,7 @@ afterEach(() => {
 });
 
 describe("ai-funnel-bridge.js", () => {
-  it("persiste o evento externo, restaura após remontagem e abre apenas no continuar", () => {
+  it("mantém resultado em memória após remontagem e abre apenas no continuar", () => {
     const onCompleted = vi.fn();
     const unsubscribe = installAiFunnelBridge(onCompleted);
     const opened = vi.fn();
@@ -47,10 +49,7 @@ describe("ai-funnel-bridge.js", () => {
         }),
         false,
       );
-      expect(JSON.parse(sessionStorage.getItem("triage_data")!)).toMatchObject({
-        category: extraction.category,
-        description: extraction.description,
-      });
+      expect(sessionStorage.getItem("triage_data")).toBe(JSON.stringify({ version: 1, state: "memory-only" }));
       expect(opened).not.toHaveBeenCalled();
       unsubscribe();
       const restored = vi.fn();
@@ -75,20 +74,15 @@ describe("ai-funnel-bridge.js", () => {
     try {
       publishCompletedTriage(extraction, extraction.description);
       expect(event.mock.calls[0][0].detail).toEqual({ source: "chat_ia" });
-      const data = JSON.parse(sessionStorage.getItem("triage_data")!);
-      sessionStorage.setItem(
-        "triage_data",
-        JSON.stringify({ ...data, savedAt: Date.now() - 31 * 60_000 }),
-      );
+      expect(sessionStorage.getItem("triage_data")).toBe(JSON.stringify({ version: 1, state: "memory-only" }));
+      const now = Date.now();
+      const clock = vi.spyOn(Date, "now").mockReturnValue(now + 31 * 60_000);
       expect(readChatResult()).toBeNull();
       expect(continueTriage()).toBe(false);
-      sessionStorage.setItem(
-        "triage_data",
-        JSON.stringify({ ...data, path: "/outra" }),
-      );
+      clock.mockRestore();
+      sessionStorage.setItem("triage_data", JSON.stringify({ description: "PII legada" }));
       expect(readChatResult()).toBeNull();
-      sessionStorage.setItem("triage_data", "!");
-      expect(readChatResult()).toBeNull();
+      expect(sessionStorage.getItem("triage_data")).toBeNull();
     } finally {
       window.removeEventListener(AI_FUNNEL_CONFIG.event, event);
     }

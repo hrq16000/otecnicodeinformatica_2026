@@ -20,6 +20,10 @@ export interface EntryTechnical {
   customerType?: CustomerType;
   equipment?: EquipmentId;
   symptom?: string;
+  /** Catalog label of the technical problem and canonical goal (not diagnosis). */
+  problem?: string;
+  purpose?: string;
+  functioning?: string;
   fields: Record<string, string>;
   business: Record<string, string>;
   urgency?: "72h" | "semana" | "sem-pressa";

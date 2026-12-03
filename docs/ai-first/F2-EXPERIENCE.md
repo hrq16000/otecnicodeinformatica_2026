@@ -24,3 +24,28 @@
 - Preservação SEO por escopo/diff: Index mantém PageSEO e JSON-LD; links de sintomas e pilares continuam SSR; ErrorRecovery não altera title, meta robots/noindex, status (root intacto) nem supressão JSON-LD. Confirmar HTML e códigos HTTP reais após integração.
 
 **Estado:** implementação F2 entregue para revisão; NO-GO para release isolada. PR empilhada sobre contrato F1; integrar núcleo F1 e F2/F3 em release coordenada, validar entrega real sem lead/WhatsApp de teste. Rollback focal dos arquivos F2 sem reescrever histórico.
+
+## Ordem final — continuidade da PR #593 (03/12/2026)
+
+Este checkpoint substitui os limites e a descrição legada do adaptador registrados acima. HEAD inicial da F2: `d47bd4aa6ac016e78080c9d26282d038addd5df3`. Runtime integrado e revalidado: F1 `5714af854420f4b2ec50576d0dc4b12812a27c35` (PR #596). Sem reiniciar a branch, sem duplicar motor e sem publicar.
+
+- Home: composer central de alto contraste navy/menta, continuidade visual da 404 com foto oficial existente, sugestões editáveis, links SSR de sintomas e entrada manual. Retirada da solicitação automática de geolocalização na seção diferida da Home. Header/logo existentes preservados. 404 usa o runtime canônico; 500 preserva recuperação local quando o runtime não está disponível. Os links HTML independentes permanecem.
+- Adapter: `triagemChat({data:{mensagens,known,preset}})` usa apenas escolhas confirmadas em known e preset público resolvido da rota F3; o dossiê v1 revisado e o relato agregado em memória são repassados a `openFunilComChat({entrada}, relato, context.ctaLocation)`. O relato não integra eventos, URL, analytics ou storage. Localidade e condições continuam sob validação F1. Entrada manual sem relato abre o mesmo funil mediante evento com origem/mensagem pública contextual; não inventa diagnóstico. 500 não depende desse bridge para recuperação.
+- Analytics: restaurados `hero_sintoma_chip`, `hero_triagem_busca`, `home_busca_sintoma` e navegação originais; classificação legada somente para taxonomia analítica, sem gerar diagnóstico paralelo. GA4 e atribuição first-touch/UTMs preservados, valores públicos validados, sem relato bruto ou conversão gerada artificialmente. Snapshot do contrato não alterado.
+- Integração DiagnosticoIa: mudanças F1 reconciliadas com teste adicional de limpeza da memória entre casos, ausência de PII na sessão, revisão e termos reais obrigatórios, sem abertura antecipada de WhatsApp. 17 testes de integração de DiagnosticoIa/HomeChatTriagem passaram no runtime final.
+- Testes focados: **14/14 unitários + 17/17 integração**, total 31 em 6 arquivos. `check:analytics-event-contract`: 8 canônicos, 59 emitidos, sem divergências. CSS adicional Hero: 722 bytes gzip (arquivo isolado, não equivale ao delta do bundle total).
+- `npm run verify` interrompido duas vezes em `lint:motion` pelo ambiente (137/Killed; lint Biome concluiu antes). Na terceira execução com `--continue` e heap limitado, lint:motion passou (6,5s); suíte integral test terminou em 137. Os gates independentes continuaram. Nenhum gate oficial modificado. Servidor completo Vite SSR encerrado pelo ambiente antes da navegação; E2E real, Lighthouse, performance de produção e homologação HTTP do root ainda dependem da árvore integrada/CI.
+
+### Evidência visual F4 — Chromium 141, componentes reais em fixture isolada
+
+Capturas em 390, 768 e 1440 px, usando os componentes React e CSS reais; renderToString + hydrateRoot; dependências de servidor/bridge simuladas somente para o navegador isolado (sem chamada externa nem lead). Status HTTP da fixture NÃO comprova HTTP do root. Header global não compõe a fixture de Home. Métricas de escopo do composer: 9/9 teclado e foco, overflow horizontal zero, transições reduzidas a ≤ 0,01ms, nenhuma violação axe WCAG 2.x A/AA, nenhum erro de hidratação/console; logo carregado nas 6 capturas de recuperação.
+
+| Superfície | 390 px | 768 px | 1440 px |
+| --- | --- | --- | --- |
+| Home | [390](evidence/f2/home-390.jpg) | [768](evidence/f2/home-768.jpg) | [1440](evidence/f2/home-1440.jpg) |
+| 404 | [390](evidence/f2/404-390.jpg) | [768](evidence/f2/404-768.jpg) | [1440](evidence/f2/404-1440.jpg) |
+| 500 | [390](evidence/f2/500-390.jpg) | [768](evidence/f2/500-768.jpg) | [1440](evidence/f2/500-1440.jpg) |
+
+[Resultados brutos](evidence/f2/results.json). Os JPEGs são evidência documental, não assets de runtime. E2E novo `e2e/ai-first-f2-experience.spec.ts` verifica Home e 404 no servidor real, status, hidratação, teclado, reduced motion, contraste, ausência de overflow, captura e fallback sem JS. O teste móvel anterior foi migrado de busca removida para o composer sem suprimir verificação de funil/CLS.
+
+**Handoff:** SHA do HEAD da PR #593; integrar junto à F1/F3/F4 e validar todos os gates reais, CTA contextual e revisão de conversão. Não publicar F2 isoladamente.
