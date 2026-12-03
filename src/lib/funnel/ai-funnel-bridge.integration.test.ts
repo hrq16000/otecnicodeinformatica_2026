@@ -7,7 +7,7 @@ import {
   publishCompletedTriage,
   scrollToFunnelStep,
 } from "./ai-funnel-bridge.js";
-import { consumeChatIntent, readChatResult } from "./chatBridge";
+import { consumeChatIntent, readChatResult } from "./chatBridge.browser";
 
 const extraction = {
   equipment: "pc",

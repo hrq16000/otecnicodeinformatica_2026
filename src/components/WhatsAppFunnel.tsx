@@ -100,9 +100,9 @@ import {
 import { setErrorContext } from "@/lib/errorReporter";
 import { buildWhatsAppLink, scrollToFunnelStep } from "@/lib/funnel/ai-funnel-bridge.js";
 import {
-  applyChatExtraction, catalogSymptom, CHAT_LOCATION, clearChatResult, consumeChatIntent,
-  firstMissingStep,
+  applyChatExtraction, catalogSymptom, firstMissingStep,
 } from "@/lib/funnel/chatBridge";
+import { CHAT_LOCATION, clearChatResult, consumeChatIntent } from "@/lib/funnel/chatBridge.browser";
 
 
 const WA_HOSTS = ["wa.me", "api.whatsapp.com"];

@@ -1,5 +1,6 @@
 import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
-import type { ChatExtraction, CompletedChatResult } from "./chatBridge";
+import type { ChatExtraction } from "./chatBridge";
+import type { CompletedChatResult } from "./chatBridge.browser";
 
 export const AI_FUNNEL_CONFIG: Readonly<{
   event: "chat:triage-completed";

@@ -148,3 +148,8 @@
 - **Estado:** implementado e validado isoladamente; CI/build do repositório, merge, publicação e homologação real ainda pendentes. Micro-rodada 1/1 de implementação concluída; homologação e publicação dependentes de gates.
 
 - **PR:** #557; branch reconciliada preservando main `e71e559a`, frente Home e chat IA.
+
+## Micro-rodada F3 — ponte chat → triagem (02/12/2026, BRT)
+- **Base:** `7b1a9cd12e69f7bb8dd8a55d72316c6a984464e9` (F2 integrada na PR #553). Issue #555; branch `feat/chat-bridge-logic`. Reconciliação focal da PR #556 com os oito cenários unitários da #554; nenhuma mudança em preços, motor, serviços, workflows ou dependências.
+- **Implementado:** lógica pura, adaptador browser isolado, precedência/proveniência, bloqueio de localidade inferida, redação de PII, severidade separada da agenda. Extração sem efeito preserva aceites; handoff residencial exibe modalidade antes de termos/revisão. Testes antigos ajustados ao contrato e confirmação manual de bairro.
+- **Validação:** #556 havia passado em 1065/1066 testes unitários (incluindo 5/5 novos), com falha legada sobre bairro. Nova rodada contém os cenários F2/F3/F4 no caminho solicitado, sem desativar testes. CI oficial e gates do novo SHA ainda pendentes; sem merge/deploy/homologação nesta etapa. Rollback: não integrar ou reverter a PR após integração.
