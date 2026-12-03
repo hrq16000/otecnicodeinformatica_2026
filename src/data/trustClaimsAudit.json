@@ -8,7 +8,7 @@
     "REMOVIDA": 0,
     "PENDENTE": 0
   },
-  "urlsCuradas": 406,
+  "urlsCuradas": 407,
   "familias": [
     {
       "id": "garantia",
@@ -3680,6 +3680,18 @@
     },
     {
       "path": "/decisoes/trocar-componente-ou-reparar",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/diagnostico-360",
       "curada": true,
       "total": 0,
       "porClasse": {

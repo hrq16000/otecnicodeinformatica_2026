@@ -399,6 +399,7 @@ const DiagnosticoTecnico = () => {
                 { label: "Upgrade de SSD e memória", to: "/servicos/upgrade-ssd-ram" },
                 { label: "Quando não compensa reparar", to: "/quando-nao-compensa" },
                 { label: "Como funciona o atendimento", to: "/como-funciona" },
+                { label: "Conheça o laudo demonstrativo OTI Diagnóstico 360°", to: "/diagnostico-360" },
               ].map((l) => (
                 <Link
                   key={l.to}

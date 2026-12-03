@@ -223,3 +223,10 @@
 - Corrigida contingência HTML com logo, escape para domínio oficial, triagem emergencial PF/PJ sem JS e revisão obrigatória antes de WhatsApp, fail-closed sem número, noindex/HTTP preservados; promessa de importação rejeitada não fica presa, sinal `x-oti-recovery` para diagnóstico. Escopo exclusivo de recuperação; Home, LP4/LP5, contrato comercial e modal canônico preservados. 21/21 testes focais e 4/4 E2E (incluindo responsividade e axe) aprovados. Gates integrais e confirmação de publicação obrigatórios. Detalhes: `docs/ai-first/ERROR-RECOVERY-HOTFIX.md`.
 
 - **R2 / #603:** corrigido o ciclo residual no preview 500: navegação conhecida aponta à origem pública configurada em nova aba; retry local e triagem nativa permanecem independentes. 22/22 testes focais, 4/4 E2E com popup de Serviços 200 simulado, PF/PJ, revisão e axe. Validar gates integrais no HEAD final, sincronização e smoke antes de publicar. Sem Max, sem alterar Home, LP4/LP5 ou thresholds.
+
+## OTI Diagnóstico 360° — integração editorial R3 Web (03/12/2026)
+- **Checkpoint:** OTI-DIAGNOSTICO-360-R3-WEB-20261203 · issue #618.
+- Rota pública `/diagnostico-360`, captura real do laudo fictício, fotografia licenciada, demonstração independente no navegador (noindex), kit de código beta R2 e SHA-256; links editoriais de ida e volta com ferramentas e diagnóstico técnico, mais guias relacionados.
+- Metadados e sitemap curado; sem alterações em Home, LP4/LP5, preços ou funil. Não há integração autenticada com OS ou envio automático do laudo.
+- A demonstração foi testada em Chromium; runtime Windows, C# e hardware ainda exigem homologação controlada. Não anunciar como certificado/EXE assinado.
+- Publicação e solicitação de rastreamento dependem de validação dos gates, merge, confirmação do domínio em produção e indexação permitida. Não se confunde solicitação com indexação concluída.

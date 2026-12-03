@@ -857,6 +857,16 @@ const BASE_ROUTES = [
   },
 
   {
+    path: "/diagnostico-360",
+    title: "OTI Diagnóstico 360° | Laudo técnico para computadores",
+    description: "OTI Diagnóstico 360°: ferramenta portátil em beta para inventário de computadores Windows, laudo técnico, evidências e orçamento. Teste a demonstração.",
+    h1: "OTI Diagnóstico 360°",
+    blocos: [
+      { titulo: "Da observação à decisão técnica", paragrafos: ["Inventário de hardware, armazenamento, evidências e observações são organizados em laudo revisável. A demonstração usa dados fictícios, não consulta o hardware e permite comparar relatórios e revisar o orçamento."] },
+      { titulo: "Kit portátil R2 para homologação profissional", paragrafos: ["O coletor destina-se ao Windows 10/11 com PowerShell 5.1. A janela Windows, rotinas C# e hardware físico ainda não foram homologados. Não é um EXE assinado, não substitui avaliação técnica e não está integrado à ordem de serviço."] },
+    ],
+  },
+  {
     path: "/diagnostico-tecnico",
     title: "Diagnóstico Técnico de Computador e Notebook em Curitiba",
     description:

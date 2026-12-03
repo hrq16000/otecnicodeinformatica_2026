@@ -179,6 +179,8 @@ const SHORT_LABEL = {
   "/atendimento-remoto": "Atendimento remoto",
   "/coleta-e-entrega": "Coleta e entrega",
   "/diagnostico-tecnico": "Diagnóstico técnico",
+  "/diagnostico-360": "OTI Diagnóstico 360°",
+  "/ferramentas": "Ferramentas e checklists",
   "/equipamentos-atendidos": "Equipamentos atendidos",
   "/areas-atendidas": "Áreas atendidas",
   "/quando-nao-compensa": "Quando não compensa reparar",
@@ -275,6 +277,7 @@ export function breadcrumbFor(path) {
         : { path: "/tecnico-informatica-curitiba", name: "Técnico de Informática em Curitiba" },
     );
   }
+  if (path === "/diagnostico-360") crumbs.push({ path: "/ferramentas", name: "Ferramentas e checklists" });
   crumbs.push({ path, name: PROBLEMA_CRUMB_LABEL[path] ?? labelFor(path) });
   return crumbs;
 }
@@ -439,6 +442,9 @@ const SERVICO_LINKS = {
 
 /** Saídas obrigatórias das modalidades e hubs institucionais (onda 3E). */
 const PAGE_LINKS = {
+  "/diagnostico-360": ["/ferramentas", "/diagnostico-tecnico", "/problemas/computador-lento", "/glossario/smart", "/seguranca-dos-dados", "/servicos/upgrade-ssd-ram"],
+  "/diagnostico-tecnico": ["/servicos", "/como-funciona", "/precos-e-politicas", "/tecnico-informatica-curitiba", "/diagnostico-360"],
+  "/ferramentas": ["/guia-tecnico-informatica", "/problemas", "/glossario", "/diagnostico-360"],
   "/atendimento-remoto": [
     "/servicos/suporte-home-office",
     "/servicos/suporte-tecnico-empresarial",
@@ -947,7 +953,7 @@ export function staticBodyFor(route) {
           <h1 style="font-size:1.6rem;line-height:1.25;margin:8px 0 12px">${esc(h1)}</h1>
           <p style="margin:0 0 16px;font-size:1rem;opacity:.94">${esc(route.description)}</p>
           ${subHtml}
-          <p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>
+          ${route.path === "/diagnostico-360" ? `<p><a href="/diagnostico360/v2/demo.html" style="color:#7fd4ec">Explorar laudo interativo com dados fictícios</a></p>` : `<p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>`}
           ${visual3qHtml(route.path)}
           ${visual3sHtml(route.path)}
           ${visual3tHtml(route.path)}
