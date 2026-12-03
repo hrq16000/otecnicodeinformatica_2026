@@ -9,7 +9,7 @@ import {
   openFunilComChat,
   readChatResult,
   saveChatResult,
-} from "./chatBridge";
+} from "./chatBridge.browser";
 
 export const AI_FUNNEL_CONFIG = Object.freeze({
   event: "chat:triage-completed",

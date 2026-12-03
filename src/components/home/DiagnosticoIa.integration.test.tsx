@@ -17,7 +17,7 @@ import {
   CHAT_SESSION_KEY,
   consumeChatIntent,
   openFunilComChat,
-} from "@/lib/funnel/chatBridge";
+} from "@/lib/funnel/chatBridge.browser";
 import { EMPTY_ANSWERS, STORAGE_KEY } from "@/lib/funnel/triageConfig";
 import { loadPersisted, persist } from "@/lib/funnel/triageMachine";
 import { DiagnosticoIa } from "./DiagnosticoIa";

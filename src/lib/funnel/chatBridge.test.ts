@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
-import { applyChatExtraction, catalogSymptom, extractDiagnosticChat, firstMissingStep, generateWhatsAppLink } from "./chatBridge";
+import { applyChatExtraction, catalogSymptom, firstMissingStep } from "./chatBridge";
+import { extractDiagnosticChat, generateWhatsAppLink } from "./chatBridge.browser";
 import { EMPTY_ANSWERS, PRICING, type TriageAnswers } from "./triageConfig";
 import { buildTriageSummary, buildWhatsAppMessage, getPricingRules, getSteps, getTermsForAnswers } from "./triageMachine";
 
