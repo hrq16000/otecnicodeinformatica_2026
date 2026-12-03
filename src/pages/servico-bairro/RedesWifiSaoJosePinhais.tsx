@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Instalação de Redes Wi-Fi em São José dos Pinhais | Técnico Especializado | O Técnico de Informática",
-  metaDescription: "Instalação e configuração de redes Wi-Fi em São José dos Pinhais. Internet rápida em toda casa ou empresa. Roteadores, repetidores e mesh. A partir de R$ 129,99.",
+  metaDescription: "Instalação e configuração de redes Wi-Fi em São José dos Pinhais. Internet rápida em toda casa ou empresa. Roteadores, repetidores e mesh. Consulte valor e disponibilidade.",
   
   servico: "Redes Wi-Fi",
   servicoSlug: "redes-wifi",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Instalação de Redes Wi-Fi em São José dos Pinhais",
   subtitulo: "Wi-Fi lento ou com sinal fraco? Instalamos e configuramos redes profissionais para casa e empresa em SJP.",
   
-  precoBase: "R$ 139,99",
-  precoDescricao: "Inclui configuração completa do roteador, otimização de sinal e visita técnica.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Uma rede Wi-Fi bem configurada é essencial para produtividade em São José dos Pinhais, 
     seja em casa, escritório ou empresa. Nossa equipe configura redes profissionais com cobertura total, 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês instalam redes Wi-Fi em empresas de SJP?", 
-      resposta: "Sim! Atendemos desde pequenos escritórios até galpões industriais no distrito industrial de SJP com soluções profissionais." 
+      resposta: "Sim! Atendemos desde pequenos escritórios até galpões industriais no distrito industrial de SJP com soluções profissionais."
     },
     { 
       pergunta: "O que é rede mesh e quando preciso?", 
-      resposta: "Rede mesh usa múltiplos pontos de acesso para cobrir áreas grandes. É ideal para casas com mais de 100m² ou empresas com múltiplos ambientes." 
+      resposta: "Rede mesh usa múltiplos pontos de acesso para cobrir áreas grandes. É ideal para casas com mais de 100m² ou empresas com múltiplos ambientes."
     },
     { 
       pergunta: "Vocês fornecem o roteador?", 
-      resposta: "Podemos indicar o melhor roteador para seu caso ou trabalhar com o equipamento que você já possui. Também vendemos equipamentos com preço competitivo." 
+      resposta: "Podemos indicar o melhor roteador para seu caso ou trabalhar com o equipamento que você já possui. Também vendemos equipamentos com preço competitivo."
     },
     { 
       pergunta: "Quanto tempo leva a instalação?", 
-      resposta: "Em média 1 a 2 horas para residências. Empresas com múltiplos pontos de acesso podem levar meio dia." 
+      resposta: "Em média 1 a 2 horas para residências. Empresas com múltiplos pontos de acesso podem levar meio dia."
     },
   ],
   

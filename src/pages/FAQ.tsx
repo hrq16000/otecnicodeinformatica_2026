@@ -1,3 +1,4 @@
+import { commercialConfig } from "@/lib/config/commercial";
 import { useEffect } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { PageSEO } from "@/components/PageSEO";
@@ -34,11 +35,11 @@ const faqCategories = [
       },
       {
         question: "O atendimento começa pelo WhatsApp?",
-        answer: "Sim. Todo atendimento começa por uma triagem no WhatsApp, que organiza o caso antes do diagnóstico e da execução. Não há formulário longo nem cadastro."
+        answer: "A solicitação começa pela triagem contextual no site. Você revisa o resumo antes de continuar para o canal oficial; a modalidade e o valor são confirmados antes da execução."
       },
       {
         question: "O número de WhatsApp fica visível no site?",
-        answer: "Não. O contato acontece pelos botões de atendimento, que abrem a conversa diretamente e já identificam de qual página você veio."
+        answer: "Não. Os botões iniciam a triagem contextual, preservam a página de origem e permitem revisar as informações antes do WhatsApp."
       },
     ]
   },
@@ -47,7 +48,7 @@ const faqCategories = [
     questions: [
       {
         question: "Quando o atendimento é remoto?",
-        answer: "Quando o problema é de software: sistema, configuração, programas, e-mail, lentidão por configuração indevida. Problema físico não se resolve remotamente, e dizemos isso na triagem em vez de tentar."
+        answer: "Quando o problema de software é compatível com suporte remoto e o equipamento liga, inicia o sistema e mantém conexão estável. Problemas físicos exigem avaliação por outra modalidade."
       },
       {
         question: "Quando vale a visita técnica?",
@@ -55,11 +56,11 @@ const faqCategories = [
       },
       {
         question: "Quando o equipamento vai para bancada?",
-        answer: "Quando o reparo exige ferramenta, teste ou tempo que não cabem em uma visita — falha de placa, energia, tela, dobradiça ou diagnóstico mais profundo. Nesse caso existe a modalidade com coleta e entrega inclusas."
+        answer: "Quando o reparo exige ferramenta, teste ou tempo que não cabem em uma visita — falha de placa, energia, tela, dobradiça ou diagnóstico mais profundo. Nesse caso, consulte a modalidade de coleta e entrega, com condições e valor confirmados antes da autorização."
       },
       {
         question: "Quais regiões são atendidas?",
-        answer: "Curitiba e São José dos Pinhais como área principal, e os demais municípios da Região Metropolitana conforme a modalidade e a agenda. Casos de software podem ser atendidos remotamente."
+        answer: "A operação própria atende Curitiba e Região Metropolitana conforme modalidade, agenda e deslocamento. Em outras localidades do Brasil, o suporte remoto depende da compatibilidade e o presencial pode ser encaminhado a parceiros, mediante confirmação. Não há filial ou disponibilidade garantida em cada cidade."
       },
     ]
   },
@@ -93,7 +94,19 @@ const faqCategories = [
     questions: [
       {
         question: "Quanto custa o atendimento?",
-        answer: "A partir de R$ 99,99. Esse é um ponto de partida, não um preço fechado: modalidade, equipamento e complexidade mudam o total. Peças, componentes e licenças nunca estão inclusas."
+        answer: "Os valores iniciais, os limites de tempo e as condições por horário e modalidade estão na página de preços e políticas. Urgência, deslocamento, complexidade, peças, componentes e licenças podem alterar a proposta, sempre com aprovação prévia."
+      },
+      {
+        question: "Quais são as condições de suporte remoto?",
+        answer: commercialConfig.remoteSupport.billingRule,
+      },
+      {
+        question: "Quais são as condições de atendimento presencial?",
+        answer: commercialConfig.policies.visita,
+      },
+      {
+        question: "Como são definidos o preço de montagem de PC e a coleta?",
+        answer: `Montagem convencional simples a partir de ${commercialConfig.assembly.conventional.priceLabel}; montagem gamer a partir de ${commercialConfig.assembly.gamer.priceLabel}. ${commercialConfig.policies.coleta} ${commercialConfig.pricingDisclaimer}`,
       },
       {
         question: "O valor é informado antes da execução?",

@@ -1,3 +1,4 @@
+import { commercialConfig } from "./commercial-policy.mjs";
 import { WHATSAPP_NUMBER } from "./site-env.mjs";
 import { clamp, DESC_MAX, TITLE_MAX } from "./seo-meta.mjs";
 
@@ -10,8 +11,9 @@ import { clamp, DESC_MAX, TITLE_MAX } from "./seo-meta.mjs";
  * operação (faixas logísticas, preço mínimo, prazos e sintomas por categoria).
  */
 
-export const PRECO_MINIMO_REPARO = 300;
-export const PRECO_DIAGNOSTICO = 99.99;
+// Alias legado: a referência é o mínimo pré-aprovado da coleta, não o preço fechado do reparo.
+export const PRECO_MINIMO_REPARO = commercialConfig.collection.minimumValue;
+export const PRECO_DIAGNOSTICO = commercialConfig.diagnosis.priceValue;
 export const GARANTIA_DIAS = 90;
 
 export const CATEGORIES = [
@@ -148,7 +150,7 @@ export function categoryLocalMeta(cat, local) {
     : `${base} | Coleta`;
   const description = clamp(
     `${cat.titlePrefix} em ${cityLabel(local)}/PR: coleta ${faixa.raio}, diagnóstico em bancada de ` +
-      `${s1} e reparo mínimo de R$ ${PRECO_MINIMO_REPARO},00 com ${GARANTIA_DIAS} dias de garantia.`,
+      `${s1} e coleta com mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}.`,
     DESC_MAX,
   );
   return { path, url: path, title, description, cityLabel: cityLabel(local), faixa };
@@ -160,7 +162,7 @@ export function categoryHubMeta(cat) {
     title: `${cat.tituloCurto} em Curitiba e Região | Coleta e Bancada`,
     description: clamp(
       `${cat.titlePrefix} para Curitiba e Região Metropolitana: coleta até 30 km, avaliação de ` +
-        `${cat.bancada} em bancada e reparo mínimo de R$ ${PRECO_MINIMO_REPARO},00 com ${GARANTIA_DIAS} dias de garantia.`,
+        `${cat.bancada} em bancada e coleta com mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}.`,
       DESC_MAX,
     ),
   };
@@ -177,23 +179,23 @@ export function localizedFaqs(cat, local) {
   return [
     {
       q: `Vocês fazem ${cat.titlePrefix.toLowerCase()} em ${label}?`,
-      a: `Sim. ${label} está dentro da nossa área de coleta (${faixa.raio}, ${faixa.nome}). Buscamos o equipamento no endereço, avaliamos em bancada e devolvemos no mesmo endereço após a autorização do serviço.`,
+      a: `A coleta em ${label} depende da confirmação de cobertura, agenda e deslocamento (${faixa.raio}, ${faixa.nome}). Após aceite, o equipamento é avaliado em bancada e a devolução é combinada.`,
     },
     {
       q: `Como funciona a coleta em ${label}?`,
-      a: `A coleta em ${label} é agendada em ${faixa.janelas}, com ${faixa.taxa}. O prazo entre o aceite e a retirada é de ${faixa.prazoColetaDias} dia(s) útil(eis), e a região de referência para o roteiro é ${local.referencia}.`,
+      a: `A coleta em ${label} é agendada conforme cobertura, distância e disponibilidade. A região de referência para o roteiro é ${local.referencia}; o horário e os custos são confirmados antes do aceite.`,
     },
     {
       q: `Quanto custa o ${cat.titlePrefix.toLowerCase()} em ${label}?`,
-      a: `O reparo mínimo é R$ ${PRECO_MINIMO_REPARO},00, já com o diagnóstico incluso. Se você não autorizar o serviço após o laudo, paga apenas R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")} referentes ao diagnóstico. Nenhuma execução acontece sem autorização por escrito.`,
+      a: `${commercialConfig.policies.coleta} ${commercialConfig.collection.cancellationRule} O reparo depende de avaliação e aprovação por escrito.`,
     },
     {
       q: `Qual o prazo do serviço para quem é de ${label}?`,
-      a: `O prazo de bancada para ${cat.nome.toLowerCase()} é de ${cat.prazoEntrega}, contado a partir da autorização. Peças sob encomenda podem alongar esse prazo, e avisamos por WhatsApp antes de qualquer alteração.`,
+      a: `Para ${cat.nome.toLowerCase()}, o prazo é informado após avaliação, conforme a peça e a complexidade. Qualquer mudança é comunicada antes da execução.`,
     },
     {
       q: `Atendem ${s1} e ${s2} em ${label}?`,
-      a: `Sim. ${s1} e ${s2} estão entre os chamados mais frequentes que recebemos de ${label}. A avaliação envolve ${cat.bancada}, e o laudo informa se o reparo compensa antes de qualquer gasto com peça.`,
+      a: `Avaliamos casos de ${s1} e ${s2} em ${label} conforme compatibilidade e disponibilidade. A avaliação envolve ${cat.bancada}, e o laudo informa se o reparo compensa antes de qualquer gasto com peça.`,
     },
   ];
 }
@@ -204,28 +206,16 @@ export function offerFor(cat, local, site) {
   return {
     "@type": "Offer",
     name: `${cat.titlePrefix} em ${cityLabel(local)}`,
+    description: commercialConfig.policies.coleta,
     priceCurrency: "BRL",
-    price: String(PRECO_MINIMO_REPARO),
     url,
-    availability: "https://schema.org/InStock",
     areaServed: { "@type": local.kind === "bairro" ? "Place" : "City", name: cityLabel(local) },
-    priceSpecification: [
-      {
-        "@type": "PriceSpecification",
-        name: "Reparo mínimo com diagnóstico incluso",
-        priceCurrency: "BRL",
-        minPrice: String(PRECO_MINIMO_REPARO),
-        price: String(PRECO_MINIMO_REPARO),
-        valueAddedTaxIncluded: true,
-      },
-      {
-        "@type": "PriceSpecification",
-        name: "Diagnóstico em bancada (caso o serviço não seja autorizado)",
-        priceCurrency: "BRL",
-        price: PRECO_DIAGNOSTICO.toFixed(2),
-        valueAddedTaxIncluded: true,
-      },
-    ],
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      name: "Mínimo pré-aprovado da modalidade de coleta e entrega",
+      priceCurrency: commercialConfig.currency,
+      minPrice: String(commercialConfig.collection.minimumValue),
+    },
   };
 }
 
@@ -324,8 +314,8 @@ export function categoryLocalStaticBody(cat, local) {
           <p style="margin:0 0 14px;font-size:1rem;opacity:.95">${esc(meta.description)}</p>
           ${coberturaStaticHtml(cat, local)}
           <h2 style="font-size:1.1rem;margin:20px 0 6px">Coleta e entrega em ${esc(label)}</h2>
-          <p style="margin:0 0 8px;font-size:.95rem;opacity:.94">${esc(label)} está na ${esc(faixa.nome)} (${esc(faixa.raio)}), com ${esc(faixa.taxa)}. As janelas são ${esc(faixa.janelas)} e a retirada acontece em até ${faixa.prazoColetaDias} dia(s) útil(eis) após o aceite. Referência de roteiro: ${esc(local.referencia)}.</p>
-          <p style="margin:0 0 8px;font-size:.95rem;opacity:.94">Reparo mínimo de R$ ${PRECO_MINIMO_REPARO},00 com diagnóstico incluso. Sem autorização do serviço, o valor cobrado é apenas o diagnóstico de R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")}. Garantia de ${GARANTIA_DIAS} dias sobre o serviço executado.</p>
+          <p style="margin:0 0 8px;font-size:.95rem;opacity:.94">Coleta em ${esc(label)} sujeita a confirmação de cobertura, agenda e deslocamento (${esc(faixa.nome)}, ${esc(faixa.raio)}). Referência de roteiro: ${esc(local.referencia)}.</p>
+          <p style="margin:0 0 8px;font-size:.95rem;opacity:.94">${esc(commercialConfig.policies.coleta)} ${esc(commercialConfig.collection.cancellationRule)} ${esc(commercialConfig.policies.garantia)}</p>
           <p style="margin:0 0 14px"><a href="/contato?origem=${esc(cat.slug)}-${esc(local.slug)}" data-cta-location="${esc(cat.slug)}_${esc(local.slug)}_static" style="color:#7fd4ec;font-weight:600">Agendar coleta em ${esc(label)} (triagem antes do WhatsApp)</a></p>
           <h2 style="font-size:1.1rem;margin:20px 0 6px">Sintomas atendidos</h2>
           <ul style="margin:0 0 8px;padding-left:20px">${sintomas}</ul>
@@ -443,18 +433,9 @@ export function localBusinessNode(cat, local, site) {
       ...bairros.map((b) => ({ "@type": "Place", name: `${b.nome}, ${b.cidadeMae}` })),
     ],
     serviceArea: serviceAreaSchema(local),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "18:00",
-      },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "13:00" },
-    ],
     priceRange: `R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")}+`,
     currenciesAccepted: "BRL",
-    paymentAccepted: "PIX, Cartão de Crédito, Cartão de Débito, Dinheiro, Transferência Bancária",
+    paymentAccepted: commercialConfig.paymentMethods.join(", "),
   };
 }
 

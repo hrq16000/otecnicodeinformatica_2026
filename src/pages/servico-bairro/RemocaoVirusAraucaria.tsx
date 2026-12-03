@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Remoção de Vírus em Araucária | Técnico Especializado | O Técnico de Informática",
-  metaDescription: "Remoção de vírus e malware em Araucária. Limpeza completa, antivírus profissional e proteção avançada. Atendimento domiciliar. A partir de R$ 89,99.",
+  metaDescription: "Remoção de vírus e malware em Araucária. Limpeza completa, antivírus profissional e proteção avançada. Atendimento domiciliar. Consulte valor e disponibilidade.",
   
   servico: "Remoção de Vírus",
   servicoSlug: "remocao-virus",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Remoção de Vírus em Araucária",
   subtitulo: "Computador infectado? Removemos vírus, malware e ransomware com técnico especializado em Araucária.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Inclui diagnóstico, remoção completa, antivírus profissional e visita domiciliar.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Vírus e malware podem comprometer dados pessoais e empresariais em Araucária. Nossa equipe 
     especializada realiza remoção completa de todas as ameaças digitais, restaurando a segurança e o 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês atendem emergências em Araucária?", 
-      resposta: "Sim! Para casos urgentes como ransomware em empresas, temos atendimento prioritário conforme a disponibilidade da agenda." 
+      resposta: "Sim! Para casos urgentes como ransomware em empresas, temos atendimento prioritário conforme a disponibilidade da agenda."
     },
     { 
       pergunta: "Atendem empresas do polo industrial?", 
-      resposta: "Sim. Atendemos empresas do distrito industrial: remoção de malware, revisão de contas comprometidas e rotina de backup, com escopo definido após avaliação." 
+      resposta: "Sim. Atendemos empresas do distrito industrial: remoção de malware, revisão de contas comprometidas e rotina de backup, com escopo definido após avaliação."
     },
     { 
       pergunta: "Meus dados ficam seguros durante a remoção?", 
-      resposta: "Sim! Fazemos backup preventivo antes de qualquer procedimento para garantir a segurança dos seus arquivos." 
+      resposta: "Sim! Fazemos backup preventivo antes de qualquer procedimento para garantir a segurança dos seus arquivos."
     },
     { 
       pergunta: "Qual antivírus vocês recomendam?", 
-      resposta: "Instalamos antivírus profissionais como Kaspersky, Bitdefender ou ESET, dependendo do perfil de uso." 
+      resposta: "Instalamos antivírus profissionais como Kaspersky, Bitdefender ou ESET, dependendo do perfil de uso."
     },
   ],
   

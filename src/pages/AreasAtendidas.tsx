@@ -1,3 +1,4 @@
+import { commercialConfig } from "@/lib/config/commercial";
 import { PortalEntry } from "@/components/commercial/PortalEntry";
 import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
@@ -71,7 +72,7 @@ const criteriosModalidade = [
     icon: MonitorSmartphone,
     titulo: "Suporte remoto",
     desc:
-      "Resolve sistema, configuração, lentidão por software, e-mail e acesso a programas sem deslocamento — vale para qualquer bairro ou cidade da lista.",
+      "Pode atender problemas compatíveis de sistema, configuração, lentidão por software, e-mail e programas sem deslocamento, conforme condições técnicas e agenda.",
     to: "/atendimento-remoto",
   },
   {
@@ -87,7 +88,7 @@ const faqs = [
   {
     question: "Meu bairro não aparece na lista. Vocês atendem mesmo assim?",
     answer:
-      "Provavelmente sim. A lista mostra os bairros com maior volume de atendimento em Curitiba, não um limite fechado. Descreva o endereço e o problema na triagem do WhatsApp: confirmamos na hora se o atendimento é no local, remoto ou por coleta e qual é a janela de agenda disponível.",
+      "A lista não garante cobertura. Informe a localidade e o problema na triagem para confirmar a modalidade, a agenda e o deslocamento.",
   },
   {
     question: "Vocês têm loja física em cada bairro atendido?",
@@ -97,7 +98,7 @@ const faqs = [
   {
     question: "O valor muda conforme o bairro ou a cidade?",
     answer:
-      "O diagnóstico técnico parte de R$ 99,99 em toda a área atendida. Deslocamentos mais longos na região metropolitana podem alterar a janela de agenda e, em alguns casos, o valor do atendimento presencial — isso é informado e aprovado antes de qualquer serviço, nunca depois.",
+      "As condições dependem da modalidade, do horário, da urgência, da complexidade e do deslocamento. Consulte os valores iniciais e as regras na página de preços e políticas; a proposta é confirmada antes de qualquer serviço.",
   },
   {
     question: "Como vocês decidem entre visita, remoto e coleta?",
@@ -107,7 +108,7 @@ const faqs = [
   {
     question: "Atendem empresas fora de Curitiba?",
     answer:
-      "Sim, nas cidades da região metropolitana listadas nesta página. Para empresas, a combinação mais comum é suporte remoto no dia a dia e visita programada para o que exige presença física, evitando deslocamento desnecessário.",
+      "A operação própria atende Curitiba e Região Metropolitana conforme agenda e deslocamento. Fora dessa área, consulte suporte remoto compatível ou possível encaminhamento a parceiros nacionais; a disponibilidade e as condições são confirmadas caso a caso.",
   },
   {
     question: "Existe garantia igual em toda a área atendida?",
@@ -180,7 +181,10 @@ const AreasAtendidas = () => {
                 Esta página reúne os bairros de Curitiba e as cidades da região metropolitana onde o
                 atendimento acontece, junto com a modalidade indicada em cada situação. Sem promessa de
                 tempo de chegada e sem endereço de loja que não existe: o que existe é agenda combinada,
-                diagnóstico antes do valor e garantia de 90 dias na mão de obra.
+                valor e escopo aprovados antes da execução e garantia sobre a mão de obra do serviço executado.
+              </p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                No horário normal ({commercialConfig.attendanceRates.normal.windowLabel}), o atendimento remoto ou presencial parte de {commercialConfig.attendanceRates.normal.priceLabel} por até {commercialConfig.attendanceRates.normal.unitMinutes} minutos, conforme as condições de cada modalidade. Outras faixas, urgência e deslocamento alteram a proposta; consulte as regras antes de autorizar.
               </p>
               <PortalEntry entry={entry} />
               <div className="mt-8 flex flex-wrap gap-3">

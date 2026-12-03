@@ -1,4 +1,3 @@
-import { commercialConfig } from "./commercial-policy.mjs";
 // ============================================================================
 // ESPELHO SEM DRIFT DAS LANDINGS SERVIÇO × BAIRRO (para o prerender estático)
 // ============================================================================
@@ -67,7 +66,7 @@ export function servicoBairroMeta(path) {
     path,
     // Espelha src/lib/servicoBairroFactory.ts: título curto para não truncar na SERP.
     title: `${servico.nome} — ${bairro.nome}${bairro.nome.includes("Curitiba") ? "" : ", Curitiba"}`,
-    description: `${servico.nome} no ${bairro.nome}, em Curitiba. Visita presencial: ${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel}. Triagem e agendamento pelo WhatsApp.`,
+    description: `${servico.nome} no ${bairro.nome}, em Curitiba. Consulte modalidade, horário e agenda na triagem.`,
     h1: servico.h1Tpl.replace("${b}", bairro.nome),
     subtitulo: servico.subtitulo,
     faq: servico.faq.map((f) => ({
