@@ -72,7 +72,7 @@ const TecnicoInformaticaPiraquara = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Técnico de Informática", href: "/servicos" }, { label: "Piraquara" }]} />
       <main>
-        <PageHero title="Técnico de Informática em Piraquara" subtitle="Assistência técnica profissional em Piraquara. Atendimento a domicílio com diagnóstico transparente e garantia." ctaText="Falar com Técnico" />
+        <PageHero commercialLayout title="Técnico de Informática em Piraquara" subtitle="Assistência técnica profissional em Piraquara. Atendimento a domicílio com diagnóstico transparente e garantia." ctaText="Falar com Técnico" />
         <BenefitsGrid benefits={benefits} title="Suporte Técnico em Piraquara" subtitle="Atendimento profissional para toda a cidade" />
 
         <RealImageSection imageKey="bancadaTecnica" caption="Bancada técnica profissional" />

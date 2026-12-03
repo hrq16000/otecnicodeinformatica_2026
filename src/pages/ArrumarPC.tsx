@@ -174,6 +174,7 @@ const ArrumarPC = () => {
 
       <main>
         <PageHero
+          commercialLayout
           title="Arrumar PC online — em qualquer lugar do Brasil"
           subtitle="Técnico de informática de verdade pelo WhatsApp + acesso remoto seguro. Diagnóstico grátis, paga só se resolver. Sem robô, sem call center."
           ctaText="Chamar Técnico no WhatsApp"

@@ -23,6 +23,7 @@ import { commercialConfig } from "@/lib/config/commercial";
 import { trackPageView } from "@/lib/analytics";
 import { absoluteUrl, whatsappLink } from "@/lib/siteConfig";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
+import "@/components/commercial/commercial-layouts.css";
 
 const PATH = "/oferta-suporte-curitiba";
 const TITLE = "Suporte de Informática em Curitiba e Região Metropolitana";
@@ -120,9 +121,9 @@ const cities = [
 ];
 
 function OfertaSuporteCuritiba() {
-  const whatsappMessage =
-    "Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nQuero consultar a compatibilidade do meu problema, se o atendimento indicado é remoto ou presencial, cobertura e disponibilidade.";
-  const whatsappHref = whatsappLink(whatsappMessage);
+  const whatsappMessage = (intent: string) =>
+    `Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nIntenção inicial: ${intent}. A triagem confirma compatibilidade, modalidade, cobertura e disponibilidade; esta intenção não substitui suas respostas.`;
+  const whatsappHref = (intent: string) => whatsappLink(whatsappMessage(intent));
 
   useEffect(() => {
     trackPageView(PATH, "Oferta de suporte Curitiba e RMC");
@@ -213,13 +214,13 @@ function OfertaSuporteCuritiba() {
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a
-                    href={whatsappHref}
+                    href={whatsappHref("entender o problema e avaliar a modalidade adequada")}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cta-location="oferta_suporte_curitiba_hero"
                     data-wa-funnel="required"
-                    data-wa-message={whatsappMessage}
-                    className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-[0_14px_35px_rgba(13,148,136,0.24)] transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
+                    data-wa-message={whatsappMessage("entender o problema e avaliar a modalidade adequada")}
+                    className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-[0_14px_35px_rgba(13,148,136,0.24)] motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
                   >
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                     Falar com um técnico
@@ -350,7 +351,7 @@ function OfertaSuporteCuritiba() {
             </div>
 
             <div className="grid items-stretch gap-6 lg:grid-cols-2">
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.07)] transition-transform motion-safe:hover:-translate-y-1 sm:p-8">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.07)] motion-surface sm:p-8">
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-sky-500 to-cyan-400" />
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
@@ -392,12 +393,12 @@ function OfertaSuporteCuritiba() {
                 </ul>
 
                 <a
-                  href={whatsappHref}
+                  href={whatsappHref("consultar suporte remoto")}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-location="oferta_suporte_curitiba_remoto"
                   data-wa-funnel="required"
-                  data-wa-message={whatsappMessage}
+                  data-wa-message={whatsappMessage("consultar suporte remoto")}
                   className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-sky-700 px-5 py-3.5 font-bold text-sky-800 transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
                 >
                   Consultar suporte remoto
@@ -405,7 +406,7 @@ function OfertaSuporteCuritiba() {
                 </a>
               </article>
 
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-800 bg-[#0b1c2b] p-6 text-white shadow-[0_18px_55px_rgba(15,23,42,0.16)] transition-transform motion-safe:hover:-translate-y-1 sm:p-8">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-800 bg-[#0b1c2b] p-6 text-white shadow-[0_18px_55px_rgba(15,23,42,0.16)] motion-surface sm:p-8">
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 to-cyan-400" />
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
@@ -455,12 +456,12 @@ function OfertaSuporteCuritiba() {
                 </ul>
 
                 <a
-                  href={whatsappHref}
+                  href={whatsappHref("consultar visita técnica presencial no endereço")}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-location="oferta_suporte_curitiba_presencial"
                   data-wa-funnel="required"
-                  data-wa-message={whatsappMessage}
+                  data-wa-message={whatsappMessage("consultar visita técnica presencial no endereço")}
                   className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3.5 font-bold text-slate-950 transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1c2b]"
                 >
                   Consultar visita técnica
@@ -556,12 +557,12 @@ function OfertaSuporteCuritiba() {
                 todos os locais.
               </p>
               <a
-                href={whatsappHref}
+                href={whatsappHref("consultar cobertura e deslocamento para minha cidade ou bairro")}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta-location="oferta_suporte_curitiba_cobertura"
                 data-wa-funnel="required"
-                data-wa-message={whatsappMessage}
+                data-wa-message={whatsappMessage("consultar cobertura e deslocamento para minha cidade ou bairro")}
                 className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Consultar minha região
@@ -606,7 +607,7 @@ function OfertaSuporteCuritiba() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary sm:text-sm">
                 Antes de contratar
               </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              <h2 className="commercial-chapter commercial-chapter--center mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                 Dúvidas frequentes
               </h2>
             </div>
@@ -614,13 +615,13 @@ function OfertaSuporteCuritiba() {
             <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white px-5 sm:px-7">
               {faqs.map((item) => (
                 <details key={item.question} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-bold text-slate-900 marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md text-left font-bold text-slate-900 marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                     {item.question}
-                    <span className="rounded-full bg-slate-100 p-2 text-primary transition-transform group-open:rotate-45">
+                    <span className="shrink-0 rounded-full bg-slate-100 p-2 text-primary motion-safe:transition-transform motion-safe:duration-150 group-open:rotate-90">
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </summary>
-                  <p className="mt-4 max-w-3xl pr-8 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:pr-8">
                     {item.answer}
                   </p>
                 </details>
@@ -643,13 +644,13 @@ function OfertaSuporteCuritiba() {
               recebe as condições antes de decidir.
             </p>
             <a
-              href={whatsappHref}
+              href={whatsappHref("iniciar a triagem e confirmar a modalidade adequada")}
               target="_blank"
               rel="noopener noreferrer"
               data-cta-location="oferta_suporte_curitiba_final"
               data-wa-funnel="required"
-              data-wa-message={whatsappMessage}
-              className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
+              data-wa-message={whatsappMessage("iniciar a triagem e confirmar a modalidade adequada")}
+              className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-lg motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               Consultar pelo WhatsApp
