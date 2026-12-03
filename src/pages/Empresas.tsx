@@ -173,7 +173,72 @@ const Empresas = () => {
                     <input required maxLength={120} className={inputClass} {...campo("empresa")} />
                   </label>
                   <label className="block text-sm font-semibold text-foreground">
-                 …895 tokens truncated…e7ão, conclusão e registro do que foi feito.</li>
+                    Responsável
+                    <input required maxLength={120} className={inputClass} {...campo("responsavel")} />
+                  </label>
+                  <label className="block text-sm font-semibold text-foreground">
+                    WhatsApp para contato
+                    <input required inputMode="tel" maxLength={20} className={inputClass} {...campo("contato")} />
+                  </label>
+                  <label className="block text-sm font-semibold text-foreground">
+                    Equipamentos (aproximado)
+                    <input inputMode="numeric" maxLength={10} className={inputClass} {...campo("equipamentos")} />
+                  </label>
+                  <label className="block text-sm font-semibold text-foreground sm:col-span-2">
+                    Região / bairro do atendimento
+                    <input required maxLength={120} className={inputClass} {...campo("regiao")} />
+                  </label>
+                </div>
+
+                <fieldset>
+                  <legend className="text-sm font-semibold text-foreground">Prioridade</legend>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {PRIORIDADES.map((p) => (
+                      <li key={p.id}>
+                        <button
+                          type="button"
+                          onClick={() => setPrioridade(p.id)}
+                          aria-pressed={prioridade === p.id}
+                          className={`min-h-11 rounded-full border px-4 text-sm ${
+                            prioridade === p.id
+                              ? "border-accent bg-accent text-accent-foreground"
+                              : "border-border bg-background text-foreground"
+                          }`}
+                        >
+                          {p.label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </fieldset>
+
+                <label className="block text-sm font-semibold text-foreground">
+                  O que está acontecendo
+                  <textarea required rows={5} maxLength={1200} className={`${inputClass} py-3`} {...campo("problema")} />
+                </label>
+
+                <Button type="submit" size="lg" data-cta-location="empresas_solicitar_atendimento">
+                  Enviar cenário da empresa
+                </Button>
+              </form>
+            </div>
+
+            <div className="space-y-6">
+              <LazyOnVisible
+                minHeight="320px"
+                rootMargin="0px 0px 200px"
+                placeholder={<SkeletonList rows={4} />}
+              >
+                <CalculadoraDeslocamento />
+              </LazyOnVisible>
+              <div className="f3-conducao rounded-2xl border border-border bg-background p-6">
+                <h3 className="font-heading text-lg font-bold text-foreground">Como conduzimos</h3>
+                <ol className="mt-3 space-y-2 text-sm text-muted-foreground">
+                  <li>1. Entendimento do impacto na operação.</li>
+                  <li>2. Definição da modalidade: remoto, visita ou coleta.</li>
+                  <li>3. Diagnóstico e cenário real, com o que é e o que não é possível.</li>
+                  <li>4. Autorização antes de qualquer serviço ou peça adicional.</li>
+                  <li>5. Execução, conclusão e registro do que foi feito.</li>
                 </ol>
               </div>
             </div>
