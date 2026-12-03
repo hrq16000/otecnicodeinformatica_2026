@@ -38,10 +38,13 @@
 
 Node nativo: sintaxe aprovada; 20 casos explícitos (fronteiras e entradas inválidas), 2.880 classificações minuto/urgência, valores, labels, unidades e invariantes de cobrança/coleta/deslocamento aprovados. Não equivale a verify/build/deploy:check integral.
 
+Primeiro CI da PR #612: 1.169 testes aprovados e 6 falhas em quatro suítes; os testes da política anterior e OS descritos abaixo permanecem fora da fronteira. Prettier e sintaxe da fonte comercial verificados localmente na revisão; rótulo de duração compactado para reduzir o comprimento dos metadados gerados, sem alterar a janela de atendimento. Diagnóstico mantido como valor independente. Gates integrais devem ser reexecutados.
+
 ## Conciliação de consumidores e gates — fora da fronteira R2 F2
 
 A main de base `e6b6d711e998702198ea2c36b4087176d6498a0d` contém expectativas explícitas da tarifa revogada:
 - `src/lib/precosConfig.test.ts`, `src/lib/funnel/triageMachine.test.ts`, `src/lib/funnel/triageMigration.test.ts`: testes exigem R$ 199,99/2 horas.
+- `src/lib/os/modalidadeOs.test.ts`: duas asserções proíbem a presença do rótulo de visita no resumo de coleta/3D. A entrada normal passa a compartilhar o número do diagnóstico (R$ 99,99), que deve continuar no resumo; verificar o contexto da modalidade, não a coincidência de preço.
 - `scripts/check-politica-atendimento.mjs`: verificação textual legada exige o preço e duração anteriores na fachada.
 - `src/lib/fichaComercial.ts`, `src/lib/os/modalidadeOs.ts`, `assets/js/lead-engine.js` e consumidores da apresentação antiga: conciliar labels/duração e estados legados, sem reprecificar histórico.
 - `public/llms.txt` e `public/llms-full.txt`: regenerar pela cadeia oficial; não editar artefatos manualmente.
