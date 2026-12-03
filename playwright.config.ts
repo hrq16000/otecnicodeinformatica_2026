@@ -16,6 +16,12 @@ import { defineConfig, devices } from "@playwright/test";
  * Por isso os dois sobem juntos, reaproveitando processos já em execução.
  */
 const CI = !!process.env.CI;
+// CI owns the built SSR preview; never start Vite or a second Wrangler
+// instance when the workflow has explicitly supplied that target.
+const managedServer = process.env.E2E_MANAGED_SERVER === "1";
+if (managedServer && !process.env.E2E_BASE_URL) {
+  throw new Error("E2E_MANAGED_SERVER exige E2E_BASE_URL explícita.");
+}
 
 // O alvo de preview (4173) só existe quando há build em `dist/`. Subir esse
 // servidor sem build faz TODA a suíte falhar por timeout de webServer — falso
@@ -35,7 +41,7 @@ const webServer = [
 
 if (usarPreview) {
   webServer.push({
-    command: "npm run preview -- --port 4173 --strictPort",
+    command: "npm run preview -- --port 4173",
     url: "http://localhost:4173",
     reuseExistingServer: true,
     timeout: 120_000,
@@ -51,6 +57,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 2 : 0,
+  // Retry keeps diagnostic traces, but a pass after a failure is not green.
+  failOnFlakyTests: CI,
   // Workers limitados: com paralelismo livre o Chromium é morto pelo limite de
   // memória do ambiente e a suíte falha em massa por 'browser has been closed'.
   workers: 2,
@@ -66,6 +74,6 @@ export default defineConfig({
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  webServer,
+  webServer: managedServer ? undefined : webServer,
 });
 
