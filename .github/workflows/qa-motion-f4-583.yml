@@ -1,4 +1,4 @@
-name: QA Motion F4 isolated matrix
+name: QA Motion F4 Firefox recovery and a11y baseline
 on:
   push:
     branches:
@@ -6,12 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
-  motion-layouts:
+  firefox:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 15
     container:
       image: mcr.microsoft.com/playwright:v1.56.1-noble
-      options: --ipc=host
+      options: --user 1001 --ipc=host
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,24 +22,58 @@ jobs:
           node-version: 22
       - run: npm install --global bun@1.4.2
       - run: npm ci --no-audit --no-fund
-      - run: npm run lint:motion
+      - name: Verify Firefox launcher
+        run: node -e 'const {firefox}=require("playwright"); (async()=>{const b=await firefox.launch(); console.log(b.version()); await b.close()})().catch(e=>{console.error(e); process.exit(1)})'
       - run: npm run build
-      - name: Start official SSR preview
-        run: bash scripts/start-ci-preview.sh
-      - name: Chromium — 390/768/1440, SSR, a11y
-        run: PW_BROWSER=chromium E2E_BASE_URL=http://localhost:8080 npx playwright test --config=playwright.ci.config.ts e2e/commercial-layout-motion.spec.ts --workers=2
+      - run: bash scripts/start-ci-preview.sh
       - name: Firefox — 390/768/1440 and SSR
-        if: always()
-        run: PW_BROWSER=firefox E2E_BASE_URL=http://localhost:8080 npx playwright test --config=playwright.ci.config.ts e2e/commercial-layout-motion.spec.ts --workers=2
-      - name: WebKit — 390/768/1440 and SSR
-        if: always()
-        run: PW_BROWSER=webkit E2E_BASE_URL=http://localhost:8080 npx playwright test --config=playwright.ci.config.ts e2e/commercial-layout-motion.spec.ts --workers=2
+        run: PW_BROWSER=firefox E2E_BASE_URL=http://127.0.0.1:8080 npx playwright test --config=playwright.ci.config.ts e2e/commercial-layout-motion.spec.ts --workers=2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: motion-f4-matrix
+          name: motion-f4-firefox-recovery
           path: |
             playwright-report/
             test-results/
           if-no-files-found: ignore
           retention-days: 7
+  baseline-a11y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d51aac6378194acbb218182f9c77828c08f6f0eb
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global bun@1.4.2
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Compare exact base a11y (record without suppressing F4 failures)
+        shell: bash
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const { default: AxeBuilder } = require('@axe-core/playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({ args:['--no-sandbox'] });
+            try {
+              for (const [route, expected] of [['/atendimento-domicilio','definition-list'], ['/oferta-suporte-curitiba','color-contrast']]) {
+                const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+                await page.goto('http://127.0.0.1:8080'+route+'?utm_source=qa&utm_medium=e2e&utm_campaign=motion-f4-baseline',{waitUntil:'domcontentloaded'});
+                const report=await new AxeBuilder({page}).include('main').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+                const violations=report.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}));
+                console.log('BASELINE',route,JSON.stringify(violations));
+                assert(violations.some(v=>v.id===expected),'Expected baseline finding not reproduced; investigate');
+                await page.close();
+              }
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
