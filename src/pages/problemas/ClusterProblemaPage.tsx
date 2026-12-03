@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, MessageCircle, XCircle } from "lucide-react";
@@ -299,7 +300,7 @@ const ClusterProblemaPage = () => {
         ]}
       />
       <Header />
-      <main className="container mx-auto max-w-4xl px-4 py-10">
+      <main className="container mx-auto max-w-4xl px-4 py-10 f5-editorial-main">
         <Breadcrumbs
           items={[
             { label: "Problemas", href: "/problemas" },
@@ -307,10 +308,10 @@ const ClusterProblemaPage = () => {
           ]}
         />
 
-        <h1 className="mt-6 font-heading text-3xl font-bold leading-tight text-foreground md:text-4xl">
+        <h1 className="f5-editorial-title mt-6 font-heading text-3xl font-bold leading-tight text-foreground md:text-4xl">
           {dados.titulo}
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{dados.resumo}</p>
+        <p className="f5-editorial-lead mt-4 text-lg leading-relaxed text-muted-foreground">{dados.resumo}</p>
         {dados.ponteEditorial ? (
           <p className="mt-4 leading-relaxed text-muted-foreground">
             {dados.ponteEditorial.antes}

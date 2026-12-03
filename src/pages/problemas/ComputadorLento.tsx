@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, Gauge, MessageCircle, ShieldCheck } from "lucide-react";
@@ -224,16 +225,16 @@ const ComputadorLento = () => {
       {/* "Problemas" é o hub real /problemas: recebe link visual e URL no BreadcrumbList. */}
       <Breadcrumbs items={[{ label: "Problemas", href: "/problemas" }, { label: "Computador lento" }]} />
 
-      <section className="bg-[hsl(var(--hero-bg))] text-white">
-        <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
+      <section className="f5-editorial-masthead bg-[hsl(var(--hero-bg))] text-white">
+        <div className="f5-editorial-masthead-inner container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark sm:mb-3 sm:text-sm">
             Sintoma técnico · desempenho
           </p>
-          <h1 className="mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
+          <h1 className="f5-editorial-title mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
             Computador lento: sintomas, causas possíveis e o que realmente resolve
           </h1>
           {/* Texto integral preservado no HTML; no mobile o recorte visual mantém o CTA acima de 750 px. */}
-          <p className="mb-4 line-clamp-4 text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:line-clamp-none sm:text-base">
+          <p className="f5-editorial-lead mb-4 line-clamp-4 text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:line-clamp-none sm:text-base">
             Lentidão quase nunca tem uma causa única. Um equipamento que demora para ligar, trava com poucos programas
             abertos ou piora depois de alguns minutos de uso pode estar limitado pelo armazenamento, pela memória, pela
             temperatura ou pelo próprio sistema. Esta página separa esses cenários, explica o que você pode observar
@@ -259,7 +260,7 @@ const ComputadorLento = () => {
         secondaryCaption="Bancada usada para testes de disco, memória e temperatura"
       />
 
-      <main className="container mx-auto max-w-4xl px-4 py-12">
+      <main className="container mx-auto max-w-4xl px-4 py-12 f5-editorial-main">
         <PageTableOfContents
           className="mb-12"
           items={[

@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { SmartImage } from "@/components/SmartImage";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
@@ -109,10 +110,10 @@ const ProblemasReaisCasos = () => {
         <section className="relative hero-gradient pt-10 pb-10 md:pt-12 md:pb-12">
           <div className="container mx-auto relative z-10">
             <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
+              <h1 className="f5-editorial-title text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
                 Problemas Reais e Casos Técnicos: Aprenda com Exemplos
               </h1>
-              <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
+              <p className="f5-editorial-lead text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
                 Veja casos reais de atendimentos técnicos em Curitiba. Entenda como problemas aparentemente simples podem ser complexos — e como o diagnóstico profissional faz toda a diferença.
               </p>
               <Button variant="heroWhatsapp" size="lg" asChild onClick={() => handleCTA("hero")}>

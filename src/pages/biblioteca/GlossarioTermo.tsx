@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link, useLocation, useParams } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, MessageCircle, XCircle } from "lucide-react";
@@ -93,16 +94,16 @@ const GlossarioTermo = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Glossário técnico", href: "/glossario" }, { label: termo.termo }]} />
 
-      <main className="container mx-auto max-w-3xl px-4 py-8 sm:py-10">
+      <main className="container mx-auto max-w-3xl px-4 py-8 sm:py-10 f5-editorial-main">
         <header>
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Glossário técnico · {termo.categoria}
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+          <h1 className="f5-editorial-title mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
             {termo.termo}
           </h1>
           {termo.expansao ? (
-            <p className="mt-1 text-sm text-muted-foreground">{termo.expansao}</p>
+            <p className="f5-editorial-lead mt-1 text-sm text-muted-foreground">{termo.expansao}</p>
           ) : null}
           <p className="mt-4">
             <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${RISCO_BADGE_CLASSES[termo.risco]}`}>

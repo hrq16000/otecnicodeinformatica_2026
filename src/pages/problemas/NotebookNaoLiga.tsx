@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, MessageCircle, Search, ShieldCheck } from "lucide-react";
@@ -174,16 +175,16 @@ const NotebookNaoLiga = () => {
       {/* "Problemas" é nível taxonômico, não rota: fica sem link no visual e sem URL no BreadcrumbList. */}
       <Breadcrumbs items={[{ label: "Problemas", href: "/problemas" }, { label: "Notebook não liga" }]} />
 
-      <section className="bg-[hsl(var(--hero-bg))] text-white">
-        <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
+      <section className="f5-editorial-masthead bg-[hsl(var(--hero-bg))] text-white">
+        <div className="f5-editorial-masthead-inner container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent sm:mb-3 sm:text-sm">
             Sintoma técnico · notebook
           </p>
-          <h1 className="mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
+          <h1 className="f5-editorial-title mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
             Notebook não liga: o que pode estar acontecendo e como é feito o diagnóstico
           </h1>
           {/* Resumo do hero derivado da introdução aprovada — o texto completo permanece no corpo. */}
-          <p className="mb-4 text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">
+          <p className="f5-editorial-lead mb-4 text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">
             Sem sinal de energia, com a luz acesa e a tela apagada ou ligando e desligando: esta página separa esses
             cenários, mostra o que dá para verificar por fora com segurança e como é feita a avaliação antes de
             qualquer valor.
@@ -207,7 +208,7 @@ const NotebookNaoLiga = () => {
         secondaryCaption="Medição em placa para separar falha de energia de falha de imagem"
       />
 
-      <main className="container mx-auto max-w-4xl px-4 py-12">
+      <main className="container mx-auto max-w-4xl px-4 py-12 f5-editorial-main">
         <PageTableOfContents
           className="mb-12"
           items={[

@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, MessageCircle, Network } from "lucide-react";
@@ -73,15 +74,15 @@ const EntidadesHub = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Entidades técnicas" }]} />
 
-      <main className="container mx-auto max-w-5xl px-4 py-8 sm:py-10">
+      <main className="container mx-auto max-w-5xl px-4 py-8 sm:py-10 f5-editorial-main">
         <header className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Biblioteca técnica · taxonomia do portal
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+          <h1 className="f5-editorial-title mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
             Entidades técnicas do portal
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          <p className="f5-editorial-lead mt-3 text-base leading-relaxed text-muted-foreground">
             Uma entidade é o nó que conecta tudo o que o portal publica sobre um assunto: a
             definição técnica, os problemas em que ela aparece, as ferramentas de verificação, as
             decisões que ela impõe, os artigos aprofundados, as fontes primárias e — quando faz
@@ -92,7 +93,7 @@ const EntidadesHub = () => {
           </p>
         </header>
 
-        <section className="mt-8 rounded-xl border border-border bg-card p-5 md:p-6" aria-labelledby="como-ler-mapa">
+        <section className="f5-editorial-card mt-8 rounded-xl border border-border bg-card p-5 md:p-6" aria-labelledby="como-ler-mapa">
           <h2 id="como-ler-mapa" className="font-heading text-xl font-bold text-foreground">
             Como ler o mapa de entidades
           </h2>
@@ -116,7 +117,7 @@ const EntidadesHub = () => {
           {ENTIDADES.map((e) => (
             <article
               key={e.slug}
-              className="flex h-full flex-col rounded-xl border border-border bg-card p-5 md:p-6"
+              className="f5-editorial-card flex h-full flex-col rounded-xl border border-border bg-card p-5 md:p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <h2 className="font-heading text-lg font-bold text-foreground">
@@ -172,7 +173,7 @@ const EntidadesHub = () => {
           </p>
         </section>
 
-        <section className="mt-10 rounded-xl border border-border bg-card p-6 text-center" aria-labelledby="cta-entidades">
+        <section className="f5-editorial-card mt-10 rounded-xl border border-border bg-card p-6 text-center" aria-labelledby="cta-entidades">
           <h2 id="cta-entidades" className="font-heading text-xl font-bold text-foreground">
             Não sabe em qual entidade o seu caso se encaixa?
           </h2>

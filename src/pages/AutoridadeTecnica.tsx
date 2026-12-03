@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -91,15 +92,15 @@ const AutoridadeTecnica = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Autoridade técnica" }]} />
 
-      <section className="bg-[hsl(var(--hero-bg))] text-white">
-        <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
+      <section className="f5-editorial-masthead bg-[hsl(var(--hero-bg))] text-white">
+        <div className="f5-editorial-masthead-inner container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark sm:mb-3 sm:text-sm">
             Referência técnica · método, clusters e fontes
           </p>
-          <h1 className="mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
+          <h1 className="f5-editorial-title mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
             Autoridade técnica: como este conteúdo é produzido
           </h1>
-          <p className="mb-4 max-w-3xl text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">
+          <p className="f5-editorial-lead mb-4 max-w-3xl text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">
             Esta página existe para que qualquer pessoa possa auditar o conteúdo do portal antes de
             confiar nele. Aqui estão o método editorial que seguimos, os cinco clusters técnicos que
             organizam todo o material, as fontes primárias oficiais que sustentam cada cluster e —
@@ -120,7 +121,7 @@ const AutoridadeTecnica = () => {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
+      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12 f5-editorial-main">
         <nav aria-label="Clusters técnicos" className="mb-10 rounded-xl border border-border bg-card p-5">
           <h2 className="font-heading text-lg font-bold text-foreground">Clusters técnicos do portal</h2>
           <ul className="mt-3 flex flex-wrap gap-2">

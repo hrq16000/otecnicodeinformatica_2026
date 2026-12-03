@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, Lock, MessageCircle, ShieldCheck } from "lucide-react";
@@ -170,15 +171,15 @@ const SegurancaDosDados = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Segurança dos dados" }]} />
 
-      <section className="bg-[hsl(var(--hero-bg))] text-white">
-        <div className="container mx-auto max-w-4xl px-4 py-8 md:py-14">
+      <section className="f5-editorial-masthead bg-[hsl(var(--hero-bg))] text-white">
+        <div className="f5-editorial-masthead-inner container mx-auto max-w-4xl px-4 py-8 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark md:mb-3 md:text-sm">
             Confiança · Curitiba e região
           </p>
-          <h1 className="mb-3 text-[1.6rem] font-bold leading-tight md:mb-4 md:text-4xl">
+          <h1 className="f5-editorial-title mb-3 text-[1.6rem] font-bold leading-tight md:mb-4 md:text-4xl">
             Segurança dos dados durante a assistência técnica
           </h1>
-          <p className="mb-5 text-sm leading-relaxed opacity-95 md:mb-6 md:text-base">
+          <p className="f5-editorial-lead mb-5 text-sm leading-relaxed opacity-95 md:mb-6 md:text-base">
             Entregar um computador para manutenção significa entregar também o que existe dentro dele: documentos,
             fotos, contratos, e-mails e acessos. Esta página explica, sem promessa mágica, como tratamos arquivos,
             senhas e credenciais em cada tipo de serviço, o que depende de autorização sua, o que é feito para reduzir
@@ -194,7 +195,7 @@ const SegurancaDosDados = () => {
 
       <TrustStrip variant="compact" />
 
-      <main className="container mx-auto max-w-4xl px-4 py-12">
+      <main className="container mx-auto max-w-4xl px-4 py-12 f5-editorial-main">
         <PageTableOfContents
           className="mb-10"
           items={[

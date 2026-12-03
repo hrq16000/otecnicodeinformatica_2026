@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link, useLocation, useParams } from "@/lib/router-compat";
 import { ArrowRight, MapPin, MessageCircle, Network } from "lucide-react";
@@ -146,15 +147,15 @@ const EntidadeDetalhe = () => {
         items={[{ label: "Entidades técnicas", href: "/entidades" }, { label: entidade.nome }]}
       />
 
-      <main className="container mx-auto max-w-3xl px-4 py-8 sm:py-10">
+      <main className="container mx-auto max-w-3xl px-4 py-8 sm:py-10 f5-editorial-main">
         <header>
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Entidade técnica · {entidade.tipo}
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+          <h1 className="f5-editorial-title mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
             {entidade.nome}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="f5-editorial-lead mt-1 text-sm text-muted-foreground">
             Também chamada de: {entidade.tambemChamada.join(", ")}.
           </p>
         </header>
