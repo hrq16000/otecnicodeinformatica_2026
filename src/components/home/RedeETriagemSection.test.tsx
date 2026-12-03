@@ -10,6 +10,11 @@ afterEach(() => { cleanup(); vi.clearAllMocks(); });
 describe("Encaminhamento explícito à rede", () => {
   it("apresenta revisão local, não abre o destino ao submeter, invalida revisão ao editar", () => {
     render(<RedeETriagemSection />);
+    const choose = screen.getByRole("button", { name: "Escolher encaminhamento à rede e preencher formulário" });
+    expect(choose).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("button", { name: "Revisar pedido para a rede" })).toBeNull();
+    fireEvent.click(choose);
+    expect(choose).toHaveAttribute("aria-expanded", "true");
     fireEvent.change(screen.getByLabelText(/Seu nome/), { target: { value: "Pessoa QA" } });
     fireEvent.change(screen.getByLabelText(/^Cidade/), { target: { value: "Curitiba" } });
     fireEvent.change(screen.getByLabelText(/^Equipamento/), { target: { value: "Notebook" } });

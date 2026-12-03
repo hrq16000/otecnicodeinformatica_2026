@@ -7,7 +7,7 @@ const etapas = [
   {
     n: "1",
     t: "Você descreve o problema",
-    d: "Uma mensagem no WhatsApp com o equipamento e o que está acontecendo. Sem formulário longo e sem cadastro.",
+    d: "Conte o sintoma na entrada conversacional da Home; escolhas confirmadas seguem para a mesma triagem.",
   },
   {
     n: "2",
@@ -65,8 +65,8 @@ export const AtendimentoFluxoSection = () => (
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a
             href={whatsappLink("Olá! Quero iniciar a triagem do meu equipamento.")}
-            target="_blank"
-            rel="noopener noreferrer"
+            data-wa-funnel="required"
+            data-wa-message="Home: iniciar triagem do equipamento, confirmar modalidade e revisar atendimento antes do WhatsApp."
             onClick={() => track("fluxo_atendimento_cta")}
             data-cta-location="fluxo_atendimento_cta"
             className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"

@@ -1,35 +1,472 @@
-/* OTI Home — technical workbench, using the recovery page's navy/mint palette.
-   Static circuitry keeps the composer quiet and the first paint deterministic. */
-.oti-home-entry__stage {
+/* OTI Home premium — bancada de diagnóstico, luz mineral e uma ação principal.
+   The explicit root qualifier keeps these rules out of the frozen LP4/LP5. */
+.oti-home-premium {
+  --hero-ink: #081d27;
+  --hero-paper: #f3f8f6;
+  --hero-muted: #c5dcda;
+  --hero-mint: #b5e4d7;
+  --hero-outline: #537b80;
+}
+
+.oti-home-premium .oti-home-premium__container {
+  padding-block: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.oti-home-premium .oti-home-entry__stage {
   position: relative;
   isolation: isolate;
-  border: 1px solid #31545d;
-  border-radius: clamp(1rem, 3vw, 2rem);
-  padding: clamp(1rem, 3vw, 2.5rem);
-  background: radial-gradient(ellipse at 85% 0%, #17464b 0%, transparent 57%), #0b2733;
-  color: #f3f8f6;
+  display: grid;
+  grid-template-areas:
+    "intro"
+    "entry"
+    "scene";
+  gap: clamp(0.85rem, 2vw, 1.5rem);
   min-width: 0;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid #345862;
+  border-radius: clamp(1rem, 2vw, 1.75rem);
+  background:
+    radial-gradient(ellipse at 16% 80%, #215353 0%, transparent 60%),
+    linear-gradient(115deg, #081d27 10%, #102e38 100%);
+  color: var(--hero-paper);
 }
-.oti-home-entry__stage::before {
+
+.oti-home-premium .oti-home-entry__stage::before {
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background-image: linear-gradient(90deg, #8fd1c315 1px, transparent 1px), linear-gradient(#8fd1c315 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(100deg, transparent 30%, #000 100%);
+  background-image:
+    linear-gradient(90deg, #8fd1c312 1px, transparent 1px),
+    linear-gradient(#8fd1c312 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(115deg, #000, transparent 85%);
   pointer-events: none;
   content: "";
 }
-.oti-home-entry__stage h1 { color: #f3f8f6; }
-.oti-home-entry__intro, .oti-home-entry__caption, .oti-home-entry__catalog-label { color: #c2d8d4; }
-.oti-home-entry__kicker { color: #b5e4d7; }
-.oti-home-entry__side { min-width: 0; background: #102e38; border-color: #4b7779; }
-.oti-home-entry__caption { border-color: #4b7779; }
-.oti-home-entry__caption strong { color: #f3f8f6; }
-.oti-home-entry__stage a { color: #b5e4d7; }
-.oti-home-entry__stage a:focus-visible { outline: 3px solid #f2c792; outline-offset: 3px; }
-.oti-home-entry__stage :where(.oti-entry) { box-shadow: none; border-color: #588a86; }
+
+.oti-home-premium .oti-home-premium__intro {
+  grid-area: intro;
+  min-width: 0;
+}
+
+.oti-home-premium .oti-home-premium__location {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--hero-mint);
+}
+
+.oti-home-premium .oti-home-premium__location svg {
+  flex: none;
+}
+
+.oti-home-premium .oti-home-entry__stage h1 {
+  max-width: 23ch;
+  margin-block: 0.55rem 0.65rem;
+  color: var(--hero-paper);
+  font-size: clamp(1.9rem, 3.4vw, 3.35rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.oti-home-premium .oti-home-premium__lead {
+  max-width: 48ch;
+  color: var(--hero-muted);
+  font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+  line-height: 1.45;
+}
+
+.oti-home-premium .oti-home-premium__offer {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #426367;
+}
+
+.oti-home-premium .oti-home-premium__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.45rem;
+  color: var(--hero-paper);
+  font-size: 0.875rem;
+}
+
+.oti-home-premium .oti-home-premium__price strong {
+  color: var(--hero-mint);
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  line-height: 1.2;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.oti-home-premium .oti-home-premium__conditions {
+  margin-top: 0.3rem;
+  color: var(--hero-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.oti-home-premium .oti-home-premium__conditions a,
+.oti-home-premium .oti-home-premium__caption a {
+  color: var(--hero-mint);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.oti-home-premium .oti-home-premium__entry {
+  grid-area: entry;
+  min-width: 0;
+  align-self: start;
+}
+
+/* Only this instance is compacted. All statuses, edits, questions, and controls
+   remain in normal document flow, including the independently usable fallback. */
+.oti-home-premium .oti-entry {
+  padding: clamp(0.8rem, 1.65vw, 1.35rem);
+  border: 1px solid var(--hero-outline);
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px #020d172c;
+  background: linear-gradient(150deg, #163a43, #0a222c 72%);
+}
+
+.oti-home-premium .oti-entry .oti-entry__top {
+  gap: 0.65rem;
+}
+
+.oti-home-premium .oti-entry .oti-entry__mark {
+  flex-basis: 38px;
+  height: 38px;
+  border-radius: 0.6rem;
+}
+
+.oti-home-premium .oti-entry h2 {
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+}
+
+.oti-home-premium .oti-entry .oti-entry__intro {
+  margin: 0.55rem 0 0.65rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.oti-home-premium .oti-entry .oti-entry__label {
+  margin-bottom: 0.3rem;
+}
+
+.oti-home-premium .oti-entry .oti-entry__composer {
+  padding: 0.6rem;
+  border-radius: 0.8rem;
+}
+
+.oti-home-premium .oti-entry textarea {
+  min-height: 4.75rem;
+  height: 4.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.oti-home-premium .oti-entry .oti-entry__toolbar {
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.oti-home-premium .oti-entry .oti-entry__suggestions {
+  margin-top: 0.55rem;
+  gap: 0.35rem;
+}
+
+.oti-home-premium .oti-entry .oti-entry__suggestions button {
+  padding-inline: 0.65rem;
+}
+
+.oti-home-premium .oti-entry .oti-entry__status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.oti-home-premium .oti-entry .oti-entry__footer {
+  margin-top: 0.65rem;
+  gap: 0.35rem 0.8rem;
+}
+
+.oti-home-premium .oti-entry .oti-entry__footer .oti-entry__primary {
+  background: #173840;
+  color: var(--hero-paper);
+  border-color: #739a9b;
+}
+
+/* Once a review exists, its continuation is the primary next step. */
+.oti-home-premium
+  .oti-entry:has(form .oti-entry__result)
+  .oti-entry__footer
+  .oti-entry__primary {
+  background: var(--hero-mint);
+  color: var(--hero-ink);
+  border-color: #d3f3e9;
+}
+
+.oti-home-premium .oti-home-premium__scene {
+  grid-area: scene;
+  position: relative;
+  display: grid;
+  align-content: end;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 9.5rem;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #456c72;
+  border-radius: 0.85rem;
+  background: #102e38;
+}
+
+.oti-home-premium .oti-home-premium__scene picture,
+.oti-home-premium .oti-home-premium__scene picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.oti-home-premium .oti-home-premium__scene picture {
+  z-index: -2;
+}
+
+.oti-home-premium .oti-home-premium__scene picture img {
+  object-fit: cover;
+  object-position: 65% 53%;
+}
+
+.oti-home-premium .oti-home-premium__scene::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(0deg, #061a26f5 0%, #061a2630 82%),
+    linear-gradient(100deg, #0b27339e, #0b273333);
+}
+
+.oti-home-premium .oti-home-premium__scene .oti-core {
+  position: absolute;
+  inset: 0.15rem 0.4rem auto auto;
+  width: 49%;
+  max-width: 16rem;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(ellipse, #0d484c91, transparent 72%);
+  border: 0;
+}
+
+.oti-home-premium .oti-home-premium__scene .oti-core__label {
+  inset: auto 0 0.25rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--hero-paper);
+  text-shadow: 0 1px 3px #061a26;
+}
+
+.oti-home-premium .oti-home-premium__caption {
+  position: relative;
+  z-index: 1;
+  max-width: 58%;
+  padding: 0.7rem;
+  color: var(--hero-paper);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.oti-home-premium .oti-home-premium__caption strong,
+.oti-home-premium .oti-home-premium__caption a {
+  display: block;
+}
+
+.oti-home-premium .oti-home-premium__caption a {
+  width: fit-content;
+  margin-top: 0.2rem;
+  padding-block: 0.25rem;
+}
+
+.oti-home-premium .oti-home-premium__shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.oti-home-premium .oti-home-premium__shortcut {
+  display: flex;
+  min-width: 0;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.65rem;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+.oti-home-premium .oti-home-premium__shortcut h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.oti-home-premium .oti-home-premium__shortcut svg {
+  flex: none;
+  color: hsl(var(--accent));
+}
+
+.oti-home-premium .oti-home-premium__catalog {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.oti-home-premium .oti-home-premium__catalog p {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.oti-home-premium .oti-home-premium__catalog ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.85rem;
+  min-width: 0;
+}
+
+.oti-home-premium .oti-home-premium__catalog a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: hsl(var(--accent));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.oti-home-premium .oti-home-entry__stage a:focus-visible {
+  outline: 3px solid #f2c792;
+  outline-offset: 3px;
+}
+
+.oti-home-premium .oti-home-premium__shortcut:focus-visible,
+.oti-home-premium .oti-home-premium__catalog a:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+@media (max-width: 559px) {
+  .oti-home-premium .oti-home-entry__stage h1 {
+    font-size: clamp(1.75rem, 7.2vw, 1.95rem);
+    margin-block: 0.45rem 0.5rem;
+  }
+
+  .oti-home-premium .oti-home-premium__offer {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+  }
+
+  .oti-home-premium .oti-entry textarea {
+    min-height: 4rem;
+    height: 4rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .oti-home-premium .oti-home-entry__stage {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-areas:
+      "intro intro"
+      "entry scene";
+  }
+
+  .oti-home-premium .oti-home-premium__scene .oti-core {
+    inset: 0.6rem 0.15rem auto;
+    width: calc(100% - 0.3rem);
+    max-width: none;
+  }
+
+  .oti-home-premium .oti-home-premium__caption {
+    max-width: 100%;
+    padding: 0.9rem;
+  }
+}
+
 @media (min-width: 1024px) {
-  .oti-home-entry__stage { grid-template-columns: minmax(0, 1.38fr) minmax(0, .62fr); align-items: center; }
+  .oti-home-premium .oti-home-entry__stage {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "intro entry"
+      "scene entry";
+    grid-template-rows: auto 1fr;
+  }
+
+  .oti-home-premium .oti-home-premium__scene {
+    min-height: 10rem;
+    align-self: start;
+  }
+
+  .oti-home-premium .oti-home-premium__scene .oti-core {
+    inset: 0.15rem 0.4rem auto auto;
+    width: 49%;
+    max-width: 16rem;
+  }
+
+  .oti-home-premium .oti-home-premium__caption {
+    max-width: 58%;
+  }
+
+  .oti-home-premium .oti-home-premium__shortcuts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .oti-home-premium .oti-home-premium__shortcut:hover {
+    border-color: hsl(var(--accent));
+    background: hsl(var(--accent) / 0.06);
+  }
+
+  .oti-home-premium
+    .oti-entry
+    .oti-entry__footer
+    .oti-entry__primary:not(:disabled):hover {
+    background: #245058;
+  }
+
+  .oti-home-premium
+    .oti-entry:has(form .oti-entry__result)
+    .oti-entry__footer
+    .oti-entry__primary:not(:disabled):hover {
+    background: #d2f2e8;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .oti-home-premium .oti-home-premium__shortcut {
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .oti-home-premium .oti-home-premium__arrow {
+    transition: transform 150ms ease-out;
+  }
+
+  .oti-home-premium .oti-home-premium__shortcut:hover .oti-home-premium__arrow {
+    transform: translateX(3px);
+  }
 }

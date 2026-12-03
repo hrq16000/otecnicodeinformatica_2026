@@ -58,6 +58,14 @@ test.describe("Home mobile — triagem, WhatsApp e CLS", () => {
     await expect(composer.getByRole("button", { name: /continuar sem análise/i })).toBeEnabled();
     await expect(composer.getByRole("link", { name: /outros canais de atendimento/i })).toHaveAttribute("href", "/contato");
     const floating = page.getByTestId("whatsapp-float");
+    // O atalho não deve encobrir a edição do relato. Ao sair do campo,
+    // a mesma ação volta a estar disponível e precisa abrir o funil.
+    const symptom = composer.getByRole("textbox", { name: "O que está acontecendo?" });
+    await expect(symptom).toBeFocused();
+    await expect(floating).toBeHidden();
+    await symptom.blur();
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible().catch(() => false)) await reject.click();
     await expect(floating).toBeVisible();
     await floating.click();
     const modal = page.getByRole("dialog").filter({ hasText: /Triagem antes do atendimento/i });
