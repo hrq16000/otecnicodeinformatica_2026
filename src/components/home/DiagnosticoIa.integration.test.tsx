@@ -29,6 +29,7 @@ const mock = vi.hoisted(() => ({
   record: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: () => mock.server }));
+vi.mock("@/lib/fetchAIDiagnosis.js", () => ({ fetchAIDiagnosis: mock.server }));
 vi.mock("@/lib/diagnosticoIa.functions", () => ({
   sugerirServico: vi.fn(),
   SERVICOS_IA: { "computador-nao-liga": "Computador não liga" },
@@ -270,7 +271,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(url.hostname).toBe("wa.me");
     expect(message).toContain(relato);
     expect(message).toContain("R$ 299,99");
-    expect(message).toContain("Diagnóstico provável (IA)");
+    expect(message).toContain("Diagnóstico provável (local)");
     expect(mock.record).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(
       relato,

@@ -2,6 +2,8 @@ import { siteConfig, whatsappLink, BRAND_LOGO_PATH } from "@/lib/siteConfig";
 import { brandConfig } from "@/lib/config";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { useMemo } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { resolveCtaPageContext } from "@/lib/ctaPageContext";
 import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 
 const trackFooterWhatsApp = (location: string) =>
@@ -73,6 +75,10 @@ const columns: Array<{ title: string; links: Array<{ label: string; to: string }
 ];
 
 export const Footer = ({ editorialContext }: { editorialContext?: string } = {}) => {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pageContext = editorialContext?.trim() || resolveCtaPageContext(pathname);
+  const footerMessage = `Olá! Encontrei vocês no site e gostaria de saber mais sobre os serviços. Contexto: ${pageContext}.`;
+
   const currentYear = new Date().getFullYear();
 
   // JSON-LD LocalBusiness — sem aggregateRating/review inventado. Telefone só aqui e em wa.me.
@@ -140,22 +146,20 @@ export const Footer = ({ editorialContext }: { editorialContext?: string } = {})
             {editorialContext ? (
               <EditorialFunnelButton
                 location="footer_primary"
-                message={`Olá! Encontrei vocês no site e gostaria de saber mais sobre os serviços. Contexto: ${editorialContext}.`}
+                message={footerMessage}
                 className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
               >
                 Iniciar atendimento
               </EditorialFunnelButton>
             ) : (
-              <a
-                href={whatsappLink("Olá! Encontrei vocês no site e gostaria de saber mais sobre os serviços.")}
-                target="_blank"
-                rel="noopener noreferrer"
+              <EditorialFunnelButton
                 onClick={() => trackFooterWhatsApp("footer_primary")}
-                data-cta-location="footer_primary"
+                location="footer_primary"
+                message={footerMessage}
                 className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
               >
                 Iniciar atendimento
-              </a>
+              </EditorialFunnelButton>
             )}
           </div>
 

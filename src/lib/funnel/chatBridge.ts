@@ -1,3 +1,4 @@
+import { buildReviewedWhatsAppUrl, clearTriageLead } from "../../../js/funnel-bridge.js";
 import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
 import type { TriagePreset } from "@/lib/triagePreset";
 import {
@@ -25,6 +26,7 @@ export interface ChatExtraction {
   diagnosis?: unknown;
   category?: unknown;
   estimatedUrgency?: unknown;
+  diagnosisSource?: unknown;
 }
 
 type Suggestions = Pick<TriagePreset, "equipment" | "symptom">;
@@ -151,13 +153,14 @@ export function applyChatExtraction(
     ? ({ baixa: "baixa", media: "média", alta: "alta" } as Record<string, string>)[estimatedUrgency]
     : undefined;
   const category = bounded(extraction.category, 100);
+  const diagnosisLabel = extraction.diagnosisSource === "local" ? "local" : "IA";
   const notes = [
-    "🛠️ *Solicitação via Triagem IA - Site*",
+    `🛠️ *Solicitação via Triagem ${diagnosisLabel} - Site*`,
     description && !(next.equipment === "outro" && next.symptom === description)
       ? `• *Sintoma relatado:* ${description}` : "",
-    diagnosis ? `• Diagnóstico provável (IA): ${diagnosis}` : "",
+    diagnosis ? `• Diagnóstico provável (${diagnosisLabel}): ${diagnosis}` : "",
     category && /^[a-z0-9-]+$/.test(category) ? `Categoria indicada: ${category}` : "",
-    priority ? `• Nível de urgência estimado (IA): ${priority}` : "",
+    priority ? `• Nível de urgência estimado (${diagnosisLabel}): ${priority}` : "",
     "Gostaria de confirmar o diagnóstico e agendar o atendimento.",
   ].filter(Boolean).join("\n");
   if ((description || diagnosis) && !next.finalNotes.includes(notes)) {
@@ -250,6 +253,7 @@ function boundedExtraction(value: ChatExtraction, transcript: string): ChatExtra
     diagnosis: bounded(value.diagnosis, 200),
     category: bounded(value.category, 100),
     estimatedUrgency: bounded(value.estimatedUrgency, 20),
+    ...(value.diagnosisSource === "local" || value.diagnosisSource === "ia" ? { diagnosisSource: value.diagnosisSource } : {}),
   };
 }
 
@@ -305,6 +309,7 @@ export function readChatResult(): CompletedChatResult | null {
 
 export function clearChatResult(): void {
   if (typeof window === "undefined") return;
+  clearTriageLead(window);
   try {
     window.sessionStorage.removeItem(CHAT_RESULT_KEY);
     window.sessionStorage.removeItem(LEGACY_CHAT_RESULT_KEY);
@@ -358,8 +363,7 @@ export function generateWhatsAppLink(
   phone: string,
 ): URL {
   if (!triageResult.reviewConfirmed || !triageResult.message.trim()) throw new Error("Revisão obrigatória");
-  if (!/^\d{12,15}$/.test(phone)) throw new Error("Número de atendimento inválido");
-  const url = new URL(`https://wa.me/${phone}`);
-  url.searchParams.set("text", triageResult.message);
+  const url = buildReviewedWhatsAppUrl(triageResult.message, triageResult.reviewConfirmed, phone);
+  if (!url) throw new Error("Número de atendimento inválido");
   return url;
 }

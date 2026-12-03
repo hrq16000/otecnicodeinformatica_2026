@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  sugerirServico,
-  type DiagnosticoIa as Resultado,
-} from "@/lib/diagnosticoIa.functions";
+import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoLocal";
 
 import { envStr } from "@/lib/config/env";
 import type { HomeChatTriagem } from "./HomeChatTriagem";
@@ -19,7 +15,6 @@ const MODALIDADE: Record<Resultado["modalidade"], string> = {
 };
 
 export function DiagnosticoIa() {
-  const sugerir = useServerFn(sugerirServico);
   const [descricao, setDescricao] = useState("");
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -162,7 +157,20 @@ export function DiagnosticoIa() {
     setRes(null);
     try {
       const textoAnalisado = descricao.trim();
-      const r = await sugerir({ data: { descricao: textoAnalisado } });
+      const [{ fetchAIDiagnosis }, { diagnosticoLocal, fromHybridDiagnosis }] = await Promise.all([
+        import("@/lib/fetchAIDiagnosis.js"), import("@/lib/diagnosticoLocal"),
+      ]);
+      const resolved = await fetchAIDiagnosis(textoAnalisado, (text, reason) => {
+        if (reason === "rate_limit") setErro("Muitas consultas agora. Tente novamente em instantes.");
+        return diagnosticoLocal(text);
+      });
+      const hybrid = resolved && "serviceName" in resolved ? resolved : null;
+      const r = hybrid ? fromHybridDiagnosis(hybrid) : resolved as Resultado | null;
+      if (!r) {
+        setErro((previous) => previous ?? "Não foi possível identificar o serviço. Continue pela triagem manual.");
+        return;
+      }
+      const source = hybrid ? "ia" : "local";
       // Persist before displaying Continue; this does not open the modal.
       await Promise.all([
         import("@/lib/funnel/chatBridge"),
@@ -173,6 +181,7 @@ export function DiagnosticoIa() {
             extractDiagnosticChat(r, textoAnalisado),
             textoAnalisado,
             r,
+            source,
           );
         })
         .catch(() => {});
@@ -180,7 +189,7 @@ export function DiagnosticoIa() {
       setRes(r);
     } catch (err) {
       setErro(
-        err instanceof Error ? err.message : "Não foi possível analisar agora.",
+        "Não foi possível analisar agora.",
       );
     } finally {
       setCarregando(false);
@@ -239,6 +248,7 @@ export function DiagnosticoIa() {
                 {carregando ? "Analisando…" : "Indicar serviço"}
               </Button>
             </form>
+            <p className="mt-3 text-sm text-muted-foreground"><Link to="/diagnostico-60s" className="underline focus-visible:ring-2 focus-visible:ring-ring">Veja a triagem guiada</Link></p>
             {erro && (
               <p role="alert" className="mt-4 text-destructive">
                 {erro}
