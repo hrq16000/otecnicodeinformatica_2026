@@ -18,8 +18,8 @@ import {
   openFunilComChat,
   readChatResult,
   clearChatResult,
-  type ChatExtraction,
-} from "@/lib/funnel/chatBridge";
+} from "@/lib/funnel/chatBridge.browser";
+import type { ChatExtraction } from "@/lib/funnel/chatBridge";
 import { publishCompletedTriage } from "@/lib/funnel/ai-funnel-bridge.js";
 import { commercialConfig } from "@/lib/config/commercial";
 

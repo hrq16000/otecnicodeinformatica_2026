@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
-import { applyChatExtraction, catalogSymptom, extractDiagnosticChat, firstMissingStep, generateWhatsAppLink } from "./chatBridge";
+import { applyChatExtraction, catalogSymptom, firstMissingStep } from "./chatBridge";
+import { extractDiagnosticChat, generateWhatsAppLink } from "./chatBridge.browser";
 import { EMPTY_ANSWERS, PRICING, type TriageAnswers } from "./triageConfig";
-import { buildTriageSummary, buildWhatsAppMessage, getPricingRules, getSteps, getTermsForAnswers } from "./triageMachine";
+import { buildTriageSummary, buildWhatsAppMessage, getPricingRules, getSteps, getTermsForAnswers, validateStep } from "./triageMachine";
 
 const reported = "notebook não liga e cheira queimado";
 const ai: DiagnosticoIa = {
@@ -16,20 +17,23 @@ const stage = (a: TriageAnswers) => getSteps(a)[firstMissingStep(a)];
 
 describe("chatBridge — contrato canônico", () => {
   it("aproveita diagnóstico completo, pula somente etapas válidas e usa preço oficial", () => {
-    const { answers, triagePreset } = applyChatExtraction(EMPTY_ANSWERS, {
-      ...diagnostic, ...known, fields: { ...diagnostic.fields, ...known.fields },
+    const { answers, triagePreset } = applyChatExtraction({ ...EMPTY_ANSWERS, fields: { bairro: known.fields.bairro } }, {
+      ...diagnostic, ...known, fields: { ...diagnostic.fields, ...known.fields, bairro: "Bairro inferido QA" },
     });
     expect(answers.equipment).toBe("pc");
     expect(answers.fields).toMatchObject({ tipo: "notebook", liga: "nao-liga" });
     expect(answers.symptom).toBe("nao-liga-placa");
-    expect(stage(answers)).toBe("terms");
+    expect(answers.fields.bairro).toBe(known.fields.bairro);
+    expect(stage(answers)).toBe("modality");
+    expect(validateStep(getSteps(answers).indexOf("terms"), answers).ok).toBe(false);
     expect(triagePreset).toEqual({ equipment: "pc", symptom: "nao-liga-placa", source: "chat_ia" });
     expect(getPricingRules(answers)).toMatchObject({ route: "coleta", minPrice: PRICING.coletaMin });
     expect(PRICING.coletaMin).toBe("R$ 299,99");
     expect(JSON.stringify(buildTriageSummary(answers))).toContain(PRICING.coletaMin);
     expect(answers.finalNotes).toContain(reported);
     const accepted = { ...answers, termsAccepted: Object.fromEntries(getTermsForAnswers(answers).map(t => [t.id, true])) };
-    expect(stage(accepted)).toBe("review");
+    expect(stage(accepted)).toBe("modality");
+    expect(validateStep(getSteps(accepted).indexOf("terms"), accepted).ok).toBe(true);
     const message = buildWhatsAppMessage(accepted, "QA-CHAT");
     expect(message).toContain("Diagnóstico provável (IA): Computador não liga");
     expect(message).toContain(PRICING.coletaMin);

@@ -17,7 +17,7 @@ import {
   CHAT_SESSION_KEY,
   consumeChatIntent,
   openFunilComChat,
-} from "@/lib/funnel/chatBridge";
+} from "@/lib/funnel/chatBridge.browser";
 import { EMPTY_ANSWERS, STORAGE_KEY } from "@/lib/funnel/triageConfig";
 import { loadPersisted, persist } from "@/lib/funnel/triageMachine";
 import { DiagnosticoIa } from "./DiagnosticoIa";
@@ -213,7 +213,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(openSpy).not.toHaveBeenCalled();
   });
 
-  it("com dados já confirmados abre termos reais e mantém gate de coleta, sem WhatsApp", async () => {
+  it("com dados já confirmados mostra modalidade, depois termos reais e gate de coleta, sem WhatsApp", async () => {
     persist(STORAGE_KEY, {
       ...EMPTY_ANSWERS,
       customerType: "residential",
@@ -229,7 +229,10 @@ describe("Diagnóstico IA → modal canônico", () => {
       urgency: "72h",
     });
     const dialog = await runDiagnostic();
-    expect(dialog.textContent).toMatch(/ciência e aceite/i);
+    expect(dialog.textContent).toMatch(/Modalidade indicada/i);
+    expect(dialog.textContent).toMatch(/R\$ 299,99/);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Continuar" }));
+    await waitFor(() => expect(dialog.textContent).toMatch(/ciência e aceite/i));
     expect(dialog.textContent).toMatch(/R\$ 299,99/);
     expect(dialog.textContent).toMatch(/pré-requisitos/i);
     expect(

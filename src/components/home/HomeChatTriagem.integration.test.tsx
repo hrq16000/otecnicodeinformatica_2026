@@ -9,7 +9,7 @@ import {
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TriagemChatOutput as Resultado } from "@/lib/triagemChat.functions";
-import { consumeChatIntent } from "@/lib/funnel/chatBridge";
+import { consumeChatIntent } from "@/lib/funnel/chatBridge.browser";
 import { commercialConfig } from "@/lib/config/commercial";
 import { HomeChatTriagem } from "./HomeChatTriagem";
 import { DiagnosticoIa } from "./DiagnosticoIa";
