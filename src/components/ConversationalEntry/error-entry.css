@@ -1,0 +1,21 @@
+/* Preserve the circuit and recovery navigation; the primary interaction is visible before the console. */
+.oti-recovery .oti-recovery__brand img { display: block; width: clamp(10rem, 20vw, 15rem); height: auto; max-width: 100%; object-fit: contain; }
+.oti-recovery .oti-recovery__entry { min-width: 0; align-self: center; }
+.oti-recovery .oti-recovery__options { grid-column: 1 / -1; }
+@media (min-width: 901px) {
+  .oti-recovery .oti-recovery__stage { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .oti-recovery .oti-recovery__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 2rem; align-items: start; }
+  .oti-recovery .oti-recovery__options .oti-recovery__terminal { grid-row: span 4; }
+  .oti-recovery .oti-recovery__options .oti-recovery__search { margin-top: 0; }
+  .oti-recovery .oti-recovery__options h2, .oti-recovery .oti-recovery__options .oti-recovery__hint { margin: 0; }
+}
+@media (max-width: 900px) {
+  .oti-recovery .oti-recovery__stage { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .oti-recovery .oti-recovery__scene { max-height: 210px; }
+}
+
+.oti-recovery .oti-recovery__navigation { grid-column: 1 / -1; min-width: 0; }
+.oti-recovery .oti-recovery__navigation .oti-recovery__actions { margin-top: 0; }
+@media (max-width: 560px) { .oti-recovery .oti-recovery__scene { max-height: 155px; } }
+/* In the unavailable variant there is no terminal; keep natural flow. */
+.oti-recovery--unavailable .oti-recovery__options { display: block; }

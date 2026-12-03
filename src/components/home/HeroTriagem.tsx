@@ -1,9 +1,18 @@
-import { useMemo, useState, type FormEvent } from "react";
-import { ArrowRight, Building2, MessagesSquare, ScanSearch, Search, Wrench } from "lucide-react";
+import { ArrowRight, Building2, MessagesSquare, ScanSearch, Wrench } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { brandConfig } from "@/lib/config";
 import { CAMINHOS_ENTRADA } from "@/lib/homeContextos";
-import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
+import { ConversationalEntry, canonicalEntryAdapter } from "@/components/ConversationalEntry";
+import { sugerir } from "@/lib/buscaInteligente";
+
+const ENTRY_CONTEXT = { surface: "home", route: "/", ctaLocation: "home_conversational_entry", message: "Quero iniciar a triagem técnica pela página inicial." } as const;
+const ENTRY_SUGGESTIONS = [
+  { label: "Não liga", text: "Meu computador não liga." },
+  { label: "Muito lento", text: "Meu computador está muito lento." },
+  { label: "Tela preta", text: "Meu notebook liga, mas a tela fica preta." },
+  { label: "Wi-Fi instável", text: "O Wi-Fi fica caindo durante o uso." },
+] as const;
+
 
 
 /**
@@ -36,32 +45,6 @@ const ICONES_CAMINHO = {
  * o que está acontecendo. O catálogo aparece depois, como consequência.
  */
 export const HeroTriagem = () => {
-  const [consulta, setConsulta] = useState("");
-  const sugestoes = useMemo(() => sugerir(consulta), [consulta]);
-
-  /**
-   * O botão "Diagnosticar meu problema" é o submit da caixa de pesquisa:
-   * interpreta o que foi digitado (sinônimos, gírias e erros de digitação)
-   * e leva ao cluster de problema/serviço correto. Sem confiança mínima,
-   * cai na triagem geral — nunca em rota inexistente.
-   */
-  const enviar = (e: FormEvent) => {
-    e.preventDefault();
-    const { href, intencaoId, confianca } = resolverBusca(consulta);
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("event", "home_busca_sintoma", {
-        event_category: "engagement",
-        click_location: "hero_triagem_busca",
-        intencao: intencaoId ?? "sem_correspondencia",
-        confianca,
-        page_path: window.location.pathname,
-      });
-    }
-    void track("hero_triagem_busca");
-    window.location.assign(href);
-  };
-
-
   return (
     <section
       className="relative overflow-hidden border-b border-border bg-background"
@@ -85,55 +68,19 @@ export const HeroTriagem = () => {
               empresas. Conte o que aconteceu com suas palavras — a parte técnica fica com a gente.
             </p>
 
-            {/* Campo principal: "O que está acontecendo?" */}
-            <form
-              onSubmit={enviar}
-              role="search"
-              aria-label="Descreva o que está acontecendo"
-              className="mt-6 min-w-0 md:mt-8"
-            >
-              <label
-                htmlFor="triagem-sintoma"
-                className="block font-heading text-sm font-semibold text-foreground"
-              >
-                O que está acontecendo?
-              </label>
-              <div className="motion-surface mt-2 flex flex-col gap-2 rounded-xl border border-border bg-card p-2 shadow-[var(--shadow-lg)] focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20 sm:flex-row sm:items-center lg:flex-col lg:items-stretch xl:flex-row xl:items-center">
-                <div className="flex min-w-0 flex-1 items-center gap-3 px-3">
-                  <Search className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  <input
-                    id="triagem-sintoma"
-                    value={consulta}
-                    onChange={(e) => setConsulta(e.target.value)}
-                    placeholder="Ex.: liga e desliga sozinho, Wi-Fi cai, perdi arquivos…"
-                    autoComplete="off"
-                    className="min-h-12 w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground/80"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  data-cta-location="hero_triagem_busca"
-                  className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-4 font-heading text-sm font-bold text-accent-foreground motion-surface hover:bg-accent/90 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                >
-                  Diagnosticar meu problema
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
 
-              <ul className="mt-3 flex flex-wrap gap-2 md:mt-4" aria-label="Sintomas mais frequentes">
-                {sugestoes.map((s) => (
-                  <li key={s.id}>
-                    <a
-                      href={s.href}
-                      onClick={() => track("hero_sintoma_chip")}
-                      className="motion-surface inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-[13px] font-medium text-foreground hover:border-accent hover:bg-accent/5 hover:text-accent active:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
+            <div id="diagnostico-ia" className="mt-6 scroll-mt-28 md:mt-8">
+              <ConversationalEntry context={ENTRY_CONTEXT} suggestions={ENTRY_SUGGESTIONS}
+                adapter={canonicalEntryAdapter} title="Conte o que o computador está fazendo" fallbackHref="/contato" fallbackLabel="Outros canais de atendimento" />
+            </div>
+            <nav className="mt-4" aria-label="Orientações de problemas no catálogo">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Prefere explorar as orientações?</p>
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                {sugerir("").map((item) => <li key={item.id}>
+                  <a href={item.href} onClick={() => track("hero_sintoma_catalogo")} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{item.label}</a>
+                </li>)}
               </ul>
-            </form>
+            </nav>
           </div>
 
           {/* A foto licenciada existente fica em painel próprio; mobile mantém a busca primeiro. */}

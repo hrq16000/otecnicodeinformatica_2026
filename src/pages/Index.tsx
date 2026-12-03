@@ -8,7 +8,6 @@ import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { FaixaFotografica } from "@/components/home/FaixaFotografica";
 import { HomeFaqSsr } from "@/components/home/HomeFaqSsr";
 import { EncontreSuaSolucao } from "@/components/home/EncontreSuaSolucao";
-import { DiagnosticoIa } from "@/components/home/DiagnosticoIa";
 import { CondicoesAtendimento } from "@/components/home/CondicoesAtendimento";
 
 
@@ -95,7 +94,6 @@ const Index = () => {
         <ContextosBento />
         <WaterCoolerTecnico variant="home" />
         <EncontreSuaSolucao />
-        <DiagnosticoIa />
         <CondicoesAtendimento />
         <FaixaFotografica />
         {/* FAQ no HTML servido: paridade obrigatória com o FAQPage JSON-LD. */}

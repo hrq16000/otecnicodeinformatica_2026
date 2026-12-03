@@ -1,0 +1,80 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ConversationalEntry, type EntryAdapter, type EntryRequest } from "./ConversationalEntry";
+
+const context = { surface: "home", route: "/", ctaLocation: "home_conversational_entry", message: "Triagem da Home" } as const;
+const suggestions = [{ label: "Tela preta", text: "Meu notebook está com a tela preta." }];
+const props = { context, suggestions, fallbackHref: "/contato" } as const;
+afterEach(cleanup);
+
+describe("ConversationalEntry / F2", () => {
+  it("SSR mantém rótulo, exemplos, fallback HTML e formulário sem serializar o relato", () => {
+    const html = renderToStaticMarkup(<ConversationalEntry {...props} />);
+    expect(html).toContain("O que está acontecendo?");
+    expect(html).toContain("Tela preta");
+    expect(html).toContain('href="/contato"');
+    expect(html).toContain("<noscript>");
+    expect(html).not.toContain('name="description"');
+    expect(html).not.toContain("wa.me");
+  });
+
+  it("insere sugestão editável, mostra dossiê, preserva correção e delega o handoff", async () => {
+    const analyze = vi.fn(async (_request: EntryRequest) => ({
+      summary: "Classificação preliminar.",
+      fields: [{ id: "equipment", label: "Equipamento", value: "pc", source: "suggested" as const,
+        options: [{ value: "pc", label: "Computador" }, { value: "tv", label: "TV" }] }],
+    }));
+    const continueFn = vi.fn(async (_request: EntryRequest) => "requested" as const);
+    const adapter: EntryAdapter = { analyze, continue: continueFn };
+    render(<ConversationalEntry {...props} adapter={adapter} />);
+    fireEvent.click(screen.getByRole("button", { name: "Tela preta" }));
+    const text = screen.getByLabelText("O que está acontecendo?") as HTMLTextAreaElement;
+    expect(text.value).toBe(suggestions[0].text);
+    fireEvent.change(text, { target: { value: "Meu notebook liga, porém sem imagem." } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await screen.findByText("Classificação preliminar.");
+    expect(analyze).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Analisar e preparar atendimento" })).toHaveProperty("disabled", true);
+    fireEvent.change(screen.getByLabelText("Equipamento"), { target: { value: "tv" } });
+    expect(screen.getByText("confirmado pelo visitante")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Revisar e continuar" }));
+    await waitFor(() => expect(continueFn).toHaveBeenCalledTimes(1));
+    expect(continueFn.mock.calls[0][0]).toMatchObject({
+      context, description: "Meu notebook liga, porém sem imagem.", edits: { equipment: "tv" },
+    });
+    expect(sessionStorage.length).toBe(0);
+  });
+
+  it("mantém relato e link independente mesmo com falha no servidor", async () => {
+    const adapter: EntryAdapter = {
+      analyze: async () => { throw new Error("segredo que não pode aparecer"); },
+      continue: async () => "unavailable",
+    };
+    render(<ConversationalEntry {...props} adapter={adapter} />);
+    fireEvent.click(screen.getByRole("button", { name: "Tela preta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await screen.findByRole("alert");
+    expect(screen.getByRole("alert").textContent).not.toContain("segredo");
+    expect((screen.getByLabelText("O que está acontecendo?") as HTMLTextAreaElement).value).toBe(suggestions[0].text);
+    expect(screen.getByRole("link", { name: "Acessar o atendimento" }).getAttribute("href")).toBe("/contato");
+    fireEvent.click(screen.getByRole("button", { name: "Continuar sem análise" }));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Não foi possível abrir"));
+  });
+
+  it("exibe pergunta singular, resposta editável e não repete análise sem resposta", async () => {
+    const analyze = vi.fn(async (_request: EntryRequest) => ({
+      summary: "Ainda falta uma informação.", fields: [], question: "O equipamento liga?",
+    }));
+    render(<ConversationalEntry {...props} adapter={{ analyze, continue: async () => "requested" }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Tela preta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    const reply = await screen.findByLabelText("O equipamento liga?");
+    expect(screen.getByRole("button", { name: "Responder" })).toHaveProperty("disabled", true);
+    fireEvent.change(reply, { target: { value: "Sim, liga." } });
+    fireEvent.click(screen.getByRole("button", { name: "Responder" }));
+    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(2));
+    expect(analyze.mock.calls[1][0]).toMatchObject({ reply: "Sim, liga.", previous: { question: "O equipamento liga?" } });
+  });
+});
