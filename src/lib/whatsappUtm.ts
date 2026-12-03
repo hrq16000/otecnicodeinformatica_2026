@@ -1,3 +1,5 @@
+import { cleanUrlUtms, containsTrackingPII, safeTrackingLabel, safeTrackingPath } from "./trackingPrivacy";
+import { readUtms } from "./utmCapture";
 // Global UTM injector for WhatsApp links (wa.me / api.whatsapp.com).
 // Runs once on mount; intercepts clicks and appends utm_source/medium/campaign
 // derived from the current page so GA4/Ads can attribute lead origin.
@@ -42,14 +44,14 @@ const WA_HOSTS = ["wa.me", "api.whatsapp.com"];
 function isWhatsAppUrl(href: string): boolean {
   try {
     const u = new URL(href, window.location.origin);
-    return WA_HOSTS.some((h) => u.hostname.endsWith(h));
+    return u.protocol === "https:" && WA_HOSTS.includes(u.hostname) && !u.username && !u.password && !u.port;
   } catch {
     return false;
   }
 }
 
 function deriveCampaign(): string {
-  return campaignFromPath(window.location.pathname);
+  return campaignFromPath(safeTrackingPath(window.location.pathname));
 }
 
 function deriveMedium(el: HTMLElement | null): string {
@@ -69,16 +71,7 @@ function deriveMedium(el: HTMLElement | null): string {
 function deriveSource(el: HTMLElement | null): string | null {
   if (!el) return null;
   const src = (el.closest("[data-wa-source]") as HTMLElement | null)?.dataset.waSource;
-  return src && src.trim() ? normalizeTrackingLabel(src) : null;
-}
-
-function readEntryUtms(): Record<string, string> {
-  try {
-    const raw = sessionStorage.getItem("utm_payload_v1");
-    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
-  } catch {
-    return {};
-  }
+  return src && src.trim() && !containsTrackingPII(src) ? normalizeTrackingLabel(src) : null;
 }
 
 function withUtm(href: string, medium: string, campaign: string, location: string, source: string | null): string {
@@ -87,7 +80,8 @@ function withUtm(href: string, medium: string, campaign: string, location: strin
     const text = u.searchParams.get("text");
 
     // 1) Propaga UTMs originais da entrada do visitante (atribuição da campanha).
-    const entry = readEntryUtms();
+    cleanUrlUtms(u);
+    const entry = readUtms();
     for (const [k, v] of Object.entries(entry)) {
       if (v && !u.searchParams.has(k)) u.searchParams.set(k, v);
     }
@@ -99,7 +93,7 @@ function withUtm(href: string, medium: string, campaign: string, location: strin
     if (!u.searchParams.has("utm_campaign")) u.searchParams.set("utm_campaign", campaign);
 
     // 3) Marca o local de clique e o tipo de rota (home/pf/pj/servico/local).
-    u.searchParams.set("click_location", normalizeTrackingLabel(location));
+    u.searchParams.set("click_location", normalizeTrackingLabel(containsTrackingPII(location) ? undefined : location));
     u.searchParams.set("route_type", routeTypeFromPath(window.location.pathname));
 
     // 4) Pré-preenche a mensagem com modalidade, valor, condições e local.
@@ -135,15 +129,17 @@ export function auditWhatsAppUrl(href: string): WaUtmAudit {
   try {
     url = new URL(href, typeof window !== "undefined" ? window.location.origin : "https://x");
   } catch {
-    return { href, params, missing: [...REQUIRED_PARAMS], ok: false };
+    return { href: "", params, missing: [...REQUIRED_PARAMS], ok: false };
   }
+  if (url.protocol !== "https:" || !WA_HOSTS.includes(url.hostname) || url.username || url.password || url.port)
+    return { href: "", params, missing: [...REQUIRED_PARAMS], ok: false };
   const missing: string[] = [];
   for (const k of REQUIRED_PARAMS) {
-    const v = url.searchParams.get(k);
+    const v = safeTrackingLabel(url.searchParams.get(k)) ?? null;
     params[k] = v;
     if (!v) missing.push(k);
   }
-  return { href: url.toString(), params, missing, ok: missing.length === 0 };
+  return { href: url.origin, params, missing, ok: missing.length === 0 };
 }
 
 function isDebugEnabled(): boolean {
@@ -186,11 +182,9 @@ export function initWhatsAppUtm() {
           ? "color:#16a34a;font-weight:bold"
           : "color:#dc2626;font-weight:bold";
         // eslint-disable-next-line no-console
-        console.groupCollapsed(`%c[WA UTM] ${audit.ok ? "OK" : "FALTANDO"} → ${location}`, style);
+        console.groupCollapsed(`%c[WA UTM] ${audit.ok ? "OK" : "FALTANDO"}`, style);
         // eslint-disable-next-line no-console
-        console.log("href:", audit.href);
-        // eslint-disable-next-line no-console
-        console.table(audit.params);
+        console.log("Destino oficial:", audit.href);
         if (!audit.ok) {
           // eslint-disable-next-line no-console
           console.warn("Parâmetros ausentes:", audit.missing);
@@ -200,7 +194,7 @@ export function initWhatsAppUtm() {
       } else if (!audit.ok) {
         // Sempre avisa em produção se algo crítico faltar.
         // eslint-disable-next-line no-console
-        console.warn("[WA UTM] link sem parâmetros obrigatórios", audit.missing, audit.href);
+        console.warn("[WA UTM] link sem parâmetros obrigatórios", audit.missing);
       }
 
       // Expõe último audit para inspeção manual / e2e.

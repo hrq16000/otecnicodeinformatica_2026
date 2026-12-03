@@ -1,3 +1,4 @@
+import { containsTrackingPII, safeTrackingPath, sanitizeUtms, UTM_KEYS } from "./trackingPrivacy";
 /**
  * Helpers de tracking de eventos do funil para GA4 (window.gtag).
  * Falha silenciosa quando gtag não está carregado (dev / adblock).
@@ -53,7 +54,7 @@ function gtag(): GtagFn | null {
 
 function baseParams(extra: Record<string, unknown> = {}) {
   const location = extra.click_location || extra.cta_location || "unknown";
-  const path = typeof window !== "undefined" ? window.location.pathname : "/";
+  const path = typeof window !== "undefined" ? safeTrackingPath(window.location.pathname) : "/";
   const utms = readUtms();
   return {
     event_category: "wa_funnel",
@@ -130,7 +131,7 @@ export function resolveCustomerType(): "residential" | "business" | "unknown" {
   } catch {
     /* sessão indisponível — segue para a dica de rota */
   }
-  const path = window.location.pathname;
+  const path = safeTrackingPath(window.location.pathname);
   if (BUSINESS_PATH_HINTS.some((p) => path === p || path.startsWith(`${p}/`))) return "business";
   return "unknown";
 }
@@ -145,7 +146,7 @@ export const BLOCKED_TELEMETRY_KEYS = [
   "empresa", "company", "business_name", "biz-empresa", "razao_social", "cnpj",
   "descricao", "description", "biz-descricao", "detalhes", "observacao", "final_notes",
   "mensagem", "message", "wa_message", "text",
-  "telefone", "phone", "whatsapp", "email",
+  "telefone", "phone", "whatsapp", "email", "client_phone", "cpf", "document", "documento", "free_text",
   "endereco", "address", "rua", "numero", "complemento", "cep",
   "lat", "lng", "latitude", "longitude", "ip",
   "marca", "modelo", "serial", "patrimonio",
@@ -161,15 +162,26 @@ const MAX_VALUE_LEN = 80;
 export function sanitizeTelemetry(input: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(input)) {
-    if (BLOCKED_SET.has(k.toLowerCase())) continue;
-    if (v === undefined || v === null) continue;
-    if (typeof v === "string") {
-      out[k] = v.length > MAX_VALUE_LEN ? v.slice(0, MAX_VALUE_LEN) : v;
+    if (BLOCKED_SET.has(k.toLowerCase()) || !/^[a-zA-Z][a-zA-Z0-9_-]{0,79}$/.test(k) ||
+        containsTrackingPII(k) || /(?:^|[_-])(?:phone|telefone|email|cpf|cnpj|password|token|secret)(?:$|[_-])/i.test(k)) continue;
+    if ((UTM_KEYS as readonly string[]).includes(k)) {
+      Object.assign(out, sanitizeUtms({ [k]: v }));
       continue;
     }
-    if (typeof v === "number" || typeof v === "boolean") { out[k] = v; continue; }
+    if (v === undefined || v === null) continue;
+    if (typeof v === "string") {
+      const value = /^(?:page_path|path|route|landing_route|origin_url)$/.test(k) && v.startsWith("/")
+        ? safeTrackingPath(v) : v;
+      if (containsTrackingPII(value)) continue;
+      out[k] = value.slice(0, MAX_VALUE_LEN);
+      continue;
+    }
+    if (typeof v === "number" || typeof v === "boolean") {
+      if (typeof v === "number" && (!Number.isFinite(v) || containsTrackingPII(String(v)))) continue;
+      out[k] = v; continue;
+    }
     if (Array.isArray(v)) {
-      out[k] = v.filter((i) => typeof i === "string").slice(0, 6).join("|").slice(0, MAX_VALUE_LEN);
+      out[k] = v.filter((i) => typeof i === "string" && !containsTrackingPII(i)).slice(0, 6).join("|").slice(0, MAX_VALUE_LEN);
       continue;
     }
     // Objetos completos (estado da triagem) nunca são enviados.
@@ -182,7 +194,7 @@ export function track(name: string, params: Record<string, unknown> = {}) {
   const payload = sanitizeTelemetry(baseParams({ ...branchContext, ...params }));
   // eslint-disable-next-line no-console
   if (typeof window !== "undefined" && (window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
-    console.debug(`[funnel:ga4] ${name}`, payload);
+    console.debug("[funnel:ga4] event prepared");
   }
   if (typeof window !== "undefined") {
     window.__waFunnelEvents = window.__waFunnelEvents || [];
@@ -415,7 +427,7 @@ const STAGE_BY_EVENT: Record<string, FunnelStage> = {
 
 function persistClickEvent(eventType: string, location: string, ctx: { modalidade: string; problema: string; equipamento: string }, extra: Record<string, unknown>) {
   if (typeof window === "undefined") return;
-  const path = window.location.pathname;
+  const path = safeTrackingPath(window.location.pathname);
   const utms = readUtms();
   const contrato = buildRouteContext(path);
   const acquisition = readAttribution();
@@ -469,11 +481,16 @@ function persistClickEvent(eventType: string, location: string, ctx: { modalidad
     ...row
   } = payload as Record<string, unknown> & { device?: string; viewport_width?: number };
 
+  // Preserve explicit null dimensions while excluding unsafe values.
+  const safeRow = { ...sanitizeTelemetry(row) };
+  for (const [key, value] of Object.entries(row)) {
+    if (value === null) safeRow[key] = null;
+  }
   // Fire-and-forget; nunca bloqueia o clique.
-  void supabase.from("click_events").insert(row as never).then(({ error }) => {
+  void supabase.from("click_events").insert(safeRow as never).then(({ error }) => {
     if (error && (window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
       // eslint-disable-next-line no-console
-      console.debug("[click_events] insert failed", error.message);
+      console.debug("[click_events] insert failed");
     }
   });
 }
@@ -812,7 +829,7 @@ export const trackTriageMessageCopy = (params: {
     cta_location: params.ctaLocation,
     equipamento: params.equipamento || undefined,
     sintoma: params.sintoma || undefined,
-    page_path: typeof window !== "undefined" ? window.location.pathname.slice(0, 120) : undefined,
+    page_path: typeof window !== "undefined" ? safeTrackingPath(window.location.pathname).slice(0, 120) : undefined,
     copy_status: params.ok ? "ok" : "blocked",
   });
 
