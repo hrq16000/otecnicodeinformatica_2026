@@ -24,3 +24,8 @@ A LP5 é o primeiro pai da integração IA First (`eadfd724`), não uma recriaç
 `e2e/frozen-home.spec.ts` cobre três larguras (390, 768, 1440), SSR sem JS, título/h1, canonical, indexação, stylesheet próprio, ausência de overflow, logo, interação local sem enviar lead, sitemap e retorno à Home ativa. Usar o preview e gates oficiais do repositório antes de integrar.
 
 Manutenção: preserve os snapshots existentes. Nova Home ou nova versão histórica deve entrar em outro diretório/rota, por ordem do proprietário. Não modificar LP4/LP5 para seguir um novo redesign.
+
+## LP6 — Home Premium publicada (03/12/2026)
+
+Issue [#623](https://github.com/hrq16000/otecnicodeinformatica_2026/issues/623), checkpoint OTI-HOME-LP6-BACKUP-20261203.
+Fonte: `78526b6e56981f8cfe450ec83e6f6684c0fdaea3` (#613), confirmada no manifesto público às 18:01 BRT. LP6 congela a composição Premium, o header/mega-menu/footer, os componentes editoriais, estilos e ativos próprios. Mantém as mesmas integrações funcionais canônicas das LP4/LP5. A rota `/lp6` tem metadata própria, links de descoberta, canonical e indexação condicionada à configuração oficial; a Home e ambas as outras versões permanecem intactas. O manifesto LP6 registra hashes dos arquivos de origem e ativos; não regenerar os estilos ou copiar para a Home ativa.

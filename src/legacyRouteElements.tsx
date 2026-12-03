@@ -59,6 +59,7 @@ const Index = lazyPagina(() => import("./pages/Index"));
 // Registro das rotas nativas arquivadas também no inventário de compatibilidade.
 const FrozenHomeLp4 = lazyPagina(() => import("./frozen-home/lp4/pages/Index"));
 const FrozenHomeLp5 = lazyPagina(() => import("./frozen-home/lp5/pages/Index"));
+const FrozenHomeLp6 = lazyPagina(() => import("./frozen-home/lp6/pages/Index"));
 
 // Lazy-loaded pages for code splitting & faster initial load
 const Servicos = lazyPagina(() => import("./pages/Servicos"));
@@ -669,6 +670,7 @@ export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/": () => <Index />,
   "/lp4": () => <FrozenHomeLp4 />,
   "/lp5": () => <FrozenHomeLp5 />,
+  "/lp6": () => <FrozenHomeLp6 />,
   "/servicos": () => <Servicos />,
   "/atendimento-domicilio": () => <AtendimentoDomicilio />,
   "/atendimento-remoto": () => <AtendimentoRemoto />,
