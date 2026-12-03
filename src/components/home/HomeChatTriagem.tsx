@@ -39,7 +39,7 @@ const LOCAL = "home_diagnostico_ia";
 
 const MODALIDADE: Record<string, string> = {
   remoto: "Atendimento remoto",
-  domicilio: "Visita técnica",
+  visita: "Visita técnica",
   coleta: "Coleta para bancada",
 };
 /** Referência de modalidade, nunca orçamento de reparo inventado pela IA. */
@@ -48,7 +48,7 @@ function referenciaComercial(modalidade?: string): { label: string; scope: strin
     label: commercialConfig.remoteSupport.priceLabel,
     scope: commercialConfig.policies.remoto,
   };
-  if (modalidade === "domicilio") return {
+  if (modalidade === "visita") return {
     label: `A partir de ${commercialConfig.presentialVisit.startingPriceLabel}`,
     scope: `Até ${commercialConfig.presentialVisit.startingTimeLabel} de atendimento inicial; extensão e deslocamento seguem a política comercial.`,
   };
