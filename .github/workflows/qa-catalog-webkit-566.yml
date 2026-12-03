@@ -1,0 +1,40 @@
+name: QA catalog WebKit PR 566
+on:
+  push:
+    branches:
+      - qa/catalog-webkit-566-09c360da
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 09c360da47935b6fbb99152fa4cb990e1a4a0ad9
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global bun
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Start preview and test WebKit
+        shell: bash
+        run: |
+          npm run preview -- --port 8080 > /tmp/catalog-preview.log 2>&1 &
+          npx wait-on http-get://127.0.0.1:8080/ --timeout 90000
+          PW_BROWSER=webkit E2E_BASE_URL=http://localhost:8080 npx playwright test --config=playwright.ci.config.ts e2e/seo-sitemap-robots.spec.ts --grep 'catálogo de serviços|sem JavaScript: 14' --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-catalog-webkit-566
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
