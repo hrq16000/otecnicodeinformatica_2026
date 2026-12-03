@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import { ArrowRight, Building2, MessagesSquare, ScanSearch, Wrench } from "lucide-react";
+import { ArrowRight, Building2, MapPin, MessagesSquare, ScanSearch, Wrench } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { brandConfig } from "@/lib/config";
 import { CAMINHOS_ENTRADA } from "@/lib/homeContextos";
@@ -17,8 +17,6 @@ const ENTRY_SUGGESTIONS = [
   { label: "Tela preta", text: "Meu notebook liga, mas a tela fica preta." },
   { label: "Wi-Fi instável", text: "O Wi-Fi fica caindo durante o uso." },
 ] as const;
-
-
 
 /**
  * Navegação interna não é lead: registramos apenas engajamento, sem tocar
@@ -80,120 +78,110 @@ const ICONES_CAMINHO = {
   profissional: MessagesSquare,
 } as const;
 
-
-/**
- * REDESIGN — primeira dobra orientada a problema.
- *
- * Em vez de "Técnico de Informática em Curitiba" seguido de uma grade de
- * serviços, a Home abre com a única pergunta que o visitante sabe responder:
- * o que está acontecendo. O catálogo aparece depois, como consequência.
- */
+/** Home ativa: a entrada conversacional é a ação principal; a cena técnica
+ * e a navegação secundária não competem com a triagem. */
 export const HeroTriagem = () => {
   return (
     <section
-      className="relative overflow-hidden border-b border-border bg-background"
+      className="oti-home-premium relative border-b border-border bg-background"
       aria-label={`${brandConfig.brandName} — comece pelo problema`}
     >
-      {/* A bancada e a busca ficam lado a lado, sem sobrepor a fotografia ao texto. */}
-      <div className="container mx-auto py-7 md:py-12">
-        <div className="oti-home-entry__stage grid items-start gap-7 lg:gap-10">
-          <div className="min-w-0">
-            <p className="oti-home-entry__kicker inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-wider">
-              <Wrench className="h-4 w-4" aria-hidden="true" />
-              Central de soluções técnicas
+      <div className="container mx-auto oti-home-premium__container">
+        <div className="oti-home-entry__stage">
+          <header className="oti-home-premium__intro">
+            <p className="oti-home-premium__location">
+              <MapPin size={16} aria-hidden="true" />
+              {siteConfig.primaryCity} e Região Metropolitana
             </p>
-
-            <h1 className="mt-4 max-w-[19ch] font-heading text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-[clamp(2.8rem,4.1vw,3.75rem)]">
+            <h1 className="font-heading font-bold tracking-tight">
               Qual problema de tecnologia <span className="oti-metal">precisamos resolver hoje?</span>
             </h1>
-
-            <p className="oti-home-entry__intro mt-3 max-w-2xl text-base leading-relaxed md:mt-5 md:text-lg">
-              Computadores, notebooks, redes, Wi-Fi, sistemas, dados e suporte para pessoas e
-              empresas. Conte o que aconteceu com suas palavras — a parte técnica fica com a gente.
+            <p className="oti-home-premium__lead">
+              Computadores, notebooks, redes e Wi-Fi. Triagem com IA para pessoas e empresas.
             </p>
-
-
-            <div id="diagnostico-ia" className="mt-6 scroll-mt-28 md:mt-8" onSubmitCapture={trackAnalysis}>
-              <ConversationalEntry context={ENTRY_CONTEXT} suggestions={ENTRY_SUGGESTIONS}
-                adapter={canonicalEntryAdapter} title="Conte o que o computador está fazendo" fallbackHref="/contato" fallbackLabel="Outros canais de atendimento" />
+            <div className="oti-home-premium__offer">
+              <p className="oti-home-premium__price">
+                Atendimento a partir de <strong>{siteConfig.minPriceLabel}</strong>
+              </p>
+              <p className="oti-home-premium__conditions">
+                Cobertura conforme modalidade e disponibilidade. Valor final conforme equipamento,
+                urgência, deslocamento, complexidade, peças e condição real.
+                {" "}<a href="/precos-e-politicas">Preços e condições</a>.
+              </p>
             </div>
-            <nav className="mt-4" aria-label="Orientações de problemas no catálogo">
-              <p className="oti-home-entry__catalog-label text-xs font-semibold uppercase tracking-wider">Prefere explorar as orientações?</p>
-              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                {sugerir("").map((item) => <li key={item.id}>
-                  <a href={item.href} onClick={() => track("hero_sintoma_chip")} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{item.label}</a>
-                </li>)}
-              </ul>
-            </nav>
+          </header>
+
+          <div
+            id="diagnostico-ia"
+            className="oti-home-premium__entry scroll-mt-28"
+            onSubmitCapture={trackAnalysis}
+          >
+            <ConversationalEntry
+              context={ENTRY_CONTEXT}
+              suggestions={ENTRY_SUGGESTIONS}
+              adapter={canonicalEntryAdapter}
+              title="Conte o que o computador está fazendo"
+              fallbackHref="/contato"
+              fallbackLabel="Outros canais de atendimento"
+            />
           </div>
 
-          {/* A foto licenciada existente fica em painel próprio; mobile mantém a busca primeiro. */}
-          <figure className="oti-home-entry__side min-w-0 overflow-hidden rounded-2xl border">
-            <CinematicCore />
+          {/* Uma única cena, secundária ao H1/triagem: não disputar a primeira pintura com texto e estilos. */}
+          <figure className="oti-home-premium__scene">
             <picture>
-              <source media="(min-width: 1024px)" srcSet="/fotos/estacao-trabalho-desktop.webp" type="image/webp" />
+              <source
+                media="(min-width: 1024px)"
+                srcSet="/fotos/estacao-trabalho-desktop.webp"
+                type="image/webp"
+              />
               <source srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
               <img
                 src="/fotos/bancada-tecnica.jpg"
                 alt="Exemplo de ambiente de diagnóstico e manutenção de computadores"
                 width={1024}
                 height={735}
-                loading="eager"
-                fetchPriority="high"
+                loading="lazy"
+                fetchPriority="low"
                 decoding="async"
-                className="aspect-[2/1] w-full object-cover object-[65%_center]"
               />
             </picture>
-            <figcaption className="oti-home-entry__caption flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t px-4 py-3 text-sm">
+            <CinematicCore />
+            <figcaption className="oti-home-premium__caption">
               <strong>Diagnóstico técnico começa pela causa.</strong>
-              <a href="/creditos-de-imagens" className="font-medium text-accent underline underline-offset-4">Créditos das imagens</a>
+              <a href="/creditos-de-imagens">Créditos das imagens</a>
             </figcaption>
           </figure>
         </div>
 
-        {/* Quatro caminhos de entrada, cada um com CTA contextual. */}
-        <nav
-          className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:mt-10 lg:grid-cols-4"
-          aria-label="Por onde você quer começar"
-        >
-          {CAMINHOS_ENTRADA.map((c, index) => {
+        <nav className="oti-home-premium__shortcuts" aria-label="Por onde você quer começar">
+          {CAMINHOS_ENTRADA.map((c) => {
             const Icon = ICONES_CAMINHO[c.id as keyof typeof ICONES_CAMINHO] ?? Wrench;
             return (
               <a
                 key={c.id}
                 href={c.href}
                 onClick={() => track(`hero_caminho_${c.id}`)}
-                className={`group relative flex min-w-0 flex-col justify-between p-5 motion-surface hover:bg-accent/5 active:bg-accent/10 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${c.id === "problema" ? "bg-secondary" : "bg-card"}`}
+                className="oti-home-premium__shortcut"
               >
-                <div>
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <span aria-hidden="true" className="font-heading text-xs font-semibold tracking-widest text-muted-foreground">0{index + 1}</span>
-                    <span
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent"
-                      aria-hidden="true"
-                    >
-                      <Icon className="h-6 w-6" strokeWidth={1.8} focusable="false" />
-                    </span>
-                  </div>
-                  <h2 className="font-heading text-lg font-bold text-foreground">{c.titulo}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.descricao}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-2 font-heading text-sm font-bold text-accent">
-                  {c.cta}
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
+                <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+                <h2>{c.titulo}</h2>
+                <ArrowRight className="oti-home-premium__arrow" size={16} aria-hidden="true" />
               </a>
             );
           })}
         </nav>
-
-        <p className="mt-6 text-sm text-muted-foreground">
-          {siteConfig.primaryCity} e São José dos Pinhais • demais municípios da Região
-          Metropolitana conforme a modalidade • atendimentos a partir de {siteConfig.minPriceLabel}
-        </p>
+        <nav className="oti-home-premium__catalog" aria-label="Orientações de problemas no catálogo">
+          <p>Explore orientações:</p>
+          <ul>
+            {sugerir("").map((item) => (
+              <li key={item.id}>
+                <a href={item.href} onClick={() => track("hero_sintoma_chip")}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

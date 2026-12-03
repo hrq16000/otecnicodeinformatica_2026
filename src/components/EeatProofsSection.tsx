@@ -67,8 +67,8 @@ export const EeatProofsSection = ({
                       ) : (
                         d.value
                       )}
+                      {d.fonte && <span className="mt-1 block text-xs font-normal text-muted-foreground">Fonte: {d.fonte}</span>}
                     </dd>
-                    {d.fonte && <p className="mt-1 text-xs text-muted-foreground">Fonte: {d.fonte}</p>}
                   </div>
                 ))}
               </dl>
