@@ -3,7 +3,7 @@
 **Operação:** `OTI-MOTION-F4-COMMERCIAL-LAYOUTS-20261202`  
 **Issue:** #580 · **Branch:** `feat/motion-f4-commercial-layouts`  
 **Base:** `d51aac6378194acbb218182f9c77828c08f6f0eb` (main após #575)  
-**Estado:** implementado; validação remota e revisão de integração pendentes. Sem publicação isolada.
+**Estado:** F4 homologada na PR #583; correções de integração F6 em validação remota. Sem publicação isolada.
 
 ## Direção e alcance
 
@@ -38,3 +38,12 @@ Central de diagnóstico técnica, sóbria e humana: enquadramento de bancada est
 
 - GO somente para PR isolada e validação. Merge coordenado após F0/F1 e conciliação das frentes F2/F3/PRs de campanha; `npm run verify` → `npm run build` → `npm run deploy:check`, test:a11y, matriz e Lighthouse verdes. Não publicar esta PR isoladamente.
 - Rollback: não integrar ou revert focal da PR, preservando os demais deltas. Nenhum recurso externo ou Lovable Max.
+
+## Rodada de integração — 03/12/2026
+
+- PR #583: cinco workflows oficiais verdes no head `846c4186c85700bc74bb0f07eecb80a1d3c6aedb`; CI #47023975934 validou build, verify, deploy:check, E2E, Lighthouse desktop/mobile e budgets/baseline LCP/CLS. F4 não foi publicada isoladamente.
+- PR #586 (F6): no head `d8b318f400d82decf5dd467d6271b925ec85abf7`, o CI #47023623916 revelou dois erros axe existentes: fonte fora de `dd` na lista de dados E-E-A-T (issue #587) e contraste do aviso de preços na campanha Curitiba (correção equivalente à PR #484). Fonte passa a integrar a definição, com peso e estilo anteriores; aviso usa `text-slate-600`. Sem alterar conteúdos, preços, links, persistência ou o funil.
+- Hover: diagnóstico reproduziu deslocamento de −24px de toda a seção após rolagem, correspondente ao header desktop de 88px → 64px (`data-scrolled="1"`), não à seta. O teste aguarda explicitamente o estado compacto, mede coordenadas do documento antes/depois, exige somente 2px de movimento decorativo com ponteiro fino, estabilidade do link (0,5px para arredondamento) e transform ausente com reduced motion. Não muda header, root ou motor; eventual tratamento de CLS do header pertence à integração/F0.
+- Build local do candidato F6 com os dois reparos aprovado. Suite comercial em SSR compilado (Chromium): **40/40** — 21 combinações rota/largura, 7 SSR sem JS, 7 axe em main, 1 hover e 4 verificações adicionais do componente E-E-A-T (inclusive Home lazy). Nenhum envio ou clique real de WhatsApp. Preview local exigiu ajuste de loopback temporário no ambiente de QA (não versionado); não é preview Lovable nem smoke de produção.
+- Checks locais: motion-audit, segurança anon/PII, isolamento de marca, trust-claims, imagens IA e diff aprovados. `check:motion-loading` do candidato F6 apontou duas falhas herdadas da integração (`FadeIn.tsx` e `RouteTransition.tsx`); 53 verificações verdes. Lint geral com Prettier apresentou divergências de formatação preexistentes; esse comando adicional não é gate oficial da F4. Não confundir com aprovação de todo o conjunto. Firefox/WebKit e os demais checks precisam passar novamente no SHA consolidado.
+- NO-GO para publicar até concluir a homologação F6 no head exato, inclusive regressões de conversão, gates do motor e smoke do preview. Autorização do proprietário não substitui os gates.

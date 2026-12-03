@@ -470,7 +470,7 @@ function OfertaSuporteCuritiba() {
               </article>
             </div>
 
-            <p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-slate-500">
+            <p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-slate-600">
               {policy.pricingDisclaimer}
             </p>
           </div>

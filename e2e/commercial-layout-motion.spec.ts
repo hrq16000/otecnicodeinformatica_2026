@@ -64,6 +64,14 @@ for (const sample of samples) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(qa(sample.path), { waitUntil: "domcontentloaded" });
     await expect(page.locator(sample.marker)).toHaveCount(1);
+    // Aguarde o alvo real: a coleta inicial antes de renderização já produziu falso verde.
+    if (sample.path === "/atendimento-domicilio") {
+      await expect(page.locator('[data-eeat-block="dados-verificaveis"] dl')).toBeVisible();
+    }
+    if (sample.path === "/oferta-suporte-curitiba") {
+      await expect(page.locator('#modalidades p.max-w-4xl')).toBeVisible();
+    }
+    await page.evaluate(() => document.fonts.ready);
     const report = await new AxeBuilder({ page }).include("main").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(report.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
   });
@@ -76,11 +84,72 @@ test("seta editorial responde só a hover fino, sem mover o link", async ({ page
   await expect(page.locator("html")).toHaveAttribute("data-oti-motion", "enabled");
   const arrow = page.locator("a.group .commercial-editorial-arrow").first();
   const link = arrow.locator("xpath=ancestor::a");
+  await page.evaluate(() => document.fonts.ready);
   await link.scrollIntoViewIfNeeded();
-  const before = await link.boundingBox();
-  await link.hover();
-  await expect.poll(() => arrow.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
-  expect(await link.boundingBox()).toEqual(before);
+  await expect(link).toBeVisible();
+  // O primeiro scroll compacta o header (88 → 64px em desktop) e altera
+  // o padding de todo o main. Meça o hover só depois desse estado existente.
+  await expect(page.locator("html")).toHaveAttribute("data-scrolled", "1");
+  await expect.poll(() => link.evaluate(() => getComputedStyle(document.documentElement)
+    .getPropertyValue("--site-header-height").trim())).toBe("64px");
+  // Geometria em coordenadas do documento: scroll/scroll anchoring não são
+  // movimento do hit target. Hover via mouse não introduz scroll automático.
+  const rect = () => link.evaluate((el) => {
+    const { x, y, width, height } = el.getBoundingClientRect();
+    return { x: x + window.scrollX, y: y + window.scrollY, width, height };
+  });
+  const supportsFineHover = await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches);
+  const before = await rect();
+  const center = await link.boundingBox();
+  expect(center).not.toBeNull();
+  await page.mouse.move(center!.x + center!.width / 2, center!.y + center!.height / 2);
+  const transform = () => arrow.evaluate((el) => getComputedStyle(el).transform);
+  if (supportsFineHover) {
+    await expect.poll(() => link.evaluate((el) => el.matches(":hover"))).toBe(true);
+    await expect.poll(() => arrow.evaluate((el) => {
+      const value = getComputedStyle(el).transform;
+      return value === "none" ? 0 : new DOMMatrixReadOnly(value).m41;
+    })).toBeCloseTo(2, 1);
+  } else {
+    await expect.poll(transform).toBe("none");
+  }
+  const after = await rect();
+  for (const key of ["x", "y", "width", "height"] as const) {
+    expect(Math.abs(after[key] - before[key]), `hit target: ${key}`).toBeLessThanOrEqual(0.5);
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => arrow.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+  await expect.poll(transform).toBe("none");
 });
+
+
+// O componente atende outras quatro rotas além da amostra completa acima.
+// Verifica a definição e a fonte no DOM renderizado, inclusive na Home lazy.
+for (const path of ["/", "/sobre", "/tecnico-informatica-curitiba", "/empresa-de-ti-curitiba"]) {
+  test(`${path} — E-E-A-T: fonte pertence à definição e axe sem violações graves`, async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "axe mobile executado em Chromium");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(qa(path), { waitUntil: "domcontentloaded" });
+    const block = page.locator('[data-eeat-block="dados-verificaveis"]');
+    if (path === "/") {
+      // O bloco é lazy depois do FAQ SSR; rolar até o rodapé pula o placeholder.
+      await page.locator("#faq").scrollIntoViewIfNeeded();
+      await expect.poll(async () => {
+        if (await block.count()) return true;
+        await page.evaluate(() => document.querySelector('main > div[aria-hidden="true"][style*="900px"]')
+          ?.scrollIntoView({ block: "center" }));
+        return false;
+      }, { timeout: 20000 }).toBe(true);
+    }
+    await expect(block).toBeVisible({ timeout: 20000 });
+    await expect(block.locator("dl > div > dd").first()).toBeVisible();
+    expect(await block.locator("dl > div").evaluateAll((entries) => entries.every((entry) =>
+      [...entry.children].every((child) => ["DT", "DD"].includes(child.tagName))
+    ))).toBe(true);
+    await page.evaluate(() => document.fonts.ready);
+    const report = await new AxeBuilder({ page }).include('[data-eeat-block="dados-verificaveis"]')
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(report.violations.filter((v) => v.impact === "serious" || v.impact === "critical")
+      .map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
+  });
+}
