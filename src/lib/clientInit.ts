@@ -38,6 +38,8 @@ function installAccessibility() {
 // ported from src/main.tsx (pré-migração TanStack Start).
 // Roda uma única vez no cliente, após a hidratação — nunca no SSR.
 
+import pwaRegisterUrl from "../../assets/js/pwa-register.js?url&no-inline";
+
 let started = false;
 
 export function runClientInit() {
@@ -130,6 +132,14 @@ export function runClientInit() {
       window.setTimeout(fn, 1200);
     }
   };
+
+  // PWA opcional: módulo estático local, após hidratação, sem acionar
+  // o recovery global de chunks se o navegador não conseguir carregá-lo.
+  if (import.meta.env.PROD && window.isSecureContext && "serviceWorker" in navigator) {
+    runWhenIdle(() => {
+      void import(/* @vite-ignore */ pwaRegisterUrl).catch(() => { /* noop */ });
+    });
+  }
 
   runWhenIdle(() => {
     void import("@/lib/whatsappUtm").then(({ initWhatsAppUtm }) => initWhatsAppUtm());
