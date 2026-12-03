@@ -189,10 +189,32 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
       await expect(field).toHaveValue("Pinhais, PR");
       await expect(trigger).toBeFocused();
       await expect(search).toHaveCount(0);
-      await expect.poll(() => page.evaluate(() => {
-        const item = sessionStorage.getItem("__geo_ctx__");
-        return item ? JSON.parse(item).city : null;
-      })).toBe("Pinhais");
+      // IA First: localidade explícita permanece no estado canônico do
+      // formulário, não no contexto GPS global nem em armazenamento de PII.
+      const persisted = await page.evaluate(() => [sessionStorage, localStorage].map(storage => ({
+        geo: storage.getItem("__geo_ctx__"),
+        triage: Object.keys(storage).filter(key => key.startsWith("triage_state_"))
+          .map(key => storage.getItem(key)).join("\n"),
+      })));
+      for (const storage of persisted) {
+        expect(storage.geo).toBeNull();
+        expect(storage.triage).not.toContain("Pinhais");
+        expect(storage.triage).not.toContain('"bairro"');
+        expect(storage.triage).not.toContain('"private-address"');
+      }
+      // Fechar com confirmação e reabrir sem reload conserva a escolha
+      // voluntária no mesmo motor. O nome ainda está pendente na etapa.
+      const confirmation = page.waitForEvent("dialog").then(async prompt => {
+        try {
+          expect(prompt.type()).toBe("confirm");
+          expect(prompt.message()).toContain("Fechar a triagem?");
+        } finally { await prompt.accept(); }
+      });
+      await Promise.all([confirmation, dialog.getByRole("button", { name: /fechar|close/i }).click()]);
+      await expect(dialog).toBeHidden();
+      await openFunnel(page);
+      await expect(dialog).toHaveCount(1);
+      await expect(field).toHaveValue("Pinhais, PR");
 
       await trigger.click();
       await search.fill("agua verde");

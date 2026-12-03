@@ -1,9 +1,22 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { mobileDevice } from "./fixtures/mobile-device";
 
 const BASE = process.env.E2E_BASE_URL || "http://localhost:8080";
 
 test.use({ ...mobileDevice });
+
+// A triagem já contém respostas. Verifique a confirmação nativa, sem
+// desabilitá-la e sem depender do auto-dismiss padrão do Playwright.
+async function confirmTriageClose(page: Page, action: () => Promise<void>) {
+  const confirmation = page.waitForEvent("dialog").then(async prompt => {
+    try {
+      expect(prompt.type()).toBe("confirm");
+      expect(prompt.message()).toContain("Fechar a triagem?");
+    } finally { await prompt.accept(); }
+  });
+  await Promise.all([confirmation, action()]);
+}
+
 
 test.describe("Home mobile — triagem, WhatsApp e CLS", () => {
   test("CTAs WhatsApp permanecem clicáveis e sem links tel:", async ({ page }) => {
@@ -54,8 +67,12 @@ test.describe("Home mobile — triagem, WhatsApp e CLS", () => {
     await modal.getByRole("radio", { name: /Para mim ou minha residência/i }).click();
     await expect(modal.getByText(/Qual o equipamento/i)).toBeVisible();
 
-    // Fecha modal
-    await modal.getByRole("button", { name: /fechar|close/i }).click();
+    // Cancelar a confirmação mantém o formulário e as respostas.
+    const cancel = page.waitForEvent("dialog").then(async prompt => { await prompt.dismiss(); });
+    await Promise.all([cancel, modal.getByRole("button", { name: /fechar|close/i }).click()]);
+    await expect(modal).toBeVisible();
+    await expect(modal.getByText(/Qual o equipamento/i)).toBeVisible();
+    await confirmTriageClose(page, () => modal.getByRole("button", { name: /fechar|close/i }).click());
     await expect(modal).toBeHidden();
 
     const policies = page.getByRole("link", { name: "Ver preços e políticas", exact: true });
@@ -129,7 +146,7 @@ for (const [width, variant, title] of [
     await expect(dialog).toHaveCount(1);
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("radio", { name: /Para mim ou minha residência/i })).toBeVisible();
-    await page.keyboard.press("Escape");
+    await confirmTriageClose(page, () => page.keyboard.press("Escape"));
     await expect(dialog).toBeHidden();
     expect(page.url()).toBe(before);
     expect(whatsapp).toBe(0);
