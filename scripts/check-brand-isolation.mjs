@@ -30,9 +30,15 @@ const TRIAGE_NUMBER = "5541997452053";
 const TRIAGE_BUILD_FILES = [
   /^dist\/client\/assets\/index-[\w-]+\.js$/,
   /^dist\/server\/_ssr\/legacyRouteElements-[\w-]+\.mjs$/,
+  // F0: o import da Home passou para a fronteira da rota (mesma ponte autorizada).
+  /^dist\/client\/assets\/Index-[\w-]+\.js$/,
+  /^dist\/server\/_ssr\/Index-[\w-]+\.mjs$/,
 ];
-const approvedBridgeSource = existsSync(TRIAGE_BRIDGE_FILE) &&
-  readFileSync(TRIAGE_BRIDGE_FILE, "utf8").includes(`triagemWhatsApp: "${TRIAGE_NUMBER}"`);
+const bridgeSource = existsSync(TRIAGE_BRIDGE_FILE) ? readFileSync(TRIAGE_BRIDGE_FILE, "utf8") : "";
+const approvedBridgeSource = bridgeSource.includes(`triagemWhatsApp: "${TRIAGE_NUMBER}"`) &&
+  bridgeSource.split(TRIAGE_NUMBER).length === 2;
+// Uma única materialização por família de artefato, inclusive durante code splitting.
+const approvedBuildOccurrences = { client: 0, server: 0 };
 
 const isApprovedTriageOccurrence = (rel, lineText, token) => {
   if (!approvedBridgeSource || token !== TRIAGE_NUMBER) return false;
@@ -40,7 +46,10 @@ const isApprovedTriageOccurrence = (rel, lineText, token) => {
   if (rel === TRIAGE_BRIDGE_FILE) return lineText.includes("triagemWhatsApp:");
   // Bundlers mesclam código e removem nomes de campos; a auditoria das fontes
   // acima continua exigindo que o número exista somente na ponte autorizada.
-  return TRIAGE_BUILD_FILES.some((re) => re.test(rel));
+  if (!TRIAGE_BUILD_FILES.some((re) => re.test(rel))) return false;
+  const target = rel.startsWith("dist/client/") ? "client" : "server";
+  approvedBuildOccurrences[target] += 1;
+  return approvedBuildOccurrences[target] === 1;
 };
 
 const SKIP_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif", ".ico", ".woff", ".woff2", ".mp4", ".pdf", ".gz", ".br"]);

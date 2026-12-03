@@ -1,0 +1,172 @@
+/* F2 — somente Home. Os dois aria-labelledby já existem no SSR e os
+   componentes são exclusivos da Home. Não altera o motor/primitivas globais. */
+section[aria-labelledby="contextos-h2"],
+section[aria-labelledby="faixa-fotos-h2"] {
+  padding-block: clamp(3rem, 5.5vw, 5.5rem);
+}
+
+section[aria-labelledby="contextos-h2"] > .container > header,
+section[aria-labelledby="faixa-fotos-h2"] > .container > header {
+  max-width: 48rem;
+  border-inline-start: 3px solid hsl(var(--accent));
+  padding-inline-start: clamp(1rem, 2vw, 1.5rem);
+}
+
+section[aria-labelledby="contextos-h2"] > .container > header > h2,
+section[aria-labelledby="faixa-fotos-h2"] > .container > header > h2 {
+  font-size: clamp(1.625rem, 2.8vw, 2.5rem);
+  line-height: 1.15;
+}
+
+section[aria-labelledby="contextos-h2"] > .container > .grid,
+section[aria-labelledby="faixa-fotos-h2"] > .container > .grid {
+  gap: clamp(0.875rem, 2vw, 1.5rem);
+}
+
+section[aria-labelledby="contextos-h2"] > .container > .grid > a {
+  min-width: 0;
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+  border-radius: 1.125rem;
+}
+
+section[aria-labelledby="contextos-h2"] > .container > .grid > a:first-child {
+  border-color: hsl(var(--accent) / 0.35);
+  box-shadow: 0 8px 24px hsl(var(--primary) / 0.06);
+}
+
+section[aria-labelledby="contextos-h2"] > .container > .grid > a > div > div:first-child {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+}
+
+section[aria-labelledby="contextos-h2"] > .container > .grid > a:focus-visible,
+section[aria-labelledby="faixa-fotos-h2"] a:focus-visible {
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  section[aria-labelledby="contextos-h2"] > .container > .grid > a:not(:first-child) > div > div:first-child {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* A bancada conduz a narrativa; os quatro contextos secundários formam
+   um conjunto compacto sem uma célula vazia nas larguras intermediárias. */
+@media (min-width: 768px) {
+  section[aria-labelledby="contextos-h2"] > .container > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  section[aria-labelledby="contextos-h2"] > .container > .grid > a {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+
+  section[aria-labelledby="contextos-h2"] > .container > .grid > a:first-child {
+    grid-column: span 2;
+  }
+
+  section[aria-labelledby="contextos-h2"] > .container > .grid > a:first-child > div > div:first-child {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+@media (min-width: 1024px) {
+  section[aria-labelledby="contextos-h2"] > .container > .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  section[aria-labelledby="contextos-h2"] > .container > .grid > a:first-child {
+    grid-row: span 2;
+  }
+
+  section[aria-labelledby="contextos-h2"] > .container > .grid > a:first-child > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  section[aria-labelledby="contextos-h2"] > .container > .grid > a:first-child > div > div:first-child {
+    flex: 1;
+    min-height: 17rem;
+    aspect-ratio: auto;
+  }
+
+  section[aria-labelledby="contextos-h2"] > .container > .grid > a:not(:first-child) > div > div:first-child {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Faixa fotográfica: enquadramento reservado, legenda e créditos estáticos.
+   Mantém SmartImage e o contrato home-cinematic-frame já coberto pelo E2E. */
+section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  box-shadow: 0 4px 16px hsl(var(--primary) / 0.05);
+}
+
+section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame > span {
+  overflow: hidden;
+}
+
+/* Conteúdo fotográfico legível também sem hidratação; o atributo loaded
+   só habilita o movimento, nunca é condição de visibilidade. */
+section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame img.img-fade {
+  opacity: 1;
+}
+
+section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame > figcaption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 1rem;
+}
+
+section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame > figcaption > span:first-child {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  section[aria-labelledby="faixa-fotos-h2"] > .container > .grid {
+    grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* F6: remove a ponte legada; a F1 já fornece política e keyframe.
+   Foto informativa preserva alt e figura/legenda não se movem. */
+section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame img {
+  animation: none;
+  transition: none;
+  transform: none;
+  translate: none;
+  scale: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --home-photo-view) and (animation-timeline: --home-photo-view) and (animation-range: entry 0% cover 60%) and (scale: 1.06) {
+    html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame {
+      view-timeline-name: --home-photo-view;
+      view-timeline-axis: block;
+    }
+    html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame:not(:focus-within) img[data-loaded="true"] {
+      animation: oti-motion-parallax linear both;
+      animation-timeline: --home-photo-view;
+      animation-duration: auto;
+      animation-range: entry 0% cover 60%;
+      scale: 1.06;
+    }
+    html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame:nth-child(2):not(:focus-within) img[data-loaded="true"] {
+      animation-range: entry 10% cover 65%;
+    }
+    html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame:nth-child(3):not(:focus-within) img[data-loaded="true"] {
+      animation-range: entry 20% cover 70%;
+    }
+  }
+}

@@ -518,14 +518,9 @@
     opacity: 1;
   }
 
-  /* ── Stagger reveal for grids ── */
-  @keyframes staggerReveal {
-    from { opacity: 0; transform: translateY(12px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .stagger-item {
-    animation: staggerReveal 0.5s var(--anim-ease-out) both;
-  }
+  /* Compatibilidade estática das listas anteriores à F1. Não ocultar texto
+     nem deslocar controles; novos staggers são opt-in via StaggerGroup. */
+  .stagger-item { animation: none; }
 
   /* ── Scroll-triggered animation system ── */
   /* All elements are visible by default; animations are progressive enhancement */
@@ -1829,15 +1824,15 @@ html[data-reduced-motion="true"] .route-progress > span { animation: none; trans
    neutralizado por prefers-reduced-motion.
    ══════════════════════════════════════════════════════════════════ */
 :root {
-  --motion-duration-instant: 100ms;
-  --motion-duration-fast: 160ms;
-  --motion-duration-normal: 220ms;
-  --motion-duration-slow: 300ms;
+  --motion-duration-instant: var(--oti-motion-instant, 100ms);
+  --motion-duration-fast: var(--oti-motion-fast, 160ms);
+  --motion-duration-normal: var(--oti-motion-normal, 220ms);
+  --motion-duration-slow: var(--oti-motion-slow, 300ms);
 
-  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --motion-ease-enter: cubic-bezier(0, 0, 0.2, 1);
-  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --motion-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-standard: var(--oti-motion-standard, cubic-bezier(0.2, 0, 0, 1));
+  --motion-ease-enter: var(--oti-motion-enter, cubic-bezier(0, 0, 0.2, 1));
+  --motion-ease-exit: var(--oti-motion-exit, cubic-bezier(0.4, 0, 1, 1));
+  --motion-ease-spring: var(--oti-motion-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 @layer utilities {
@@ -1933,49 +1928,7 @@ html[data-reduced-motion="true"] *::after {
   transition-duration: 0.01ms !important;
 }
 
-/* Home — fotografia editorial em movimento.
-   O enquadramento e a legenda ficam imóveis; só a imagem decodificada
-   percorre a cena. Sem JS, scroll listener, loop ou alteração de layout. */
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-reduced-motion="true"]) .home-cinematic-frame > span {
-    overflow: hidden;
-  }
-
-  @supports (view-timeline-name: --home-photo-view) and (animation-timeline: --home-photo-view) and (animation-range: entry 0% exit 100%) and (scale: 1.08) {
-    /* A trilha vem do frame, não da imagem recortada por overflow. */
-    html:not([data-reduced-motion="true"]) .home-cinematic-frame {
-      view-timeline-name: --home-photo-view;
-      view-timeline-axis: block;
-    }
-
-    html:not([data-reduced-motion="true"]) .home-cinematic-frame img[data-loaded="true"] {
-      animation-name: homePhotoDrift;
-      animation-duration: 1ms;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --home-photo-view;
-      animation-range: entry 0% exit 100%;
-    }
-
-    @keyframes homePhotoDrift {
-      from { translate: 0 -2.5%; scale: 1.08; }
-      to { translate: 0 2.5%; scale: 1.08; }
-    }
-  }
-}
-
-/* Tilt localizado: apenas ponteiro preciso. A legenda e os links
-   conservam seus hit targets e touch/teclado não dependem do efeito. */
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  html:not([data-reduced-motion="true"]) .home-cinematic-frame img {
-    transition: opacity 320ms var(--anim-ease-out),
-                transform var(--motion-duration-slow) var(--motion-ease-standard);
-  }
-
-  html:not([data-reduced-motion="true"]) .home-cinematic-frame > span:hover img[data-loaded="true"] {
-    transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) scale(1.07);
-  }
-}
+/* A fotografia da Home usa o keyframe compartilhado F1 em home-editorial-motion.css. */
 
 /* ══════════════════════════════════════════════════════════════════
    ÍNDICE DO ARTIGO (Rodada 9B.1)

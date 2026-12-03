@@ -1,0 +1,92 @@
+@import "./conversion-motion.css";
+
+/* F1 — tokens isolados, sem dependência da ordem de src/styles.css.
+   A camada padrão é estática. Apenas a política hidratada habilita movimento. */
+:root {
+  --oti-motion-instant: 100ms;
+  --oti-motion-fast: 160ms;
+  --oti-motion-normal: 220ms;
+  --oti-motion-slow: 300ms;
+  --oti-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+  --oti-motion-enter: cubic-bezier(0, 0, 0.2, 1);
+  --oti-motion-exit: cubic-bezier(0.4, 0, 1, 1);
+  --oti-motion-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --oti-motion-distance-light: 4px;
+  --oti-motion-distance-normal: 8px;
+  --oti-motion-parallax-max: 12px;
+  --oti-motion-tilt-max: 3deg;
+  --oti-motion-reveal-opacity: .98;
+  --oti-motion-stagger-step: 40ms;
+  --oti-motion-stagger-max: 6;
+}
+
+.oti-motion-frame { position: relative; isolation: isolate; }
+.oti-motion-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes oti-motion-reveal {
+  from { opacity: var(--oti-motion-reveal-opacity); }
+  to { opacity: 1; }
+}
+@keyframes oti-motion-parallax {
+  from { transform: translateY(calc(-1 * var(--oti-motion-distance-light))); }
+  to { transform: translateY(var(--oti-motion-distance-light)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) .oti-motion-reveal[data-oti-reveal="active"]:not(:focus-within) {
+    animation: oti-motion-reveal var(--oti-motion-fast) var(--oti-motion-enter) var(--oti-motion-delay, 0ms) 1;
+  }
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) [data-oti-route="active"]:not(:focus-within) {
+    animation: oti-motion-reveal var(--oti-motion-fast) var(--oti-motion-enter) 1;
+  }
+  /* Opt-in em controles de feedback; sem scale, deslocamento ou alteração de hit area. */
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) .oti-motion-feedback:not(:focus-visible) {
+    transition: opacity var(--oti-motion-instant) var(--oti-motion-standard);
+  }
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) .oti-motion-feedback:active:not(:focus-visible):not(:disabled):not([aria-disabled="true"]) { opacity: var(--oti-motion-reveal-opacity); }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) [data-oti-desktop="true"]:hover:not(:focus-within) > .oti-motion-tilt {
+    transform: perspective(800px) rotateX(var(--oti-tilt-x, 0deg)) rotateY(var(--oti-tilt-y, 0deg));
+    transition: transform var(--oti-motion-fast) var(--oti-motion-standard);
+  }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+    html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) [data-oti-desktop="true"]:not(:focus-within) > .oti-motion-scroll,
+    html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) [data-oti-parallax="true"][aria-hidden="true"][inert] {
+      animation: oti-motion-parallax linear both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* Sem animação em foco, inclusive ao navegar via teclado durante uma cena. */
+.oti-motion-frame:focus-within > .oti-motion-decoration {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .oti-motion-reveal, [data-oti-route], .oti-motion-feedback,
+  .oti-motion-decoration, [data-oti-parallax] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .oti-motion-decoration, [data-oti-parallax] { transform: none !important; }
+}
+
+/* Compatibilidade com o override local do provider (contrato de #522). */
+html[data-reduced-motion="true"] :is(.oti-motion-reveal, [data-oti-route], .oti-motion-feedback, .oti-motion-decoration, [data-oti-parallax]) {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-reduced-motion="true"] :is(.oti-motion-decoration, [data-oti-parallax]) {
+  transform: none !important;
+}

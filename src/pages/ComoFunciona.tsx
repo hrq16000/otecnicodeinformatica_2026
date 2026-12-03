@@ -124,7 +124,7 @@ const ComoFunciona = () => {
               </div>
               <p className="mt-5 text-sm text-white/80">
                 Quer saber quando se paga e como sai a nota fiscal?{" "}
-                <Link to="/precos-e-politicas#pagamento-e-nota-fiscal" className="font-semibold text-accent underline underline-offset-4">
+                <Link to="/precos-e-politicas#pagamento-e-nota-fiscal" className="font-semibold text-accent-on-dark underline underline-offset-4">
                   Veja pagamento e nota fiscal
                 </Link>
                 .

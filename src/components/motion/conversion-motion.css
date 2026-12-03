@@ -1,0 +1,78 @@
+/* Evolução Viva R4 — microfeedback de atendimento. Os ganchos semânticos
+   também existem na F2; não alterar estado, temporizadores ou foco do funil.
+   Não animar texto/campos nem deslocar o alvo dos botões. */
+[data-triage="1"] [role="progressbar"] {
+  scale: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) [data-triage="1"][data-state="open"] {
+    --tw-enter-translate-x: 0px;
+    --tw-enter-translate-y: 0px;
+    --tw-enter-scale: 1;
+    --tw-enter-opacity: var(--oti-motion-reveal-opacity, .98);
+    animation-duration: var(--oti-motion-fast);
+    animation-timing-function: var(--oti-motion-enter);
+  }
+
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) [data-triage="1"][data-state="closed"] {
+    --tw-exit-translate-x: 0px;
+    --tw-exit-translate-y: 0px;
+    --tw-exit-scale: 1;
+    --tw-exit-opacity: var(--oti-motion-reveal-opacity, .98);
+    animation-duration: var(--oti-motion-instant);
+    animation-timing-function: var(--oti-motion-exit);
+  }
+
+  /* O preenchimento reflete somente a etapa real. Sobrescreve a duração
+     inline legada, sem tocar no scaleX/valor calculado pela máquina. */
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) [data-triage="1"] [role="progressbar"] > div > div {
+    transition: transform var(--oti-motion-normal) var(--oti-motion-standard) !important;
+  }
+
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) section[aria-label="Funil de atendimento em quatro etapas"]
+    ol[aria-label="Etapas do atendimento"] > li > span:first-child {
+    transition: background-color var(--oti-motion-fast) var(--oti-motion-standard),
+                color var(--oti-motion-fast) var(--oti-motion-standard);
+  }
+
+  /* A seta indica a direção; foco/hover não alteram o hit target. */
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
+    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]) > :is(.lucide-arrow-left, .lucide-arrow-right) {
+    transition: transform var(--oti-motion-fast) var(--oti-motion-standard);
+  }
+
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
+    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]):focus-visible > .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
+    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]):focus-visible > .lucide-arrow-left {
+    transform: translateX(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
+    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]):hover > .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+
+  html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
+    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]):hover > .lucide-arrow-left {
+    transform: translateX(-3px);
+  }
+}
+
+/* Sem mudança espacial, inclusive quando a preferência muda com o modal aberto. */
+@media (prefers-reduced-motion: reduce) {
+  [data-triage="1"] { animation: none !important; }
+  [data-triage="1"] [role="progressbar"] > div > div { transition: none !important; }
+}
+
+html[data-reduced-motion="true"] [data-triage="1"] { animation: none !important; }
+html[data-reduced-motion="true"] [data-triage="1"] [role="progressbar"] > div > div {
+  transition: none !important;
+}

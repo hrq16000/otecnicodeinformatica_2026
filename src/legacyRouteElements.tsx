@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
-import IndexPage from "./pages/Index";
 
 // Importações eager apenas no bundle SSR: evitam que os textos LCP destas
 // rotas medidas dependam da revelação de uma fronteira React.lazy em isolate frio.
@@ -52,8 +51,9 @@ const lazyPagina = (
   carregar: () => Promise<{ default: React.ComponentType<any> }>,
 ) => lazy(() => carregar().then((m) => ({ default: comSinkDeJsonLd(m.default) })));
 
-/** Home é import estático (não suspende), mas usa o mesmo sink único. */
-const Index = comSinkDeJsonLd(IndexPage);
+/** A rota raiz carrega a Home pelo próprio chunk do TanStack. O registro
+ * legado preserva a entrada / sem importar toda a Home no bundle global. */
+const Index = lazyPagina(() => import("./pages/Index"));
 
 // Lazy-loaded pages for code splitting & faster initial load
 const Servicos = lazyPagina(() => import("./pages/Servicos"));

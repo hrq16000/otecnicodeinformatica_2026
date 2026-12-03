@@ -207,20 +207,22 @@ for (const width of widths) {
       return img.complete && img.naturalWidth > 0;
     })).toBe(true);
     await expect(image).toHaveAttribute("data-loaded", "true");
+    await expect(page.locator("html")).toHaveAttribute("data-oti-motion", "enabled");
 
     const sizeBefore = await frame.evaluate((el) => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }));
     const metrics = await image.evaluate((el) => ({
       animation: getComputedStyle(el).animationName,
       supportsScroll: CSS.supports("view-timeline-name: --home-photo-view") &&
         CSS.supports("animation-timeline: --home-photo-view") &&
-        CSS.supports("animation-range: entry 0% exit 100%") &&
-        CSS.supports("scale: 1.08"),
-      finePointer: matchMedia("(hover: hover) and (pointer: fine)").matches,
+        CSS.supports("animation-range: entry 0% cover 60%") &&
+        CSS.supports("scale: 1.06"),
+      desktopFine: matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches,
     }));
 
-    expect(metrics.animation).toBe(metrics.supportsScroll ? "homePhotoDrift" : "none");
+    const desktopMotion = metrics.supportsScroll && metrics.desktopFine;
+    expect(metrics.animation).toBe(desktopMotion ? "oti-motion-parallax" : "none");
 
-    if (metrics.supportsScroll) {
+    if (desktopMotion) {
       const scrollToPhase = async (fraction: number) => {
         await frame.evaluate((el, phase) => {
           const top = el.getBoundingClientRect().top + window.scrollY;
@@ -229,16 +231,21 @@ for (const width of widths) {
         await page.evaluate(() => new Promise<void>((resolve) => {
           requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
         }));
-        return image.evaluate((el) => getComputedStyle(el).translate);
+        return image.evaluate((el) => getComputedStyle(el).transform);
       };
       const entering = await scrollToPhase(0.8);
       expect(await scrollToPhase(0.15)).not.toBe(entering);
     }
 
-    if (metrics.finePointer) {
-      await image.hover();
-      await expect.poll(() => image.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
-    }
+    // Nenhum segundo tilt sobre a foto que já usa a timeline. A mesma
+    // geometria do frame permanece após foco de teclado.
+    const credit = caption.getByRole("link").first();
+    await credit.focus();
+    await expect(credit).toBeFocused();
+    await expect(image).toHaveCSS("animation-name", "none");
+    await expect(image).toHaveCSS("transform", "none");
+    await expect(frame).toHaveCSS("transform", "none");
+    if (!desktopMotion) await expect(image).toHaveCSS("scale", "none");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect.poll(() => image.evaluate((el) => {
@@ -254,6 +261,80 @@ for (const width of widths) {
     await expect(caption).toBeVisible();
     await expect(caption.getByRole("link").first()).toHaveAttribute("href", /^https?:\/\//);
     expect(await frame.evaluate((el) => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }))).toEqual(sizeBefore);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+  });
+}
+
+/** R4 — progresso verdadeiro, controles imóveis e preferência dinâmica. */
+for (const width of widths) {
+  test(`Conversão: motion contextual sem alterar o funil em ${width}px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    let external = 0;
+    await context.route(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//, (route) => {
+      external += 1;
+      return route.fulfill({ status: 204 });
+    });
+    await page.goto("/oferta-suporte-curitiba?utm_source=qa&utm_campaign=motion_r4");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible()) await reject.click();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.locator("html")).toHaveAttribute("data-oti-motion", "enabled");
+    const origin = page.url();
+    await page.locator('[data-cta-location="oferta_suporte_curitiba_hero"]').click();
+    const modal = page.locator('[role="dialog"][data-triage="1"]');
+    const progress = modal.getByRole("progressbar");
+    const segment = progress.locator(":scope > div > div").first();
+    await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(modal).toHaveCSS("animation-duration", "0.16s");
+    await expect(segment).toHaveCSS("transition-duration", "0.22s");
+    await modal.getByRole("radio", { name: /Para mim ou minha residência/i }).click();
+    await expect(progress).toHaveAttribute("aria-valuenow", "2");
+    await expect(progress).toHaveCSS("scale", "none");
+    await expect(modal.getByRole("button", { name: /PC \/ Notebook/i })).toBeVisible();
+    const back = modal.getByRole("button", { name: "Voltar", exact: true });
+    const arrow = back.locator(".lucide-arrow-left");
+    await back.scrollIntoViewIfNeeded();
+    const before = await back.boundingBox();
+    await back.focus();
+    // Tab programático preserva semântica de teclado; não aciona o botão.
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    await expect(back).toBeFocused();
+    await expect.poll(() => arrow.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+    expect(await back.boundingBox()).toEqual(before);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(modal).toHaveCSS("animation-name", "none");
+    await expect(segment).toHaveCSS("transition-duration", "0s");
+    await expect(arrow).toHaveCSS("transform", "none");
+    await expect(progress).toHaveAttribute("aria-valuenow", "2");
+    await back.click();
+    await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(modal.getByRole("radio", { name: /Para mim ou minha residência/i })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(modal).toBeHidden();
+    expect(page.url()).toBe(origin);
+    expect(external).toBe(0);
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/atendimento");
+    await expect(page.locator("html")).toHaveAttribute("data-reduced-motion", "false");
+    const funnel = page.getByRole("region", { name: "Funil de atendimento em quatro etapas" });
+    const step = funnel.locator('[aria-current="step"]');
+    await expect(step).toHaveText("1");
+    await expect(step).toHaveCSS("transition-duration", "0.16s, 0.16s");
+    const description = funnel.getByLabel(/Conte com suas palavras/i);
+    await description.fill("Computador lento");
+    await funnel.getByRole("button", { name: "Continuar", exact: true }).click();
+    await expect(step).toHaveText("2");
+    // Testa também a preferência local, independente da media query.
+    await page.locator("html").evaluate((el) => el.setAttribute("data-reduced-motion", "true"));
+    await expect.poll(() => step.evaluate((el) => parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(0.01);
+    await funnel.getByRole("button", { name: "Voltar", exact: true }).click();
+    await expect(step).toHaveText("1");
+    await expect(description).toHaveValue("Computador lento");
+    expect(external).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   });
 }
