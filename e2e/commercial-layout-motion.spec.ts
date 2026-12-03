@@ -78,16 +78,8 @@ test("seta editorial responde só a hover fino, sem mover o link", async ({ page
   await link.scrollIntoViewIfNeeded();
   const before = await link.boundingBox();
   await link.hover();
-  // Firefox headless can report hover:none/pointer:none even with a desktop
-  // viewport. Validate the actual media capabilities rather than the viewport.
-  const supportsFineHover = await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches);
-  const transform = () => arrow.evaluate((el) => getComputedStyle(el).transform);
-  if (supportsFineHover) {
-    await expect.poll(transform).not.toBe("none");
-  } else {
-    await expect.poll(transform).toBe("none");
-  }
+  await expect.poll(() => arrow.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
   expect(await link.boundingBox()).toEqual(before);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(transform).toBe("none");
+  await expect.poll(() => arrow.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
 });
