@@ -1,0 +1,39 @@
+name: QA catalog production smoke 566
+on:
+  push:
+    branches:
+      - qa/catalog-prod-smoke-e9da63d
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify published bundle and SSR catalog (GET only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 2 --retry-delay 3 --max-time 30 'https://otecnicodeinformatica.com.br/build-version.json' -o /tmp/version.json
+          curl --fail --silent --show-error --retry 2 --retry-delay 3 --max-time 45 'https://otecnicodeinformatica.com.br/servicos?utm_source=qa&utm_medium=smoke&utm_campaign=catalogo-566' -o /tmp/catalog.html
+          python3 - <<'PY'
+          import json, re
+          from html.parser import HTMLParser
+          class Catalog(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.services, self.questions, self.faqs = set(), set(), 0
+              def handle_starttag(self, tag, attrs):
+                  d=dict(attrs)
+                  if d.get("data-service-id"): self.services.add(d["data-service-id"])
+                  if d.get("data-faq-id"): self.questions.add(d["data-faq-id"])
+                  if tag=="script" and d.get("data-schema-key")=="faq": self.faqs+=1
+          v=json.load(open('/tmp/version.json'))['version']
+          assert v.startswith('e9da63d'), f'Unexpected production SHA: {v}'
+          h=open('/tmp/catalog.html').read()
+          p=Catalog(); p.feed(h)
+          assert len(p.services)==14, f'SSR services: {len(p.services)}'
+          assert len(p.questions)==12, f'SSR FAQ: {len(p.questions)}'
+          assert p.faqs==1, f'FAQPage slots: {p.faqs}'
+          print(f'PRODUCTION OK | version={v} | services={len(p.services)} | questions={len(p.questions)} | FAQPage slots={p.faqs}')
+          PY
