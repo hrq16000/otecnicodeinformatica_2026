@@ -67,7 +67,7 @@ const TecnicoInformaticaCampoMagro = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Técnico de Informática", href: "/servicos" }, { label: "Campo Magro" }]} />
       <main>
-        <PageHero title="Técnico de Informática em Campo Magro" subtitle="Assistência técnica profissional em Campo Magro e região. Atendimento a domicílio com garantia." ctaText="Falar com Técnico" />
+        <PageHero commercialLayout title="Técnico de Informática em Campo Magro" subtitle="Assistência técnica profissional em Campo Magro e região. Atendimento a domicílio com garantia." ctaText="Falar com Técnico" />
         <BenefitsGrid benefits={benefits} title="Suporte Técnico em Campo Magro" subtitle="Atendimento para toda a cidade" />
 
         <RealImageSection imageKey="notebookReparo" caption="Conserto de notebook em Campo Magro" />

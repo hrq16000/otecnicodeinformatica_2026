@@ -136,6 +136,7 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
           />
         </div>
         <PageHero
+          commercialLayout
           title={`${category.titlePrefix} em ${cityLabel}`}
           subtitle={`${category.emoji} Coleta e entrega no seu endereço · diagnóstico incluso · garantia de 90 dias. Atendimento por WhatsApp em até 30 min.`}
           ctaText="Solicitar Coleta no WhatsApp"
@@ -374,6 +375,7 @@ export const CategoryHub = ({ categoryId }: { categoryId: CategoryId }) => {
       <Header />
       <main>
         <PageHero
+          commercialLayout
           title={`${category.emoji} ${category.titlePrefix} em Curitiba e RMC`}
           subtitle={`Cobertura completa para ${category.nome.toLowerCase()}: coleta e entrega em toda a Região Metropolitana, diagnóstico incluso e garantia escrita.`}
           ctaText="Iniciar triagem no WhatsApp"

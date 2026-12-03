@@ -110,6 +110,7 @@ const TecnicoInformaticaFazendaRioGrande = () => {
       <Breadcrumbs items={[{ label: "Técnico de Informática", href: "/servicos" }, { label: "Fazenda Rio Grande" }]} />
       <main>
         <PageHero
+          commercialLayout
           title="Técnico de Informática em Fazenda Rio Grande"
           subtitle="Assistência técnica de computadores e notebooks para moradores e empresas de Fazenda Rio Grande, com triagem por WhatsApp e diagnóstico antes de informar o valor."
           ctaText="Falar com Técnico"

@@ -1,3 +1,4 @@
+import "@/components/commercial/commercial-layouts.css";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FloatingParticles } from "@/components/FloatingParticles";
@@ -20,9 +21,11 @@ interface PageHeroProps {
    */
   heroImage?: string | HeroImageSet;
   heroImageAlt?: string;
+  /** Opt-in: composição leve para páginas comerciais, sem partículas ou loops. */
+  commercialLayout?: boolean;
 }
 
-export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whatsappMessage = WHATSAPP_MESSAGE, heroImage, heroImageAlt }: PageHeroProps) => {
+export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whatsappMessage = WHATSAPP_MESSAGE, heroImage, heroImageAlt, commercialLayout = false }: PageHeroProps) => {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
   const handleWhatsAppClick = () => {
@@ -35,13 +38,13 @@ export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whats
     typeof heroImage === "string" ? heroImage : heroSet?.src;
 
   return (
-    <section className="relative overflow-hidden">
+    <section className={commercialLayout ? `commercial-hero ${heroSrc ? "commercial-hero--picture" : ""} relative overflow-hidden` : "relative overflow-hidden"}>
       <div className="absolute inset-0 premium-gradient" />
-      <FloatingParticles count={20} />
-      <div className="absolute inset-0 pointer-events-none">
+      {!commercialLayout && <FloatingParticles count={20} />}
+      {!commercialLayout && <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px] animate-breathe" />
         <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px] animate-breathe" style={{ animationDelay: "2.5s" }} />
-      </div>
+      </div>}
       <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: '32px 32px' }} />
       
       <div className="container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
@@ -69,7 +72,7 @@ export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whats
 
           {heroSrc && (
             <div className="mt-10 md:mt-12 max-w-3xl mx-auto">
-              <div className="relative rounded-2xl overflow-hidden ring-1 ring-white/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
+              <div className={`${commercialLayout ? "commercial-photo-frame " : ""}relative rounded-2xl overflow-hidden ring-1 ring-white/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]`}>
                 <picture>
                   {heroSet?.webpSrcset && (
                     <source

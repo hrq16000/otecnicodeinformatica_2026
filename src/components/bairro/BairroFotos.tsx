@@ -1,3 +1,4 @@
+import "@/components/commercial/commercial-layouts.css";
 import { Camera } from "lucide-react";
 import { SmartImage } from "@/components/SmartImage";
 import { galeriaDoBairro, fotoTecnicaDoBairro } from "@/lib/galeriaBairro";
@@ -38,7 +39,7 @@ export const BairroFotos = ({
         </p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {galeria.map((item, i) => (
-            <figure key={item.src} className="overflow-hidden rounded-xl border border-border/60 bg-card">
+            <figure key={item.src} className="commercial-photo-frame overflow-hidden rounded-xl border border-border/60 bg-card">
               <SmartImage
                 src={item.src}
                 alt={item.alt}
@@ -66,7 +67,7 @@ export const BairroFotos = ({
   return (
     <section className="container mx-auto py-10 md:py-14" aria-labelledby="foto-tecnica">
       <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <figure className="overflow-hidden rounded-xl border border-border/60 bg-card">
+        <figure className="commercial-photo-frame overflow-hidden rounded-xl border border-border/60 bg-card">
           <SmartImage
             src={foto.src}
             srcSet={srcSetOtimizado}
