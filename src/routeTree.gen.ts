@@ -50,6 +50,8 @@ import { Route as FunilIndisponivelRouteImport } from './routes/funil-indisponiv
 import { Route as GestorResponsavelRouteImport } from './routes/gestor-responsavel'
 import { Route as GlossarioRouteImport } from './routes/glossario'
 import { Route as GuiaTecnicoInformaticaRouteImport } from './routes/guia-tecnico-informatica'
+import { Route as Lp4RouteImport } from './routes/lp4'
+import { Route as Lp5RouteImport } from './routes/lp5'
 import { Route as MarcasRouteImport } from './routes/marcas'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as OfertaSuporteCuritibaRouteImport } from './routes/oferta-suporte-curitiba'
@@ -705,6 +707,16 @@ const GlossarioRoute = GlossarioRouteImport.update({
 const GuiaTecnicoInformaticaRoute = GuiaTecnicoInformaticaRouteImport.update({
   id: '/guia-tecnico-informatica',
   path: '/guia-tecnico-informatica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Lp4Route = Lp4RouteImport.update({
+  id: '/lp4',
+  path: '/lp4',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Lp5Route = Lp5RouteImport.update({
+  id: '/lp5',
+  path: '/lp5',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarcasRoute = MarcasRouteImport.update({
@@ -3147,6 +3159,8 @@ export interface FileRoutesByFullPath {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
@@ -3637,6 +3651,8 @@ export interface FileRoutesByTo {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
@@ -4128,6 +4144,8 @@ export interface FileRoutesById {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
@@ -4620,6 +4638,8 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
     | '/marcas'
     | '/obrigado'
     | '/oferta-suporte-curitiba'
@@ -5110,6 +5130,8 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
     | '/marcas'
     | '/obrigado'
     | '/oferta-suporte-curitiba'
@@ -5600,6 +5622,8 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
     | '/marcas'
     | '/obrigado'
     | '/oferta-suporte-curitiba'
@@ -6091,6 +6115,8 @@ export interface RootRouteChildren {
   GestorResponsavelRoute: typeof GestorResponsavelRoute
   GlossarioRoute: typeof GlossarioRoute
   GuiaTecnicoInformaticaRoute: typeof GuiaTecnicoInformaticaRoute
+  Lp4Route: typeof Lp4Route
+  Lp5Route: typeof Lp5Route
   MarcasRoute: typeof MarcasRoute
   ObrigadoRoute: typeof ObrigadoRoute
   OfertaSuporteCuritibaRoute: typeof OfertaSuporteCuritibaRoute
@@ -6827,6 +6853,20 @@ declare module '@tanstack/react-router' {
       path: '/guia-tecnico-informatica'
       fullPath: '/guia-tecnico-informatica'
       preLoaderRoute: typeof GuiaTecnicoInformaticaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp4': {
+      id: '/lp4'
+      path: '/lp4'
+      fullPath: '/lp4'
+      preLoaderRoute: typeof Lp4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp5': {
+      id: '/lp5'
+      path: '/lp5'
+      fullPath: '/lp5'
+      preLoaderRoute: typeof Lp5RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marcas': {
@@ -10004,6 +10044,8 @@ const rootRouteChildren: RootRouteChildren = {
   GestorResponsavelRoute: GestorResponsavelRoute,
   GlossarioRoute: GlossarioRoute,
   GuiaTecnicoInformaticaRoute: GuiaTecnicoInformaticaRoute,
+  Lp4Route: Lp4Route,
+  Lp5Route: Lp5Route,
   MarcasRoute: MarcasRoute,
   ObrigadoRoute: ObrigadoRoute,
   OfertaSuporteCuritibaRoute: OfertaSuporteCuritibaRoute,

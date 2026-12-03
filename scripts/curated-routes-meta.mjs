@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { commercialConfig } from "./lib/commercial-policy.mjs";
 // AUTO-CURADO — metadata estática por rota para prerender pré-hidratação.
 // Fonte de verdade em runtime: componentes PageSEO/servicosCore/cidadesData (DOM hidratado).
@@ -23,7 +24,10 @@ import { CLUSTER_SOLUCOES_ROUTES } from "./lib/cluster-solucoes-static.mjs";
 import { BIBLIOTECA_ROUTES } from "./lib/biblioteca-static.mjs";
 import { ENTIDADES_ROUTES } from "./lib/entidades-static.mjs";
 
+const frozenHomeMetadata = JSON.parse(readFileSync(new URL("../src/frozen-home/meta.json", import.meta.url), "utf8"));
 const BASE_ROUTES = [
+  frozenHomeMetadata.lp4,
+  frozenHomeMetadata.lp5,
   {
     "path": "/",
     "title": "Soluções de Informática e Assistência Técnica em Curitiba",
