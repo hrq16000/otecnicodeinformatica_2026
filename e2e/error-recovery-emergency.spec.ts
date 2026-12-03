@@ -3,14 +3,17 @@ import AxeBuilder from "@axe-core/playwright";
 import { renderRecoveryPage } from "../src/lib/error-recovery.mjs";
 
 const origin = "https://recovery.example.test";
+const previewOrigin = "https://preview.example.test";
 const fixtureNumber = "5500000000000";
-const body = renderRecoveryPage("unavailable", { baseUrl: origin, whatsappNumber: fixtureNumber });
+const body = renderRecoveryPage("unavailable", { baseUrl: origin, whatsappNumber: fixtureNumber, externalNavigation: true });
 
 async function isolate(context: BrowserContext, calls: string[]) {
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
-    if (url.origin === origin && url.pathname === "/failure") {
+    if (url.origin === previewOrigin && url.pathname === "/failure") {
       await route.fulfill({ status: 500, contentType: "text/html; charset=utf-8", body });
+    } else if (url.origin === origin && url.pathname === "/servicos") {
+      await route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: "<h1>Serviços oficiais</h1>" });
     } else if (url.origin === origin && url.pathname === "/logo.webp") {
       await route.fulfill({ path: "public/logo.webp", contentType: "image/webp" });
     } else if (url.origin === "https://wa.me") {
@@ -29,9 +32,17 @@ for (const width of [390, 768, 1440]) {
     await isolate(context, calls);
     try {
       const page = await context.newPage();
-      expect((await page.goto(`${origin}/failure`))?.status()).toBe(500);
+      expect((await page.goto(`${previewOrigin}/failure`))?.status()).toBe(500);
       await expect(page.getByRole("img", { name: "O Técnico de Informática" })).toBeVisible();
       await expect(page.getByRole("link", { name: /Abrir site oficial em nova aba/ })).toHaveAttribute("href", `${origin}/`);
+      const services = page.getByRole("link", { name: /Ver serviços disponíveis/ });
+      await expect(services).toHaveAttribute("href", `${origin}/servicos`);
+      const escapePromise = page.waitForEvent("popup");
+      await services.click();
+      const official = await escapePromise;
+      await expect(official.getByRole("heading", { name: "Serviços oficiais" })).toBeVisible();
+      await official.close();
+      await expect(page).toHaveURL(`${previewOrigin}/failure`);
       await page.getByRole("link", { name: /Chamar o técnico pelo canal oficial/ }).click();
       const profile = width === 768 ? "Para uma empresa ou organização" : "Para mim ou minha residência";
       await page.getByText(profile, { exact: true }).click();
@@ -60,7 +71,7 @@ for (const width of [390, 768, 1440]) {
 
 test("a11y contingência independente: contraste, rótulos e revisão", async ({ page, context }) => {
   await isolate(context, []);
-  await page.goto(`${origin}/failure`);
+  await page.goto(`${previewOrigin}/failure`);
   await page.getByText("Para mim ou minha residência", { exact: true }).click();
   const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(result.violations).toEqual([]);

@@ -56,6 +56,29 @@ describe("documentos de erro independentes da aplicação", () => {
     expect(html).not.toMatch(/<form\b|wa\.me|javascript:|onerror=/i);
     expect(html).toContain("O atendimento independente não está configurado");
   });
+  it("preview 5xx usa caminhos oficiais em outra aba e mantém retry/triagem locais", () => {
+    const html = renderRecoveryPage("unavailable", {
+      baseUrl: "https://recovery.example.test",
+      whatsappNumber: "5500000000000",
+      externalNavigation: true,
+    });
+    for (const path of [
+      "/",
+      "/servicos",
+      "/blog",
+      "/problemas",
+      "/diagnostico-60s",
+    ]) {
+      expect(html).toContain(
+        `href="https://recovery.example.test${path}" target="_blank" rel="noopener noreferrer"`,
+      );
+    }
+    expect(html).toContain('href="">Tentar novamente');
+    expect(html).toContain('href="#recovery-atendimento"');
+    expect(html).not.toMatch(
+      /href="\/(servicos|blog|problemas|diagnostico-60s)"/,
+    );
+  });
   it("a falha de carregamento pode tentar a mesma URL sem JS", () => {
     expect(renderRecoveryPage("unavailable")).toContain(
       'href="">Tentar novamente',

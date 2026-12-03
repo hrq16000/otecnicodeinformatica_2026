@@ -8,5 +8,5 @@ export function findRecoverySymptom(query: string, candidates?: readonly Recover
 export const recoveryCss: string;
 export const emergencyProfiles: readonly { id: string; label: string }[];
 export function emergencyMessage(kind: RecoveryKind, profile: string): string;
-export interface RecoveryOptions { baseUrl?: string; logo?: string; whatsappNumber?: string; }
+export interface RecoveryOptions { baseUrl?: string; logo?: string; whatsappNumber?: string; externalNavigation?: boolean; }
 export function renderRecoveryPage(kind?: RecoveryKind, options?: RecoveryOptions): string;

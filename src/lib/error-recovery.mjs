@@ -377,6 +377,16 @@ export function renderRecoveryPage(kind = "unavailable", options = {}) {
       ? options.whatsappNumber
       : "";
   const contactHref = number ? "#recovery-atendimento" : "/contato";
+  // For an unhealthy preview host, relative navigation would enter the same
+  // failing runtime again. Only predefined paths can switch to the configured
+  // public origin; do not reflect request paths, query strings or host headers.
+  const navigation = (href) => {
+    const external =
+      options.externalNavigation === true && origin && href.startsWith("/");
+    return external
+      ? `href="${escapeHtml(`${origin}${href}`)}" target="_blank" rel="noopener noreferrer"`
+      : `href="${escapeHtml(href)}"`;
+  };
   const escape = origin
     ? `<p class="oti-recovery__escape"><a class="oti-recovery__secondary" href="${escapeHtml(origin)}/" target="_blank" rel="noopener noreferrer">Abrir site oficial em nova aba <span aria-hidden="true">↗</span></a></p>`
     : "";
@@ -388,26 +398,26 @@ export function renderRecoveryPage(kind = "unavailable", options = {}) {
 <title>${content.title} | O Técnico de Informática</title><meta name="description" content="${content.description}">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><style>body{margin:0}${recoveryCss}</style></head>
 <body><div class="oti-recovery${retry ? " oti-recovery--unavailable" : ""}">
-<header class="oti-recovery__header"><div class="oti-recovery__header-inner"><a class="oti-recovery__brand oti-recovery__static-brand" href="/" aria-label="O Técnico de Informática — início"><img src="${logo}" alt="O Técnico de Informática" width="304" height="68"></a><nav aria-label="Navegação principal"><a href="/servicos">Serviços</a><a href="/blog">Guias e artigos</a><a href="/contato">Contato</a></nav></div></header>
+<header class="oti-recovery__header"><div class="oti-recovery__header-inner"><a class="oti-recovery__brand oti-recovery__static-brand" ${navigation("/")} aria-label="O Técnico de Informática — início"><img src="${logo}" alt="O Técnico de Informática" width="304" height="68"></a><nav aria-label="Navegação principal"><a ${navigation("/servicos")}>Serviços</a><a ${navigation("/blog")}>Guias e artigos</a><a ${navigation(contactHref)}>Contato</a></nav></div></header>
 <main class="oti-recovery__main" data-testid="${retry ? "error-recovery" : "not-found"}">
 <section class="oti-recovery__stage" aria-labelledby="recovery-title"><div class="oti-recovery__grid" aria-hidden="true"></div>
 <div class="oti-recovery__intro"><p class="oti-recovery__eyebrow"><span aria-hidden="true"></span>${content.label}</p>
 <div class="oti-recovery__scene" aria-hidden="true"><svg class="oti-recovery__circuit" viewBox="0 0 600 364" fill="none"><g stroke="#80c8bb" opacity=".45"><rect x="210" y="78" width="180" height="210" rx="20" stroke-dasharray="5 9"/><rect x="232" y="100" width="136" height="165" rx="9"/><path d="M0 65h104l51 51h73M0 270h93l81-80h48M600 42H476l-81 81h-23M600 300H469l-77-77h-20M300 0v61m0 242v61"/></g></svg><div class="oti-recovery__digits"><span class="oti-recovery__digits-depth">${content.code}</span><span class="oti-recovery__code">${content.code}</span><span class="oti-recovery__digits-signal">${content.code}</span></div></div>
-<h1 id="recovery-title">${content.title}</h1><p>${content.description}</p><div class="oti-recovery__actions"><a class="oti-recovery__primary" href="${retry ? "" : "/"}">${retry ? "Tentar novamente" : "Voltar para a Base (Home)"} <span aria-hidden="true">→</span></a><a class="oti-recovery__secondary" href="${retry ? "/" : ""}">${retry ? "Ir para a página inicial" : "Tentar reconectar"}</a></div><a class="oti-recovery__contact" href="${contactHref}">Chamar o técnico pelo canal oficial <span aria-hidden="true">→</span></a>${escape}</div>
+<h1 id="recovery-title">${content.title}</h1><p>${content.description}</p><div class="oti-recovery__actions"><a class="oti-recovery__primary" ${navigation(retry ? "" : "/")}>${retry ? "Tentar novamente" : "Voltar para a Base (Home)"} <span aria-hidden="true">→</span></a><a class="oti-recovery__secondary" ${navigation(retry ? "/" : "")}>${retry ? "Ir para a página inicial" : "Tentar reconectar"}</a></div><a class="oti-recovery__contact" ${navigation(contactHref)}>Chamar o técnico pelo canal oficial <span aria-hidden="true">→</span></a>${escape}</div>
 <div class="oti-recovery__options" aria-labelledby="recovery-options">${retry ? "" : '<aside class="oti-recovery__terminal" aria-label="Resumo do diagnóstico"><div class="oti-recovery__terminal-head">DIAGNÓSTICO DO ENDEREÇO</div><ol class="oti-recovery__checks"><li>01 — Verificação do endereço</li><li>02 — Página de recuperação carregada</li><li class="oti-recovery__alert">03 — Rota solicitada: não encontrada</li><li>04 — Caminhos alternativos disponíveis</li></ol></aside>'}
 <h2 id="recovery-options">Como podemos orientar você?</h2><p class="oti-recovery__hint">Escolha o caminho que mais se aproxima do que você procura.</p>
-<nav aria-label="Caminhos para continuar"><ul class="oti-recovery__list">${recoveryLinks.map((link) => `<li><a class="oti-recovery__link" href="${link.href === "/contato" ? contactHref : link.href}"><span class="oti-recovery__step" aria-hidden="true">${link.number}</span><span><strong>${link.label}</strong><small>${link.description}</small></span><span class="oti-recovery__arrow" aria-hidden="true">→</span></a></li>`).join("")}</ul></nav>
+<nav aria-label="Caminhos para continuar"><ul class="oti-recovery__list">${recoveryLinks.map((link) => `<li><a class="oti-recovery__link" ${navigation(link.href === "/contato" ? contactHref : link.href)}><span class="oti-recovery__step" aria-hidden="true">${link.number}</span><span><strong>${link.label}</strong><small>${link.description}</small></span><span class="oti-recovery__arrow" aria-hidden="true">→</span></a></li>`).join("")}</ul></nav>
 ${emergency}
 ${
   retry
     ? ""
     : `<div class="oti-recovery__search"><p>Encontre uma solução pelo sintoma</p><div class="oti-recovery__chips">${recoverySymptoms
         .slice(0, 4)
-        .map((item) => `<a href="${item.href}">${item.label} →</a>`)
+        .map((item) => `<a ${navigation(item.href)}>${item.label} →</a>`)
         .join(
           "",
-        )}</div><a class="oti-recovery__contact" href="/problemas">Consultar todos os sintomas →</a></div>`
+        )}</div><a class="oti-recovery__contact" ${navigation("/problemas")}>Consultar todos os sintomas →</a></div>`
 }</div></section>
-${retry ? "" : `<section class="oti-recovery__journey" aria-labelledby="recovery-journey-title"><p class="oti-recovery__kicker">ROTA DE RECUPERAÇÃO / 01—03</p><h2 id="recovery-journey-title">Do problema ao próximo passo.</h2><div class="oti-recovery__story">${recoveryScenes.map((scene, index) => `<article class="oti-recovery__story-card"><p class="oti-recovery__kicker">0${index + 1} / ${scene.kicker}</p><h3>${scene.title}</h3><p>${scene.description}</p><a href="${scene.href}">${scene.action} →</a></article>`).join("")}</div><div class="oti-recovery__end"><div><h2>Vamos encontrar o caminho certo?</h2><p>Conte o que está acontecendo com seu equipamento e inicie a triagem.</p></div><a class="oti-recovery__primary" href="${contactHref}">Falar com o atendimento →</a></div></section>`}
-</main><footer class="oti-recovery__footer"><p>${content.advice}</p><a href="/">Voltar ao início →</a></footer></div></body></html>`;
+${retry ? "" : `<section class="oti-recovery__journey" aria-labelledby="recovery-journey-title"><p class="oti-recovery__kicker">ROTA DE RECUPERAÇÃO / 01—03</p><h2 id="recovery-journey-title">Do problema ao próximo passo.</h2><div class="oti-recovery__story">${recoveryScenes.map((scene, index) => `<article class="oti-recovery__story-card"><p class="oti-recovery__kicker">0${index + 1} / ${scene.kicker}</p><h3>${scene.title}</h3><p>${scene.description}</p><a ${navigation(scene.href)}>${scene.action} →</a></article>`).join("")}</div><div class="oti-recovery__end"><div><h2>Vamos encontrar o caminho certo?</h2><p>Conte o que está acontecendo com seu equipamento e inicie a triagem.</p></div><a class="oti-recovery__primary" ${navigation(contactHref)}>Falar com o atendimento →</a></div></section>`}
+</main><footer class="oti-recovery__footer"><p>${content.advice}</p><a ${navigation("/")}>Voltar ao início →</a></footer></div></body></html>`;
 }

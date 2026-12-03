@@ -19,3 +19,7 @@ Base: MAIN `4f4f521d3019fc3d727c7a148d78bb477e99dfd7` (#602). Escopo: recuperaç
 
 - 21/21 testes unitários/SSR focais (4 arquivos). Chromium: 4/4 E2E com 390/768/1440, JavaScript desativado, PF/PJ, validação nativa antes do encaminhamento, codificação do texto e axe WCAG 2.1 AA. Rede isolada e número sintético, nenhum contato real. Não flexibilizar thresholds.
 - Publicação: GitHub → Lovable sincronizado → Cloudflare → smoke. Até confirmar SHA efetivo e editor recuperado, não declarar publicação/hotfix completo. Reversão focal via revert da PR e versão anterior saudável no Lovable, conforme `docs/runbook-deploy.md`.
+
+## R2 — saída do preview sem loop
+
+Quando o HTML 500 é servido numa origem distinta da origem pública configurada, os caminhos conhecidos (Home, serviços, guias, problemas e diagnóstico) abrem o site oficial em nova aba com isolamento de opener e referrer. O retry permanece na origem atual; a triagem emergencial permanece no documento. Não refletir URL de entrada. Em produção, a navegação relativa permanece normal. Validação: 22/22 testes focais e 4/4 E2E 390/768/1440 + axe; durante o teste a aba original permaneceu no 500 e Serviços abriu uma resposta 200 simulada, isolada da rede real. Gates integrais e sync do ambiente gerenciado continuam obrigatórios.
