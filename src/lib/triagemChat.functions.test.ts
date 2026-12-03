@@ -92,20 +92,8 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
       },
     });
     expect(result.motivo).toContain("possível defeito de placa");
-    expect(mocks.streamText).toHaveBeenCalledWith(
-      expect.objectContaining({
-        maxOutputTokens: 1200,
-        maxRetries: 0,
-        experimental_telemetry: { isEnabled: false },
-        providerOptions: {
-          openai: {
-            forceReasoning: true,
-            reasoningEffort: "low",
-            store: false,
-          },
-        },
-      }),
-    );
+    expect(mocks.streamText).not.toHaveBeenCalled();
+    expect(result.entrada?.status).toBe("local");
   });
 
   it("computador lento: uma pergunta sobre partida, sem perguntar dados já conhecidos", async () => {
@@ -205,9 +193,8 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
       mocks.streamText.mockReturnValue({
         output: Promise.resolve(model(extracao)),
       });
-      await expect(invoke("descrição sintética")).rejects.toThrow(
-        "Não foi possível analisar agora.",
-      );
+      const result = await invoke("descrição sintética");
+      expect(result).toMatchObject({ pronto: true, proximaPergunta: null, extracao: {}, entrada: { status: "invalid-response" } });
     },
   );
 
@@ -232,27 +219,29 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
     expect(mocks.streamText).not.toHaveBeenCalled();
   });
 
-  it("sem chave, falha fechada sem chamar modelo", async () => {
+  it("sem chave, mantém os campos locais e encerra sem chamar modelo", async () => {
     vi.stubEnv("LOVABLE_API_KEY", "");
-    await expect(invoke("notebook lento")).rejects.toThrow(
-      "Serviço de IA não configurado.",
-    );
+    expect(await invoke("notebook com comportamento estranho")).toMatchObject({
+      pronto: true, proximaPergunta: null, extracao: { equipment: "pc", tipo: "notebook" }, entrada: { status: "unavailable" },
+    });
     expect(mocks.createOpenAI).not.toHaveBeenCalled();
     expect(mocks.streamText).not.toHaveBeenCalled();
   });
 
   it.each([
-    ["429", "Muitas consultas agora."],
-    ["402", "A análise automática está indisponível"],
+    ["429", "rate-limited"],
+    ["402", "quota"],
     [
       "erro com dado sintético@example.invalid",
-      "Não foi possível analisar agora.",
+      "invalid-response",
     ],
   ])("mensagens de falha saneadas: %s", async (message, expected) => {
     mocks.streamText.mockImplementation(() => ({
       output: Promise.reject(new Error(message)),
     }));
-    await expect(invoke("computador lento")).rejects.toThrow(expected);
+    const result = await invoke("notebook com comportamento estranho");
+    expect(result).toMatchObject({ pronto: true, extracao: { equipment: "pc", tipo: "notebook" }, entrada: { status: expected } });
+    expect(JSON.stringify(result)).not.toContain("example.invalid");
   });
 
   it("recusa motivo e pergunta livres, sem ecoar PII", async () => {
@@ -262,9 +251,7 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
         motivo: "sintético@example.invalid",
       }),
     });
-    await expect(invoke("computador lento")).rejects.toThrow(
-      "Não foi possível analisar agora.",
-    );
+    expect(await invoke("notebook com comportamento estranho")).toMatchObject({ entrada: { status: "invalid-response" }, pronto: true });
     expect(
       TriagemChatOutputSchema.safeParse({
         ...model(),
@@ -287,5 +274,34 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
     const result = await invoke("notebook com cheiro de queimado");
     expect(result.extracao.urgencia).toBe("alta");
     expect(result.motivo).toContain("Interrompa o uso");
+  });
+});
+
+describe("F1: dossiê versionado e minimização", () => {
+  it("contato completo utiliza catálogo local, sem gateway, com cidade/UF/bairro e janela explícita", async () => {
+    const result = await invoke("Meu notebook liga, mas está com tela preta. Estou no Água Verde, em Curitiba, PR, e preciso nesta semana.");
+    expect(result).toMatchObject({ pronto: true, extracao: { equipment: "pc", liga: "liga-nao-inicia", tipo: "notebook", urgency: "semana", modalidade: "coleta", localidade: "Água Verde, Curitiba" }, entrada: {
+      version: 1, status: "local", locality: { city: "Curitiba", uf: "PR", ibge: "4106902", neighborhood: "Água Verde" },
+      provenance: { equipment: { source: "explicit", confirmed: false }, modality: { source: "derived", confirmed: false } },
+    } });
+    expect(mocks.streamText).not.toHaveBeenCalled();
+  });
+
+  it("usa modelo apenas quando necessário, filtra PII e impede que o modelo determine a modalidade", async () => {
+    mocks.streamText.mockReturnValue({ output: Promise.resolve(model({
+      equipment: "pc", symptom: "windows-sistema", liga: "liga-normal", urgencia: "media", servicoSlug: "formatacao",
+    })) });
+    const result = await invoke("Notebook com problema estranho. Meu nome é Pessoa Privada. Email: pessoa@example.invalid. Rua Particular, 123. CPF: 123.456.789-00. Estou em Curitiba, PR.");
+    expect(result).toMatchObject({ extracao: { equipment: "pc", symptom: "windows-sistema", modalidade: "visita", localidade: "Curitiba, PR" }, entrada: { status: "ai", provenance: { symptom: { source: "ai", confirmed: false } } } });
+    const args = mocks.streamText.mock.calls[0][0];
+    expect(args).toMatchObject({ maxRetries: 0, experimental_telemetry: { isEnabled: false }, providerOptions: { openai: { store: false } } });
+    const prompt = String(args.prompt);
+    for (const secret of ["Pessoa", "Privada", "example", "Particular", "123", "Curitiba"]) expect(prompt).not.toContain(secret);
+  });
+
+  it("resposta curta à pergunta de funcionamento é preservada como confirmada", async () => {
+    const result = await triagemChat({ data: { mensagens: [user("computador lento"), assistant("O computador liga normalmente?"), user("Sim")], known: {} } });
+    expect(result).toMatchObject({ pronto: true, extracao: { liga: "liga-normal", modalidade: "visita" }, entrada: { provenance: { "fields.liga": { source: "confirmed", confirmed: true } } } });
+    expect(mocks.streamText).not.toHaveBeenCalled();
   });
 });

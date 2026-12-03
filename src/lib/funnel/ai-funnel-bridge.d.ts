@@ -20,6 +20,7 @@ export function installAiFunnelBridge(
 export function continueTriage(
   extraction?: ChatExtraction,
   transcript?: string,
+  location?: string,
 ): boolean;
 export function clearChatResult(): void;
 export function scrollToFunnelStep(): void;

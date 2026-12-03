@@ -17,3 +17,50 @@ Código: OTI-IA-FIRST-F1-ENGINE-20261203. Base: `b70ace4521c926a6febe3da6b23a781
 ## Conciliação e validação
 
 Em andamento: conciliar #537/#548/#556 sobre a árvore atual; preservar bridge e máquina existentes, implementar extração, precedência, privacidade, testes focados. Pendente: checks da PR, integração conjunta F2/F3, QA e homologação da release. Rollback: revert focal após eventual integração; sem reescrita ou publicação isolada.
+
+## Implementação desta rodada
+
+**Contrato inicial remoto:** `b5b49fbb915737e4cd5cfa99f113cf059942e090`. A extensão v1 é aditiva; o servidor sempre retorna `entrada` para a versão implementada. `problem` é o rótulo do sintoma do catálogo; `purpose` é o objetivo PF ou a necessidade PJ; `functioning` espelha a opção canônica de funcionamento quando disponível. `preset` opcional no input recebe o resultado de `resolveTriagePreset`, nunca localização física. `known` aceita os campos legados e `customerType`, `urgency`, `businessIntent`, `businessEngagement`, exclusivamente confirmados.
+
+### Reconciliação
+
+| PR consultada | HEAD consultado | Decisão |
+| --- | --- | --- |
+| #537 | `e80391d9716e56524e45aa0b2dd577606d8f24c4` | Reusar o motor local `triage-engine.js`, catálogo e máquina presentes na main; não importar a duplicação de adaptadores JS nem a alteração ampla de CTAs/Home/root. |
+| #548 | `65486601ef9b5c530dfe1f40b85cc51d99019872` | Manter o bridge de conclusão explícita e proposta canônica; não adotar um endpoint, pipeline, lead ou fluxo paralelo. |
+| #556 | `778d214dc703c31ab607ba26ff8d3a9bbddcce71` | Recuperar a estratégia de redação e procedência por campo e conciliar com os resets e adaptadores já integrados. Não aceitar localidade ou nome da extração do modelo. |
+
+### Comportamento
+
+- `entryExtraction.ts` adapta sinais inequívocos e o motor local existente a IDs e rótulos do catálogo; `triageMachine.ts` continua sendo a única autoridade de modalidade, termos, preço e etapas. Dispositivo ambíguo não ganha ID arbitrário. PJ não recebe escolhas PF. Classificação remota depende do estado de funcionamento necessário.
+- `triagemChat.functions.ts`: análise local primeiro, IA estruturada somente quando faltar classificação, sem retry automático, timeout de 20s, telemetria desabilitada, `store:false`; modelo nunca recebe localidade nem decide modalidade. Sem chave/429/402/resposta inválida => retorno estruturado com dados locais e pronto para funil manual; nenhuma mensagem de erro original. Até duas complementares, uma por turno, nenhuma repetição da pergunta canônica. Resposta curta a pergunta de funcionamento é confirmada. O gateway recebe apenas vocabulário técnico fechado, não o relato integral. Isso deliberadamente reduz cobertura de expressões incomuns; lacunas seguem para revisão.
+- `geoContext.ts` + `LocalidadeInput`: municípios de Curitiba/RMC do catálogo existente, UF PR e códigos IBGE correspondentes; bairros apenas quando o município e o bairro são compatíveis. Sem inferir cidade pelo bairro isolado, rota regional, IP ou IA. Conflitos ou municípios fora desse catálogo restrito ficam pendentes para edição; não promete resolução nacional de homônimos. Endereço fornecido (rua/número, CEP/complemento se explícitos) é validado sintaticamente e mantido privado em memória apenas para visita/coleta; não implica validação postal/entregabilidade nem autorização de GPS. Função de GPS exige argumento de autorização explícita; chamadas automáticas legadas não disparam prompt.
+- `chatBridge` valida combinações contra a máquina, preserva escolhas explícitas, distingue origem por campo e não importa nome/bairro do modelo. `applyEntryLocation` aplica localidade do parser por adaptador separado. Endereço editável no campo opcional pertinente e removido quando modalidade/região muda; nunca exigido para remoto. `firstMissingStep` e avanço do modal reutilizam `validateStep`, mantêm termos, coleta, critérios de aceite e revisão; submit revalida gates locais. Mensagem final só após ação explícita.
+- Sessão: relato, diagnóstico detalhado, nome, localidade, endereço e notas ficam em memória antes de envio autorizado. `triage_data` contém somente marcador de estado sem texto; a máquina salva apenas escolhas canônicas, não aceite, PII ou texto livre. Remontagem na mesma página mantém resultado; reload completo não recupera relato/endereço/aceites, por projeto. Chaves antigas com dados privados são descartadas/saneadas. Origem enviada restringe-se à rota canonical, sem query/hash; somente UTMs de formato permitido são propagadas. A captura global de UTMs e os emissores de eventos da Home pertencem às frentes consumidoras e não foram editados.
+
+### Uso pelas F2/F3
+
+```ts
+const result = await triagemChat({ data: { mensagens, known, preset } });
+// result.entrada: dossiê canônico opcional para compatibilidade legada.
+// Renderizar provenance, status, localityPending, proximaPergunta; manter
+// relato local apenas em memória. Não enviar nova chamada sem alteração.
+if (result.pronto) {
+  const extraction = { entrada: result.entrada };
+  publishCompletedTriage(extraction, relato);
+  // No clique explícito "Continuar":
+  openFunilComChat(extraction, relato, ctaLocation);
+}
+```
+
+O consumidor deve chamar a análise local mesmo quando `triagemChatDisponivel` indicar que a IA remota está indisponível; esse booleano conserva sua semântica legada de capacidade do gateway. Não usar `sessionStorage` para restaurar relato nem inserir `entrada.locality` em dataLayer/DOM/URLs. Não aplicar área de rota como local confirmado. O adaptador preserva evento com marcador e APIs legadas, sem envio automático.
+
+**Feito:** implementação, testes do motor e dos bridges, validação de consumidores do chat Home sem editar a Home. **Em andamento:** gates globais e PR em preparação, sem merge/deploy. **Pendente F2/F3:** portar consumidores para `entrada`; adaptar testes legados que exigem PII em sessionStorage, remover emissões de texto livre e captura de rota desconhecida nos consumidores autorizados, integrar composer/404/landing e executar QA da release. Nenhum envio real, chave de IA, Max Mode, workflow, dependência, preço ou publicação.
+
+### Evidências de validação e decisão de entrega
+
+- Testes focados finais: **156/156**, 14 arquivos (unitários do motor, catálogo/máquina, migração segura, bridge, DTO, mocks 402/429/sem chave e consumidores HomeChatTriagem). Zero chamadas reais ao gateway ou WhatsApp.
+- `npm run verify`: primeira execução passou Biome e motion, e executou 1142 testes (1124 passaram, 18 falharam). Após ajustar as suítes diretamente relacionadas e remover a contaminação de estado por remontagem, o recorte final está verde; execução geral subsequente foi interrompida pelo ambiente (exit 137) e a execução completa com 2 workers revelou três expectativas de `src/components/home/DiagnosticoIa.integration.test.tsx` ainda presas ao storage do relato/qualificação antiga, depois foi encerrada por falta de memória. Não declarar verify verde, nem reescrever testes da Home nesta frente. Biome focal passou. Typecheck completo interrompido por limitação do executor; build foi executado.
+- `npm run build`: exit 0 (Vite client + SSR/Nitro + postbuild); validou o delta de runtime antes da última ampliação pontual da regra de redação de complemento. Testes focados reexecutados após essa alteração. Artefatos gerados em public/root de build não entram no commit.
+- `npm run deploy:check`: 10 gates aprovados, interrompido no 11º de 38 (`validate:jsonld`): `UNKNOWN_SSR_UNAVAILABLE`, sem snapshots em `dist-jsonld`. O gate anterior de determinismo JSON-LD SSR passou; não confundir com aprovação completa. Nenhuma execução de publish.
+- **NO-GO para release isolada.** PR draft, aguardando conciliação #592/F2/F3, suíte integral, CI, E2E e homologação. Não alterar gates ou fechar PRs concorrentes. Handoff será o SHA real do HEAD remoto da PR.

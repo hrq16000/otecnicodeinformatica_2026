@@ -91,11 +91,13 @@ describe("migração de sessões anteriores", () => {
     expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!).version).toBe(TRIAGE_VERSION);
   });
 
-  it("migração é idempotente — abrir duas vezes não altera o estado", () => {
+  it("migra respostas canônicas e elimina dados pessoais do storage", () => {
     legacySession({ equipment: "pc", fields: { nome: "Ana", bairro: "Batel" } });
     const first = loadPersisted(STORAGE_KEY);
     const second = loadPersisted(STORAGE_KEY);
-    expect(second).toEqual(first);
+    expect(first?.fields.nome).toBe("Ana");
+    expect(second).toMatchObject({ equipment: "pc", customerType: "residential", fields: {} });
+    expect(sessionStorage.getItem(STORAGE_KEY)).not.toContain("Ana");
   });
 
   it("sessão corrompida faz fallback seguro (sem exceção)", () => {
@@ -248,4 +250,16 @@ describe("nova triagem após conclusão", () => {
     clearPersisted(STORAGE_KEY);
     expect(loadPersisted(STORAGE_KEY)).toBeNull();
   });
+});
+
+it("F1 mantém apenas IDs canônicos em storage, sem dados privados ou aceites", () => {
+  persist(STORAGE_KEY, {
+    ...EMPTY_ANSWERS,
+    customerType: "residential", equipment: "pc", symptom: "nao-liga-placa", urgency: "semana",
+    fields: { tipo: "notebook", liga: "nao-liga", nome: "Pessoa Privada", bairro: "Batel, Curitiba", "private-address": "Rua Exemplo, 123" },
+    finalNotes: "texto privado", termsAccepted: { consent: true },
+  });
+  const raw = sessionStorage.getItem(STORAGE_KEY)!;
+  for (const word of ["Pessoa", "Rua", "Batel", "texto privado", "consent"]) expect(raw).not.toContain(word);
+  expect(loadPersisted(STORAGE_KEY)).toMatchObject({ equipment: "pc", symptom: "nao-liga-placa", urgency: "semana", fields: { tipo: "notebook", liga: "nao-liga" }, termsAccepted: {} });
 });
