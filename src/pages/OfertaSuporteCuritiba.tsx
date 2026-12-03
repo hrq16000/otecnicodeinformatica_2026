@@ -168,8 +168,17 @@ function OfertaSuporteCuritiba() {
           <section className="relative isolate overflow-hidden bg-[#071521] text-white">
             <picture className="absolute inset-0 -z-20 block h-full w-full">
               <source
+                media="(max-width: 480px)"
+                srcSet="/fotos/bancada-tecnica-curitiba-portrait.webp"
+                type="image/webp"
+              />
+              <source
                 media="(max-width: 640px)"
                 srcSet="/fotos/bancada-tecnica-mobile.webp"
+                type="image/webp"
+              />
+              <source
+                srcSet="/fotos/bancada-tecnica-curitiba.webp"
                 type="image/webp"
               />
               <img
@@ -177,7 +186,7 @@ function OfertaSuporteCuritiba() {
                 alt=""
                 aria-hidden="true"
                 loading="eager"
-                decoding="async"
+                decoding="sync"
                 fetchPriority="high"
                 className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55"
               />
