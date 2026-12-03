@@ -90,3 +90,48 @@ test.describe("Acessibilidade — rotas públicas", () => {
     expect(estilo).not.toBe("none|0px|none");
   });
 });
+
+// A11y #562: valida a integração real dos assets Vite no portal (não fixture).
+for (const width of [390, 768, 1440]) {
+  test(`skip link e teclado após hidratação — ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const response = await page.goto("/problemas?utm_source=qa&utm_medium=e2e&utm_campaign=a11y_integrado", { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.locator("link[data-oti-a11y]")).toHaveCount(2);
+    const skip = page.locator("a[data-oti-skip-link]");
+    await expect(skip).toHaveCount(1);
+    await expect(page.getByRole("main")).toHaveCount(1);
+    const entry = await page.evaluate(() => ({
+      color: getComputedStyle(document.documentElement).getPropertyValue("--oti-color-bg").trim().toLowerCase(),
+      motion: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--oti-duration-normal")),
+    }));
+    expect(entry).toEqual({ color: "#f8fafc", motion: 0 });
+    // Reiniciar o foco nativo sem alterar a ordem DOM nem a URL da visita.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.keyboard.press("Tab");
+    await expect(skip).toBeFocused();
+    await expect.poll(() => skip.evaluate(el => {
+      const style = getComputedStyle(el);
+      return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+    })).toBe(true);
+    const before = page.url();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("main")).toBeFocused();
+    expect(page.url()).toBe(before);
+    const menu = page.locator('button[aria-controls="site-menu"]');
+    await expect(menu).toHaveCount(1);
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(menu).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}
