@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, BookOpenText, ListChecks, MessageCircle, ShieldCheck } from "lucide-react";
@@ -72,15 +73,15 @@ const FerramentasHub = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Ferramentas e checklists" }]} />
 
-      <section className="bg-[hsl(var(--hero-bg))] text-white">
-        <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
+      <section className="f5-editorial-masthead bg-[hsl(var(--hero-bg))] text-white">
+        <div className="f5-editorial-masthead-inner container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark sm:mb-3 sm:text-sm">
             Biblioteca técnica · observar antes de gastar
           </p>
-          <h1 className="mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
+          <h1 className="f5-editorial-title mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
             Ferramentas e checklists técnicos
           </h1>
-          <p className="mb-4 max-w-3xl text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">
+          <p className="f5-editorial-lead mb-4 max-w-3xl text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">
             Cinco roteiros que organizam a observação do problema — na ordem certa e sem passos
             arriscados. Cada um funciona por completo nesta página, sem cadastro e sem instalar
             nada: você observa, anota e chega à triagem com informação que encurta o diagnóstico
@@ -101,7 +102,7 @@ const FerramentasHub = () => {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
+      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12 f5-editorial-main">
         <section aria-labelledby="lista-ferramentas" className="mb-12">
           <h2 id="lista-ferramentas" className="mb-4 font-heading text-2xl font-bold text-foreground">
             Escolha o roteiro pelo seu momento
@@ -110,12 +111,12 @@ const FerramentasHub = () => {
             {FERRAMENTAS_TECNICAS.map((f) => (
               <article
                 key={f.slug}
-                className="group relative rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/50 sm:p-6"
+                className="f5-editorial-card group relative rounded-xl border border-border bg-card p-5 sm:p-6"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-accent">
-                      <Link to={`/ferramentas/${f.slug}`} className="after:absolute after:inset-0 outline-none">
+                      <Link to={`/ferramentas/${f.slug}`} className="after:absolute after:inset-0">
                         {f.nome}
                       </Link>
                     </h3>
@@ -173,7 +174,7 @@ const FerramentasHub = () => {
           </p>
         </section>
 
-        <section aria-labelledby="cta-ferramentas" className="rounded-xl border border-border bg-card p-6 text-center">
+        <section aria-labelledby="cta-ferramentas" className="f5-editorial-card rounded-xl border border-border bg-card p-6 text-center">
           <h2 id="cta-ferramentas" className="font-heading text-xl font-bold text-foreground">
             Terminou um roteiro? Suas observações valem ouro
           </h2>

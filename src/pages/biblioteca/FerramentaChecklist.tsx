@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "@/lib/router-compat";
 import {
@@ -120,10 +121,10 @@ const FerramentaChecklist = () => {
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Ferramenta orientativa · sem cadastro
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+          <h1 className="f5-editorial-title mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
             {ferramenta.nome}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{ferramenta.resumo}</p>
+          <p className="f5-editorial-lead mt-3 text-base leading-relaxed text-muted-foreground">{ferramenta.resumo}</p>
           <p className="mt-4">
             <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${RISCO_BADGE_CLASSES[ferramenta.risco]}`}>
               <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> {ferramenta.risco}

@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, MessageCircle, Scale } from "lucide-react";
@@ -69,15 +70,15 @@ const DecisoesHub = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Guias de decisão" }]} />
 
-      <main className="container mx-auto max-w-5xl px-4 py-8 sm:py-10">
+      <main className="container mx-auto max-w-5xl px-4 py-8 sm:py-10 f5-editorial-main">
         <header className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Biblioteca técnica · decisão antes do orçamento
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+          <h1 className="f5-editorial-title mt-2 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
             Guias de decisão técnica
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          <p className="f5-editorial-lead mt-3 text-base leading-relaxed text-muted-foreground">
             Cada guia responde uma única pergunta que decide orçamento — com o critério técnico
             explícito, os sinais que puxam a decisão para cada lado e o ponto em que a decisão
             deixa de ser do usuário. Inclusive quando a resposta é não contratar serviço nenhum.
@@ -90,7 +91,7 @@ const DecisoesHub = () => {
             return (
               <article
                 key={g.slug}
-                className="flex h-full flex-col rounded-xl border border-border bg-card p-5 md:p-6"
+                className="f5-editorial-card flex h-full flex-col rounded-xl border border-border bg-card p-5 md:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="font-heading text-lg font-bold text-foreground">
@@ -122,7 +123,7 @@ const DecisoesHub = () => {
           })}
         </section>
 
-        <section className="mt-10 rounded-xl border border-border bg-card p-6" aria-labelledby="contexto-atlas">
+        <section className="f5-editorial-card mt-10 rounded-xl border border-border bg-card p-6" aria-labelledby="contexto-atlas">
           <h2 id="contexto-atlas" className="font-heading text-xl font-bold text-foreground">
             Onde estes guias se encaixam
           </h2>
@@ -155,7 +156,7 @@ const DecisoesHub = () => {
           </p>
         </section>
 
-        <section className="mt-10 rounded-xl border border-border bg-card p-6 text-center" aria-labelledby="cta-decisoes">
+        <section className="f5-editorial-card mt-10 rounded-xl border border-border bg-card p-6 text-center" aria-labelledby="cta-decisoes">
           <h2 id="cta-decisoes" className="font-heading text-xl font-bold text-foreground">
             Ainda em dúvida sobre o seu caso?
           </h2>
