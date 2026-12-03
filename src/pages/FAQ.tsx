@@ -60,7 +60,7 @@ const faqCategories = [
       },
       {
         question: "Quais regiões são atendidas?",
-        answer: "A operação própria atende Curitiba e Região Metropolitana conforme modalidade, agenda e deslocamento. Em outras localidades do Brasil, o suporte remoto depende da compatibilidade e o presencial pode ser encaminhado a parceiros, mediante confirmação. Não há filial ou disponibilidade garantida em cada cidade."
+        answer: "A operação própria atende Curitiba e Região Metropolitana conforme modalidade, agenda e deslocamento. Em outras localidades do Brasil, o suporte remoto depende da compatibilidade e o presencial pode ser encaminhado a parceiros, mediante confirmação. O encaminhamento não implica presença física própria ou disponibilidade garantida em cada cidade."
       },
     ]
   },

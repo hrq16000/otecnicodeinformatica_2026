@@ -150,7 +150,7 @@ function CatalogPhoto({ slug }: { slug: string }) {
     : { ...creditFor(src), sourceUrl: src };
   return (
     <figure className="m-0 min-w-0 border-b border-border">
-      <img src={src} alt={licensed?.alt ?? ""} width={600} height={400}
+      <img src={src} alt={licensed?.alt ?? ""} role={licensed?.alt ? undefined : "presentation"} width={600} height={400}
         loading="lazy" decoding="async" fetchPriority="low"
         className="aspect-[3/2] w-full bg-secondary object-cover" />
       <figcaption className="px-4 py-2 text-xs leading-relaxed text-muted-foreground">
