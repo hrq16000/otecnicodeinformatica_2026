@@ -22,20 +22,22 @@ const STYLE_ID = "oti-lead-styles";
 const FLOAT_SELECTOR =
   '[data-testid="whatsapp-float"], [data-cta-location="float"]';
 
-function hasCanonicalFunnel(doc, win) {
+function hasCanonicalFunnel(doc, win, ownTrigger = null) {
   const host = win.location.hostname.toLowerCase();
   return (
     host === "otecnicodeinformatica.com.br" ||
     host.endsWith(".otecnicodeinformatica.com.br") ||
     Boolean(
-      doc.querySelector(
-        '[data-wa-funnel="required"], [data-triage="1"], ' + FLOAT_SELECTOR,
-      ),
+      Array.from(
+        doc.querySelectorAll(
+          '[data-wa-funnel="required"], [data-triage="1"], ' + FLOAT_SELECTOR,
+        ),
+      ).some((element) => element !== ownTrigger),
     ) ||
     Boolean(
       win.__waFunnelBridgeReady ||
-      win.__waFunnelBootstrapReady ||
-      win.__waFunnelQueue,
+        win.__waFunnelBootstrapReady ||
+        win.__waFunnelQueue,
     )
   );
 }
@@ -288,9 +290,7 @@ export function mountWhatsAppModal({
     typeof initialValues.phone === "string" ? initialValues.phone : "";
   service.value = Object.hasOwn(SERVICES, initialValues.service)
     ? initialValues.service
-    : Object.hasOwn(SERVICES, defaultService)
-      ? defaultService
-      : "";
+    : "";
   urgency.value = Object.hasOwn(URGENCIES, initialValues.urgency)
     ? initialValues.urgency
     : "";
@@ -371,6 +371,7 @@ export function mountWhatsAppModal({
   const binding = bindLeadForm(form, {
     context,
     draft,
+    defaultService,
     onChange(raw, estimate) {
       const isVisit = raw.modality === "visita";
       const isRemote = raw.modality === "remoto";
@@ -404,28 +405,11 @@ export function mountWhatsAppModal({
 
   const open = () => {
     if (win.location.pathname !== path) return;
-    if (hasCanonicalFunnel(doc, win)) {
-      // Não há passagem silenciosa de dados nem um segundo widget no portal.
-      // O próprio botão local tem o atributo required; ignorá-lo nesta checagem.
-      const canonicalOther =
-        Boolean(
-          doc.querySelector(
-            '[data-wa-funnel="required"]:not(#' +
-              FLOAT_ID +
-              "), " +
-              FLOAT_SELECTOR +
-              ', [data-triage="1"]',
-          ),
-        ) ||
-        Boolean(
-          win.__waFunnelBridgeReady ||
-          win.__waFunnelBootstrapReady ||
-          win.__waFunnelQueue,
-        );
-      if (canonicalOther) {
-        trigger.remove();
-        return;
-      }
+    // Ignore the local trigger in every selector branch, including ctaId="float".
+    // If a real canonical funnel appeared after mount, fail closed.
+    if (hasCanonicalFunnel(doc, win, trigger)) {
+      trigger.remove();
+      return;
     }
     if (!dialog.open) {
       backToForm();
@@ -466,16 +450,7 @@ export function mountWhatsAppModal({
     if (!activeReview || !confirmation.checked) return;
     if (
       win.location.pathname !== path ||
-      doc.querySelector(
-        '[data-wa-funnel="required"]:not(#' +
-          FLOAT_ID +
-          "), " +
-          FLOAT_SELECTOR +
-          ', [data-triage="1"]',
-      ) ||
-      win.__waFunnelBridgeReady ||
-      win.__waFunnelBootstrapReady ||
-      win.__waFunnelQueue
+      hasCanonicalFunnel(doc, win, trigger)
     ) {
       reviewError.textContent =
         "O contexto mudou. Retorne à triagem oficial da página.";

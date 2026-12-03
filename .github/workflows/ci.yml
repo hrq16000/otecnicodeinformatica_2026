@@ -55,6 +55,8 @@ jobs:
         run: npm run test:integration
       - name: Testes de nó puro dos utilitários de borda
         run: npm run test:node-scripts
+      - name: Testes fail-closed da recuperação do Worker
+        run: node --test scripts/cloudflare-worker-release.test.mjs scripts/run-ci-gates.test.mjs
       - name: Inventário de testes (artefato)
         if: always()
         uses: actions/upload-artifact@v4
@@ -106,10 +108,12 @@ jobs:
         env:
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN || vars.VITE_SENTRY_DSN }}
           VITE_OTLP_ENDPOINT: ${{ secrets.VITE_OTLP_ENDPOINT || vars.VITE_OTLP_ENDPOINT }}
-      # Comando oficial: gates essenciais de código e conteúdo.
-      # Os testes já rodam no job `unit`, por isso ficam de fora aqui.
-      - name: verify (gates essenciais — comando oficial)
-        run: npm run verify -- --skip=test
+      # Ambos os comandos são bloqueantes; o isolamento evita corrida em dist/.
+      - name: verify + deploy:check (gates oficiais)
+        run: bash scripts/run-ci-gates.sh
+        env:
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN || vars.VITE_SENTRY_DSN }}
+          VITE_OTLP_ENDPOINT: ${{ secrets.VITE_OTLP_ENDPOINT || vars.VITE_OTLP_ENDPOINT }}
       - name: Snapshot do inventário de afirmações (diagnóstico)
         if: always()
         run: npm run report:afirmacoes
@@ -120,13 +124,6 @@ jobs:
           name: trust-claims-inventory
           path: src/data/trustClaimsAudit.json
           if-no-files-found: error
-      # Comando oficial: gates essenciais de publicação (exigem dist/).
-      # Os passos opcionais (GSC/rede) não bloqueiam o CI.
-      - name: deploy:check (gates de publicação — comando oficial)
-        run: npm run deploy:check
-        env:
-          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN || vars.VITE_SENTRY_DSN }}
-          VITE_OTLP_ENDPOINT: ${{ secrets.VITE_OTLP_ENDPOINT || vars.VITE_OTLP_ENDPOINT }}
       # Gates de SEO com resumo anexado ao build (bloqueantes).
       - name: Gates de SEO (auditoria, descoberta, sitemap, robots)
         run: |
@@ -183,6 +180,9 @@ jobs:
     # abaixo exige seu sucesso e conserva o ambiente histórico dos snapshots.
     needs: unit
     if: needs.unit.outputs.run_heavy != 'false'
+    env:
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
     # Imagem oficial com browsers e bibliotecas de sistema pré-instalados.
     # Manter a tag alinhada ao @playwright/test fixado no lockfile.
     container:
@@ -232,16 +232,14 @@ jobs:
           NODE
       - name: Build
         run: npm run build
-      - name: Start preview
-        run: npm run preview -- --port 8080 &
+      - name: Start single SSR preview and verify readiness
+        run: bash scripts/start-ci-preview.sh
         env:
           CI: "true"
-      - name: Wait for server
-        run: npx wait-on http-get://127.0.0.1:8080/ --timeout 90000
       - name: Run targeted E2E (whatsapp + termos + sitemap + como-funciona + segurança)
         run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts e2e/security-data-exposure.spec.ts
         env:
-          E2E_BASE_URL: http://localhost:8080
+          E2E_BASE_URL: http://127.0.0.1:8080
           # Chaves públicas (anon) — o teste também tem fallback embutido.
           E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
@@ -255,15 +253,15 @@ jobs:
         run: npx playwright test --config=playwright.ci.config.ts e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts
         env:
           PW_BROWSER: firefox
-          E2E_BASE_URL: http://localhost:8080
+          E2E_BASE_URL: http://127.0.0.1:8080
       - name: Acessibilidade axe-core (páginas empresariais 3T/3U)
         run: npx playwright test e2e/a11y-empresarial.spec.ts
         env:
-          E2E_BASE_URL: http://localhost:8080
+          E2E_BASE_URL: http://127.0.0.1:8080
       - name: Acessibilidade axe-core (rotas públicas — home, problemas, empresas, serviços)
         run: npx playwright test e2e/a11y-rotas-publicas.spec.ts
         env:
-          E2E_BASE_URL: http://localhost:8080
+          E2E_BASE_URL: http://127.0.0.1:8080
 
   e2e:
     runs-on: ubuntu-24.04
@@ -272,6 +270,9 @@ jobs:
     # Mantém o nome do gate e exige sucesso do funcional, inclusive se ele falhar.
     needs: [unit, e2e-functional]
     if: ${{ always() && (needs.unit.result != 'success' || needs.unit.outputs.run_heavy != 'false') }}
+    env:
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
     steps:
       - name: Exigir sucesso unitário e E2E funcional (fail-closed)
         env:
@@ -304,16 +305,14 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Build
         run: npm run build
-      - name: Start preview
-        run: npm run preview -- --port 8080 &
+      - name: Start single SSR preview and verify readiness
+        run: bash scripts/start-ci-preview.sh
         env:
           CI: "true"
-      - name: Wait for server
-        run: npx wait-on http-get://127.0.0.1:8080/ --timeout 90000
       - name: Regressão visual com prefers-reduced-motion (sem animação, sem CLS)
         run: npx playwright test e2e/visual-reduced-motion.spec.ts --project=chromium
         env:
-          E2E_BASE_URL: http://localhost:8080
+          E2E_BASE_URL: http://127.0.0.1:8080
       - name: Upload evidências de regressão visual (reduced-motion)
         if: failure()
         uses: actions/upload-artifact@v4
@@ -365,10 +364,8 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Build (uma única vez por job)
         run: npm run build
-      - name: Start preview
-        run: npm run preview -- --port 8080 &
-      - name: Wait for server (healthcheck HTTP)
-        run: npx wait-on http-get://127.0.0.1:8080/ --timeout 90000
+      - name: Start single SSR preview and verify readiness
+        run: bash scripts/start-ci-preview.sh
       - name: Run shard ${{ matrix.shard }}/${{ matrix.totalShards }} (${{ matrix.browser }})
         id: run_shard
         run: npx playwright test --config=playwright.ci.config.ts --shard=${{ matrix.shard }}/${{ matrix.totalShards }}
@@ -376,7 +373,7 @@ jobs:
           PW_BROWSER: ${{ matrix.browser }}
           PW_REPORT_MODE: blob
           PW_SHARD_TAG: ${{ matrix.shard }}
-          E2E_BASE_URL: http://localhost:8080
+          E2E_BASE_URL: http://127.0.0.1:8080
           E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - name: Rerun seletivo apenas dos testes que falharam (evidência de flakiness)
@@ -411,7 +408,7 @@ jobs:
           PW_SHARD_TAG: ${{ matrix.shard }}-rerun
           PW_ORIGINAL_SHARD_TAG: ${{ matrix.shard }}
           PW_TOTAL_SHARDS: ${{ matrix.totalShards }}
-          E2E_BASE_URL: http://localhost:8080
+          E2E_BASE_URL: http://127.0.0.1:8080
           E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - name: Upload blob report (${{ matrix.browser }}-${{ matrix.shard }})

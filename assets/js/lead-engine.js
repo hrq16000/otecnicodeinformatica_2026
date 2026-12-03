@@ -522,6 +522,7 @@ export function bindLeadForm(
     onReview,
     onChange,
     restoreDraft = true,
+    defaultService = "",
   } = {},
 ) {
   safeContext(context);
@@ -546,6 +547,11 @@ export function bindLeadForm(
         fieldOf(form, "remoteCompatible").checked = true;
     }
   }
+  // Explicit visitor data > valid saved choice > editorial default.
+  // Do not prefill the service before loading the draft.
+  const service = fieldOf(form, "service");
+  if (service && !service.value && owns(SERVICES, defaultService))
+    service.value = defaultService;
   const phone = fieldOf(form, "phone");
   const unmask = phone ? bindPhoneMask(phone) : () => {};
   let submitted = false;
