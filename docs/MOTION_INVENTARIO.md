@@ -201,3 +201,96 @@ Header/Footer também são herdados pelos layouts Serviço/Cidade/Bairro acima; 
 - `src/routes/transparencia.tsx`
 
 Estas rotas exigem conferência manual antes de qualquer opt-in de motion. Não incluir automaticamente formulários, matrizes de SEO ou rotas administrativas.
+
+## 7. Retomada F0 — baseline dedicada recuperada (02/12/2026 BRT)
+
+**Checkpoint de retomada:** OTI-MOTION-F0-BASELINE-NO-GO-7b1a9cd. **Base da medição:** `7b1a9cd12e69f7bb8dd8a55d72316c6a984464e9` (merge #553, único delta desde a base inicial: `src/lib/triagemChat.functions.ts`). A documentação anterior permanece como histórico; as evidências abaixo atualizam o estado. A PR #568 continua em draft; não integrar runtime nem iniciar F1.
+
+### 7.1 Coleta controlada da baseline 390/1440
+
+- Checkout de medição separado, detached, na main atual; `npm run build` oficial exit 0 com as dependências já disponíveis (lockfile idêntico). Os arquivos gerados pelo pre/postbuild permaneceram exclusivamente no checkout descartável, sem entrar no diff.
+- Worker SSR compilado local via Wrangler 4.169.0 já em cache, HTTP 200 na Home. O executor inicialmente falhou em `uv_interface_addresses` e o Chromium do sistema não conseguiu abrir seu processo. Recuperação **somente no ambiente de medição**: fallback da enumeração de interfaces para loopback e Chromium headless shell pré-instalado; nenhum arquivo de projeto, política, licença ou dependência alterado.
+- Lighthouse 13.6.0, HeadlessChrome 141.0.7390.37; Mobile 390×844 DPR 1,75, RTT 150 ms, throughput 1638,4 Kbps, CPU 4×; Desktop 1440×900 DPR 1 e preset desktop. Mesmo SSR/build, navegações QA com UTM, rede externa bloqueada, backend sintético sem serviço real. Sem WhatsApp, envio, gateway IA ou PII. Execuções sequenciais, três amostras por rota/perfil. As rotas medidas são as quatro superfícies comerciais prioritárias; demais classes usam somente a referência CI histórica abaixo até coleta dedicada nas fases pertinentes.
+- A métrica de CLS é o máximo observado (não esconder variação pela mediana); LCP/TBT/performance são medianas. Nenhum INP disponível em Lighthouse navigation; não confundir TBT com INP. Relatórios resultantes sem runtimeError, HTTP audit aprovado. Coleta adicional de interação INP continua pendente, respeitando a parada por LCP da campanha. QA dedicado não equivale ao gate completo dos perfis oficiais 412/1350.
+- Bundle inicial da baseline: `dist/client/assets/index-D9P16ef9.js` 1.191,20 kB, gzip 313,64 kB segundo Vite; CSS `styles-dlLZ4J6f.css` 254,94 kB, gzip 37,96 kB. Referência do build, não tamanho de motion isolado. Delta permitido continua ≤15 KB gzip de JS de motion cumulativo, sem tolerância criada nesta rodada.
+
+| Rota | Viewport | LCP amostras (ms) | LCP mediana (ms) | CLS máximo | TBT mediana (ms) | Perf mediana | A11y mínimo | SEO mínimo |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | 390 | 1216, 1216, 1211 | 1216 | 0 | 27 | 100 | 100 | 100 |
+| `/` | 1440 | 1179, 1174, 1215 | 1179 | 0,0018 | 0 | 98 | 100 | 100 |
+| `/servicos` | 390 | 1218, 1216, 1213 | 1216 | 0 | 40 | 100 | 100 | 92 |
+| `/servicos` | 1440 | 298, 298, 297 | 298 | 0 | 0 | 100 | 100 | 100 |
+| `/empresas` | 390 | 1220, 1215, 1215 | 1215 | 0 | 3 | 100 | 100 | 69 |
+| `/empresas` | 1440 | 292, 297, 294 | 294 | 0,01203 | 0 | 100 | 100 | 69 |
+| `/oferta-suporte-curitiba` | 390 | 4591, 4669, 4670 | 4669 | 0 | 0 | 83 | 96 | 92 |
+| `/oferta-suporte-curitiba` | 1440 | 1117, 1117, 1120 | 1117 | 0 | 0 | 98 | 96 | 100 |
+
+**NO-GO objetivo:** Curitiba mobile, 4.591/4.669/4.670 ms, mediana **4.669 ms > 3.500 ms** (teto oficial de LCP mobile, aplicado aqui apenas como comparação diagnóstica). Todas as três amostras acima; TBT e CLS zero. LCP identifica o `img` de fundo eager/fetchpriority high de `/fotos/bancada-tecnica-mobile.webp` (transferência ~42.114 bytes); o recurso já é descoberto cedo; insight de entrega estima ~26.097 bytes evitáveis para essa imagem. Investigar dimensões/seleção responsiva e dimensão visual do hero, decoder/pipeline de imagens e render delay, sem supor causa única nem alterar copy, CTA ou foto nesta fase. A configuração simulada de Lighthouse e os timings observados de rede não são diretamente somáveis. Desktop da campanha ~1.117 ms. Também houve CLS >0 pré-existente em uma amostra da Home (0,0018) e Empresas (0,01203) desktop, abaixo dos gates existentes mas distinto do objetivo CLS=0; não atribuir ao motion novo (não há motion novo). Empresas é noindex deliberado: SEO score 69 não deve ser corrigido alterando política de indexação.
+
+Amostras individuais persistidas abaixo (relatórios JSON locais completos foram coletados em ambiente temporário; não versionar MB de screenshots/traces). SHA256 permite identificar cada arquivo original, sem alegar que está hospedado em Actions.
+
+| LHR | LCP ms | CLS | TBT ms | Perf/A11y/SEO | SHA256 do LHR JSON |
+| --- | ---: | ---: | ---: | --- | --- |
+| `home-mobile-1.json` | 1216 | 0 | 4 | 100/100/100 | `b9f32d5621bf30b33eedd8555f669078d225c055d3513837f5237abdbb18083d` |
+| `home-mobile-2.json` | 1216 | 0 | 110 | 99/100/100 | `2cac79f8fa42d6a5164d0ad77f35ba04f70a21f5397c592158817a361d2058f9` |
+| `home-mobile-3.json` | 1211 | 0 | 27 | 100/100/100 | `d471783be3aa40a94d8f2ab529ff91d8727640ccabeaa78881edaaa83fcd9983` |
+| `home-desktop-1.json` | 1179 | 0 | 0 | 98/100/100 | `484cfecb65d4dffac9406a986164116c7b03658a2c2c25b64ebea231a2b0747a` |
+| `home-desktop-2.json` | 1174 | 0 | 0 | 98/100/100 | `a9930dc5b88a356a4f1f0c9d95fe4398301de8aaf1c0e92042109c8e0b430634` |
+| `home-desktop-3.json` | 1215 | 0,0018 | 0 | 97/100/100 | `e62cffdf08d9c91393a4a3e17accef4e7102a1b4c5f0a8aab93ffcc47978cef2` |
+| `servicos-mobile-1.json` | 1218 | 0 | 34 | 100/100/92 | `0a8fbca7c060ff43cf9200e1a54387f7d30ac15ce78fd08c60c9d8f6ac680176` |
+| `servicos-mobile-2.json` | 1216 | 0 | 88 | 100/100/100 | `19520aa3999ea0054632ce287dcd6288795686410d4baaad8654d488b783247b` |
+| `servicos-mobile-3.json` | 1213 | 0 | 40 | 100/100/100 | `c4128cd502db41180c969f6d97ab8f09a6874ebdc61518d9b70bfe001e2b3e69` |
+| `servicos-desktop-1.json` | 298 | 0 | 0 | 100/100/100 | `68be37812abee066a40af18320ae8ba063d1461739d9c0fbf5cae90bd561d66b` |
+| `servicos-desktop-2.json` | 298 | 0 | 0 | 100/100/100 | `650188fded4f8b447635c7b245371b6f737535f58fe11ba991bf78cd9024faf2` |
+| `servicos-desktop-3.json` | 297 | 0 | 0 | 100/100/100 | `8337b6a0b6a31cf5c47a16a925f0ceb6646fe8dbf3178b4c4b5482bfa59a942c` |
+| `empresas-mobile-1.json` | 1220 | 0 | 3 | 100/100/92 | `1cc550ff3e4017d681c075d2e67a33049ad4640d952a7e443085d67baafe8615` |
+| `empresas-mobile-2.json` | 1215 | 0 | 2 | 100/100/69 | `c4d7a1936abf43d35263bff2be7476a6b0e1adcbf9384c610ae9d905ad142128` |
+| `empresas-mobile-3.json` | 1215 | 0 | 4 | 100/100/69 | `ab4c99017148c45b779e1898efe6f2c4427dde7d68df6bc63d63f64db9b4492a` |
+| `empresas-desktop-1.json` | 292 | 0 | 0 | 100/100/69 | `8b7635fd97f07603e59d04434b6e80142f9637d83df43a44e4c26932c3a43925` |
+| `empresas-desktop-2.json` | 297 | 0,012031 | 0 | 100/100/69 | `0e74acee413d838a09b8a8a9b709fadc063922199ed1fb49190c8cf6e0e09111` |
+| `empresas-desktop-3.json` | 294 | 0 | 0 | 100/100/69 | `028aaac4080e2265b88caff407b580b8f47ce28e84274e420a186f918a3d0ae0` |
+| `curitiba-mobile-1.json` | 4591 | 0 | 0 | 84/96/92 | `81007ac83ba630cd6d938ddf3bcdf51dc3d42dfe7198651dc63033a41c196cd4` |
+| `curitiba-mobile-2.json` | 4669 | 0 | 0 | 83/96/100 | `19a2811399eee74f0118e4a33f74dc5f0ee68148acbceae5dda57b3afddc1fe5` |
+| `curitiba-mobile-3.json` | 4670 | 0 | 0 | 83/96/100 | `651b754b8743ea261b9905db16599733a4aa02a934d49adc3f62a570d518b542` |
+| `curitiba-desktop-1.json` | 1117 | 0 | 0 | 98/96/100 | `0170616250bef175d362641f940eaa29105be6ec9335985791c540920b262ceb` |
+| `curitiba-desktop-2.json` | 1117 | 0 | 0 | 98/96/100 | `76a20ea106c4b5e5afb19e44683e41c500a81eb2db362fba6df83295344bacad` |
+| `curitiba-desktop-3.json` | 1120 | 0 | 0 | 98/96/100 | `403118fc29ee339e29378dfe6bf81696c1d94eb71d5e83abb932a6b84a6a80bb` |
+
+### 7.2 Referência histórica oficial para conciliação F3
+
+Recuperado o artefato reduzido [lighthouse-summary #557](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47010752062/artifacts/15676056741), 78 linhas de medições reais, 26 combinações com 3 amostras. Base anterior da main com árvore idêntica a 4bcaa77; não equiparar a nova coleta 390/1440 nem criar baseline oficial a partir de dados de execução incompatíveis. A tabela usa a mesma agregação LCP mediano/CLS máximo que o script perf:regression, a partir dos valores arredondados do resumo. É referência documental para a F3 decidir a primeira baseline homologada com relatórios completos e fonte de verdade adequada. Não executar --update, não aprovar regressões nem modificar `perf-baseline.json` ou o script.
+
+| Rota (CI #557) | Desktop LCP mediano | Desktop CLS max | Desktop TBT mediano | Mobile LCP mediano | Mobile CLS max | Mobile TBT mediano |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | 683 | 0,0 | 0 | 2771 | 0,0 | 9 |
+| `/assistencia-tecnica-curitiba` | 303 | 0,0 | 0 | 1225 | 0,0 | 35 |
+| `/bairros/agua-verde` | 991 | 0,0 | 0 | 1228 | 0,0 | 7 |
+| `/bairros/batel` | 676 | 0,0 | 0 | 2901 | 0,0 | 16 |
+| `/empresas` | 303 | 0,0 | 0 | 1232 | 0,0 | 15 |
+| `/oferta-suporte-curitiba` | 1194 | 0,018 | 0 | 2901 | 0,0 | 10 |
+| `/problemas` | 303 | 0,0 | 0 | 1226 | 0,0 | 5 |
+| `/problemas/tela-azul` | 304 | 0,0 | 0 | 1224 | 0,0 | 7 |
+| `/servicos/backup-para-empresas` | 305 | 0,0 | 0 | 1225 | 0,002 | 30 |
+| `/servicos/manutencao-preventiva-empresas` | 307 | 0,0 | 0 | 1226 | 0,0 | 31 |
+| `/servicos/redes-e-wifi` | 305 | 0,0 | 0 | 1225 | 0,002 | 31 |
+| `/tecnico-informatica-sao-jose-pinhais` | 304 | 0,0 | 0 | 1226 | 0,0 | 17 |
+| `/termos-e-condicoes` | 305 | 0,0 | 0 | 1224 | 0,0 | 17 |
+
+### 7.3 Diagnóstico do Lighthouse público (sem alterar produção)
+
+[Run 47014950490](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47014950490) e [artefato íntegro](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47014950490/artifacts/15675669614) consultados. Lighthouse 12.8.2, mobile 412×823/desktop 1350; não provam versão deployada nem correspondem à coleta local. Dois relatórios públicos consecutivos:
+
+| Run | LCP mobile | TBT mobile | CLS | Perf mobile | TTFB da fase LCP mobile | Render delay da fase LCP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 47014061767 | 3483 ms | 2036 ms | 0 | 59 | 1674 ms (48%) | 1810 ms |
+| 47014950490 | 3800 ms | 1411 ms | 0 | 55 | 3132 ms (82%) | 668 ms |
+
+Desktop último: LCP 746 ms, TBT 0, CLS 0, perf 99. Warning oficial do segundo mobile: LCP +52% vs baseline 2500 ms e TBT 200→1410,5 ms. Na última amostra o LCP foi texto introdutório da Home, não imagem (selector `p.mt-3` no hero). `document-latency-insight` aponta resposta lenta de 2963 ms, sem redirect e com compressão. Main thread 5,7 s: avaliação JS 1341 ms, style/layout 1324 ms, outros 2192 ms. Bundle `index-C67OyN3w.js` transferido 310.737 bytes, total CPU 1013 ms (script eval 864 ms), unused JS estimado 147.064 bytes. Script same-origin de eventos `/__l5e/events.1851fa895e86309c.js` ~224 ms CPU. Terceiros classificados como tais no relatório: 0 ms de blocking; não culpá-los sem prova. A baseline local Home é muito mais rápida; versões de navegador, rede e perfis diferem, portanto isso não mede ganho de implementação nem identifica um único gargalo. Prioridade de investigação F1/F3: TTFB/SSR e cache do documento no host, hidratação/entry JS e long tasks, e LCP da campanha 390 antes de adicionar qualquer efeito. Não remover segurança/consentimento ou alterar comportamento de tracking; publicar não foi autorizado. Consulta pública ao build-version não retornou conteúdo; SHA em produção não confirmado.
+
+### 7.4 Gates e concorrência reconferidos
+
+- [CI push main 47014950748](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47014950748): SUCCESS — unit, build, verify, deploy:check, E2E funcional Chromium/Firefox, axe empresarial/público e teste visual reduzido; job Lighthouse **SKIPPED**, não afirmar que passou. Security [47014950617](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47014950617) e recurring [47014950726](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47014950726) SUCCESS.
+- [CI da PR documental #568 47015057344](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47015057344): unit e verify SUCCESS, Lighthouse/E2E pulados por docs-only. Isso recupera evidência de verify do projeto no CI, não apaga a falha local na rodada anterior.
+- Gates estáticos novamente no checkout 7b1a9cd: lint:motion, check:motion-audit (1524 arquivos), check:motion-loading (55) PASS; build local PASS. Gate oficial perf:regression continua sem referência; perf:budgets exato local não executado como matriz oficial, mas LCP Curitiba 390 ultrapassa teto nas três medições. INP não observado. Nenhum workflow manual.
+- #522 permanece aberta/conflitante; escopo CSS e testes contém microfeedback do funil `[data-triage="1"]` e /atendimento; incompatível com a exclusão explícita de motion novo na área transacional desta operação. Não importar seu delta em bruto. #512 permanece draft, escopo Home/Curitiba e mudança de form submit (HeroTriagem); só avaliar trechos editoriais após conciliação. #520 segue aberta, pertence à raiz/SSR. #553 integrada; não modificar seu arquivo. Todos preservados.
+- Estado após retomada: **baseline exata de laboratório das quatro superfícies prioritárias salva; F0 NO-GO por LCP campanha, regressão pública, CLS não zero em amostras e falta de referência/INP homologados.** F1–F6 não iniciadas. Sem runtime, snapshots, workflows, perf:baseline --update, instalação, deploy ou Lovable. Próxima rodada deve tratar performance pré-existente de maneira isolada com F3/F1 e revalidar a baseline antes de F1 cinematográfica. Uma única PR documental, atualização incremental em commit sem reescrever histórico da retomada.
