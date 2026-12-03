@@ -81,7 +81,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not(.light):not([data-theme="light"]) {
+  :root:not(.light):not([data-theme="light"]):not([data-oti-theme="light"]) {
     --oti-color-bg: #0B1F26;
     --oti-color-surface: #142E38;
     --oti-color-surface-muted: #1D3C47;
@@ -138,7 +138,8 @@
   --oti-elevation-3: 0 14px 36px rgb(0 0 0 / 42%);
 }
 :root.light:not([data-theme="dark"]),
-:root[data-theme="light"] {
+:root[data-theme="light"],
+:root[data-oti-theme="light"] {
   color-scheme: light;
   --oti-color-bg: #F8FAFC;
   --oti-color-surface: #FFFFFF;
