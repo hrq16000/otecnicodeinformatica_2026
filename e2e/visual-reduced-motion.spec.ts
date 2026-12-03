@@ -344,7 +344,14 @@ test.describe("Campaign SSR without JavaScript", () => {
       await expect(quick).toHaveCSS("background-color", "rgb(12, 38, 48)");
       await expect(quick.locator(".oti-quick__options").first()).toHaveCSS("display", "grid");
       const fieldset = quick.locator("fieldset").first();
-      await expect(fieldset).toBeDisabled();
+      // Native fieldset disables its descendant controls; verify the HTML contract
+      // and the actual disabled state of every radio, rather than an ARIA matcher
+      // which does not consistently classify a fieldset itself as a control.
+      await expect(fieldset).toHaveAttribute("disabled", "");
+      const radios = fieldset.locator('input[type="radio"]');
+      expect(await radios.count()).toBeGreaterThan(0);
+      for (const radio of await radios.all()) await expect(radio).toBeDisabled();
+      await expect(quick.getByTestId("campaign-quick-continue")).toBeDisabled();
       const image = page.locator(".oti-campaign-hero aside picture img");
       await expect(image).toHaveCount(1);
       await expect(image).toHaveAttribute("loading", "lazy");
