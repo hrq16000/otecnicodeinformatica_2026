@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { createHash } from "node:crypto";
 
+const QA = "?utm_source=qa&utm_medium=e2e&utm_campaign=diagnostico_360";
+
 test("Diagnóstico 360°: página indexável, caminhos recíprocos e pacote íntegro", async ({ page, request }) => {
-  const response = await page.goto("/diagnostico-360");
+  const response = await page.goto("/diagnostico-360" + QA);
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "OTI Diagnóstico 360°", exact: true })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/diagnostico-360$/);
@@ -22,7 +24,7 @@ test("Diagnóstico 360°: página indexável, caminhos recíprocos e pacote ínt
 });
 
 test("demo: dados fictícios, edição de orçamento e exportação JSON", async ({ page }) => {
-  await page.goto("/diagnostico-360");
+  await page.goto("/diagnostico-360" + QA);
   await page.getByRole("link", { name: "Explorar laudo interativo" }).click();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
   await expect(page.locator("#notice")).toContainText(/dados sintéticos/i);

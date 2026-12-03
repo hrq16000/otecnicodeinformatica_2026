@@ -1,4 +1,4 @@
-import { BadgeCheck, MessageCircle, ShieldCheck, Wrench } from "lucide-react";
+import { BadgeCheck, ShieldCheck, Wrench } from "lucide-react";
 import { useMemo } from "react";
 import { siteConfig } from "@/lib/siteConfig";
 import { experienciaLabel } from "@/lib/politicaComercial";
@@ -51,11 +51,6 @@ export const TrustStrip = ({
         titulo: "Garantia registrada na ordem de serviço",
         desc: "Escopo, peças e condições ficam documentados.",
       },
-      {
-        icon: MessageCircle,
-        titulo: "Contato direto pelo WhatsApp",
-        desc: "Triagem feita pelo próprio técnico responsável.",
-      },
     ],
     []
   );
@@ -67,7 +62,7 @@ export const TrustStrip = ({
     >
       <div className="container mx-auto px-4">
         <ul
-          className={`grid gap-4 sm:grid-cols-2 ${variant === "compact" ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
           {(variant === "compact" ? items.slice(0, 3) : items).map((item) => (
             <li

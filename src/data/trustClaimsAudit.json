@@ -1,9 +1,9 @@
 {
   "geradoEm": "2026-12-03",
-  "total": 278,
+  "total": 276,
   "porClasse": {
-    "COMPROVADA": 111,
-    "INSTITUCIONAL": 27,
+    "COMPROVADA": 110,
+    "INSTITUCIONAL": 26,
     "CONDICIONAL": 140,
     "REMOVIDA": 0,
     "PENDENTE": 0
@@ -14,7 +14,7 @@
       "id": "garantia",
       "titulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "total": 111
+      "total": 110
     },
     {
       "id": "prazo-prometido",
@@ -23,16 +23,16 @@
       "total": 86
     },
     {
-      "id": "identificacao-tecnico",
-      "titulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "total": 26
-    },
-    {
       "id": "todos-os-portes",
       "titulo": "Cobertura empresarial irrestrita",
       "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
       "total": 26
+    },
+    {
+      "id": "identificacao-tecnico",
+      "titulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "total": 25
     },
     {
       "id": "experiencia-tempo",
@@ -6025,19 +6025,6 @@
       "urls": []
     },
     {
-      "familia": "identificacao-tecnico",
-      "familiaTitulo": "Identificação do técnico",
-      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "arquivo": "src/components/home/HomeSections.tsx",
-      "linha": 341,
-      "trecho": "{/* 5B. PROVA REAL — bancada, técnico identificado e atendimento (fail-closed) */}",
-      "classificacao": "INSTITUCIONAL",
-      "criterio": "Compromisso operacional do negócio, não métrica",
-      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
-      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
-      "urls": []
-    },
-    {
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
@@ -6057,19 +6044,6 @@
       "arquivo": "src/components/scheduling/SchedulingSection.tsx",
       "linha": 38,
       "trecho": "{ icon: Shield, text: \"Garantia em todos os serviços\" },",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/components/social-proof/ExitIntentPopup.tsx",
-      "linha": 200,
-      "trecho": "<span>Garantia por escrito</span>",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
