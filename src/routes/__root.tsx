@@ -35,6 +35,7 @@ import ConsentBanner from "@/components/ConsentBanner";
 import {
   IdleEnhancements,
   LegacyNotFound,
+  legacyRouteElements,
   legacyNavigateRedirects,
 } from "@/legacyRouteElements";
 import { REDIRECT_MATRIX } from "@/lib/redirectMatrix";
@@ -55,6 +56,18 @@ document.addEventListener('click', function (e) {
   if (document.documentElement.dataset.hydrated === '1') return;
   var t = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
   if (!t) return;
+  // O float tem link HTML independente para /contato. Com JS a intenção
+  // pré-hidratação é consumida pelo mesmo modal, sem navegar.
+  if (t.getAttribute('data-testid') === 'whatsapp-float') {
+    e.preventDefault();
+    setTimeout(function () {
+      if (document.documentElement.dataset.hydrated !== '1') {
+        var fallback = document.querySelector('[data-f4-runtime-fallback]');
+        if (fallback) fallback.hidden = false;
+      }
+    }, 8000);
+  }
+  if (window.__waFunnelQueue.length) return;
   window.__waFunnelQueue.push({ location: t.getAttribute('data-cta-location') || 'float', message: t.getAttribute('data-wa-message') || undefined });
 }, true);
 `;
@@ -182,11 +195,22 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const routeFailed = useRouterState({ select: (s) => s.statusCode >= 400 });
+  // O status HTTP pode ficar defasado durante navegação SPA; observar os
+  // matches também preserva a distinção 404 recuperável × runtime 5xx.
+  const routeFailed = useRouterState({
+    select: (s) => s.matches.some(
+      (match) => match.status === "error" || match.status === "notFound" || match._notFound === true,
+    ),
+  });
+  const runtimeFailed = useRouterState({
+    select: (s) => s.matches.some((match) => match.status === "error"),
+  });
   const [recoveryActive, setRecoveryActive] = useState(false);
   // A rota raiz conhece o status HTTP; o contexto cobre também fallbacks
   // de slugs legados que renderizam NotFound dentro de um componente.
   const recovering = routeFailed || recoveryActive;
+  const privateSurface = /^\/(?:admin(?:[/-]|$)|auth(?:[/-]|$)|login(?:[/-]|$)|checkout(?:[/-]|$)|pagamento(?:[/-]|$)|ordem-de-servico(?:[/-]|$)|status(?:[/-]|$)|painel(?:[/-]|$)|minha-conta(?:[/-]|$)|cadastro(?:[/-]|$)|reset-password(?:[/-]|$))/i.test(pathname);
+  const publicPath = Object.hasOwn(legacyRouteElements, pathname) ? pathname : undefined;
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.
   const jsonLdCollector = useMemo(() => createJsonLdCollector(), [pathname]);
 
@@ -228,16 +252,25 @@ function RootComponent() {
           </JsonLdCollectorContext.Provider>
 
 
-          {!recovering && (
+          {/* Instância estável: a 404 é recuperável, não uma falha do motor.
+              O shell de erro real mantém links HTML independentes. */}
+          {!privateSurface && !runtimeFailed && (
             <>
               <WhatsAppFunnelOnDemand />
-              <GlobalSmartSearch />
-              <WhatsAppFloat />
+              <WhatsAppFloat publicPath={publicPath} recovering={recovering} />
+              <a hidden data-f4-runtime-fallback href="/contato"
+                className="wa-float-offset fixed right-4 z-[95] rounded-lg bg-background p-4 text-foreground shadow-lg">
+                Triagem indisponível. Acessar a página de atendimento.
+              </a>
+            </>
+          )}
+          {!recovering && !privateSurface && (
+            <>
+              <div data-f4-search className="contents"><GlobalSmartSearch /></div>
               <IdleEnhancements />
             </>
           )}
-          {/* Consentimento continua acessível; recuperação não deve ter
-              chat, popup promocional ou botão flutuante competindo com links. */}
+          {/* Consentimento continua acessível, inclusive na recuperação. */}
           <ConsentBanner />
         </MotionProvider>
       </AppErrorBoundary>
