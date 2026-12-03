@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, MessageCircle, Search, ShieldCheck } from "lucide-react";
@@ -28,6 +30,10 @@ import { whatsappLink, absoluteUrl } from "@/lib/siteConfig";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 
 const PATH = "/problemas/notebook-nao-liga";
+const entry = createPortalEntry({
+  surface: "problem", route: PATH, ctaLocation: "problema_hero",
+  title: "Notebook não liga", intent: "triage", examples: ["Meu notebook não acende nenhuma luz", "Liga, mas a tela fica apagada"],
+});
 const TITLE = "Notebook não liga? O que testar com segurança | O Técnico";
 const DESCRIPTION =
   "Notebook não liga, acende a luz sem imagem ou liga e desliga? Veja testes externos seguros, causas possíveis e quando interromper as tentativas.";
@@ -188,8 +194,9 @@ const NotebookNaoLiga = () => {
             cenários, mostra o que dá para verificar por fora com segurança e como é feita a avaliação antes de
             qualquer valor.
           </p>
+          <PortalEntry entry={entry} />
           <Button asChild size="lg" className="min-h-14">
-            <a href={waHref} onClick={cta("hero")} data-cta-location="problema_hero">
+            <a {...portalCta({ ...entry, ctaLocation: "problema_hero" }, waHref)} onClick={cta("hero")}>
               <MessageCircle className="mr-2 h-5 w-5" /> Iniciar diagnóstico
             </a>
           </Button>
@@ -368,7 +375,7 @@ const NotebookNaoLiga = () => {
             próximo passo do diagnóstico.
           </p>
           <Button asChild size="lg" className="min-h-14">
-            <a href={waHref} onClick={cta("meio")} data-cta-location="problema_meio">
+            <a {...portalCta({ ...entry, ctaLocation: "problema_meio" }, waHref)} onClick={cta("meio")}>
               <MessageCircle className="mr-2 h-5 w-5" /> Iniciar diagnóstico
             </a>
           </Button>
@@ -498,7 +505,7 @@ const NotebookNaoLiga = () => {
             oscilação de energia. Com essas informações a triagem indica a modalidade e o próximo passo do diagnóstico.
           </p>
           <Button asChild size="lg" className="min-h-14">
-            <a href={waHref} onClick={cta("final")} data-cta-location="problema_final">
+            <a {...portalCta({ ...entry, ctaLocation: "problema_final" }, waHref)} onClick={cta("final")}>
               <MessageCircle className="mr-2 h-5 w-5" /> Iniciar diagnóstico
             </a>
           </Button>

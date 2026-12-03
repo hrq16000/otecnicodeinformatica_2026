@@ -5,7 +5,7 @@
 **Base conferida:** b70ace4521c926a6febe3da6b23a781c6315e9e0
 **Contrato:** PR #592 / issue #591; F1 v1 em b5b49fbb915737e4cd5cfa99f113cf059942e090.
 **Base da PR empilhada:** F2 `d47bd4aa6ac016e78080c9d26282d038addd5df3` (componente real; F1 ainda apenas contrato).
-**Estado:** composição F2, adaptadores e CTAs implementados; runtime F1 e homologação de release pendentes. Não publicar isoladamente.
+**Estado:** rodada R2 implementada; composição F2 e CTAs estendidos aos templates públicos autorizados; handoff runtime F1/F2 e homologação integrada pendentes. Não publicar isoladamente.
 
 ## 1. Feito
 
@@ -35,7 +35,7 @@
 - #484 e #489: mudanças contextuais da campanha contempladas pelo novo adapter; não integrar o restante das PRs nem alterações comerciais de copy fora desta frente.
 - #586 Motion: sobrepõe os oito templates nesta rodada. Ensaio local em árvore temporária da revisão Motion `c6b35e22a2e677c3002d38ff62153a17329492ce`: merge textual resolvido em PageHero (manter opt-in comercial) e OfertaSuporteCuritiba (manter media/estilos Motion e usar o adapter como fonte das ações); demais arquivos integraram sem conflito. Não enviar a árvore temporária à main, nem substituir as melhorias da F6.
 - Um teste existente da F6 (`e2e/motion-f3-services-business.spec.ts`) exige o formulário antigo em Empresas. Na integração final, atualizar essa expectativa para âncora/funil e composer, sem enfraquecer a cobertura de conversão. Esta branch não edita a suíte de outra frente.
-- ProblemaPage/ClusterProblemaPage/ProblemasHub e hubs sem PageHero não utilizam os templates reservados; não editar essas páginas nesta rodada. O tipo de contexto já contempla `problem` e `hub`; integrar os consumidores fora da fronteira pela frente coordenadora após a API final F2.
+- Histórico R1: problemas/hubs estavam fora da fronteira original. A ordem final R2 autorizou exclusivamente os templates públicos sem proprietário em outra frente; cobertura e exclusões abaixo.
 - F1 ainda está no contrato b5b49fbb; F2 publicou d47bd4aa com a API visual efetiva. A PR F3 fica empilhada sobre `feat/ai-first-f2-experience` para limitar o diff aos arquivos exclusivos e evitar import quebrado na main. O coordenador pode integrar o delta F3 após F1/F2 e resolver as sobreposições Motion; não integrar isoladamente.
 
 ## 4. Evidências e gates
@@ -48,7 +48,27 @@
 ## 5. Handoff
 
 1. Receber SHA do runtime F1 e a revisão da F2 para repassar contexto da rota e origem comercial no handoff v1. Validar os contratos reais (sem promover sugestões a confirmações).
-2. Retestar a composição já conectada em árvore integrada com os SHAs finais. Complementar problemas/hubs fora do escopo por integração coordenada.
+2. Retestar a composição já conectada em árvore integrada com os SHAs finais. Validar problemas/hubs agora incluídos na R2.
 3. Reconciliar as sobreposições Motion e a expectativa antiga de Empresas, confirmar PF/PJ, campo revisável, fallback e rastreio autorizado. Rodar gates no mesmo SHA, homologar visual/responsivo e somente depois autorizar publicação integrada.
 
 **Rollback:** revert focal da PR F3 ou do delta de integração após o merge, preservando conteúdo, catálogo, histórico e o funil canônico; sem deploy independente, alterações ao banco ou reescrita de histórico.
+
+
+## 6. R2 — ordem final (03/12/2026)
+
+**Continuidade:** HEAD original da PR #595 `2b2e43e3682f64702701ef965eeb39f12f06ff40`, sem reinício. F1 runtime observado em `5714af854420f4b2ec50576d0dc4b12812a27c35`; F2 permanece em `d47bd4aa6ac016e78080c9d26282d038addd5df3`.
+
+### Feito
+- Campanha Curitiba: cinco intenções distintas (hero, remoto, presencial, cobertura, final). Um composer por rota, usando somente o componente/adapter canônicos da F2; nenhum motor, armazenamento ou modal paralelo. A composição passa a expor o preset canônico de equipamento/sintoma da rota e os metadados públicos de contexto (`suggestedArea`, `audienceHint`, `serviceSlug`, `coverage`, `intent`, `campaignAction`). A localidade é identificada explicitamente como sugestão de rota, nunca como endereço confirmado.
+- Ampliação: hub e templates de problemas (incluindo tela azul, computador lento, notebook não liga), hubs equipamentos/soluções/bairros/áreas atendidas, equipamentos atendidos, atendimento remoto, empresa de TI Curitiba, técnico Curitiba e assistência especializada Curitiba, categorias regionais e arrumar-PC por cidade. Retirada da mini-triagem duplicada nos problemas; CTAs de seção/FAQ conservam atribuição pública e entram pelo funil canônico. Nenhum relato privado no fallback.
+- Seis pares do gate de similaridade (São José dos Pinhais, Pinhais, Campo Largo, Araucária): em `CidadeLandingLayout` a introdução local substantiva volta a preceder o composer compartilhado. O teste reproduz a janela de 120 palavras, 5-gramas e Jaccard < 0,4 em SSR de componente; seis pares aprovados, **limite original inalterado**, sem scripts de gate modificados. O gate real SSR continua obrigatório.
+- Preservados H1, conteúdo comercial/local, indexação/canonicals/JSON-LD, preços, links e CTAs existentes; Home, root, motor, workflow e catálogo não alterados. A rota manual transacional /atendimento e os procedimentos noindex não recebem uma segunda entrada.
+- Novos contratos Playwright: 15 rotas amostradas × 390/768/1440; cinco ações da campanha × 3 viewports; SSR sem JS, reduced-motion, sugestões editáveis, canonical e ausência de overflow. Cobertura de cluster mantém UTM/variante/rolagem e verifica que o FAQ abre um único funil sem navegar ao WhatsApp. Destinos externos bloqueados nos cenários transacionais; relatos sintéticos.
+
+### Validação e pendências
+- Vitest focado em `portalEntryContext.test.tsx` e `portalEntryTemplates.test.tsx`: **20/20**; SSR de componentes com dependências mockadas, não o SSR integral.
+- `npm run verify`: Biome passou; `lint:motion` encerrado pelo ambiente (137), inclusive na tentativa com memória limitada.
+- `npm run build`: prebuild completou; Vite encerrado na transformação (137).
+- `npm run deploy:check`: Vite iniciou, mas SSR ficou indisponível durante o boot; exit 1. Portanto E2E de navegador, a11y, SEO SSR integral e Lighthouse não homologados localmente. Nenhum gate mascarado; CI da PR e CI integrada são necessárias.
+- Handoff F2: adapter canônico no SHA empilhado ainda não encaminha preset/contexto nem mantém a origem comercial no handoff pós-análise; apontado na PR #593. A integração F1/F2 deve consumir os metadados estruturados como sugestões, validar as modalidades PF/PJ e encaminhar `ctaLocation` à função oficial. Não implementar um segundo motor/bridge para compensar.
+- F4 deve integrar os SHAs coordenados, reconciliar Motion, executar gate real de similaridade e todos os comandos oficiais + E2E e a11y. **NO-GO isolado** enquanto não houver CI integral verde e homologação do runtime.

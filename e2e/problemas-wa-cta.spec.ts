@@ -3,7 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 /**
  * GATE E2E — CTAs de WhatsApp do cluster /problemas.
  *
- * Valida, com cliques reais (sem sair do navegador, o wa.me é interceptado):
+ * Valida os fallbacks públicos e cliques no funil (wa.me interceptado):
  *  1. todo link wa.me carrega text + utm_source/medium/campaign/content/term,
  *     rota, sintoma, seção e variante;
  *  2. a seção do link bate com a seção da página (topo, faq-N…);
@@ -14,6 +14,8 @@ import { test, expect, type Page } from "@playwright/test";
 
 const SINTOMA = "/problemas/tela-azul";
 const SLUG = "tela-azul";
+const qa = (path: string) => path + "?utm_source=qa&utm_medium=e2e&utm_campaign=ai_first_f3";
+const TRIAGE = '[role="dialog"][data-triage="1"]';
 /** Só os CTAs do cluster (têm `sintoma=`); CTAs globais do header/float ficam fora. */
 const SEL_CTA = 'a[href*="sintoma="]';
 
@@ -30,7 +32,7 @@ function params(href: string) {
 test.describe("/problemas — links de WhatsApp com atribuição completa", () => {
   test("todo CTA carrega UTM, rota, sintoma, seção e variante", async ({ page }) => {
     await bloquearWa(page);
-    await page.goto(SINTOMA);
+    await page.goto(qa(SINTOMA));
     await page.waitForLoadState("networkidle");
 
     const hrefs = await page.$$eval(SEL_CTA, (as) => as.map((a) => a.getAttribute("href") || ""));
@@ -52,48 +54,63 @@ test.describe("/problemas — links de WhatsApp com atribuição completa", () =
     }
   });
 
-  test("a triagem entra na mensagem e a seção/rolagem acompanham o clique", async ({ page }) => {
-    await bloquearWa(page);
-    await page.goto(SINTOMA);
-    await page.waitForLoadState("networkidle");
+  test("a FAQ mantém seção/rolagem e abre o funil sem dados privados na URL", async ({ page, context }) => {
+    let external = 0;
+    await context.route(/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)/, route => {
+      external += 1;
+      return route.fulfill({ status: 204 });
+    });
+    await page.goto(qa(SINTOMA));
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible()) await reject.click();
+    const composer = page.locator('section[data-entry-surface="commercial"]');
+    await expect(composer).toHaveCount(1);
+    const description = composer.locator("textarea");
+    await expect(description).toBeEnabled();
+    await description.fill("Notebook com tela azul — relato sintético QA");
 
-    await page.getByRole("button", { name: /^Notebook$/ }).first().click();
-    const bairro = page.getByLabel(/bairro/i).first();
-    if (await bairro.count()) await bairro.fill("Batel");
-
-    // Rola até a FAQ para mudar a faixa de rolagem.
     const faq = page.locator("#faq-1");
     await faq.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(400);
-
     const link = faq.locator(SEL_CTA).first();
-    const p = params((await link.getAttribute("href")) || "");
+    await expect(link).toHaveAttribute("data-wa-funnel", "required");
+    await expect.poll(async () => Number(params((await link.getAttribute("href")) || "").get("rolagem"))).toBeGreaterThan(0);
+    const href = (await link.getAttribute("href")) || "";
+    const p = params(href);
     expect(p.get("secao")).toBe("faq-1");
-    expect(p.get("dispositivo")).toBe("notebook");
-    expect(p.get("text") || "").toContain("Notebook");
-    expect(Number(p.get("rolagem"))).toBeGreaterThan(0);
-
-    // Clique real: o handler registra o evento e o wa.me é interceptado.
-    await link.click({ modifiers: [] }).catch(() => undefined);
+    expect(p.get("dispositivo")).toBeNull();
+    expect(decodeURIComponent(href)).not.toContain("relato sintético QA");
+    const origin = page.url();
+    await link.click();
+    const dialog = page.locator(TRIAGE);
+    await expect(dialog).toBeVisible();
+    await expect(page.locator(TRIAGE)).toHaveCount(1);
+    await expect(dialog.getByRole("radio", { name: /Para mim ou minha residência/i })).toBeVisible();
+    expect(page.url()).toBe(origin);
+    expect(external).toBe(0);
   });
 
-  test("a variante do A/B é a mesma no hub e na página de sintoma", async ({ page }) => {
+  test("a variante A/B permanece ao atravessar o hub neutro e recarregar", async ({ page }) => {
     await bloquearWa(page);
-    await page.goto("/problemas");
-    await page.waitForLoadState("networkidle");
-    const hubHref = (await page.locator(SEL_CTA).first().getAttribute("href")) || "";
-    const varianteHub = params(hubHref).get("variante");
-    expect(varianteHub).toMatch(/^(a|b)$/);
+    await page.goto(qa(SINTOMA));
+    await page.waitForFunction(() => /(?:^|; )wa_variant_problemas=(a|b)(?:;|$)/.test(document.cookie));
+    const first = page.locator(SEL_CTA).first();
+    await expect.poll(async () => params((await first.getAttribute("href")) || "").get("variante")).toBe(await page.evaluate(() => document.cookie.match(/(?:^|; )wa_variant_problemas=(a|b)(?:;|$)/)?.[1]));
+    await expect(first).toBeVisible();
+    const variant = params((await first.getAttribute("href")) || "").get("variante");
+    expect(variant).toMatch(/^(a|b)$/);
 
-    await page.goto(SINTOMA);
-    await page.waitForLoadState("networkidle");
-    const pageHref = (await page.locator(SEL_CTA).first().getAttribute("href")) || "";
-    expect(params(pageHref).get("variante")).toBe(varianteHub);
+    await page.goto(qa("/problemas"));
+    await expect(page.locator('section[data-entry-surface="commercial"]')).toHaveCount(1);
+    // Não pré-selecionar um sintoma arbitrário no hub.
+    await expect(page.locator("#triagem-sintoma")).toHaveCount(0);
+    await expect(page.locator(SEL_CTA)).toHaveCount(0);
+    await page.goto(qa("/problemas/wifi-instavel"));
+    await expect(page.locator(SEL_CTA).first()).toBeVisible();
+    expect(params((await page.locator(SEL_CTA).first().getAttribute("href")) || "").get("variante")).toBe(variant);
 
-    // Persistência por dispositivo: sobrevive a um reload completo.
     await page.reload();
-    await page.waitForLoadState("networkidle");
-    const depois = (await page.locator(SEL_CTA).first().getAttribute("href")) || "";
-    expect(params(depois).get("variante")).toBe(varianteHub);
+    await expect(page.locator(SEL_CTA).first()).toBeVisible();
+    expect(params((await page.locator(SEL_CTA).first().getAttribute("href")) || "").get("variante")).toBe(variant);
   });
 });

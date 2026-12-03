@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
 import { useEffect } from "react";
@@ -19,6 +21,11 @@ import {
 } from "lucide-react";
 
 const PATH = "/equipamentos-atendidos";
+const entry = createPortalEntry({
+  surface: "hub", route: PATH, ctaLocation: "equipamentos-hero",
+  title: "Equipamentos atendidos", intent: "triage",
+});
+
 const TITLE = "Equipamentos Atendidos | O Técnico de Informática";
 const DESCRIPTION =
   "Notebooks, desktops, PC gamer, All in One, estações de trabalho, equipamentos de home office, redes e armazenamento: o que atendemos em Curitiba.";
@@ -236,8 +243,9 @@ const EquipamentosAtendidos = () => {
                 estações de trabalho, redes, armazenamento e o posto de home office. Para cada categoria, os problemas
                 mais comuns, o serviço correspondente, a modalidade provável e o limite honesto do que é possível.
               </p>
+              <PortalEntry entry={entry} />
               <Button variant="heroWhatsapp" size="lg" asChild onClick={() => handleCTA("hero")}>
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <a {...portalCta(entry, whatsappUrl)} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-5 w-5" /> Falar sobre o meu equipamento
                 </a>
               </Button>
@@ -481,7 +489,7 @@ const EquipamentosAtendidos = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="heroWhatsapp" size="lg" asChild onClick={() => handleCTA("cta-final")}>
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <a {...portalCta({ ...entry, ctaLocation: "equipamentos-cta-final" }, whatsappUrl)} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-5 w-5" /> Chamar no WhatsApp
                 </a>
               </Button>

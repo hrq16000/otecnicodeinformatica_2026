@@ -33,6 +33,7 @@ vi.mock("@/lib/router-compat", async (original) => ({
   Link: ({ to, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; children?: ReactNode }) =>
     <a href={to} {...props}>{children}</a>,
   useLocation: () => ({ pathname: route.pathname, search: "", hash: "" }),
+  useParams: () => ({}),
 }));
 vi.mock("@/components/editorial/WaterCoolerTecnico", () => ({ WaterCoolerTecnico: () => null }));
 vi.mock("@/components/CalculadoraDeslocamento", () => ({ CalculadoraDeslocamento: () => null }));
@@ -156,5 +157,49 @@ describe("F3: template markup and the existing fallback CTA", () => {
     check(inline, entry.ctaLocation, entry.route);
     const mobile = markup(<MobileServicoFunnelBar entry={entry} href="/atendimento" servicoLabel="Suporte" etapas={["Triagem", "Diagnóstico"]} location={entry.ctaLocation} />);
     check(mobile, entry.ctaLocation, entry.route);
+  });
+});
+
+describe("F3: introduction order and additional public templates", () => {
+  it("preserves the city-specific introductions before the shared composer", () => {
+    const keys = ["sao-jose-pinhais", "pinhais", "campo-largo", "araucaria"];
+    const grams = keys.map(key => {
+      route.pathname = `/tecnico-informatica-${key}`;
+      const root = markup(<CidadeLandingLayout data={CIDADES[key]} />);
+      const main = root.querySelector("main")!;
+      const html = main.outerHTML;
+      const introduction = html
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/gi, " ")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim().split(" ").slice(0, 120);
+      const local = root.querySelector("main h2");
+      const composer = root.querySelector('section[data-entry-surface="commercial"]');
+      expect(local).not.toBeNull();
+      expect(composer).not.toBeNull();
+      expect(local!.compareDocumentPosition(composer!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      return new Set(introduction.slice(0, -4).map((_, i) => introduction.slice(i, i+5).join(" ")));
+    });
+    for (let i = 0; i < grams.length; i++) for (let j = i+1; j < grams.length; j++) {
+      const common = [...grams[i]].filter(g => grams[j].has(g)).length;
+      expect(common / (grams[i].size + grams[j].size - common), `${keys[i]} × ${keys[j]}`).toBeLessThanOrEqual(0.4);
+    }
+  });
+
+  it.each([
+    ["/problemas", () => import("@/pages/problemas/ProblemasHub"), "problemas_hub_composer"],
+    ["/equipamentos", () => import("@/pages/equipamentos/EquipamentosHub"), "equipamentos_hub_composer"],
+    ["/solucoes", () => import("@/pages/solucoes/SolucoesHub"), "solucoes_hub_composer"],
+    ["/bairros", () => import("@/pages/BairrosHub"), "bairros_hub_composer"],
+    ["/problemas/tela-azul", () => import("@/pages/problemas/ClusterProblemaPage"), "cluster_problema_topo_composer"],
+    ["/tecnico-informatica-curitiba", () => import("@/pages/TecnicoInformaticaCuritiba"), "tecnico_curitiba_composer"],
+  ] as const)("renders exactly one SSR composer on %s", async (path, load, location) => {
+    route.pathname = path;
+    const { default: Page } = await load();
+    const root = markup(<Page />);
+    checkComposer(root, location, path);
+    expect(root.querySelectorAll("h1")).toHaveLength(1);
+    expect(root.querySelector("#triagem-sintoma")).toBeNull();
   });
 });

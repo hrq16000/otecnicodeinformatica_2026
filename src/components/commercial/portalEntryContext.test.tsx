@@ -71,3 +71,38 @@ describe("F3: contexto público dos templates comerciais", () => {
     }
   });
 });
+
+describe("F3 → F2/F1 public context", () => {
+  it("forwards only the canonical route preset, never a confirmed answer", async () => {
+    const { portalComposerProps } = await import("./portalComposerProps");
+    const { resolveTriagePreset } = await import("@/lib/triagePreset");
+    const entry = createPortalEntry({
+      surface: "problem", route: "/problemas/notebook-nao-liga", ctaLocation: "problema_hero",
+      title: "Notebook não liga", intent: "triage",
+      suggestedArea: { city: "Curitiba", uf: "PR" },
+    });
+    const { context } = portalComposerProps(entry);
+    expect(context.preset).toEqual(resolveTriagePreset(entry.route));
+    expect(context.suggestedArea).toEqual(entry.suggestedArea);
+    expect(context).not.toHaveProperty("known");
+    expect(context).not.toHaveProperty("confirmed");
+    expect(context).not.toHaveProperty("address");
+  });
+
+  it("leaves the five regional campaign intentions unconfirmed and forwards the business hint", async () => {
+    const { portalComposerProps } = await import("./portalComposerProps");
+    for (const action of Object.keys(CURITIBA_ACTIONS) as (keyof typeof CURITIBA_ACTIONS)[]) {
+      const context = portalComposerProps(curitibaEntry(action)).context;
+      expect(context.campaignAction).toBe(action);
+      expect(context.suggestedArea).toBeUndefined();
+      expect(context).not.toHaveProperty("modality");
+    }
+    const context = portalComposerProps(createPortalEntry({
+      surface: "business", route: "/empresas", ctaLocation: "empresas_hero",
+      title: "Atendimento empresarial", intent: "business", audienceHint: "business",
+    })).context;
+    expect(context.audienceHint).toBe("business");
+    expect(context).not.toHaveProperty("customerType");
+    expect(context).not.toHaveProperty("known");
+  });
+});

@@ -115,9 +115,6 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                 <span className="text-accent">{data.h1Accent}</span>
               </h1>
               <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{data.subtitulo}</p>
-              <div className="mt-5 min-w-0 max-w-3xl text-left">
-                <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
-              </div>
               <div data-ai-entry-slot="city" className="mt-8 min-w-0">
                 <a
                   {...portalCta(heroEntry)}
@@ -147,6 +144,11 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                 {data.proposta.map((par, i) => (
                   <p key={i}>{par}</p>
                 ))}
+              </div>
+              {/* A proposta local antecede o controle compartilhado: conteúdo regional
+                  continua em primeiro plano no HTML e o composer permanece acessível. */}
+              <div className="mt-8 min-w-0 max-w-3xl text-left">
+                <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
               </div>
               {data.contextoLocal?.length ? (
                 <div className="mt-8">

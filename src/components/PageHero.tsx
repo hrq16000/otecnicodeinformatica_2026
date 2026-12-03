@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { FloatingParticles } from "@/components/FloatingParticles";
 import { trackCTAClick } from "@/lib/analytics";
 import { useLocation } from "@/lib/router-compat";
-import { createPortalEntry, isCommercialHeroRoute, portalCta } from "@/components/commercial/portalEntryContext";
+import { createPortalEntry, isCommercialHeroRoute, portalCta, type PortalEntryContext } from "@/components/commercial/portalEntryContext";
+import { findLocal } from "@/pages/hubs/locais";
 import type { HeroImageSet } from "@/pages/arrumar-pc/cityImages";
 import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
 
@@ -24,16 +25,20 @@ interface PageHeroProps {
    */
   heroImage?: string | HeroImageSet;
   heroImageAlt?: string;
+  portalEntry?: PortalEntryContext;
 }
 
-export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whatsappMessage = WHATSAPP_MESSAGE, heroImage, heroImageAlt }: PageHeroProps) => {
+export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whatsappMessage = WHATSAPP_MESSAGE, heroImage, heroImageAlt, portalEntry }: PageHeroProps) => {
   const { pathname } = useLocation();
   // Only the known commercial consumers of PageHero are enhanced.
   // The legal and informational pages keep their existing behavior.
-  const entry = isCommercialHeroRoute(pathname) ? createPortalEntry({
+  const local = pathname.startsWith("/tecnico-informatica-")
+    ? findLocal(pathname.slice("/tecnico-informatica-".length)) : undefined;
+  const entry = portalEntry ?? (isCommercialHeroRoute(pathname) ? createPortalEntry({
     surface: "hub", route: pathname.replace(/\/$/, ""), ctaLocation: "page_hero",
     title, intent: pathname === "/atendimento-domicilio" ? "onsite" : "triage",
-  }) : undefined;
+    suggestedArea: local?.kind === "cidade" ? { city: local.nome, uf: local.uf } : undefined,
+  }) : undefined);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
   const handleWhatsAppClick = () => {
