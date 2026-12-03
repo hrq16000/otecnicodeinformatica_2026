@@ -167,3 +167,42 @@ section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame > figcaption > s
     scale: none;
   }
 }
+
+/* Ponte de integração F1 (#579). A política hidratada do provider decide;
+   antes de F1 entrar na main, mantém-se o contrato legado já testado.
+   Não há provider local, novo keyframe, listener nem slot aria-hidden
+   contendo as fotos informativas. */
+html[data-oti-motion] section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame img[data-loaded="true"] {
+  animation-name: none;
+  transition: none;
+  transform: none;
+  translate: none;
+  scale: none;
+}
+
+html[data-oti-motion="static"] section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame img,
+section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame:focus-within img {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --home-photo-view) and (animation-timeline: --home-photo-view) and (animation-range: entry 0% cover 60%) and (scale: 1.08) {
+    /* Reusa o keyframe compartilhado F1 (amplitude fixa ±4px), no trilho
+       do frame existente. Uma escala fixa pequena reserva o recorte; só
+       o transform da fotografia varia. Não sobrepor tilt e parallax. */
+    html[data-oti-motion="enabled"]:not([data-reduced-motion="true"]) section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame:not(:focus-within) img[data-loaded="true"] {
+      animation-name: oti-motion-parallax;
+      animation-timeline: --home-photo-view;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      transition: none;
+      translate: none;
+      scale: 1.06;
+    }
+  }
+}
