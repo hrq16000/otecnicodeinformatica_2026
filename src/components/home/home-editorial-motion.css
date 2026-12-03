@@ -144,9 +144,11 @@ section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame > figcaption > s
 section[aria-labelledby="faixa-fotos-h2"] .home-cinematic-frame img {
   animation: none;
   transition: none;
-  transform: none;
-  translate: none;
-  scale: none;
+  /* Valores iniciais explícitos: o minificador não deve fundir estes
+     três resets em uma transformação identidade (cria containing block). */
+  transform: initial;
+  translate: initial;
+  scale: initial;
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
