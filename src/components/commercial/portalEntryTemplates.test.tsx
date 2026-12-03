@@ -18,7 +18,7 @@ import { BAIRROS } from "@/lib/bairrosData";
 import { BAIRROS_MALHA } from "@/lib/bairrosMalha";
 import { curitibaEntry } from "./portalEntryContext";
 
-const route = vi.hoisted(() => ({ pathname: "/servicos" }));
+const route = vi.hoisted(() => ({ pathname: "/servicos", search: "" }));
 vi.mock("@/components/FloatingParticles", () => ({ FloatingParticles: () => null }));
 vi.mock("@/components/Header", () => ({ Header: () => null }));
 vi.mock("@/components/FastHeader", () => ({ FastHeader: () => null }));
@@ -32,7 +32,7 @@ vi.mock("@/lib/router-compat", async (original) => ({
   ...await original<Record<string, unknown>>(),
   Link: ({ to, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; children?: ReactNode }) =>
     <a href={to} {...props}>{children}</a>,
-  useLocation: () => ({ pathname: route.pathname, search: "", hash: "" }),
+  useLocation: () => ({ pathname: route.pathname, search: route.search, hash: "" }),
   useParams: () => ({}),
 }));
 vi.mock("@/components/editorial/WaterCoolerTecnico", () => ({ WaterCoolerTecnico: () => null }));
@@ -83,6 +83,22 @@ describe("F3: template markup and the existing fallback CTA", () => {
     });
     expect(new Set(messages).size).toBe(5);
     expect(root.querySelectorAll("main h1")).toHaveLength(1);
+  });
+
+  it("personalizes allowed campaign URLs in SSR without reflecting arbitrary search data", () => {
+    try {
+      for (const [id, title] of [["gamer", "Seu PC gamer perdeu desempenho?"], ["notebook", "Seu notebook está falhando?"], ["lento", "Seu computador ficou muito lento?"], ["urgente", "Precisa de orientação técnica com urgência?"]]) {
+        route.search = `?campanha=${id}&utm_source=qa`;
+        const root = markup(<OfertaSuporteCuritiba />);
+        expect(root.querySelector("h1")?.textContent).toContain(title);
+        expect(root.querySelectorAll('section[data-entry-surface="campaign"]')).toHaveLength(1);
+        expect(root.querySelector('[data-testid="campaign-quick-continue"]')?.hasAttribute("disabled")).toBe(true);
+      }
+      route.search = "?campanha=untrusted-personal-value";
+      const root = markup(<OfertaSuporteCuritiba />);
+      expect(root.querySelector("h1")?.textContent).toContain("Seu computador precisa de ajuda?");
+      expect(root.innerHTML).not.toContain("untrusted-personal-value");
+    } finally { route.search = ""; }
   });
 
   it("preserves service hub actions and removes the redundant business form", () => {

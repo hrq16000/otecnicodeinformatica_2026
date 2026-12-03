@@ -1,3 +1,5 @@
+import type { PointerEvent } from "react";
+import "@/components/cinematic/cinematic.css";
 import { ArrowUpRight, HardDrive, Laptop, MonitorCog, Router, Building2 } from "lucide-react";
 
 const VISUAIS = {
@@ -20,6 +22,21 @@ const track = (loc: string) => {
   });
 };
 
+function illuminate(event: PointerEvent<HTMLAnchorElement>) {
+  if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+  card.style.setProperty("--spot-x", `${x * 100}%`);
+  card.style.setProperty("--spot-y", `${y * 100}%`);
+  card.style.setProperty("--tilt-x", `${(0.5 - y) * 5}deg`);
+  card.style.setProperty("--tilt-y", `${(x - 0.5) * 5}deg`);
+}
+function resetLight(event: PointerEvent<HTMLAnchorElement>) {
+  for (const key of ["--spot-x", "--spot-y", "--tilt-x", "--tilt-y"]) event.currentTarget.style.removeProperty(key);
+}
+
 const PESO_CLASSES: Record<string, string> = {
   dominante: "md:col-span-4 md:row-span-2",
   medio: "md:col-span-2",
@@ -35,7 +52,7 @@ const PESO_CLASSES: Record<string, string> = {
  */
 export const ContextosBento = () => (
   <>
-  <section className="border-b border-border bg-secondary/40 py-12 md:py-16" aria-labelledby="contextos-h2">
+  <section className="oti-cinematic-bento border-b border-border py-12 md:py-16" aria-labelledby="contextos-h2">
     <div className="container mx-auto">
       <header className="max-w-2xl">
         <h2
@@ -59,12 +76,14 @@ export const ContextosBento = () => (
             key={c.id}
             href={c.href}
             onClick={() => track(`contexto_${c.id}`)}
-            className={`group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 motion-surface hover:border-accent hover:shadow-[var(--shadow-lg)] active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            onPointerMove={illuminate}
+            onPointerLeave={resetLight}
+            className={`oti-bento-card group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 motion-surface hover:border-accent hover:shadow-[var(--shadow-lg)] active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               PESO_CLASSES[c.peso] ?? "md:col-span-2"
             }`}
           >
             <div>
-              <div className="relative mb-5 h-28 overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 via-background to-accent/15 md:h-32">
+              <div className="oti-bento-media relative mb-5 h-28 overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 via-background to-accent/15 md:h-32">
                 {visual?.foto ? (
                   <img
                     src={visual.foto}
@@ -82,7 +101,7 @@ export const ContextosBento = () => (
                   <Icon className="h-6 w-6 text-primary motion-safe:transition-transform motion-safe:duration-500 " aria-hidden="true" strokeWidth={1.7} />
                 </span>
               </div>
-              <span className="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[hsl(var(--categoria))]">
+              <span className="oti-bento-label font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[hsl(var(--categoria))]">
                 {c.rotulo}
               </span>
               <h3
@@ -100,7 +119,7 @@ export const ContextosBento = () => (
                 {c.descricao}
               </p>
             </div>
-            <span className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold text-accent">
+            <span className="oti-bento-cta mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold text-accent">
               {c.cta}
               <ArrowUpRight
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -112,10 +131,19 @@ export const ContextosBento = () => (
         })}
       </div>
 
+      <nav className="mt-6 flex flex-wrap gap-3" aria-label="Atalhos para serviços técnicos">
+        {[
+          ["Montagem e upgrade gamer", "/servicos/pc-gamer"],
+          ["Reparo de notebooks", "/servicos/manutencao-de-notebook"],
+          ["Formatação e otimização", "/servicos/formatacao"],
+          ["Redes e suporte corporativo", "/servicos/suporte-tecnico-empresarial"],
+          ["Recuperação de dados", "/servicos/recuperacao-de-dados"],
+        ].map(([label, href]) => <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-[#416471] px-4 text-sm font-semibold">{label}<ArrowUpRight size={15} className="ml-2" aria-hidden="true" /></a>)}
+      </nav>
       <p className="mt-3 text-right text-xs text-muted-foreground">Fotografias reais licenciadas. <a href="/creditos-de-imagens" className="underline underline-offset-2 hover:text-foreground">Créditos das imagens</a>.</p>
 
-      <div className="mt-8 rounded-2xl border border-dashed border-border p-5">
-        <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-muted-foreground">
+      <div className="oti-bento-secondary mt-8 rounded-2xl border border-dashed border-border p-5">
+        <h3 className="oti-bento-muted font-heading text-sm font-bold uppercase tracking-wider">
           Além da informática
         </h3>
         <ul className="mt-3 flex flex-wrap gap-2">

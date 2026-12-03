@@ -1,6 +1,9 @@
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { useEffect } from "react";
+import { useLocation } from "@/lib/router-compat";
+import { CampaignQuickEntry } from "@/components/cinematic/CampaignQuickEntry";
+import { CAMPAIGNS, campaignId } from "@/components/cinematic/campaignModel";
 import {
   ArrowRight,
   BadgeCheck,
@@ -123,7 +126,15 @@ const cities = [
 ];
 
 function OfertaSuporteCuritiba() {
-  const heroEntry = curitibaEntry("hero");
+  const { search } = useLocation();
+  const campaign = campaignId(new URLSearchParams(search.replace(/^\?+/, "")).get("campanha"));
+  const variant = CAMPAIGNS[campaign];
+  const baseEntry = curitibaEntry("hero");
+  const heroEntry = campaign === "geral" ? baseEntry : {
+    ...baseEntry,
+    examples: [variant.suggestion, ...baseEntry.examples.slice(0, 2)],
+    message: `${baseEntry.message}\nTema do anúncio: ${variant.headline} (contexto sugerido, não confirmado).`,
+  };
 
   useEffect(() => {
     trackPageView(PATH, "Oferta de suporte Curitiba e RMC");
@@ -166,7 +177,7 @@ function OfertaSuporteCuritiba() {
 
       <main>
         <figure className="m-0">
-          <section className="relative isolate overflow-hidden bg-[#071521] text-white">
+          <section className="oti-campaign-hero relative isolate overflow-hidden text-white" data-accent={variant.accent} data-campaign={campaign}>
             <picture className="absolute inset-0 -z-20 block h-full w-full">
               <source
                 media="(max-width: 640px)"
@@ -186,6 +197,7 @@ function OfertaSuporteCuritiba() {
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06111c] via-[#071521]/90 to-[#071521]/65" />
             <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.22),transparent_48%)]" />
 
+            <div className="oti-campaign-radar" aria-hidden="true" />
             <div className="container relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-24">
               <div data-ai-entry-slot="campaign" className="min-w-0 max-w-3xl">
                 <p className="inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-cyan-100/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200 sm:text-sm">
@@ -193,10 +205,8 @@ function OfertaSuporteCuritiba() {
                   Suporte técnico · Curitiba e RMC
                 </p>
                 <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
-                  Seu computador precisa de ajuda?
-                  <span className="mt-2 block text-cyan-300">
-                    Encontre o suporte certo para o seu problema.
-                  </span>
+                  {variant.headline}
+                  <span className="oti-campaign-accent mt-2 block">{variant.subtitle}</span>
                 </h1>
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
                   Conte o que está acontecendo. Avaliamos se o caso combina com suporte remoto ou
@@ -204,7 +214,10 @@ function OfertaSuporteCuritiba() {
                 </p>
 
                 <div className="mt-5 min-w-0 max-w-3xl text-left">
-                  <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
+                  <CampaignQuickEntry key={campaign} campaign={campaign} />
+                </div>
+                <div className="mt-5 min-w-0 max-w-3xl text-left">
+                  <ConversationalEntry key={`${heroEntry.route}:${campaign}`} {...portalComposerProps(heroEntry)} />
                 </div>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a

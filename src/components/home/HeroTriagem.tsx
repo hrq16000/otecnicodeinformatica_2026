@@ -8,6 +8,7 @@ import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
 import { readUtms } from "@/lib/utmCapture";
 import { readAttribution } from "@/lib/attribution";
 import "./hero-entry.css";
+import { CinematicCore } from "@/components/cinematic/CinematicCore";
 
 const ENTRY_CONTEXT = { surface: "home", route: "/", ctaLocation: "home_conversational_entry", message: "Quero iniciar a triagem técnica pela página inicial." } as const;
 const ENTRY_SUGGESTIONS = [
@@ -103,7 +104,7 @@ export const HeroTriagem = () => {
             </p>
 
             <h1 className="mt-4 max-w-[19ch] font-heading text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-[clamp(2.8rem,4.1vw,3.75rem)]">
-              Qual problema de tecnologia precisamos resolver hoje?
+              Qual problema de tecnologia <span className="oti-metal">precisamos resolver hoje?</span>
             </h1>
 
             <p className="oti-home-entry__intro mt-3 max-w-2xl text-base leading-relaxed md:mt-5 md:text-lg">
@@ -128,6 +129,7 @@ export const HeroTriagem = () => {
 
           {/* A foto licenciada existente fica em painel próprio; mobile mantém a busca primeiro. */}
           <figure className="oti-home-entry__side min-w-0 overflow-hidden rounded-2xl border">
+            <CinematicCore />
             <picture>
               <source media="(min-width: 1024px)" srcSet="/fotos/estacao-trabalho-desktop.webp" type="image/webp" />
               <source srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
@@ -139,7 +141,7 @@ export const HeroTriagem = () => {
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="aspect-[16/9] w-full object-cover object-[65%_center] lg:aspect-[4/3]"
+                className="aspect-[2/1] w-full object-cover object-[65%_center]"
               />
             </picture>
             <figcaption className="oti-home-entry__caption flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t px-4 py-3 text-sm">
