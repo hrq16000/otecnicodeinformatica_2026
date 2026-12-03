@@ -1,3 +1,4 @@
+import { commercialConfig } from "@/lib/config/commercial";
 import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import type { ServicoBairroData } from "@/pages/servico-bairro/ServicoBairroTemplate";
 
@@ -262,8 +263,8 @@ export function buildWifiBairroData(bairroSlug: string): ServicoBairroData {
   const isIndex = b.indexable !== false;
   const narrativa = b.narrativaLocal ? ` ${b.narrativaLocal}` : "";
   return {
-    metaTitle: `Configuração de Wi-Fi no ${b.nome}, Curitiba a partir de R$ 99,99 | O Técnico de Informática`,
-    metaDescription: `Instalação e configuração de Wi-Fi, mesh e roteadores no ${b.nome}, Curitiba. Atendimento presencial, valor do atendimento pelo WhatsApp e valor mínimo de R$ 99,99.`,
+    metaTitle: `Configuração de Wi-Fi no ${b.nome}, Curitiba | O Técnico de Informática`,
+    metaDescription: `Instalação e configuração de Wi-Fi, mesh e roteadores no ${b.nome}, Curitiba. Atendimento presencial, valor confirmado na triagem.`,
     servico: "Configuração de Wi-Fi",
     servicoSlug: "redes-wifi",
     bairro: b.nome,
@@ -273,7 +274,7 @@ export function buildWifiBairroData(bairroSlug: string): ServicoBairroData {
     indexable: isIndex,
     h1: `Configuração de Wi-Fi no ${b.nome}, Curitiba`,
     subtitulo: `Sinal estável em toda a casa ou escritório — ${b.tempoAtendimento}.`,
-    precoBase: "R$ 99,99",
+    precoBase: commercialConfig.presentialVisit.startingPriceLabel,
     precoDescricao: "Valor mínimo da visita técnica. Serviços mais complexos recebem valor do atendimento próprio.",
     descricaoLonga: `${b.descricaoLocal}${narrativa} Configuramos roteadores, repetidores e sistemas mesh, otimizamos canais 2,4/5 GHz e organizamos cabeamento quando necessário — sempre com aprovação prévia pelo WhatsApp.`,
 
@@ -325,7 +326,7 @@ export function buildTvBairroData(bairroSlug: string): ServicoBairroData {
     indexable: isIndex,
     h1: `Conserto de Smart TV no ${b.nome}, Curitiba`,
     subtitulo: `Reparo de placa, fonte, backlight e troca de tela com coleta e entrega no ${b.nome}.`,
-    precoBase: "R$ 299,99",
+    precoBase: commercialConfig.collection.minimumLabel,
     precoDescricao: "Taxa mínima de coleta e entrega. O reparo em si é informado por escrito após diagnóstico em bancada.",
     descricaoLonga: `${b.descricaoLocal}${narrativa} Coletamos a TV no seu endereço, executamos o diagnóstico em bancada com equipamento profissional (multímetro, câmera térmica, estação de solda SMD) e devolvemos a TV testada, com garantia formal.`,
 
@@ -345,7 +346,7 @@ export function buildTvBairroData(bairroSlug: string): ServicoBairroData {
       { titulo: "Reparo e devolução", descricao: `Executamos o reparo e devolvemos a TV testada no ${b.nome}, com garantia.` },
     ],
     faq: [
-      { pergunta: `Vocês coletam TV no ${b.nome}?`, resposta: `Sim. Coletamos com transporte adequado, próximo a ${b.pontosReferencia.slice(0, 2).join(" e ")}. A taxa mínima é R$ 299,99 e cobre retirada, transporte e diagnóstico.` },
+      { pergunta: `Vocês coletam TV no ${b.nome}?`, resposta: `Sim. Coletamos com transporte adequado, próximo a ${b.pontosReferencia.slice(0, 2).join(" e ")}. ${commercialConfig.policies.coleta}` },
       { pergunta: "Como saber se vale a pena consertar?", resposta: "TVs de 40\" ou maiores, com menos de 5 anos e marcas boas (Samsung, LG, Sony) geralmente compensam. Painel LCD trincado raramente compensa — orientamos com transparência antes da coleta." },
       { pergunta: "O que fazer antes de solicitar coleta?", resposta: "Teste em uma tomada diferente sem estabilizador, desconecte cabos HDMI/USB, ligue no botão do painel (não só no controle) e anote se o LED de standby acende. Isso ajuda a pré-diagnosticar." },
       { pergunta: "Qual o prazo?", resposta: "O prazo padrão é de 3 a 10 dias úteis conforme a disponibilidade de peças. Informamos o prazo estimado junto do valor do serviço." },

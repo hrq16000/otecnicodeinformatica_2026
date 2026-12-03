@@ -37,7 +37,7 @@ const comoTrabalhamos = [
 const naoPrometemos = [
   "Não prometemos preço fechado universal por telefone — o valor depende da avaliação real.",
   "Não garantimos recuperação de dados: é sempre uma tentativa que depende do estado da mídia.",
-  "Não garantimos tempo fixo de chegada — combinamos horário e logística conforme a agenda.",
+  "Não garantimos tempo fixo de chegada — a operação própria atende Curitiba e Região Metropolitana conforme agenda e deslocamento; em outras localidades, suporte remoto compatível ou encaminhamento a parceiros depende de confirmação.",
   "Não usamos avaliações falsas, número de estrelas inventado nem depoimentos fictícios.",
   "Não mantemos equipe fixa nem endereço comercial anunciado em cada cidade.",
 ];

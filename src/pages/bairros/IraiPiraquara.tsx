@@ -5,7 +5,7 @@ const data = {
   slug: "irai-piraquara",
   cidade: "Piraquara",
   metaTitle: "Técnico de Informática no Iraí | Piraquara | O Técnico de Informática",
-  metaDescription: "Técnico de informática no Iraí, Piraquara. Atendimento a domicílio com diagnóstico no local. Formatação, conserto de notebook, redes Wi-Fi. a partir de R$ 99,99.",
+  metaDescription: "Técnico de informática no Iraí, Piraquara. Atendimento a domicílio com diagnóstico no local. Formatação, conserto de notebook, redes Wi-Fi. Consulte modalidade e agenda.",
   h1: "Técnico de Informática no Iraí – Piraquara",
   subtitulo: "Atendimento profissional a domicílio no Iraí. Diagnóstico, reparo e suporte técnico com garantia.",
   descricaoLonga: `Iraí é uma região de Piraquara com perfil residencial. Nosso técnico atende a domicílio com diagnóstico profissional e serviços completos de manutenção de computadores e notebooks. Formatação, conserto, upgrade e suporte técnico com garantia.`,
