@@ -295,6 +295,17 @@ test("SSR consent dialog geometry survives late CSS preflight", async ({ page })
   const response = await page.request.get("/bairros/agua-verde");
   expect(response.ok()).toBe(true);
   const html = await response.text();
+  const stylesheetHrefs = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return [...doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map((link) => link.getAttribute("href") ?? "");
+  }, html);
+  const origin = new URL(response.url()).origin;
+  const stylesheets = await Promise.all(stylesheetHrefs.filter(href => href && new URL(href, origin).origin === origin).map(async href => {
+    const css = await page.request.get(new URL(href, origin).href);
+    expect(css.ok()).toBe(true);
+    return css.text();
+  }));
+  expect(stylesheets.length).toBeGreaterThan(0);
   const markup = await page.evaluate((source) => {
     const doc = new DOMParser().parseFromString(source, "text/html");
     return doc.querySelector('[role="dialog"][aria-label="Aviso de privacidade e cookies"]')?.outerHTML;
@@ -314,5 +325,38 @@ test("SSR consent dialog geometry survives late CSS preflight", async ({ page })
     await page.addStyleTag({ content: preflight });
     const after = await rects();
     expect(after, `dialog and control geometry at ${width}px`).toEqual(before);
+    for (const css of stylesheets) await page.addStyleTag({ content: css });
+    expect(await rects(), `dialog geometry with actual SSR CSS at ${width}px`).toEqual(before);
+  }
+});
+
+// The campaign stylesheet must arrive in the document, not after JS hydration.
+// The licensed photo is editorial and reserves its own geometry below the form.
+test.describe("Campaign SSR without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  for (const width of [390, 768, 1440]) {
+    test(`campaign triage and photo preserve SSR geometry at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      const response = await page.goto("/oferta-suporte-curitiba?campanha=notebook&utm_source=qa&utm_medium=ci&utm_campaign=campaign_ssr_geometry");
+      expect(response?.status()).toBe(200);
+      const quick = page.locator(".oti-quick");
+      await expect(quick).toBeVisible();
+      await expect(quick).toHaveCSS("background-color", "rgb(12, 38, 48)");
+      await expect(quick.locator(".oti-quick__options").first()).toHaveCSS("display", "grid");
+      const fieldset = quick.locator("fieldset").first();
+      await expect(fieldset).toBeDisabled();
+      const image = page.locator(".oti-campaign-hero aside picture img");
+      await expect(image).toHaveCount(1);
+      await expect(image).toHaveAttribute("loading", "lazy");
+      await expect(image).toHaveAttribute("fetchpriority", "low");
+      await expect(image).toHaveAttribute("width", "960");
+      await expect(image).toHaveAttribute("height", "720");
+      const frame = await image.locator("..").boundingBox();
+      expect(frame).not.toBeNull();
+      expect(frame!.height).toBeLessThan(frame!.width);
+      if (width < 1024) expect(frame!.y).toBeGreaterThan(844);
+      await expect(page.locator("figure > figcaption a").first()).toHaveAttribute("href", /^https?:\/\//);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+    });
   }
 });

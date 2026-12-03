@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CircuitBoard, ShieldCheck } from "lucide-react";
 import { CAMPAIGNS, DEVICES, SYMPTOMS, campaignSelection, type CampaignId, type DeviceId, type SymptomId } from "./campaignModel";
-import "./cinematic.css";
 
 export function CampaignQuickEntry({ campaign }: { campaign: CampaignId }) {
   const [hydrated, setHydrated] = useState(false);

@@ -178,23 +178,7 @@ function OfertaSuporteCuritiba() {
       <main>
         <figure className="m-0">
           <section className="oti-campaign-hero relative isolate overflow-hidden text-white" data-accent={variant.accent} data-campaign={campaign}>
-            <picture className="absolute inset-0 -z-20 block h-full w-full">
-              <source
-                media="(max-width: 640px)"
-                srcSet="/fotos/bancada-tecnica-mobile.webp"
-                type="image/webp"
-              />
-              <img
-                src="/fotos/bancada-tecnica.jpg"
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55"
-              />
-            </picture>
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06111c] via-[#071521]/90 to-[#071521]/65" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06111c] via-[#071521] to-[#12353d]" />
             <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.22),transparent_48%)]" />
 
             <div className="oti-campaign-radar" aria-hidden="true" />
@@ -254,7 +238,7 @@ function OfertaSuporteCuritiba() {
                 </div>
               </div>
 
-              <aside className="relative mx-auto w-full max-w-xl rounded-[1.75rem] border border-white/20 bg-[#071521]/75 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-7">
+              <aside className="relative mx-auto w-full max-w-xl rounded-[1.75rem] border border-white/20 bg-[#071521] p-5 shadow-2xl shadow-black/30 sm:p-7">
                 <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-5">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">
@@ -312,6 +296,22 @@ function OfertaSuporteCuritiba() {
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                   Nenhum serviço começa sem confirmação do escopo e sua aprovação do valor.
                 </p>
+                {/* Foto editorial preservada, sem ocupar toda a altura do hero
+                    ou concorrer pela prioridade de LCP da triagem. */}
+                <picture className="mt-5 block aspect-[16/9] overflow-hidden rounded-xl border border-white/15">
+                  <source media="(max-width: 1023px)" srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
+                  <img
+                    src="/fotos/bancada-tecnica.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                    className="block h-full w-full object-cover object-center"
+                  />
+                </picture>
               </aside>
             </div>
           </section>

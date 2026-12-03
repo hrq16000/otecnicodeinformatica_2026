@@ -66,7 +66,14 @@ export const ConsentBanner = () => {
     boxSizing: "border-box",
     margin: 0,
     fontFamily: "inherit",
-    lineHeight: "inherit",
+    fontStyle: "normal",
+    fontVariant: "normal",
+    letterSpacing: "normal",
+    textAlign: "center",
+    textTransform: "none",
+    appearance: "none",
+    whiteSpace: "nowrap",
+    lineHeight: "1.4",
     minHeight: 44,
     padding: "0 16px",
     borderRadius: 10,
@@ -103,11 +110,19 @@ export const ConsentBanner = () => {
         border: "1px solid rgba(255,255,255,.12)",
         fontFamily: "system-ui, sans-serif",
         fontSize: "12.5px",
+        fontWeight: 400,
+        fontStyle: "normal",
+        fontVariant: "normal",
+        letterSpacing: "normal",
+        wordSpacing: "normal",
+        textTransform: "none",
+        overflowWrap: "break-word",
+        WebkitTextSizeAdjust: "100%",
         lineHeight: 1.4,
       }}
     >
       <p style={{ margin: 0 }}>
-        Usamos <strong>cookies opcionais</strong> de análise e anúncios.
+        Usamos <strong style={{ fontWeight: 700 }}>cookies opcionais</strong> de análise e anúncios.
       </p>
       <p style={{ margin: "4px 0 8px" }}>
         Mesmo sem aceitá-los, o site registra diretamente dados técnicos mínimos das interações no
@@ -142,7 +157,14 @@ export const ConsentBanner = () => {
             boxSizing: "border-box",
             margin: 0,
             fontFamily: "inherit",
-            lineHeight: "inherit",
+            fontStyle: "normal",
+            fontVariant: "normal",
+            letterSpacing: "normal",
+            textAlign: "center",
+            textTransform: "none",
+            appearance: "none",
+            whiteSpace: "nowrap",
+            lineHeight: "1.4",
             minHeight: 44,
             padding: "0 16px",
             borderRadius: 10,

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import "./cinematic.css";
 
 /** Native 3D projection on a bounded 2D canvas. Static SVG is the initial SSR
  * artwork and the reduced-motion/touch fallback. No perpetual render loop. */

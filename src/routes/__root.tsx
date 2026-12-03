@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import appCss from "../styles.css?url";
+import cinematicCss from "../components/cinematic/cinematic.css?url&no-inline";
 import { OS_PREHYDRATION_SCRIPT } from "@/lib/os/osPrehydration";
 
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
@@ -137,6 +138,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      // CSS editorial pequeno e escopado: a triagem da campanha precisa da
+      // mesma geometria no SSR, antes de baixar/hidratar os chunks de rota.
+      { rel: "stylesheet", href: cinematicCss },
       // O cabeçalho usa logo-dark.webp e já o solicita no HTML SSR.
       // Não pré-carregar logo.webp: duplicava 37 KB antes do LCP da Home.
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },

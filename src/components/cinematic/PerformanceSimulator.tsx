@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Activity, Gauge, Thermometer } from "lucide-react";
-import "./cinematic.css";
 
 const EXAMPLES = [
   { name: "Fluidez do jogo", unit: "FPS", before: 45, after: 60, max: 75, Icon: Gauge },
