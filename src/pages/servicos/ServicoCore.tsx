@@ -22,6 +22,7 @@ import { SERVICOS_LOCAL } from "@/lib/servicosLocal";
 import { visualDoServico } from "@/lib/servicoVisual3q";
 import { visualEmpresarial } from "@/lib/servicoVisual3r";
 import { siteConfig } from "@/lib/siteConfig";
+import { commercialConfig } from "@/lib/config/commercial";
 
 
 /**
@@ -53,6 +54,22 @@ const ServicoCore = ({ slug }: { slug: keyof typeof SERVICOS_CORE }) => {
       </>
     ) : slug === "montagem-de-pc" ? (
       <>
+        <section aria-labelledby="montagem-valores" className="border-y border-border bg-secondary/40 py-10">
+          <div className="container mx-auto max-w-5xl">
+            <h2 id="montagem-valores" className="text-2xl font-heading font-bold">Valores iniciais de montagem</h2>
+            <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-card p-5">
+                <dt className="font-semibold">Montagem convencional simples</dt>
+                <dd className="mt-2 text-2xl font-bold text-foreground">A partir de {commercialConfig.assembly.conventional.priceLabel}</dd>
+              </div>
+              <div className="rounded-xl border border-border bg-card p-5">
+                <dt className="font-semibold">Montagem gamer</dt>
+                <dd className="mt-2 text-2xl font-bold text-foreground">A partir de {commercialConfig.assembly.gamer.priceLabel}</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-sm text-muted-foreground">Valores de referência de mão de obra, não de um computador completo. Peças, deslocamento e adicionais dependem do escopo e do orçamento aprovado. {commercialConfig.pricingDisclaimer}</p>
+          </div>
+        </section>
         <WorkstationSection />
         <MontagemWizard />
       </>
