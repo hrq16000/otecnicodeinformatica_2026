@@ -829,7 +829,7 @@ export function loadPersisted(key: string): TriageAnswers | null {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistShape>;
       if (parsed && parsed.version === TRIAGE_VERSION && isPlainObject(parsed.answers)) {
-        const restored = normalizeAnswers(parsed.answers);
+        const restored = canonicalPersistedAnswers(normalizeAnswers(parsed.answers));
         persist(key, restored); // remove legacy private payload from storage
         return restored;
       }
@@ -854,7 +854,7 @@ function migrateFromLegacy(currentKey: string): TriageAnswers | null {
       try {
         const parsed = JSON.parse(raw) as Partial<PersistShape>;
         const answers = isPlainObject(parsed?.answers) ? parsed.answers : parsed;
-        const candidate = migrateLegacyAnswers(answers);
+        const candidate = canonicalPersistedAnswers(migrateLegacyAnswers(answers));
         const hasContent =
           !!candidate.equipment ||
           !!candidate.symptom ||
@@ -871,8 +871,7 @@ function migrateFromLegacy(currentKey: string): TriageAnswers | null {
 }
 
 
-export function persist(key: string, answers: TriageAnswers): void {
-  try {
+function canonicalPersistedAnswers(answers: TriageAnswers): TriageAnswers {
     const fields = Object.fromEntries([...getIdentityFields(answers), ...getDetailsFields(answers)]
       .filter(f => f.options && f.id !== "symptom" && (f.type === "multi" ? (answers.fields[f.id] ?? "").split(",") : [answers.fields[f.id]]).every(v => f.options?.some(o => o.value === v)))
       .flatMap(f => answers.fields[f.id] ? [[f.id, answers.fields[f.id]]] : []));
@@ -881,12 +880,17 @@ export function persist(key: string, answers: TriageAnswers): void {
       .flatMap(f => answers.business[f.id] ? [[f.id, answers.business[f.id]]] : []));
     const eq = getEquipment(answers.equipment);
     const symptom = eq?.symptomField.options?.some(o => o.value === answers.symptom) ? answers.symptom : null;
-    const payload: PersistShape = { version: TRIAGE_VERSION, answers: {
+    return {
       ...EMPTY_ANSWERS, customerType: answers.customerType, equipment: answers.equipment, symptom, urgency: answers.urgency,
       fields, business,
       // Review, logistics and legal acceptance are session-local.
       termsAccepted: {},
-    } };
+    };
+}
+
+export function persist(key: string, answers: TriageAnswers): void {
+  try {
+    const payload: PersistShape = { version: TRIAGE_VERSION, answers: canonicalPersistedAnswers(answers) };
     sessionStorage.setItem(key, JSON.stringify(payload));
   } catch {
     /* noop */

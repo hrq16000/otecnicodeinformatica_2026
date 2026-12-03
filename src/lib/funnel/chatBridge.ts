@@ -1,15 +1,15 @@
 import { SERVICOS_IA, type DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
 import { resolveEntry, type FlatExtraction } from "./entryExtraction";
 import { sanitizeChatTranscript } from "./entryPrivacy";
-import { parsePrivateAddress, validateEntryLocality } from "../geoContext";
+import { parseExplicitLocality, parsePrivateAddress, validateEntryLocality } from "../geoContext";
 import type { ConversationalEntry, EntryOrigin, EntryPrivateAddress, EntryProvenance } from "./entryContract";
 import type { TriagePreset } from "@/lib/triagePreset";
 import {
-  EQUIPMENTS, URGENCY_OPTIONS, getEquipment, type Field, type TriageAnswers,
+  EQUIPMENTS, URGENCY_OPTIONS, EMPTY_ANSWERS, getEquipment, type Field, type TriageAnswers,
 } from "./triageConfig";
 import {
   getDetailsFields, getIdentityFields, getSteps, normalizeAnswers,
-  resetForEquipment, resetForSymptom, resetForCustomerType, resetBusinessDependents, getBusinessNeedFields, getBusinessContextFields, getBusinessModalityFields, determineServiceRoute, validateStep,
+  resetForEquipment, resetForSymptom, resetForCustomerType, resetBusinessDependents, getBusinessNeedFields, getBusinessContextFields, getBusinessModalityFields, determineServiceRoute, validateStep, getEventField,
 } from "./triageMachine";
 
 export const CHAT_LOCATION = "home_diagnostico_ia";
@@ -79,36 +79,78 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
   const dto = extraction.entrada?.version === 1 ? extraction.entrada : undefined;
   const t = dto?.technical;
   const model: FlatExtraction = {
-    equipment: bounded(t?.equipment ?? extraction.equipment, 80),
-    symptom: bounded(t?.symptom ?? extraction.symptom, 80),
-    liga: bounded(t?.fields?.liga ?? extraction.fields?.liga, 80),
-    tipo: bounded(t?.fields?.tipo ?? extraction.fields?.tipo, 80),
-    urgencia: bounded(t?.estimatedUrgency ?? extraction.estimatedUrgency, 20),
-    servicoSlug: validCategory(t?.category ?? extraction.category) ? String(t?.category ?? extraction.category) : undefined,
+    equipment: bounded(t ? t.equipment : extraction.equipment, 80),
+    symptom: bounded(t ? t.symptom : extraction.symptom, 80),
+    liga: bounded(t ? t.fields?.liga : extraction.fields?.liga, 80),
+    tipo: bounded(t ? t.fields?.tipo : extraction.fields?.tipo, 80),
+    urgencia: bounded(t ? t.estimatedUrgency : extraction.estimatedUrgency, 20),
+    servicoSlug: validCategory(t ? t.category : extraction.category) ? String(t ? t.category : extraction.category) : undefined,
     businessIntent: bounded(t?.business?.["biz-intent"], 80),
     businessEngagement: bounded(t?.business?.["biz-engagement"], 80),
   };
-  const confirmed: FlatExtraction = {};
+  // A v1 dossier is the handoff boundary (including edits/cleared fields).
+  // Do not re-extract its original relato: that would undo corrections made
+  // in the consumer. Revalidate all structured selections against the catalog.
+  const selected: FlatExtraction = {};
   if (dto && t) {
-    for (const [key, path] of [["equipment","equipment"],["symptom","symptom"],["liga","fields.liga"],["tipo","fields.tipo"],["urgencia","estimatedUrgency"],["servicoSlug","category"]] as const) {
-      if (dto.provenance?.[path]?.confirmed && dto.provenance[path]?.source === "confirmed") confirmed[key] = model[key];
-    }
-    if (dto.provenance?.customerType?.source === "confirmed") confirmed.customerType = t.customerType;
-    if (dto.provenance?.urgency?.source === "confirmed") confirmed.urgency = t.urgency;
-    if (dto.provenance?.["business.biz-intent"]?.source === "confirmed") confirmed.businessIntent = model.businessIntent;
-    if (dto.provenance?.["business.biz-engagement"]?.source === "confirmed") confirmed.businessEngagement = model.businessEngagement;
+    if (t.customerType === "business" || t.customerType === "residential") selected.customerType = t.customerType;
+    if (URGENCY_OPTIONS.some(o => o.value === t.urgency)) selected.urgency = t.urgency;
   }
-  const entry = resolveEntry(raw, confirmed, model, dto?.status ?? "local", dto?.questionsAsked ?? 0);
-  // Preserve trusted canonical DTO provenance for equal, validated fields;
-  // never treat arbitrary model free text as a manual edit.
-  if (dto && t) {
-    for (const [key, origin] of Object.entries(dto.provenance ?? {})) {
-      if (origin && ["explicit", "ai", "route", "derived"].includes(origin.source) &&
-          entry.provenance[key]?.source !== "explicit") entry.provenance[key] = { source: origin.source, confirmed: false };
+  const entry = resolveEntry(dto && t ? "" : raw, selected, model, dto?.status ?? "local", dto?.questionsAsked ?? 0);
+  if (!t) {
+    if (!entry.technical.customerType && (extraction.customerType === "business" || extraction.customerType === "residential")) {
+      entry.technical.customerType = extraction.customerType;
+      if (extraction.customerType === "business") {
+        entry.technical = { customerType: "business", fields: {}, business: {}, urgency: entry.technical.urgency, estimatedUrgency: entry.technical.estimatedUrgency };
+        for (const key of Object.keys(entry.provenance)) if (["equipment", "symptom", "category", "problem", "purpose", "modality", "functioning"].includes(key) || key.startsWith("fields.")) delete entry.provenance[key];
+      }
+      entry.provenance.customerType = { source: "ai", confirmed: false };
     }
-    if (!entry.locality && !entry.localityPending && dto.locality &&
-        ["explicit", "confirmed"].includes(dto.provenance?.["locality.city"]?.source ?? "")) {
-      entry.locality = validateEntryLocality(dto.locality);
+    if (!entry.technical.urgency && URGENCY_OPTIONS.some(o => o.value === extraction.urgency)) {
+      entry.technical.urgency = extraction.urgency as typeof entry.technical.urgency;
+      entry.provenance.urgency = { source: "ai", confirmed: false };
+    }
+  }
+  if (dto && t) {
+    const validOrigins = ["confirmed", "explicit", "ai", "route", "default", "derived"];
+    // Restore provenance only for validated, matching values. Derived fields
+    // (problem/purpose/route) are recomputed, not copied from the consumer.
+    const dtoValues: Record<string, unknown> = {
+      equipment: t.equipment, symptom: t.symptom, customerType: t.customerType,
+      urgency: t.urgency, estimatedUrgency: t.estimatedUrgency, category: t.category,
+      ...Object.fromEntries(Object.entries(t.fields ?? {}).map(([key, value]) => [`fields.${key}`, value])),
+      ...Object.fromEntries(Object.entries(t.business ?? {}).map(([key, value]) => [`business.${key}`, value])),
+    };
+    const actual: Record<string, unknown> = {
+      equipment: entry.technical.equipment, symptom: entry.technical.symptom, customerType: entry.technical.customerType,
+      urgency: entry.technical.urgency, estimatedUrgency: entry.technical.estimatedUrgency, category: entry.technical.category,
+      ...Object.fromEntries(Object.entries(entry.technical.fields).map(([key, value]) => [`fields.${key}`, value])),
+      ...Object.fromEntries(Object.entries(entry.technical.business).map(([key, value]) => [`business.${key}`, value])),
+    };
+    for (const [key, value] of Object.entries(actual)) {
+      const origin = dto.provenance?.[key];
+      if (value !== undefined && value === dtoValues[key] && origin && validOrigins.includes(origin.source)) {
+        entry.provenance[key] = { source: origin.source, confirmed: origin.source === "confirmed" && origin.confirmed === true };
+      } else if (value !== undefined && entry.provenance[key]?.source === "confirmed") {
+        entry.provenance[key] = { source: "explicit", confirmed: false };
+      }
+    }
+    if (entry.technical.purpose) entry.provenance.purpose = entry.provenance[entry.technical.customerType === "business" ? "business.biz-intent" : "symptom"];
+    if (entry.technical.functioning) entry.provenance.functioning = entry.provenance["fields.liga"];
+    const validatedLocality = validateEntryLocality(dto.locality);
+    const localityOrigin = dto.provenance?.["locality.city"];
+    entry.localityPending = dto.localityPending === true ||
+      Boolean(dto.locality && (!validatedLocality || !localityOrigin || !["explicit", "confirmed"].includes(localityOrigin.source)));
+    if (validatedLocality && !entry.localityPending && localityOrigin) {
+      entry.locality = validatedLocality;
+      for (const key of ["city", "uf", "ibge", "neighborhood"] as const) {
+        if (!validatedLocality[key]) continue;
+        const origin = dto.provenance?.[`locality.${key}`] ?? localityOrigin;
+        entry.provenance[`locality.${key}`] = {
+          source: origin.source === "confirmed" && origin.confirmed ? "confirmed" : key === "city" || key === "neighborhood" ? "explicit" : "derived",
+          confirmed: origin.source === "confirmed" && origin.confirmed === true,
+        };
+      }
     }
   }
   // Existing browser adapters may pass explicit choices; catalog checks are
@@ -119,33 +161,39 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
   const inputFields: Record<string, unknown> = {};
   for (const field of knownFields) {
     if (!field.options) continue;
-    const value = allowed(field, tech.fields[field.id] ?? t?.fields?.[field.id] ?? extraction.fields?.[field.id]);
+    const value = allowed(field, tech.fields[field.id] ?? (t ? (t.equipment === tech.equipment ? t.fields?.[field.id] : undefined) : !extraction.equipment || extraction.equipment === tech.equipment ? extraction.fields?.[field.id] : undefined));
     if (value) inputFields[field.id] = value;
   }
   for (const field of ["__event"] as const) {
-    const eventValue = tech.fields[field] ?? t?.fields?.[field] ?? extraction.fields?.[field];
-    if (typeof eventValue === "string" && /^[a-z-]{1,20}$/.test(eventValue)) inputFields[field] = eventValue;
+    const eventValue = tech.fields[field] ?? (t ? t.equipment === tech.equipment && t.symptom === tech.symptom ? t.fields?.[field] : undefined : !extraction.symptom || extraction.symptom === tech.symptom ? extraction.fields?.[field] : undefined);
+    if (typeof eventValue === "string" && getEventField({ ...EMPTY_ANSWERS, equipment: tech.equipment ?? null, symptom: tech.symptom ?? null, fields: tech.fields })?.options?.some(o => o.value === eventValue)) {
+      inputFields[field] = eventValue;
+      if (t && dto?.provenance?.["fields.__event"]?.confirmed) entry.provenance["fields.__event"] = { source: "confirmed", confirmed: true };
+    }
   }
   if (entry.locality) inputFields.bairro = entry.locality.label;
   delete inputFields.nome;
   const description = sanitizeChatTranscript(raw);
+  const reportedLocation = parseExplicitLocality(raw);
+  const addressMatches = !reportedLocation.localityPending && (!reportedLocation.locality || reportedLocation.locality.label === entry.locality?.label);
   return {
-    customerType: tech.customerType ?? t?.customerType ?? extraction.customerType,
+    customerType: t ? tech.customerType : tech.customerType ?? extraction.customerType,
     equipment: tech.equipment,
     symptom: tech.symptom,
     fields: inputFields,
-    urgency: tech.urgency ?? t?.urgency ?? extraction.urgency,
+    urgency: t ? tech.urgency : tech.urgency ?? extraction.urgency,
     description,
     diagnosis: validCategory(tech.category ?? extraction.category) ? SERVICOS_IA[(tech.category ?? extraction.category) as keyof typeof SERVICOS_IA]
       : sanitizeChatTranscript(extraction.diagnosis, 200),
-    category: validCategory(tech.category ?? extraction.category) ? tech.category ?? extraction.category : undefined,
-    estimatedUrgency: tech.estimatedUrgency ?? extraction.estimatedUrgency,
+    category: validCategory(tech.category ?? (!t ? extraction.category : undefined)) ? tech.category ?? extraction.category : undefined,
+    estimatedUrgency: t ? tech.estimatedUrgency : tech.estimatedUrgency ?? extraction.estimatedUrgency,
     entrada: { ...entry, technical: { ...tech,
-      customerType: tech.customerType ?? (t?.customerType === "business" || t?.customerType === "residential" ? t.customerType : undefined),
-      business: Object.fromEntries(Object.entries({ ...t?.business, ...tech.business }).filter(([key,value]) =>
+      fields: Object.fromEntries(Object.entries(inputFields).filter(([key, value]) => key !== "bairro" && typeof value === "string")) as Record<string, string>,
+      customerType: tech.customerType,
+      business: Object.fromEntries(Object.entries(tech.business).filter(([key,value]) =>
         [...getBusinessNeedFields(EMPTY_ANSWERS), ...getBusinessContextFields(EMPTY_ANSWERS)].some(f => f.id === key && f.options && allowed(f,value)))),
     } },
-    privateAddress: entry.locality && !entry.localityPending ? parsePrivateAddress(raw, tech.modality) ?? extraction.privateAddress : undefined,
+    privateAddress: entry.locality && !entry.localityPending && addressMatches && (tech.modality === "visita" || tech.modality === "coleta") ? parsePrivateAddress(raw, tech.modality) ?? extraction.privateAddress : undefined,
   };
 }
 
@@ -278,7 +326,7 @@ export function applyChatExtraction(
   for (const key of Object.keys(provenance)) if (!(key in values)) delete provenance[key];
   for (const [key, value] of Object.entries(values)) {
     provenance[key] ??= { source: "confirmed", confirmed: true };
-    if (!provenance[key]?.confirmed && !["fields.nome","fields.bairro","fields.private-address","business.biz-descricao"].includes(key)) {
+    if (!provenance[key]?.confirmed && !["fields.nome","fields.private-address","business.biz-descricao"].includes(key)) {
       suggested[key] = value;
     }
   }
@@ -286,12 +334,18 @@ export function applyChatExtraction(
 }
 
 /** LocalidadeInput adapter, separate from technical/AI extraction. */
-export function applyEntryLocation(answers: TriageAnswers, extraction: ChatExtraction): TriageAnswers {
+export function applyEntryLocation(answers: TriageAnswers, extraction: ChatExtraction, options: MergeOptions = {}): TriageAnswers {
   const entry = enrichChat(extraction);
   const location = validateEntryLocality(entry.entrada?.locality);
   if (!location || entry.entrada?.localityPending) return answers;
-  if (answers.fields.bairro && answers.fields.bairro !== location.label) return answers;
+  const oldLocation = answers.fields.bairro;
+  const changed = Boolean(oldLocation && oldLocation !== location.label);
+  const previous = options.provenance?.["fields.bairro"];
+  const incoming: EntryOrigin = entry.entrada?.provenance?.["locality.city"] ?? { source: "explicit", confirmed: false };
+  if (changed && (!previous || previous.confirmed || options.suggested?.["fields.bairro"] !== oldLocation || priority[incoming.source] < priority[previous.source])) return answers;
   const fields: Record<string, string> = { ...answers.fields, bairro: location.label };
+  // An earlier address is not evidence for the newly selected region.
+  if (changed) delete fields["private-address"];
   const address = entry.privateAddress;
   const route = determineServiceRoute(answers);
   if (entry.entrada?.technical.modality && !fields["private-address"] && address && (route === "visita" || route === "coleta") &&

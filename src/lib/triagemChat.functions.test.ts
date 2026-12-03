@@ -193,7 +193,7 @@ describe("triagemChat, com gateway inteiramente mockado", () => {
       mocks.streamText.mockReturnValue({
         output: Promise.resolve(model(extracao)),
       });
-      const result = await invoke("descrição sintética");
+      const result = await invoke("problema de descrição sintética");
       expect(result).toMatchObject({ pronto: true, proximaPergunta: null, extracao: {}, entrada: { status: "invalid-response" } });
     },
   );
@@ -304,4 +304,15 @@ describe("F1: dossiê versionado e minimização", () => {
     expect(result).toMatchObject({ pronto: true, extracao: { liga: "liga-normal", modalidade: "visita" }, entrada: { provenance: { "fields.liga": { source: "confirmed", confirmed: true } } } });
     expect(mocks.streamText).not.toHaveBeenCalled();
   });
+});
+
+it("preserva confirmação de funcionamento mesmo após outra resposta", async () => {
+  const result = await triagemChat({ data: { mensagens: [
+    user("computador lento"), assistant("O computador liga normalmente?"), user("Sim"),
+    assistant("O problema impede você de usar o equipamento?"), user("Preciso nesta semana"),
+  ], known: {} } });
+  expect(result).toMatchObject({ pronto: true, proximaPergunta: null, entrada: {
+    questionsAsked: 2, technical: { functioning: "liga-normal", urgency: "semana" },
+    provenance: { "fields.liga": { source: "confirmed", confirmed: true } },
+  } });
 });

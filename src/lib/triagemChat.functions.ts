@@ -258,13 +258,18 @@ function finish(data: TriagemChatInput, model: FlatExtraction = {}, status: Entr
   const description = data.mensagens.filter(m => m.role === "user").map(m => m.content).join("\n");
   const asked = data.mensagens.filter(m => m.role === "assistant");
   const known = { ...data.known };
-  // Answers to the exact canonical question are confirmations, not a model guess.
-  const previous = data.mensagens.at(-2);
-  const last = data.mensagens.at(-1);
-  if (!known.liga && previous?.role === "assistant" && previous.content === Questions.liga && last) {
-    const reply = technicalPrompt(last.content);
-    if (["sim", "liga normalmente", "sim liga normalmente"].includes(reply)) known.liga = "liga-normal";
-    if (["nao liga", "nao nao liga"].includes(reply)) known.liga = "nao-liga";
+  // Confirmations survive subsequent turns. A bare "não" to the question
+  // about normal start is ambiguous; it is not equivalent to no power.
+  for (let index = 1; index < data.mensagens.length; index++) {
+    const previous = data.mensagens[index - 1], reply = data.mensagens[index];
+    if (previous.role !== "assistant" || reply.role !== "user") continue;
+    if (previous.content === Questions.liga && !data.known.liga) {
+      const value = technicalPrompt(reply.content);
+      if (["sim", "liga normalmente", "sim liga normalmente"].includes(value)) known.liga = "liga-normal";
+      else if (["nao liga", "nao nao liga"].includes(value)) known.liga = "nao-liga";
+      else if (/\bliga (?:mas |e )?nao inicia\b/.test(value)) known.liga = "liga-nao-inicia";
+      else if (/\bliga (?:mas |e )?desliga\b/.test(value)) known.liga = "liga-desliga";
+    }
   }
   const entry = resolveEntry(description, known, model, status, Math.min(2, asked.length), data.preset as import("./triagePreset").TriagePreset | undefined);
   // Legacy known locality is accepted only as a canonical confirmed label.
@@ -315,7 +320,7 @@ export const triagemChat = createServerFn({ method: "POST" })
     // justify a paid call. Only unresolved classification reaches the gateway.
     const enough = t.customerType === "business" ||
       (t.equipment && t.symptom && t.symptom !== "outro" && t.estimatedUrgency);
-    if (enough || t.estimatedUrgency === "alta" && local.motivo === Reasons.danger) return local;
+    if (enough || t.estimatedUrgency === "alta" && local.motivo === Reasons.danger || !local.proximaPergunta || !data.mensagens.some(m => m.role === "user" && technicalPrompt(m.content))) return local;
     const key = process.env["LOVABLE_API_KEY"]?.trim();
     if (!key) return finish(data, {}, "unavailable");
 

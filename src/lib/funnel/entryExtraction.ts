@@ -1,6 +1,6 @@
 import { triage } from "../triage-engine.js";
 import { parseExplicitLocality } from "../geoContext";
-import { normalizeEntryText, technicalPrompt } from "./entryPrivacy";
+import { normalizeEntryText, technicalPrompt, sanitizeChatTranscript } from "./entryPrivacy";
 import { ENTRY_VERSION, type ConversationalEntry, type EntryProvenance, type EntrySource, type EntryStatus, type EntryTechnical } from "./entryContract";
 import { EQUIPMENTS, EMPTY_ANSWERS, getEquipment, BUSINESS_INTENT_OPTIONS, BUSINESS_ENGAGEMENT_OPTIONS,
   getBusinessModalityValues, URGENCY_OPTIONS, type EquipmentId, type TriageAnswers } from "./triageConfig";
@@ -80,7 +80,7 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
     ["sem-pressa", /\bsem pressa\b/],
   ]);
   // Numeric 72h cannot be confused with a phone/CEP: match a complete phrase.
-  const raw = normalizeEntryText(description);
+  const raw = normalizeEntryText(sanitizeChatTranscript(description, 7200));
   if (/\b(?:em|nas proximas|ate)\s+72\s*(?:h|horas)\b/.test(raw) && !data.urgency) data.urgency = "72h";
   if (data.customerType === "business" || knownCustomerType === "business") {
     data.businessIntent = match(text, [
@@ -188,7 +188,7 @@ export function resolveEntry(
         ["hoje", /\bhoje\b/], ["poucos-dias", /\bha poucos dias\b/], ["semanas", /\bha (?:algumas )?semanas\b/],
         ["meses", /\bha meses\b/], ["sempre", /\bsempre\b/], ["as-vezes", /\bas vezes\b/],
       ]);
-      if (eventValue && event?.options?.some(o => o.value === eventValue) && !/\bpreciso hoje\b/.test(text)) {
+      if (eventValue && event?.options?.some(o => o.value === eventValue) && !/\b(?:preciso|quero|atendimento|visita|coleta) (?:para |ate )?hoje\b/.test(text)) {
         fields.__event = eventValue;
         provenance["fields.__event"] = { source: "explicit", confirmed: false };
       }
@@ -197,7 +197,7 @@ export function resolveEntry(
         technical.modality = determineServiceRoute(a);
         provenance.modality = { source: "derived", confirmed: false };
       }
-      const category = pick("servicoSlug", v => typeof v === "string" && /^[a-z0-9-]+$/.test(v), "category", c =>
+      const category = pick("servicoSlug", v => /^[a-z0-9-]+$/.test(v), "category", c =>
         compatible(c) && (!c.value.symptom || c.value.symptom === technical.symptom));
       if (category) technical.category = category;
     }

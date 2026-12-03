@@ -11,10 +11,14 @@ describe("F1 parser — localidade determinística", () => {
     ["Curitiba, PR", "Curitiba, PR"],
     ["Batel, Curitiba", "Batel, Curitiba"],
     ["Moro em Curitiba. Bairro: Batel", "Batel, Curitiba"],
+    ["Bairro Alto, Curitiba", "Bairro Alto, Curitiba"],
+    ["Sou de Curitiba, PR", "Curitiba, PR"],
+    ["Moro em Curitiba, Rua Exemplo, 123.", "Curitiba, PR"],
   ])("%s", (text, label) => expect(parseExplicitLocality(text)).toMatchObject({ localityPending: false, locality: { label, uf: "PR" } }));
 
   it.each([
     "Moro em Campo Largo, PI",
+    "Curitiba, SP",
     "Moro no Batel, em Pinhais, PR",
     "Estou em Curitiba. Moro em Colombo",
     "Bairro: Centro",

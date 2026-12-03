@@ -585,9 +585,15 @@ export const WhatsAppFunnel = () => {
       });
       suggestedRef.current = applied.suggested;
       provenanceRef.current = applied.provenance;
-      const integrated = applyEntryLocation(applied.answers, chat);
-      if (integrated.fields.bairro && !applied.answers.fields.bairro) {
-        provenanceRef.current["fields.bairro"] = { source: "explicit", confirmed: false };
+      const integrated = applyEntryLocation(applied.answers, chat, { suggested: applied.suggested, provenance: applied.provenance });
+      if (integrated.fields.bairro && integrated.fields.bairro !== applied.answers.fields.bairro) {
+        const locationOrigin = chat.entrada?.provenance["locality.city"];
+        const origin = locationOrigin?.source === "confirmed" && locationOrigin.confirmed
+          ? { source: "confirmed" as const, confirmed: true }
+          : { source: "explicit" as const, confirmed: false };
+        provenanceRef.current["fields.bairro"] = origin;
+        if (!origin.confirmed) suggestedRef.current["fields.bairro"] = integrated.fields.bairro;
+        else delete suggestedRef.current["fields.bairro"];
       }
       if (integrated.fields["private-address"] && !applied.answers.fields["private-address"]) {
         provenanceRef.current["fields.private-address"] = { source: "explicit", confirmed: false };

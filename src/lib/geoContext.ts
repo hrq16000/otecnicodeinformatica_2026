@@ -196,7 +196,9 @@ const municipalityIds: Record<string, string> = {
 const cities = ["Curitiba", ...CIDADES_RMC_NOMES];
 const UFS = "ac al ap am ba ce df es go ma mt ms mg pa pb pr pe pi rj rn rs ro rr sc sp se to".split(" ");
 const localityNormalize = (value: string) => normalizeEntryText(value)
-  .replace(/\b(?:em|no|na|bairro|cidade|municipio|estado|uf)\b\s*/g, "")
+  .replace(/\b(?:em|no|na)\s+/g, " ")
+  .replace(/(?:^|[,/])\s*(?:cidade|municipio|estado|uf)\s+/g, " ")
+  .replace(/\bbairro\s+(?!alto(?:\s*[,/]|\s+curitiba\b|$))/g, "")
   .replace(/parana/g, "pr").replace(/[,/–-]/g, " ").replace(/\s+/g, " ").trim();
 const cityByName = (value: string) => cities.find(city => normalizeEntryText(city) === value);
 const neighborhoodByName = (value: string) =>
@@ -221,22 +223,22 @@ export function parseExplicitLocality(text: string): { locality?: EntryLocality;
   const normalized = normalizeEntryText(text.slice(0, 7200));
   const fragments: string[] = [];
   // A geographic name in a product, provider, route or question is not an assertion.
-  const assertion = /(?:^|[.!;\n,]\s*|\bmas\s+)(?:(?:moro|estou|resido|fico|atendimento\s+(?:sera|deve ser))\s+(?:em|no|na)\s+|(?:localidade|bairro|cidade|municipio|uf|estado)\s*:\s*|bairro\s+)([^.!?;\n]+)(?=$|[.!?;\n])/g;
+  const assertion = /(?:^|[.!;\n,]\s*|\bmas\s+)(?:(?:moro|estou|resido|fico|sou|atendimento\s+(?:sera|deve ser))\s+(?:em|no|na|de|do|da)\s+|(?:localidade|bairro|cidade|municipio|uf|estado)\s*:\s*|bairro\s+(?!alto(?:\s*[,/]|\s+curitiba\b|$)))([^.!?;\n]+)(?=$|[.!?;\n])/g;
   for (const m of normalized.matchAll(assertion)) {
     if (normalized[m.index! + m[0].length] === "?") continue;
     const fragment = m[1].split(/\s+(?:mas|e\s+(?:preciso|quero|gostaria|meu|minha|o|a)|para\s+(?:atender|conserto))\b/)[0];
-    fragments.push(fragment);
+    fragments.push(fragment.split(/,\s*(?:(?:rua|avenida|travessa|alameda|rodovia)\s+|cep\s*:)/)[0]);
   }
   // Standalone canonical answers and address-free "Bairro, Cidade, UF".
   for (const line of normalized.split(/[.!;\n]/)) {
     const v = localityNormalize(line);
-    if (cityByName(v) || neighborhoodByName(v) || cities.some(c => v === normalizeEntryText(c) + " pr") ||
+    if (cityByName(v) || neighborhoodByName(v) || cities.some(c => UFS.some(uf => v === normalizeEntryText(c) + " " + uf)) ||
         CURITIBA_BAIRROS_NOMES.some(b => v === normalizeEntryText(b) + " curitiba" || v === normalizeEntryText(b) + " curitiba pr")) {
       fragments.push(line);
     }
   }
   if (!fragments.length) return { localityPending: false };
-  if (/\bnao\s+(?:moro|estou|resido|fico)\s+(?:em|no|na)\b/.test(normalized)) return { localityPending: true };
+  if (/\bnao\s+(?:moro|estou|resido|fico|sou)\s+(?:em|no|na|de|do|da)\b/.test(normalized)) return { localityPending: true };
   const foundCities = new Set<string>();
   const foundNeighborhoods = new Set<string>();
   let conflict = false;
