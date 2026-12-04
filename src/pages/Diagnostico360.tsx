@@ -8,7 +8,7 @@ import { SITE_BASE_URL } from "@/lib/siteConfig";
 
 const PATH = "/diagnostico-360";
 const TITLE = "OTI Diagnóstico 360° | Laudo técnico para computadores";
-const DESCRIPTION = "OTI Diagnóstico 360°: crie laudos técnicos, importe evidências do coletor Windows R2, registre achados, orçamento e exporte PDF, HTML ou JSON.";
+const DESCRIPTION = "OTI Diagnóstico 360°: crie laudos técnicos, importe evidências do coletor Windows R2.1, registre achados, orçamento e exporte PDF, HTML ou JSON.";
 const ASSETS = "/diagnostico360/v2";
 const SCREEN = `${ASSETS}/laudo-tecnico.webp`;
 const evidence = [
@@ -39,10 +39,10 @@ export default function Diagnostico360() {
         <section className="bg-[hsl(var(--hero-bg))] text-white">
           <div className="container mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[.95fr_1.05fr] md:py-16">
             <div>
-              <p className="mb-4 inline-flex rounded-full border border-white/30 px-3 py-1 text-xs font-semibold tracking-wide text-white">LAUDO TÉCNICO · R2 / 2.0.0</p>
+              <p className="mb-4 inline-flex rounded-full border border-white/30 px-3 py-1 text-xs font-semibold tracking-wide text-white">LAUDO TÉCNICO · R2.1 / 2.0.0</p>
               <h1 className="mb-4 font-heading text-4xl font-bold leading-tight md:text-5xl">OTI Diagnóstico 360°</h1>
               <p className="mb-5 max-w-xl text-lg leading-relaxed text-white/90">Um laudo que transforma inventário, evidências e observações em um plano de intervenção revisável.</p>
-              <p className="mb-6 text-sm leading-relaxed text-white/80">Crie um laudo do zero ou importe a coleta do OTI R2 em JSON. Registre os achados do atendimento e gere o relatório. O editor web não lê o hardware diretamente; o coletor Windows está em homologação.</p>
+              <p className="mb-6 text-sm leading-relaxed text-white/80">Crie um laudo do zero ou importe a coleta do OTI R2.1 em JSON. Registre os achados do atendimento e gere o relatório. O editor web não lê o hardware diretamente; o coletor Windows está em homologação.</p>
               <div className="flex flex-wrap gap-3">
                 <a href={`${ASSETS}/laudo.html`} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Criar laudo técnico <ArrowRight aria-hidden="true" className="h-5 w-5" /></a>
                 <a href="#beta" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-white/40 px-5 py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Conhecer kit beta</a>
@@ -88,17 +88,17 @@ export default function Diagnostico360() {
             </div>
           </section>
           <section id="beta" aria-labelledby="beta-title" className="my-12 scroll-mt-24 rounded-2xl border border-border bg-card p-6 md:p-8">
-            <div className="flex items-center gap-3"><ShieldCheck className="h-7 w-7 shrink-0 text-primary" aria-hidden="true"/><p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Distribuição experimental</p></div>
-            <h2 id="beta-title" className="mb-4 mt-3 font-heading text-2xl font-bold">Kit portátil R2 para homologação profissional</h2>
-            <p className="max-w-3xl text-muted-foreground">Pacote de código revisável para Windows 10/11 com PowerShell 5.1. Não é um instalador ou EXE assinado. O editor de laudo funciona no navegador; a janela Windows, rotinas C# e testes em hardware real ainda não foram homologados. Não utilize como ferramenta certificada ou em equipamento de cliente antes da validação.</p>
+            <div className="flex items-center gap-3"><ShieldCheck className="h-7 w-7 shrink-0 text-primary" aria-hidden="true"/><p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Coletor Windows em homologação</p></div>
+            <h2 id="beta-title" className="mb-4 mt-3 font-heading text-2xl font-bold">Kit portátil R2.1 para homologação profissional</h2>
+            <p className="max-w-3xl text-muted-foreground">Pacote de código revisável para Windows 10/11 com PowerShell 5.1. Não é um instalador ou EXE assinado. O editor de laudo funciona no navegador; o coletor grava HTML e JSON do equipamento e possui validação automatizada em Windows virtual. A homologação em máquinas físicas segue necessária. Não utilize como ferramenta certificada ou em equipamento de cliente antes da validação.</p>
             <ul className="my-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
               <li>Leia LEIA-ME.md e revise os scripts; execute TESTAR-OTI.cmd em ambiente de teste controlado. Respeite políticas de execução e segurança.</li>
               <li>Coleta passiva por padrão. Não execute testes ativos em equipamentos com suspeita de falha; faça backup e obtenha autorização antes de qualquer teste.</li>
               <li>O coletor não envia laudos automaticamente. Revise dados pessoais e técnicos antes de compartilhar. No editor web, o arquivo é processado localmente no navegador, sem upload.</li>
               <li>O kit não está integrado à ordem de serviço nem ao painel OTI.</li>
             </ul>
-            <a href={`${ASSETS}/OTI-Diagnostico360-R2-portatil.zip`} download className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><ArrowDownToLine className="h-5 w-5" aria-hidden="true" /> Baixar código beta R2 (.zip)</a>
-            <p className="mt-3 break-all text-xs text-muted-foreground">SHA-256: e3557eeb62066307f406b52dab9661a0e7f2eb920549034d4d46b75912fd5ac5</p>
+            <a href={`${ASSETS}/OTI-Diagnostico360-R2.1-portatil.zip`} download className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><ArrowDownToLine className="h-5 w-5" aria-hidden="true" /> Baixar coletor portátil R2.1 (.zip)</a>
+            <p className="mt-3 break-all text-xs text-muted-foreground">SHA-256: 67941054fa907609c32a462817406f4d8dbbd2f2e28b3623e793a9f928633d46</p>
           </section>
           <section aria-labelledby="contexto" className="border-t border-border pt-8">
             <h2 id="contexto" className="mb-3 flex items-center gap-2 font-heading text-2xl font-bold"><ClipboardList className="h-6 w-6 text-primary" aria-hidden="true" /> Continue pela biblioteca técnica</h2>
