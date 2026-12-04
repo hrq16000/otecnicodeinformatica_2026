@@ -10,6 +10,7 @@ import {
 import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
 import { readUtms } from "@/lib/utmCapture";
 import { readAttribution } from "@/lib/attribution";
+import { HOME_PHOTOGRAPHY } from "./homePhotography";
 import "./hero-entry.css";
 
 const ENTRY_CONTEXT = {
@@ -104,6 +105,7 @@ export interface HeroTriagemProps {
  * A fotografia é ilustrativa e licenciada; o único motor continua canônico. */
 export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
   const visit = commercialConfig.presentialVisit;
+  const photo = HOME_PHOTOGRAPHY.hero;
   return (
     <section
       className="oti-home-premium oti-home-local-first border-b border-border"
@@ -163,14 +165,33 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
           </header>
 
           <figure className="oti-home-premium__scene">
+            {/* Art direction by viewport rather than DPR: mobile Lighthouse must
+                not download the 1280px variant on a 390px screen. */}
+            <link
+              rel="preload"
+              as="image"
+              href={photo.mobile}
+              media="(max-width: 1023px)"
+              fetchPriority="high"
+            />
+            <link
+              rel="preload"
+              as="image"
+              href={photo.src}
+              media="(min-width: 1024px)"
+              fetchPriority="high"
+            />
             <picture>
+              <source
+                media="(max-width: 1023px)"
+                srcSet={photo.mobile}
+                type="image/webp"
+              />
               <img
-                src="/fotos/hero-diagnostico-tecnico-1280.webp"
-                srcSet="/fotos/hero-diagnostico-tecnico-640.webp 640w, /fotos/hero-diagnostico-tecnico-1280.webp 1280w"
-                sizes="(min-width: 1024px) 55vw, (min-width: 720px) 50vw, 100vw"
-                alt="Técnico realizando diagnóstico de componentes de um computador em manutenção"
-                width={1280}
-                height={853}
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
@@ -178,12 +199,16 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
             </picture>
             <figcaption className="oti-home-premium__caption">
               Foto ilustrativa ·{" "}
+              <a href={photo.source} target="_blank" rel="noopener noreferrer">
+                {photo.author}
+              </a>{" "}
+              ·{" "}
               <a
-                href="https://www.pexels.com/photo/man-fixing-a-computer-6754846/"
+                href={photo.licenseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Tima Miroshnichenko / Pexels
+                Licença
               </a>{" "}
               · <a href="/creditos-de-imagens">Créditos</a>
             </figcaption>

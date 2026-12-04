@@ -216,10 +216,10 @@ describe("Home Premium — local-first Hero", () => {
     expect(offer).toBeGreaterThan(-1);
     expect(scene).toBeGreaterThan(offer);
     expect(editor).toBeGreaterThan(scene);
-    expect(html).toContain("/fotos/hero-diagnostico-tecnico-640.webp");
-    expect(html).toContain("/fotos/hero-diagnostico-tecnico-1280.webp");
+    expect(html).toContain("/fotos/home-2026/hero-640.webp");
+    expect(html).toContain("/fotos/home-2026/hero-1280.webp");
     expect(html).toContain(
-      "https://www.pexels.com/photo/man-fixing-a-computer-6754846/",
+      "https://unsplash.com/photos/a-man-is-working-on-a-laptop-with-a-screwdriver-BaYXhLMxkBI",
     );
     expect(html).toContain("/creditos-de-imagens");
     expect(html).toContain('data-wa-funnel="required"');
