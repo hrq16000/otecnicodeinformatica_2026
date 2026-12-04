@@ -1,0 +1,11 @@
+# OTI-HOME-CLEAN-20261204 — Home ativa, entrada conversacional
+
+Refinamento aprovado pelo proprietário após publicação de #643. Somente a raiz ativa; LPs e outros portais intactos. Lovable/Publish sob controle do proprietário.
+
+- Header fixo compacto 56/51px, 46/44px ao rolar; espaçador constante, contraste e prefers-reduced-motion. Identidade, menus e pesquisa existentes.
+- Hero com fotografia real aprovada e mesmo fade escuro. Créditos junto ao rodapé; catálogo de autoria/licenças mantido. Sem dois CTAs concorrentes, sem bloco de localidade manual, condições comerciais na jornada e páginas já existentes.
+- Uma caixa editável com atalhos internos aditivos (Não liga, Muito lento, Tela preta, Wi-Fi instável); “Analisar” inicia conversa em diálogo acessível com o adaptador canônico existente. Perguntas/respostas, resumo e revisão. Nenhuma mensagem externa é enviada antes da confirmação final no funil.
+- Botão flutuante da Home tem semântica de botão; abre o evento canônico, inclusive buffer de pré-hidratação. Outras rotas mantém comportamento anterior.
+- Detecção automática de município/UF pela função same-origin já existente, sem GPS no carregamento. A informação é aproximada, não equivale a confirmação de cobertura, endereço ou bairro. Sem metadados confiáveis, mostrar cobertura editorial neutra; não inferir dados falsos. Consulta nacional sujeita à disponibilidade do parceiro; oferta Curitiba/RMC não é tarifa nacional.
+- Localização precisa opcional dentro da conversa, após ação expressa no portal. Permissão nativa do navegador e geocodificação existentes; falha/negação jamais bloqueia o atendimento. Confirmar a região no atendimento e respeitar endereço distinto quando solicitado. Transferir apenas local canônico confirmado via adaptador; outras regiões devem ser revisadas no funil. Dados em memória, sem log/analytics de relato ou posição.
+- Diretriz transversal para todos os projetos: região é contexto local e deve ser inferida automaticamente de fontes confiáveis/permitidas quando disponíveis. Não criar barreira obrigatória de seleção, nem prometer precisão de endereço por IP/operadora. Usar precisão autorizada quando útil. Esta documentação não implementa recursos em outros portais.
