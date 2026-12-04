@@ -4,7 +4,8 @@ import { Header } from "@/components/Header";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { HeroTriagem } from "@/components/home/HeroTriagem";
 import { HomeSections } from "@/components/home/HomeSections";
-import { TrustStrip } from "@/components/TrustStrip";
+import { HomeLocalizedEntry } from "@/components/home/HomeLocalizedEntry";
+import { HomeTrustStrip } from "@/components/home/HomeTrustAndKnowledge";
 import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/lib/siteConfig";
 import "@/components/home/home-local-first.css";
@@ -29,8 +30,29 @@ const Index = () => {
       <JsonLdSchema />
       <Header />
       <main className="home-local-first-main">
-        <HeroTriagem />
-        <TrustStrip />
+        <HeroTriagem
+          entrySlot={
+            <HomeLocalizedEntry
+              title="Conte o que o computador está fazendo"
+              suggestions={[
+                { label: "Não liga", text: "Meu computador não liga." },
+                {
+                  label: "Muito lento",
+                  text: "Meu computador está muito lento.",
+                },
+                {
+                  label: "Tela preta",
+                  text: "Meu notebook liga, mas a tela fica preta.",
+                },
+                {
+                  label: "Wi-Fi instável",
+                  text: "O Wi-Fi fica caindo durante o uso.",
+                },
+              ]}
+            />
+          }
+        />
+        <HomeTrustStrip />
         {/* Navegação, conteúdo e FAQ permanecem no SSR; sem reservas de altura
             para capítulos inteiros acionados apenas por interseção. */}
         <HomeSections />

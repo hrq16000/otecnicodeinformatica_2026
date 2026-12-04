@@ -13,7 +13,7 @@
 /* Âncoras editoriais abaixo do cabeçalho fixo, sem deslocar o documento. */
 [data-home-local-first="active"]
   .home-local-first-main
-  :is(section[id], h2[id], h3[id]) {
+  :is(section[id], h2[id], h3[id], .home-local-first-showcase[id]) {
   scroll-margin-block-start: calc(var(--site-header-space) + 1rem);
 }
 

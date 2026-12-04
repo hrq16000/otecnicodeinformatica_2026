@@ -1,6 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import {
-  BookOpen,
   Building2,
   ChevronDown,
   Search,
@@ -11,20 +10,17 @@ import {
 import { siteConfig, whatsappLink } from "@/lib/siteConfig";
 import { Link } from "@/lib/router-compat";
 import { DISCOVERY_PILLAR_LINKS } from "@/lib/discoveryPillars";
-import { CONTEXTOS } from "@/lib/homeContextos";
 import { EeatProofsSection } from "@/components/EeatProofsSection";
-import { ProvasDeConfiancaSection } from "@/components/home/ProvasDeConfiancaSection";
-import { AtendimentoFluxoSection } from "@/components/home/AtendimentoFluxoSection";
-import { BancadaRealSection } from "@/components/home/BancadaRealSection";
+import {
+  HomeServicesShowcase,
+  HOME_SERVICES_SHOWCASE_ROUTES,
+} from "@/components/home/HomeServicesShowcase";
+import { HomeAttendanceCoverage } from "@/components/home/HomeAttendanceCoverage";
+import { HomeTrustAndKnowledge } from "@/components/home/HomeTrustAndKnowledge";
 import { RegioesCuritibaSection } from "@/components/home/RegioesCuritibaSection";
-import { ContextosBento } from "@/components/home/ContextosBento";
 import { EncontreSuaSolucao } from "@/components/home/EncontreSuaSolucao";
 import { CondicoesAtendimento } from "@/components/home/CondicoesAtendimento";
 import { RedeETriagemSection } from "@/components/home/RedeETriagemSection";
-import { PerformanceSimulator } from "@/components/cinematic/PerformanceSimulator";
-import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
-import { FaixaFotografica } from "@/components/home/FaixaFotografica";
-import { HomeFaqSsr } from "@/components/home/HomeFaqSsr";
 import {
   VALOR_SUPORTE_REMOTO_LABEL,
   TEMPO_SUPORTE_REMOTO_LABEL,
@@ -37,8 +33,6 @@ import {
   REGRA_CANCELAMENTO,
   QUANDO_VISITA_COMPATIVEL,
 } from "@/lib/precosConfig";
-
-import { SocialProof } from "@/components/social-proof";
 
 const track = (loc: string) =>
   import("@/lib/analytics").then(({ trackCTAClick }) =>
@@ -267,35 +261,8 @@ const FunnelButton = ({
   </a>
 );
 
-const HomeTrustDetails = () => {
-  // Avaliações verificadas do Google são carregadas sob demanda. Preserva o SSR
-  // da seção de confiança e evita consultas ao backend antes da abertura.
-  const [reviewsRequested, setReviewsRequested] = useState(false);
-  return (
-    <div className="container mx-auto pb-5 pt-2">
-      <HomeDisclosure
-        title="Compromissos verificáveis e avaliações"
-        description="Garantia, nota fiscal quando aplicável, registro e responsabilidade técnica."
-        onOpen={() => setReviewsRequested(true)}
-      >
-        <ProvasDeConfiancaSection />
-        <EeatProofsSection descricao="Dados verificáveis, compromissos operacionais e escopo real de trabalho." />
-        <BancadaRealSection />
-        {reviewsRequested && <SocialProof />}
-        <a
-          href="/depoimentos"
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-        >
-          Depoimentos
-        </a>
-      </HomeDisclosure>
-    </div>
-  );
-};
-
-// Elimina a segunda vitrine dos mesmos destinos: o Bento já os oferece.
-// Mantém os escopos, links e identificadores de navegação no HTML.
-const bentoServiceRoutes = new Set(CONTEXTOS.map((contexto) => contexto.href));
+// Use the exact F2 route contract; preserve editorial service details in SSR.
+const showcaseServiceRoutes = new Set(HOME_SERVICES_SHOWCASE_ROUTES);
 
 const ServiceList = ({ items }: { items: typeof services }) => (
   <ul className="grid gap-x-6 divide-y divide-border sm:grid-cols-2 sm:divide-y-0">
@@ -320,9 +287,10 @@ const ServiceList = ({ items }: { items: typeof services }) => (
 
 const HomeServices = () => (
   <>
-    <ContextosBento />
+    <div id="servicos" className="home-local-first-showcase">
+      <HomeServicesShowcase />
+    </div>
     <section
-      id="servicos"
       className="border-b border-border py-8 md:py-12"
       aria-labelledby="home-services-title"
     >
@@ -337,7 +305,9 @@ const HomeServices = () => (
           incluso.
         </Heading>
         <ServiceList
-          items={services.filter((item) => !bentoServiceRoutes.has(item.href))}
+          items={services.filter(
+            (item) => !showcaseServiceRoutes.has(item.href),
+          )}
         />
         <div className="mt-3">
           <HomeDisclosure
@@ -346,7 +316,7 @@ const HomeServices = () => (
           >
             <ServiceList
               items={services.filter((item) =>
-                bentoServiceRoutes.has(item.href),
+                showcaseServiceRoutes.has(item.href),
               )}
             />
           </HomeDisclosure>
@@ -420,42 +390,47 @@ const HomeModalities = () => (
         A modalidade depende do equipamento, da causa do problema e do ambiente
         em que ele é usado.
       </Heading>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {[
-          {
-            href: "/atendimento-remoto",
-            title: "Atendimento remoto",
-            description:
-              "Problemas de software resolvidos à distância, quando compatíveis.",
-          },
-          {
-            href: "/atendimento-domicilio",
-            title: "Visita técnica",
-            description:
-              "O técnico vai até o seu endereço, conforme disponibilidade.",
-          },
-          {
-            href: "/coleta-e-entrega",
-            title: "Coleta e entrega",
-            description: DISCOVERY_PILLAR_LINKS.find(
-              (item) => item.to === "/coleta-e-entrega",
-            )?.description,
-          },
-        ].map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="rounded-xl border border-border bg-card p-4 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <span className="font-heading font-bold text-foreground">
-              {item.title}
-            </span>
-            <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-              {item.description}
-            </span>
-          </a>
-        ))}
-      </div>
+      <HomeDisclosure
+        title="Entenda as modalidades de atendimento"
+        description="Visita técnica, suporte remoto e coleta com entrega."
+      >
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            {
+              href: "/atendimento-remoto",
+              title: "Atendimento remoto",
+              description:
+                "Problemas de software resolvidos à distância, quando compatíveis.",
+            },
+            {
+              href: "/atendimento-domicilio",
+              title: "Visita técnica",
+              description:
+                "O técnico vai até o seu endereço, conforme disponibilidade.",
+            },
+            {
+              href: "/coleta-e-entrega",
+              title: "Coleta e entrega",
+              description: DISCOVERY_PILLAR_LINKS.find(
+                (item) => item.to === "/coleta-e-entrega",
+              )?.description,
+            },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="rounded-xl border border-border bg-card p-4 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="font-heading font-bold text-foreground">
+                {item.title}
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                {item.description}
+              </span>
+            </a>
+          ))}
+        </div>
+      </HomeDisclosure>
       <div className="mt-3 grid gap-2">
         <Heading
           id="home-audience-title"
@@ -511,12 +486,6 @@ const HomeModalities = () => (
           </div>
           <TermosLink />
         </HomeDisclosure>
-        <HomeDisclosure
-          title="Do primeiro contato à entrega"
-          description="Triagem, diagnóstico, escopo e execução após aprovação."
-        >
-          <AtendimentoFluxoSection />
-        </HomeDisclosure>
       </div>
       <a
         href="/como-funciona"
@@ -538,72 +507,80 @@ const HomeCommercial = () => (
         id="home-commercial-title"
         title="Condições comerciais e cobertura"
       />
-      <div className="rounded-xl border border-border bg-card p-4 md:p-5">
-        <h3 className="font-heading text-lg font-bold text-foreground">
-          Como funciona o valor
-        </h3>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Publicamos duas modalidades com preço e limite definidos. Reparos
-          complexos, coleta, peças e serviços fora desses escopos recebem
-          avaliação e orçamento antes da execução.
-        </p>
-        <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-          <li className="flex gap-3">
-            <span className="text-accent" aria-hidden="true">
-              ▸
-            </span>
-            <span>
-              Suporte remoto:{" "}
-              <strong className="text-foreground">
-                {VALOR_SUPORTE_REMOTO_LABEL}
-              </strong>{" "}
-              quando o problema compatível é resolvido em até{" "}
-              {TEMPO_SUPORTE_REMOTO_LABEL}. {REGRA_SUPORTE_REMOTO}
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="text-accent" aria-hidden="true">
-              ▸
-            </span>
-            <span>
-              Visita técnica presencial:{" "}
-              <strong className="text-foreground">{VALOR_VISITA_LABEL}</strong>{" "}
-              por {TEMPO_VISITA_LABEL}. {REGRA_VISITA_PRESENCIAL}{" "}
-              {POLITICA_DESLOCAMENTO}
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="text-accent" aria-hidden="true">
-              ▸
-            </span>
-            <span>
-              Na maioria dos casos: diagnóstico com compromisso e tentativa de
-              reparos compatíveis, com coleta e entrega inclusas, valor mínimo
-              pré-aprovado de{" "}
-              <strong className="text-foreground">
-                {VALOR_COLETA_MINIMO_LABEL}
-              </strong>
-              . Peças não inclusas.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="text-accent" aria-hidden="true">
-              ▸
-            </span>
-            <span>{REGRA_CANCELAMENTO}</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="text-accent" aria-hidden="true">
-              ▸
-            </span>
-            <span>{QUANDO_VISITA_COMPATIVEL}</span>
-          </li>
-        </ul>
+      <HomeDisclosure
+        title="Como funciona o valor"
+        description="Escopo, regras de cobrança e limites de cada modalidade."
+      >
+        <div className="rounded-xl border border-border bg-card p-4 md:p-5">
+          <h3 className="font-heading text-lg font-bold text-foreground">
+            Como funciona o valor
+          </h3>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Publicamos duas modalidades com preço e limite definidos. Reparos
+            complexos, coleta, peças e serviços fora desses escopos recebem
+            avaliação e orçamento antes da execução.
+          </p>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li className="flex gap-3">
+              <span className="text-accent" aria-hidden="true">
+                ▸
+              </span>
+              <span>
+                Suporte remoto:{" "}
+                <strong className="text-foreground">
+                  {VALOR_SUPORTE_REMOTO_LABEL}
+                </strong>{" "}
+                quando o problema compatível é resolvido em até{" "}
+                {TEMPO_SUPORTE_REMOTO_LABEL}. {REGRA_SUPORTE_REMOTO}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <span className="text-accent" aria-hidden="true">
+                ▸
+              </span>
+              <span>
+                Visita técnica presencial:{" "}
+                <strong className="text-foreground">
+                  {VALOR_VISITA_LABEL}
+                </strong>{" "}
+                por {TEMPO_VISITA_LABEL}. {REGRA_VISITA_PRESENCIAL}{" "}
+                {POLITICA_DESLOCAMENTO}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <span className="text-accent" aria-hidden="true">
+                ▸
+              </span>
+              <span>
+                Na maioria dos casos: diagnóstico com compromisso e tentativa de
+                reparos compatíveis, com coleta e entrega inclusas, valor mínimo
+                pré-aprovado de{" "}
+                <strong className="text-foreground">
+                  {VALOR_COLETA_MINIMO_LABEL}
+                </strong>
+                . Peças não inclusas.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <span className="text-accent" aria-hidden="true">
+                ▸
+              </span>
+              <span>{REGRA_CANCELAMENTO}</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="text-accent" aria-hidden="true">
+                ▸
+              </span>
+              <span>{QUANDO_VISITA_COMPATIVEL}</span>
+            </li>
+          </ul>
 
-        <p className="mt-3 rounded-lg bg-secondary p-4 text-sm text-muted-foreground">
-          {siteConfig.pricingDisclaimer}
-        </p>
-
+          <p className="mt-3 rounded-lg bg-secondary p-4 text-sm text-muted-foreground">
+            {siteConfig.pricingDisclaimer}
+          </p>
+        </div>
+      </HomeDisclosure>
+      <div className="rounded-xl border border-border bg-card px-4 py-2 mt-3">
         <div className="mt-2 flex flex-wrap items-center gap-x-5">
           <a
             href="/precos-e-politicas"
@@ -674,218 +651,154 @@ const HomeCommercial = () => (
   </section>
 );
 
-const HomeTechnical = () => (
-  <section
-    className="border-b border-border bg-secondary/30 py-8 md:py-12"
-    aria-labelledby="home-technical-title"
-  >
-    <div className="container mx-auto">
-      <Heading
-        id="home-technical-title"
-        title="Encontre a página certa para o seu caso"
-        icon={BookOpen}
-      >
-        Entenda o diagnóstico, explore a bancada virtual e consulte orientações
-        antes de decidir.
-      </Heading>
-      <nav
-        aria-label="Diagnóstico e referência técnica"
-        className="mb-4 grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {DISCOVERY_PILLAR_LINKS.filter(
-          (item) => item.to === "/diagnostico-tecnico",
-        ).map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            className="min-h-11 py-2 text-sm font-semibold text-accent underline underline-offset-4"
-            title={item.description}
-          >
-            {item.title}
-          </Link>
-        ))}
-        {[
-          {
-            href: "/guia-tecnico-informatica",
-            label: "Técnico de informática: o que faz e guia completo",
-          },
-          { href: "/diagnostico-60s", label: "Diagnóstico em 60 segundos" },
-          {
-            href: "/problemas-reais-e-casos",
-            label: "Problemas reais e casos",
-          },
-          { href: "/marcas", label: "Marcas atendidas" },
-          {
-            href: "/quando-nao-compensa",
-            label: "Quando não compensa consertar",
-          },
-          { href: "/blog", label: "Blog técnico" },
-        ].map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="flex min-h-11 items-center py-2 text-sm font-semibold text-foreground hover:text-accent hover:underline"
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-    </div>
-    {/* Área técnica complementar: os três módulos continuam visíveis e usam
-        os próprios componentes/contratos de mídia, sem novo motor ou lazy. */}
-    <div className="[&>section]:py-6 md:[&>section]:py-8">
-      <PerformanceSimulator />
-      <WaterCoolerTecnico variant="home" />
-      <FaixaFotografica />
-    </div>
-    <div className="container mx-auto pt-4">
-      <Heading
-        id="home-formatting-title"
-        title="Como uma formatação é feita sem virar prejuízo"
-        icon={ShieldCheck}
-        compact
-      />
-      <HomeDisclosure
-        title="Passo a passo e dúvidas sobre formatação"
-        description="A ordem importa mais que a velocidade: passos para evitar perda de arquivo e retrabalho."
-      >
-        <div className="mx-auto grid max-w-5xl gap-3 lg:grid-cols-[1.15fr_1fr]">
-          <ol className="space-y-3 rounded-xl border border-border bg-card p-4">
+const HomeFormattingDetails = () => (
+  <div className="pt-4">
+    <Heading
+      id="home-formatting-title"
+      title="Como uma formatação é feita sem virar prejuízo"
+      icon={ShieldCheck}
+      compact
+    />
+    <HomeDisclosure
+      title="Passo a passo e dúvidas sobre formatação"
+      description="A ordem importa mais que a velocidade: passos para evitar perda de arquivo e retrabalho."
+    >
+      <div className="mx-auto grid max-w-5xl gap-3 lg:grid-cols-[1.15fr_1fr]">
+        <ol className="space-y-3 rounded-xl border border-border bg-card p-4">
+          {[
+            {
+              t: "Levantar o que precisa sobreviver",
+              d: "Documentos, fotos, e-mails configurados no aplicativo, senhas do navegador, licenças e perfis de programa. A lista vem antes de qualquer clique em “formatar”.",
+            },
+            {
+              t: "Checar a saúde do disco",
+              d: "Formatar um disco que já está falhando adianta pouco e pode inviabilizar a cópia dos dados. A verificação define se o caminho é formatação ou troca.",
+            },
+            {
+              t: "Copiar e conferir o backup",
+              d: "Cópia feita não é cópia válida. Os arquivos são abertos a partir do destino para confirmar que estão íntegros.",
+            },
+            {
+              t: "Instalar o sistema a partir da fonte oficial",
+              d: "Somente mídia e download oficiais da Microsoft. Imagem modificada e ativador trazem risco de segurança e problema de licença.",
+            },
+            {
+              t: "Drivers, programas e atualizações",
+              d: "Drivers do modelo, os programas de uso real e as atualizações pendentes. É esta etapa que define se a máquina volta útil ou só volta ligando.",
+            },
+            {
+              t: "Devolver com os dados no lugar",
+              d: "Restauração do backup, conferência junto com você e orientação sobre o que mudou no equipamento.",
+            },
+          ].map((p, i) => (
+            <li key={p.t} className="flex gap-4">
+              <span
+                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-bold text-accent"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-sm font-bold text-foreground">{p.t}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {p.d}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="space-y-3">
+          <div className="divide-y divide-border rounded-xl border border-border bg-card">
             {[
               {
-                t: "Levantar o que precisa sobreviver",
-                d: "Documentos, fotos, e-mails configurados no aplicativo, senhas do navegador, licenças e perfis de programa. A lista vem antes de qualquer clique em “formatar”.",
+                q: "Formatar deixa o computador rápido de novo?",
+                a: "Quando a lentidão vem de software acumulado, sim. Quando vem de disco desgastado, pouca memória ou superaquecimento, a máquina volta lenta em pouco tempo — por isso o diagnóstico vem antes.",
               },
               {
-                t: "Checar a saúde do disco",
-                d: "Formatar um disco que já está falhando adianta pouco e pode inviabilizar a cópia dos dados. A verificação define se o caminho é formatação ou troca.",
+                q: "Preciso levar o computador?",
+                a: "Nem sempre. Se o sistema ainda inicia, boa parte dos casos é resolvida remotamente ou em visita. Quando o sistema não sobe, o caminho passa a ser bancada.",
               },
               {
-                t: "Copiar e conferir o backup",
-                d: "Cópia feita não é cópia válida. Os arquivos são abertos a partir do destino para confirmar que estão íntegros.",
+                q: "Quanto tempo demora?",
+                a: "O que consome tempo é o backup e a reinstalação dos programas, não a formatação em si. O prazo é estimado depois de ver o volume de dados e o estado do disco.",
               },
-              {
-                t: "Instalar o sistema a partir da fonte oficial",
-                d: "Somente mídia e download oficiais da Microsoft. Imagem modificada e ativador trazem risco de segurança e problema de licença.",
-              },
-              {
-                t: "Drivers, programas e atualizações",
-                d: "Drivers do modelo, os programas de uso real e as atualizações pendentes. É esta etapa que define se a máquina volta útil ou só volta ligando.",
-              },
-              {
-                t: "Devolver com os dados no lugar",
-                d: "Restauração do backup, conferência junto com você e orientação sobre o que mudou no equipamento.",
-              },
-            ].map((p, i) => (
-              <li key={p.t} className="flex gap-4">
-                <span
-                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-bold text-accent"
-                  aria-hidden="true"
-                >
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold text-foreground">{p.t}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    {p.d}
-                  </p>
-                </div>
-              </li>
+            ].map((f) => (
+              <details key={f.q} className="group px-4 py-1">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span
+                    className="text-accent transition-transform group-open:rotate-45"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {f.a}
+                </p>
+              </details>
             ))}
-          </ol>
-
-          <div className="space-y-3">
-            <div className="divide-y divide-border rounded-xl border border-border bg-card">
-              {[
-                {
-                  q: "Formatar deixa o computador rápido de novo?",
-                  a: "Quando a lentidão vem de software acumulado, sim. Quando vem de disco desgastado, pouca memória ou superaquecimento, a máquina volta lenta em pouco tempo — por isso o diagnóstico vem antes.",
-                },
-                {
-                  q: "Preciso levar o computador?",
-                  a: "Nem sempre. Se o sistema ainda inicia, boa parte dos casos é resolvida remotamente ou em visita. Quando o sistema não sobe, o caminho passa a ser bancada.",
-                },
-                {
-                  q: "Quanto tempo demora?",
-                  a: "O que consome tempo é o backup e a reinstalação dos programas, não a formatação em si. O prazo é estimado depois de ver o volume de dados e o estado do disco.",
-                },
-              ].map((f) => (
-                <details key={f.q} className="group px-4 py-1">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
-                    {f.q}
-                    <span
-                      className="text-accent transition-transform group-open:rotate-45"
-                      aria-hidden="true"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {f.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-
-            <nav
-              aria-label="Conteúdo sobre formatação"
-              className="rounded-xl border border-border bg-card p-4"
-            >
-              <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                Aprofundar antes de decidir
-              </p>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <a
-                    href="/blog/quanto-custa-formatar-um-computador"
-                    className="font-medium text-foreground transition-colors hover:text-accent hover:underline"
-                  >
-                    Quanto custa formatar um computador
-                  </a>
-                  <span className="block text-xs text-muted-foreground">
-                    O que entra no valor e o que é cobrado à parte.
-                  </span>
-                </li>
-                <li>
-                  <a
-                    href="/blog/como-formatar-pc-sem-perder-arquivos"
-                    className="font-medium text-foreground transition-colors hover:text-accent hover:underline"
-                  >
-                    Como formatar sem perder arquivos
-                  </a>
-                  <span className="block text-xs text-muted-foreground">
-                    O backup que realmente cobre tudo que importa.
-                  </span>
-                </li>
-                <li>
-                  <a
-                    href="/problemas/computador-lento"
-                    className="font-medium text-foreground transition-colors hover:text-accent hover:underline"
-                  >
-                    Computador lento: descobrir a causa
-                  </a>
-                  <span className="block text-xs text-muted-foreground">
-                    Antes de formatar, saber se formatar resolve.
-                  </span>
-                </li>
-                <li>
-                  <a
-                    href="/servicos/formatacao"
-                    className="font-medium text-foreground transition-colors hover:text-accent hover:underline"
-                  >
-                    Serviço de formatação
-                  </a>
-                  <span className="block text-xs text-muted-foreground">
-                    Escopo, modalidades e condições do atendimento.
-                  </span>
-                </li>
-              </ul>
-            </nav>
           </div>
+
+          <nav
+            aria-label="Conteúdo sobre formatação"
+            className="rounded-xl border border-border bg-card p-4"
+          >
+            <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              Aprofundar antes de decidir
+            </p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <a
+                  href="/blog/quanto-custa-formatar-um-computador"
+                  className="font-medium text-foreground transition-colors hover:text-accent hover:underline"
+                >
+                  Quanto custa formatar um computador
+                </a>
+                <span className="block text-xs text-muted-foreground">
+                  O que entra no valor e o que é cobrado à parte.
+                </span>
+              </li>
+              <li>
+                <a
+                  href="/blog/como-formatar-pc-sem-perder-arquivos"
+                  className="font-medium text-foreground transition-colors hover:text-accent hover:underline"
+                >
+                  Como formatar sem perder arquivos
+                </a>
+                <span className="block text-xs text-muted-foreground">
+                  O backup que realmente cobre tudo que importa.
+                </span>
+              </li>
+              <li>
+                <a
+                  href="/problemas/computador-lento"
+                  className="font-medium text-foreground transition-colors hover:text-accent hover:underline"
+                >
+                  Computador lento: descobrir a causa
+                </a>
+                <span className="block text-xs text-muted-foreground">
+                  Antes de formatar, saber se formatar resolve.
+                </span>
+              </li>
+              <li>
+                <a
+                  href="/servicos/formatacao"
+                  className="font-medium text-foreground transition-colors hover:text-accent hover:underline"
+                >
+                  Serviço de formatação
+                </a>
+                <span className="block text-xs text-muted-foreground">
+                  Escopo, modalidades e condições do atendimento.
+                </span>
+              </li>
+            </ul>
+          </nav>
         </div>
-      </HomeDisclosure>
-    </div>
-  </section>
+      </div>
+    </HomeDisclosure>
+  </div>
 );
 
 const HomeFinalCta = () => (
@@ -930,19 +843,22 @@ const HomeFinalCta = () => (
 
 export const HomeSections = () => (
   <>
-    {/* A faixa TrustStrip continua diretamente após o Hero no Index.
-        Os capítulos comerciais antecedem a autoridade e a FAQ. */}
+    {/* A faixa HomeTrustStrip está imediatamente após o Hero no Index. */}
     <div className="home-local-first-journey">
       <HomeServices />
+      <HomeAttendanceCoverage />
       <HomeModalities />
       <HomeCommercial />
       <RedeETriagemSection />
     </div>
     <div className="home-local-first-knowledge">
-      <HomeTrustDetails />
-      <HomeTechnical />
-      {/* Mesma fonte do FAQPage JSON-LD, renderizada no SSR. */}
-      <HomeFaqSsr />
+      <HomeTrustAndKnowledge
+        showTrustStrip={false}
+        technicalDetails={<HomeFormattingDetails />}
+        proofs={
+          <EeatProofsSection descricao="Dados verificáveis, compromissos operacionais e escopo real de trabalho." />
+        }
+      />
     </div>
     <HomeFinalCta />
   </>
