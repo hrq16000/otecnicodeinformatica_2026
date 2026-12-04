@@ -24,6 +24,8 @@ export interface EntryAssessment {
   status?: "local" | "ai" | "unavailable" | "rate-limited" | "quota" | "invalid-response";
   fields: readonly EntryField[];
   question?: string;
+  /** Optional catalog choices for a conversational reply. */
+  questionOptions?: readonly { value: string; label: string }[];
   /** Opaque state owned by the canonical adapter; never persisted by this view. */
   state?: unknown;
 }

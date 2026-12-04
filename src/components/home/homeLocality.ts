@@ -130,6 +130,7 @@ function existingState(assessment?: EntryAssessment): AdapterState | undefined {
 export async function withHomeLocality(
   request: EntryRequest,
   confirmed: ConfirmedHomeLocality,
+  explicitlyConfirmed = true,
 ): Promise<EntryRequest> {
   const previous = existingState(request.previous);
   const entry =
@@ -141,6 +142,12 @@ export async function withHomeLocality(
       "local",
       0,
     );
+  // A reported or confirmed place always wins over ambient IP inference.
+  if (
+    !explicitlyConfirmed &&
+    (entry.locality || !confirmed.canonical || entry.localityPending)
+  )
+    return request;
   const provenance = { ...entry.provenance };
   for (const key of Object.keys(provenance))
     if (key.startsWith("locality.")) delete provenance[key];
@@ -149,8 +156,8 @@ export async function withHomeLocality(
     for (const key of ["city", "uf", "ibge", "neighborhood"] as const) {
       if (locality[key])
         provenance[`locality.${key}`] = {
-          source: "confirmed",
-          confirmed: true,
+          source: explicitlyConfirmed ? "confirmed" : "derived",
+          confirmed: explicitlyConfirmed,
         };
     }
   }
@@ -178,14 +185,22 @@ export async function withHomeLocality(
 export function createHomeLocalityAdapter(
   base: EntryAdapter,
   getConfirmed: () => ConfirmedHomeLocality | null,
+  getSuggested?: () => HomeLocality | null,
 ): EntryAdapter {
   return {
     // Never append inferred location to the relato or to AI inputs.
     analyze: (request) => base.analyze(request),
     async continue(request) {
       const confirmed = getConfirmed();
-      if (!confirmed) return base.continue(request);
-      const prepared = await withHomeLocality(request, confirmed);
+      const suggested = !confirmed && getSuggested?.();
+      if (!confirmed && !suggested) return base.continue(request);
+      const value = confirmed ?? confirmHomeLocality(suggested);
+      if (!value) return base.continue(request);
+      const prepared = await withHomeLocality(
+        request,
+        value,
+        Boolean(confirmed),
+      );
       // An edit made while the deterministic bundle loads invalidates the old confirmation.
       if (getConfirmed() !== confirmed || request.signal.aborted)
         return "unavailable";

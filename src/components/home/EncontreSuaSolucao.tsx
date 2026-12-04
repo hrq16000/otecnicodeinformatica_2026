@@ -185,27 +185,37 @@ export const EncontreSuaSolucao = () => {
                       event.preventDefault();
                       if (!problema || !equipamento) return;
                       track("exploracao_atendimento", { modalidade: modalidade.id });
-                      const pc = ["notebook", "desktop", "sistema", "tela-azul", "virus", "formatacao", "upgrade", "gamer", "montagem"].includes(equipamento.id);
-                      // Sintoma só quando a combinação escolhida corresponde ao catálogo canônico.
-                      const sintomas: Record<string, string> = {
-                        "lentidao:notebook": "virus-lentidao",
-                        "lentidao:desktop": "virus-lentidao",
-                        "lentidao:sistema": "virus-lentidao",
-                        "nao-liga:notebook": "nao-liga-placa",
-                        "nao-liga:desktop": "nao-liga-placa",
-                        "erro-sistema:virus": "virus-lentidao",
-                        "erro-sistema:tela-azul": "windows-sistema",
-                        "erro-sistema:formatacao": "windows-sistema",
-                        "desempenho:upgrade": "trocar-componente",
+                      const key = problema.id + ":" + equipamento.id;
+                      // O catálogo da exploração contém intenções e grupos que não são
+                      // IDs de equipamento do funil. Só confirmar equivalências exatas.
+                      const escolhas: Record<string, import("@/lib/funnel/entryExtraction").FlatExtraction> = {
+                        "lentidao:notebook": { equipment: "pc", tipo: "notebook", symptom: "virus-lentidao" },
+                        "lentidao:desktop": { equipment: "pc", tipo: "desktop", symptom: "virus-lentidao" },
+                        "lentidao:sistema": { equipment: "pc", symptom: "virus-lentidao" },
+                        "nao-liga:notebook": { equipment: "pc", tipo: "notebook", symptom: "nao-liga-placa" },
+                        "nao-liga:desktop": { equipment: "pc", tipo: "desktop", symptom: "nao-liga-placa" },
+                        "erro-sistema:tela-azul": { equipment: "pc", symptom: "windows-sistema" },
+                        "erro-sistema:formatacao": { equipment: "pc", symptom: "windows-sistema" },
+                        "rede:casa": { customerType: "residential" },
+                        "rede:empresa": { customerType: "business", businessIntent: "rede" },
+                        "desempenho:upgrade": { equipment: "pc", symptom: "trocar-componente" },
+                        "desempenho:gamer": { equipment: "pc" },
+                        "desempenho:montagem": { equipment: "pc" },
+                        "empresa:suporte": { customerType: "business", businessIntent: "recorrente", businessEngagement: "recurring_evaluation" },
+                        "empresa:ambiente": { customerType: "business" },
                       };
-                      const fields = equipamento.id === "notebook" ? { tipo: "notebook" } : equipamento.id === "desktop" ? { tipo: "desktop" } : {};
-                      void import("@/lib/funnel/chatBridge")
-                        .then(({ openFunilComChat }) => openFunilComChat({
-                          customerType: problema.id === "empresa" ? "business" : undefined,
-                          equipment: pc ? "pc" : undefined,
-                          symptom: pc ? sintomas[problema.id + ":" + equipamento.id] : undefined,
-                          fields,
-                        }, "", "exploracao_atendimento"))
+                      // As duas escolhas reais chegam inclusive quando o grupo é ambíguo
+                      // (monitor ou TV, mídia de dados, vírus). Sem inventar aparelho,
+                      // estado de funcionamento, modalidade, urgência ou localidade.
+                      const relato = problema.label + " — " + equipamento.label + ".";
+                      void Promise.all([
+                        import("@/lib/funnel/chatBridge"),
+                        import("@/lib/funnel/entryExtraction"),
+                      ])
+                        .then(([{ openFunilComChat }, { resolveEntry }]) => {
+                          const entrada = resolveEntry("", escolhas[key] ?? {});
+                          openFunilComChat({ entrada, description: relato }, relato, "exploracao_atendimento");
+                        })
                         .catch(() => { window.location.assign("/atendimento"); });
                     }}
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-heading text-sm font-bold text-accent-foreground motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

@@ -1,0 +1,273 @@
+import type {
+  EntryAssessment,
+  EntryRequest,
+} from "@/components/ConversationalEntry";
+import {
+  resolveEntry,
+  type FlatExtraction,
+} from "@/lib/funnel/entryExtraction";
+import type { ConversationalEntry } from "@/lib/funnel/entryContract";
+import {
+  normalizeEntryText,
+  sanitizeChatTranscript,
+} from "@/lib/funnel/entryPrivacy";
+import {
+  CUSTOMER_TYPE_OPTIONS,
+  EQUIPMENTS,
+  EMPTY_ANSWERS,
+  URGENCY_OPTIONS,
+  BUSINESS_INTENT_OPTIONS,
+  BUSINESS_ENGAGEMENT_OPTIONS,
+  getEquipment,
+  type FieldOption,
+} from "@/lib/funnel/triageConfig";
+import { getEventField } from "@/lib/funnel/triageMachine";
+
+type Message = { role: "user" | "assistant"; content: string };
+type Question = { key: string; text: string; options: readonly FieldOption[] };
+type State = {
+  entry: ConversationalEntry;
+  messages: Message[];
+  known: FlatExtraction;
+  selections: Record<string, string>;
+  asked: string[];
+  question?: Question;
+  deviceName?: string;
+};
+// Keep preliminary triage short; the canonical funnel collects any remaining answers.
+const MAX_QUESTIONS = 2;
+const OTHER_DEVICES = [
+  "roteador",
+  "modem",
+  "impressora",
+  "monitor",
+  "scanner",
+  "projetor",
+  "nobreak",
+] as const;
+const deviceName = (text: string) => {
+  const normalized = normalizeEntryText(sanitizeChatTranscript(text, 7200));
+  const matches = OTHER_DEVICES.filter((name) =>
+    new RegExp(`\\b${name}\\b`).test(normalized),
+  );
+  return matches.length === 1 ? matches[0] : undefined;
+};
+function answerFor(
+  question: Question,
+  reply: string,
+  selection?: string,
+): string | undefined {
+  if (
+    selection &&
+    question.options.some((option) => option.value === selection)
+  )
+    return selection;
+  const text = normalizeEntryText(reply);
+  const exact = question.options.find(
+    (option) =>
+      normalizeEntryText(option.label) === text || option.value === text,
+  );
+  if (exact) return exact.value;
+  if (question.key === "equipment") {
+    if (deviceName(reply)) return "outro";
+    return resolveEntry(reply, {}).technical.equipment;
+  }
+  if (question.key === "customerType") {
+    if (/^(empresa|pj|negocio|organizacao)$/.test(text)) return "business";
+    if (/^(casa|residencia|residencial|pessoa fisica|pf|para mim)$/.test(text))
+      return "residential";
+  }
+  if (question.key === "liga") {
+    const candidates =
+      text === "sim" ||
+      text === "liga" ||
+      text === "ligado" ||
+      text === "liga normalmente"
+        ? ["liga-normal", "sim"]
+        : /^(nao liga|nao da sinal de energia)$/.test(text)
+          ? ["nao-liga", "nao"]
+          : [];
+    return candidates.find((value) =>
+      question.options.some((option) => option.value === value),
+    );
+  }
+  if (question.key === "tipo" && /^(notebook|laptop)$/.test(text))
+    return question.options.find((o) => o.value === "notebook")?.value;
+  return undefined;
+}
+
+/** Home-only questionnaire. The same catalog and deterministic extraction
+ * drive the canonical funnel; no paid gateway is necessary for this path.
+ * Each question names a real missing field, and answers are never invented. */
+export async function analyzeHomeConversation(
+  request: EntryRequest,
+): Promise<EntryAssessment> {
+  if (request.signal.aborted) throw new Error("cancelled");
+  const previous = request.previous?.state as State | undefined;
+  const known = { ...previous?.known };
+  const selections = { ...previous?.selections };
+  const asked = [...(previous?.asked ?? [])];
+  const messages: Message[] =
+    previous && request.reply && previous.question
+      ? [
+          ...previous.messages,
+          { role: "assistant", content: previous.question.text },
+          { role: "user", content: request.reply },
+        ]
+      : [{ role: "user", content: request.description }];
+  if (previous?.question && request.reply) {
+    const key = previous.question.key;
+    const selected = answerFor(
+      previous.question,
+      request.reply,
+      request.edits.answer,
+    );
+    if (selected) {
+      if (
+        [
+          "equipment",
+          "symptom",
+          "liga",
+          "tipo",
+          "customerType",
+          "urgency",
+          "businessIntent",
+          "businessEngagement",
+        ].includes(key)
+      ) {
+        known[key as keyof FlatExtraction] =
+          key === "equipment" && selected.startsWith("outro-")
+            ? "outro"
+            : selected;
+      } else selections[key] = selected;
+    }
+    asked.push(key);
+  }
+  const transcript = messages
+    .filter((m) => m.role === "user")
+    .map((m) => m.content)
+    .join("\n");
+  const other = deviceName(transcript);
+  let entry = resolveEntry(
+    transcript,
+    known,
+    {},
+    "local",
+    Math.min(MAX_QUESTIONS, asked.length),
+  );
+  // Specific router/modem/etc. is represented by the existing "Outro"
+  // equipment branch, not by an invented diagnosis or a PC.
+  if (other && !entry.technical.equipment && !known.equipment) {
+    entry = resolveEntry(
+      transcript,
+      { ...known, equipment: "outro" },
+      {},
+      "local",
+      Math.min(MAX_QUESTIONS, asked.length),
+    );
+    entry.provenance.equipment = { source: "explicit", confirmed: false };
+  }
+  const t = entry.technical;
+  if (t.equipment === "outro" && other) {
+    t.fields["equip-nome"] = other;
+    entry.provenance["fields.equip-nome"] = {
+      source: "explicit",
+      confirmed: false,
+    };
+  }
+  const eq = getEquipment(t.equipment ?? null);
+  const event = getEventField({
+    ...EMPTY_ANSWERS,
+    equipment: t.equipment ?? null,
+    symptom: t.symptom ?? null,
+    fields: t.fields,
+  });
+  if (event?.options?.some((o) => o.value === selections.__event)) {
+    t.fields.__event = selections.__event;
+    entry.provenance["fields.__event"] = {
+      source: "confirmed",
+      confirmed: true,
+    };
+  }
+  const candidates: Question[] = [];
+  const add = (key: string, text: string, options?: readonly FieldOption[]) => {
+    if (options?.length && !asked.includes(key))
+      candidates.push({ key, text, options });
+  };
+  if (!t.customerType)
+    add(
+      "customerType",
+      "O atendimento é para sua casa ou empresa?",
+      CUSTOMER_TYPE_OPTIONS,
+    );
+  if (t.customerType === "business") {
+    if (!t.business["biz-intent"])
+      add(
+        "businessIntent",
+        "O que sua empresa precisa resolver?",
+        BUSINESS_INTENT_OPTIONS,
+      );
+    if (!t.business["biz-engagement"])
+      add(
+        "businessEngagement",
+        "É um atendimento pontual ou suporte recorrente?",
+        BUSINESS_ENGAGEMENT_OPTIONS,
+      );
+  } else {
+    if (!t.equipment)
+      add(
+        "equipment",
+        /wi.?fi|internet|rede/i.test(transcript)
+          ? "O problema está no roteador, computador ou outro equipamento?"
+          : "Qual equipamento precisa de atendimento?",
+        [
+          ...EQUIPMENTS.filter((e) => e.id !== "outro").map((e) => ({
+            value: e.id,
+            label: e.label,
+          })),
+          { value: "outro-roteador", label: "Roteador" },
+          { value: "outro-modem", label: "Modem" },
+          { value: "outro", label: "Outro equipamento" },
+        ],
+      );
+    if (eq) {
+      if (!t.symptom && eq.symptomField.options)
+        add("symptom", eq.symptomField.label, eq.symptomField.options);
+      for (const field of eq.identityFields) {
+        if (
+          field.required &&
+          !t.fields[field.id] &&
+          ["liga", "tipo"].includes(field.id)
+        )
+          add(
+            field.id,
+            t.equipment === "outro" && other && field.id === "liga"
+              ? `O ${other} liga quando você tenta ligá-lo?`
+              : field.label,
+            field.options,
+          );
+      }
+      if (event && !t.fields.__event) add(event.id, event.label, event.options);
+    }
+  }
+  if (!t.urgency)
+    add("urgency", "Quando você precisa de atendimento?", URGENCY_OPTIONS);
+  const question = asked.length < MAX_QUESTIONS ? candidates[0] : undefined;
+  return {
+    summary:
+      "Entendi. Vou abrir o atendimento com suas respostas já preenchidas.",
+    fields: [],
+    status: "local",
+    question: question?.text,
+    questionOptions: question?.options,
+    state: {
+      entry,
+      messages,
+      known,
+      selections,
+      asked,
+      question,
+      deviceName: other,
+    } satisfies State,
+  };
+}

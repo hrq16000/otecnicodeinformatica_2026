@@ -33,6 +33,7 @@ const frozenHomeMetadata = JSON.parse(
 const BASE_ROUTES = [
   frozenHomeMetadata.lp4,
   frozenHomeMetadata.lp5,
+  frozenHomeMetadata.lp6,
   frozenHomeMetadata.lp7,
   {
     path: "/",
@@ -858,19 +859,19 @@ const BASE_ROUTES = [
     path: "/diagnostico-360",
     title: "OTI Diagnóstico 360° | Laudo técnico para computadores",
     description:
-      "OTI Diagnóstico 360°: crie laudos técnicos, importe evidências do coletor Windows R2, registre achados, orçamento e exporte PDF, HTML ou JSON.",
+      "OTI Diagnóstico 360°: crie laudos técnicos, importe evidências do coletor Windows R2.1, registre achados, orçamento e exporte PDF, HTML ou JSON.",
     h1: "OTI Diagnóstico 360°",
     blocos: [
       {
         titulo: "Da observação à decisão técnica",
         paragrafos: [
-          "Preencha o laudo com achados e conclusão do atendimento ou importe o JSON do coletor R2. O editor no navegador não consulta o hardware automaticamente; permite comparar relatórios, revisar o orçamento e exportar os resultados.",
+          "Preencha o laudo com achados e conclusão do atendimento ou importe o JSON do coletor R2.1. O editor no navegador não consulta o hardware automaticamente; permite comparar relatórios, revisar o orçamento e exportar os resultados.",
         ],
       },
       {
-        titulo: "Kit portátil R2 para homologação profissional",
+        titulo: "Kit portátil R2.1 para homologação profissional",
         paragrafos: [
-          "O coletor destina-se ao Windows 10/11 com PowerShell 5.1. A janela Windows, rotinas C# e hardware físico ainda não foram homologados. Não é um EXE assinado, não substitui avaliação técnica e não está integrado à ordem de serviço.",
+          "O coletor destina-se ao Windows 10/11 com PowerShell 5.1. A validação automatizada ocorre em Windows virtual; máquinas físicas e sensores exigem homologação de bancada. Não é um EXE assinado, não substitui avaliação técnica e não está integrado à ordem de serviço.",
         ],
       },
     ],

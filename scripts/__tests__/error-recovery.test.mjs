@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   renderRecoveryPage,
+  errorReportHref,
   recoveryLinks,
   recoverySymptoms,
   findRecoverySymptom,
@@ -16,36 +17,56 @@ describe("documentos de erro independentes da aplicação", () => {
       expect(html).not.toMatch(
         /<script\b|rel=["']canonical|application\/ld\+json|wa\.me|onclick=/i,
       );
-      for (const { href, label } of recoveryLinks) {
-        expect(html).toContain(`href="${href}"`);
-        expect(html).toContain(label);
+      if (kind === "notFound") {
+        for (const { href, label } of recoveryLinks) {
+          expect(html).toContain(`href="${href}"`);
+          expect(html).toContain(label);
+        }
+        expect(html).toContain('href="/"');
+      } else {
+        expect(html.match(/<a\b/g)).toHaveLength(1);
+        expect(html).toContain('href=""');
       }
-      expect(html).toContain('href="/"');
     });
   }
-  it("configuração oficial oferece contingência PF/PJ sem script, somente após confirmação", () => {
-    const html = renderRecoveryPage("unavailable", {
-      baseUrl: "https://recovery.example.test",
-      whatsappNumber: "5500000000000",
-    });
-    expect(html).toContain('src="https://recovery.example.test/logo.webp"');
-    expect(html).toContain(
-      'href="https://recovery.example.test/" target="_blank" rel="noopener noreferrer"',
-    );
-    expect(html).toContain('href="#recovery-atendimento"');
-    expect(
-      html.match(
-        /<form method="get" action="https:\/\/wa\.me\/5500000000000"/g,
-      ),
-    ).toHaveLength(2);
-    expect(html.match(/<input type="checkbox" required>/g)).toHaveLength(2);
-    expect(html.match(/name="text"/g)).toHaveLength(2);
-    expect(html).toContain("Perfil: Para mim ou minha residência");
-    expect(html).toContain("Perfil: Para uma empresa ou organização");
-    expect(html).not.toMatch(
-      /<script\b|<a[^>]*href="https:\/\/wa\.me|application\/ld\+json|rel="canonical"/i,
-    );
-  });
+  it.each(["unavailable", "notFound"])(
+    "relato %s abre WhatsApp sem JavaScript ou funil",
+    (kind) => {
+      const options = {
+        baseUrl: "https://recovery.example.test",
+        whatsappNumber: "5500000000000",
+        buildVersion: "abc123",
+        externalNavigation: true,
+      };
+      const html = renderRecoveryPage(kind, options);
+      expect(html).toContain('src="https://recovery.example.test/logo.webp"');
+      expect(html).toContain(
+        'data-funnel-skip="1" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"',
+      );
+      const href = html.match(/href="(https:\/\/wa\.me\/[^"]+)"/)?.[1];
+      expect(href).toBe(
+        errorReportHref(
+          kind,
+          options.whatsappNumber,
+          options.baseUrl,
+          options.buildVersion,
+        ),
+      );
+      const msg = new URL(href).searchParams.get("text");
+      expect(msg).toContain("Site: https://recovery.example.test");
+      expect(msg).toContain(
+        kind === "unavailable" ? "OTI-ERR-LOAD" : "OTI-ERR-404",
+      );
+      expect(msg).toContain("Versão: abc123");
+      expect(html).not.toMatch(
+        /<script\b|application\/ld\+json|rel="canonical"/i,
+      );
+      if (kind === "unavailable") {
+        expect(html.match(/<a\b/g)).toHaveLength(2);
+        expect(html).not.toMatch(/<form\b|href="\//i);
+      }
+    },
+  );
   it("falha fechada quando configuração inexiste ou não é válida", () => {
     const html = renderRecoveryPage("unavailable", {
       baseUrl: "javascript:alert(1)",
@@ -54,30 +75,24 @@ describe("documentos de erro independentes da aplicação", () => {
     });
     expect(html).toContain('src="/logo.webp"');
     expect(html).not.toMatch(/<form\b|wa\.me|javascript:|onerror=/i);
-    expect(html).toContain("O atendimento independente não está configurado");
-  });
-  it("preview 5xx usa caminhos oficiais em outra aba e mantém retry/triagem locais", () => {
-    const html = renderRecoveryPage("unavailable", {
-      baseUrl: "https://recovery.example.test",
-      whatsappNumber: "5500000000000",
-      externalNavigation: true,
-    });
-    for (const path of [
-      "/",
-      "/servicos",
-      "/blog",
-      "/problemas",
-      "/diagnostico-60s",
-    ]) {
-      expect(html).toContain(
-        `href="https://recovery.example.test${path}" target="_blank" rel="noopener noreferrer"`,
-      );
-    }
-    expect(html).toContain('href="">Tentar novamente');
-    expect(html).toContain('href="#recovery-atendimento"');
-    expect(html).not.toMatch(
-      /href="\/(servicos|blog|problemas|diagnostico-60s)"/,
-    );
+    expect(html).toContain("O canal externo não está configurado");
+    expect(
+      errorReportHref(
+        "unavailable",
+        "5500000000000",
+        "https://example.com/?secret=x",
+      ),
+    ).toBe("");
+    expect(
+      new URL(
+        errorReportHref(
+          "unavailable",
+          "5500000000000",
+          "https://example.com",
+          "secret@example.com",
+        ),
+      ).searchParams.get("text"),
+    ).not.toContain("secret");
   });
   it("a falha de carregamento pode tentar a mesma URL sem JS", () => {
     expect(renderRecoveryPage("unavailable")).toContain(

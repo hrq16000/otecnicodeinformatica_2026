@@ -6,6 +6,7 @@ import { HeroTriagem, HomeHeroDiscovery } from "@/components/home/HeroTriagem";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
 import { HomeTrustStrip } from "@/components/home/HomeTrustAndKnowledge";
+import { HomeBackToTop } from "@/components/home/HomeWidgets";
 import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/lib/siteConfig";
 import "@/components/home/home-local-first.css";
@@ -23,9 +24,11 @@ const Index = () => {
   }, []);
   useEffect(() => {
     const id = window.setTimeout(() => {
-      import("@/lib/analytics").then(({ trackPageView }) =>
-        trackPageView("/", "Home"),
-      );
+      // Analytics is optional: an unavailable auxiliary chunk must not
+      // generate an unhandled rejection during a release transition.
+      void import("@/lib/analytics")
+        .then(({ trackPageView }) => trackPageView("/", "Home"))
+        .catch(() => undefined);
     }, 1800);
     return () => window.clearTimeout(id);
   }, []);
@@ -72,6 +75,7 @@ const Index = () => {
         </div>
       </main>
       <Footer />
+      <HomeBackToTop />
     </div>
   );
 };
