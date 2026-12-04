@@ -1,6 +1,6 @@
 import pwaRegisterUrl from "../../assets/js/pwa-register.js?url&no-inline";
-import tokensUrl from "../a11y/design-tokens.css?url&no-inline";
-import accessibilityUrl from "../a11y/accessibility.css?url&no-inline";
+import tokensUrl from "../a11y/design-tokens.css?url";
+import accessibilityUrl from "../a11y/accessibility.css?url";
 import controllerUrl from "../a11y/a11y-controller.js?url&no-inline";
 
 // Carregar o pacote isolado após hidratação; não alterar a árvore SSR nem

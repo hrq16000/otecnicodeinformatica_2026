@@ -1,36 +1,65 @@
 import { test, expect } from "@playwright/test";
 
-const versions = ["lp4", "lp5"] as const;
+const versions = ["lp4", "lp5", "lp7"] as const;
 
 test.describe("Arquivo visual da Home", () => {
   for (const width of [390, 768, 1440]) {
-    test(`duas versões independentes em ${width}px`, async ({ page, baseURL }, info) => {
-      test.skip(info.project.name !== "chromium", "Matriz explícita em Chromium");
+    test(`três versões independentes em ${width}px`, async ({
+      page,
+      baseURL,
+    }, info) => {
+      test.skip(
+        info.project.name !== "chromium",
+        "Matriz explícita em Chromium",
+      );
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.route("**/*", (route) =>
         new URL(route.request().url()).origin === new URL(baseURL!).origin
           ? route.continue()
-          : route.abort()
+          : route.abort(),
       );
       for (const lp of versions) {
-        const response = await page.goto(`/${lp}?utm_source=qa-frozen-home&utm_medium=test`, { waitUntil: "domcontentloaded" });
+        const response = await page.goto(
+          `/${lp}?utm_source=qa-frozen-home&utm_medium=test`,
+          { waitUntil: "domcontentloaded" },
+        );
         expect(response?.status()).toBe(200);
         const archived = page.locator(`[data-frozen-home="${lp}"]`);
         await expect(archived).toBeVisible();
         await expect(archived.locator("h1")).toHaveCount(1);
-        await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`/${lp}$`));
-        await expect(page.locator(`link[rel="stylesheet"][href="/frozen-home/${lp}/styles.css"]`)).toHaveCount(1);
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+          "content",
+          "index, follow",
+        );
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+          "href",
+          new RegExp(`/${lp}$`),
+        );
+        await expect(
+          page.locator(
+            `link[rel="stylesheet"][href="/frozen-home/${lp}/styles.css"]`,
+          ),
+        ).toHaveCount(1);
         await expect(archived.locator("header img").first()).toBeVisible();
-        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
-        if (lp === "lp4") {
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+          .toBeLessThanOrEqual(width + 1);
+        if (lp !== "lp5") {
           const composer = archived.locator('[data-entry-surface="home"]');
           await expect(composer).toBeVisible();
-          await composer.getByRole("button", { name: "Não liga", exact: true }).click();
-          await expect(composer.getByRole("textbox", { name: "O que está acontecendo?" })).not.toHaveValue("");
+          await composer
+            .getByRole("button", { name: "Não liga", exact: true })
+            .click();
+          await expect(
+            composer.getByRole("textbox", { name: "O que está acontecendo?" }),
+          ).not.toHaveValue("");
         } else {
-          await expect(archived.getByPlaceholder("Ex.: liga e desliga sozinho, Wi-Fi cai, perdi arquivos…")).toBeEditable();
+          await expect(
+            archived.getByPlaceholder(
+              "Ex.: liga e desliga sozinho, Wi-Fi cai, perdi arquivos…",
+            ),
+          ).toBeEditable();
         }
       }
       await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -39,19 +68,32 @@ test.describe("Arquivo visual da Home", () => {
     });
   }
 
-  test("HTML servido sem JavaScript e sitemap", async ({ browser, baseURL, request }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  test("HTML servido sem JavaScript e sitemap", async ({
+    browser,
+    baseURL,
+    request,
+  }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      baseURL,
+    });
     try {
       const page = await context.newPage();
       for (const lp of versions) {
         expect((await page.goto(`/${lp}`))?.status()).toBe(200);
-        await expect(page.locator(`[data-frozen-home="${lp}"] h1`)).toBeVisible();
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`/${lp}$`));
+        await expect(
+          page.locator(`[data-frozen-home="${lp}"] h1`),
+        ).toBeVisible();
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+          "href",
+          new RegExp(`/${lp}$`),
+        );
       }
       const response = await request.get("/sitemap-main.xml");
       expect(response.ok()).toBeTruthy();
       const xml = await response.text();
-      for (const lp of versions) expect(xml).toMatch(new RegExp(`/${lp}</loc>`));
+      for (const lp of versions)
+        expect(xml).toMatch(new RegExp(`/${lp}</loc>`));
     } finally {
       await context.close();
     }

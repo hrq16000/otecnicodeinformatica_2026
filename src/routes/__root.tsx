@@ -11,7 +11,9 @@ import {
 } from "@tanstack/react-router";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import appCss from "../styles.css?url";
-import cinematicCss from "../components/cinematic/cinematic.css?url&no-inline";
+// A query CSS ?url&no-inline é reprocessada como CSS pelo Tailwind no preview.
+// ?url mantém o asset CSS emitido e o link SSR, sem o transform inválido.
+import cinematicCss from "../components/cinematic/cinematic.css?url";
 import { OS_PREHYDRATION_SCRIPT } from "@/lib/os/osPrehydration";
 
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";

@@ -33,6 +33,7 @@ export const MAIN = [
   // Arquivos históricos aprovados pelo proprietário; visual congelado.
   { path: "/lp4", changefreq: "yearly", priority: "0.3" },
   { path: "/lp5", changefreq: "yearly", priority: "0.3" },
+  { path: "/lp7", changefreq: "yearly", priority: "0.3" },
   { path: "/servicos", changefreq: "weekly", priority: "0.9" },
   { path: "/como-funciona", changefreq: "monthly", priority: "0.8" },
   { path: "/precos-e-politicas", changefreq: "monthly", priority: "0.8" },
@@ -46,6 +47,7 @@ export const MAIN = [
   { path: "/equipamentos-atendidos", changefreq: "monthly", priority: "0.6" },
   { path: "/areas-atendidas", changefreq: "monthly", priority: "0.7" },
   { path: "/diagnostico-tecnico", changefreq: "monthly", priority: "0.6" },
+  { path: "/diagnostico-360", changefreq: "monthly", priority: "0.6" },
   { path: "/coleta-e-entrega", changefreq: "monthly", priority: "0.6" },
   { path: "/quando-nao-compensa", changefreq: "monthly", priority: "0.5" },
   { path: "/seguranca-dos-dados", changefreq: "monthly", priority: "0.6" },

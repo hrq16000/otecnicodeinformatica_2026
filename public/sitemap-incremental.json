@@ -1,8 +1,8 @@
 {
-  "geradoEm": "2026-12-03T18:20:45.122Z",
+  "geradoEm": "2026-12-04T02:12:22.434Z",
   "host": "otecnicodeinformatica.com.br",
-  "totalRastreadas": 3,
-  "totalNoSitemap": 406,
+  "totalRastreadas": 5,
+  "totalNoSitemap": 408,
   "ondas": [
     {
       "id": "2026-12-03T18:20:45.122Z",
@@ -13,6 +13,28 @@
         "/lp4",
         "/lp5",
         "/oferta-suporte-curitiba"
+      ],
+      "indexNow": "NOT_REQUESTED",
+      "googleSearchConsole": "NOT_REQUESTED"
+    },
+    {
+      "id": "2026-12-03T20:47:39.727Z",
+      "geradoEm": "2026-12-03T20:47:39.727Z",
+      "modo": "generate",
+      "total": 1,
+      "urls": [
+        "/diagnostico-360"
+      ],
+      "indexNow": "NOT_REQUESTED",
+      "googleSearchConsole": "NOT_REQUESTED"
+    },
+    {
+      "id": "2026-12-04T02:12:22.434Z",
+      "geradoEm": "2026-12-04T02:12:22.434Z",
+      "modo": "generate",
+      "total": 1,
+      "urls": [
+        "/lp7"
       ],
       "indexNow": "NOT_REQUESTED",
       "googleSearchConsole": "NOT_REQUESTED"

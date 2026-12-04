@@ -24,3 +24,7 @@ A LP5 é o primeiro pai da integração IA First (`eadfd724`), não uma recriaç
 `e2e/frozen-home.spec.ts` cobre três larguras (390, 768, 1440), SSR sem JS, título/h1, canonical, indexação, stylesheet próprio, ausência de overflow, logo, interação local sem enviar lead, sitemap e retorno à Home ativa. Usar o preview e gates oficiais do repositório antes de integrar.
 
 Manutenção: preserve os snapshots existentes. Nova Home ou nova versão histórica deve entrar em outro diretório/rota, por ordem do proprietário. Não modificar LP4/LP5 para seguir um novo redesign.
+
+## LP7 — Home Premium antes da Local First (03/12/2026)
+
+Issue [#639](https://github.com/hrq16000/otecnicodeinformatica_2026/issues/639). Fonte publicada: `2e6c3b89937a383b3bfce66e2884b2c091516d41`, manifesto público de 23:00 BRT. Referência integral de recuperação: `backup/home-before-local-first-20261203-2e6c3b8`. LP7 preserva a composição da fonte, inclusive a seção de avaliações reais e seus cartões, sem copiar dados privados, fabricar provas ou congelar o provedor de avaliações públicas. Estilos, fontes, ativos e componentes de apresentação próprios; motores canônicos vivos. LP6 é uma versão separada e não se altera para acompanhar LP7. O snapshot LP7 não depende da presença de LP6. Não atualizar nenhuma versão congelada para refletir a Home ativa.
