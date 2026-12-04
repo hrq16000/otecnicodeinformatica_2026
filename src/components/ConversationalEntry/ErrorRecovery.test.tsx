@@ -1,36 +1,48 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ErrorRecovery } from "@/components/ErrorRecovery";
 import { brandConfig } from "@/lib/config/brand";
 
-afterEach(cleanup);
+vi.mock("@/lib/config/contact", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/config/contact")>()),
+  WHATSAPP_NUMBER: "5500000000000",
+}));
 
-describe("ErrorRecovery conversational surfaces", () => {
+describe("ErrorRecovery external reporting", () => {
   for (const kind of ["notFound", "unavailable"] as const) {
-    it(`keeps official logo, one composer and independent SSR links: ${kind}`, () => {
-      const html = renderToStaticMarkup(<ErrorRecovery kind={kind} />);
+    it(`renders a native, privacy-preserving WhatsApp report before hydration: ${kind}`, () => {
       const root = document.createElement("div");
-      root.innerHTML = html;
-      expect(root.querySelector("img")?.getAttribute("src")).toBe(brandConfig.logo);
-      expect(root.querySelectorAll('[data-entry-surface="error"]')).toHaveLength(1);
+      root.innerHTML = renderToStaticMarkup(<ErrorRecovery kind={kind} />);
+      expect(root.querySelector("img")?.getAttribute("src")).toBe(
+        brandConfig.logo,
+      );
       expect(root.querySelectorAll("h1")).toHaveLength(1);
-      expect(root.querySelector('meta[name="robots"]')?.getAttribute("content")).toContain("noindex");
-      const composer = root.querySelector('[data-entry-surface="error"]')!;
-      expect(composer.querySelector("textarea")?.disabled).toBe(true);
-      expect(composer.querySelector('a[href="/contato"]')).not.toBeNull();
-      expect(root.querySelector('a[href="/"]')).not.toBeNull();
+      expect(
+        root.querySelector('meta[name="robots"]')?.getAttribute("content"),
+      ).toContain("noindex");
+      const report = root.querySelector<HTMLAnchorElement>(
+        'a[data-funnel-skip="1"]',
+      )!;
+      expect(report.textContent).toContain("Comunicar erro pelo WhatsApp");
+      expect(report.target).toBe("_blank");
+      const url = new URL(report.href);
+      expect(url.origin).toBe("https://wa.me");
+      expect(url.pathname).toBe("/5500000000000");
+      expect(url.searchParams.get("text")).toContain(
+        kind === "unavailable" ? "OTI-ERR-LOAD" : "OTI-ERR-404",
+      );
+      expect(report.getAttribute("referrerpolicy")).toBe("no-referrer");
+      if (kind === "unavailable") {
+        expect(root.querySelectorAll("a")).toHaveLength(2);
+        expect(root.querySelector('a[href=""]')).not.toBeNull();
+        expect(root.querySelector('[data-entry-surface="error"]')).toBeNull();
+      } else {
+        expect(
+          root.querySelector('[data-entry-surface="error"]'),
+        ).not.toBeNull();
+        expect(root.querySelector('a[href="/"]')).not.toBeNull();
+      }
     });
   }
-
-  it("500 reuses the local catalogue when the server bridge may be broken", async () => {
-    render(<ErrorRecovery kind="unavailable" />);
-    const entry = screen.getByRole("region", { name: "Vamos recuperar seu caminho" });
-    fireEvent.click(within(entry).getByRole("button", { name: "Notebook não liga" }));
-    fireEvent.click(within(entry).getByRole("button", { name: "Buscar orientação" }));
-    expect(await within(entry).findByText("Orientação pelo catálogo")).toBeTruthy();
-    expect(within(entry).getByRole("link", { name: "Continuar pelo canal oficial" }).getAttribute("href")).toBe("/contato");
-    expect(sessionStorage.getItem("triage_data")).toBeNull();
-  });
 });
