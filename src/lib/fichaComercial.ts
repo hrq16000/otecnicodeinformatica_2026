@@ -21,8 +21,10 @@ import {
   VALOR_COLETA_MINIMO_LABEL,
   VALOR_IMPRESSORA_3D_MINIMO_LABEL,
 
-  VALOR_PACOTE_2H_LABEL,
+  REGRA_HORARIOS_ATENDIMENTO,
+  TEMPO_VISITA_LABEL,
   VALOR_VISITA_LABEL,
+  POLITICA_DESLOCAMENTO,
 } from "@/lib/precosConfig";
 
 export type RotaAtendimento = "visita" | "coleta";
@@ -47,9 +49,8 @@ const NAO_INCLUSO_BASE = [
 ];
 
 const ACRESCIMOS_BASE = [
-  "Tempo adicional no endereço é contado a cada 30 minutos.",
-  "Deslocamento fora de Curitiba pode alterar o valor mínimo.",
-  `Pacote pré-acordado de até 2 horas: ${VALOR_PACOTE_2H_LABEL}.`,
+  POLITICA_DESLOCAMENTO,
+  "Tempo adicional ou mudança de escopo somente após nova proposta e autorização.",
 ];
 
 const OBSERVACOES_BASE = [
@@ -64,7 +65,7 @@ const VISITA: Pick<
   rota: "visita",
   valorInicialLabel: `A partir de ${VALOR_VISITA_LABEL}`,
   valorInicialNota: NOTA_VISITA_AVULSA,
-  tempoEstimado: "Até 30 minutos de atendimento por bloco, contados no endereço.",
+  tempoEstimado: `Atendimento inicial ${TEMPO_VISITA_LABEL} no endereço, conforme agendamento e disponibilidade.`,
 };
 
 const COLETA: Pick<
@@ -108,7 +109,7 @@ function ficha(
     ...base,
     incluso: extra.incluso,
     naoIncluso: [...NAO_INCLUSO_BASE, ...(extra.naoIncluso ?? [])],
-    acrescimos: [...ACRESCIMOS_BASE, ...(extra.acrescimos ?? [])],
+    acrescimos: [...(base.rota === "visita" ? [REGRA_HORARIOS_ATENDIMENTO] : []), ...ACRESCIMOS_BASE, ...(extra.acrescimos ?? [])],
     observacoes: [...OBSERVACOES_BASE, ...(extra.observacoes ?? [])],
     limitacoes: extra.limitacoes,
   };

@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { CityServiceSchema } from "@/components/CityServiceSchema";
@@ -75,7 +76,7 @@ const localFaqs = [
   },
   {
     question: "Qual o valor da visita técnica em Almirante Tamandaré?",
-    answer: "A visita técnica começa em R$ 99,99. Fazemos diagnóstico no local e apresentamos o valor antes de qualquer execução.",
+    answer: NOTA_VISITA_PRESENCIAL,
   },
   {
     question: "Em quanto tempo conseguem atender?",
@@ -94,7 +95,7 @@ const TecnicoInformaticaAlmiranteTamandare = () => {
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute("content",
-        "Técnico de informática em Almirante Tamandaré PR. Formatação, conserto de PC e notebook, remoção de vírus, upgrade. Atendimento a domicílio. a partir de R$ 99,99."
+        "Técnico de informática em Almirante Tamandaré PR. Formatação, conserto de PC e notebook, remoção de vírus, upgrade. Atendimento a domicílio. Consulte modalidade e agenda."
       );
     }
     trackPageView("/tecnico-informatica-almirante-tamandare", "Técnico Almirante Tamandaré");
@@ -102,7 +103,7 @@ const TecnicoInformaticaAlmiranteTamandare = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO noindex title="Técnico de Informática em Almirante Tamandaré | Atendimento Domicílio | O Técnico de Informática" description="Técnico de informática em Almirante Tamandaré PR. Formatação, conserto de PC e notebook, remoção de vírus, upgrade. Atendimento a domicílio. a partir de R$ 99,99." path="/tecnico-informatica-almirante-tamandare" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Técnico de Informática", path: "/servicos" }, { name: "Almirante Tamandaré", path: "/tecnico-informatica-almirante-tamandare" }]} />
+      <PageSEO noindex title="Técnico de Informática em Almirante Tamandaré | Atendimento Domicílio | O Técnico de Informática" description="Técnico de informática em Almirante Tamandaré PR. Formatação, conserto de PC e notebook, remoção de vírus, upgrade. Atendimento a domicílio. Consulte modalidade e agenda." path="/tecnico-informatica-almirante-tamandare" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Técnico de Informática", path: "/servicos" }, { name: "Almirante Tamandaré", path: "/tecnico-informatica-almirante-tamandare" }]} />
       <CityServiceSchema city={"Almirante Tamandaré"} citySameAs={"https://pt.wikipedia.org/wiki/Almirante_Tamandar%C3%A9"} path={"/tecnico-informatica-almirante-tamandare"} />
       <JsonLdSchema />
       <Header />

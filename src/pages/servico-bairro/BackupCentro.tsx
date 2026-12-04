@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Backup e Recuperação de Dados no Centro de Curitiba | O Técnico de Informática",
-  metaDescription: "Backup e recuperação de dados no Centro de Curitiba. HD, SSD, pendrive e nuvem. Recuperação de arquivos deletados e HD com defeito. A partir de R$ 89,99.",
+  metaDescription: "Backup e recuperação de dados no Centro de Curitiba. HD, SSD, pendrive e nuvem. Recuperação de arquivos deletados e HD com defeito. Consulte valor e disponibilidade.",
   
   servico: "Backup e Recuperação de Dados",
   servicoSlug: "backup-recuperacao",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Backup e Recuperação de Dados no Centro de Curitiba",
   subtitulo: "Proteja seus arquivos com backup profissional ou recupere dados perdidos. Atendimento urgente no Centro com técnico especializado.",
   
-  precoBase: "R$ 89,99",
-  precoDescricao: "Backup completo ou avaliação de recuperação. Valor pode variar conforme complexidade.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Perdeu arquivos importantes no Centro de Curitiba? Ou precisa de um backup profissional para 
     proteger seus dados? Nossa equipe atende toda a região central com urgência. Realizamos backup 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "É possível recuperar dados de HD que não liga?", 
-      resposta: "Em muitos casos sim! Utilizamos ferramentas profissionais para acessar discos com falha. Fazemos avaliação gratuita para informar as chances de recuperação." 
+      resposta: "Em muitos casos sim! Utilizamos ferramentas profissionais para acessar discos com falha. As condições de avaliação e valor são informadas antes da autorização."
     },
     { 
       pergunta: "Quanto custa recuperar dados?", 
-      resposta: "O valor varia conforme a complexidade. Recuperações simples (arquivos deletados) a partir de R$ 89,99. Casos de HD com defeito físico têm valor personalizado." 
+      resposta: "O valor varia conforme a complexidade e o estado da mídia. A proposta é apresentada após avaliação; recuperação não tem resultado garantido."
     },
     { 
       pergunta: "Vocês configuram backup automático?", 
-      resposta: "Sim! Configuramos backup automático local e em nuvem para que você nunca mais perca dados importantes." 
+      resposta: "Sim! Configuramos backup automático local e em nuvem para que você nunca mais perca dados importantes."
     },
     { 
       pergunta: "Atendem empresas com urgência?", 
-      resposta: "Sim! Para empresas no Centro oferecemos atendimento emergencial com prioridade máxima para recuperação de dados críticos." 
+      resposta: "Sim! Para empresas no Centro oferecemos atendimento emergencial com prioridade máxima para recuperação de dados críticos."
     },
   ],
   

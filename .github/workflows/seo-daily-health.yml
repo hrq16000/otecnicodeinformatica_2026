@@ -19,8 +19,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "22"
           cache: npm
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
       - run: npm ci
 
       - name: Build (HTML estático curado)
@@ -30,13 +33,16 @@ jobs:
         run: npm run check:sitemap-source
 
       - name: Saúde de indexação em produção (canônicos, noindex, JSON-LD)
+        id: index_health
         continue-on-error: true
         timeout-minutes: 20
         run: npm run check:index-health -- --base=https://otecnicodeinformatica.com.br --strict
 
       - name: Soft-404 e 404 reais
+        id: soft404
         continue-on-error: true
-        run: npm run check:soft404
+        timeout-minutes: 20
+        run: npm run check:soft404 -- --base="$CHECK_BASE_URL"
 
       - name: Redirects críticos
         continue-on-error: true
@@ -58,6 +64,17 @@ jobs:
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: npm run alert:sitemap-status
+
+      # Executa os diagnósticos seguintes e preserva os relatórios mesmo
+      # quando um gate HTTP falha; o resultado final não pode ser falso verde.
+      - name: Resultado obrigatório dos gates HTTP
+        if: always()
+        env:
+          INDEX_HEALTH: ${{ steps.index_health.outcome }}
+          SOFT404: ${{ steps.soft404.outcome }}
+        run: |
+          echo "index-health=$INDEX_HEALTH soft404=$SOFT404"
+          test "$INDEX_HEALTH" = success && test "$SOFT404" = success
 
       - name: Guardar relatórios
         if: always()

@@ -8,6 +8,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { trackCTAClick, trackPageView } from "@/lib/analytics";
 import { WHATSAPP_NUMBER as WA_NUMBER, WHATSAPP_PHONE_E164 as WA_PHONE_E164, SITE_BASE_URL } from "@/lib/siteConfig";
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 import {
   MessageCircle,
@@ -34,6 +36,18 @@ import {
 const WA = WA_NUMBER;
 const WA_TEXT = "Olá! Preciso de um valor de assistência técnica em Curitiba.";
 const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(WA_TEXT)}`;
+
+const assistanceEntry = createPortalEntry({
+  surface: "hub",
+  route: "/assistencia-tecnica-curitiba",
+  ctaLocation: "atc_hero",
+  title: "Assistência técnica especializada",
+  intent: "triage",
+  suggestedArea: { city: "Curitiba", uf: "PR" },
+  examples: ["Console não liga", "Placa de vídeo sem imagem", "Notebook com defeito"],
+});
+const assistanceCta = (location: string) =>
+  portalCta({ ...assistanceEntry, ctaLocation: `atc_${location}` }, waUrl);
 
 // Emits GA4 cta_click + generate_lead with utm_*/gclid (see analytics.ts)
 const onWa = (location: string) => () => trackCTAClick("whatsapp", `atc_${location}`);
@@ -66,23 +80,23 @@ const nearbyCities = [
 const faqs = [
   {
     question: "Quanto custa um valor de assistência técnica em Curitiba?",
-    answer: "O diagnóstico e o valor do atendimento são gratuitos e sem compromisso. Você só aprova o serviço se concordar com o valor e o prazo apresentados pelo técnico.",
+    answer: "A modalidade, as condições de diagnóstico, o valor e o prazo são confirmados na triagem. Nenhum serviço começa sem autorização.",
   },
   {
     question: "Vocês têm garantia no reparo de consoles (PS5, Xbox, Switch)?",
-    answer: "Sim. Todo serviço executado tem garantia de 90 dias cobrindo o defeito reparado e as peças substituídas, conforme nota fiscal e ordem de serviço.",
+    answer: "A garantia cobre a mão de obra do serviço executado, conforme registro aprovado. Peças seguem a garantia do fornecedor.",
   },
   {
     question: "Atendem em toda Curitiba e região metropolitana?",
-    answer: "Sim. Atendemos toda Curitiba e região metropolitana (São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e outras), com opção de retirada e entrega via motoboy.",
+    answer: "Curitiba e Região Metropolitana são a área da operação própria, conforme agenda e deslocamento. A coleta e entrega dependem da modalidade e da localidade.",
   },
   {
     question: "Fazem assistência técnica para clientes de outras cidades do Brasil?",
-    answer: "Sim. Recebemos aparelhos de todo o Brasil via transportadora e contamos com uma rede de parceiros técnicos para atendimento nacional. Fale com o especialista no WhatsApp para combinar a logística.",
+    answer: "A operação própria atende Curitiba e Região Metropolitana conforme agenda e deslocamento. Para outras localidades, consulte suporte remoto compatível, logística ou encaminhamento a parceiros nacionais, mediante confirmação de cobertura e condições.",
   },
   {
     question: "Quanto tempo demora o reparo de uma placa de vídeo ou console?",
-    answer: "O diagnóstico fica pronto em até 24h úteis. O reparo em si depende da complexidade — reballing de GPU, troca de leitor de PS5 e similares costumam ficar prontos em 3 a 7 dias úteis após aprovação.",
+    answer: "O prazo é informado após avaliação, conforme peça e complexidade. Reparos de placa e outros casos de bancada dependem da disponibilidade de componentes e da autorização do cliente.",
   },
   {
     question: "Usam peças originais nos reparos?",
@@ -177,11 +191,11 @@ const consoleGroups = [
 ];
 
 const differentials = [
-  { icon: Clock, title: "Diagnóstico Rápido", text: "Avaliação técnica em até 24h." },
-  { icon: ShieldCheck, title: "Garantia de 90 dias", text: "Em todo serviço executado." },
+  { icon: Clock, title: "Diagnóstico Técnico", text: "Prazo confirmado após avaliação." },
+  { icon: ShieldCheck, title: "Garantia registrada", text: "Conforme serviço executado." },
   { icon: Sparkles, title: "Peças de qualidade", text: "Componentes testados e originais." },
   { icon: CheckCircle2, title: "atendimento sem compromisso", text: "Preço justo e transparente." },
-  { icon: Wrench, title: "Atende toda Curitiba", text: "Retirada e entrega via motoboy opcional." },
+  { icon: Wrench, title: "Curitiba e região", text: "Coleta conforme cobertura e condições." },
   { icon: Star, title: "Técnico identificado", text: "Técnico identificado no atendimento." },
 ];
 
@@ -191,20 +205,30 @@ export default function AssistenciaTecnicaCuritiba() {
   }, []);
 
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>("[data-atc-reveal]");
+    // SSR and the initial viewport remain visible without hydration. Only
+    // sections below the viewport opt into scroll reveals after JS is ready.
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-atc-reveal]"))
+      .filter((el) => el.getBoundingClientRect().top >= window.innerHeight);
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            (e.target as HTMLElement).classList.add("atc-in");
+            (e.target as HTMLElement).classList.remove("atc-pending");
             io.unobserve(e.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -60px 0px" }
+      { threshold: 0.08 }
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    els.forEach((el) => {
+      el.classList.add("atc-pending");
+      io.observe(el);
+    });
+    return () => {
+      io.disconnect();
+      els.forEach((el) => el.classList.remove("atc-pending"));
+    };
   }, []);
 
 
@@ -329,17 +353,23 @@ export default function AssistenciaTecnicaCuritiba() {
 
 
       <style>{`
-        [data-atc-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
-        [data-atc-reveal].atc-in{opacity:1;transform:translateY(0);}
-        [data-atc-stagger] > *{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
-        [data-atc-stagger].atc-in > *{opacity:1;transform:translateY(0);}
-        ${Array.from({ length: 12 }).map((_, i) => `[data-atc-stagger].atc-in > *:nth-child(${i + 1}){transition-delay:${i * 70}ms;}`).join("")}
+        [data-atc-reveal]{transition:opacity .7s ease, transform .7s ease;}
+        [data-atc-reveal].atc-pending:not(:focus-within){opacity:0;transform:translateY(24px);}
+        [data-atc-stagger] > *{transition:opacity .5s ease, transform .5s ease;}
+        [data-atc-stagger].atc-pending:not(:focus-within) > *{opacity:0;transform:translateY(14px);}
+        ${Array.from({ length: 12 }).map((_, i) => `[data-atc-stagger]:not(.atc-pending) > *:nth-child(${i + 1}){transition-delay:${i * 70}ms;}`).join("")}
         @keyframes atcPulse{0%,100%{box-shadow:0 0 0 0 hsl(var(--accent)/.45);}50%{box-shadow:0 0 0 14px hsl(var(--accent)/0);}}
         .atc-pulse{animation:atcPulse 2.2s ease-out infinite;}
         .atc-card{transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;}
         .atc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:hsl(var(--accent)/.5);}
         .atc-card:hover .atc-card-icon{transform:translateY(-3px) rotate(-4deg);}
         .atc-card-icon{transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+        [data-atc-reveal]:focus-within,[data-atc-stagger]:focus-within > *{transition:none;}
+        @media (prefers-reduced-motion: reduce){
+          [data-atc-reveal],[data-atc-reveal].atc-pending:not(:focus-within),[data-atc-stagger] > *,[data-atc-stagger].atc-pending:not(:focus-within) > *{opacity:1;transform:none;transition:none;}
+          .atc-pulse{animation:none;}
+          .atc-card,.atc-card:hover,.atc-card-icon,.atc-card:hover .atc-card-icon{transform:none;transition:none;}
+        }
       `}</style>
 
       <Header />
@@ -367,7 +397,7 @@ export default function AssistenciaTecnicaCuritiba() {
           />
 
           <div className="container mx-auto px-4 pt-10 pb-16 md:pt-16 md:pb-24 grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-center">
-            <div data-atc-reveal>
+            <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
                 <Sparkles className="h-3.5 w-3.5" /> Especialistas em eletrônica e games
               </span>
@@ -387,7 +417,7 @@ export default function AssistenciaTecnicaCuritiba() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild variant="heroWhatsapp" size="lg" className="atc-pulse" onClick={onWa("hero")}>
-                  <a href={waUrl} target="_blank" rel="noopener noreferrer" data-wa-medium="hero">
+                  <a {...assistanceCta("hero")} target="_blank" rel="noopener noreferrer" data-wa-medium="hero">
                     <MessageCircle className="h-5 w-5" />
                     Chamar o técnico em Curitiba
                   </a>
@@ -400,7 +430,7 @@ export default function AssistenciaTecnicaCuritiba() {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-2.5">
-                {["Valor do atendimento Grátis", "Garantia 90 dias", "Peças Originais", "Atende toda Curitiba"].map((t) => (
+                {["Valor aprovado antes", "Garantia conforme serviço", "Peças orçadas à parte", "Curitiba e RMC sob consulta"].map((t) => (
                   <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/15 px-3 py-1.5 text-sm text-white/90">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                     {t}
@@ -410,7 +440,7 @@ export default function AssistenciaTecnicaCuritiba() {
             </div>
 
             {/* Rating card */}
-            <div data-atc-reveal className="relative lg:justify-self-end">
+            <div className="relative lg:justify-self-end">
               <div className="relative rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md shadow-[var(--shadow-xl)] max-w-sm">
                 <div className="flex items-center gap-3">
                   <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-accent to-primary flex items-center justify-center shadow-lg">
@@ -434,6 +464,10 @@ export default function AssistenciaTecnicaCuritiba() {
             </div>
           </div>
         </section>
+
+        <div className="container mx-auto px-4">
+          <PortalEntry entry={assistanceEntry} />
+        </div>
 
         {/* SERVICES */}
         <section id="servicos" className="container mx-auto px-4 py-20">
@@ -463,7 +497,7 @@ export default function AssistenciaTecnicaCuritiba() {
                   ))}
                 </ul>
                 <a
-                  href={waUrl}
+                  {...assistanceCta("service_card")}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-wa-medium="service_card"
@@ -515,7 +549,7 @@ export default function AssistenciaTecnicaCuritiba() {
                     ))}
                   </div>
                   <a
-                    href={waUrl}
+                    {...assistanceCta(`group_${g.title.toLowerCase()}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-wa-medium="problem_group"
@@ -530,7 +564,7 @@ export default function AssistenciaTecnicaCuritiba() {
 
             <div data-atc-reveal className="mt-10 text-center">
               <Button asChild variant="heroWhatsapp" size="lg" className="atc-pulse" onClick={onWa("problems_section")}>
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" data-wa-medium="problems_section">
+                <a {...assistanceCta("problems_section")} target="_blank" rel="noopener noreferrer" data-wa-medium="problems_section">
                   <MessageCircle className="h-5 w-5" />
                   Enviar Aparelho para Reparo
                 </a>
@@ -597,7 +631,7 @@ export default function AssistenciaTecnicaCuritiba() {
             </p>
             <div className="mt-8">
               <Button asChild variant="heroWhatsapp" size="lg" className="atc-pulse text-base md:text-lg px-8" onClick={onWa("final_cta")}>
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" data-wa-medium="final_cta">
+                <a {...assistanceCta("final_cta")} target="_blank" rel="noopener noreferrer" data-wa-medium="final_cta">
                   <MessageCircle className="h-6 w-6" />
                   Falar com Especialista
                 </a>

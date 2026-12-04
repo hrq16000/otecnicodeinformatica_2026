@@ -1,3 +1,5 @@
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { MapPin, MessageCircle, ArrowRight, ShieldCheck, Truck, Home } from "lucide-react";
@@ -5,14 +7,14 @@ import { PageSEO } from "@/components/PageSEO";
 import { FastHeader } from "@/components/FastHeader";
 import { Footer } from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { siteConfig, whatsappLink, absoluteUrl } from "@/lib/siteConfig";
+import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import {
   SERVICOS_MALHA,
   bairrosIrmaos,
   descricaoBairro,
-  mensagemBairro,
   regioesVizinhas,
   tituloBairro,
   type BairroMalha,
@@ -53,7 +55,14 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
   const path = bairro.path;
   const titulo = tituloBairro(bairro);
   const descricao = descricaoBairro(bairro);
-  const waHref = whatsappLink(mensagemBairro(bairro));
+  const heroEntry = createPortalEntry({
+    surface: "neighborhood", route: path, ctaLocation: "bairro_malha_hero",
+    title: `Atendimento no bairro ${bairro.nome}`, intent: "triage",
+    suggestedArea: { city: bairro.cidade, uf: "PR", neighborhood: bairro.nome },
+  });
+  const urgentEntry = createPortalEntry({
+    ...heroEntry, ctaLocation: "bairro_malha_urgente", intent: "urgent",
+  });
 
   useEffect(() => {
     trackPageView(path, titulo);
@@ -174,12 +183,14 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
               caminho mais provável, a modalidade de atendimento e o custo antes de qualquer
               serviço.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-5 min-w-0 max-w-3xl text-left">
+              <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
+            </div>
+            <div data-ai-entry-slot="neighborhood" className="mt-8 flex flex-wrap gap-3">
               <a
-                href={waHref}
+                {...portalCta(heroEntry)}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cta-location="bairro_malha_hero"
                 data-wa-source="whatsapp_cta"
                 data-city={bairro.cidade}
                 data-neighborhood={bairro.nome}
@@ -189,10 +200,11 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
                 <MessageCircle className="h-5 w-5" />
                 Falar com um técnico agora
               </a>
-              {/* A triagem abre já com o bairro da rota preenchido. */}
+              {/* O bairro é sugerido pela rota; a urgência deve ser confirmada no funil. */}
               <a
-                href="#triagem"
-                data-cta-location="bairro_malha_urgente"
+                {...portalCta(urgentEntry)}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-neighborhood={bairro.nome}
                 className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border border-accent/40 bg-card px-7 text-base font-bold text-foreground motion-surface hover:border-accent"
                 onClick={() => trackCTAClick("whatsapp", "bairro_malha_urgente")}
@@ -219,10 +231,13 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
                 </Link>
                 {/* Deep link com serviço + bairro já no texto da mensagem. */}
                 <a
-                  href={whatsappLink(mensagemBairro(bairro, servico.label))}
+                  {...portalCta(createPortalEntry({
+                    ...heroEntry, ctaLocation: `bairro_malha_servico_${servico.slug}`,
+                    title: `${servico.label} — atendimento no bairro ${bairro.nome}`,
+                    serviceSlug: servico.slug,
+                  }))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cta-location={`bairro_malha_servico_${servico.slug}`}
                   data-wa-source="whatsapp_cta"
                   data-city={bairro.cidade}
                   data-neighborhood={bairro.nome}

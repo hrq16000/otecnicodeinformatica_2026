@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { portalCta, type PortalEntryContext } from "@/components/commercial/portalEntryContext";
 
 /**
  * Rodada 3Q — CTA intermediário das páginas comerciais de serviço.
@@ -8,6 +9,7 @@ import { MessageCircle } from "lucide-react";
  */
 export const InlineTriageCTA = ({
   href,
+  entry,
   titulo,
   texto,
   label,
@@ -15,6 +17,7 @@ export const InlineTriageCTA = ({
   onClick,
 }: {
   href: string;
+  entry?: PortalEntryContext;
   titulo: string;
   texto: string;
   label: string;
@@ -29,11 +32,10 @@ export const InlineTriageCTA = ({
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{texto}</p>
         </div>
         <a
-          href={href}
+          {...(entry ? portalCta(entry, href) : { href, "data-cta-location": location })}
           target="_blank"
           rel="noopener noreferrer"
           onClick={onClick}
-          data-cta-location={location}
           className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-[hsl(var(--accent))] px-6 text-base font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
         >
           <MessageCircle className="h-5 w-5" aria-hidden="true" />

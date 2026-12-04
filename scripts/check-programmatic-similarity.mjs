@@ -20,6 +20,7 @@ import {
   SIMILARITY_ALLOWLIST,
   SIMILARITY_THRESHOLDS,
 } from "./lib/local-inventory.mjs";
+import { prepararSsr, htmlDaRota, abortarSeBloqueado } from "./lib/ssr-harness.mjs";
 
 const args = process.argv.slice(2);
 const ROOT = args.find((a) => !a.startsWith("--")) || "dist";
@@ -59,16 +60,38 @@ function jaccard(a, b) {
 
 const allowed = new Set(SIMILARITY_ALLOWLIST.map(([a, b]) => [a, b].sort().join(" | ")));
 
+// Os gates locais e o monitor diário usam a mesma fonte SSR validada.
+const usarSsr = Boolean(process.env.SSR_BASE_URL);
+if (usarSsr) {
+  await prepararSsr(LOCAIS_INDEXAVEIS, { dist: ROOT });
+  abortarSeBloqueado("check-programmatic-similarity");
+}
 const pages = [];
 const missing = [];
 for (const path of LOCAIS_INDEXAVEIS) {
   const file = join(ROOT, path.replace(/^\//, ""), "index.html");
-  if (!existsSync(file)) {
+  const html = usarSsr ? htmlDaRota(path, ROOT) : existsSync(file) ? readFileSync(file, "utf8") : null;
+  if (!html) {
     missing.push(path);
     continue;
   }
-  const text = editorialText(readFileSync(file, "utf8"));
-  pages.push({ path, words: text.split(" ").filter(Boolean).length, sh: shingles(text) });
+  const robots = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0];
+  if (/noindex/i.test(robots ?? "") || !/<main\b[\s\S]*?<\/main>/i.test(html)) {
+    missing.push(path + " (noindex ou sem conteúdo principal SSR)");
+    continue;
+  }
+  const text = editorialText(html);
+  const sh = shingles(text);
+  if (!sh.size) {
+    missing.push(path + " (conteúdo insuficiente para 5-gramas)");
+    continue;
+  }
+  pages.push({ path, words: text.split(" ").filter(Boolean).length, sh });
+}
+
+if (missing.length || pages.length < 2) {
+  console.error("BLOQUEADO — cobertura incompleta de HTML/conteúdo editorial:", missing.join(", "), `(${pages.length}/${LOCAIS_INDEXAVEIS.length})`);
+  process.exit(1);
 }
 
 const pairs = [];
@@ -107,6 +130,5 @@ if (failures.length) {
 revisar.forEach((p) => console.warn(`  ! revisar ${p.score.toFixed(3)} — ${p.a} × ${p.b}`));
 console.log(
   `[programmatic-similarity] OK — ${pages.length} páginas locais indexáveis, ` +
-    `${pairs.length} pares comparados, máx ${pairs[0]?.score.toFixed(3) ?? "0.000"}.` +
-    (missing.length ? ` Sem HTML: ${missing.join(", ")}.` : ""),
+    `${pairs.length} pares comparados, máx ${pairs[0]?.score.toFixed(3) ?? "0.000"}.`,
 );

@@ -1,3 +1,4 @@
+import { commercialConfig } from "@/lib/config/commercial";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
 import { useEffect } from "react";
@@ -106,8 +107,6 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
   };
 
 
-  // Preço numérico normalizado (aceita "R$ 99,99" ou "R$ 299,99")
-  const priceNumeric = data.precoBase.replace(/[^\d,]/g, "").replace(",", ".");
 
   // ── LocalBusiness: entidade institucional emitida uma única vez pelo slot
   //    global (`local-business`). Esta página apenas a referencia por @id.
@@ -123,13 +122,6 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
     serviceType: data.servico,
     provider: { "@id": `${CANONICAL_BASE}/#localbusiness` },
     areaServed: { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
-    offers: {
-      "@type": "Offer",
-      price: priceNumeric,
-      priceCurrency: "BRL",
-      url: canonical,
-      availability: "https://schema.org/InStock",
-    },
     url: canonical,
   };
 
@@ -174,6 +166,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
 
       
       <Header />
+      <main id="conteudo-principal">
       <Breadcrumbs
         items={[
           { label: "Serviços", href: "/servicos" },
@@ -209,7 +202,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
             <div className="flex flex-wrap justify-center gap-3 mb-8 reveal-text" data-reveal-delay="200">
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-2 rounded-lg">
                 <Star className="h-4 w-4 text-accent fill-accent" />
-                <span className="text-white text-sm font-medium">Atendimento local direto</span>
+                <span className="text-white text-sm font-medium">Atendimento local sob consulta</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-2 rounded-lg">
                 <Clock className="h-4 w-4 text-accent" />
@@ -217,7 +210,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
               </div>
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-2 rounded-lg">
                 <Shield className="h-4 w-4 text-accent" />
-                <span className="text-white text-sm">Garantia inclusa</span>
+                <span className="text-white text-sm">Garantia conforme o serviço</span>
               </div>
             </div>
             
@@ -249,9 +242,23 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
           <div className="container mx-auto px-4 text-center">
             <p className="text-2xl font-bold text-primary flex items-center justify-center gap-2">
               <Zap className="h-6 w-6 text-accent" />
-              {data.servico} a partir de <span className="text-accent">{data.precoBase}</span>
+              {data.servico} — <span className="text-accent">valor conforme avaliação</span>
             </p>
-            <p className="text-muted-foreground mt-2">{data.precoDescricao}</p>
+            {data.servicoSlug.includes("montagem") ? (
+              <p className="text-muted-foreground mt-2">
+                Montagem convencional simples a partir de {commercialConfig.assembly.conventional.priceLabel}; gamer a partir de {commercialConfig.assembly.gamer.priceLabel}.
+              </p>
+            ) : data.servicoSlug.includes("tv") ? (
+              <p className="text-muted-foreground mt-2">{commercialConfig.policies.coleta}</p>
+            ) : (
+              <p className="text-muted-foreground mt-2">
+                Atendimento presencial inicial a partir de {commercialConfig.presentialVisit.startingPriceLabel} por até {commercialConfig.presentialVisit.startingTimeLabel}, no horário normal ({commercialConfig.attendanceRates.normal.windowLabel}). A modalidade depende da triagem.
+              </p>
+            )}
+            <p className="text-muted-foreground mt-2">{commercialConfig.pricingDisclaimer}</p>
+            <p className="text-muted-foreground mt-2">
+              <Link to="/precos-e-politicas" className="underline">Consulte condições por horário e modalidade</Link>.
+            </p>
           </div>
         </section>
       </AnimatedSection>
@@ -477,6 +484,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
       </AnimatedSection>
 
       <BlocoInteligencia />
+      </main>
       <Footer />
     </div>
   );

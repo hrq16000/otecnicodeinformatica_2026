@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Formatação de Computador em Araucária | Técnico Local | O Técnico de Informática",
-  metaDescription: "Formatação de computador e notebook em Araucária. Windows 10/11, backup completo, drivers e programas. Atendimento domiciliar. A partir de R$ 109,99.",
+  metaDescription: "Formatação de computador e notebook em Araucária. Windows 10/11, backup completo, drivers e programas. Atendimento domiciliar. Consulte valor e disponibilidade.",
   
   servico: "Formatação de Computador",
   servicoSlug: "formatacao-computador",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Formatação de Computador em Araucária",
   subtitulo: "Reinstalação completa do Windows com técnico local. Atendemos Centro, Capela Velha, Thomaz Coelho e toda Araucária.",
   
-  precoBase: "R$ 119,99",
-  precoDescricao: "Inclui Windows, drivers, programas essenciais e atendimento a domicílio em Araucária.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Araucária é um importante polo industrial da região metropolitana de Curitiba e conta com 
     grande demanda por serviços de informática. Nossa equipe de técnicos especializados atende toda a 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês atendem todos os bairros de Araucária?", 
-      resposta: "Sim! Atendemos Centro, Capela Velha, Thomaz Coelho, Iguaçu, Cachoeira, Costeira, Vila Nova e todos os demais bairros." 
+      resposta: "Sim! Atendemos Centro, Capela Velha, Thomaz Coelho, Iguaçu, Cachoeira, Costeira, Vila Nova e todos os demais bairros."
     },
     { 
       pergunta: "Atendem empresas no distrito industrial?", 
-      resposta: "Sim. Atendemos escritórios, comércios e empresas do distrito industrial de Araucária. A manutenção pode ser pontual ou recorrente, com escopo e valor definidos sob consulta, depois de avaliar quantas estações precisam de suporte." 
+      resposta: "Sim. Atendemos escritórios, comércios e empresas do distrito industrial de Araucária. A manutenção pode ser pontual ou recorrente, com escopo e valor definidos sob consulta, depois de avaliar quantas estações precisam de suporte."
     },
     { 
       pergunta: "Qual o prazo de atendimento em Araucária?", 
-      resposta: "Agendamos para o Conforme agenda ou próximo dia útil. Confirmamos disponibilidade via WhatsApp." 
+      resposta: "Agendamos para o Conforme agenda ou próximo dia útil. Confirmamos disponibilidade via WhatsApp."
     },
     { 
       pergunta: "Tem taxa extra por ser Araucária?", 
-      resposta: "O valor informado já inclui o deslocamento até Araucária. Sem surpresas no preço final." 
+      resposta: "O valor informado já inclui o deslocamento até Araucária. Sem surpresas no preço final."
     },
   ],
   

@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { CityServiceSchema } from "@/components/CityServiceSchema";
@@ -49,7 +50,7 @@ const servicos = [
 
 const localFaqs = [
   { question: "Vocês atendem Piraquara a domicílio?", answer: "Sim. Atendemos todos os bairros de Piraquara com visita agendada. O deslocamento leva de 40 a 60 minutos dependendo do bairro." },
-  { question: "Qual o valor da visita técnica em Piraquara?", answer: "A visita técnica começa em R$ 99,99. Diagnóstico no local com valor antes da execução." },
+  { question: "Qual o valor da visita técnica em Piraquara?", answer: NOTA_VISITA_PRESENCIAL },
   { question: "Fazem coleta e entrega?", answer: "Sim. Para serviços de bancada (reparo de placa, troca de tela), coletamos e devolvemos no seu endereço." },
   { question: "Atendem empresas em Piraquara?", answer: "Sim. Suporte para escritórios, comércios e pequenas empresas com manutenção de rede, backup e suporte contínuo." },
 ];
@@ -59,13 +60,13 @@ const TecnicoInformaticaPiraquara = () => {
   useEffect(() => {
     document.title = "Técnico de Informática em Piraquara PR | Atendimento Domicílio | O Técnico de Informática";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Técnico de informática em Piraquara PR. Formatação, conserto de notebook, remoção de vírus, upgrade SSD. Atendimento a domicílio. a partir de R$ 99,99.");
+    if (meta) meta.setAttribute("content", "Técnico de informática em Piraquara PR. Formatação, conserto de notebook, remoção de vírus, upgrade SSD. Atendimento a domicílio. Consulte modalidade e agenda.");
     trackPageView("/tecnico-informatica-piraquara", "Técnico Piraquara");
   }, []);
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO noindex title="Técnico de Informática em Piraquara PR | Atendimento Domicílio | O Técnico de Informática" description="Técnico de informática em Piraquara PR. Formatação, conserto de notebook, remoção de vírus, upgrade SSD. Atendimento a domicílio. a partir de R$ 99,99." path="/tecnico-informatica-piraquara" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Técnico de Informática", path: "/servicos" }, { name: "Piraquara", path: "/tecnico-informatica-piraquara" }]} />
+      <PageSEO noindex title="Técnico de Informática em Piraquara PR | Atendimento Domicílio | O Técnico de Informática" description="Técnico de informática em Piraquara PR. Formatação, conserto de notebook, remoção de vírus, upgrade SSD. Atendimento a domicílio. Consulte modalidade e agenda." path="/tecnico-informatica-piraquara" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Técnico de Informática", path: "/servicos" }, { name: "Piraquara", path: "/tecnico-informatica-piraquara" }]} />
       <CityServiceSchema city={"Piraquara"} citySameAs={"https://pt.wikipedia.org/wiki/Piraquara"} path={"/tecnico-informatica-piraquara"} />
       <JsonLdSchema />
       <Header />

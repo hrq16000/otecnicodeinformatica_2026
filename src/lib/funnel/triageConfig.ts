@@ -16,6 +16,7 @@
  * ============================================================================
  */
 import { siteConfig } from "@/lib/siteConfig";
+import { commercialConfig } from "@/lib/config/commercial";
 
 // ⚙️ CONFIGURÁVEL — número por projeto (aqui vem do siteConfig do portal).
 // Usamos getters para não ler siteConfig durante a avaliação do módulo
@@ -24,20 +25,24 @@ export const getTriageWhatsappNumber = () => siteConfig.whatsappNumber;
 export const getTriageBrandName = () => siteConfig.brandName;
 
 /** Bump SEMPRE que regras/termos/estrutura mudarem (invalida estado antigo). */
-export const TRIAGE_VERSION = "6.0";
+export const TRIAGE_VERSION = "6.1";
 export const STORAGE_KEY = `triage_state_${TRIAGE_VERSION}`;
 
 // ─────────────────────────────────────────────────────────────
-// PREÇOS, PRAZOS E MODALIDADES (⚙️ CONFIGURÁVEL)
+// PREÇOS, PRAZOS E MODALIDADES — derivados da fonte comercial única
 // ─────────────────────────────────────────────────────────────
 export const PRICING = {
-  minGeral: "R$ 99,99",
-  visita: "R$ 99,99 por até 30 min",
-  visitaObs:
-    "Nova cobrança a cada período adicional de até 30 min. Peças não inclusas. A visita não garante o reparo.",
-  coletaMin: "R$ 299,99",
-  coletaCancel: "R$ 99,99",
-  coletaTeto: "R$ 300,00",
+  minGeral: commercialConfig.minPriceLabel,
+  remoto: `A partir de ${commercialConfig.remoteSupport.priceLabel} se resolvido em até ${commercialConfig.remoteSupport.maxResolutionMinutes} minutos (${commercialConfig.attendanceRates.normal.windowLabel})`,
+  remotoValor: commercialConfig.remoteSupport.priceLabel,
+  remotoTempo: `${commercialConfig.remoteSupport.maxResolutionMinutes} minutos`,
+  remotoObs: commercialConfig.remoteSupport.billingRule,
+  visita: `A partir de ${commercialConfig.presentialVisit.startingPriceLabel} por ${commercialConfig.presentialVisit.timeLabel}`,
+  visitaObs: commercialConfig.presentialVisit.billingRule,
+  visitaDeslocamento: commercialConfig.presentialVisit.travelPolicy,
+  coletaMin: commercialConfig.collection.minimumLabel,
+  coletaCancel: commercialConfig.diagnosis.priceLabel,
+  coletaTeto: commercialConfig.collection.minimumLabel,
 } as const;
 
 export const PRAZO_COLETA = "3 a 60 dias úteis (pode ser maior se houver encomenda/importação de peças)";
@@ -55,7 +60,7 @@ export const ROUTE_LABEL: Record<ServiceRoute, string> = {
 };
 
 export const ROUTE_MIN_PRICE: Record<ServiceRoute, string> = {
-  remoto: PRICING.minGeral,
+  remoto: PRICING.remoto,
   visita: PRICING.visita,
   coleta: PRICING.coletaMin,
   orientacao: `A definir — mínimo de ${PRICING.minGeral} para serviço executado`,

@@ -7,6 +7,7 @@
  * - Nunca sobrescreve resposta já dada pelo usuário.
  */
 import { EQUIPMENTS, type EquipmentId } from "@/lib/funnel/triageConfig";
+import { siteConfig } from "@/lib/siteConfig";
 
 export type TriagePreset = {
   equipment?: EquipmentId;
@@ -49,7 +50,7 @@ function validate(preset: Rule): TriagePreset | null {
 }
 
 export function resolveTriagePreset(pathname: string): TriagePreset | null {
-  const path = (pathname || "/").toLowerCase();
+  const path = (pathname || "/").split(/[?#]/)[0].toLowerCase();
   for (const rule of RULES) {
     if (rule.test.test(path)) {
       const ok = validate(rule);
@@ -63,6 +64,20 @@ export function resolveTriagePreset(pathname: string): TriagePreset | null {
 /* Contexto do deep link — sobrevive a um reload da página             */
 /* ------------------------------------------------------------------ */
 
+/** Origin may contain private values on unknown/error routes. Only a canonical,
+ * same-origin public pathname is propagated; never queries, hash or arbitrary slugs. */
+export function safeFunnelOrigin(): string | undefined {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  if (window.location.pathname === "/") return "/";
+  const href = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+  if (!href) return;
+  try {
+    const url = new URL(href, window.location.origin);
+    if ((url.origin === window.location.origin || url.origin === new URL(siteConfig.baseUrl).origin) && url.pathname === window.location.pathname &&
+        /^\/[a-z0-9/-]{1,180}$/.test(url.pathname) && !/\d{6,}/.test(url.pathname)) return url.pathname;
+  } catch { /* no canonical origin */ }
+}
+
 const CTX_KEY = "wa-funnel:deeplink-ctx";
 const CTX_TTL_MS = 30 * 60 * 1000;
 
@@ -74,8 +89,10 @@ export type DeepLinkContext = {
 };
 
 export function saveDeepLinkContext(ctx: Omit<DeepLinkContext, "savedAt">) {
+  const path = safeFunnelOrigin();
+  if (!path || ctx.path !== path) return;
   try {
-    sessionStorage.setItem(CTX_KEY, JSON.stringify({ ...ctx, savedAt: Date.now() }));
+    sessionStorage.setItem(CTX_KEY, JSON.stringify({ path, location: /^[a-z0-9_-]{1,80}$/.test(ctx.location) ? ctx.location : "deep_link_agendamento", preset: resolveTriagePreset(path), savedAt: Date.now() }));
   } catch { /* storage indisponível */ }
 }
 
@@ -84,7 +101,7 @@ export function readDeepLinkContext(): DeepLinkContext | null {
     const raw = sessionStorage.getItem(CTX_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as DeepLinkContext;
-    if (!parsed?.savedAt || Date.now() - parsed.savedAt > CTX_TTL_MS) {
+    if (!parsed?.savedAt || Date.now() - parsed.savedAt > CTX_TTL_MS || parsed.savedAt > Date.now() || parsed.path !== safeFunnelOrigin()) {
       sessionStorage.removeItem(CTX_KEY);
       return null;
     }

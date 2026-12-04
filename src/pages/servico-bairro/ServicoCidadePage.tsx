@@ -42,7 +42,7 @@ const ServicoCidadePage = () => {
   const seoTitle = local
     ? local.title
     : servico && cidade
-      ? `${servico.nome} em ${cidade.nome} | Técnico a Domicílio | Atendimento Hoje`
+      ? `${servico.nome} em ${cidade.nome} | Atendimento sob consulta`
       : "";
   const seoDescription = local
     ? local.description
@@ -132,6 +132,7 @@ const ServicoCidadePage = () => {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
+      <main id="conteudo-principal">
       <Breadcrumbs
         items={[
           { label: "Serviços", href: "/servicos" },
@@ -345,6 +346,7 @@ const ServicoCidadePage = () => {
       {/* ═══ Interlinking with hover effects ═══ */}
       <ServiceCityLinks servicoSlug={servico.slug} cidadeSlug={cidade.slug} />
 
+      </main>
       <Footer />
     </div>
   );

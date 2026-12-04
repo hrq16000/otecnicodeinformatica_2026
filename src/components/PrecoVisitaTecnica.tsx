@@ -2,12 +2,12 @@ import { Link } from "@/lib/router-compat";
 import { Truck, ArrowRight, MessageCircle } from "lucide-react";
 import {
   COLETA_TAXA_MINIMA_LABEL,
-  VISITA_MINIMA_LABEL,
   PRAZOS,
   REGRA_ESTIMATIVA_GRATIS,
   isColetaCategory,
   CATEGORIAS_COLETA_SLUGS,
 } from "@/lib/coletaConfig";
+import { VALOR_VISITA_INICIAL_LABEL, TEMPO_VISITA_INICIAL_LABEL, HORARIO_NORMAL_LABEL, REGRA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO } from "@/lib/precosConfig";
 
 interface PrecoVisitaTecnicaProps {
   tipo: "padrao" | "coleta";
@@ -49,10 +49,10 @@ export const PrecoVisitaTecnica = ({ tipo, className = "", showLink = true, comp
   return (
     <div className={`${className}`}>
       <span className={`${compact ? "text-sm" : "text-base"} text-foreground font-medium`}>
-        Visita técnica a partir de <span className="text-accent font-bold">{VISITA_MINIMA_LABEL}</span>
+        Visita técnica presencial a partir de <span className="text-accent font-bold">{VALOR_VISITA_INICIAL_LABEL}</span> para até {TEMPO_VISITA_INICIAL_LABEL}, no horário normal ({HORARIO_NORMAL_LABEL}).
       </span>
       <p className={`${compact ? "text-xs" : "text-sm"} text-muted-foreground mt-0.5`}>
-        {REGRA_ESTIMATIVA_GRATIS}. Diagnóstico presencial é pago.
+        {REGRA_VISITA_PRESENCIAL} {POLITICA_DESLOCAMENTO} Peças e materiais não inclusos.
       </p>
       {showLink && (
         <Link to="/valores" className="text-accent text-sm hover:underline inline-flex items-center gap-1 mt-1">

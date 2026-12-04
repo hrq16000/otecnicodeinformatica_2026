@@ -1,3 +1,4 @@
+import { commercialConfig } from "@/lib/config/commercial";
 /**
  * Conteúdo localizado (meta, FAQ e Offer) das rotas categoria × local.
  * Espelho em runtime de scripts/lib/category-local.mjs — a paridade entre os
@@ -7,8 +8,9 @@ import { CATEGORIES, type CategoryData, type CategoryId } from "@/pages/hubs/cat
 import { LOCAIS, type LocalData } from "@/pages/hubs/locais";
 import { SITE_BASE_URL } from "@/lib/siteConfig";
 
-export const PRECO_MINIMO_REPARO = 300;
-export const PRECO_DIAGNOSTICO = 99.99;
+// Alias legado: a referência é o mínimo pré-aprovado da coleta, não o preço fechado do reparo.
+export const PRECO_MINIMO_REPARO = commercialConfig.collection.minimumValue;
+export const PRECO_DIAGNOSTICO = commercialConfig.diagnosis.priceValue;
 export const GARANTIA_DIAS = 90;
 
 export interface Faixa {
@@ -113,7 +115,7 @@ export function categoryLocalMeta(cat: CategoryData, local: LocalData) {
     title: titleFor(cat, local),
     description: clamp(
       `${cat.titlePrefix} em ${cityLabel(local)}/PR: coleta ${faixa.raio}, diagnóstico em bancada de ` +
-        `${s1} e reparo mínimo de R$ ${PRECO_MINIMO_REPARO},00 com ${GARANTIA_DIAS} dias de garantia.`,
+        `${s1} e coleta com mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}.`,
     ),
   };
 }
@@ -125,23 +127,23 @@ export function localizedFaqs(cat: CategoryData, local: LocalData) {
   return [
     {
       q: `Vocês fazem ${cat.titlePrefix.toLowerCase()} em ${label}?`,
-      a: `Sim. ${label} está dentro da nossa área de coleta (${faixa.raio}, ${faixa.nome}). Buscamos o equipamento no endereço, avaliamos em bancada e devolvemos no mesmo endereço após a autorização do serviço.`,
+      a: `A coleta em ${label} depende da confirmação de cobertura, agenda e deslocamento (${faixa.raio}, ${faixa.nome}). Após aceite, o equipamento é avaliado em bancada e a devolução é combinada.`,
     },
     {
       q: `Como funciona a coleta em ${label}?`,
-      a: `A coleta em ${label} é agendada em ${faixa.janelas}, com ${faixa.taxa}. O prazo entre o aceite e a retirada é de ${faixa.prazoColetaDias} dia(s) útil(eis), e a região de referência para o roteiro é ${referenciaDe(local)}.`,
+      a: `A coleta em ${label} é agendada conforme cobertura, distância e disponibilidade. A região de referência para o roteiro é ${referenciaDe(local)}; o horário e os custos são confirmados antes do aceite.`,
     },
     {
       q: `Quanto custa o ${cat.titlePrefix.toLowerCase()} em ${label}?`,
-      a: `O reparo mínimo é R$ ${PRECO_MINIMO_REPARO},00, já com o diagnóstico incluso. Se você não autorizar o serviço após o laudo, paga apenas R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")} referentes ao diagnóstico. Nenhuma execução acontece sem autorização por escrito.`,
+      a: `${commercialConfig.policies.coleta} ${commercialConfig.collection.cancellationRule} O reparo depende de avaliação e aprovação por escrito.`,
     },
     {
       q: `Qual o prazo do serviço para quem é de ${label}?`,
-      a: `O prazo de bancada para ${cat.nome.toLowerCase()} é de ${cat.prazoEntrega}, contado a partir da autorização. Peças sob encomenda podem alongar esse prazo, e avisamos por WhatsApp antes de qualquer alteração.`,
+      a: `Para ${cat.nome.toLowerCase()}, o prazo é informado após avaliação, conforme a peça e a complexidade. Qualquer mudança é comunicada antes da execução.`,
     },
     {
       q: `Atendem ${s1} e ${s2} em ${label}?`,
-      a: `Sim. ${s1} e ${s2} estão entre os chamados mais frequentes que recebemos de ${label}. A avaliação envolve ${BANCADA[cat.id]}, e o laudo informa se o reparo compensa antes de qualquer gasto com peça.`,
+      a: `Avaliamos casos de ${s1} e ${s2} em ${label} conforme compatibilidade e disponibilidade. A avaliação envolve ${BANCADA[cat.id]}, e o laudo informa se o reparo compensa antes de qualquer gasto com peça.`,
     },
   ];
 }
@@ -151,28 +153,16 @@ export function offerFor(cat: CategoryData, local: LocalData, site = SITE_BASE_U
   return {
     "@type": "Offer",
     name: `${cat.titlePrefix} em ${cityLabel(local)}`,
+    description: commercialConfig.policies.coleta,
     priceCurrency: "BRL",
-    price: String(PRECO_MINIMO_REPARO),
     url,
-    availability: "https://schema.org/InStock",
     areaServed: { "@type": local.kind === "bairro" ? "Place" : "City", name: cityLabel(local) },
-    priceSpecification: [
-      {
-        "@type": "PriceSpecification",
-        name: "Reparo mínimo com diagnóstico incluso",
-        priceCurrency: "BRL",
-        minPrice: String(PRECO_MINIMO_REPARO),
-        price: String(PRECO_MINIMO_REPARO),
-        valueAddedTaxIncluded: true,
-      },
-      {
-        "@type": "PriceSpecification",
-        name: "Diagnóstico em bancada (caso o serviço não seja autorizado)",
-        priceCurrency: "BRL",
-        price: PRECO_DIAGNOSTICO.toFixed(2),
-        valueAddedTaxIncluded: true,
-      },
-    ],
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      name: "Mínimo pré-aprovado da modalidade de coleta e entrega",
+      priceCurrency: commercialConfig.currency,
+      minPrice: String(commercialConfig.collection.minimumValue),
+    },
   };
 }
 

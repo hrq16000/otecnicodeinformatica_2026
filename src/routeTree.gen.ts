@@ -36,6 +36,7 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as CreditosDeImagensRouteImport } from './routes/creditos-de-imagens'
 import { Route as DecisoesRouteImport } from './routes/decisoes'
 import { Route as DepoimentosRouteImport } from './routes/depoimentos'
+import { Route as Diagnostico360RouteImport } from './routes/diagnostico-360'
 import { Route as Diagnostico60sRouteImport } from './routes/diagnostico-60s'
 import { Route as DiagnosticoTecnicoRouteImport } from './routes/diagnostico-tecnico'
 import { Route as EmpresaDeTiCuritibaRouteImport } from './routes/empresa-de-ti-curitiba'
@@ -50,8 +51,12 @@ import { Route as FunilIndisponivelRouteImport } from './routes/funil-indisponiv
 import { Route as GestorResponsavelRouteImport } from './routes/gestor-responsavel'
 import { Route as GlossarioRouteImport } from './routes/glossario'
 import { Route as GuiaTecnicoInformaticaRouteImport } from './routes/guia-tecnico-informatica'
+import { Route as Lp4RouteImport } from './routes/lp4'
+import { Route as Lp5RouteImport } from './routes/lp5'
+import { Route as Lp7RouteImport } from './routes/lp7'
 import { Route as MarcasRouteImport } from './routes/marcas'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as OfertaSuporteCuritibaRouteImport } from './routes/oferta-suporte-curitiba'
 import { Route as OrdemDeServicoRouteImport } from './routes/ordem-de-servico'
 import { Route as ParceiroRouteImport } from './routes/parceiro'
 import { Route as PedidoRouteImport } from './routes/pedido'
@@ -115,6 +120,7 @@ import { Route as AdminLinkBuilderRouteImport } from './routes/admin_.link-build
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AdminOndasRouteImport } from './routes/admin_.ondas'
 import { Route as AdminOperacaoRouteImport } from './routes/admin_.operacao'
+import { Route as AdminOrdensRouteImport } from './routes/admin_.ordens'
 import { Route as AdminPaginasRouteImport } from './routes/admin_.paginas'
 import { Route as AdminParceirosRouteImport } from './routes/admin_.parceiros'
 import { Route as AdminPerformanceLocalRouteImport } from './routes/admin_.performance-local'
@@ -635,6 +641,11 @@ const DepoimentosRoute = DepoimentosRouteImport.update({
   path: '/depoimentos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Diagnostico360Route = Diagnostico360RouteImport.update({
+  id: '/diagnostico-360',
+  path: '/diagnostico-360',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Diagnostico60sRoute = Diagnostico60sRouteImport.update({
   id: '/diagnostico-60s',
   path: '/diagnostico-60s',
@@ -705,6 +716,21 @@ const GuiaTecnicoInformaticaRoute = GuiaTecnicoInformaticaRouteImport.update({
   path: '/guia-tecnico-informatica',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Lp4Route = Lp4RouteImport.update({
+  id: '/lp4',
+  path: '/lp4',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Lp5Route = Lp5RouteImport.update({
+  id: '/lp5',
+  path: '/lp5',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Lp7Route = Lp7RouteImport.update({
+  id: '/lp7',
+  path: '/lp7',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarcasRoute = MarcasRouteImport.update({
   id: '/marcas',
   path: '/marcas',
@@ -713,6 +739,11 @@ const MarcasRoute = MarcasRouteImport.update({
 const ObrigadoRoute = ObrigadoRouteImport.update({
   id: '/obrigado',
   path: '/obrigado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaSuporteCuritibaRoute = OfertaSuporteCuritibaRouteImport.update({
+  id: '/oferta-suporte-curitiba',
+  path: '/oferta-suporte-curitiba',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdemDeServicoRoute = OrdemDeServicoRouteImport.update({
@@ -1042,6 +1073,11 @@ const AdminOndasRoute = AdminOndasRouteImport.update({
 const AdminOperacaoRoute = AdminOperacaoRouteImport.update({
   id: '/admin_/operacao',
   path: '/admin/operacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOrdensRoute = AdminOrdensRouteImport.update({
+  id: '/admin_/ordens',
+  path: '/admin/ordens',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminPaginasRoute = AdminPaginasRouteImport.update({
@@ -3121,6 +3157,7 @@ export interface FileRoutesByFullPath {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -3135,8 +3172,12 @@ export interface FileRoutesByFullPath {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -3200,6 +3241,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/ondas': typeof AdminOndasRoute
   '/admin/operacao': typeof AdminOperacaoRoute
+  '/admin/ordens': typeof AdminOrdensRoute
   '/admin/paginas': typeof AdminPaginasRoute
   '/admin/parceiros': typeof AdminParceirosRoute
   '/admin/performance-local': typeof AdminPerformanceLocalRoute
@@ -3609,6 +3651,7 @@ export interface FileRoutesByTo {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -3623,8 +3666,12 @@ export interface FileRoutesByTo {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -3688,6 +3735,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/ondas': typeof AdminOndasRoute
   '/admin/operacao': typeof AdminOperacaoRoute
+  '/admin/ordens': typeof AdminOrdensRoute
   '/admin/paginas': typeof AdminPaginasRoute
   '/admin/parceiros': typeof AdminParceirosRoute
   '/admin/performance-local': typeof AdminPerformanceLocalRoute
@@ -4098,6 +4146,7 @@ export interface FileRoutesById {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -4112,8 +4161,12 @@ export interface FileRoutesById {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -4177,6 +4230,7 @@ export interface FileRoutesById {
   '/admin_/login': typeof AdminLoginRoute
   '/admin_/ondas': typeof AdminOndasRoute
   '/admin_/operacao': typeof AdminOperacaoRoute
+  '/admin_/ordens': typeof AdminOrdensRoute
   '/admin_/paginas': typeof AdminPaginasRoute
   '/admin_/parceiros': typeof AdminParceirosRoute
   '/admin_/performance-local': typeof AdminPerformanceLocalRoute
@@ -4588,6 +4642,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -4602,8 +4657,12 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -4667,6 +4726,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/ondas'
     | '/admin/operacao'
+    | '/admin/ordens'
     | '/admin/paginas'
     | '/admin/parceiros'
     | '/admin/performance-local'
@@ -5076,6 +5136,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -5090,8 +5151,12 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -5155,6 +5220,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/ondas'
     | '/admin/operacao'
+    | '/admin/ordens'
     | '/admin/paginas'
     | '/admin/parceiros'
     | '/admin/performance-local'
@@ -5564,6 +5630,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -5578,8 +5645,12 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -5643,6 +5714,7 @@ export interface FileRouteTypes {
     | '/admin_/login'
     | '/admin_/ondas'
     | '/admin_/operacao'
+    | '/admin_/ordens'
     | '/admin_/paginas'
     | '/admin_/parceiros'
     | '/admin_/performance-local'
@@ -6053,6 +6125,7 @@ export interface RootRouteChildren {
   CreditosDeImagensRoute: typeof CreditosDeImagensRoute
   DecisoesRoute: typeof DecisoesRoute
   DepoimentosRoute: typeof DepoimentosRoute
+  Diagnostico360Route: typeof Diagnostico360Route
   Diagnostico60sRoute: typeof Diagnostico60sRoute
   DiagnosticoTecnicoRoute: typeof DiagnosticoTecnicoRoute
   EmpresaDeTiCuritibaRoute: typeof EmpresaDeTiCuritibaRoute
@@ -6067,8 +6140,12 @@ export interface RootRouteChildren {
   GestorResponsavelRoute: typeof GestorResponsavelRoute
   GlossarioRoute: typeof GlossarioRoute
   GuiaTecnicoInformaticaRoute: typeof GuiaTecnicoInformaticaRoute
+  Lp4Route: typeof Lp4Route
+  Lp5Route: typeof Lp5Route
+  Lp7Route: typeof Lp7Route
   MarcasRoute: typeof MarcasRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  OfertaSuporteCuritibaRoute: typeof OfertaSuporteCuritibaRoute
   OrdemDeServicoRoute: typeof OrdemDeServicoRoute
   ParceiroRoute: typeof ParceiroRoute
   PedidoRoute: typeof PedidoRoute
@@ -6132,6 +6209,7 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   AdminOndasRoute: typeof AdminOndasRoute
   AdminOperacaoRoute: typeof AdminOperacaoRoute
+  AdminOrdensRoute: typeof AdminOrdensRoute
   AdminPaginasRoute: typeof AdminPaginasRoute
   AdminParceirosRoute: typeof AdminParceirosRoute
   AdminPerformanceLocalRoute: typeof AdminPerformanceLocalRoute
@@ -6705,6 +6783,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DepoimentosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diagnostico-360': {
+      id: '/diagnostico-360'
+      path: '/diagnostico-360'
+      fullPath: '/diagnostico-360'
+      preLoaderRoute: typeof Diagnostico360RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/diagnostico-60s': {
       id: '/diagnostico-60s'
       path: '/diagnostico-60s'
@@ -6803,6 +6888,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuiaTecnicoInformaticaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lp4': {
+      id: '/lp4'
+      path: '/lp4'
+      fullPath: '/lp4'
+      preLoaderRoute: typeof Lp4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp5': {
+      id: '/lp5'
+      path: '/lp5'
+      fullPath: '/lp5'
+      preLoaderRoute: typeof Lp5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp7': {
+      id: '/lp7'
+      path: '/lp7'
+      fullPath: '/lp7'
+      preLoaderRoute: typeof Lp7RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marcas': {
       id: '/marcas'
       path: '/marcas'
@@ -6815,6 +6921,13 @@ declare module '@tanstack/react-router' {
       path: '/obrigado'
       fullPath: '/obrigado'
       preLoaderRoute: typeof ObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-suporte-curitiba': {
+      id: '/oferta-suporte-curitiba'
+      path: '/oferta-suporte-curitiba'
+      fullPath: '/oferta-suporte-curitiba'
+      preLoaderRoute: typeof OfertaSuporteCuritibaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ordem-de-servico': {
@@ -7256,6 +7369,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/operacao'
       fullPath: '/admin/operacao'
       preLoaderRoute: typeof AdminOperacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/ordens': {
+      id: '/admin_/ordens'
+      path: '/admin/ordens'
+      fullPath: '/admin/ordens'
+      preLoaderRoute: typeof AdminOrdensRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin_/paginas': {
@@ -9950,6 +10070,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreditosDeImagensRoute: CreditosDeImagensRoute,
   DecisoesRoute: DecisoesRoute,
   DepoimentosRoute: DepoimentosRoute,
+  Diagnostico360Route: Diagnostico360Route,
   Diagnostico60sRoute: Diagnostico60sRoute,
   DiagnosticoTecnicoRoute: DiagnosticoTecnicoRoute,
   EmpresaDeTiCuritibaRoute: EmpresaDeTiCuritibaRoute,
@@ -9964,8 +10085,12 @@ const rootRouteChildren: RootRouteChildren = {
   GestorResponsavelRoute: GestorResponsavelRoute,
   GlossarioRoute: GlossarioRoute,
   GuiaTecnicoInformaticaRoute: GuiaTecnicoInformaticaRoute,
+  Lp4Route: Lp4Route,
+  Lp5Route: Lp5Route,
+  Lp7Route: Lp7Route,
   MarcasRoute: MarcasRoute,
   ObrigadoRoute: ObrigadoRoute,
+  OfertaSuporteCuritibaRoute: OfertaSuporteCuritibaRoute,
   OrdemDeServicoRoute: OrdemDeServicoRoute,
   ParceiroRoute: ParceiroRoute,
   PedidoRoute: PedidoRoute,
@@ -10031,6 +10156,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   AdminOndasRoute: AdminOndasRoute,
   AdminOperacaoRoute: AdminOperacaoRoute,
+  AdminOrdensRoute: AdminOrdensRoute,
   AdminPaginasRoute: AdminPaginasRoute,
   AdminParceirosRoute: AdminParceirosRoute,
   AdminPerformanceLocalRoute: AdminPerformanceLocalRoute,

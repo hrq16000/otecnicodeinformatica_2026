@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useState, useMemo } from "react";
 import { CalendarDays, Clock, MapPin, CheckCircle, Shield, Star, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -143,7 +144,7 @@ export const SchedulingSection = () => {
 
                 <div className="pt-4 border-t border-border">
                   <p className="text-sm text-muted-foreground">
-                    💰 <strong>Visita técnica:</strong> A partir de R$ 99,99
+                    💰 <strong>Visita técnica:</strong> {NOTA_VISITA_PRESENCIAL}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
                     Valor transparente • Sem surpresas • <a href="/valores" className="text-accent hover:underline underline-grow">Ver detalhes</a>

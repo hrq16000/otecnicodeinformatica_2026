@@ -35,11 +35,48 @@ test.describe("Acessibilidade — rotas públicas", () => {
     });
   }
 
+  test("cartões de serviço em /como-funciona têm contraste estável desde a primeira pintura", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/como-funciona", { waitUntil: "domcontentloaded" });
+    const card = page.getByRole("link", { name: /Montagem de PC.*PCs personalizados/i });
+    await expect(card).toBeVisible();
+    await expect(card).toHaveCSS("opacity", "1");
+    await expect(card).toHaveCSS("animation-name", "none");
+    await card.scrollIntoViewIfNeeded();
+    await card.focus();
+    await expect(card).toBeFocused();
+    const results = await new AxeBuilder({ page }).include('a[href$="montagem-pc"]').withRules(["color-contrast"]).analyze();
+    expect(results.violations).toEqual([]);
+    if (await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)) {
+      await card.hover();
+      const hover = await new AxeBuilder({ page }).include('a[href$="montagem-pc"]').withRules(["color-contrast"]).analyze();
+      expect(hover.violations).toEqual([]);
+    }
+  });
+
   test("hub /problemas tem H1 único e landmark main único", async ({ page }) => {
     await page.goto("/problemas");
     await expect(page.locator("main")).toHaveCount(1);
     await expect(page.locator("h1")).toHaveCount(1);
   });
+
+  // Regressão F4: os templates serviço × bairro/cidade não podem entregar
+  // conteúdo editorial fora do landmark main, nem depender de hidratação.
+  for (const rota of ["/servicos/formatacao-computador/cic", "/servicos/atendimento-remoto/curitiba"]) {
+    test(`landmark editorial SSR único em ${rota}`, async ({ request, page }) => {
+      const response = await request.get(rota);
+      expect(response.ok()).toBeTruthy();
+      const html = await response.text();
+      expect(html.match(/<main\b/gi)).toHaveLength(1);
+      expect(html).toMatch(/<main\b[^>]*>[\s\S]*?<h1\b[\s\S]*?<\/main>/i);
+      for (const width of [390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(rota, { waitUntil: "domcontentloaded" });
+        await expect(page.getByRole("main")).toHaveCount(1);
+        await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+      }
+    });
+  }
 
   test("primeiro elemento focável do hub recebe foco visível via teclado", async ({ page }) => {
     await page.goto("/problemas");
@@ -53,3 +90,64 @@ test.describe("Acessibilidade — rotas públicas", () => {
     expect(estilo).not.toBe("none|0px|none");
   });
 });
+
+// A11y #562: valida a integração real dos assets Vite no portal (não fixture).
+for (const width of [390, 768, 1440]) {
+  test(`skip link e teclado após hidratação — ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const response = await page.goto("/problemas?utm_source=qa&utm_medium=e2e&utm_campaign=a11y_integrado", { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.locator("link[data-oti-a11y]")).toHaveCount(2);
+    const skip = page.locator("a[data-oti-skip-link]");
+    await expect(skip).toHaveCount(1);
+    await expect(page.getByRole("main")).toHaveCount(1);
+    const entry = await page.evaluate(() => ({
+      color: getComputedStyle(document.documentElement).getPropertyValue("--oti-color-bg").trim().toLowerCase(),
+      motion: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--oti-duration-normal")),
+    }));
+    expect(entry).toEqual({ color: "#f8fafc", motion: 0 });
+    // Reiniciar o foco nativo sem alterar a ordem DOM nem a URL da visita.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.keyboard.press("Tab");
+    await expect(skip).toBeFocused();
+    await expect.poll(() => skip.evaluate(el => {
+      const style = getComputedStyle(el);
+      return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+    })).toBe(true);
+    const before = page.url();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("main")).toBeFocused();
+    expect(page.url()).toBe(before);
+    // A navegação premium não duplica o hambúrguer no desktop. Exercitar
+    // o acionador visível de cada breakpoint, não um botão CSS-oculto.
+    const mobileMenu = page.locator('button[aria-controls="site-menu"]');
+    await expect(mobileMenu).toHaveCount(1);
+    const desktop = width >= 1024;
+    const desktopMenu = page.getByRole("navigation", { name: "Navegação principal", exact: true }).getByRole("button", { name: "Serviços", exact: true });
+    if (desktop) await expect(mobileMenu).toBeHidden();
+    const menu = desktop ? desktopMenu : mobileMenu;
+    await expect(menu).toBeVisible();
+    await expect(menu).toBeEnabled();
+    await menu.focus();
+    await expect(menu).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    if (desktop) {
+      const panel = page.getByRole("region", { name: "Serviços", exact: true });
+      await expect(panel).toBeVisible();
+      await page.keyboard.press("Tab");
+      await expect(panel.getByRole("link", { name: "Todos os serviços", exact: true })).toBeFocused();
+    }
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(menu).toBeFocused();
+    if (desktop) await expect(page.getByRole("region", { name: "Serviços", exact: true })).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}

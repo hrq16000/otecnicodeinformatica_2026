@@ -16,6 +16,7 @@
  *    consumir esta fonte.
  */
 import { siteConfig } from "@/lib/siteConfig";
+import { commercialConfig } from "@/lib/config/commercial";
 
 /**
  * Anos de atuação calculados — nunca gravar número fixo em componente.
@@ -129,8 +130,8 @@ export const PROCESSO_ATENDIMENTO: EtapaProcesso[] = [
 
 /** Diferenças reais por modalidade — evita prometer prazo único. */
 export const PROCESSO_POR_MODALIDADE = {
-  remoto: "Diagnóstico e execução na mesma sessão autorizada, apenas para casos de software e configuração.",
-  domicilio: "Avaliação no endereço, valor informado na hora e execução após aprovação. Casos que exigem bancada são convertidos em coleta.",
+  remoto: `${commercialConfig.remoteSupport.billingRule} ${commercialConfig.remoteSupport.scopeLabel}`,
+  domicilio: `${commercialConfig.presentialVisit.billingRule} ${commercialConfig.presentialVisit.travelPolicy} Casos que exigem bancada são convertidos em coleta.`,
   coleta: "Retirada, avaliação em bancada, valor por escrito, execução após aprovação e devolução.",
   bancada: "Casos que exigem ferramenta de bancada: prazo depende da disponibilidade de peça e da complexidade, informado após a avaliação.",
   empresarial: "Triagem por chamado, priorização combinada com o responsável e registro do que foi executado. Sem plano mensal padronizado.",
@@ -159,6 +160,13 @@ export const AREA_ATENDIMENTO = {
     "Atendemos a partir de Curitiba. Não mantemos filial, loja ou laboratório em outras cidades ou bairros.",
 } as const;
 
+/** Contrato de referência para orçamento; não autoriza execução ou cobrança. */
+export const POLITICA_TARIFARIA = {
+  faixas: commercialConfig.attendanceRates,
+  montagem: commercialConfig.assembly,
+  condicoes: commercialConfig.pricingDisclaimer,
+} as const;
+
 export default {
   GARANTIA,
   NOTA_FISCAL,
@@ -167,4 +175,5 @@ export default {
   PROCESSO_ATENDIMENTO,
   PROCESSO_POR_MODALIDADE,
   AREA_ATENDIMENTO,
+  POLITICA_TARIFARIA,
 };

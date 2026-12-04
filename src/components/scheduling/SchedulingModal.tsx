@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -387,7 +388,7 @@ Li e concordo com a política de preços (A partir de R$ 99,99).`;
             </div>
 
             <p className="text-xs text-muted-foreground text-center">
-              💰 Visita técnica: A partir de R$ 99,99 • atendimento sem compromisso
+              💰 {NOTA_VISITA_PRESENCIAL}
             </p>
           </div>
         )}

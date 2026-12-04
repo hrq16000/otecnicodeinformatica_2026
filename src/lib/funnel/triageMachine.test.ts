@@ -170,3 +170,33 @@ describe("triageMachine — mensagem de WhatsApp", () => {
     expect(urg?.value).toMatch(/72 horas úteis/i);
   });
 });
+
+
+describe("triageMachine — preços e limites comerciais", () => {
+  it("explica a cobrança condicional do suporte remoto", () => {
+    const a = base({ equipment: "pc", fields: { liga: "liga-normal" }, symptom: "instalar-configurar" });
+    const pricing = getPricingRules(a);
+    const terms = getTermsForRoute("remoto").map((item) => item.text).join(" ");
+    expect(pricing.explanation).toContain("R$ 99,99");
+    expect(pricing.explanation).toContain("20 minutos");
+    expect(pricing.explanation).toMatch(/sem cobrança/i);
+    expect(terms).toContain("20 minutos");
+    expect(terms).toMatch(/sem cobrança/i);
+  });
+
+  it("apresenta entrada presencial normal e não promete pacote estendido", () => {
+    const a = base({ equipment: "pc", fields: { liga: "liga-normal" }, symptom: "impressora-periferico" });
+    const pricing = getPricingRules(a);
+    const terms = getTermsForRoute("visita").map((item) => item.text).join(" ");
+    for (const text of [pricing.explanation, terms]) {
+      expect(text).toContain("R$ 99,99");
+      expect(text).toContain("20 minutos");
+      expect(text).toContain("10h às 17h");
+      expect(text).toContain("R$ 299 por hora");
+      expect(text).toContain("R$ 499 a R$ 599 por hora");
+      expect(text).toMatch(/nova proposta e autorização/i);
+      expect(text).not.toContain("R$ 199,99");
+    }
+    expect(terms).not.toContain("30 minutos");
+  });
+});

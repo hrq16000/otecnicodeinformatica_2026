@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -14,8 +15,9 @@ import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
  * e gera mensagem pré-preenchida no WhatsApp.
  *
  * Política de preço:
- * - Mínimo: R$ 99,99 (diagnóstico/formatação rápida — até 30 min).
- * - Faixa é estimativa, sempre fechada após diagnóstico real.
+ * - A faixa é estimativa e não substitui o orçamento após avaliação.
+ * - Suporte remoto de R$ 99,99 é cobrado somente se o problema compatível for resolvido em até 20 minutos.
+ * - Visita presencial: valor inicial e janela normal definidos em precosConfig; peças não inclusas.
  */
 
 const WHATSAPP_NUMBER = WA_NUMBER;
@@ -106,8 +108,7 @@ export const ValorNotebookCalculator = ({
         </h3>
       </div>
       <p className="text-sm text-muted-foreground mb-5">
-        Em 3 cliques você vê a faixa estimada. A partir de{" "}
-        <strong>R$ 99,99 — formatação em até 30 minutos</strong>. valor fechado sempre após diagnóstico.
+        Em 3 cliques você vê uma faixa estimada para o reparo. {REGRA_SUPORTE_REMOTO} {NOTA_VISITA_PRESENCIAL}
       </p>
 
       <fieldset className="mb-5">

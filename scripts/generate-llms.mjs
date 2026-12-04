@@ -1,3 +1,4 @@
+import { commercialConfig } from "./lib/commercial-policy.mjs";
 /**
  * Gera public/llms.txt e public/llms-full.txt a partir da fonte curada de rotas.
  *
@@ -12,7 +13,12 @@ import { writeFileSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { CURATED_ROUTES } from "./curated-routes-meta.mjs";
 
-import { BASE_URL as SITE, BRAND_NAME, SITE_CONFIGURED, INDEXING_ENABLED } from "./lib/site-env.mjs";
+import {
+  BASE_URL as SITE,
+  BRAND_NAME,
+  SITE_CONFIGURED,
+  INDEXING_ENABLED,
+} from "./lib/site-env.mjs";
 
 // RODADA 1 — FAIL-CLOSED: sem domínio próprio/indexação liberada, o arquivo
 // para LLMs não é publicado com conteúdo (evita atribuir a marca de origem).
@@ -29,8 +35,12 @@ const abs = (p) => `${SITE}${p === "/" ? "" : p}`;
 const routes = CURATED_ROUTES.filter((r) => r.path !== "/");
 const pick = (fn) => routes.filter((r) => fn(r.path));
 
-const servicos = pick((p) => p.startsWith("/servicos/") && p.split("/").length === 3);
-const servicoBairro = pick((p) => p.startsWith("/servicos/") && p.split("/").length === 4);
+const servicos = pick(
+  (p) => p.startsWith("/servicos/") && p.split("/").length === 3,
+);
+const servicoBairro = pick(
+  (p) => p.startsWith("/servicos/") && p.split("/").length === 4,
+);
 const cidades = pick((p) => p.startsWith("/tecnico-informatica-"));
 const bairros = pick((p) => p.startsWith("/bairros/"));
 const problemas = pick((p) => p.startsWith("/problemas"));
@@ -48,8 +58,14 @@ const institucionais = pick(
  */
 const editoriais = (() => {
   try {
-    const reg = readFileSync(resolve("src/lib/blogEditorialRegistry.ts"), "utf8");
-    const conteudo = readFileSync(resolve("src/data/blogPostsContent.tsx"), "utf8");
+    const reg = readFileSync(
+      resolve("src/lib/blogEditorialRegistry.ts"),
+      "utf8",
+    );
+    const conteudo = readFileSync(
+      resolve("src/data/blogPostsContent.tsx"),
+      "utf8",
+    );
     const titulo = (slug) => {
       const i = conteudo.indexOf(`"${slug}": {`);
       if (i === -1) return null;
@@ -57,10 +73,15 @@ const editoriais = (() => {
       return m ? m[1] : null;
     };
     const out = [];
-    for (const m of reg.matchAll(/slug:\s*"([a-z0-9-]+)",([\s\S]{0,600}?)\n  \},/g)) {
+    for (const m of reg.matchAll(
+      /slug:\s*"([a-z0-9-]+)",([\s\S]{0,600}?)\n {2}\},/g,
+    )) {
       if (!m[2].includes('status: "approved"')) continue;
       const t = m[2].match(/title:\s*"([^"]+)"/);
-      out.push({ path: `/blog/${m[1]}`, title: titulo(m[1]) ?? (t ? t[1] : m[1]) });
+      out.push({
+        path: `/blog/${m[1]}`,
+        title: titulo(m[1]) ?? (t ? t[1] : m[1]),
+      });
     }
     return out;
   } catch {
@@ -68,7 +89,8 @@ const editoriais = (() => {
   }
 })();
 
-const list = (arr) => arr.map((r) => `- [${r.title}](${abs(r.path)})`).join("\n");
+const list = (arr) =>
+  arr.map((r) => `- [${r.title}](${abs(r.path)})`).join("\n");
 
 const HEADER = `# ${BRAND_NAME} — Assistência Técnica em Informática
 
@@ -81,7 +103,7 @@ const FATOS = `## Fatos verificáveis
 
 - Site oficial: ${SITE}
 - Cidade-base: Curitiba (PR), com atendimento na Região Metropolitana
-- Visita técnica a partir de R$ 99,99 (valor final varia com equipamento, deslocamento, peças e complexidade)
+- ${commercialConfig.presentialVisit.billingRule} ${commercialConfig.presentialVisit.travelPolicy}
 - Garantia de 90 dias no serviço executado, escopada ao reparo realizado
 - Horário: Seg–Sex 08h–18h · Sáb 09h–13h
 - Pagamento: PIX, cartão de crédito, cartão de débito e dinheiro
@@ -95,9 +117,11 @@ diagnóstico e sempre com aprovação prévia do cliente.
 
 | Item | Referência |
 | --- | --- |
-| Visita técnica / atendimento no local | a partir de R$ 99,99 |
-| Suporte remoto (sessão) | a partir de R$ 99,99 |
-| Serviço em bancada (com coleta e entrega) | a partir de R$ 99,99 + deslocamento |
+| Visita técnica / atendimento no local | A partir de ${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel} |
+| Suporte remoto | ${commercialConfig.remoteSupport.billingRule} |
+| Montagem PC convencional simples | A partir de ${commercialConfig.assembly.conventional.priceLabel} |
+| Montagem PC gamer | A partir de ${commercialConfig.assembly.gamer.priceLabel} |
+| Serviço em bancada (com coleta e entrega) | Mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}; adicionais sob aprovação |
 | Deslocamento | R$ 2,00/km fora do raio de 15 km da base |
 | Atendimento empresarial por diária | mínimo de R$ 200,00 |
 | Peças e componentes | orçados à parte, por modelo confirmado |
@@ -183,7 +207,7 @@ ${PRECOS}
 
 ## Política comercial
 
-- Visita técnica a partir de R$ 99,99; o valor final depende do caso real
+- ${commercialConfig.presentialVisit.billingRule}
 - Orçamento sempre aprovado antes da execução
 - Garantia de 90 dias limitada ao reparo executado
 - Recusa explícita de casos sem viabilidade técnica (ex.: troca de painel de monitor)

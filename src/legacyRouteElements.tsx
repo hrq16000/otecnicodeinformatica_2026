@@ -1,6 +1,23 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
-import IndexPage from "./pages/Index";
+
+// Importações eager apenas no bundle SSR: evitam que os textos LCP destas
+// rotas medidas dependam da revelação de uma fronteira React.lazy em isolate frio.
+// No cliente, os mesmos módulos continuam divididos por rota.
+const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, aguaVerdeSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr, empresasSsr, ofertaSuporteCuritibaSsr] = import.meta.env.SSR
+  ? await Promise.all([
+      import("./pages/TermosCondicoes"),
+      import("./pages/problemas/ClusterProblemaPage"),
+      import("./pages/problemas/ProblemasHub"),
+      import("./pages/TecnicoInformaticaSaoJosePinhais"),
+      import("./pages/bairros/Batel"),
+      import("./pages/bairros/AguaVerde"),
+      import("./pages/servicos/ServicoCore"),
+      import("./pages/AssistenciaTecnicaCuritiba"),
+      import("./pages/Empresas"),
+      import("./pages/OfertaSuporteCuritiba"),
+    ])
+  : [null, null, null, null, null, null, null, null, null, null];
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -36,17 +53,27 @@ const lazyPagina = (
   carregar: () => Promise<{ default: React.ComponentType<any> }>,
 ) => lazy(() => carregar().then((m) => ({ default: comSinkDeJsonLd(m.default) })));
 
-/** Home é import estático (não suspende), mas usa o mesmo sink único. */
-const Index = comSinkDeJsonLd(IndexPage);
+/** A rota raiz carrega a Home pelo próprio chunk do TanStack. O registro
+ * legado preserva a entrada / sem importar toda a Home no bundle global. */
+const Index = lazyPagina(() => import("./pages/Index"));
+// Registro das rotas nativas arquivadas também no inventário de compatibilidade.
+const FrozenHomeLp4 = lazyPagina(() => import("./frozen-home/lp4/pages/Index"));
+const FrozenHomeLp5 = lazyPagina(() => import("./frozen-home/lp5/pages/Index"));
+const FrozenHomeLp7 = lazyPagina(() => import("./frozen-home/lp7/pages/Index"));
 
 // Lazy-loaded pages for code splitting & faster initial load
 const Servicos = lazyPagina(() => import("./pages/Servicos"));
 const AtendimentoDomicilio = lazyPagina(() => import("./pages/AtendimentoDomicilio"));
 const AtendimentoRemoto = lazyPagina(() => import("./pages/AtendimentoRemoto"));
+const OfertaSuporteCuritiba = ofertaSuporteCuritibaSsr
+  ? comSinkDeJsonLd(ofertaSuporteCuritibaSsr.default)
+  : lazyPagina(() => import("./pages/OfertaSuporteCuritiba"));
 
 const PrecosEPoliticas = lazyPagina(() => import("./pages/PrecosEPoliticas"));
 const TecnicoInformaticaCuritiba = lazyPagina(() => import("./pages/TecnicoInformaticaCuritiba"));
-const TecnicoInformaticaSaoJosePinhais = lazyPagina(() => import("./pages/TecnicoInformaticaSaoJosePinhais"));
+const TecnicoInformaticaSaoJosePinhais = tecnicoSaoJoseSsr
+  ? comSinkDeJsonLd(tecnicoSaoJoseSsr.default)
+  : lazyPagina(() => import("./pages/TecnicoInformaticaSaoJosePinhais"));
 const TecnicoInformaticaAraucaria = lazyPagina(() => import("./pages/TecnicoInformaticaAraucaria"));
 const TecnicoInformaticaCampoLargo = lazyPagina(() => import("./pages/TecnicoInformaticaCampoLargo"));
 const TecnicoInformaticaPinhais = lazyPagina(() => import("./pages/TecnicoInformaticaPinhais"));
@@ -57,6 +84,7 @@ const Blog = lazyPagina(() => import("./pages/Blog"));
 const BlogPost = lazyPagina(() => import("./pages/BlogPost"));
 const FAQ = lazyPagina(() => import("./pages/FAQ"));
 const ComoFunciona = lazyPagina(() => import("./pages/ComoFunciona"));
+const Diagnostico360 = lazyPagina(() => import("./pages/Diagnostico360"));
 const DiagnosticoTecnico = lazyPagina(() => import("./pages/DiagnosticoTecnico"));
 const Diagnostico60s = lazyPagina(() => import("./pages/Diagnostico60s"));
 const EquipamentosAtendidos = lazyPagina(() => import("./pages/EquipamentosAtendidos"));
@@ -73,15 +101,21 @@ const PerfilProfissional = lazyPagina(() => import("./pages/profissionais/Perfil
 const CadastroParceiro = lazyPagina(() => import("./pages/profissionais/CadastroParceiro"));
 const AreaParceiro = lazyPagina(() => import("./pages/profissionais/AreaParceiro"));
 const ProfissionaisLocal = lazyPagina(() => import("./pages/profissionais/ProfissionaisLocal"));
-const Empresas = lazyPagina(() => import("./pages/Empresas"));
+const Empresas = empresasSsr
+  ? comSinkDeJsonLd(empresasSsr.default)
+  : lazyPagina(() => import("./pages/Empresas"));
 const Atendimento = lazyPagina(() => import("./pages/Atendimento"));
 const ValorizacaoTrabalhoTecnico = lazyPagina(() => import("./pages/ValorizacaoTrabalhoTecnico"));
 const NotFound = lazyPagina(() => import("./pages/NotFound"));
-const AssistenciaTecnicaCuritiba = lazyPagina(() => import("./pages/AssistenciaTecnicaCuritiba"));
+const AssistenciaTecnicaCuritiba = assistenciaTecnicaCuritibaSsr
+  ? comSinkDeJsonLd(assistenciaTecnicaCuritibaSsr.default)
+  : lazyPagina(() => import("./pages/AssistenciaTecnicaCuritiba"));
 const ArrumarPC = lazyPagina(() => import("./pages/ArrumarPC"));
 const ArrumarPCCity = lazyPagina(() => import("./pages/arrumar-pc/ArrumarPCCity"));
 const ArrumarPCServicoCidade = lazyPagina(() => import("./pages/arrumar-pc/ArrumarPCServicoCidade"));
-const TermosCondicoes = lazyPagina(() => import("./pages/TermosCondicoes"));
+const TermosCondicoes = termosCondicoesSsr
+  ? comSinkDeJsonLd(termosCondicoesSsr.default)
+  : lazyPagina(() => import("./pages/TermosCondicoes"));
 const PoliticaPrivacidade = lazyPagina(() => import("./pages/PoliticaPrivacidade"));
 const PoliticaCookiesAnuncios = lazyPagina(() => import("./pages/PoliticaCookiesAnuncios"));
 const StatusAnuncios = lazyPagina(() => import("./pages/StatusAnuncios"));
@@ -169,7 +203,9 @@ const VistaAlegreMalha = lazyPagina(() => import("./pages/bairros/VistaAlegre"))
 const ButiatuvinhaMalha = lazyPagina(() => import("./pages/bairros/Butiatuvinha"));
 const BairrosHub = lazyPagina(() => import("./pages/BairrosHub"));
 const Centro = lazyPagina(() => import("./pages/bairros/Centro"));
-const Batel = lazyPagina(() => import("./pages/bairros/Batel"));
+const Batel = batelSsr
+  ? comSinkDeJsonLd(batelSsr.default)
+  : lazyPagina(() => import("./pages/bairros/Batel"));
 const Portao = lazyPagina(() => import("./pages/bairros/Portao"));
 const CampoComprido = lazyPagina(() => import("./pages/bairros/CampoComprido"));
 const CIC = lazyPagina(() => import("./pages/bairros/CIC"));
@@ -302,7 +338,9 @@ const JardimMontoSantoAT = lazyPagina(() => import("./pages/bairros/JardimMontoS
 const CachoeiraAT = lazyPagina(() => import("./pages/bairros/CachoeiraAT"));
 
 // Novos bairros Curitiba
-const AguaVerde = lazyPagina(() => import("./pages/bairros/AguaVerde"));
+const AguaVerde = aguaVerdeSsr
+  ? comSinkDeJsonLd(aguaVerdeSsr.default)
+  : lazyPagina(() => import("./pages/bairros/AguaVerde"));
 const Bigorrilho = lazyPagina(() => import("./pages/bairros/Bigorrilho"));
 const Merces = lazyPagina(() => import("./pages/bairros/Merces"));
 const BoaVista = lazyPagina(() => import("./pages/bairros/BoaVista"));
@@ -415,7 +453,9 @@ const BordaDoCampoSJP = lazyPagina(() => import("./pages/bairros/BordaDoCampoSJP
 const TecnicoInformaticaCuritibaAds = lazyPagina(() => import("./pages/ads/TecnicoInformaticaCuritibaAds"));
 
 // Páginas de Serviços Individuais
-const ServicoCore = lazyPagina(() => import("./pages/servicos/ServicoCore"));
+const ServicoCore = servicoCoreSsr
+  ? comSinkDeJsonLd(servicoCoreSsr.default)
+  : lazyPagina(() => import("./pages/servicos/ServicoCore"));
 
 const MontagemPc = lazyPagina(() => import("./pages/servicos/MontagemPc"));
 const ComputadorLento = lazyPagina(() => import("./pages/servicos/ComputadorLento"));
@@ -514,8 +554,12 @@ const ServicoCidadePage = lazyPagina(() => import("./pages/servico-bairro/Servic
 const ProblemaPage = lazyPagina(() => import("./pages/ProblemaPage"));
 const NotebookNaoLiga = lazyPagina(() => import("./pages/problemas/NotebookNaoLiga"));
 const ProblemaComputadorLento = lazyPagina(() => import("./pages/problemas/ComputadorLento"));
-const ProblemasHub = lazyPagina(() => import("./pages/problemas/ProblemasHub"));
-const ClusterProblemaPage = lazyPagina(() => import("./pages/problemas/ClusterProblemaPage"));
+const ProblemasHub = problemasHubSsr
+  ? comSinkDeJsonLd(problemasHubSsr.default)
+  : lazyPagina(() => import("./pages/problemas/ProblemasHub"));
+const ClusterProblemaPage = clusterProblemaPageSsr
+  ? comSinkDeJsonLd(clusterProblemaPageSsr.default)
+  : lazyPagina(() => import("./pages/problemas/ClusterProblemaPage"));
 const EquipamentosHub = lazyPagina(() => import("./pages/equipamentos/EquipamentosHub"));
 const ClusterEquipamentoPage = lazyPagina(() => import("./pages/equipamentos/ClusterEquipamentoPage"));
 const SolucoesHub = lazyPagina(() => import("./pages/solucoes/SolucoesHub"));
@@ -557,7 +601,6 @@ const CFTVAraucaria = lazyPagina(() => import("./pages/cftv/CFTVAraucaria"));
 const CFTVCampoLargo = lazyPagina(() => import("./pages/cftv/CFTVCampoLargo"));
 const CFTVPinhais = lazyPagina(() => import("./pages/cftv/CFTVPinhais"));
 
-const WhatsAppChatbot = lazy(() => import("@/components/WhatsAppChatbot").then((m) => ({ default: m.WhatsAppChatbot })));
 const SocialProofProvider = lazy(() => import("@/components/social-proof").then((m) => ({ default: m.SocialProofProvider })));
 const GA4ChecklistPanel = lazy(() => import("@/components/GA4ChecklistPanel").then((m) => ({ default: m.GA4ChecklistPanel })));
 const Toaster = lazy(() => import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })));
@@ -566,22 +609,44 @@ const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ defaul
 
 export const IdleEnhancements = () => {
   const [enabled, setEnabled] = useState(false);
+  const [triageActive, setTriageActive] = useState(false);
 
   useEffect(() => {
     const activate = () => setEnabled(true);
-    const idleId: number = typeof window.requestIdleCallback === "function"
-      ? window.requestIdleCallback(activate, { timeout: 4500 })
-      : (globalThis.setTimeout(activate, 2500) as unknown as number);
+    let idleId: number | null = null;
+    // O trabalho complementar não deve disputar rede e CPU com o LCP.
+    const delayId = globalThis.setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(activate, { timeout: 2000 });
+      } else {
+        activate();
+      }
+    }, 6000);
 
     return () => {
-      if (typeof window.cancelIdleCallback === "function") {
+      globalThis.clearTimeout(delayId);
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleId);
-      } else {
-        globalThis.clearTimeout(idleId);
       }
-
     };
   }, []);
+
+  // Promoções legadas não podem roubar o foco ou sobrepor a triagem.
+  // Os toasts e o diagnóstico GA4 permanecem montados.
+  useEffect(() => {
+    if (!enabled) return;
+    const update = () => setTriageActive(
+      document.body.hasAttribute("data-f4-funnel-pending") ||
+      document.body.hasAttribute("data-triage-open")
+    );
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-f4-funnel-pending", "data-triage-open"],
+    });
+    return () => observer.disconnect();
+  }, [enabled]);
 
   if (!enabled) return null;
 
@@ -589,8 +654,7 @@ export const IdleEnhancements = () => {
     <Suspense fallback={null}>
       <Toaster />
       <Sonner />
-      <WhatsAppChatbot />
-      <SocialProofProvider />
+      {!triageActive && <SocialProofProvider />}
       <GA4ChecklistPanel />
     </Suspense>
   );
@@ -605,9 +669,13 @@ export const IdleEnhancements = () => {
 
 export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/": () => <Index />,
+  "/lp4": () => <FrozenHomeLp4 />,
+  "/lp5": () => <FrozenHomeLp5 />,
+  "/lp7": () => <FrozenHomeLp7 />,
   "/servicos": () => <Servicos />,
   "/atendimento-domicilio": () => <AtendimentoDomicilio />,
   "/atendimento-remoto": () => <AtendimentoRemoto />,
+  "/oferta-suporte-curitiba": () => <OfertaSuporteCuritiba />,
   "/arrumar-pc": () => <ArrumarPC />,
   "/arrumar-pc/online": () => <ArrumarPC />,
   "/arrumar-pc/servico/:servico/:cidade": () => <ArrumarPCServicoCidade />,
@@ -635,6 +703,7 @@ export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/faq": () => <FAQ />,
   "/como-funciona": () => <ComoFunciona />,
   "/diagnostico-tecnico": () => <DiagnosticoTecnico />,
+  "/diagnostico-360": () => <Diagnostico360 />,
   "/diagnostico-60s": () => <Diagnostico60s />,
   "/equipamentos-atendidos": () => <EquipamentosAtendidos />,
   "/areas-atendidas": () => <AreasAtendidas />,

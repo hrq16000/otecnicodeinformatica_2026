@@ -21,14 +21,14 @@ const PILARES: Pilar[] = [
   },
   {
     icon: Clock,
-    titulo: "Visita técnica sem compromisso",
-    texto: `${NOTA_VISITA_AVULSA} A visita cobre inspeção, diagnóstico, avaliação e tentativa de reparo rápido que seja compatível no local.`,
+    titulo: "Visita técnica presencial",
+    texto: `${NOTA_VISITA_AVULSA}`,
   },
   {
     icon: Truck,
-    titulo: "Passou de 1 hora? A gente busca",
+    titulo: "Precisa de bancada? A gente busca",
     texto:
-      "Quando o serviço exige mais de 1 a 2 horas de bancada, a visita é convertida em coleta e entrega sem custo de deslocamento.",
+      "Quando o serviço exige bancada, a coleta e entrega são propostas conforme a modalidade e dependem de autorização.",
   },
   {
     icon: ShieldCheck,

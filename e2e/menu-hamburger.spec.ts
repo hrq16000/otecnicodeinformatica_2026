@@ -1,31 +1,52 @@
 import { test, expect } from "@playwright/test";
 
-/**
- * Regressão do bug em que o botão "hambúrguer" da Home (FastHeader) era
- * um `<a href="/servicos">` — tocá-lo navegava para /servicos antes de
- * abrir qualquer menu. Agora deve abrir um <details> nativo sem mudar de URL.
- */
-const BASE = process.env.SMOKE_URL || "http://localhost:8080";
-
-test.describe("menu mobile (FastHeader) — Home", () => {
-  test.use({ viewport: { width: 390, height: 844 } }); // iPhone 14
-
-  test("hambúrguer abre dropdown sem navegar para /servicos", async ({ page }) => {
-    await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
-
-    const burger = page.locator('header [aria-label="Abrir menu"]');
-    await expect(burger).toBeVisible({ timeout: 6000 });
-
+for (const width of [390, 768]) {
+  test(`Home: menu responsivo em ${width}px, navegação e funil`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(
+      "/?utm_source=qa&utm_medium=automated&utm_campaign=home_menu",
+    );
+    await page.waitForFunction(
+      () => document.documentElement.dataset.hydrated === "1",
+    );
+    const header = page.getByTestId("site-header");
+    const trigger = header.locator('button[aria-controls="site-menu"]');
+    const panel = page.getByRole("navigation", { name: "Menu mobile" });
+    await expect(
+      header.getByRole("button", { name: "Buscar no portal" }),
+    ).toHaveCount(0);
+    await expect(trigger).toBeVisible();
     const before = page.url();
-    await burger.click();
-
-    // URL não mudou após o clique
+    await trigger.focus();
+    await trigger.press("Enter");
+    await expect(panel).toBeVisible();
     expect(page.url()).toBe(before);
-
-    // Dropdown abriu e contém os links principais (incl. /servicos como item, não destino do botão)
-    const dropdown = page.locator('nav[aria-label="Menu mobile"]');
-    await expect(dropdown).toBeVisible();
-    await expect(dropdown.locator('a[href="/servicos"]')).toBeVisible();
-    await expect(dropdown.locator('a[href="/blog"]')).toBeVisible();
+    const groups = panel.locator("details > summary");
+    await expect(groups).toHaveCount(5);
+    await expect(groups.first()).toBeFocused();
+    await expect(groups.first()).toHaveText("Serviços");
+    await groups.first().press("Enter");
+    await expect(
+      panel.getByRole("link", { name: "Todos os serviços", exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(
+      panel.getByRole("link", { name: "Todos os serviços", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    const bounds = await panel.boundingBox();
+    expect(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width).toBe(
+      true,
+    );
+    await panel
+      .getByRole("button", { name: "Iniciar atendimento", exact: true })
+      .click();
+    await expect(panel).toHaveCount(0);
+    await expect(page.getByRole("dialog")).toBeVisible();
   });
-});
+}

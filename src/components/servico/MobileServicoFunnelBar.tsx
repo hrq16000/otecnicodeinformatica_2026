@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { portalCta, type PortalEntryContext } from "@/components/commercial/portalEntryContext";
 
 /**
  * Barra fixa de conversão — apenas mobile — das páginas de serviço.
@@ -13,6 +14,7 @@ import { MessageCircle } from "lucide-react";
  */
 export const MobileServicoFunnelBar = ({
   href,
+  entry,
   servicoLabel,
   etapas,
   ctaLabel = "Iniciar atendimento",
@@ -22,6 +24,7 @@ export const MobileServicoFunnelBar = ({
   onClick,
 }: {
   href: string;
+  entry?: PortalEntryContext;
   servicoLabel: string;
   /** Rótulos curtos das 4 etapas (triagem → diagnóstico → aprovação → execução). */
   etapas: string[];
@@ -56,11 +59,10 @@ export const MobileServicoFunnelBar = ({
         <p className="mb-1.5 line-clamp-2 text-[0.72rem] leading-snug text-muted-foreground">{apoio}</p>
       )}
       <a
-        href={href}
+        {...(entry ? portalCta(entry, href) : { href, "data-cta-location": location })}
         target="_blank"
         rel="noopener noreferrer"
         onClick={onClick}
-        data-cta-location={location}
         data-cta-variant={variante}
         aria-label={`${ctaLabel} de ${servicoLabel} pelo WhatsApp`}
         className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[hsl(var(--accent))] text-base font-bold text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"

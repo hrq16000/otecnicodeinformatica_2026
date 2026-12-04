@@ -44,6 +44,7 @@ const opcaoClasses = (ativo: boolean) =>
 export const EncontreSuaSolucao = () => {
   const [problema, setProblema] = useState<ProblemaOpcao | null>(null);
   const [equipamento, setEquipamento] = useState<EquipamentoOpcao | null>(null);
+  const [expandido, setExpandido] = useState(false);
 
   const solucao = equipamento?.solucao ?? null;
   const modalidade = solucao ? MODALIDADES[solucao.modalidade] : null;
@@ -74,12 +75,18 @@ export const EncontreSuaSolucao = () => {
             Encontre sua solução
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Quatro passos, na mesma ordem em que o atendimento acontece: o que está acontecendo, em
-            qual equipamento, o que costuma resolver e como o atendimento é feito.
+            A conversa da Home é o caminho principal. Se preferir, explore as opções abaixo.
+            As escolhas confirmadas seguem para a mesma triagem, sem outro formulário.
           </p>
         </header>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-4">
+        <button type="button" aria-expanded={expandido} aria-controls="home-exploracao-opcoes"
+          onClick={() => setExpandido((v) => !v)}
+          className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-5 py-3 font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          {expandido ? "Recolher opções" : "Prefiro escolher por opções"}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+        <div id="home-exploracao-opcoes" hidden={!expandido} className="mt-6 grid gap-4 lg:grid-cols-4 [&[hidden]]:hidden">
           {/* 1 — problema */}
           <div className="rounded-2xl border border-border bg-secondary/40 p-4">
             {passoLabel(1, "O que aconteceu")}
@@ -172,10 +179,38 @@ export const EncontreSuaSolucao = () => {
                   <a
                     href="/atendimento"
                     data-cta-location="exploracao_atendimento"
-                    onClick={() => track("exploracao_atendimento", { modalidade: modalidade.id })}
+                    data-wa-funnel="required"
+                    data-wa-message={"Home: escolha de " + problema?.label + " em " + equipamento?.label + ". Continuar triagem antes de qualquer contato."}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      if (!problema || !equipamento) return;
+                      track("exploracao_atendimento", { modalidade: modalidade.id });
+                      const pc = ["notebook", "desktop", "sistema", "tela-azul", "virus", "formatacao", "upgrade", "gamer", "montagem"].includes(equipamento.id);
+                      // Sintoma só quando a combinação escolhida corresponde ao catálogo canônico.
+                      const sintomas: Record<string, string> = {
+                        "lentidao:notebook": "virus-lentidao",
+                        "lentidao:desktop": "virus-lentidao",
+                        "lentidao:sistema": "virus-lentidao",
+                        "nao-liga:notebook": "nao-liga-placa",
+                        "nao-liga:desktop": "nao-liga-placa",
+                        "erro-sistema:virus": "virus-lentidao",
+                        "erro-sistema:tela-azul": "windows-sistema",
+                        "erro-sistema:formatacao": "windows-sistema",
+                        "desempenho:upgrade": "trocar-componente",
+                      };
+                      const fields = equipamento.id === "notebook" ? { tipo: "notebook" } : equipamento.id === "desktop" ? { tipo: "desktop" } : {};
+                      void import("@/lib/funnel/chatBridge")
+                        .then(({ openFunilComChat }) => openFunilComChat({
+                          customerType: problema.id === "empresa" ? "business" : undefined,
+                          equipment: pc ? "pc" : undefined,
+                          symptom: pc ? sintomas[problema.id + ":" + equipamento.id] : undefined,
+                          fields,
+                        }, "", "exploracao_atendimento"))
+                        .catch(() => { window.location.assign("/atendimento"); });
+                    }}
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-heading text-sm font-bold text-accent-foreground motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    Solicitar atendimento
+                    Continuar na triagem oficial
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a

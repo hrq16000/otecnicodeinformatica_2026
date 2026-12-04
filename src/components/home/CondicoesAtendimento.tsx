@@ -10,8 +10,6 @@ import { siteConfig } from "@/lib/siteConfig";
  */
 const ITENS: { titulo: string; texto: string }[] = [
   { titulo: "Aprovação antes da execução", texto: commercialConfig.policies.preAprovacao },
-  { titulo: "Visita técnica", texto: commercialConfig.policies.visita },
-  { titulo: "Coleta e entrega", texto: commercialConfig.policies.coleta },
   { titulo: "Prazos", texto: commercialConfig.policies.prazos },
   { titulo: "Garantia", texto: commercialConfig.policies.garantia },
   { titulo: "Formas de pagamento", texto: commercialConfig.policies.pagamentos },
@@ -36,7 +34,25 @@ export const CondicoesAtendimento = () => (
         </p>
       </header>
 
-      <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-4 lg:grid-cols-3" aria-label="Modalidades de atendimento">
+        <article className="rounded-2xl border border-border bg-card p-5">
+          <h3 className="font-heading font-bold">Atendimento remoto · a partir de {commercialConfig.remoteSupport.priceLabel}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">Até {commercialConfig.remoteSupport.maxResolutionMinutes} minutos para problema compatível.</p>
+          <p className="mt-2 text-sm text-muted-foreground">{commercialConfig.remoteSupport.billingRule}</p>
+          <p className="mt-2 text-xs text-muted-foreground">{commercialConfig.remoteSupport.scopeLabel}</p>
+        </article>
+        <article className="rounded-2xl border border-border bg-card p-5">
+          <h3 className="font-heading font-bold">Atendimento presencial · a partir de {commercialConfig.presentialVisit.startingPriceLabel}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">Até {commercialConfig.presentialVisit.startingTimeLabel} no endereço.</p>
+          <p className="mt-2 text-sm text-muted-foreground">{commercialConfig.policies.visita}</p>
+        </article>
+        <article className="rounded-2xl border border-border bg-card p-5">
+          <h3 className="font-heading font-bold">Coleta e entrega · mínimo {commercialConfig.collection.minimumLabel}</h3>
+          <p className="mt-2 text-sm text-muted-foreground">{commercialConfig.policies.coleta}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{commercialConfig.collection.cancellationRule}</p>
+        </article>
+      </div>
+      <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {ITENS.map((item) => (
           <div key={item.titulo} className="rounded-2xl border border-border bg-card p-5">
             <dt className="font-heading text-sm font-bold text-foreground">{item.titulo}</dt>

@@ -1,3 +1,6 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
@@ -6,7 +9,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CLUSTER_PROBLEMAS } from "@/lib/clusterProblemas";
-import { TriagemRapidaHub } from "@/components/problemas/TriagemRapidaHub";
 import { trackPageView } from "@/lib/analytics";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { ComoProduzimosConteudo } from "@/components/editorial/ComoProduzimosConteudo";
@@ -16,6 +18,11 @@ const PATH = "/problemas";
 const TITLE = "Problemas comuns de computador, rede e dados | O Técnico de Informática";
 const DESCRIPTION =
   "Entre pelo sintoma: computador lento, notebook que não liga, Wi-Fi caindo, tela azul ou arquivos apagados. Cada página explica causas, o que checar e o atendimento indicado.";
+
+const entry = createPortalEntry({
+  surface: "hub", route: PATH, ctaLocation: "problemas_hub_hero",
+  title: "Problemas de informática", intent: "triage", examples: ["Meu computador está lento", "Meu notebook não liga", "A internet cai durante o uso"],
+});
 
 /** Hub do cluster PROBLEMAS: entrada por sintoma, não por nome de serviço. */
 const ProblemasHub = () => {
@@ -73,9 +80,7 @@ const ProblemasHub = () => {
           chamar alguém e qual modalidade de atendimento costuma resolver.
         </p>
 
-        <TriagemRapidaHub
-          opcoes={todos.map((p) => ({ path: p.path, titulo: p.titulo, waMessage: p.waMessage }))}
-        />
+        <PortalEntry entry={entry} />
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {todos.map((p, i) => (
@@ -126,9 +131,8 @@ const ProblemasHub = () => {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Lentidão progressiva, travamento em um programa específico, Wi-Fi oscilante e atualização
-            que não conclui raramente são emergência. Costumam ser resolvidos por acesso remoto ou em
-            uma visita técnica com janela de até 30 minutos para inspeção, diagnóstico e tentativa de
-            reparo rápido compatível, sem compromisso e sem peças inclusas.
+            que não conclui raramente são emergência. Podem ser compatíveis com acesso remoto ou visita presencial, conforme avaliação.
+            {REGRA_SUPORTE_REMOTO} {NOTA_VISITA_PRESENCIAL}
           </p>
         </section>
 

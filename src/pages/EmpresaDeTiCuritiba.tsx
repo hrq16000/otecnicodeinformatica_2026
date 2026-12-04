@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect, useMemo } from "react";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
@@ -42,6 +44,13 @@ import {
 } from "lucide-react";
 
 const PATH = "/empresa-de-ti-curitiba";
+const entry = createPortalEntry({
+  surface: "business", route: PATH, ctaLocation: "empresa_ti_hub_hero",
+  title: "Soluções de TI para empresas em Curitiba", intent: "business",
+  audienceHint: "business",
+  suggestedArea: { city: "Curitiba", uf: "PR" },
+});
+
 const TITLE = "Empresa de TI em Curitiba | Soluções para Pequenas Empresas";
 const DESCRIPTION =
   "Soluções de informática para empresas em Curitiba: diagnóstico do ambiente, computadores, redes, manutenção e organização do suporte técnico.";
@@ -268,6 +277,7 @@ const EmpresaDeTiCuritiba = () => {
                 ambiente, computadores, redes, manutenção preventiva e a organização do
                 suporte técnico — com orientação clara antes de qualquer investimento.
               </p>
+              <PortalEntry entry={entry} />
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Button
                   variant="heroWhatsapp"
@@ -276,7 +286,7 @@ const EmpresaDeTiCuritiba = () => {
                   asChild
                   onClick={() => trackCTAClick("whatsapp", "empresa_ti_hub_hero")}
                 >
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <a {...portalCta(entry, whatsappUrl)} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="h-5 w-5" />
                     {EMPRESARIAL_HUB_HERO.ctaPrimario}
                   </a>
@@ -544,7 +554,7 @@ const EmpresaDeTiCuritiba = () => {
               asChild
               onClick={() => trackCTAClick("whatsapp", "empresa_ti_hub_footer")}
             >
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <a {...portalCta({ ...entry, ctaLocation: "empresa_ti_hub_footer" }, whatsappUrl)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-5 w-5" />
                 Conversar sobre a estrutura de TI
               </a>

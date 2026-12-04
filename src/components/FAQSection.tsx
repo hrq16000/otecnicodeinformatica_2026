@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL, REGRA_SUPORTE_REMOTO } from "@/lib/precosConfig";
 import { useState } from "react";
 import { ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
 import { trackCTAClick, trackFaqToggle } from "@/lib/analytics";
@@ -15,19 +16,19 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     question: "Quanto custa o serviço de técnico de informática em Curitiba?",
-    answer: "O valor da visita técnica começa em R$ 99,99. O valor do atendimento é feito no local e você só paga se aprovar o serviço. Aceitamos PIX, cartão de crédito, débito e dinheiro. Não cobramos taxa de deslocamento dentro de Curitiba e região metropolitana."
+    answer: `${REGRA_SUPORTE_REMOTO} ${NOTA_VISITA_PRESENCIAL} Aceitamos PIX, cartão de crédito, débito e dinheiro.`
   },
   {
     question: "O técnico vai até minha casa ou empresa?",
-    answer: "Sim! Oferecemos atendimento a domicílio em toda Curitiba e região metropolitana, incluindo São José dos Pinhais, Araucária, Campo Largo, Pinhais, Colombo e Almirante Tamandaré. O técnico vai até você com todas as ferramentas e peças mais comuns necessárias."
+    answer: "Atendimento presencial em Curitiba e cidades da Região Metropolitana conforme disponibilidade, agenda e deslocamento, incluindo São José dos Pinhais, Araucária, Campo Largo, Pinhais, Colombo e Almirante Tamandaré. O escopo e eventuais custos de deslocamento são confirmados antes do agendamento; peças e materiais não estão inclusos."
   },
   {
     question: "Quanto tempo demora para o técnico chegar?",
-    answer: "Na maioria dos casos, conseguimos atender conforme a disponibilidade da agenda. O tempo médio de deslocamento varia de 30 a 60 minutos dependendo da sua localização em Curitiba. Para urgências, oferecemos atendimento prioritário com chegada mais rápida."
+    answer: "O prazo depende da agenda, localização, modalidade e deslocamento. A janela disponível é confirmada antes do agendamento. Os 20 minutos do suporte remoto são o limite para resolução do problema compatível, não um prazo de chegada."
   },
   {
     question: "Vocês consertam notebook de qualquer marca?",
-    answer: "Sim! Trabalhamos com todas as marcas de notebooks: Dell, HP, Lenovo, Acer, Asus, Samsung, LG, Positivo, Apple (MacBook), entre outras. Realizamos desde limpeza, formatação e upgrade até troca de tela, teclado, bateria e placa-mãe."
+    answer: "Atendemos diversas marcas e modelos, conforme compatibilidade, disponibilidade de peças e viabilidade técnica confirmadas na triagem. Limpeza, formatação, upgrade e reparos de tela, teclado, bateria ou placa dependem da avaliação do equipamento e das peças aplicáveis."
   },
   {
     question: "Os serviços têm garantia?",
@@ -35,11 +36,11 @@ const faqs: FAQItem[] = [
   },
   {
     question: "Vocês atendem empresas também?",
-    answer: "Sim. Atendemos pequenas e médias empresas com suporte técnico contínuo, manutenção preventiva e configuração de redes e servidores. O escopo e a periodicidade são combinados caso a caso, sempre com valor por escrito."
+    answer: "Sim, sob demanda. Suporte a estações, redes, impressoras e manutenção preventiva são avaliados caso a caso. Escopo, agenda e valor são apresentados por escrito para aprovação antes da execução."
   },
   {
     question: "Como funciona o atendimento remoto?",
-    answer: "O atendimento remoto é ideal para problemas de software que não exigem manutenção física. Usamos ferramentas seguras como AnyDesk ou TeamViewer para acessar seu computador com sua autorização. É mais rápido e mais barato, perfeito para remoção de vírus, configurações e instalação de programas."
+    answer: `${REGRA_SUPORTE_REMOTO} O equipamento precisa ligar, iniciar o sistema e manter conexão estável. O acesso ocorre com sua autorização e acompanhamento; reparos físicos e peças exigem outra modalidade.`
   },
   {
     question: "Meu computador está muito lento. O que pode ser?",
@@ -125,9 +126,7 @@ export const FAQSection = () => {
         {/* SEO text block */}
         <div className="mt-12 max-w-4xl mx-auto text-center">
           <p className="text-sm text-muted-foreground">
-            Não encontrou sua dúvida? Entre em contato pelo <strong>WhatsApp</strong> e 
-            fale diretamente com nosso técnico. Atendemos em toda <strong>Curitiba</strong>, <strong>São José dos Pinhais</strong>, 
-            <strong> Araucária</strong>, <strong>Campo Largo</strong>, <strong>Pinhais</strong> e região metropolitana.
+            Não encontrou sua dúvida? Inicie uma triagem pelo <strong>WhatsApp</strong> para confirmar modalidade, cobertura e disponibilidade. Atendemos Curitiba e cidades da Região Metropolitana conforme agenda e deslocamento.
           </p>
         </div>
       </div>

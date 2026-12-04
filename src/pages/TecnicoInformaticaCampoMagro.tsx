@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { CityServiceSchema } from "@/components/CityServiceSchema";
@@ -45,7 +46,7 @@ const servicos = [
 
 const localFaqs = [
   { question: "Vocês atendem Campo Magro a domicílio?", answer: "Sim. Atendemos Campo Magro com visita agendada. O deslocamento pela PR-090 leva de 35 a 55 minutos." },
-  { question: "Qual o valor da visita?", answer: "A visita técnica começa em R$ 99,99. Diagnóstico no local com valor transparente." },
+  { question: "Qual o valor da visita?", answer: NOTA_VISITA_PRESENCIAL },
   { question: "Atendem na zona rural?", answer: "Sim, desde que haja acesso por via pavimentada. Consulte pelo WhatsApp para confirmar cobertura no seu endereço." },
 ];
 
@@ -54,13 +55,13 @@ const TecnicoInformaticaCampoMagro = () => {
   useEffect(() => {
     document.title = "Técnico de Informática em Campo Magro PR | Atendimento Domicílio | O Técnico de Informática";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Técnico de informática em Campo Magro PR. Formatação, conserto, vírus, upgrade SSD. Atendimento a domicílio. a partir de R$ 99,99.");
+    if (meta) meta.setAttribute("content", "Técnico de informática em Campo Magro PR. Formatação, conserto, vírus, upgrade SSD. Atendimento a domicílio. Consulte modalidade e agenda.");
     trackPageView("/tecnico-informatica-campo-magro", "Técnico Campo Magro");
   }, []);
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO noindex title="Técnico de Informática em Campo Magro PR | Atendimento Domicílio | O Técnico de Informática" description="Técnico de informática em Campo Magro PR. Formatação, conserto, vírus, upgrade SSD. Atendimento a domicílio. a partir de R$ 99,99." path="/tecnico-informatica-campo-magro" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Técnico de Informática", path: "/servicos" }, { name: "Campo Magro", path: "/tecnico-informatica-campo-magro" }]} />
+      <PageSEO noindex title="Técnico de Informática em Campo Magro PR | Atendimento Domicílio | O Técnico de Informática" description="Técnico de informática em Campo Magro PR. Formatação, conserto, vírus, upgrade SSD. Atendimento a domicílio. Consulte modalidade e agenda." path="/tecnico-informatica-campo-magro" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Técnico de Informática", path: "/servicos" }, { name: "Campo Magro", path: "/tecnico-informatica-campo-magro" }]} />
       <CityServiceSchema city={"Campo Magro"} citySameAs={"https://pt.wikipedia.org/wiki/Campo_Magro"} path={"/tecnico-informatica-campo-magro"} />
       <JsonLdSchema />
       <Header />

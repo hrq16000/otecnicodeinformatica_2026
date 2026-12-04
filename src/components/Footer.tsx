@@ -2,6 +2,7 @@ import { siteConfig, whatsappLink, BRAND_LOGO_PATH } from "@/lib/siteConfig";
 import { brandConfig } from "@/lib/config";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { useMemo } from "react";
+import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 
 const trackFooterWhatsApp = (location: string) =>
   import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick("whatsapp", location));
@@ -10,7 +11,7 @@ const trackFooterWhatsApp = (location: string) =>
 const trackFileDownload = (fileName: string, location: string) =>
   import("@/lib/analytics").then((m) => m.trackFileDownload(fileName, location));
 
-const linkClass = "text-sm text-white/75 transition-colors hover:text-white";
+const linkClass = "inline-block rounded-sm py-0.5 text-sm leading-relaxed text-white/85 transition-colors duration-150 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none";
 
 const columns: Array<{ title: string; links: Array<{ label: string; to: string }> }> = [
   {
@@ -26,6 +27,17 @@ const columns: Array<{ title: string; links: Array<{ label: string; to: string }
     ],
   },
   {
+    title: "Problemas e profissionais",
+    links: [
+      { label: "Todos os problemas", to: "/problemas" },
+      { label: "Computador lento", to: "/problemas/computador-lento" },
+      { label: "Tela azul", to: "/problemas/tela-azul" },
+      { label: "Wi-Fi instável", to: "/problemas/wifi-instavel" },
+      { label: "Profissionais", to: "/profissionais" },
+      { label: "Cadastrar profissional", to: "/profissionais/cadastro" },
+    ],
+  },
+  {
     title: "Atendimento",
     links: [
       { label: "Como funciona", to: "/como-funciona" },
@@ -33,6 +45,7 @@ const columns: Array<{ title: string; links: Array<{ label: string; to: string }
       { label: "Suporte empresarial", to: "/servicos/suporte-tecnico-empresarial" },
       { label: "Atendimento a domicílio", to: "/atendimento-domicilio" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
+      { label: "Oferta de suporte Curitiba e RMC", to: "/oferta-suporte-curitiba" },
       { label: "Diagnóstico técnico", to: "/diagnostico-tecnico" },
       { label: "Equipamentos atendidos", to: "/equipamentos-atendidos" },
       { label: "Coleta e entrega", to: "/coleta-e-entrega" },
@@ -70,7 +83,7 @@ const columns: Array<{ title: string; links: Array<{ label: string; to: string }
   },
 ];
 
-export const Footer = () => {
+export const Footer = ({ editorialContext }: { editorialContext?: string } = {}) => {
   const currentYear = new Date().getFullYear();
 
   // JSON-LD LocalBusiness — sem aggregateRating/review inventado. Telefone só aqui e em wa.me.
@@ -124,27 +137,27 @@ export const Footer = () => {
 
   return (
     <footer className="bg-[hsl(var(--hero-bg))] text-white">
-      <div className="container mx-auto py-12 md:py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+      <div className="container mx-auto py-12 md:py-16">
+        <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.35fr_repeat(5,minmax(0,1fr))]">
           <div className="space-y-4">
             <div className="inline-flex w-fit rounded-md bg-white/95 px-2 py-1">
-              <img alt={brandConfig.logoAlt} className="h-10 w-auto" src={brandConfig.logo} width="200" height="45" />
+              <img alt={brandConfig.logoAlt} className="h-auto max-h-12 w-auto max-w-[190px] object-contain" src={brandConfig.logo} width="200" height="45" loading="lazy" decoding="async" />
             </div>
-            <p className="max-w-xs text-sm leading-relaxed text-white/70">
+            <p className="max-w-xs text-sm leading-relaxed text-white/80">
               {brandConfig.brandName} — assistência técnica em informática para notebooks,
               computadores, redes e suporte empresarial em {siteConfig.primaryCity},
               São José dos Pinhais e Região Metropolitana.
             </p>
-            <a
-              href={whatsappLink("Olá! Encontrei vocês no site e gostaria de saber mais sobre os serviços.")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <EditorialFunnelButton
+              location="footer_primary"
+              message={editorialContext
+                ? `Olá! Quero iniciar atendimento técnico. Contexto: ${editorialContext}.`
+                : "Olá! Quero iniciar atendimento técnico pela página que estou consultando."}
               onClick={() => trackFooterWhatsApp("footer_primary")}
-              data-cta-location="footer_primary"
-              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground transition-[background-color,box-shadow] duration-150 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 motion-reduce:transition-none"
             >
               Iniciar atendimento
-            </a>
+            </EditorialFunnelButton>
           </div>
 
           {columns.map((col) => (
@@ -178,7 +191,7 @@ export const Footer = () => {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} {siteConfig.brandName} — {siteConfig.primaryCity}, {siteConfig.region}. Todos os direitos reservados.</p>
           {siteConfig.serviceArea.length ? (
             <p>{siteConfig.serviceArea.filter((c) => c !== "Região Metropolitana de Curitiba").join(" · ")}</p>

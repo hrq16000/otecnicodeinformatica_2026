@@ -1,3 +1,4 @@
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
 import { useEffect } from "react";
@@ -123,7 +124,7 @@ const ComoFunciona = () => {
               </div>
               <p className="mt-5 text-sm text-white/80">
                 Quer saber quando se paga e como sai a nota fiscal?{" "}
-                <Link to="/precos-e-politicas#pagamento-e-nota-fiscal" className="font-semibold text-accent underline underline-offset-4">
+                <Link to="/precos-e-politicas#pagamento-e-nota-fiscal" className="font-semibold text-accent-on-dark underline underline-offset-4">
                   Veja pagamento e nota fiscal
                 </Link>
                 .
@@ -246,7 +247,7 @@ const ComoFunciona = () => {
                   Quanto Custa o Atendimento?
                 </h2>
                 <p className="text-muted-foreground mb-3 leading-relaxed max-w-xl mx-auto">
-                  A mão de obra começa a partir de <strong className="text-accent">R$ 99,99</strong> quando há visita ou diagnóstico presencial aplicável. O valor final depende da avaliação do problema, do tempo necessário e de eventuais peças, licenças ou materiais.
+                  {REGRA_SUPORTE_REMOTO} {NOTA_VISITA_PRESENCIAL}
                 </p>
                 <p className="text-sm text-muted-foreground mb-6">
                   Os valores podem variar conforme a complexidade do serviço, a necessidade de peças e a localização. O valor do atendimento é informado antes da execução. Veja os detalhes na página de preços e políticas.
@@ -355,20 +356,20 @@ const ComoFunciona = () => {
                 Oferecemos uma gama completa de serviços técnicos para computadores, notebooks e redes. Cada serviço segue o mesmo processo transparente descrito acima.
               </p>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {servicos.map((s, i) => {
+                {servicos.map((s) => {
                   const Icon = s.icon;
+                  // Links interativos permanecem opacos e estáveis desde a primeira pintura.
                   return (
                     <Link
-                      key={i}
+                      key={s.link}
                       to={s.link}
-                      className="bg-background rounded-xl p-5 flex items-start gap-3 hover:shadow-md hover:border-accent/20 border border-transparent hover:-translate-y-1 transition-all group stagger-item"
-                      style={{ animationDelay: `${i * 80}ms` }}
+                      className="bg-background rounded-xl p-5 flex items-start gap-3 hover:shadow-md hover:border-accent/20 border border-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary group"
                     >
                       <div className="bg-primary rounded-lg p-2 flex-shrink-0 group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.3)] transition-shadow">
                         <Icon className="h-5 w-5 text-primary-foreground" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-primary text-sm group-hover:text-accent transition-colors">{s.title}</h3>
+                        <h3 className="font-semibold text-primary text-sm group-hover:underline group-focus-visible:underline">{s.title}</h3>
                         <p className="text-xs text-muted-foreground mt-1">{s.desc}</p>
                       </div>
                     </Link>
@@ -483,27 +484,27 @@ const ComoFunciona = () => {
                     cor: "text-accent",
                     bgCor: "bg-accent/10",
                     exemplo: "Computador lento → SSD cheio + muitos programas na inicialização",
-                    tempo: "30-60 minutos",
+                    tempo: "Conforme avaliação",
                     solucao: "Limpeza de disco, otimização de inicialização, upgrade de SSD se necessário",
-                    custo: "a partir de R$ 99,99",
+                    custo: "Conforme modalidade e horário",
                   },
                   {
                     nivel: "Médio",
                     cor: "text-yellow-800 dark:text-yellow-300",
                     bgCor: "bg-yellow-500/10",
                     exemplo: "Notebook não liga → Fonte defeituosa + bateria viciada",
-                    tempo: "1-3 horas ou coleta para bancada",
+                    tempo: "Após avaliação ou coleta para bancada",
                     solucao: "Diagnóstico detalhado, troca de fonte/carregador, avaliação de bateria",
-                    custo: "R$ 168,99 a R$ 400",
+                    custo: "Valor aprovado antes da execução",
                   },
                   {
                     nivel: "Complexo",
                     cor: "text-destructive",
                     bgCor: "bg-destructive/5",
                     exemplo: "PC com artefatos visuais → GPU com desgaste por superaquecimento crônico",
-                    tempo: "3-15 dias em bancada",
+                    tempo: "Conforme peça e complexidade",
                     solucao: "Diagnóstico de placa, teste de GPU, possível reballing ou substituição",
-                    custo: "R$ 300 a R$ 800+",
+                    custo: "Proposta após diagnóstico",
                   },
                 ].map((c, i) => (
                   <div key={i} className={`${c.bgCor} rounded-xl p-5 border-l-4 ${c.cor === "text-accent" ? "border-accent" : c.cor === "text-yellow-600" ? "border-yellow-500" : "border-destructive"}`}>
@@ -706,7 +707,7 @@ const ComoFunciona = () => {
                 Precisa de Atendimento Agora?
               </h2>
               <p className="text-primary-foreground/80 mb-8 text-lg">
-                Nossa equipe está pronta para atender você. Entre em contato pelo WhatsApp e receba suporte técnico profissional hoje mesmo.
+                Inicie a triagem para consultar a modalidade, o horário e a disponibilidade de atendimento.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="heroWhatsapp" size="lg" className="text-base px-8" asChild onClick={() => handleCTA("cta-final")}>
@@ -893,7 +894,7 @@ const faqItems = [
   { question: "Quanto tempo leva um backup durante o atendimento?", answer: "Em disco saudável, normalmente no mesmo atendimento, variando com o volume de dados e a velocidade da mídia de destino. Discos com setores defeituosos exigem leitura em ritmo reduzido em bancada, com prazo informado depois da avaliação inicial." },
   { question: "Existe garantia de recuperar todos os arquivos?", answer: "Não. Em disco com falha física, arquivos sobrescritos ou dados criptografados por ransomware não há garantia de recuperação integral: o resultado depende do estado da mídia. Explicamos o cenário real antes de iniciar, sem prometer o que não pode ser assegurado." },
   { question: "Vocês guardam cópias dos meus dados depois do serviço?", answer: "Não. Cópias temporárias usadas no processo são apagadas na entrega, salvo pedido expresso seu de retenção por prazo definido. O acesso ao conteúdo se limita ao necessário para executar o serviço contratado." },
-  { question: "Quanto custa a visita técnica?", answer: "Quando há visita ou diagnóstico presencial aplicável, a mão de obra começa a partir de R$ 99,99. O valor final depende da avaliação do problema e do tempo necessário. Consulte os detalhes em /precos-e-politicas." },
+  { question: "Quanto custa a visita técnica?", answer: NOTA_VISITA_PRESENCIAL },
   { question: "O valor pode mudar depois da avaliação?", answer: "Sim, mas somente com sua aprovação prévia. Se durante o atendimento identificarmos algo que altere o escopo ou o valor, consultamos você antes de prosseguir. Nosso compromisso é transparência total — nenhum serviço adicional é executado sem sua autorização." },
   { question: "Precisa pagar antes do atendimento?", answer: "Não. O pagamento é feito após a conclusão do serviço. Aceitamos PIX (preferencial), dinheiro, cartão de crédito e débito. Para empresas com contrato, oferecemos pagamento faturado." },
   { question: "Em quanto tempo conseguem atender?", answer: "Na maioria dos casos, sim. Nosso objetivo é atender conforme a disponibilidade da agenda, dependendo da disponibilidade de agenda e da sua localização. Entre em contato via WhatsApp para verificar a disponibilidade." },
@@ -901,7 +902,7 @@ const faqItems = [
   { question: "Faz atendimento remoto?", answer: "Sim. Para problemas de software, configurações e muitos outros casos, realizamos atendimento remoto seguro. O técnico acessa seu computador de forma controlada e resolve o problema enquanto você acompanha em tempo real. É rápido, prático e mais econômico." },
   { question: "Atende empresas?", answer: "Sim. Temos planos específicos para empresas de todos os portes. Oferecemos suporte contínuo, manutenção preventiva, gestão de TI e atendimento prioritário. Emitimos nota fiscal de serviço e de produto." },
   { question: "Quais formas de pagamento são aceitas?", answer: "Aceitamos PIX (forma preferencial), dinheiro, cartão de crédito e débito. Para empresas com contrato mensal, oferecemos pagamento faturado com boleto ou transferência." },
-  { question: "Precisa agendar ou atende por ordem de chegada?", answer: "É necessário agendar via WhatsApp. O agendamento garante que o técnico estará disponível no horário combinado, com todos os materiais necessários. Atendemos de segunda a sábado, com horários flexíveis." },
+  { question: "Precisa agendar ou atende por ordem de chegada?", answer: "Inicie a triagem para combinar o agendamento. Horários, materiais, deslocamento e disponibilidade são confirmados antes da autorização; consulte as condições por faixa de horário na página de preços e políticas." },
   { question: "O técnico leva peças para o atendimento?", answer: "Sim, quando possível. Se na pré-avaliação identificarmos a necessidade de peças específicas (como SSD, memória RAM, cabos), o técnico já leva os componentes para o atendimento. Peças especiais ou sob encomenda podem necessitar de agendamento adicional." },
   { question: "Qual a área de cobertura do atendimento?", answer: "Atendemos Curitiba e toda a região metropolitana, incluindo São José dos Pinhais, Pinhais, Araucária e Campo Largo. Para bairros mais distantes, pode haver uma taxa adicional de deslocamento, sempre informada previamente." },
   { question: "Como funciona o atendimento a domicílio?", answer: "O técnico vai até sua casa ou escritório com todas as ferramentas necessárias. Realiza o diagnóstico e o reparo no local, sem que você precise levar o equipamento a uma loja. Atendimento prático, rápido e profissional." },

@@ -7,6 +7,9 @@ Portal técnico de informática. Domínio canônico:
 - Branch principal: **main**
 - Contrato operacional do repositório: [`AGENTS.md`](./AGENTS.md)
 - Runbook de publicação: [`docs/runbook-deploy.md`](./docs/runbook-deploy.md)
+- Governança das quatro frentes e diagnóstico SEO: [`docs/OTI-F4-GOV-SEO-20261202.md`](./docs/OTI-F4-GOV-SEO-20261202.md)
+- Protocolo para PRs antigas: [`docs/GITHUB_QUEUE_SAFETY.md`](./docs/GITHUB_QUEUE_SAFETY.md)
+- Curadoria opcional de ferramentas editoriais: [`docs/integrations/open-source-editorial-workflow-2026-11-18.md`](./docs/integrations/open-source-editorial-workflow-2026-11-18.md)
 
 ## Como o código chega ao ar
 
@@ -49,7 +52,7 @@ Listar/filtrar passos: `npm run verify:list`, `npm run verify -- --only <script>
 [`docs/comandos-oficiais.md`](./docs/comandos-oficiais.md). Os scripts
 individuais (`check:*`, `report:*`) seguem disponíveis para diagnóstico.
 
-Preços, garantias e promessas têm fonte única em `src/lib/config/commercial.ts`
+Preços, garantias e promessas têm fonte canônica em `config/commercial-policy.mjs`, consumida pelo frontend via `src/lib/config/commercial.ts` e pelos scripts Node via `scripts/lib/commercial-policy.mjs`
 (resumidos em [`AGENTS.md`](./AGENTS.md#8-preços-garantia-e-promessas-fonte-única)).
 As afirmações de confiança são inventariadas por `npm run report:afirmacoes` e
 acompanhadas em `/admin/afirmacoes`.

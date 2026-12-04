@@ -1,3 +1,4 @@
+import { commercialConfig } from "./commercial-policy.mjs";
 /**
  * Espelho estático do cluster PROBLEMAS (src/lib/clusterProblemas.ts) para o
  * prerender pré-hidratação. Crawlers sem JS precisam ver H1, meta e conteúdo
@@ -33,7 +34,7 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
         titulo: "Quando o sintoma vira urgência",
         paragrafos: [
           "Nem todo problema precisa de pressa, mas alguns sinais mudam a prioridade: ruído metálico ou clique repetido vindo do disco, cheiro de queimado, desligamento súbito por aquecimento e tela azul que se repete a cada poucos minutos. Nesses casos, continuar usando o equipamento aumenta o risco de perder dados de forma definitiva — a orientação é desligar e tratar a cópia dos arquivos como primeira etapa.",
-          "Lentidão progressiva, travamento em um programa específico, Wi-Fi oscilante e atualização que não conclui raramente são emergência. Costumam ser resolvidos por acesso remoto ou em uma visita técnica com janela de até 30 minutos para inspeção, diagnóstico e tentativa de reparo rápido compatível, sem compromisso e sem peças inclusas.",
+          `Lentidão progressiva, travamento em um programa específico, Wi-Fi oscilante e atualização que não conclui raramente são emergência. Podem ser compatíveis com suporte remoto ou visita presencial, conforme avaliação. ${commercialConfig.remoteSupport.billingRule} ${commercialConfig.presentialVisit.billingRule}`,
         ],
       }
     ],
@@ -288,7 +289,7 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
       {
         titulo: "Modalidades de atendimento",
         paragrafos: [
-          "A orientação remota conduz os testes de cabo, entrada e reencaixe e resolve boa parte dos casos de “sem sinal”, sem custo de deslocamento. A visita técnica leva cabo, memória e fonte de referência para isolar o componente no local, em janela de até 30 minutos de inspeção.",
+          "A orientação remota conduz os testes de cabo, entrada e reencaixe e resolve boa parte dos casos de “sem sinal”, sem custo de deslocamento. A visita técnica leva cabo, memória e fonte de referência para isolar o componente no local, dentro do tempo contratado da visita presencial.",
           "Fonte, placa-mãe e vídeo exigem medição sob carga em bancada, com substituição controlada. Diagnóstico, deslocamento, mão de obra e peça são informados separadamente e nada é executado sem aprovação.",
         ],
       },

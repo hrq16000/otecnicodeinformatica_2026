@@ -1,3 +1,4 @@
+import { VALOR_VISITA_LABEL, TEMPO_VISITA_LABEL } from "@/lib/precosConfig";
 import { SmartImage } from "@/components/SmartImage";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
@@ -226,7 +227,7 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
               <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-5 py-3 reveal-text" data-reveal-delay="300">
                 <Zap className="h-5 w-5 text-accent" />
                 <p className="text-white/90 text-sm">
-                  Serviços a partir de <strong className="text-accent">R$ 99,99</strong> • Agenda confirmada após triagem
+                  Visita presencial: <strong className="text-accent">{VALOR_VISITA_LABEL}</strong> por até {TEMPO_VISITA_LABEL} • Agenda confirmada após triagem
                 </p>
               </div>
             </div>
@@ -241,16 +242,6 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
             </div>
           </div>
         </section>
-
-        <AnimatedSection>
-          <section className="py-6 bg-background">
-            <div className="container mx-auto">
-              <div className="max-w-3xl mx-auto">
-                <PricingBanner />
-              </div>
-            </div>
-          </section>
-        </AnimatedSection>
 
         {/* ═══ Main content with premium image & sidebar ═══ */}
         <AnimatedSection>
@@ -421,7 +412,7 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
                 <div className="grid md:grid-cols-3 gap-4">
                   {[
                     { to: "/como-funciona", title: "Como Funciona", desc: "Entenda o passo a passo do atendimento técnico a domicílio.", cta: "Ver detalhes" },
-                    { to: "/valores", title: "Preços e Condições", desc: "Valores claros, sem surpresas. a partir de R$ 99,99.", cta: "Ver preços" },
+                    { to: "/valores", title: "Preços e Condições", desc: "Valores claros, sem surpresas. Consulte modalidade e agenda.", cta: "Ver preços" },
                     { to: "/diagnostico-tecnico", title: "Diagnóstico Técnico", desc: "Por que o diagnóstico é pago e como ele protege você.", cta: "Entender" },
                   ].map((link, i) => (
                     <Link 
@@ -442,6 +433,16 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
                     </Link>
                   ))}
                 </div>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
+        <AnimatedSection>
+          <section className="py-6 bg-background">
+            <div className="container mx-auto">
+              <div className="max-w-3xl mx-auto">
+                <PricingBanner />
               </div>
             </div>
           </section>
@@ -523,7 +524,7 @@ export const BairroTemplate = ({ data }: BairroTemplateProps) => {
                 { question: `Vocês atendem a domicílio no ${data.nome}?`, answer: `Sim. Fazemos atendimento a domicílio no ${data.nome} (${data.cidade}) com horário agendado. Levamos ferramentas e fazemos diagnóstico no local sempre que possível.` },
                 { question: `Como é definido o horário de atendimento no ${data.nome}?`, answer: `O horário é combinado depois da triagem, considerando o endereço, o tipo de falha, a modalidade indicada e a disponibilidade da agenda.` },
                 { question: `Quais serviços vocês fazem no ${data.nome}?`, answer: `Os mais comuns são ${data.servicosDestaque.slice(0, 4).join(", ")}. Também realizamos diagnóstico e manutenção preventiva.` },
-                { question: `Qual o valor da visita técnica no ${data.nome}?`, answer: "A visita técnica começa em R$ 99,99. Após o diagnóstico, informamos o valor informado antes de executar qualquer serviço adicional." },
+                { question: `Qual o valor da visita técnica no ${data.nome}?`, answer: `Visita no ${data.nome}: ${VALOR_VISITA_LABEL} por até ${TEMPO_VISITA_LABEL}. Deslocamento excedente, peças e materiais são informados antes.` },
               ]}
             />
           )}

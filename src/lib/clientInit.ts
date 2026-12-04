@@ -1,3 +1,41 @@
+import pwaRegisterUrl from "../../assets/js/pwa-register.js?url&no-inline";
+import tokensUrl from "../a11y/design-tokens.css?url";
+import accessibilityUrl from "../a11y/accessibility.css?url";
+import controllerUrl from "../a11y/a11y-controller.js?url&no-inline";
+
+// Carregar o pacote isolado após hidratação; não alterar a árvore SSR nem
+// interceptar os diálogos React. Aguarda ambos os estilos para evitar flash
+// do skip link sem CSS. Os URLs gerados pelo Vite têm hash de conteúdo.
+function installAccessibility() {
+  document.documentElement.dataset.otiTheme = "light";
+  const loadStylesheet = (href: string) => new Promise<void>((resolve, reject) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.dataset.otiA11y = "";
+    link.addEventListener("load", () => resolve(), { once: true });
+    link.addEventListener("error", () => {
+      link.remove();
+      reject(new Error("Accessibility stylesheet unavailable"));
+    }, { once: true });
+    document.head.append(link);
+  });
+  void Promise.all([loadStylesheet(tokensUrl), loadStylesheet(accessibilityUrl)])
+    .then(() => {
+      const script = document.createElement("script");
+      script.src = controllerUrl;
+      script.async = true;
+      script.dataset.otiA11y = "";
+      script.addEventListener("error", () => script.remove(), { once: true });
+      document.head.append(script);
+    })
+    .catch(() => {
+      // A aplicação conserva seus próprios mecanismos de foco e menus;
+      // uma falha de carregamento não interrompe a hidratação nem o funil.
+      document.querySelectorAll("link[data-oti-a11y]").forEach((link) => link.remove());
+    });
+}
+
 // ported from src/main.tsx (pré-migração TanStack Start).
 // Roda uma única vez no cliente, após a hidratação — nunca no SSR.
 
@@ -7,12 +45,19 @@ export function runClientInit() {
   if (started || typeof window === "undefined") return;
   started = true;
 
+  // A hidratação terminou quando este efeito raiz executa. O sinal não pode
+  // depender do download assíncrono do módulo de relatório de erros, pois os
+  // CTAs pré-hidratação usam este atributo para decidir entre enfileirar e
+  // tratar o clique imediatamente.
+  try {
+    document.documentElement.dataset.hydrated = "1";
+  } catch { /* noop */ }
+
   void import("@/lib/errorReporter").then(({ initErrorReporter, APP_BUILD_INFO }) => {
     initErrorReporter();
 
     // Sinaliza hidratação + versão do build (o meta vem do head() da rota raiz).
     try {
-      document.documentElement.dataset.hydrated = "1";
       const meta = document.querySelector('meta[name="app-version"]');
       if (meta) meta.setAttribute("content", `${APP_BUILD_INFO.version} @ ${APP_BUILD_INFO.buildTime}`);
       // Cache-bust automático: 1 reload se a versão mudou nesta sessão (sem loop).
@@ -41,7 +86,6 @@ export function runClientInit() {
   void import("@/lib/observability").then(({ iniciarObservabilidade }) => iniciarObservabilidade());
   // RODADA 1 — trava de indexação + analytics só da propriedade própria.
   void import("@/lib/indexingPolicy").then(({ applyIndexingPolicy }) => applyIndexingPolicy());
-  void import("@/lib/analytics").then(({ initGoogleTags }) => initGoogleTags());
 
   // Tema único (claro): remove qualquer `dark` herdado e força color-scheme light.
   try {
@@ -49,6 +93,8 @@ export function runClientInit() {
     document.documentElement.style.colorScheme = "light";
     localStorage.removeItem("theme");
   } catch { /* noop */ }
+
+  installAccessibility();
 
   // Recarrega 1x quando um chunk antigo (deploy novo) falha em ser baixado.
   const RELOAD_KEY = "__chunk_reloaded__";
@@ -86,8 +132,27 @@ export function runClientInit() {
     }
   };
 
+  // PWA opcional: módulo estático local, após hidratação, sem acionar
+  // o recovery global de chunks se o navegador não conseguir carregá-lo.
+  if (import.meta.env.PROD && window.isSecureContext && "serviceWorker" in navigator) {
+    runWhenIdle(() => {
+      void import(/* @vite-ignore */ pwaRegisterUrl).catch(() => { /* noop */ });
+    });
+  }
+
   runWhenIdle(() => {
     void import("@/lib/whatsappUtm").then(({ initWhatsAppUtm }) => initWhatsAppUtm());
     void import("@/lib/webVitals").then(({ initWebVitals }) => initWebVitals());
   });
+
+  // GA4/Ads não participa da primeira pintura. O Consent Mode e o stub
+  // window.gtag já existem no HTML SSR, então eventos disparados antes do
+  // download do gtag.js permanecem enfileirados no dataLayer. Adiar o script
+  // de terceiros evita competir com hidratação/LCP e reduz TBT sem perder a
+  // semântica de consentimento nem alterar qualquer budget.
+  window.setTimeout(() => {
+    runWhenIdle(() => {
+      void import("@/lib/analytics").then(({ initGoogleTags }) => initGoogleTags());
+    });
+  }, 6000);
 }

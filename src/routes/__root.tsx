@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { Suspense, useEffect, useMemo, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   createRootRouteWithContext,
   HeadContent,
@@ -7,12 +7,17 @@ import {
   Scripts,
   useRouter,
   useRouterState,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import appCss from "../styles.css?url";
+// A query CSS ?url&no-inline é reprocessada como CSS pelo Tailwind no preview.
+// ?url mantém o asset CSS emitido e o link SSR, sem o transform inválido.
+import cinematicCss from "../components/cinematic/cinematic.css?url";
 import { OS_PREHYDRATION_SCRIPT } from "@/lib/os/osPrehydration";
 
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
+import { ErrorRecovery, ErrorRecoveryContext } from "@/components/ErrorRecovery";
 import { MotionProvider } from "@/components/MotionProvider";
 import { GeoAutoDetect } from "@/components/GeoAutoDetect";
 import { InstitutionalJsonLd } from "@/components/InstitutionalJsonLd";
@@ -25,7 +30,7 @@ import { PageViewTracker } from "@/components/PageViewTracker";
 import { RouteTransition } from "@/components/motion/RouteTransition";
 import { RouteLoader } from "@/components/RouteLoader";
 import { RouteProgress } from "@/components/RouteProgress";
-import { WhatsAppFunnel } from "@/components/WhatsAppFunnel";
+import { WhatsAppFunnelOnDemand } from "@/components/WhatsAppFunnelOnDemand";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { GlobalSmartSearch } from "@/components/GlobalSmartSearch";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -33,6 +38,7 @@ import ConsentBanner from "@/components/ConsentBanner";
 import {
   IdleEnhancements,
   LegacyNotFound,
+  legacyRouteElements,
   legacyNavigateRedirects,
 } from "@/legacyRouteElements";
 import { REDIRECT_MATRIX } from "@/lib/redirectMatrix";
@@ -53,7 +59,19 @@ document.addEventListener('click', function (e) {
   if (document.documentElement.dataset.hydrated === '1') return;
   var t = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
   if (!t) return;
-  window.__waFunnelQueue.push({ location: t.getAttribute('data-cta-location') || 'float' });
+  // O float tem link HTML independente para /contato. Com JS a intenção
+  // pré-hidratação é consumida pelo mesmo modal, sem navegar.
+  if (t.getAttribute('data-testid') === 'whatsapp-float') {
+    e.preventDefault();
+    setTimeout(function () {
+      if (document.documentElement.dataset.hydrated !== '1') {
+        var fallback = document.querySelector('[data-f4-runtime-fallback]');
+        if (fallback) fallback.hidden = false;
+      }
+    }, 8000);
+  }
+  if (window.__waFunnelQueue.length) return;
+  window.__waFunnelQueue.push({ location: t.getAttribute('data-cta-location') || 'float', message: t.getAttribute('data-wa-message') || undefined });
 }, true);
 `;
 
@@ -93,6 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      { name: "google-site-verification", content: "hH7-vkXHHN9ydWs9z8BqVEQPuiuRFSRBhXJOjwFsi8g" },
       // title/description/robots/og:title/og:description/twitter:* de página
       // são emitidos por <PageSEO> (SSR via React 19). Manter defaults aqui
       // duplicaria as tags no <head> e o crawler leria a versão genérica.
@@ -121,7 +140,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preload", as: "image", href: "/logo.webp", type: "image/webp", fetchPriority: "high" },
+      // CSS editorial pequeno e escopado: a triagem da campanha precisa da
+      // mesma geometria no SSR, antes de baixar/hidratar os chunks de rota.
+      { rel: "stylesheet", href: cinematicCss },
+      // O cabeçalho usa logo-dark.webp e já o solicita no HTML SSR.
+      // Não pré-carregar logo.webp: duplicava 37 KB antes do LCP da Home.
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://www.google-analytics.com" },
       {
@@ -140,7 +163,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", sizes: "192x192", href: "/apple-touch-icon.png" },
-      { rel: "manifest", href: "/manifest.json", crossOrigin: "use-credentials" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
     scripts: [
       // Versão do build no HTML servido: permite ao smoke pós-deploy e ao
@@ -151,13 +174,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { children: CONSENT_MODE_SCRIPT },
       { children: WA_PREHYDRATION_SCRIPT },
       { children: OS_PREHYDRATION_SCRIPT },
-
-
-      {
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3762170279587706",
-        async: true,
-        crossOrigin: "anonymous",
-      },
+      // AdSense não pode iniciar no SSR antes da decisão LGPD: a injeção
+      // condicional e idempotente pertence a consentStore.loadAdsScript().
     ],
   }),
   shellComponent: RootShell,
@@ -183,6 +201,22 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // O status HTTP pode ficar defasado durante navegação SPA; observar os
+  // matches também preserva a distinção 404 recuperável × runtime 5xx.
+  const routeFailed = useRouterState({
+    select: (s) => s.matches.some(
+      (match) => match.status === "error" || match.status === "notFound" || match._notFound === true,
+    ),
+  });
+  const runtimeFailed = useRouterState({
+    select: (s) => s.matches.some((match) => match.status === "error"),
+  });
+  const [recoveryActive, setRecoveryActive] = useState(false);
+  // A rota raiz conhece o status HTTP; o contexto cobre também fallbacks
+  // de slugs legados que renderizam NotFound dentro de um componente.
+  const recovering = routeFailed || recoveryActive;
+  const privateSurface = /^\/(?:admin(?:[/-]|$)|auth(?:[/-]|$)|login(?:[/-]|$)|checkout(?:[/-]|$)|pagamento(?:[/-]|$)|ordem-de-servico(?:[/-]|$)|status(?:[/-]|$)|painel(?:[/-]|$)|minha-conta(?:[/-]|$)|cadastro(?:[/-]|$)|reset-password(?:[/-]|$))/i.test(pathname);
+  const publicPath = Object.hasOwn(legacyRouteElements, pathname) ? pathname : undefined;
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.
   const jsonLdCollector = useMemo(() => createJsonLdCollector(), [pathname]);
 
@@ -214,19 +248,36 @@ function RootComponent() {
                 fronteira, publicava o shell antes de a rota lazy registrar
                 seus slots — origem do P0 SSR_JSONLD_INTERMITENTE. */}
             <InstitutionalJsonLd />
-            <RouteTransition routeKey={pathname}>
-              <Suspense fallback={<RouteLoader />}>
-                <Outlet />
-              </Suspense>
-            </RouteTransition>
+            <ErrorRecoveryContext.Provider value={setRecoveryActive}>
+              <RouteTransition routeKey={pathname}>
+                <Suspense fallback={<RouteLoader />}>
+                  <Outlet />
+                </Suspense>
+              </RouteTransition>
+            </ErrorRecoveryContext.Provider>
           </JsonLdCollectorContext.Provider>
 
 
-          <WhatsAppFunnel />
-          <GlobalSmartSearch />
-          <WhatsAppFloat />
+          {/* Instância estável: a 404 é recuperável, não uma falha do motor.
+              O shell de erro real mantém links HTML independentes. */}
+          {!privateSurface && !runtimeFailed && (
+            <>
+              <WhatsAppFunnelOnDemand />
+              <WhatsAppFloat publicPath={publicPath} recovering={recovering} />
+              <a hidden data-f4-runtime-fallback href="/contato"
+                className="wa-float-offset fixed right-4 z-[95] rounded-lg bg-background p-4 text-foreground shadow-lg">
+                Triagem indisponível. Acessar a página de atendimento.
+              </a>
+            </>
+          )}
+          {!recovering && !privateSurface && (
+            <>
+              <div data-f4-search className="contents"><GlobalSmartSearch /></div>
+              <IdleEnhancements />
+            </>
+          )}
+          {/* Consentimento continua acessível, inclusive na recuperação. */}
           <ConsentBanner />
-          <IdleEnhancements />
         </MotionProvider>
       </AppErrorBoundary>
     </QueryClientProvider>
@@ -260,38 +311,11 @@ function RootNotFound() {
   );
 }
 
-function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  const router = useRouter();
-
+function RootErrorComponent({ error }: ErrorComponentProps) {
   useEffect(() => {
     console.error(error);
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center text-foreground">
-      <h1 className="text-2xl font-semibold">Esta página não carregou</h1>
-      <p className="max-w-md text-sm text-muted-foreground">
-        Algo deu errado ao carregar esta página. Tente novamente ou volte para a página inicial.
-      </p>
-      <div className="flex gap-3">
-        <button
-          type="button"
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          onClick={() => {
-            router.invalidate();
-            reset();
-          }}
-        >
-          Tentar novamente
-        </button>
-        <a
-          href="/"
-          className="rounded-md border border-border px-4 py-2 text-sm font-medium"
-        >
-          Ir para a home
-        </a>
-      </div>
-    </div>
-  );
+  return <ErrorRecovery kind="unavailable" />;
 }

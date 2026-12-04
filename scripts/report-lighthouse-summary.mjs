@@ -16,7 +16,7 @@ const rows = [];
 
 for (const { dir, label } of SOURCES) {
   if (!existsSync(dir)) continue;
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".report.json"))) {
     let report;
     try {
       report = JSON.parse(readFileSync(join(dir, file), "utf8"));
@@ -25,7 +25,10 @@ for (const { dir, label } of SOURCES) {
     }
     if (!report.audits) continue;
     rows.push({
-      formFactor: label,
+      // A pasta pode conter execuções de outro perfil; o JSON é a fonte real.
+      formFactor: ["desktop", "mobile"].includes(report.configSettings?.formFactor)
+        ? report.configSettings.formFactor
+        : label,
       url: report.finalUrl || report.requestedUrl || file,
       performance: report.categories?.performance?.score ?? null,
       accessibility: report.categories?.accessibility?.score ?? null,

@@ -25,7 +25,7 @@ export const PrecosServiceSchema = ({ path = "/precos-e-politicas" }: { path?: s
       "@id": `${url}#service`,
       name: "Atendimento técnico de informática — modalidades e valores",
       description:
-        "Modalidades de atendimento técnico em Curitiba e Região Metropolitana: visita de inspeção, pacote de até 2 horas e coleta com diagnóstico. Valores, condições e prazos.",
+        "Modalidades de atendimento técnico em Curitiba e Região Metropolitana: suporte remoto condicionado à resolução, visita presencial e coleta com diagnóstico. Valores, condições e prazos.",
       serviceType: "Assistência técnica de informática",
       category: "Assistência Técnica de Informática",
       url,
@@ -37,11 +37,10 @@ export const PrecosServiceSchema = ({ path = "/precos-e-politicas" }: { path?: s
         return {
           "@type": "Offer",
           name: m.titulo,
-          description: `${m.resumo} Cancelamento: ${REGRA_CANCELAMENTO}`,
+          description: [m.resumo, ...m.detalhes, ...(m.id === "coleta-diagnostico" ? [REGRA_CANCELAMENTO] : [])].join(" "),
           priceCurrency: "BRL",
           ...(price
             ? {
-                price,
                 priceSpecification: {
                   "@type": "PriceSpecification",
                   minPrice: price,
@@ -51,7 +50,6 @@ export const PrecosServiceSchema = ({ path = "/precos-e-politicas" }: { path?: s
                 },
               }
             : {}),
-          availability: "https://schema.org/InStock",
           url,
           seller: { "@id": `${siteConfig.baseUrl}/#organization` },
         };

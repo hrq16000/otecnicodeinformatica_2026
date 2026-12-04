@@ -3,6 +3,8 @@
  * Cada categoria expõe metadados, FAQ, sintomas e CTAs reutilizados pelo template.
  */
 
+import { VALOR_COLETA_MINIMO_LABEL, REGRA_CANCELAMENTO } from "@/lib/precosConfig";
+
 export type CategoryId = "tv" | "som" | "videogame" | "celular";
 
 export interface CategoryData {
@@ -44,11 +46,11 @@ export const CATEGORIES: Record<CategoryId, CategoryData> = {
       "Atualização de firmware",
     ],
     faqs: [
-      { q: "Quanto custa o conserto de TV?", a: "O reparo mínimo é R$ 300 (já com diagnóstico). Após avaliar, enviamos valor do atendimento exato antes de qualquer execução. Se você desistir, paga só R$ 99,99 do diagnóstico." },
+      { q: "Quanto custa o conserto de TV?", a: `A modalidade de coleta tem mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}. Após avaliação, o valor e escopo do reparo exigem aprovação prévia. ${REGRA_CANCELAMENTO}` },
       { q: "Vocês buscam minha TV?", a: "Sim. Trabalhamos com Coleta e Entrega (taxa conforme distância). O prazo é de 15 a 60 dias úteis para TV/Monitor por se tratar de bancada e peças sob encomenda." },
       { q: "Vale a pena consertar TV antiga?", a: "Depende do laudo. Se a peça for cara (display, por exemplo), avisamos antes — nunca executamos sem sua autorização por escrito." },
     ],
-    precoVisita: "R$ 300 (mínimo · diagnóstico incluso)",
+    precoVisita: `Mínimo pré-aprovado ${VALOR_COLETA_MINIMO_LABEL} (coleta e entrega inclusas)`,
     prazoEntrega: "15 a 60 dias úteis",
   },
   som: {
@@ -77,7 +79,7 @@ export const CATEGORIES: Record<CategoryId, CategoryData> = {
       { q: "Qual o prazo para som?", a: "Equipamentos menores (caixas, soundbars): 2 a 3 dias úteis. Receivers e home-theater: 5 a 10 dias úteis." },
       { q: "Atendem qualquer marca?", a: "Sim: JBL, Bose, Sony, LG, Samsung, Yamaha, Marantz, Edifier, Philips e outras." },
     ],
-    precoVisita: "R$ 300 (mínimo · diagnóstico incluso)",
+    precoVisita: `Mínimo pré-aprovado ${VALOR_COLETA_MINIMO_LABEL} (coleta e entrega inclusas)`,
     prazoEntrega: "2 a 10 dias úteis",
   },
   videogame: {
@@ -108,7 +110,7 @@ export const CATEGORIES: Record<CategoryId, CategoryData> = {
       { q: "Vale a pena trocar pasta térmica do PS4/Xbox?", a: "Sim — superaquecimento é uma das principais causas de falha de chip. Manutenção preventiva custa muito menos que reparo de placa." },
       { q: "Atendem Nintendo Switch?", a: "Sim: troca de bateria, joycon drift, leitor de cartucho, conector de carga e HDMI da dock." },
     ],
-    precoVisita: "R$ 300 (mínimo · diagnóstico incluso)",
+    precoVisita: `Mínimo pré-aprovado ${VALOR_COLETA_MINIMO_LABEL} (coleta e entrega inclusas)`,
     prazoEntrega: "5 a 15 dias úteis",
   },
   celular: {
@@ -135,11 +137,11 @@ export const CATEGORIES: Record<CategoryId, CategoryData> = {
       "Reparo de Face ID / sensor",
     ],
     faqs: [
-      { q: "Quanto custa trocar a tela do iPhone?", a: "Depende do modelo. Após você enviar foto e modelo no WhatsApp, retornamos com valor do atendimento em até 30 min. Reparos de placa começam em R$ 300." },
+      { q: "Quanto custa trocar a tela do iPhone?", a: `Depende do modelo e da avaliação. A modalidade de coleta tem mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}; o valor final de tela ou placa é informado e aprovado antes de executar.` },
       { q: "Vocês usam peça original?", a: "Oferecemos as duas opções (original e similar premium). Você escolhe antes da execução." },
       { q: "Celular molhado tem conserto?", a: "Na maioria dos casos sim, se você não tentou ligar depois. Quanto mais rápido trouxer, maior a chance de recuperar dados." },
     ],
-    precoVisita: "R$ 300 (mínimo · diagnóstico incluso)",
+    precoVisita: `Mínimo pré-aprovado ${VALOR_COLETA_MINIMO_LABEL} (coleta e entrega inclusas)`,
     prazoEntrega: "2 a 5 dias úteis",
   },
 };

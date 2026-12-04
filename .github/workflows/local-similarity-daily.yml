@@ -11,24 +11,28 @@ jobs:
   similaridade:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
+      VITE_SITE_INDEXING_ENABLED: "true"
+      VITE_WHATSAPP_NUMBER: ${{ secrets.VITE_WHATSAPP_NUMBER }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "22"
           cache: npm
       - run: npm ci
       - name: Build
         run: npm run build
-        env:
-          VITE_SITE_DOMAIN: ${{ secrets.VITE_SITE_DOMAIN }}
-          VITE_WHATSAPP_NUMBER: ${{ secrets.VITE_WHATSAPP_NUMBER }}
-      - name: Similaridade entre páginas locais
-        run: node scripts/check-programmatic-similarity.mjs dist --report
-      - name: Similaridade entre clusters
-        run: node scripts/check-cross-cluster-similarity.mjs dist
-      - name: Regressão das rotas locais promovidas
-        run: node scripts/check-local-regression.mjs dist --alert
+      - name: Similaridade e regressão local (SSR real)
+        run: |
+          node scripts/with-ssr-server.mjs bash -c '
+            status=0
+            node scripts/check-programmatic-similarity.mjs dist --report || status=1
+            node scripts/check-cross-cluster-similarity.mjs dist --report || status=1
+            node scripts/check-local-regression.mjs dist --alert --strict || status=1
+            exit "$status"
+          '
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
       - uses: actions/upload-artifact@v4

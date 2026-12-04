@@ -1,8 +1,9 @@
 name: Gates locais diários (SSR real)
 
-# Execução agendada de TODOS os checks locais contra o SSR real, mais os gates
-# novos da Micro-Rodada Local 1.2/2: similaridade de introdução (fail-closed) e
-# schema das rotas /bairros/*. Também roda em pull_request para bloquear merge.
+# Execução agendada de TODOS os checks locais contra o SSR real.
+# Em PRs, o job completo só roda quando há mudanças que podem afetar runtime,
+# conteúdo público, build ou os próprios testes. Alterações só documentais/CI
+# mantêm o check presente, mas evitam build e auditorias redundantes.
 on:
   schedule:
     - cron: "10 6 * * *" # diário, 06:10 UTC (03:10 America/Sao_Paulo)
@@ -14,8 +15,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  gates-locais:
+  detect-local-scope:
+    # O detector só é necessário em PRs. Agenda e execução manual continuam completas.
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detectar alterações que afetam gates locais
+        id: scope
+        run: |
+          set -euo pipefail
+          # pull_request checkout points to a synthetic merge commit:
+          # compare against its first parent (current base), not a stale webhook base SHA.
+          changed="$(git diff --name-only HEAD^1 HEAD)"
+          printf '%s\n' "$changed"
+
+          # Fail-closed: qualquer arquivo fora das áreas documentais/CI executa
+          # todos os gates locais. Só pula quando TODAS as alterações são docs.
+          if [ -z "$changed" ]; then
+            run=true
+          elif printf '%s\n' "$changed" | grep -qvE '^(docs/|\.github/|scripts/prepare-lighthouse-pr\.mjs$|[^/]+\.md$|LICENSE$|NOTICE$)'; then
+            run=true
+          else
+            run=false
+          fi
+
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  gates-locais:
+    needs: detect-local-scope
+    if: >-
+      always() &&
+      (
+        github.event_name != 'pull_request' ||
+        needs.detect-local-scope.result != 'success' ||
+        needs.detect-local-scope.outputs.run != 'false'
+      )
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
@@ -55,6 +96,15 @@ jobs:
           GOOGLE_SEARCH_CONSOLE_API_KEY: ${{ secrets.GOOGLE_SEARCH_CONSOLE_API_KEY }}
           GSC_SITE_URL: sc-domain:otecnicodeinformatica.com.br
         run: npm run report:gsc-local
+
+      - name: Cache Playwright Chromium
+        if: always()
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium
+          restore-keys: |
+            playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
 
       - name: Acessibilidade do índice (TOC)
         if: always()

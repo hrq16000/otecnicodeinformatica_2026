@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Conserto de Notebook em São José dos Pinhais",
   subtitulo: "Notebook com defeito? Consertamos tela, teclado, bateria, dobradiça e placa-mãe com técnico local em SJP.",
   
-  precoBase: "R$ 149,99",
-  precoDescricao: "atendimento sem compromisso. Preço varia conforme o tipo de reparo necessário.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `São José dos Pinhais possui milhares de profissionais e estudantes que dependem de notebooks 
     no dia a dia. Quando o equipamento apresenta defeito, a produtividade para. Nossa equipe especializada 
@@ -31,7 +31,7 @@ const data: ServicoBairroData = {
     "Peças originais e compatíveis",
     "Atendimento domiciliar em SJP",
     "Garantia de 90 dias no reparo",
-    "Diagnóstico em até 24 horas",
+    "Prazo informado após avaliação",
   ],
   
   processoPasso: [
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês consertam todas as marcas de notebook?", 
-      resposta: "Sim! Trabalhamos com Dell, HP, Lenovo, Acer, Asus, Samsung, Apple (MacBook) e todas as outras marcas do mercado." 
+      resposta: "Sim! Trabalhamos com Dell, HP, Lenovo, Acer, Asus, Samsung, Apple (MacBook) e todas as outras marcas do mercado."
     },
     { 
       pergunta: "Quanto tempo leva o conserto de notebook em SJP?", 
-      resposta: "Reparos simples (teclado, memória) são feitos conforme a disponibilidade da agenda. Reparos em placa-mãe podem levar 3 a 5 dias úteis dependendo da complexidade." 
+      resposta: "Reparos simples (teclado, memória) são feitos conforme a disponibilidade da agenda. Reparos em placa-mãe podem levar 3 a 5 dias úteis dependendo da complexidade."
     },
     { 
-      pergunta: "O valor é realmente gratuito?", 
-      resposta: "Sim, o diagnóstico e valor são 100% gratuitos. Você só paga se aprovar o serviço." 
+      pergunta: "Como é definido o valor do diagnóstico?",
+      resposta: "As condições de diagnóstico e valor dependem da modalidade e são confirmadas antes de começar."
     },
     { 
       pergunta: "Vocês buscam e entregam o notebook?", 
-      resposta: "Sim! Buscamos o notebook no seu endereço em SJP e entregamos após o conserto, sem custo adicional para a maioria dos bairros." 
+      resposta: "Sim! Buscamos o notebook no seu endereço em SJP e entregamos após o conserto, sem custo adicional para a maioria dos bairros."
     },
   ],
   
@@ -69,7 +69,7 @@ const data: ServicoBairroData = {
     "UFPR - Campus SJP",
   ],
   
-  tempoAtendimento: "Diagnóstico em até 24 horas",
+  tempoAtendimento: "Prazo informado após avaliação",
   
   servicosRelacionados: [
     { nome: "Formatação de Computador", slug: "formatacao-computador" },

@@ -1,3 +1,4 @@
+import { NOTA_VISITA_PRESENCIAL, REGRA_SUPORTE_REMOTO, VALOR_DIAGNOSTICO_LABEL } from "@/lib/precosConfig";
 // ─────────────────────────────────────────────────────────────
 // CIDADES ÂNCORA — conteúdo local próprio, útil e não duplicado.
 // Sem rating inventado, sem endereço físico falso, sem equipe fixa
@@ -141,7 +142,7 @@ export const CIDADES: Record<string, CidadeData> = {
     ],
     faqs: [
       { question: "Vocês atendem em toda Curitiba?", answer: "Atendemos Curitiba com atendimento a domicílio ou por coleta e entrega, combinando horário pelo WhatsApp. A logística é definida conforme o bairro e o tipo de serviço." },
-      { question: "Quanto custa o atendimento em Curitiba?", answer: "O diagnóstico/visita começa a partir de R$ 99,99 quando aplicável. O valor final depende do equipamento, do deslocamento, da urgência, da complexidade e de eventuais peças. Nada é executado sem sua aprovação." },
+      { question: "Quanto custa o atendimento em Curitiba?", answer: `${REGRA_SUPORTE_REMOTO} ${NOTA_VISITA_PRESENCIAL}` },
       { question: "Dá para resolver conforme a disponibilidade da agenda?", answer: "Muitos casos simples são resolvidos na primeira visita. Reparos que exigem bancada ou peças específicas podem levar mais tempo, e você é avisado do prazo antes de aprovar." },
       { question: "Atendem empresas e escritórios em Curitiba?", answer: "Sim. Fazemos suporte pontual ou recorrente para estações de trabalho, servidores locais e rede, sob consulta, para reduzir paradas no dia a dia." },
       { question: "Vocês recuperam arquivos apagados?", answer: "Fazemos a tentativa de recuperação de dados de HD, SSD e pendrive. Recuperação não é garantida — depende do estado físico e lógico da mídia — e isso é dito com transparência antes de começar." },
@@ -222,7 +223,7 @@ export const CIDADES: Record<string, CidadeData> = {
     faqs: [
       { question: "O atendimento em São José dos Pinhais é a domicílio?", answer: "Sim, atendemos a domicílio ou por coleta e entrega, com horário combinado pelo WhatsApp. A escolha depende do tipo de serviço — casos de bancada seguem para a oficina." },
       { question: "Vocês dão suporte para empresas na cidade?", answer: "Sim. Fazemos suporte a estações de trabalho, servidores locais e rede, de forma pontual ou recorrente sob consulta, pensando em reduzir paradas." },
-      { question: "Qual o valor do diagnóstico?", answer: "A partir de R$ 99,99 quando aplicável. O valor final depende do equipamento, deslocamento, urgência, complexidade e peças. Você aprova o valor antes da execução." },
+      { question: "Qual o valor do diagnóstico?", answer: `Diagnóstico de bancada: ${VALOR_DIAGNOSTICO_LABEL}, conforme condições da coleta e entrega. ${NOTA_VISITA_PRESENCIAL}` },
       { question: "Atendem tanto notebook quanto desktop?", answer: "Sim, atendemos notebooks e desktops: formatação, remoção de vírus, upgrade de SSD/RAM, reparo de hardware, redes e recuperação de dados." },
       { question: "Recuperação de dados tem garantia?", answer: "Não. Recuperação de dados é sempre uma tentativa, pois depende do estado da mídia. Somos transparentes sobre as chances antes de iniciar." },
     ],
@@ -248,14 +249,14 @@ export const CIDADES: Record<string, CidadeData> = {
       "A modalidade é definida depois dessa separação. Configuração e parte das falhas de software podem começar remotamente; problemas que dependem do ambiente pedem visita; desmontagem, falha física e testes prolongados seguem para bancada. Escopo e valor são apresentados antes da execução.",
     ],
     contextoLocal: [
-      "Para confirmar a região do atendimento, usamos o endereço completo e referências públicas de Pinhais. O atendimento municipal da Prefeitura aparece no Centro, com pontos na Rua Renato Nunes Ribas e na Avenida Camilo di Lellis. O Parque das Águas, no eixo da Rodovia João Leopoldo Jacomel com a Estrada Ecológica, é outra referência pública útil para situar endereços na cidade. Nenhum desses locais representa oficina, filial ou ponto físico da marca.",
+      "Para confirmar a região do atendimento, usamos o endereço completo e referências públicas de Pinhais. O atendimento municipal da Prefeitura aparece no Centro, com pontos na Rua Renato Nunes Ribas e na Avenida Camilo di Lellis. O Parque das Águas, no eixo da Rodovia João Leopoldo Jacomel com a Estrada Ecológica, é outra referência pública útil para situar endereços na cidade. Nenhum desses locais representa oficina, unidade de atendimento ou ponto físico da marca.",
       "Na rede Wi‑Fi, a localização do defeito importa mais que o nome do bairro. Se apenas um notebook perde conexão enquanto celular e TV continuam normais, adaptador, driver e configuração desse equipamento entram primeiro. Se vários aparelhos falham no mesmo ponto, posição do roteador, obstáculos, banda e distribuição do sinal passam a ser investigados.",
       "Em computador lento, o teste muda conforme o comportamento. Disco em uso constante, pouca memória, temperatura alta e excesso de programas podem produzir sensação semelhante de lentidão. Medir essas camadas antes de trocar SSD, adicionar RAM ou formatar evita gasto por tentativa.",
     ],
     logisticaLocal: [
       "O endereço completo é confirmado antes do agendamento. Referências como o Centro de Pinhais, a Avenida Camilo di Lellis, a Rodovia João Leopoldo Jacomel e o Parque das Águas ajudam a desambiguar a localização, mas não definem prazo de chegada.",
       "Suporte remoto faz sentido quando o equipamento liga, mantém conexão e o problema está em sistema, configuração, conta, navegador ou parte dos periféricos. Visita é mais adequada quando o defeito depende da rede, da impressora ou de outros elementos do ambiente. Bancada entra quando há desmontagem, falha física, armazenamento suspeito ou necessidade de teste prolongado.",
-      "Não há SLA ou tempo fixo de chegada associado à cidade. Agenda, deslocamento e prazo são informados depois da triagem, conforme endereço, modalidade, complexidade e eventual necessidade de peça.",
+      "Não há prazo garantido ou tempo fixo de chegada associado à cidade. Agenda, deslocamento e prazo são informados depois da triagem, conforme endereço, modalidade, complexidade e eventual necessidade de peça.",
     ],
     perfilLocal: [
       "Triagem entre software, hardware e conectividade antes de indicar solução",
@@ -341,7 +342,7 @@ export const CIDADES: Record<string, CidadeData> = {
     ],
     faqs: [
       { question: "Vocês atendem a domicílio em Colombo?", answer: "Sim, com atendimento a domicílio ou por coleta e entrega. O horário é combinado pelo WhatsApp e a logística depende do bairro e do tipo de serviço." },
-      { question: "Qual o valor do diagnóstico em Colombo?", answer: "A partir de R$ 99,99 quando aplicável. O valor final depende do equipamento, deslocamento, urgência, complexidade e peças. Você aprova o valor antes da execução." },
+      { question: "Qual o valor do diagnóstico em Colombo?", answer: `Diagnóstico de bancada: ${VALOR_DIAGNOSTICO_LABEL}, conforme condições da coleta e entrega. ${NOTA_VISITA_PRESENCIAL}` },
       { question: "Atendem empresas e comércios em Colombo?", answer: "Sim. Fazemos suporte a estações de trabalho, rede e backup, de forma pontual ou recorrente sob consulta." },
       { question: "Dá para deixar o computador antigo mais rápido?", answer: "Na maioria dos casos, sim — a troca por SSD e o aumento de memória trazem ganho perceptível. Não prometemos porcentagem fixa; o resultado depende do hardware." },
       { question: "Vocês recuperam arquivos perdidos?", answer: "Fazemos a tentativa de recuperação de dados. Não há garantia, pois depende do estado da mídia, e explicamos as chances antes de iniciar." },
@@ -416,7 +417,7 @@ export const CIDADES: Record<string, CidadeData> = {
     faqs: [
       { question: "Vocês atendem empresas em Araucária?", answer: "Sim. Por causa do forte perfil empresarial da cidade, oferecemos suporte a estações de trabalho, servidores locais, rede e backup, de forma pontual ou recorrente sob consulta." },
       { question: "O atendimento residencial é a domicílio?", answer: "Sim, a domicílio ou por coleta e entrega, com horário combinado pelo WhatsApp. Casos de bancada seguem para a oficina com seu acompanhamento." },
-      { question: "Quanto custa o diagnóstico?", answer: "A partir de R$ 99,99 quando aplicável. O valor final depende do equipamento, deslocamento, urgência, complexidade e peças, sempre aprovado por você antes." },
+      { question: "Quanto custa o diagnóstico?", answer: `Diagnóstico de bancada: ${VALOR_DIAGNOSTICO_LABEL}, conforme condições da coleta e entrega. ${NOTA_VISITA_PRESENCIAL}` },
       { question: "Fazem upgrade e formatação?", answer: "Sim, são serviços frequentes: troca por SSD, aumento de memória e formatação com backup e programas essenciais." },
       { question: "Recuperação de dados é garantida?", answer: "Não. É sempre uma tentativa, pois depende do estado físico e lógico da mídia. Explicamos as chances com transparência antes de começar." },
     ],
@@ -480,7 +481,7 @@ export const CIDADES: Record<string, CidadeData> = {
     ],
     faqs: [
       { question: "Vocês atendem em Campo Largo mesmo em regiões mais afastadas?", answer: "Combinamos tudo antes pelo WhatsApp para avaliar a melhor forma: atendimento a domicílio ou coleta e entrega. Não prometemos tempo fixo de chegada porque depende da localização e da agenda." },
-      { question: "Qual o valor da visita técnica?", answer: "A partir de R$ 99,99 quando aplicável. O valor final depende do equipamento, deslocamento, urgência, complexidade e peças, e é aprovado por você antes da execução." },
+      { question: "Qual o valor da visita técnica?", answer: NOTA_VISITA_PRESENCIAL },
       { question: "Fazem formatação e upgrade de SSD?", answer: "Sim, são serviços muito pedidos: formatação com backup e a troca por SSD com aumento de memória, que aceleram máquinas antigas." },
       { question: "Atendem comércios e escritórios?", answer: "Sim. Damos suporte a computadores, impressoras de rede e Wi-Fi de lojas e escritórios, de forma pontual ou recorrente sob consulta." },
       { question: "Recuperam arquivos de HD com defeito?", answer: "Fazemos a tentativa de recuperação de dados. Não há garantia, pois depende do estado da mídia, e informamos as chances antes de iniciar." },

@@ -1,8 +1,8 @@
 name: Security recurring scan
 
-# Reexecuta a varredura de segurança a cada merge em main (e semanalmente).
-# Falha o build se qualquer internal_id já corrigido reaparecer ou se o código
-# de verificação voltar a ser tratado em texto puro. Ver SECURITY.md.
+# Reexecuta a varredura em alterações de código/infra relevantes, além da agenda
+# diária e execução manual. PRs apenas documentais/mídia estática não consomem runner.
+# Falha se qualquer internal_id corrigido reaparecer. Ver SECURITY.md.
 on:
   push:
     branches: [main]
@@ -20,18 +20,82 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  regressao:
-    name: Regressão dos achados corrigidos
+  detect-security-scope:
+    # Mantém o workflow/check no PR; a decisão de pular é feita no nível do job
+    # para que checks obrigatórios não fiquem pendentes por paths-filter do workflow.
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detectar alterações que exigem regressão de segurança
+        id: scope
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            # Compare PR-only changes against the current base (first parent).
+            changed="$(git diff --name-only HEAD^1 HEAD)"
+          else
+            if [[ ! "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]]; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::Base SHA indisponível; executando regressão completa (fail-closed)."
+              exit 0
+            fi
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            changed="$(git diff --name-only "$BASE_SHA" HEAD)"
+          fi
+          printf '%s\n' "$changed"
+
+          # Só pula quando TODAS as mudanças são documentação ou mídia estática.
+          # Código, banco, scripts, workflows, dependências e arquivos desconhecidos
+          # continuam executando todos os controles de segurança.
+          if [ -z "$changed" ] || printf '%s\n' "$changed" | grep -qvE '^(docs/|[^/]+\.md$|LICENSE$|NOTICE$|public/(images|assets|fonts)/)'; then
+            run=true
+          else
+            run=false
+          fi
+
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  regressao:
+    needs: detect-security-scope
+    if: >-
+      always() &&
+      (
+        (github.event_name != 'pull_request' && github.event_name != 'push') ||
+        needs.detect-security-scope.result != 'success' ||
+        needs.detect-security-scope.outputs.run != 'false'
+      )
+    name: Regressão dos achados corrigidos
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # O merge commit de PR contém a base como primeiro pai; depth 2
+          # preserva o diff necessário ao Gitleaks sem baixar todo o histórico.
+          # Agenda/manual e pushes mantêm histórico completo para o scan integral.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
+      - name: Cache Bun package store
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "22"
       - run: bun install --frozen-lockfile
 
       # 1) Varredura estática dos internal_id corrigidos (fail-fast).
@@ -57,12 +121,26 @@ jobs:
         run: node scripts/check-security-findings-baseline.mjs
 
       # 5) Segredos/credenciais vazados no diff.
-      - name: Gitleaks secret scan
+      # PR checkout usa merge commit; seu primeiro pai é a base atual real,
+      # evitando depender de um SHA de base antigo no payload do webhook.
+      - name: Resolver base do diff Gitleaks
+        id: gitleaks-base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BEFORE: ${{ github.event.before }}
         run: |
-          timeout 8m docker run --rm \
-            -v "${{ github.workspace }}:/repo" \
-            ghcr.io/gitleaks/gitleaks:v8.30.1 \
-            git /repo --redact --no-banner --verbose
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            base="$(git rev-parse HEAD^1)"
+          else
+            base="$EVENT_BEFORE"
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Gitleaks secret scan
+        env:
+          BASE_SHA: ${{ steps.gitleaks-base.outputs.sha }}
+        run: bash scripts/run-gitleaks-ci.sh
 
       # 6) Notificação (Slack/e-mail) quando qualquer etapa acima falhar.
       - name: Notificar falha do pipeline de segurança

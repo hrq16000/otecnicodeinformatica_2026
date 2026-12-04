@@ -614,6 +614,18 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
       "Resultados isolados não bastam para caracterizar de forma confiável o comportamento recorrente da conexão.",
     ],
   },
+  "intel-no-boot-no-display": {
+    id: "intel-no-boot-no-display",
+    title: "How to Fix Issues With No Boot or No Display for Self-Build Systems",
+    publisher: "Intel Support",
+    url: "https://www.intel.com/content/www/us/en/support/articles/000021605/processors.html",
+    accessedAt: "2026-10-09",
+    sourceType: "official",
+    supports: [
+      "Em sistemas montados, a triagem de no boot/no display inclui conexões de energia e vídeo, entrada do monitor, encaixe da memória e sinais de POST conforme o manual da placa.",
+      "A documentação limita o procedimento ao hardware aplicável e recomenda suporte do fabricante para equipamentos OEM.",
+    ],
+  },
   "android-acelerar-dispositivo": {
     id: "android-acelerar-dispositivo",
     title: "Acelerar um dispositivo Android lento",
@@ -1264,6 +1276,42 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
       "A documentação oficial do projeto cobre configuração, roteamento, segurança, gerenciamento e troubleshooting do OpenVPN.",
     ],
   },
+  "google-2sv-troubleshooting": {
+    id: "google-2sv-troubleshooting",
+    title: "Problemas com a verificação em duas etapas",
+    publisher: "Ajuda da Conta do Google",
+    url: "https://support.google.com/accounts/answer/185834?hl=pt-BR",
+    accessedAt: "2026-11-15",
+    sourceType: "official",
+    supports: ["Opções de verificação reserva e resposta a perda ou roubo do aparelho."],
+  },
+  "google-account-recovery-tips": {
+    id: "google-account-recovery-tips",
+    title: "Dicas para recuperar a Conta Google",
+    publisher: "Ajuda da Conta do Google",
+    url: "https://support.google.com/accounts/answer/7299973?hl=pt-BR",
+    accessedAt: "2026-11-15",
+    sourceType: "official",
+    supports: ["Fluxo oficial de recuperação em dispositivo, navegador e local conhecidos."],
+  },
+  "google-backup-codes": {
+    id: "google-backup-codes",
+    title: "Códigos alternativos para fazer login",
+    publisher: "Ajuda da Conta do Google",
+    url: "https://support.google.com/accounts/answer/1187538?hl=pt-BR",
+    accessedAt: "2026-11-15",
+    sourceType: "official",
+    supports: ["Códigos alternativos são de uso único; gerar um conjunto novo invalida o anterior."],
+  },
+  "google-authenticator-transfer": {
+    id: "google-authenticator-transfer",
+    title: "Códigos e transferência no Google Authenticator",
+    publisher: "Ajuda da Conta do Google",
+    url: "https://support.google.com/accounts/answer/1066447?hl=pt-BR",
+    accessedAt: "2026-11-15",
+    sourceType: "official",
+    supports: ["Transferência de códigos do aplicativo é distinta da portabilidade do número."],
+  },
   "google-account-compromised": {
     id: "google-account-compromised",
     title: "Proteger uma Conta do Google invadida ou comprometida",
@@ -1799,13 +1847,12 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
 
   "pc-nao-liga-o-que-fazer": {
     slug: "pc-nao-liga-o-que-fazer",
-    sources: [],
+    sources: ["intel-no-boot-no-display"],
     technicalReview: "reviewed",
     factChecked: true,
     factCheckedAt: "2026-09-26",
-    stableKnowledge: true,
     notes:
-      "Revisão material concluída após reescrita: separa ausência de energia, POST/vídeo e boot; remove ponte com clipe na fonte, reset de CMOS como receita genérica, abrasivos e troca de peça por tentativa. Sem percentual de causa, sem diagnóstico fechado e com critérios claros de parada.",
+      "Revisão material ampliada em 2026-10-09: separa ausência de energia, POST/vídeo e boot; remove ponte com clipe na fonte, reset de CMOS como receita genérica, abrasivos e troca de peça por tentativa. A fonte oficial da Intel sustenta a triagem por conexões, memória e sinais de POST, com limite explícito para sistemas montados. Sem percentual de causa, sem diagnóstico fechado e com critérios claros de parada.",
   },
   "wifi-caindo-toda-hora": {
     slug: "wifi-caindo-toda-hora",
@@ -2770,12 +2817,19 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
   },
   "como-configurar-2fa-em-tudo": {
     slug: "como-configurar-2fa-em-tudo",
-    sources: ["cisa-require-mfa", "nist-800-63b-authenticators"],
+    sources: [
+      "cisa-require-mfa",
+      "nist-800-63b-authenticators",
+      "google-2sv-troubleshooting",
+      "google-account-recovery-tips",
+      "google-backup-codes",
+      "google-authenticator-transfer",
+    ],
     technicalReview: "reviewed",
     factChecked: true,
-    factCheckedAt: "2026-09-25",
+    factCheckedAt: "2026-11-15",
     notes:
-      "Reescrita material completa em 2026-09-25: removidas estatísticas sem fonte, listas genéricas de produtos e promessas locais; diferencia 2FA de MFA, métodos resistentes a phishing, OTP, recuperação e ordem de implantação com base em CISA e NIST.",
+      "Base CISA/NIST revisada em 2026-09-25. A seção de recuperação da Conta Google e suas perguntas frequentes foram verificadas em 2026-11-15 nas fontes oficiais do Google.",
   },
   "como-proteger-rede-wifi-empresa": {
     slug: "como-proteger-rede-wifi-empresa",
