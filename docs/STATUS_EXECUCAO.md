@@ -322,3 +322,10 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 
 - LP7 #640 integrada em `2be644ec98b30c7eef571dfdcbe6e578ff256d7f`; produção confirmada pela inspeção do coordenador em `/lp7` e manifesto público `2be644e` (build 2026-12-04T02:54:45.898Z). Pré-requisito encerrado.
 - Candidato `57f7e2da9bde7b491869c71ac899471ec3a2a329` aprovado nos seis workflows oficiais (CI, Lighthouse, Quality, Security, Security recurring, SSR). Conciliação dos dois conflitos: histórico operacional preservado e inventário regenerado pelo script oficial. Nenhuma mudança nos componentes/ativos congelados, na composição aprovada, preços, funil, pipeline ou outras frentes. O SHA conciliado requer nova validação oficial; ainda não publicado.
+
+## Correção visual da primeira dobra — 04/12/2026 (BRT)
+
+- Escopo exclusivo da Home ativa: Hero Local First. Remove logotipo redundante, neutraliza degradê herdado apenas no Hero, integra foto editorial à composição marinho, destaca a oferta existente e reduz a apresentação de localização e triagem. Sem alteração de regras comerciais, adaptador local, funil, Header, LPs ou dependências.
+- Fotografia ilustrativa real: [Tima Miroshnichenko / Pexels, foto 6754846](https://www.pexels.com/photo/man-fixing-a-computer-6754846/), [licença Pexels](https://www.pexels.com/license/) (uso comercial permitido). Arquivos WebP locais 640/1280; crédito visível no Hero. Não representa funcionário da OTI.
+- Evidência visual do build SSR em 390, 768 e 1440 px: sem overflow horizontal; imagem carregada. Snapshot reduced-motion da Home atualizado após revisão visual; demais referências congeladas preservadas.
+- Gates locais do primeiro candidato: verify 37/37, build OK, deploy:check 38/38; teste focal de triagem 17/17. Build e verificação de tela refeitos após ajuste de acabamento. Aguardar gates oficiais para merge/publicação. Reversão isolada pelo revert do commit desta correção.

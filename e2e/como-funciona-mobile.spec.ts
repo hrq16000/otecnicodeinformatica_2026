@@ -127,8 +127,8 @@ for (const [width, variant, title] of [
     // reservada no SSR, carregamento real e ausência de movimento.
     const photo = page.locator(".oti-home-premium__scene img");
     await expect(photo).toHaveCount(1);
-    await expect(photo).toHaveAttribute("width", "1024");
-    await expect(photo).toHaveAttribute("height", "735");
+    await expect(photo).toHaveAttribute("width", "1280");
+    await expect(photo).toHaveAttribute("height", "853");
     await expect(photo).toHaveAttribute("alt", /manutenção/i);
     await photo.scrollIntoViewIfNeeded();
     await expect(photo).toBeVisible();

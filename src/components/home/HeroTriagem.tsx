@@ -100,7 +100,7 @@ export interface HeroTriagemProps {
   entrySlot?: ReactNode;
 }
 
-/** Home ativa: oferta e relato precedem a fotografia na ordem de leitura.
+/** Home ativa: oferta, fotografia editorial e relato na ordem de leitura.
  * A fotografia é ilustrativa e licenciada; o único motor continua canônico. */
 export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
   const visit = commercialConfig.presentialVisit;
@@ -112,17 +112,9 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
       <div className="container mx-auto oti-home-premium__container">
         <div className="oti-home-entry__stage">
           <header className="oti-home-premium__intro">
-            <img
-              className="oti-home-premium__logo"
-              src={brandConfig.logo}
-              alt={brandConfig.logoAlt}
-              width={712}
-              height={160}
-              decoding="async"
-            />
             <p className="oti-home-premium__location">
-              <MapPin size={16} aria-hidden="true" /> Atendimento local,
-              conforme disponibilidade
+              <MapPin size={16} aria-hidden="true" /> Curitiba e região ·
+              Parceiros em todo o Brasil, conforme disponibilidade
             </p>
             <h1 className="font-heading font-bold tracking-tight">
               Assistência técnica de <span>informática</span>
@@ -170,6 +162,33 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
             </div>
           </header>
 
+          <figure className="oti-home-premium__scene">
+            <picture>
+              <img
+                src="/fotos/hero-diagnostico-tecnico-1280.webp"
+                srcSet="/fotos/hero-diagnostico-tecnico-640.webp 640w, /fotos/hero-diagnostico-tecnico-1280.webp 1280w"
+                sizes="(min-width: 1024px) 55vw, (min-width: 720px) 50vw, 100vw"
+                alt="Técnico realizando diagnóstico de componentes de um computador em manutenção"
+                width={1280}
+                height={853}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+            <figcaption className="oti-home-premium__caption">
+              Foto ilustrativa ·{" "}
+              <a
+                href="https://www.pexels.com/photo/man-fixing-a-computer-6754846/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Tima Miroshnichenko / Pexels
+              </a>{" "}
+              · <a href="/creditos-de-imagens">Créditos</a>
+            </figcaption>
+          </figure>
+
           <div
             id="diagnostico-ia"
             className="oti-home-premium__entry scroll-mt-28"
@@ -186,28 +205,6 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
               />
             )}
           </div>
-
-          <figure className="oti-home-premium__scene">
-            <picture>
-              <source
-                srcSet="/fotos/bancada-tecnica-mobile.webp"
-                type="image/webp"
-              />
-              <img
-                src="/fotos/bancada-tecnica.jpg"
-                alt="Interior de computador desktop aberto durante manutenção"
-                width={1024}
-                height={735}
-                loading="lazy"
-                fetchPriority="low"
-                decoding="async"
-              />
-            </picture>
-            <figcaption className="oti-home-premium__caption">
-              <span>Diagnóstico antes da intervenção.</span>
-              <a href="/creditos-de-imagens">Foto ilustrativa · créditos</a>
-            </figcaption>
-          </figure>
         </div>
 
         {/* One native disclosure instead of repeated cards/chips. Keep the
