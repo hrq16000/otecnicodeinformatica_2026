@@ -13,6 +13,8 @@
 .oti-home-local-first .oti-home-entry__stage {
   display: grid;
   grid-template-areas: "intro" "entry" "scene";
+  /* Match the photograph fade to the hero, not the legacy cinematic panel. */
+  background: transparent;
   gap: 0.9rem;
   min-width: 0;
 }
@@ -345,7 +347,14 @@
     content: "";
     pointer-events: none;
     background:
-      linear-gradient(90deg, #091727 0%, #09172700 26%),
+      linear-gradient(
+        90deg,
+        var(--hero-ink) 0%,
+        var(--hero-ink) 6%,
+        #091727b3 20%,
+        #09172740 36%,
+        #09172700 48%
+      ),
       linear-gradient(0deg, #09172755 0%, transparent 38%);
   }
 }
