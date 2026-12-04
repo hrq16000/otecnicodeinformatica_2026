@@ -140,14 +140,14 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
     const validatedLocality = validateEntryLocality(dto.locality);
     const localityOrigin = dto.provenance?.["locality.city"];
     entry.localityPending = dto.localityPending === true ||
-      Boolean(dto.locality && (!validatedLocality || !localityOrigin || !["explicit", "confirmed"].includes(localityOrigin.source)));
+      Boolean(dto.locality && (!validatedLocality || !localityOrigin || !["explicit", "confirmed", "derived"].includes(localityOrigin.source)));
     if (validatedLocality && !entry.localityPending && localityOrigin) {
       entry.locality = validatedLocality;
       for (const key of ["city", "uf", "ibge", "neighborhood"] as const) {
         if (!validatedLocality[key]) continue;
         const origin = dto.provenance?.[`locality.${key}`] ?? localityOrigin;
         entry.provenance[`locality.${key}`] = {
-          source: origin.source === "confirmed" && origin.confirmed ? "confirmed" : key === "city" || key === "neighborhood" ? "explicit" : "derived",
+          source: origin.source === "confirmed" && origin.confirmed ? "confirmed" : origin.source === "derived" ? "derived" : key === "city" || key === "neighborhood" ? "explicit" : "derived",
           confirmed: origin.source === "confirmed" && origin.confirmed === true,
         };
       }
@@ -169,6 +169,15 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
     if (typeof eventValue === "string" && getEventField({ ...EMPTY_ANSWERS, equipment: tech.equipment ?? null, symptom: tech.symptom ?? null, fields: tech.fields })?.options?.some(o => o.value === eventValue)) {
       inputFields[field] = eventValue;
       if (t && dto?.provenance?.["fields.__event"]?.confirmed) entry.provenance["fields.__event"] = { source: "confirmed", confirmed: true };
+    }
+  }
+  if (tech.equipment === "outro" && t?.equipment === "outro") {
+    const named = t.fields["equip-nome"];
+    const origin = dto?.provenance?.["fields.equip-nome"];
+    if (["roteador", "modem", "impressora", "monitor", "scanner", "projetor", "nobreak"].includes(named) &&
+        origin && ["explicit", "confirmed"].includes(origin.source)) {
+      inputFields["equip-nome"] = named;
+      entry.provenance["fields.equip-nome"] = origin;
     }
   }
   if (entry.locality) inputFields.bairro = entry.locality.label;
@@ -269,8 +278,8 @@ export function applyChatExtraction(
       }
       if (compatible) {
         for (const field of [...getIdentityFields(next), ...(!input.symptom || chatSymptom === next.symptom ? getDetailsFields(next) : [])]) {
-          // Chat is not a source of names, free text, locality or private address.
-          if (!field.options || ["symptom", "bairro", "nome"].includes(field.id)) continue;
+          // Only the closed device-name vocabulary above may populate a text field.
+          if ((!field.options && !(chosen.id === "outro" && field.id === "equip-nome")) || ["symptom", "bairro", "nome"].includes(field.id)) continue;
           const value = allowed(field, input.fields?.[field.id]);
           const key = `fields.${field.id}`;
           if (value && canWrite(key, source(key))) {

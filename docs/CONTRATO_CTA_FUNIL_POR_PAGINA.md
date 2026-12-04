@@ -45,3 +45,11 @@ Somente um fallback deliberado e documentado pode usar data-funnel-skip="1". Ess
 - Funil que ignora contexto já confirmado ou força o visitante a preencher novamente.
 - Pré-preenchimento por suposição, envio automático, analytics com PII ou mensagens sem revisão.
 - Trocar o funil por uma página de contato genérica sem justificativa de produto.
+
+
+### Entrada conversacional da Home ativa
+
+- Perguntar somente lacunas do catálogo canônico, com opções rápidas e texto livre. Não repetir dados já informados nem interromper a experiência por indisponibilidade do gateway.
+- Concluir a conversa abrindo automaticamente o funil único com o dossiê e o relato; validar a abertura do modal e oferecer recuperação em caso de falha. A região aproximada validada é uma sugestão editável, nunca uma confirmação de endereço, e não substitui uma localidade declarada pelo visitante.
+- Pular etapas já completas; preservar os dados restantes, os preços, a lógica de modalidade e a revisão explícita. O WhatsApp só abre pela ação final do visitante; nenhum envio automático.
+- Nenhuma alteração na aparência, arquivos ou rotas das LPs congeladas.
