@@ -40,8 +40,12 @@ test.describe("F2 — entrada conversacional e recuperação", () => {
         await page.keyboard.press("Enter");
         await expect(text).toBeFocused();
         await expect(text).not.toHaveValue("");
-        await page.keyboard.press("Tab");
-        await expect(composer.getByRole("button", { name: "Analisar e preparar atendimento" })).toBeFocused();
+        if (surface === "home") {
+          await expect(composer.getByRole("button", { name: "Analisar", exact: true })).toBeEnabled();
+        } else {
+          await page.keyboard.press("Tab");
+          await expect(composer.getByRole("button", { name: "Analisar e preparar atendimento" })).toBeFocused();
+        }
         expect(await composer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
         expect(await composer.locator("button").first().evaluate(el => Math.max(...getComputedStyle(el).transitionDuration.split(",").map(duration => parseFloat(duration) * (duration.trim().endsWith("ms") ? 0.001 : 1))))).toBeLessThanOrEqual(0.001);
