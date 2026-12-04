@@ -19,6 +19,7 @@ import { readUtms } from "@/lib/utmCapture";
 import { readAttribution } from "@/lib/attribution";
 import "./hero-entry.css";
 import { EliteContact } from "./HomeEliteSections";
+import { CinematicCore } from "@/components/cinematic/CinematicCore";
 
 const ENTRY_CONTEXT = {
   surface: "home",
@@ -197,6 +198,7 @@ export const HeroTriagem = () => {
                 decoding="async"
               />
             </picture>
+            <CinematicCore />
             <figcaption className="oti-home-premium__caption">
               <strong>Diagnóstico técnico começa pela causa.</strong>
               <a href="/creditos-de-imagens">Créditos das imagens</a>
