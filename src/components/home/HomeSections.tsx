@@ -133,8 +133,8 @@ const FunnelButton = ({ loc, msg, children, primary = false }: {
 );
 
 const HomeTrustDetails = () => {
-  // Avaliações são dinâmicas, não conteúdo do SSR. Não consultar o backend
-  // nem reservar caixas de skeleton antes de o leitor solicitar os detalhes.
+  // Avaliações verificadas do Google são carregadas sob demanda. Preserva o SSR
+  // da seção de confiança e evita consultas ao backend antes da abertura.
   const [reviewsRequested, setReviewsRequested] = useState(false);
   return (
     <div className="container mx-auto pb-5 pt-2">
