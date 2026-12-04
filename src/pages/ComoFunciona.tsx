@@ -124,7 +124,7 @@ const ComoFunciona = () => {
               </div>
               <p className="mt-5 text-sm text-white/80">
                 Quer saber quando se paga e como sai a nota fiscal?{" "}
-                <Link to="/precos-e-politicas#pagamento-e-nota-fiscal" className="font-semibold text-accent underline underline-offset-4">
+                <Link to="/precos-e-politicas#pagamento-e-nota-fiscal" className="font-semibold text-accent-on-dark underline underline-offset-4">
                   Veja pagamento e nota fiscal
                 </Link>
                 .
@@ -356,20 +356,20 @@ const ComoFunciona = () => {
                 Oferecemos uma gama completa de serviços técnicos para computadores, notebooks e redes. Cada serviço segue o mesmo processo transparente descrito acima.
               </p>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {servicos.map((s, i) => {
+                {servicos.map((s) => {
                   const Icon = s.icon;
+                  // Links interativos permanecem opacos e estáveis desde a primeira pintura.
                   return (
                     <Link
-                      key={i}
+                      key={s.link}
                       to={s.link}
-                      className="bg-background rounded-xl p-5 flex items-start gap-3 hover:shadow-md hover:border-accent/20 border border-transparent hover:-translate-y-1 transition-all group stagger-item"
-                      style={{ animationDelay: `${i * 80}ms` }}
+                      className="bg-background rounded-xl p-5 flex items-start gap-3 hover:shadow-md hover:border-accent/20 border border-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary group"
                     >
                       <div className="bg-primary rounded-lg p-2 flex-shrink-0 group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.3)] transition-shadow">
                         <Icon className="h-5 w-5 text-primary-foreground" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-primary text-sm group-hover:text-accent transition-colors">{s.title}</h3>
+                        <h3 className="font-semibold text-primary text-sm group-hover:underline group-focus-visible:underline">{s.title}</h3>
                         <p className="text-xs text-muted-foreground mt-1">{s.desc}</p>
                       </div>
                     </Link>

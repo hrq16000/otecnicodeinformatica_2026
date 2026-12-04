@@ -1,3 +1,5 @@
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -16,7 +18,8 @@ import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { FastHeader } from "@/components/FastHeader";
 import { Footer } from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { siteConfig, whatsappLink, absoluteUrl } from "@/lib/siteConfig";
+import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 import {
@@ -33,7 +36,11 @@ const CTA_CLASS =
 
 export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
   const path = `/tecnico-informatica-${data.slug}`;
-  const waHref = whatsappLink(data.whatsappMessage);
+  const heroEntry = createPortalEntry({
+    surface: "city", route: path, ctaLocation: "cidade_hero",
+    title: `Atendimento de informática em ${data.cidade}`, intent: "triage",
+    suggestedArea: { city: data.cidade, uf: "PR" },
+  });
 
   useEffect(() => {
     trackPageView(path, data.h1);
@@ -108,12 +115,11 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                 <span className="text-accent">{data.h1Accent}</span>
               </h1>
               <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{data.subtitulo}</p>
-              <div className="mt-8">
+              <div data-ai-entry-slot="city" className="mt-8 min-w-0">
                 <a
-                  href={waHref}
+                  {...portalCta(heroEntry)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cta-location="cidade_hero"
                   data-wa-source="whatsapp_cta"
                   data-city={data.cidade}
                   onClick={() => handleCta("cidade_hero")}
@@ -138,6 +144,11 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                 {data.proposta.map((par, i) => (
                   <p key={i}>{par}</p>
                 ))}
+              </div>
+              {/* A proposta local antecede o controle compartilhado: conteúdo regional
+                  continua em primeiro plano no HTML e o composer permanece acessível. */}
+              <div className="mt-8 min-w-0 max-w-3xl text-left">
+                <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
               </div>
               {data.contextoLocal?.length ? (
                 <div className="mt-8">
@@ -464,10 +475,9 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
               </p>
               <div className="mt-7">
                 <a
-                  href={waHref}
+                  {...portalCta({ ...heroEntry, ctaLocation: "cidade_final" })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cta-location="cidade_final"
                   data-wa-source="whatsapp_cta"
                   data-city={data.cidade}
                   onClick={() => handleCta("cidade_final")}

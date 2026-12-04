@@ -15,10 +15,11 @@ async function installGtagSpy(page: Page) {
 }
 
 async function openFunnel(page: Page) {
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
   await page.evaluate(() => {
     window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "test" } }));
   });
-  const dialog = page.getByRole("dialog");
+  const dialog = page.locator('[role="dialog"][data-triage="1"]');
   await expect(dialog).toBeVisible({ timeout: 5000 });
   return dialog;
 }
@@ -188,10 +189,32 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
       await expect(field).toHaveValue("Pinhais, PR");
       await expect(trigger).toBeFocused();
       await expect(search).toHaveCount(0);
-      await expect.poll(() => page.evaluate(() => {
-        const item = sessionStorage.getItem("__geo_ctx__");
-        return item ? JSON.parse(item).city : null;
-      })).toBe("Pinhais");
+      // IA First: localidade explícita permanece no estado canônico do
+      // formulário, não no contexto GPS global nem em armazenamento de PII.
+      const persisted = await page.evaluate(() => [sessionStorage, localStorage].map(storage => ({
+        geo: storage.getItem("__geo_ctx__"),
+        triage: Object.keys(storage).filter(key => key.startsWith("triage_state_"))
+          .map(key => storage.getItem(key)).join("\n"),
+      })));
+      for (const storage of persisted) {
+        expect(storage.geo).toBeNull();
+        expect(storage.triage).not.toContain("Pinhais");
+        expect(storage.triage).not.toContain('"bairro"');
+        expect(storage.triage).not.toContain('"private-address"');
+      }
+      // Fechar com confirmação e reabrir sem reload conserva a escolha
+      // voluntária no mesmo motor. O nome ainda está pendente na etapa.
+      const confirmation = page.waitForEvent("dialog").then(async prompt => {
+        try {
+          expect(prompt.type()).toBe("confirm");
+          expect(prompt.message()).toContain("Fechar a triagem?");
+        } finally { await prompt.accept(); }
+      });
+      await Promise.all([confirmation, dialog.getByRole("button", { name: /fechar|close/i }).click()]);
+      await expect(dialog).toBeHidden();
+      await openFunnel(page);
+      await expect(dialog).toHaveCount(1);
+      await expect(field).toHaveValue("Pinhais, PR");
 
       await trigger.click();
       await search.fill("agua verde");
@@ -269,7 +292,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await page.waitForLoadState("domcontentloaded");
     await page.getByTestId("whatsapp-float").click();
 
-    const dialog = page.getByRole("dialog");
+    const dialog = page.locator('[role="dialog"][data-triage="1"]');
     await expect(dialog).toBeVisible({ timeout: 5000 });
     await expect(dialog.getByText(/Triagem antes do atendimento/i)).toBeVisible();
 
@@ -282,6 +305,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test("GA4: wa_funnel_open + triage_start com contrato completo, UTMs, sem PII e sem duplicação", async ({ page }) => {
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("networkidle");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     await page.getByTestId("whatsapp-float").click();
     // O banner LGPD também tem role=dialog; aguardar a triagem carregada sob demanda.
     await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 5000 });
@@ -343,7 +367,11 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
         expect(Object.keys(p).map((k) => k.toLowerCase())).not.toContain(proibido);
       }
     }
-    expect(legado[0].payload.has_preset).toBe(false);
+    // IA First F4: o CTA flutuante da Home agora traz mensagem contextual
+    // pública. Exigir o preset, mantendo toda a validação de privacidade,
+    // origem, eventos únicos e UTMs acima.
+    await expect(page.getByTestId("whatsapp-float")).toHaveAttribute("data-wa-message", /página inicial/i);
+    expect(legado[0].payload.has_preset).toBe(true);
   });
 
   test("toque pré-hidratação é enfileirado e gera UMA única abertura lógica (float)", async ({ page }) => {
@@ -419,4 +447,27 @@ test.describe("Triagem V5 — mobile", () => {
     await chooseResidential(dialog);
     await expect(dialog.getByText(/Qual o equipamento/i)).toBeVisible();
   });
+});
+
+test("gatilho legado converge no modal canônico e não monta segundo chatbot após idle", async ({ page, context }) => {
+  await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+  await context.route(/^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/, (route) => route.abort());
+  await page.goto("/servicos" + UTM_QS);
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  const float = page.getByTestId("whatsapp-float");
+  const triage = page.locator('[role="dialog"][data-triage="1"]');
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("openChatbot")));
+  await expect(triage).toHaveCount(1);
+  await expect(float).toBeHidden();
+  // O widget legado montava após 6s de idle; exit intent armava 15s depois.
+  await page.waitForTimeout(24_000);
+  await page.evaluate(() => document.dispatchEvent(new MouseEvent("mouseleave", { clientY: 0 })));
+  await expect(triage).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Abrir assistente virtual" })).toHaveCount(0);
+  await expect(page.getByTestId("exit-intent-dialog")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(triage).toHaveCount(0);
+  await expect(float).toBeVisible();
+  await expect(float).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Abrir assistente virtual" })).toHaveCount(0);
 });

@@ -151,7 +151,7 @@ export const OrdensServicoPanel = () => {
     });
   }, [ordens, codigo, modalidade, status]);
 
-  const atualizar = async (id: string, patch: Partial<OrdemRow>) => {
+  const atualizar = async (id: string, patch: Partial<Pick<OrdemRow, "status" | "previsao_conclusao" | "observacoes_publicas">>) => {
     const anterior = ordens.find((o) => o.id === id);
     if (!anterior || !beginWrite(id)) return;
     try {

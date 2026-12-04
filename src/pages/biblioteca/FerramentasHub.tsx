@@ -136,6 +136,13 @@ const FerramentasHub = () => {
           </div>
         </section>
 
+        <section aria-labelledby="diagnostico-360" className="mb-12 rounded-xl border border-border bg-card p-6">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Editor de laudos técnicos</p>
+          <h2 id="diagnostico-360" className="font-heading text-xl font-bold text-foreground">OTI Diagnóstico 360°</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Crie um laudo técnico, registre evidências, importe dados de uma coleta, edite o orçamento e exporte o relatório. O coletor nativo Windows ainda está em homologação; o editor web não coleta o hardware diretamente.</p>
+          <Link to="/diagnostico-360" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">Conhecer o Diagnóstico 360° <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </section>
+
         <section aria-labelledby="contrato" className="mb-12 rounded-xl border border-accent/40 bg-accent/5 p-6">
           <h2 id="contrato" className="flex items-center gap-2 font-heading text-xl font-bold text-foreground">
             <ShieldCheck className="h-5 w-5 text-accent" aria-hidden="true" /> O contrato destas ferramentas

@@ -5,10 +5,11 @@
  * O telefone informado pelo proprietário é usado APENAS no link de triagem
  * para WhatsApp; não é exibido como texto nem transmitido por analytics.
  */
+import { eutBridgeLinks } from "./eutBridgeLinks";
+
+// Importação exclusivamente dinâmica no botão de confirmação da rede.
 export const eutBridgeConfig = {
-  cadastro: "https://www.encontreumtecnico.com.br/cadastro",
-  tecnicos: "https://www.encontreumtecnico.com.br/tecnicos",
-  tecnicosCuritiba: "https://www.encontreumtecnico.com.br/tecnicos?uf=PR&cidade=Curitiba",
+  ...eutBridgeLinks,
   triagemWhatsApp: "5541997452053",
 } as const;
 

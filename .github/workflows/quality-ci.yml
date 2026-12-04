@@ -1,0 +1,118 @@
+name: Quality CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: HTML, CSS, JavaScript and internal links
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
+      VITE_SITE_INDEXING_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Detect changed source files (NUL-safe)
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD^1 >/dev/null
+          git diff --name-only --diff-filter=ACMRT -z HEAD^1 HEAD > "$RUNNER_TEMP/quality-changed"
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+          const root = process.env.RUNNER_TEMP;
+          const files = readFileSync(`${root}/quality-changed`, 'utf8').split('\0')
+            .filter(Boolean)
+            .filter(file => !/^(?:dist\/|\.output\/|\.vinxi\/|cloudflare\/\.wrangler\/)/.test(file))
+            .filter(file => /\.(?:html?|css|[cm]?js|jsx)$/i.test(file));
+          writeFileSync(`${root}/quality-files.json`, JSON.stringify(files));
+          appendFileSync(process.env.GITHUB_OUTPUT, `needed=${files.length > 0}\n`);
+          console.log(`${files.length} changed HTML/CSS/JS files to validate.`);
+          NODE
+      - name: Install locked lint tools only when needed (no lifecycle or build)
+        if: steps.scope.outputs.needed == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate HTML and lint CSS/JS formatting and syntax
+        if: steps.scope.outputs.needed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { lstatSync, readFileSync } from 'node:fs';
+          import { spawnSync } from 'node:child_process';
+          import { parse } from 'parse5';
+          import postcss from 'postcss';
+          import prettier from 'prettier';
+          import { ESLint } from 'eslint';
+          import js from '@eslint/js';
+          import globals from 'globals';
+          const files = JSON.parse(readFileSync(`${process.env.RUNNER_TEMP}/quality-files.json`, 'utf8'));
+          let failed = false;
+          const eslint = new ESLint({
+            overrideConfigFile: true,
+            overrideConfig: [
+              js.configs.recommended,
+              {
+                files: ['**/*.{js,mjs,cjs,jsx}'],
+                languageOptions: {
+                  ecmaVersion: 'latest',
+                  parserOptions: { ecmaFeatures: { jsx: true } },
+                  globals: { ...globals.browser, ...globals.node },
+                },
+                rules: { 'no-unused-vars': 'off' },
+              },
+            ],
+          });
+          for (const path of files) {
+            try {
+              if (!lstatSync(path).isFile()) throw new Error('Not a regular tracked source file');
+              const source = readFileSync(path, 'utf8');
+              if (/\.html?$/i.test(path)) {
+                const errors = [];
+                parse(source, { onParseError: error => errors.push(error) });
+                if (errors.length) throw new Error(errors.map(error => `${error.startLine}:${error.startCol} ${error.code}`).join('; '));
+                await prettier.format(source, { parser: 'html' });
+              } else {
+                if (/\.css$/i.test(path)) postcss.parse(source, { from: path });
+                else {
+                  if (!/\.jsx$/i.test(path)) {
+                    const syntax = spawnSync(process.execPath, ['--check', path], { stdio: 'inherit' });
+                    if (syntax.status !== 0) throw new Error('JavaScript syntax check failed');
+                  }
+                  const [result] = await eslint.lintText(source, { filePath: path });
+                  if (result.errorCount || result.warningCount) {
+                    const formatter = await eslint.loadFormatter('stylish');
+                    console.error(formatter.format([result]));
+                    throw new Error('ESLint reported errors or warnings');
+                  }
+                }
+                const config = await prettier.resolveConfig(path, { editorconfig: true });
+                if (!(await prettier.check(source, { ...config, filepath: path }))) throw new Error('Prettier formatting differs');
+              }
+              console.log(`OK ${JSON.stringify(path)}`);
+            } catch (error) {
+              failed = true;
+              console.error(`${JSON.stringify(path)}: ${error instanceof Error ? error.message : 'Validation failed'}`);
+            }
+          }
+          if (failed) process.exitCode = 1;
+          NODE
+      - name: Verify internal links and sitemap using the SSR route inventory
+        if: always() && !cancelled()
+        run: node scripts/check-internal-links.mjs

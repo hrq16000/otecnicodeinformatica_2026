@@ -8,9 +8,11 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createServer } from "./serve-dist.mjs";
+import { CURATED_PATHS } from "./lib/curated-urls.mjs";
+import { readRedirectMatrix } from "./lib/route-manifest.mjs";
 
 const args = process.argv.slice(2);
-const baseArg = args.find((a) => a.startsWith("--base="))?.split("=")[1] || process.env.SITE_BASE_URL || undefined;
+const baseArg = args.find((a) => a.startsWith("--base="))?.slice("--base=".length) || process.env.CHECK_BASE_URL || process.env.SITE_BASE_URL || undefined;
 const DIST = path.resolve("dist");
 const PORT = 4187;
 
@@ -62,6 +64,20 @@ const QUERY_COMBOS = [
 const failures = [];
 const notes = [];
 let checks = 0;
+const reportPath = path.resolve("reports", "soft-404.json");
+
+async function writeReport(error = null) {
+  await fs.mkdir(path.dirname(reportPath), { recursive: true });
+  await fs.writeFile(reportPath, JSON.stringify({
+    generated_at: new Date().toISOString(),
+    mode: baseArg ? "remote" : "local",
+    checks,
+    status: error || failures.length ? "failed" : "passed",
+    notes,
+    failures,
+    error,
+  }, null, 2) + "\n");
+}
 
 function assert(cond, msg) {
   checks += 1;
@@ -90,15 +106,26 @@ async function get(base, url, { redirect = "manual" } = {}) {
 
 async function main() {
   let server;
-  let base = baseArg;
-  if (!base) {
+  let base = baseArg?.replace(/\/+$/, "");
+  let manifest;
+  if (base) {
+    // O monitor remoto deve usar as mesmas fontes do manifesto estático,
+    // sem depender do artefato legado que não existe no build SSR/Nitro.
+    manifest = { curated: [...CURATED_PATHS].sort(), redirects: await readRedirectMatrix() };
+    notes.push(`HTTP remoto em ${base}; inventário curado e matriz de aliases do repositório`);
+  } else {
+    manifest = JSON.parse(await fs.readFile(path.join(DIST, "route-manifest.json"), "utf8"));
     server = await createServer({ distDir: DIST });
     await new Promise((r) => server.listen(PORT, r));
     base = `http://localhost:${PORT}`;
     notes.push(`servidor local de paridade em ${base}`);
   }
 
-  const manifest = JSON.parse(await fs.readFile(path.join(DIST, "route-manifest.json"), "utf8"));
+  if (!Array.isArray(manifest.curated) || !manifest.curated.length ||
+      !Array.isArray(manifest.redirects) || !manifest.redirects.length) {
+    throw new Error("Inventário curado ou matriz de aliases vazia: gate bloqueado.");
+  }
+  notes.push(`${manifest.curated.length} rotas curadas, ${manifest.redirects.length} aliases`);
 
   // Teste 1 — URLs indexáveis do manifesto curado.
   for (const p of manifest.curated) {
@@ -114,7 +141,7 @@ async function main() {
       `[alias] ${rule.from} → ${r.status} (esperado 301/308)`,
     );
     assert(r.location === rule.to, `[alias] ${rule.from} → Location ${r.location} (esperado ${rule.to})`);
-    if (r.location) {
+    if (r.location === rule.to) {
       const hop = await get(base, r.location);
       assert(hop.status === 200, `[alias] destino ${r.location} → ${hop.status} (esperado 200, salto único)`);
     }
@@ -170,6 +197,7 @@ async function main() {
 
   if (server) await new Promise((r) => server.close(r));
 
+  await writeReport();
   console.log(`── Gate soft-404 ──`);
   notes.forEach((n) => console.log(`  • ${n}`));
   console.log(`  verificações: ${checks}`);
@@ -181,7 +209,12 @@ async function main() {
   console.log("✔ URLs válidas 200, aliases 301 de salto único, URLs inválidas 404 sem conteúdo da home.");
 }
 
-main().catch((err) => {
+main().catch(async (err) => {
   console.error("[check-soft-404] erro:", err);
+  try {
+    await writeReport(String(err?.message ?? err));
+  } catch (reportError) {
+    console.error("[check-soft-404] falha ao registrar relatório:", reportError);
+  }
   process.exit(1);
 });
