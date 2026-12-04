@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-02T04:19:54.273Z",
+  "geradoEm": "2026-12-04T15:52:27.832Z",
   "dryRun": false,
   "host": "otecnicodeinformatica.com.br",
   "sitemap": {
@@ -40,9 +40,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -83,6 +83,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -117,9 +122,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -160,6 +165,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -194,9 +204,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -237,6 +247,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -271,9 +286,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -314,6 +329,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -348,9 +368,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -391,6 +411,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -425,9 +450,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -468,6 +493,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -502,9 +532,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -545,6 +575,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -579,9 +614,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -622,6 +657,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -656,9 +696,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -699,6 +739,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -733,9 +778,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -776,6 +821,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -810,9 +860,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -853,6 +903,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -887,9 +942,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -930,6 +985,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -964,9 +1024,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1007,6 +1067,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1041,9 +1106,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1084,6 +1149,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1118,9 +1188,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1161,6 +1231,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1195,9 +1270,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1238,6 +1313,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1272,9 +1352,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1315,6 +1395,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1349,9 +1434,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1392,6 +1477,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1426,9 +1516,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1469,6 +1559,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1503,9 +1598,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1546,6 +1641,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1580,9 +1680,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1623,6 +1723,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1657,9 +1762,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -1702,6 +1807,11 @@
           "at": "2026-12-02T04:19:54.273Z",
           "action": "indexnow",
           "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
         }
       ]
     },
@@ -1734,9 +1844,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T21:56:00.608Z",
@@ -1772,6 +1882,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1806,9 +1921,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T21:56:00.608Z",
@@ -1844,6 +1959,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -1878,9 +1998,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T21:56:00.608Z",
@@ -1918,6 +2038,11 @@
           "at": "2026-12-02T04:19:54.273Z",
           "action": "indexnow",
           "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
         }
       ]
     },
@@ -1950,9 +2075,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -1966,6 +2091,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2000,9 +2130,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2016,6 +2146,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2050,9 +2185,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2066,6 +2201,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2100,9 +2240,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2116,6 +2256,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2150,9 +2295,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2166,6 +2311,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2200,9 +2350,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2216,6 +2366,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2250,9 +2405,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2266,6 +2421,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2300,9 +2460,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2316,6 +2476,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2350,9 +2515,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2366,6 +2531,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2400,9 +2570,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2416,6 +2586,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2450,9 +2625,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2466,6 +2641,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2500,9 +2680,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2516,6 +2696,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2550,9 +2735,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2566,6 +2751,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2600,9 +2790,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2616,6 +2806,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2650,9 +2845,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2666,6 +2861,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2700,9 +2900,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2716,6 +2916,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2750,9 +2955,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2766,6 +2971,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2800,9 +3010,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2816,6 +3026,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2850,9 +3065,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2866,6 +3081,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2900,9 +3120,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2916,6 +3136,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -2950,9 +3175,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -2966,6 +3191,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3000,9 +3230,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3016,6 +3246,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3050,9 +3285,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3066,6 +3301,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3100,9 +3340,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3116,6 +3356,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3150,9 +3395,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3166,6 +3411,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3200,9 +3450,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3216,6 +3466,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3250,9 +3505,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3266,6 +3521,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3300,9 +3560,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3316,6 +3576,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3350,9 +3615,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3366,6 +3631,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3400,9 +3670,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3416,6 +3686,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3450,9 +3725,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3466,6 +3741,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3500,9 +3780,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3516,6 +3796,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3550,9 +3835,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3566,6 +3851,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3600,9 +3890,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3616,6 +3906,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3650,9 +3945,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3666,6 +3961,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3700,9 +4000,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3716,6 +4016,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3750,9 +4055,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3766,6 +4071,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3800,9 +4110,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3816,6 +4126,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3850,9 +4165,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3866,6 +4181,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3900,9 +4220,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3916,6 +4236,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -3950,9 +4275,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -3966,6 +4291,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -4000,9 +4330,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -4016,6 +4346,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -4050,9 +4385,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -4066,6 +4401,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -4100,9 +4440,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -4116,6 +4456,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -4150,9 +4495,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-11-29T16:11:50.307Z",
@@ -4166,6 +4511,11 @@
         },
         {
           "at": "2026-12-02T04:19:54.273Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
           "action": "indexnow",
           "status": "HTTP 400"
         }
@@ -4199,9 +4549,9 @@
       "erros": [],
       "submitted_via_sitemap": true,
       "submitted_via_indexnow": false,
-      "last_submission_at": "2026-12-02T04:19:54.273Z",
+      "last_submission_at": "2026-12-04T15:52:27.832Z",
       "last_verdict": "UNKNOWN",
-      "last_verdict_checked_at": "2026-12-02T04:20:05.939Z",
+      "last_verdict_checked_at": "2026-12-04T15:52:38.716Z",
       "historico": [
         {
           "at": "2026-08-31T19:46:58.070Z",
@@ -4256,721 +4606,16 @@
           "at": "2026-12-02T04:19:54.273Z",
           "action": "indexnow",
           "status": "HTTP 400"
+        },
+        {
+          "at": "2026-12-04T15:52:27.832Z",
+          "action": "indexnow",
+          "status": "HTTP 400"
         }
       ]
     }
   ],
   "eventos": [
-    {
-      "id": "7948d6a6-e207-4f29-8f35-21675bb3f57d",
-      "url": "/blog/limpar-arquivos-temporarios-windows",
-      "scope": "10C/0",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:00.229Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/limpar-arquivos-temporarios-windows"
-      },
-      "error": null
-    },
-    {
-      "id": "cabb2b5e-85d3-4bd4-9db0-e8701b0c1408",
-      "url": "/blog/memoria-ram-insuficiente-sintomas",
-      "scope": "10C/0",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:00.344Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/memoria-ram-insuficiente-sintomas"
-      },
-      "error": null
-    },
-    {
-      "id": "24f5486a-f3f7-4bb2-ac1a-49cf379edd5e",
-      "url": "/blog/codigos-de-erro-tela-azul-windows",
-      "scope": "10C/0",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:00.455Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/codigos-de-erro-tela-azul-windows"
-      },
-      "error": null
-    },
-    {
-      "id": "50a79195-962d-4c56-b5d8-0874088333fa",
-      "url": "/blog/testar-memoria-ram-memtest86",
-      "scope": "10C/0",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:00.664Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/testar-memoria-ram-memtest86"
-      },
-      "error": null
-    },
-    {
-      "id": "34db05a9-d41c-439d-a784-03d7b874f55b",
-      "url": "/blog/botao-power-nao-funciona-jump-start-placa-mae",
-      "scope": "10D/1",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:00.798Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/botao-power-nao-funciona-jump-start-placa-mae"
-      },
-      "error": null
-    },
-    {
-      "id": "017f3fae-ab79-4ab2-8d7d-ce07e5765241",
-      "url": "/blog/curto-circuito-placa-mae-como-identificar",
-      "scope": "10D/1",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:00.880Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/curto-circuito-placa-mae-como-identificar"
-      },
-      "error": null
-    },
-    {
-      "id": "1b23596c-5997-489f-a406-db86c7a475ea",
-      "url": "/blog/bios-corrompida-reset-cmos-atualizacao",
-      "scope": "10D/1",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:00.990Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/bios-corrompida-reset-cmos-atualizacao"
-      },
-      "error": null
-    },
-    {
-      "id": "e0759973-858c-4d68-bad8-c327dc690df7",
-      "url": "/blog/internet-lenta-provedor-ou-roteador",
-      "scope": "10C/2",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.087Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/internet-lenta-provedor-ou-roteador"
-      },
-      "error": null
-    },
-    {
-      "id": "ff2fb042-19bc-4147-bc98-a55deefb0a64",
-      "url": "/blog/impressora-offline-como-resolver",
-      "scope": "10C/2",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.255Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/impressora-offline-como-resolver"
-      },
-      "error": null
-    },
-    {
-      "id": "ee662031-10d4-453f-bd8f-6b874e032b0d",
-      "url": "/blog/fila-de-impressao-travada-spooler-windows",
-      "scope": "10C/2",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.398Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/fila-de-impressao-travada-spooler-windows"
-      },
-      "error": null
-    },
-    {
-      "id": "60295c3b-b2a5-45b8-b2ab-d086fc59f73f",
-      "url": "/blog/hd-nao-e-reconhecido-na-bios-o-que-fazer",
-      "scope": "10C/3",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.477Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/hd-nao-e-reconhecido-na-bios-o-que-fazer"
-      },
-      "error": null
-    },
-    {
-      "id": "1135d0d6-99a9-4177-808a-628322c0bb38",
-      "url": "/blog/ssd-nvme-nao-aparece-no-gerenciador-de-discos",
-      "scope": "10C/3",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.561Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/ssd-nvme-nao-aparece-no-gerenciador-de-discos"
-      },
-      "error": null
-    },
-    {
-      "id": "fe2d3a63-3a22-4353-8cfc-07c1742d3c52",
-      "url": "/blog/disco-com-setores-defeituosos-smart-o-que-fazer",
-      "scope": "10C/3",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.649Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/disco-com-setores-defeituosos-smart-o-que-fazer"
-      },
-      "error": null
-    },
-    {
-      "id": "1b2383ce-8165-45ca-a88b-69b8ec4a0ce2",
-      "url": "/blog/computador-sem-som-o-que-verificar",
-      "scope": "10C/3",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.732Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/computador-sem-som-o-que-verificar"
-      },
-      "error": null
-    },
-    {
-      "id": "5ace79bb-341f-45ee-844c-0f86f76b0930",
-      "url": "/blog/fone-de-ouvido-nao-e-reconhecido-no-pc",
-      "scope": "10C/3",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.847Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/fone-de-ouvido-nao-e-reconhecido-no-pc"
-      },
-      "error": null
-    },
-    {
-      "id": "72ab94b5-2767-419d-a6f1-4cc03ed15739",
-      "url": "/blog/servico-de-audio-do-windows-nao-esta-em-execucao",
-      "scope": "10C/3",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:01.930Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/servico-de-audio-do-windows-nao-esta-em-execucao"
-      },
-      "error": null
-    },
-    {
-      "id": "e762825d-68b3-4e62-b0a1-e99c6550ab56",
-      "url": "/blog/webcam-nao-funciona-o-que-verificar",
-      "scope": "10C/4",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:02.030Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/webcam-nao-funciona-o-que-verificar"
-      },
-      "error": null
-    },
-    {
-      "id": "8aa2c272-e2b0-4ac8-a0ca-6c3d818f7e87",
-      "url": "/blog/permissoes-de-camera-no-windows",
-      "scope": "10C/4",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:02.120Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/permissoes-de-camera-no-windows"
-      },
-      "error": null
-    },
-    {
-      "id": "3837af6e-7daf-4064-a91e-596283567000",
-      "url": "/blog/webcam-usb-nao-e-detectada",
-      "scope": "10C/4",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:02.184Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/webcam-usb-nao-e-detectada"
-      },
-      "error": null
-    },
-    {
-      "id": "c9e79468-a22a-472a-adaf-9ad72920032b",
-      "url": "/blog/windows-update-nao-funciona-o-que-verificar",
-      "scope": "10C/4",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:02.246Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/windows-update-nao-funciona-o-que-verificar"
-      },
-      "error": null
-    },
-    {
-      "id": "0a82981f-8c35-4b5c-9de0-21cfaa738acd",
-      "url": "/blog/limpar-cache-do-windows-update-softwaredistribution",
-      "scope": "10C/4",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:02.355Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/limpar-cache-do-windows-update-softwaredistribution"
-      },
-      "error": null
-    },
-    {
-      "id": "8fdedf14-a800-4b66-96b4-0f0b877c3785",
-      "url": "/blog/windows-update-travado-desfazendo-alteracoes",
-      "scope": "10C/4",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:02.460Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "BreadcrumbList",
-          "BlogPosting",
-          "Article",
-          "TechArticle",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService",
-          "ItemList",
-          "FAQPage"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/blog/windows-update-travado-desfazendo-alteracoes"
-      },
-      "error": null
-    },
-    {
-      "id": "05aac804-a315-4fec-97b6-cb935f2dc973",
-      "url": "/problemas/windows-nao-inicia",
-      "scope": "CASO/0xc0000428",
-      "action": "verify_published",
-      "status": "OK",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:02.566Z",
-      "details": {
-        "httpStatus": 200,
-        "schemas": [
-          "Organization",
-          "WebSite",
-          "FAQPage",
-          "TechArticle",
-          "WebPage",
-          "BreadcrumbList",
-          "LocalBusiness",
-          "ProfessionalService",
-          "ComputerRepairService"
-        ],
-        "canonical": "https://otecnicodeinformatica.com.br/problemas/windows-nao-inicia"
-      },
-      "error": null
-    },
-    {
-      "id": "d2043f45-238e-4efd-a710-9c4a66c2dd32",
-      "url": "https://otecnicodeinformatica.com.br/sitemap.xml",
-      "scope": "ONDA-10C",
-      "action": "submit_sitemap",
-      "status": "SUBMITTED",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:02.890Z",
-      "details": {
-        "site": "sc-domain:otecnicodeinformatica.com.br"
-      },
-      "error": null
-    },
-    {
-      "id": "85ab0071-4c29-4fb4-82e1-f8f4e511ab71",
-      "url": "/blog/limpar-arquivos-temporarios-windows",
-      "scope": "10C/0",
-      "action": "submit_indexnow",
-      "status": "SUBMITTED",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:03.353Z",
-      "details": {
-        "httpStatus": 200
-      },
-      "error": null
-    },
-    {
-      "id": "49ea7c09-de95-4b4b-af7e-2bf9202c0fed",
-      "url": "/blog/memoria-ram-insuficiente-sintomas",
-      "scope": "10C/0",
-      "action": "submit_indexnow",
-      "status": "SUBMITTED",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:03.353Z",
-      "details": {
-        "httpStatus": 200
-      },
-      "error": null
-    },
-    {
-      "id": "b58f35ea-8a98-44a2-9377-19365787f51d",
-      "url": "/blog/codigos-de-erro-tela-azul-windows",
-      "scope": "10C/0",
-      "action": "submit_indexnow",
-      "status": "SUBMITTED",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:03.353Z",
-      "details": {
-        "httpStatus": 200
-      },
-      "error": null
-    },
-    {
-      "id": "e9787f6b-f665-4f90-87d0-5702d7baa410",
-      "url": "/blog/testar-memoria-ram-memtest86",
-      "scope": "10C/0",
-      "action": "submit_indexnow",
-      "status": "SUBMITTED",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:03.353Z",
-      "details": {
-        "httpStatus": 200
-      },
-      "error": null
-    },
-    {
-      "id": "703b8459-b1e7-4e36-8101-6e8359f0a80b",
-      "url": "/blog/botao-power-nao-funciona-jump-start-placa-mae",
-      "scope": "10D/1",
-      "action": "submit_indexnow",
-      "status": "SUBMITTED",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:03.353Z",
-      "details": {
-        "httpStatus": 200
-      },
-      "error": null
-    },
-    {
-      "id": "2b585425-7fc5-4b8a-8750-12393cd18d5d",
-      "url": "/blog/curto-circuito-placa-mae-como-identificar",
-      "scope": "10D/1",
-      "action": "submit_indexnow",
-      "status": "SUBMITTED",
-      "source": "cli",
-      "timestamp": "2026-08-31T19:47:03.353Z",
-      "details": {
-        "httpStatus": 200
-      },
-      "error": null
-    },
     {
       "id": "0371de40-a34c-4bd9-ba97-29d0431bec24",
       "url": "/blog/bios-corrompida-reset-cmos-atualizacao",
@@ -18602,7 +18247,2857 @@
         "httpStatus": 400
       },
       "error": null
+    },
+    {
+      "id": "cbf4eae1-db75-485a-87eb-107b8ff93f72",
+      "url": "/blog/limpar-arquivos-temporarios-windows",
+      "scope": "10C/0",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:30.160Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/limpar-arquivos-temporarios-windows"
+      },
+      "error": null
+    },
+    {
+      "id": "4ba32768-8a70-4778-a424-71a3075a0fe9",
+      "url": "/blog/memoria-ram-insuficiente-sintomas",
+      "scope": "10C/0",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:30.475Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/memoria-ram-insuficiente-sintomas"
+      },
+      "error": null
+    },
+    {
+      "id": "464f4b61-fd52-4872-99d0-0f2d1973ac49",
+      "url": "/blog/codigos-de-erro-tela-azul-windows",
+      "scope": "10C/0",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:30.767Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/codigos-de-erro-tela-azul-windows"
+      },
+      "error": null
+    },
+    {
+      "id": "844e10fa-0dfd-4ff8-9cce-ca6548554e03",
+      "url": "/blog/testar-memoria-ram-memtest86",
+      "scope": "10C/0",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:30.820Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/testar-memoria-ram-memtest86"
+      },
+      "error": null
+    },
+    {
+      "id": "545c09d3-3353-461d-b6f5-b4818942ba75",
+      "url": "/blog/botao-power-nao-funciona-jump-start-placa-mae",
+      "scope": "10D/1",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:31.074Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/botao-power-nao-funciona-jump-start-placa-mae"
+      },
+      "error": null
+    },
+    {
+      "id": "b434982a-562a-4f61-8952-d0769d4e3d96",
+      "url": "/blog/curto-circuito-placa-mae-como-identificar",
+      "scope": "10D/1",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:31.344Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/curto-circuito-placa-mae-como-identificar"
+      },
+      "error": null
+    },
+    {
+      "id": "d1f12a54-8bf9-47c5-8be2-c0e78ff3db83",
+      "url": "/blog/bios-corrompida-reset-cmos-atualizacao",
+      "scope": "10D/1",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:31.608Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/bios-corrompida-reset-cmos-atualizacao"
+      },
+      "error": null
+    },
+    {
+      "id": "e20e1edd-f5a6-44b7-9997-4368ff50f980",
+      "url": "/blog/internet-lenta-provedor-ou-roteador",
+      "scope": "10C/2",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:31.875Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/internet-lenta-provedor-ou-roteador"
+      },
+      "error": null
+    },
+    {
+      "id": "a6de2e9d-3dde-49fb-8cd5-59a4c6586874",
+      "url": "/blog/impressora-offline-como-resolver",
+      "scope": "10C/2",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:32.180Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/impressora-offline-como-resolver"
+      },
+      "error": null
+    },
+    {
+      "id": "2bea550b-e8ce-43bb-8048-a74d774441f2",
+      "url": "/blog/fila-de-impressao-travada-spooler-windows",
+      "scope": "10C/2",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:32.463Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/fila-de-impressao-travada-spooler-windows"
+      },
+      "error": null
+    },
+    {
+      "id": "86f33d73-c000-4421-84d2-3da10ae83c5b",
+      "url": "/blog/hd-nao-e-reconhecido-na-bios-o-que-fazer",
+      "scope": "10C/3",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:32.584Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/hd-nao-e-reconhecido-na-bios-o-que-fazer"
+      },
+      "error": null
+    },
+    {
+      "id": "41722934-5323-483a-955e-fe445fca749e",
+      "url": "/blog/ssd-nvme-nao-aparece-no-gerenciador-de-discos",
+      "scope": "10C/3",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:32.648Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/ssd-nvme-nao-aparece-no-gerenciador-de-discos"
+      },
+      "error": null
+    },
+    {
+      "id": "75b552e5-d268-47f0-ba3a-40090ce95f26",
+      "url": "/blog/disco-com-setores-defeituosos-smart-o-que-fazer",
+      "scope": "10C/3",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:32.919Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/disco-com-setores-defeituosos-smart-o-que-fazer"
+      },
+      "error": null
+    },
+    {
+      "id": "ec8fdbe6-1adf-45b2-b016-6111b47e7631",
+      "url": "/blog/computador-sem-som-o-que-verificar",
+      "scope": "10C/3",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:33.192Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/computador-sem-som-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "3bb122cc-100f-4ee2-ad3d-9f304da388d1",
+      "url": "/blog/fone-de-ouvido-nao-e-reconhecido-no-pc",
+      "scope": "10C/3",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:33.329Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/fone-de-ouvido-nao-e-reconhecido-no-pc"
+      },
+      "error": null
+    },
+    {
+      "id": "7f944b75-1ff5-4c4d-b41e-0fc43c41cb4b",
+      "url": "/blog/servico-de-audio-do-windows-nao-esta-em-execucao",
+      "scope": "10C/3",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:33.392Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/servico-de-audio-do-windows-nao-esta-em-execucao"
+      },
+      "error": null
+    },
+    {
+      "id": "94abd571-13c1-4e00-86e2-ea68b2252835",
+      "url": "/blog/webcam-nao-funciona-o-que-verificar",
+      "scope": "10C/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:33.724Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/webcam-nao-funciona-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "cc67ced1-6e87-4383-bc1e-a5e9b237eddd",
+      "url": "/blog/permissoes-de-camera-no-windows",
+      "scope": "10C/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:33.837Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/permissoes-de-camera-no-windows"
+      },
+      "error": null
+    },
+    {
+      "id": "98b8103b-9ca9-44f4-a74d-b5317093d332",
+      "url": "/blog/webcam-usb-nao-e-detectada",
+      "scope": "10C/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:34.091Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/webcam-usb-nao-e-detectada"
+      },
+      "error": null
+    },
+    {
+      "id": "bd65098f-cad7-4ac1-bc16-8f0a88e6ffda",
+      "url": "/blog/windows-update-nao-funciona-o-que-verificar",
+      "scope": "10C/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:34.157Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/windows-update-nao-funciona-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "c06e53eb-8686-420c-a389-0e023f779123",
+      "url": "/blog/limpar-cache-do-windows-update-softwaredistribution",
+      "scope": "10C/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:34.487Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/limpar-cache-do-windows-update-softwaredistribution"
+      },
+      "error": null
+    },
+    {
+      "id": "39614133-219e-4458-8687-c53e1fa27dfe",
+      "url": "/blog/windows-update-travado-desfazendo-alteracoes",
+      "scope": "10C/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:34.540Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/windows-update-travado-desfazendo-alteracoes"
+      },
+      "error": null
+    },
+    {
+      "id": "9ed0de3f-cb21-4f40-84e2-074b3ce4f6ea",
+      "url": "/blog/boot-uefi-ou-legacy-como-identificar",
+      "scope": "11A/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:34.621Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/boot-uefi-ou-legacy-como-identificar"
+      },
+      "error": null
+    },
+    {
+      "id": "524c22cc-4210-448d-9e59-17b41cc32d8a",
+      "url": "/blog/ordem-de-boot-na-bios-como-configurar",
+      "scope": "11A/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:34.680Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/ordem-de-boot-na-bios-como-configurar"
+      },
+      "error": null
+    },
+    {
+      "id": "347443cb-d09f-4ef3-91fb-d03d6216b052",
+      "url": "/blog/windows-reparo-automatico-em-loop",
+      "scope": "11A/4",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:34.757Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/windows-reparo-automatico-em-loop"
+      },
+      "error": null
+    },
+    {
+      "id": "3bc8af70-30b0-4f61-a6f9-f900b734db89",
+      "url": "/blog/manutencao-preventiva-de-computador-guia-completo",
+      "scope": "11A/5",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:34.819Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/manutencao-preventiva-de-computador-guia-completo"
+      },
+      "error": null
+    },
+    {
+      "id": "acf7e0fd-c3c6-4cca-9916-ed6b56b16869",
+      "url": "/blog/dispositivo-usb-nao-reconhecido-o-que-fazer",
+      "scope": "11A/5",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.219Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/dispositivo-usb-nao-reconhecido-o-que-fazer"
+      },
+      "error": null
+    },
+    {
+      "id": "8db95395-b54f-4d2c-989f-aec387b40a17",
+      "url": "/blog/como-testar-restauracao-de-backup",
+      "scope": "11A/5",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.292Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-testar-restauracao-de-backup"
+      },
+      "error": null
+    },
+    {
+      "id": "5a888048-5e9b-48e3-a811-1bc495e90d0a",
+      "url": "/blog/como-monitorar-temperatura-do-computador",
+      "scope": "11A/6",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.369Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-monitorar-temperatura-do-computador"
+      },
+      "error": null
+    },
+    {
+      "id": "b549ef12-b0b8-4dc0-8444-6c67836d2d18",
+      "url": "/blog/pendrive-somente-leitura-protegido-contra-gravacao",
+      "scope": "11A/6",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.432Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/pendrive-somente-leitura-protegido-contra-gravacao"
+      },
+      "error": null
+    },
+    {
+      "id": "59cb6e90-78cd-4103-8fe6-589ec20997df",
+      "url": "/blog/historico-de-arquivos-windows-como-configurar",
+      "scope": "11A/6",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.692Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/historico-de-arquivos-windows-como-configurar"
+      },
+      "error": null
+    },
+    {
+      "id": "45721d3a-e6b3-4aaf-82e9-6eb209b88e13",
+      "url": "/blog/monitor-sem-sinal-o-que-verificar",
+      "scope": "11A/7",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.747Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/monitor-sem-sinal-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "abbb571a-ae33-4579-b01f-1a2684ff1759",
+      "url": "/blog/bateria-de-notebook-nao-carrega-o-que-verificar",
+      "scope": "11A/7",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.835Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/bateria-de-notebook-nao-carrega-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "1c2fdd29-1417-4c52-8f53-929b9569b34b",
+      "url": "/blog/como-migrar-arquivos-para-um-computador-novo",
+      "scope": "11A/7",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.888Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-migrar-arquivos-para-um-computador-novo"
+      },
+      "error": null
+    },
+    {
+      "id": "03fa9b3c-b4f4-4c1c-b2e7-afa243f9ba8a",
+      "url": "/blog/teclado-de-notebook-nao-funciona-o-que-verificar",
+      "scope": "11A/8",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.932Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/teclado-de-notebook-nao-funciona-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "bbb4a257-6415-4395-a25b-374b13f8ec5d",
+      "url": "/blog/computador-desliga-sozinho-o-que-verificar",
+      "scope": "11A/8",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:35.980Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/computador-desliga-sozinho-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "9eb7deba-571f-4072-bce9-c6363147ce58",
+      "url": "/blog/computador-nao-conecta-na-internet-por-cabo",
+      "scope": "11A/8",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.034Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/computador-nao-conecta-na-internet-por-cabo"
+      },
+      "error": null
+    },
+    {
+      "id": "dcfb7a44-cc0d-46d8-a838-e337b93d7437",
+      "url": "/blog/ventoinha-do-computador-fazendo-barulho-o-que-verificar",
+      "scope": "11A/8",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.119Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/ventoinha-do-computador-fazendo-barulho-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "0b80f7c8-2d65-408b-bbd5-a521fd279b93",
+      "url": "/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar",
+      "scope": "11A/8",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.171Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar"
+      },
+      "error": null
+    },
+    {
+      "id": "ccb26b02-9ece-4018-926f-4ccba75b2691",
+      "url": "/blog/arquivo-corrompido-nao-abre-o-que-fazer",
+      "scope": "11A/8",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.238Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/arquivo-corrompido-nao-abre-o-que-fazer"
+      },
+      "error": null
+    },
+    {
+      "id": "cb6e2ec5-f6d2-47c3-a513-5cadfd9a7d89",
+      "url": "/blog/como-configurar-2fa-em-tudo",
+      "scope": "11A/9",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.323Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-2fa-em-tudo"
+      },
+      "error": null
+    },
+    {
+      "id": "29bffe74-a633-42a6-a5da-9c5d20f5462a",
+      "url": "/blog/como-proteger-rede-wifi-empresa",
+      "scope": "11A/9",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.392Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-proteger-rede-wifi-empresa"
+      },
+      "error": null
+    },
+    {
+      "id": "378dc33d-2ff3-439f-898a-6675a9cad7aa",
+      "url": "/blog/como-configurar-firewall-pfsense",
+      "scope": "11A/9",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.445Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-firewall-pfsense"
+      },
+      "error": null
+    },
+    {
+      "id": "6529cd99-c663-4fc5-a078-c0d960a15b58",
+      "url": "/blog/como-configurar-active-directory",
+      "scope": "11A/9",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.506Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-active-directory"
+      },
+      "error": null
+    },
+    {
+      "id": "9e3249ec-9b4b-46fd-a19d-d6cb0077685c",
+      "url": "/blog/como-deixar-celular-android-mais-rapido",
+      "scope": "11A/9",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.553Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-deixar-celular-android-mais-rapido"
+      },
+      "error": null
+    },
+    {
+      "id": "0fdb6325-9616-4ae4-850c-9c8e17cafdec",
+      "url": "/blog/como-configurar-repetidor-wifi",
+      "scope": "11A/10",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.621Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-repetidor-wifi"
+      },
+      "error": null
+    },
+    {
+      "id": "4e5a2899-f71e-49d4-a659-ad12137e0b76",
+      "url": "/blog/trocar-windows-por-linux-vale-a-pena",
+      "scope": "11A/10",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.685Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/trocar-windows-por-linux-vale-a-pena"
+      },
+      "error": null
+    },
+    {
+      "id": "f418ab92-df2f-4116-8577-9c6462be2863",
+      "url": "/blog/erros-comuns-upgrade-computador",
+      "scope": "11A/10",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.735Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/erros-comuns-upgrade-computador"
+      },
+      "error": null
+    },
+    {
+      "id": "06978a97-3140-4f30-b7ab-cbc69c2176cf",
+      "url": "/blog/como-configurar-vpn-empresarial",
+      "scope": "11A/10",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.800Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-vpn-empresarial"
+      },
+      "error": null
+    },
+    {
+      "id": "a7d13243-7bfc-4b01-9f04-2eafdcff3695",
+      "url": "/blog/como-recuperar-conta-hackeada",
+      "scope": "11A/10",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.851Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-recuperar-conta-hackeada"
+      },
+      "error": null
+    },
+    {
+      "id": "b8745a02-7496-45d3-b419-06c44773fff7",
+      "url": "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+      "scope": "11A/11",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.901Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-deixar-windows-11-mais-rapido-iniciantes"
+      },
+      "error": null
+    },
+    {
+      "id": "e07af416-debc-4b8b-9357-8a4fc213141a",
+      "url": "/blog/como-fazer-backup-fotos-windows-iniciantes",
+      "scope": "11A/11",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:36.967Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-fazer-backup-fotos-windows-iniciantes"
+      },
+      "error": null
+    },
+    {
+      "id": "03a46512-62d8-423d-9375-4e513bfc38aa",
+      "url": "/blog/como-atualizar-windows-corretamente",
+      "scope": "11A/11",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.016Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-atualizar-windows-corretamente"
+      },
+      "error": null
+    },
+    {
+      "id": "e6b6e927-3c14-4b72-b1d2-f9a00a4ada2a",
+      "url": "/blog/como-recuperar-arquivos-apagados-windows",
+      "scope": "11A/11",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.077Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-recuperar-arquivos-apagados-windows"
+      },
+      "error": null
+    },
+    {
+      "id": "62ea4bd5-da25-49f4-8574-119c40571ed7",
+      "url": "/blog/como-fazer-teste-velocidade-internet",
+      "scope": "11A/11",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.135Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-fazer-teste-velocidade-internet"
+      },
+      "error": null
+    },
+    {
+      "id": "ce63072c-0113-49b1-a1bd-6c3b5ce10580",
+      "url": "/blog/como-resetar-senha-windows",
+      "scope": "11A/12",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.201Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-resetar-senha-windows"
+      },
+      "error": null
+    },
+    {
+      "id": "600f2d7b-7185-4bf9-bb92-58adbab365fd",
+      "url": "/blog/como-organizar-arquivos-windows-iniciantes",
+      "scope": "11A/12",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.289Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-organizar-arquivos-windows-iniciantes"
+      },
+      "error": null
+    },
+    {
+      "id": "41a0a7ae-ba56-427a-a46c-1a3253ba57c3",
+      "url": "/blog/como-trocar-senha-wifi",
+      "scope": "11A/12",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.344Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-trocar-senha-wifi"
+      },
+      "error": null
+    },
+    {
+      "id": "34905b9d-fb99-441c-874c-65de6d11db5e",
+      "url": "/blog/como-configurar-bios-uefi-corretamente",
+      "scope": "11A/13",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.406Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-bios-uefi-corretamente"
+      },
+      "error": null
+    },
+    {
+      "id": "310acaf8-7cbc-405c-b45a-73e23a837ec9",
+      "url": "/blog/como-configurar-servidor-de-arquivos",
+      "scope": "11A/13",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.461Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-servidor-de-arquivos"
+      },
+      "error": null
+    },
+    {
+      "id": "fe6896cd-0a7a-4925-8565-99df86732f74",
+      "url": "/blog/como-configurar-firewall-ufw-linux",
+      "scope": "11A/13",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.512Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-firewall-ufw-linux"
+      },
+      "error": null
+    },
+    {
+      "id": "9d67d257-45bb-4ce9-944a-d70e6056da20",
+      "url": "/blog/como-fazer-backup-na-nuvem",
+      "scope": "11A/14",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.560Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-fazer-backup-na-nuvem"
+      },
+      "error": null
+    },
+    {
+      "id": "6b541488-8599-40e1-bd88-4d308322c53b",
+      "url": "/blog/wifi-caindo-toda-hora",
+      "scope": "11A/15",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.632Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/wifi-caindo-toda-hora"
+      },
+      "error": null
+    },
+    {
+      "id": "caf4b555-36f2-42fd-a35e-cb1900959d8b",
+      "url": "/blog/pc-nao-liga-o-que-fazer",
+      "scope": "11A/16",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.680Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/pc-nao-liga-o-que-fazer"
+      },
+      "error": null
+    },
+    {
+      "id": "857a1b61-1f11-4db0-9fe9-d87a0c9f1f85",
+      "url": "/blog/ssd-nao-aparece-no-instalador-do-windows",
+      "scope": "11A/17",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.738Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/ssd-nao-aparece-no-instalador-do-windows"
+      },
+      "error": null
+    },
+    {
+      "id": "3aa5170a-e2db-435f-a7c5-281749b64add",
+      "url": "/blog/como-instalar-ubuntu-do-zero",
+      "scope": "11A/18",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.790Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-instalar-ubuntu-do-zero"
+      },
+      "error": null
+    },
+    {
+      "id": "4564bacb-0f01-46b1-9d5f-5c2cae5de6dd",
+      "url": "/blog/como-usar-rsync-backup-linux",
+      "scope": "11A/19",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.841Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-usar-rsync-backup-linux"
+      },
+      "error": null
+    },
+    {
+      "id": "11c0fb4d-e247-45df-9399-9642057126f6",
+      "url": "/blog/como-configurar-ssh-seguro-linux",
+      "scope": "11A/20",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.909Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-configurar-ssh-seguro-linux"
+      },
+      "error": null
+    },
+    {
+      "id": "82599756-418d-4e1b-9264-73c34ffb38f7",
+      "url": "/blog/como-gerenciar-pacotes-apt-dnf-linux",
+      "scope": "11A/21",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:37.984Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/como-gerenciar-pacotes-apt-dnf-linux"
+      },
+      "error": null
+    },
+    {
+      "id": "01e0ca64-57c9-4213-a998-6edacd65ab14",
+      "url": "/blog/comandos-linux-essenciais-iniciantes",
+      "scope": "11A/22",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.033Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "BlogPosting",
+          "Article",
+          "TechArticle",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService",
+          "ItemList",
+          "FAQPage"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/blog/comandos-linux-essenciais-iniciantes"
+      },
+      "error": null
+    },
+    {
+      "id": "a4cbb75c-49e4-43a3-a5eb-9ec1d38b9656",
+      "url": "/problemas/windows-nao-inicia",
+      "scope": "CASO/0xc0000428",
+      "action": "verify_published",
+      "status": "OK",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.136Z",
+      "details": {
+        "httpStatus": 200,
+        "schemas": [
+          "Organization",
+          "WebSite",
+          "ImageObject",
+          "FAQPage",
+          "TechArticle",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "ProfessionalService",
+          "ComputerRepairService"
+        ],
+        "canonical": "https://otecnicodeinformatica.com.br/problemas/windows-nao-inicia"
+      },
+      "error": null
+    },
+    {
+      "id": "b8d31861-dffc-4468-9569-576f05492345",
+      "url": "https://otecnicodeinformatica.com.br/sitemap.xml",
+      "scope": "ONDA-10C",
+      "action": "submit_sitemap",
+      "status": "PENDING_CONFIG",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.136Z",
+      "details": {},
+      "error": "Error: Credenciais ausentes: defina LOVABLE_API_KEY e GOOGLE_SEARCH_CONSOLE_API_KEY."
+    },
+    {
+      "id": "8c015356-ea9a-439e-a346-d3710f98aeb2",
+      "url": "/blog/limpar-arquivos-temporarios-windows",
+      "scope": "10C/0",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "9ca1932d-828e-4995-bd56-88aed53198b5",
+      "url": "/blog/memoria-ram-insuficiente-sintomas",
+      "scope": "10C/0",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "a9fa550d-d54a-4248-b716-0783b3003dd3",
+      "url": "/blog/codigos-de-erro-tela-azul-windows",
+      "scope": "10C/0",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "063d4c45-bd4a-4480-8f70-c3954d6c2144",
+      "url": "/blog/testar-memoria-ram-memtest86",
+      "scope": "10C/0",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "9bb060ac-8dc2-4cc8-9f78-172f397f516d",
+      "url": "/blog/botao-power-nao-funciona-jump-start-placa-mae",
+      "scope": "10D/1",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "1dd82186-4227-4188-a78c-5e911c8bcc9b",
+      "url": "/blog/curto-circuito-placa-mae-como-identificar",
+      "scope": "10D/1",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "f9baa805-a079-437e-9832-4eee8abc9bc3",
+      "url": "/blog/bios-corrompida-reset-cmos-atualizacao",
+      "scope": "10D/1",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "e4b55a36-6ec3-4bd1-938c-c342c75406a6",
+      "url": "/blog/internet-lenta-provedor-ou-roteador",
+      "scope": "10C/2",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "36ce9dc4-6bfe-4ab5-be68-0272e55a7c62",
+      "url": "/blog/impressora-offline-como-resolver",
+      "scope": "10C/2",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "fa737721-a0b3-4f35-b0f4-b82b3519099a",
+      "url": "/blog/fila-de-impressao-travada-spooler-windows",
+      "scope": "10C/2",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "ed804d63-aad2-4a79-b053-9b7a2584377b",
+      "url": "/blog/hd-nao-e-reconhecido-na-bios-o-que-fazer",
+      "scope": "10C/3",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "e0435192-06d4-4d45-96f4-7236c560b660",
+      "url": "/blog/ssd-nvme-nao-aparece-no-gerenciador-de-discos",
+      "scope": "10C/3",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "6a8bdab5-7cfb-4dd0-aa41-00e3591b32bd",
+      "url": "/blog/disco-com-setores-defeituosos-smart-o-que-fazer",
+      "scope": "10C/3",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "8e0ef57b-13cb-4a9d-b6a7-592cbe591279",
+      "url": "/blog/computador-sem-som-o-que-verificar",
+      "scope": "10C/3",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "93dcab0c-942e-4783-8d0d-0a5101816dcb",
+      "url": "/blog/fone-de-ouvido-nao-e-reconhecido-no-pc",
+      "scope": "10C/3",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "3285ff42-0c14-412e-8e63-90e8f9db2dfa",
+      "url": "/blog/servico-de-audio-do-windows-nao-esta-em-execucao",
+      "scope": "10C/3",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "c067ba85-fd1e-4c10-99fe-89ce0bb89a8e",
+      "url": "/blog/webcam-nao-funciona-o-que-verificar",
+      "scope": "10C/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "e098b8c3-3f8e-46d7-8304-7ba840a04b2f",
+      "url": "/blog/permissoes-de-camera-no-windows",
+      "scope": "10C/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "cc27a23f-7449-412b-b529-a25168703ec1",
+      "url": "/blog/webcam-usb-nao-e-detectada",
+      "scope": "10C/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "a5b2acdd-1d39-4d26-b09f-c69f10fe7edf",
+      "url": "/blog/windows-update-nao-funciona-o-que-verificar",
+      "scope": "10C/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "d575f7a5-50f6-4723-b813-a94bb9095001",
+      "url": "/blog/limpar-cache-do-windows-update-softwaredistribution",
+      "scope": "10C/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "f028a5e9-91f3-472c-893f-78b4086f4aef",
+      "url": "/blog/windows-update-travado-desfazendo-alteracoes",
+      "scope": "10C/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "6bd2b1f0-0068-4aea-974a-1e6f89a49366",
+      "url": "/blog/boot-uefi-ou-legacy-como-identificar",
+      "scope": "11A/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "761d6f3a-3309-468f-9217-a4e9b8b81628",
+      "url": "/blog/ordem-de-boot-na-bios-como-configurar",
+      "scope": "11A/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "ee800dde-7483-4d2f-822c-7326661c66ec",
+      "url": "/blog/windows-reparo-automatico-em-loop",
+      "scope": "11A/4",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "e0ae8f6f-c403-4594-b34c-2d6d375f65a5",
+      "url": "/blog/manutencao-preventiva-de-computador-guia-completo",
+      "scope": "11A/5",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "1f5c23b8-9df5-4e97-a528-70a60a95aab6",
+      "url": "/blog/dispositivo-usb-nao-reconhecido-o-que-fazer",
+      "scope": "11A/5",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "3b476f36-1720-4cab-a13d-09f4a497da65",
+      "url": "/blog/como-testar-restauracao-de-backup",
+      "scope": "11A/5",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "449bb0ea-b6a6-4553-a8a9-859ac5053875",
+      "url": "/blog/como-monitorar-temperatura-do-computador",
+      "scope": "11A/6",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "c1fcbf58-d354-4a95-a3a9-ac1fbdb1653d",
+      "url": "/blog/pendrive-somente-leitura-protegido-contra-gravacao",
+      "scope": "11A/6",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "1d8fa76b-51ae-4668-bc31-d3517e9cb40d",
+      "url": "/blog/historico-de-arquivos-windows-como-configurar",
+      "scope": "11A/6",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "73dd9a9c-dcbc-4834-a5aa-2274175e8647",
+      "url": "/blog/monitor-sem-sinal-o-que-verificar",
+      "scope": "11A/7",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "5274d789-22b3-486a-a16e-9c5a7fafe9f8",
+      "url": "/blog/bateria-de-notebook-nao-carrega-o-que-verificar",
+      "scope": "11A/7",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "0899f721-8d3a-4dcd-b7f4-e811bcf236a7",
+      "url": "/blog/como-migrar-arquivos-para-um-computador-novo",
+      "scope": "11A/7",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "00576ba3-f718-4e00-90f2-8833045bcb32",
+      "url": "/blog/teclado-de-notebook-nao-funciona-o-que-verificar",
+      "scope": "11A/8",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "f8ae68ac-93dc-4a1e-bbad-b66c59dc7551",
+      "url": "/blog/computador-desliga-sozinho-o-que-verificar",
+      "scope": "11A/8",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "e861f7f7-eebf-45d9-b06f-801d24a83f7e",
+      "url": "/blog/computador-nao-conecta-na-internet-por-cabo",
+      "scope": "11A/8",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "ae07f574-4ecc-474a-b1e7-a56feeb338b9",
+      "url": "/blog/ventoinha-do-computador-fazendo-barulho-o-que-verificar",
+      "scope": "11A/8",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "d4b01a20-6fc7-4667-902c-2c0c592909c3",
+      "url": "/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar",
+      "scope": "11A/8",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "0f6a2e50-c813-4244-baa4-970ff7ce14c8",
+      "url": "/blog/arquivo-corrompido-nao-abre-o-que-fazer",
+      "scope": "11A/8",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "d9a2401f-0975-4a33-a9fe-914f9969bb3d",
+      "url": "/blog/como-configurar-2fa-em-tudo",
+      "scope": "11A/9",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "e0610c74-190e-476a-82db-3566726320a2",
+      "url": "/blog/como-proteger-rede-wifi-empresa",
+      "scope": "11A/9",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "0fc85a77-81db-42b0-be6e-3d188a0f329c",
+      "url": "/blog/como-configurar-firewall-pfsense",
+      "scope": "11A/9",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "d89a8adb-f218-45be-8303-c7ca5abef812",
+      "url": "/blog/como-configurar-active-directory",
+      "scope": "11A/9",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "c4592de0-8f3a-4cb2-9beb-04acfce9e753",
+      "url": "/blog/como-deixar-celular-android-mais-rapido",
+      "scope": "11A/9",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "9b183dad-ce5f-4bbe-9ef0-3f482c37168e",
+      "url": "/blog/como-configurar-repetidor-wifi",
+      "scope": "11A/10",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "11533d55-6b47-45df-b0ba-1af409706974",
+      "url": "/blog/trocar-windows-por-linux-vale-a-pena",
+      "scope": "11A/10",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "98150503-92a2-4ea7-93c8-5132804d8b42",
+      "url": "/blog/erros-comuns-upgrade-computador",
+      "scope": "11A/10",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "1169aa33-53e4-4da1-86dc-b14d28c2f028",
+      "url": "/blog/como-configurar-vpn-empresarial",
+      "scope": "11A/10",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "653d40c1-bae4-47e0-a2b1-d33e5496a0d6",
+      "url": "/blog/como-recuperar-conta-hackeada",
+      "scope": "11A/10",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "978dec17-0282-41a9-adf8-c417304c5a93",
+      "url": "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+      "scope": "11A/11",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "2e6a3862-5bec-4ac1-821a-a4f6b52d27b5",
+      "url": "/blog/como-fazer-backup-fotos-windows-iniciantes",
+      "scope": "11A/11",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "911d0dce-1f48-42d1-b2b4-ea2388da6b6b",
+      "url": "/blog/como-atualizar-windows-corretamente",
+      "scope": "11A/11",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "54770f2d-1ba2-49c1-9a51-7a09f6faa605",
+      "url": "/blog/como-recuperar-arquivos-apagados-windows",
+      "scope": "11A/11",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "4960940d-6c2a-4358-bd2c-a246963fe21a",
+      "url": "/blog/como-fazer-teste-velocidade-internet",
+      "scope": "11A/11",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "2a9434a9-0a54-44a7-b149-a8a00273cfab",
+      "url": "/blog/como-resetar-senha-windows",
+      "scope": "11A/12",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "5af2d4ae-ee6c-4e62-b974-869dbdd2a678",
+      "url": "/blog/como-organizar-arquivos-windows-iniciantes",
+      "scope": "11A/12",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "a94ddf7c-a322-4daa-acf3-9442b04f1b7b",
+      "url": "/blog/como-trocar-senha-wifi",
+      "scope": "11A/12",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "6d197071-7656-432f-a9b6-e59661bd7ffc",
+      "url": "/blog/como-configurar-bios-uefi-corretamente",
+      "scope": "11A/13",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "c7824dfd-1a91-420a-a603-4397d1a1c76e",
+      "url": "/blog/como-configurar-servidor-de-arquivos",
+      "scope": "11A/13",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "1cf32c5b-734a-41a2-b12b-6a262f5fe6e9",
+      "url": "/blog/como-configurar-firewall-ufw-linux",
+      "scope": "11A/13",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "d3e5bd85-ef4c-4a4a-8986-e72da17f7acf",
+      "url": "/blog/como-fazer-backup-na-nuvem",
+      "scope": "11A/14",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "a1b388c8-4d47-4bcc-a686-583199b35fda",
+      "url": "/blog/wifi-caindo-toda-hora",
+      "scope": "11A/15",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "a8f7b8f9-58c0-4ab6-a2f7-b40ae54eb27a",
+      "url": "/blog/pc-nao-liga-o-que-fazer",
+      "scope": "11A/16",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "f76efde9-679e-43f0-b34f-2b41e20c1e07",
+      "url": "/blog/ssd-nao-aparece-no-instalador-do-windows",
+      "scope": "11A/17",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "f312fdb6-f065-4e96-82a6-453cc42abb1a",
+      "url": "/blog/como-instalar-ubuntu-do-zero",
+      "scope": "11A/18",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "0f47ace4-bb88-4a71-a70c-a3b3d6699afc",
+      "url": "/blog/como-usar-rsync-backup-linux",
+      "scope": "11A/19",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "89bb47ea-8169-49d5-8959-83d039ddd98b",
+      "url": "/blog/como-configurar-ssh-seguro-linux",
+      "scope": "11A/20",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "420c21f7-00da-49f3-8ff7-294519d7de45",
+      "url": "/blog/como-gerenciar-pacotes-apt-dnf-linux",
+      "scope": "11A/21",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "25a31803-9531-4e56-ad2b-0e65e40a8953",
+      "url": "/blog/comandos-linux-essenciais-iniciantes",
+      "scope": "11A/22",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
+    },
+    {
+      "id": "c2a3e921-5f40-4fd8-a42e-f1434609c6b2",
+      "url": "/problemas/windows-nao-inicia",
+      "scope": "CASO/0xc0000428",
+      "action": "submit_indexnow",
+      "status": "FAIL",
+      "source": "ci:github-actions",
+      "timestamp": "2026-12-04T15:52:38.231Z",
+      "details": {
+        "httpStatus": 400
+      },
+      "error": null
     }
   ],
-  "verdictsAtualizadoEm": "2026-12-02T04:20:05.939Z"
+  "verdictsAtualizadoEm": "2026-12-04T15:52:38.716Z"
 }

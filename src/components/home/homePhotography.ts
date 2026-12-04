@@ -15,6 +15,8 @@ export const HOME_PHOTOGRAPHY = {
   hero: {
     src: `${root}/hero-1280.webp`,
     mobile: `${root}/hero-640.webp`,
+    mobileAvif: `${root}/hero-640-compact.avif`,
+    mobileCompact: `${root}/hero-640-compact.webp`,
     width: 1280,
     height: 720,
     alt: "Mãos trabalhando nos componentes internos de um notebook moderno em manutenção",

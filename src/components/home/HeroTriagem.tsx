@@ -165,23 +165,23 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
           </header>
 
           <figure className="oti-home-premium__scene">
-            {/* Art direction by viewport rather than DPR: mobile Lighthouse must
-                not download the 1280px variant on a 390px screen. */}
-            <link
-              rel="preload"
-              as="image"
-              href={photo.mobile}
-              media="(max-width: 1023px)"
-              fetchPriority="high"
-            />
-            <link
-              rel="preload"
-              as="image"
-              href={photo.src}
-              media="(min-width: 1024px)"
-              fetchPriority="high"
-            />
             <picture>
+              {/* Recorte móvel correspondente à área pintada; tablets e
+                  desktop mantêm o enquadramento de 16:9. */}
+              <source
+                media="(max-width: 719px)"
+                srcSet={photo.mobileAvif}
+                type="image/avif"
+                width={640}
+                height={264}
+              />
+              <source
+                media="(max-width: 719px)"
+                srcSet={photo.mobileCompact}
+                type="image/webp"
+                width={640}
+                height={264}
+              />
               <source
                 media="(max-width: 1023px)"
                 srcSet={photo.mobile}
@@ -194,7 +194,7 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
                 height={photo.height}
                 loading="eager"
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
               />
             </picture>
             <figcaption className="oti-home-premium__caption">

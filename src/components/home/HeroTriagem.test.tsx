@@ -216,7 +216,10 @@ describe("Home Premium — local-first Hero", () => {
     expect(offer).toBeGreaterThan(-1);
     expect(scene).toBeGreaterThan(offer);
     expect(editor).toBeGreaterThan(scene);
+    expect(html).toContain("/fotos/home-2026/hero-640-compact.avif");
+    expect(html).toContain("/fotos/home-2026/hero-640-compact.webp");
     expect(html).toContain("/fotos/home-2026/hero-640.webp");
+    expect(html).toContain('decoding="sync"');
     expect(html).toContain("/fotos/home-2026/hero-1280.webp");
     expect(html).toContain(
       "https://unsplash.com/photos/a-man-is-working-on-a-laptop-with-a-screwdriver-BaYXhLMxkBI",
