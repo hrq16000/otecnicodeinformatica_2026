@@ -190,6 +190,8 @@ auditoria.veredito = (() => {
   if (e.includes("FAIL") || e.includes("SCHEMA_REGRESSION")) return "BLOQUEADO";
   if (e.includes("WARN")) return "ATENCAO";
   if (e.every((x) => x === "UNKNOWN")) return "SEM_DADOS";
+  // Fonte parcial não comprova saúde integral, mesmo se os demais KPIs passarem.
+  if (e.includes("UNKNOWN")) return "ATENCAO";
   return "SAUDAVEL";
 })();
 

@@ -1,15 +1,16 @@
 name: Auditoria editorial 10C (periódica)
 
 # Roda a auditoria consolidada, gera o delta contra a execução anterior e
-# dispara alertas de regressão. Só escreve em reports/ e docs/ — nunca cria
-# URL, nunca publica conteúdo, nunca altera src/ ou public/.
+# dispara alertas de regressão. Grava relatórios e seus espelhos JSON
+# existentes; não cria URLs nem altera conteúdo editorial ou código.
 on:
   schedule:
     - cron: "20 6 * * 1" # segunda-feira, 06:20 UTC
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  actions: read
 
 concurrency:
   group: editorial-audit-10c
@@ -46,6 +47,30 @@ jobs:
         continue-on-error: true
         run: npm run check:onda-11-gate
 
+      - name: Restaurar histórico da última auditoria bem-sucedida
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p reports/editorial/10c/history
+          if [ -d public/editorial/10c/history ]; then
+            find public/editorial/10c/history -maxdepth 1 -type f -name '*.json' -exec cp {} reports/editorial/10c/history/ \;
+          fi
+          previous_run=$(gh run list --workflow editorial-audit-10c.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$previous_run" ]; then
+            previous_dir="$RUNNER_TEMP/previous-10c"
+            if gh run download "$previous_run" --name auditoria-editorial-10c --dir "$previous_dir"; then
+              previous_reports="$previous_dir/reports/editorial/10c"
+              if [ -d "$previous_reports/history" ]; then
+                find "$previous_reports/history" -maxdepth 1 -type f -name '*.json' -exec cp {} reports/editorial/10c/history/ \;
+              fi
+              if [ -f "$previous_reports/alert-dedupe-state.json" ]; then
+                cp "$previous_reports/alert-dedupe-state.json" reports/editorial/10c/
+              fi
+            else
+              echo "::warning::Artefato anterior indisponível; usando histórico versionado."
+            fi
+          fi
+
       - name: Auditoria consolidada
         run: npm run audit:editorial-10c
 
@@ -66,17 +91,15 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: npm run alerts:editorial-regression
 
-      - name: Commit dos artefatos (somente reports/ e docs/)
+      - name: Preparar artefatos de auditoria (allowlist explícita)
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports docs public/editorial-audit-history.json public/editorial/10c/history public/editorial-verdicts.json public/editorial/verdicts
-          if git diff --cached --quiet; then
-            echo "Sem variação nos relatórios."
-          else
-            git commit -m "chore(editorial): auditoria 10C periódica [skip ci]"
-            git push
-          fi
+          git add -- docs/relatorio-onda-10c-auditoria-kpis.md docs/relatorio-onda-10c-delta.md docs/onda-11-prioridades.md docs/relatorio-vereditos-indexacao.md
+          git add -- public/editorial-audit-10c.json public/editorial-audit-delta.json public/editorial-audit-history.json public/editorial/10c/history
+          git add -- public/editorial-verdicts.json public/editorial-verdicts-history.json public/editorial/verdicts public/editorial-submissions.json public/editorial-waves-status.json
+          # O histórico e o delta são publicados como artefatos, não por push
+          # direto em main com [skip ci]. A atualização dos espelhos exige PR.
+          git diff --cached --binary > reports/editorial/10c/atualizacao-espelhos.patch
+          git diff --cached --stat
 
       - name: Notificar falha do pipeline
         if: failure()
@@ -91,8 +114,10 @@ jobs:
         if: always()
         with:
           name: auditoria-editorial-10c
+          retention-days: 30
           path: |
             reports/editorial/10c/
+            reports/editorial/11/prioridades.json
             docs/relatorio-onda-10c-auditoria-kpis.md
             docs/relatorio-onda-10c-delta.md
             docs/onda-11-prioridades.md
