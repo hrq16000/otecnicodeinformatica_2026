@@ -14,6 +14,16 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 
+import { publicCredentials } from "./lib/security-public-data.mjs";
+
+// Prevent a privileged key or wrong project from being embedded into Vite.
+try {
+  publicCredentials({ viteOnly: true });
+} catch {
+  console.error("[FAIL] Public Supabase credentials are missing, invalid, privileged, or for another project.");
+  process.exit(1);
+}
+
 const ROOT = process.cwd();
 const DIRS = ["src", "supabase", "scripts"];
 const IGNORAR = new Set(["node_modules", "dist", ".output", ".nitro", "__snapshots__"]);

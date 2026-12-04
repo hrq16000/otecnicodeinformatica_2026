@@ -1,3 +1,4 @@
+import { safeTrackingPath } from "./trackingPrivacy";
 /**
  * ============================================================================
  * RODADA 6 — CONTRATO CENTRAL DE ANALYTICS (SEO → FUNIL → LEAD → RESULTADO)
@@ -275,7 +276,7 @@ const semSentinela = (v: string | undefined) =>
 export function buildRouteContext(pathname?: string): RouteContext {
   const raw =
     pathname ?? (typeof window !== "undefined" ? window.location.pathname : "/");
-  const route = (raw || "/").replace(/\/+$/, "") || "/";
+  const route = safeTrackingPath(raw).replace(/\/+$/, "") || "/";
   const segments = route.split("/").filter(Boolean);
   return {
     route,
