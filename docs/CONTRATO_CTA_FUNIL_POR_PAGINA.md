@@ -36,6 +36,8 @@ Para cada landing/comercial crítica, o E2E deve:
 
 Somente um fallback deliberado e documentado pode usar data-funnel-skip="1". Esse fallback não substitui o CTA primário da página.
 
+**Exceção exclusiva das páginas de erro:** o CTA “Comunicar erro pelo WhatsApp” abre o canal oficial diretamente, sem funil ou navegação interna, também no HTML estático. A mensagem inclui portal, categoria da falha e versão segura quando disponível; não inclui URL visitada, dados pessoais ou stack. O visitante decide quando enviar. Na falha de carregamento, o único outro CTA é tentar novamente. Isso não autoriza bypass em páginas comerciais, Home ou LPs.
+
 ## Proibições
 
 - CTA primário que abre WhatsApp diretamente após hidratação.
