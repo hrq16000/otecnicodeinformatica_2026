@@ -17,6 +17,12 @@
 - **#456 — fluxo editorial de recursos open-source:** HEAD `d5dc033d7e87ac8686f15bb74d24577db4c54e8f`; 2 commits exclusivos, 48 atrás; Security e CI FAILURE. Não integrar sem diagnóstico e conciliação.
 - #460, #429 e #451 permanecem Draft; não ativar runtime nem repetir documentação já incorporada.
 
+## 04/12/2026 — Prova social verificável (issue #650)
+- **Checkpoint:** `OTI-HOME-SOCIAL-PROOF-20261204`; base `7849d4a`; branch `feat/home-social-proof-verified-20261204`.
+- **Feito:** vitrine pública de avaliações do portal e Google, reutilizando `reviews_public` sem ler dados privados, sem selecionar por nota, com link de origem. A página pública /depoimentos não exibiu avaliações autorizadas. Fallback de três exemplos ilustrativos, explicitamente não apresentados como depoimentos; nenhuma estrela/cliente/atividade simulada.
+- **Validação:** 3/3 testes focais, Prettier, ESLint sem erros (um aviso legado do barrel), gate de confiança e inventário de afirmações aprovados.
+- **Pendente:** somente homologação do SHA final e integração compatível com #647 (widget visível) e #649 (Hero). Sem Lovable, sem alteração de LPs, banco, preços ou funil. Publicação pública depende de confirmação do runbook.
+
 ## Próxima evolução visual — R1 Home
 - A Home já possui `FastHeroSection`, `ProblemSignals`, `LazyOnVisible`, `HomeDeferredSections`, tokens de animação e 56 keyframes.
 - Antes de acrescentar novas bibliotecas ou keyframes, inventariar o uso real, reduzir blur/efeitos redundantes e aproveitar o sistema CSS/IntersectionObserver existente.

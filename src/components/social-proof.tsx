@@ -9,15 +9,16 @@ export * from "./social-proof/index";
 
 type PublicReview = Pick<
   Database["public"]["Views"]["reviews_public"]["Row"],
-  "id" | "author_name" | "rating" | "comment" | "google_review_url"
+  "id" | "author_name" | "rating" | "comment" | "google_review_url" | "source"
 >;
 
-interface GoogleReview {
+interface PublishedReview {
   id: string;
   author: string;
   rating: number;
   comment: string;
   url: string;
+  source: "google" | "site";
 }
 
 const REVIEW_LIMIT = 3;
@@ -33,7 +34,7 @@ const GOOGLE_HOSTS = new Set([
   "goo.gl",
 ]);
 
-function toGoogleReview(row: PublicReview): GoogleReview | null {
+function toPublishedReview(row: PublicReview): PublishedReview | null {
   const author = row.author_name?.trim();
   const comment = row.comment?.trim();
   const rating = row.rating;
@@ -45,11 +46,24 @@ function toGoogleReview(row: PublicReview): GoogleReview | null {
     rating === null ||
     !Number.isInteger(rating) ||
     rating < 1 ||
-    rating > 5 ||
-    !row.google_review_url
+    rating > 5
   ) {
     return null;
   }
+
+  // The public view is the same approved publication source as /depoimentos.
+  // The site submission workflow requires explicit publication authorization.
+  if (row.source === "site") {
+    return {
+      id: row.id,
+      author,
+      rating,
+      comment,
+      url: `/depoimentos#depoimento-${encodeURIComponent(row.id)}`,
+      source: "site",
+    };
+  }
+  if (row.source !== "google" || !row.google_review_url) return null;
 
   try {
     const url = new URL(row.google_review_url);
@@ -63,7 +77,14 @@ function toGoogleReview(row: PublicReview): GoogleReview | null {
       return null;
     }
 
-    return { id: row.id, author, rating, comment, url: url.href };
+    return {
+      id: row.id,
+      author,
+      rating,
+      comment,
+      url: url.href,
+      source: "google",
+    };
   } catch {
     return null;
   }
@@ -71,7 +92,8 @@ function toGoogleReview(row: PublicReview): GoogleReview | null {
 
 export function SocialProof() {
   const headingId = useId();
-  const [reviews, setReviews] = useState<GoogleReview[]>([]);
+  const [reviews, setReviews] = useState<PublishedReview[]>([]);
+  const [resolved, setResolved] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -85,9 +107,8 @@ export function SocialProof() {
         // Não consultar dados privados ou selecionar avaliações pela nota.
         const { data, error } = await supabase
           .from("reviews_public")
-          .select("id, author_name, rating, comment, google_review_url")
-          .eq("source", "google")
-          .not("google_review_url", "is", null)
+          .select("id, author_name, rating, comment, google_review_url, source")
+          .in("source", ["google", "site"])
           .not("comment", "is", null)
           .order("review_date", { ascending: false, nullsFirst: false })
           .order("id", { ascending: true })
@@ -97,11 +118,13 @@ export function SocialProof() {
 
         setReviews(
           data
-            .map(toGoogleReview)
-            .filter((review): review is GoogleReview => review !== null),
+            .map(toPublishedReview)
+            .filter((review): review is PublishedReview => review !== null),
         );
       } catch {
-        // Ausência de dados ou falha de conexão: não renderizar prova social.
+        // Falha de conexão nunca cria uma avaliação, nota ou contagem.
+      } finally {
+        if (!cancelled) setResolved(true);
       }
     }
 
@@ -112,8 +135,70 @@ export function SocialProof() {
     };
   }, []);
 
-  // Sem avaliações verificáveis, não exibir estrelas, título ou depoimentos.
-  if (reviews.length === 0) return null;
+  // No stars, people, recent activity or testimonials without public evidence.
+  // An explicitly illustrative service guide remains useful in the empty state.
+  if (reviews.length === 0) {
+    if (!resolved) return null;
+    return (
+      <section
+        aria-labelledby={headingId}
+        className="rounded-xl border border-border bg-card p-5 md:p-6"
+      >
+        <header className="mb-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+            Exemplos ilustrativos · não são depoimentos
+          </p>
+          <h2
+            id={headingId}
+            className="mt-1 font-heading text-xl font-bold text-foreground"
+          >
+            O atendimento na prática
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Entenda como a triagem ajuda a definir o próximo passo. Estes são
+            exemplos de situações, não relatos de serviços já realizados.
+          </p>
+        </header>
+        <ul className="grid gap-3 sm:grid-cols-3" role="list">
+          {[
+            {
+              problem: "Notebook que não liga",
+              next: "Identificar os sintomas e avaliar alimentação, carregador e equipamento antes de definir o reparo.",
+              href: "/servicos/manutencao-de-notebook",
+            },
+            {
+              problem: "Computador muito lento",
+              next: "Entender as tarefas, investigar armazenamento e memória e orientar opções compatíveis.",
+              href: "/servicos/manutencao-de-computador",
+            },
+            {
+              problem: "Wi-Fi instável",
+              next: "Investigar se a dificuldade está no dispositivo, sinal ou rede antes de indicar uma intervenção.",
+              href: "/servicos/redes-e-wifi",
+            },
+          ].map(({ problem, next, href }) => (
+            <li
+              key={href}
+              className="rounded-lg border border-border bg-background p-4"
+            >
+              <h3 className="font-heading font-semibold text-foreground">
+                {problem}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {next}
+              </p>
+              <a
+                href={href}
+                className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Entender o serviço
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -126,10 +211,11 @@ export function SocialProof() {
             id={headingId}
             className="font-heading text-2xl font-bold tracking-tight text-foreground md:text-3xl"
           >
-            Avaliações Reais no Google
+            Avaliações de clientes publicadas
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Transparência e resultado comprovado por quem já foi atendido
+            Relatos publicados de clientes, com acesso à fonte de cada
+            avaliação.
           </p>
         </header>
 
@@ -169,13 +255,25 @@ export function SocialProof() {
 
                   <a
                     href={review.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    referrerPolicy="no-referrer"
+                    target={review.source === "google" ? "_blank" : undefined}
+                    rel={
+                      review.source === "google"
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    referrerPolicy={
+                      review.source === "google" ? "no-referrer" : undefined
+                    }
                     className="inline-flex min-h-11 w-fit items-center rounded-sm text-sm font-medium text-foreground underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    aria-label={`Consultar avaliação de ${review.author} no Google (abre em nova aba)`}
+                    aria-label={
+                      review.source === "google"
+                        ? `Consultar avaliação de ${review.author} no Google (abre em nova aba)`
+                        : `Consultar avaliação de ${review.author} no portal`
+                    }
                   >
-                    Ver no Google
+                    {review.source === "google"
+                      ? "Ver no Google"
+                      : "Ver no portal"}
                   </a>
                 </CardContent>
               </Card>
