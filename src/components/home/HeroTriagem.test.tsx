@@ -120,6 +120,16 @@ describe("Home conversational engagement", () => {
         click_location: "hero_sintoma_chip",
       }),
     );
+    const services = screen.getByRole("link", { name: "Ver serviços" });
+    services.addEventListener("click", (e) => e.preventDefault());
+    fireEvent.click(services);
+    expect(gtag).toHaveBeenCalledWith(
+      "event",
+      "home_navegacao",
+      expect.objectContaining({
+        click_location: "hero_caminho_servico",
+      }),
+    );
     const payload = JSON.stringify(gtag.mock.calls);
     expect(payload).not.toContain("private@example.test");
     expect(payload).not.toContain(description);

@@ -63,7 +63,7 @@ function navigationContext(loc: string) {
   };
 }
 
-const track = (loc: string) => {
+const trackNavigation = (loc: string) => {
   if (typeof window === "undefined" || !window.gtag) return;
   window.gtag("event", "home_navegacao", navigationContext(loc));
 };
@@ -86,7 +86,7 @@ function trackAnalysis(event: FormEvent<HTMLDivElement>) {
     intencao: intencaoId ?? "sem_correspondencia",
     confianca,
   });
-  track("hero_triagem_busca");
+  trackNavigation("hero_triagem_busca");
 }
 
 const HERO_CTA = {
@@ -155,7 +155,7 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
                 data-wa-funnel="required"
                 data-wa-source="whatsapp_cta"
                 data-wa-message={HERO_CTA.message}
-                onClick={() => track(HERO_CTA.location)}
+                onClick={() => trackNavigation(HERO_CTA.location)}
               >
                 Solicitar atendimento{" "}
                 <ArrowRight size={18} aria-hidden="true" />
@@ -163,7 +163,7 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
               <a
                 className="oti-home-premium__secondary"
                 href="/servicos"
-                onClick={() => track("hero_caminho_servico")}
+                onClick={() => trackNavigation("hero_caminho_servico")}
               >
                 Ver serviços <ArrowRight size={16} aria-hidden="true" />
               </a>
@@ -224,7 +224,7 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
                   <li key={item.id}>
                     <a
                       href={item.href}
-                      onClick={() => track(`hero_caminho_${item.id}`)}
+                      onClick={() => trackNavigation(`hero_caminho_${item.id}`)}
                     >
                       {item.titulo}
                     </a>
@@ -235,7 +235,7 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
                 <li key={item.id}>
                   <a
                     href={item.href}
-                    onClick={() => track("hero_sintoma_chip")}
+                    onClick={() => trackNavigation("hero_sintoma_chip")}
                   >
                     {item.label}
                   </a>
