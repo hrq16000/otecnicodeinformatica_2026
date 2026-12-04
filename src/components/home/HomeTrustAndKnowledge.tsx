@@ -1,7 +1,8 @@
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Search, CheckCircle, Wrench } from "lucide-react";
 import { PROCESSO_ATENDIMENTO, GARANTIA, NOTA_FISCAL, PAGAMENTO } from "@/lib/politicaComercial";
 import { EeatProofsSection } from "@/components/EeatProofsSection";
+import { SocialProof } from "@/components/social-proof";
 import { PerformanceSimulator } from "@/components/cinematic/PerformanceSimulator";
 import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { FaixaFotografica } from "@/components/home/FaixaFotografica";
@@ -9,8 +10,6 @@ import { ProvasDeConfiancaSection } from "./ProvasDeConfiancaSection";
 import { BancadaRealSection } from "./BancadaRealSection";
 import { HomeFaqSsr } from "./HomeFaqSsr";
 import "./home-trust.css";
-
-const SocialProof = lazy(() => import("@/components/social-proof"));
 
 const canonicalStep = (title: string) =>
   PROCESSO_ATENDIMENTO.find((step) => step.titulo === title)?.descricao;
@@ -42,14 +41,25 @@ const technicalLinks = [
 export interface HomeTrustAndKnowledgeProps {
   technicalDetails?: ReactNode;
   proofs?: ReactNode;
+  /** Set false when HomeTrustStrip is mounted separately after the Hero. */
+  showTrustStrip?: boolean;
 }
 
-export function HomeTrustAndKnowledge({ technicalDetails, proofs }: HomeTrustAndKnowledgeProps) {
+/** Standalone commitments strip; contains no process, FAQ or reviews. */
+export function HomeTrustStrip() {
+  return (
+    <div className="home-trust-strip-shell container mx-auto">
+      <ProvasDeConfiancaSection compact />
+    </div>
+  );
+}
+
+export function HomeTrustAndKnowledge({ technicalDetails, proofs, showTrustStrip = true }: HomeTrustAndKnowledgeProps) {
   const [reviewsRequested, setReviewsRequested] = useState(false);
   return (
     <div className="home-trust">
       <div className="container mx-auto">
-        <ProvasDeConfiancaSection compact />
+        {showTrustStrip && <ProvasDeConfiancaSection compact />}
         <section className="home-trust-process" aria-labelledby="home-trust-process-title">
           <h2 id="home-trust-process-title">Como funciona o atendimento</h2>
           <ol className="home-trust-grid" role="list">
@@ -84,11 +94,7 @@ export function HomeTrustAndKnowledge({ technicalDetails, proofs }: HomeTrustAnd
             </ul>
             {proofs ?? <EeatProofsSection descricao="Dados verificáveis, compromissos operacionais e escopo real de trabalho." />}
             <BancadaRealSection compact />
-            {reviewsRequested && (
-              <Suspense fallback={<p role="status">Carregando avaliações verificadas…</p>}>
-                <SocialProof />
-              </Suspense>
-            )}
+            {reviewsRequested && <SocialProof />}
             <a className="home-trust-link" href="/depoimentos">Depoimentos</a>
           </div>
         </details>
