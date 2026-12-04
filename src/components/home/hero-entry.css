@@ -236,7 +236,10 @@
   border-color: #739a9b;
 }
 
-.oti-home-local-first .oti-entry:has(form .oti-entry__result) .oti-entry__footer .oti-entry__primary {
+.oti-home-local-first
+  .oti-entry:has(form .oti-entry__result)
+  .oti-entry__footer
+  .oti-entry__primary {
   background: var(--hero-mint);
   color: var(--hero-ink);
   border-color: #d3f3e9;
@@ -301,7 +304,9 @@
   list-style: none;
 }
 
-.oti-home-local-first .oti-home-premium__discovery summary::-webkit-details-marker {
+.oti-home-local-first
+  .oti-home-premium__discovery
+  summary::-webkit-details-marker {
   display: none;
 }
 
@@ -403,11 +408,17 @@
     color: var(--hero-mint);
   }
 
-  .oti-home-local-first .oti-entry .oti-entry__footer .oti-entry__primary:not(:disabled):hover {
+  .oti-home-local-first
+    .oti-entry
+    .oti-entry__footer
+    .oti-entry__primary:not(:disabled):hover {
     background: #245058;
   }
 
-  .oti-home-local-first .oti-entry:has(form .oti-entry__result) .oti-entry__footer .oti-entry__primary:not(:disabled):hover {
+  .oti-home-local-first
+    .oti-entry:has(form .oti-entry__result)
+    .oti-entry__footer
+    .oti-entry__primary:not(:disabled):hover {
     background: #d2f2e8;
   }
 }
@@ -415,6 +426,8 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .oti-home-local-first .oti-home-premium__cta,
   .oti-home-local-first .oti-home-premium__secondary {
-    transition: background-color 150ms ease, color 150ms ease;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
   }
 }

@@ -3,13 +3,21 @@ import { ArrowRight, ChevronDown, MapPin } from "lucide-react";
 import { whatsappLink } from "@/lib/siteConfig";
 import { brandConfig, commercialConfig } from "@/lib/config";
 import { CAMINHOS_ENTRADA } from "@/lib/homeContextos";
-import { ConversationalEntry, canonicalEntryAdapter } from "@/components/ConversationalEntry";
+import {
+  ConversationalEntry,
+  canonicalEntryAdapter,
+} from "@/components/ConversationalEntry";
 import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
 import { readUtms } from "@/lib/utmCapture";
 import { readAttribution } from "@/lib/attribution";
 import "./hero-entry.css";
 
-const ENTRY_CONTEXT = { surface: "home", route: "/", ctaLocation: "home_conversational_entry", message: "Quero iniciar a triagem técnica pela página inicial." } as const;
+const ENTRY_CONTEXT = {
+  surface: "home",
+  route: "/",
+  ctaLocation: "home_conversational_entry",
+  message: "Quero iniciar a triagem técnica pela página inicial.",
+} as const;
 const ENTRY_SUGGESTIONS = [
   { label: "Não liga", text: "Meu computador não liga." },
   { label: "Muito lento", text: "Meu computador está muito lento." },
@@ -22,7 +30,10 @@ const ENTRY_SUGGESTIONS = [
  * em `generate_lead` nem nas conversões do Ads (isso é do funil WhatsApp).
  */
 const safeTag = (value: unknown, max = 80) =>
-  typeof value === "string" && value.length <= max && /^[a-zA-Z0-9_-]+$/.test(value) && !/\d{8,}/.test(value)
+  typeof value === "string" &&
+  value.length <= max &&
+  /^[a-zA-Z0-9_-]+$/.test(value) &&
+  !/\d{8,}/.test(value)
     ? value
     : undefined;
 
@@ -43,8 +54,12 @@ function navigationContext(loc: string) {
     utm_term: safeTag(utms.utm_term),
     utm_content: safeTag(utms.utm_content),
     // Ad click IDs are opaque tokens rather than phone/document identifiers.
-    gclid: typeof utms.gclid === "string" && /^[a-zA-Z0-9_-]{8,200}$/.test(utms.gclid) &&
-      /[a-zA-Z]/.test(utms.gclid) ? utms.gclid : undefined,
+    gclid:
+      typeof utms.gclid === "string" &&
+      /^[a-zA-Z0-9_-]{8,200}$/.test(utms.gclid) &&
+      /[a-zA-Z]/.test(utms.gclid)
+        ? utms.gclid
+        : undefined,
   };
 }
 
@@ -57,7 +72,12 @@ const track = (loc: string) => {
  * The old catalogue resolver supplies only closed intent/confidence dimensions
  * for continuity of navigation reports; no description leaves this callback. */
 function trackAnalysis(event: FormEvent<HTMLDivElement>) {
-  if (typeof window === "undefined" || !window.gtag || !(event.target instanceof HTMLFormElement)) return;
+  if (
+    typeof window === "undefined" ||
+    !window.gtag ||
+    !(event.target instanceof HTMLFormElement)
+  )
+    return;
   const description = event.target.querySelector("textarea")?.value;
   if (!description?.trim()) return;
   const { intencaoId, confianca } = resolverBusca(description);
@@ -71,7 +91,8 @@ function trackAnalysis(event: FormEvent<HTMLDivElement>) {
 
 const HERO_CTA = {
   location: "home_hero_atendimento",
-  message: "Olá! Quero solicitar atendimento de informática pela página inicial.",
+  message:
+    "Olá! Quero solicitar atendimento de informática pela página inicial.",
 } as const;
 
 export interface HeroTriagemProps {
@@ -100,24 +121,28 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
               decoding="async"
             />
             <p className="oti-home-premium__location">
-              <MapPin size={16} aria-hidden="true" /> Atendimento local, conforme disponibilidade
+              <MapPin size={16} aria-hidden="true" /> Atendimento local,
+              conforme disponibilidade
             </p>
             <h1 className="font-heading font-bold tracking-tight">
               Assistência técnica de <span>informática</span>
             </h1>
             <p className="oti-home-premium__lead">
-              Computadores, notebooks e redes para pessoas e empresas. No seu endereço ou remoto.
+              Computadores, notebooks e redes para pessoas e empresas. No seu
+              endereço ou remoto.
             </p>
             <div className="oti-home-premium__offer">
               <p className="oti-home-premium__price">
                 <span>A partir de</span>
                 <strong>{visit.startingPriceLabel}</strong>
-                <span className="oti-home-premium__duration">por até {visit.startingTimeLabel}</span>
+                <span className="oti-home-premium__duration">
+                  por até {visit.startingTimeLabel}
+                </span>
               </p>
               <p className="oti-home-premium__conditions">
-                Atendimento em horário normal. Valor final conforme equipamento, urgência,
-                deslocamento, complexidade, peças e condição real.
-                {" "}<a href="/precos-e-politicas">Preços e condições</a>.
+                Atendimento em horário normal. Valor final conforme equipamento,
+                urgência, deslocamento, complexidade, peças e condição real.{" "}
+                <a href="/precos-e-politicas">Preços e condições</a>.
               </p>
             </div>
             <div className="oti-home-premium__actions">
@@ -132,7 +157,8 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
                 data-wa-message={HERO_CTA.message}
                 onClick={() => track(HERO_CTA.location)}
               >
-                Solicitar atendimento <ArrowRight size={18} aria-hidden="true" />
+                Solicitar atendimento{" "}
+                <ArrowRight size={18} aria-hidden="true" />
               </a>
               <a
                 className="oti-home-premium__secondary"
@@ -163,7 +189,10 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
 
           <figure className="oti-home-premium__scene">
             <picture>
-              <source srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
+              <source
+                srcSet="/fotos/bancada-tecnica-mobile.webp"
+                type="image/webp"
+              />
               <img
                 src="/fotos/bancada-tecnica.jpg"
                 alt="Interior de computador desktop aberto durante manutenção"
@@ -184,17 +213,32 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
         {/* One native disclosure instead of repeated cards/chips. Keep the
             historical destinations and analytics in the SSR, even without JS. */}
         <details className="oti-home-premium__discovery">
-          <summary>Mais orientações técnicas <ChevronDown size={16} aria-hidden="true" /></summary>
+          <summary>
+            Mais orientações técnicas{" "}
+            <ChevronDown size={16} aria-hidden="true" />
+          </summary>
           <nav aria-label="Orientações de problemas no catálogo">
             <ul>
-              {CAMINHOS_ENTRADA.filter((item) => item.id !== "servico").map((item) => (
-                <li key={item.id}>
-                  <a href={item.href} onClick={() => track(`hero_caminho_${item.id}`)}>{item.titulo}</a>
-                </li>
-              ))}
+              {CAMINHOS_ENTRADA.filter((item) => item.id !== "servico").map(
+                (item) => (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      onClick={() => track(`hero_caminho_${item.id}`)}
+                    >
+                      {item.titulo}
+                    </a>
+                  </li>
+                ),
+              )}
               {sugerir("").map((item) => (
                 <li key={item.id}>
-                  <a href={item.href} onClick={() => track("hero_sintoma_chip")}>{item.label}</a>
+                  <a
+                    href={item.href}
+                    onClick={() => track("hero_sintoma_chip")}
+                  >
+                    {item.label}
+                  </a>
                 </li>
               ))}
             </ul>
