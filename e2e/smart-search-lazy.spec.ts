@@ -6,6 +6,7 @@ test("busca sob demanda preserva primeiro clique, foco e Ctrl+K", async ({
   await page.goto(
     "/servicos?utm_source=qa&utm_medium=automated&utm_campaign=smart_search",
   );
+  await page.waitForLoadState("networkidle");
   await page.waitForFunction(
     () => document.documentElement.dataset.hydrated === "1",
   );
