@@ -3,6 +3,10 @@ import { Star } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { Database } from "@/integrations/supabase/types";
 
+// Preserve o contrato público do barrel legado: este arquivo e a pasta têm
+// o mesmo nome, e o resolvedor prioriza o arquivo .tsx sobre index.ts.
+export * from "./social-proof/index";
+
 type PublicReview = Pick<
   Database["public"]["Views"]["reviews_public"]["Row"],
   "id" | "author_name" | "rating" | "comment" | "google_review_url"

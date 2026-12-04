@@ -66,7 +66,7 @@ describe("Home conversational engagement", () => {
       name: "Conte o que o computador está fazendo",
     });
     fireEvent.click(
-      within(composer).getByRole("button", { name: "Não liga", exact: true }),
+      within(composer).getByRole("button", { name: /^Não liga$/ }),
     );
     const description = "Meu notebook não liga. Contato: private@example.test";
     fireEvent.change(
