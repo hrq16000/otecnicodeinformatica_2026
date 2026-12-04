@@ -50,6 +50,8 @@ const fieldClass =
  */
 export const RedeETriagemSection = () => {
   const [dados, setDados] = useState<DadosTriagem>(DADOS_INICIAIS);
+  const [redeEscolhida, setRedeEscolhida] = useState(false);
+  const redeTitle = useRef<HTMLHeadingElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -59,6 +61,7 @@ export const RedeETriagemSection = () => {
   const reviewButton = useRef<HTMLButtonElement>(null);
   useEffect(() => () => { currentPreview.current = null; }, []);
   useEffect(() => { if (preview) reviewHeading.current?.focus(); }, [preview]);
+  useEffect(() => { if (redeEscolhida) redeTitle.current?.focus({ preventScroll: true }); }, [redeEscolhida]);
 
   const alterar = (campo: keyof DadosTriagem, valor: string) => {
     currentPreview.current = null;
@@ -150,17 +153,17 @@ export const RedeETriagemSection = () => {
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-cyan-100">
             <MapPin className="h-4 w-4" aria-hidden="true" />
-            Soluções locais + rede nacional
+            Duas marcas, escolhas distintas
           </p>
           <h2
             id="eut-bridge-heading"
             className="mt-5 max-w-3xl font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl"
           >
-            Precisa de ajuda? <span className="bg-gradient-to-r from-cyan-200 to-emerald-300 bg-clip-text text-transparent">Encontre quem resolve perto de você.</span>
+            Prefere encontrar um prestador independente? <span className="bg-gradient-to-r from-cyan-200 to-emerald-300 bg-clip-text text-transparent">Conheça a rede Encontre um Técnico.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
-            Descreva o defeito, compare o caminho mais adequado e converse diretamente com o profissional.
-            Se você é técnico, entre na rede e apresente seus serviços na sua região.
+            O Técnico de Informática oferece atendimento próprio pelo funil principal da Home.
+            Encontre um Técnico é outro portal, para localizar prestadores independentes e falar diretamente com eles.
           </p>
         </div>
 
@@ -208,7 +211,7 @@ export const RedeETriagemSection = () => {
 
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-white/20 bg-white/5 px-5 py-4">
           <p className="font-heading text-lg font-bold text-white">
-            Atendimento técnico a partir de{" "}
+            Referência inicial de serviços na rede:{" "}
             <span className="text-2xl text-emerald-200">{commercialConfig.networkServiceFromLabel}</span>
           </p>
           <p className="max-w-2xl text-xs leading-relaxed text-white/75">
@@ -218,7 +221,19 @@ export const RedeETriagemSection = () => {
           </p>
         </div>
 
-        <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
+        <div className="mt-6">
+          <button type="button" aria-expanded={redeEscolhida} aria-controls="triagem-exclusiva-rede"
+            onClick={() => setRedeEscolhida((value) => !value)}
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+            {redeEscolhida ? "Ocultar formulário da rede" : "Escolher encaminhamento à rede e preencher formulário"}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <p className="mt-2 text-sm text-white/75">
+            Alternativa opcional da rede. Para contratar O Técnico de Informática, utilize a triagem principal da Home.
+          </p>
+        </div>
+        <div id="triagem-exclusiva-rede" hidden={!redeEscolhida}
+          className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] [&[hidden]]:hidden">
           <div className="rounded-2xl border border-white/15 bg-white/5 p-6">
             <p className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-cyan-200">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -226,7 +241,7 @@ export const RedeETriagemSection = () => {
             </p>
             <h3 className="mt-3 font-heading text-2xl font-bold">Quero um técnico rápido. Por onde começo?</h3>
             <p className="mt-3 text-sm leading-relaxed text-white/80">
-              Preencha a triagem ao lado e revise os detalhes antes de abrir o WhatsApp da rede Encontre um Técnico.
+              Você escolheu a alternativa da rede. Preencha somente se quiser encaminhamento a prestadores independentes; revise antes de abrir o contato externo.
               Não há confirmação automática de visita nem promessa de resposta imediata.
             </p>
             <ul className="mt-5 space-y-3 text-sm text-white/85">
@@ -252,7 +267,7 @@ export const RedeETriagemSection = () => {
             className="rounded-3xl border border-white/20 bg-card p-5 text-foreground shadow-2xl sm:p-7"
             aria-labelledby="home-triagem-titulo"
           >
-            <h3 id="home-triagem-titulo" className="font-heading text-xl font-bold sm:text-2xl">
+            <h3 ref={redeTitle} tabIndex={-1} id="home-triagem-titulo" className="font-heading text-xl font-bold sm:text-2xl">
               Conte o que aconteceu com seu equipamento
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -341,7 +356,7 @@ export const RedeETriagemSection = () => {
               <p role="status" className="mt-2 text-sm text-muted-foreground">Confira as informações. O destino é a rede Encontre um Técnico, não o WhatsApp canônico deste portal.</p>
               <pre tabIndex={0} aria-label="Resumo do encaminhamento" className="mt-3 max-h-64 overflow-y-auto whitespace-pre-wrap break-words font-sans text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{preview}</pre>
               <div className="mt-4 flex flex-wrap gap-3">
-                <button type="button" data-cta-location="home_triagem_whatsapp" disabled={pending} onClick={confirmarEncaminhamento} className="min-h-11 rounded-xl bg-accent px-4 py-2 font-semibold text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <button type="button" data-cta-location="home_triagem_whatsapp" data-funnel-skip="1" disabled={pending} onClick={confirmarEncaminhamento} className="min-h-11 rounded-xl bg-accent px-4 py-2 font-semibold text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   {pending ? "Preparando encaminhamento…" : "Confirmar e abrir WhatsApp da rede"}
                 </button>
                 <button type="button" disabled={pending} onClick={() => { currentPreview.current = null; setPreview(null); setFailed(false); reviewButton.current?.focus(); }} className="min-h-11 rounded-xl border border-border px-4 py-2 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Editar informações</button>

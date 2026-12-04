@@ -83,6 +83,7 @@ const Blog = lazyPagina(() => import("./pages/Blog"));
 const BlogPost = lazyPagina(() => import("./pages/BlogPost"));
 const FAQ = lazyPagina(() => import("./pages/FAQ"));
 const ComoFunciona = lazyPagina(() => import("./pages/ComoFunciona"));
+const Diagnostico360 = lazyPagina(() => import("./pages/Diagnostico360"));
 const DiagnosticoTecnico = lazyPagina(() => import("./pages/DiagnosticoTecnico"));
 const Diagnostico60s = lazyPagina(() => import("./pages/Diagnostico60s"));
 const EquipamentosAtendidos = lazyPagina(() => import("./pages/EquipamentosAtendidos"));
@@ -700,6 +701,7 @@ export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/faq": () => <FAQ />,
   "/como-funciona": () => <ComoFunciona />,
   "/diagnostico-tecnico": () => <DiagnosticoTecnico />,
+  "/diagnostico-360": () => <Diagnostico360 />,
   "/diagnostico-60s": () => <Diagnostico60s />,
   "/equipamentos-atendidos": () => <EquipamentosAtendidos />,
   "/areas-atendidas": () => <AreasAtendidas />,

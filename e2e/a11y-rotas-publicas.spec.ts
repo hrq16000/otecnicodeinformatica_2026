@@ -123,14 +123,30 @@ for (const width of [390, 768, 1440]) {
     await page.keyboard.press("Enter");
     await expect(page.getByRole("main")).toBeFocused();
     expect(page.url()).toBe(before);
-    const menu = page.locator('button[aria-controls="site-menu"]');
-    await expect(menu).toHaveCount(1);
+    // A navegação premium não duplica o hambúrguer no desktop. Exercitar
+    // o acionador visível de cada breakpoint, não um botão CSS-oculto.
+    const mobileMenu = page.locator('button[aria-controls="site-menu"]');
+    await expect(mobileMenu).toHaveCount(1);
+    const desktop = width >= 1024;
+    const desktopMenu = page.getByRole("navigation", { name: "Navegação principal", exact: true }).getByRole("button", { name: "Serviços", exact: true });
+    if (desktop) await expect(mobileMenu).toBeHidden();
+    const menu = desktop ? desktopMenu : mobileMenu;
+    await expect(menu).toBeVisible();
+    await expect(menu).toBeEnabled();
     await menu.focus();
+    await expect(menu).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(menu).toHaveAttribute("aria-expanded", "true");
+    if (desktop) {
+      const panel = page.getByRole("region", { name: "Serviços", exact: true });
+      await expect(panel).toBeVisible();
+      await page.keyboard.press("Tab");
+      await expect(panel.getByRole("link", { name: "Todos os serviços", exact: true })).toBeFocused();
+    }
     await page.keyboard.press("Escape");
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(menu).toBeFocused();
+    if (desktop) await expect(page.getByRole("region", { name: "Serviços", exact: true })).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
   });

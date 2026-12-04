@@ -46,6 +46,7 @@ export const MAIN = [
   { path: "/equipamentos-atendidos", changefreq: "monthly", priority: "0.6" },
   { path: "/areas-atendidas", changefreq: "monthly", priority: "0.7" },
   { path: "/diagnostico-tecnico", changefreq: "monthly", priority: "0.6" },
+  { path: "/diagnostico-360", changefreq: "monthly", priority: "0.6" },
   { path: "/coleta-e-entrega", changefreq: "monthly", priority: "0.6" },
   { path: "/quando-nao-compensa", changefreq: "monthly", priority: "0.5" },
   { path: "/seguranca-dos-dados", changefreq: "monthly", priority: "0.6" },
