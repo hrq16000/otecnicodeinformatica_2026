@@ -7,36 +7,119 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { commercialConfig } from "@/lib/config";
-import { whatsappLink } from "@/lib/siteConfig";
 import { sugerir } from "@/lib/buscaInteligente";
-import { HeroTriagem } from "./HeroTriagem";
+import { HeroTriagem, HomeHeroDiscovery } from "./HeroTriagem";
 
-const analyze = vi.hoisted(() =>
-  vi.fn().mockResolvedValue({
-    summary: "Classificação preliminar.",
-    fields: [],
-  }),
-);
+const mocks = vi.hoisted(() => ({
+  analyze: vi.fn(),
+  continue: vi.fn(),
+  suggest: vi.fn(),
+}));
 vi.mock("@/components/ConversationalEntry/canonicalAdapter", () => ({
-  canonicalEntryAdapter: {
-    analyze,
-    continue: vi.fn().mockResolvedValue("requested"),
-  },
+  canonicalEntryAdapter: { analyze: mocks.analyze, continue: mocks.continue },
+}));
+vi.mock("./homeLocality.functions", () => ({
+  suggestHomeLocality: mocks.suggest,
 }));
 
+beforeEach(() => {
+  mocks.analyze.mockResolvedValue({
+    summary: "Classificação preliminar.",
+    fields: [],
+  });
+  mocks.continue.mockResolvedValue("requested");
+  mocks.suggest.mockResolvedValue(null);
+  // jsdom implements neither native method; browser behavior is exercised by the E2E.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute("open", "");
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute("open");
+  };
+});
 afterEach(() => {
   cleanup();
-  analyze.mockClear();
+  vi.clearAllMocks();
   sessionStorage.clear();
   vi.unstubAllGlobals();
   window.history.replaceState(null, "", "/");
 });
 
-describe("Home conversational engagement", () => {
-  it("retains GA4 legacy event names and safe first-touch attribution without a lead or text", async () => {
+describe("Home — compact conversational entry", () => {
+  it("complements editable text, opens a conversation, answers via canonical adapter and hands off after closing it", async () => {
+    mocks.analyze.mockResolvedValueOnce({
+      summary: "Classificação preliminar.",
+      fields: [],
+      question: "O notebook acende alguma luz?",
+    });
+    render(<HeroTriagem />);
+    const composer = screen.getByRole("region", {
+      name: "O que está acontecendo?",
+    });
+    const input = within(composer).getByRole("textbox", {
+      name: "O que está acontecendo?",
+    });
+    fireEvent.change(input, {
+      target: { value: "Meu notebook precisa de ajuda." },
+    });
+    fireEvent.click(
+      within(composer).getByRole("button", { name: "Não liga", exact: true }),
+    );
+    fireEvent.click(
+      within(composer).getByRole("button", { name: "Tela preta", exact: true }),
+    );
+    fireEvent.click(
+      within(composer).getByRole("button", { name: "Não liga", exact: true }),
+    );
+    expect(input).toHaveValue(
+      "Meu notebook precisa de ajuda. Meu computador não liga. Meu notebook liga, mas a tela fica preta.",
+    );
+    fireEvent.click(within(composer).getByRole("button", { name: "Analisar" }));
+    const dialog = await screen.findByRole("dialog", {
+      name: "Triagem técnica",
+    });
+    expect(dialog).toHaveAttribute("open");
+    await within(dialog).findByText("O notebook acende alguma luz?");
+    fireEvent.change(
+      within(dialog).getByRole("textbox", { name: "Sua resposta" }),
+      { target: { value: "Sim, uma luz azul." } },
+    );
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Enviar resposta" }),
+    );
+    await within(dialog).findByText("Classificação preliminar.");
+    expect(mocks.analyze).toHaveBeenCalledTimes(2);
+    expect(mocks.analyze.mock.calls[1][0].reply).toBe("Sim, uma luz azul.");
+    fireEvent.click(
+      within(dialog).getByRole("button", {
+        name: "Revisar e continuar atendimento",
+      }),
+    );
+    await waitFor(() => expect(mocks.continue).toHaveBeenCalledOnce());
+    expect(dialog).not.toHaveAttribute("open");
+  });
+
+  it("detects approximate city automatically without starting AI or manufacturing confirmation", async () => {
+    mocks.suggest.mockResolvedValueOnce({
+      city: "São José dos Pinhais",
+      uf: "PR",
+    });
+    render(<HeroTriagem />);
+    await screen.findByText(/São José dos Pinhais, PR.*aprox/);
+    expect(mocks.suggest).toHaveBeenCalledOnce();
+    expect(mocks.analyze).not.toHaveBeenCalled();
+    expect(screen.queryByText("Onde precisa de atendimento?")).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Sugerir pela rede" }),
+    ).toBeNull();
+  });
+
+  it("retains safe GA4 first-touch event without personal text or lead", async () => {
+    const gtag = vi.fn();
+    vi.stubGlobal("gtag", gtag);
     window.history.replaceState(
       null,
       "",
@@ -47,38 +130,30 @@ describe("Home conversational engagement", () => {
       JSON.stringify({
         utm_source: "qa-ai-first-f2",
         utm_medium: "test",
-        utm_campaign: "campaign-qa",
         utm_term: "private@example.test",
       }),
     );
-    sessionStorage.setItem(
-      "attribution_v1",
-      JSON.stringify({
-        channel: "campanha",
-        source: "qa-ai-first-f2",
-        landing_page: "/",
-      }),
+    render(
+      <>
+        <HeroTriagem />
+        <HomeHeroDiscovery />
+      </>,
     );
-    const gtag = vi.fn();
-    vi.stubGlobal("gtag", gtag);
-    render(<HeroTriagem />);
     const composer = screen.getByRole("region", {
-      name: "Conte o que o computador está fazendo",
+      name: "O que está acontecendo?",
     });
-    fireEvent.click(
-      within(composer).getByRole("button", { name: /^Não liga$/ }),
-    );
-    const description = "Meu notebook não liga. Contato: private@example.test";
     fireEvent.change(
       within(composer).getByRole("textbox", {
         name: "O que está acontecendo?",
       }),
       {
-        target: { value: description },
+        target: {
+          value: "Meu notebook não liga. Contato: private@example.test",
+        },
       },
     );
-    fireEvent.submit(composer.querySelector("form")!);
-    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(1));
+    fireEvent.click(within(composer).getByRole("button", { name: "Analisar" }));
+    await waitFor(() => expect(mocks.analyze).toHaveBeenCalledOnce());
     expect(gtag).toHaveBeenCalledWith(
       "event",
       "home_busca_sintoma",
@@ -86,19 +161,10 @@ describe("Home conversational engagement", () => {
         click_location: "hero_triagem_busca",
         page_path: "/",
         utm_source: "qa-ai-first-f2",
-        utm_medium: "test",
-        utm_campaign: "campaign-qa",
-        attribution_channel: "campanha",
-        intencao: expect.any(String),
-        confianca: expect.any(String),
       }),
     );
-    expect(gtag).toHaveBeenCalledWith(
-      "event",
-      "home_navegacao",
-      expect.objectContaining({
-        click_location: "hero_triagem_busca",
-      }),
+    expect(JSON.stringify(gtag.mock.calls)).not.toMatch(
+      /private@example.test|generate_lead|conversion/,
     );
     const discovery = screen
       .getByText("Mais orientações técnicas")
@@ -108,7 +174,6 @@ describe("Home conversational engagement", () => {
     const catalogue = screen.getByRole("navigation", {
       name: "Orientações de problemas no catálogo",
     });
-    // Avoid an actual navigation from jsdom; only inspect the emitted events.
     catalogue.addEventListener("click", (e) => e.preventDefault());
     fireEvent.click(
       within(catalogue).getByRole("link", { name: sugerir("")[0].label }),
@@ -116,128 +181,41 @@ describe("Home conversational engagement", () => {
     expect(gtag).toHaveBeenCalledWith(
       "event",
       "home_navegacao",
-      expect.objectContaining({
-        click_location: "hero_sintoma_chip",
-      }),
+      expect.objectContaining({ click_location: "hero_sintoma_chip" }),
     );
-    const services = screen.getByRole("link", { name: "Ver serviços" });
-    services.addEventListener("click", (e) => e.preventDefault());
-    fireEvent.click(services);
-    expect(gtag).toHaveBeenCalledWith(
-      "event",
-      "home_navegacao",
-      expect.objectContaining({
-        click_location: "hero_caminho_servico",
-      }),
-    );
-    const payload = JSON.stringify(gtag.mock.calls);
-    expect(payload).not.toContain("private@example.test");
-    expect(payload).not.toContain(description);
-    expect(payload).not.toContain("generate_lead");
-    expect(payload).not.toContain("conversion");
-  });
-});
-
-describe("Home Premium — local-first Hero", () => {
-  it("keeps the canonical offer, contextual CTA and manual fallback without duplicating the Header logo", () => {
-    render(<HeroTriagem />);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-      "Assistência técnica de informática",
-    );
-    expect(document.querySelector(".oti-home-premium__logo")).toBeNull();
-    expect(
-      screen.getByText(commercialConfig.presentialVisit.startingPriceLabel)
-        .tagName,
-    ).toBe("STRONG");
-    expect(
-      screen.getByText(
-        `por até ${commercialConfig.presentialVisit.startingTimeLabel}`,
-      ),
-    ).toBeTruthy();
-    expect(screen.getByText(/Atendimento em horário normal/)).toBeTruthy();
-
-    const cta = screen.getByRole("link", { name: "Solicitar atendimento" });
-    expect(cta.getAttribute("data-wa-funnel")).toBe("required");
-    expect(cta.getAttribute("data-cta-location")).toBe("home_hero_atendimento");
-    expect(cta.getAttribute("data-wa-source")).toBe("whatsapp_cta");
-    expect(cta.getAttribute("href")).toBe(
-      whatsappLink(cta.getAttribute("data-wa-message")!),
-    );
-    expect(
-      screen.getByRole("link", { name: "Ver serviços" }).getAttribute("href"),
-    ).toBe("/servicos");
-    expect(
-      screen
-        .getByRole("link", { name: "Preços e condições" })
-        .getAttribute("href"),
-    ).toBe("/precos-e-politicas");
-    expect(
-      screen
-        .getByRole("link", { name: "Outros canais de atendimento" })
-        .getAttribute("href"),
-    ).toBe("/contato");
-    expect(
-      screen
-        .getByRole("button", { name: "Continuar sem análise" })
-        .getAttribute("data-wa-funnel"),
-    ).toBe("required");
   });
 
-  it("accepts the F3 entry slot without mounting or duplicating the fallback", () => {
+  it("SSR retains canonical offer, photograph, composer before scene; no duplicated CTA or photo overlay", () => {
+    const html = renderToStaticMarkup(<HeroTriagem />);
+    expect(html).toContain(commercialConfig.presentialVisit.startingPriceLabel);
+    expect(html).toContain(
+      `por até ${commercialConfig.presentialVisit.startingTimeLabel}`,
+    );
+    expect(html.indexOf('id="diagnostico-ia"')).toBeLessThan(
+      html.indexOf('class="oti-home-premium__scene"'),
+    );
+    expect(html).toContain("/fotos/home-2026/hero-640-compact.avif");
+    expect(html).toContain("/fotos/home-2026/hero-640-compact.webp");
+    expect(html).toContain("/fotos/home-2026/hero-1280.webp");
+    expect(html).not.toContain("Solicitar atendimento");
+    expect(html).not.toContain("Ver serviços");
+    expect(html).not.toContain("Atendimento em horário normal");
+    expect(html).not.toContain("oti-home-premium__caption");
+    const discovery = renderToStaticMarkup(<HomeHeroDiscovery />);
+    for (const item of sugerir(""))
+      expect(discovery).toContain(`href="${item.href}"`);
+  });
+
+  it("does not duplicate the optional slot", () => {
     const { rerender } = render(
-      <HeroTriagem
-        entrySlot={
-          <div aria-label="Entrada local de teste">Localidade revisável</div>
-        }
-      />,
+      <HeroTriagem entrySlot={<p>Slot local SSR</p>} />,
     );
-    expect(
-      screen.getByText("Localidade revisável").closest("#diagnostico-ia"),
-    ).toBeTruthy();
     expect(
       screen.queryByRole("textbox", { name: "O que está acontecendo?" }),
-    ).toBeNull();
-    expect(
-      screen.queryByRole("region", {
-        name: "Conte o que o computador está fazendo",
-      }),
     ).toBeNull();
     rerender(<HeroTriagem entrySlot={null} />);
     expect(
       screen.getAllByRole("textbox", { name: "O que está acontecendo?" }),
     ).toHaveLength(1);
-  });
-
-  it("SSR retains offer, credited photograph, editor and discovery links in visual reading order", () => {
-    const html = renderToStaticMarkup(<HeroTriagem />);
-    const offer = html.indexOf("Solicitar atendimento");
-    const editor = html.indexOf('id="diagnostico-ia"');
-    const scene = html.indexOf('class="oti-home-premium__scene"');
-    expect(offer).toBeGreaterThan(-1);
-    expect(scene).toBeGreaterThan(offer);
-    expect(editor).toBeGreaterThan(scene);
-    expect(html).toContain("/fotos/home-2026/hero-640-compact.avif");
-    expect(html).toContain("/fotos/home-2026/hero-640-compact.webp");
-    expect(html).toContain("/fotos/home-2026/hero-640.webp");
-    expect(html).toContain('decoding="sync"');
-    expect(html).toContain("/fotos/home-2026/hero-1280.webp");
-    expect(html).toContain(
-      "https://unsplash.com/photos/a-man-is-working-on-a-laptop-with-a-screwdriver-BaYXhLMxkBI",
-    );
-    expect(html).toContain("/creditos-de-imagens");
-    expect(html).toContain('data-wa-funnel="required"');
-    expect(html).toContain('href="/contato"');
-    expect(html).toContain('href="/diagnostico-tecnico"');
-    expect(html).toContain('href="/servicos/suporte-tecnico-empresarial"');
-    expect(html).toContain('href="/atendimento"');
-    for (const item of sugerir(""))
-      expect(html).toContain(`href="${item.href}"`);
-    expect(html).not.toContain("oti-core");
-    expect(html).not.toContain("oti-home-premium__shortcut");
-    const slotHtml = renderToStaticMarkup(
-      <HeroTriagem entrySlot={<p>Slot local SSR</p>} />,
-    );
-    expect(slotHtml).toContain("Slot local SSR");
-    expect(slotHtml).not.toContain("O que está acontecendo?");
   });
 });

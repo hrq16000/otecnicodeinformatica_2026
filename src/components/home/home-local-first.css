@@ -89,3 +89,195 @@
     min-block-size: 1.75rem;
   }
 }
+
+/* Stable spacer regardless of scroll; only the fixed Home header shrinks. */
+[data-home-local-first="active"] {
+  --site-header-space: 51px;
+  --site-header-height: 51px;
+}
+[data-home-local-first="active"][data-home-scrolled="1"] {
+  --site-header-height: 44px;
+}
+[data-home-local-first="active"]
+  > header[data-testid="site-header"]
+  > .container
+  > a
+  > img {
+  width: 135px;
+  height: auto;
+  max-height: 35px;
+  object-fit: contain;
+}
+[data-home-local-first="active"] > header[data-testid="site-header"] {
+  background: #f9faf7;
+  backdrop-filter: none;
+  border-color: #e1e9e5;
+}
+[data-home-local-first="active"]
+  > header[data-testid="site-header"]
+  > .container
+  > div:last-child
+  > button[aria-label="Iniciar atendimento técnico"] {
+  display: none;
+}
+[data-home-local-first="active"][data-home-scrolled="1"]
+  > header[data-testid="site-header"] {
+  background: #092d37;
+  border-color: #092d37;
+  color: #fff;
+}
+[data-home-local-first="active"][data-home-scrolled="1"]
+  > header[data-testid="site-header"]
+  > .container
+  > a
+  > img {
+  filter: brightness(0) invert(1);
+  width: 122px;
+}
+[data-home-local-first="active"][data-home-scrolled="1"]
+  > header[data-testid="site-header"]
+  nav[aria-label="Navegação principal"]
+  > div
+  > button,
+[data-home-local-first="active"][data-home-scrolled="1"]
+  > header[data-testid="site-header"]
+  nav[aria-label="Navegação principal"]
+  > a,
+[data-home-local-first="active"][data-home-scrolled="1"]
+  > header[data-testid="site-header"]
+  > .container
+  button[aria-label="Buscar no portal"],
+[data-home-local-first="active"][data-home-scrolled="1"]
+  > header[data-testid="site-header"]
+  > .container
+  button[aria-controls="site-menu"] {
+  color: #f8faf9;
+  background: transparent;
+  border-color: transparent;
+}
+[data-home-local-first="active"][data-home-scrolled="1"]
+  > header[data-testid="site-header"]
+  nav[aria-label="Navegação principal"]
+  > div
+  > button
+  > svg,
+[data-home-local-first="active"][data-home-scrolled="1"]
+  > header[data-testid="site-header"]
+  nav[aria-label="Navegação principal"]
+  > a
+  > svg {
+  color: #7ee0c3;
+}
+[data-home-local-first="active"] .home-trust-strip-shell {
+  padding-block: 0.55rem;
+}
+[data-home-local-first="active"] .home-trust-strip-shell .home-trust-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+[data-home-local-first="active"] .home-trust-strip-shell .home-trust-grid > li {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  border: 0;
+  background: transparent;
+  padding: 0.2rem;
+}
+[data-home-local-first="active"] .home-trust-strip-shell .home-trust-grid h3 {
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+[data-home-local-first="active"]
+  .home-trust-strip-shell
+  .home-trust-grid
+  > li
+  > svg {
+  color: #16715e;
+}
+[data-home-local-first="active"] .home-trust-strip-shell .home-trust-grid p,
+[data-home-local-first="active"] .home-trust-strip-shell .home-trust-policy {
+  display: none;
+}
+[data-home-local-first="active"] .home-hero-discovery {
+  padding-block: 0.75rem;
+  font-size: 0.875rem;
+}
+[data-home-local-first="active"] .home-hero-discovery summary {
+  display: flex;
+  gap: 0.5rem;
+  cursor: pointer;
+  min-height: 44px;
+  align-items: center;
+}
+[data-home-local-first="active"] .home-hero-discovery ul {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+[data-home-local-first="active"] .home-hero-discovery a,
+[data-home-local-first="active"] .home-photo-credit a {
+  text-decoration: underline;
+}
+[data-home-local-first="active"] .home-photo-credit {
+  font-size: 0.75rem;
+  padding-block: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+@media (min-width: 768px) {
+  [data-home-local-first="active"] {
+    --site-header-space: 56px;
+    --site-header-height: 56px;
+  }
+  [data-home-local-first="active"][data-home-scrolled="1"] {
+    --site-header-height: 46px;
+  }
+  [data-home-local-first="active"]
+    > header[data-testid="site-header"]
+    > .container
+    > a
+    > img {
+    width: 153px;
+  }
+  [data-home-local-first="active"][data-home-scrolled="1"]
+    > header[data-testid="site-header"]
+    > .container
+    > a
+    > img {
+    width: 134px;
+  }
+  [data-home-local-first="active"]
+    > header[data-testid="site-header"]
+    > .container
+    > div:last-child
+    > button[aria-label="Iniciar atendimento técnico"] {
+    display: inline-flex;
+    min-height: 36px;
+  }
+  [data-home-local-first="active"]
+    .home-trust-strip-shell
+    .home-trust-grid
+    > li {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  [data-home-local-first="active"] .home-trust-strip-shell .home-trust-grid h3 {
+    font-size: 0.8125rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-home-local-first="active"] > header[data-testid="site-header"] {
+    transition:
+      height 160ms ease,
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  [data-home-local-first="active"]
+    > header[data-testid="site-header"]
+    > .container
+    > a
+    > img {
+    transition: width 160ms ease;
+  }
+}
