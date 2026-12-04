@@ -116,6 +116,11 @@ for (const [width, variant, title] of [
       return url.origin === origin ? route.continue() : route.abort();
     });
     const errors: string[] = [];
+    const heroRequests: string[] = [];
+    page.on("request", request => {
+      const path = new URL(request.url()).pathname;
+      if (path.startsWith("/fotos/home-2026/hero-")) heroRequests.push(path);
+    });
     page.on("pageerror", err => errors.push(err.message));
     const qa = "utm_source=qa&utm_medium=e2e&utm_campaign=cinematic";
     const home = await page.goto(`${BASE}/?${qa}`);
@@ -127,13 +132,29 @@ for (const [width, variant, title] of [
     // reservada no SSR, carregamento real e ausência de movimento.
     const photo = page.locator(".oti-home-premium__scene img");
     await expect(photo).toHaveCount(1);
-    await expect(photo).toHaveAttribute("width", "1024");
-    await expect(photo).toHaveAttribute("height", "735");
+    await expect(photo).toHaveAttribute("width", "1280");
+    await expect(photo).toHaveAttribute("height", "720");
     await expect(photo).toHaveAttribute("alt", /manutenção/i);
+    await expect(photo).toHaveAttribute("decoding", "sync");
     await photo.scrollIntoViewIfNeeded();
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       el.complete && el.naturalWidth > 0)).toBe(true);
+    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact.avif" : width < 1024 ? "640.webp" : "1280.webp"}`;
+    await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
+      new URL(el.currentSrc).pathname)).toBe(expectedPhoto);
+    expect(heroRequests).toEqual([expectedPhoto]);
+    await expect(page.locator(`head link[rel="preload"][as="image"][href="${expectedPhoto}"]`)).toHaveCount(1);
+    const servicePhotos = page.locator(".oti-home-services__media img");
+    await expect(servicePhotos).toHaveCount(6);
+    for (const servicePhoto of await servicePhotos.all()) {
+      await servicePhoto.scrollIntoViewIfNeeded();
+      await expect(servicePhoto).toHaveAttribute("src", /^\/fotos\/home-2026\//);
+      await expect.poll(() => servicePhoto.evaluate((el: HTMLImageElement) =>
+        el.complete && el.naturalWidth === 768 && el.naturalHeight === 432)).toBe(true);
+    }
+    expect(new Set(await servicePhotos.evaluateAll(imgs =>
+      imgs.map(img => img.getAttribute("src")))).size).toBe(6);
     await expect(photo).toHaveCSS("animation-name", "none");
     await expect(photo).toHaveCSS("transform", "none");
     await expect(page.locator(".oti-home-premium canvas, .oti-core__canvas")).toHaveCount(0);

@@ -10,6 +10,7 @@ import {
 import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
 import { readUtms } from "@/lib/utmCapture";
 import { readAttribution } from "@/lib/attribution";
+import { HOME_PHOTOGRAPHY } from "./homePhotography";
 import "./hero-entry.css";
 
 const ENTRY_CONTEXT = {
@@ -100,10 +101,11 @@ export interface HeroTriagemProps {
   entrySlot?: ReactNode;
 }
 
-/** Home ativa: oferta e relato precedem a fotografia na ordem de leitura.
+/** Home ativa: oferta, fotografia editorial e relato na ordem de leitura.
  * A fotografia é ilustrativa e licenciada; o único motor continua canônico. */
 export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
   const visit = commercialConfig.presentialVisit;
+  const photo = HOME_PHOTOGRAPHY.hero;
   return (
     <section
       className="oti-home-premium oti-home-local-first border-b border-border"
@@ -112,17 +114,9 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
       <div className="container mx-auto oti-home-premium__container">
         <div className="oti-home-entry__stage">
           <header className="oti-home-premium__intro">
-            <img
-              className="oti-home-premium__logo"
-              src={brandConfig.logo}
-              alt={brandConfig.logoAlt}
-              width={712}
-              height={160}
-              decoding="async"
-            />
             <p className="oti-home-premium__location">
-              <MapPin size={16} aria-hidden="true" /> Atendimento local,
-              conforme disponibilidade
+              <MapPin size={16} aria-hidden="true" /> Curitiba e região ·
+              Parceiros em todo o Brasil, conforme disponibilidade
             </p>
             <h1 className="font-heading font-bold tracking-tight">
               Assistência técnica de <span>informática</span>
@@ -170,6 +164,56 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
             </div>
           </header>
 
+          <figure className="oti-home-premium__scene">
+            <picture>
+              {/* Recorte móvel correspondente à área pintada; tablets e
+                  desktop mantêm o enquadramento de 16:9. */}
+              <source
+                media="(max-width: 719px)"
+                srcSet={photo.mobileAvif}
+                type="image/avif"
+                width={640}
+                height={264}
+              />
+              <source
+                media="(max-width: 719px)"
+                srcSet={photo.mobileCompact}
+                type="image/webp"
+                width={640}
+                height={264}
+              />
+              <source
+                media="(max-width: 1023px)"
+                srcSet={photo.mobile}
+                type="image/webp"
+              />
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="eager"
+                fetchPriority="high"
+                decoding="sync"
+              />
+            </picture>
+            <figcaption className="oti-home-premium__caption">
+              Foto ilustrativa ·{" "}
+              <a href={photo.source} target="_blank" rel="noopener noreferrer">
+                {photo.author}
+              </a>{" "}
+              ·{" "}
+              <a
+                href={photo.licenseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Licença
+              </a>{" "}
+              · <a href="/creditos-de-imagens">Créditos</a>
+            </figcaption>
+          </figure>
+
           <div
             id="diagnostico-ia"
             className="oti-home-premium__entry scroll-mt-28"
@@ -186,28 +230,6 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
               />
             )}
           </div>
-
-          <figure className="oti-home-premium__scene">
-            <picture>
-              <source
-                srcSet="/fotos/bancada-tecnica-mobile.webp"
-                type="image/webp"
-              />
-              <img
-                src="/fotos/bancada-tecnica.jpg"
-                alt="Interior de computador desktop aberto durante manutenção"
-                width={1024}
-                height={735}
-                loading="lazy"
-                fetchPriority="low"
-                decoding="async"
-              />
-            </picture>
-            <figcaption className="oti-home-premium__caption">
-              <span>Diagnóstico antes da intervenção.</span>
-              <a href="/creditos-de-imagens">Foto ilustrativa · créditos</a>
-            </figcaption>
-          </figure>
         </div>
 
         {/* One native disclosure instead of repeated cards/chips. Keep the

@@ -9,7 +9,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { commercialConfig, brandConfig } from "@/lib/config";
+import { commercialConfig } from "@/lib/config";
 import { whatsappLink } from "@/lib/siteConfig";
 import { sugerir } from "@/lib/buscaInteligente";
 import { HeroTriagem } from "./HeroTriagem";
@@ -139,16 +139,12 @@ describe("Home conversational engagement", () => {
 });
 
 describe("Home Premium — local-first Hero", () => {
-  it("keeps the official logo, canonical initial offer, contextual CTA and manual fallback", () => {
+  it("keeps the canonical offer, contextual CTA and manual fallback without duplicating the Header logo", () => {
     render(<HeroTriagem />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       "Assistência técnica de informática",
     );
-    expect(
-      screen
-        .getByRole("img", { name: brandConfig.logoAlt })
-        .getAttribute("src"),
-    ).toBe(brandConfig.logo);
+    expect(document.querySelector(".oti-home-premium__logo")).toBeNull();
     expect(
       screen.getByText(commercialConfig.presentialVisit.startingPriceLabel)
         .tagName,
@@ -212,15 +208,22 @@ describe("Home Premium — local-first Hero", () => {
     ).toHaveLength(1);
   });
 
-  it("SSR puts offer and editor before decoration and retains credited images and discovery links", () => {
+  it("SSR retains offer, credited photograph, editor and discovery links in visual reading order", () => {
     const html = renderToStaticMarkup(<HeroTriagem />);
     const offer = html.indexOf("Solicitar atendimento");
     const editor = html.indexOf('id="diagnostico-ia"');
     const scene = html.indexOf('class="oti-home-premium__scene"');
     expect(offer).toBeGreaterThan(-1);
-    expect(editor).toBeGreaterThan(offer);
-    expect(scene).toBeGreaterThan(editor);
-    expect(html).toContain("/fotos/bancada-tecnica-mobile.webp");
+    expect(scene).toBeGreaterThan(offer);
+    expect(editor).toBeGreaterThan(scene);
+    expect(html).toContain("/fotos/home-2026/hero-640-compact.avif");
+    expect(html).toContain("/fotos/home-2026/hero-640-compact.webp");
+    expect(html).toContain("/fotos/home-2026/hero-640.webp");
+    expect(html).toContain('decoding="sync"');
+    expect(html).toContain("/fotos/home-2026/hero-1280.webp");
+    expect(html).toContain(
+      "https://unsplash.com/photos/a-man-is-working-on-a-laptop-with-a-screwdriver-BaYXhLMxkBI",
+    );
     expect(html).toContain("/creditos-de-imagens");
     expect(html).toContain('data-wa-funnel="required"');
     expect(html).toContain('href="/contato"');

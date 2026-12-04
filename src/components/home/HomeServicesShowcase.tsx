@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { ALEM_DA_INFORMATICA } from "@/lib/homeContextos";
+import { HOME_PHOTOGRAPHY } from "./homePhotography";
 import "./home-services.css";
 
 type ShowcaseLink = {
@@ -22,106 +23,119 @@ type ShowcaseService = {
   links: readonly ShowcaseLink[];
 };
 
-// Fotografias reais já aprovadas e creditadas em /creditos-de-imagens:
-// quatro capas licenciadas (blogEditorialRegistry) e duas fotos do manifesto
-// fotosLicenciadas. Usamos as variantes locais já otimizadas, sem novas imagens.
+// Curadoria exclusiva da Home; os arquivos de blog, serviços e LPs permanecem intactos.
 const services: readonly ShowcaseService[] = [
   {
     id: "computadores",
     title: "Computadores e notebooks",
-    description: "Diagnóstico de falhas, lentidão, aquecimento, energia e componentes.",
-    photo: {
-      src: "/blog/quanto-custa-formatar-um-computador-768.webp",
-      alt: "Mãos substituindo componentes internos de um computador",
-      width: 768,
-      height: 403,
-    },
+    description:
+      "Diagnóstico de falhas, lentidão, aquecimento, energia e componentes.",
+    photo: HOME_PHOTOGRAPHY.computadores,
     links: [
-      { href: "/servicos/manutencao-de-computador", label: "Computadores", location: "svc_pc", analyticsLocation: "contexto_computadores" },
-      { href: "/servicos/manutencao-de-notebook", label: "Notebooks", location: "svc_notebook" },
+      {
+        href: "/servicos/manutencao-de-computador",
+        label: "Computadores",
+        location: "svc_pc",
+        analyticsLocation: "contexto_computadores",
+      },
+      {
+        href: "/servicos/manutencao-de-notebook",
+        label: "Notebooks",
+        location: "svc_notebook",
+      },
     ],
   },
   {
     id: "sistemas",
     title: "Formatação e sistemas",
-    description: "Reinstalação do sistema, drivers, programas e preservação de arquivos quando possível.",
-    photo: {
-      src: "/blog/como-instalar-windows-11-do-zero-768.webp",
-      alt: "Pendrive conectado à lateral de um notebook",
-      width: 768,
-      height: 403,
-    },
+    description:
+      "Reinstalação do sistema, drivers, programas e preservação de arquivos quando possível.",
+    photo: HOME_PHOTOGRAPHY.sistemas,
     links: [
-      { href: "/servicos/formatacao", label: "Ver formatação e sistemas", location: "svc_formatacao", analyticsLocation: "contexto_sistemas" },
+      {
+        href: "/servicos/formatacao",
+        label: "Ver formatação e sistemas",
+        location: "svc_formatacao",
+        analyticsLocation: "contexto_sistemas",
+      },
     ],
   },
   {
     id: "upgrade",
     title: "SSD, memória e upgrades",
-    description: "Melhore o desempenho com armazenamento e memória compatíveis com seu equipamento.",
-    photo: {
-      src: "/blog/como-fazer-upgrade-ssd-nvme-768.webp",
-      alt: "Detalhe de dois módulos de armazenamento SSD M.2",
-      width: 768,
-      height: 403,
-    },
+    description:
+      "Melhore o desempenho com armazenamento e memória compatíveis com seu equipamento.",
+    photo: HOME_PHOTOGRAPHY.upgrade,
     links: [
-      { href: "/servicos/upgrade-ssd-ram", label: "Ver opções de upgrade", location: "svc_upgrade" },
+      {
+        href: "/servicos/upgrade-ssd-ram",
+        label: "Ver opções de upgrade",
+        location: "svc_upgrade",
+      },
     ],
   },
   {
     id: "montagem",
     title: "Montagem de PCs",
-    description: "Configuração convencional ou gamer conforme o uso, as peças e a compatibilidade.",
-    photo: {
-      src: "/fotos/bancada-tecnica-mobile.webp",
-      alt: "Interior de um computador de mesa aberto, com ventoinhas e componentes",
-      width: 768,
-      height: 551,
-    },
+    description:
+      "Configuração convencional ou gamer conforme o uso, as peças e a compatibilidade.",
+    photo: HOME_PHOTOGRAPHY.montagem,
     // A política canônica em main ainda não define preços de montagem por tipo.
     // A F5 poderá consumir a fachada comercial quando essa regra for aprovada.
     links: [
-      { href: "/servicos/montagem-de-pc", label: "PC convencional", location: "svc_montagem" },
-      { href: "/servicos/pc-gamer", label: "PC gamer", location: "contexto_pc_gamer" },
+      {
+        href: "/servicos/montagem-de-pc",
+        label: "PC convencional",
+        location: "svc_montagem",
+      },
+      {
+        href: "/servicos/pc-gamer",
+        label: "PC gamer",
+        location: "contexto_pc_gamer",
+      },
     ],
   },
   {
     id: "dados",
     title: "Recuperação de dados e backup",
-    description: "Avaliação da mídia e tentativa de recuperação de arquivos, sem promessa de resultado.",
-    photo: {
-      src: "/blog/como-recuperar-dados-hd-com-defeito-768.webp",
-      alt: "Interior de um disco rígido mecânico com prato e braço de leitura",
-      width: 768,
-      height: 403,
-    },
+    description:
+      "Avaliação da mídia e tentativa de recuperação de arquivos, sem promessa de resultado.",
+    photo: HOME_PHOTOGRAPHY.dados,
     links: [
-      { href: "/servicos/recuperacao-de-dados", label: "Entender a recuperação", location: "svc_dados", analyticsLocation: "contexto_dados" },
+      {
+        href: "/servicos/recuperacao-de-dados",
+        label: "Entender a recuperação",
+        location: "svc_dados",
+        analyticsLocation: "contexto_dados",
+      },
     ],
   },
   {
     id: "redes",
     title: "Redes e suporte empresarial",
-    description: "Wi-Fi, cabeamento, estações de trabalho e suporte técnico para a operação.",
-    photo: {
-      src: "/fotos/estacao-trabalho-desktop.webp",
-      alt: "Estação de trabalho com monitor, teclado e periféricos",
-      width: 1024,
-      height: 765,
-    },
+    description:
+      "Wi-Fi, cabeamento, estações de trabalho e suporte técnico para a operação.",
+    photo: HOME_PHOTOGRAPHY.redes,
     links: [
-      { href: "/servicos/redes-e-wifi", label: "Redes e Wi-Fi", location: "contexto_redes" },
-      { href: "/servicos/suporte-tecnico-empresarial", label: "Suporte empresarial", location: "svc_empresa", analyticsLocation: "contexto_empresas" },
+      {
+        href: "/servicos/redes-e-wifi",
+        label: "Redes e Wi-Fi",
+        location: "contexto_redes",
+      },
+      {
+        href: "/servicos/suporte-tecnico-empresarial",
+        label: "Suporte empresarial",
+        location: "svc_empresa",
+        analyticsLocation: "contexto_empresas",
+      },
     ],
   },
 ];
 
 // A F5 pode reutilizar estes destinos para não repetir a vitrine na lista
 // de serviços de HomeSections. A navegação e as rotas existentes são mantidas.
-export const HOME_SERVICES_SHOWCASE_ROUTES: readonly string[] = services.flatMap(
-  (service) => service.links.map((link) => link.href),
-);
+export const HOME_SERVICES_SHOWCASE_ROUTES: readonly string[] =
+  services.flatMap((service) => service.links.map((link) => link.href));
 
 const otherSpecialties = [
   ...ALEM_DA_INFORMATICA,
@@ -145,13 +159,21 @@ export function HomeServicesShowcase() {
       <div className="container mx-auto">
         <header className="oti-home-services__header">
           <div>
-            <p className="oti-home-services__eyebrow">Especialidades em informática</p>
+            <p className="oti-home-services__eyebrow">
+              Especialidades em informática
+            </p>
             <h2 id="contextos-h2">O que podemos resolver para você</h2>
             <p className="oti-home-services__intro">
-              Para sua casa ou empresa. Encontre o serviço adequado e confira o escopo antes de solicitar atendimento.
+              Para sua casa ou empresa. Encontre o serviço adequado e confira o
+              escopo antes de solicitar atendimento.
             </p>
           </div>
-          <a className="oti-home-services__all" href="/servicos" data-cta-location="home_services_catalog" onClick={() => trackHomeNavigation("home_services_catalog")}>
+          <a
+            className="oti-home-services__all"
+            href="/servicos"
+            data-cta-location="home_services_catalog"
+            onClick={() => trackHomeNavigation("home_services_catalog")}
+          >
             Ver todos os serviços <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </header>
@@ -159,7 +181,10 @@ export function HomeServicesShowcase() {
         <ul className="oti-home-services__grid">
           {services.map((service) => (
             <li key={service.id} className="oti-home-services__item">
-              <article className="oti-home-services__card" aria-labelledby={`showcase-${service.id}`}>
+              <article
+                className="oti-home-services__card"
+                aria-labelledby={`showcase-${service.id}`}
+              >
                 <div className="oti-home-services__media">
                   <img
                     src={service.photo.src}
@@ -180,7 +205,11 @@ export function HomeServicesShowcase() {
                         key={link.href}
                         href={link.href}
                         data-cta-location={link.location}
-                        onClick={() => trackHomeNavigation(link.analyticsLocation ?? link.location)}
+                        onClick={() =>
+                          trackHomeNavigation(
+                            link.analyticsLocation ?? link.location,
+                          )
+                        }
                       >
                         {link.label}
                         <ArrowUpRight size={16} aria-hidden="true" />
@@ -193,10 +222,16 @@ export function HomeServicesShowcase() {
           ))}
         </ul>
 
-        <nav className="oti-home-services__other" aria-labelledby="home-services-other-title">
+        <nav
+          className="oti-home-services__other"
+          aria-labelledby="home-services-other-title"
+        >
           <div>
             <h3 id="home-services-other-title">Outras especialidades</h3>
-            <p>Equipamentos e instalações atendidos mediante consulta e disponibilidade.</p>
+            <p>
+              Equipamentos e instalações atendidos mediante consulta e
+              disponibilidade.
+            </p>
           </div>
           <ul>
             {otherSpecialties.map((item, index) => (
@@ -213,10 +248,34 @@ export function HomeServicesShowcase() {
           </ul>
         </nav>
 
-        <p className="oti-home-services__credits">
-          Fotografias ilustrativas reais e licenciadas.{" "}
-          <a href="/creditos-de-imagens">Créditos das imagens</a>.
-        </p>
+        <details className="oti-home-services__credits">
+          <summary>
+            Fotografias ilustrativas reais e licenciadas · créditos
+          </summary>
+          <ul className="mt-2 space-y-1">
+            {Object.entries(HOME_PHOTOGRAPHY).map(([id, photo]) => (
+              <li key={id}>
+                <a
+                  href={photo.source}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  {photo.author}
+                </a>
+                {" · "}
+                <a
+                  href={photo.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  {photo.license}
+                </a>
+                {" — "} {photo.alt}.
+              </li>
+            ))}
+          </ul>
+          <a href="/creditos-de-imagens">Demais créditos das imagens</a>.
+        </details>
       </div>
     </section>
   );

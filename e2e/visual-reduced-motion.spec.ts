@@ -207,9 +207,7 @@ for (const width of [390, 768, 1440]) {
     await expect(image).toHaveAttribute("fetchpriority", "low");
     await image.scrollIntoViewIfNeeded();
     await expect(image).toBeVisible();
-    const expected = width < 1024
-      ? "/fotos/bancada-tecnica-mobile.webp"
-      : "/fotos/bancada-tecnica.jpg";
+    const expected = "/fotos/home-2026/diagnostico.webp";
     await expect.poll(() => image.evaluate((el) => {
       const img = el as HTMLImageElement;
       return img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : "";

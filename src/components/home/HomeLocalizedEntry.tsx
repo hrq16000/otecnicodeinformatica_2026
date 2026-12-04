@@ -111,10 +111,10 @@ export function HomeLocalizedEntry(props: Props = {}) {
     "Curitiba";
 
   return (
-    <div className="space-y-3">
+    <div className="oti-home-localized-entry space-y-3">
       <section
         aria-labelledby={id + "-location"}
-        className="rounded-xl border border-border bg-card p-3 text-card-foreground sm:p-4"
+        className="oti-home-locality rounded-xl border border-border bg-card p-3 text-card-foreground sm:p-4"
       >
         <h2
           id={id + "-location"}
@@ -127,11 +127,10 @@ export function HomeLocalizedEntry(props: Props = {}) {
           />{" "}
           Onde precisa de atendimento?
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Informe a cidade ou peça uma sugestão aproximada pela rede. A
-          localização não é obrigatória para iniciar a triagem.
+        <p className="oti-home-locality__hint mt-1 text-sm text-muted-foreground">
+          Local opcional: informe a cidade ou solicite uma sugestão pela rede.
         </p>
-        <div className="mt-1 flex flex-wrap items-center gap-x-4">
+        <div className="oti-home-locality__actions mt-1 flex flex-wrap items-center gap-x-4">
           {!confirmed && (
             <button
               type="button"
@@ -158,7 +157,11 @@ export function HomeLocalizedEntry(props: Props = {}) {
                 : "Informar local"}
           </button>
         </div>
-        <div id={id + "-fields"} hidden={!expanded}>
+        <div
+          className="oti-home-locality__fields"
+          id={id + "-fields"}
+          hidden={!expanded}
+        >
           <div className="mt-2 flex flex-wrap items-end gap-2">
             <label
               htmlFor={id + "-city"}
@@ -249,7 +252,7 @@ export function HomeLocalizedEntry(props: Props = {}) {
         <p
           role="status"
           aria-live="polite"
-          className="text-sm text-muted-foreground"
+          className="oti-home-locality__status text-sm text-muted-foreground"
         >
           {status === "suggested" &&
             "Sugestão aproximada. Confira cidade e UF antes de confirmar."}
@@ -265,9 +268,9 @@ export function HomeLocalizedEntry(props: Props = {}) {
             Confirme os detalhes da localidade no funil.
           </p>
         )}
-        <p className="mt-1 text-xs text-muted-foreground">
-          A localização confirmada aqui tem prioridade sobre a do relato.
-          Endereço somente no funil, quando necessário. Não solicitamos GPS.
+        <p className="oti-home-locality__privacy mt-1 text-xs text-muted-foreground">
+          Vale o local confirmado aqui. Sem GPS; endereço só no atendimento, se
+          necessário.
         </p>
       </section>
       <ConversationalEntry
