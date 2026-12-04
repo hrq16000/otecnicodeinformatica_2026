@@ -253,3 +253,72 @@
 
 - Código: OTI-HOME-LP7-BACKUP-20261203. Issue #639. Fonte observada em produção: `2e6c3b89937a383b3bfce66e2884b2c091516d41`. Branch de recuperação independente `backup/home-before-local-first-20261203-2e6c3b8`. A Home ativa não é alterada; LP6 #624 permanece independente.
 - LP7 é uma rota com snapshot visual isolado dos componentes, CSS, fontes e ativos, incluindo avaliações verificadas mediante disponibilidade; motor de atendimento e regras canônicas vivos. Gates, merge e confirmação de publicação pendentes.
+
+## OTI-HOME-LOCAL-FIRST-R1-F5-RELEASE-20261203 — preparação de composição
+
+**Base de referência:** `ea70867c5c935a23bb04e52174c06598e552e42c` (inclui #622, #631 e #634). Branch `feat/home-local-first-f5-release`. Estado: **HOLD — não integrada, não publicada**.
+
+- F5: wrapper exclusivo `data-home-local-first="active"`, Header/Spacer e Footer canônicos reutilizados, rodapé compacto responsivo com todos os links e alvos de navegação, ritmo dos capítulos comerciais e de conhecimento; FAQ SSR e funil preservados. CSS confinado ao wrapper da Home; sem modificação dos componentes globais.
+- Sequência final após validação das frentes: Header → Hero comercial com `entrySlot={<HomeLocalizedEntry />}` → faixa de confiança → vitrine → modalidades, preços e cobertura → processo/autoridade → FAQ → CTA final → Footer. Preparação mantém componentes existentes até a homologação das dependências.
+- **F1 #630** `81c36686a3721ce1ae493ec5b401aa1b8e39c0fd`: Hero/slot e testes; Quality aprovado, Security reprovado; demais checks aguardados. Validar a correção do tipo de opção `exact` em teste (se ainda reproduzir).
+- **F2 #632** `41f37be648d1352dcc6829c39f88577f5e5f395c`: vitrine; SSR/recurring aprovados, Quality reprovado por Prettier em `home-services.css` (run 47243031385); correção focal pelo proprietário F2.
+- **F3 #633** `4784b0f64f3d7c6871fe0eb8a10a2153a3204b9f`: entrada e cobertura; Quality/SSR/recurring aprovados, Security reprovado; provar fallback manual e endpoint same-origin com confirmação voluntária, sem GPS automático.
+- **F4 #629** `adf01fce51a095feff9e1e81562498a5b3758a26`: autoridade/FAQ; Quality reprovado por Prettier em `home-trust.css` (run 47242928057). Solicitar contrato de faixa de três compromissos exportável separadamente (ou opção explícita de supressão da faixa interna) para sua montagem logo após Hero, sem repetir a faixa dentro de `HomeTrustAndKnowledge`. Preservar conteúdo editorial anterior via `technicalDetails`, `proofs`, títulos/a11y equivalentes, SSR e links. Sem duplicar #621.
+- **Bloqueio transversal de segurança:** as quatro PRs reportaram Security failure. No job 144741324269/run 47243775284, `dompurify@3.4.17` direta, severidade high, range afetado <=3.4.18, correção informada 3.5.1; zero críticas e Gitleaks aprovado. A atualização de versões/lockfiles pertence a uma manutenção de segurança independente; não alterar dependências nesta frente nem desativar audit. Após a correção, reconciliar commits exatos e repetir todos os checks no SHA integrado.
+- **Proteção:** #617 (política comercial), #624 (arquivo histórico LP6) e #586 (Motion) não são dependências desta release. Não trazer seus deltas seletivamente sem autorização; manter os que já estiverem legitimamente na main. LP4/LP5/LP6 e demais snapshots, campanhas, rotas, motores, CSS global, dependências, infraestrutura e banco intactos. Sem Lovable Max, fila paga ou deploy paralelo.
+
+### Diretrizes comerciais do proprietário — documentação, não regras implementadas
+
+As diretrizes abaixo são referências solicitadas para formalização. Não constituem autorização para cobrança, publicação de preços novos, mudança de política canônica, promessas de prazo ou alteração de outras páginas.
+
+- Atendimento rápido no endereço do cliente, pessoa física e jurídica; rede nacional de parceiros conforme disponibilidade.
+- Meta de atendimento local em até 24 horas, inclusive opção emergencial condicionada à capacidade; não é SLA garantido.
+- PIX à vista ao técnico, sem acréscimos; condições distintas para empresas, faturamento e documentos fiscais pendentes de formalização e validação na política oficial.
+- Referências do proprietário: normal R$ 99,99 por até 20 minutos; emergencial ou 17h–22h R$ 299/h; madrugada 22h–08h R$ 499–599/h; montagem convencional a partir de R$ 199; montagem gamer a partir de R$ 349. Não replicar valores na interface, schema, checkout ou funil se indisponíveis na fonte canônica.
+- Distância, logística, peças, horário e complexidade influenciam o orçamento. Respeitar o fluxo de triagem, orçamento e aprovação explícita.
+
+### Homologação e rollback
+
+Integrar apenas deltas validados de F1–F4, com ancestralidade/SHAs documentados, sem sobrescrever outras frentes. Deduplicar vitrine (preservar `#servicos`), modalidades, cobertura e processos; preservar destinos, CTA/contexto, atribuição e todos os blocos editoriais essenciais. Regenerar inventário de afirmações somente no candidato consolidado, se exigido pelo gate. Executar verify, build, deploy:check, marca, a11y/axe/Playwright (390/768/1440), SSR/JSON-LD, Lighthouse e budgets oficiais, sem afrouxar limites; auditar mudanças visuais intencionais, não aceitar snapshots por conveniência. Verificar LPs/rotas consolidadas, sem envio de lead real.
+Após aprovação, merge da PR F5 na main; Lovable sincronizado → Publish/Update → Cloudflare → smoke, conforme runbook. Confirmar SHA servido no /build-version.json, Home HTTP 200 e funcionalidade antes de declarar concluído. Não submeter novos URLs (redesign não cria rotas). **Rollback:** antes de merge, manter a branch isolada; após merge, reverter a integração F5 em nova PR validada, preservar demais commits da main, publicar pelo mesmo runbook e confirmar a versão restaurada. Sem force-push, sem restauração de LPs e sem alteração de DNS.
+
+## OTI-HOME-LOCAL-FIRST-R2-F5-20261203 — conciliação, 03/12/2026 BRT
+
+**Estado: HOLD, PR #635 draft. Não publicada.** Base reconciliada `2e6c3b89937a383b3bfce66e2884b2c091516d41`. Preservados #622, #631 e #634 e o registro P0 da #637. A #638 (commit `a0f02bd31c11e2faed3a9ae26596c5a26d6e09e0`) já foi incorporada à main: DOMPurify 3.5.1 e locks sincronizados. Security da #638 (47247001249) e #637 (47247714443) aprovados; a #637 corrigiu unicamente a falha CSS/SSR independente. A presença na main não confirma recuperação do iframe Lovable nem publicação.
+
+| Frente | HEAD consultado | Evidência oficial e pendência |
+| --- | --- | --- |
+| F1 #630 | `2911aa7965c3cda65280ec2ebe3a970b0dbb6c9f` | Atualizada com main; Security 47248471081, Quality 47248471118 e recurring aprovados; CI/Lighthouse/SSR pendentes. E2E anterior 47243775093 falhou em Home/campanha (expectativa da antiga apresentação). Verificar contrato e correção real, preservando testes de teclado/simulador/triagem. |
+| F2 #632 | `41f37be648d1352dcc6829c39f88577f5e5f395c` | Quality 47243031385 falhou em formatação CSS; CI 47243031269 falhou E2E de retorno do CTA após Escape em /servicos. |
+| F3 #633 | `4784b0f64f3d7c6871fe0eb8a10a2153a3204b9f` | Quality/SSR aprovados; CI 47243134639 falhou E2E do CTA e Lighthouse, score gate 47243134790 reprovado. Exigir evidência de budgets e fallback manual real. |
+| F4 #629 | `adf01fce51a095feff9e1e81562498a5b3758a26` | Quality 47242928057 falhou em formatação CSS; CI 47242928376 falhou E2E do CTA. Contrato da faixa independente/supressão ainda deve ser confirmado. |
+
+Os HEADs antigos de F2/F3/F4 também falharam Security antes de #638. A falha comum `e2e/whatsapp-funnel.spec.ts:452` ocorre em /servicos depois de fechar o modal canônico; não é autorização para editar outras páginas ou o motor do funil. Investigar na base corrigida, aplicar expectativa da confirmação de saída somente se o fluxo real comprovar a causa e exigir CTA restaurado, uma instância e zero envio. O motor permanece protegido. Não incorporar estes SHAs reprovados. A #635 retém composição preparatória e este merge de base; somente os quatro módulos homologados serão integrados, preservando o slot, âncora, conteúdo útil, preço canônico, FAQ SSR e destinos. Nenhum delta #617/#624/#586 incluído. A diferença da release frente à main permanece nos quatro arquivos próprios. LP4/LP5 e demais campanhas/snapshots intactos.
+
+**Próximo gate:** confirmar novos HEADs com todos os checks, conciliar a sequência R2, regenerar apenas derivados exigidos, executar verify → build → deploy:check → a11y/E2E/Lighthouse/QA 390/768/1440, testar PF/PJ, revisão, localização voluntária e fallback sem envio. Merge #635 somente após checks verdes. Reutilizar a automação de publicação existente, sem execução concorrente ou Max. Lovable sincronizado → Publish/Update → Cloudflare → smoke público e /build-version.json. Rollback conforme seção anterior e runbook; reverter exclusivamente a integração F5, preservar hotfix e trabalho alheio, validar e republicar. Nenhum deploy desta release iniciado.
+
+## OTI-HOME-LOCAL-FIRST-FINAL-20261203 — candidato consolidado #635 (03/12 BRT)
+
+**Estado: candidato integrado, HOLD de publicação.** Base main `2e6c3b89937a383b3bfce66e2884b2c091516d41`; retomada do HEAD F5 `2d36fa26b565d62a823b9a3388f29db87c0d7693`. Integração não destrutiva dos quatro HEADs exatos, sem cherry-picks duplicados nem alteração dos arquivos da frente após a conciliação:
+
+| Frente | SHA incorporado |
+| --- | --- |
+| #630 Hero | `2911aa7965c3cda65280ec2ebe3a970b0dbb6c9f` |
+| #632 Vitrine | `d5ff47919dbe29168511a65db2c0a9e710803281` |
+| #633 Local First | `8ce7a3b88968c31b155144d640c400715c065208` |
+| #629 Autoridade | `fd8f997aaa98bc462f2903176a167f0ec4fe1627` |
+
+Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `entrySlot` de `HomeLocalizedEntry`, uma entrada conversacional, faixa de confiança independente, seis cards fotográficos, cobertura, modalidades, processo de três passos, autoridade/FAQ e CTA final. Conteúdo anterior útil e destinos mantidos em disclosures HTML nativos; sem alteração de preços, políticas, motores, rotas, campanhas, LP4–LP7, workflows ou dependências. #637 e DOMPurify 3.5.1 preservados da base; #617/#624/#586/#640 não absorvidas. Relatório de afirmações regenerado pelo script oficial (278 ocorrências, 479 URLs, 407 curadas).
+
+**Validação local do candidato:** `npm ci` OK; `npm run verify` **37/37**, 97 arquivos e **1238/1238** testes, incluindo isolamento de marca; `npm run build` OK; `npm run deploy:check` **38/38**. Wrangler preview não abriu devido a `uv_interface_addresses` no executor; QA local usou o worker SSR compilado e servidor de assets equivalente, sem mudança de runtime/CI. Chromium oficial 141, 390/768/1440: HTTP 200, H1 único, header fixed reservado 72/88/88 px, footer 2/3/6 colunas, scrollWidth 390/768/1440, seis cards, uma entrada, uma faixa, um FAQ, CLS inicial 0; zero erros de página, zero violações axe graves/críticas. QA sem JS: Home SSR ativa, LP4/LP5 200 e marcadores congelados sem wrapper ativo. Sugestão de localidade voluntária, simulação de falha de rede, Curitiba/PR/Batel, confirmação, foco no botão, relato e abertura de um diálogo PF/PJ sem envio real aprovados nas seis combinações de viewport/projeto Chromium/mobile. O endpoint real de sugestão aproximada ainda depende de validação no ambiente oficial.
+
+**Reexecução focal Chromium:** 30/30 (Home, axe, campanha, snapshots reduced-motion, skeletons, fotografias e geometria de consentimento), com os mesmos limites; referências não-Home passaram sem alteração.
+
+**Contrato de regressão:** apenas testes da Home adaptados à foto SSR com dimensões/alt/decode, sem canvas e sem animação reduced-motion, simulador e fotografias secundárias acessados por disclosure via teclado, cabeçalhos de autoridade novos, ordem e unicidade testadas. As asserções funcionais, campanha, limiares e mascaramento existentes permanecem. Snapshot *somente da Home ativa* renovado após inspeção de 390/768/1440 e screenshot real do teste reduced-motion (o baseline anterior difere 57% pela composição intencional; as verificações de movimento/CLS antecedentes passaram). Nenhum snapshot das LPs ou de outras páginas modificado.
+
+**Publicação bloqueada até** todos os workflows oficiais do candidato consolidado aprovarem e **LP7 #640 ter merge e confirmação pública (HTTP 200, snapshot/canonical e build-version)** pela sua frente independente. #624 LP6 também permanece em frente independente, preservar os deltas já publicados e reconciliar a main novamente se esta avançar. Sem merge de código não validado, sem Max/filas pagas e sem concorrência entre publicações. Fluxo: verificar SHA e árvore na PR #635, CI/Security/Quality/SSR/Lighthouse/E2E, conferir main atual e LP7 pública, integrar somente #635 aprovada, sincronizar Lovable, Publish/Update, Cloudflare, smoke público 390/768/1440, PF/PJ (sem envio), 200/404, canonical e `build-version.json`. Não declarar publicação por merge ou build local. Rollback: reverter exclusivamente o commit de integração F5 após identificar SHA final, preservando #637/#638, LP6/LP7 e demais deltas da main; executar gates e republicar pela mesma cadeia autorizada.
+
+## OTI-HOME-LOCAL-FIRST-FINAL-20261203 — conciliação 04/12/2026 BRT
+
+- LP7 #640 integrada em `2be644ec98b30c7eef571dfdcbe6e578ff256d7f`; produção confirmada pela inspeção do coordenador em `/lp7` e manifesto público `2be644e` (build 2026-12-04T02:54:45.898Z). Pré-requisito encerrado.
+- Candidato `57f7e2da9bde7b491869c71ac899471ec3a2a329` aprovado nos seis workflows oficiais (CI, Lighthouse, Quality, Security, Security recurring, SSR). Conciliação dos dois conflitos: histórico operacional preservado e inventário regenerado pelo script oficial. Nenhuma mudança nos componentes/ativos congelados, na composição aprovada, preços, funil, pipeline ou outras frentes. O SHA conciliado requer nova validação oficial; ainda não publicado.
