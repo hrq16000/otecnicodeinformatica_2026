@@ -240,6 +240,8 @@
 
 - **PR #624 — reconciliação:** os sete workflows do HEAD 492a858 passaram. Integração bloqueada somente pelo avanço da main b37cb18 (Diagnóstico 360° e laudos). Resolvido o conflito de ledger preservando ambas as frentes; o snapshot LP6 (fonte 78526b6) permanece byte a byte. Revalidar gates oficiais no HEAD reconciliado antes de merge/publicação.
 
+- **Reconciliação LP6/LP7 (04/12/2026):** integração da main `2be644ec`; LP6 e LP7 preservadas byte a byte, sem mudanças na Home ativa nem em LP4/LP5. Rotas e metadados próprios, sitemap gerado de 409 URLs (+LP6, sem remoções), llms, inventário de afirmações e árvore de rotas atualizados. Verify 37/37, build OK, deploy:check 38/38, E2E focal 8/8 Chromium no worker compilado (390/768/1440, SSR sem JS, sitemap e CTA canônico nas quatro LPs, sem envio de atendimento). Gatilhos comerciais das LPs públicas testados sem envio com UTMs QA. Aguardar todos os workflows do novo HEAD; produção ainda não inclui LP6.
+
 ## OTI Diagnóstico 360° — integração editorial R3 Web (03/12/2026)
 - **Checkpoint:** OTI-DIAGNOSTICO-360-R3-WEB-20261203 · issue #618.
 - Rota pública `/diagnostico-360`, captura real do laudo fictício, fotografia licenciada, demonstração independente no navegador (noindex), kit de código beta R2 e SHA-256; links editoriais de ida e volta com ferramentas e diagnóstico técnico, mais guias relacionados.
@@ -249,3 +251,13 @@
 - Conciliação: preservada integralmente a release Home Premium #613 e identificada exclusivamente como QA a navegação automatizada do diagnóstico.
 
 - **R4 / #619 — editor de laudos em uso:** página inicial sem dados fictícios; identificação, achados, conclusão e orçamento editáveis, importação local do JSON R2 e exportação HTML/JSON/PDF via impressão. Mantido aviso somente se importar dados de exemplo ou coleta parcial; dados permanecem na aba até exportação, sem upload. URL de entrada preservada; editor `/diagnostico360/v2/laudo.html` (noindex), compatibilidade do caminho antigo. Kit R2 inalterado; coleta nativa ainda exige homologação.
+
+## P0 — falha SSR da prévia Lovable (03/12/2026 BRT)
+- Checkpoint `OTI-P0-SSR-CSS-20261203`, issue #636, base `884386e` (plano de diagnóstico, runtime de produção `ea70867`). Causa registrada no log do dev-server gerenciado: `plugin transform error` em `cinematic.css?no-inline`, Tailwind `Invalid declaration: export default ...`, durante `loadEntries`. A prévia estática abriu temporariamente, mas o iframe live voltou ao 500. Não confundir esse erro SSR com o erro React tardio corrigido pela #634.
+- Correção focal: URLs CSS no root e no carregador de acessibilidade usam `?url`, sem `&no-inline`; o link SSR, o carregamento pós-hidratação e as folhas CSS permanecem intactos. JS de PWA/acessibilidade mantém `?url&no-inline`. Teste regressivo de contrato: 2/2 aprovados. Vite dev local com `LOVABLE_SANDBOX=1`: Home, /servicos, problema, /empresas, cidade, oferta e /admin/seo retornaram 200 e a Home manteve o H1 e link CSS sem query residual. A falha específica gerenciada não foi reproduzida no setup local anterior.
+- Produção anterior confirmada saudável em duas aberturas e após idle, /servicos e modal PF/PJ etapa 1, sem erros da aplicação e sem envio real. Lovable: diagnóstico somente Planejar, sem Max, demais tarefas mantidas pausadas. Integração/publish dependem dos gates e verificação do iframe live pós-sync. Gate Security anterior reportou vulnerabilidade alta independente em `dompurify` (run 47243730738); não ignorar esse bloqueio.
+
+## 03/12/2026 — backup pré Local First, LP7
+
+- Código: OTI-HOME-LP7-BACKUP-20261203. Issue #639. Fonte observada em produção: `2e6c3b89937a383b3bfce66e2884b2c091516d41`. Branch de recuperação independente `backup/home-before-local-first-20261203-2e6c3b8`. A Home ativa não é alterada; LP6 #624 permanece independente.
+- LP7 é uma rota com snapshot visual isolado dos componentes, CSS, fontes e ativos, incluindo avaliações verificadas mediante disponibilidade; motor de atendimento e regras canônicas vivos. Gates, merge e confirmação de publicação pendentes.

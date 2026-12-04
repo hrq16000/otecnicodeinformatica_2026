@@ -271,3 +271,5 @@ efetiva em produção. Um gate não executado não é um gate verde.
 ### LP6 — arquivo visual da Home Premium (03/12/2026)
 
 - A pedido do proprietário, `/lp6` preserva a Home publicada no SHA `78526b6e56981f8cfe450ec83e6f6684c0fdaea3`. Aplicar à LP6 as mesmas regras de congelamento visual e integração canônica das LP4/LP5. Não sincronizar `src/frozen-home/lp6/**` ou `public/frozen-home/lp6/**` com a Home ativa.
+
+- LP7 (issue #639) preserva a Home publicada em `2e6c3b8`; `src/frozen-home/lp7/**` e `public/frozen-home/lp7/**` seguem o mesmo contrato de isolamento. LP6, LP7 e versões anteriores são independentes; nunca sincronizar suas apresentações com a Home ativa.

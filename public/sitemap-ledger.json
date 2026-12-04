@@ -1,10 +1,10 @@
 {
-  "geradoEm": "2026-12-04T01:12:10.850Z",
+  "geradoEm": "2026-12-04T03:42:41.356Z",
   "host": "otecnicodeinformatica.com.br",
   "modo": "generate",
   "sitemap": {
     "url": "https://otecnicodeinformatica.com.br/sitemap.xml",
-    "totalUrls": 408,
+    "totalUrls": 409,
     "googleSearchConsole": "NOT_REQUESTED",
     "indexNow": "NOT_REQUESTED"
   },
@@ -2985,11 +2985,11 @@
       "error": null
     },
     {
-      "id": "1ecc87f1-5d82-4c37-aa67-dad4d1dc7f16",
+      "id": "02b8b2dc-f174-427c-83dc-8be14f608c5c",
       "action": "sync_approved",
       "status": "OK",
       "source": "cli",
-      "timestamp": "2026-12-04T01:12:10.890Z",
+      "timestamp": "2026-12-04T02:12:22.481Z",
       "details": {
         "modo": "write",
         "saida": "sitemap editorial: em dia (108 artigos indexáveis)"
@@ -2997,28 +2997,66 @@
       "error": null
     },
     {
-      "id": "29772423-fc4f-43dc-9a7f-1dba900e49da",
+      "id": "b1b4e399-ba63-4e9e-8b67-5b62fb71392e",
       "action": "generate_sitemaps",
       "status": "OK",
       "source": "cli",
-      "timestamp": "2026-12-04T01:12:10.941Z",
+      "timestamp": "2026-12-04T02:12:22.526Z",
       "details": {
         "saida": "sitemap curado: index + 8 sub-sitemaps (408 urls)"
       },
       "error": null
     },
     {
-      "id": "39f07751-6ea8-48df-909c-464615659e9c",
+      "id": "49a7a9a7-fc8c-430c-97e4-89dbe329346f",
       "action": "diff_no_regression",
       "status": "OK",
       "source": "cli",
-      "timestamp": "2026-12-04T01:12:10.947Z",
+      "timestamp": "2026-12-04T02:12:22.531Z",
+      "details": {
+        "adicionadas": [
+          "/lp7"
+        ],
+        "removidas": [],
+        "total": 408
+      },
+      "error": null
+    },
+    {
+      "id": "922d268a-5c19-4331-a9c1-4ade84047294",
+      "action": "sync_approved",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T03:42:41.410Z",
+      "details": {
+        "modo": "write",
+        "saida": "sitemap editorial: em dia (108 artigos indexáveis)"
+      },
+      "error": null
+    },
+    {
+      "id": "9b4ceed1-3a5e-4436-a3fb-6172364aab03",
+      "action": "generate_sitemaps",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T03:42:41.463Z",
+      "details": {
+        "saida": "sitemap curado: index + 8 sub-sitemaps (409 urls)"
+      },
+      "error": null
+    },
+    {
+      "id": "40616ac8-d838-4d0a-9da8-11960ed71d40",
+      "action": "diff_no_regression",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T03:42:41.468Z",
       "details": {
         "adicionadas": [
           "/lp6"
         ],
         "removidas": [],
-        "total": 408
+        "total": 409
       },
       "error": null
     }

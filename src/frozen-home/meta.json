@@ -13,5 +13,10 @@
     "path": "/lp6",
     "title": "LP6 | Arquivo da Home Premium",
     "description": "Versão preservada da Home Premium de O Técnico de Informática, com triagem conversacional, serviços, navegação e acesso ao atendimento atual."
+  },
+  "lp7": {
+    "path": "/lp7",
+    "title": "LP7 | Arquivo da Home Premium anterior à Local First",
+    "description": "Versão preservada da Home Premium de O Técnico de Informática antes da Local First, com serviços, triagem conversacional e avaliações verificadas quando disponíveis."
   }
 }

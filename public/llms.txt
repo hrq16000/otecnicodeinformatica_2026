@@ -143,6 +143,7 @@ cobramos execução que não tenha sido aprovada.
 - [LP4 | Arquivo da Home com triagem conversacional](https://otecnicodeinformatica.com.br/lp4)
 - [LP5 | Arquivo da Home anterior à IA First](https://otecnicodeinformatica.com.br/lp5)
 - [LP6 | Arquivo da Home Premium](https://otecnicodeinformatica.com.br/lp6)
+- [LP7 | Arquivo da Home Premium anterior à Local First](https://otecnicodeinformatica.com.br/lp7)
 - [Anuncie e Patrocine | Mídia Kit do Técnico de Informática](https://otecnicodeinformatica.com.br/anuncie)
 - [Política de Peças do Cliente | Montagem em Curitiba](https://otecnicodeinformatica.com.br/politica-de-pecas-do-cliente)
 - [Segurança dos dados na assistência técnica: senhas e backup](https://otecnicodeinformatica.com.br/seguranca-dos-dados)

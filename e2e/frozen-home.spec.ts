@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
 
-const versions = ["lp4", "lp5", "lp6"] as const;
+const versions = ["lp4", "lp5", "lp6", "lp7"] as const;
 
 test.describe("Arquivo visual da Home", () => {
   for (const width of [390, 768, 1440]) {
-    test(`três versões independentes em ${width}px`, async ({
+    test(`quatro versões independentes em ${width}px`, async ({
       page,
       baseURL,
     }, info) => {
@@ -65,6 +65,37 @@ test.describe("Arquivo visual da Home", () => {
       await page.goto("/", { waitUntil: "domcontentloaded" });
       await expect(page.locator("[data-frozen-home]")).toHaveCount(0);
       await expect(page.locator('link[href^="/frozen-home/"]')).toHaveCount(0);
+    });
+  }
+
+  for (const lp of versions) {
+    test(`CTA do cabeçalho de ${lp} abre a triagem canônica sem envio`, async ({
+      page,
+      baseURL,
+    }, info) => {
+      test.skip(
+        info.project.name !== "chromium",
+        "Matriz explícita em Chromium",
+      );
+      await page.addInitScript(() =>
+        localStorage.setItem("lgpd_consent_v1", "denied"),
+      );
+      await page.route("**/*", (route) =>
+        new URL(route.request().url()).origin === new URL(baseURL!).origin
+          ? route.continue()
+          : route.abort(),
+      );
+      await page.goto(`/${lp}?utm_source=qa-frozen-home&utm_medium=test`);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const entry = page.locator(
+        `[data-frozen-home="${lp}"] header [data-cta-location="header_agendar"]`,
+      );
+      const originalUrl = page.url();
+      await entry.click();
+      const dialog = page.locator('[role="dialog"][data-triage="1"]');
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toHaveCount(1);
+      expect(page.url()).toBe(originalUrl);
     });
   }
 

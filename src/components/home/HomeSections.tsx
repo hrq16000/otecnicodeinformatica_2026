@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { BookOpen, Building2, ChevronDown, Search, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
 import { siteConfig, whatsappLink } from "@/lib/siteConfig";
 import { Link } from "@/lib/router-compat";
@@ -30,7 +30,7 @@ import {
   QUANDO_VISITA_COMPATIVEL,
 } from "@/lib/precosConfig";
 
-const SocialProof = lazy(() => import("@/components/social-proof"));
+import { SocialProof } from "@/components/social-proof";
 
 const track = (loc: string) =>
   import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick("whatsapp", loc));
@@ -146,11 +146,7 @@ const HomeTrustDetails = () => {
         <ProvasDeConfiancaSection />
         <EeatProofsSection descricao="Dados verificáveis, compromissos operacionais e escopo real de trabalho." />
         <BancadaRealSection />
-        {reviewsRequested && (
-          <Suspense fallback={<p role="status" className="py-3 text-sm text-muted-foreground">Carregando avaliações verificadas…</p>}>
-            <SocialProof />
-          </Suspense>
-        )}
+        {reviewsRequested && <SocialProof />}
         <a href="/depoimentos" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">Depoimentos</a>
       </HomeDisclosure>
     </div>

@@ -54,6 +54,7 @@ import { Route as GuiaTecnicoInformaticaRouteImport } from './routes/guia-tecnic
 import { Route as Lp4RouteImport } from './routes/lp4'
 import { Route as Lp5RouteImport } from './routes/lp5'
 import { Route as Lp6RouteImport } from './routes/lp6'
+import { Route as Lp7RouteImport } from './routes/lp7'
 import { Route as MarcasRouteImport } from './routes/marcas'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as OfertaSuporteCuritibaRouteImport } from './routes/oferta-suporte-curitiba'
@@ -729,6 +730,11 @@ const Lp5Route = Lp5RouteImport.update({
 const Lp6Route = Lp6RouteImport.update({
   id: '/lp6',
   path: '/lp6',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Lp7Route = Lp7RouteImport.update({
+  id: '/lp7',
+  path: '/lp7',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarcasRoute = MarcasRouteImport.update({
@@ -3175,6 +3181,7 @@ export interface FileRoutesByFullPath {
   '/lp4': typeof Lp4Route
   '/lp5': typeof Lp5Route
   '/lp6': typeof Lp6Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
@@ -3669,6 +3676,7 @@ export interface FileRoutesByTo {
   '/lp4': typeof Lp4Route
   '/lp5': typeof Lp5Route
   '/lp6': typeof Lp6Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
@@ -4164,6 +4172,7 @@ export interface FileRoutesById {
   '/lp4': typeof Lp4Route
   '/lp5': typeof Lp5Route
   '/lp6': typeof Lp6Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
@@ -4660,6 +4669,7 @@ export interface FileRouteTypes {
     | '/lp4'
     | '/lp5'
     | '/lp6'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
     | '/oferta-suporte-curitiba'
@@ -5154,6 +5164,7 @@ export interface FileRouteTypes {
     | '/lp4'
     | '/lp5'
     | '/lp6'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
     | '/oferta-suporte-curitiba'
@@ -5648,6 +5659,7 @@ export interface FileRouteTypes {
     | '/lp4'
     | '/lp5'
     | '/lp6'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
     | '/oferta-suporte-curitiba'
@@ -6143,6 +6155,7 @@ export interface RootRouteChildren {
   Lp4Route: typeof Lp4Route
   Lp5Route: typeof Lp5Route
   Lp6Route: typeof Lp6Route
+  Lp7Route: typeof Lp7Route
   MarcasRoute: typeof MarcasRoute
   ObrigadoRoute: typeof ObrigadoRoute
   OfertaSuporteCuritibaRoute: typeof OfertaSuporteCuritibaRoute
@@ -6907,6 +6920,13 @@ declare module '@tanstack/react-router' {
       path: '/lp6'
       fullPath: '/lp6'
       preLoaderRoute: typeof Lp6RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp7': {
+      id: '/lp7'
+      path: '/lp7'
+      fullPath: '/lp7'
+      preLoaderRoute: typeof Lp7RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marcas': {
@@ -10088,6 +10108,7 @@ const rootRouteChildren: RootRouteChildren = {
   Lp4Route: Lp4Route,
   Lp5Route: Lp5Route,
   Lp6Route: Lp6Route,
+  Lp7Route: Lp7Route,
   MarcasRoute: MarcasRoute,
   ObrigadoRoute: ObrigadoRoute,
   OfertaSuporteCuritibaRoute: OfertaSuporteCuritibaRoute,

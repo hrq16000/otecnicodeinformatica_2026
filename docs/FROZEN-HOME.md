@@ -29,3 +29,7 @@ Manutenção: preserve os snapshots existentes. Nova Home ou nova versão histó
 
 Issue [#623](https://github.com/hrq16000/otecnicodeinformatica_2026/issues/623), checkpoint OTI-HOME-LP6-BACKUP-20261203.
 Fonte: `78526b6e56981f8cfe450ec83e6f6684c0fdaea3` (#613), confirmada no manifesto público às 18:01 BRT. LP6 congela a composição Premium, o header/mega-menu/footer, os componentes editoriais, estilos e ativos próprios. Mantém as mesmas integrações funcionais canônicas das LP4/LP5. A rota `/lp6` tem metadata própria, links de descoberta, canonical e indexação condicionada à configuração oficial; a Home e ambas as outras versões permanecem intactas. O manifesto LP6 registra hashes dos arquivos de origem e ativos; não regenerar os estilos ou copiar para a Home ativa.
+
+## LP7 — Home Premium antes da Local First (03/12/2026)
+
+Issue [#639](https://github.com/hrq16000/otecnicodeinformatica_2026/issues/639). Fonte publicada: `2e6c3b89937a383b3bfce66e2884b2c091516d41`, manifesto público de 23:00 BRT. Referência integral de recuperação: `backup/home-before-local-first-20261203-2e6c3b8`. LP7 preserva a composição da fonte, inclusive a seção de avaliações reais e seus cartões, sem copiar dados privados, fabricar provas ou congelar o provedor de avaliações públicas. Estilos, fontes, ativos e componentes de apresentação próprios; motores canônicos vivos. LP6 é uma versão separada e não se altera para acompanhar LP7. O snapshot LP7 não depende da presença de LP6. Não atualizar nenhuma versão congelada para refletir a Home ativa.
