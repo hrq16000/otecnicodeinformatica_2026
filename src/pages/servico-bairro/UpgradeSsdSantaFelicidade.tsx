@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Upgrade de SSD em Santa Felicidade – Curitiba",
   subtitulo: "Transforme seu computador lento em uma máquina rápida. Upgrade de SSD com migração completa de dados.",
   
-  precoBase: "R$ 149,99",
-  precoDescricao: "Serviço de instalação + migração. SSD não incluso (ou consulte combos com peça).",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Santa Felicidade é um bairro tradicional de Curitiba, conhecido por sua forte 
     presença de famílias e pequenos negócios. Nossa equipe oferece serviço de upgrade de SSD 
@@ -45,19 +45,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Qual a diferença entre SSD e HD?", 
-      resposta: "O SSD não tem partes móveis, é muito mais rápido, silencioso e consome menos energia. A diferença de velocidade é de 5 a 10 vezes em relação ao HD tradicional." 
+      resposta: "O SSD não tem partes móveis, é muito mais rápido, silencioso e consome menos energia. A diferença de velocidade é de 5 a 10 vezes em relação ao HD tradicional."
     },
     { 
       pergunta: "Vou perder meus arquivos no upgrade?", 
-      resposta: "Não! Fazemos a migração completa do seu sistema, programas e arquivos. Tudo continua exatamente como estava, só que muito mais rápido." 
+      resposta: "Não! Fazemos a migração completa do seu sistema, programas e arquivos. Tudo continua exatamente como estava, só que muito mais rápido."
     },
     { 
       pergunta: "Vocês fornecem o SSD?", 
-      resposta: "Trabalhamos com SSDs de qualidade (Kingston, Samsung, Crucial). Você pode comprar conosco ou usar um SSD próprio." 
+      resposta: "Trabalhamos com SSDs de qualidade (Kingston, Samsung, Crucial). Você pode comprar conosco ou usar um SSD próprio."
     },
     { 
       pergunta: "Vale a pena colocar SSD em notebook antigo?", 
-      resposta: "Sim! Notebooks com 4-5 anos ficam muito mais rápidos com SSD. É uma alternativa econômica à compra de um novo equipamento." 
+      resposta: "Sim! Notebooks com 4-5 anos ficam muito mais rápidos com SSD. É uma alternativa econômica à compra de um novo equipamento."
     },
   ],
   

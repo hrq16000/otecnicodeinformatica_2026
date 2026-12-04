@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Remoção de Vírus no Portão Curitiba | Limpeza Completa | O Técnico de Informática",
-  metaDescription: "Remoção de vírus e malware no Portão, Curitiba. Limpeza completa, recuperação de dados, proteção antivírus. Atendimento domiciliar. A partir de R$ 79,99.",
+  metaDescription: "Remoção de vírus e malware no Portão, Curitiba. Limpeza completa, recuperação de dados, proteção antivírus. Atendimento domiciliar. Consulte valor e disponibilidade.",
   
   servico: "Remoção de Vírus",
   servicoSlug: "remocao-virus",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Remoção de Vírus no Portão – Curitiba",
   subtitulo: "Limpeza completa de vírus, malware e programas indesejados. Seu computador seguro e rápido novamente.",
   
-  precoBase: "R$ 79,99",
-  precoDescricao: "Remoção completa + instalação de antivírus. Atendimento a domicílio no Portão.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `O Portão é um dos bairros mais populosos e movimentados de Curitiba, com grande 
     demanda por serviços de informática. Nossa equipe atende toda a região do Portão com 
@@ -45,19 +45,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Meus arquivos serão perdidos na remoção?", 
-      resposta: "Não! Removemos apenas os vírus e arquivos maliciosos. Seus documentos, fotos e arquivos pessoais são preservados." 
+      resposta: "Não! Removemos apenas os vírus e arquivos maliciosos. Seus documentos, fotos e arquivos pessoais são preservados."
     },
     { 
       pergunta: "Como pego vírus no computador?", 
-      resposta: "Vírus podem vir de downloads suspeitos, e-mails falsos, pendrives infectados e sites não confiáveis. Orientamos sobre prevenção após o serviço." 
+      resposta: "Vírus podem vir de downloads suspeitos, e-mails falsos, pendrives infectados e sites não confiáveis. Orientamos sobre prevenção após o serviço."
     },
     { 
       pergunta: "Vocês removem ransomware?", 
-      resposta: "Sim, removemos ransomware e tentamos recuperar arquivos criptografados quando possível. Em casos severos, recomendamos formatação." 
+      resposta: "Sim, removemos ransomware e tentamos recuperar arquivos criptografados quando possível. Em casos severos, recomendamos formatação."
     },
     { 
       pergunta: "Qual antivírus vocês instalam?", 
-      resposta: "Instalamos soluções gratuitas de qualidade (Kaspersky, Bitdefender) ou configuramos antivírus pago se o cliente preferir." 
+      resposta: "Instalamos soluções gratuitas de qualidade (Kaspersky, Bitdefender) ou configuramos antivírus pago se o cliente preferir."
     },
   ],
   

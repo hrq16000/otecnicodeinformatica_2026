@@ -41,17 +41,15 @@ export const PrecosServiceSchema = ({ path = "/precos-e-politicas" }: { path?: s
           priceCurrency: "BRL",
           ...(price
             ? {
-                price,
                 priceSpecification: {
                   "@type": "PriceSpecification",
-                  ...(m.id === "coleta-diagnostico" ? { minPrice: price } : { price }),
+                  minPrice: price,
                   priceCurrency: "BRL",
                   valueAddedTaxIncluded: true,
                   unitText: m.unidade,
                 },
               }
             : {}),
-          availability: "https://schema.org/InStock",
           url,
           seller: { "@id": `${siteConfig.baseUrl}/#organization` },
         };

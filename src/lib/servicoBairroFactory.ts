@@ -331,7 +331,7 @@ export function buildServicoBairroData(
     // já aparece no domínio e no og:site_name, e "Curitiba" só é acrescentado
     // quando o nome do bairro ainda não o contém.
     metaTitle: `${servico.nome} — ${bairro.nome}${bairro.nome.includes("Curitiba") ? "" : ", Curitiba"}`,
-    metaDescription: `${servico.nome} no ${bairro.nome}, em Curitiba. Visita presencial: ${VALOR_VISITA_LABEL} por ${TEMPO_VISITA_LABEL}. Triagem e agendamento pelo WhatsApp.`,
+    metaDescription: `${servico.nome} no ${bairro.nome}, em Curitiba. Consulte modalidade, horário e agenda na triagem.`,
     servico: servico.nome,
     servicoSlug: servico.slug,
     bairro: bairro.nome,

@@ -9,7 +9,19 @@ import { commercialConfig } from "@/lib/config/commercial";
 
 export const TERMOS_URL = "/termos-e-condicoes";
 
+export { getAttendanceRate } from "@/lib/config/commercial";
+export type { AttendanceRate, AttendanceRates, AssemblyRates } from "@/lib/config/commercial";
+
+export const FAIXAS_ATENDIMENTO = commercialConfig.attendanceRates;
+export const REGRA_HORARIOS_ATENDIMENTO = FAIXAS_ATENDIMENTO.hourlyRule;
+export const HORARIO_NORMAL_LABEL = FAIXAS_ATENDIMENTO.normal.windowLabel;
+export const VALOR_EMERGENCIAL_HORA_LABEL = FAIXAS_ATENDIMENTO.emergency.priceLabel;
+export const VALOR_MADRUGADA_HORA_LABEL = FAIXAS_ATENDIMENTO.overnight.priceLabel;
+export const VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL = commercialConfig.assembly.conventional.priceLabel;
+export const VALOR_MONTAGEM_PC_GAMER_LABEL = commercialConfig.assembly.gamer.priceLabel;
+
 export interface ModalidadeAtendimento {
+  /** visita-2h é apenas o identificador histórico, não um pacote/tarifa. */
   id: "suporte-remoto" | "visita-2h" | "coleta-diagnostico";
   titulo: string;
   valorLabel: string;
@@ -33,8 +45,8 @@ export const TEMPO_VISITA_LABEL = commercialConfig.presentialVisit.timeLabel;
 export const REGRA_VISITA_PRESENCIAL = commercialConfig.presentialVisit.billingRule;
 export const POLITICA_DESLOCAMENTO = commercialConfig.presentialVisit.travelPolicy;
 
-/** Compatibilidade com consumidores antigos do nome do pacote de 2 horas. */
-export const VALOR_PACOTE_2H_LABEL = VALOR_VISITA_LABEL;
+/** @deprecated Pacote fixo removido; duração adicional sob orçamento aprovado. */
+export const VALOR_PACOTE_2H_LABEL = "sob orçamento prévio (pacote fixo descontinuado)";
 export const VALOR_COLETA_MINIMO_LABEL = commercialConfig.collection.minimumLabel;
 export const VALOR_DIAGNOSTICO_LABEL = commercialConfig.diagnosis.priceLabel;
 
@@ -50,16 +62,15 @@ export const NOTA_VISITA_AVULSA = NOTA_VISITA_PRESENCIAL;
 
 /** Quando a visita técnica presencial é realmente compatível. */
 export const QUANDO_VISITA_COMPATIVEL =
-  `A visita presencial está disponível a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; o atendimento estendido de ${TEMPO_VISITA_LABEL} custa ${VALOR_VISITA_LABEL}. É compatível quando o equipamento liga e funciona e a necessidade permite execução no endereço. Reparos que exigem bancada, solda ou ferramenta específica seguem para coleta e entrega.`;
+  `A visita presencial está disponível a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}, no horário normal (${HORARIO_NORMAL_LABEL}). É compatível quando o equipamento liga e funciona e a necessidade permite execução no endereço. Reparos que exigem bancada, solda ou ferramenta específica seguem para coleta e entrega. Tempo adicional exige nova proposta e autorização prévia.`;
 
 export const MODALIDADES: ModalidadeAtendimento[] = [
   {
     id: "suporte-remoto",
     titulo: "Suporte remoto com resolução",
-    valorLabel: VALOR_SUPORTE_REMOTO_LABEL,
-    unidade: `problema compatível resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}`,
-    resumo:
-      `O valor de ${VALOR_SUPORTE_REMOTO_LABEL} só é cobrado se o problema compatível for resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}. Se não houver resolução nesse limite, a sessão termina sem cobrança.`,
+    valorLabel: `A partir de ${VALOR_SUPORTE_REMOTO_LABEL}`,
+    unidade: `problema compatível resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}, no horário normal (${HORARIO_NORMAL_LABEL})`,
+    resumo: `A partir de ${VALOR_SUPORTE_REMOTO_LABEL} no horário normal (${HORARIO_NORMAL_LABEL}), somente se o problema compatível for resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}. Sem resolução, a sessão termina sem cobrança.`,
     detalhes: [
       "A cobrança depende da resolução do problema compatível dentro do limite anunciado.",
       `Se não houver resolução em até ${TEMPO_SUPORTE_REMOTO_LABEL}, a sessão é encerrada sem cobrança.`,
@@ -67,6 +78,7 @@ export const MODALIDADES: ModalidadeAtendimento[] = [
       "O equipamento precisa ligar, iniciar o sistema e manter conexão estável com a internet.",
       "Não inclui reparos físicos, troca de peças ou recuperação de dados em mídia danificada.",
       "Acesso remoto somente com autorização e acompanhamento do cliente.",
+      REGRA_HORARIOS_ATENDIMENTO,
     ],
     indicadoQuando:
       "Configurações, Windows, programas, e-mail, impressora já conectada e outros problemas de software compatíveis com sessão remota.",
@@ -75,12 +87,11 @@ export const MODALIDADES: ModalidadeAtendimento[] = [
     id: "visita-2h",
     titulo: "Visita técnica presencial",
     valorLabel: `A partir de ${VALOR_VISITA_INICIAL_LABEL}`,
-    unidade: `atendimento no endereço por até ${TEMPO_VISITA_INICIAL_LABEL}; opção estendida de ${TEMPO_VISITA_LABEL}`,
-    resumo:
-      `A partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}; atendimento estendido de ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}. Escopo e deslocamento são confirmados antes do agendamento.`,
+    unidade: `atendimento no endereço por até ${TEMPO_VISITA_INICIAL_LABEL}, no horário normal (${HORARIO_NORMAL_LABEL})`,
+    resumo: `A partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}, no horário normal (${HORARIO_NORMAL_LABEL}). Escopo e deslocamento são confirmados antes do agendamento.`,
     detalhes: [
-      `Atendimento inicial a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}.`,
-      `Opção estendida de ${TEMPO_VISITA_LABEL} por ${VALOR_VISITA_LABEL}.`,
+      `Atendimento inicial a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL}, no horário normal (${HORARIO_NORMAL_LABEL}).`,
+      REGRA_HORARIOS_ATENDIMENTO,
       "Não há promessa de solução universal; o valor remunera o tempo técnico aplicado.",
       POLITICA_DESLOCAMENTO,
       "Tempo adicional ou mudança de escopo exige nova proposta e autorização antes de continuar.",

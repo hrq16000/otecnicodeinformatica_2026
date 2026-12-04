@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Upgrade SSD e Memória em São José dos Pinhais | Computador Mais Rápido | O Técnico de Informática",
-  metaDescription: "Upgrade de SSD e memória RAM em São José dos Pinhais. Computador até 10x mais rápido. Atendimento domiciliar. A partir de R$ 199,99 com SSD incluso.",
+  metaDescription: "Upgrade de SSD e memória RAM em São José dos Pinhais. Computador até 10x mais rápido. Atendimento domiciliar. Consulte valor e disponibilidade.",
   
   servico: "Upgrade SSD e Memória",
   servicoSlug: "upgrade-ssd-memoria",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Upgrade SSD e Memória RAM em São José dos Pinhais",
   subtitulo: "Computador lento? Troque o HD por SSD e aumente a memória RAM. Seu PC até 10x mais rápido com técnico local em SJP.",
   
-  precoBase: "R$ 219,99",
-  precoDescricao: "Inclui SSD 240GB, instalação, migração do sistema e atendimento em SJP.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `O upgrade de SSD é a melhor relação custo-benefício para quem quer um computador mais rápido 
     em São José dos Pinhais. Trocamos o HD antigo por SSD de alta velocidade e aumentamos a memória RAM, 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "O upgrade de SSD funciona em qualquer computador?", 
-      resposta: "Sim! Tanto notebooks quanto desktops podem receber SSD. Verificamos a compatibilidade antes de iniciar o serviço." 
+      resposta: "Sim! Tanto notebooks quanto desktops podem receber SSD. Verificamos a compatibilidade antes de iniciar o serviço."
     },
     { 
       pergunta: "Perco meus arquivos ao trocar o HD por SSD?", 
-      resposta: "Não! Fazemos a clonagem completa do sistema. Tudo fica exatamente como estava, só muito mais rápido." 
+      resposta: "Não! Fazemos a clonagem completa do sistema. Tudo fica exatamente como estava, só muito mais rápido."
     },
     { 
       pergunta: "Qual a diferença de velocidade com SSD?", 
-      resposta: "Em média o computador fica 5 a 10 vezes mais rápido. O Windows inicia em 15-20 segundos ao invés de 2-3 minutos." 
+      resposta: "Em média o computador fica 5 a 10 vezes mais rápido. O Windows inicia em 15-20 segundos ao invés de 2-3 minutos."
     },
     { 
       pergunta: "Vocês fazem upgrade de memória RAM também?", 
-      resposta: "Sim! Podemos adicionar memória RAM junto com o SSD para máximo desempenho. Consulte valores via WhatsApp." 
+      resposta: "Sim! Podemos adicionar memória RAM junto com o SSD para máximo desempenho. Consulte valores via WhatsApp."
     },
   ],
   
