@@ -128,7 +128,8 @@ const otherSpecialties = [
   { label: "Equipamentos de áudio", href: "/conserto-som-curitiba" },
 ];
 
-function track(location: string) {
+// O evento GA4 permanece home_navegacao; location identifica apenas o link.
+function trackHomeNavigation(location: string) {
   if (typeof window === "undefined" || !window.gtag) return;
   window.gtag("event", "home_navegacao", {
     event_category: "engagement",
@@ -150,7 +151,7 @@ export function HomeServicesShowcase() {
               Para sua casa ou empresa. Encontre o serviço adequado e confira o escopo antes de solicitar atendimento.
             </p>
           </div>
-          <a className="oti-home-services__all" href="/servicos" data-cta-location="home_services_catalog" onClick={() => track("home_services_catalog")}>
+          <a className="oti-home-services__all" href="/servicos" data-cta-location="home_services_catalog" onClick={() => trackHomeNavigation("home_services_catalog")}>
             Ver todos os serviços <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </header>
@@ -179,7 +180,7 @@ export function HomeServicesShowcase() {
                         key={link.href}
                         href={link.href}
                         data-cta-location={link.location}
-                        onClick={() => track(link.analyticsLocation ?? link.location)}
+                        onClick={() => trackHomeNavigation(link.analyticsLocation ?? link.location)}
                       >
                         {link.label}
                         <ArrowUpRight size={16} aria-hidden="true" />
@@ -203,7 +204,7 @@ export function HomeServicesShowcase() {
                 <a
                   href={item.href}
                   data-cta-location={`home_services_other_${index + 1}`}
-                  onClick={() => track("alem_da_informatica")}
+                  onClick={() => trackHomeNavigation("alem_da_informatica")}
                 >
                   {item.label}
                 </a>
