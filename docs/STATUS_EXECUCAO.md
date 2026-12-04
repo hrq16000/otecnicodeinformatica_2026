@@ -5,6 +5,12 @@
 **Branch oficial:** `main`  
 **HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
 
+## 04/12/2026 — Hero fotográfico premium (#649)
+- **Checkpoint:** `OTI-HOME-HERO-PHOTO-CROSSFADE-20261204`. Branch `feat/home-hero-photo-crossfade`, base `7849d4a`, candidato inicial `54ec73f`.
+- **Feito:** cinco fotos licenciadas no Hero ativo, crossfade de 1,25 s e permanência de 9 s, pausa/avanço, alternativa estática reduced-motion e carregamento progressivo; LPs congeladas intocadas. Build, verify 37/37 e deploy:check 38/38 aprovados no candidato inicial; quatro workflows oficiais verdes.
+- **Correção de integração:** E2E da Home falhou também na main por seletores do composer anterior. Reconciliação limitada às três expectativas já alinhadas na #647, sem absorver sua implementação do funil. O Lighthouse mobile reportou LCP de 3509,6/4836,3/3814,1 ms frente ao limite de 3500 ms. Inicialização do carrossel agora aguarda a primeira foto e dois frames, removendo controles/observadores da primeira pintura; não foi reduzido nenhum limite. Lint, formatação focal e 8/8 testes Hero aprovados no delta.
+- **Em andamento:** gates oficiais do candidato corrigido; evidência pública pendente. Integrar somente com os gates aprovados. Preservar a publicação pelo runbook, com Publish/Update reservado ao proprietário; nenhum Lovable executado nesta rodada. Rollback: reverter exclusivamente o merge da #649 se necessário.
+
 ## Feito / integrado
 - **PR #463 — padrão anti-site genérico:** MERGED em `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`. Alterações documentais em `AGENTS.md` e `docs/skills/ANTI_GENERIC_EXPERIENCE.md`; Security, CI e gates locais SUCCESS. As referências TasteSkill, Transitions.dev e React Bits estão documentadas. Isso não equivale a implementação visual no runtime.
 - **PRs #476 e #478:** preservadas; nenhuma foi integrada.

@@ -50,13 +50,14 @@ test.describe("Home mobile — triagem, WhatsApp e CLS", () => {
     const composer = page.locator('section[data-entry-surface="home"]');
     await expect(composer).toHaveCount(1);
     await expect(composer).toBeVisible();
-    const analyze = composer.getByRole("button", { name: /analisar e preparar atendimento/i });
+    const analyze = composer.getByRole("button", { name: "Analisar", exact: true });
     await expect(analyze).toBeDisabled();
     await composer.getByRole("button", { name: "Não liga", exact: true }).click();
     await expect(composer.getByRole("textbox", { name: "O que está acontecendo?" })).toHaveValue("Meu computador não liga.");
     await expect(analyze).toBeEnabled();
-    await expect(composer.getByRole("button", { name: /continuar sem análise/i })).toBeEnabled();
-    await expect(composer.getByRole("link", { name: /outros canais de atendimento/i })).toHaveAttribute("href", "/contato");
+    // A Home compacta mantém uma ação de análise e o atalho flutuante; não duplica a entrada.
+    await expect(composer.getByRole("button", { name: /continuar sem análise/i })).toHaveCount(0);
+    await expect(composer.getByRole("link", { name: /outros canais de atendimento/i })).toHaveCount(0);
     const floating = page.getByTestId("whatsapp-float");
     // O atalho não deve encobrir a edição do relato. Ao sair do campo,
     // a mesma ação volta a estar disponível e precisa abrir o funil.

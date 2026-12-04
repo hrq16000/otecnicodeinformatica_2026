@@ -45,10 +45,29 @@ export function HeroPhotoScene() {
   const [fading, setFading] = useState(false);
   const [failed, setFailed] = useState<number[]>([]);
 
+  // Let the original LCP photograph paint before any carousel observers,
+  // controls or state updates compete with the initial rendering work.
   useEffect(() => {
-    if (initial.current?.complete && initial.current.naturalWidth > 0)
-      setFirstReady(true);
+    const image = initial.current;
+    if (!image || typeof window.requestAnimationFrame !== "function") return;
+    let first = 0;
+    let second = 0;
+    const afterPaint = () => {
+      first = window.requestAnimationFrame(() => {
+        second = window.requestAnimationFrame(() => setFirstReady(true));
+      });
+    };
+    if (image.complete && image.naturalWidth > 0) afterPaint();
+    else image.addEventListener("load", afterPaint, { once: true });
+    return () => {
+      image.removeEventListener("load", afterPaint);
+      window.cancelAnimationFrame(first);
+      window.cancelAnimationFrame(second);
+    };
+  }, []);
 
+  useEffect(() => {
+    if (!firstReady) return;
     // Static SSR image is the fallback on unsupported or reduced-motion devices.
     if (
       typeof window.matchMedia !== "function" ||
@@ -89,7 +108,7 @@ export function HeroPhotoScene() {
       preference.removeEventListener("change", updateMotion);
       document.removeEventListener("visibilitychange", updateVisibility);
     };
-  }, []);
+  }, [firstReady]);
 
   const next = nextPhoto(current, failed);
   const canRotate = enabled && firstReady && inView && pageVisible;
@@ -189,7 +208,6 @@ export function HeroPhotoScene() {
           loading="eager"
           fetchPriority="high"
           decoding="sync"
-          onLoad={() => setFirstReady(true)}
         />
       </picture>
 

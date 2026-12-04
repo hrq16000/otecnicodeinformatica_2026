@@ -94,6 +94,12 @@ describe("Home photographic scene", () => {
     advance(HERO_PHOTO_HOLD_MS * 2);
     expect(layers(container)).toHaveLength(0);
     fireEvent.load(screen.getByRole("img"));
+    // The first paint is not competing with carousel controls or observers.
+    expect(screen.queryByRole("button")).toBeNull();
+    advance(50);
+    expect(
+      screen.getByRole("button", { name: "Pausar rotação de fotos" }),
+    ).toBeVisible();
     advance(HERO_PHOTO_HOLD_MS * 2);
     expect(layers(container)).toHaveLength(0);
     view.intersection(true);
