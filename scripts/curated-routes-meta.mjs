@@ -33,6 +33,7 @@ const frozenHomeMetadata = JSON.parse(
 const BASE_ROUTES = [
   frozenHomeMetadata.lp4,
   frozenHomeMetadata.lp5,
+  frozenHomeMetadata.lp6,
   frozenHomeMetadata.lp7,
   {
     path: "/",

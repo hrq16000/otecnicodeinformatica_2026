@@ -268,4 +268,8 @@ efetiva em produção. Um gate não executado não é um gate verde.
 - `src/frozen-home/lp4/**`, `src/frozen-home/lp5/**` e `public/frozen-home/**` são snapshots: não sincronizar layouts, CSS, componentes de apresentação, imagens, fontes, textos históricos ou efeitos com a Home ativa. Não regenerar os estilos congelados no build. Alterações visuais somente com nova autorização explícita do proprietário.
 - Manter apenas integrações funcionais e de segurança/acessibilidade, navegação, contatos, política comercial, revisão obrigatória, analytics e motor/funil canônico em conformidade com as regras atuais. Não criar motor, funil ou precificação paralelos. Consulte `docs/FROZEN-HOME.md` antes de qualquer alteração.
 
+### LP6 — arquivo visual da Home Premium (03/12/2026)
+
+- A pedido do proprietário, `/lp6` preserva a Home publicada no SHA `78526b6e56981f8cfe450ec83e6f6684c0fdaea3`. Aplicar à LP6 as mesmas regras de congelamento visual e integração canônica das LP4/LP5. Não sincronizar `src/frozen-home/lp6/**` ou `public/frozen-home/lp6/**` com a Home ativa.
+
 - LP7 (issue #639) preserva a Home publicada em `2e6c3b8`; `src/frozen-home/lp7/**` e `public/frozen-home/lp7/**` seguem o mesmo contrato de isolamento. LP6, LP7 e versões anteriores são independentes; nunca sincronizar suas apresentações com a Home ativa.
