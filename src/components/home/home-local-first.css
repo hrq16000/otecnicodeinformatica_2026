@@ -281,3 +281,167 @@
     transition: width 160ms ease;
   }
 }
+
+/* Home-only responsive navigation. The desktop MegaMenu stays unchanged. */
+@media (max-width: 1023px) {
+  [data-home-local-first="active"] > header button[aria-controls="site-menu"] {
+    display: inline-flex;
+    gap: 0.5rem;
+    width: auto;
+    min-width: 80px;
+    height: 44px;
+    padding-inline: 0.75rem;
+    border-radius: 0.65rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu {
+    position: fixed;
+    top: calc(var(--site-header-height) + 8px);
+    right: max(12px, calc((100vw - 720px) / 2));
+    left: max(12px, calc((100vw - 720px) / 2));
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - var(--site-header-height) - 20px);
+    overflow: hidden;
+    border: 1px solid #d7e4df;
+    border-radius: 0.9rem;
+    background: #f9faf7;
+    color: #13333c;
+    box-shadow: 0 16px 45px #081b3650;
+    z-index: 51;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.85rem;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__eyebrow {
+    margin: 0 0 0.6rem 0.25rem;
+    color: #4c666c;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__links {
+    display: grid;
+    align-items: start;
+    gap: 0.4rem;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__group {
+    min-width: 0;
+    border: 1px solid #dce6e2;
+    border-radius: 0.65rem;
+    background: #fff;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__group > summary {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.65rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.93rem;
+    font-weight: 700;
+  }
+
+  [data-home-local-first="active"]
+    .home-mobile-menu__group
+    > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__group > summary > svg {
+    color: #16715e;
+    flex: none;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__chevron {
+    margin-inline-start: auto;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__group[open] > summary {
+    background: #e9f4ef;
+  }
+
+  [data-home-local-first="active"]
+    .home-mobile-menu__group[open]
+    .home-mobile-menu__chevron {
+    transform: rotate(180deg);
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__subgroups {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.5rem 0.65rem 0.65rem;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__subgroups p {
+    padding: 0.35rem 0.45rem;
+    font-size: 0.73rem;
+    font-weight: 750;
+    color: #526970;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__subgroups a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.55rem;
+    border-radius: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: #183b44;
+    overflow-wrap: anywhere;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__overview {
+    font-weight: 700;
+    background: #edf5f1;
+  }
+
+  [data-home-local-first="active"]
+    .home-mobile-menu
+    :is(summary, a):focus-visible {
+    outline: 2px solid #16715e;
+    outline-offset: -2px;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__action {
+    flex-shrink: 0;
+    padding: 0.75rem 0.85rem max(0.75rem, env(safe-area-inset-bottom));
+    border-top: 1px solid #dce6e2;
+    background: #f9faf7;
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__action > button {
+    background: #126b5e;
+    color: #fff;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  [data-home-local-first="active"] .home-mobile-menu__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-home-local-first="active"] .home-mobile-menu__group:last-child {
+    grid-column: 1 / -1;
+  }
+
+  [data-home-local-first="active"]
+    .home-mobile-menu__group:last-child
+    .home-mobile-menu__subgroups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

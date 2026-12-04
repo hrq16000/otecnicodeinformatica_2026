@@ -42,7 +42,7 @@ const Index = () => {
         path="/"
       />
       <JsonLdSchema />
-      <Header />
+      <Header homeNavigation />
       <main className="home-local-first-main">
         <HeroTriagem />
         <HomeTrustStrip />
