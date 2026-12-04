@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { MapPin, Building2, Home, Truck, MonitorSmartphone, MessageCircle } from "lucide-react";
@@ -15,6 +17,11 @@ import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 
 const PATH = "/areas-atendidas";
+const entry = createPortalEntry({
+  surface: "hub", route: PATH, ctaLocation: "areas_hero", title: "Áreas atendidas",
+  intent: "coverage", coverage: "Curitiba e Região Metropolitana",
+  examples: ["Quero confirmar atendimento no meu município", "Preciso saber como funciona o deslocamento"],
+});
 const TITLE = "Áreas Atendidas em Curitiba e Região | Bairros e Cidades";
 const DESCRIPTION =
   "Bairros de Curitiba e cidades da região metropolitana atendidas por O Técnico de Informática, com a modalidade indicada em cada caso: no local.";
@@ -126,7 +133,7 @@ const AreasAtendidas = () => {
   const abrirFunilLocal = (escopo: "bairro" | "cidade", nome: string) =>
     abrirFunil(
       `areas_${escopo}_${nome.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
-      `Olá! Preciso de atendimento técnico em ${nome} (${escopo === "bairro" ? "Curitiba" : "região metropolitana de Curitiba"}). Pode confirmar agenda e a modalidade indicada para o meu caso?`,
+      `Olá! Quero consultar a cobertura anunciada para ${nome} (${escopo === "bairro" ? "Curitiba" : "região metropolitana de Curitiba"}). Confirmarei o local do atendimento na triagem; pode verificar agenda e modalidade?`,
     );
 
 
@@ -175,6 +182,7 @@ const AreasAtendidas = () => {
                 tempo de chegada e sem endereço de loja que não existe: o que existe é agenda combinada,
                 diagnóstico antes do valor e garantia de 90 dias na mão de obra.
               </p>
+              <PortalEntry entry={entry} />
               <div className="mt-8 flex flex-wrap gap-3">
                 <button
                   type="button"

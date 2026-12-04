@@ -348,6 +348,12 @@ const Sobre = () => {
             </div>
           </div>
         </section>
+        <nav aria-label="Arquivo de versões da página inicial" className="container mx-auto flex flex-wrap justify-center gap-4 px-4 py-5 text-sm text-muted-foreground">
+          <span>Versões preservadas:</span>
+          <a className="underline" href="/lp4">LP4</a>
+          <a className="underline" href="/lp5">LP5</a>
+          <a className="underline" href="/lp7">LP7</a>
+        </nav>
       </main>
       <GarantiaNotaFiscalPagamento compact />
       <Footer />

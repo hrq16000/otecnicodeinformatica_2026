@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
-import { applyChatExtraction, catalogSymptom, extractDiagnosticChat, firstMissingStep, generateWhatsAppLink } from "./chatBridge";
+import { applyChatExtraction, applyEntryLocation, catalogSymptom, extractDiagnosticChat, firstMissingStep, generateWhatsAppLink } from "./chatBridge";
+import { resolveEntry } from "./entryExtraction";
 import { EMPTY_ANSWERS, PRICING, type TriageAnswers } from "./triageConfig";
 import { buildTriageSummary, buildWhatsAppMessage, getPricingRules, getSteps, getTermsForAnswers } from "./triageMachine";
 
@@ -16,9 +17,7 @@ const stage = (a: TriageAnswers) => getSteps(a)[firstMissingStep(a)];
 
 describe("chatBridge — contrato canônico", () => {
   it("aproveita diagnóstico completo, pula somente etapas válidas e usa preço oficial", () => {
-    const { answers, triagePreset } = applyChatExtraction(EMPTY_ANSWERS, {
-      ...diagnostic, ...known, fields: { ...diagnostic.fields, ...known.fields },
-    });
+    const { answers, triagePreset } = applyChatExtraction({ ...EMPTY_ANSWERS, ...known, equipment: "pc", symptom: "nao-liga-placa", fields: { ...known.fields } }, diagnostic);
     expect(answers.equipment).toBe("pc");
     expect(answers.fields).toMatchObject({ tipo: "notebook", liga: "nao-liga" });
     expect(answers.symptom).toBe("nao-liga-placa");
@@ -120,4 +119,75 @@ describe("chatBridge — contrato canônico", () => {
     expect(() => generateWhatsAppLink({ message, reviewConfirmed: false as true }, phone)).toThrow(/Revisão/);
     expect(() => generateWhatsAppLink({ message, reviewConfirmed: true }, "invalid")).toThrow(/Número/);
   });
+});
+
+describe("F1 bridge", () => {
+  it("location model fields never bypass validated local adapter", () => {
+    const chat = { equipment: "pc", symptom: "nao-liga-placa", fields: { bairro: "Batel, Curitiba", nome: "PII" } };
+    const a = applyChatExtraction(EMPTY_ANSWERS, chat).answers;
+    expect(a.fields.bairro).toBeUndefined();
+    expect(a.fields.nome).toBeUndefined();
+    expect(applyEntryLocation(a, chat)).toBe(a);
+    const local = applyEntryLocation(a, { ...chat, description: "Notebook não liga. Estou no Água Verde, em Curitiba, PR. Rua Exemplo, 123." });
+    expect(local.fields.bairro).toBe("Água Verde, Curitiba");
+    expect(local.fields["private-address"]).toBe("Rua Exemplo, 123");
+    expect(applyEntryLocation({ ...a, fields: { bairro: "Batel, Curitiba" } }, { ...chat, description: "Estou no Água Verde, em Curitiba, PR" }).fields.bairro).toBe("Batel, Curitiba");
+  });
+
+  it("proveniência preserva escolhas e permite trocar apenas sugestões de menor precedência", () => {
+    const prior = applyChatExtraction(EMPTY_ANSWERS, {}, { routePreset: { equipment: "tv", symptom: "nao-liga", source: "rota" } });
+    expect(prior.provenance.equipment?.source).toBe("route");
+    const next = applyChatExtraction(prior.answers, { description: "Notebook não liga", fields: { liga: "nao-liga", tipo: "notebook" } }, { suggested: prior.suggested, provenance: prior.provenance });
+    expect(next.answers.equipment).toBe("pc");
+    expect(next.provenance.equipment?.source).toBe("explicit");
+    const confirmed = applyChatExtraction(next.answers, { description: "TV sem som" });
+    expect(confirmed.answers.equipment).toBe("pc");
+    expect(confirmed.provenance.equipment?.confirmed).toBe(true);
+  });
+});
+
+it("F1 v1 handoff honors reviewer edits, even with the original relato", () => {
+  const raw = "Notebook não liga. Moro em Curitiba. Bairro: Batel.";
+  const entry = resolveEntry(raw, {});
+  const corrected = {
+    ...entry,
+    technical: { ...entry.technical, equipment: "tv" as const, symptom: "sem-som", fields: { tipo: "led" } },
+    provenance: { ...entry.provenance, equipment: { source: "confirmed" as const, confirmed: true },
+      symptom: { source: "confirmed" as const, confirmed: true } },
+  };
+  const next = applyChatExtraction(EMPTY_ANSWERS, { entrada: corrected, description: raw }).answers;
+  expect(next).toMatchObject({ equipment: "tv", symptom: "sem-som", fields: { tipo: "led" } });
+  expect(next.fields.liga).toBeUndefined();
+  expect(applyEntryLocation(next, { entrada: corrected, description: raw }).fields.bairro).toBe("Batel, Curitiba");
+});
+
+it("F1 v1 receives a deliberate clear without restoring old flat fields", () => {
+  const raw = "Notebook não liga";
+  const entry = resolveEntry(raw, {});
+  delete entry.technical.symptom;
+  delete entry.provenance.symptom;
+  const result = applyChatExtraction(EMPTY_ANSWERS, { entrada: entry, symptom: "nao-liga-placa", description: raw });
+  expect(result.answers.symptom).toBeNull();
+});
+
+it("F1 confirmed locality takes precedence over previous narrative and drops conflicting address", () => {
+  const entry = resolveEntry("Notebook não liga. Moro em Pinhais.", {});
+  entry.provenance["locality.city"] = { source: "confirmed", confirmed: true };
+  const base = applyChatExtraction(EMPTY_ANSWERS, { entrada: entry }).answers;
+  const result = applyEntryLocation(base, { entrada: entry, description: "Moro em Curitiba. Rua Exemplo, 123." });
+  expect(result.fields.bairro).toBe("Pinhais, PR");
+  expect(result.fields["private-address"]).toBeUndefined();
+});
+
+it("F1 replaces a tracked locality suggestion but never a visitor selection", () => {
+  const prior = { ...EMPTY_ANSWERS, equipment: "pc" as const, symptom: "nao-liga-placa",
+    fields: { liga: "nao-liga", bairro: "Batel, Curitiba", "private-address": "Rua Exemplo, 123" } };
+  const incoming = { description: "Notebook não liga. Sou de Pinhais." };
+  const options = { suggested: { "fields.bairro": "Batel, Curitiba" }, provenance: {
+    "fields.bairro": { source: "explicit" as const, confirmed: false },
+  } };
+  const updated = applyEntryLocation(prior, incoming, options);
+  expect(updated.fields.bairro).toBe("Pinhais, PR");
+  expect(updated.fields["private-address"]).toBeUndefined();
+  expect(applyEntryLocation(prior, incoming).fields.bairro).toBe("Batel, Curitiba");
 });

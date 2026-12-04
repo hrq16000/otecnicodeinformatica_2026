@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "O Técnico de Informática",
+  "short_name": "O Técnico",
+  "description": "Assistência técnica em informática: notebooks, computadores, redes e suporte empresarial em Curitiba e região.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f5f6",
+  "theme_color": "#0b2733",
+  "categories": [
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "color_scheme_dark": {
+    "background_color": "#0b2733",
+    "theme_color": "#0b2733"
+  }
+}

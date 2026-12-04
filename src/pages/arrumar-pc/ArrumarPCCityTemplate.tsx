@@ -1,3 +1,4 @@
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "@/lib/router-compat";
@@ -170,6 +171,13 @@ export const ArrumarPCCityTemplate = ({ data }: { data: CityData }) => {
 
       <main>
         <PageHero
+          portalEntry={createPortalEntry({
+            surface: "hub", route: path, ctaLocation: "page_hero",
+            title: `Arrumar PC em ${data.cidade}`, intent: "remote",
+            coverage: `${data.cidade}/${data.estado}`,
+            suggestedArea: data.estado === "PR" ? { city: data.cidade, uf: "PR" } : undefined,
+            examples: ["O computador está lento, mas liga", "Preciso de ajuda para configurar o Windows"],
+          })}
           title={`Arrumar PC em ${data.cidade} — atendimento online`}
           subtitle={`Técnico de informática para ${data.cidade}/${data.estado} via WhatsApp + acesso remoto seguro. Diagnóstico grátis, paga só se resolver.`}
           ctaText="Chamar Técnico no WhatsApp"

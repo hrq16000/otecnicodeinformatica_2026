@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { test, expect, type Page } from "@playwright/test";
 
 /**
@@ -32,14 +34,34 @@ test.beforeEach(async ({ page }) => {
 
 async function observarLayoutShift(page: Page) {
   await page.addInitScript(() => {
-    (window as unknown as { __CLS__: number }).__CLS__ = 0;
+    type ShiftSource = { node?: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly };
+    const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: Array<{ value: number; time: number; sources: unknown[] }> };
+    qa.__CLS__ = 0;
+    qa.__CLS_SOURCES__ = [];
+    const rect = (r: DOMRectReadOnly) => [r.x, r.y, r.width, r.height].map(Math.round);
     new PerformanceObserver((lista) => {
       for (const entrada of lista.getEntries() as (PerformanceEntry & {
         value: number;
         hadRecentInput: boolean;
+        sources?: ShiftSource[];
       })[]) {
         if (!entrada.hadRecentInput) {
-          (window as unknown as { __CLS__: number }).__CLS__ += entrada.value;
+          qa.__CLS__ += entrada.value;
+          // Diagnóstico local de layout: somente seletores estruturais, geometria
+          // e instante; nunca texto, dados do cliente ou eventos externos.
+          if (qa.__CLS_SOURCES__.length < 30) {
+            qa.__CLS_SOURCES__.push({
+              value: entrada.value,
+              time: entrada.startTime,
+              sources: (entrada.sources ?? []).map(({ node, previousRect, currentRect }) => ({
+                element: node instanceof Element
+                  ? [node.tagName, node.id, node.getAttribute("class")?.slice(0, 160), node.getAttribute("data-testid")]
+                  : null,
+                previous: rect(previousRect),
+                current: rect(currentRect),
+              })),
+            });
+          }
         }
       }
     }).observe({ type: "layout-shift", buffered: true });
@@ -85,8 +107,11 @@ for (const rota of rotas) {
       });
       expect(emMovimento, `elementos animando sob reduced-motion em ${rota.path}`).toEqual([]);
 
-      const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
-      expect(cls, `CLS em ${rota.path}`).toBeLessThanOrEqual(CLS_MAX);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      expect(cls, `CLS em ${rota.path}: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
 
       // Regiões voláteis por natureza (consentimento, botão flutuante e
       // imagens remotas) são mascaradas: o contrato aqui é layout, não pixel.
@@ -96,7 +121,7 @@ for (const rota of rotas) {
         animations: "disabled",
         mask: [
           page.locator("[data-cookie-banner], [class*='cookie']"),
-          page.locator("button.wa-float-offset"),
+          page.getByTestId("whatsapp-float"),
           page.locator("img"),
         ],
       });
@@ -158,8 +183,11 @@ for (const rota of rotasComLoading) {
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(400);
 
-      const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
-      expect(cls, `CLS na troca esqueleto → conteúdo em ${rota.path}`).toBeLessThanOrEqual(CLS_MAX);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      expect(cls, `CLS na troca esqueleto → conteúdo em ${rota.path}: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
     });
   });
 }
@@ -169,15 +197,17 @@ for (const width of [390, 768, 1440]) {
   test(`Water cooler reutiliza a foto responsiva da Home a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/?utm_source=qa&utm_medium=ci&utm_campaign=water_cooler_image");
+    const disclosure = page.locator("summary").filter({ hasText: "Pequenos sinais que mudam o diagnóstico" });
+    await expect(disclosure).toBeVisible();
+    await disclosure.focus();
+    await disclosure.press("Enter");
     const image = page.locator('section[aria-labelledby="water-cooler-home"] img');
     await expect(image).toHaveCount(1);
     await expect(image).toHaveAttribute("loading", "lazy");
     await expect(image).toHaveAttribute("fetchpriority", "low");
     await image.scrollIntoViewIfNeeded();
     await expect(image).toBeVisible();
-    const expected = width < 1024
-      ? "/fotos/bancada-tecnica-mobile.webp"
-      : "/fotos/bancada-tecnica.jpg";
+    const expected = "/fotos/home-2026/diagnostico.webp";
     await expect.poll(() => image.evaluate((el) => {
       const img = el as HTMLImageElement;
       return img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : "";
@@ -193,7 +223,11 @@ for (const width of widths) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
-    const section = page.getByRole("region", { name: "Como o trabalho técnico acontece" });
+    const disclosure = page.locator("summary").filter({ hasText: "Como o trabalho técnico acontece — fotografias licenciadas" });
+    await expect(disclosure).toBeVisible();
+    await disclosure.focus();
+    await disclosure.press("Enter");
+    const section = page.getByRole("region", { name: "Como o trabalho técnico acontece", exact: true });
     await section.scrollIntoViewIfNeeded();
     const frame = section.locator("figure.home-cinematic-frame").first();
     await frame.scrollIntoViewIfNeeded();
@@ -257,3 +291,85 @@ for (const width of widths) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
   });
 }
+
+// Geometria de consentimento: conciliação focal do teste de Motion #586.
+const preflight = readFileSync(createRequire(import.meta.url).resolve("tailwindcss/preflight.css"), "utf8");
+
+// Reproduce the initial CSS race from Lighthouse F0 without changing consent,
+// opening WhatsApp or performing six full navigations.
+test("SSR consent dialog geometry survives late CSS preflight", async ({ page }) => {
+  const response = await page.request.get("/bairros/agua-verde");
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  const stylesheetHrefs = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return [...doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map((link) => link.getAttribute("href") ?? "");
+  }, html);
+  const origin = new URL(response.url()).origin;
+  const stylesheets = await Promise.all(stylesheetHrefs.filter(href => href && new URL(href, origin).origin === origin).map(async href => {
+    const css = await page.request.get(new URL(href, origin).href);
+    expect(css.ok()).toBe(true);
+    return css.text();
+  }));
+  expect(stylesheets.length).toBeGreaterThan(0);
+  const markup = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return doc.querySelector('[role="dialog"][aria-label="Aviso de privacidade e cookies"]')?.outerHTML;
+  }, html);
+  expect(markup).toBeTruthy();
+  const rects = () => page.getByRole("dialog").evaluate((banner) =>
+    [banner, ...banner.querySelectorAll("p, button")].map((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return [x, y, width, height];
+    })
+  );
+  for (const width of [320, 360, 390, 412, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.setContent("<!doctype html><html><body>" + markup + "</body></html>");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    const before = await rects();
+    await page.addStyleTag({ content: preflight });
+    const after = await rects();
+    expect(after, `dialog and control geometry at ${width}px`).toEqual(before);
+    for (const css of stylesheets) await page.addStyleTag({ content: css });
+    expect(await rects(), `dialog geometry with actual SSR CSS at ${width}px`).toEqual(before);
+  }
+});
+
+// The campaign stylesheet must arrive in the document, not after JS hydration.
+// The licensed photo is editorial and reserves its own geometry below the form.
+test.describe("Campaign SSR without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  for (const width of [390, 768, 1440]) {
+    test(`campaign triage and photo preserve SSR geometry at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      const response = await page.goto("/oferta-suporte-curitiba?campanha=notebook&utm_source=qa&utm_medium=ci&utm_campaign=campaign_ssr_geometry");
+      expect(response?.status()).toBe(200);
+      const quick = page.locator(".oti-quick");
+      await expect(quick).toBeVisible();
+      await expect(quick).toHaveCSS("background-color", "rgb(12, 38, 48)");
+      await expect(quick.locator(".oti-quick__options").first()).toHaveCSS("display", "grid");
+      const fieldset = quick.locator("fieldset").first();
+      // Native fieldset disables its descendant controls; verify the HTML contract
+      // and the actual disabled state of every radio, rather than an ARIA matcher
+      // which does not consistently classify a fieldset itself as a control.
+      await expect(fieldset).toHaveAttribute("disabled", "");
+      const radios = fieldset.locator('input[type="radio"]');
+      expect(await radios.count()).toBeGreaterThan(0);
+      for (const radio of await radios.all()) await expect(radio).toBeDisabled();
+      await expect(quick.getByTestId("campaign-quick-continue")).toBeDisabled();
+      const image = page.locator(".oti-campaign-hero aside picture img");
+      await expect(image).toHaveCount(1);
+      await expect(image).toHaveAttribute("loading", "lazy");
+      await expect(image).toHaveAttribute("fetchpriority", "low");
+      await expect(image).toHaveAttribute("width", "960");
+      await expect(image).toHaveAttribute("height", "720");
+      const frame = await image.locator("..").boundingBox();
+      expect(frame).not.toBeNull();
+      expect(frame!.height).toBeLessThan(frame!.width);
+      if (width < 1024) expect(frame!.y).toBeGreaterThan(844);
+      await expect(page.locator("figure > figcaption a").first()).toHaveAttribute("href", /^https?:\/\//);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+    });
+  }
+});

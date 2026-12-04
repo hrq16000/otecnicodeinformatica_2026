@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -246,6 +248,12 @@ const FAQS = [
 
 const TecnicoInformaticaCuritiba = () => {
   const waHref = whatsappLink(WA_MESSAGE);
+  const entry = createPortalEntry({
+    surface: "city", route: "/tecnico-informatica-curitiba",
+    ctaLocation: "tecnico_curitiba_hero", title: "Técnico de informática em Curitiba",
+    intent: "triage", suggestedArea: { city: "Curitiba", uf: "PR" },
+  });
+
 
   useEffect(() => {
     trackPageView(PATH, "Técnico de Informática em Curitiba");
@@ -315,10 +323,9 @@ const TecnicoInformaticaCuritiba = () => {
               </p>
               <div className="mt-8">
                 <a
-                  href={waHref}
+                  {...portalCta({ ...entry, ctaLocation: "tecnico_curitiba_hero" }, waHref)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cta-location="tecnico_curitiba_hero"
                   data-wa-source="whatsapp_cta"
                   onClick={() => handleCta("tecnico_curitiba_hero")}
                   className={CTA_CLASS}
@@ -348,6 +355,10 @@ const TecnicoInformaticaCuritiba = () => {
             </p>
           </div>
         </section>
+
+        <div className="container mx-auto max-w-3xl">
+          <PortalEntry entry={entry} />
+        </div>
 
         {/* 3. Problemas mais atendidos */}
         <section className="border-t border-border/60 bg-secondary/20 py-12 md:py-16">
@@ -777,10 +788,9 @@ const TecnicoInformaticaCuritiba = () => {
             </p>
             <div className="mt-8">
               <a
-                href={waHref}
+                {...portalCta({ ...entry, ctaLocation: "tecnico_curitiba_final" }, waHref)}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cta-location="tecnico_curitiba_final"
                 data-wa-source="whatsapp_cta"
                 onClick={() => handleCta("tecnico_curitiba_final")}
                 className={CTA_CLASS}

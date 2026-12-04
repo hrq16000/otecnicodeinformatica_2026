@@ -1,3 +1,4 @@
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { Header } from "@/components/Header";
@@ -136,6 +137,14 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
           />
         </div>
         <PageHero
+          portalEntry={createPortalEntry({
+            surface: "hub", route: path, ctaLocation: "page_hero",
+            title: `${category.titlePrefix} em ${cityLabel}`, intent: "triage",
+            serviceSlug: category.slug,
+            suggestedArea: local.kind === "cidade"
+              ? { city: local.nome, uf: local.uf }
+              : local.cidadeMae ? { city: local.cidadeMae, uf: local.uf, neighborhood: local.nome } : undefined,
+          })}
           title={`${category.titlePrefix} em ${cityLabel}`}
           subtitle={`${category.emoji} Coleta e entrega no seu endereço · diagnóstico incluso · garantia de 90 dias. Atendimento por WhatsApp em até 30 min.`}
           ctaText="Solicitar Coleta no WhatsApp"
@@ -374,6 +383,10 @@ export const CategoryHub = ({ categoryId }: { categoryId: CategoryId }) => {
       <Header />
       <main>
         <PageHero
+          portalEntry={createPortalEntry({
+            surface: "hub", route: path, ctaLocation: "page_hero", title: category.titlePrefix,
+            intent: "triage", serviceSlug: category.slug, coverage: "Curitiba e Região Metropolitana",
+          })}
           title={`${category.emoji} ${category.titlePrefix} em Curitiba e RMC`}
           subtitle={`Cobertura completa para ${category.nome.toLowerCase()}: coleta e entrega em toda a Região Metropolitana, diagnóstico incluso e garantia escrita.`}
           ctaText="Iniciar triagem no WhatsApp"

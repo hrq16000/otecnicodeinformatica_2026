@@ -16,6 +16,8 @@ import {
   CHAT_RESULT_KEY,
   CHAT_SESSION_KEY,
   consumeChatIntent,
+  clearChatResult,
+  readChatResult,
   openFunilComChat,
 } from "@/lib/funnel/chatBridge";
 import { EMPTY_ANSWERS, STORAGE_KEY } from "@/lib/funnel/triageConfig";
@@ -95,7 +97,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  consumeChatIntent();
+  clearChatResult();
   sessionStorage.clear();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
@@ -119,13 +121,15 @@ async function runDiagnostic() {
   });
   await waitFor(() =>
     expect(
-      JSON.parse(sessionStorage.getItem(CHAT_RESULT_KEY) ?? "null"),
+      readChatResult(),
     ).toMatchObject({
       description: relato,
       diagnosis: result.nome,
       category: result.servico,
     }),
   );
+  expect(JSON.parse(sessionStorage.getItem(CHAT_RESULT_KEY) ?? "null")).toEqual({ version: 1, state: "memory-only" });
+  expect(sessionStorage.getItem(CHAT_RESULT_KEY)).not.toContain(relato);
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(next);
   return screen.findByRole("dialog", {}, { timeout: 5000 });
@@ -213,7 +217,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(openSpy).not.toHaveBeenCalled();
   });
 
-  it("com dados já confirmados abre termos reais e mantém gate de coleta, sem WhatsApp", async () => {
+  it("com opções técnicas restauradas exige qualificação privada e mantém gate de coleta, sem WhatsApp", { timeout: 15000 }, async () => {
     persist(STORAGE_KEY, {
       ...EMPTY_ANSWERS,
       customerType: "residential",
@@ -228,19 +232,28 @@ describe("Diagnóstico IA → modal canônico", () => {
       },
       urgency: "72h",
     });
+    expect(loadPersisted(STORAGE_KEY)?.fields).not.toHaveProperty("nome");
+    expect(loadPersisted(STORAGE_KEY)?.fields).not.toHaveProperty("bairro");
     const dialog = await runDiagnostic();
-    expect(dialog.textContent).toMatch(/ciência e aceite/i);
+    fireEvent.change(within(dialog).getByLabelText(/Seu nome/i), { target: { value: "Cliente QA" } });
+    fireEvent.change(within(dialog).getByLabelText(/Bairro e cidade/i), { target: { value: "Batel, Curitiba" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Continuar" }));
+    await waitFor(() => expect(dialog.textContent).toMatch(/ciência e aceite/i), { timeout: 3000 });
     expect(dialog.textContent).toMatch(/R\$ 299,99/);
     expect(dialog.textContent).toMatch(/pré-requisitos/i);
     expect(
       within(dialog).getByRole("button", { name: "Continuar" }),
     ).toHaveAttribute("aria-disabled", "true");
     expect(openSpy).not.toHaveBeenCalled();
-    expect(loadPersisted(STORAGE_KEY)?.finalNotes).toContain(relato);
+    expect(loadPersisted(STORAGE_KEY)?.finalNotes).toBe("");
+    expect(sessionStorage.getItem(STORAGE_KEY)).not.toContain("Cliente QA");
+    expect(sessionStorage.getItem(STORAGE_KEY)).not.toContain("Batel");
+    expect(sessionStorage.getItem(STORAGE_KEY)).not.toContain(relato);
     expect(sessionStorage.getItem(CHAT_SESSION_KEY)).toBeNull();
     expect(
-      JSON.parse(sessionStorage.getItem(CHAT_RESULT_KEY) ?? "null"),
+      readChatResult(),
     ).toMatchObject({ description: relato });
+    expect(sessionStorage.getItem(CHAT_RESULT_KEY)).not.toContain(relato);
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(
       relato,
     );
@@ -277,7 +290,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     );
   });
 
-  it("recupera diagnóstico após reload sem repetir IA ou registro e mantém revisão obrigatória", async () => {
+  it("recupera diagnóstico em memória após remount sem repetir IA ou registro e mantém revisão obrigatória", async () => {
     const first = render(
       <MemoryRouter>
         <DiagnosticoIa />
@@ -311,7 +324,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(openSpy).not.toHaveBeenCalled();
   });
 
-  it("intenção guarda apenas dados na sessão, sem transcript no evento ou URL", () => {
+  it("intenção guarda relato apenas em memória, sem transcript no evento, storage ou URL", () => {
     const listen = vi.fn();
     window.addEventListener("wa-funnel:open", listen);
     try {
@@ -320,21 +333,15 @@ describe("Diagnóstico IA → modal canônico", () => {
         { equipment: "pc", diagnosis: result.nome, category: result.servico },
         relato,
       );
-      expect(
-        JSON.parse(sessionStorage.getItem(CHAT_SESSION_KEY)!),
-      ).toMatchObject({
-        extraction: {
-          equipment: "pc",
-          description: relato,
-          diagnosis: result.nome,
-          category: result.servico,
-        },
-      });
+      expect(sessionStorage.getItem(CHAT_SESSION_KEY)).toBeNull();
+      expect(JSON.stringify(sessionStorage)).not.toContain(relato);
       expect(listen.mock.calls[0][0].detail).toEqual({
         location: CHAT_LOCATION,
       });
       expect(window.location.href).toBe(before);
-      expect(consumeChatIntent()?.description).toBe(relato);
+      expect(consumeChatIntent()).toMatchObject({
+        equipment: "pc", description: relato, diagnosis: result.nome, category: result.servico,
+      });
       expect(consumeChatIntent()).toBeNull();
       expect(openSpy).not.toHaveBeenCalled();
     } finally {

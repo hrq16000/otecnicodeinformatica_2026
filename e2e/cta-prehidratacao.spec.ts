@@ -43,28 +43,26 @@ test.describe(`CTA flutuante — toque pré-hidratação (${nome})`, () => {
   });
 
   test("toque antes da hidratação é enfileirado e replayado uma única vez", async ({ page }) => {
-    // `commit` para chegar ao DOM SSR antes da hidratação concluir.
+    // Atrasar os bundles reais elimina a corrida do antigo fallback que
+    // injetava a fila após o bridge estar pronto; o toque ocorre no HTML SSR, antes da hidratação real.
+    let liberarScripts!: () => void;
+    const scriptsLiberados = new Promise<void>((resolve) => { liberarScripts = resolve; });
+    await page.route(/\/(?:_build|assets)\/.*\.js(?:\?.*)?$/, async (route) => {
+      await scriptsLiberados;
+      await route.continue();
+    });
     await page.goto("/", { waitUntil: "commit" });
-    await page.waitForSelector('[data-testid="whatsapp-float"]', { state: "attached" });
-
-    const hydratedAtClick = await page.evaluate(
-      () => document.documentElement.dataset.hydrated === "1",
-    );
-
-    if (hydratedAtClick) {
-      // Corrida perdida: simula o estado pré-hidratação empurrando na fila,
-      // que é exatamente o que o listener de captura faria.
-      await page.evaluate(() => {
-        const w = window as unknown as { __waFunnelQueue?: Array<{ location?: string }> };
-        w.__waFunnelQueue = w.__waFunnelQueue ?? [];
-        w.__waFunnelQueue.push({ location: "float" });
-      });
-    } else {
-      await page.click('[data-testid="whatsapp-float"]', { force: true });
+    const float = page.getByTestId("whatsapp-float");
+    await float.waitFor({ state: "visible" });
+    try {
+      expect(await page.evaluate(() => document.documentElement.dataset.hydrated === "1")).toBe(false);
+      await float.click({ force: true });
       const queued = await page.evaluate(
         () => (window as unknown as { __waFunnelQueue?: unknown[] }).__waFunnelQueue?.length ?? 0,
       );
-      expect(queued).toBeGreaterThan(0);
+      expect(queued).toBe(1);
+    } finally {
+      liberarScripts();
     }
 
     await page.waitForFunction(() => document.documentElement.dataset.hydrated === "1", null, {
@@ -72,7 +70,7 @@ test.describe(`CTA flutuante — toque pré-hidratação (${nome})`, () => {
     });
 
     // O funil drena a fila: o modal abre sem novo toque do usuário.
-    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
 
     // A fila é esvaziada — nenhum replay pendente.
     await expect

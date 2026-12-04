@@ -8,6 +8,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { trackCTAClick, trackPageView } from "@/lib/analytics";
 import { WHATSAPP_NUMBER as WA_NUMBER, WHATSAPP_PHONE_E164 as WA_PHONE_E164, SITE_BASE_URL } from "@/lib/siteConfig";
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 import {
   MessageCircle,
@@ -34,6 +36,18 @@ import {
 const WA = WA_NUMBER;
 const WA_TEXT = "Olá! Preciso de um valor de assistência técnica em Curitiba.";
 const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(WA_TEXT)}`;
+
+const assistanceEntry = createPortalEntry({
+  surface: "hub",
+  route: "/assistencia-tecnica-curitiba",
+  ctaLocation: "atc_hero",
+  title: "Assistência técnica especializada",
+  intent: "triage",
+  suggestedArea: { city: "Curitiba", uf: "PR" },
+  examples: ["Console não liga", "Placa de vídeo sem imagem", "Notebook com defeito"],
+});
+const assistanceCta = (location: string) =>
+  portalCta({ ...assistanceEntry, ctaLocation: `atc_${location}` }, waUrl);
 
 // Emits GA4 cta_click + generate_lead with utm_*/gclid (see analytics.ts)
 const onWa = (location: string) => () => trackCTAClick("whatsapp", `atc_${location}`);
@@ -403,7 +417,7 @@ export default function AssistenciaTecnicaCuritiba() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild variant="heroWhatsapp" size="lg" className="atc-pulse" onClick={onWa("hero")}>
-                  <a href={waUrl} target="_blank" rel="noopener noreferrer" data-wa-medium="hero">
+                  <a {...assistanceCta("hero")} target="_blank" rel="noopener noreferrer" data-wa-medium="hero">
                     <MessageCircle className="h-5 w-5" />
                     Chamar o técnico em Curitiba
                   </a>
@@ -451,6 +465,10 @@ export default function AssistenciaTecnicaCuritiba() {
           </div>
         </section>
 
+        <div className="container mx-auto px-4">
+          <PortalEntry entry={assistanceEntry} />
+        </div>
+
         {/* SERVICES */}
         <section id="servicos" className="container mx-auto px-4 py-20">
           <div data-atc-reveal className="max-w-2xl mx-auto text-center mb-12">
@@ -479,7 +497,7 @@ export default function AssistenciaTecnicaCuritiba() {
                   ))}
                 </ul>
                 <a
-                  href={waUrl}
+                  {...assistanceCta("service_card")}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-wa-medium="service_card"
@@ -531,7 +549,7 @@ export default function AssistenciaTecnicaCuritiba() {
                     ))}
                   </div>
                   <a
-                    href={waUrl}
+                    {...assistanceCta(`group_${g.title.toLowerCase()}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-wa-medium="problem_group"
@@ -546,7 +564,7 @@ export default function AssistenciaTecnicaCuritiba() {
 
             <div data-atc-reveal className="mt-10 text-center">
               <Button asChild variant="heroWhatsapp" size="lg" className="atc-pulse" onClick={onWa("problems_section")}>
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" data-wa-medium="problems_section">
+                <a {...assistanceCta("problems_section")} target="_blank" rel="noopener noreferrer" data-wa-medium="problems_section">
                   <MessageCircle className="h-5 w-5" />
                   Enviar Aparelho para Reparo
                 </a>
@@ -613,7 +631,7 @@ export default function AssistenciaTecnicaCuritiba() {
             </p>
             <div className="mt-8">
               <Button asChild variant="heroWhatsapp" size="lg" className="atc-pulse text-base md:text-lg px-8" onClick={onWa("final_cta")}>
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" data-wa-medium="final_cta">
+                <a {...assistanceCta("final_cta")} target="_blank" rel="noopener noreferrer" data-wa-medium="final_cta">
                   <MessageCircle className="h-6 w-6" />
                   Falar com Especialista
                 </a>

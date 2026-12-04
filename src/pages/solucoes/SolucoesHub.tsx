@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
@@ -12,6 +14,11 @@ const PATH = "/solucoes";
 const TITLE = "Soluções de informática: diagnóstico, SSD, backup e recuperação";
 const DESCRIPTION =
   "Veja quando faz sentido diagnosticar, formatar, trocar por SSD, fazer backup ou recuperar dados, com etapas, riscos e modalidade de atendimento indicada.";
+
+const entry = createPortalEntry({
+  surface: "hub", route: PATH, ctaLocation: "solucoes_hub_hero",
+  title: "Soluções de informática", intent: "triage", examples: ["Quero recuperar arquivos", "Preciso instalar um SSD", "Quero configurar o Wi-Fi"],
+});
 
 /** Hub do cluster SOLUÇÕES: entrada pelo procedimento técnico. */
 const SolucoesHub = () => {
@@ -43,6 +50,8 @@ const SolucoesHub = () => {
           cada etapa, o que evitar antes do atendimento e se o caso resolve em acesso remoto, visita
           técnica ou coleta com entrega.
         </p>
+
+        <PortalEntry entry={entry} />
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {CLUSTER_SOLUCOES.map((s) => (

@@ -9,7 +9,7 @@
 
 - Site oficial: https://otecnicodeinformatica.com.br
 - Cidade-base: Curitiba (PR), com atendimento na Região Metropolitana
-- Visita técnica a partir de R$ 99,99 (valor final varia com equipamento, deslocamento, peças e complexidade)
+- A visita técnica presencial começa em R$ 99,99 para até 20 minutos de atendimento no endereço. Para atendimento estendido de até 2 horas, o valor é R$ 199,99. O valor remunera o tempo técnico aplicado e não representa promessa de solução universal. Tempo adicional ou mudança de escopo só ocorre após nova proposta e autorização. Deslocamento de até 15 km conforme modalidade; excedente de R$ 2,00 por km, informado e aprovado antes do agendamento.
 - Garantia de 90 dias no serviço executado, escopada ao reparo realizado
 - Horário: Seg–Sex 08h–18h · Sáb 09h–13h
 - Pagamento: PIX, cartão de crédito, cartão de débito e dinheiro
@@ -23,8 +23,8 @@ diagnóstico e sempre com aprovação prévia do cliente.
 
 | Item | Referência |
 | --- | --- |
-| Visita técnica / atendimento no local | a partir de R$ 99,99 |
-| Suporte remoto (sessão) | a partir de R$ 99,99 |
+| Visita técnica / atendimento no local | R$ 199,99 por até 2 horas |
+| Suporte remoto | O valor de R$ 99,99 é cobrado somente se o problema compatível for resolvido em até 20 minutos, contados do início da sessão autorizada. Se não houver resolução nesse limite, a sessão é encerrada sem cobrança. Qualquer continuidade exige nova proposta e autorização prévia. |
 | Serviço em bancada (com coleta e entrega) | a partir de R$ 99,99 + deslocamento |
 | Deslocamento | R$ 2,00/km fora do raio de 15 km da base |
 | Atendimento empresarial por diária | mínimo de R$ 200,00 |
@@ -140,6 +140,9 @@ cobramos execução que não tenha sido aprovada.
 
 ## Páginas institucionais e de política
 
+- [LP4 | Arquivo da Home com triagem conversacional](https://otecnicodeinformatica.com.br/lp4)
+- [LP5 | Arquivo da Home anterior à IA First](https://otecnicodeinformatica.com.br/lp5)
+- [LP7 | Arquivo da Home Premium anterior à Local First](https://otecnicodeinformatica.com.br/lp7)
 - [Anuncie e Patrocine | Mídia Kit do Técnico de Informática](https://otecnicodeinformatica.com.br/anuncie)
 - [Política de Peças do Cliente | Montagem em Curitiba](https://otecnicodeinformatica.com.br/politica-de-pecas-do-cliente)
 - [Segurança dos dados na assistência técnica: senhas e backup](https://otecnicodeinformatica.com.br/seguranca-dos-dados)
@@ -151,7 +154,9 @@ cobramos execução que não tenha sido aprovada.
 - [Empresa de TI em Curitiba | Soluções para Pequenas Empresas](https://otecnicodeinformatica.com.br/empresa-de-ti-curitiba)
 - [Atendimento de Informática em Domicílio em Curitiba](https://otecnicodeinformatica.com.br/atendimento-domicilio)
 - [Atendimento Remoto de Informática em Curitiba](https://otecnicodeinformatica.com.br/atendimento-remoto)
+- [Suporte de Informática em Curitiba e RMC | Remoto e Presencial](https://otecnicodeinformatica.com.br/oferta-suporte-curitiba)
 - [Coleta e Entrega de Computador e Notebook em Curitiba](https://otecnicodeinformatica.com.br/coleta-e-entrega)
+- [OTI Diagnóstico 360° | Laudo técnico para computadores](https://otecnicodeinformatica.com.br/diagnostico-360)
 - [Diagnóstico Técnico de Computador e Notebook em Curitiba](https://otecnicodeinformatica.com.br/diagnostico-tecnico)
 - [Áreas Atendidas em Curitiba e Região | Bairros e Cidades](https://otecnicodeinformatica.com.br/areas-atendidas)
 - [Equipamentos Atendidos | O Técnico de Informática](https://otecnicodeinformatica.com.br/equipamentos-atendidos)

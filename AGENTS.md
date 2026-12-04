@@ -247,3 +247,25 @@ desatualização. O conteúdo precisa continuar coerente com
 sitemaps gerados; a publicação é condicionada a
 `npm run verify && npm run build && npm run deploy:check` e à confirmação
 efetiva em produção. Um gate não executado não é um gate verde.
+
+## Entrada conversacional universal de IA — 03/12/2026
+
+- Norma permanente do proprietário: [docs/CONTRATO_ENTRADA_CONVERSACIONAL_IA.md](docs/CONTRATO_ENTRADA_CONVERSACIONAL_IA.md) (issue #591). Entrada central em linguagem natural nas páginas comerciais/de atendimento, com marca oficial, acabamento autoral à altura da 404 e CTA flutuante contextual inclusive na recuperação saudável; preservar intenção educativa, SSR, links de recuperação e status HTTP.
+- Reutilizar o único motor/funil existente: texto → extração validada → campos editáveis com procedência → primeira pendência/revisão. Não perguntar dados já válidos, máximo uma pergunta por turno e duas complementares no chat, não inventar respostas nem saltar requisitos legais/comerciais ou revisão. Seleção explícita > relato validado > sugestão técnica > preset; localidade não é extraída por IA. Cidade/UF/bairro explicitamente informados entram por validador e LocalidadeInput; sugestão de área revisável, endereço preciso só necessário e fornecido/autorizado, sem solicitação automática de GPS. Sem PII em URLs/logs/analytics/storage não autorizado; WhatsApp apenas depois da revisão e ação explícita.
+- Aplicar o contrato em micro-PRs dedicadas, primeiro conciliar o motor existente e frentes concorrentes. Replicação por projeto requer identidade, catálogos, regras e dados isolados; não copiar interfaces externas. Documentação não ativa recursos, não autoriza mudanças no banco/CI nem substitui gates ou confirmação de deploy.
+
+### Homologação e replicação da entrada conversacional — F4 (03/12/2026)
+
+- A F4 de integração IA First coordena o candidato único e o runbook de publicação. Receber SHAs exatos aprovados pelas frentes proprietárias, conciliar dependências uma vez, auditar diffs e registrar deltas rejeitados/adiados. Não absorver uma PR por ausência de conflito, nem fechar PR substituída antes de provar incorporação na main.
+- Critérios de UX e disponibilidade: SSR e recuperação HTTP independentes (404 real/noindex sem schema comercial; erros 5xx preservam status e caminho HTML), um modal canônico, CTA contextual estável, foco de entrada/retorno, ausência de sobreposições e movimentos que escondam texto/controles. Em falha de runtime/IA, manter alternativa manual sem perder dados válidos; nenhuma solicitação de GPS precisa automática.
+- A privacidade e a revisão são contratos de integração: não restaurar texto livre/PII em storage para satisfazer regressões antigas; corrigir o consumidor e testar continuidade em memória, origem/UTM sanitizada, localidade sugerida versus confirmada e envio exclusivo após ação explícita. QA não gera lead ou WhatsApp reais.
+- Homologar o SHA combinado em 390/768/1440, teclado, contraste, reduced-motion, hidratação, PF/PJ, edição/localidade e falhas de IA; rodar verify, build, deploy:check, isolamento de marca, inventário de afirmações, E2E, axe e Lighthouse com limites e snapshots oficiais. Falha, skip ou ausência de evidência bloqueiam aprovação; alterações visuais deliberadas requerem evidência e revisão, nunca ajuste de snapshot para esconder regressão.
+- Ao replicar, transportar apenas comportamento e metodologia: inventariar o motor, catálogo, tokens, rotas, canal, privacidade, regras comerciais e publicação de cada projeto; não copiar identidade, domínio, assets, configurações, credenciais, dados ou preço. O contrato [entrada conversacional universal](docs/CONTRATO_ENTRADA_CONVERSACIONAL_IA.md) é a norma local adaptável, não autorização para alterar outros ambientes.
+
+## Arquivo visual congelado da Home — LP4 e LP5 (03/12/2026)
+
+- A pedido do proprietário, `/lp4` preserva a Home em `44251b73` e `/lp5` preserva a Home em `52ce6332`. São páginas independentes, públicas, indexáveis e com canonical próprio. Não promover nenhuma delas a Home automaticamente.
+- `src/frozen-home/lp4/**`, `src/frozen-home/lp5/**` e `public/frozen-home/**` são snapshots: não sincronizar layouts, CSS, componentes de apresentação, imagens, fontes, textos históricos ou efeitos com a Home ativa. Não regenerar os estilos congelados no build. Alterações visuais somente com nova autorização explícita do proprietário.
+- Manter apenas integrações funcionais e de segurança/acessibilidade, navegação, contatos, política comercial, revisão obrigatória, analytics e motor/funil canônico em conformidade com as regras atuais. Não criar motor, funil ou precificação paralelos. Consulte `docs/FROZEN-HOME.md` antes de qualquer alteração.
+
+- LP7 (issue #639) preserva a Home publicada em `2e6c3b8`; `src/frozen-home/lp7/**` e `public/frozen-home/lp7/**` seguem o mesmo contrato de isolamento. LP6, LP7 e versões anteriores são independentes; nunca sincronizar suas apresentações com a Home ativa.
