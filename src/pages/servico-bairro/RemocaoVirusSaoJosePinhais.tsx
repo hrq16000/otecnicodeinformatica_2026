@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Remoção de Vírus em São José dos Pinhais | Técnico Especializado | O Técnico de Informática",
-  metaDescription: "Remoção de vírus, malware e ransomware em São José dos Pinhais. Limpeza completa, proteção avançada e atendimento domiciliar. A partir de R$ 89,99.",
+  metaDescription: "Remoção de vírus, malware e ransomware em São José dos Pinhais. Limpeza completa, proteção avançada e atendimento domiciliar. Consulte valor e disponibilidade.",
   
   servico: "Remoção de Vírus",
   servicoSlug: "remocao-virus",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Remoção de Vírus em São José dos Pinhais",
   subtitulo: "Seu computador lento ou com comportamento estranho? Removemos vírus, malware e spyware com técnico local em SJP.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Inclui diagnóstico, remoção completa, instalação de antivírus e atendimento a domicílio.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Computadores infectados por vírus são um problema cada vez mais comum em São José dos Pinhais, 
     especialmente em empresas do distrito industrial e escritórios do Centro. Nossa equipe especializada 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Como sei se meu computador está com vírus?", 
-      resposta: "Sintomas comuns: lentidão excessiva, pop-ups estranhos, programas abrindo sozinhos, arquivos desaparecendo ou sendo criptografados. Se notar qualquer um desses sinais, entre em contato." 
+      resposta: "Sintomas comuns: lentidão excessiva, pop-ups estranhos, programas abrindo sozinhos, arquivos desaparecendo ou sendo criptografados. Se notar qualquer um desses sinais, entre em contato."
     },
     { 
       pergunta: "Vocês atendem empresas com múltiplos computadores em SJP?", 
-      resposta: "Sim. Atendemos empresas com mais de um computador. Para vários equipamentos, o valor é fechado sob consulta depois de avaliar quantas estações estão comprometidas; a manutenção preventiva recorrente também é combinada caso a caso." 
+      resposta: "Sim. Atendemos empresas com mais de um computador. Para vários equipamentos, o valor é fechado sob consulta depois de avaliar quantas estações estão comprometidas; a manutenção preventiva recorrente também é combinada caso a caso."
     },
     { 
       pergunta: "É possível recuperar arquivos após vírus ransomware?", 
-      resposta: "Em muitos casos sim, dependendo do tipo de ransomware. Fazemos análise detalhada e tentamos todas as técnicas de recuperação disponíveis." 
+      resposta: "Em muitos casos sim, dependendo do tipo de ransomware. Fazemos análise detalhada e tentamos todas as técnicas de recuperação disponíveis."
     },
     { 
       pergunta: "Quanto tempo leva a remoção de vírus?", 
-      resposta: "Em média 2 a 4 horas, dependendo da gravidade da infecção. Casos mais complexos podem levar até 24 horas." 
+      resposta: "O prazo depende da gravidade da infecção e do estado do equipamento; é informado após avaliação."
     },
   ],
   

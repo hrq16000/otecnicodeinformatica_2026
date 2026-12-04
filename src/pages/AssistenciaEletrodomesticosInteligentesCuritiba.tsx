@@ -1,3 +1,4 @@
+import { commercialConfig } from "@/lib/config/commercial";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { ServiceLandingSchema } from "@/components/ServiceLandingSchema";
@@ -18,9 +19,9 @@ const DESC =
 
 const FAQS = [
   { question: "O que são eletrodomésticos inteligentes?", answer: "São aparelhos com Wi-Fi/Bluetooth que se conectam a apps no celular e a assistentes como Alexa, Google Home e SmartThings. Ex.: geladeiras com câmera interna, ares-condicionados controlados por voz, máquinas de lavar com programa remoto, robôs aspiradores e fogões inteligentes." },
-  { question: "Quanto custa configurar um eletrodoméstico inteligente em Curitiba?", answer: "A visita técnica para configuração começa em R$ 129,99 e inclui pareamento, integração com Alexa/Google Home, ajuste de Wi-Fi e treinamento de uso. Conserto de placa eletrônica varia conforme modelo, sempre com valor prévio." },
+  { question: "Quanto custa configurar um eletrodoméstico inteligente em Curitiba?", answer: commercialConfig.policies.visita },
   { question: "Atendem aparelhos de qual marca?", answer: "Samsung (SmartThings), LG (ThinQ), Electrolux, Brastemp, Consul, Midea, Philco, Mondial, Xiaomi, Roborock, iRobot Roomba, Britânia, Multilaser e Positivo Casa Inteligente. Geladeira, máquina de lavar, lava-louça, micro-ondas, fogão, coifa, ar-condicionado, robô aspirador, fritadeira air fryer e cafeteira Wi-Fi." },
-  { question: "Meu eletrodoméstico inteligente perdeu o Wi-Fi, dá para arrumar?", answer: "Sim. Na maioria dos casos é roteador trocado, mudança de senha ou banda dual incompatível (alguns aparelhos exigem 2.4GHz separada). Reconfiguramos a rede e o app em até 1 hora, a partir de R$ 99,99." },
+  { question: "Meu eletrodoméstico inteligente perdeu o Wi-Fi, dá para arrumar?", answer: "Sim. Na maioria dos casos é roteador trocado, mudança de senha ou banda dual incompatível (alguns aparelhos exigem 2.4GHz separada). Avaliamos rede, pareamento e app; valor e prazo dependem da modalidade e da avaliação." },
   { question: "Vocês integram tudo no Alexa ou Google Home?", answer: "Sim. Criamos as rotinas (\"Alexa, modo cinema\", \"Ok Google, bom dia\"), agrupamos cômodos, configuramos automações por horário e por sensores, e treinamos a família a usar — tudo em uma visita só." },
   { question: "Vocês instalam placa eletrônica de geladeira/máquina inteligente?", answer: "Sim, com peças originais ou compatíveis homologadas. Em geladeiras frost free com inverter e telas digitais o conserto exige diagnóstico com multímetro e leitura de erros via app — temos a ferramenta certa." },
 ];
@@ -57,7 +58,7 @@ const AssistenciaEletrodomesticosInteligentesCuritiba = () => {
         serviceName="Assistência de Eletrodomésticos Inteligentes"
         description={DESC}
         path={PATH}
-        priceFrom={129.99}
+        priceFrom={commercialConfig.presentialVisit.startingPriceValue}
         category="Smart Home / IoT"
         faqs={FAQS}
       />
@@ -75,7 +76,7 @@ const AssistenciaEletrodomesticosInteligentesCuritiba = () => {
           <p className="tldr text-xl text-white/90 max-w-3xl mx-auto mb-8" data-speakable="true">
             Configuração, conserto e integração de <strong>geladeiras, ares-condicionados,
             máquinas de lavar, robôs aspiradores e fogões Wi-Fi</strong> em Curitiba e
-            região, a partir de <strong>R$ 129,99</strong>. Integração com Alexa, Google
+            região, conforme avaliação. Integração com Alexa, Google
             Home e SmartThings, atendimento domiciliar conforme a disponibilidade da agenda.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -92,9 +93,9 @@ const AssistenciaEletrodomesticosInteligentesCuritiba = () => {
       <section className="py-8 bg-accent/10 border-y border-accent/20">
         <div className="container mx-auto px-4 text-center">
           <p className="text-2xl font-bold text-primary">
-            Visita técnica + configuração a partir de <span className="text-accent">R$ 129,99</span>
+            Visita técnica inicial a partir de <span className="text-accent">{commercialConfig.presentialVisit.startingPriceLabel}</span>
           </p>
-          <p className="text-muted-foreground mt-2">Garantia de 90 dias · atendimento sem compromisso · Atendimento conforme a agenda</p>
+          <p className="text-muted-foreground mt-2">Até {commercialConfig.presentialVisit.startingTimeLabel} no horário normal ({commercialConfig.attendanceRates.normal.windowLabel}). {commercialConfig.pricingDisclaimer}</p>
         </div>
       </section>
 

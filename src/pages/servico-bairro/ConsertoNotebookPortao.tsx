@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Conserto de Notebook no Portão Curitiba | Reparo Rápido | O Técnico de Informática",
-  metaDescription: "Conserto de notebook no Portão, Curitiba. Tela, teclado, placa-mãe, bateria e dobradiça. Diagnóstico com valor informado antes e atendimento a domicílio. A partir de R$ 89,99.",
+  metaDescription: "Conserto de notebook no Portão, Curitiba. Tela, teclado, placa-mãe, bateria e dobradiça. Diagnóstico com valor informado antes e atendimento a domicílio. Consulte valor e disponibilidade.",
   
   servico: "Conserto de Notebook",
   servicoSlug: "conserto-pc-notebook",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Conserto de Notebook no Portão",
   subtitulo: "Reparo profissional de notebooks de todas as marcas. Diagnóstico com valor informado antes e atendimento conforme disponibilidade no Portão.",
   
-  precoBase: "R$ 89,99",
-  precoDescricao: "Diagnóstico com valor informado antes. Valor do reparo varia conforme o problema.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Notebook com problemas no Portão? Tela quebrada, teclado com defeito, superaquecimento ou não 
     liga? Nossa equipe realiza consertos profissionais de notebooks de todas as marcas: Dell, HP, 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Consertam notebooks Apple no Portão?", 
-      resposta: "Sim! Realizamos reparos em MacBook Air e MacBook Pro, incluindo troca de tela, bateria, teclado e SSD." 
+      resposta: "Sim! Realizamos reparos em MacBook Air e MacBook Pro, incluindo troca de tela, bateria, teclado e SSD."
     },
     { 
       pergunta: "Quanto custa trocar a tela do notebook?", 
-      resposta: "O valor varia conforme o modelo. Telas comuns a partir de R$ 250. Fazemos atendimento sem compromisso e sem compromisso." 
+      resposta: "O valor varia conforme modelo, peça e complexidade. Peças e mão de obra são informadas antes da autorização."
     },
     { 
       pergunta: "Meu notebook não liga, tem conserto?", 
-      resposta: "Na maioria dos casos sim! Pode ser problema de fonte, bateria, placa-mãe ou software. O diagnóstico identifica a causa; o valor é informado antes." 
+      resposta: "Na maioria dos casos sim! Pode ser problema de fonte, bateria, placa-mãe ou software. O diagnóstico identifica a causa; o valor é informado antes."
     },
     { 
       pergunta: "Vocês buscam o notebook no Portão?", 
-      resposta: "Sim! Podemos buscar e devolver o notebook no seu endereço no Portão sem custo adicional." 
+      resposta: "Sim! Podemos buscar e devolver o notebook no seu endereço no Portão sem custo adicional."
     },
   ],
   

@@ -17,16 +17,18 @@ import { ExperienciaBadge } from "@/components/social-proof/ExperienciaBadge";
 import { PageTableOfContents } from "@/components/ui/PageTableOfContents";
 
 import { PAGAMENTO, NOTA_FISCAL } from "@/lib/politicaComercial";
+import { commercialConfig } from "@/lib/config/commercial";
 import {
   VALOR_SUPORTE_REMOTO_LABEL,
-  VALOR_VISITA_LABEL,
   VALOR_VISITA_INICIAL_LABEL,
   TEMPO_SUPORTE_REMOTO_LABEL,
-  TEMPO_VISITA_LABEL,
   TEMPO_VISITA_INICIAL_LABEL,
   REGRA_SUPORTE_REMOTO,
   REGRA_VISITA_PRESENCIAL,
   VALOR_DIAGNOSTICO_LABEL,
+  HORARIO_NORMAL_LABEL,
+  VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL,
+  VALOR_MONTAGEM_PC_GAMER_LABEL,
   POLITICA_DESLOCAMENTO,
 } from "@/lib/precosConfig";
 
@@ -63,62 +65,70 @@ import {
 } from "@/lib/coletaConfig";
 
 const WHATSAPP_NUMBER = WA_NUMBER;
-const DESCRICAO_PRECOS = `Suporte remoto por ${VALOR_SUPORTE_REMOTO_LABEL} quando o problema compatível é resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}; visita presencial a partir de ${VALOR_VISITA_INICIAL_LABEL} para até ${TEMPO_VISITA_INICIAL_LABEL} e opção estendida por ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}. Coleta, peças e serviços complexos seguem condições próprias.`;
+const DESCRICAO_PRECOS = `Remoto e presencial a partir de ${VALOR_VISITA_INICIAL_LABEL} por até ${TEMPO_VISITA_INICIAL_LABEL} no horário normal. Consulte coleta, montagem, horários excepcionais e condições.`;
 
 const servicosPrecos = [
   {
     categoria: "Formatação e Sistema",
     icon: Monitor,
     servicos: [
-      { nome: "Formatação completa", valor: "sob avaliação", obs: "Windows + drivers essenciais • Licença não inclusa" },
-      { nome: "Reinstalação de sistema", valor: "sob avaliação", obs: "Mantendo dados do usuário quando possível" },
-      { nome: "Configuração de PC novo", valor: "sob avaliação", obs: "Ajustes iniciais e programas essenciais" },
+      { nome: "Formatação completa", valor: "Sob orçamento", obs: "Windows + drivers essenciais • Licença não inclusa" },
+      { nome: "Reinstalação de sistema", valor: "Sob orçamento", obs: "Mantendo dados do usuário quando possível" },
+      { nome: "Configuração de PC novo", valor: "Sob orçamento", obs: "Ajustes iniciais e programas essenciais" },
     ]
   },
   {
     categoria: "Segurança e Vírus",
     icon: Shield,
     servicos: [
-      { nome: "Remoção de vírus", valor: "sob avaliação", obs: "Casos complexos podem exigir mais tempo" },
-      { nome: "Instalação de antivírus", valor: "sob avaliação", obs: "Solução gratuita ou licenciada" },
-      { nome: "Limpeza + proteção", valor: "sob avaliação", obs: "Escopo definido conforme o caso" },
+      { nome: "Remoção de vírus", valor: "Sob orçamento", obs: "Casos complexos podem exigir mais tempo" },
+      { nome: "Instalação de antivírus", valor: "Sob orçamento", obs: "Solução gratuita ou licenciada" },
+      { nome: "Limpeza + proteção", valor: "Sob orçamento", obs: "Escopo definido conforme o caso" },
     ]
   },
   {
     categoria: "Hardware e Upgrades",
     icon: HardDrive,
     servicos: [
-      { nome: "Upgrade de SSD (mão de obra)", valor: "sob avaliação", obs: "Peça não inclusa" },
-      { nome: "Upgrade de memória RAM", valor: "sob avaliação", obs: "Peça não inclusa" },
-      { nome: "Troca de HD por SSD", valor: "sob avaliação", obs: "Clonagem conforme o volume de dados" },
-      { nome: "Limpeza interna + pasta térmica", valor: "sob avaliação", obs: "Notebook ou desktop" },
+      { nome: "Upgrade de SSD (mão de obra)", valor: "Sob orçamento", obs: "Peça não inclusa" },
+      { nome: "Upgrade de memória RAM", valor: "Sob orçamento", obs: "Peça não inclusa" },
+      { nome: "Troca de HD por SSD", valor: "Sob orçamento", obs: "Clonagem conforme o volume de dados" },
+      { nome: "Limpeza interna + pasta térmica", valor: "Sob orçamento", obs: "Notebook ou desktop" },
+    ]
+  },
+  {
+    categoria: "Montagem de computadores",
+    icon: Wrench,
+    servicos: [
+      { nome: "Montagem convencional simples", valor: `A partir de ${VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL}`, obs: "Mão de obra; peças e serviços adicionais sob orçamento." },
+      { nome: "Montagem gamer", valor: `A partir de ${VALOR_MONTAGEM_PC_GAMER_LABEL}`, obs: "Mão de obra; escopo e compatibilidade avaliados antes da aprovação." },
     ]
   },
   {
     categoria: "Redes e Wi-Fi",
     icon: Wifi,
     servicos: [
-      { nome: "Configuração de roteador", valor: "sob avaliação", obs: "Wi-Fi + segurança básica" },
-      { nome: "Melhoria de sinal Wi-Fi", valor: "sob avaliação", obs: "Repetidor / mesh" },
-      { nome: "Rede cabeada", valor: "sob avaliação", obs: "Por ponto de rede" },
+      { nome: "Configuração de roteador", valor: "Sob orçamento", obs: "Wi-Fi + segurança básica" },
+      { nome: "Melhoria de sinal Wi-Fi", valor: "Sob orçamento", obs: "Repetidor / mesh" },
+      { nome: "Rede cabeada", valor: "Sob orçamento", obs: "Por ponto de rede" },
     ]
   },
   {
     categoria: "Backup e Dados",
     icon: Database,
     servicos: [
-      { nome: "Backup de dados", valor: "sob avaliação", obs: "Pode influenciar prazo e valor do atendimento" },
-      { nome: "Recuperação de dados", valor: "sob avaliação", obs: "Somente após análise • Recuperação não garantida" },
-      { nome: "Configuração de backup em nuvem", valor: "sob avaliação", obs: "OneDrive, Google Drive e similares" },
+      { nome: "Backup de dados", valor: "Sob orçamento", obs: "Pode influenciar prazo e valor do atendimento" },
+      { nome: "Recuperação de dados", valor: "Sob orçamento", obs: "Somente após análise • Recuperação não garantida" },
+      { nome: "Configuração de backup em nuvem", valor: "Sob orçamento", obs: "OneDrive, Google Drive e similares" },
     ]
   },
   {
     categoria: "Suporte e Empresas",
     icon: Building2,
     servicos: [
-      { nome: "Suporte técnico remoto", valor: VALOR_SUPORTE_REMOTO_LABEL, obs: `Cobrança somente se o problema compatível for resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}` },
-      { nome: "Suporte técnico empresarial", valor: "sob consulta", obs: "Atendimento pontual ou escopo recorrente" },
-      { nome: "Consultoria de TI", valor: "sob consulta", obs: "Projetos específicos" },
+      { nome: "Suporte técnico remoto", valor: `A partir de ${VALOR_SUPORTE_REMOTO_LABEL}`, obs: `Horário normal (${HORARIO_NORMAL_LABEL}); cobrança de entrada somente se o problema compatível for resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}` },
+      { nome: "Suporte técnico empresarial", valor: "Sob orçamento", obs: "Atendimento pontual ou escopo recorrente" },
+      { nome: "Consultoria de TI", valor: "Sob orçamento", obs: "Projetos específicos" },
     ]
   },
 ];
@@ -161,7 +171,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                 Termos, Condições, Valores e Prazos
               </h1>
               <p className="text-lg md:text-xl text-white/90 mb-6 reveal-text" data-reveal-delay="100">
-                Há duas modalidades com preço e limite definidos. Reparos complexos, coleta, peças e serviços fora desses escopos recebem avaliação e orçamento antes de qualquer execução.
+                Compare atendimento remoto, presencial e coleta. Consulte as faixas de horário, os valores iniciais e as condições de cada modalidade antes de solicitar atendimento.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 {[
@@ -185,12 +195,14 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                     rel="noopener noreferrer"
                     onClick={() => trackCTAClick("whatsapp", "precos_hero")}
                     data-cta-location="precos_hero"
+                    data-wa-funnel="required"
+                    data-wa-message={whatsappMessage}
                   >
-                    <MessageCircle className="mr-2 h-5 w-5" /> Iniciar atendimento no WhatsApp
+                    <MessageCircle className="mr-2 h-5 w-5" /> Iniciar triagem de atendimento
                   </a>
                 </Button>
                 <p className="mt-3 text-sm text-white/80">
-                  Remoto: {VALOR_SUPORTE_REMOTO_LABEL} somente se resolvido em até {TEMPO_SUPORTE_REMOTO_LABEL} • Presencial: a partir de {VALOR_VISITA_INICIAL_LABEL} para até {TEMPO_VISITA_INICIAL_LABEL} • opção de {TEMPO_VISITA_LABEL}: {VALOR_VISITA_LABEL}
+                  Horário normal ({HORARIO_NORMAL_LABEL}) • Remoto e presencial a partir de {VALOR_VISITA_INICIAL_LABEL} por até {TEMPO_VISITA_INICIAL_LABEL}. Remoto: entrada condicionada à resolução; presencial: tempo técnico.
                 </p>
               </div>
             </div>
@@ -205,6 +217,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
               items={[
                 { id: "visita-tecnica", label: "Suporte remoto e visita presencial" },
                 { id: "coleta-e-entrega", label: "Coleta e entrega de equipamentos" },
+                { id: "horarios-atendimento", label: "Horários e tarifas excepcionais" },
                 { id: "tabela-de-servicos", label: "Tabela completa de serviços" },
                 { id: "politicas-de-atendimento", label: "Políticas de atendimento" },
                 { id: "pagamento-e-nota-fiscal", label: "Pagamento e nota fiscal" },
@@ -250,13 +263,12 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
               </p>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {[
-                  { tempo: `problema resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL}`, valor: VALOR_SUPORTE_REMOTO_LABEL },
+                  { tempo: `problema compatível resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL} no horário normal (${HORARIO_NORMAL_LABEL})`, valor: `A partir de ${VALOR_SUPORTE_REMOTO_LABEL}` },
                 ].map((t, i) => (
                   <div key={i} className={`bg-secondary rounded-xl p-6 text-center hover:-translate-y-1 transition-all stagger-item ${i === 0 ? "ring-2 ring-accent shadow-[0_0_20px_hsl(var(--accent)/0.15)]" : ""}`} style={{ animationDelay: `${i * 100}ms` }}>
                     <Zap className="h-6 w-6 text-accent mx-auto mb-2" />
                     <span className="text-sm text-muted-foreground block mb-1">{t.tempo}</span>
                     <div className="text-2xl font-bold text-accent">{t.valor}</div>
-                    {i === 0 && <span className="text-xs text-accent mt-1 block shimmer">Mais popular</span>}
                   </div>
                 ))}
               </div>
@@ -270,14 +282,14 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
           <div className="container mx-auto">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">
-                🛠️ Visita Técnica Presencial — até 2 horas
+                Visita técnica presencial — atendimento inicial
               </h2>
               <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
                 Atendimento técnico no endereço, com avaliação e execução de serviços compatíveis dentro do limite contratado.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
-                  { tempo: `atendimento no endereço por ${TEMPO_VISITA_LABEL}`, valor: VALOR_VISITA_LABEL },
+                  { tempo: `atendimento no endereço por até ${TEMPO_VISITA_INICIAL_LABEL}, horário normal (${HORARIO_NORMAL_LABEL})`, valor: `A partir de ${VALOR_VISITA_INICIAL_LABEL}` },
                 ].map((t, i) => (
                   <div key={i} className="bg-background rounded-xl p-6 text-center">
                     <Clock className="h-6 w-6 text-primary mx-auto mb-2" />
@@ -380,6 +392,32 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
           </div>
         </section>
 
+        <section id="horarios-atendimento" aria-labelledby="horarios-atendimento-heading" className="scroll-mt-24 bg-secondary py-10">
+          <div className="container mx-auto max-w-5xl">
+            <h2 id="horarios-atendimento-heading" className="text-2xl font-heading font-bold text-foreground md:text-3xl">Horários e referências de atendimento</h2>
+            <p className="mt-3 max-w-3xl text-muted-foreground">Faixas de preço, não confirmação de agenda. Escopo, horário e valor são confirmados antes da execução.</p>
+            <dl className="mt-6 grid gap-4 md:grid-cols-3">
+              <div className="rounded-xl border border-border bg-card p-5">
+                <dt className="font-heading font-semibold">Normal · {commercialConfig.attendanceRates.normal.windowLabel}</dt>
+                <dd className="mt-3 text-xl font-bold text-foreground">A partir de {commercialConfig.attendanceRates.normal.priceLabel}</dd>
+                <dd className="mt-1 text-sm text-muted-foreground">Até {commercialConfig.attendanceRates.normal.unitMinutes} minutos, remoto ou presencial. Condições da modalidade acima.</dd>
+              </div>
+              <div className="rounded-xl border border-border bg-card p-5">
+                <dt className="font-heading font-semibold">Emergencial ou {commercialConfig.attendanceRates.emergency.windowLabel}</dt>
+                <dd className="mt-3 text-xl font-bold text-foreground">{commercialConfig.attendanceRates.emergency.priceLabel}/hora</dd>
+                <dd className="mt-1 text-sm text-muted-foreground">A urgência precisa ser confirmada; a faixa da madrugada prevalece.</dd>
+              </div>
+              <div className="rounded-xl border border-border bg-card p-5">
+                <dt className="font-heading font-semibold">Madrugada · {commercialConfig.attendanceRates.overnight.windowLabel}</dt>
+                <dd className="mt-3 text-xl font-bold text-foreground">{commercialConfig.attendanceRates.overnight.priceLabel}/hora</dd>
+                <dd className="mt-1 text-sm text-muted-foreground">Valor dentro da faixa informado e aprovado antes da execução.</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-sm text-muted-foreground">Das {commercialConfig.attendanceRates.unpricedWindowLabel}, sem emergência confirmada, consulte o orçamento: não há tarifa normal definida para esse intervalo.</p>
+            <p className="mt-3 text-sm text-muted-foreground">{commercialConfig.pricingDisclaimer}</p>
+          </div>
+        </section>
+
         {/* Tabela Completa de Serviços */}
         <section id="tabela-de-servicos" className="scroll-mt-24 py-8 md:py-10 bg-background">
           <div className="container mx-auto">
@@ -392,7 +430,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                 {servicosPrecos.map((categoria, catIndex) => {
                   const Icon = categoria.icon;
                   return (
-                    <div key={catIndex} className="bg-secondary rounded-xl overflow-hidden stagger-item hover:shadow-lg transition-shadow" style={{ animationDelay: `${catIndex * 100}ms` }}>
+                    <div key={catIndex} className="bg-card rounded-xl overflow-hidden border border-border">
                       <div className="bg-primary px-6 py-4 flex items-center gap-3">
                         <Icon className="h-6 w-6 text-primary-foreground" />
                         <h3 className="text-lg font-bold text-primary-foreground">
@@ -403,19 +441,19 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                         <table className="w-full">
                           <thead className="bg-secondary/50">
                             <tr>
-                              <th className="text-left p-4 font-semibold text-foreground">Serviço</th>
-                              <th className="text-left p-4 font-semibold text-foreground">Valor</th>
-                              <th className="text-left p-4 font-semibold text-foreground hidden sm:table-cell">Observação</th>
+                              <th scope="col" className="text-left p-3 font-semibold text-foreground">Serviço</th>
+                              <th scope="col" className="text-left p-3 font-semibold text-foreground">Valor</th>
+                              <th scope="col" className="text-left p-3 font-semibold text-foreground hidden sm:table-cell">Observação</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-border">
                             {categoria.servicos.map((servico, servIndex) => (
                               <tr key={servIndex} className="hover:bg-background/50 transition-colors">
-                                <td className="p-4">
+                                <td className="p-3">
                                   <span className="font-medium text-foreground">{servico.nome}</span>
                                   <span className="block sm:hidden text-xs text-muted-foreground mt-1">{servico.obs}</span>
                                 </td>
-                                <td className="p-4 text-accent font-bold whitespace-nowrap">{servico.valor}</td>
+                                <td className="p-3 text-foreground font-bold break-words">{servico.valor}</td>
                                 <td className="p-4 text-muted-foreground text-sm hidden sm:table-cell">{servico.obs}</td>
                               </tr>
                             ))}
@@ -428,7 +466,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
               </div>
 
               <p className="text-sm text-muted-foreground mt-6 text-center">
-                * Valores sujeitos a variação conforme complexidade. valor do atendimento sempre informado antes do serviço.
+                {commercialConfig.pricingDisclaimer}
               </p>
             </div>
           </div>
@@ -455,7 +493,7 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                   <ul className="space-y-3">
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground">{VALOR_VISITA_LABEL} por {TEMPO_VISITA_LABEL} de atendimento no endereço</span>
+                      <span className="text-muted-foreground">A partir de {VALOR_VISITA_INICIAL_LABEL} por até {TEMPO_VISITA_INICIAL_LABEL} no horário normal ({HORARIO_NORMAL_LABEL})</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
@@ -718,14 +756,16 @@ const PrecosEPoliticas = ({ path = "/precos-e-politicas" }: PrecosEPoliticasProp
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta-location="precos-termos-final"
+                  data-wa-funnel="required"
+                  data-wa-message={whatsappMessage}
                   onClick={() => trackCTAClick("whatsapp", "precos-termos-final")}
                 >
                   <MessageCircle className="h-5 w-5" />
-                  Escolher a modalidade no WhatsApp
+                  Revisar modalidade no funil de atendimento
                 </a>
               </Button>
               <p className="text-primary-foreground/60 text-sm mt-4">
-                Fale conosco pelo WhatsApp
+                WhatsApp após triagem e revisão do pedido
               </p>
             </div>
           </div>

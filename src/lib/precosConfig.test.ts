@@ -8,6 +8,10 @@ import {
   VALOR_VISITA_LABEL,
   VALOR_PACOTE_2H_LABEL,
   VALOR_COLETA_MINIMO_LABEL,
+  FAIXAS_ATENDIMENTO,
+  VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL,
+  VALOR_MONTAGEM_PC_GAMER_LABEL,
+  getAttendanceRate,
 } from "./precosConfig";
 
 describe("precosConfig — política comercial canônica", () => {
@@ -21,11 +25,15 @@ describe("precosConfig — política comercial canônica", () => {
 
   it("publica os valores permanentes aprovados", () => {
     expect(VALOR_SUPORTE_REMOTO_LABEL).toBe("R$ 99,99");
-    expect(VALOR_VISITA_LABEL).toBe("R$ 199,99");
-    expect(VALOR_PACOTE_2H_LABEL).toBe("R$ 199,99");
+    expect(VALOR_VISITA_LABEL).toBe("R$ 99,99");
+    expect(VALOR_PACOTE_2H_LABEL).toMatch(/pacote fixo descontinuado/i);
+    expect(VALOR_PACOTE_2H_LABEL).not.toMatch(/R\$/);
     expect(VALOR_COLETA_MINIMO_LABEL).toBe("R$ 299,99");
     expect(MODALIDADES[0].unidade).toContain("20 minutos");
-    expect(MODALIDADES[1].unidade).toContain("2 horas");
+    expect(MODALIDADES[1].unidade).toContain("20 minutos");
+    expect(MODALIDADES[1].unidade).toContain("10h às 17h");
+    expect(VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL).toBe("R$ 199");
+    expect(VALOR_MONTAGEM_PC_GAMER_LABEL).toBe("R$ 349");
   });
 
   it("só cobra o remoto quando houver resolução no limite anunciado", () => {
@@ -35,12 +43,32 @@ describe("precosConfig — política comercial canônica", () => {
     expect(MODALIDADES[0].detalhes.join(" ")).toMatch(/sem cobrança/i);
   });
 
-  it("define a visita presencial por até 2 horas e elimina o preço por bloco antigo", () => {
-    expect(NOTA_VISITA_AVULSA).toContain("R$ 199,99");
-    expect(NOTA_VISITA_AVULSA).toContain("até 2 horas");
+  it("define a entrada normal presencial e exclui o pacote revogado", () => {
+    expect(NOTA_VISITA_AVULSA).toContain("R$ 99,99");
+    expect(NOTA_VISITA_AVULSA).toContain("até 20 minutos");
+    expect(NOTA_VISITA_AVULSA).toContain("10h às 17h");
+    expect(NOTA_VISITA_AVULSA).not.toContain("R$ 199,99");
+    expect(NOTA_VISITA_AVULSA).not.toContain("até 2 horas");
     expect(NOTA_VISITA_AVULSA).toMatch(/15 km/);
     expect(MODALIDADES[1].detalhes.join(" ")).toMatch(/nova proposta e autorização/i);
     expect(MODALIDADES[1].detalhes.join(" ")).toMatch(/Peças/i);
+  });
+
+  it("respeita todas as fronteiras de horário e não inventa a tarifa 08h–10h", () => {
+    expect(FAIXAS_ATENDIMENTO.normal.priceValue).toBe(99.99);
+    expect(FAIXAS_ATENDIMENTO.emergency.priceValue).toBe(299);
+    expect(FAIXAS_ATENDIMENTO.overnight.minPriceValue).toBe(499);
+    expect(FAIXAS_ATENDIMENTO.overnight.maxPriceValue).toBe(599);
+    for (let minute = 0; minute < 1440; minute++) {
+      for (const urgent of [false, true]) {
+        const expected = minute < 480 || minute >= 1320 ? "overnight"
+          : urgent || minute >= 1020 ? "emergency" : minute >= 600 ? "normal" : null;
+        expect(getAttendanceRate(minute, urgent)?.id ?? null).toBe(expected);
+      }
+    }
+    expect(getAttendanceRate(-1)).toBeNull();
+    expect(getAttendanceRate(1440)).toBeNull();
+    expect(getAttendanceRate(600.5)).toBeNull();
   });
 
   it("preserva a regra de cancelamento da coleta", () => {

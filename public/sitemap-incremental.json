@@ -1,8 +1,8 @@
 {
-  "geradoEm": "2026-12-04T02:12:22.434Z",
+  "geradoEm": "2026-12-04T03:42:41.356Z",
   "host": "otecnicodeinformatica.com.br",
-  "totalRastreadas": 5,
-  "totalNoSitemap": 408,
+  "totalRastreadas": 6,
+  "totalNoSitemap": 409,
   "ondas": [
     {
       "id": "2026-12-03T18:20:45.122Z",
@@ -35,6 +35,17 @@
       "total": 1,
       "urls": [
         "/lp7"
+      ],
+      "indexNow": "NOT_REQUESTED",
+      "googleSearchConsole": "NOT_REQUESTED"
+    },
+    {
+      "id": "2026-12-04T03:42:41.356Z",
+      "geradoEm": "2026-12-04T03:42:41.356Z",
+      "modo": "generate",
+      "total": 1,
+      "urls": [
+        "/lp6"
       ],
       "indexNow": "NOT_REQUESTED",
       "googleSearchConsole": "NOT_REQUESTED"

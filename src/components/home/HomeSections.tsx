@@ -35,9 +35,9 @@ import {
 } from "@/lib/precosConfig";
 
 const track = (loc: string) =>
-  import("@/lib/analytics").then(({ trackCTAClick }) =>
-    trackCTAClick("whatsapp", loc),
-  );
+  import("@/lib/analytics")
+    .then(({ trackCTAClick }) => trackCTAClick("whatsapp", loc))
+    .catch(() => undefined);
 
 const pains = [
   {

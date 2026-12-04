@@ -29,8 +29,40 @@ const suggestions: readonly EntrySuggestion[] = [
   { label: "Wi-Fi instável", text: "O Wi-Fi fica caindo durante o uso." },
 ];
 
-/** Only the presentation is new. Classification, question limits, privacy
- * filtering, canonical review and WhatsApp delivery belong to the existing adapter. */
+function waitForFunnel(signal: AbortSignal): Promise<void> {
+  const isOpen = () => Boolean(document.querySelector('[data-triage="1"]'));
+  if (isOpen()) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const observer = new MutationObserver(check);
+    const timeout = window.setTimeout(() => finish(false), 12000);
+    function finish(ok: boolean) {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      signal.removeEventListener("abort", abort);
+      if (ok) resolve();
+      else reject(new Error("funnel unavailable"));
+    }
+    function abort() {
+      finish(false);
+    }
+    function check() {
+      if (isOpen()) finish(true);
+      else if (document.querySelector("[data-f4-funnel-unavailable]"))
+        finish(false);
+    }
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-triage-open"],
+    });
+    signal.addEventListener("abort", abort, { once: true });
+    if (signal.aborted) abort();
+    else check();
+  });
+}
+
+/** The Home collects real catalog answers; commercial validation and WhatsApp delivery stay in the canonical funnel. */
 export function HomeConversation({
   locality,
 }: {
@@ -43,6 +75,10 @@ export function HomeConversation({
   const thread = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController | null>(null);
   const confirmed = useRef<ConfirmedHomeLocality | null>(null);
+  const latest = useRef<EntryAssessment | undefined>(undefined);
+  const transcript = useRef<string[]>([]);
+  const dialogCanceled = useRef(false);
+  const [opening, setOpening] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [draft, setDraft] = useState("");
   const [description, setDescription] = useState("");
@@ -60,8 +96,20 @@ export function HomeConversation({
         .filter(Boolean)
         .join(", ")
     : "";
+  const suggestedLocality = useRef<HomeLocality | null>(null);
+  suggestedLocality.current = candidate;
   const adapter = useRef(
-    createHomeLocalityAdapter(canonicalEntryAdapter, () => confirmed.current),
+    createHomeLocalityAdapter(
+      {
+        ...canonicalEntryAdapter,
+        analyze: async (input) =>
+          (await import("./homeConversationAdapter")).analyzeHomeConversation(
+            input,
+          ),
+      },
+      () => confirmed.current,
+      () => suggestedLocality.current,
+    ),
   ).current;
 
   useEffect(() => {
@@ -90,23 +138,28 @@ export function HomeConversation({
     text: string,
     answer?: string,
     previous?: EntryAssessment,
+    selection?: string,
   ) {
     if (request.current) return;
     const controller = new AbortController();
     request.current = controller;
     setBusy(true);
     setNotice("");
+    let handoff: EntryAssessment | undefined;
+    let failed = false;
     try {
       const next = await adapter.analyze({
         context,
         description: text,
         reply: answer,
         previous,
-        edits: {},
+        edits: selection ? { answer: selection } : {},
         signal: controller.signal,
       });
       if (controller.signal.aborted) return;
+      latest.current = next;
       setAssessment(next);
+      if (!next.question) handoff = next;
       setReply("");
       setMessages((old) => [
         ...old,
@@ -119,15 +172,24 @@ export function HomeConversation({
         },
       ]);
     } catch {
-      if (!controller.signal.aborted)
+      if (!controller.signal.aborted) {
+        failed = true;
         setNotice(
-          "A análise está indisponível no momento. Seu relato foi preservado; você pode continuar pelo atendimento.",
+          "A análise está indisponível. Vou abrir o atendimento com seu relato.",
         );
+      }
     } finally {
       if (request.current === controller) {
         request.current = null;
         setBusy(false);
       }
+    }
+    if (
+      !controller.signal.aborted &&
+      !dialogCanceled.current &&
+      (handoff || failed)
+    ) {
+      void continueToFunnel(handoff ?? latest.current, text, failed, true);
     }
   }
 
@@ -135,8 +197,17 @@ export function HomeConversation({
     event.preventDefault();
     const text = draft.trim();
     if (!text || !hydrated || busy) return;
+    dialogCanceled.current = false;
     if (!dialog.current?.open) dialog.current?.showModal();
-    if (description === text && messages.length) return; // Reabrir sem perder a conversa.
+    if (description === text && messages.length) {
+      if (latest.current && !latest.current.question)
+        void continueToFunnel(latest.current, text, false, true);
+      return;
+    }
+    transcript.current = [text];
+    latest.current = undefined;
+    confirmed.current = null;
+    setConfirmedLabel("");
     setDescription(text);
     setAssessment(undefined);
     setReply("");
@@ -144,16 +215,15 @@ export function HomeConversation({
     void analyze(text);
   }
 
+  function sendReply(text: string, selection?: string) {
+    if (!text.trim() || !assessment?.question || request.current) return;
+    transcript.current.push(text);
+    setMessages((old) => [...old, { role: "user", text }]);
+    void analyze(description, text, assessment, selection);
+  }
   function respond(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const text = reply.trim();
-    if (!text || !assessment?.question || busy) return;
-    setMessages((old) =>
-      old.at(-1)?.role === "user" && old.at(-1)?.text === text
-        ? old
-        : [...old, { role: "user", text }],
-    );
-    void analyze(description, text, assessment);
+    sendReply(reply.trim());
   }
 
   function useLocal(value: HomeLocality) {
@@ -192,33 +262,52 @@ export function HomeConversation({
     }
   }
 
-  async function continueToFunnel() {
-    if (request.current || busy) return;
+  async function continueToFunnel(
+    previous = latest.current,
+    initial = description,
+    analysisFailed = false,
+    automatic = false,
+  ) {
+    if (request.current) return;
     const controller = new AbortController();
     request.current = controller;
     setBusy(true);
-    // The existing funnel bridge deliberately refuses opens while a modal is active.
-    // Close this dialog first, then pass the real conversation to the only funnel.
+    setOpening(true);
+    setNotice("");
     dialog.current?.close();
     try {
+      // If analysis failed, the complete private transcript remains available
+      // for deterministic extraction by the existing bridge.
       const result = await adapter.continue({
         context,
-        description,
-        previous: assessment,
-        reply: reply.trim() || undefined,
+        description: analysisFailed ? transcript.current.join("\n") : initial,
+        previous: analysisFailed ? undefined : previous,
+        reply:
+          analysisFailed || automatic ? undefined : reply.trim() || undefined,
         edits: {},
         signal: controller.signal,
       });
       if (result !== "requested") throw new Error("funnel unavailable");
+      if (controller.signal.aborted) return;
+      // "requested" alone is not success: verify that the canonical dialog
+      // actually appeared (including its lazy-loading path).
+      await waitForFunnel(controller.signal);
     } catch {
       if (!controller.signal.aborted) {
-        setNotice("Não foi possível abrir o atendimento. Tente novamente.");
-        dialog.current?.showModal();
+        setNotice(
+          "Não foi possível abrir o atendimento. Seu relato foi preservado. Tente novamente.",
+        );
+        if (
+          !document.body.hasAttribute("data-f4-funnel-pending") &&
+          !document.querySelector('[data-triage="1"]')
+        )
+          dialog.current?.showModal();
       }
     } finally {
       if (request.current === controller) {
         request.current = null;
         setBusy(false);
+        setOpening(false);
       }
     }
   }
@@ -265,6 +354,19 @@ export function HomeConversation({
           </button>
         </div>
       </form>
+      {opening && (
+        <p role="status" className="oti-home-chat__notice">
+          Abrindo seu atendimento…
+        </p>
+      )}
+      {!opening && notice && !dialog.current?.open && (
+        <p role="status" className="oti-home-chat__notice">
+          {notice}{" "}
+          <button type="button" onClick={() => void continueToFunnel()}>
+            Tentar novamente
+          </button>
+        </p>
+      )}
       <noscript>
         <a href="/atendimento">Acessar atendimento</a>
       </noscript>
@@ -272,6 +374,9 @@ export function HomeConversation({
         ref={dialog}
         className="oti-home-chat"
         aria-labelledby={id + "-chat-title"}
+        onCancel={() => {
+          dialogCanceled.current = true;
+        }}
       >
         <div className="oti-home-chat__heading">
           <div>
@@ -281,7 +386,10 @@ export function HomeConversation({
           <button
             type="button"
             aria-label="Fechar conversa"
-            onClick={() => dialog.current?.close()}
+            onClick={() => {
+              dialogCanceled.current = true;
+              dialog.current?.close();
+            }}
           >
             <X size={22} aria-hidden="true" />
           </button>
@@ -318,24 +426,43 @@ export function HomeConversation({
           )}
         </div>
         {assessment?.question && (
-          <form onSubmit={respond} className="oti-home-chat__reply">
-            <input
-              ref={replyInput}
-              aria-label="Sua resposta"
-              placeholder="Escreva sua resposta…"
-              value={reply}
-              onChange={(event) => setReply(event.target.value.slice(0, MAX))}
-              maxLength={MAX}
-              disabled={busy}
-            />
-            <button
-              type="submit"
-              aria-label="Enviar resposta"
-              disabled={busy || !reply.trim()}
-            >
-              <Send size={19} aria-hidden="true" />
-            </button>
-          </form>
+          <>
+            {assessment.questionOptions?.length ? (
+              <div
+                className="oti-home-chat__choices"
+                aria-label="Respostas rápidas"
+              >
+                {assessment.questionOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    disabled={busy}
+                    onClick={() => sendReply(option.label, option.value)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <form onSubmit={respond} className="oti-home-chat__reply">
+              <input
+                ref={replyInput}
+                aria-label="Sua resposta"
+                placeholder="Escreva sua resposta…"
+                value={reply}
+                onChange={(event) => setReply(event.target.value.slice(0, MAX))}
+                maxLength={MAX}
+                disabled={busy}
+              />
+              <button
+                type="submit"
+                aria-label="Enviar resposta"
+                disabled={busy || !reply.trim()}
+              >
+                <Send size={19} aria-hidden="true" />
+              </button>
+            </form>
+          </>
         )}
         {notice && (
           <p role="status" className="oti-home-chat__notice">
@@ -372,8 +499,8 @@ export function HomeConversation({
           disabled={busy || geoBusy}
           onClick={() => void continueToFunnel()}
         >
-          {assessment
-            ? "Revisar e continuar atendimento"
+          {assessment?.question
+            ? "Pular perguntas e continuar"
             : "Continuar atendimento"}{" "}
           <ArrowRight size={17} aria-hidden="true" />
         </button>

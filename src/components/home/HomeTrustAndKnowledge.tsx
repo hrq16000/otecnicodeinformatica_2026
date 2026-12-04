@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Search, CheckCircle, Wrench } from "lucide-react";
 import {
   PROCESSO_ATENDIMENTO,
@@ -7,7 +7,7 @@ import {
   PAGAMENTO,
 } from "@/lib/politicaComercial";
 import { EeatProofsSection } from "@/components/EeatProofsSection";
-import { SocialProof } from "@/components/social-proof";
+import { HomeReviewWidget } from "./HomeWidgets";
 import { PerformanceSimulator } from "@/components/cinematic/PerformanceSimulator";
 import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { FaixaFotografica } from "@/components/home/FaixaFotografica";
@@ -76,7 +76,6 @@ export function HomeTrustAndKnowledge({
   proofs,
   showTrustStrip = true,
 }: HomeTrustAndKnowledgeProps) {
-  const [reviewsRequested, setReviewsRequested] = useState(false);
   return (
     <div className="home-trust">
       <div className="container mx-auto">
@@ -112,12 +111,8 @@ export function HomeTrustAndKnowledge({
             Como funciona o atendimento em detalhes
           </a>
         </section>
-        <details
-          className="home-trust-disclosure"
-          onToggle={(event) => {
-            if (event.currentTarget.open) setReviewsRequested(true);
-          }}
-        >
+        <HomeReviewWidget />
+        <details className="home-trust-disclosure">
           <summary>
             Compromissos verificáveis e responsabilidade técnica
           </summary>
@@ -144,10 +139,6 @@ export function HomeTrustAndKnowledge({
               <EeatProofsSection descricao="Dados verificáveis, compromissos operacionais e escopo real de trabalho." />
             )}
             <BancadaRealSection compact />
-            {reviewsRequested && <SocialProof />}
-            <a className="home-trust-link" href="/depoimentos">
-              Depoimentos
-            </a>
           </div>
         </details>
         <section

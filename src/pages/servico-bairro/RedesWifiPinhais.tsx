@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Instalação de Redes Wi-Fi em Pinhais | Técnico Local | O Técnico de Informática",
-  metaDescription: "Instalação e configuração de redes Wi-Fi em Pinhais. Roteador, mesh, repetidor e Wi-Fi corporativo. Atendimento domiciliar. A partir de R$ 129,99.",
+  metaDescription: "Instalação e configuração de redes Wi-Fi em Pinhais. Roteador, mesh, repetidor e Wi-Fi corporativo. Atendimento domiciliar. Consulte valor e disponibilidade.",
 
   servico: "Redes Wi-Fi",
   servicoSlug: "redes-wifi",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Instalação de Redes Wi-Fi em Pinhais",
   subtitulo: "Wi-Fi lento ou com sinal fraco em Pinhais? Configuramos redes profissionais para casa e empresa com técnico local.",
 
-  precoBase: "R$ 129,99",
-  precoDescricao: "Inclui configuração do roteador, otimização de canais, segurança e visita técnica em Pinhais.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
 
   descricaoLonga: `Cobertura Wi-Fi em toda Pinhais: Centro, Weissópolis, Pineville, Emiliano Perneta, Maria Antonieta,
     Vargem Grande, Estância e Atuba. Instalamos e configuramos roteadores domésticos, redes mesh para

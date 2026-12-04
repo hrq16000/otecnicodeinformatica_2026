@@ -590,7 +590,7 @@ export const WhatsAppFunnel = () => {
         const locationOrigin = chat.entrada?.provenance["locality.city"];
         const origin = locationOrigin?.source === "confirmed" && locationOrigin.confirmed
           ? { source: "confirmed" as const, confirmed: true }
-          : { source: "explicit" as const, confirmed: false };
+          : { source: locationOrigin?.source === "derived" ? "derived" as const : "explicit" as const, confirmed: false };
         provenanceRef.current["fields.bairro"] = origin;
         if (!origin.confirmed) suggestedRef.current["fields.bairro"] = integrated.fields.bairro;
         else delete suggestedRef.current["fields.bairro"];

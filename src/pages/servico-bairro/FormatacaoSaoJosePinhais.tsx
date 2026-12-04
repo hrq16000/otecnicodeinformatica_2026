@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Formatação de Computador em São José dos Pinhais | Técnico Local | O Técnico de Informática",
-  metaDescription: "Formatação de computador e notebook em São José dos Pinhais. Windows 10/11, backup, drivers. Atendimento domiciliar em todos os bairros. a partir de R$ 99,99.",
+  metaDescription: "Formatação de computador e notebook em São José dos Pinhais. Windows 10/11, backup, drivers. Atendimento domiciliar em todos os bairros. Consulte valor e disponibilidade.",
   
   servico: "Formatação de Computador",
   servicoSlug: "formatacao-computador",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Formatação de Computador em São José dos Pinhais",
   subtitulo: "Reinstalação completa do Windows com técnico local. Atendemos toda São José dos Pinhais e região.",
   
-  precoBase: "R$ 109,99",
-  precoDescricao: "Inclui Windows, drivers, programas e atendimento a domicílio em SJP.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `São José dos Pinhais é a segunda maior cidade da região metropolitana de Curitiba 
     e possui grande demanda por serviços de informática de qualidade. Nossa equipe atende toda 
@@ -45,19 +45,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês atendem todos os bairros de SJP?", 
-      resposta: "Sim! Atendemos Centro, Afonso Pena, Cruzeiro, Aristocrata, Costeira, Borda do Campo, região do aeroporto e todos os demais bairros." 
+      resposta: "Sim! Atendemos Centro, Afonso Pena, Cruzeiro, Aristocrata, Costeira, Borda do Campo, região do aeroporto e todos os demais bairros."
     },
     { 
       pergunta: "O preço é mais caro por ser fora de Curitiba?", 
-      resposta: "Temos uma pequena taxa de deslocamento para SJP (já inclusa no valor informado), mas os preços são competitivos e justos." 
+      resposta: "Temos uma pequena taxa de deslocamento para SJP (já inclusa no valor informado), mas os preços são competitivos e justos."
     },
     { 
       pergunta: "Vocês atendem empresas em SJP?", 
-      resposta: "Sim. Atendemos de pequenos escritórios a empresas industriais da região. A manutenção recorrente é combinada sob consulta, com escopo e valor definidos após avaliação." 
+      resposta: "Sim. Atendemos de pequenos escritórios a empresas industriais da região. A manutenção recorrente é combinada sob consulta, com escopo e valor definidos após avaliação."
     },
     { 
       pergunta: "Qual o tempo de atendimento em SJP?", 
-      resposta: "Conseguimos agendar para o Conforme agenda ou próximo dia útil, dependendo da demanda. Confirmamos disponibilidade via WhatsApp." 
+      resposta: "Conseguimos agendar para o Conforme agenda ou próximo dia útil, dependendo da demanda. Confirmamos disponibilidade via WhatsApp."
     },
   ],
   

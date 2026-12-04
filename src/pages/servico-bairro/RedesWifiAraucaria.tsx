@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Instalação de Redes Wi-Fi em Araucária",
   subtitulo: "Internet rápida e estável em toda sua casa ou empresa. Configuração profissional de roteadores e repetidores.",
   
-  precoBase: "R$ 129,99",
-  precoDescricao: "Instalação e configuração de rede Wi-Fi. Equipamentos não inclusos.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Araucária é uma cidade em crescimento com muitas residências e empresas que 
     precisam de conexão Wi-Fi de qualidade. Nossa equipe oferece instalação e configuração 
@@ -45,19 +45,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "O sinal Wi-Fi não chega em todos os cômodos. Vocês resolvem?", 
-      resposta: "Sim! Instalamos repetidores ou sistemas mesh para eliminar pontos sem sinal e garantir cobertura total da sua casa ou empresa." 
+      resposta: "Sim! Instalamos repetidores ou sistemas mesh para eliminar pontos sem sinal e garantir cobertura total da sua casa ou empresa."
     },
     { 
       pergunta: "Vocês instalam Wi-Fi para empresas em Araucária?", 
-      resposta: "Sim! Oferecemos soluções empresariais com roteadores profissionais, redes seguras e configuração para vários usuários simultâneos." 
+      resposta: "Sim! Oferecemos soluções empresariais com roteadores profissionais, redes seguras e configuração para vários usuários simultâneos."
     },
     { 
       pergunta: "Qual a diferença entre repetidor e mesh?", 
-      resposta: "Repetidores ampliam o sinal mas criam redes separadas. Mesh cria uma rede única e inteligente que se adapta automaticamente, ideal para casas maiores." 
+      resposta: "Repetidores ampliam o sinal mas criam redes separadas. Mesh cria uma rede única e inteligente que se adapta automaticamente, ideal para casas maiores."
     },
     { 
       pergunta: "Vocês fornecem os equipamentos?", 
-      resposta: "Podemos fornecer ou você pode comprar. Recomendamos as melhores marcas (TP-Link, Intelbras, Ubiquiti) conforme sua necessidade e valor do atendimento." 
+      resposta: "Podemos fornecer ou você pode comprar. Recomendamos as melhores marcas (TP-Link, Intelbras, Ubiquiti) conforme sua necessidade e valor do atendimento."
     },
   ],
   

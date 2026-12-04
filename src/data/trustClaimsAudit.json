@@ -1,20 +1,20 @@
 {
   "geradoEm": "2026-12-04",
-  "total": 280,
+  "total": 283,
   "porClasse": {
-    "COMPROVADA": 112,
-    "INSTITUCIONAL": 27,
+    "COMPROVADA": 113,
+    "INSTITUCIONAL": 29,
     "CONDICIONAL": 141,
     "REMOVIDA": 0,
     "PENDENTE": 0
   },
-  "urlsCuradas": 408,
+  "urlsCuradas": 409,
   "familias": [
     {
       "id": "garantia",
       "titulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "total": 112
+      "total": 113
     },
     {
       "id": "prazo-prometido",
@@ -26,7 +26,7 @@
       "id": "identificacao-tecnico",
       "titulo": "Identificação do técnico",
       "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
-      "total": 26
+      "total": 28
     },
     {
       "id": "todos-os-portes",
@@ -4267,6 +4267,18 @@
       }
     },
     {
+      "path": "/lp6",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/lp7",
       "curada": true,
       "total": 0,
@@ -6497,6 +6509,45 @@
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/frozen-home/lp5/components/home/ProvasDeConfiancaSection.tsx",
       "linha": 22,
+      "trecho": "titulo: \"Garantia por escrito, com escopo definido\",",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/frozen-home/lp6/components/ReviewsGrid.tsx",
+      "linha": 66,
+      "trecho": "desc: \"Técnico identificado e diagnóstico transparente antes de qualquer serviço.\",",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": []
+    },
+    {
+      "familia": "identificacao-tecnico",
+      "familiaTitulo": "Identificação do técnico",
+      "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
+      "arquivo": "src/frozen-home/lp6/components/home/BancadaRealSection.tsx",
+      "linha": 37,
+      "trecho": "Bancada, técnico identificado e atendimento",
+      "classificacao": "INSTITUCIONAL",
+      "criterio": "Compromisso operacional do negócio, não métrica",
+      "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
+      "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/frozen-home/lp6/components/home/ProvasDeConfiancaSection.tsx",
+      "linha": 28,
       "trecho": "titulo: \"Garantia por escrito, com escopo definido\",",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",

@@ -4,9 +4,9 @@ import { whatsappLink } from "@/lib/siteConfig";
 import { GARANTIA, NOTA_FISCAL, PAGAMENTO } from "@/lib/politicaComercial";
 
 const track = (loc: string) =>
-  import("@/lib/analytics").then(({ trackCTAClick }) =>
-    trackCTAClick("whatsapp", loc),
-  );
+  import("@/lib/analytics")
+    .then(({ trackCTAClick }) => trackCTAClick("whatsapp", loc))
+    .catch(() => undefined);
 
 /**
  * RODADA 2A — provas de confiança verificáveis.

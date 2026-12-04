@@ -85,7 +85,8 @@ export const siteConfig = {
   primaryCity: geographyConfig.primaryCity,
   region: geographyConfig.primaryUF,
   country: geographyConfig.country,
-  businessType: ["LocalBusiness", "ProfessionalService", "ComputerRepairService"],
+  // Vocabulário Schema.org: a atividade é descrita por Service/serviceType.
+  businessType: ["LocalBusiness"],
   geo: geographyConfig.geo,
   serviceArea: geographyConfig.serviceArea,
 

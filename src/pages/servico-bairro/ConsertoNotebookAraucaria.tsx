@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Conserto de Notebook em Araucária",
   subtitulo: "Notebook quebrado ou com defeito? Consertamos todas as marcas com técnico local em Araucária. atendimento sem compromisso.",
   
-  precoBase: "R$ 149,99",
-  precoDescricao: "atendimento sem compromisso. Valor varia conforme o reparo necessário.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Se você está em Araucária e precisa de conserto de notebook, nossa equipe técnica atende 
     toda a cidade com diagnóstico preciso e reparo rápido. Trabalhamos com todas as marcas e modelos, 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês buscam o notebook em Araucária?", 
-      resposta: "Sim! Buscamos e entregamos o notebook no seu endereço em todos os bairros de Araucária." 
+      resposta: "Sim! Buscamos e entregamos o notebook no seu endereço em todos os bairros de Araucária."
     },
     { 
       pergunta: "Quanto tempo leva o conserto?", 
-      resposta: "Reparos simples: Conforme agenda. Reparos em placa-mãe: 3 a 5 dias úteis. Informamos o prazo junto com o valor." 
+      resposta: "Reparos simples: Conforme agenda. Reparos em placa-mãe: 3 a 5 dias úteis. Informamos o prazo junto com o valor."
     },
     { 
       pergunta: "Consertam MacBook?", 
-      resposta: "Sim! Trabalhamos com MacBook e todas as outras marcas. Peças compatíveis e originais disponíveis." 
+      resposta: "Sim! Trabalhamos com MacBook e todas as outras marcas. Peças compatíveis e originais disponíveis."
     },
     { 
       pergunta: "Atendem empresas com frota de notebooks?", 
-      resposta: "Sim! Oferecemos contratos de manutenção para empresas com múltiplos equipamentos em Araucária." 
+      resposta: "Sim! Oferecemos contratos de manutenção para empresas com múltiplos equipamentos em Araucária."
     },
   ],
   
@@ -68,7 +68,7 @@ const data: ServicoBairroData = {
     "Distrito Industrial",
   ],
   
-  tempoAtendimento: "Diagnóstico em até 24 horas",
+  tempoAtendimento: "Prazo informado após avaliação",
   
   servicosRelacionados: [
     { nome: "Formatação de Computador", slug: "formatacao-computador" },
