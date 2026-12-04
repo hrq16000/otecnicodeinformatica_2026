@@ -756,9 +756,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/oferta-suporte-curitiba",
-    title: "Suporte de Informática em Curitiba e RMC | Remoto e Presencial",
+    title: "Suporte de Informática em Curitiba e Região Metropolitana",
     description:
-      "Suporte remoto e atendimento presencial de informática em Curitiba e Região Metropolitana. Consulte compatibilidade, cobertura e disponibilidade pelo WhatsApp.",
+      "Suporte remoto e atendimento presencial de informática em Curitiba e RMC. Consulte compatibilidade, cobertura e disponibilidade pelo WhatsApp.",
     faq: [
       {
         question: "Quando pago pelo suporte remoto?",
