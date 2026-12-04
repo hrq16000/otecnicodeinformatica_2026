@@ -33,6 +33,7 @@ const frozenHomeMetadata = JSON.parse(
 const BASE_ROUTES = [
   frozenHomeMetadata.lp4,
   frozenHomeMetadata.lp5,
+  frozenHomeMetadata.lp7,
   {
     path: "/",
     title: "Soluções de Informática e Assistência Técnica em Curitiba",

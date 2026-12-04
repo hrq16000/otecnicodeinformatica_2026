@@ -352,6 +352,7 @@ const Sobre = () => {
           <span>Versões preservadas:</span>
           <a className="underline" href="/lp4">LP4</a>
           <a className="underline" href="/lp5">LP5</a>
+          <a className="underline" href="/lp7">LP7</a>
         </nav>
       </main>
       <GarantiaNotaFiscalPagamento compact />

@@ -37,9 +37,11 @@ export const WhatsAppFloat = ({
   const isHome = publicPath === "/" && !recovering;
   const message = contextualMessage(publicPath, recovering);
 
+  const FloatElement = isHome ? "button" : "a";
+
   return (
-    <a
-      href="/contato"
+    <FloatElement
+      {...(isHome ? { type: "button" as const } : { href: "/contato" })}
       onClick={(event) => {
         event.preventDefault();
         if (blocked || hasBlockingOverlay()) return;
@@ -81,6 +83,6 @@ export const WhatsAppFloat = ({
       <span className="hidden whitespace-nowrap text-sm font-semibold sm:inline">
         Fale com Técnico
       </span>
-    </a>
+    </FloatElement>
   );
 };

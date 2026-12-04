@@ -116,14 +116,53 @@ for (const [width, variant, title] of [
       return url.origin === origin ? route.continue() : route.abort();
     });
     const errors: string[] = [];
+    const heroRequests: string[] = [];
+    page.on("request", request => {
+      const path = new URL(request.url()).pathname;
+      if (path.startsWith("/fotos/home-2026/hero-")) heroRequests.push(path);
+    });
     page.on("pageerror", err => errors.push(err.message));
     const qa = "utm_source=qa&utm_medium=e2e&utm_campaign=cinematic";
-    expect((await page.goto(`${BASE}/?${qa}`))?.status()).toBe(200);
+    const home = await page.goto(`${BASE}/?${qa}`);
+    expect(home?.status()).toBe(200);
+    expect(await home!.text()).toContain("oti-home-premium__scene");
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     await expect(page.locator('section[data-entry-surface="home"]')).toHaveCount(1);
-    await expect(page.locator(".oti-core__static")).toBeVisible();
-    await expect(page.locator(".oti-core__canvas")).toBeHidden();
+    // O Hero aprovado é fotográfico, não um canvas. Verificar geometria
+    // reservada no SSR, carregamento real e ausência de movimento.
+    const photo = page.locator(".oti-home-premium__scene img");
+    await expect(photo).toHaveCount(1);
+    await expect(photo).toHaveAttribute("width", "1280");
+    await expect(photo).toHaveAttribute("height", "720");
+    await expect(photo).toHaveAttribute("alt", /manutenção/i);
+    await expect(photo).toHaveAttribute("decoding", "sync");
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toBeVisible();
+    await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
+      el.complete && el.naturalWidth > 0)).toBe(true);
+    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact.avif" : width < 1024 ? "640.webp" : "1280.webp"}`;
+    await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
+      new URL(el.currentSrc).pathname)).toBe(expectedPhoto);
+    expect(heroRequests).toEqual([expectedPhoto]);
+    await expect(page.locator(`head link[rel="preload"][as="image"][href="${expectedPhoto}"]`)).toHaveCount(1);
+    const servicePhotos = page.locator(".oti-home-services__media img");
+    await expect(servicePhotos).toHaveCount(6);
+    for (const servicePhoto of await servicePhotos.all()) {
+      await servicePhoto.scrollIntoViewIfNeeded();
+      await expect(servicePhoto).toHaveAttribute("src", /^\/fotos\/home-2026\//);
+      await expect.poll(() => servicePhoto.evaluate((el: HTMLImageElement) =>
+        el.complete && el.naturalWidth === 768 && el.naturalHeight === 432)).toBe(true);
+    }
+    expect(new Set(await servicePhotos.evaluateAll(imgs =>
+      imgs.map(img => img.getAttribute("src")))).size).toBe(6);
+    await expect(photo).toHaveCSS("animation-name", "none");
+    await expect(photo).toHaveCSS("transform", "none");
+    await expect(page.locator(".oti-home-premium canvas, .oti-core__canvas")).toHaveCount(0);
     const simulator = page.getByRole("region", { name: "O que uma otimização pode mudar?" });
+    const simulatorDisclosure = page.locator("summary").filter({ hasText: "Simulador de desempenho — exemplo demonstrativo" });
+    await expect(simulatorDisclosure).toBeVisible();
+    await simulatorDisclosure.focus();
+    await simulatorDisclosure.press("Enter");
     await expect(simulator.getByText(/Simulação fictícia/)).toBeVisible();
     const slider = simulator.getByRole("slider");
     await expect(slider).toBeEnabled();
@@ -157,6 +196,69 @@ for (const [width, variant, title] of [
     await confirmTriageClose(page, () => page.keyboard.press("Escape"));
     await expect(dialog).toBeHidden();
     expect(page.url()).toBe(before);
+    expect(whatsapp).toBe(0);
+    expect(errors).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+// Candidate integration: the location is optional, confirmed deliberately,
+// and an unavailable network suggestion does not block the canonical funnel.
+for (const width of [390, 768, 1440]) {
+  test(`Home Local First: composição e fallback de localidade em ${width}px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const origin = new URL(BASE).origin;
+    let suggestions = 0;
+    let whatsapp = 0;
+    await context.route("**/*", route => {
+      const req = route.request();
+      const url = new URL(req.url());
+      if (/^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)$/.test(url.hostname)) whatsapp++;
+      if (url.origin !== origin) return route.abort();
+      if (req.method() === "POST" && req.headers()["x-tsr-serverfn"] === "true") {
+        suggestions++;
+        return route.abort("failed");
+      }
+      return route.continue();
+    });
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    expect((await page.goto(`${BASE}/?utm_source=qa&utm_medium=e2e&utm_campaign=local_first`))?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.locator("main h1")).toHaveCount(1);
+    await expect(page.locator(".oti-home-services__card")).toHaveCount(6);
+    await expect(page.locator(".home-trust-strip-shell")).toHaveCount(1);
+    await expect(page.locator("#faq")).toHaveCount(1);
+    expect(await page.evaluate(() => {
+      const selectors = [
+        "header[data-testid='site-header']", ".oti-home-premium", ".home-trust-strip-shell",
+        ".oti-home-services", "#home-attendance-coverage", ".home-trust-process",
+        ".home-trust-knowledge", "#faq", "#home-final-cta", "footer",
+      ];
+      const nodes = selectors.map(selector => document.querySelector(selector));
+      return nodes.every((node, index) => node && (index === 0 ||
+        Boolean(nodes[index - 1]?.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    })).toBe(true);
+
+    const composer = page.locator('section[data-entry-surface="home"]');
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible()) await reject.click();
+    await expect(composer).toBeVisible();
+    await expect(page.getByRole("region", { name: "Onde precisa de atendimento?" })).toHaveCount(0);
+    await expect.poll(() => suggestions).toBeGreaterThanOrEqual(1);
+    await composer.getByRole("textbox", { name: "O que está acontecendo?" }).fill("Meu notebook precisa de ajuda.");
+    await composer.getByRole("button", { name: "Não liga", exact: true }).click();
+    await expect(composer.getByRole("textbox", { name: "O que está acontecendo?" })).toHaveValue("Meu notebook precisa de ajuda. Meu computador não liga.");
+    await composer.getByRole("button", { name: "Analisar", exact: true }).click();
+    const chat = page.getByRole("dialog", { name: "Triagem técnica" });
+    await expect(chat).toBeVisible();
+    await expect(chat.getByText(/A análise está indisponível/)).toBeVisible();
+    await chat.getByRole("button", { name: "Continuar atendimento", exact: true }).click();
+    const modal = page.locator('[role="dialog"][data-triage="1"]');
+    await expect(modal).toHaveCount(1);
+    await expect(modal).toBeVisible();
+    await expect(modal.getByRole("radio", { name: /Para mim ou minha residência/i })).toBeVisible();
+    await expect(modal.getByRole("radio", { name: /Para uma empresa ou organização/i })).toBeVisible();
     expect(whatsapp).toBe(0);
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

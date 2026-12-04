@@ -1,29 +1,28 @@
-import type { FormEvent } from "react";
-import { ArrowRight, Building2, MapPin, MessagesSquare, ScanSearch, Wrench } from "lucide-react";
-import { siteConfig } from "@/lib/siteConfig";
-import { brandConfig } from "@/lib/config";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { ChevronDown, MapPin } from "lucide-react";
+import { brandConfig, commercialConfig } from "@/lib/config";
 import { CAMINHOS_ENTRADA } from "@/lib/homeContextos";
-import { ConversationalEntry, canonicalEntryAdapter } from "@/components/ConversationalEntry";
+import { HomeConversation } from "./HomeConversation";
+import {
+  confirmHomeLocality,
+  readHomeLocality,
+  type HomeLocality,
+} from "./homeLocality";
 import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
 import { readUtms } from "@/lib/utmCapture";
 import { readAttribution } from "@/lib/attribution";
+import { HOME_PHOTOGRAPHY } from "./homePhotography";
 import "./hero-entry.css";
-import { CinematicCore } from "@/components/cinematic/CinematicCore";
-
-const ENTRY_CONTEXT = { surface: "home", route: "/", ctaLocation: "home_conversational_entry", message: "Quero iniciar a triagem técnica pela página inicial." } as const;
-const ENTRY_SUGGESTIONS = [
-  { label: "Não liga", text: "Meu computador não liga." },
-  { label: "Muito lento", text: "Meu computador está muito lento." },
-  { label: "Tela preta", text: "Meu notebook liga, mas a tela fica preta." },
-  { label: "Wi-Fi instável", text: "O Wi-Fi fica caindo durante o uso." },
-] as const;
 
 /**
  * Navegação interna não é lead: registramos apenas engajamento, sem tocar
  * em `generate_lead` nem nas conversões do Ads (isso é do funil WhatsApp).
  */
 const safeTag = (value: unknown, max = 80) =>
-  typeof value === "string" && value.length <= max && /^[a-zA-Z0-9_-]+$/.test(value) && !/\d{8,}/.test(value)
+  typeof value === "string" &&
+  value.length <= max &&
+  /^[a-zA-Z0-9_-]+$/.test(value) &&
+  !/\d{8,}/.test(value)
     ? value
     : undefined;
 
@@ -44,12 +43,16 @@ function navigationContext(loc: string) {
     utm_term: safeTag(utms.utm_term),
     utm_content: safeTag(utms.utm_content),
     // Ad click IDs are opaque tokens rather than phone/document identifiers.
-    gclid: typeof utms.gclid === "string" && /^[a-zA-Z0-9_-]{8,200}$/.test(utms.gclid) &&
-      /[a-zA-Z]/.test(utms.gclid) ? utms.gclid : undefined,
+    gclid:
+      typeof utms.gclid === "string" &&
+      /^[a-zA-Z0-9_-]{8,200}$/.test(utms.gclid) &&
+      /[a-zA-Z]/.test(utms.gclid)
+        ? utms.gclid
+        : undefined,
   };
 }
 
-const track = (loc: string) => {
+const trackNavigation = (loc: string) => {
   if (typeof window === "undefined" || !window.gtag) return;
   window.gtag("event", "home_navegacao", navigationContext(loc));
 };
@@ -58,7 +61,12 @@ const track = (loc: string) => {
  * The old catalogue resolver supplies only closed intent/confidence dimensions
  * for continuity of navigation reports; no description leaves this callback. */
 function trackAnalysis(event: FormEvent<HTMLDivElement>) {
-  if (typeof window === "undefined" || !window.gtag || !(event.target instanceof HTMLFormElement)) return;
+  if (
+    typeof window === "undefined" ||
+    !window.gtag ||
+    !(event.target instanceof HTMLFormElement)
+  )
+    return;
   const description = event.target.querySelector("textarea")?.value;
   if (!description?.trim()) return;
   const { intencaoId, confianca } = resolverBusca(description);
@@ -67,23 +75,41 @@ function trackAnalysis(event: FormEvent<HTMLDivElement>) {
     intencao: intencaoId ?? "sem_correspondencia",
     confianca,
   });
-  track("hero_triagem_busca");
+  trackNavigation("hero_triagem_busca");
 }
 
-/** Ícones vetoriais decorativos para os quatro caminhos de entrada da Home. */
-const ICONES_CAMINHO = {
-  problema: ScanSearch,
-  servico: Wrench,
-  empresa: Building2,
-  profissional: MessagesSquare,
-} as const;
+export interface HeroTriagemProps {
+  /** F3 can provide the local-first entry; F5 connects it without rebuilding the hero. */
+  entrySlot?: ReactNode;
+}
 
-/** Home ativa: a entrada conversacional é a ação principal; a cena técnica
- * e a navegação secundária não competem com a triagem. */
-export const HeroTriagem = () => {
+/** Home ativa: oferta, fotografia editorial e relato na ordem de leitura.
+ * A fotografia é ilustrativa e licenciada; o único motor continua canônico. */
+export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
+  const visit = commercialConfig.presentialVisit;
+  const photo = HOME_PHOTOGRAPHY.hero;
+  const [locality, setLocality] = useState<HomeLocality | null>(null);
+  useEffect(() => {
+    let active = true;
+    // Do not delay first paint; coarse native edge metadata only, without GPS.
+    const timer = window.setTimeout(async () => {
+      try {
+        const { suggestHomeLocality } =
+          await import("./homeLocality.functions");
+        const value = readHomeLocality(await suggestHomeLocality());
+        if (active && value) setLocality(value);
+      } catch {
+        /* neutral regional fallback; never fabricate visitor location */
+      }
+    }, 700);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, []);
   return (
     <section
-      className="oti-home-premium relative border-b border-border bg-background"
+      className="oti-home-premium oti-home-local-first border-b border-border"
       aria-label={`${brandConfig.brandName} — comece pelo problema`}
     >
       <div className="container mx-auto oti-home-premium__container">
@@ -91,23 +117,31 @@ export const HeroTriagem = () => {
           <header className="oti-home-premium__intro">
             <p className="oti-home-premium__location">
               <MapPin size={16} aria-hidden="true" />
-              {siteConfig.primaryCity} e Região Metropolitana
+              {locality
+                ? `Atendimento local · ${locality.city}, ${locality.uf} · aprox.`
+                : "Curitiba e região · Parceiros no Brasil"}
             </p>
             <h1 className="font-heading font-bold tracking-tight">
-              Qual problema de tecnologia <span className="oti-metal">precisamos resolver hoje?</span>
+              Assistência técnica de <span>informática</span>
             </h1>
             <p className="oti-home-premium__lead">
-              Computadores, notebooks, redes e Wi-Fi. Triagem com IA para pessoas e empresas.
+              Computadores, notebooks e redes. No seu endereço ou remoto.
             </p>
             <div className="oti-home-premium__offer">
-              <p className="oti-home-premium__price">
-                Atendimento a partir de <strong>{siteConfig.minPriceLabel}</strong>
-              </p>
-              <p className="oti-home-premium__conditions">
-                Cobertura conforme modalidade e disponibilidade. Valor final conforme equipamento,
-                urgência, deslocamento, complexidade, peças e condição real.
-                {" "}<a href="/precos-e-politicas">Preços e condições</a>.
-              </p>
+              {locality &&
+              confirmHomeLocality(locality)?.coverage !== "local" ? (
+                <p className="oti-home-premium__lead">
+                  Consulte a disponibilidade e os valores na sua região.
+                </p>
+              ) : (
+                <p className="oti-home-premium__price">
+                  <span>A partir de</span>
+                  <strong>{visit.startingPriceLabel}</strong>
+                  <span className="oti-home-premium__duration">
+                    por até {visit.startingTimeLabel}
+                  </span>
+                </p>
+              )}
             </div>
           </header>
 
@@ -116,75 +150,85 @@ export const HeroTriagem = () => {
             className="oti-home-premium__entry scroll-mt-28"
             onSubmitCapture={trackAnalysis}
           >
-            <ConversationalEntry
-              context={ENTRY_CONTEXT}
-              suggestions={ENTRY_SUGGESTIONS}
-              adapter={canonicalEntryAdapter}
-              title="Conte o que o computador está fazendo"
-              fallbackHref="/contato"
-              fallbackLabel="Outros canais de atendimento"
-            />
+            {entrySlot ?? <HomeConversation locality={locality} />}
           </div>
-
-          {/* Uma única cena, secundária ao H1/triagem: não disputar a primeira pintura com texto e estilos. */}
           <figure className="oti-home-premium__scene">
             <picture>
+              {/* Recorte móvel correspondente à área pintada; tablets e
+                  desktop mantêm o enquadramento de 16:9. */}
               <source
-                media="(min-width: 1024px)"
-                srcSet="/fotos/estacao-trabalho-desktop.webp"
+                media="(max-width: 719px)"
+                srcSet={photo.mobileAvif}
+                type="image/avif"
+                width={640}
+                height={264}
+              />
+              <source
+                media="(max-width: 719px)"
+                srcSet={photo.mobileCompact}
+                type="image/webp"
+                width={640}
+                height={264}
+              />
+              <source
+                media="(max-width: 1023px)"
+                srcSet={photo.mobile}
                 type="image/webp"
               />
-              <source srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
               <img
-                src="/fotos/bancada-tecnica.jpg"
-                alt="Exemplo de ambiente de diagnóstico e manutenção de computadores"
-                width={1024}
-                height={735}
-                loading="lazy"
-                fetchPriority="low"
-                decoding="async"
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="eager"
+                fetchPriority="high"
+                decoding="sync"
               />
             </picture>
-            <CinematicCore />
-            <figcaption className="oti-home-premium__caption">
-              <strong>Diagnóstico técnico começa pela causa.</strong>
-              <a href="/creditos-de-imagens">Créditos das imagens</a>
-            </figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+  );
+};
 
-        <nav className="oti-home-premium__shortcuts" aria-label="Por onde você quer começar">
-          {CAMINHOS_ENTRADA.map((c) => {
-            const Icon = ICONES_CAMINHO[c.id as keyof typeof ICONES_CAMINHO] ?? Wrench;
-            return (
-              <a
-                key={c.id}
-                href={c.href}
-                onClick={() => track(`hero_caminho_${c.id}`)}
-                className="oti-home-premium__shortcut"
-              >
-                <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-                <h2>{c.titulo}</h2>
-                <ArrowRight className="oti-home-premium__arrow" size={16} aria-hidden="true" />
-              </a>
-            );
-          })}
-        </nav>
-        <nav className="oti-home-premium__catalog" aria-label="Orientações de problemas no catálogo">
-          <p>Explore orientações:</p>
+/** Keep existing catalogue links in the SSR, below the primary journey. */
+export function HomeHeroDiscovery() {
+  return (
+    <div className="container mx-auto home-hero-discovery">
+      <details className="oti-home-premium__discovery">
+        <summary>
+          Mais orientações técnicas <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        <nav aria-label="Orientações de problemas no catálogo">
           <ul>
+            {CAMINHOS_ENTRADA.filter((item) => item.id !== "servico").map(
+              (item) => (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    onClick={() => trackNavigation(`hero_caminho_${item.id}`)}
+                  >
+                    {item.titulo}
+                  </a>
+                </li>
+              ),
+            )}
             {sugerir("").map((item) => (
               <li key={item.id}>
-                <a href={item.href} onClick={() => track("hero_sintoma_chip")}>
+                <a
+                  href={item.href}
+                  onClick={() => trackNavigation("hero_sintoma_chip")}
+                >
                   {item.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-      </div>
-    </section>
+      </details>
+    </div>
   );
-};
+}
 
 export default HeroTriagem;
