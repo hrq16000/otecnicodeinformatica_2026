@@ -49,8 +49,8 @@ export const RegioesCuritibaSection = () => (
           Bairros de Curitiba com guia local próprio
         </h2>
         <p className="mt-3 text-base text-muted-foreground">
-          Cada bairro listado abaixo possui página própria, com contexto de atendimento e links de continuidade.
-          A cobertura nas demais regiões é confirmada pela triagem.
+          A operação própria atende Curitiba e Região Metropolitana mediante disponibilidade, inclusive solicitações urgentes.
+          Cada bairro listado tem um guia local; em outras cidades, a possibilidade de atendimento por parceiro depende de confirmação de cobertura.
         </p>
       </div>
 
@@ -89,7 +89,7 @@ export const RegioesCuritibaSection = () => (
           ))}
         </ul>
         <p className="mt-4 text-sm text-muted-foreground">
-          Não encontrou seu bairro? A cobertura é por área de atendimento — confirme a disponibilidade na triagem.{" "}
+          Não encontrou seu bairro ou cidade? Confirme a disponibilidade na triagem principal. Não presumimos atendimento presencial próprio fora de Curitiba e região.{" "}
           <a href="/areas-atendidas" className="font-semibold text-foreground underline underline-offset-4 hover:text-accent">
             Ver todas as áreas atendidas
           </a>

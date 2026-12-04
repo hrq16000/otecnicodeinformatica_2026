@@ -162,7 +162,7 @@ export const RedeETriagemSection = () => {
             Prefere encontrar um prestador independente? <span className="bg-gradient-to-r from-cyan-200 to-emerald-300 bg-clip-text text-transparent">Conheça a rede Encontre um Técnico.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
-            O Técnico de Informática oferece atendimento próprio pelo funil principal da Home.
+            O Técnico de Informática oferece atendimento próprio em Curitiba e Região Metropolitana pelo funil principal da Home, e pode consultar parceiros em outras cidades após confirmar cobertura.
             Encontre um Técnico é outro portal, para localizar prestadores independentes e falar diretamente com eles.
           </p>
         </div>
@@ -229,7 +229,7 @@ export const RedeETriagemSection = () => {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
           <p className="mt-2 text-sm text-white/75">
-            Alternativa opcional da rede. Para contratar O Técnico de Informática, utilize a triagem principal da Home.
+            Alternativa opcional e independente da rede. Para solicitar atendimento de O Técnico de Informática, inclusive consultar cobertura em outra cidade, utilize a triagem principal da Home.
           </p>
         </div>
         <div id="triagem-exclusiva-rede" hidden={!redeEscolhida}
