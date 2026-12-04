@@ -72,7 +72,7 @@ describe("Home photographic scene", () => {
   it("SSR retains a single responsive high-priority image without controls", () => {
     const html = renderToStaticMarkup(<HeroPhotoScene />);
     expect(html.match(/<img\b/g)).toHaveLength(1);
-    expect(html).toContain("/fotos/home-2026/hero-640-compact.avif");
+    expect(html).toContain("/fotos/home-2026/hero-640-compact-v2.avif");
     expect(html).toContain("/fotos/home-2026/hero-1280.webp");
     expect(html).toContain('fetchPriority="high"');
     expect(html).not.toContain("oti-home-photo-controls");

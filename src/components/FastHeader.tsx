@@ -521,19 +521,26 @@ export const FastHeader = ({
             src={brandConfig.logoOnLight}
             srcSet={
               brandConfig.logoOnLight === "/logo-dark.webp"
-                ? "/logo-dark-320.webp 320w, /logo-dark-500.webp 500w, /logo-dark.webp 712w"
+                ? homeNavigation
+                  ? "/logo-dark-home-270.webp 270w, /logo-dark-320.webp 320w, /logo-dark-500.webp 500w, /logo-dark.webp 712w"
+                  : "/logo-dark-320.webp 320w, /logo-dark-500.webp 500w, /logo-dark.webp 712w"
                 : undefined
             }
             sizes={
               brandConfig.logoOnLight === "/logo-dark.webp"
-                ? "(min-width: 768px) 250px, (min-width: 640px) 214px, 161px"
+                ? homeNavigation
+                  ? "135px"
+                  : "(min-width: 768px) 250px, (min-width: 640px) 214px, 161px"
                 : undefined
             }
             width="304"
             height="68"
-            decoding="sync"
-            // @ts-ignore - fetchpriority is a valid HTML attribute
-            fetchpriority="high"
+            decoding={homeNavigation ? "async" : "sync"}
+            // On the compact Home, the photograph is the actual LCP. The
+            // same logo stays eager, with a precise srcSet hint and lower priority.
+            {...(homeNavigation
+              ? { fetchPriority: "low" as const }
+              : { fetchpriority: "high" })}
             // A redução no scroll usa transform (composição), não altura:
             // animar `height` aqui reflui a barra inteira e gerava CLS.
             className="block h-9 w-auto max-w-[148px] object-contain sm:h-11 sm:max-w-[210px] lg:h-11 xl:h-12 xl:max-w-[230px]"
