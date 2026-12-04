@@ -197,15 +197,17 @@ for (const width of [390, 768, 1440]) {
   test(`Water cooler reutiliza a foto responsiva da Home a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/?utm_source=qa&utm_medium=ci&utm_campaign=water_cooler_image");
+    const disclosure = page.locator("summary").filter({ hasText: "Pequenos sinais que mudam o diagnóstico" });
+    await expect(disclosure).toBeVisible();
+    await disclosure.focus();
+    await disclosure.press("Enter");
     const image = page.locator('section[aria-labelledby="water-cooler-home"] img');
     await expect(image).toHaveCount(1);
     await expect(image).toHaveAttribute("loading", "lazy");
     await expect(image).toHaveAttribute("fetchpriority", "low");
     await image.scrollIntoViewIfNeeded();
     await expect(image).toBeVisible();
-    const expected = width < 1024
-      ? "/fotos/bancada-tecnica-mobile.webp"
-      : "/fotos/bancada-tecnica.jpg";
+    const expected = "/fotos/home-2026/diagnostico.webp";
     await expect.poll(() => image.evaluate((el) => {
       const img = el as HTMLImageElement;
       return img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : "";
@@ -221,7 +223,11 @@ for (const width of widths) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
-    const section = page.getByRole("region", { name: "Como o trabalho técnico acontece" });
+    const disclosure = page.locator("summary").filter({ hasText: "Como o trabalho técnico acontece — fotografias licenciadas" });
+    await expect(disclosure).toBeVisible();
+    await disclosure.focus();
+    await disclosure.press("Enter");
+    const section = page.getByRole("region", { name: "Como o trabalho técnico acontece", exact: true });
     await section.scrollIntoViewIfNeeded();
     const frame = section.locator("figure.home-cinematic-frame").first();
     await frame.scrollIntoViewIfNeeded();
