@@ -34,7 +34,8 @@ type State = {
   question?: Question;
   deviceName?: string;
 };
-const MAX_QUESTIONS = 4;
+// Keep preliminary triage short; the canonical funnel collects any remaining answers.
+const MAX_QUESTIONS = 2;
 const OTHER_DEVICES = [
   "roteador",
   "modem",
@@ -152,7 +153,7 @@ export async function analyzeHomeConversation(
     known,
     {},
     "local",
-    Math.min(2, asked.length),
+    Math.min(MAX_QUESTIONS, asked.length),
   );
   // Specific router/modem/etc. is represented by the existing "Outro"
   // equipment branch, not by an invented diagnosis or a PC.
@@ -162,7 +163,7 @@ export async function analyzeHomeConversation(
       { ...known, equipment: "outro" },
       {},
       "local",
-      Math.min(2, asked.length),
+      Math.min(MAX_QUESTIONS, asked.length),
     );
     entry.provenance.equipment = { source: "explicit", confirmed: false };
   }

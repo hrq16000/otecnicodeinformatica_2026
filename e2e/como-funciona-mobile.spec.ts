@@ -261,18 +261,15 @@ for (const width of [390, 768, 1440]) {
     await chat.getByRole("button", { name: "Para mim ou minha residência", exact: true }).click();
     await expect(conversation).toContainText("O problema está no roteador, computador ou outro equipamento?");
     await chat.getByRole("button", { name: "Roteador", exact: true }).click();
-    await expect(conversation).toContainText(/O roteador liga/);
-    await chat.getByRole("button", { name: "Não", exact: true }).click();
-    await expect(conversation).toContainText("Quando você precisa de atendimento?");
-    await chat.getByRole("button", { name: "Esta semana", exact: true }).click();
-    // O handoff é automático: não clique no CTA de continuar e não repita PF/PJ.
+    // Depois de duas respostas, o handoff é automático. O funil recebe os
+    // dados já informados e pergunta os campos técnicos ainda pendentes.
     const modal = page.locator('[role="dialog"][data-triage="1"]');
     await expect(modal).toHaveCount(1);
     await expect(modal).toBeVisible();
     await expect(chat).toBeHidden();
     await expect(modal.getByPlaceholder("Ex.: micro-ondas, drone, impressora 3D…")).toHaveValue("roteador");
     await expect(modal.getByPlaceholder("Descreva o defeito com o máximo de detalhes.")).toHaveValue(/Wi-Fi fica caindo/);
-    await expect(modal.getByRole("radio", { name: "Não", exact: true })).toHaveAttribute("aria-checked", "true");
+    await expect(modal.getByRole("radio", { name: "Não", exact: true })).toHaveAttribute("aria-checked", "false");
     await expect(modal.getByRole("radio", { name: /Para mim ou minha residência/i })).toHaveCount(0);
     await expect(modal.getByRole("button", { name: "Continuar", exact: true })).toHaveAttribute("aria-disabled", "true");
     expect(whatsapp).toBe(0);

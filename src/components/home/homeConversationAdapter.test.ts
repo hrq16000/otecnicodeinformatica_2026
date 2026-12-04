@@ -60,15 +60,9 @@ describe("Home triage: real catalog → canonical prefill", () => {
     result = await analyzeHomeConversation(
       request(description, result, "roteador"),
     );
-    expect(result.question).toMatch(/roteador liga/i);
-    result = await analyzeHomeConversation(
-      request(description, result, "Não liga", "nao"),
-    );
-    expect(result.question).toMatch(/Quando você precisa/);
-    result = await analyzeHomeConversation(
-      request(description, result, "Esta semana", "semana"),
-    );
+    // After two complementary answers, hand off even with missing fields.
     expect(result.question).toBeUndefined();
+    expect(entry(result).questionsAsked).toBe(2);
     const applied = applyChatExtraction(EMPTY_ANSWERS, {
       entrada: entry(result),
       description: texts(result),
@@ -76,8 +70,8 @@ describe("Home triage: real catalog → canonical prefill", () => {
     expect(applied.customerType).toBe("residential");
     expect(applied.equipment).toBe("outro");
     expect(applied.fields["equip-nome"]).toBe("roteador");
-    expect(applied.fields.liga).toBe("nao");
-    expect(applied.urgency).toBe("semana");
+    expect(applied.fields.liga).toBeUndefined();
+    expect(applied.urgency).toBeNull();
     expect(applied.symptom).toContain("Wi-Fi fica caindo");
     expect(firstMissingStep(applied)).toBe(2);
     expect(applied.termsAccepted).toEqual({});
