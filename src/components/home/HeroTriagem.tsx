@@ -1,16 +1,32 @@
 import type { FormEvent } from "react";
-import { ArrowRight, Building2, MapPin, MessagesSquare, ScanSearch, Wrench } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  MapPin,
+  MessagesSquare,
+  ScanSearch,
+  Wrench,
+} from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-import { brandConfig } from "@/lib/config";
+import { brandConfig, commercialConfig } from "@/lib/config";
 import { CAMINHOS_ENTRADA } from "@/lib/homeContextos";
-import { ConversationalEntry, canonicalEntryAdapter } from "@/components/ConversationalEntry";
+import {
+  ConversationalEntry,
+  canonicalEntryAdapter,
+} from "@/components/ConversationalEntry";
 import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
 import { readUtms } from "@/lib/utmCapture";
 import { readAttribution } from "@/lib/attribution";
 import "./hero-entry.css";
+import { EliteContact } from "./HomeEliteSections";
 import { CinematicCore } from "@/components/cinematic/CinematicCore";
 
-const ENTRY_CONTEXT = { surface: "home", route: "/", ctaLocation: "home_conversational_entry", message: "Quero iniciar a triagem técnica pela página inicial." } as const;
+const ENTRY_CONTEXT = {
+  surface: "home",
+  route: "/",
+  ctaLocation: "home_conversational_entry",
+  message: "Quero iniciar a triagem técnica pela página inicial.",
+} as const;
 const ENTRY_SUGGESTIONS = [
   { label: "Não liga", text: "Meu computador não liga." },
   { label: "Muito lento", text: "Meu computador está muito lento." },
@@ -23,7 +39,10 @@ const ENTRY_SUGGESTIONS = [
  * em `generate_lead` nem nas conversões do Ads (isso é do funil WhatsApp).
  */
 const safeTag = (value: unknown, max = 80) =>
-  typeof value === "string" && value.length <= max && /^[a-zA-Z0-9_-]+$/.test(value) && !/\d{8,}/.test(value)
+  typeof value === "string" &&
+  value.length <= max &&
+  /^[a-zA-Z0-9_-]+$/.test(value) &&
+  !/\d{8,}/.test(value)
     ? value
     : undefined;
 
@@ -44,8 +63,12 @@ function navigationContext(loc: string) {
     utm_term: safeTag(utms.utm_term),
     utm_content: safeTag(utms.utm_content),
     // Ad click IDs are opaque tokens rather than phone/document identifiers.
-    gclid: typeof utms.gclid === "string" && /^[a-zA-Z0-9_-]{8,200}$/.test(utms.gclid) &&
-      /[a-zA-Z]/.test(utms.gclid) ? utms.gclid : undefined,
+    gclid:
+      typeof utms.gclid === "string" &&
+      /^[a-zA-Z0-9_-]{8,200}$/.test(utms.gclid) &&
+      /[a-zA-Z]/.test(utms.gclid)
+        ? utms.gclid
+        : undefined,
   };
 }
 
@@ -58,7 +81,12 @@ const track = (loc: string) => {
  * The old catalogue resolver supplies only closed intent/confidence dimensions
  * for continuity of navigation reports; no description leaves this callback. */
 function trackAnalysis(event: FormEvent<HTMLDivElement>) {
-  if (typeof window === "undefined" || !window.gtag || !(event.target instanceof HTMLFormElement)) return;
+  if (
+    typeof window === "undefined" ||
+    !window.gtag ||
+    !(event.target instanceof HTMLFormElement)
+  )
+    return;
   const description = event.target.querySelector("textarea")?.value;
   if (!description?.trim()) return;
   const { intencaoId, confianca } = resolverBusca(description);
@@ -94,21 +122,43 @@ export const HeroTriagem = () => {
               {siteConfig.primaryCity} e Região Metropolitana
             </p>
             <h1 className="font-heading font-bold tracking-tight">
-              Qual problema de tecnologia <span className="oti-metal">precisamos resolver hoje?</span>
+              Não condene seu equipamento <span>antes de um diagnóstico.</span>
             </h1>
             <p className="oti-home-premium__lead">
-              Computadores, notebooks, redes e Wi-Fi. Triagem com IA para pessoas e empresas.
+              Assistência técnica de informática em Curitiba: MacBooks,
+              notebooks, desktops gamer, redes e eletrônica, conforme a
+              viabilidade do reparo. Atendimento no endereço, remoto e coleta
+              sob agenda.
             </p>
             <div className="oti-home-premium__offer">
               <p className="oti-home-premium__price">
-                Atendimento a partir de <strong>{siteConfig.minPriceLabel}</strong>
+                Atendimento a partir de{" "}
+                <strong>
+                  {commercialConfig.presentialVisit.startingPriceLabel}
+                </strong>{" "}
+                por até {commercialConfig.presentialVisit.startingTimeLabel}
               </p>
               <p className="oti-home-premium__conditions">
-                Cobertura conforme modalidade e disponibilidade. Valor final conforme equipamento,
-                urgência, deslocamento, complexidade, peças e condição real.
-                {" "}<a href="/precos-e-politicas">Preços e condições</a>.
+                Cobertura conforme modalidade e disponibilidade. Valor final
+                conforme equipamento, urgência, deslocamento, complexidade,
+                peças e condição real.{" "}
+                <a href="/precos-e-politicas">Preços e condições</a>.
               </p>
             </div>
+            <ul
+              className="elite-hero-badges"
+              aria-label="Equipamentos e especialidades"
+            >
+              <li>MacBook e iMac</li>
+              <li>Dell e Alienware</li>
+              <li>Notebooks gamer</li>
+              <li>Diagnóstico eletrônico</li>
+            </ul>
+            <EliteContact
+              location="home_hero_atendimento"
+              message="Olá! Quero solicitar atendimento pela página inicial."
+              label="Solicitar atendimento"
+            />
           </header>
 
           <div
@@ -134,7 +184,10 @@ export const HeroTriagem = () => {
                 srcSet="/fotos/estacao-trabalho-desktop.webp"
                 type="image/webp"
               />
-              <source srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
+              <source
+                srcSet="/fotos/bancada-tecnica-mobile.webp"
+                type="image/webp"
+              />
               <img
                 src="/fotos/bancada-tecnica.jpg"
                 alt="Exemplo de ambiente de diagnóstico e manutenção de computadores"
@@ -153,9 +206,13 @@ export const HeroTriagem = () => {
           </figure>
         </div>
 
-        <nav className="oti-home-premium__shortcuts" aria-label="Por onde você quer começar">
+        <nav
+          className="oti-home-premium__shortcuts"
+          aria-label="Por onde você quer começar"
+        >
           {CAMINHOS_ENTRADA.map((c) => {
-            const Icon = ICONES_CAMINHO[c.id as keyof typeof ICONES_CAMINHO] ?? Wrench;
+            const Icon =
+              ICONES_CAMINHO[c.id as keyof typeof ICONES_CAMINHO] ?? Wrench;
             return (
               <a
                 key={c.id}
@@ -165,12 +222,19 @@ export const HeroTriagem = () => {
               >
                 <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
                 <h2>{c.titulo}</h2>
-                <ArrowRight className="oti-home-premium__arrow" size={16} aria-hidden="true" />
+                <ArrowRight
+                  className="oti-home-premium__arrow"
+                  size={16}
+                  aria-hidden="true"
+                />
               </a>
             );
           })}
         </nav>
-        <nav className="oti-home-premium__catalog" aria-label="Orientações de problemas no catálogo">
+        <nav
+          className="oti-home-premium__catalog"
+          aria-label="Orientações de problemas no catálogo"
+        >
           <p>Explore orientações:</p>
           <ul>
             {sugerir("").map((item) => (
