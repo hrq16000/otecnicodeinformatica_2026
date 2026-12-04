@@ -33,6 +33,7 @@ export const MAIN = [
   // Arquivos históricos aprovados pelo proprietário; visual congelado.
   { path: "/lp4", changefreq: "yearly", priority: "0.3" },
   { path: "/lp5", changefreq: "yearly", priority: "0.3" },
+  { path: "/lp7", changefreq: "yearly", priority: "0.3" },
   { path: "/servicos", changefreq: "weekly", priority: "0.9" },
   { path: "/como-funciona", changefreq: "monthly", priority: "0.8" },
   { path: "/precos-e-politicas", changefreq: "monthly", priority: "0.8" },
