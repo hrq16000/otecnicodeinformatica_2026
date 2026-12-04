@@ -1,0 +1,91 @@
+/* Home ativa somente. Não importar nos arquivos históricos nem trocar tokens
+   globais: o Header mantém a geometria, os menus e as camadas canônicas. */
+[data-home-local-first="active"] > header[data-testid="site-header"] {
+  box-shadow: 0 1px 8px hsl(var(--foreground) / 0.06);
+}
+
+[data-home-local-first="active"] .home-local-first-main,
+[data-home-local-first="active"] .home-local-first-journey,
+[data-home-local-first="active"] .home-local-first-knowledge {
+  min-inline-size: 0;
+}
+
+/* Âncoras editoriais abaixo do cabeçalho fixo, sem deslocar o documento. */
+[data-home-local-first="active"]
+  .home-local-first-main
+  :is(section[id], h2[id], h3[id]) {
+  scroll-margin-block-start: calc(var(--site-header-space) + 1rem);
+}
+
+[data-home-local-first="active"] .home-local-first-journey > section,
+[data-home-local-first="active"] .home-local-first-knowledge > section {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+/* Reaproveita integralmente o Footer existente (links, schema e funil).
+   A densidade muda apenas nesta instância; nenhum destino fica oculto. */
+[data-home-local-first="active"] > footer > .container {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+[data-home-local-first="active"] > footer > .container > .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+[data-home-local-first="active"]
+  > footer
+  > .container
+  > .grid
+  > div:first-child {
+  grid-column: 1 / -1;
+}
+
+[data-home-local-first="active"] > footer nav {
+  min-inline-size: 0;
+}
+
+[data-home-local-first="active"] > footer nav > h3 {
+  margin-block-end: 0.5rem;
+}
+
+[data-home-local-first="active"] > footer nav > ul > li + li {
+  margin-block-start: 0;
+}
+
+[data-home-local-first="active"] > footer nav a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+[data-home-local-first="active"] > footer > .container > div:last-child {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1rem;
+}
+
+@media (min-width: 768px) {
+  [data-home-local-first="active"] > footer > .container > .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  [data-home-local-first="active"]
+    > footer
+    > .container
+    > .grid
+    > div:first-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  [data-home-local-first="active"] > footer > .container > .grid {
+    grid-template-columns: minmax(0, 1.35fr) repeat(5, minmax(0, 1fr));
+  }
+
+  [data-home-local-first="active"] > footer nav a {
+    min-block-size: 1.75rem;
+  }
+}

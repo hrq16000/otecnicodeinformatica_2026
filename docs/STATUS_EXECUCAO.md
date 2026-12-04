@@ -243,3 +243,31 @@
 - Conciliação: preservada integralmente a release Home Premium #613 e identificada exclusivamente como QA a navegação automatizada do diagnóstico.
 
 - **R4 / #619 — editor de laudos em uso:** página inicial sem dados fictícios; identificação, achados, conclusão e orçamento editáveis, importação local do JSON R2 e exportação HTML/JSON/PDF via impressão. Mantido aviso somente se importar dados de exemplo ou coleta parcial; dados permanecem na aba até exportação, sem upload. URL de entrada preservada; editor `/diagnostico360/v2/laudo.html` (noindex), compatibilidade do caminho antigo. Kit R2 inalterado; coleta nativa ainda exige homologação.
+
+## OTI-HOME-LOCAL-FIRST-R1-F5-RELEASE-20261203 — preparação de composição
+
+**Base de referência:** `ea70867c5c935a23bb04e52174c06598e552e42c` (inclui #622, #631 e #634). Branch `feat/home-local-first-f5-release`. Estado: **HOLD — não integrada, não publicada**.
+
+- F5: wrapper exclusivo `data-home-local-first="active"`, Header/Spacer e Footer canônicos reutilizados, rodapé compacto responsivo com todos os links e alvos de navegação, ritmo dos capítulos comerciais e de conhecimento; FAQ SSR e funil preservados. CSS confinado ao wrapper da Home; sem modificação dos componentes globais.
+- Sequência final após validação das frentes: Header → Hero comercial com `entrySlot={<HomeLocalizedEntry />}` → faixa de confiança → vitrine → modalidades, preços e cobertura → processo/autoridade → FAQ → CTA final → Footer. Preparação mantém componentes existentes até a homologação das dependências.
+- **F1 #630** `81c36686a3721ce1ae493ec5b401aa1b8e39c0fd`: Hero/slot e testes; Quality aprovado, Security reprovado; demais checks aguardados. Validar a correção do tipo de opção `exact` em teste (se ainda reproduzir).
+- **F2 #632** `41f37be648d1352dcc6829c39f88577f5e5f395c`: vitrine; SSR/recurring aprovados, Quality reprovado por Prettier em `home-services.css` (run 47243031385); correção focal pelo proprietário F2.
+- **F3 #633** `4784b0f64f3d7c6871fe0eb8a10a2153a3204b9f`: entrada e cobertura; Quality/SSR/recurring aprovados, Security reprovado; provar fallback manual e endpoint same-origin com confirmação voluntária, sem GPS automático.
+- **F4 #629** `adf01fce51a095feff9e1e81562498a5b3758a26`: autoridade/FAQ; Quality reprovado por Prettier em `home-trust.css` (run 47242928057). Solicitar contrato de faixa de três compromissos exportável separadamente (ou opção explícita de supressão da faixa interna) para sua montagem logo após Hero, sem repetir a faixa dentro de `HomeTrustAndKnowledge`. Preservar conteúdo editorial anterior via `technicalDetails`, `proofs`, títulos/a11y equivalentes, SSR e links. Sem duplicar #621.
+- **Bloqueio transversal de segurança:** as quatro PRs reportaram Security failure. No job 144741324269/run 47243775284, `dompurify@3.4.17` direta, severidade high, range afetado <=3.4.18, correção informada 3.5.1; zero críticas e Gitleaks aprovado. A atualização de versões/lockfiles pertence a uma manutenção de segurança independente; não alterar dependências nesta frente nem desativar audit. Após a correção, reconciliar commits exatos e repetir todos os checks no SHA integrado.
+- **Proteção:** #617 (política comercial), #624 (arquivo histórico LP6) e #586 (Motion) não são dependências desta release. Não trazer seus deltas seletivamente sem autorização; manter os que já estiverem legitimamente na main. LP4/LP5/LP6 e demais snapshots, campanhas, rotas, motores, CSS global, dependências, infraestrutura e banco intactos. Sem Lovable Max, fila paga ou deploy paralelo.
+
+### Diretrizes comerciais do proprietário — documentação, não regras implementadas
+
+As diretrizes abaixo são referências solicitadas para formalização. Não constituem autorização para cobrança, publicação de preços novos, mudança de política canônica, promessas de prazo ou alteração de outras páginas.
+
+- Atendimento rápido no endereço do cliente, pessoa física e jurídica; rede nacional de parceiros conforme disponibilidade.
+- Meta de atendimento local em até 24 horas, inclusive opção emergencial condicionada à capacidade; não é SLA garantido.
+- PIX à vista ao técnico, sem acréscimos; condições distintas para empresas, faturamento e documentos fiscais pendentes de formalização e validação na política oficial.
+- Referências do proprietário: normal R$ 99,99 por até 20 minutos; emergencial ou 17h–22h R$ 299/h; madrugada 22h–08h R$ 499–599/h; montagem convencional a partir de R$ 199; montagem gamer a partir de R$ 349. Não replicar valores na interface, schema, checkout ou funil se indisponíveis na fonte canônica.
+- Distância, logística, peças, horário e complexidade influenciam o orçamento. Respeitar o fluxo de triagem, orçamento e aprovação explícita.
+
+### Homologação e rollback
+
+Integrar apenas deltas validados de F1–F4, com ancestralidade/SHAs documentados, sem sobrescrever outras frentes. Deduplicar vitrine (preservar `#servicos`), modalidades, cobertura e processos; preservar destinos, CTA/contexto, atribuição e todos os blocos editoriais essenciais. Regenerar inventário de afirmações somente no candidato consolidado, se exigido pelo gate. Executar verify, build, deploy:check, marca, a11y/axe/Playwright (390/768/1440), SSR/JSON-LD, Lighthouse e budgets oficiais, sem afrouxar limites; auditar mudanças visuais intencionais, não aceitar snapshots por conveniência. Verificar LPs/rotas consolidadas, sem envio de lead real.
+Após aprovação, merge da PR F5 na main; Lovable sincronizado → Publish/Update → Cloudflare → smoke, conforme runbook. Confirmar SHA servido no /build-version.json, Home HTTP 200 e funcionalidade antes de declarar concluído. Não submeter novos URLs (redesign não cria rotas). **Rollback:** antes de merge, manter a branch isolada; após merge, reverter a integração F5 em nova PR validada, preservar demais commits da main, publicar pelo mesmo runbook e confirmar a versão restaurada. Sem force-push, sem restauração de LPs e sem alteração de DNS.
