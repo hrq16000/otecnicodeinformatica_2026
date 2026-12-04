@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { BookOpen, Building2, ChevronDown, Search, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
 import { siteConfig, whatsappLink } from "@/lib/siteConfig";
 import { Link } from "@/lib/router-compat";
@@ -30,9 +30,7 @@ import {
   QUANDO_VISITA_COMPATIVEL,
 } from "@/lib/precosConfig";
 
-const ReviewsGrid = lazy(() =>
-  import("@/components/ReviewsGrid").then((m) => ({ default: m.ReviewsGrid })),
-);
+import { SocialProof } from "@/components/social-proof";
 
 const track = (loc: string) =>
   import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick("whatsapp", loc));
@@ -135,8 +133,8 @@ const FunnelButton = ({ loc, msg, children, primary = false }: {
 );
 
 const HomeTrustDetails = () => {
-  // Avaliações são dinâmicas, não conteúdo do SSR. Não consultar o backend
-  // nem reservar caixas de skeleton antes de o leitor solicitar os detalhes.
+  // Avaliações verificadas do Google são carregadas sob demanda. Preserva o SSR
+  // da seção de confiança e evita consultas ao backend antes da abertura.
   const [reviewsRequested, setReviewsRequested] = useState(false);
   return (
     <div className="container mx-auto pb-5 pt-2">
@@ -148,11 +146,7 @@ const HomeTrustDetails = () => {
         <ProvasDeConfiancaSection />
         <EeatProofsSection descricao="Dados verificáveis, compromissos operacionais e escopo real de trabalho." />
         <BancadaRealSection />
-        {reviewsRequested && (
-          <Suspense fallback={<p role="status" className="py-3 text-sm text-muted-foreground">Carregando avaliações verificadas…</p>}>
-            <ReviewsGrid title="O que dizem sobre o atendimento" whatsappCta={false} fallback={false} limit={6} />
-          </Suspense>
-        )}
+        {reviewsRequested && <SocialProof />}
         <a href="/depoimentos" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">Depoimentos</a>
       </HomeDisclosure>
     </div>
