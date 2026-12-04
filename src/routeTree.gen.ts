@@ -36,6 +36,7 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as CreditosDeImagensRouteImport } from './routes/creditos-de-imagens'
 import { Route as DecisoesRouteImport } from './routes/decisoes'
 import { Route as DepoimentosRouteImport } from './routes/depoimentos'
+import { Route as Diagnostico360RouteImport } from './routes/diagnostico-360'
 import { Route as Diagnostico60sRouteImport } from './routes/diagnostico-60s'
 import { Route as DiagnosticoTecnicoRouteImport } from './routes/diagnostico-tecnico'
 import { Route as EmpresaDeTiCuritibaRouteImport } from './routes/empresa-de-ti-curitiba'
@@ -638,6 +639,11 @@ const DecisoesRoute = DecisoesRouteImport.update({
 const DepoimentosRoute = DepoimentosRouteImport.update({
   id: '/depoimentos',
   path: '/depoimentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Diagnostico360Route = Diagnostico360RouteImport.update({
+  id: '/diagnostico-360',
+  path: '/diagnostico-360',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Diagnostico60sRoute = Diagnostico60sRouteImport.update({
@@ -3151,6 +3157,7 @@ export interface FileRoutesByFullPath {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -3644,6 +3651,7 @@ export interface FileRoutesByTo {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -4138,6 +4146,7 @@ export interface FileRoutesById {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -4633,6 +4642,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -5126,6 +5136,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -5619,6 +5630,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -6113,6 +6125,7 @@ export interface RootRouteChildren {
   CreditosDeImagensRoute: typeof CreditosDeImagensRoute
   DecisoesRoute: typeof DecisoesRoute
   DepoimentosRoute: typeof DepoimentosRoute
+  Diagnostico360Route: typeof Diagnostico360Route
   Diagnostico60sRoute: typeof Diagnostico60sRoute
   DiagnosticoTecnicoRoute: typeof DiagnosticoTecnicoRoute
   EmpresaDeTiCuritibaRoute: typeof EmpresaDeTiCuritibaRoute
@@ -6768,6 +6781,13 @@ declare module '@tanstack/react-router' {
       path: '/depoimentos'
       fullPath: '/depoimentos'
       preLoaderRoute: typeof DepoimentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagnostico-360': {
+      id: '/diagnostico-360'
+      path: '/diagnostico-360'
+      fullPath: '/diagnostico-360'
+      preLoaderRoute: typeof Diagnostico360RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/diagnostico-60s': {
@@ -10050,6 +10070,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreditosDeImagensRoute: CreditosDeImagensRoute,
   DecisoesRoute: DecisoesRoute,
   DepoimentosRoute: DepoimentosRoute,
+  Diagnostico360Route: Diagnostico360Route,
   Diagnostico60sRoute: Diagnostico60sRoute,
   DiagnosticoTecnicoRoute: DiagnosticoTecnicoRoute,
   EmpresaDeTiCuritibaRoute: EmpresaDeTiCuritibaRoute,

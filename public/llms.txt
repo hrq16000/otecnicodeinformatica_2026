@@ -142,6 +142,7 @@ cobramos execução que não tenha sido aprovada.
 
 - [LP4 | Arquivo da Home com triagem conversacional](https://otecnicodeinformatica.com.br/lp4)
 - [LP5 | Arquivo da Home anterior à IA First](https://otecnicodeinformatica.com.br/lp5)
+- [LP6 | Arquivo da Home Premium](https://otecnicodeinformatica.com.br/lp6)
 - [Anuncie e Patrocine | Mídia Kit do Técnico de Informática](https://otecnicodeinformatica.com.br/anuncie)
 - [Política de Peças do Cliente | Montagem em Curitiba](https://otecnicodeinformatica.com.br/politica-de-pecas-do-cliente)
 - [Segurança dos dados na assistência técnica: senhas e backup](https://otecnicodeinformatica.com.br/seguranca-dos-dados)
@@ -155,6 +156,7 @@ cobramos execução que não tenha sido aprovada.
 - [Atendimento Remoto de Informática em Curitiba](https://otecnicodeinformatica.com.br/atendimento-remoto)
 - [Suporte de Informática em Curitiba e RMC | Remoto e Presencial](https://otecnicodeinformatica.com.br/oferta-suporte-curitiba)
 - [Coleta e Entrega de Computador e Notebook em Curitiba](https://otecnicodeinformatica.com.br/coleta-e-entrega)
+- [OTI Diagnóstico 360° | Laudo técnico para computadores](https://otecnicodeinformatica.com.br/diagnostico-360)
 - [Diagnóstico Técnico de Computador e Notebook em Curitiba](https://otecnicodeinformatica.com.br/diagnostico-tecnico)
 - [Áreas Atendidas em Curitiba e Região | Bairros e Cidades](https://otecnicodeinformatica.com.br/areas-atendidas)
 - [Equipamentos Atendidos | O Técnico de Informática](https://otecnicodeinformatica.com.br/equipamentos-atendidos)

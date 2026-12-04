@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-03",
+  "geradoEm": "2026-12-04",
   "total": 279,
   "porClasse": {
     "COMPROVADA": 111,
@@ -8,7 +8,7 @@
     "REMOVIDA": 0,
     "PENDENTE": 0
   },
-  "urlsCuradas": 407,
+  "urlsCuradas": 408,
   "familias": [
     {
       "id": "garantia",
@@ -3680,6 +3680,18 @@
     },
     {
       "path": "/decisoes/trocar-componente-ou-reparar",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/diagnostico-360",
       "curada": true,
       "total": 0,
       "porClasse": {

@@ -237,3 +237,15 @@
 ## OTI-HOME-LP6-BACKUP-20261203
 
 - Issue #623 · branch `feat/frozen-home-lp6-20261203` · fonte publicada `78526b6e56981f8cfe450ec83e6f6684c0fdaea3` (#613), manifesto build 18:01 BRT. LP6 independente com apresentação e assets congelados, hashes, rota SSR e descoberta própria; Home e LP4/LP5 intocadas. Em validação, integração e publicação ainda não confirmadas. Sem executar fila Lovable.
+
+- **PR #624 — reconciliação:** os sete workflows do HEAD 492a858 passaram. Integração bloqueada somente pelo avanço da main b37cb18 (Diagnóstico 360° e laudos). Resolvido o conflito de ledger preservando ambas as frentes; o snapshot LP6 (fonte 78526b6) permanece byte a byte. Revalidar gates oficiais no HEAD reconciliado antes de merge/publicação.
+
+## OTI Diagnóstico 360° — integração editorial R3 Web (03/12/2026)
+- **Checkpoint:** OTI-DIAGNOSTICO-360-R3-WEB-20261203 · issue #618.
+- Rota pública `/diagnostico-360`, captura real do laudo fictício, fotografia licenciada, demonstração independente no navegador (noindex), kit de código beta R2 e SHA-256; links editoriais de ida e volta com ferramentas e diagnóstico técnico, mais guias relacionados.
+- Metadados e sitemap curado; sem alterações em Home, LP4/LP5, preços ou funil. Não há integração autenticada com OS ou envio automático do laudo.
+- A demonstração foi testada em Chromium; runtime Windows, C# e hardware ainda exigem homologação controlada. Não anunciar como certificado/EXE assinado.
+- Publicação e solicitação de rastreamento dependem de validação dos gates, merge, confirmação do domínio em produção e indexação permitida. Não se confunde solicitação com indexação concluída.
+- Conciliação: preservada integralmente a release Home Premium #613 e identificada exclusivamente como QA a navegação automatizada do diagnóstico.
+
+- **R4 / #619 — editor de laudos em uso:** página inicial sem dados fictícios; identificação, achados, conclusão e orçamento editáveis, importação local do JSON R2 e exportação HTML/JSON/PDF via impressão. Mantido aviso somente se importar dados de exemplo ou coleta parcial; dados permanecem na aba até exportação, sem upload. URL de entrada preservada; editor `/diagnostico360/v2/laudo.html` (noindex), compatibilidade do caminho antigo. Kit R2 inalterado; coleta nativa ainda exige homologação.
