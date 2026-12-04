@@ -1,8 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const root = readFileSync(new URL("../../src/routes/__root.tsx", import.meta.url), "utf8");
-const client = readFileSync(new URL("../../src/lib/clientInit.ts", import.meta.url), "utf8");
+const root = readFileSync(
+  new URL("../../src/routes/__root.tsx", import.meta.url),
+  "utf8",
+);
+const client = readFileSync(
+  new URL("../../src/lib/clientInit.ts", import.meta.url),
+  "utf8",
+);
 
 describe("SSR stylesheet URLs — preview Vite/Tailwind", () => {
   it("uses CSS ?url without the no-inline query that is reprocessed as CSS in dev", () => {
