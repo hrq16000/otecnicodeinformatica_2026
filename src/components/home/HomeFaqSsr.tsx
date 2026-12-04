@@ -9,8 +9,8 @@ import { HOME_FAQ } from "@/lib/homeFaq";
  * FAQPage JSON-LD e evita o "structured data sem conteúdo visível". Também não
  * há hidratação nem mudança de layout no carregamento (CLS 0).
  */
-export const HomeFaqSsr = () => (
-  <section id="faq" className="border-t border-border py-8 md:py-12" aria-labelledby="faq-home-title">
+export const HomeFaqSsr = ({ compact = false }: { compact?: boolean }) => (
+  <section id="faq" className={compact ? "home-trust-faq" : "border-t border-border py-8 md:py-12"} aria-labelledby="faq-home-title">
     <div className="container mx-auto">
       <p className="text-xs font-bold uppercase tracking-widest text-accent">Dúvidas frequentes</p>
       <h2 id="faq-home-title" className="mt-2 text-2xl font-black tracking-tight text-foreground md:text-3xl">
@@ -21,12 +21,12 @@ export const HomeFaqSsr = () => (
         Respostas diretas sobre valor, modalidade de atendimento, prazo e garantia.
       </p>
 
-      <div className="mx-auto mt-5 max-w-3xl divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+      <div className={compact ? "home-trust-faq-list" : "mx-auto mt-5 max-w-3xl divide-y divide-border overflow-hidden rounded-xl border border-border bg-card"}>
         {HOME_FAQ.map((item, index) => (
-          <details key={item.q} className="group px-4 py-1 md:px-5" open={index === 0}>
+          <details key={item.q} className="group px-4 py-1 md:px-5" open={!compact && index === 0}>
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
               {item.q}
-              <span className="text-accent transition-transform group-open:rotate-45" aria-hidden="true">
+              <span className="text-accent transition-transform motion-reduce:transition-none group-open:rotate-45" aria-hidden="true">
                 +
               </span>
             </summary>

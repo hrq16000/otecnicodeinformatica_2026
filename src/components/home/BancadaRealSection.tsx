@@ -12,14 +12,14 @@ const LABEL: Record<string, string> = {
  * Fail-closed: sem fotos próprias aprovadas no manifesto, nada é renderizado
  * (nunca publicar banco de imagens ou IA como prova). Nenhum endereço exibido.
  */
-export const BancadaRealSection = () => {
+export const BancadaRealSection = ({ compact = false }: { compact?: boolean }) => {
   if (!temProvasReais()) return null;
   const fotos = provasPublicaveis(PROVAS_BANCADA);
 
   return (
-    <section className="border-y border-border bg-secondary py-14 md:py-18" aria-labelledby="bancada-real-title">
+    <section className={compact ? "home-trust-bancada" : "border-y border-border bg-secondary py-14 md:py-18"} aria-labelledby="bancada-real-title">
       <div className="container mx-auto">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
+        <div className={compact ? "mb-4 max-w-2xl" : "mx-auto mb-10 max-w-2xl text-center"}>
           <span className="text-xs font-bold uppercase tracking-wider text-accent">Prova real</span>
           <h2 id="bancada-real-title" className="mt-2 font-heading text-2xl font-bold tracking-tight text-foreground md:text-3xl">
             Bancada, técnico identificado e atendimento
@@ -40,7 +40,7 @@ export const BancadaRealSection = () => {
                 height={f.height}
                 loading="lazy"
                 decoding="async"
-                className="h-52 w-full object-cover"
+                className={compact ? "aspect-[4/3] w-full object-cover" : "h-52 w-full object-cover"}
               />
               <div className="p-4">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-accent">

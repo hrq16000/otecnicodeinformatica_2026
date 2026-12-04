@@ -1,7 +1,7 @@
-import { FileCheck, ReceiptText, ShieldCheck } from "lucide-react";
+import { FileCheck, MapPin, ReceiptText, ShieldCheck } from "lucide-react";
 import { useMemo } from "react";
 import { whatsappLink } from "@/lib/siteConfig";
-import { GARANTIA, NOTA_FISCAL } from "@/lib/politicaComercial";
+import { GARANTIA, NOTA_FISCAL, PAGAMENTO } from "@/lib/politicaComercial";
 
 const track = (loc: string) =>
   import("@/lib/analytics").then(({ trackCTAClick }) => trackCTAClick("whatsapp", loc));
@@ -14,7 +14,7 @@ const track = (loc: string) =>
  * número de clientes, tempo de resposta ou promessa que não possa ser
  * conferida pelo próprio cliente no registro do atendimento.
  */
-export const ProvasDeConfiancaSection = ({ className = "" }: { className?: string }) => {
+export const ProvasDeConfiancaSection = ({ className = "", compact = false }: { className?: string; compact?: boolean }) => {
   const provas = useMemo(
     () => [
       {
@@ -50,6 +50,20 @@ export const ProvasDeConfiancaSection = ({ className = "" }: { className?: strin
     ],
     []
   );
+
+  if (compact) {
+    return (
+      <section className={`home-trust-strip ${className}`} aria-labelledby="home-trust-strip-title">
+        <h2 id="home-trust-strip-title" className="sr-only">Compromissos do atendimento</h2>
+        <ul className="home-trust-grid" role="list">
+          <li><FileCheck aria-hidden="true" /><div><h3>Orçamento aprovado antes</h3><p>{PAGAMENTO.aprovacaoLabel}.</p></div></li>
+          <li><MapPin aria-hidden="true" /><div><h3>Atendimento no endereço, conforme modalidade</h3><p>Consulte a compatibilidade e a disponibilidade para sua região.</p></div></li>
+          <li><ShieldCheck aria-hidden="true" /><div><h3>Garantia conforme serviço executado</h3><p>{GARANTIA.registroLabel}.</p></div></li>
+        </ul>
+        <p className="home-trust-policy"><a href="/precos-e-politicas">Preços e políticas</a><a href="/termos-e-condicoes">Termos e condições</a><a href="/gestor-responsavel">Responsabilidade técnica</a></p>
+      </section>
+    );
+  }
 
   return (
     <section className={`border-y border-border bg-secondary py-14 md:py-18 ${className}`} aria-labelledby="provas-confianca-title">
