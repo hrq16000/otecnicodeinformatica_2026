@@ -1850,45 +1850,60 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "wifi-lento-como-melhorar": {
-    title: "Wi-Fi Lento em Casa? Veja Como Melhorar o Sinal",
-    excerpt: "Dicas práticas para melhorar a cobertura e velocidade da sua internet sem fio. Do posicionamento do roteador às configurações ideais.",
+    title: "Wi-Fi lento: como identificar o gargalo antes de melhorar a velocidade",
+    excerpt: "Compare cabo, Wi-Fi, dispositivos e horários para separar lentidão do provedor, interferência, saturação e limitações do aparelho, sem comprar equipamento por tentativa.",
     date: "2023-12-25",
     readTime: "5 min",
     category: "Redes",
+    image: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
     content: (
       <>
-        <p className="lead">A internet funciona bem perto do roteador, mas some em outros cômodos? Veja como resolver problemas de cobertura Wi-Fi.</p>
-        
-        <h2>1. Posicione o Roteador Corretamente</h2>
-        <p>O lugar onde o roteador está faz toda diferença:</p>
+        <p className="lead">Wi-Fi lento não é sinônimo de internet lenta. Uma transmissão depende do aparelho, da rede local e do acesso ao provedor; uma indicação de sinal forte não mede capacidade disponível. O objetivo é localizar o trecho limitado e repetir o teste depois de cada alteração. Este guia trata de conexão ativa, mas com demora ou baixa taxa de transferência.</p>
+        <h2>Estabeleça uma referência comparável</h2>
+        <p>Anote plano contratado, aparelho, local, horário, banda e o que está lento. Feche downloads conhecidos, pause sincronizações que você controla e faça o mesmo teste de velocidade em horários diferentes. Não use dados de uma videochamada como se fossem a velocidade do acesso. Registre envio, recebimento e latência, não só o maior número exibido. O teste também depende da capacidade do servidor escolhido; repita no mesmo servidor para comparação. Não exponha o endereço de acesso nem publique resultados que identifiquem a rede.</p>
+
+        <h2>Compare cabo e sem fio</h2>
+        <p>Se houver uma porta LAN disponível, use um cabo conhecido e próprio para o equipamento, ligado ao roteador, e teste o mesmo computador. Desative apenas a conexão Wi-Fi desse computador durante o teste para saber qual caminho está sendo usado. Não desligue o firewall nem conecte diretamente a um equipamento do provedor sem entender a topologia. Se cabo e Wi-Fi estiverem igualmente lentos em mais de um aparelho, investigue o acesso à internet, o roteador e a carga; não conclua que o problema está no sinal.</p>
+
+        <h2>Isole as condições locais</h2>
+        <p>Teste perto do roteador e no ponto problemático com o mesmo aparelho. Depois compare outro dispositivo compatível. Uma redução consistente com distância sugere cobertura ou interferência; lentidão somente em um notebook aponta para seu adaptador, aplicativos, driver ou modo de economia. Consulte no painel do sistema a taxa de enlace negociada: ela não é a taxa útil garantida. Um teste de resposta ao próprio gateway, com o endereço mostrado nas configurações da conexão, ajuda a separar perda local de destino externo. Alguns equipamentos não respondem a esse teste, portanto a ausência de resposta não é prova isolada.</p>
+
+        <h2>Ajustes reversíveis e verificação</h2>
+        <p>Se o roteador oferece seleção automática de canal, registre a configuração antes de testar; evite mudar simultaneamente canal, largura e potência. Na banda de 2,4 GHz, paredes e vizinhos podem disputar tempo de transmissão; maior largura nem sempre ajuda. Em 5 GHz, aparelhos e obstáculos podem limitar cobertura. Bandas mais novas também dependem de suporte e condições locais. Use firmware oficial para a versão exata de hardware, conforme o fabricante. Para comparar, repita os testes de referência em condições semelhantes. Um repetidor com enlace ruim não cria capacidade; antes de comprar, avalie reposicionamento, retorno por cabo e número de usuários.</p>
+
+        <h2>Interprete um cenário de teste</h2>
+        <p>Imagine que o notebook obtém desempenho parecido no cabo e perto do roteador, mas a taxa cai muito em um cômodo. Antes de trocar plano, repita naquele ponto com outro notebook. Se os dois caírem, investigue o caminho sem fio; se apenas um cair, compare adaptadores e carga daquela máquina. Outro cenário: os quatro testes no cabo ficam bons pela manhã e lentos no horário de pico; registre a variação e encaminhe ao responsável, sem concluir que o equipamento está defeituoso. Não compare medições feitas enquanto outros usuários estão transferindo arquivos com medições numa rede ociosa.</p>
+
+        <h2>Decisão pela comparação A/B</h2>
+        <p>Em teste de canal, mantenha o mesmo aparelho e o mesmo local. Anote a configuração A, salve o resultado e compare com B, alterando só uma opção. Se a nova configuração reduzir o desempenho ou impedir clientes antigos de se conectar, restaure A. O número de redes vizinhas não revela sua utilização: um canal com menos redes pode estar ocupado por tráfego intenso ou interferência não Wi-Fi. Evite aplicar sugestões automáticas de aplicativos como se fossem diagnóstico completo.</p>
+
+        <h2>Quando parar e como decidir</h2>
+        <p>Pare se a alteração puder derrubar telefonia, câmeras, alarmes ou trabalho remoto ativo, se houver firmware do provedor bloqueado ou se você não tiver acesso administrativo autorizado e uma forma de voltar. Cheiro de queimado, superaquecimento fora do esperado ou fonte danificada exigem desligamento seguro. Encaminhe ao provedor os testes cabeados quando o gargalo também ocorrer no cabo; se o gargalo for local e persistir, leve ao responsável da rede os registros de horário, banda, aparelho e local, sem senhas. Não existe ganho de velocidade garantido por trocar o roteador.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>O teste cabeado sempre precisa bater exatamente o plano?</h3>
+        <p>Não. Equipamento, protocolo, servidor e condições do serviço afetam a medição. Compare várias amostras e consulte o provedor.</p>
+        <h3>Wi-Fi com todas as barras pode ser lento?</h3>
+        <p>Sim. O indicador não revela sozinho congestionamento, retransmissões, carga de outros clientes ou limitação do acesso.</p>
+        <h3>Trocar DNS aumenta a velocidade contratada?</h3>
+        <p>Não. Pode mudar o tempo de resolução de nomes, não a capacidade física de uma transferência já estabelecida.</p>
+        <h3>Devo restaurar o roteador de fábrica?</h3>
+        <p>Não como teste inicial. Isso pode remover credenciais, regras e parâmetros do provedor. Preserve configuração e procure suporte se necessário.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li>Coloque no centro da casa, não em um canto</li>
-          <li>Deixe em local alto (prateleira ou parede)</li>
-          <li>Evite colocar dentro de armários ou atrás de móveis</li>
-          <li>Mantenha longe de micro-ondas, telefones sem fio e outros equipamentos que causam interferência</li>
+          <li><Link to="/blog/como-melhorar-sinal-wifi-em-casa" className="text-accent">melhorar a cobertura da casa</Link></li>
+          <li><Link to="/blog/wifi-caindo-toda-hora" className="text-accent">diagnóstico de quedas</Link></li>
+          <li><Link to="/blog/como-mudar-nome-rede-wifi" className="text-accent">ajustes de nome de rede</Link></li>
         </ul>
-        
-        <h2>2. Escolha o Canal Certo</h2>
-        <p>Se muitos vizinhos usam o mesmo canal Wi-Fi, há congestionamento. Acesse as configurações do roteador e troque para um canal menos usado. Aplicativos como "WiFi Analyzer" ajudam a identificar o melhor canal.</p>
-        
-        <h2>3. Use a Frequência 5GHz</h2>
-        <p>Roteadores modernos oferecem duas frequências:</p>
+
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>2.4GHz:</strong> Alcança mais longe, mas é mais lenta e sofre mais interferência</li>
-          <li><strong>5GHz:</strong> Mais rápida, menos interferência, mas alcance menor</li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — Diagnóstico de conexão Wi-Fi no Windows</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/why-is-my-internet-connection-so-slow" target="_blank" rel="noopener noreferrer">Microsoft — Por que a conexão de Internet está lenta?</a></li>
+          <li><a href="https://www.tp-link.com/us/support/faq/3085/" target="_blank" rel="noopener noreferrer">TP-Link — Alteração dos ajustes sem fio em roteadores</a></li>
         </ul>
-        <p>Use 5GHz onde o sinal chega bem e 2.4GHz nos cômodos mais distantes.</p>
-        
-        <h2>4. Considere um Repetidor ou Mesh</h2>
-        <p>Se a casa é grande ou tem muitas paredes, um repetidor Wi-Fi ou sistema mesh pode ser necessário para cobrir todos os ambientes.</p>
-        
-        <h2>5. Atualize o Roteador</h2>
-        <p>Roteadores muito antigos podem não suportar velocidades altas ou ter tecnologia ultrapassada. Se seu roteador tem mais de 4-5 anos, considere trocar por um modelo mais moderno.</p>
-        
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Precisa de ajuda com a rede?</h3>
-          <p className="text-muted-foreground mb-0">Um técnico pode analisar a cobertura da sua casa, configurar o roteador corretamente e instalar equipamentos adicionais se necessário.</p>
-        </div>
+        <p>Crédito da fotografia: Hayden Schiff (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -3390,40 +3405,61 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "como-configurar-rede-wifi-empresarial": {
-    title: "Como configurar Wi-Fi empresarial: cobertura, segmentação e validação",
-    excerpt: "Planeje a rede sem fio por uso, cobertura e segurança; separe visitantes e equipamentos internos e valide a comunicação antes da entrega.",
+    title: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+    excerpt: "Planeje pontos de acesso, capacidade por área, autenticação, segmentação e testes de aceitação, com implantação em etapas e plano de retorno.",
     date: "2026-04-07",
-    readTime: "8 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Uma rede Wi-Fi empresarial precisa atender aos dispositivos de trabalho sem dar aos visitantes acesso aos sistemas internos. O planejamento deve considerar cobertura, capacidade, autenticação, segmentação e o modo como a equipe manterá a rede após a instalação. Não existe um número universal de pontos de acesso por empresa.</p>
-        <h2>1. Levante o que a rede precisa atender</h2>
-        <ul>
-          <li>Mapa do imóvel, obstáculos, pontos com cabo disponível e quantidade de dispositivos em uso simultâneo.</li>
-          <li>Aplicações sensíveis a atraso, como chamadas e videoconferências, e sistemas que precisam permanecer acessíveis mesmo em caso de falha da internet.</li>
-          <li>Equipamentos que não precisam receber acesso de visitantes, como impressoras internas, armazenamento e computadores administrativos.</li>
-        </ul>
-        <h2>2. Escolha a configuração por segmento</h2>
-        <p>Separe os dispositivos de uso interno e de visitantes com redes e regras de acesso apropriadas. Um nome de Wi-Fi diferente sozinho não comprova isolamento. Quando a infraestrutura tiver suporte a VLAN, confirme o mapeamento do SSID ao segmento, o DHCP e as regras do roteador ou firewall. Teste se visitantes alcançam somente os destinos permitidos.</p>
-        <h2>3. Configure autenticação e administração</h2>
-        <p>Use a versão de segurança compatível e mantida pelos equipamentos, preferindo WPA3 quando possível; avalie a compatibilidade de dispositivos que ainda utilizam WPA2. Proteja a administração com credenciais próprias, limite quem altera configurações e mantenha uma cópia da configuração antes de mudanças. Ocultar SSID não substitui controles de autenticação e acesso.</p>
-        <h2>4. Meça cobertura e capacidade, não apenas velocidade</h2>
-        <ol>
-          <li>Teste a conexão em cada área de trabalho com dispositivos representativos.</li>
-          <li>Compare chamadas e acesso aos sistemas em horários de utilização real, sem presumir que o teste ao lado do roteador representa toda a área.</li>
-          <li>Confira as regras de isolamento com um dispositivo de visitante e valide o acesso autorizado a recursos internos.</li>
-          <li>Documente a configuração aplicada, quem pode alterá-la e como voltar à versão anterior sem interromper toda a operação.</li>
-        </ol>
-        <p>Complementos: <Link to="/blog/como-proteger-rede-wifi-empresa" className="text-accent">proteção de rede Wi-Fi empresarial</Link>, <Link to="/blog/wifi-caindo-toda-hora" className="text-accent">diagnóstico de Wi-Fi instável</Link> e <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">configuração de roteador</Link>.</p>
+        <p className="lead">Uma rede empresarial é aprovada pelo funcionamento das aplicações nos locais e horários necessários, não pelo número de antenas nem por um teste de velocidade ao lado do roteador. A configuração precisa começar antes da ativação do primeiro AP: definir demanda, limites de acesso, capacidade de retorno por cabo, responsabilidade e critérios de aceite.</p>
+        <h2>Descubra quais aplicações devem funcionar</h2>
+        <p>Desenhe as áreas e liste quantidade de usuários e dispositivos simultâneos, tipos de aparelho, horários de pico, visitas e aplicações sensíveis a atraso. Um estoque com coletores tem exigências diferentes de sala de reunião com chamadas. Registre dependências de rede cabeada, internet e servidores locais. Identifique cabos, portas e orçamento PoE por switch e por AP no manual: nem toda porta fornece a potência exigida, e a soma de consumo pode exceder a capacidade do switch. Não dimensione por uma regra de AP por metro quadrado.</p>
+
+        <h2>Planeje a instalação e a capacidade</h2>
+        <p>Prefira retorno cabeado onde viável. Posicione APs para cobrir a área real, com medição nos locais de uso, considerando obstáculos, interferência e dispositivos. Defina potência e canais para não criar sobreposição excessiva; ensaie mudanças com um conjunto pequeno de APs, sem usar largura de canal máxima como padrão. Acompanhe utilização, falhas de associação e latência em horários representativos. O roaming depende também do cliente; um mesmo SSID não garante troca instantânea ou chamada sem interrupção.</p>
+
+        <h2>Desenhe perfis de acesso</h2>
+        <p>Separe estações internas, visitantes e dispositivos que não precisam se comunicar com os sistemas administrativos. Dê a cada segmento apenas os acessos necessários. Nos modelos que suportam mapeamento SSID/VLAN, confirme tags, DHCP, DNS e regras na camada de roteamento. Para credenciais individuais, considere autenticação empresarial conforme capacidade do AP, RADIUS, cliente e gestão de certificados. WPA3 é preferível quando compatível; não use WEP ou TKIP para acomodar um equipamento antigo. Não oculte SSID como substituto de proteção. Documente quem administra e como revogar acessos.</p>
+
+        <h2>Implante e defina condições de aceite</h2>
+        <p>Exporte a configuração e preserve canal administrativo independente antes de alterar uma rede ativa. Faça piloto por área em janela aprovada e mantenha um caminho de retorno. Teste com cliente representativo: ingresso na rede, obtenção de IP, DNS, navegação, acesso a aplicações autorizadas, chamadas durante deslocamento e utilização sob carga prevista. Para visitantes, confirme internet e ausência de acesso a um recurso interno de teste; não use dados ou dispositivos de terceiros. Teste também falha de um AP ou do enlace somente em laboratório ou janela autorizada, se o plano de continuidade exigir. Registre valores observados, horários e versões, sem capturar senhas.</p>
+
+        <h2>Monte um termo de aceite mensurável</h2>
+        <p>Defina com a equipe o que significa funcionar: nas salas onde há reunião, uma chamada de teste deve permanecer utilizável; no estoque, o terminal deve chegar ao aplicativo de teste durante deslocamento; na recepção, o visitante deve navegar sem alcançar recursos internos. Estabeleça limites conforme requisitos reais, não use números copiados de outra rede. Registre modelo do cliente, banda, ponto de acesso associado e condição do enlace. Se não for possível simular carga sem impacto, marque essa etapa como não validada e agende teste controlado. O piloto também deve incluir desligamento e inclusão de usuário autorizado sem divulgação da credencial de administração. Registre também o resultado do ingresso de um cliente recém-configurado e a revogação planejada de um perfil de teste.</p>
+
+        <h2>Teste de capacidade de uplink</h2>
+        <p>Um ponto de acesso pode apresentar ótimo sinal e entregar pouco tráfego se seu uplink estiver negociando abaixo da capacidade necessária ou se compartilhar um enlace sobrecarregado. Verifique estado e velocidade negociada da porta no switch autorizado, erros de interface e carga agregada em horários de teste. Compare a aplicação por conexão cabeada, quando possível. Não aumente potência nem instale mais APs para mascarar esse problema; uma alteração de rádio não aumenta a capacidade de um enlace cabeado saturado.</p>
+
+        <h2>Critérios para interromper e entregar</h2>
+        <p>Interrompa mudanças se o painel de gerência ficar inacessível, o acesso interno se cruzar com convidados, o PoE exceder capacidade, sistemas críticos perderem conexão ou a alteração não tiver retorno testado. Reverta o piloto conforme plano; não faça reset de todos os APs. Entregue inventário, mapa de cobertura medida, mapa de SSIDs e respectivas permissões, configuração protegida e responsável por mudanças. Falhas pendentes devem ficar explícitas. Não prometa cobertura perfeita ou percentual de disponibilidade sem medição adequada.</p>
+
         <h2>Perguntas frequentes</h2>
-        <h3>Outra senha de Wi-Fi já separa os visitantes?</h3>
-        <p>Não por si só. O isolamento depende da rede, do roteamento e das regras de acesso. Confirme por teste.</p>
-        <h3>Devo instalar mais pontos de acesso quando a rede fica lenta?</h3>
-        <p>Não automaticamente. Primeiro determine se existe problema de sinal, interferência, capacidade, cabeamento ou conexão de internet.</p>
-        <h3>Quando vale contratar uma avaliação?</h3>
-        <p>Quando a alteração pode interromper sistemas ou exige medição de cobertura e segmentação, consulte <Link to="/servicos/redes-e-wifi" className="text-accent">serviços de redes e Wi-Fi</Link> para definir o escopo antes da execução.</p>
-        <EditorialReferences slug="como-configurar-rede-wifi-empresarial" />
+        <h3>Quantos APs por escritório?</h3>
+        <p>Não existe número universal; depende da geometria, obstáculos, clientes simultâneos, aplicação e medições.</p>
+        <h3>Mesma senha para todos é suficiente?</h3>
+        <p>Não para gerência individual nem isolamento. Defina autenticação e revogação por necessidade e capacidade do equipamento.</p>
+        <h3>Mesh substitui cabeamento?</h3>
+        <p>Pode ajudar em locais sem cabo, mas o retorno sem fio disputa capacidade. Compare demanda e medições.</p>
+        <h3>Quando chamar um responsável de TI?</h3>
+        <p>Antes de qualquer mudança que possa afetar sistemas críticos ou que exija VLAN, certificados ou janela de manutenção.</p>
+
+        <h2>Guias complementares</h2>
+        <ul>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">segmentação por VLAN</Link></li>
+          <li><Link to="/blog/como-usar-rede-wifi-para-visitas" className="text-accent">rede de visitantes</Link></li>
+          <li><Link to="/blog/como-montar-rack-de-rede" className="text-accent">infraestrutura física</Link></li>
+        </ul>
+
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.tp-link.com/us/document/13229/" target="_blank" rel="noopener noreferrer">TP-Link — Diagnóstico de roaming em redes sem fio</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/vlan/configuration.html" target="_blank" rel="noopener noreferrer">Netgate — Configuração de VLAN no pfSense</a></li>
+          <li><a href="https://www.tp-link.com/br/support/faq/1561/" target="_blank" rel="noopener noreferrer">TP-Link — Rede de convidados em roteadores Wi-Fi</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/vlan/security.html" target="_blank" rel="noopener noreferrer">Netgate — VLANs e segurança</a></li>
+        </ul>
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -3498,98 +3534,59 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     ),
   },
   "como-crimpar-cabo-de-rede-rj45": {
-    title: "Como Crimpar Cabo de Rede RJ45: Padrão T568A e T568B",
-    excerpt: "Procedimento técnico completo para crimpar cabos de rede Cat5e e Cat6 com testagem.",
+    title: "Como crimpar cabo de rede RJ45: pinagem T568A, T568B e teste",
+    excerpt: "Veja a ordem dos oito pinos, compatibilidade do conector, preparação sem dano e a diferença entre continuidade, qualificação e certificação do cabeamento.",
     date: "2026-04-08",
-    readTime: "8 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
     content: (
       <>
-        <p className="lead">Crimpar cabos de rede é uma habilidade fundamental para qualquer técnico. Um cabo mal crimpado causa conexão intermitente, lentidão e perda de pacotes. Este guia cobre o procedimento correto com os padrões <strong>T568A e T568B</strong>.</p>
+        <p className="lead">O conector popularmente chamado de RJ45 em Ethernet de par trançado é um plugue modular de oito posições e oito contatos. Uma terminação pode passar em um teste de continuidade simples e ainda provocar erros de transmissão: por isso a ordem, a preservação dos pares e o teste adequado importam mais que a aparência.</p>
+        <h2>Escolha as peças pela ficha técnica</h2>
+        <p>Desconecte as duas pontas de switches, injetores PoE e dispositivos; não trabalhe em cabo energizado. Confirme categoria, bitola, condutor sólido ou flexível, blindagem e diâmetro do cabo com o modelo do plugue e alicate. Um plugue marcado Cat6 não é automaticamente compatível com todo cabo Cat6. Em instalação fixa, considere terminação de acordo com o sistema de cabeamento, normalmente em tomadas e patch panels, com cordões de fábrica para conexão de equipamentos. O limite habitual de canal de 100 metros pressupõe componentes e condições previstos na especificação; não significa 100 metros de cabo fixo mais cordões ilimitados.</p>
 
-        <h2>Material Necessário</h2>
+        <h2>Pinagem dos pinos 1 a 8</h2>
+        <p>Siga a numeração indicada no desenho do fabricante do plugue: observar pelo lado errado inverte a sequência. No T568A: 1 branco/verde, 2 verde, 3 branco/laranja, 4 azul, 5 branco/azul, 6 laranja, 7 branco/marrom, 8 marrom. No T568B: 1 branco/laranja, 2 laranja, 3 branco/verde, 4 azul, 5 branco/azul, 6 verde, 7 branco/marrom, 8 marrom. Use o mesmo esquema nas duas pontas de um cordão direto e respeite o padrão documentado no patch panel. Não adote crossover como solução de falha: equipamentos atuais muitas vezes negociam automaticamente, mas a compatibilidade deve ser confirmada.</p>
+
+        <h2>Prepare e termine com segurança</h2>
+        <p>Remova a capa externa somente no comprimento exigido pelo fabricante. Se houver marca de lâmina ou cobre exposto no condutor, corte e recomece. Mantenha os pares trançados até próximo do ponto de contato conforme instrução do modelo; não use comprimento universal de decapagem. Ordene os fios, alinhe e corte conforme o guia do plugue. Insira até o batente indicado, verificando todos os pinos e a capa sob o alívio de tração. Use o alicate compatível; para plugues passantes, confirme corte rente e ausência de pontas de cobre expostas. Não reutilize conector já crimpado. Proteja os olhos de fragmentos e descarte aparas.</p>
+
+        <h2>Teste antes de conectar ao equipamento</h2>
+        <p>Aplique teste de mapa de fios com ambas as extremidades livres. Verifique abertos, curto, reversão, cruzamento e pares divididos. Um split pair pode acender os LEDs de 1 a 8 em ordem mesmo usando fios de pares inadequados; prefira instrumento que identifique esse erro. Para instalação profissional, um relatório de certificação exige instrumento apropriado à categoria, adaptadores e limites corretos do link ou canal; LED verde e negociação de velocidade não equivalem a certificação. Depois, com equipamento autorizado, verifique enlace negociado e estabilidade. Se a negociação ficar abaixo do esperado, compare com cordão de referência e confira portas e documentação, não force o link.</p>
+
+        <h2>Diferencie tipos de instalação e resultado</h2>
+        <p>Para um cordão curto que liga computador à tomada, um patch cord de fábrica da categoria prevista costuma ser mais conveniente do que montar cada cabo. Para enlace fixo de sala a rack, os componentes e o instrumento devem corresponder ao tipo de enlace, não apenas ao número de pinos. Se houver conector blindado, siga o projeto de blindagem e equipotencialização; não improvise fio de aterramento. Um relatório útil registra se foi teste de mapa, qualificação de aplicação ou certificação e se todas as oito vias foram verificadas. Se você não possui o instrumento exigido, declare essa limitação.</p>
+
+        <h2>Diagnóstico por pares</h2>
+        <p>Se o enlace não sobe, teste o mapa sem energia nas duas pontas e compare o resultado com o padrão planejado. Um circuito aberto sugere ausência de contato ou condutor rompido; um curto sugere contato indevido entre pinos; continuidade em pares divididos exige recompor as cores e os pares físicos. Se a falha acompanhar o mesmo cordão de referência em portas conhecidas, retire o cordão de uso até nova terminação ou substituição. Se acompanhar uma porta, investigue a porta separadamente. Não force um conector que não encaixa.</p>
+
+        <h2>Limites de intervenção</h2>
+        <p>Pare diante de cabo desconhecido, condutor danificado, instalação próxima à rede elétrica, PoE sem identificação, blindagem aterrada sem projeto ou terminação em altura insegura. Não conecte plugues com contatos expostos. Identifique os cabos testados nas duas pontas e registre padrão, comprimento, instrumento e resultado. Não anuncie certificação se houve apenas teste de continuidade.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>T568B é mais rápido que T568A?</h3>
+        <p>Não. Em cordão direto com componentes equivalentes, a troca entre pares laranja e verde não determina velocidade.</p>
+        <h3>Oito LEDs acenderam; está certificado?</h3>
+        <p>Não. Continuidade não demonstra desempenho em frequência nem todos os defeitos de pares.</p>
+        <h3>Posso crimpar com o cabo no switch PoE?</h3>
+        <p>Não. Desconecte todas as fontes de alimentação e os equipamentos antes da terminação.</p>
+        <h3>Como proceder se só uma ponta está ruim?</h3>
+        <p>Identifique o esquema existente, troque a ponta defeituosa com peça compatível e repita o teste do conjunto.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Cabo UTP Cat5e ou Cat6</strong> (na metragem desejada, máximo 100m por trecho)</li>
-          <li><strong>Conectores RJ45</strong> (use Cat6 se o cabo for Cat6)</li>
-          <li><strong>Alicate de crimpagem RJ45</strong></li>
-          <li><strong>Decapador de cabo</strong> (ou estilete com cuidado)</li>
-          <li><strong>Testador de cabo de rede</strong></li>
+          <li><Link to="/blog/como-montar-rack-de-rede" className="text-accent">organização de patch panels e rack</Link></li>
+          <li><Link to="/blog/computador-nao-conecta-na-internet-por-cabo" className="text-accent">diagnóstico de Ethernet</Link></li>
+          <li><Link to="/blog/como-configurar-rede-wifi-empresarial" className="text-accent">infraestrutura para APs</Link></li>
         </ul>
 
-        <h2>Padrões de Cores</h2>
-        <h3>T568B (Mais Usado no Brasil)</h3>
-        <ol>
-          <li>Branco/Laranja</li>
-          <li>Laranja</li>
-          <li>Branco/Verde</li>
-          <li>Azul</li>
-          <li>Branco/Azul</li>
-          <li>Verde</li>
-          <li>Branco/Marrom</li>
-          <li>Marrom</li>
-        </ol>
-
-        <h3>T568A</h3>
-        <ol>
-          <li>Branco/Verde</li>
-          <li>Verde</li>
-          <li>Branco/Laranja</li>
-          <li>Azul</li>
-          <li>Branco/Azul</li>
-          <li>Laranja</li>
-          <li>Branco/Marrom</li>
-          <li>Marrom</li>
-        </ol>
-
-        <p><strong>Cabo direto (patch cable):</strong> Use o mesmo padrão nas duas pontas (B-B ou A-A).<br />
-        <strong>Cabo crossover:</strong> Use T568A em uma ponta e T568B na outra (raramente necessário hoje).</p>
-
-        <h2>Procedimento Passo a Passo</h2>
-
-        <h3>1. Decape o Cabo</h3>
-        <p>Remova cerca de <strong>3 cm da capa externa</strong>, tomando cuidado para não cortar os fios internos. Gire o decapador ao redor do cabo sem pressionar demais.</p>
-
-        <h3>2. Separe e Organize os Pares</h3>
-        <p>Destrança cada par e organize os 8 fios na ordem correta do padrão escolhido. Mantenha-os paralelos e retos — <strong>não cruze os fios</strong>.</p>
-
-        <h3>3. Corte Reto</h3>
-        <p>Com o alicate, corte os fios retos a aproximadamente <strong>12-14mm</strong> de comprimento. Todos devem ter o mesmo tamanho. A capa do cabo deve entrar pelo menos 5mm dentro do conector.</p>
-
-        <h3>4. Insira no Conector RJ45</h3>
-        <p>Segure o conector com a trava para baixo e o lado dos contatos de cobre para cima. Insira os fios mantendo a ordem. <strong>Empurre até que todos os fios toquem a parede frontal do conector</strong> — se algum ficar curto, não haverá contato.</p>
-
-        <h3>5. Crimpe</h3>
-        <p>Insira o conector no alicate de crimpagem e pressione com firmeza. Os pinos de cobre devem perfurar o isolamento de cada fio, criando contato elétrico.</p>
-
-        <h3>6. Teste</h3>
-        <p>Use o testador de cabo. Todos os 8 LEDs devem acender em sequência (1-8). Se algum não acender ou acender fora de ordem, recorte e refaça.</p>
-
-        <h2>Erros Comuns</h2>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>❌ Fios não encostam no fundo do conector</li>
-          <li>❌ Capa do cabo não entra no conector (cabo solto com o tempo)</li>
-          <li>❌ Ordem dos fios trocada</li>
-          <li>❌ Usar conector Cat5e em cabo Cat6 (diâmetro diferente)</li>
-          <li>❌ Decapar demais (fios expostos fora do conector)</li>
+          <li><a href="https://www.flukenetworks.com/knowledge-base/application-or-standards-articles-copper/differences-between-wiring-codes-t568a-vs" target="_blank" rel="noopener noreferrer">Fluke Networks — Diferenças entre T568A e T568B</a></li>
+          <li><a href="https://www.flukenetworks.com/knowledge-base/microscanner2/twisted-pair-test-results-microscanner2" target="_blank" rel="noopener noreferrer">Fluke Networks — Resultados de teste de pares trançados</a></li>
         </ul>
-
-        <h2>Cat5e vs Cat6: Qual Usar?</h2>
-        <ul>
-          <li><strong>Cat5e:</strong> Suporta até 1 Gbps, frequência de 100 MHz. Suficiente para 90% das instalações residenciais e pequenas empresas.</li>
-          <li><strong>Cat6:</strong> Suporta até 10 Gbps (em até 55m), frequência de 250 MHz. Recomendado para instalações novas e redes empresariais.</li>
-          <li><strong>Cat6a:</strong> 10 Gbps em até 100m. Para data centers e instalações de alta performance.</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Instalação de Rede em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Fazemos cabeamento estruturado, crimpagem, certificação e passagem de cabos em residências e empresas. atendimento sem compromisso.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/como-configurar-rede-wifi-empresarial" className="text-accent">Como configurar rede Wi-Fi empresarial</Link></li>
-          <li><Link to="/servicos/redes-e-wifi" className="text-accent">Redes e Wi-Fi</Link></li>
-        </ul>
+        <p>Crédito da fotografia: Pittigrilli / Zinnmann (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:RJ-45_Ethernet_socket_on_Lenovo_T410_Laptop.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -4298,128 +4295,60 @@ Description: Navegação web + DNS`}</code></pre>
   },
 
   "como-montar-rack-de-rede": {
-    title: "Como Montar um Rack de Rede Profissional: Guia Técnico Completo",
-    excerpt: "Escolha do rack, organização de cabos, patch panel, switch e ventilação.",
+    title: "Como montar rack de rede: dimensionamento, segurança e documentação",
+    excerpt: "Escolha o rack por peso, profundidade, unidades, ventilação e energia; organize patch panels e switches com identificação e critérios de aceite.",
     date: "2026-04-13",
-    readTime: "14 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Um rack de rede bem montado é a espinha dorsal de qualquer infraestrutura de TI profissional. Organização, ventilação e identificação corretas evitam problemas futuros e facilitam a manutenção. Neste guia, mostramos como montar um rack do zero seguindo as melhores práticas.</p>
+        <p className="lead">Montar um rack não consiste em preencher todos os espaços com equipamentos. É necessário sustentar a carga, manter os componentes acessíveis e refrigerados, separar energia e dados e permitir uma intervenção futura sem desconectar o cabo errado. Este roteiro trata de infraestrutura física sem trabalho elétrico energizado.</p>
+        <h2>Dimensione antes de adquirir</h2>
+        <p>Faça inventário de patch panels, switches, roteador, organizadores, bandejas, PDU e eventual nobreak. Anote dimensões, peso, requisitos de trilhos, montagem a dois ou quatro postes, raio de curvatura dos cabos e acesso traseiro. Uma unidade de rack (1U) representa cerca de 44,45 mm de altura; não resolve a profundidade ou a capacidade de carga. Reserve espaço de manutenção e expansão, sem sacrificar o fluxo de ar. Escolha rack de parede somente se o fabricante e a estrutura suportarem o conjunto, incluindo cabos e acessórios.</p>
 
-        <h2>1. Tipos de Rack</h2>
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>Tipo</th><th>Tamanho (U)</th><th>Ideal Para</th><th>Preço Médio</th></tr></thead>
-            <tbody>
-              <tr><td>Rack de parede (aberto)</td><td>5U - 12U</td><td>Escritórios pequenos, SOHO</td><td>R$ 200 - 600</td></tr>
-              <tr><td>Rack de parede (fechado)</td><td>6U - 18U</td><td>Escritórios médios, segurança física</td><td>R$ 400 - 1.200</td></tr>
-              <tr><td>Rack de piso (torre)</td><td>20U - 44U</td><td>Data centers, salas de TI</td><td>R$ 1.500 - 5.000</td></tr>
-              <tr><td>Rack aberto (two-post)</td><td>20U - 45U</td><td>Patch panels, switches leves</td><td>R$ 800 - 2.000</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>Regra prática:</strong> compre um rack com pelo menos 30% de espaço livre para expansão futura.</p>
+        <h2>Prepare ambiente e condições de trabalho</h2>
+        <p>Confirme área livre para abrir portas, ventilação, circulação e proteção contra água e poeira conforme ambiente. Verifique manual de instalação, estabilidade, piso ou fixação por profissional competente. Não ligue extensões em cascata; dimensionamento de circuito, aterramento, tomadas, alimentação elétrica e nobreak exigem avaliação de profissional habilitado quando aplicável. Some cargas pelas fichas técnicas e respeite limites de PDU, tomada e UPS. Planeje desligamento autorizado e identifique fontes redundantes: desligar uma tomada pode não desenergizar o conjunto.</p>
 
-        <h2>2. Componentes Essenciais</h2>
+        <h2>Monte de baixo para cima</h2>
+        <p>Com rack estabilizado, instale primeiro componentes pesados na parte inferior conforme os manuais. Use trilhos, suportes e fixadores do modelo; não improvise a sustentação pelo painel frontal. Evite retirar mais de um equipamento deslizante ao mesmo tempo e peça ajuda para cargas pesadas. Distribua patch panels e organizadores próximos aos switches para facilitar manutenção. Preserve o sentido previsto de circulação de ar de cada equipamento e não obstrua entradas ou saídas com cabos. Não use o rack como apoio de ferramentas nem como escada.</p>
+
+        <h2>Organize o cabeamento e registre</h2>
+        <p>Identifique cada cabo nas duas extremidades com código que a planilha de portas consiga localizar. Registre origem, destino, patch panel e porta do switch, sem deixar credenciais no mapa. Use comprimentos adequados, curvas suaves, organização sem esmagamento e alívio de tração. Para cabos de fibra, respeite o raio e não observe conectores ópticos; procedimentos de limpeza e inspeção exigem ferramentas apropriadas. Mantenha energia e dados nas passagens previstas pelo projeto. Não confunda cor do cordão com VLAN: a identificação lógica é independente.</p>
+
+        <h2>Exemplo de organização e plano de mudança</h2>
+        <p>Em um escritório, antes de remover uma ligação, fotografe apenas o rack sem dados pessoais visíveis e marque a porta com o código da tomada. Compare o mapa com os equipamentos ativos; um cabo sem etiqueta não deve ser removido por palpite. Se houver dois switches com links entre si, documente também esses uplinks e preserve a topologia autorizada durante a organização. Separe a atividade mecânica da alteração lógica: rearranjar um patch cord não autoriza mudar a VLAN daquela porta. Mantenha uma lista de pontos críticos, cabos de reposição compatíveis e o procedimento de retorno. Ao final, confirme que as estações e recursos críticos voltaram conforme o plano; se algum teste não pôde ser realizado, registre pendência em vez de presumir sucesso. Faça a conferência com o operador responsável pela rede, antes de encerrar a janela.</p>
+
+        <h2>Valide a dependência de energia</h2>
+        <p>Quando houver UPS, registre quais equipamentos devem continuar ativos e quais não devem ser ligados a ela. O consumo e autonomia dependem da carga, bateria e modelo; não estime por número de tomadas. Não faça simulação de queda de energia desconectando equipamento crítico em horário de trabalho. Planeje teste autorizado e controlado; mantenha instruções de desligamento e pessoa responsável. Verifique periódica e visualmente se filtros, passagens e ventiladores estão desobstruídos, sem desmontar fonte energizada.</p>
+
+        <h2>Faça aceite e interrompa riscos</h2>
+        <p>Antes de energizar, confira estabilidade, fixação, posição de trilhos, ausência de obstrução e identificação. Com o responsável, ligue em sequência aprovada e confira ventilação, alarmes, consumo e estado das portas; teste os pontos de rede com instrumento adequado. Registre o resultado real, inclusive pontos não testados. Pare se a montagem estiver inclinada, a parede não tiver capacidade comprovada, o circuito apresentar aquecimento, cheiro, cabo danificado, carga excedida ou se o trabalho exigir levantar peso sem equipamento e pessoal adequados. Não mova rack carregado sem procedimento do fabricante. Planeje correção e retorno para cada mudança em produção.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Rack de 12U sempre serve para empresa pequena?</h3>
+        <p>Não. Profundidade, carga, ventilação e manutenção podem inviabilizar mesmo com altura disponível.</p>
+        <h3>Posso colocar nobreak no topo?</h3>
+        <p>Siga manual e capacidade dos trilhos; equipamentos pesados normalmente devem ficar embaixo para reduzir tombamento.</p>
+        <h3>LED de link comprova cabeamento certificado?</h3>
+        <p>Não. Guarde relatório de certificação específico quando esse for requisito.</p>
+        <h3>Quando chamar profissional?</h3>
+        <p>Fixação estrutural, circuito elétrico, aterramento, carga excessiva e migração crítica devem ser avaliados por pessoal competente.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Patch Panel (24 ou 48 portas)</strong> — centraliza todas as conexões de cabeamento estruturado</li>
-          <li><strong>Switch gerenciável</strong> — distribui a rede com VLANs e QoS</li>
-          <li><strong>Organizador de cabos (1U)</strong> — mantém cabos alinhados entre patch panel e switch</li>
-          <li><strong>Régua de energia (PDU)</strong> — alimentação com proteção contra surtos</li>
-          <li><strong>Nobreak (UPS)</strong> — autonomia em caso de queda de energia</li>
-          <li><strong>Bandeja para equipamentos</strong> — suporte para modem, roteador, firewall</li>
-          <li><strong>Ventilador de teto</strong> — exaustão do ar quente acumulado</li>
-          <li><strong>Kit de parafusos e porcas gaiola</strong> — fixação dos equipamentos</li>
+          <li><Link to="/blog/como-crimpar-cabo-de-rede-rj45" className="text-accent">terminação e testes de cabo</Link></li>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">mapa lógico de portas</Link></li>
+          <li><Link to="/blog/como-configurar-rede-wifi-empresarial" className="text-accent">projeto de APs</Link></li>
         </ul>
 
-        <h2>3. Planejamento da Distribuição (Layout)</h2>
-        <p>A ordem dos equipamentos no rack segue uma lógica de peso e fluxo de ar:</p>
-        <ol>
-          <li><strong>Topo:</strong> Patch panel + organizador de cabos (cabos sobem)</li>
-          <li><strong>Meio-superior:</strong> Switches e firewall (equipamentos ativos leves)</li>
-          <li><strong>Meio:</strong> Servidores (se houver)</li>
-          <li><strong>Base:</strong> Nobreak e PDU (equipamentos pesados embaixo)</li>
-          <li><strong>Teto do rack:</strong> Ventiladores de exaustão</li>
-        </ol>
-        <p>Deixe 1U de espaço vazio entre grupos de equipamentos para circulação de ar.</p>
-
-        <h2>4. Cabeamento Estruturado</h2>
-        <h3>Padrão de Cores (TIA/EIA-568)</h3>
-        <p>Use o padrão <strong>T568B</strong> (mais comum no Brasil):</p>
-        <pre><code>{`Pino 1: Branco-Laranja
-Pino 2: Laranja
-Pino 3: Branco-Verde
-Pino 4: Azul
-Pino 5: Branco-Azul
-Pino 6: Verde
-Pino 7: Branco-Marrom
-Pino 8: Marrom`}</code></pre>
-
-        <h3>Categorias de Cabo</h3>
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>Categoria</th><th>Velocidade</th><th>Distância Máx.</th><th>Uso Recomendado</th></tr></thead>
-            <tbody>
-              <tr><td>Cat5e</td><td>1 Gbps</td><td>100m</td><td>Escritórios básicos</td></tr>
-              <tr><td>Cat6</td><td>10 Gbps (até 55m)</td><td>100m (1G)</td><td>Empresas, CFTV IP</td></tr>
-              <tr><td>Cat6a</td><td>10 Gbps</td><td>100m</td><td>Data centers, alta performance</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>5. Montagem Passo a Passo</h2>
-        <ol>
-          <li><strong>Fixe o rack</strong> — em parede (use buchas metálicas para concreto) ou posicione no piso com nivelamento</li>
-          <li><strong>Instale a PDU</strong> na lateral ou na base do rack</li>
-          <li><strong>Monte o patch panel</strong> — conecte os cabos que vêm dos pontos de rede usando ferramenta de impacto (punch-down)</li>
-          <li><strong>Instale o organizador de cabos</strong> logo abaixo do patch panel</li>
-          <li><strong>Posicione o switch</strong> — conecte patch cords do patch panel ao switch</li>
-          <li><strong>Adicione bandeja</strong> para modem/roteador/firewall</li>
-          <li><strong>Instale ventiladores</strong> no topo do rack</li>
-          <li><strong>Posicione o nobreak</strong> na base</li>
-          <li><strong>Organize os cabos</strong> — use velcro (nunca abraçadeiras plásticas que apertam os cabos)</li>
-          <li><strong>Identifique tudo</strong> — etiquetas em cada cabo, porta do patch panel e porta do switch</li>
-        </ol>
-
-        <h2>6. Identificação e Documentação</h2>
-        <p>Um rack sem identificação é uma bomba-relógio. Padrão de etiquetagem recomendado:</p>
-        <pre><code>{`Formato: ANDAR-SALA-PONTO
-Exemplo: 2F-RH-P01 = 2º andar, sala RH, ponto 01
-
-Patch Panel porta 01 → Switch porta 01 → Ponto 2F-RH-P01
-Patch Panel porta 02 → Switch porta 02 → Ponto 2F-RH-P02`}</code></pre>
-        <p>Mantenha um mapa de portas atualizado em planilha ou sistema de documentação.</p>
-
-        <h2>7. Ventilação e Temperatura</h2>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Temperatura ideal: <strong>18-27°C</strong> (ASHRAE recomendação)</li>
-          <li>Fluxo de ar: <strong>frente para trás</strong> (cold aisle / hot aisle em data centers)</li>
-          <li>Monitore com sensor de temperatura (disponível em switches gerenciáveis ou sensores USB)</li>
-          <li>Em racks fechados, ventiladores de exaustão no topo são obrigatórios</li>
+          <li><a href="https://www.dell.com/support/manuals/en-us/networking-s5248f-on/s5200-on_install_pub/rack-or-cabinet-hardware-installation?guid=guid-3c5782a9-ef4f-4623-83e3-8b1689f38e88&amp;lang=en-us" target="_blank" rel="noopener noreferrer">Dell — Instalação em rack ou gabinete PowerSwitch</a></li>
+          <li><a href="https://www.dell.com/support/manuals/en-us/dd-os-8.0/dd_p_8.0_spec_guide/rack-system-safety?guid=guid-b1b6d677-c61e-4d81-a505-864338d7c77c&amp;lang=en-us" target="_blank" rel="noopener noreferrer">Dell — Segurança de sistemas de rack</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/recipes/switch-vlan-configuration.html" target="_blank" rel="noopener noreferrer">Netgate — Configuração de switches com VLAN</a></li>
         </ul>
-
-        <h2>8. Testes Pós-Montagem</h2>
-        <ul>
-          <li>✅ Teste de continuidade em todos os pontos com <strong>testador de cabos</strong></li>
-          <li>✅ Certificação de cabos com <strong>Fluke</strong> ou similar (para garantias)</li>
-          <li>✅ Teste de velocidade em cada ponto (iperf3 entre estações)</li>
-          <li>✅ Verificação de energia — nobreak segurando a carga estimada</li>
-          <li>✅ Documentação fotográfica do rack montado</li>
-        </ul>
-
-        <h2>9. Erros Comuns a Evitar</h2>
-        <ul>
-          <li>❌ Usar abraçadeiras de nylon que esmagam os cabos</li>
-          <li>❌ Não deixar folga nos cabos (dificulta manutenção)</li>
-          <li>❌ Misturar cabos de energia com cabos de dados no mesmo caminho</li>
-          <li>❌ Não identificar cabos e portas</li>
-          <li>❌ Rack sem ventilação em ambiente fechado</li>
-          <li>❌ Comprar rack sem espaço para expansão</li>
-        </ul>
-
-        <h2>Montagem Profissional de Rack em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> realiza montagem de rack, cabeamento estruturado e certificação de pontos de rede para empresas em Curitiba e região metropolitana. Garantimos organização, documentação e testes completos.</p>
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -6500,127 +6429,60 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-configurar-vlan-rede-corporativa": {
-    title: "Como Configurar VLAN em Rede Corporativa: Guia Profissional",
-    excerpt: "Segmentação de rede com VLAN: configuração em switches gerenciáveis, trunking e roteamento entre VLANs.",
+    title: "Como configurar VLAN em rede corporativa: portas, DHCP, regras e testes",
+    excerpt: "Monte uma segmentação verificável com IDs, portas access e trunk, endereçamento, roteamento e matriz de permissões, mantendo acesso administrativo e rollback.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "5 min",
     category: "Segurança e Redes",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Segurança digital deixou de ser problema só de grandes corporações. Em 2026, ataques cibernéticos atingem desde pessoas comuns até pequenas empresas em Curitiba todos os dias. Este guia técnico mostra como configurar vlan em rede corporativa de forma profissional e eficaz.</p>
+        <p className="lead">VLAN separa domínios de camada 2 em uma infraestrutura compatível. Não é criptografia, não autentica usuários e não impede comunicação roteada quando o firewall permite. O objetivo é separar tráfego de funcionários, convidados, dispositivos e administração de acordo com uma política explícita e verificável, em laboratório próprio antes de aplicar em rede autorizada.</p>
+        <h2>Desenhe a matriz antes de alterar portas</h2>
+        <p>Crie uma tabela com ID, nome, rede IP, gateway, DHCP, portas e destinos permitidos para cada segmento. Em um laboratório didático, por exemplo, defina VLAN 10 para postos de trabalho e VLAN 20 para convidados, usando sub-redes distintas sem sobreposição; não reproduza esses IDs ou endereços automaticamente em rede existente. Defina se cada segmento precisa de internet, DNS, impressão ou aplicações internas. Administração do switch e firewall deve ter acesso restrito. Faça backup da configuração, registre acesso local fora do caminho que será alterado e obtenha janela e autorização.</p>
 
-        <h2>Cenário de Ameaças em 2026</h2>
-        <p>O custo médio de um incidente de segurança para pequenas empresas brasileiras passou de R$ 80 mil em 2025, segundo levantamentos do setor. Os ataques mais comuns que vemos no atendimento técnico em Curitiba:</p>
+        <h2>Configure os equipamentos em uma bancada isolada</h2>
+        <p>No switch gerenciável, crie os IDs pretendidos. Porta de acesso recebe quadros sem tag do cliente e os associa ao PVID correspondente; na porta para o roteador ou outro switch, permita somente VLANs necessárias com tags 802.1Q conforme documentação. Confirme política de tráfego sem tag e VLAN nativa nas duas extremidades; divergências produzem comportamento inesperado ou vazamento. Um AP com múltiplos SSIDs pode precisar transportar VLANs tagged, mas o modo de gerência e SSID dependem do modelo. Não altere a porta usada para administrar o switch sem acesso alternativo.</p>
+
+        <h2>Prepare as interfaces de camada 3</h2>
+        <p>No roteador/firewall compatível, assinale as interfaces lógicas às VLANs, atribua gateways e habilite DHCP onde previsto. Um endereço recebido corretamente não prova que os acessos estão seguros. Em pfSense, por exemplo, interfaces virtuais precisam de configuração e regras explícitas; adapte procedimentos à versão do produto. Defina regras com menor privilégio: permita serviços necessários e bloqueie o restante, inclusive acesso à gerência por hóspedes. Não use regra ampla para qualquer destino só para fazer o teste funcionar. Considere IPv6, DNS e serviços de descoberta quando presentes; o bloqueio de IPv4 não garante separação de IPv6.</p>
+
+        <h2>Valide uma matriz de teste não invasiva</h2>
+        <p>Com dois clientes de laboratório sob seu controle e destinos de teste, confira VLAN/porta, endereço, máscara, gateway, resolução, internet permitida e recurso permitido. Depois tente acessar apenas o recurso de teste que deve ficar bloqueado usando operação normal de cliente, sem varredura ou tentativa de credencial. Valide separadamente o acesso de gerência e a regra de convidados. Observe logs para confirmar a decisão de firewall. Se o resultado divergir, confira PVID, tags, interface, tabela de rotas, DHCP e ordem das regras. Uma resposta negativa de ping isoladamente não demonstra isolamento, pois um host pode não responder a ICMP.</p>
+
+        <h2>Exemplo de matriz de autorização</h2>
+        <p>Uma matriz mínima de laboratório pode dizer que a estação de trabalho acessa a aplicação de teste e o DNS previsto, mas o visitante só alcança a internet e os serviços de infraestrutura expressamente autorizados. O administrador utiliza um caminho restrito; nenhuma das redes de usuários deve alcançar o painel sem a autorização correspondente. Registre para cada par origem/destino o resultado esperado e o observado, incluindo testes negativos. Se uma exceção for necessária, delimite serviço, endereço e tempo, documente a justificativa e reexecute os testes de separação. Não use descoberta automática ou ausência de respostas como única evidência.</p>
+
+        <h2>Diagnostique DHCP e roteamento separadamente</h2>
+        <p>Se o cliente recebe endereço automático fora da sub-rede esperada, compare o PVID e o servidor DHCP previsto; não configure IP manual aleatório para esconder a falha. Se recebe endereço correto mas não resolve nomes, investigue DNS; se resolve mas não chega ao destino permitido, confira rota e regra. Só altere um ponto por vez. Preserve registro antes e depois, e teste novamente as negações: corrigir conectividade não pode liberar comunicação que a matriz proíbe.</p>
+
+        <h2>Migre em etapas e preserve retorno</h2>
+        <p>Registre configuração e matriz aprovada. Aplique por grupo piloto em janela autorizada; compare resultados com os do laboratório. Pare imediatamente se um segmento acessar dados proibidos, se houver perda de gerência, endereçamento conflitante, falha de voz ou interrupção de serviços essenciais. Reverta a configuração daquele grupo, não restaure equipamentos aleatoriamente. Entregue documentação de VLANs, portas, regras, dependências, responsáveis e revisão periódica, sem divulgar endereços e credenciais privados.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Switch comum cria VLAN?</h3>
+        <p>Não configure segmentação 802.1Q gerenciável em equipamento que não suporta o recurso.</p>
+        <h3>VLAN bloqueia automaticamente comunicação?</h3>
+        <p>Não. A política inter-VLAN depende do roteamento e firewall, e a separação depende da implantação correta.</p>
+        <h3>Posso usar a VLAN padrão para tudo?</h3>
+        <p>Não como estratégia de isolamento. Defina funções e comportamento de tráfego sem tag com base no fabricante.</p>
+        <h3>Preciso testar antes de migrar?</h3>
+        <p>Sim: valide configurações e matriz de acessos em laboratório e preserve um canal de retorno.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Ransomware</strong> — criptografia dos arquivos e cobrança de resgate (R$ 5 mil a R$ 500 mil)</li>
-          <li><strong>Phishing direcionado</strong> — e-mails personalizados que enganam até usuários experientes</li>
-          <li><strong>Engenharia social</strong> — ligações se passando por banco, suporte técnico ou parceiro</li>
-          <li><strong>Invasão por credenciais vazadas</strong> — senhas reutilizadas em sites comprometidos</li>
-          <li><strong>Ataques a roteadores domésticos</strong> — captura de tráfego e redirecionamento DNS</li>
-          <li><strong>Sequestro de WhatsApp Business</strong> — uso da conta para golpes contra clientes</li>
+          <li><Link to="/blog/como-configurar-rede-wifi-empresarial" className="text-accent">projeto de Wi-Fi empresarial</Link></li>
+          <li><Link to="/blog/como-usar-rede-wifi-para-visitas" className="text-accent">separação de visitantes</Link></li>
+          <li><Link to="/blog/como-detectar-invasao-rede" className="text-accent">monitoramento e investigação</Link></li>
         </ul>
 
-        <h2>Princípios Fundamentais de Segurança</h2>
-        <p>Antes de ferramentas e configurações, internalize os princípios. Eles guiam toda decisão de segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Defesa em profundidade</strong> — múltiplas camadas, nunca dependa de uma única proteção</li>
-          <li><strong>Princípio do menor privilégio</strong> — cada usuário e processo só tem acesso ao mínimo necessário</li>
-          <li><strong>Zero Trust</strong> — nunca confie automaticamente, verifique sempre, mesmo dentro da rede</li>
-          <li><strong>Segregação de funções</strong> — quem aprova não é quem executa, quem audita não é quem opera</li>
-          <li><strong>Backup imune</strong> — pelo menos uma cópia offline ou imutável, fora do alcance de ransomware</li>
-          <li><strong>Atualização contínua</strong> — vulnerabilidades conhecidas são as mais exploradas</li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/vlan/configuration.html" target="_blank" rel="noopener noreferrer">Netgate — Configuração de VLAN no pfSense</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/recipes/switch-vlan-configuration.html" target="_blank" rel="noopener noreferrer">Netgate — Configuração de switches com VLAN</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/vlan/security.html" target="_blank" rel="noopener noreferrer">Netgate — VLANs e segurança</a></li>
         </ul>
-
-        <h2>Avaliação de Riscos Inicial</h2>
-        <p>Não é possível proteger o que você não conhece. O primeiro passo é mapear sua infraestrutura.</p>
-        <p>Faça um inventário completo:</p>
-        <ul>
-          <li>Quais dispositivos estão conectados à rede (computadores, celulares, IoT, impressoras)</li>
-          <li>Quais sistemas e aplicativos são usados (sistemas internos, SaaS, e-mail)</li>
-          <li>Quais dados são tratados (cadastros, financeiro, saúde, propriedade intelectual)</li>
-          <li>Quem tem acesso a quê (usuários, fornecedores, parceiros)</li>
-          <li>Onde estão os backups e qual a frequência</li>
-          <li>Quais ferramentas de segurança já estão em uso</li>
-        </ul>
-        <p>Esse mapeamento revela vulnerabilidades óbvias que muitas vezes passam despercebidas — como aquela impressora que ninguém mais usa mas continua acessível pela rede.</p>
-
-        <h2>Configuração Técnica Recomendada</h2>
-        <p>Com o mapeamento em mãos, parta para a configuração técnica. As recomendações abaixo são baseline mínimo para qualquer ambiente profissional.</p>
-        <ul>
-          <li><strong>Firewall configurado</strong> — bloqueia portas não usadas, limita acesso externo a serviços essenciais</li>
-          <li><strong>Antivírus em todos os endpoints</strong> — Bitdefender, ESET ou Kaspersky em versão corporativa</li>
-          <li><strong>Patch management</strong> — atualizações de SO e aplicativos aplicadas em até 30 dias da liberação</li>
-          <li><strong>EDR (Endpoint Detection and Response)</strong> — para detectar ataques que escapam do antivírus tradicional</li>
-          <li><strong>VPN para acesso remoto</strong> — nada de RDP exposto direto na internet</li>
-          <li><strong>2FA em todos os serviços críticos</strong> — e-mail, ERP, painel administrativo, redes sociais corporativas</li>
-          <li><strong>Logs centralizados</strong> — pelo menos 90 dias de retenção para investigação de incidentes</li>
-        </ul>
-
-        <h2>Procedimento Detalhado de Implementação</h2>
-        <p>Vamos ao passo a passo prático. Adapte ao seu ambiente, mas siga a ordem — pular etapas deixa brechas.</p>
-        <ol>
-          <li><strong>Inventário e classificação</strong> — saiba o que precisa proteger e qual a criticidade de cada ativo</li>
-          <li><strong>Hardening de senhas</strong> — gerenciador de senhas (Bitwarden, 1Password) para todos os usuários</li>
-          <li><strong>2FA universal</strong> — comece pelo e-mail (porta de entrada para tudo), depois bancos, redes sociais e sistemas internos</li>
-          <li><strong>Firewall e segmentação</strong> — separe rede de visitantes, IoT e produção</li>
-          <li><strong>Backup 3-2-1</strong> — 3 cópias, 2 mídias diferentes, 1 offsite</li>
-          <li><strong>Atualizações automáticas</strong> — configure janela de manutenção e aplique patches</li>
-          <li><strong>Treinamento de usuários</strong> — phishing é o vetor #1, e usuário treinado é a melhor defesa</li>
-          <li><strong>Monitoramento contínuo</strong> — logs revisados periodicamente, alertas configurados para anomalias</li>
-          <li><strong>Plano de resposta a incidentes</strong> — quem chamar, o que fazer, como comunicar quando algo der errado</li>
-          <li><strong>Auditoria periódica</strong> — pentest anual e revisão de configurações trimestral</li>
-        </ol>
-
-        <h2>Ferramentas Recomendadas</h2>
-        <p>Mercado de segurança tem centenas de ferramentas. Para o cenário típico de SMB em Curitiba, essa stack cobre o essencial:</p>
-        <ul>
-          <li><strong>Bitdefender GravityZone</strong> ou <strong>ESET Protect</strong> — antivírus + EDR centralizado</li>
-          <li><strong>pfSense</strong> ou <strong>OPNsense</strong> — firewall corporativo open source</li>
-          <li><strong>Bitwarden Business</strong> — gerenciador de senhas com SSO e auditoria</li>
-          <li><strong>Veeam Backup</strong> ou <strong>Acronis</strong> — backup empresarial com replicação</li>
-          <li><strong>Wazuh</strong> — SIEM open source para correlação de logs</li>
-          <li><strong>Cloudflare</strong> — proteção DDoS e WAF para sites e aplicações</li>
-          <li><strong>YubiKey</strong> ou <strong>Authy</strong> — 2FA físico e em apps</li>
-        </ul>
-
-        <h2>Erros Comuns Que Geram Vulnerabilidade</h2>
-        <p>Os ataques bem-sucedidos quase sempre exploram falhas conhecidas e evitáveis.</p>
-        <ul>
-          <li><strong>Senha "12345678"</strong> ou similar em conta administrativa</li>
-          <li><strong>Reutilizar senha</strong> entre serviços pessoais e corporativos</li>
-          <li><strong>Adiar atualizações</strong> de SO e aplicativos por meses ou anos</li>
-          <li><strong>Antivírus expirado</strong> sem que o usuário perceba</li>
-          <li><strong>Backup que nunca é testado</strong> — descobrir que não funciona depois do incidente</li>
-          <li><strong>Compartilhar credenciais</strong> entre funcionários por WhatsApp</li>
-          <li><strong>Acesso remoto direto via RDP</strong> sem VPN</li>
-          <li><strong>Wi-Fi corporativo</strong> com senha conhecida por todos os funcionários, terceiros e clientes</li>
-        </ul>
-
-        <h2>Resposta a Incidentes</h2>
-        <p>Cedo ou tarde, algo vai dar errado. Ter um plano definido é diferença entre incidente controlado e desastre.</p>
-        <ol>
-          <li><strong>Detecção</strong> — usuário relata, alerta de monitoramento dispara, antivírus bloqueia</li>
-          <li><strong>Contenção</strong> — desconectar máquinas afetadas da rede imediatamente</li>
-          <li><strong>Erradicação</strong> — remover malware, fechar vetor de entrada, trocar credenciais comprometidas</li>
-          <li><strong>Recuperação</strong> — restaurar de backup limpo, validar integridade antes de voltar à produção</li>
-          <li><strong>Lições aprendidas</strong> — documentar o que aconteceu, ajustar processos para evitar recorrência</li>
-        </ol>
-        <p><strong>Nunca pague resgate de ransomware sem consultar especialista.</strong> Pagar não garante recuperação dos dados e marca sua empresa como alvo fácil para futuras extorsões.</p>
-
-        <h2>Conformidade e LGPD</h2>
-        <p>Empresas que tratam dados pessoais têm obrigações legais. A LGPD não é opcional, e multas chegam a 2% do faturamento limitado a R$ 50 milhões por infração.</p>
-        <ul>
-          <li><strong>Mapeamento de dados pessoais</strong> coletados e tratados</li>
-          <li><strong>Base legal documentada</strong> para cada tratamento</li>
-          <li><strong>Política de privacidade</strong> clara e acessível</li>
-          <li><strong>Encarregado de proteção de dados</strong> (DPO) designado</li>
-          <li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>
-          <li><strong>Direitos dos titulares</strong> implementados (acesso, correção, exclusão)</li>
-        </ul>
-
-        <h2>Suporte em Segurança em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece consultoria e implementação de segurança digital para empresas em Curitiba e região metropolitana. Auditoria, hardening, configuração de firewall, implementação de backup, treinamento de usuários e resposta a incidentes. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande com técnicos certificados em segurança ofensiva e defensiva.</p>
-
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -8485,41 +8347,60 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-usar-rede-wifi-para-visitas": {
-    title: "Como Criar Rede Wi-Fi de Visitantes: Proteja Sua Senha Principal (2026)",
-    excerpt: "Aprenda como criar uma rede Wi-Fi separada para visitas em qualquer roteador, sem dar a senha principal. Configuração ajudada em Curitiba.",
+    title: "Como criar Wi-Fi de visitantes e confirmar isolamento da rede principal",
+    excerpt: "Configure um SSID de convidados com senha própria, valide internet e bloqueio de recursos privados, compartilhe com segurança e saiba quando o roteador não suporta a separação.",
     date: "2026-04-29",
     readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
     content: (
       <>
-        <p className="lead">Dar a senha do seu Wi-Fi para todo mundo é arriscado: uma vez que a senha vaza, qualquer um pode usar. A solução é criar uma rede de visitas (Guest Network).</p>
+        <p className="lead">Uma rede de convidados oferece acesso à internet sem entregar a credencial principal. Para proteger computadores, impressoras e armazenamento, porém, ela precisa separar o tráfego dos visitantes da rede interna. Um segundo nome de rede apenas identifica outra associação Wi-Fi; não comprova isolamento.</p>
+        <h2>Descubra o que o roteador realmente oferece</h2>
+        <p>Identifique fabricante, modelo, revisão de hardware e firmware. Consulte manual ou aplicativo oficial para localizar a área de rede de convidados; em roteadores fornecidos pelo provedor, algumas funções podem ser limitadas pelo contrato ou firmware. O endereço administrativo não é universal: consulte a etiqueta, documentação ou gateway exibido pelo aparelho. Acesse apenas seu próprio roteador ou equipamento que você está autorizado a administrar, de preferência a partir de um dispositivo confiável já conectado. Não digite credencial administrativa em páginas sugeridas por anúncios ou pesquisas.</p>
 
-        <h2>Vantagens da Rede de Visitas</h2>
+        <h2>Prepare e configure</h2>
+        <p>Antes de mudar, anote SSIDs atuais, separação de bandas, recursos dependentes e configuração de convidados; exporte uma cópia protegida se o equipamento permitir. No menu Guest Network, Wi-Fi de convidados ou equivalente, ative a função, escolha nome que não revele endereço ou dados familiares e senha única, longa e diferente da principal. Use WPA2 com AES ou WPA3 conforme suporte; não use rede aberta por conveniência. A lista de opções depende do modelo, inclusive limite de tempo e velocidade. Não altere o SSID principal para habilitar convidados. Desative acesso de visitantes à rede local quando essa opção existir; avalie isolamento entre os próprios convidados se não precisarem se comunicar.</p>
+
+        <h2>Teste se a separação funciona</h2>
+        <p>Com um aparelho seu de teste, desconecte a rede principal e conecte somente ao SSID de convidados. Confira endereço recebido, resolução de nomes e acesso a um site conhecido. Em seguida tente abrir apenas um recurso interno de teste sob seu controle e o painel administrativo do roteador, sem tentar adivinhar senha; eles não devem estar acessíveis quando a política é somente internet. Confirme que um dispositivo da rede principal continua funcionando. Não teste recursos de vizinhos, escritórios próximos ou convidados. Uma impressora não aparecer na descoberta automática não prova bloqueio de tráfego roteado; teste o destino explícito de teste e consulte a documentação para IPv6 e equipamentos mesh.</p>
+
+        <h2>Compartilhe sem distribuir a credencial principal</h2>
+        <p>Em celulares que oferecem compartilhamento por QR, confirme que a rede selecionada é a de visitas. Trate o código como uma credencial: quem o fotografa pode guardar acesso. Não publique a imagem em redes sociais, não use QR de administração e não reutilize senha em contas pessoais. Troque a credencial de convidados quando necessário e, se o modelo oferecer, defina períodos em que a rede permanece habilitada. Controle o uso para que uma transferência de visitante não prejudique aplicações críticas.</p>
+
+        <h2>Exemplo de aceite doméstico</h2>
+        <p>Antes de entregar a senha aos convidados, registre quatro verificações: o aparelho de teste navega, não abre um recurso privado autorizado de teste, não alcança a tela de administração e o computador principal mantém o acesso normal. Repita se o aparelho mudar do roteador para um nó mesh, pois a política pode depender da maneira como a rede foi implementada. Caso o fabricante ofereça exceções para compartilhar impressora ou outros dispositivos, avalie o risco e limite ao recurso necessário; não use uma opção de liberar toda a LAN sem entender o efeito. Desligue a rede quando não precisar dela, se isso fizer sentido para sua casa.</p>
+
+        <h2>Quando a topologia tem dois equipamentos</h2>
+        <p>Se o Wi-Fi é distribuído por modem roteador e AP extra, descubra qual equipamento fornece DHCP e onde o isolamento realmente acontece. Uma função de convidados pode operar de modo diferente em bridge ou modo AP, dependendo do fabricante. Consulte o manual daquela versão e não conecte um segundo roteador com ajustes aleatórios para obter separação. Se um dispositivo interno aparece acessível mesmo com opção de isolamento marcada, trate o resultado como falha e procure o responsável pela configuração.</p>
+
+        <h2>Quando interromper ou solicitar ajuda</h2>
+        <p>Pare se o SSID de visitantes alcançar seu armazenamento, câmeras, automação ou painel; desative somente a rede recém-criada até corrigir. Se o roteador não oferecer isolamento verificável, não trate outro nome como proteção. Um equipamento adicional pode exigir segmentação e roteamento por pessoa competente. Não faça restauração de fábrica por tentativa, sobretudo em roteador fornecido pelo provedor. Preserve configuração principal e use o suporte autorizado.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Visitantes podem usar Chromecast?</h3>
+        <p>Se a rede convidada estiver isolada, pode não funcionar. Não abra acesso a toda a rede apenas para esse recurso.</p>
+        <h3>Preciso alterar minha senha principal também?</h3>
+        <p>Só se estiver compartilhada ou comprometida; a rede convidada deve ter credencial independente.</p>
+        <h3>Uma rede sem senha é adequada?</h3>
+        <p>Não como opção doméstica padrão. Use autenticação compatível, senha própria e isolamento.</p>
+        <h3>Por que a internet funciona, mas a impressora não?</h3>
+        <p>Pode ser efeito esperado do isolamento. Confira a política antes de autorizar exceção.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li>Senha separada — pode trocar quando quiser sem afetar sua casa</li>
-          <li>Visitas não acessam seus computadores nem seu Chromecast</li>
-          <li>Pode limitar a velocidade</li>
-          <li>Pode programar para desligar à noite</li>
+          <li><Link to="/blog/como-mudar-nome-rede-wifi" className="text-accent">escolha de SSID</Link></li>
+          <li><Link to="/blog/como-trocar-senha-wifi" className="text-accent">troca da senha principal</Link></li>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">segmentação quando necessária</Link></li>
         </ul>
 
-        <h2>Como Criar</h2>
-        <ol>
-          <li>Acesse o painel do roteador (192.168.0.1 ou 192.168.1.1)</li>
-          <li>Faça login</li>
-          <li>Procure <strong>Rede de Visitas</strong>, <strong>Guest Network</strong> ou <strong>Wi-Fi Convidados</strong></li>
-          <li>Ative</li>
-          <li>Defina nome (ex: 'CasaVisitas')</li>
-          <li>Defina senha simples para passar</li>
-          <li>Marque <strong>Isolar da rede principal</strong> ou similar</li>
-          <li>Salve</li>
-        </ol>
-
-        <h2>Compartilhe Por QR Code</h2>
-        <p>No celular Android, vá em <strong>Configurações → Wi-Fi → toque na rede ativa → Compartilhar (QR Code)</strong>. Visitas escaneiam e conectam sem precisar digitar a senha.</p>
-
-        <h2>Roteadores Que Não Têm Essa Função</h2>
-        <p>Roteadores antigos podem não ter. Considere atualizar o firmware ou trocar por modelo recente. A O Técnico de Informática indica e instala roteadores adequados ao seu uso em Curitiba.</p>
-
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.tp-link.com/br/support/faq/1561/" target="_blank" rel="noopener noreferrer">TP-Link — Rede de convidados em roteadores Wi-Fi</a></li>
+          <li><a href="https://www.tp-link.com/br/support/faq/1213/" target="_blank" rel="noopener noreferrer">TP-Link — Rede de convidados em modem xDSL</a></li>
+          <li><a href="https://www.tp-link.com/us/support/faq/3085/" target="_blank" rel="noopener noreferrer">TP-Link — Alteração dos ajustes sem fio em roteadores</a></li>
+        </ul>
+        <p>Crédito da fotografia: Hayden Schiff (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -8944,48 +8825,59 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     ),
   },
   "como-mudar-nome-rede-wifi": {
-    title: "Como Mudar o Nome da Rede Wi-Fi (SSID): Passo a Passo 2026",
-    excerpt: "Aprenda como trocar o nome da sua rede Wi-Fi (SSID) em qualquer roteador — TP-Link, Intelbras, Vivo, Claro, Oi. Tutorial em 5 minutos.",
+    title: "Como mudar o nome da rede Wi-Fi (SSID) sem perder a configuração",
+    excerpt: "Localize o painel oficial, preserve a configuração, renomeie a rede e reconecte dispositivos com um plano de retorno, sem misturar senha, ocultação e segurança.",
     date: "2026-04-29",
-    readTime: "4 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
     content: (
       <>
-        <p className="lead">Mudar o nome da rede (SSID) é simples e útil para identificar facilmente seu Wi-Fi entre vários da vizinhança.</p>
+        <p className="lead">SSID é o identificador apresentado aos dispositivos durante a procura por redes Wi-Fi. Trocar esse nome pode facilitar a identificação de uma rede própria, mas em regra cria uma associação diferente para o cliente. Antes de salvar, planeje a reconexão dos aparelhos e preserve a rede de administração para evitar ficar sem acesso.</p>
+        <h2>Identifique o equipamento e o acesso correto</h2>
+        <p>Roteadores, pontos de acesso e sistemas mesh podem usar interfaces web, aplicativos locais ou controladores. Identifique fabricante, modelo e revisão, consulte o manual oficial e use apenas o caminho administrativo autorizado. O endereço do painel varia conforme configuração; encontre-o nas configurações de gateway ou documentação, não presuma um endereço genérico. Não forneça credenciais a páginas de terceiros. Em redes administradas pela operadora ou empresa, confirme autorização e restrições antes de alterar.</p>
 
-        <h2>Por Que Mudar</h2>
+        <h2>Inventarie o que depende do nome antigo</h2>
+        <p>Faça uma lista de celulares, computadores, impressoras, câmeras, automação, assistentes e dispositivos conectados. Alguns aparelhos de IoT precisam repetir o pareamento pelo aplicativo oficial e podem exigir uma banda específica. Se houver telefonia, acesso remoto de trabalho ou câmera de segurança em uso, escolha uma janela segura. Anote o SSID exato e as opções atuais de bandas e segurança, sem colocar senha em documentação pública. Preserve uma cópia protegida da configuração se disponível. Se possível, mantenha um computador autorizado conectado a uma porta LAN para administrar durante a mudança.</p>
+
+        <h2>Altere somente o campo de nome</h2>
+        <p>Na área de Wi-Fi, Wireless ou rede sem fio, localize o SSID principal correto. Verifique se o roteador agrupa as bandas usando Smart Connect ou função equivalente; nesse caso, a mudança pode valer para todas. Em outros modelos, cada banda e rede convidada tem campos próprios. Escolha nome curto, identificável, sem endereço, telefone ou sobrenome; SSID tem limite de 32 octetos, e caracteres Unicode podem gastar mais de um. Prefira caracteres simples quando houver dispositivos antigos. Não altere modo de segurança, senha, canal, DHCP ou configuração WAN na mesma operação sem necessidade. Salve e aguarde o estado indicado pelo equipamento; uma breve desconexão pode ocorrer.</p>
+
+        <h2>Reconecte e confirme</h2>
+        <p>No celular ou computador, localize o novo nome e confirme que corresponde à rede que você acabou de alterar. Entre com a credencial já configurada e verifique IP, internet e recursos locais permitidos. Repita com impressoras e IoT conforme o procedimento do fabricante. Em mesh, confirme que a mudança chegou a todos os nós e que o controlador continua acessível. Se ainda houver o nome antigo em um aparelho, ele pode estar mostrando perfil salvo ou outro AP que não recebeu a alteração. Não clique em rede de aparência semelhante sem confirmar. Mantenha a anotação do estado anterior até todos os aparelhos essenciais funcionarem.</p>
+
+        <h2>Exemplo de checklist de reconexão</h2>
+        <p>Após renomear, teste primeiro um celular e um computador próximos ao AP. A seguir confira os aparelhos que não exibem uma interface de configuração, como impressoras, câmeras e dispositivos de automação, que podem depender de reconfiguração local. Marque cada um como conectado, verificado ou pendente; conexão Wi-Fi por si só não comprova que a aplicação voltou. Se houver rede de visitas com nome semelhante, confirme que não foi editada sem querer. Um único AP antigo ainda emitindo o nome anterior pode confundir a verificação: consulte o controlador autorizado em vez de desligar equipamentos ao acaso.</p>
+
+        <h2>Mudança em rede distribuída</h2>
+        <p>Se há repetidor ou AP independente, o novo nome pode não se propagar automaticamente. Confira se o repetidor usa o SSID anterior como enlace de retorno: o procedimento de mudança deve incluir o fabricante de cada componente, em ordem que preserve gerência. Em configuração simples, considere manter o nome antigo até poder reconectar os dispositivos dependentes. Em condomínio ou escritório, não renomeie equipamentos de uso compartilhado sem ciência da administração. Registre quais clientes exigem reconfiguração e quais dependem de assistência presencial.</p>
+
+        <h2>Quando parar e como voltar</h2>
+        <p>Se perder acesso ao painel pelo Wi-Fi, use a conexão cabeada previamente preparada ou o aplicativo oficial autorizado. Se aplicações essenciais não reconectarem, reverta o nome para o anterior preservando os demais ajustes, desde que ainda tenha acesso. Pare se não houver acesso administrativo, se o roteador exigir redefinição de credenciais da empresa ou se o equipamento do provedor bloquear a opção. Não faça reset de fábrica por tentativa: pode remover conectividade e configurações. Alterar SSID não corrige senha vazada, não criptografa tráfego e não torna a rede invisível para ferramentas de diagnóstico.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso manter o mesmo nome nas bandas?</h3>
+        <p>Sim quando o equipamento e os clientes suportam a configuração; não é obrigatório separá-las.</p>
+        <h3>Os aparelhos se reconectam sozinhos?</h3>
+        <p>Normalmente precisam associar ao novo nome; alguns controladores ou perfis gerenciados podem tratar a mudança de forma diferente.</p>
+        <h3>Ocultar SSID protege a rede?</h3>
+        <p>Não substitui autenticação e criptografia; pode complicar a associação.</p>
+        <h3>Vou perder minha internet ao mudar?</h3>
+        <p>A conexão sem fio pode cair temporariamente; preserve acesso administrativo e reconecte os aparelhos.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li>Identificar fácil entre redes vizinhas</li>
-          <li>Personalizar com criatividade</li>
-          <li>Não revelar marca do roteador (segurança)</li>
-          <li>Diferenciar 2.4GHz e 5GHz se for dual band</li>
+          <li><Link to="/blog/como-usar-rede-wifi-para-visitas" className="text-accent">nome de rede de convidados</Link></li>
+          <li><Link to="/blog/como-trocar-senha-wifi" className="text-accent">alteração de senha Wi-Fi</Link></li>
+          <li><Link to="/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar" className="text-accent">rede que não aparece na lista</Link></li>
         </ul>
 
-        <h2>Como Mudar</h2>
-        <ol>
-          <li>Acesse o painel do roteador (192.168.0.1 ou 192.168.1.1)</li>
-          <li>Faça login</li>
-          <li>Vá em <strong>Wireless</strong>, <strong>Wi-Fi</strong> ou <strong>Sem Fio</strong></li>
-          <li>Procure o campo <strong>SSID</strong> ou <strong>Nome da Rede</strong></li>
-          <li>Digite o novo nome (até 32 caracteres)</li>
-          <li>Se for dual band, mude separado o 2.4GHz e o 5GHz</li>
-          <li>Salve</li>
-        </ol>
-
-        <h2>O Que Acontece Depois</h2>
-        <p>Todos os dispositivos serão desconectados. Eles não vão reconectar sozinhos porque o 'novo' Wi-Fi parece outro. Conecte cada um manualmente com o nome novo e mesma senha.</p>
-
-        <h2>Dicas de Nomes</h2>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Evite nomes ofensivos (vizinhos veem)</li>
-          <li>Não coloque número da casa nem sobrenome (segurança)</li>
-          <li>Pode ser engraçado: 'NaoSouSeuVizinho', 'WifiTrancado', 'Pegue Pago R$10'</li>
-          <li>Para dual band: 'CasaSilva' e 'CasaSilva_5G'</li>
+          <li><a href="https://www.tp-link.com/us/support/faq/3085/" target="_blank" rel="noopener noreferrer">TP-Link — Alteração dos ajustes sem fio em roteadores</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — Diagnóstico de conexão Wi-Fi no Windows</a></li>
         </ul>
-
-        <h2>Esconder o Nome da Rede</h2>
-        <p>Existe opção <strong>Ocultar SSID</strong>. Não recomendamos: traz mais problemas que segurança real. Use senha forte em vez disso.</p>
-
+        <p>Crédito da fotografia: Hayden Schiff (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
