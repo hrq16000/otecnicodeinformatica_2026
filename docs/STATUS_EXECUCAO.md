@@ -519,7 +519,7 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 
 ## 05/12/2026 — OTI-FILA-ZERO-F1-R9: integração definitiva R8
 
-- #658 draft: cinco checkpoints finais F1–F5 integrados com parents explícitos e conciliação de 55 blocos disjuntos. Capas e arquivos exclusivos preservados, URL primária Grok Build alinhada no corpo e três manifestos F5. Registro/espelhos/sitemap F4 preservados: 40 qualificações novas, baseline 168 elegíveis, 24 restantes classificados, 169 entradas sitemap incluindo o pilar /blog. Não há promoção por volume.
+- #658 draft: cinco checkpoints finais F1–F5 integrados com parents explícitos e conciliação de 55 blocos disjuntos. Capas e arquivos exclusivos preservados, URL primária Grok Build alinhada no corpo e registro F4; inventários históricos F5 preservados. Registro/espelhos/sitemap F4 preservados: 40 qualificações novas, baseline 168 elegíveis, 24 restantes classificados, 169 entradas sitemap incluindo o pilar /blog. Não há promoção por volume.
 - [Matriz histórica e evidências](OTI-FILA-ZERO-F1-R3-20261204.md): 45/51 PRs e 30/39 issues equivalentes; #49 ampliada e #32 depende de prova remota autorizada. Sem fechar itens. Gate 3O 78, Supabase fail-closed, LP4–LP7 e segurança isolada preservados; prova consolidada somente no HEAD efetivo, sem transportar resultados da R7. Sem main, deploy, publicação ou migrations em produção.
 
 
@@ -527,3 +527,9 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 
 - F2 #669 `2e25f90c0790c14178eaf31a9d04181ad2e8d374`: hunks exatos e sem conflito em duas versões de formatação, preço mínimo via `VALOR_COLETA_MINIMO_LABEL`, modalidade/horários e ponte do curto-circuito para a fonte de alimentação, com prova de regressão preservada. Corrige dois apontamentos históricos do checker sem mudar seus critérios.
 - F4 #672 `2da20aacf6391aa6d665cd52e47d07e0872367f1`: matriz R9 de 64/64, 22 retenções formalizadas e dois candidatos ainda dependentes de entrega F5. Zero novas aprovações nesta entrega. [Matriz F4 R9](seo/OTI-FILA-ZERO-F4-R9-20261205.md).
+
+
+### R9 — recuperação efetiva posterior dos handoffs F3/F5
+
+- F3 `e6416051eb905cc7b859369e2f42423b7cb9d3dd`: checker de intenção usa a precedência real dos módulos estáticos e links literais Link/to e a/href; 5/5 regressões focais na frente. Na árvore consolidada F1 o parser revelou 43 pontes efetivamente ausentes em 18 artigos suplementares (F2 já recuperou quatro das 47 ocorrências iniciais). Todos os 43 destinos foram recuperados em parágrafos contextuais, fora de FAQs/referências, sem remover declarações do mapa nem alterar critérios. Conciliação estática reproduz a lógica do checker: 76 URLs, 76 pares únicos, zero falhas; execução oficial ainda necessária.
+- F5 `a8258ea910988b4023b95d1c32fc051b1fb48e6b`: duas fotografias Pexels licenciadas com 12 variantes e evidência de origem, hash, alt e crédito. Apenas duas inserções por artigo conforme handoff. Os três JSON históricos R8, inicialmente alinhados na integração à fonte Grok, retornaram aos blobs originais a fim de preservar a prova nova de integridade; a fonte oficial continua no corpo e no registro F4, com resolução exata documentada no teste R8, sem aceitar fonte não aprovada ou desativar as asserções. Dois candidatos mantêm noindex até a decisão F4. Não alegar 170 antes da aprovação real.

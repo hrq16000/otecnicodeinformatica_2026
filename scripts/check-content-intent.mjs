@@ -27,7 +27,22 @@ const fail = (m) => falhas.push(m);
 const note = (m) => notas.push(m);
 
 const mapSrc = read("src/lib/contentIntentMap.ts");
-const conteudo = read("src/data/blogPostsContent.tsx");
+// Mesma precedência de src/pages/BlogPost.tsx para os módulos estáticos:
+// a versão suplementar substitui a manual quando ambas declaram o slug.
+// Não combinar os corpos: uma ponte da versão substituída não está no corpo renderizado.
+const artigos = new Map();
+for (const arquivo of [
+  "src/data/blogPostsContent.tsx",
+  "src/data/blogSupplementalPosts.tsx",
+]) {
+  const src = read(arquivo);
+  const entradas = [...src.matchAll(/^  "([a-z0-9-]+)":\s*\{/gm)];
+  for (let i = 0; i < entradas.length; i++) {
+    const { index: inicio } = entradas[i];
+    const fim = entradas[i + 1]?.index ?? src.indexOf("\n};", inicio);
+    artigos.set(entradas[i][1], src.slice(inicio, fim === -1 ? src.length : fim));
+  }
+}
 const registro = read("src/lib/blogEditorialRegistry.ts");
 
 /** Extrai os nós declarados sem executar TypeScript. */
@@ -69,14 +84,15 @@ for (const n of nos.filter((x) => x.url.startsWith("/blog/"))) {
     fail(`artigo do mapa sem aprovação no registro editorial: ${slug}`);
   }
 
-  const bloco = extrairArtigo(conteudo, slug);
+  const bloco = artigos.get(slug);
   if (!bloco) {
-    fail(`artigo declarado no mapa não existe em blogPostsContent.tsx: ${slug}`);
+    fail(`artigo declarado no mapa não existe nos módulos estáticos do blog: ${slug}`);
     continue;
   }
 
+  const pontes = extrairPontes(bloco);
   for (const destino of n.bridgesTo) {
-    if (!bloco.includes(`to="${destino}"`)) {
+    if (!pontes.has(destino)) {
       fail(`${slug}: ponte declarada ausente no corpo do artigo -> ${destino}`);
     }
   }
@@ -108,17 +124,20 @@ for (const n of nos.filter((x) => x.url.startsWith("/blog/"))) {
 const titulos = new Map();
 for (const n of nos.filter((x) => x.url.startsWith("/blog/"))) {
   const slug = n.url.replace("/blog/", "");
-  const t = (extrairArtigo(conteudo, slug) || "").match(/title:\s*"([^"]+)"/)?.[1];
+  const t = (artigos.get(slug) || "").match(/title:\s*"([^"]+)"/)?.[1];
   if (!t) continue;
   if (titulos.has(t)) fail(`título duplicado entre ${titulos.get(t)} e ${slug}`);
   titulos.set(t, slug);
 }
 
-function extrairArtigo(src, slug) {
-  const i = src.indexOf(`"${slug}": {`);
-  if (i === -1) return null;
-  const prox = src.indexOf('\n  "', i + 5);
-  return src.slice(i, prox === -1 ? src.length : prox);
+// Links literais no JSX: Link do router e âncora HTML dos suplementares.
+// O destino completo deve coincidir (não basta uma menção ou um prefixo).
+function extrairPontes(bloco) {
+  return new Set(
+    [...bloco.matchAll(/<(?:Link(?=\s)[^>]*?\s+to|a(?=\s)[^>]*?\s+href)\s*=\s*(["'])([^"']+)\1/g)].map(
+      (m) => m[2],
+    ),
+  );
 }
 
 note(`mapa de intenção: ${nos.length} URLs, ${vistosPar.size} pares tema × intenção únicos`);

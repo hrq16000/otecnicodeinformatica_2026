@@ -7490,6 +7490,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     date: "2026-04-29",
     readTime: "4 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-economizar-bateria-celular.jpg",
     content: (
       <>
         <p className="lead">Se o celular começou a descarregar antes do fim do dia, vale descobrir o que mudou antes de desligar recursos indiscriminadamente. Tela, sinal de rede, navegação, câmera, atualizações e atividade em segundo plano podem ter efeitos diferentes. Uma bateria degradada exige outra abordagem, e uma configuração de software não resolve danos físicos.</p>
@@ -7516,6 +7517,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">backup antes de assistência ou substituição</Link></li>
           <li><Link to="/blog/como-instalar-aplicativos-celular-com-seguranca" className="text-accent">avaliar aplicativos confiáveis</Link></li>
         </ul>
+        <p>Crédito da fotografia de referência: Foto: Eleonora Vokueva (Pexels), Licença Pexels. <a href="https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Licença Pexels</a>. Recorte e redimensionamento editorial, sem alteração da interface. Foto de referência de carregamento e indicador de bateria; não é aparelho de cliente, teste de autonomia nem recomendação de acessório.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Fechar todos os aplicativos melhora a bateria?</h3>
         <p>Não necessariamente. Observe consumo real; fechar e reabrir indiscriminadamente não resolve a causa.</p>
@@ -7722,6 +7724,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     date: "2026-04-29",
     readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
     content: (
       <>
         <p className="lead">Um aplicativo pode parecer conhecido e ainda ser uma imitação. Antes de instalar, confirme a origem e a finalidade; depois, revise os acessos que o programa realmente precisa. Usar uma loja oficial é uma camada de proteção, não garantia de que todo aplicativo seja adequado.</p>
@@ -7748,6 +7751,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><Link to="/blog/como-bloquear-acesso-internet-criancas" className="text-accent">supervisão familiar e instalação aprovada</Link></li>
           <li><Link to="/blog/como-proteger-computador-golpes-internet" className="text-accent">identificação de falsos alertas</Link></li>
         </ul>
+        <p>Crédito da fotografia de referência: Foto: Andrey Matveev (Pexels), Licença Pexels. <a href="https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Licença Pexels</a>. Recorte e redimensionamento editorial, sem alteração da interface. Foto de referência de uma loja de aplicativos de fabricante, em outro idioma; não mostra Play Store ou App Store da Apple, não é passo do tutorial nem endosso da loja.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Todo app de loja oficial é seguro?</h3>
         <p>Não; verifique desenvolvedor, dados e permissões e mantenha as proteções ativas.</p>

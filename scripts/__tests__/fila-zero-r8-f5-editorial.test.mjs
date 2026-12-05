@@ -51,7 +51,12 @@ describe("F5 R8: conteúdo, licenças e handoff, sem aprovação automática", (
     expect(p.raw).not.toMatch(/wa\.me\/|api\.whatsapp\.com\//);
     expect(a.sources.length).toBeGreaterThanOrEqual(2);
     for (const source of a.sources) {
-      expect(p.raw).toContain(source.url.replaceAll("&", "&amp;"));
+      // O inventário R8 é evidência histórica imutável. F4 validou a referência primária
+      // na integração; apenas esta substituição exata é autorizada.
+      const url = source.url === "https://forum.cursor.com/t/cursor-is-now-grok-build/179623/1"
+        ? "https://grok.com/news/cursor-is-now-grok-build"
+        : source.url;
+      expect(p.raw).toContain(url.replaceAll("&", "&amp;"));
     }
     for (const path of a.linksOut) {
       expect(bySlug.has(path.slice(6)), path).toBe(true);

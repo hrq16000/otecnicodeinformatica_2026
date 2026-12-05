@@ -2800,6 +2800,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           versionamento com outra camada de backup.
         </p>
 
+        <p>Um backup precisa de <a href="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração separado</a>. Antes de manutenção, consulte <a href="/decisoes/backup-antes-da-manutencao" className="text-accent">backup antes da manutenção</a>. Em ambientes com retenção e responsabilidades compartilhadas, compare o escopo de <a href="/servicos/backup-para-empresas" className="text-accent">backup para empresas</a>.</p>
+
         <EditorialReferences slug="historico-de-arquivos-windows-como-configurar" />
       </>
     ),
@@ -3196,6 +3198,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           problema envolve vários arquivos no mesmo disco, mude o foco para armazenamento. Recuperação boa começa
           reduzindo escrita e evitando transformar um arquivo parcialmente recuperável em perda definitiva.
         </p>
+
+        <p>Se vários arquivos no disco falharem, consulte os cuidados de <a href="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">recuperação de dados em HD com defeito</a>. Para buscar versão anterior no Windows, veja <a href="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos</a>. Havendo falha física ou dados únicos, avalie o escopo de <a href="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</a>, sem promessa de resultado.</p>
 
         <EditorialReferences slug="arquivo-corrompido-nao-abre-o-que-fazer" />
       </>
@@ -3635,6 +3639,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           conhecido reduzem hipóteses rapidamente. Depois use o Gerenciador de Dispositivos e o código de erro para
           decidir se o próximo passo é driver, controlador ou hardware.
         </p>
+
+        <p>Se a falha surgir em várias portas e dispositivos, a alimentação pode precisar de avaliação. Leia os limites de <a href="/blog/como-testar-fonte-de-alimentacao-pc" className="text-accent">teste seguro da fonte</a>, sem abrir a fonte ou manipular partes energizadas. Quando a comparação não isolar a causa, procure <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a>.</p>
 
         <EditorialReferences slug="dispositivo-usb-nao-reconhecido-o-que-fazer" />
       </>
@@ -4076,6 +4082,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           realmente aplicável; não confunda isso com reparo de hardware.
         </p>
 
+        <p>Se a unidade desaparecer, a investigação muda para <a href="/blog/dispositivo-usb-nao-reconhecido-o-que-fazer" className="text-accent">dispositivo USB não reconhecido</a>. Antes de corrigir atributos ou formatar, confira <a href="/blog/como-testar-restauracao-de-backup" className="text-accent">como testar a restauração do backup</a>. Se houver dados únicos ou erro de leitura, pare e procure <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a>.</p>
+
         <EditorialReferences slug="pendrive-somente-leitura-protegido-contra-gravacao" />
       </>
     ),
@@ -4266,6 +4274,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           a estrutura do carregador. Preserve BitLocker e dados antes de escrever no disco. “No bootable device” é um
           ponto de partida para diagnóstico — não uma ordem para formatar.
         </p>
+
+        <p>Compare o sintoma com <a href="/blog/computador-entra-direto-na-bios" className="text-accent">computador que entra direto na BIOS</a>. Em disco novo vazio, veja <a href="/blog/como-instalar-windows-11-do-zero" className="text-accent">instalação do Windows 11</a>; para migração de disco saudável, consulte <a href="/blog/como-clonar-hd-para-ssd" className="text-accent">como clonar HD para SSD</a>. Se houver risco aos dados ou causa incerta, priorize <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a> antes de gravar no disco.</p>
 
         <EditorialReferences slug="erro-no-bootable-device-como-resolver" />
       </>
@@ -4479,6 +4489,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           configuração padrão, registre o resultado e isole módulo e slot com uma variável por vez. Erro reproduzível
           é evidência forte; teste limpo é útil, mas não encerra sozinho uma investigação de travamentos.
         </p>
+
+        <p>Se o teste estiver limpo, registre o código de parada e consulte os <a href="/blog/codigos-de-erro-tela-azul-windows" className="text-accent">códigos de erro de tela azul</a> para orientar a próxima hipótese. Havendo evidência de limitação de capacidade ou incompatibilidade, confira o escopo de <a href="/servicos/upgrade-ssd-ram" className="text-accent">upgrade de SSD e RAM</a> antes de comprar peças.</p>
 
         <EditorialReferences slug="testar-memoria-ram-memtest86" />
       </>
@@ -5216,6 +5228,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
         </p>
 
         <p>Para compreender as aplicações de IA em computação, compare <a href="/blog/diferenca-llm-machine-learning-deep-learning" className="text-accent">machine learning, deep learning e LLM</a>.</p>
+        <p>Para transformar conceitos em tarefas concretas, consulte o <a href="/blog" className="text-accent">acervo de guias de informática</a> e escolha temas conforme seu nível de conhecimento.</p>
+
         <EditorialReferences slug="o-que-e-informatica" />
       </>
     ),
@@ -5490,6 +5504,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           documentos e planilhas, entenda nuvem/backup e só então avance para hardware, redes e diagnóstico. Cada
           etapa deve terminar com uma tarefa que você consegue repetir sem tutorial.
         </p>
+
+        <p>Comece por <a href="/blog/o-que-e-informatica" className="text-accent">o que é informática</a> para distinguir os conceitos; depois use o roteiro de <a href="/blog/informatica-basica" className="text-accent">informática básica</a> para praticar. O <a href="/blog" className="text-accent">acervo de guias</a> permite avançar por tema sem pular etapas.</p>
 
         <EditorialReferences slug="como-aprender-informatica" />
       </>
@@ -5957,6 +5973,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           vídeo.
         </p>
 
+        <p>Quando o equipamento abre o setup normalmente, verifique a cadeia descrita em <a href="/blog/computador-entra-direto-na-bios" className="text-accent">computador que entra direto na BIOS</a>. Se houver indícios físicos, consulte os limites de segurança de <a href="/blog/curto-circuito-placa-mae-como-identificar" className="text-accent">identificar curto na placa-mãe</a> e interrompa a energização. Sem hipótese confirmada, o <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a> antecede a regravação.</p>
+
         <EditorialReferences slug="bios-corrompida-reset-cmos-atualizacao" />
       </>
     ),
@@ -6401,6 +6419,8 @@ net start spooler`}</code></pre>
           solução forte quando a limitação é medida e recorrente; é uma aposta fraca quando o gargalo real está em
           software, armazenamento, CPU ou estabilidade de hardware.
         </p>
+
+        <p>Se a lentidão se concentrar no armazenamento, compare o diagnóstico com <a href="/blog/quando-trocar-hd-por-ssd" className="text-accent">quando trocar HD por SSD</a>. Uma avaliação de compatibilidade para <a href="/servicos/upgrade-ssd-ram" className="text-accent">upgrade de SSD ou RAM</a> deve partir do gargalo medido.</p>
 
         <EditorialReferences slug="memoria-ram-insuficiente-sintomas" />
       </>
@@ -7501,6 +7521,8 @@ net start spooler`}</code></pre>
           conhecido é mais importante do que concluir o hardening na mesma sessão.
         </p>
 
+        <p>Revise permissões, ajuda local e navegação nos <a href="/blog/comandos-linux-essenciais-iniciantes" className="text-accent">comandos essenciais do Linux</a> antes de alterar a configuração remota. Sem acesso de contingência ou hipótese confirmada, procure <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a> antes de reiniciar o serviço.</p>
+
         <h2>Fontes oficiais consultadas</h2>
         <ul>
           <li>
@@ -7678,6 +7700,8 @@ net start spooler`}</code></pre>
           <li>Falhas de assinatura não são ignoradas.</li>
           <li>Existe backup/snapshot e método de validação para mudanças críticas.</li>
         </ul>
+
+        <p>Os <a href="/blog/comandos-linux-essenciais-iniciantes" className="text-accent">comandos essenciais do Linux</a> ajudam a interpretar cada transação. Em servidor administrado remotamente, revise <a href="/blog/como-configurar-ssh-seguro-linux" className="text-accent">SSH seguro</a> e mantenha acesso alternativo; para instalação nova, consulte <a href="/blog/como-instalar-ubuntu-do-zero" className="text-accent">como instalar Ubuntu do zero</a> em vez de converter uma instalação incompatível à força.</p>
 
         <h2>Fontes oficiais consultadas</h2>
         <ul>
@@ -7867,6 +7891,8 @@ net start spooler`}</code></pre>
           <li>Não uso <code>rm -rf</code>, <code>kill -9</code> ou <code>chmod 777</code> como solução padrão.</li>
           <li>Leio <code>man</code> ou <code>--help</code> antes de usar opção desconhecida.</li>
         </ul>
+
+        <p>Consolide arquivos, pastas e tarefas em <a href="/blog/informatica-basica" className="text-accent">informática básica</a> antes de automatizar comandos. Para acesso remoto autorizado, avance para <a href="/blog/como-configurar-ssh-seguro-linux" className="text-accent">configurar SSH com segurança</a> e valide a recuperação de acesso antes de alterar permissões.</p>
 
         <h2>Fonte oficial consultada</h2>
         <ul>
@@ -8202,6 +8228,8 @@ net start spooler`}</code></pre>
         <h2>Resumo prático</h2>
         <p>Para “formatar sem perder arquivos”, o ponto central é <strong>não confundir formatação com preservação</strong>. Faça backup verificável, confirme BitLocker e licenças, escolha entre redefinir, reparar ou instalar do zero e só apague partições depois de identificar o disco correto. A instalação limpa é a etapa mais destrutiva — não a primeira tentativa.</p>
 
+        <p>Antes da instalação limpa, compare as modalidades em <a href="/blog/quanto-custa-formatar-um-computador" className="text-accent">quanto custa formatar um computador</a>. Se a origem da falha ainda for desconhecida, o <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a> vem antes da reinstalação. O escopo de <a href="/servicos/formatacao" className="text-accent">formatação e instalação</a> distingue reinstalação de recuperação de dados.</p>
+
         <EditorialReferences slug="como-formatar-pc-sem-perder-arquivos" />
       </>
     ),
@@ -8335,6 +8363,8 @@ net start spooler`}</code></pre>
 
         <h2>Resumo prático</h2>
         <p>Depois de trocar o SSD, não trate a BIOS como defeito. Primeiro confirme que o SSD é detectado, depois identifique se ele está vazio ou contém um clone, procure uma entrada de boot válida e preserve UEFI/Legacy/controlador até entender o cenário. Instale o Windows em SSD novo vazio; repare a inicialização apenas quando existe uma instalação para reparar; e mantenha o disco antigo intacto até o novo sistema estar realmente validado.</p>
+
+        <p>Compare com <a href="/blog/computador-entra-direto-na-bios" className="text-accent">computador que abre direto na BIOS</a>. Se o SSD for novo e vazio, consulte <a href="/blog/como-instalar-windows-11-do-zero" className="text-accent">instalação limpa do Windows 11</a>; para compatibilidade e migração, confira o escopo de <a href="/servicos/upgrade-ssd-ram" className="text-accent">upgrade de SSD e RAM</a> sem apagar o disco antigo.</p>
 
         <EditorialReferences slug="troquei-o-ssd-e-o-pc-so-abre-a-bios" />
       </>
@@ -8552,6 +8582,8 @@ net start spooler`}</code></pre>
 
         <p>Ao usar um assistente de IA para estudar ou revisar um documento, especifique a tarefa e a verificação como explicado em <a href="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">prompts eficazes com critérios de aceitação</a>.</p>
         <p>Ao escolher um aplicativo de assistência, compare as condições de acesso em <a href="/blog/melhores-ferramentas-ia-gratuitas-2026" className="text-accent">ferramentas de IA gratuitas e seus limites</a>.</p>
+        <p>Continue com exercícios e guias do <a href="/blog" className="text-accent">blog de informática</a>, selecionando tarefas que ainda não consegue executar sozinho.</p>
+
         <EditorialReferences slug="informatica-basica" />
       </>
     ),
@@ -9826,6 +9858,8 @@ net start spooler`}</code></pre>
         <h2>Resumo prático</h2>
         <p>Quando o computador entra direto na BIOS, siga a cadeia: <strong>disco detectado → entrada de boot → modo UEFI/Legacy → estrutura de inicialização → retenção de configurações</strong>. Faça uma mudança por vez, preserve BitLocker e dados e não transforme opções de firmware em tentativa e erro.</p>
 
+        <p>Se o disco não é detectado de modo consistente, interrompa tentativas de gravar nele e procure <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a>. Identificada falha de componente, consulte o escopo de <a href="/servicos/manutencao-de-computador" className="text-accent">manutenção de computadores</a>; a substituição depende do diagnóstico.</p>
+
         <EditorialReferences slug="computador-entra-direto-na-bios" />
       </>
     ),
@@ -9944,6 +9978,8 @@ net start spooler`}</code></pre>
 
         <h2>Resumo prático</h2>
         <p>O acionamento direto do PWR_SW serve para <strong>isolar o botão e o cabo frontal</strong>. Identifique o par pelo manual, mude uma variável por vez e interprete a resposta sem extrapolar: ligar pelo header aponta para o circuito do botão; não ligar mantém abertas as hipóteses de alimentação e placa. O teste é diagnóstico, não atalho para concluir que o restante do computador está saudável.</p>
+
+        <p>Se não puder identificar os pinos pelo manual ou houver indício de dano, pare o teste. O escopo de <a href="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</a> inclui a avaliação da alimentação e montagem antes de decidir por intervenção.</p>
 
         <EditorialReferences slug="botao-power-nao-funciona-jump-start-placa-mae" />
       </>
