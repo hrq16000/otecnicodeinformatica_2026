@@ -64,6 +64,26 @@ const CATEGORY_EXTRA: Record<string, FAQItem[]> = {
 // categoria (que contêm valores comerciais).
 // ─────────────────────────────────────────────────────────────
 const PILOT_FAQ: Record<string, FAQItem[]> = {
+  "como-criar-script-bash-iniciantes": [
+    { q: "O que bash -n verifica?", a: "A sintaxe do script, sem executar seu corpo nem confirmar permissões." },
+    { q: "Preciso de sudo para estudar Bash?", a: "Não. Use uma pasta de laboratório e uma conta comum." },
+    { q: "Por que colocar o caminho entre aspas?", a: "Para preservar espaços e evitar expansão indesejada de padrões." },
+  ],
+  "como-configurar-servidor-web-apache-nginx-linux": [
+    { q: "Apache ou Nginx é sempre mais rápido?", a: "Não. Depende da aplicação, configuração, carga e medições." },
+    { q: "Como validar antes de recarregar?", a: "Use apachectl configtest ou nginx -t e confira os arquivos e hosts esperados." },
+    { q: "Devo abrir portas para testar localmente?", a: "Não. Primeiro confirme a resposta em localhost e a interface de escuta." },
+  ],
+  "como-instalar-lamp-stack-ubuntu": [
+    { q: "Apache funcionando prova que PHP está integrado?", a: "Não. Verifique uma resposta PHP por HTTP em laboratório." },
+    { q: "Posso usar root do MySQL na aplicação?", a: "Não. Use conta própria e privilégios restritos ao schema necessário." },
+    { q: "Como comprovar o backup?", a: "Restaure em ambiente isolado e compare tabelas e consultas representativas." },
+  ],
+  "como-instalar-linux-dual-boot-windows": [
+    { q: "Preciso desligar Secure Boot?", a: "Não como procedimento padrão. Confirme a compatibilidade da distribuição." },
+    { q: "Posso instalar Ubuntu ao lado de Windows com BitLocker?", a: "Depende da versão e do layout. Não ignore alertas do instalador; preserve chave e cópia." },
+    { q: "E se o instalador não reconhecer o disco?", a: "Interrompa e consulte a documentação; não force a gravação nem altere o controlador por tentativa." },
+  ],
   "windows-11-vale-a-pena-atualizar": WINDOWS11_MIGRATION_FAQ,
   "como-remover-virus-windows-iniciantes": [
     {

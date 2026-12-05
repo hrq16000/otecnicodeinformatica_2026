@@ -2,7 +2,6 @@ import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig
 import type { ReactNode } from "react";
 import { Link } from "@/lib/router-compat";
 import { EditorialReferences } from "@/components/BlogPostFAQ";
-import windowsKb5074105Image from "@/assets/blog/windows-11-kb5074105-update.jpg";
 import { BRAND_NAME } from "@/lib/siteConfig";
 
 
@@ -468,153 +467,45 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     ),
   },
   "como-configurar-servidor-web-apache-nginx-linux": {
-    title: "Como Configurar Servidor Web Apache e Nginx no Linux: Guia Completo",
-    excerpt: "Passo a passo para instalar e configurar Apache e Nginx no Ubuntu/Debian e CentOS/Fedora.",
+    title: "Apache e Nginx no Linux: configurar sites, testar portas e recarregar com segurança",
+    excerpt: "Prepare um servidor web em laboratório, identifique a porta, valide hosts virtuais e faça rollback sem expor serviços desnecessários.",
     date: "2026-04-13",
-    readTime: "15 min",
+    readTime: "9 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Hospedar sites e aplicações web no Linux é uma das tarefas mais comuns para administradores de sistemas. Neste guia, cobrimos <strong>Apache e Nginx</strong> — os dois servidores web mais usados no mundo — com instalação, configuração, virtual hosts, SSL e otimização de performance.</p>
+        <p className="lead">Apache HTTP Server e Nginx podem receber requisições HTTP, entregar arquivos estáticos e encaminhar pedidos para aplicações. Não existe um vencedor universal de desempenho: a escolha depende do aplicativo, da forma de executar código dinâmico, dos módulos, da operação e das medições. Para começar, use apenas um servidor HTTP em uma máquina virtual descartável, com rede isolada e sem encaminhamento de portas do roteador. O objetivo deste roteiro é chegar a uma resposta local previsível e conseguir voltar à configuração anterior.</p>
 
-        <h2>Apache vs Nginx: Qual Escolher?</h2>
-        <p>Ambos são excelentes, mas têm perfis diferentes:</p>
-        <ul>
-          <li><strong>Apache:</strong> Mais antigo, altamente configurável via .htaccess, ideal para hospedagem compartilhada e aplicações PHP tradicionais (WordPress, Laravel)</li>
-          <li><strong>Nginx:</strong> Mais leve, orientado a eventos, excelente como proxy reverso e para servir conteúdo estático. Usado por Netflix, Cloudflare e WordPress.com</li>
-          <li><strong>Recomendação:</strong> para sites PHP simples, Apache. Para alta performance e proxy reverso, Nginx. Para o melhor dos dois mundos, Nginx como proxy + Apache como backend</li>
-        </ul>
+        <h2>Identifique o ambiente e a autoridade</h2>
+        <p>Verifique a distribuição e a versão, o gerenciador de serviços e quem administra a máquina. Antes de instalar, examine serviços já ativos e portas em escuta com ss -ltn. Se houver uma aplicação nas portas 80 ou 443, não encerre o processo sem identificar sua função. Em uma VM Ubuntu de laboratório, o pacote apache2 pode ser instalado com APT; o pacote nginx corresponde à alternativa. Não instale ambos para iniciar o teste. Consulte os repositórios oficiais da versão escolhida e leia a lista de alterações antes de confirmar a instalação. A instalação pode iniciar um serviço automaticamente.</p>
 
-        <h2>Instalando Apache no Ubuntu/Debian</h2>
-        <pre><code>{`sudo apt update
-sudo apt install apache2 -y
-sudo systemctl enable apache2
-sudo systemctl start apache2
+        <h2>Primeira resposta HTTP local</h2>
+        <p>No caso do Apache, use systemctl status apache2; no caso de Nginx, systemctl status nginx. Confirme a porta real e faça uma requisição com curl -i http://127.0.0.1/ na própria máquina. Um código HTTP é uma evidência de que algo respondeu, não prova de que é o site desejado. Compare o corpo da resposta com um arquivo de teste que você mesmo criou. Se a porta não estiver em escuta, consulte o journal da unidade antes de reiniciar. Não libere firewall para diagnosticar uma resposta que ainda não funciona localmente.</p>
 
-# Verificar status
-sudo systemctl status apache2
+        <h2>Separe os arquivos publicados</h2>
+        <p>No Ubuntu, o Apache mantém a configuração central em apache2.conf e inclui arquivos de sites. A estrutura exata depende do pacote; para Nginx, confira a configuração efetiva e seus includes no ambiente instalado. Não deixe arquivos de configuração de banco, chaves privadas, backups ou repositórios Git sob a raiz publicada. O usuário que atende HTTP deve ter somente o acesso que necessita. Use uma pasta de laboratório contendo apenas um HTML simples e sem dados reais; mantenha os arquivos editáveis por uma conta de implantação autorizada, não legíveis ou graváveis indiscriminadamente.</p>
 
-# Testar no navegador: http://IP-DO-SERVIDOR
-# Deve aparecer a página padrão do Apache`}</code></pre>
+        <h2>Hosts virtuais e nome do site</h2>
+        <p>Se dois domínios apontam para uma máquina, cada requisição deve chegar ao bloco de site correspondente. Apache usa VirtualHost e ServerName; Nginx usa server e server_name. Um host padrão pode responder quando o nome solicitado não coincide. Teste com curl -i -H 'Host: laboratorio.example' http://127.0.0.1/ antes de qualquer mudança pública no DNS. O nome reservado do exemplo serve apenas para a prova local. Não use o cabeçalho Host como autenticação; ele é fornecido pelo cliente. Examine o resultado para um nome esperado e outro desconhecido.</p>
 
-        <h2>Configurando Virtual Hosts no Apache</h2>
-        <p>Virtual Hosts permitem hospedar múltiplos sites no mesmo servidor:</p>
-        <pre><code>{`# Criar diretório do site
-sudo mkdir -p /var/www/meusite.com.br/html
-sudo chown -R $USER:$USER /var/www/meusite.com.br
+        <h2>Validação antes do recarregamento</h2>
+        <p>Guarde uma cópia autorizada da configuração anterior fora da raiz pública, anote a alteração e teste a sintaxe. Para Apache, apachectl configtest e apachectl -S ajudam a conferir respectivamente a configuração lida e a associação dos hosts. Para Nginx, nginx -t verifica a sintaxe e tenta abrir os arquivos referenciados. Execute com os privilégios estritamente necessários. Não aplique configuração reprovada; compare a linha indicada com a versão anterior. Após um teste aprovado, systemctl reload da unidade adequada pode aplicar a mudança quando suportado. Confira o estado, os logs e a requisição local novamente. Se a resposta regredir, restaure a configuração anterior, valide e recarregue de novo.</p>
 
-# Criar arquivo de configuração
-sudo nano /etc/apache2/sites-available/meusite.com.br.conf`}</code></pre>
-        <pre><code>{`<VirtualHost *:80>
-    ServerName meusite.com.br
-    ServerAlias www.meusite.com.br
-    DocumentRoot /var/www/meusite.com.br/html
-    ErrorLog \${APACHE_LOG_DIR}/meusite-error.log
-    CustomLog \${APACHE_LOG_DIR}/meusite-access.log combined
-    
-    <Directory /var/www/meusite.com.br/html>
-        AllowOverride All
-        Require all granted
-    </Directory>
-</VirtualHost>`}</code></pre>
-        <pre><code>{`# Ativar o site e desativar o padrão
-sudo a2ensite meusite.com.br.conf
-sudo a2dissite 000-default.conf
-sudo a2enmod rewrite
-sudo systemctl reload apache2`}</code></pre>
+        <h2>Proxy reverso e HTTPS não são apenas uma porta</h2>
+        <p>Quando existe um backend, prefira uma conexão privada ou local documentada; somente a camada frontal precisa receber tráfego público. A aplicação deve conhecer sua URL externa e confiar em cabeçalhos de proxy apenas de intermediários autorizados. Não publique a porta administrativa ou de banco de dados. TLS requer certificado válido para o nome, cadeia correta, proteção da chave privada e renovação monitorada. Antes de redirecionar todas as requisições, teste a resposta HTTPS e o comportamento da aplicação. Esses cuidados não substituem autenticação, autorização nem correções da aplicação. Não use certificados autoassinados como solução transparente para usuários externos.</p>
 
-        <h2>Instalando Nginx no Ubuntu/Debian</h2>
-        <pre><code>{`sudo apt update
-sudo apt install nginx -y
-sudo systemctl enable nginx
-sudo systemctl start nginx
+        <h2>Critérios de parada e acompanhamento</h2>
+        <p>Interrompa se a porta estiver ocupada por serviço desconhecido, se não houver acesso alternativo ao host remoto, se o teste de configuração falhar ou se a mudança afetar clientes sem janela aprovada. Registre códigos HTTP, horário, nome testado e alterações, sem guardar credenciais. Não altere permissões para 777 nem desative proteção de rede para resolver sintomas. Compare tempos de resposta e erros sob uma carga conhecida antes de propor cache ou novos processos. O roteiro não configura alta disponibilidade, renovação automatizada nem segurança de uma aplicação real; esses pontos exigem desenho próprio. Em uma máquina que já trabalha, teste uma cópia da configuração primeiro.</p>
 
-# Verificar: http://IP-DO-SERVIDOR
-# Página "Welcome to nginx!" deve aparecer`}</code></pre>
-
-        <h2>Configurando Server Blocks no Nginx</h2>
-        <pre><code>{`sudo mkdir -p /var/www/meusite.com.br/html
-sudo nano /etc/nginx/sites-available/meusite.com.br`}</code></pre>
-        <pre><code>{`server {
-    listen 80;
-    server_name meusite.com.br www.meusite.com.br;
-    root /var/www/meusite.com.br/html;
-    index index.html index.php;
-
-    location / {
-        try_files $uri $uri/ =404;
-    }
-
-    # Para PHP (com php-fpm)
-    location ~ \\.php$ {
-        include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
-    }
-
-    # Bloquear acesso a .htaccess
-    location ~ /\\.ht {
-        deny all;
-    }
-}`}</code></pre>
-        <pre><code>{`sudo ln -s /etc/nginx/sites-available/meusite.com.br /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo systemctl reload nginx`}</code></pre>
-
-        <h2>SSL Gratuito com Let's Encrypt</h2>
-        <pre><code>{`# Instalar Certbot
-sudo apt install certbot python3-certbot-apache -y  # Para Apache
-sudo apt install certbot python3-certbot-nginx -y   # Para Nginx
-
-# Gerar certificado
-sudo certbot --apache -d meusite.com.br -d www.meusite.com.br
-# ou
-sudo certbot --nginx -d meusite.com.br -d www.meusite.com.br
-
-# Renovação automática (já configurada via cron/timer)
-sudo certbot renew --dry-run`}</code></pre>
-
-        <h2>Nginx como Proxy Reverso (Node.js, Python, etc.)</h2>
-        <pre><code>{`server {
-    listen 80;
-    server_name app.meusite.com.br;
-
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_cache_bypass $http_upgrade;
-    }
-}`}</code></pre>
-
-        <h2>Otimização de Performance</h2>
-        <ul>
-          <li><strong>Gzip:</strong> comprima respostas para reduzir tráfego em 60-80%</li>
-          <li><strong>Cache de arquivos estáticos:</strong> configure headers Expires e Cache-Control</li>
-          <li><strong>Worker processes (Nginx):</strong> ajuste para o número de cores da CPU</li>
-          <li><strong>KeepAlive:</strong> mantenha conexões abertas para múltiplas requisições</li>
-          <li><strong>HTTP/2:</strong> ative para multiplexação e melhor performance</li>
-        </ul>
-
-        <h2>Segurança Essencial</h2>
-        <ul>
-          <li>Desabilite listagem de diretórios (<code>Options -Indexes</code> no Apache)</li>
-          <li>Oculte a versão do servidor (<code>ServerTokens Prod</code> / <code>server_tokens off</code>)</li>
-          <li>Configure headers de segurança: X-Frame-Options, X-Content-Type-Options, CSP</li>
-          <li>Use fail2ban para proteger contra brute-force</li>
-          <li>Mantenha tudo atualizado: <code>sudo apt update && sudo apt upgrade</code></li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Precisa Configurar um Servidor Web?</h3>
-          <p className="text-muted-foreground mb-0">Configuramos servidores Apache e Nginx para empresas em Curitiba e região. Desde a instalação até SSL, proxy reverso e otimização de performance.</p>
-        </div>
+        <h2>Como decidir o próximo passo</h2>
+        <p>Se a resposta local funciona mas outra máquina não alcança o serviço, examine rota, firewall e interface de escuta separadamente. Se o site estático funciona mas a aplicação falha, acompanhe logs do backend e a conexão entre as camadas. Se um nome mostra outro site, examine mapeamento de hosts antes de mexer no DNS. Se precisar de Apache com PHP e MySQL, avance para um laboratório LAMP, sem adicionar componentes que não sejam necessários.</p>
+        <h2>Continue o estudo</h2>
+        <p>Consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>, o roteiro de <Link to="/blog/como-usar-systemd-linux" className="text-accent">Diagnóstico de serviços systemd</Link> e as orientações sobre <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link>.</p>
+        <EditorialReferences slug="como-configurar-servidor-web-apache-nginx-linux" />
       </>
     ),
   },
+
   "como-usar-docker-linux-guia-completo": {
     title: "Docker no Linux: instalação, persistência e rede com segurança",
     excerpt: "Aprenda a preparar um ambiente de laboratório, separar dados de contêineres e verificar portas antes de qualquer implantação.",
@@ -1519,146 +1410,39 @@ sudo certbot renew --dry-run`}</code></pre>
     ),
   },
   "windows-11-atualizacao-kb5074105-novidades": {
-    title: "Windows 11 KB5074105: Todas as Novidades da Atualização de Janeiro 2026",
-    excerpt: "A Microsoft liberou a atualização KB5074105 para Windows 11 25H2 e 24H2 com recursos inéditos: Smart App Control configurável, sincronização celular-PC, melhorias no Windows Hello e correções críticas.",
+    title: "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
+    excerpt: "Entenda a KB5074105 de 29/01/2026, as builds de Windows 11 24H2 e 25H2, a diferença entre prévia e atualização cumulativa e como verificar seu histórico hoje.",
     date: "2026-01-30",
-    readTime: "10 min",
+    readTime: "3 min",
     category: "Windows 11",
-    image: windowsKb5074105Image,
+    image: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
     content: (
       <>
-        <p className="lead">
-          A <strong>Microsoft</strong> começou a liberar a atualização <strong>KB5074105</strong> para o <strong>Windows 11</strong>, 
-          e desta vez não é só mais um pacote de correções pontuais. O update opcional de janeiro de 2026 traz mudanças importantes 
-          tanto para a versão <strong>25H2 quanto para a 24H2</strong>, incluindo algo que usuários pediam há tempos: a possibilidade 
-          de ativar ou desativar o Controle de Aplicativos Inteligentes sem precisar reinstalar o sistema.
-        </p>
-
-        <h2>Onde Baixar o Patch KB5074105</h2>
-        <p>
-          A atualização já está disponível via <strong>Windows Update</strong> e também pode ser baixada manualmente por meio dos 
-          instaladores offline (.msu). Por padrão, ela não é instalada automaticamente, a menos que o usuário ative a opção de 
-          receber atualizações assim que elas ficarem disponíveis.
-        </p>
-        <p>
-          Nos testes, o pacote aparece identificado como <strong>2026-01 Update (KB5074105)</strong> e leva o sistema para a 
-          <strong> build 26200.7705 no Windows 11 25H2</strong> ou <strong>26100.7705 no 24H2</strong>.
-        </p>
-        <p>
-          <strong>Atenção:</strong> Apesar de opcional, trata-se de um update grande. Os instaladores passam facilmente dos 4 GB, 
-          algo que já virou motivo de crítica. O motivo para um arquivo desse tamanho é a inclusão de modelos de IA no pacote, 
-          mesmo em PCs que não possuem NPU ou qualquer recurso de aceleração para inteligência artificial.
-        </p>
-        <p>
-          Em uma conexão de 200 Mbps, o download e a instalação levam cerca de 15 minutos, seguidos por um reinício obrigatório. 
-          A boa notícia é que, diferente das atualizações do Patch Tuesday, essa <strong>pode ser desinstalada</strong> a qualquer momento.
-        </p>
-
-        <h2>Principais Novidades da KB5074105</h2>
-        
-        <h3>1. Retomar Tarefas Entre Celular e PC</h3>
-        <p>
-          Um dos destaques da KB5074105 é a evolução do recurso <strong>Retomar</strong>, que funciona como uma espécie de Handoff do Windows. 
-          O sistema permite iniciar uma tarefa no celular e continuar exatamente de onde parou ao desbloquear o PC.
-        </p>
-        <p>
-          Antes, o recurso era bastante limitado e funcionava basicamente com o OneDrive. Com essa atualização, o suporte foi ampliado para 
-          aplicativos populares, como o <strong>Spotify</strong>. Se você estiver ouvindo uma música no celular, por exemplo, o Windows passa 
-          a exibir um aviso na barra de tarefas para retomar a reprodução instantaneamente no desktop.
-        </p>
-        <p>
-          O mesmo vale para documentos do Word, Excel e PowerPoint, além de navegadores de terceiros e até do Microsoft 365 Copilot.
-        </p>
-
-        <h3>2. Smart App Control Finalmente Configurável</h3>
-        <p>
-          Outro avanço muito aguardado envolve o <strong>Smart App Control</strong>, recurso de segurança que bloqueia aplicativos 
-          considerados não confiáveis. Embora a proposta seja proteger o usuário, na prática ele acabava barrando softwares legítimos 
-          e criava uma situação absurda: <strong>para desativar o recurso, era necessário reinstalar o Windows</strong>.
-        </p>
-        <p>
-          Com a KB5074105, isso finalmente muda. Agora é possível ativar ou desativar o Controle de Aplicativos Inteligentes 
-          diretamente pelo app de Segurança do Windows, sem instalação limpa e sem gambiarras.
-        </p>
-
-        <h3>3. Melhorias no Windows MIDI</h3>
-        <p>
-          Quem trabalha com música também ganha melhorias importantes. O <strong>Windows MIDI Services</strong> recebeu ajustes que 
-          tornam o funcionamento mais estável e rápido tanto no MIDI 1.0 quanto no MIDI 2.0. Isso significa menos conflitos e 
-          possibilidade de compartilhar portas MIDI entre aplicativos.
-        </p>
-
-        <h3>4. Windows Hello Mais Seguro</h3>
-        <p>
-          A atualização também amplia o suporte ao <strong>Windows Hello Enhanced Sign-in Security (ESS)</strong>. Até agora, 
-          o nível extra de segurança só funcionava com sensores de impressão digital integrados ao notebook. Com a KB5074105, 
-          sensores periféricos passam a ser compatíveis.
-        </p>
-
-        <h3>5. Novo Cartão de Dispositivo nas Configurações</h3>
-        <p>
-          A página inicial do aplicativo Configurações também recebeu ajustes. Um novo <strong>cartão de Dispositivo</strong> passa 
-          a exibir informações básicas sobre o computador, como armazenamento e uso geral, facilitando o acesso rápido às informações 
-          mais importantes.
-        </p>
-
-        <h2>Correções de Bugs Importantes</h2>
-        <p>
-          Além dos novos recursos, a Microsoft corrigiu uma série de problemas que vinham incomodando usuários:
-        </p>
+        <p className="lead">Esta página é uma referência histórica, não uma recomendação de download atual. Em 29 de janeiro de 2026, a Microsoft publicou KB5074105, uma prévia de atualização não relacionada à segurança para Windows 11 24H2 e 25H2. A página de suporte registra as compilações 26100.7705 e 26200.7705, respectivamente. O pacote integra melhorias de funcionamento e confiabilidade, mas uma prévia opcional não é a mesma coisa que uma atualização de segurança obrigatória.</p>
+        <h2>O que o registro da Microsoft permite confirmar</h2>
+        <p>A KB identifica o conjunto publicado naquela data. Alguns recursos descritos na documentação são implantados gradualmente, de modo que a presença da build não comprova a presença de todos os recursos em um computador específico. A documentação também pode ser revisada: a versão oficial em inglês registra em 19 de fevereiro de 2026 a retirada de uma funcionalidade inicialmente documentada, com planejamento para uma versão futura. Por isso esta página não reproduz a lista original como uma garantia de disponibilidade universal.</p>
+        <p>Para conferir um recurso específico, abra a página oficial da KB, leia a seção correspondente à versão 24H2 ou 25H2 e verifique notas de revisão, problemas conhecidos, implantação gradual e condições de aplicabilidade. A linguagem do documento distingue mudanças que podem chegar em momentos diferentes. Uma captura de tela de outro dispositivo não comprova que uma instalação falhou.</p>
+        <h2>Como verificar o que ocorreu no seu computador</h2>
+        <p>Abra o menu Iniciar, procure winver e confira versão e compilação atual. Em Configurações, Windows Update, Histórico de atualizações, procure KB5074105 se a dúvida for saber se aquele pacote já foi instalado. O histórico pode registrar um pacote antigo embora a máquina esteja numa compilação mais recente. A ausência do número também não prova falta de correções: atualizações cumulativas posteriores podem incluir mudanças anteriores.</p>
+        <p>Compare a informação com o histórico oficial da sua versão, não com anúncios de janeiro. Consulte o fabricante do equipamento caso um recurso dependa de hardware ou driver específico. Não desative serviços de atualização para forçar a chegada de uma função.</p>
+        <h2>Se a atualização causou um sintoma</h2>
+        <p>Registre o erro literal, data de início, versão atual e se o problema surgiu logo após uma reinicialização. A sequência temporal ajuda a investigação, mas não comprova causalidade. Evite instalar novamente uma prévia antiga para tentar resolver problemas atuais. Verifique correções mais recentes oferecidas pelo canal oficial e a seção de problemas conhecidos antes de qualquer intervenção.</p>
+        <p>Se houver falha de instalação ou atualização parada, siga o roteiro <Link to="/blog/windows-update-nao-funciona-o-que-verificar" className="text-accent">Windows Update não funciona: o que verificar</Link>. Não remova uma atualização de segurança por tentativa nem altere pastas internas repetidamente sem entender a causa.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Preciso instalar essa KB hoje?</h3>
+        <p>Não como orientação genérica. Ela é uma prévia de janeiro de 2026. Use a atualização suportada para sua versão e situação atual, conforme Windows Update e as instruções Microsoft.</p>
+        <h3>A build 26200.7705 é a mesma que 26100.7705?</h3>
+        <p>Não. O registro identifica as compilações de versões diferentes do Windows 11 que receberam o pacote.</p>
+        <p>Crédito da fotografia de referência: Foto: Dion Dresschers (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Cc0-windows-update_dion_dresschers.png. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Travamentos do explorer.exe</li>
-          <li>Sumiço da barra de tarefas</li>
-          <li>Erros de personalização no Explorador de Arquivos</li>
-          <li>Casos raros de tela preta após a atualização</li>
-          <li>Erros de BSOD relacionados à dxgmms2.sys em algumas GPUs</li>
-          <li>Problemas no menu Iniciar</li>
-          <li>Falhas na tela de bloqueio</li>
-          <li>Movimentação inesperada de ícones na área de trabalho</li>
-          <li>Erros no Windows Sandbox</li>
+          <li><a href="https://support.microsoft.com/pt-br/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview" target="_blank" rel="noopener noreferrer">Microsoft — KB5074105, registro oficial em português</a></li>
+          <li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview" target="_blank" rel="noopener noreferrer">Microsoft — KB5074105, histórico de revisões</a></li>
         </ul>
-
-        <h2>Problemas Conhecidos</h2>
-        <div className="bg-destructive/10 rounded-xl p-6 my-8 border border-destructive/20">
-          <h3 className="text-destructive font-bold mb-2">⚠️ Atenção: Bug da Tela Preta</h3>
-          <p className="text-muted-foreground mb-4">
-            A atualização obrigatória do Windows 11 liberada em janeiro de 2026 ainda apresenta problemas para alguns usuários. 
-            Mesmo após a Microsoft liberar um patch emergencial (KB5078127), alguns usuários seguem enfrentando <strong>tela preta, 
-            travamentos e falhas de inicialização</strong>.
-          </p>
-          <p className="text-muted-foreground mb-0">
-            Os sistemas afetados podem exibir o erro <strong>UNMOUNTABLE_BOOT_VOLUME</strong> ou <strong>UNEXPECTED_KERNEL_MODE_TRAP</strong>. 
-            Em alguns casos, o caminho mais consistente é <strong>formatar e reinstalar o Windows</strong>.
-          </p>
-        </div>
-
-        <p>
-          A Microsoft também confirmou que ainda investiga um bug antigo em que o <strong>ícone de senha desaparece da tela de login</strong>, 
-          um problema detectado desde 2025. A empresa afirma estar trabalhando em uma correção, mas ainda não divulgou prazo.
-        </p>
-
-        <h2>Vale a Pena Instalar a KB5074105?</h2>
-        <p>
-          Se você não está enfrentando problemas com o Windows 11 atual, pode esperar alguns dias para ver se novos bugs são reportados. 
-          Porém, se você precisa dos novos recursos (especialmente a possibilidade de desativar o Smart App Control), a atualização 
-          traz melhorias significativas.
-        </p>
-        <p>
-          <strong>Recomendação:</strong> Faça um backup completo antes de instalar qualquer atualização major. Se algo der errado, 
-          você poderá restaurar o sistema ou seus arquivos.
-        </p>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Problemas com Atualização do Windows 11?</h3>
-          <p className="text-muted-foreground mb-0">
-            Se você instalou a atualização e está enfrentando tela preta, travamentos ou erros de inicialização, 
-            um <strong>técnico especializado em Windows 11</strong> pode ajudar a recuperar seu sistema ou fazer uma 
-            <strong> formatação segura</strong> preservando seus arquivos. Atendimento em Curitiba e região conforme a agenda disponível.
-          </p>
-        </div>
       </>
     ),
   },
+
   "como-escolher-um-bom-antivirus": {
     title: "Como escolher um antivírus: o que muda de verdade na proteção",
     excerpt:
@@ -1747,105 +1531,95 @@ sudo certbot renew --dry-run`}</code></pre>
     ),
   },
   "dicas-manter-notebook-funcionando-bem": {
-    title: "Dicas Para Manter o Notebook Funcionando Bem (E Evitar Assistência)",
-    excerpt:
-      "Cuidados simples que aumentam a vida útil do notebook: limpeza, bateria, armazenamento, temperaturas, atualizações e hábitos que evitam travamentos.",
+    title: "Como cuidar do notebook no dia a dia: bateria, transporte e ventilação",
+    excerpt: "Rotina prática para preservar notebook, tela, bateria, conectores e ventilação, com sinais que exigem interromper o uso e procurar assistência.",
     date: "2024-02-01",
-    readTime: "6 min",
-    category: "Manutenção",
-    content: (
-      <>
-        <p className="lead">
-          Notebook é prático, mas sofre com calor, poeira e falta de manutenção. Com alguns hábitos simples
-          você reduz travamentos, aumenta a vida útil e evita gastos com conserto.
-        </p>
-
-        <h2>1) Use em superfície rígida (cama e sofá são vilões)</h2>
-        <p>
-          Quando você usa o notebook em tecido, as entradas/saídas de ar ficam bloqueadas e a temperatura
-          sobe. Calor constante causa queda de desempenho e pode danificar componentes.
-        </p>
-
-        <h2>2) Controle o armazenamento (disco cheio deixa tudo lento)</h2>
-        <ul>
-          <li>Mantenha pelo menos <strong>15–20%</strong> do disco livre</li>
-          <li>Remova programas que você não usa</li>
-          <li>Organize downloads e mova arquivos pesados para nuvem/HD externo</li>
-        </ul>
-
-        <h2>3) Atualize Windows, drivers e navegador</h2>
-        <p>
-          Atualizações corrigem falhas e melhoram estabilidade. Navegador atualizado reduz risco de golpes e
-          melhora performance.
-        </p>
-
-        <h2>4) Cuidado com carregador e bateria</h2>
-        <ul>
-          <li>Use carregador original ou compatível de boa procedência</li>
-          <li>Evite aquecer a bateria (deixe o notebook ventilado)</li>
-          <li>Se a bateria estufar, pare de usar e procure assistência imediatamente</li>
-        </ul>
-
-        <h2>5) Limpeza preventiva e pasta térmica (quando faz sentido)</h2>
-        <p>
-          Se a ventoinha fica muito barulhenta ou o notebook esquenta demais, pode ser hora de
-          <strong> limpeza interna</strong> e, dependendo do caso, troca de pasta térmica.
-        </p>
-
-        <h2>6) A melhor melhoria custo-benefício: SSD</h2>
-        <p>
-          Se o notebook ainda usa HD, trocar por SSD costuma dar o maior ganho de velocidade.
-          O sistema inicia mais rápido e programas abrem quase instantaneamente.
-        </p>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Seu notebook está lento ou esquentando?</h3>
-          <p className="text-muted-foreground mb-0">
-            A gente faz diagnóstico, limpeza preventiva, upgrade (SSD/RAM) e ajustes para deixar o notebook
-            estável e rápido — com orientação clara do que vale a pena fazer.
-          </p>
-        </div>
-      </>
-    ),
-  },
-  "como-deixar-computador-mais-rapido": {
-    title: "Como Deixar o Computador Mais Rápido: 7 Dicas Práticas",
-    excerpt: "Seu PC está lento? Descubra 7 técnicas simples que você pode aplicar hoje mesmo para melhorar a velocidade do seu computador sem gastar nada.",
-    date: "2024-01-10",
     readTime: "5 min",
-    category: "Dicas",
+    category: "Manutenção",
+    image: "/blog/bateria-de-notebook-nao-carrega-o-que-verificar.jpg",
     content: (
       <>
-        <p className="lead">Se você está cansado de esperar o computador ligar ou programas demorarem para abrir, este artigo é para você. Veja 7 dicas práticas que podem ser aplicadas hoje mesmo.</p>
-        
-        <h2>1. Desative Programas na Inicialização</h2>
-        <p>Muitos programas se configuram para iniciar junto com o Windows, deixando o boot mais lento. Abra o Gerenciador de Tarefas (Ctrl+Shift+Esc), vá em "Inicializar" e desative os programas que não precisa abrir automaticamente.</p>
-        
-        <h2>2. Limpe Arquivos Temporários</h2>
-        <p>O Windows acumula arquivos temporários que ocupam espaço e podem deixar o sistema lento. Use o "Limpeza de Disco" (digite na busca do Windows) para remover esses arquivos com segurança.</p>
-        
-        <h2>3. Desinstale Programas que Não Usa</h2>
-        <p>Vá em Configurações {'>'} Aplicativos e remova programas que você não utiliza mais. Além de liberar espaço, alguns podem estar rodando processos em segundo plano.</p>
-        
-        <h2>4. Verifique se Há Vírus</h2>
-        <p>Malwares consomem recursos do computador. Execute uma verificação completa com o Windows Defender ou um antivírus de sua confiança.</p>
-        
-        <h2>5. Atualize Drivers e Windows</h2>
-        <p>Drivers desatualizados podem causar problemas de desempenho. Mantenha o Windows e os drivers sempre atualizados através do Windows Update.</p>
-        
-        <h2>6. Verifique o Espaço em Disco</h2>
-        <p>Um disco muito cheio prejudica a performance. Idealmente, mantenha pelo menos 15-20% do disco livre. Se necessário, mova arquivos para um HD externo ou nuvem.</p>
-        
-        <h2>7. Considere um Upgrade de Hardware</h2>
-        <p>Se seu computador tem mais de 5 anos, pode ser hora de um upgrade. Adicionar mais memória RAM ou trocar o HD por um SSD pode fazer seu PC parecer novo.</p>
-        
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Ainda está lento?</h3>
-          <p className="text-muted-foreground mb-0">Se após seguir essas dicas o computador continuar lento, pode haver um problema mais sério. Um técnico especializado pode fazer um diagnóstico completo e identificar a causa.</p>
-        </div>
+        <p className="lead">O notebook é um computador, uma tela, uma bateria e vários conectores no mesmo corpo. A forma de transportá-lo, a superfície em que funciona e o cuidado com o carregador influenciam tanto sua conservação quanto o software. Não é necessário abrir a máquina para melhorar a rotina. O objetivo deste guia é evitar esforços mecânicos e térmicos desnecessários, sem transformar qualquer mudança de comportamento em diagnóstico.</p>
+        <h2>Apoio, ventilação e rotina de trabalho</h2>
+        <p>Coloque o equipamento sobre uma superfície rígida e estável. Observe onde ficam as entradas e saídas de ar do seu modelo: algumas ficam na base, outras na lateral ou perto das dobradiças. Cobertor, sofá e colo podem bloquear aberturas inferiores. Também não encoste a parte traseira na parede quando a saída de ar fica ali.</p>
+        <p>O ruído da ventoinha durante uma tarefa pesada pode ser normal; ruído raspando, redução brusca de desempenho, calor acompanhado de desligamento e ventoinha que não responde exigem investigação. Compare o mesmo trabalho em condições semelhantes, em vez de usar como referência a temperatura de outro notebook. Se o comportamento mudou, leia <Link to="/blog/como-monitorar-temperatura-do-computador" className="text-accent">como monitorar temperatura</Link>. Não deixe a máquina funcionando dentro da mochila para concluir uma atualização.</p>
+        <h2>Carregador, cabo e bateria</h2>
+        <p>Um carregador precisa ser compatível com o equipamento, incluindo tensão, conector e capacidade de fornecer a potência necessária. Em USB-C, nem toda porta e nem todo cabo suportam carregamento adequado. Consulte o manual em vez de escolher somente pelo encaixe. Não use adaptadores com cabo descascado, plugue frouxo ou cheiro estranho. Para desconectar, segure o conector; puxar pelo fio danifica a terminação.</p>
+        <p>A bateria de íons de lítio perde capacidade com o tempo. Não há uma porcentagem ou ciclo de carga ideal universal. Se o fabricante oferecer modo de conservação ou limite de carregamento, avalie a configuração conforme seu padrão de uso: autonomia fora da tomada e permanência em mesa são prioridades diferentes. Não descarregue deliberadamente até zero toda semana para tentar recuperar a capacidade.</p>
+        <p>Se o touchpad levantar, a carcaça abrir nas junções ou a máquina balançar sobre uma mesa plana, suspeite de deformação e não force a tampa. Bateria inchada é risco de segurança: desligue, interrompa o carregamento, não pressione nem perfure e consulte o fabricante ou assistência habilitada. Se estiver quente, soltando fumaça ou houver vazamento, afaste-se e procure ajuda apropriada. Se a carga apenas não aumenta, compare as verificações de <Link to="/blog/bateria-de-notebook-nao-carrega-o-que-verificar" className="text-accent">bateria que não carrega</Link>.</p>
+        <h2>Transporte sem forçar a tela e dobradiças</h2>
+        <p>Encerre os programas e desligue o notebook para transporte prolongado; confirme que as ventoinhas e indicadores cessaram antes de guardar. Um aparelho em suspensão pode despertar dentro de uma bolsa. Use compartimento acolchoado e retire objetos rígidos que pressionem a tampa, como carregadores e chaves. Não transporte a máquina aberta segurando pela tela.</p>
+        <p>Abra a tampa suavemente, apoiando a base, e respeite o limite das dobradiças. Alinhe pen drives e cabos antes de inserir; não use a porta como alavanca. Uma dobradiça que endurece, estala ou separa a moldura deve ser avaliada antes de insistir. Forçar o conjunto pode aumentar o dano de carcaça e cabos internos.</p>
+        <h2>Limpeza externa sem líquidos no equipamento</h2>
+        <p>Desligue o notebook, desconecte o carregador e os acessórios. Para a tela, use pano de microfibra limpo; se precisar umedecer, siga as instruções do fabricante e nunca borrife líquido diretamente. Evite produtos domésticos, papel abrasivo e álcool na tela sem autorização específica do manual. Na região do teclado, limpe superficialmente, sem empurrar detritos para os vãos.</p>
+        <p>Use somente a abordagem de limpeza permitida para as aberturas de ventilação. Aspiradores e sopradores domésticos podem gerar eletricidade estática. Não introduza objetos e não remova a tampa sem instruções de serviço e preparação adequadas. Limpeza externa não substitui desmontagem quando existe poeira compactada; o <Link to="/blog/como-limpar-notebook-por-dentro" className="text-accent">guia de limpeza interna</Link> explica essa diferença.</p>
+        <h2>Uma rotina simples de observação</h2>
+        <ul>
+          <li>Ao guardar: confira se não há programas ainda trabalhando, cabos presos ou calor acumulado.</li>
+          <li>Periodicamente: verifique estado dos cabos, área das dobradiças, espaço em disco e atualizações pendentes pelo próprio sistema.</li>
+          <li>Após uma mudança: anote se o ruído, a autonomia ou o comportamento do teclado se alterou. Isso ajuda a separar um incidente de uma tendência.</li>
+          <li>Antes de assistência: informe modelo, quando o problema aparece, se ocorre na bateria e na tomada e se houve líquido ou queda. Não compartilhe senhas.</li>
+        </ul>
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso usar o notebook ligado à tomada?</h3>
+        <p>Em modelos com gerenciamento de carga adequado, sim, respeitando o manual e a ventilação. Se disponível, um limite de carga pode ser útil para uso predominante em mesa.</p>
+        <h3>Base refrigerada substitui manutenção?</h3>
+        <p>Não. Pode alterar o fluxo de ar em alguns modelos, mas não resolve ventoinha defeituosa, obstrução interna ou montagem inadequada do dissipador.</p>
+        <h3>Caiu líquido, mas ainda funciona. Posso testar?</h3>
+        <p>Não insista. Desligue, desconecte a alimentação se for seguro, não carregue e não use calor para secar. A ausência de falha imediata não exclui dano interno.</p>
+        <p>Crédito da fotografia de referência: Foto: Intel Free Press (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.dell.com/support/kbdoc/en-us/000124304/notebook-best-practices-for-care-and-use" target="_blank" rel="noopener noreferrer">Dell — boas práticas de cuidado e limpeza de notebooks</a></li>
+          <li><a href="https://dl.dell.com/manuals/common/Swollen_Battery_TechSheet.PDF" target="_blank" rel="noopener noreferrer">Dell — como lidar com baterias de íons de lítio inchadas</a></li>
+          <li><a href="https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer" target="_blank" rel="noopener noreferrer">Dell — manutenção geral do computador</a></li>
+        </ul>
+        <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/manutencao-de-notebook" className="text-accent">manutenção de notebooks</Link> para conhecer o escopo do atendimento.</p>
       </>
     ),
   },
+
+  "como-deixar-computador-mais-rapido": {
+    title: "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
+    excerpt: "Compare o desempenho antes e depois de ajustes de inicialização, armazenamento e aplicativos no Windows, sem desativar proteções nem usar limpadores de registro.",
+    date: "2024-01-10",
+    readTime: "4 min",
+    category: "Dicas",
+    image: "/blog/memoria-ram-insuficiente-sintomas.jpg",
+    content: (
+      <>
+        <p className="lead">Se o computador funciona sem erros, mas demora para iniciar ou abrir programas usados todos os dias, é possível investigar desperdício de recursos antes de comprar peças. Se a lentidão começou de repente, vem com travamentos, ruído de disco, erros ou desligamentos, use primeiro <Link to="/blog/computador-lento-causas-solucoes" className="text-accent">o roteiro de diagnóstico de computador lento</Link>. As ações abaixo são ajustes reversíveis de um sistema que já está funcional.</p>
+        <h2>Escolha uma tarefa e registre o tempo</h2>
+        <p>Use um cenário comparável: iniciar sessão e abrir o programa principal, carregar um projeto local ou alternar janelas de uma mesma tarefa. Registre o tempo aproximado com o sistema em condições semelhantes. Não compare um teste feito antes de o Windows terminar uma atualização com outro em repouso. Abra o Gerenciador de Tarefas para observar CPU, memória e disco durante a espera; os percentuais são observações, não diagnóstico automático.</p>
+        <h2>Reduza trabalho desnecessário ao entrar no Windows</h2>
+        <p>Na seção de aplicativos de inicialização do Gerenciador de Tarefas ou em Configurações, Aplicativos, Inicialização, identifique programas que você conhece e não precisa iniciar junto com a sessão. Desative um grupo pequeno, anote a mudança e repita o teste após reiniciar. Um aplicativo desativado nessa lista normalmente ainda pode ser aberto manualmente. Isso não se aplica indiscriminadamente a serviços do sistema.</p>
+        <p>Não desative antivírus, recursos de acessibilidade, software de criptografia, componentes de hardware ou programas obrigatórios da empresa. Se o aplicativo não for reconhecido, consulte sua origem antes de alterar. Evite ferramentas que prometem desativar serviços em massa ou acelerar o Windows modificando o registro automaticamente.</p>
+        <h2>Crie espaço de trabalho para o sistema</h2>
+        <p>Em Configurações, Sistema, Armazenamento, veja o disco ocupado e as categorias de uso. Revise individualmente o que pode ser excluído; a área de Downloads pode conter arquivos importantes. Se for necessário apagar arquivos pessoais, tenha cópia conferida e não elimine versões que ainda possam ser necessárias. Use as ferramentas nativas, em vez de remover pastas do Windows manualmente.</p>
+        <p>Espaço disponível insuficiente pode dificultar atualizações e operações temporárias, mas liberar espaço num disco que já possui margem não garante um aumento de velocidade. Não programe desfragmentação manual repetida de SSD. A ferramenta de otimização do Windows distingue dispositivos e aplica a operação apropriada.</p>
+        <h2>Observe a memória durante sua carga real</h2>
+        <p>Memória ocupada não é automaticamente problema: o sistema utiliza memória disponível para manter dados acessíveis. Se várias tarefas deixam o sistema pouco responsivo e há atividade persistente de disco, investigue a pressão de memória conforme <Link to="/blog/memoria-ram-insuficiente-sintomas" className="text-accent">os sintomas de RAM insuficiente</Link>. Feche programas de que não precisa e compare a tarefa. Nunca desative o arquivo de paginação apenas para forçar o uso da RAM.</p>
+        <h2>Valide e mantenha somente o que ajudou</h2>
+        <p>Registre o resultado e reverta alterações sem benefício. Se o aplicativo demora pelo acesso à rede ou espera de servidor, trocar uma peça local pode não ajudar. Se o sistema está atualizado e permanece limitado pela carga real, compare um SSD compatível ou expansão de memória. Consulte <Link to="/blog/como-fazer-upgrade-ssd-nvme" className="text-accent">como avaliar SSD NVMe</Link>. Não compre antes de saber qual componente e interface a máquina aceita.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Um limpador de registro deixa o computador mais rápido?</h3>
+        <p>Não é uma etapa recomendada aqui. Mudanças automáticas podem remover configurações válidas e provocar falhas sem benefício comprovado no seu trabalho.</p>
+        <h3>Desativar efeitos visuais ajuda?</h3>
+        <p>Pode alterar a responsividade percebida em alguns sistemas. Use preferências nativas, preserve recursos de acessibilidade e avalie o resultado, sem prometer ganho.</p>
+        <h3>Quando paro de otimizar?</h3>
+        <p>Quando erros, reinicializações, desaparecimento do disco ou temperatura anormal surgirem. Nesse caso preserve os arquivos e procure diagnóstico, em vez de repetir testes de esforço.</p>
+        <p>Crédito da fotografia de referência: Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — melhorar desempenho do PC</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/startup-boot/configure-startup-applications-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — configurar aplicativos de inicialização</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/storage-filemanagement/free-up-drive-space-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — liberar espaço em disco</a></li>
+        </ul>
+        <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/upgrade-ssd-ram" className="text-accent">avaliação de SSD e RAM</Link> para conhecer o escopo do atendimento.</p>
+      </>
+    ),
+  },
+
   "sinais-computador-com-virus": {
     title: "5 Sinais de Que Seu Computador Está com Vírus",
     excerpt: "Aprenda a identificar os principais sintomas de uma infecção por vírus ou malware e saiba quando é hora de procurar um técnico especializado.",
@@ -2311,75 +2085,97 @@ sudo certbot renew --dry-run`}</code></pre>
   },
 
   "quando-trocar-computador-ou-reparar": {
-    title: "Quando Trocar o Computador e Quando Vale a Pena Reparar (Guia Técnico)",
-    excerpt: "PC antigo, lento ou com defeito? Descubra os critérios técnicos que definem se vale investir no reparo ou se é hora de partir para um equipamento novo.",
+    title: "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+    excerpt: "Compare funcionamento, suporte do sistema, tarefas reais, compatibilidade e custo total antes de decidir entre reparo, upgrade ou substituição de um computador.",
     date: "2026-04-06",
-    readTime: "11 min",
+    readTime: "3 min",
     category: "Manutenção",
+    image: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
     content: (
       <>
-        <p className="lead">Essa é a dúvida mais comum dos nossos clientes: <strong>"Vale a pena consertar ou é melhor comprar outro?"</strong>. A resposta depende de critérios técnicos e financeiros que vamos detalhar neste guia.</p>
-
-        <h2>Quando Vale a Pena Reparar</h2>
+        <p className="lead">Uma máquina antiga que atende ao trabalho necessário pode continuar útil; uma máquina recente pode ter reparo complexo. Decidir somente pela idade ou por uma porcentagem fixa do preço de outro computador ignora o valor de continuidade, a disponibilidade de peças, a compatibilidade de software e o custo para migrar. Compare três decisões separadas: restaurar o funcionamento, ampliar uma capacidade insuficiente e substituir o conjunto.</p>
+        <h2>Qual problema precisa ser resolvido?</h2>
+        <p>Defina a tarefa que está comprometida. O computador não inicia, apresenta falha intermitente ou simplesmente foi escolhido para um trabalho que se tornou mais exigente? Um reparo visa restabelecer funcionamento; um upgrade visa melhorar capacidade em máquina suficientemente estável. Trocar o computador é decisão quando a combinação de requisitos ou riscos torna as outras opções inadequadas.</p>
+        <p>Peça que a avaliação técnica diferencie sintomas, testes efetuados, constatações e possíveis causas. Não trate lista de hipóteses como orçamento definitivo de peças. Se a máquina apresenta sinais de dano elétrico ou armazenamento instável, interrompa tentativas e preserve os arquivos antes de comparar desempenho.</p>
+        <h2>Verifique quais requisitos continuarão válidos</h2>
+        <p>Liste os programas, versões, periféricos, resolução de tela e condições de trabalho necessárias nos próximos meses. Observe se há suporte de drivers e sistema operacional. O suporte padrão do Windows 10 terminou em outubro de 2025; eventual ESU oferece atualizações limitadas conforme regras atuais do fabricante e não substitui planejamento. Uma troca de armazenamento, mesmo útil, não altera automaticamente a elegibilidade de um processador antigo para Windows 11. Veja <Link to="/blog/como-instalar-windows-11-pc-antigo" className="text-accent">como verificar compatibilidade de PC antigo</Link>.</p>
+        <p>Se o equipamento tem RAM soldada, não presuma que existe slot livre. Consulte documentação da placa e modelo. Uma vez identificado o limite, compare <Link to="/blog/memoria-ram-insuficiente-sintomas" className="text-accent">pressão de memória</Link> e armazenamento em situação real, não somente especificações anunciadas.</p>
+        <h2>Compare os cenários por critérios iguais</h2>
         <ul>
-          <li><strong>Processador de até 5 anos:</strong> Intel Core i3/i5/i7 de 8ª geração pra cima ainda são muito úteis</li>
-          <li><strong>Custo do reparo até 40% do valor de um novo:</strong> Se o conserto fica abaixo desse limite, compensa</li>
-          <li><strong>Problema é específico:</strong> Tela, teclado, SSD, RAM — peças que se trocam facilmente</li>
-          <li><strong>O equipamento atende suas necessidades:</strong> Se faz o que você precisa, não há motivo para trocar</li>
+          <li>Reparo: considere defeito confirmado, peças disponíveis, condição do restante do equipamento, garantia correspondente e tempo de indisponibilidade.</li>
+          <li>Upgrade: considere capacidade que passa a atender o trabalho, compatibilidade, refrigeração, consumo e validação posterior.</li>
+          <li>Substituição: inclua instalação e configuração de programas, migração de dados, licenças, acessórios e treinamento, além do computador.</li>
         </ul>
-
-        <h2>Quando NÃO Compensa Reparar</h2>
+        <p>O custo de uma máquina nova não é apenas o valor do equipamento; o custo de recuperar uma antiga pode incluir risco de novos problemas. Peça estimativa por escrito e critérios de aceite, sem supor prazo, valor ou diagnóstico que ainda não foi confirmado.</p>
+        <h2>Não deixe os arquivos para depois</h2>
+        <p>Antes de qualquer intervenção que possa afetar armazenamento ou sistema, defina onde estão os arquivos essenciais e confirme uma cópia acessível. Preserve licenças e métodos legítimos de acesso conforme a autorização do responsável. Não forneça senhas em mensagens abertas. Se optar por substituir, confira os arquivos no equipamento de destino antes de decidir o que fazer com o antigo.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Um computador com muitos anos deve ser trocado?</h3>
+        <p>Não necessariamente. Avalie adequação ao uso, suporte, estado, disponibilidade de peças e custo total.</p>
+        <h3>Trocar SSD e RAM resolve todos os problemas?</h3>
+        <p>Não. Ajuda apenas quando esses recursos são adequados à intervenção e constituem a limitação. Não corrige dano de placa-mãe, alimentação ou incompatibilidade de sistema.</p>
+        <h3>Existe uma regra de preço para saber quando não compensa?</h3>
+        <p>Não existe percentual universal. Para compreender a decisão no contexto do portal, consulte <Link to="/quando-nao-compensa" className="text-accent">quando reparar não compensa</Link>, sem tomar a página como orçamento.</p>
+        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Processador muito antigo:</strong> Celeron, Pentium ou Core de 2ª/3ª geração</li>
-          <li><strong>Placa-mãe com defeito em equipamento antigo:</strong> Placa-mãe nova pode não existir para modelos descontinuados</li>
-          <li><strong>Custo do reparo acima de 50-60% do novo:</strong> O investimento não se justifica</li>
-          <li><strong>Múltiplos problemas simultâneos:</strong> Placa-mãe + tela + bateria = melhor trocar</li>
+          <li><a href="https://support.microsoft.com/en-us/windows/experience/compatibility/how-to-know-it-s-time-for-a-new-pc" target="_blank" rel="noopener noreferrer">Microsoft — quando considerar um novo computador</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025" target="_blank" rel="noopener noreferrer">Microsoft — fim de suporte do Windows 10</a></li>
+          <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — compatibilidade de componentes de desktop</a></li>
         </ul>
-
-        <h2>Análise Custo-Benefício na Prática</h2>
-        <p>Notebook i5 de 2019 com HD lento e 4 GB de RAM: trocar por SSD (R$ 200) + 8 GB de RAM (R$ 150) = R$ 350 + mão de obra. Resultado: notebook rodando como novo por menos de R$ 500. <strong>Compensa muito.</strong></p>
-        <p>Notebook Celeron de 2015 com tela quebrada: tela nova R$ 400 + mão de obra R$ 150 = R$ 550. E o desempenho continuará ruim. <strong>Não compensa.</strong></p>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Dúvida Se Vale Reparar?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico faz o diagnóstico e dá a opinião honesta: se não compensa, a gente avisa. Diagnóstico a partir de R$ 99,99.</p>
-        </div>
       </>
     ),
   },
 
   "manutencao-preventiva-computador-guia": {
-    title: "Manutenção Preventiva do Computador: O Guia Que Evita 80% dos Problemas",
-    excerpt: "Rotinas simples que prolongam a vida útil do seu PC e evitam chamados técnicos.",
+    title: "Manutenção preventiva de computador: rotina segura para desktop",
+    excerpt: "Checklist de manutenção preventiva de PC de mesa: ventilação, conexões, armazenamento, atualizações, registro de sintomas e limites da limpeza doméstica.",
     date: "2026-04-06",
-    readTime: "9 min",
+    readTime: "5 min",
     category: "Manutenção",
+    image: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
     content: (
       <>
-        <p className="lead">A maioria dos problemas que resolvemos diariamente poderiam ter sido evitados com <strong>manutenção preventiva simples</strong>. Veja o que fazer para manter seu computador funcionando bem por anos.</p>
-
-        <h2>1. Limpeza Física (a cada 6 meses)</h2>
-        <p>Poeira acumulada causa superaquecimento, travamentos e reduz a vida útil dos componentes. Use ar comprimido para limpar as saídas de ar e ventoinhas. Em notebooks, uma limpeza interna profissional a cada 1-2 anos é ideal.</p>
-
-        <h2>2. Mantenha o Windows Atualizado</h2>
-        <p>Atualizações corrigem falhas de segurança e melhoram o desempenho. Configure para atualizar automaticamente, mas evite versões major no primeiro mês (espere a estabilização).</p>
-
-        <h2>3. Faça Backup Regularmente</h2>
-        <p>HD externo, nuvem (OneDrive, Google Drive) ou ambos. A regra 3-2-1: 3 cópias, em 2 mídias diferentes, 1 fora de casa. <strong>Sem backup, qualquer problema vira catástrofe.</strong></p>
-
-        <h2>4. Use Antivírus Confiável</h2>
-        <p>O Windows Defender já é suficiente para a maioria. Mantenha-o ativo e atualizado. Evite instalar dois antivírus ao mesmo tempo — eles conflitam.</p>
-
-        <h2>5. Desinstale Programas Não Usados</h2>
-        <p>Programas desnecessários ocupam espaço, consomem recursos e podem ter vulnerabilidades. Remova pelo Painel de Controle o que não usa há mais de 3 meses.</p>
-
-        <h2>6. Monitore a Temperatura</h2>
-        <p>Programas como HWMonitor mostram a temperatura em tempo real. CPU acima de 85°C sob carga é preocupante. Acima de 95°C, desligue e procure um técnico.</p>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Manutenção Preventiva Profissional</h3>
-          <p className="text-muted-foreground mb-0">Fazemos limpeza interna, troca de pasta térmica, otimização do sistema e verificação completa. Atendimento a domicílio em Curitiba e região.</p>
-        </div>
+        <p className="lead">Manutenção preventiva de um computador de mesa é uma rotina de observação e conservação antes que surja uma falha. Ela não garante que uma peça nunca vá quebrar. É especialmente útil para reconhecer mudanças graduais que, isoladamente, passam despercebidas: ruído de ventoinha, espaço diminuindo, reinicializações ocasionais ou conector que fica frouxo.</p>
+        <h2>Monte uma referência do computador em bom estado</h2>
+        <p>Com o PC funcionando normalmente, registre o modelo da máquina ou da placa-mãe, processador, quantidade de RAM, dispositivos de armazenamento e versão do Windows. Observe quanto espaço livre existe no disco do sistema, quais tarefas realmente usa e quanto tempo aproximadamente leva para iniciar e abrir um aplicativo comum. A comparação no mesmo computador, em condição semelhante, tem mais valor do que um número de referência genérico.</p>
+        <p>Anote também se existem ruídos habituais e como o PC se comporta durante a tarefa mais exigente do dia. Mudanças de software, ambiente e clima afetam essas observações. Um valor de temperatura isolado não determina a existência de defeito. Use <Link to="/blog/como-monitorar-temperatura-do-computador" className="text-accent">o guia de monitoramento de temperatura</Link> para comparar repouso, carga e limite publicado pelo fabricante.</p>
+        <h2>Organize a ventilação do gabinete</h2>
+        <p>Inspecione externamente as entradas e saídas de ar. Um gabinete no chão perto de tapete ou junto à parede tende a acumular mais detritos. Preserve espaço para o fluxo de ar previsto pelo fabricante; evite apoiar papéis ou acessórios sobre aberturas. Se existe filtro removível, siga o manual antes de retirá-lo e reinstale somente quando estiver completamente seco.</p>
+        <p>Para limpeza, desligue, desconecte alimentação e periféricos e trabalhe em ambiente seco. Limpe superfícies com microfibra, sem líquido diretamente sobre o gabinete. Não use aspirador doméstico junto aos circuitos. A remoção de poeira superficial não autoriza abrir a fonte de alimentação: há componentes capazes de armazenar energia mesmo fora da tomada.</p>
+        <p>Se for necessário acessar o interior do computador, confirme garantia, instruções de serviço e proteção contra descarga eletrostática. Não remova dissipador ou conectores somente para inspecionar. Pasta térmica não precisa ser trocada em intervalo arbitrário; a condição do conjunto e a manutenção anterior importam.</p>
+        <h2>Faça inspeção de cabos e periféricos</h2>
+        <p>Com tudo desligado, confira visualmente os cabos de energia, vídeo e dados. Procure esmagamento, isolamento rompido, conectores deformados e cheiro de aquecimento. Não force encaixes. Quando o monitor perde imagem ao movimentar um cabo, a observação ajuda a localizar o problema, mas não comprova qual conector falhou.</p>
+        <p>Mantenha as entradas USB livres de esforço lateral causado por acessórios pesados. Examine a condição do cabo de alimentação, sem desmontar o plugue ou utilizar adaptadores improvisados. Se houver tomada aquecendo, faísca ou disjuntor desarmando de forma repetida, interrompa o uso e solicite avaliação elétrica qualificada; não aumente a capacidade do disjuntor para evitar o sintoma.</p>
+        <h2>Verificações periódicas no Windows</h2>
+        <p>Abra Configurações, Sistema, Armazenamento. Revise os arquivos temporários que o sistema sugere apagar antes de confirmar; Downloads e arquivos pessoais podem estar incluídos em determinadas opções. Abra o Gerenciador de Tarefas e observe aplicativos de inicialização que você reconhece. Não desative componentes de proteção ou serviços que não compreende.</p>
+        <p>Confira o Windows Update e reinicie em momento em que possa concluir o processo. Drivers devem vir do Windows Update ou do suporte oficial do fabricante do equipamento. Atualizações de firmware exigem instrução específica e alimentação estável. Não utilize atualizadores de drivers de origem desconhecida nem limpadores de registro como parte de rotina.</p>
+        <p>Se o disco apresentar erros, desaparecer do sistema, emitir cliques incomuns ou causar travamentos durante leitura, não faça testes repetidos de esforço. Priorize preservação dos arquivos e avaliação. Manutenção preventiva não é recuperação de dados.</p>
+        <h2>Uma periodicidade guiada pelo ambiente</h2>
+        <ul>
+          <li>Uso diário: mantenha ventilação livre, observe mensagens inesperadas e desligamentos.</li>
+          <li>Em uma revisão regular: confira armazenamento, atualizações pendentes, cabos visíveis e alterações nos ruídos.</li>
+          <li>Após mudanças de peças: valide quantidade de memória, reconhecimento de discos e comportamento sob a sua tarefa usual.</li>
+          <li>Em ambiente com poeira, animais, obra ou calor, inspecione filtros com maior frequência conforme o acúmulo observado.</li>
+          <li>Registre a data, o que foi observado e o que foi feito. Não troque componentes que funcionam apenas porque passou determinado número de meses.</li>
+        </ul>
+        <h2>Quando a rotina deixa de ser prevenção</h2>
+        <p>Tela azul repetida, alerta térmico, desligamento durante trabalho leve e ausência de imagem são sintomas a investigar. Não trate um desligamento simplesmente como sujeira. O guia sobre <Link to="/blog/computador-desliga-sozinho-o-que-verificar" className="text-accent">computador que desliga sozinho</Link> ajuda a organizar observações antes de pedir auxílio. Pare imediatamente em caso de fumaça, cheiro de queimado ou dano elétrico visível.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Preciso formatar o computador todo ano?</h3>
+        <p>Não. Reinstalar é uma intervenção específica, não uma etapa obrigatória de prevenção. Primeiro identifique o problema e faça uma cópia verificada dos arquivos importantes.</p>
+        <h3>Devo desmontar a fonte para limpar?</h3>
+        <p>Não. Limite-se à inspeção externa e ao fluxo de ar permitido pelo manual. O interior da fonte deve ser tratado por pessoal qualificado.</p>
+        <h3>Manutenção preventiva melhora sempre a velocidade?</h3>
+        <p>Não necessariamente. Pode preservar condições de funcionamento e evitar desperdício de recursos, mas uma CPU ou memória insuficiente para a carga necessária exige outra decisão.</p>
+        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer" target="_blank" rel="noopener noreferrer">Dell — limpeza e manutenção de computadores</a></li>
+          <li><a href="https://www.dell.com/support/kbdoc/en-us/000130867/how-to-troubleshoot-a-overheating-shutdown-or-thermal-issue-on-a-dell-pc" target="_blank" rel="noopener noreferrer">Dell — problemas térmicos e desligamentos</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — como melhorar o desempenho do PC</a></li>
+        </ul>
+        <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computadores</Link> para conhecer o escopo do atendimento.</p>
       </>
     ),
   },
@@ -2513,36 +2309,52 @@ sudo certbot renew --dry-run`}</code></pre>
   },
 
   "como-instalar-windows-11-pc-antigo": {
-    title: "Como Instalar Windows 11 em PC Antigo Sem TPM 2.0",
-    excerpt: "Método seguro e testado por técnicos.",
+    title: "Windows 11 em PC antigo: como verificar compatibilidade antes de instalar",
+    excerpt: "Descubra se seu PC antigo pode receber Windows 11 por um caminho suportado, como avaliar TPM, processador, UEFI e as alternativas quando não atende aos requisitos.",
     date: "2024-01-14",
-    readTime: "10 min",
+    readTime: "5 min",
     category: "Windows 11",
+    image: "/blog/como-instalar-windows-11-do-zero.jpg",
     content: (
       <>
-        <p className="lead">O Windows 11 exige TPM 2.0 e Secure Boot, mas muitos PCs bons não têm esses recursos. Veja como instalar mesmo assim, <strong>de forma segura e testada</strong>.</p>
-
-        <h2>Por Que o Windows 11 Exige TPM 2.0?</h2>
-        <p>A Microsoft quer garantir segurança mínima no hardware. O TPM (Trusted Platform Module) é um chip de segurança que protege chaves de criptografia. Mas muitos processadores de 6ª e 7ª geração Intel rodam Windows 11 perfeitamente — só não têm TPM 2.0.</p>
-
-        <h2>Método Oficial (Modificação no Registro)</h2>
-        <p>A própria Microsoft disponibiliza uma forma de contornar a verificação:</p>
+        <p className="lead">O fato de um computador abrir o Windows 10 normalmente não significa que ele esteja apto a executar o Windows 11 com suporte. Também não significa que ele precise ser descartado. A decisão começa identificando se existe uma configuração desativada em hardware compatível, uma limitação que pode ser corrigida ou um requisito que a plataforma antiga simplesmente não oferece.</p>
+        <h2>Comece pelo relatório de compatibilidade</h2>
+        <p>No Windows em funcionamento, abra o aplicativo oficial Verificação de Integridade do PC (PC Health Check), disponível pela Microsoft. Execute a avaliação de elegibilidade e guarde os motivos apresentados. O relatório é mais útil que olhar apenas a quantidade de memória ou a velocidade do processador: dois computadores com 8 GB de RAM podem ter resultados diferentes devido à geração da CPU e ao firmware.</p>
+        <p>No menu Iniciar, procure Informações do Sistema. Anote fabricante, modelo, processador, modo da BIOS e estado da Inicialização Segura. Em Gerenciador de Tarefas, confira a memória instalada. Em Configurações, Sistema, Armazenamento, confira capacidade e espaço disponível. Não compartilhe números de série, chaves de recuperação ou identificadores de conta em capturas públicas.</p>
+        <h2>O que cada requisito realmente significa</h2>
         <ul>
-          <li>Abra o Regedit e navegue até <code>HKEY_LOCAL_MACHINE\SYSTEM\Setup\MoSetup</code></li>
-          <li>Crie um valor DWORD chamado <code>AllowUpgradesWithUnsupportedTPMOrCPU</code> = 1</li>
-          <li>Execute a instalação normalmente pela ISO montada</li>
+          <li>Processador: o modelo precisa estar na lista de processadores compatíveis da Microsoft; ter dois núcleos, arquitetura de 64 bits ou frequência suficiente não basta isoladamente.</li>
+          <li>Memória e armazenamento: o mínimo anunciado é 4 GB de RAM e dispositivo de armazenamento com 64 GB ou mais. Isso não garante desempenho confortável nem espaço livre suficiente para uma atualização.</li>
+          <li>TPM 2.0: o módulo pode ser implementado no firmware em plataformas compatíveis. A sua ausência no relatório também pode significar que está desativado, mas não é possível presumir isso.</li>
+          <li>Firmware UEFI e capacidade de Inicialização Segura: não são sinônimos de TPM. Um computador instalado em modo legado pode exigir avaliação antes de mudar a configuração.</li>
+          <li>Vídeo: a GPU e o driver também precisam atender aos requisitos publicados; confirme os drivers do modelo no suporte do fabricante.</li>
         </ul>
-
-        <h2>Método via Rufus (Instalação Limpa)</h2>
-        <p>O programa Rufus permite criar um pendrive de instalação que já remove as verificações de TPM, Secure Boot e RAM. É o método mais usado por técnicos.</p>
-
-        <h2>Riscos e Considerações</h2>
-        <p>A Microsoft alerta que PCs sem TPM 2.0 podem não receber todas as atualizações futuras. Na prática, até o momento todas as atualizações funcionam normalmente. O risco é baixo, mas existe.</p>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Quer Atualizar Para o Windows 11?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico verifica se seu PC é compatível, faz a instalação segura e configura tudo. Atendimento a domicílio.</p>
-        </div>
+        <h2>TPM aparece desativado: o que fazer</h2>
+        <p>A ferramenta tpm.msc pode informar o estado e a versão de especificação. Consulte o manual exato da placa-mãe ou do notebook. Nomes como Intel PTT ou AMD fTPM dependem da plataforma. Não compre um módulo TPM apenas porque encontrou um conector parecido: pinagem, firmware e compatibilidade variam.</p>
+        <p>Antes de qualquer mudança de UEFI ou TPM, preserve os arquivos e confirme o acesso às chaves de recuperação de criptografia do disco. Alterar o modo de boot, limpar TPM ou mudar configurações de segurança sem preparação pode impedir a inicialização ou solicitar uma chave que você não tem. Se o equipamento trabalha com conta corporativa, peça autorização ao responsável pela TI. Se não sabe como recuperar a configuração anterior, interrompa aqui.</p>
+        <h2>Quando a CPU não é suportada</h2>
+        <p>Uma versão de BIOS pode melhorar compatibilidade em determinados modelos, mas não transforma qualquer processador antigo em um processador elegível. Verifique a lista oficial de CPUs do Windows 11 e a lista da placa-mãe antes de considerar troca. Num notebook, processador e memória podem estar soldados. Num desktop, trocar CPU pode exigir outro soquete, placa, memória e refrigeração; compare o conjunto, não apenas o preço de uma peça.</p>
+        <p>A Microsoft não recomenda instalar o Windows 11 em dispositivos que não atendem aos requisitos. Não há garantia de suporte ou de receber atualizações, inclusive de segurança. Por isso não oferecemos aqui alterações de registro, mídias que removem verificações ou instruções para desativar proteções. Um sistema que inicia hoje pode continuar inadequado para uso cotidiano.</p>
+        <h2>Decida entre manter, atualizar ou substituir</h2>
+        <p>Se o relatório passar e os drivers oficiais estiverem disponíveis, confira a compatibilidade dos programas essenciais e periféricos. A atualização oferecida pelo Windows Update normalmente é o caminho menos disruptivo; se estiver bloqueada por uma proteção de compatibilidade, não force a instalação. Para reinstalação, consulte <Link to="/blog/como-instalar-windows-11-do-zero" className="text-accent">o guia de instalação limpa</Link>, que é uma tarefa diferente da elegibilidade.</p>
+        <p>O suporte padrão ao Windows 10 terminou em 14 de outubro de 2025. Verifique na documentação atual da Microsoft se sua edição e região se qualificam para o programa de atualizações de segurança estendidas (ESU), que é uma transição limitada e não equivale a suporte completo. Quando não há alternativa suportada, planeje a substituição em vez de confiar indefinidamente numa instalação incompatível.</p>
+        <p>Se o problema for apenas lentidão, um SSD ou mais RAM pode melhorar um computador compatível. Confira <Link to="/blog/memoria-ram-insuficiente-sintomas" className="text-accent">como reconhecer pressão de memória</Link> antes de investir. Melhor desempenho não muda por si só a elegibilidade do sistema.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>O instalador abrir significa que meu PC é compatível?</h3>
+        <p>Não. Use a avaliação de compatibilidade, a lista de requisitos e a documentação do fabricante. Iniciar a mídia não comprova suporte.</p>
+        <h3>Posso simplesmente mudar Legacy para UEFI?</h3>
+        <p>Não faça isso sem conhecer o esquema de partições, o modo de instalação e a recuperação do dispositivo. Um sistema que iniciava pode deixar de iniciar após essa alteração.</p>
+        <h3>Comprar um SSD resolve o bloqueio?</h3>
+        <p>Só resolve limitações associadas ao armazenamento ou ao desempenho. Não altera a geração da CPU nem adiciona automaticamente TPM 2.0 ou suporte de firmware.</p>
+        <p>Crédito da fotografia de referência: Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/en-gb/windows/experience/compatibility/windows-11-system-requirements" target="_blank" rel="noopener noreferrer">Microsoft — requisitos do Windows 11</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/ways-to-install-windows-11" target="_blank" rel="noopener noreferrer">Microsoft — formas de instalar o Windows 11</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/compatibility/windows-11-on-devices-that-don-t-meet-minimum-system-requirements" target="_blank" rel="noopener noreferrer">Microsoft — instalação em equipamentos incompatíveis</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025" target="_blank" rel="noopener noreferrer">Microsoft — fim do suporte ao Windows 10</a></li>
+        </ul>
+        <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/formatacao" className="text-accent">formatação e instalação de sistemas</Link> para conhecer o escopo do atendimento.</p>
       </>
     ),
   },
@@ -4059,171 +3871,85 @@ sudo certbot renew --dry-run`}</code></pre>
   },
 
   "como-montar-pc-do-zero-guia-completo": {
-    title: "Como Montar um PC do Zero: Guia Técnico Passo a Passo",
-    excerpt: "Da escolha de componentes à primeira inicialização, com dicas para evitar erros comuns.",
+    title: "Como montar um PC do zero: sequência, compatibilidade e primeiro boot",
+    excerpt: "Guia de montagem física de desktop: preparação da bancada, placa-mãe, processador, memória, armazenamento, alimentação, refrigeração e validação do primeiro POST.",
     date: "2026-04-08",
-    readTime: "15 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
     content: (
       <>
-        <p className="lead">Montar um PC é mais simples do que parece — mas <strong>erros na montagem podem custar caro</strong>. Um componente incompatível, um cabo esquecido ou um cooler mal instalado podem causar desde mau desempenho até danos permanentes. Este guia cobre todo o processo do zero.</p>
-
-        <h2>1. Compatibilidade de Componentes</h2>
-        <p>Antes de comprar qualquer peça, verifique a compatibilidade:</p>
+        <p className="lead">Montar um desktop significa combinar componentes compatíveis, instalá-los sem dano mecânico e confirmar que o conjunto inicializa antes de instalar programas. O primeiro objetivo não é obter desempenho máximo: é conseguir um POST (autoteste realizado ao ligar), reconhecer os componentes e estabelecer um estado estável. O manual de cada peça prevalece sobre qualquer sequência genérica.</p>
+        <h2>Antes de abrir as embalagens</h2>
+        <p>Compare o modelo do processador com a lista de CPUs da placa-mãe e a versão mínima de BIOS exigida. Confirme geração de memória, capacidade suportada, slots indicados para dois módulos, interface de armazenamento e dimensões do gabinete, placa de vídeo, dissipador e fonte. Verifique se existem conectores de energia suficientes e se o gabinete tem espaço para os cabos sem dobrá-los excessivamente.</p>
+        <p>Não confunda M.2 com NVMe: o formato não garante o protocolo aceito pelo slot. Alguns encaixes compartilham recursos com portas SATA ou outros slots. Consulte o manual antes de escolher a posição. Para conhecer o armazenamento, veja <Link to="/blog/como-fazer-upgrade-ssd-nvme" className="text-accent">como avaliar um SSD NVMe</Link>.</p>
+        <p>Separe a documentação, uma chave adequada aos parafusos, superfície estável, iluminação e proteção contra descarga eletrostática apropriada. Desligue e desconecte a alimentação antes de manusear componentes. Não opere sobre carpetes nem use a parte externa de embalagem antiestática como bancada condutiva improvisada. Se houver pinos tortos ou dano na embalagem, fotografe e avalie antes de montar.</p>
+        <h2>Instale a base fora do gabinete</h2>
+        <p>Apoie a placa-mãe em superfície firme e não condutiva conforme a instrução do fabricante. Abra o mecanismo de retenção do soquete. Alinhe as marcas do processador com as do soquete. O componente deve assentar sem pressão; jamais tente corrigir o encaixe apertando a alavanca. Não toque nos contatos nem remova a proteção fora da sequência do manual.</p>
+        <p>Para o cooler, confirme o kit de fixação para o soquete e a altura permitida pelo gabinete. Se o dissipador já tiver material térmico aplicado, não adicione outra camada. Caso contrário, use a quantidade e o método recomendados. Retire eventual película protetora da base conforme a instrução. Aperte a fixação na ordem indicada, sem improvisar pressão, e conecte a ventoinha ao conector correto.</p>
+        <p>Instale os módulos de memória nos slots especificados. Observe a posição do entalhe e as travas. Se a peça não entrar naturalmente quando alinhada, verifique se a geração da memória corresponde ao slot. Instale o SSD M.2 no espaçador e no ângulo descritos pelo manual, sem curvar a placa. Não aperte demais o parafuso pequeno.</p>
+        <h2>Gabinete, alimentação e vídeo</h2>
+        <p>Confira a posição dos espaçadores do gabinete: nenhum deve ficar sob uma área da placa sem furo de fixação. Um contato metálico indevido pode causar curto. Monte o espelho traseiro se o modelo não o integrar, alinhe a placa e prenda os parafusos sem forçar. Instale a fonte e conduza os cabos de forma a não obstruir ventoinhas.</p>
+        <p>Conecte o cabo principal da placa e o de alimentação da CPU nos conectores previstos. Não confunda cabo PCIe de GPU com EPS de CPU. Em fonte modular, utilize somente cabos explicitamente compatíveis com aquele modelo e revisão; a aparência idêntica dos conectores do lado da fonte não garante a mesma pinagem. Nunca abra a fonte.</p>
+        <p>Instale a placa de vídeo quando necessária, apoiando o peso de acordo com o fabricante. Use todos os conectores exigidos pela GPU e confirme o encaixe completo. Conecte painel frontal, USB, áudio e ventoinhas conforme o diagrama, não por tentativa. Antes de ligar, retire ferramentas, parafusos soltos e abraçadeiras que possam encostar nas pás.</p>
+        <h2>Primeiro boot: o que observar</h2>
+        <p>Conecte monitor à saída adequada à configuração, teclado e alimentação. Se existir GPU dedicada e não houver vídeo integrado disponível, conecte o monitor à GPU. Ligue e observe os indicadores de diagnóstico da placa. Em algumas plataformas, o treinamento de memória pode levar mais tempo na primeira inicialização; consulte o manual antes de interromper repetidamente.</p>
+        <p>Ao entrar na UEFI, verifique identificação da CPU, memória esperada, discos reconhecidos e leitura térmica compatível com o comportamento normal da plataforma. Deixe configurações de memória e CPU em padrões de fábrica inicialmente. Só prossiga com instalação do sistema quando a montagem estiver estável. Evite atualização de firmware indiscriminada.</p>
+        <p>Se o PC acende mas não exibe imagem, confira monitor, entrada selecionada e o código de diagnóstico indicado. Uma luz de memória aponta para uma etapa do POST, não prova que o módulo está defeituoso. Consulte <Link to="/blog/como-diagnosticar-placa-mae-defeituosa" className="text-accent">o guia de diagnóstico de placa-mãe</Link>. Desligue e desconecte antes de rever encaixes.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso fazer a montagem sem placa de vídeo?</h3>
+        <p>Depende do processador e da placa-mãe oferecerem vídeo integrado funcional. Selecione os componentes conforme a configuração real.</p>
+        <h3>Já devo ativar XMP, EXPO ou overclock?</h3>
+        <p>Não no primeiro teste. Valide o conjunto em padrão antes de alterar frequência, tensão ou perfis de memória.</p>
+        <h3>Quando interromper?</h3>
+        <p>Cheiro de queimado, fumaça, faísca, conector derretendo, ventoinha travada ou temperatura anormal exigem interrupção. Não tente ligar repetidamente para descobrir a causa.</p>
+        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>CPU + Placa-mãe:</strong> O soquete deve ser compatível (ex: Intel LGA 1700, AMD AM5)</li>
-          <li><strong>RAM + Placa-mãe:</strong> DDR4 não encaixa em slot DDR5 e vice-versa</li>
-          <li><strong>Fonte + GPU:</strong> A fonte precisa ter potência e conectores suficientes</li>
-          <li><strong>Gabinete + Placa-mãe:</strong> ATX, Micro-ATX ou Mini-ITX devem combinar</li>
-          <li><strong>Cooler + Soquete:</strong> Verifique se o cooler suporta o soquete da CPU</li>
+          <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — guia de montagem e componentes</a></li>
+          <li><a href="https://www.dell.com/support/kbdoc/en-kz/000137973/safety-precautions-when-working-with-electrical-equipment" target="_blank" rel="noopener noreferrer">Dell — segurança elétrica e descarga eletrostática</a></li>
         </ul>
-
-        <h2>2. Preparação do Ambiente</h2>
-        <ul>
-          <li>Superfície limpa, ampla e bem iluminada</li>
-          <li>Pulseira antiestática (ou toque no gabinete frequentemente)</li>
-          <li>Chave Phillips #1 e #2</li>
-          <li>Manuais das peças abertos para consulta</li>
-        </ul>
-
-        <h2>3. Ordem de Montagem</h2>
-
-        <h3>Passo 1: Instalar CPU na Placa-Mãe</h3>
-        <p>Abra o mecanismo de retenção do soquete. Alinhe o triângulo dourado da CPU com a marca no soquete. <strong>Não force — a CPU encaixa por gravidade.</strong> Feche a trava.</p>
-
-        <h3>Passo 2: Instalar a RAM</h3>
-        <p>Abra as travas dos slots. Alinhe o encaixe (notch) do pente com o slot. Pressione firmemente até ouvir o clique nas duas extremidades. <strong>Para 2 pentes, use os slots alternados</strong> (geralmente 2 e 4) para ativar dual-channel.</p>
-
-        <h3>Passo 3: Instalar o SSD M.2 (se aplicável)</h3>
-        <p>Localize o slot M.2 na placa-mãe. Insira em ângulo de 30°, pressione e fixe com o parafuso.</p>
-
-        <h3>Passo 4: Instalar o Cooler</h3>
-        <p>Aplique pasta térmica (grão de arroz no centro). Monte o cooler seguindo as instruções do fabricante. <strong>Conecte o cabo do fan no header CPU_FAN</strong> — sem isso, o PC pode não ligar.</p>
-
-        <h3>Passo 5: Instalar Placa-Mãe no Gabinete</h3>
-        <p>Coloque o I/O shield (espelho traseiro). Posicione a placa sobre os standoffs (espaçadores). Parafuse sem apertar demais.</p>
-
-        <h3>Passo 6: Instalar a Fonte</h3>
-        <p>Fixe a fonte no gabinete. Conecte os cabos: ATX 24 pinos (placa-mãe), EPS 8 pinos (CPU), SATA power (HDs/SSDs).</p>
-
-        <h3>Passo 7: Instalar a Placa de Vídeo</h3>
-        <p>Remova as tampas traseiras necessárias. Insira no slot PCIe x16 até ouvir o clique. Conecte os cabos de energia (6+2 pinos). <strong>Não use adaptadores Molex → PCIe</strong>.</p>
-
-        <h3>Passo 8: Conectar Cabos do Painel Frontal</h3>
-        <p>Power SW, Reset SW, Power LED, HDD LED — consulte o manual da placa-mãe para a posição exata dos pinos. USB 3.0 frontal conecta no header interno.</p>
-
-        <h3>Passo 9: Gerenciamento de Cabos</h3>
-        <p>Organize os cabos atrás da bandeja do gabinete para melhor fluxo de ar.</p>
-
-        <h2>4. Primeira Inicialização</h2>
-        <ol>
-          <li>Conecte monitor, teclado e mouse</li>
-          <li>Ligue a fonte (chave traseira)</li>
-          <li>Pressione o botão power</li>
-          <li>Entre na BIOS e verifique se CPU, RAM e discos são reconhecidos</li>
-          <li>Configure boot order para USB e instale o Windows</li>
-        </ol>
-
-        <h2>Checklist de Problemas Comuns</h2>
-        <ul>
-          <li><strong>PC não liga:</strong> Verifique cabo ATX 24 pinos e EPS 8 pinos. Chave da fonte está ligada?</li>
-          <li><strong>Sem imagem:</strong> RAM encaixada corretamente? GPU com energia? Monitor no cabo certo?</li>
-          <li><strong>Apenas ventiladores giram:</strong> RAM incompatível ou mal encaixada é a causa mais comum</li>
-          <li><strong>Reinicia em loop:</strong> CPU sem cooler ou pasta térmica</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Montagem de PC em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Montamos seu PC gamer, workstation ou escritório com componentes de sua escolha. Teste de estresse incluso. Atendimento em Curitiba.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/como-configurar-bios-uefi-corretamente" className="text-accent">Como configurar BIOS/UEFI corretamente</Link></li>
-          <li><Link to="/blog/erros-comuns-upgrade-computador" className="text-accent">5 erros comuns ao fazer upgrade</Link></li>
-          <li><Link to="/servicos/montagem-pc" className="text-accent">Serviço de Montagem de PC</Link></li>
-        </ul>
+        <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/montagem-de-pc" className="text-accent">montagem de PCs</Link> para conhecer o escopo do atendimento.</p>
       </>
     ),
   },
 
   "como-instalar-linux-dual-boot-windows": {
-    title: "Como Instalar Linux em Dual Boot com Windows: Procedimento Seguro",
-    excerpt: "Ubuntu, Mint ou Fedora ao lado do Windows sem perder dados. Procedimento passo a passo.",
+    title: "Dual boot Ubuntu e Windows: planejar instalação sem arriscar os dados",
+    excerpt: "Confira backup, criptografia, modo de boot e espaço antes de instalar Ubuntu ao lado do Windows; saiba quando interromper.",
     date: "2026-04-08",
-    readTime: "10 min",
+    readTime: "9 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">Dual boot permite ter <strong>Windows e Linux no mesmo computador</strong>, escolhendo qual sistema usar a cada inicialização. É ideal para quem quer experimentar Linux sem abandonar o Windows. O procedimento exige cuidado para não perder dados.</p>
+        <p className="lead">Dual boot mantém dois sistemas instalados e permite escolher qual usar ao ligar a máquina. É útil quando se necessita testar Linux diretamente no equipamento ou utilizar recursos que uma VM não reproduz de forma adequada. Para aprender terminal ou experimentar Ubuntu, uma máquina virtual ou sessão de teste pelo USB pode ser suficiente e evita mexer nas partições de trabalho. Este roteiro trata da coexistência com Windows existente, não de apagar o disco nem de converter o modo de inicialização. Não há garantia de preservação dos dados em operações de particionamento.</p>
 
-        <h2>Pré-Requisitos</h2>
-        <ul>
-          <li><strong>Backup completo dos dados importantes</strong> (essencial!)</li>
-          <li>Pen drive de 8 GB ou mais</li>
-          <li>Pelo menos 50 GB de espaço livre no disco</li>
-          <li>Distribuição Linux escolhida (Ubuntu, Linux Mint, Fedora)</li>
-          <li>Software para criar USB bootável: <strong>Rufus</strong> (Windows) ou <strong>Balena Etcher</strong></li>
-        </ul>
+        <h2>Prepare uma cópia e um plano de retorno</h2>
+        <p>Faça uma cópia independente dos documentos e dados de aplicação para outra mídia ou conta protegida. Abra arquivos representativos a partir da cópia, confirme que consegue entrar na conta e que o destino não depende do disco que será alterado. Identifique também como iniciar uma mídia de recuperação e restaurar a instalação original, caso necessário. Arquivos sincronizados podem não abranger tudo. Registre o layout das partições e o modelo e capacidade dos discos. Se for equipamento corporativo, obtenha autorização da pessoa responsável; políticas de gerenciamento, criptografia e segurança podem impedir a instalação adicional.</p>
 
-        <h2>Passo 1: Escolha a Distribuição</h2>
-        <ul>
-          <li><strong>Ubuntu:</strong> Mais popular, maior comunidade, ideal para iniciantes</li>
-          <li><strong>Linux Mint:</strong> Interface similar ao Windows, muito amigável</li>
-          <li><strong>Fedora:</strong> Mais atual, bom para desenvolvedores</li>
-          <li><strong>Pop!_OS:</strong> Excelente para hardware NVIDIA</li>
-        </ul>
+        <h2>Criptografia e firmware antes do instalador</h2>
+        <p>No Windows, verifique se há BitLocker ou criptografia do dispositivo e confirme que a chave de recuperação está acessível fora da máquina. A documentação específica do Ubuntu 24.04 explica que a instalação ao lado de uma partição Windows criptografada pode ser bloqueada; outras versões podem lidar com cenários diferentes. Consulte a documentação da versão exata do instalador e não suponha que a advertência pode ser ignorada. Se o instalador não puder mapear o disco com segurança, não force particionamento. Um disco independente pode ser uma alternativa, mas ainda exige identificar corretamente o destino. Não desative Secure Boot como solução genérica nem mude o modo do controlador de armazenamento por tentativa.</p>
 
-        <h2>Passo 2: Criar Espaço no Disco</h2>
-        <p>No Windows, abra <strong>Gerenciamento de Disco</strong> (diskmgmt.msc):</p>
-        <ol>
-          <li>Clique com botão direito na partição do Windows (geralmente C:)</li>
-          <li>Selecione "Diminuir Volume"</li>
-          <li>Insira o tamanho a reduzir (mínimo 50.000 MB = 50 GB)</li>
-          <li>O espaço ficará como "Não Alocado" — deixe assim</li>
-        </ol>
+        <h2>Espaço livre não é igual a espaço não alocado</h2>
+        <p>Arquivos podem deixar espaço livre dentro da partição Windows, mas a instalação adicional geralmente necessita de área própria. O tamanho adequado depende da versão, programas, dados, atualizações e capacidade real do disco. Não aplique um número mínimo universal. Use o Gerenciamento de Disco para identificar a partição de sistema e a possibilidade de redução. A Microsoft documenta que certos arquivos não podem ser movidos automaticamente, limitando a redução. Não exclua partições EFI ou de recuperação para conseguir espaço. Se a redução não é possível com segurança, pare e considere disco separado ou VM. Não force a ferramenta nem use comandos de limpeza do disco.</p>
 
-        <h2>Passo 3: Criar USB Bootável</h2>
-        <ol>
-          <li>Baixe a ISO da distribuição escolhida (site oficial)</li>
-          <li>Abra o Rufus, selecione o pen drive e a ISO</li>
-          <li>Esquema de partição: <strong>GPT</strong> (para UEFI)</li>
-          <li>Clique em Iniciar e aguarde</li>
-        </ol>
+        <h2>Mídia de instalação e sessão de teste</h2>
+        <p>Baixe a imagem do Ubuntu de origem oficial e siga a instrução de criação de USB para a versão escolhida. A criação da mídia pode apagar o pendrive; confirme identidade e capacidade antes de gravar, desconectando destinos desnecessários. Compare a integridade da imagem quando a distribuição fornecer a verificação correspondente. Use a seleção temporária de boot do firmware, sem alterar configurações permanentes em sequência. Experimente a sessão ao vivo e verifique teclado, vídeo, rede e reconhecimento do armazenamento, sem iniciar a instalação. Se o sistema não reconhece o disco ou pede mudança de modo de armazenamento, interrompa e consulte a documentação do equipamento e do instalador.</p>
 
-        <h2>Passo 4: Desativar Fast Startup e Secure Boot</h2>
-        <ul>
-          <li><strong>Fast Startup:</strong> Painel de Controle → Opções de Energia → "Alterar o que os botões de energia fazem" → Desmarque "Ligar inicialização rápida"</li>
-          <li><strong>Secure Boot:</strong> Desative na BIOS (pode ser reativado depois em algumas distros)</li>
-          <li><strong>BitLocker:</strong> Se ativo, suspenda antes de mexer nas partições</li>
-        </ul>
+        <h2>Escolha de instalação e revisão final</h2>
+        <p>Ao chegar à escolha de armazenamento, confirme que a opção corresponde a instalar ao lado do sistema existente, quando oferecida e suportada. A opção de apagar disco não serve para coexistência. Não confunda discos de capacidade semelhante; compare os identificadores disponíveis com o inventário anotado. Revise as alterações propostas antes de confirmar qualquer escrita. Se o instalador não reconhece o Windows, mostra um esquema inesperado ou exige decisão de partição manual que você não compreende, cancele. Não se baseie apenas em capturas de outra versão da interface. A configuração de criptografia pode exigir decisões adicionais e chaves próprias; não compartilhe essas chaves em mensagens ou imagens.</p>
 
-        <h2>Passo 5: Boot pelo Pen Drive</h2>
-        <p>Reinicie e entre no menu de boot (geralmente F12, F8 ou ESC). Selecione o pen drive USB UEFI.</p>
+        <h2>Valide ambos os sistemas depois da instalação</h2>
+        <p>Ao terminar, use a opção de inicialização oferecida e confira se Ubuntu e Windows iniciam separadamente. Verifique arquivos importantes a partir de cada sistema sem editar partições do outro durante o diagnóstico. Confirme se as proteções previstas estão ativas, se a criptografia está no estado autorizado e se as chaves continuam acessíveis. Não considere apenas a aparição do menu de inicialização como prova de sucesso. Se o Windows pedir a chave de recuperação, siga o procedimento legítimo de recuperação da conta; não tente contornar a criptografia. Se uma entrada não inicia, preserve as partições e levante o estado antes de qualquer reparo de boot.</p>
 
-        <h2>Passo 6: Instalação do Linux</h2>
-        <ol>
-          <li>Escolha "Instalar ao lado do Windows" (opção mais segura)</li>
-          <li>O instalador reconhece o espaço não alocado automaticamente</li>
-          <li>Se preferir particionamento manual: crie partição <strong>EXT4</strong> para / (raiz) e opcionalmente uma partição <strong>swap</strong> (igual à RAM)</li>
-          <li>Selecione o bootloader no disco principal (sda ou nvme0n1)</li>
-          <li>Prossiga com a instalação normalmente</li>
-        </ol>
+        <h2>Quando parar</h2>
+        <p>Pare se houver falha de leitura, disco desaparecendo, corrupção de partições, ausência de backup restaurável, chave desconhecida ou ordem de discos ambígua. Não use comandos encontrados em fóruns para recriar tabelas de partição ou formatar volumes desconhecidos. Se os dados são críticos e não há cópia, o objetivo deixa de ser instalar Linux e passa a ser preservar dados. Para desfazer um dual boot, planeje a recuperação do carregador do sistema que ficará e apenas depois as partições autorizadas; este guia não ensina remoção cega. Uma VM continua sendo opção quando não há condições seguras de coexistência.</p>
 
-        <h2>Passo 7: GRUB (Menu de Boot)</h2>
-        <p>Após reiniciar, o <strong>GRUB</strong> aparecerá oferecendo a escolha entre Linux e Windows. Se o GRUB não aparecer, entre na BIOS e altere a ordem de boot para o Linux primeiro.</p>
-
-        <h2>Problemas Comuns</h2>
-        <ul>
-          <li><strong>Windows não aparece no GRUB:</strong> Execute <code>sudo update-grub</code> no Linux</li>
-          <li><strong>Horário errado alternando entre sistemas:</strong> No Linux, execute <code>timedatectl set-local-rtc 1</code></li>
-          <li><strong>Wi-Fi não funciona no Linux:</strong> Alguns chips Realtek e Broadcom precisam de drivers adicionais</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Instalação de Linux em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Instalamos e configuramos Linux (Ubuntu, Mint, Fedora) em dual boot com Windows, com drivers e aplicativos. Atendimento em domicílio.</p>
-        </div>
+        <h2>Perguntas frequentes na decisão</h2>
+        <p>Preciso desligar Secure Boot? Não como passo padrão; confirme compatibilidade do sistema e preserve a proteção. Posso instalar com BitLocker? Depende da versão, disposição do disco e suporte do instalador; a advertência não deve ser ignorada. Tenho espaço livre, posso usar tudo? Não: reserve capacidade para as duas instalações, atualizações e dados. O que fazer se um dos sistemas não iniciar? Preserve o disco, registre o sintoma e use o plano de recuperação em vez de formatar.</p>
+        <h2>Continue o estudo</h2>
+        <p>Consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>, o roteiro de <Link to="/blog/como-instalar-ubuntu-do-zero" className="text-accent">Instalação de Ubuntu</Link> e as orientações sobre <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">proteção de arquivos</Link>.</p>
+        <EditorialReferences slug="como-instalar-linux-dual-boot-windows" />
       </>
     ),
   },
@@ -4551,99 +4277,45 @@ sudo certbot renew --dry-run`}</code></pre>
   },
 
   "como-fazer-manutencao-impressora": {
-    title: "Como Fazer Manutenção em Impressora: Jato de Tinta e Laser",
-    excerpt: "Limpeza de cabeçote, troca de toner, reset de contador e diagnóstico de falhas comuns.",
+    title: "Manutenção de impressora jato de tinta e laser: o que pode verificar com segurança",
+    excerpt: "Aprenda a identificar falhas de alimentação de papel, manchas, linhas e qualidade de impressão, distinguindo cuidados em impressoras jato de tinta e laser.",
     date: "2026-04-13",
-    readTime: "11 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
     content: (
       <>
-        <p className="lead">Impressoras exigem manutenção preventiva regular. Sem ela, entupimento de cabeçote, manchas e atolamento se tornam frequentes. Este guia cobre os dois tipos mais comuns: <strong>jato de tinta</strong> e <strong>laser</strong>.</p>
-
-        <h2>Manutenção de Impressora Jato de Tinta</h2>
-
-        <h3>Cabeçote Entupido (Impressão com Falhas)</h3>
-        <p>O problema mais comum — acontece quando a impressora fica sem uso por mais de 7-10 dias.</p>
-
-        <h4>Limpeza Via Software</h4>
-        <ol>
-          <li>Abra o painel da impressora (HP Smart, Epson Utility, Canon IJ)</li>
-          <li>Execute "Limpeza de Cabeçote" — força tinta pelos bicos</li>
-          <li>Imprima página de teste de bicos (nozzle check)</li>
-          <li>Se persistir, execute "Limpeza Profunda" (consome mais tinta)</li>
-          <li>Repita no máximo 3 vezes — mais pode danificar o cabeçote</li>
-        </ol>
-
-        <h4>Limpeza Manual do Cabeçote</h4>
-        <ol>
-          <li>Remova os cartuchos de tinta</li>
-          <li>Se o cabeçote for removível (HP, Canon): retire com cuidado</li>
-          <li>Coloque com os bicos para baixo em água destilada morna (~50°C)</li>
-          <li>Deixe de molho por 2-4 horas</li>
-          <li>Seque com papel toalha sem esfregar</li>
-          <li>Reinstale e execute 2 ciclos de limpeza via software</li>
-        </ol>
-
-        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-4 my-6">
-          <p className="text-sm"><strong>⚠️ Epson:</strong> O cabeçote é fixo (não removível). Use seringa sem agulha com água destilada para injetar lentamente pelos encaixes dos cartuchos.</p>
-        </div>
-
-        <h3>Impressora Puxa Múltiplas Folhas</h3>
+        <p className="lead">Uma impressora que deixa falhas no papel nem sempre precisa de conserto; uma que não recebe um documento nem sempre está com defeito físico. Antes de limpar, identifique a tecnologia, o modelo exato e a diferença entre uma página que saiu ruim e uma página que nem chegou a sair. Uma limpeza de cabeçote faz sentido em modelos jato de tinta, não em uma impressora laser.</p>
+        <h2>Comece por uma página de teste independente do arquivo</h2>
+        <p>Use o menu da impressora para imprimir uma página de configuração, relatório de qualidade ou padrão de verificação, conforme o manual. Se não houver visor, consulte o procedimento oficial do modelo. Anote mensagem exibida, consumível instalado e tipo de papel. Não compartilhe publicamente o relatório de configuração quando contiver identificadores de rede ou informações do ambiente.</p>
+        <p>Se a própria página interna é limpa, mas determinado documento falha, investigue o aplicativo, configuração e driver. Consulte <Link to="/blog/como-instalar-impressora-windows-passo-a-passo" className="text-accent">como instalar impressora no Windows</Link> para esse ramo do problema. Se nenhum papel entra, a hipótese inicial muda: alimentação, bandeja, sensor e atolamento requerem observações diferentes. Se a falha aparece tanto na página interna quanto na enviada pelo computador, existe indício de problema na impressão propriamente dita.</p>
+        <h2>Jato de tinta: linhas brancas, cores ausentes e alinhamento</h2>
+        <p>O relatório de qualidade pode apresentar blocos de cor e padrões de linhas. Um bloco incompleto indica que aquela tinta não está chegando ao papel como esperado, mas o motivo pode envolver nível baixo, cartucho, ventilação do reservatório, cabeçote ou outro componente. Consulte as instruções da impressora para verificar tinta e instalação do consumível. Não abra reservatórios pressurizados nem complete com fluido incompatível.</p>
+        <p>Primeiro escolha papel e configurações de qualidade correspondentes. Execute a limpeza de cabeçote pelo menu oficial quando o padrão indicar essa necessidade. Após cada ciclo permitido pelo fabricante, imprima uma nova verificação. Limpeza consome tinta; não repita indefinidamente. Se as linhas estão inteiras, mas o contorno parece deslocado, a função apropriada pode ser alinhamento, não limpeza.</p>
+        <p>Não use solvente doméstico, agulha, seringa de pressão ou imersão de componentes por tentativa. Cabeçotes podem ser integrados a cartuchos, removíveis ou fixos, e procedimentos de um modelo podem danificar outro. Se o manual definir troca de uma unidade acessível ao usuário, siga apenas aquele procedimento.</p>
+        <h2>Laser: toner, tambor e fusor são coisas diferentes</h2>
+        <p>Na impressora laser, o toner é aplicado e fixado ao papel com calor. Mancha repetida em distâncias semelhantes pode estar ligada a componente que gira durante a impressão; contudo, a distância não permite afirmar qual peça é responsável sem consultar o modelo. Impressão clara pode decorrer de configuração econômica, toner, papel ou unidade de imagem. Toner que sai ao passar a mão exige investigar o papel configurado e processo de fixação.</p>
+        <p>Não toque na superfície fotossensível do tambor e não exponha o conjunto à luz além do previsto pelo fabricante. Não tente desmontar o fusor: ele pode estar quente e o interior envolve riscos elétricos. Se derramar toner, não use aspirador doméstico nem espalhe pó com ar comprimido; consulte o manual do consumível e o suporte do fabricante para limpeza apropriada. Pare o uso em caso de odor forte, calor incomum ou fumaça.</p>
+        <h2>Papel enroscando ou entrando torto</h2>
+        <p>Confirme se o papel está seco, sem dobras, no tamanho e gramatura aceitos pela bandeja. Ajuste guias laterais sem prensar o conjunto, respeite o limite indicado e remova papéis incompatíveis. Uma impressora que puxa várias folhas pode estar enfrentando papel aderido, desgaste de roletes ou outra falha de alimentação.</p>
+        <p>Para atolamento, desligue conforme o manual, aguarde resfriamento quando necessário e use apenas as portas de acesso previstas para o usuário. Retire o papel no sentido recomendado, sem objetos pontiagudos. Verifique se nenhum fragmento ficou acessível no caminho. Não force peça presa nem gire engrenagens manualmente. Se o atolamento se repete no mesmo ponto, anote a posição para a avaliação técnica. Se o atolamento acontece somente na impressão frente e verso, compare com uma página de um só lado usando o mesmo papel. Consulte se a gramatura é permitida no modo duplex. Essa diferença ajuda a identificar a etapa que merece inspeção, sem atribuir o defeito automaticamente ao mecanismo de retorno.</p>
+        <h2>Registre a melhora antes de voltar ao trabalho</h2>
+        <p>Depois de um procedimento permitido, imprima o mesmo padrão nas mesmas condições. Compare linhas, manchas, cor e alimentação do papel. Se a indicação persistir, pare de repetir o ciclo. Leve a página de teste, modelo, códigos de erro, descrição do papel e dos consumíveis para o atendimento. Uma impressora que está em garantia deve seguir o canal definido pelo fabricante.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Preciso limpar a impressora toda semana?</h3>
+        <p>Não existe intervalo universal. Observe uso, ambiente, manual e qualidade de impressão. Limpeza interna desnecessária pode causar desgaste ou consumo de tinta.</p>
+        <h3>Posso usar álcool nos roletes?</h3>
+        <p>Somente se o manual daquele modelo indicar produto, concentração e procedimento. Solventes inadequados podem alterar a superfície.</p>
+        <h3>A impressora diz offline; precisa de limpeza?</h3>
+        <p>Não é indicação suficiente. O estado offline envolve comunicação ou configuração. Veja <Link to="/problemas/impressora-nao-imprime" className="text-accent">o que verificar quando a impressora não imprime</Link>.</p>
+        <p>Crédito da fotografia de referência: Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Limpe os rolos com pano úmido e álcool isopropílico</li>
-          <li>Verifique se o papel não está úmido</li>
-          <li>Abanem a resma antes de colocar na bandeja</li>
-          <li>Rolos gastos (lisos) precisam ser substituídos</li>
+          <li><a href="https://support.hp.com/us-en/document/ish_4513541-4038068-16" target="_blank" rel="noopener noreferrer">HP — problemas de qualidade e limpeza do cabeçote (Smart Tank)</a></li>
+          <li><a href="https://support.hp.com/us-en/document/ish_11863900-11864026-16" target="_blank" rel="noopener noreferrer">HP — atolamento de papel em impressoras laser</a></li>
+          <li><a href="https://support.hp.com/br-pt/document/ish_14746154-14746200-16?fallbackLocale=us-en&amp;validated=true" target="_blank" rel="noopener noreferrer">HP — impressora não imprime e recursos de diagnóstico</a></li>
         </ul>
-
-        <h3>Não Reconhece Cartucho</h3>
-        <ul>
-          <li>Limpe contatos elétricos com cotonete e álcool isopropílico</li>
-          <li>Limpe também os contatos dentro da impressora</li>
-          <li>Cartuchos remanufaturados podem ter chip incompatível</li>
-        </ul>
-
-        <h2>Manutenção de Impressora Laser</h2>
-
-        <h3>Impressão com Manchas ou Listras</h3>
-        <ul>
-          <li><strong>Listras verticais:</strong> Toner com defeito ou cilindro riscado — substitua</li>
-          <li><strong>Manchas repetitivas:</strong> Fusor sujo — limpe com pano seco quando frio</li>
-          <li><strong>Fundo cinza:</strong> Toner vazando — verifique vedação</li>
-          <li><strong>Pontos pretos:</strong> Cilindro com marca — troca do drum</li>
-        </ul>
-
-        <h3>Atolamento Frequente</h3>
-        <ol>
-          <li>Remova papel atolado puxando na direção do fluxo</li>
-          <li>Verifique pedaços de papel presos nos rolos</li>
-          <li>Limpe os rolos de alimentação</li>
-          <li>Use papel 75g/m² ou 80g/m²</li>
-        </ol>
-
-        <h3>Trocar o Toner</h3>
-        <ol>
-          <li>Desligue a impressora e abra a tampa frontal</li>
-          <li>Retire o cartucho antigo pelo puxador</li>
-          <li>Balance o novo toner horizontalmente 5-6 vezes</li>
-          <li>Remova a fita de proteção</li>
-          <li>Insira até ouvir o clique</li>
-        </ol>
-
-        <h3>Reset do Contador de Toner</h3>
-        <pre><code>{"Brother HL-L2350DW:\n1. Abra a tampa frontal\n2. Segure botão OK\n3. Navegue até Reset Toner → Confirme\n\nSamsung M2020/M2070:\n1. Ligue segurando Menu\n2. Configurações → Manutenção → Vida do Toner\n3. Selecione Reset"}</code></pre>
-
-        <h2>Cronograma de Manutenção Preventiva</h2>
-        <ul>
-          <li><strong>Semanal:</strong> Imprimir 1 página colorida (jato de tinta)</li>
-          <li><strong>Mensal:</strong> Limpeza de cabeçote via software / limpar exterior</li>
-          <li><strong>Trimestral:</strong> Limpar rolos de alimentação</li>
-          <li><strong>Anual:</strong> Troca de almofada de resíduos / kit fusor</li>
-        </ul>
-
-        <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-xl p-4 my-6">
-          <p className="text-sm"><strong>🚫 NUNCA use aspirador de pó comum em impressora laser.</strong> O pó de toner passa pelo filtro, danifica o motor e espalha partículas tóxicas. Use apenas aspiradores com filtro HEPA para toner.</p>
-        </div>
+        <p>Se a verificação exigir intervenção técnica, consulte <Link to="/conserto-impressora-curitiba" className="text-accent">atendimento para impressoras mediante avaliação</Link> para conhecer o escopo do atendimento.</p>
       </>
     ),
   },
@@ -5154,154 +4826,40 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-fazer-manutencao-nobreak": {
-    title: "Como Fazer Manutenção em Nobreak: Testes, Troca de Bateria e Calibração",
-    excerpt: "Procedimento para manter nobreaks funcionando: testes, troca de bateria e calibração.",
+    title: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
+    excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir equipamento energizado.",
     date: "2026-04-13",
-    readTime: "12 min",
+    readTime: "4 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">O <strong>nobreak (UPS)</strong> é a última linha de defesa contra perda de dados e danos em equipamentos causados por quedas e oscilações de energia. Mas um nobreak sem manutenção é um nobreak que vai falhar na hora que mais precisa. Neste guia, cobrimos testes, troca de bateria, calibração e cuidados preventivos.</p>
-
-        <h2>1. Como Funciona um Nobreak</h2>
-        <p>Existem três topologias principais:</p>
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>Tipo</th><th>Funcionamento</th><th>Tempo de Comutação</th><th>Uso Ideal</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Standby (Offline)</strong></td><td>Alimenta pela rede; baterias ativam na queda</td><td>5-12 ms</td><td>PCs domésticos, impressoras</td></tr>
-              <tr><td><strong>Line-Interactive</strong></td><td>Regula tensão (AVR); baterias na queda</td><td>2-4 ms</td><td>Escritórios, servidores pequenos</td></tr>
-              <tr><td><strong>Online (Dupla Conversão)</strong></td><td>Sempre alimenta pela bateria (AC→DC→AC)</td><td>0 ms</td><td>Servidores, data centers, equipamentos críticos</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>2. Sinais de Que o Nobreak Precisa de Manutenção</h2>
+        <p className="lead">O nobreak fornece energia temporária aos equipamentos quando a alimentação de entrada falha ou fica fora de condições previstas pelo modelo. Ele não é um gerador e sua autonomia varia conforme carga, bateria, temperatura e estado do aparelho. Um nobreak desligado da tomada ainda pode ter energia disponível nas saídas ou em seu interior. Este guia limita a manutenção do usuário à inspeção externa e procedimentos previstos pelo fabricante.</p>
+        <h2>Identifique o aparelho e o contexto</h2>
+        <p>Anote marca, modelo, tensão de entrada e saída e potências nominal em VA e watts. Esses valores têm significado diferente: a compatibilidade precisa respeitar ambos e as características da carga. Não some apenas os números de VA de produtos sem consultar as especificações. Liste os aparelhos conectados, inclusive monitor e periféricos que devem permanecer disponíveis durante uma interrupção.</p>
+        <p>Leia o significado dos LEDs, mensagens e sinais sonoros no manual do modelo. Um alarme pode indicar operação em bateria, sobrecarga, falha interna ou necessidade de substituição da bateria. O som sozinho não permite concluir qual dessas situações ocorreu, nem que toda bateria fraca precisa ser trocada sem avaliação.</p>
+        <h2>O que verificar sem abrir</h2>
+        <p>Inspecione visualmente o gabinete, conectores, cabo de alimentação e ventilação. Mantenha o aparelho no local e posição recomendados, longe de calor excessivo, água e materiais que obstruam a dissipação. Evite empilhar objetos sobre ele. Observe se há deformação, odor, vazamento, ruído incomum ou aquecimento externo fora do comportamento esperado.</p>
+        <p>Se houver cheiro de queimado, fumaça, líquido ou gabinete deformado, não tente abrir, movimentar ou conectar o equipamento novamente. Interrompa a operação com segurança; se não for possível sem risco, mantenha distância e procure suporte qualificado. A bateria pode liberar energia de forma perigosa mesmo sem alimentação da rede.</p>
+        <p>Não improvise extensões, adapte tensão ou conecte uma carga cuja compatibilidade não foi verificada. Impressoras laser e cargas com alta corrente inicial, por exemplo, só devem ser conectadas se o fabricante autorizar aquela aplicação.</p>
+        <h2>Autoteste sem provocar falha à força</h2>
+        <p>Se o fabricante fornecer função de autoteste pelo painel ou software oficial, consulte quais condições são exigidas. Faça somente quando as cargas puderem tolerar uma interrupção inesperada e o trabalho importante estiver salvo. Em ambiente empresarial, combine janela autorizada e continuidade antes de executar. Não teste desplugando arbitrariamente o nobreak durante operação crítica.</p>
+        <p>Registre a indicação antes e após o teste oficial. Um resultado que recomenda troca de bateria não significa que qualquer bateria equivalente em tamanho seja adequada. Um teste aprovado também não mede necessariamente a autonomia para todas as cargas possíveis.</p>
+        <h2>Autonomia caiu: organize o diagnóstico</h2>
+        <p>Compare a carga atual com a utilizada anteriormente. Adicionar monitor ou substituir PC por modelo com maior consumo pode reduzir autonomia sem defeito novo de bateria. Observe histórico, temperatura de instalação e indicação do próprio equipamento. Se houver registros de interrupções frequentes, anote datas e duração aproximada.</p>
+        <p>Não há prazo único de troca que sirva para todas as químicas e modelos. Siga o manual e alertas do fabricante. Alguns modelos têm módulos de bateria substituíveis pelo usuário e instruções específicas; outros exigem serviço qualificado. Não abra baterias, não faça pontes nos terminais, não tente recuperar células e não instale conjunto com química ou especificação diferente.</p>
+        <h2>Quando o encaminhamento é necessário</h2>
+        <p>Falha interna, desligamento frequente sem sobrecarga identificada, alerta de substituição persistente ou autonomia inadequada para uma carga conhecida exigem avaliação. Entregue ao profissional modelo, mensagens, carga conectada, comportamento e histórico. Descarte de bateria deve seguir canal apropriado de coleta, não lixo doméstico.</p>
+        <p>O <Link to="/blog/organizacao-de-ti-para-pequenos-escritorios" className="text-accent">guia de organização de TI para escritórios</Link> complementa a decisão sobre quais equipamentos precisam de continuidade. A <Link to="/blog/manutencao-preventiva-computador-guia" className="text-accent">manutenção preventiva do computador</Link> trata o PC, não o circuito interno do nobreak.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>É seguro medir o circuito interno com multímetro se tirei o plugue?</h3>
+        <p>Não. A bateria e outros componentes podem manter energia. Medições internas e reparos são atribuição de pessoal qualificado.</p>
+        <h3>Posso aumentar a autonomia adicionando bateria externa comum?</h3>
+        <p>Somente módulos e configurações explicitamente previstos pelo fabricante. Uma adaptação improvisada pode comprometer proteção e segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>🔴 <strong>Bip contínuo ou intermitente</strong> mesmo com energia normal</li>
-          <li>🔴 <strong>Autonomia reduzida</strong> — desliga em poucos segundos sem energia</li>
-          <li>🔴 <strong>Bateria estufada</strong> — risco de vazamento ácido</li>
-          <li>🔴 <strong>Cheiro de queimado</strong> — possível curto ou sobreaquecimento</li>
-          <li>🔴 <strong>Falha ao ligar em modo bateria</strong> — circuito inversor com defeito</li>
-          <li>🟡 <strong>LED de bateria fraca</strong> — hora de trocar</li>
-          <li>🟡 <strong>Mais de 2 anos sem troca de bateria</strong> — preventiva recomendada</li>
+          <li><a href="https://iportal.se.com/Contents/docs/UPS-ASTE-6Z8LFW_R0_EN.PDF" target="_blank" rel="noopener noreferrer">APC/Schneider Electric — guia de segurança de UPS e baterias</a></li>
+          <li><a href="https://download.se.com/files?p_Doc_Ref=SPD_SCON-7NBSEM_EN" target="_blank" rel="noopener noreferrer">APC/Schneider Electric — manual Smart-UPS, segurança da bateria</a></li>
         </ul>
-
-        <h2>3. Teste de Autonomia</h2>
-        <p>Procedimento para verificar a capacidade real da bateria:</p>
-        <ol>
-          <li>Conecte a carga típica ao nobreak (PC + monitor, ou o que ele protege normalmente)</li>
-          <li>Certifique-se de que a bateria está 100% carregada (mínimo 8h conectado à rede)</li>
-          <li>Desconecte o nobreak da tomada (simule uma queda de energia)</li>
-          <li>Cronometre quanto tempo ele mantém os equipamentos ligados</li>
-          <li>Compare com a especificação do fabricante</li>
-        </ol>
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>Resultado</th><th>Diagnóstico</th><th>Ação</th></tr></thead>
-            <tbody>
-              <tr><td>Autonomia acima de 70% do especificado</td><td>Bateria em bom estado</td><td>Manter monitoramento</td></tr>
-              <tr><td>Autonomia entre 40-70%</td><td>Bateria degradada</td><td>Planejar troca em 1-3 meses</td></tr>
-              <tr><td>Autonomia abaixo de 40%</td><td>Bateria esgotada</td><td>Trocar imediatamente</td></tr>
-              <tr><td>Desliga instantaneamente</td><td>Bateria morta ou defeito</td><td>Trocar bateria; se persistir, avaliar circuito</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>4. Troca de Bateria</h2>
-        <h3>Tipos de Bateria</h3>
-        <p>A maioria dos nobreaks usa baterias <strong>VRLA (Valve Regulated Lead-Acid)</strong>, também chamadas de seladas ou "estacionárias":</p>
-        <ul>
-          <li><strong>12V 7Ah</strong> — nobreaks de 600-1400 VA (mais comum)</li>
-          <li><strong>12V 9Ah</strong> — nobreaks de 1500-2200 VA</li>
-          <li><strong>12V 12Ah ou maior</strong> — nobreaks de alta capacidade</li>
-          <li>Modelos maiores usam <strong>baterias em série</strong> (24V, 36V, 48V)</li>
-        </ul>
-
-        <h3>Procedimento de Troca</h3>
-        <ol>
-          <li><strong>Desligue</strong> o nobreak e desconecte da tomada</li>
-          <li><strong>Abra a tampa</strong> — geralmente parafusos Phillips na traseira ou lateral</li>
-          <li><strong>Identifique a bateria</strong> — anote a especificação (V, Ah, dimensões)</li>
-          <li><strong>Desconecte os cabos</strong> — primeiro o negativo (preto), depois o positivo (vermelho)</li>
-          <li><strong>Remova a bateria velha</strong> — cuidado com o peso (bateria de 7Ah pesa ~2.5 kg)</li>
-          <li><strong>Instale a nova</strong> — conecte primeiro o positivo, depois o negativo</li>
-          <li><strong>Feche a tampa</strong> e ligue o nobreak na tomada</li>
-          <li><strong>Deixe carregar por 8-12 horas</strong> antes do primeiro teste de autonomia</li>
-        </ol>
-        <p><strong>⚠️ Descarte correto:</strong> baterias de chumbo-ácido são resíduos perigosos. Devolva ao fabricante, revenda ou ponto de coleta autorizado. Nunca descarte no lixo comum!</p>
-
-        <h2>5. Calibração do Nobreak</h2>
-        <p>Após trocar a bateria, é importante calibrar o circuito de monitoramento:</p>
-        <ol>
-          <li>Carregue a bateria nova completamente (8-12h)</li>
-          <li>Desconecte da tomada e deixe descarregar até o nobreak desligar sozinho</li>
-          <li>Reconecte à tomada e carregue novamente por 8-12h sem interrupção</li>
-          <li>Repita o ciclo uma vez para "ensinar" o circuito a capacidade real da nova bateria</li>
-        </ol>
-        <p>Alguns modelos têm software próprio para calibração automática (APC PowerChute, SMS Manager).</p>
-
-        <h2>6. Manutenção com Multímetro</h2>
-        <p>Testes que podem ser feitos com um multímetro digital básico:</p>
-        <ul>
-          <li><strong>Tensão da bateria:</strong> posicione na escala 20V DC — bateria 12V saudável marca 12.4-13.2V em repouso</li>
-          <li><strong>Tensão de saída:</strong> escala 200V AC — deve marcar entre 110-120V ou 220-230V dependendo do modelo</li>
-          <li><strong>Tensão de carga:</strong> com nobreak ligado na tomada, a bateria deve marcar 13.5-14.2V (carga float)</li>
-        </ul>
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>Leitura da Bateria 12V</th><th>Estado</th></tr></thead>
-            <tbody>
-              <tr><td>12.7V ou mais</td><td>100% carregada</td></tr>
-              <tr><td>12.4V</td><td>~75%</td></tr>
-              <tr><td>12.0V</td><td>~50%</td></tr>
-              <tr><td>11.8V</td><td>~25%</td></tr>
-              <tr><td>Abaixo de 11.5V</td><td>Descarregada / defeituosa</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>7. Dimensionamento Correto</h2>
-        <p>Um nobreak subdimensionado é tão ruim quanto nenhum nobreak. Calcule:</p>
-        <pre><code>{`Potência necessária = Soma das potências dos equipamentos × 1.3 (margem)
-
-Exemplo:
-- PC desktop: 300W
-- Monitor: 40W
-- Roteador: 15W
-Total: 355W × 1.3 = ~460W
-
-Nobreak recomendado: 600VA / 480W (mínimo)
-Ideal: 1000VA / 600W (para crescimento)`}</code></pre>
-
-        <h2>8. Manutenção Preventiva — Cronograma</h2>
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>Frequência</th><th>Ação</th></tr></thead>
-            <tbody>
-              <tr><td>Mensal</td><td>Verificar LEDs, ventilação, limpeza externa</td></tr>
-              <tr><td>Trimestral</td><td>Teste de autonomia rápido (desligar da tomada por 2 min)</td></tr>
-              <tr><td>Semestral</td><td>Teste de autonomia completo com carga real</td></tr>
-              <tr><td>Anual</td><td>Medir tensão da bateria com multímetro, limpeza interna</td></tr>
-              <tr><td>A cada 2 anos</td><td>Trocar bateria preventivamente (mesmo se ainda funciona)</td></tr>
-              <tr><td>A cada 5 anos</td><td>Avaliar troca do nobreak completo</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>9. Cuidados Importantes</h2>
-        <ul>
-          <li>✅ Mantenha o nobreak em local ventilado (calor reduz vida útil da bateria)</li>
-          <li>✅ Não conecte impressoras laser ou ar-condicionado ao nobreak</li>
-          <li>✅ Use régua com filtro de linha antes do nobreak (proteção extra)</li>
-          <li>✅ Mantenha firmware/software do nobreak atualizado</li>
-          <li>❌ Não empilhe objetos sobre o nobreak</li>
-          <li>❌ Não opere com tampa aberta</li>
-          <li>❌ Não descarte baterias no lixo comum</li>
-        </ul>
-
-        <h2>Manutenção de Nobreak em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> realiza manutenção preventiva e corretiva de nobreaks para empresas em Curitiba e região metropolitana. Teste de autonomia, troca de bateria com descarte correto e dimensionamento adequado para sua infraestrutura.</p>
       </>
     ),
   },
@@ -5848,351 +5406,130 @@ Ideal: 1000VA / 600W (para crescimento)`}</code></pre>
   },
 
   "como-fazer-overclock-cpu-com-seguranca": {
-    title: "Como Fazer Overclock de CPU com Segurança: Procedimento Técnico",
-    excerpt: "Passo a passo para overclock estável: voltagem, temperatura, stress test e estabilidade de longo prazo.",
+    title: "Overclock de CPU: compatibilidade, ganhos possíveis e riscos antes de alterar frequência",
+    excerpt: "Entenda quando overclock de CPU é suportado, o que medir primeiro, como interpretar temperatura e estabilidade e por que não existe ajuste universal de tensão.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/como-monitorar-temperatura-do-computador.jpg",
     content: (
       <>
-        <p className="lead">Realizar <strong>fazer overclock de cpu com segurança</strong> exige procedimento técnico, ferramentas adequadas e atenção a detalhes que separam o trabalho amador do profissional. Neste guia, você vai aprender o passo a passo real usado em laboratórios de assistência técnica em Curitiba.</p>
-
-        <h2>Por Que o Procedimento Importa</h2>
-        <p>Trabalhar em hardware sem método é a principal causa de dano permanente em equipamentos. Pequenos descuidos — descarga eletrostática, parafuso errado, conector mal encaixado — podem transformar um serviço simples em um problema irreversível. Por isso, todo técnico profissional segue um <strong>checklist documentado</strong> antes, durante e depois de cada intervenção.</p>
-        <p>O custo médio de um erro evitável em manutenção de hardware varia entre R$ 200 e R$ 2.000, dependendo da peça danificada. Já o custo de seguir o procedimento correto é apenas o tempo de leitura deste artigo.</p>
-
-        <h2>Ferramentas e Materiais Necessários</h2>
-        <p>Antes de começar, separe todo o material. Interromper o procedimento no meio para buscar uma chave Phillips é como abrir uma cirurgia sem o instrumental.</p>
+        <p className="lead">Overclock aumenta ou altera a frequência de operação além das especificações padrão. Não é sinônimo de uma configuração gratuita ou segura de desempenho. Muitos processadores já ajustam automaticamente frequência e consumo dentro das condições definidas pelo fabricante. Alterar esses limites pode aumentar calor, consumo, instabilidade e desgaste; em determinadas condições, pode ainda afetar a garantia. O nome antigo deste guia não representa promessa de operação sem risco.</p>
+        <h2>Entenda a diferença entre boost e overclock</h2>
+        <p>O boost automático faz parte da operação prevista para diversas CPUs: a frequência depende de carga, temperatura, potência e condições da plataforma. Uma frequência momentaneamente maior que a base não comprova que alguém fez overclock. Também não é indicação de que o computador tem margem térmica disponível para forçar mais desempenho.</p>
+        <p>Overclock envolve modificar parâmetros que a plataforma permite. Perfis de memória e configurações automáticas da placa-mãe podem alterar limites além dos padrões da CPU sem que o usuário perceba. Verifique quais funções foram ativadas, especialmente em computadores montados por terceiros. Não desabilite proteções térmicas, elétricas ou de segurança para contornar restrições.</p>
+        <h2>Confirme que existe suporte no conjunto</h2>
+        <p>Identifique o modelo exato de CPU, placa-mãe, chipset e firmware. A Intel, por exemplo, documenta requisitos específicos para determinados processadores desbloqueados e placas capazes de ajustar frequência. Nem todo processador com alta frequência anunciada admite overclock; nem toda placa com o mesmo soquete permite ajustes equivalentes. Consulte documentação e condições de garantia da marca correspondente.</p>
+        <p>O cooler precisa ser adequado ao calor que o conjunto poderá produzir; a fonte e os circuitos de alimentação também precisam suportar a configuração prevista. Não tome o fato de o PC ligar como prova dessa margem. Em notebook, refrigeração, alimentação e firmware tendem a ter restrições próprias e não devem ser tratados como os de um gabinete desktop aberto.</p>
+        <h2>Faça uma referência em padrão antes de mudar algo</h2>
+        <p>Escolha uma tarefa real na qual gostaria de obter melhora, por exemplo uma exportação de vídeo ou jogo específico. Registre tempo de execução, configuração, temperaturas, consumo se houver medição apropriada e comportamento do sistema. Use a ferramenta indicada pelo fabricante para monitoramento. Deixe relógios e perfis de memória em suas condições padrão documentadas.</p>
+        <p>Se o sistema já congela, reinicia, relata erro de hardware ou reduz frequência por calor, resolva primeiro a estabilidade. Aumentar frequência em máquina com problema de refrigeração não é manutenção. Compare sinais com <Link to="/blog/como-monitorar-temperatura-do-computador" className="text-accent">o guia de monitoramento térmico</Link>, que ajuda a interpretar medições em vez de aplicar um único limite para todos os modelos.</p>
+        <h2>Quando a hipótese de ganho faz sentido</h2>
+        <p>Observe se a tarefa realmente depende de CPU. Um jogo limitado pela GPU pode apresentar praticamente o mesmo resultado após aumento de frequência da CPU. Uma espera causada por disco lento, pressão de memória ou download também não se resolve dessa forma. Verifique o comportamento em uso, não somente uma pontuação sintética.</p>
+        <p>Considere o custo adicional de energia e refrigeração em comparação ao ganho medido. O ponto de operação mais rápido não é necessariamente o melhor para uma máquina de trabalho. Se um travamento significa perda de horas de produção, estabilidade pode ter valor maior que terminar uma tarefa alguns segundos antes.</p>
+        <h2>Preparação e limite de intervenção</h2>
+        <p>Não existe multiplicador, tensão ou temperatura de segurança universal. Variam por família de processador, placa, refrigeração, limites oficiais e condições de operação. Mesmo dois exemplares do mesmo modelo podem reagir de forma diferente. O procedimento deve vir do manual e das ferramentas compatíveis com o hardware específico; não replique um perfil encontrado na internet.</p>
+        <p>Antes de alterar qualquer configuração, confirme que os arquivos importantes estão preservados e que sabe restaurar os padrões da plataforma. Guarde a referência original. A restauração de firmware pode afetar modo de boot e criptografia; confirme a chave de recuperação quando aplicável. Se não existe plano de reversão conhecido, não faça a alteração.</p>
+        <p>Quando um técnico avalia ajustes, a comparação deve manter as demais variáveis estáveis, observar temperatura conforme especificação e validar aplicações reais. Um teste curto que termina não garante estabilidade prolongada. Reinícios, corrupção, erros de cálculo, redução inesperada de frequência ou ruídos elétricos exigem interromper a avaliação e retornar ao estado padrão por procedimento autorizado. Não tente compensar instabilidade elevando tensão por tentativa e erro.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Overclock estraga a CPU imediatamente?</h3>
+        <p>Não é possível prever o resultado para qualquer combinação. O risco depende das condições e das alterações, podendo incluir instabilidade, redução de vida útil ou dano. Operar dentro da especificação evita o risco adicional do ajuste fora dela.</p>
+        <h3>Posso copiar a configuração de alguém com o mesmo processador?</h3>
+        <p>Não. Firmware, placa, refrigeração e variação física dos componentes podem mudar o comportamento.</p>
+        <h3>O que fazer se a máquina ficar lenta mesmo com overclock?</h3>
+        <p>Retorne ao padrão conforme o manual e meça o trabalho real. Veja <Link to="/blog/memoria-ram-insuficiente-sintomas" className="text-accent">como investigar pressão de memória</Link> e <Link to="/blog/como-montar-pc-gamer-2026" className="text-accent">como planejar uma configuração gamer</Link> antes de propor outra alteração.</p>
+        <p>Crédito da fotografia de referência: Foto: Siarhei Besarab (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Pulseira antiestática</strong> (ESD) — protege componentes contra descarga eletrostática, principal causa silenciosa de morte de placas</li>
-          <li><strong>Chaves Phillips e Torx</strong> — kit de precisão com bits magnéticos, indispensável para notebooks modernos</li>
-          <li><strong>Pasta térmica de qualidade</strong> — Arctic MX-6, Noctua NT-H2 ou Thermal Grizzly Kryonaut (evite genéricas)</li>
-          <li><strong>Álcool isopropílico 99,9%</strong> — para limpeza de pasta térmica antiga e contatos oxidados</li>
-          <li><strong>Pincel antiestático</strong> e pano de microfibra — limpeza segura de placas e dissipadores</li>
-          <li><strong>Pinça de precisão</strong> — manuseio de conectores flat cable e parafusos pequenos</li>
-          <li><strong>Pendrive com Ventoy</strong> — para boot de utilitários (MemTest86, Hiren's BootCD, Hard Disk Sentinel)</li>
+          <li><a href="https://www.intel.com/content/www/us/en/support/articles/000097808/processors/intel-core-processors.html" target="_blank" rel="noopener noreferrer">Intel — requisitos de hardware para overclock</a></li>
+          <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-overclock.html" target="_blank" rel="noopener noreferrer">Intel — princípios e procedimentos de overclock de processador desbloqueado</a></li>
+          <li><a href="https://www.intel.com/content/www/us/en/support/articles/000094219/processors.html" target="_blank" rel="noopener noreferrer">Intel — efeitos de alteração de frequência ou tensão e garantia</a></li>
         </ul>
-        <p>Investir R$ 300-500 num kit profissional retorna em economia já no primeiro serviço evitando danos.</p>
-
-        <h2>Preparação do Ambiente</h2>
-        <p>O local de trabalho influencia diretamente a qualidade do serviço. Profissionais sérios trabalham em ambientes controlados — não em cima do sofá da sala.</p>
-        <ul>
-          <li><strong>Bancada plana e iluminada</strong> — preferencialmente com manta antiestática</li>
-          <li><strong>Recipientes para parafusos</strong> — separe por etapa da desmontagem (use bandejas magnéticas ou organizadores)</li>
-          <li><strong>Documentação aberta</strong> — manual de serviço do equipamento, vídeos do iFixit, fórum específico</li>
-          <li><strong>Câmera ou celular</strong> — fotografe cada etapa antes de desconectar (especialmente conectores flat)</li>
-          <li><strong>Sem animais ou crianças</strong> — peças pequenas se perdem em frações de segundo</li>
-          <li><strong>Temperatura ambiente</strong> — entre 18-25°C, sem umidade alta (problemas comuns em Curitiba no inverno)</li>
-        </ul>
-
-        <h2>Diagnóstico Inicial</h2>
-        <p>Nunca comece um procedimento sem entender o estado atual do equipamento. O diagnóstico determina se a intervenção planejada é realmente a correta — ou se você está prestes a substituir uma peça boa enquanto o problema real é outro.</p>
-        <p>Documente:</p>
-        <ul>
-          <li>Modelo exato do equipamento e número de série</li>
-          <li>Sintomas relatados pelo usuário e quando começaram</li>
-          <li>Última intervenção realizada (atualização, queda, contato com líquido)</li>
-          <li>Estado físico aparente — pontos de impacto, sinais de líquido, cheiro de queimado</li>
-          <li>Comportamento ao ligar — LEDs, ventoinhas, beeps, mensagens de POST</li>
-        </ul>
-        <p>Esse registro vale ouro: serve de proteção em caso de discussão sobre danos pré-existentes e ajuda a refinar o diagnóstico se o problema persistir.</p>
-
-        <h2>Procedimento Passo a Passo</h2>
-        <p>Com tudo preparado, execute o procedimento na ordem correta. <strong>Pular etapas é o caminho mais curto para o retrabalho.</strong></p>
-        <ol>
-          <li><strong>Backup completo dos dados</strong> — antes de qualquer intervenção em hardware com armazenamento, copie tudo. HD/SSD podem morrer durante o processo.</li>
-          <li><strong>Desligue completamente</strong> — não basta hibernar. Desconecte da tomada e remova a bateria (se removível). Aguarde 30 segundos para descarga residual.</li>
-          <li><strong>Aterre-se</strong> — toque numa parte metálica aterrada antes de manusear componentes. Use pulseira ESD em peças sensíveis (RAM, GPU, SSD NVMe).</li>
-          <li><strong>Desmontagem documentada</strong> — fotografe cada parafuso retirado e cada conector desconectado. Use bandejas separadas por etapa.</li>
-          <li><strong>Execução técnica</strong> — siga o procedimento específico para o tipo de intervenção. Não force nada. Se está duro, há algo errado.</li>
-          <li><strong>Limpeza durante a montagem</strong> — aproveite o equipamento aberto para limpeza completa de coolers, dissipadores e contatos.</li>
-          <li><strong>Remontagem na ordem inversa</strong> — sem pular conectores. Confira cada flat cable e cada parafuso antes de fechar.</li>
-          <li><strong>Teste antes de fechar definitivamente</strong> — ligue com a tampa solta e verifique se tudo funciona. Só então parafuse tudo.</li>
-        </ol>
-
-        <h2>Erros Comuns Que Devem Ser Evitados</h2>
-        <p>Mesmo técnicos experientes cometem erros recorrentes. Conhecê-los previamente reduz drasticamente as chances de problema.</p>
-        <ul>
-          <li><strong>Excesso de pasta térmica</strong> — uma quantidade do tamanho de um grão de arroz é suficiente. Excesso prejudica a dissipação.</li>
-          <li><strong>Apertar parafusos demais</strong> — especialmente em notebooks, pode quebrar o plástico ou empenar a placa</li>
-          <li><strong>Favaliar o valor conectores</strong> — flat cables têm orientação específica. Se está duro, está errado.</li>
-          <li><strong>Misturar parafusos</strong> — usar parafuso longo onde deveria ser curto pode perfurar componentes internos</li>
-          <li><strong>Trabalhar com o equipamento ligado</strong> — exceto em testes específicos, sempre desligue. Curtos acidentais são fatais.</li>
-          <li><strong>Pular o teste pós-procedimento</strong> — fechar tudo sem testar é receita para retrabalho</li>
-        </ul>
-
-        <h2>Validação e Testes Pós-Procedimento</h2>
-        <p>O serviço só está concluído quando passa nos testes. Profissionais entregam o equipamento com relatório de testes, não com base em "tá funcionando".</p>
-        <ul>
-          <li><strong>Teste de boot completo</strong> — entrar no SO sem erros, sem mensagens de POST anormais</li>
-          <li><strong>Stress test de CPU</strong> — Cinebench R23 ou Prime95 por 30 minutos, monitorando temperatura</li>
-          <li><strong>Stress test de GPU</strong> — FurMark ou 3DMark por 20 minutos (em GPUs dedicadas)</li>
-          <li><strong>Teste de memória RAM</strong> — MemTest86 por pelo menos um ciclo completo</li>
-          <li><strong>Teste de disco</strong> — CrystalDiskInfo (saúde) e CrystalDiskMark (performance)</li>
-          <li><strong>Teste de carga prolongada</strong> — uso real por algumas horas antes de devolver ao cliente</li>
-        </ul>
-
-        <h2>Quando Chamar um Profissional</h2>
-        <p>Há situações em que tentar resolver sozinho não compensa. O custo do erro é maior que o do serviço técnico.</p>
-        <ul>
-          <li>Equipamento ainda em garantia — abrir cancela a cobertura do fabricante</li>
-          <li>Problema envolve solda em placa-mãe (BGA, SMD, microsoldagem)</li>
-          <li>Recuperação de dados de HD com falha mecânica (cabeça travada, motor queimado)</li>
-          <li>Contato com líquido — cada minuto sem limpeza profissional causa mais corrosão</li>
-          <li>Falta de ferramenta específica (estação de retrabalho, microscópio, oscilador)</li>
-          <li>Quando o equipamento tem valor sentimental ou contém dados insubstituíveis</li>
-        </ul>
-
-        <h2>Garantia e Documentação do Serviço</h2>
-        <p>Todo serviço técnico profissional vem com <strong>garantia escrita</strong> e documentação. Se o serviço não tem nota fiscal, ordem de serviço e prazo de garantia, não é serviço profissional.</p>
-        <p>Em Curitiba, a {BRAND_NAME} emite ordem de serviço completa com:</p>
-        <ul>
-          <li>Diagnóstico inicial documentado</li>
-          <li>Lista de peças trocadas (com nota fiscal das peças)</li>
-          <li>Procedimentos realizados</li>
-          <li>Testes executados e resultados</li>
-          <li>Garantia mínima de 90 dias para serviços e peças</li>
-        </ul>
-
-        <h2>Fazendo Fazer Overclock de CPU com Segurança em Curitiba</h2>
-        <p>Se você prefere deixar o serviço com quem faz isso todos os dias, a <strong>{BRAND_NAME}</strong> realiza fazer overclock de cpu com segurança em Curitiba e região metropolitana. Atendimento a domicílio, laboratório próprio, garantia escrita e valor transparente antes da execução.</p>
-        <p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico via WhatsApp em até 5 minutos.</p>
-
+        <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/upgrade-ssd-ram" className="text-accent">avaliação de hardware e upgrades</Link> para conhecer o escopo do atendimento.</p>
       </>
     ),
   },
 
   "como-montar-pc-gamer-2026": {
-    title: "Como Montar um PC Gamer em 2026: Guia Técnico Completo",
-    excerpt: "Escolha de componentes, montagem física, cable management, instalação de SO e otimização para jogos.",
+    title: "Como planejar um PC gamer em 2026: escolha de componentes sem gargalo presumido",
+    excerpt: "Planeje o PC gamer pela resolução, jogos, taxa de quadros, compatibilidade de peças, consumo e margem de expansão, sem configuração universal nem preços inventados.",
     date: "2026-04-20",
-    readTime: "13 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
     content: (
       <>
-        <p className="lead">Realizar <strong>montar um pc gamer em 2026</strong> exige procedimento técnico, ferramentas adequadas e atenção a detalhes que separam o trabalho amador do profissional. Neste guia, você vai aprender o passo a passo real usado em laboratórios de assistência técnica em Curitiba.</p>
-
-        <h2>Por Que o Procedimento Importa</h2>
-        <p>Trabalhar em hardware sem método é a principal causa de dano permanente em equipamentos. Pequenos descuidos — descarga eletrostática, parafuso errado, conector mal encaixado — podem transformar um serviço simples em um problema irreversível. Por isso, todo técnico profissional segue um <strong>checklist documentado</strong> antes, durante e depois de cada intervenção.</p>
-        <p>O custo médio de um erro evitável em manutenção de hardware varia entre R$ 200 e R$ 2.000, dependendo da peça danificada. Já o custo de seguir o procedimento correto é apenas o tempo de leitura deste artigo.</p>
-
-        <h2>Ferramentas e Materiais Necessários</h2>
-        <p>Antes de começar, separe todo o material. Interromper o procedimento no meio para buscar uma chave Phillips é como abrir uma cirurgia sem o instrumental.</p>
+        <p className="lead">Uma configuração gamer adequada começa pelo que se pretende jogar, não pelo nome de uma placa de vídeo ou pelo processador mais caro. Quem joga competitivamente com qualidade visual reduzida e monitor de alta frequência tem prioridades diferentes de quem joga títulos de mundo aberto em alta resolução. A máquina também pode precisar transmitir vídeo, gravar partidas ou executar edição. Planejar essas cargas evita gastar em uma peça que não resolve a restrição real.</p>
+        <h2>Escreva o alvo de uso</h2>
+        <p>Liste três ou quatro jogos que realmente pretende usar, a resolução do monitor, a frequência de atualização desejada e o nível de qualidade visual aceitável. Use os requisitos publicados pelo desenvolvedor como ponto de partida, lembrando que o mínimo pode indicar apenas que o jogo abre. Compare testes realizados na resolução e configurações que deseja, com versão do jogo e driver identificadas. Nossa recomendação não presume uma taxa de quadros sem medir o conjunto.</p>
+        <p>Considere também estabilidade de entrega dos quadros. Uma média alta pode esconder engasgos frequentes; observe tempo de quadro e resultados de momentos exigentes. Em jogos competitivos, latência e regularidade importam. Em jogos de exploração com gráficos detalhados, o peso da resolução e das opções gráficas pode crescer. A meta não precisa ser a mesma em todos os títulos.</p>
+        <h2>Equilibre processador e placa de vídeo</h2>
+        <p>CPU participa da lógica do jogo, da preparação de comandos e de tarefas em segundo plano. GPU renderiza as imagens. A limitação muda conforme o jogo, resolução, quantidade de objetos e ajustes de qualidade. Não use uma porcentagem abstrata de gargalo obtida de uma calculadora como prova de incompatibilidade entre duas peças.</p>
+        <p>Escolha a GPU considerando memória de vídeo, conectores, dimensões, saídas do monitor e requisitos oficiais de fonte do modelo específico. Valide se recursos de renderização e reconstrução de imagem desejados são suportados pelo jogo, não apenas pelo hardware. Depois compare CPUs pela carga escolhida, consumo e plataforma. Mais núcleos podem beneficiar tarefas paralelas, mas não garantem maior fluidez em todo jogo.</p>
+        <h2>Memória, armazenamento e plataforma</h2>
+        <p>Verifique tipo de RAM, slots, capacidade total e lista de compatibilidade da placa. O uso simultâneo de jogo, navegador e transmissão pode criar necessidade diferente de jogar sozinho. Perfis de velocidade anunciados podem exigir configuração e suporte específicos; não são promessa de estabilidade. O padrão inicial deve ser validado antes de aplicar perfis.</p>
+        <p>Escolha armazenamento pensando em capacidade dos jogos, atualizações e espaço operacional do sistema. Um SSD reduz esperas de acesso em muitas cargas, porém não substitui GPU, CPU ou memória quando esses recursos são o limite. O guia <Link to="/blog/como-fazer-upgrade-ssd-nvme" className="text-accent">sobre SSD NVMe</Link> explica formato, interface e compatibilidade.</p>
+        <p>A placa-mãe determina quais processadores, memória, armazenamento e expansão são possíveis. Confirme também as conexões frontais do gabinete e a versão de BIOS necessária à CPU. Escolher uma plataforma somente pelo soquete pode ser insuficiente. Se planeja ampliar a máquina, reserve portas, dimensões e capacidade de alimentação que façam sentido, sem pagar por expansão hipotética que nunca usará.</p>
+        <h2>Fonte, temperatura e ruído fazem parte do projeto</h2>
+        <p>Compare as exigências de potência e conectores de CPU e GPU nas especificações dos fabricantes, incluindo recomendações para o sistema completo. Não escolha uma fonte apenas pelo número maior na caixa. Avalie qualidade do modelo, proteções, compatibilidade de cabos e dimensões. Nunca misture cabos de fontes modulares sem confirmação de compatibilidade do fabricante.</p>
+        <p>Confira o comprimento e espessura da GPU, altura do cooler, posição das ventoinhas e espaço de entrada de ar. Um cooler grande pode interferir na RAM; um radiador junto à frente pode reduzir o espaço útil para a GPU. Considere se a máquina ficará em nicho fechado e o ruído tolerável. Maior consumo pode significar mais calor e velocidade de ventoinha.</p>
+        <h2>Compare o conjunto completo antes de comprar</h2>
+        <p>Prepare duas listas de configuração atendendo ao mesmo alvo, não duas máquinas com objetivos indefinidos. Inclua monitor, armazenamento suficiente, refrigeração, fonte, gabinete, sistema e acessórios necessários. Compare disponibilidade de drivers, garantia do componente, assistência e possibilidade de reutilizar peças existentes. Se for reaproveitar uma fonte antiga ou um gabinete compacto, verifique estado e compatibilidade; economia nominal não compensa um conjunto impróprio.</p>
+        <p>Separe o planejamento da execução. Depois de fechar a lista, use <Link to="/blog/como-montar-pc-do-zero-guia-completo" className="text-accent">a sequência de montagem e primeiro boot</Link> para evitar erros de encaixe. Registre os modelos exatos e teste primeiro em padrão. Compare resultados no seu próprio jogo e monitore <Link to="/blog/como-monitorar-temperatura-do-computador" className="text-accent">temperatura e comportamento sob carga</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Um processador mais forte elimina todo gargalo?</h3>
+        <p>Não. A restrição depende da carga; a GPU, a memória ou o limite de quadros também interferem.</p>
+        <h3>Posso comprar agora e trocar a GPU depois?</h3>
+        <p>Sim, se placa-mãe, gabinete, fonte e conectores atenderem ao modelo futuro que pretende usar. A compatibilidade não pode ser prometida sem conhecê-lo.</p>
+        <h3>Preciso de refrigeração líquida?</h3>
+        <p>Não necessariamente. Compare o calor do processador, espaço, ruído e manutenção. Um bom cooler a ar pode atender diversas configurações; siga a especificação da plataforma.</p>
+        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Pulseira antiestática</strong> (ESD) — protege componentes contra descarga eletrostática, principal causa silenciosa de morte de placas</li>
-          <li><strong>Chaves Phillips e Torx</strong> — kit de precisão com bits magnéticos, indispensável para notebooks modernos</li>
-          <li><strong>Pasta térmica de qualidade</strong> — Arctic MX-6, Noctua NT-H2 ou Thermal Grizzly Kryonaut (evite genéricas)</li>
-          <li><strong>Álcool isopropílico 99,9%</strong> — para limpeza de pasta térmica antiga e contatos oxidados</li>
-          <li><strong>Pincel antiestático</strong> e pano de microfibra — limpeza segura de placas e dissipadores</li>
-          <li><strong>Pinça de precisão</strong> — manuseio de conectores flat cable e parafusos pequenos</li>
-          <li><strong>Pendrive com Ventoy</strong> — para boot de utilitários (MemTest86, Hiren's BootCD, Hard Disk Sentinel)</li>
+          <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/gaming-cpu.html" target="_blank" rel="noopener noreferrer">Intel — como escolher processador para jogos</a></li>
+          <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — componentes e compatibilidade na montagem gamer</a></li>
+          <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-prebuilt-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — critérios para computador gamer pré-montado</a></li>
         </ul>
-        <p>Investir R$ 300-500 num kit profissional retorna em economia já no primeiro serviço evitando danos.</p>
-
-        <h2>Preparação do Ambiente</h2>
-        <p>O local de trabalho influencia diretamente a qualidade do serviço. Profissionais sérios trabalham em ambientes controlados — não em cima do sofá da sala.</p>
-        <ul>
-          <li><strong>Bancada plana e iluminada</strong> — preferencialmente com manta antiestática</li>
-          <li><strong>Recipientes para parafusos</strong> — separe por etapa da desmontagem (use bandejas magnéticas ou organizadores)</li>
-          <li><strong>Documentação aberta</strong> — manual de serviço do equipamento, vídeos do iFixit, fórum específico</li>
-          <li><strong>Câmera ou celular</strong> — fotografe cada etapa antes de desconectar (especialmente conectores flat)</li>
-          <li><strong>Sem animais ou crianças</strong> — peças pequenas se perdem em frações de segundo</li>
-          <li><strong>Temperatura ambiente</strong> — entre 18-25°C, sem umidade alta (problemas comuns em Curitiba no inverno)</li>
-        </ul>
-
-        <h2>Diagnóstico Inicial</h2>
-        <p>Nunca comece um procedimento sem entender o estado atual do equipamento. O diagnóstico determina se a intervenção planejada é realmente a correta — ou se você está prestes a substituir uma peça boa enquanto o problema real é outro.</p>
-        <p>Documente:</p>
-        <ul>
-          <li>Modelo exato do equipamento e número de série</li>
-          <li>Sintomas relatados pelo usuário e quando começaram</li>
-          <li>Última intervenção realizada (atualização, queda, contato com líquido)</li>
-          <li>Estado físico aparente — pontos de impacto, sinais de líquido, cheiro de queimado</li>
-          <li>Comportamento ao ligar — LEDs, ventoinhas, beeps, mensagens de POST</li>
-        </ul>
-        <p>Esse registro vale ouro: serve de proteção em caso de discussão sobre danos pré-existentes e ajuda a refinar o diagnóstico se o problema persistir.</p>
-
-        <h2>Procedimento Passo a Passo</h2>
-        <p>Com tudo preparado, execute o procedimento na ordem correta. <strong>Pular etapas é o caminho mais curto para o retrabalho.</strong></p>
-        <ol>
-          <li><strong>Backup completo dos dados</strong> — antes de qualquer intervenção em hardware com armazenamento, copie tudo. HD/SSD podem morrer durante o processo.</li>
-          <li><strong>Desligue completamente</strong> — não basta hibernar. Desconecte da tomada e remova a bateria (se removível). Aguarde 30 segundos para descarga residual.</li>
-          <li><strong>Aterre-se</strong> — toque numa parte metálica aterrada antes de manusear componentes. Use pulseira ESD em peças sensíveis (RAM, GPU, SSD NVMe).</li>
-          <li><strong>Desmontagem documentada</strong> — fotografe cada parafuso retirado e cada conector desconectado. Use bandejas separadas por etapa.</li>
-          <li><strong>Execução técnica</strong> — siga o procedimento específico para o tipo de intervenção. Não force nada. Se está duro, há algo errado.</li>
-          <li><strong>Limpeza durante a montagem</strong> — aproveite o equipamento aberto para limpeza completa de coolers, dissipadores e contatos.</li>
-          <li><strong>Remontagem na ordem inversa</strong> — sem pular conectores. Confira cada flat cable e cada parafuso antes de fechar.</li>
-          <li><strong>Teste antes de fechar definitivamente</strong> — ligue com a tampa solta e verifique se tudo funciona. Só então parafuse tudo.</li>
-        </ol>
-
-        <h2>Erros Comuns Que Devem Ser Evitados</h2>
-        <p>Mesmo técnicos experientes cometem erros recorrentes. Conhecê-los previamente reduz drasticamente as chances de problema.</p>
-        <ul>
-          <li><strong>Excesso de pasta térmica</strong> — uma quantidade do tamanho de um grão de arroz é suficiente. Excesso prejudica a dissipação.</li>
-          <li><strong>Apertar parafusos demais</strong> — especialmente em notebooks, pode quebrar o plástico ou empenar a placa</li>
-          <li><strong>Favaliar o valor conectores</strong> — flat cables têm orientação específica. Se está duro, está errado.</li>
-          <li><strong>Misturar parafusos</strong> — usar parafuso longo onde deveria ser curto pode perfurar componentes internos</li>
-          <li><strong>Trabalhar com o equipamento ligado</strong> — exceto em testes específicos, sempre desligue. Curtos acidentais são fatais.</li>
-          <li><strong>Pular o teste pós-procedimento</strong> — fechar tudo sem testar é receita para retrabalho</li>
-        </ul>
-
-        <h2>Validação e Testes Pós-Procedimento</h2>
-        <p>O serviço só está concluído quando passa nos testes. Profissionais entregam o equipamento com relatório de testes, não com base em "tá funcionando".</p>
-        <ul>
-          <li><strong>Teste de boot completo</strong> — entrar no SO sem erros, sem mensagens de POST anormais</li>
-          <li><strong>Stress test de CPU</strong> — Cinebench R23 ou Prime95 por 30 minutos, monitorando temperatura</li>
-          <li><strong>Stress test de GPU</strong> — FurMark ou 3DMark por 20 minutos (em GPUs dedicadas)</li>
-          <li><strong>Teste de memória RAM</strong> — MemTest86 por pelo menos um ciclo completo</li>
-          <li><strong>Teste de disco</strong> — CrystalDiskInfo (saúde) e CrystalDiskMark (performance)</li>
-          <li><strong>Teste de carga prolongada</strong> — uso real por algumas horas antes de devolver ao cliente</li>
-        </ul>
-
-        <h2>Quando Chamar um Profissional</h2>
-        <p>Há situações em que tentar resolver sozinho não compensa. O custo do erro é maior que o do serviço técnico.</p>
-        <ul>
-          <li>Equipamento ainda em garantia — abrir cancela a cobertura do fabricante</li>
-          <li>Problema envolve solda em placa-mãe (BGA, SMD, microsoldagem)</li>
-          <li>Recuperação de dados de HD com falha mecânica (cabeça travada, motor queimado)</li>
-          <li>Contato com líquido — cada minuto sem limpeza profissional causa mais corrosão</li>
-          <li>Falta de ferramenta específica (estação de retrabalho, microscópio, oscilador)</li>
-          <li>Quando o equipamento tem valor sentimental ou contém dados insubstituíveis</li>
-        </ul>
-
-        <h2>Garantia e Documentação do Serviço</h2>
-        <p>Todo serviço técnico profissional vem com <strong>garantia escrita</strong> e documentação. Se o serviço não tem nota fiscal, ordem de serviço e prazo de garantia, não é serviço profissional.</p>
-        <p>Em Curitiba, a {BRAND_NAME} emite ordem de serviço completa com:</p>
-        <ul>
-          <li>Diagnóstico inicial documentado</li>
-          <li>Lista de peças trocadas (com nota fiscal das peças)</li>
-          <li>Procedimentos realizados</li>
-          <li>Testes executados e resultados</li>
-          <li>Garantia mínima de 90 dias para serviços e peças</li>
-        </ul>
-
-        <h2>Fazendo Montar um PC Gamer em 2026 em Curitiba</h2>
-        <p>Se você prefere deixar o serviço com quem faz isso todos os dias, a <strong>{BRAND_NAME}</strong> realiza montar um pc gamer em 2026 em Curitiba e região metropolitana. Atendimento a domicílio, laboratório próprio, garantia escrita e valor transparente antes da execução.</p>
-        <p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico via WhatsApp em até 5 minutos.</p>
-
+        <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/montagem-de-pc" className="text-accent">montagem de computadores, inclusive gamer</Link> para conhecer o escopo do atendimento.</p>
       </>
     ),
   },
 
   "como-criar-script-bash-iniciantes": {
-    title: "Como Criar Scripts Bash no Linux: Guia Para Iniciantes e Técnicos",
-    excerpt: "Variáveis, loops, condicionais e funções em Bash — automatize tarefas repetitivas no servidor ou desktop.",
+    title: "Scripts Bash para iniciantes: argumentos, testes e automação segura no Linux",
+    excerpt: "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "9 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Criar Scripts Bash no Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">Um script Bash é um arquivo de instruções interpretadas pelo shell. É útil quando uma verificação precisa ser repetida da mesma maneira, inclusive por outra pessoa. Neste laboratório vamos listar arquivos legíveis em uma pasta informada pelo operador. Não vamos apagar, mover ou alterar arquivos, instalar pacotes ou executar como administrador. O resultado deve ser interpretável mesmo quando o caminho contém espaços ou a pasta está vazia. Antes de automatizar, execute os comandos separadamente e entenda o resultado de cada um.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
+        <h2>Crie um laboratório separado</h2>
+        <p>Trabalhe numa pasta nova dentro do seu diretório pessoal, não em uma pasta compartilhada ou sincronizada. Crie dois arquivos de texto sem informação sensível, um deles com espaço no nome, e uma subpasta. Use um editor para salvar o código como verificar.sh. O exemplo pode ser iniciado com bash verificar.sh seguido do caminho entre aspas. Não depende de uma configuração particular do terminal nem de uma instalação de servidor. Confirme que bash --version identifica o interpretador. Não execute arquivos baixados sem ler o conteúdo completo.</p>
 
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
+        <h2>Argumentos, aspas e retorno</h2>
+        <p>O primeiro argumento é acessado por $1; $# representa quantos argumentos foram recebidos. Uma expansão entre aspas duplas preserva espaços dentro de um argumento. Sem aspas, a expansão pode ser dividida em palavras ou interpretada como padrão de arquivos, mudando o significado. Use printf com formato fixo, não trate dados recebidos como código ou como formato. O retorno zero representa sucesso, enquanto valores diferentes de zero informam falha ou outra condição prevista. O script precisa distinguir uso incorreto de uma execução que encontrou uma pasta vazia.</p>
 
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
+        <h2>Um relatório somente de leitura</h2>
+        <p>O exemplo abaixo usa uma validação explícita dos argumentos, verifica o diretório e percorre entradas comuns sem recorrer a eval. O glob pode não encontrar arquivos e não inclui nomes ocultos; isso é uma limitação deliberada para o primeiro exercício. A execução não modifica o conteúdo dos arquivos. Mesmo com o caminho correto, um usuário pode não conseguir atravessar determinada pasta. O relatório deve deixar claro que uma listagem parcial não significa que todos os arquivos foram inspecionados.</p>
 
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
+        <pre><code>{"#!/usr/bin/env bash\nif [[ $# -ne 1 ]]; then\n  printf '%s\\n' 'Uso: bash verificar.sh PASTA' >&2\n  exit 2\nfi\npasta=$1\nif [[ ! -d \"$pasta\" || ! -r \"$pasta\" || ! -x \"$pasta\" ]]; then\n  printf '%s\\n' 'Diretório inacessível' >&2\n  exit 1\nfi\ntotal=0\nfor arquivo in \"$pasta\"/*; do\n  if [[ -f \"$arquivo\" && -r \"$arquivo\" ]]; then\n    printf '%s\\n' \"$arquivo\"\n    total=$((total + 1))\n  fi\ndone\nprintf 'Arquivos legíveis: %s\\n' \"$total\"\nexit 0"}</code></pre>
 
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
+        <h2>Teste antes de confiar</h2>
+        <p>Execute bash -n verificar.sh para verificar a sintaxe; isso não executa o corpo nem prova que as condições estão corretas. Depois execute com a pasta de laboratório, sem argumento, com uma pasta inexistente e com um caminho que tenha espaço. Após cada caso, examine echo $? imediatamente no terminal. Compare a lista esperada com a saída obtida. O contador deve incluir apenas arquivos regulares legíveis, não diretórios. Se a lista estiver vazia, confira a escolha da pasta e não conclua que os dados foram perdidos. O código zero significa que o roteiro chegou ao final nas condições definidas, não que um backup foi validado.</p>
 
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
+        <h2>Funções e tratamento de falhas</h2>
+        <p>Ao crescer, separe validação de entrada, processamento e apresentação em funções pequenas. Declare responsabilidades e quais códigos de retorno são esperados. Uma função que verifica a existência de um arquivo não deve também remover cópias antigas. Verifique comandos que realmente importam usando condições explícitas; erre de maneira visível e registre mensagens no canal de erro. A opção set -e tem exceções em condições, listas e pipelines, portanto não substitui decisões explícitas. Se criar um pipeline, considere que o estado final pode refletir apenas o último comando. Evite confiar em texto de erro traduzido para decidir se um programa conseguiu executar.</p>
 
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
+        <h2>Quando automatizar de verdade</h2>
+        <p>Um script interativo não recebe necessariamente o mesmo ambiente quando é executado pelo agendador. Identifique a conta de execução, o diretório inicial, os caminhos e as permissões; não copie senhas para o arquivo. Comece com o mesmo relatório somente de leitura, registre data, saída e falha, e confirme manualmente o resultado antes de configurar cron. Não inclua rm, formatação, alterações recursivas de permissão ou sincronização destrutiva no primeiro roteiro. Se começar a operar uma pasta de trabalho real, tenha uma cópia independente e uma revisão da pessoa responsável. Quando um comando muda o sistema, o teste do retorno não desfaz alterações anteriores.</p>
 
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas para testar compreensão</h2>
+        <p>Qual diferença entre verificar sintaxe e executar? A primeira não percorre dados nem mede permissões; a segunda observa o comportamento real. Posso usar sudo para corrigir uma falha de acesso? Não como solução automática: identifique a identidade e o recurso necessário. O que fazer se o script retorna zero e não encontra arquivos? Verifique o escopo e o padrão de busca, e trate a contagem como uma condição do relatório. Para agendar tarefas, passe primeiro pelo guia de cron e registre o resultado esperado de cada execução.</p>
+        <h2>Continue o estudo</h2>
+        <p>Consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>, o roteiro de <Link to="/blog/comandos-linux-essenciais-iniciantes" className="text-accent">Comandos essenciais do Linux</Link> e as orientações sobre <Link to="/blog/como-configurar-cron-jobs-linux" className="text-accent">agendamento seguro de tarefas</Link>.</p>
+        <EditorialReferences slug="como-criar-script-bash-iniciantes" />
       </>
     ),
   },
@@ -6394,121 +5731,41 @@ crontab -e
   },
 
   "como-instalar-lamp-stack-ubuntu": {
-    title: "Como Instalar LAMP Stack no Ubuntu: Apache, MySQL e PHP",
-    excerpt: "Procedimento técnico completo para configurar stack LAMP em servidor Ubuntu de produção com segurança.",
+    title: "LAMP no Ubuntu: instalar Apache, MySQL e PHP em laboratório seguro",
+    excerpt: "Monte a pilha LAMP em ambiente isolado e valide separadamente HTTP, PHP, banco, permissões e restauração.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "9 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Instalar LAMP Stack no Ubuntu é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">LAMP combina sistema Linux, servidor Apache, banco MySQL e PHP para uma aplicação web. O Apache recebe pedidos, PHP processa a lógica e MySQL guarda dados estruturados. Uma instalação que exibe a página padrão do Apache ainda não comprova que o PHP está integrado ou que a aplicação pode acessar seu banco. Neste roteiro o objetivo é validar essas camadas separadamente em uma máquina virtual Ubuntu com rede isolada, sem dados de clientes. O procedimento não presume um servidor público pronto, nem recomenda expor o banco para facilitar o teste.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
+        <h2>Prepare ambiente e retorno</h2>
+        <p>Escolha uma edição Ubuntu suportada e consulte a compatibilidade da aplicação com as versões disponíveis no repositório da distribuição. Anote recursos, utilização de disco e serviços ativos. Se a máquina já recebe tráfego ou contém banco existente, não siga a instalação como se fosse vazia: faça levantamento de dependências, cópia consistente e plano de restauração. Em laboratório, uma VM nova evita conflitos e permite repetir a instalação. Um snapshot da VM pode facilitar o retorno ao teste, mas não substitui backup independente de dados de produção. Use uma conta administrativa autorizada e mantenha a rede isolada.</p>
 
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
+        <h2>Instalação por etapas</h2>
+        <p>Na VM, atualize a lista de pacotes com sudo apt update. Leia o resultado antes de instalar apache2, mysql-server e os componentes PHP. Para um laboratório com o módulo Apache, os pacotes php, libapache2-mod-php e php-mysql compõem uma opção; confirme sua disponibilidade na versão utilizada. Não use -y para aceitar mudanças sem revisar. Instalações podem iniciar serviços. Se aparecer conflito com uma versão existente, pare e entenda o que será substituído. Não remova uma versão usada por outra aplicação para resolver rapidamente uma dependência.</p>
 
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
+        <h2>Valide HTTP sem misturar camadas</h2>
+        <p>Confirme systemctl status apache2 e a requisição curl -i http://127.0.0.1/ dentro da VM. Use um arquivo estático de teste que não contenha informações privadas. Se o servidor responde, verifique qual site respondeu. Para PHP, confira php -v apenas como teste do interpretador de linha de comando; isso não garante o módulo HTTP. Use um arquivo de teste temporário em uma raiz servida exclusiva do laboratório, com uma resposta fixa, e confirme o texto retornado através de HTTP. Não publique phpinfo ou mensagens detalhadas de erro. Remova o arquivo de teste depois de verificar; se o PHP vier como texto, pare e não sirva aplicações com segredos.</p>
 
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
+        <h2>Valide banco e acesso</h2>
+        <p>Use systemctl status mysql e confira portas em escuta com ss -ltn. A documentação do Ubuntu mostra conexão administrativa local por socket nas instalações padrão; não suponha que toda configuração antiga segue esse padrão. Crie uma base fictícia e uma conta separada para a aplicação, restrita a localhost e com privilégios apenas no schema de teste. A conta administrativa não deve ser utilizada pelo código PHP. Defina a senha em um mecanismo protegido da aplicação, fora do diretório público, sem registrá-la em comandos compartilhados, repositórios ou telas de diagnóstico. Não altere bind-address para disponibilizar MySQL externamente.</p>
 
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
+        <h2>Teste de integração mínimo</h2>
+        <p>Verifique primeiro se a conta de teste consegue autenticar no banco usando o cliente local, sem colocar senha na linha de comando. Depois faça uma consulta simples, como SELECT 1, a partir da aplicação de teste usando o driver apropriado. O resultado esperado é um único valor; não precisa escrever dados reais. Se a conexão falhar, separe servidor indisponível, credencial inválida, ausência de privilégio e driver ausente. Não contorne a falha concedendo privilégios globais. Se a resposta HTTP for 500, consulte registros de Apache e PHP com acesso restrito e retorne um erro genérico ao visitante. Não exiba mensagens de conexão no navegador.</p>
 
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
+        <h2>Backup e recuperação não são o mesmo teste</h2>
+        <p>Antes de experimentar uma mudança no schema, exporte a base fictícia com a ferramenta lógica apropriada ao MySQL, verificando o retorno e a integridade do arquivo. O destino não pode ficar disponível por HTTP. Restaure a cópia em outro schema de laboratório vazio, com uma conta autorizada, e compare tabelas e consultas representativas. Uma exportação concluída não assegura recuperação de objetos, usuários ou configurações que não estavam no escopo. Em produção, considere consistência durante escrita, tamanho, janela de recuperação e proteção das credenciais. Nunca restaure sobre a única base de trabalho para ver se um backup funciona.</p>
 
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
+        <h2>Checklist antes de expor uma aplicação</h2>
+        <p>Uma implantação real exige HTTPS, separação de segredos, atualização de dependências, logs protegidos, regras de acesso, backup testado e revisão da aplicação. Verifique portas efetivas e controles de rede; não desative firewall nem use permissões amplas para esconder um erro. Registre versões e arquivos alterados para conseguir reproduzir o ambiente. Faça mudanças em uma janela autorizada com retorno previsto. Um site público ainda precisa de monitoramento de erros e testes de autorização próprios, que não são tratados por uma instalação LAMP.</p>
 
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas de diagnóstico</h2>
+        <p>O Apache funciona mas o PHP não? Confira a execução via HTTP, não apenas a versão no terminal. O PHP funciona mas o banco não conecta? Teste a conta e a conexão local separadamente. Posso usar o mesmo usuário de banco para todos os sistemas? Não é uma boa separação de privilégios; limite cada aplicação ao seu escopo. O que fazer quando a restauração falha? Preserve a cópia original e investigue a ferramenta e a versão em ambiente isolado.</p>
+        <h2>Continue o estudo</h2>
+        <p>Consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>, o roteiro de <Link to="/blog/como-configurar-servidor-web-apache-nginx-linux" className="text-accent">Configuração de servidores HTTP</Link> e as orientações sobre <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link>.</p>
+        <EditorialReferences slug="como-instalar-lamp-stack-ubuntu" />
       </>
     ),
   },
@@ -9046,40 +8303,37 @@ crontab -e
   },
 
   "como-trocar-papel-de-parede-tela-bloqueio-windows": {
-    title: "Como Trocar Papel de Parede e Tela de Bloqueio no Windows 11 (2026)",
-    excerpt: "Personalize seu Windows 11 com fotos suas. Veja como trocar o papel de parede e a tela de bloqueio em 3 cliques.",
+    title: "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
+    excerpt: "Personalize fundo da área de trabalho e tela de bloqueio pelo menu oficial, com opções de ajuste da imagem, apresentação de slides e limites de dispositivos gerenciados.",
     date: "2026-04-29",
-    readTime: "4 min",
+    readTime: "3 min",
     category: "Tutoriais Domésticos",
     content: (
       <>
-        <p className="lead">Personalizar o computador deixa o uso mais agradável. Veja como trocar o fundo de tela e a imagem que aparece quando o PC está bloqueado.</p>
-
-        <h2>Trocar Papel de Parede</h2>
-        <ol>
-          <li>Clique com botão direito numa área vazia da Área de Trabalho</li>
-          <li>Escolha <strong>Personalizar</strong></li>
-          <li>Clique em <strong>Plano de fundo</strong></li>
-          <li>Em <strong>Personalizar seu plano de fundo</strong> escolha <strong>Imagem</strong></li>
-          <li>Clique <strong>Procurar fotos</strong> e selecione a imagem que quiser</li>
-        </ol>
-
-        <h2>Apresentação de Slides (Várias Fotos)</h2>
-        <p>Quer várias fotos rodando? Em vez de 'Imagem' escolha <strong>Apresentação de Slides</strong>, selecione uma pasta com suas fotos e defina de quantos em quantos minutos trocar.</p>
-
-        <h2>Trocar Tela de Bloqueio</h2>
-        <ol>
-          <li>Em <strong>Personalização</strong>, clique <strong>Tela de bloqueio</strong></li>
-          <li>Em 'Personalizar sua tela de bloqueio' escolha <strong>Imagem</strong></li>
-          <li>Clique <strong>Procurar fotos</strong> e escolha</li>
-        </ol>
-
-        <h2>Use Fotos Suas em Alta Qualidade</h2>
-        <p>Para boa aparência, use fotos com pelo menos <strong>1920x1080</strong>. Fotos do celular hoje são bem maiores que isso, então funcionam ótimo.</p>
-
+        <p className="lead">O Windows separa a imagem visível depois de entrar na conta da imagem mostrada antes de desbloquear a sessão. Mudar uma não muda necessariamente a outra. No Windows 10 e 11, comece em Configurações, Personalização. Os rótulos podem variar conforme a versão e o idioma.</p>
+        <h2>Ajuste o plano de fundo da área de trabalho</h2>
+        <p>Abra Personalização, Tela de fundo. Escolha imagem, cor sólida, apresentação de slides ou outra opção disponibilizada pela sua versão. Ao selecionar imagem, procure o arquivo que deseja usar. A opção de ajuste define como uma imagem com proporção diferente da tela será exibida. Preencher pode cortar bordas; ajustar pode deixar faixas; estender pode distorcer.</p>
+        <p>Em apresentação de slides, indique a pasta certa e o intervalo oferecido. Ao utilizar mais de uma tela, verifique as opções para cada monitor na versão instalada. Evite selecionar uma pasta com imagens pessoais que possam aparecer durante reuniões ou compartilhamento de tela.</p>
+        <h2>Mude a tela de bloqueio sem retirar a segurança</h2>
+        <p>Em Personalização, Tela de bloqueio, escolha a opção disponível, por exemplo imagem, apresentação de slides ou Destaque do Windows. A tela de entrada pode ter opção de utilizar o mesmo fundo, dependendo da versão. Essa configuração visual não remove PIN, senha ou biometria e não exige alterar as proteções de acesso.</p>
+        <h2>Quando as opções estiverem indisponíveis</h2>
+        <p>Computadores de trabalho ou escola podem ter políticas que definem fundo e tela de bloqueio. Não contorne tais políticas pelo registro. Consulte a administração do dispositivo. Em equipamento pessoal, verifique ativação e configuração do Windows pelo menu oficial antes de alterar outras partes do sistema. Se o menu não abre após uma atualização, organize o sintoma com <Link to="/blog/windows-update-nao-funciona-o-que-verificar" className="text-accent">o roteiro de Windows Update</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Por que as bordas da foto foram cortadas?</h3>
+        <p>A opção de preencher adapta a imagem à tela e pode recortar partes. Teste ajustar ou escolha uma imagem de proporção semelhante.</p>
+        <h3>A tela de bloqueio pode usar a mesma imagem do desktop?</h3>
+        <p>Sim, normalmente é possível escolher o mesmo arquivo nas duas configurações, quando as opções estão disponíveis.</p>
+        <h3>Preciso instalar um programa de temas?</h3>
+        <p>Não para as opções nativas descritas. Use os controles do próprio Windows.</p>
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/personalization/change-the-desktop-background-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — alterar o plano de fundo</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/personalization/customize-the-lock-screen-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — personalização da tela de bloqueio</a></li>
+        </ul>
       </>
     ),
   },
+
   "como-criar-conta-usuario-windows-criancas": {
     title: "Como Criar Conta de Usuário Para Crianças no Windows 11 (Controle Parental)",
     excerpt: "Aprenda como criar uma conta infantil no Windows 11 com controle parental, limite de tempo e bloqueio de sites. Configuração ajudada em Curitiba.",
@@ -9128,40 +8382,39 @@ crontab -e
     ),
   },
   "como-imprimir-pdf-windows": {
-    title: "Como Salvar em PDF no Windows 11 Sem Programa: Guia Completo 2026",
-    excerpt: "Aprenda como salvar qualquer página, e-mail ou documento em PDF no Windows 11 sem instalar nada. Funciona em qualquer impressora virtual.",
+    title: "Como salvar ou imprimir em PDF no Windows sem impressora física",
+    excerpt: "Use a impressão virtual ou a exportação de documentos para PDF e confira páginas, margens e conteúdo antes de enviar o arquivo.",
     date: "2026-04-29",
-    readTime: "5 min",
+    readTime: "3 min",
     category: "Tutoriais Domésticos",
     content: (
       <>
-        <p className="lead">PDF é o formato mais usado para enviar documentos por e-mail. O Windows 10 e 11 já fazem isso sem precisar instalar nada. Veja como.</p>
-
-        <h2>O Truque: 'Imprimir' Para PDF</h2>
-        <p>O Windows tem uma 'impressora virtual' chamada <strong>Microsoft Print to PDF</strong>. Em vez de imprimir no papel, ela cria um arquivo PDF.</p>
-
-        <h2>Passo a Passo (Funciona em Qualquer Programa)</h2>
-        <ol>
-          <li>Abra o que você quer salvar (página de site, Word, e-mail)</li>
-          <li>Aperte <strong>Ctrl + P</strong> (atalho universal de imprimir)</li>
-          <li>Onde diz 'Impressora', selecione <strong>Microsoft Print to PDF</strong></li>
-          <li>Clique em <strong>Imprimir</strong></li>
-          <li>Escolha onde salvar e dê um nome</li>
-          <li>Pronto — o PDF está salvo</li>
-        </ol>
-
-        <h2>Salvar Página de Site Inteira</h2>
-        <p>No Chrome ou Edge: <strong>Ctrl + P</strong> → escolha 'Salvar como PDF' (ou Microsoft Print to PDF) → ajuste se quer só a página atual ou todas → Salvar.</p>
-
-        <h2>Juntar Vários PDFs em Um</h2>
-        <p>Para juntar vários PDFs, use o site grátis <strong>ilovepdf.com</strong> (não precisa instalar nada).</p>
-
-        <h2>Editar PDF</h2>
-        <p>Editar PDF (mudar texto, assinar) é mais avançado. Use o <strong>Adobe Acrobat Reader</strong> grátis para assinar e o <strong>ilovepdf.com</strong> para edições simples. Para casos complexos, a O Técnico de Informática ajuda em sua casa.</p>
-
+        <p className="lead">Você não precisa de impressora física para gerar um PDF a partir de um documento no Windows. Existem dois caminhos: exportar pelo aplicativo quando ele oferece a opção ou usar uma impressora virtual, como Microsoft Print to PDF quando disponível. O resultado é um arquivo, não um trabalho enviado para uma impressora de papel.</p>
+        <h2>Escolha entre exportar e imprimir</h2>
+        <p>Em Word, Excel e outros aplicativos compatíveis, abra o menu Arquivo e procure Salvar como ou Exportar para PDF. Esse caminho pode oferecer opções para preservar estrutura, marcadores e propriedades do documento. Confira as opções apropriadas, especialmente quando acessibilidade for necessária.</p>
+        <p>Se o programa só oferece impressão, abra o comando Imprimir, frequentemente Ctrl + P. Selecione Microsoft Print to PDF quando a opção aparecer, revise páginas, papel, orientação, escala e margens. Confirme e indique o local de salvamento. Em navegadores, também pode existir uma opção de salvar em PDF no próprio diálogo.</p>
+        <h2>Confira o resultado</h2>
+        <p>Abra o arquivo recém-criado e verifique se todas as páginas necessárias aparecem, se tabelas não ficaram cortadas e se o texto está legível. Impressão em PDF pode perder links, estrutura de navegação ou outros elementos disponíveis na exportação original. Não presuma que imprimir PDF protege o conteúdo contra edição, elimina todos os metadados ou oculta informações sensíveis. Confira o arquivo antes de compartilhar.</p>
+        <p>A impressão virtual não é uma ferramenta universal para juntar documentos ou digitalizar papel físico. A sequência de páginas dependerá do aplicativo e da configuração selecionada.</p>
+        <h2>Se Microsoft Print to PDF não aparecer</h2>
+        <p>Teste outro aplicativo para separar problema daquele programa de indisponibilidade do recurso. Em máquina administrada, confirme políticas de impressão antes de instalar ou alterar componentes. Consulte a documentação e atualizações oficiais para a versão do Windows. Evite drivers de sites desconhecidos. Se o problema for de impressora física, use <Link to="/blog/como-instalar-impressora-windows-passo-a-passo" className="text-accent">o guia de instalação no Windows</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Gerar PDF muda meu documento original?</h3>
+        <p>Normalmente cria um arquivo separado. Mantenha o original para editar e confira o destino escolhido.</p>
+        <h3>Posso escolher apenas algumas páginas?</h3>
+        <p>Quando o aplicativo oferece seleção de intervalo, sim. Verifique a prévia e a saída.</p>
+        <h3>O PDF fica automaticamente acessível?</h3>
+        <p>Não. A acessibilidade depende do documento original, da opção de exportação e da estrutura gerada. Quando possível, prefira exportação com recursos de acessibilidade e valide o arquivo.</p>
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps" target="_blank" rel="noopener noreferrer">Microsoft — salvar ou converter em PDF no Office</a></li>
+          <li><a href="https://support.microsoft.com/en-us/edge/print-in-microsoft-edge" target="_blank" rel="noopener noreferrer">Microsoft — impressão no Edge</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/servicing/os/windows-11/2025/05/may-13-2025-kb5058411-os-build-26100-4061" target="_blank" rel="noopener noreferrer">Microsoft — KB5058411 (registro do problema histórico Print to PDF)</a></li>
+        </ul>
       </>
     ),
   },
+
   "como-deixar-celular-android-mais-rapido": {
     title: "Celular Android lento: o que realmente testar antes de instalar um app de limpeza",
     excerpt: "Apps de limpeza não consertam todo tipo de lentidão. Veja como separar falta de espaço, aplicativo com falha, atualização pendente e limite do aparelho sem apagar dados por impulso.",

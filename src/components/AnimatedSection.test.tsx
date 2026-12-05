@@ -34,4 +34,35 @@ describe("AnimatedSection progressive enhancement", () => {
     expect(screen.getByRole("link")).toBeVisible();
     expect(container.querySelector(".anim-ready")).toBeNull();
   });
+
+  it("falls back to static content when matchMedia throws", () => {
+    vi.stubGlobal("matchMedia", () => { throw new Error("unavailable"); });
+    vi.stubGlobal("IntersectionObserver", class {});
+    render(<AnimatedSection><button>Ver serviço</button></AnimatedSection>);
+    expect(screen.getByRole("button")).toBeVisible();
+  });
+
+  it("recovers when the optional Web Animations API throws at intersection", () => {
+    let callback: IntersectionObserverCallback | undefined;
+    const disconnect = vi.fn();
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+      top: window.innerHeight + 100,
+    } as DOMRect);
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(cb: IntersectionObserverCallback) { callback = cb; }
+      observe() {}
+      disconnect = disconnect;
+    });
+    const { container } = render(<AnimatedSection><button>Ver serviço</button></AnimatedSection>);
+    const wrapper = container.firstElementChild as HTMLElement;
+    Object.defineProperty(wrapper, "animate", {
+      value: vi.fn(() => { throw new Error("unavailable"); }),
+    });
+    expect(callback).toBeDefined();
+    expect(() => callback!([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver)).not.toThrow();
+    expect(disconnect).toHaveBeenCalled();
+    expect(wrapper).not.toHaveClass("anim-ready");
+    expect(screen.getByRole("button")).toBeVisible();
+  });
 });

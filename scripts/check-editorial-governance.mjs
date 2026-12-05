@@ -15,14 +15,21 @@
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { EDITORIAL_WAVE, EDITORIAL_WAVE_SLUGS, isWaveApproved } from "./lib/editorial-wave.mjs";
+import {
+  EDITORIAL_WAVE,
+  EDITORIAL_WAVE_SLUGS,
+  isWaveApproved,
+} from "./lib/editorial-wave.mjs";
 import { BASE_URL, WHATSAPP_NUMBER } from "./lib/site-env.mjs";
 import { getBlogPosts } from "./prerender-cities.mjs";
+import { readEditorialRegistrySource } from "./lib/editorial-registry-source.mjs";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
 const SITE = BASE_URL;
-const REQUIRE_BUILD_ARTIFACTS = process.argv.includes("--require-build-artifacts");
+const REQUIRE_BUILD_ARTIFACTS = process.argv.includes(
+  "--require-build-artifacts",
+);
 
 const errors = [];
 const notes = [];
@@ -33,7 +40,12 @@ async function read(p) {
   return fs.readFile(p, "utf8");
 }
 async function exists(p) {
-  try { await fs.access(p); return true; } catch { return false; }
+  try {
+    await fs.access(p);
+    return true;
+  } catch {
+    return false;
+  }
 }
 function count(hay, re) {
   return (hay.match(re) || []).length;
@@ -42,13 +54,18 @@ function count(hay, re) {
 // ── 1. Registro editorial ──────────────────────────────────
 async function checkRegistry() {
   const p = path.join(ROOT, "src/lib/blogEditorialRegistry.ts");
-  if (!(await exists(p))) { fail("registro editorial ausente (src/lib/blogEditorialRegistry.ts)"); return; }
+  if (!(await exists(p))) {
+    fail("registro editorial ausente (src/lib/blogEditorialRegistry.ts)");
+    return;
+  }
   const src = await read(p);
   if (!/APPROVED_EDITORIAL_CONTENT\s*=\s*new Map/.test(src))
     fail("registro: APPROVED_EDITORIAL_CONTENT deve ser um Map tipado");
   // Padrão fail-closed: default draft.
   if (!/\?\?\s*"draft"/.test(src))
-    fail('registro: getEditorialStatus deve retornar "draft" por padrão (fail-closed)');
+    fail(
+      'registro: getEditorialStatus deve retornar "draft" por padrão (fail-closed)',
+    );
   // Aprovação exige status approved.
   if (!/status\s*!==\s*"approved"/.test(src))
     fail("registro: aprovação deve exigir status === approved");
@@ -62,23 +79,31 @@ async function checkRegistry() {
   if (!/>\s*Date\.now\(\)/.test(src))
     fail("registro: aprovação deve rejeitar data de aprovação no futuro");
 
-  // Paridade runtime × build: o registro só pode aprovar slugs da onda.
-  const waveBlock = src.match(/FIRST_WAVE_SLUGS\s*=\s*\[([\s\S]*?)\]/);
-  // Paridade genérica: qualquer bloco `const WAVE_XX: EditorialApproval[] = [...]`
-  // entra automaticamente na conferência (não precisa editar o gate a cada onda).
-  const waveBlocks = [
-    ...src.matchAll(/WAVE_[0-9A-Z]+:\s*EditorialApproval\[\]\s*=\s*\[([\s\S]*?)\n\];/g),
-  ];
-  const registered = [
-    ...(waveBlock ? [...waveBlock[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]) : []),
-    ...waveBlocks.flatMap((b) => [...b[1].matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1])),
-  ];
+  // Paridade runtime × build: toda onda deve ser declarada e ligada ao Map.
+  const { registered, unused, undeclared, duplicateWaves, mapFound } =
+    readEditorialRegistrySource(src);
+  if (!mapFound) fail("registro: bloco de aprovações não reconhecido");
+  if (unused.length)
+    fail(
+      `registro: ondas declaradas mas não vinculadas ao Map: ${unused.join(", ")}`,
+    );
+  if (undeclared.length)
+    fail(
+      `registro: ondas referenciadas sem declaração: ${undeclared.join(", ")}`,
+    );
+  if (duplicateWaves.length)
+    fail(`registro: nomes de ondas duplicados: ${duplicateWaves.join(", ")}`);
   const extra = registered.filter((s) => !EDITORIAL_WAVE_SLUGS.includes(s));
   const missing = EDITORIAL_WAVE_SLUGS.filter((s) => !registered.includes(s));
-  if (extra.length) fail(`registro: slugs aprovados fora da onda editorial: ${extra.join(", ")}`);
-  if (missing.length) fail(`registro: slugs da onda ausentes no registro: ${missing.join(", ")}`);
-  note(`registro editorial: fail-closed + ${registered.length} aprovados em paridade com a onda`);
-
+  if (extra.length)
+    fail(
+      `registro: slugs aprovados fora da onda editorial: ${extra.join(", ")}`,
+    );
+  if (missing.length)
+    fail(`registro: slugs da onda ausentes no registro: ${missing.join(", ")}`);
+  note(
+    `registro editorial: fail-closed + ${registered.length} slugs únicos em paridade com a onda`,
+  );
 }
 
 // ── 2. Runtime BlogPost ────────────────────────────────────
@@ -90,16 +115,21 @@ async function checkBlogPostRuntime() {
   if (!/isEditorialApproved\(/.test(src))
     fail("BlogPost: não consulta isEditorialApproved");
   if (/Técnico de Informática Sênior/.test(src))
-    fail('BlogPost: cargo fictício "Técnico de Informática Sênior" ainda presente');
+    fail(
+      'BlogPost: cargo fictício "Técnico de Informática Sênior" ainda presente',
+    );
   if (/"@type":\s*"Person"/.test(src))
     fail("BlogPost: schema Person fictício ainda presente");
-  if (/jobTitle/.test(src))
-    fail("BlogPost: jobTitle fictício ainda presente");
+  if (/jobTitle/.test(src)) fail("BlogPost: jobTitle fictício ainda presente");
   if (/OFF_TOPIC_BLOG_CATEGORIES|isOffTopicCategory/.test(src))
-    fail("BlogPost: categoria não pode controlar indexabilidade (lógica off-topic presente)");
+    fail(
+      "BlogPost: categoria não pode controlar indexabilidade (lógica off-topic presente)",
+    );
   // Publisher institucional oficial.
   if (/"O Técnico de Informática"/.test(src))
-    fail('BlogPost: publisher/autor deve usar "O Técnico de Informática", não "O Técnico de Informática"');
+    fail(
+      'BlogPost: publisher/autor deve usar "O Técnico de Informática", não "O Técnico de Informática"',
+    );
   // dateModified não pode ser gerado no build.
   if (/dateModified[\s\S]{0,80}(new Date\(\)|Date\.now\(\))/.test(src))
     fail("BlogPost: dateModified não pode ser gerado no build");
@@ -124,11 +154,12 @@ async function checkBlogHubRuntime() {
   note("Blog hub: lista apenas aprovados + política editorial visível");
 }
 
-
 // ── 4. Owners aprovadas precisam de corpo renderizável ─────
 function checkApprovedOwnersRenderable(posts, duplicates) {
   if (duplicates.length) {
-    fail(`inventário editorial: slugs duplicados entre fontes: ${duplicates.join(", ")}`);
+    fail(
+      `inventário editorial: slugs duplicados entre fontes: ${duplicates.join(", ")}`,
+    );
   }
 
   const bySlug = new Map(posts.map((post) => [post.slug, post]));
@@ -141,8 +172,14 @@ function checkApprovedOwnersRenderable(posts, duplicates) {
     }
 
     if (post.origin === "programmatic") {
-      if (!post.title?.trim() || !post.excerpt?.trim() || (post.bodySignals ?? 0) < 2) {
-        fail(`owner programática aprovada sem sinais suficientes de corpo: /blog/${slug}`);
+      if (
+        !post.title?.trim() ||
+        !post.excerpt?.trim() ||
+        (post.bodySignals ?? 0) < 2
+      ) {
+        fail(
+          `owner programática aprovada sem sinais suficientes de corpo: /blog/${slug}`,
+        );
         continue;
       }
     } else {
@@ -151,26 +188,31 @@ function checkApprovedOwnersRenderable(posts, duplicates) {
         (post.wordCount ?? 0) >= 180 &&
         ((post.headings?.length ?? 0) > 0 || (post.sections?.length ?? 0) > 0);
       if (!hasBody) {
-        fail(`owner aprovada sem corpo editorial suficiente: /blog/${slug} (origem=${post.origin ?? "desconhecida"})`);
+        fail(
+          `owner aprovada sem corpo editorial suficiente: /blog/${slug} (origem=${post.origin ?? "desconhecida"})`,
+        );
         continue;
       }
     }
     checked++;
   }
-  note(`owners aprovadas: ${checked}/${EDITORIAL_WAVE_SLUGS.length} com corpo renderizável`);
+  note(
+    `owners aprovadas: ${checked}/${EDITORIAL_WAVE_SLUGS.length} com corpo renderizável`,
+  );
 }
 
 // ── 5. HTML inicial dos artigos + hub ──────────────────────
 async function checkStaticHtml(posts) {
   if (!REQUIRE_BUILD_ARTIFACTS) {
-    note("HTML inicial: validação adiada para check:editorial-governance:dist após o build");
+    note(
+      "HTML inicial: validação adiada para check:editorial-governance:dist após o build",
+    );
     return;
   }
   if (!(await exists(DIST))) {
     fail("dist/ ausente no gate pós-build");
     return;
   }
-
 
   // O snapshot SSR roda antes deste gate em deploy:check.
   const indexHtml = path.join(DIST, "index.html");
@@ -186,27 +228,34 @@ async function checkStaticHtml(posts) {
     fail("HTML do hub /blog ausente (dist/blog/index.html)");
   } else {
     const h = await read(hubPath);
-    const robots = h.match(/<meta\s+name=["']robots["']\s+content=["']([^"']+)["']/i);
+    const robots = h.match(
+      /<meta\s+name=["']robots["']\s+content=["']([^"']+)["']/i,
+    );
     if (!robots) fail("/blog: meta robots ausente");
     else if (hubShouldIndex && /noindex/.test(robots[1]))
       fail("/blog: hub deve ser indexável com artigos aprovados na onda");
     else if (!hubShouldIndex && !/noindex/.test(robots[1]))
       fail("/blog: hub deve ser noindex sem massa editorial aprovada");
-    if (count(h, /rel=["']canonical["']/gi) !== 1) fail("/blog: deve ter exatamente 1 canonical");
-    if (!h.includes(`href="${SITE}/blog"`)) fail("/blog: canonical deve ser self (/blog)");
+    if (count(h, /rel=["']canonical["']/gi) !== 1)
+      fail("/blog: deve ter exatamente 1 canonical");
+    if (!h.includes(`href="${SITE}/blog"`))
+      fail("/blog: canonical deve ser self (/blog)");
     if (hubShouldIndex) {
       for (const slug of EDITORIAL_WAVE_SLUGS) {
-        if (!h.includes(`/blog/${slug}`)) fail(`/blog: hub estático não linka /blog/${slug}`);
+        if (!h.includes(`/blog/${slug}`))
+          fail(`/blog: hub estático não linka /blog/${slug}`);
       }
     }
   }
-
 
   const approvedPosts = posts.filter((post) => isWaveApproved(post.slug));
   let checked = 0;
   for (const post of approvedPosts) {
     const fp = path.join(DIST, "blog", post.slug, "index.html");
-    if (!(await exists(fp))) { fail(`artigo sem HTML próprio: /blog/${post.slug}`); continue; }
+    if (!(await exists(fp))) {
+      fail(`artigo sem HTML próprio: /blog/${post.slug}`);
+      continue;
+    }
     const h = await read(fp);
     const url = `${SITE}/blog/${post.slug}`;
 
@@ -214,81 +263,121 @@ async function checkStaticHtml(posts) {
 
     // robots — exatamente 1; noindex,follow fora da onda, index,follow na onda
     const robotsAll = h.match(/<meta\s+name=["']robots["'][^>]*>/gi) || [];
-    if (robotsAll.length !== 1) fail(`/blog/${post.slug}: esperado exatamente 1 meta robots (achou ${robotsAll.length})`);
+    if (robotsAll.length !== 1)
+      fail(
+        `/blog/${post.slug}: esperado exatamente 1 meta robots (achou ${robotsAll.length})`,
+      );
     else if (approved) {
-      if (/noindex/i.test(robotsAll[0])) fail(`/blog/${post.slug}: artigo da onda deve ser index, follow`);
+      if (/noindex/i.test(robotsAll[0]))
+        fail(`/blog/${post.slug}: artigo da onda deve ser index, follow`);
     } else if (!/noindex,\s*follow/i.test(robotsAll[0])) {
       fail(`/blog/${post.slug}: robots deve ser noindex, follow`);
     }
 
     if (approved) {
       // Conteúdo estático próprio + rich results do artigo.
-      if (!/"@type":\s*\[\s*"BlogPosting"/.test(h)) fail(`/blog/${post.slug}: BlogPosting ausente no HTML estático`);
-      if (!/"@type":\s*"BreadcrumbList"/.test(h)) fail(`/blog/${post.slug}: BreadcrumbList ausente`);
-      if (count(h, /<h1[\s>]/gi) !== 1) fail(`/blog/${post.slug}: HTML estático deve ter exatamente 1 <h1>`);
+      if (!/"@type":\s*\[\s*"BlogPosting"/.test(h))
+        fail(`/blog/${post.slug}: BlogPosting ausente no HTML estático`);
+      if (!/"@type":\s*"BreadcrumbList"/.test(h))
+        fail(`/blog/${post.slug}: BreadcrumbList ausente`);
+      if (count(h, /<h1[\s>]/gi) !== 1)
+        fail(`/blog/${post.slug}: HTML estático deve ter exatamente 1 <h1>`);
       const wave = EDITORIAL_WAVE.find((a) => a.slug === post.slug);
       const expectedCover = `${SITE}${wave.cover}`;
-      const ogImage = h.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1];
+      const ogImage = h.match(
+        /<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i,
+      )?.[1];
       if (ogImage?.split(/[?#]/, 1)[0] !== expectedCover)
         fail(`/blog/${post.slug}: og:image deve usar a capa exclusiva`);
-      if (!h.includes(`href="${wave.pilar}"`)) fail(`/blog/${post.slug}: link interno ao pilar ausente`);
-      if (!h.includes('href="/blog"')) fail(`/blog/${post.slug}: link ao hub /blog ausente`);
+      if (!h.includes(`href="${wave.pilar}"`))
+        fail(`/blog/${post.slug}: link interno ao pilar ausente`);
+      if (!h.includes('href="/blog"'))
+        fail(`/blog/${post.slug}: link ao hub /blog ausente`);
       // Há dois componentes atuais: EditorialCta (triagem no próprio site) e
       // CTASection guide (triagem contextual). Um deles precisa estar no SSR.
-      if (!/data-editorial-cta=|data-cta-location="(?:editorial_static|final_cta_guide)"/.test(h))
+      if (
+        !/data-editorial-cta=|data-cta-location="(?:editorial_static|final_cta_guide)"/.test(
+          h,
+        )
+      )
         fail(`/blog/${post.slug}: CTA editorial de triagem ausente`);
-
     }
-
 
     // canonical — exatamente 1, self
     const canonAll = h.match(/<link\s+rel=["']canonical["'][^>]*>/gi) || [];
-    if (canonAll.length !== 1) fail(`/blog/${post.slug}: esperado exatamente 1 canonical (achou ${canonAll.length})`);
-    else if (!canonAll[0].includes(url)) fail(`/blog/${post.slug}: canonical deve ser self`);
-    if (canonAll[0] && canonAll[0].includes(`"${SITE}/"`)) fail(`/blog/${post.slug}: canonical não pode ser da home`);
+    if (canonAll.length !== 1)
+      fail(
+        `/blog/${post.slug}: esperado exatamente 1 canonical (achou ${canonAll.length})`,
+      );
+    else if (!canonAll[0].includes(url))
+      fail(`/blog/${post.slug}: canonical deve ser self`);
+    if (canonAll[0] && canonAll[0].includes(`"${SITE}/"`))
+      fail(`/blog/${post.slug}: canonical não pode ser da home`);
 
     // title / description — exatamente 1
-    if (count(h, /<title(?:\s[^>]*)?>/gi) !== 1) fail(`/blog/${post.slug}: esperado exatamente 1 <title>`);
-    if (count(h, /<meta\s+name=["']description["']/gi) !== 1) fail(`/blog/${post.slug}: esperado exatamente 1 description`);
+    if (count(h, /<title(?:\s[^>]*)?>/gi) !== 1)
+      fail(`/blog/${post.slug}: esperado exatamente 1 <title>`);
+    if (count(h, /<meta\s+name=["']description["']/gi) !== 1)
+      fail(`/blog/${post.slug}: esperado exatamente 1 description`);
 
     // og:url self
-    const ogUrl = h.match(/<meta\s+property=["']og:url["']\s+content=["']([^"']+)["']/i);
-    if (!ogUrl || ogUrl[1] !== url) fail(`/blog/${post.slug}: og:url deve ser self`);
+    const ogUrl = h.match(
+      /<meta\s+property=["']og:url["']\s+content=["']([^"']+)["']/i,
+    );
+    if (!ogUrl || ogUrl[1] !== url)
+      fail(`/blog/${post.slug}: og:url deve ser self`);
 
     // og:site_name oficial
     if (!/og:site_name["']\s+content=["']O Técnico de Informática["']/.test(h))
-      fail(`/blog/${post.slug}: og:site_name deve ser "O Técnico de Informática"`);
+      fail(
+        `/blog/${post.slug}: og:site_name deve ser "O Técnico de Informática"`,
+      );
 
     // Sem autor/cargo fictício no schema editorial injetado.
     // O publisher DEVE ser a organização oficial ("O Técnico de Informática");
     // o autor nunca pode ser uma pessoa inventada.
-    if (/Técnico de Informática Sênior/.test(h)) fail(`/blog/${post.slug}: cargo fictício no HTML`);
-    if (/"@type":\s*"Person"/.test(h)) fail(`/blog/${post.slug}: Person no HTML`);
-    if (/"author":/.test(h) && !/"author":\s*\{[^}]*"@type":\s*"Organization"/.test(h))
-      fail(`/blog/${post.slug}: autor deve ser a organização, nunca uma pessoa`);
+    if (/Técnico de Informática Sênior/.test(h))
+      fail(`/blog/${post.slug}: cargo fictício no HTML`);
+    if (/"@type":\s*"Person"/.test(h))
+      fail(`/blog/${post.slug}: Person no HTML`);
+    if (
+      /"author":/.test(h) &&
+      !/"author":\s*\{[^}]*"@type":\s*"Organization"/.test(h)
+    )
+      fail(
+        `/blog/${post.slug}: autor deve ser a organização, nunca uma pessoa`,
+      );
     // Aceita tanto o nó completo quanto a referência {"@id": ".../#organization"},
     // que aponta para a Organization declarada no grafo global do site.
-    const publishers = [...h.matchAll(/"publisher":\s*\{[^}]*\}/g)].map((m) => m[0]);
+    const publishers = [...h.matchAll(/"publisher":\s*\{[^}]*\}/g)].map(
+      (m) => m[0],
+    );
     const publisherOk =
       publishers.length === 0 ||
       publishers.every(
         (p) =>
-          (p.includes('"Organization"') && p.includes("O Técnico de Informática")) ||
+          (p.includes('"Organization"') &&
+            p.includes("O Técnico de Informática")) ||
           /"@id":\s*"[^"]*#organization"/.test(p),
       );
-    if (!publisherOk) fail(`/blog/${post.slug}: publisher divergente no schema`);
-
+    if (!publisherOk)
+      fail(`/blog/${post.slug}: publisher divergente no schema`);
 
     checked++;
   }
-  note(`HTML inicial: ${checked}/${approvedPosts.length} artigos indexáveis verificados; rascunhos permanecem fora do snapshot curado`);
+  note(
+    `HTML inicial: ${checked}/${approvedPosts.length} artigos indexáveis verificados; rascunhos permanecem fora do snapshot curado`,
+  );
 }
 
 // ── 6. Sitemaps ────────────────────────────────────────────
 async function checkSitemaps() {
   const pub = path.join(ROOT, "public");
-  const files = (await fs.readdir(pub)).filter((f) => /^sitemap.*\.xml$/.test(f));
-  const { PROBLEMAS: CURATED_PROBLEMAS } = await import("./lib/curated-urls.mjs");
+  const files = (await fs.readdir(pub)).filter((f) =>
+    /^sitemap.*\.xml$/.test(f),
+  );
+  const { PROBLEMAS: CURATED_PROBLEMAS } =
+    await import("./lib/curated-urls.mjs");
   const allowedProblemas = new Set(CURATED_PROBLEMAS.map((e) => e.path));
   const allowedBlog = new Set([
     `${SITE}/blog`,
@@ -304,13 +393,16 @@ async function checkSitemaps() {
     // sitemap se declaradas no manifesto curado (fonte única), nunca por acaso.
     for (const m of src.matchAll(/<loc>[^<]*?(\/problemas?\/[^<]*)<\/loc>/g)) {
       if (!allowedProblemas.has(m[1]))
-        fail(`sitemap ${f}: página de problema fora do manifesto curado (${m[1]})`);
+        fail(
+          `sitemap ${f}: página de problema fora do manifesto curado (${m[1]})`,
+        );
     }
     if (/\/marcas?\//.test(src)) fail(`sitemap ${f}: contém páginas de marcas`);
   }
 
   // Expectativa derivada do manifesto curado — nunca de um número fixo.
-  const { ACTIVE_SITEMAPS, CURATED_PATHS } = await import("./lib/curated-urls.mjs");
+  const { ACTIVE_SITEMAPS, CURATED_PATHS } =
+    await import("./lib/curated-urls.mjs");
   let total = 0;
   for (const [f] of ACTIVE_SITEMAPS) {
     const fp = path.join(pub, f);
@@ -321,9 +413,13 @@ async function checkSitemaps() {
       fail(
         `sitemap principal: manifesto curado declara ${CURATED_PATHS.length} URLs, sitemap emitiu ${total} (rode npm run sitemap)`,
       );
-    note(`sitemaps: blog/problemas/marcas conforme manifesto curado; principal = ${total} URLs`);
+    note(
+      `sitemaps: blog/problemas/marcas conforme manifesto curado; principal = ${total} URLs`,
+    );
   } else {
-    note("sitemaps: política editorial validada; paridade numérica adiada para o gate pós-build");
+    note(
+      "sitemaps: política editorial validada; paridade numérica adiada para o gate pós-build",
+    );
   }
 }
 
@@ -332,7 +428,8 @@ async function checkDates(posts) {
   const now = Date.now();
   for (const post of posts) {
     const d = new Date(post.date).getTime();
-    if (!Number.isNaN(d) && d > now) fail(`/blog/${post.slug}: data futura (${post.date})`);
+    if (!Number.isNaN(d) && d > now)
+      fail(`/blog/${post.slug}: data futura (${post.date})`);
   }
   // Fontes editoriais não podem gerar datas no build.
   const bp = await read(path.join(ROOT, "src/pages/BlogPost.tsx"));
@@ -343,8 +440,13 @@ async function checkDates(posts) {
 
 async function main() {
   const { posts, duplicates, overrides } = await getBlogPosts(".");
-  note(`inventário: ${posts.length} artigos únicos, ${overrides.length} revisões suplementares aprovadas`);
-  if (duplicates.length) note(`colisões editoriais inesperadas: ${duplicates.length} (${duplicates.join(", ")})`);
+  note(
+    `inventário: ${posts.length} artigos únicos, ${overrides.length} revisões suplementares aprovadas`,
+  );
+  if (duplicates.length)
+    note(
+      `colisões editoriais inesperadas: ${duplicates.length} (${duplicates.join(", ")})`,
+    );
 
   await checkRegistry();
   await checkBlogPostRuntime();
@@ -364,4 +466,7 @@ async function main() {
   console.log("\n✓ governança editorial fail-closed OK");
 }
 
-main().catch((err) => { console.error(err); process.exit(1); });
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

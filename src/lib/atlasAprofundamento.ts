@@ -98,6 +98,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Scripts Bash para iniciantes",
+        to: "/blog/como-criar-script-bash-iniciantes",
+        contexto: "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",
+      },
+      {
         rotulo: "Entrar pelo sintoma",
         to: "/problemas",
         contexto:
@@ -566,6 +571,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Dual boot Ubuntu e Windows",
+        to: "/blog/como-instalar-linux-dual-boot-windows",
+        contexto: "Confira backup, criptografia, modo de boot e espaço antes de instalar Ubuntu ao lado do Windows; saiba quando interromper.",
+      },
+      {
         rotulo: "PostgreSQL, papéis e recuperação",
         to: "/blog/como-instalar-postgresql-linux",
         contexto: "Um banco precisa de acesso mínimo, cópias coerentes e restauração verificada antes de operar dados importantes.",
@@ -737,6 +747,16 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Apache e Nginx no Linux",
+        to: "/blog/como-configurar-servidor-web-apache-nginx-linux",
+        contexto: "Prepare um servidor web em laboratório, identifique a porta, valide hosts virtuais e faça rollback sem expor serviços desnecessários.",
+      },
+      {
+        rotulo: "LAMP no Ubuntu",
+        to: "/blog/como-instalar-lamp-stack-ubuntu",
+        contexto: "Monte a pilha LAMP em ambiente isolado e valide separadamente HTTP, PHP, banco, permissões e restauração.",
+      },
       {
         rotulo: "Docker: persistência e rede",
         to: "/blog/como-usar-docker-linux-guia-completo",

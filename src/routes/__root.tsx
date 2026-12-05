@@ -272,7 +272,11 @@ function RootComponent() {
           {!privateSurface && !runtimeFailed && (
             <>
               <WhatsAppFunnelOnDemand />
-              <WhatsAppFloat publicPath={publicPath} recovering={recovering} />
+              {/* O funil inline já tem conversão própria; o float cobre o botão
+                  Continuar em telas intermediárias. Preserve-o na recuperação. */}
+              {(publicPath !== "/atendimento" || recovering) && (
+                <WhatsAppFloat publicPath={publicPath} recovering={recovering} />
+              )}
               <a hidden data-f4-runtime-fallback href="/contato"
                 className="wa-float-offset fixed right-4 z-[95] rounded-lg bg-background p-4 text-foreground shadow-lg">
                 Triagem indisponível. Acessar a página de atendimento.

@@ -145,7 +145,7 @@ const ComputadorNaoLiga = () => {
                 <li>Perda de garantia do equipamento</li>
                 <li>Componente bom danificado durante a tentativa</li>
               </ul>
-              <p className="font-medium text-foreground mt-3">O diagnóstico profissional custa R$ 99,99 — muito menos do que o prejuízo de uma tentativa errada.</p>
+              <p className="font-medium text-foreground mt-3">O diagnóstico profissional segue as condições da modalidade confirmada; quando o equipamento não liga, pode ser necessária coleta para avaliação em bancada. O valor é informado antes da execução.</p>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
 import {
   ESTADO_FUNIL4_INICIAL,
@@ -45,6 +45,10 @@ type Props = {
 };
 
 export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) => {
+  // A rota é lazy: o marcador global pode anteceder a hidratação deste formulário.
+  // Não permitir entradas no HTML estático que ainda não tem handlers React.
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
   const [passo, setPasso] = useState(0);
   const [estado, setEstado] = useState<EstadoFunil4>(ESTADO_FUNIL4_INICIAL);
 
@@ -94,6 +98,7 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
     <section
       className={`rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lg)] md:p-8 ${className}`}
       aria-label="Funil de atendimento em quatro etapas"
+      aria-busy={!interactive}
     >
       {/* Progresso */}
       <ol className="flex flex-wrap items-center gap-2" aria-label="Etapas do atendimento">
@@ -136,6 +141,7 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
           <textarea
             id="funil4-descricao"
             rows={3}
+            disabled={!interactive}
             value={estado.descricaoLivre}
             onChange={(e) => set({ descricaoLivre: e.target.value })}
             placeholder="Ex.: liga, mas trava depois de alguns minutos e esquenta muito"
@@ -146,6 +152,7 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
               <li key={s.id}>
                 <button
                   type="button"
+                  disabled={!interactive}
                   onClick={() => set({ sintomaId: s.id, modalidadeId: s.modalidadeSugerida })}
                   aria-pressed={estado.sintomaId === s.id}
                   className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[13px] font-medium transition-colors ${

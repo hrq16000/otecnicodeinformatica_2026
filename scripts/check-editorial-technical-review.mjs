@@ -53,6 +53,10 @@ const EXPECTED_PILOTS = ALL_PILOT_CANDIDATES.filter(
 // ou "blocked" (com justificativa objetiva em notes).
 
 const ALLOWED_SOURCE_HOSTS = new Set([
+  "www.gnu.org",
+  "httpd.apache.org",
+  "nginx.org",
+  "ubuntu.com",
   "microsoft.com",
   "www.microsoft.com",
   "learn.microsoft.com",

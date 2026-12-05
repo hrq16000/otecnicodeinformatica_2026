@@ -21,6 +21,42 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "como-criar-script-bash-iniciantes": {
+    temaId: "fundamentos",
+    porQue: "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",
+    proximoPasso: {
+      rotulo: "Comandos essenciais do Linux",
+      to: "/blog/comandos-linux-essenciais-iniciantes",
+      contexto: "Revise o procedimento relacionado antes de avançar para um ambiente real.",
+    },
+  },
+  "como-configurar-servidor-web-apache-nginx-linux": {
+    temaId: "informatica-empresas",
+    porQue: "Prepare um servidor web em laboratório, identifique a porta, valide hosts virtuais e faça rollback sem expor serviços desnecessários.",
+    proximoPasso: {
+      rotulo: "Diagnóstico de serviços systemd",
+      to: "/blog/como-usar-systemd-linux",
+      contexto: "Revise o procedimento relacionado antes de avançar para um ambiente real.",
+    },
+  },
+  "como-instalar-lamp-stack-ubuntu": {
+    temaId: "informatica-empresas",
+    porQue: "Monte a pilha LAMP em ambiente isolado e valide separadamente HTTP, PHP, banco, permissões e restauração.",
+    proximoPasso: {
+      rotulo: "Configuração de servidores HTTP",
+      to: "/blog/como-configurar-servidor-web-apache-nginx-linux",
+      contexto: "Revise o procedimento relacionado antes de avançar para um ambiente real.",
+    },
+  },
+  "como-instalar-linux-dual-boot-windows": {
+    temaId: "dados-backup",
+    porQue: "Confira backup, criptografia, modo de boot e espaço antes de instalar Ubuntu ao lado do Windows; saiba quando interromper.",
+    proximoPasso: {
+      rotulo: "Instalação de Ubuntu",
+      to: "/blog/como-instalar-ubuntu-do-zero",
+      contexto: "Revise o procedimento relacionado antes de avançar para um ambiente real.",
+    },
+  },
   "como-trocar-tela-notebook-passo-a-passo": {
     temaId: "hardware-upgrades",
     porQue: "A compatibilidade do painel e o caminho do sinal precisam ser confirmados antes de substituir a tela.",
