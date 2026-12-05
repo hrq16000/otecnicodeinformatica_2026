@@ -98,6 +98,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Como economizar bateria do celular: descubra o que consome energia",
+        to: "/blog/como-economizar-bateria-celular",
+        contexto: "Diagnóstico de autonomia e consumo de bateria no Android/iPhone, ajustes reversíveis e separação de defeito físico; não repete otimização de desempenho, backup ou instalação de aplicativos.",
+      },
+      {
         rotulo: "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
         to: "/blog/como-criar-conta-usuario-windows-criancas",
         contexto: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
@@ -601,6 +606,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Como instalar aplicativos no celular com segurança",
+        to: "/blog/como-instalar-aplicativos-celular-com-seguranca",
+        contexto: "Instalação segura de aplicativos em Android/iPhone, procedência, loja, permissões e sinais de fraude; não equivale a diagnóstico de malware já instalado, backup, recuperação de conta ou supervisão parental.",
+      },
       {
         rotulo: "Pentest básico de rede: escopo, laboratório autorizado e relatório",
         to: "/blog/como-fazer-pentest-basico-rede",

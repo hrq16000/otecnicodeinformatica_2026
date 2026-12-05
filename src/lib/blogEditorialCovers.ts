@@ -19,6 +19,18 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "como-economizar-bateria-celular": {
+    src: "/blog/como-economizar-bateria-celular.jpg",
+    alt: "Celular com indicador de carga de 11% conectado a uma bateria portátil por cabo laranja sobre mesa de madeira",
+    width: 1200,
+    height: 630,
+  },
+  "como-instalar-aplicativos-celular-com-seguranca": {
+    src: "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+    alt: "Mão segurando celular com tela de uma loja de aplicativos e fundo amarelo",
+    width: 1200,
+    height: 630,
+  },
   "linux-vs-windows-diferencas-qual-escolher": {
     src: "/blog/linux-vs-windows-diferencas-qual-escolher.jpg",
     alt: "Notebook exibindo a interface do Ubuntu 24.04.2 LTS. Fotografia documental de uma versão, não comparação de desempenho.",

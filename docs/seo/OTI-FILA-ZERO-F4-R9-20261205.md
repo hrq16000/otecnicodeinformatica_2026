@@ -1,12 +1,12 @@
-# OTI-FILA-ZERO-F4-R9-20261205 — encerramento editorial (checkpoint)
+# OTI-FILA-ZERO-F4-R9-20261205 — encerramento editorial definitivo da candidata
 
-PR #672; base R8 `f13854fe46a4eb210d5b505e85aa9d780e59ad6e`. A matriz dos 64 slugs originais é preservada, sem nova auditoria. F5 #670 observado no HEAD `8cfdc56178ff7ee061f7079da366dc33364f1a36` sem entrega de imagens R9 no fechamento deste checkpoint.
+PR #672; base R8 `f13854fe46a4eb210d5b505e85aa9d780e59ad6e`. A matriz dos 64 slugs originais é preservada, sem nova auditoria. F5 #670 observado no HEAD `8cfdc56178ff7ee061f7079da366dc33364f1a36` no checkpoint histórico; evidências F5 R9 posteriormente incorporadas no HEAD integrador `8bee0030bfa57d3c6a140a224e89c3ff1e097a92`.
 
 ## Decisões
 
-- 40 aprovações R8 preservadas. Os dois candidatos recuperáveis mantêm noindex até fotografia real licenciada, autoria, URL original, crédito, blob e variantes conferidos na F5. A aprovação não é automática.
+- 40 aprovações R8 preservadas. Os dois candidatos mobile foram qualificados após conferência focal das fotografias reais licenciadas, autoria, URL original, crédito, blobs e 12 variantes F5 R9; nenhuma promoção automática.
 - 22 demais slugs formalmente mantidos noindex, com URLs preservadas. 11 úteis; 5 dependentes de decisão comercial; 4 legados incompatíveis; 2 candidatos à consolidação. Nenhuma exclusão, redirect, reativação comercial ou promoção por volume.
-- Estado declarativo atual: **168 elegíveis (165 estáticos + 3 programáticos), 24 estáticos noindex, 169 entradas no sitemap editorial incluindo hub**. Projeção somente se ambos passarem: 170 (167 + 3), 22 estáticos noindex; 171 entradas com hub. Não é indexação Google.
+- Estado declarativo atual: **170 elegíveis (167 estáticos + 3 programáticos), 22 estáticos noindex, 171 entradas no sitemap editorial incluindo hub**. Baseline R8: 168; duas aprovações focais R9. Não é indexação Google.
 
 ## Foco nos dois candidatos
 
@@ -15,7 +15,7 @@ PR #672; base R8 `f13854fe46a4eb210d5b505e85aa9d780e59ad6e`. A matriz dos 64 slu
 | `como-economizar-bateria-celular` | 743 | 797 | 2 | 3 | `/blog/como-deixar-celular-android-mais-rapido` | 0.159 |
 | `como-instalar-aplicativos-celular-com-seguranca` | 760 | 827 | 6 | 3 | `/blog/como-proteger-computador-golpes-internet` | 0.171 |
 
-Pré-checagem focal com conteúdo R8 fornecido, contra os 165 corpos estáticos aprovados (três programáticos não são corpos estáticos); não reexecuta auditoria dos demais. Fontes oficiais já constam do manifesto, links de entrada e de saída e FAQ foram conferidos. Fotos ainda não recebidas; não modificar registro, espelho, sitemap ou aprovar até evidência integral.
+Pré-checagem focal com conteúdo R8 fornecido, contra os 165 corpos estáticos aprovados (três programáticos não são corpos estáticos); não reexecuta auditoria dos demais. Fontes oficiais já constam do manifesto, links de entrada e de saída e FAQ foram conferidos. Fotos recebidas e comprovadas em F5 R9: 12/12 blobs Git coincidem com a evidência; as fontes técnicas, três FAQs por artigo e links efetivos foram preservados. Registro, espelhos, hub, Atlas e sitemap atualizados. Para a execução SSR e gates, consultar checks do SHA efetivo.
 
 ## Matriz individual R9 (64/64)
 
@@ -34,7 +34,7 @@ Pré-checagem focal com conteúdo R8 fornecido, contra os 165 corpos estáticos 
 | `como-crimpar-cabo-de-rede-rj45` | Qualificado e aprovado | Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack. |
 | `como-deixar-computador-mais-rapido` | Qualificado e aprovado | Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados. |
 | `como-detectar-invasao-rede` | Qualificado e aprovado | Detecção defensiva e correlação de eventos já disponíveis; não varredura ofensiva, pentest, bloqueio indiscriminado ou monitoramento de terceiros. |
-| `como-economizar-bateria-celular` | Recuperável — pendência concreta | Conteúdo aprofundado e entrada real; falta fotografia móvel real licenciada específica no acervo confirmado. Não promover. R9: última evidência ausente; não promover antes da entrega F5 (licença, autoria, URL original, blob e dimensões/variantes). |
+| `como-economizar-bateria-celular` | Qualificado e aprovado R9 | Diagnóstico de autonomia e consumo de bateria no Android/iPhone, ajustes reversíveis e separação de defeito físico; não repete otimização de desempenho, backup ou instalação de aplicativos. Fotografia Pexels dedicada (Eleonora Vokueva), licença, crédito e seis variantes conferidos. |
 | `como-escolher-melhor-kit-cameras-seguranca` | Útil; manter noindex | Orientação de especificação e testes de aceitação, distinta da arquitetura; fotografia e escopo comercial não comprovados. |
 | `como-fazer-backup-celular-android` | Qualificado e aprovado | Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias. |
 | `como-fazer-backup-completo-windows-11` | Qualificado e aprovado | Plano combinado para recuperação após perda do Windows ou migração: dados, configurações, mídia e chaves; não tutorial exclusivo de Histórico de Arquivos nem backup de fotos. |
@@ -42,7 +42,7 @@ Pré-checagem focal com conteúdo R8 fornecido, contra os 165 corpos estáticos 
 | `como-fazer-pentest-basico-rede` | Qualificado e aprovado | Metodologia de avaliação em ambiente de laboratório próprio com escopo e evidência; não exploração de rede real, guia de ataque ou investigação de incidente. |
 | `como-fazer-print-tela-celular` | Útil; manter noindex | Tutorial breve com privacidade e limite de captura, sem necessidade de 700 palavras. Não promover por preenchimento. |
 | `como-imprimir-pdf-windows` | Qualificado e aprovado | Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365. |
-| `como-instalar-aplicativos-celular-com-seguranca` | Recuperável — pendência concreta | Conteúdo aprofundado e entrada real; falta fotografia móvel real licenciada específica no acervo confirmado. Não promover. R9: última evidência ausente; não promover antes da entrega F5 (licença, autoria, URL original, blob e dimensões/variantes). |
+| `como-instalar-aplicativos-celular-com-seguranca` | Qualificado e aprovado R9 | Instalação segura de aplicativos em Android/iPhone, procedência, loja, permissões e sinais de fraude; não equivale a diagnóstico de malware já instalado, backup, recuperação de conta ou supervisão parental. Fotografia Pexels dedicada (Andrey Matveev), licença, crédito e seis variantes conferidos. |
 | `como-montar-rack-de-rede` | Qualificado e aprovado | Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação. |
 | `como-mudar-nome-rede-wifi` | Qualificado e aprovado | Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador. |
 | `como-recuperar-conta-google-bloqueada` | Qualificado e aprovado | Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas. |
@@ -91,3 +91,13 @@ Pré-checagem focal com conteúdo R8 fornecido, contra os 165 corpos estáticos 
 Proposta R8 preservada: teto histórico 78, origem `4946ae240553413fc9bb7c3b0138f053c0527ec0`; política por onda, com ledger e validação de cada aprovação, preservando o escopo máximo de dois artigos da onda 3O. Nenhum gate alterado. A decisão é do proprietário.
 
 Patch `docs/seo/recovery/lps-metadados-e-introducoes-requer-autorizacao.patch` preservado para autorização futura; quatro LPs congeladas, seis arquivos/10 hunks já revisados na R8, sem aplicação nem alteração de snapshots. O resultado R8 de CI não substitui execução integrada. F1 integra deltas de conteúdo, imagens e centrais e executa gates e SSR; não publicar, não acessar GSC e não fazer merge na main.
+
+
+### Evidência final focal
+
+| Artigo | Palavras (método gate, corpo com crédito) | Fontes | FAQ | Variantes verificadas | Decisão |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `como-economizar-bateria-celular` | 840 | 2 | 3 | 6/6 | Aprovado na candidata |
+| `como-instalar-aplicativos-celular-com-seguranca` | 881 | 6 | 3 | 6/6 | Aprovado na candidata |
+
+Os 22 remanescentes conservam suas classificações individuais: 11 úteis, 5 decisões comerciais, 4 legados incompatíveis e 2 candidatos à consolidação. Inventários F5 R8/R9 permanecem evidências históricas, não usados como registro de aprovação. Nenhuma publicação e nenhum critério alterado.

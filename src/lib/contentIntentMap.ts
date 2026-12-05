@@ -59,6 +59,42 @@ export const PILOT_CLUSTER_ID = "formatacao-lentidao-diagnostico";
 
 export const CONTENT_INTENT_MAP: ContentNode[] = [
   {
+    url: "/blog/como-economizar-bateria-celular",
+    intent: "diagnostic",
+    topic: "mobile-bateria-consumo-diagnostico",
+    queries: ["economizar bateria celular Android iPhone diagnosticar consumo autonomia"],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-instalar-aplicativos-celular-com-seguranca",
+    ],
+    doNotDuplicate: [
+      "/blog/como-deixar-celular-android-mais-rapido",
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-transferir-dados-celular-novo",
+    ],
+    novaNestaRodada: false,
+    justificativa: "Diagnóstico de autonomia e consumo de bateria no Android/iPhone, ajustes reversíveis e separação de defeito físico; não repete otimização de desempenho, backup ou instalação de aplicativos.",
+  },
+  {
+    url: "/blog/como-instalar-aplicativos-celular-com-seguranca",
+    intent: "informational",
+    topic: "mobile-aplicativos-procedencia-permissoes",
+    queries: ["instalar aplicativos celular Android iPhone verificar procedência permissões"],
+    serviceParent: "/seguranca-dos-dados",
+    bridgesTo: [
+      "/blog/como-bloquear-acesso-internet-criancas",
+      "/blog/como-proteger-computador-golpes-internet",
+    ],
+    doNotDuplicate: [
+      "/blog/como-bloquear-acesso-internet-criancas",
+      "/blog/como-proteger-computador-golpes-internet",
+      "/blog/como-recuperar-conta-google-bloqueada",
+    ],
+    novaNestaRodada: false,
+    justificativa: "Instalação segura de aplicativos em Android/iPhone, procedência, loja, permissões e sinais de fraude; não equivale a diagnóstico de malware já instalado, backup, recuperação de conta ou supervisão parental.",
+  },
+  {
     url: "/blog/linux-vs-windows-diferencas-qual-escolher",
     intent: "informational",
     topic: "sistemas-diferencas-operacionais",

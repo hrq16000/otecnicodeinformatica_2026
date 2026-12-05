@@ -1355,6 +1355,38 @@ const WAVE_F4_R6_BATCH: EditorialWaveEntry[] = [
 const WAVE_F4_R8_BATCH: EditorialWaveEntry[] = [
   {
     wave: "11A",
+    batch: "26",
+    url: "/blog/como-economizar-bateria-celular",
+    slug: "como-economizar-bateria-celular",
+    ownerId: "mobile-bateria-consumo-diagnostico",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: ["economizar bateria celular Android iPhone diagnosticar consumo autonomia"],
+    doNotDuplicate: [
+      "/blog/como-deixar-celular-android-mais-rapido",
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-transferir-dados-celular-novo",
+    ],
+    publishedAt: "2026-12-05",
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-instalar-aplicativos-celular-com-seguranca",
+    slug: "como-instalar-aplicativos-celular-com-seguranca",
+    ownerId: "mobile-aplicativos-procedencia-permissoes",
+    cluster: "seguranca-privacidade",
+    role: "satelite",
+    targetQueries: ["instalar aplicativos celular Android iPhone verificar procedência permissões"],
+    doNotDuplicate: [
+      "/blog/como-bloquear-acesso-internet-criancas",
+      "/blog/como-proteger-computador-golpes-internet",
+      "/blog/como-recuperar-conta-google-bloqueada",
+    ],
+    publishedAt: "2026-12-05",
+  },
+  {
+    wave: "11A",
     batch: "31",
     url: "/blog/linux-vs-windows-diferencas-qual-escolher",
     slug: "linux-vs-windows-diferencas-qual-escolher",

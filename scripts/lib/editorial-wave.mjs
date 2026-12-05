@@ -1586,6 +1586,24 @@ export const EDITORIAL_WAVE = [
     cover: "/blog/como-criar-conta-usuario-windows-criancas.jpg",
     approvedAt: "2026-12-05",
   },
+  {
+    slug: "como-economizar-bateria-celular",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-fazer-backup-celular-android",
+    apoioLabel: "Backup antes de assistência",
+    cover: "/blog/como-economizar-bateria-celular.jpg",
+    approvedAt: "2026-12-05",
+  },
+  {
+    slug: "como-instalar-aplicativos-celular-com-seguranca",
+    pilar: "/seguranca-dos-dados",
+    pilarLabel: "Segurança dos dados",
+    apoio: "/blog/como-proteger-computador-golpes-internet",
+    apoioLabel: "Proteção contra golpes na internet",
+    cover: "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+    approvedAt: "2026-12-05",
+  },
 ];
 
 export const EDITORIAL_WAVE_SLUGS = EDITORIAL_WAVE.map((a) => a.slug);
