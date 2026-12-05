@@ -85,7 +85,7 @@ jobs:
           fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.2
       - name: Cache Bun package store
         uses: actions/cache@v4
         with:
@@ -105,6 +105,20 @@ jobs:
       # 2) Testes automatizados do fluxo de código de verificação (hash-only).
       - name: Testes de segurança (unit)
         run: bunx vitest run --project unit src/__tests__/security-os-codigo.test.ts
+
+      - name: Testes isolados de configuração e exposição pública (mock)
+        run: node --test scripts/lib/security-public-data.test.mjs
+
+      - name: Verificar projeto e credencial pública antes da prova remota
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { publicCredentials } from './scripts/lib/security-public-data.mjs';
+          try { publicCredentials({ envFile: "", viteOnly: true }); }
+          catch { console.error("Security gate: invalid or missing project-bound public configuration."); process.exit(1); }
+          NODE
 
       # 3) Teste de integração: função definer administrativa inacessível ao usuário.
       - name: Teste de privilégio (integração)
