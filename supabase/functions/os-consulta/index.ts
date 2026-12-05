@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
   const { data, error } = await supabase
     .from("ordens_servico")
     .select(
-      "protocolo, cliente_nome, equipamento, marca_modelo, sintomas, fotos, modalidade, status, etapas, previsao_conclusao, observacoes_publicas, created_at, updated_at",
+      "protocolo, equipamento, marca_modelo, sintomas, fotos, modalidade, status, etapas, previsao_conclusao, observacoes_publicas, created_at, updated_at",
     )
     .eq("telefone", telefone)
     .order("created_at", { ascending: false })
@@ -135,10 +135,8 @@ Deno.serve(async (req) => {
           .createSignedUrls(paths as string[], 600);
         fotos = (signed ?? []).map((s) => s.signedUrl).filter((u): u is string => Boolean(u));
       }
-      const primeiroNome = (os.cliente_nome ?? "").trim().split(/\s+/)[0] ?? "";
       return {
         ...os,
-        cliente_nome: primeiroNome,
         // Dados sensíveis da triagem ficam ocultos até a confirmação por código.
         sintomas: verificado ? os.sintomas : null,
         fotos,

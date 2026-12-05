@@ -94,9 +94,10 @@ export function reviewPartnerImportGeography(
   }
   const counts = { "manual-review": 0, invalid: 0, duplicate: 0, blocked: 0, "no-consent": 0, ineligible: 0 };
   const geography: Record<string, number> = Object.create(null);
+  const duplicateKeys = Array.from(duplicates);
   for (const row of rows) {
     if (!row) { counts.invalid++; continue; }
-    const single = reviewPartnerImport([row], Array.from(duplicates)).counts;
+    const single = reviewPartnerImport([row], duplicateKeys).counts;
     for (const key of Object.keys(counts) as Decision[]) counts[key] += single[key];
     if (single["manual-review"]) {
       const key = municipalityKey(row.city, row.uf);

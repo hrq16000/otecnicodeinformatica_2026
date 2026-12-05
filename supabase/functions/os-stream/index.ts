@@ -93,6 +93,7 @@ Deno.serve(async (req) => {
       }
       if (fechado) return;
       send("ready", { ok: true, intervaloMs: POLL_MS });
+      if (fechado) return;
 
       timerBeat = setInterval(() => send("ping", { t: Date.now() }), HEARTBEAT_MS);
 

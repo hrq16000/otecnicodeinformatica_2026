@@ -31,7 +31,7 @@ import {
   type CategoriaOperacional,
 } from "@/lib/operacaoCategorias";
 import { CONTRATOS_OPERACIONAIS } from "@/lib/contratosOperacionais";
-import { isCompleteOperationalRead, slaCompliance } from "@/lib/admin/operationalSnapshot";
+import { readOperationalPages, slaCompliance } from "@/lib/admin/operationalSnapshot";
 import { OrdensServicoPanel } from "@/components/admin/OrdensServicoPanel";
 
 import {
@@ -98,6 +98,7 @@ export default function AdminOperacao() {
   const [erroLeitura, setErroLeitura] = useState<string | null>(null);
   const [snapshotKey, setSnapshotKey] = useState<string | null>(null);
   const generation = useRef(0);
+  const activeRead = useRef<number | null>(null);
   const userId = session?.user.id;
   const contextKey = `${userId ?? ""}:${janela}`;
   const snapshotReady = Boolean(isAdmin && userId && snapshotKey === contextKey && atualizadoEm && !erroLeitura);
@@ -105,27 +106,25 @@ export default function AdminOperacao() {
   const [checklist, setChecklist] = useState<Record<string, boolean>>({});
 
   const carregar = useCallback(async () => {
-    if (!isAdmin || !userId) return;
+    if (!isAdmin || !userId || activeRead.current !== null) return;
     const read = ++generation.current;
+    activeRead.current = read;
     const current = () => generation.current === read;
     setCarregando(true);
     setErroLeitura(null);
     const desde = new Date(Date.now() - Number(janela) * 3_600_000).toISOString();
     try {
       const [subs, os] = await Promise.all([
-        supabase.from("funnel_submissions")
+        readOperationalPages((from, to) => supabase.from("funnel_submissions")
           .select("id, created_at, equipamento, status_atendimento", { count: "exact" })
-          .gte("created_at", desde).order("created_at", { ascending: false }).limit(1000),
-        supabase.from("ordens_servico")
+          .gte("created_at", desde).order("created_at", { ascending: false }).order("id").range(from, to)),
+        readOperationalPages((from, to) => supabase.from("ordens_servico")
           .select("id, protocolo, created_at, status, equipamento", { count: "exact" })
-          .order("created_at", { ascending: false }).limit(1000),
+          .order("created_at", { ascending: false }).order("id").range(from, to)),
       ]);
       if (!current()) return;
-      if (!isCompleteOperationalRead(subs) || !isCompleteOperationalRead(os)) {
-        throw new Error(subs.error || os.error ? "Falha ao consultar os indicadores." : "A consulta excede o limite ou retornou dados incompletos. Os indicadores não foram calculados.");
-      }
-      setLeads(subs.data as Lead[]);
-      setOrdens(os.data as Ordem[]);
+      setLeads(subs as Lead[]);
+      setOrdens(os as Ordem[]);
       setSnapshotKey(contextKey);
       setAtualizadoEm(new Date());
     } catch (error) {
@@ -137,6 +136,7 @@ export default function AdminOperacao() {
       setErroLeitura(error instanceof Error ? error.message : "Não foi possível carregar os indicadores.");
     } finally {
       if (current()) setCarregando(false);
+      if (activeRead.current === read) activeRead.current = null;
     }
   }, [janela, isAdmin, userId, contextKey]);
 
@@ -151,7 +151,7 @@ export default function AdminOperacao() {
     const t = setInterval(() => {
       if (document.visibilityState !== "hidden") void carregar();
     }, REFRESH_MS);
-    return () => { generation.current++; clearInterval(t); };
+    return () => { generation.current++; activeRead.current = null; clearInterval(t); };
   }, [isAdmin, userId, carregar]);
 
   const capacidade = useMemo(() => calcularCapacidade(), []);

@@ -20,15 +20,10 @@ import { track, trackWaClick } from "@/lib/funnelAnalytics";
 import { baixarPdfOs } from "@/lib/osPdf";
 import { useOsLiveUpdates } from "@/hooks/useOsLiveUpdates";
 import { whatsappLink } from "@/lib/siteConfig";
+import { normalizeOsHistory, osHistoryProgress, type OsHistoryStep } from "@/lib/os/osHistory";
 
 
-export interface OsEtapaRemota {
-  titulo: string;
-  status?: "concluida" | "andamento" | "pendente";
-  em?: string;
-  prazo?: string;
-  nota?: string;
-}
+export type OsEtapaRemota = OsHistoryStep;
 
 export interface OrdemRemota {
   protocolo: string;
@@ -63,14 +58,6 @@ const isValidPhone = (raw: string) => {
 
 const fmtDate = (iso?: string | null) =>
   iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
-
-/** Progresso 0–100 a partir das etapas concluídas. */
-const progresso = (etapas: OsEtapaRemota[]) => {
-  if (!etapas.length) return 0;
-  const done = etapas.filter((e) => e.status === "concluida").length;
-  const running = etapas.some((e) => e.status === "andamento") ? 0.5 : 0;
-  return Math.round(((done + running) / etapas.length) * 100);
-};
 
 /** SLA: dias corridos até a previsão (negativo = atrasado). */
 const slaInfo = (previsao?: string | null) => {
@@ -170,7 +157,7 @@ export const ConsultaOsPorCelular = () => {
         return false;
       }
       if (!data || typeof data.verificado !== "boolean" || !Array.isArray(data.ordens)) throw new Error("invalid_lookup");
-      const lista = (data.verificado ? data.ordens : []) as OrdemRemota[];
+      const lista = ((data.verificado ? data.ordens : []) as OrdemRemota[]).map(os => ({ ...os, etapas: normalizeOsHistory(os.etapas), fotos: Array.isArray(os.fotos) ? os.fotos : [] }));
       setErro(null);
       setOrdens(lista);
       setVerificado(Boolean(data?.verificado));
@@ -521,7 +508,7 @@ export const ConsultaOsPorCelular = () => {
           ) : null}
 
           {ordens.map((os) => {
-            const pct = progresso(os.etapas);
+            const pct = osHistoryProgress(os.etapas);
             const sla = slaInfo(os.previsao_conclusao);
             return (
               <article key={os.protocolo} className="rounded-xl border border-border bg-background p-4 sm:p-5">
@@ -532,7 +519,7 @@ export const ConsultaOsPorCelular = () => {
                   </span>
                 </header>
 
-                <div className="mt-3">
+                {pct === null ? <p className="mt-3 text-xs text-muted-foreground">Progresso percentual não registrado. Confira a etapa atual e o histórico.</p> : <div className="mt-3">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>Progresso do atendimento</span>
                     <span>{pct}%</span>
@@ -547,7 +534,7 @@ export const ConsultaOsPorCelular = () => {
                   >
                     <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
                   </div>
-                </div>
+                </div>}
 
                 {sla ? (
                   <p
@@ -637,7 +624,7 @@ export const ConsultaOsPorCelular = () => {
                         />
                         <p className="font-medium text-foreground">{etapa.titulo}</p>
                         <p className="text-xs text-muted-foreground">
-                          {etapa.em ? fmtDate(etapa.em) : etapa.prazo ? `Prazo: ${etapa.prazo}` : "Aguardando"}
+                          {etapa.em ? fmtDate(etapa.em) : etapa.prazo ? `Prazo: ${etapa.prazo}` : etapa.status === "registrada" ? "Data não informada" : "Aguardando"}
                           {etapa.nota ? ` · ${etapa.nota}` : ""}
                         </p>
                       </li>
