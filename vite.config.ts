@@ -54,6 +54,9 @@ export default defineConfig({
   // O preset cloudflare-module mantem compatibilidade com o deploy no Lovable.
   nitro: {
     preset: "cloudflare-module",
+    // Não usar a data do relógio: o workerd fixado pelo Wrangler pode
+    // suportar somente a última data homologada (CI 47452081196).
+    compatibilityDate: "2026-12-04",
     output: {
       dir: "dist",
       serverDir: "dist/server",
@@ -62,6 +65,7 @@ export default defineConfig({
     cloudflare: {
       nodeCompat: true,
       deployConfig: true,
+      wrangler: { compatibility_date: "2026-12-04" },
     },
   },
   vite: {
