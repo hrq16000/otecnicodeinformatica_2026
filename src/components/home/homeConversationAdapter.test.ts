@@ -127,3 +127,54 @@ describe("Home triage: real catalog → canonical prefill", () => {
     ).toEqual({ ...explicit, previous: explicitAssessment });
   });
 });
+
+describe("Fila zero R2 — continuidade em dois turnos", () => {
+  it("troca assunto em vez de mesclar sintoma de equipamento antigo", async () => {
+    const original = "Meu notebook não liga";
+    const first = await analyzeHomeConversation(request(original));
+    expect(first.question).toBeDefined();
+    const second = await analyzeHomeConversation(request(original, first, "Corrigindo: TV sem som em casa"));
+    expect(entry(second).technical).toMatchObject({ equipment: "tv", symptom: "sem-som", customerType: "residential" });
+    expect(texts(second)).toContain(original);
+    expect(texts(second)).toContain("Corrigindo");
+    const final = second.question ? await analyzeHomeConversation(request(original, second, "Não sei")) : second;
+    expect(final.question).toBeUndefined();
+    expect(entry(final).questionsAsked).toBeLessThanOrEqual(2);
+  });
+  it("equipamento incerto não é inventado e não repete pergunta", async () => {
+    const original = "Preciso de ajuda em casa";
+    const first = await analyzeHomeConversation(request(original));
+    const second = await analyzeHomeConversation(request(original, first, "Não sei"));
+    expect(second.question).not.toBe(first.question);
+    const final = second.question ? await analyzeHomeConversation(request(original, second, "Não sei")) : second;
+    expect(final.question).toBeUndefined();
+    expect(entry(final).technical.equipment).toBeUndefined();
+  });
+});
+
+describe("R3 short contextual replies", () => {
+  it("understands an informal profile reply and does not repeat it", async () => {
+    const description = "Meu notbook não carrega";
+    const first = await analyzeHomeConversation(request(description));
+    const second = await analyzeHomeConversation(request(description, first, "em casa!"));
+    expect(entry(second).technical.customerType).toBe("residential");
+    expect(entry(second).technical.symptom).toBe("tela-teclado-bateria");
+    expect(second.question).not.toBe(first.question);
+  });
+  it("understands a short negative answer to the actual power question", async () => {
+    const description = "Notebook lento em casa";
+    const first = await analyzeHomeConversation(request(description));
+    expect(first.question).toBe("O equipamento liga?");
+    const second = await analyzeHomeConversation(request(description, first, "n"));
+    expect(entry(second).technical.fields.liga).toBe("nao-liga");
+    expect(entry(second).provenance["fields.liga"]?.confirmed).toBe(true);
+  });
+});
+
+it("R3 understands a short affirmative answer followed by an exception", async () => {
+  const description = "Notebook sem imagem em casa";
+  const first = await analyzeHomeConversation(request(description));
+  expect(first.question).toBe("O equipamento liga?");
+  const second = await analyzeHomeConversation(request(description, first, "sim mas não dá imagem"));
+  expect(entry(second).technical.fields.liga).toBe("liga-nao-inicia");
+});

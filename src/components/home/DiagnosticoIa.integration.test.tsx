@@ -37,6 +37,7 @@ vi.mock("@/lib/diagnosticoIa.functions", () => ({
 }));
 vi.mock("@/lib/funnelSubmission", () => ({
   getSessionId: () => "qa-chat-bridge",
+  makeSubmissionId: () => "00000000-0000-4000-8000-000000000001",
   recordSubmission: mock.record,
 }));
 vi.mock("@/integrations/supabase/client", () => ({
@@ -283,7 +284,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(url.hostname).toBe("wa.me");
     expect(message).toContain(relato);
     expect(message).toContain("R$ 299,99");
-    expect(message).toContain("Diagnóstico provável (IA)");
+    expect(message).toContain("Serviço sugerido (preliminar)");
     expect(mock.record).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(
       relato,

@@ -4,12 +4,13 @@ import type {
 } from "@/components/ConversationalEntry";
 import {
   resolveEntry,
+  extractNamedDevice,
+  reconcileConfirmedCorrection,
   type FlatExtraction,
 } from "@/lib/funnel/entryExtraction";
 import type { ConversationalEntry } from "@/lib/funnel/entryContract";
 import {
   normalizeEntryText,
-  sanitizeChatTranscript,
 } from "@/lib/funnel/entryPrivacy";
 import {
   CUSTOMER_TYPE_OPTIONS,
@@ -21,6 +22,7 @@ import {
   getEquipment,
   type FieldOption,
 } from "@/lib/funnel/triageConfig";
+import { powerReply } from "@/lib/funnel/entryReplies";
 import { getEventField } from "@/lib/funnel/triageMachine";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -36,22 +38,9 @@ type State = {
 };
 // Keep preliminary triage short; the canonical funnel collects any remaining answers.
 const MAX_QUESTIONS = 2;
-const OTHER_DEVICES = [
-  "roteador",
-  "modem",
-  "impressora",
-  "monitor",
-  "scanner",
-  "projetor",
-  "nobreak",
-] as const;
-const deviceName = (text: string) => {
-  const normalized = normalizeEntryText(sanitizeChatTranscript(text, 7200));
-  const matches = OTHER_DEVICES.filter((name) =>
-    new RegExp(`\\b${name}\\b`).test(normalized),
-  );
-  return matches.length === 1 ? matches[0] : undefined;
-};
+const deviceName = extractNamedDevice;
+const previousQuestionContext = (question: Question): FlatExtraction =>
+  question.key.startsWith("business") ? { customerType: "business" } : {};
 function answerFor(
   question: Question,
   reply: string,
@@ -62,37 +51,40 @@ function answerFor(
     question.options.some((option) => option.value === selection)
   )
     return selection;
-  const text = normalizeEntryText(reply);
+  const text = normalizeEntryText(reply).replace(/[.!?]+$/g, "").trim();
   const exact = question.options.find(
     (option) =>
       normalizeEntryText(option.label) === text || option.value === text,
   );
   if (exact) return exact.value;
+  if (/^(?:nao sei(?: informar)?|n sei|nn sei|nao lembro|desconheco|sei la)$/.test(text))
+    return question.options.find(o => o.value === "nao-sei")?.value;
   if (question.key === "equipment") {
     if (deviceName(reply)) return "outro";
     return resolveEntry(reply, {}).technical.equipment;
   }
   if (question.key === "customerType") {
-    if (/^(empresa|pj|negocio|organizacao)$/.test(text)) return "business";
-    if (/^(casa|residencia|residencial|pessoa fisica|pf|para mim)$/.test(text))
+    if (/^(empresa|minha empresa|na empresa|pj|negocio|organizacao)$/.test(text)) return "business";
+    if (/^(casa|em casa|residencia|residencial|pessoa fisica|pf|para mim|pra mim)$/.test(text))
       return "residential";
   }
   if (question.key === "liga") {
-    const candidates =
-      text === "sim" ||
-      text === "liga" ||
-      text === "ligado" ||
-      text === "liga normalmente"
-        ? ["liga-normal", "sim"]
-        : /^(nao liga|nao da sinal de energia)$/.test(text)
-          ? ["nao-liga", "nao"]
-          : [];
-    return candidates.find((value) =>
-      question.options.some((option) => option.value === value),
-    );
+    const value = powerReply(reply, /normalmente/i.test(question.text));
+    const candidates = value === "liga-normal" ? ["liga-normal", "sim"] :
+      value === "nao-liga" ? ["nao-liga", "nao"] :
+      value === "liga-nao-inicia" || value === "liga-desliga" ? [value, "sim"] :
+      value ? [value] : [];
+    return candidates.find(value => question.options.some(option => option.value === value));
   }
-  if (question.key === "tipo" && /^(notebook|laptop)$/.test(text))
-    return question.options.find((o) => o.value === "notebook")?.value;
+  if (question.key === "tipo") {
+    const value = resolveEntry(reply, {}, {}, "local").technical.fields.tipo;
+    if (value && question.options.some(o => o.value === value)) return value;
+  }
+  const technical = resolveEntry(reply, previousQuestionContext(question)).technical;
+  const extracted = question.key === "urgency" ? technical.urgency :
+    question.key === "businessIntent" ? technical.business["biz-intent"] :
+    question.key === "businessEngagement" ? technical.business["biz-engagement"] : undefined;
+  if (extracted && question.options.some(o => o.value === extracted)) return extracted;
   return undefined;
 }
 
@@ -104,7 +96,7 @@ export async function analyzeHomeConversation(
 ): Promise<EntryAssessment> {
   if (request.signal.aborted) throw new Error("cancelled");
   const previous = request.previous?.state as State | undefined;
-  const known = { ...previous?.known };
+  let known = { ...previous?.known };
   const selections = { ...previous?.selections };
   const asked = [...(previous?.asked ?? [])];
   const messages: Message[] =
@@ -116,6 +108,10 @@ export async function analyzeHomeConversation(
         ]
       : [{ role: "user", content: request.description }];
   if (previous?.question && request.reply) {
+    const priorKnown = known;
+    known = reconcileConfirmedCorrection(request.reply, known);
+    if (priorKnown.equipment !== known.equipment || priorKnown.customerType !== known.customerType ||
+        priorKnown.symptom !== known.symptom) delete selections.__event;
     const key = previous.question.key;
     const selected = answerFor(
       previous.question,
@@ -147,34 +143,16 @@ export async function analyzeHomeConversation(
     .filter((m) => m.role === "user")
     .map((m) => m.content)
     .join("\n");
-  const other = deviceName(transcript);
-  let entry = resolveEntry(
+  const entry = resolveEntry(
     transcript,
     known,
     {},
     "local",
     Math.min(MAX_QUESTIONS, asked.length),
   );
-  // Specific router/modem/etc. is represented by the existing "Outro"
-  // equipment branch, not by an invented diagnosis or a PC.
-  if (other && !entry.technical.equipment && !known.equipment) {
-    entry = resolveEntry(
-      transcript,
-      { ...known, equipment: "outro" },
-      {},
-      "local",
-      Math.min(MAX_QUESTIONS, asked.length),
-    );
-    entry.provenance.equipment = { source: "explicit", confirmed: false };
-  }
+  // The shared resolver owns device ambiguity and typed corrections.
   const t = entry.technical;
-  if (t.equipment === "outro" && other) {
-    t.fields["equip-nome"] = other;
-    entry.provenance["fields.equip-nome"] = {
-      source: "explicit",
-      confirmed: false,
-    };
-  }
+  const other = t.fields["equip-nome"];
   const eq = getEquipment(t.equipment ?? null);
   const event = getEventField({
     ...EMPTY_ANSWERS,

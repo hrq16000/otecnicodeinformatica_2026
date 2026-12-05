@@ -15,6 +15,19 @@ const UTM_KEYS = [
 
 export type UtmPayload = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
+/** Only campaign tokens, never arbitrary visitor input or unknown keys. */
+export function sanitizeUtms(input: unknown): UtmPayload {
+  if (!input || typeof input !== "object") return {};
+  const clean: UtmPayload = {};
+  for (const key of UTM_KEYS) {
+    const value = (input as Record<string, unknown>)[key];
+    if (typeof value !== "string") continue;
+    if (key === "gclid" ? /^[a-zA-Z0-9_-]{1,200}$/.test(value) :
+        /^[a-zA-Z0-9_-]{1,80}$/.test(value) && !/\d{6,}/.test(value)) clean[key] = value;
+  }
+  return clean;
+}
+
 export function captureUtmsFromUrl(): UtmPayload {
   if (typeof window === "undefined") return {};
   try {
@@ -22,13 +35,13 @@ export function captureUtmsFromUrl(): UtmPayload {
     const incoming: UtmPayload = {};
     for (const k of UTM_KEYS) {
       const v = sp.get(k);
-      if (v) incoming[k] = v.slice(0, 200);
+      if (v) incoming[k] = v;
     }
     const existing = readUtms();
     // Primeiro hit ganha (atribuição); só sobrescreve se vier algo novo
-    const merged: UtmPayload = { ...incoming, ...existing };
+    const merged: UtmPayload = { ...sanitizeUtms(incoming), ...existing };
     if (Object.keys(merged).length > 0) {
-      sessionStorage.setItem(KEY, JSON.stringify(merged));
+      try { sessionStorage.setItem(KEY, JSON.stringify(merged)); } catch { /* still return campaign tokens */ }
     }
     return merged;
   } catch {
@@ -40,7 +53,14 @@ export function readUtms(): UtmPayload {
   if (typeof window === "undefined") return {};
   try {
     const raw = sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as UtmPayload) : {};
+    if (!raw) return {};
+    const clean = sanitizeUtms(JSON.parse(raw));
+    try {
+      const serialized = JSON.stringify(clean);
+      if (!Object.keys(clean).length) sessionStorage.removeItem(KEY);
+      else if (serialized !== raw) sessionStorage.setItem(KEY, serialized);
+    } catch { /* sanitized payload is still available */ }
+    return clean;
   } catch {
     return {};
   }

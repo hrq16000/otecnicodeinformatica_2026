@@ -1,5 +1,6 @@
-import { SERVICOS_IA, type DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
-import { resolveEntry, type FlatExtraction } from "./entryExtraction";
+import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
+import { SERVICOS_IA } from "@/lib/diagnosticoCatalog";
+import { resolveEntry, reconcileConfirmedCorrection, NAMED_OTHER_DEVICES, type FlatExtraction } from "./entryExtraction";
 import { sanitizeChatTranscript } from "./entryPrivacy";
 import { parseExplicitLocality, parsePrivateAddress, validateEntryLocality } from "../geoContext";
 import type { ConversationalEntry, EntryOrigin, EntryPrivateAddress, EntryProvenance } from "./entryContract";
@@ -42,6 +43,8 @@ type MergeOptions = {
    * provenance from equality with a route or from restored legacy answers. */
   suggested?: Suggestions;
   provenance?: EntryProvenance;
+  /** Only when the current interaction supplies a new explicit correction. */
+  allowExplicitCorrection?: boolean;
 };
 
 const bounded = (value: unknown, max = 1200) =>
@@ -113,6 +116,18 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
   }
   if (dto && t) {
     const validOrigins = ["confirmed", "explicit", "ai", "route", "default", "derived"];
+    if (entry.technical.customerType === "business" && t.customerType === "business") {
+      const businessAnswers = { ...EMPTY_ANSWERS, customerType: "business" as const, business: entry.technical.business };
+      for (const field of [...getBusinessContextFields(businessAnswers), ...getBusinessModalityFields(businessAnswers)]) {
+        if (!field.options || (field.id === "biz-modality" && (!entry.technical.business["biz-intent"] || !entry.technical.business["biz-engagement"]))) continue;
+        const origin = dto.provenance?.[`business.${field.id}`];
+        const value = allowed(field, t.business?.[field.id]);
+        if (value && origin && ["explicit", "confirmed"].includes(origin.source)) {
+          entry.technical.business[field.id] = value;
+          if (field.id === "biz-modality") entry.technical.modality = value as typeof entry.technical.modality;
+        }
+      }
+    }
     // Restore provenance only for validated, matching values. Derived fields
     // (problem/purpose/route) are recomputed, not copied from the consumer.
     const dtoValues: Record<string, unknown> = {
@@ -174,7 +189,7 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
   if (tech.equipment === "outro" && t?.equipment === "outro") {
     const named = t.fields["equip-nome"];
     const origin = dto?.provenance?.["fields.equip-nome"];
-    if (["roteador", "modem", "impressora", "monitor", "scanner", "projetor", "nobreak"].includes(named) &&
+    if (NAMED_OTHER_DEVICES.some(device => device === named) &&
         origin && ["explicit", "confirmed"].includes(origin.source)) {
       inputFields["equip-nome"] = named;
       entry.provenance["fields.equip-nome"] = origin;
@@ -182,7 +197,10 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
   }
   if (entry.locality) inputFields.bairro = entry.locality.label;
   delete inputFields.nome;
-  const description = sanitizeChatTranscript(raw);
+  const safeTranscript = sanitizeChatTranscript(raw, 7200);
+  const description = safeTranscript.length > 1200
+    ? safeTranscript.slice(0, 680) + "\n…\n" + safeTranscript.slice(-510)
+    : safeTranscript;
   const reportedLocation = parseExplicitLocality(raw);
   const addressMatches = !reportedLocation.localityPending && (!reportedLocation.locality || reportedLocation.locality.label === entry.locality?.label);
   return {
@@ -200,7 +218,7 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
       fields: Object.fromEntries(Object.entries(inputFields).filter(([key, value]) => key !== "bairro" && typeof value === "string")) as Record<string, string>,
       customerType: tech.customerType,
       business: Object.fromEntries(Object.entries(tech.business).filter(([key,value]) =>
-        [...getBusinessNeedFields(EMPTY_ANSWERS), ...getBusinessContextFields(EMPTY_ANSWERS)].some(f => f.id === key && f.options && allowed(f,value)))),
+        [...getBusinessNeedFields(EMPTY_ANSWERS), ...getBusinessContextFields({ ...EMPTY_ANSWERS, business: tech.business }), ...getBusinessModalityFields({ ...EMPTY_ANSWERS, business: tech.business })].some(f => f.id === key && f.options && allowed(f,value)))),
     } },
     privateAddress: entry.locality && !entry.localityPending && addressMatches && (tech.modality === "visita" || tech.modality === "coleta") ? parsePrivateAddress(raw, tech.modality) ?? extraction.privateAddress : undefined,
   };
@@ -236,8 +254,26 @@ export function applyChatExtraction(
   }
   const source = (key: string, fallback: EntryOrigin["source"] = "ai"): EntryOrigin =>
     input.entrada?.provenance?.[key] ?? { source: fallback, confirmed: false };
+  const priorKnown: FlatExtraction = {
+    equipment: next.equipment ?? undefined, symptom: next.symptom ?? undefined,
+    liga: next.fields.liga, tipo: next.fields.tipo, customerType: next.customerType ?? undefined,
+    urgency: next.urgency ?? undefined, businessIntent: next.business["biz-intent"],
+    businessEngagement: next.business["biz-engagement"],
+  };
+  const reconciled = options.allowExplicitCorrection
+    ? reconcileConfirmedCorrection(bounded(input.description), priorKnown) : priorKnown;
+  const correctionKeys: Record<string, keyof FlatExtraction> = {
+    equipment: "equipment", symptom: "symptom", "fields.liga": "liga", "fields.tipo": "tipo",
+    customerType: "customerType", urgency: "urgency", "business.biz-intent": "businessIntent",
+    "business.biz-engagement": "businessEngagement",
+  };
   const canWrite = (key: string, incoming: EntryOrigin) => {
     const previous = provenance[key];
+    const corrected = correctionKeys[key];
+    // Only evidence in a new explicit correction can supersede confirmed
+    // answers; ordinary reports, model output and route presets cannot.
+    if (corrected && priorKnown[corrected] && !reconciled[corrected] &&
+        (incoming.source === "explicit" || incoming.confirmed)) return true;
     return !previous || (!previous.confirmed && priority[incoming.source] >= priority[previous.source]);
   };
   const mark = (key: string, origin: EntryOrigin) => { provenance[key] = origin; };
@@ -245,7 +281,7 @@ export function applyChatExtraction(
   if ((customer === "business" || customer === "residential") && canWrite("customerType", source("customerType"))) {
     // Initial PF classification should not drop valid pre-filled device fields.
     if (next.customerType !== customer) next = !next.customerType && customer === "residential"
-      ? { ...next, customerType: customer } : resetForCustomerType(next, customer);
+      ? { ...next, customerType: customer } : { ...resetForCustomerType(next, customer), finalNotes: next.finalNotes };
     mark("customerType", source("customerType"));
   }
   const chatEq = validEquipment(input.equipment);
@@ -280,11 +316,15 @@ export function applyChatExtraction(
         for (const field of [...getIdentityFields(next), ...(!input.symptom || chatSymptom === next.symptom ? getDetailsFields(next) : [])]) {
           // Only the closed device-name vocabulary above may populate a text field.
           if ((!field.options && !(chosen.id === "outro" && field.id === "equip-nome")) || ["symptom", "bairro", "nome"].includes(field.id)) continue;
-          const value = allowed(field, input.fields?.[field.id]);
+          const reported = allowed(field, input.fields?.[field.id]);
+          const routeName = !reported && chosen.id === "outro" && routeEq?.id === "outro" && field.id === "equip-nome" &&
+            options.routePreset?.namedDevice ? allowed(field, options.routePreset.namedDevice) : "";
+          const value = reported || routeName;
           const key = `fields.${field.id}`;
-          if (value && canWrite(key, source(key))) {
+          const origin = routeName ? { source: "route" as const, confirmed: false } : source(key);
+          if (value && canWrite(key, origin)) {
             next = { ...next, fields: { ...next.fields, [field.id]: value } };
-            mark(key, source(key));
+            mark(key, origin);
           }
         }
       }
@@ -293,11 +333,15 @@ export function applyChatExtraction(
     const business = input.entrada?.technical.business ?? {};
     for (const field of [...getBusinessNeedFields(next), ...getBusinessContextFields(next)]) {
       if (!field.options || !field.id.startsWith("biz-")) continue;
-      const value = allowed(field, business[field.id]);
+      const reported = allowed(field, business[field.id]);
+      const hinted = !reported ? allowed(field, field.id === "biz-intent" ? options.routePreset?.businessIntent :
+        field.id === "biz-impact" ? options.routePreset?.businessImpact : undefined) : "";
+      const value = reported || hinted;
       const key = `business.${field.id}`;
-      if (value && canWrite(key, source(key))) {
+      const origin = hinted ? { source: "route" as const, confirmed: false } : source(key);
+      if (value && canWrite(key, origin)) {
         next = resetBusinessDependents({ ...next, business: { ...next.business, [field.id]: value } });
-        mark(key, source(key));
+        mark(key, origin);
       }
     }
     // A redacted description is private and useful for the already-required PJ field.
@@ -305,11 +349,13 @@ export function applyChatExtraction(
       next = { ...next, business: { ...next.business, "biz-descricao": bounded(input.description) } };
       mark("business.biz-descricao", source("business.biz-descricao", "explicit"));
     }
-    const selected = input.entrada?.technical.modality;
+    const explicitModality = business["biz-modality"];
+    const selected = explicitModality || (next.business["biz-intent"] === "remoto" && input.entrada?.technical.modality === "remoto" ? "remoto" : undefined);
+    const modalityOrigin = explicitModality ? source("business.biz-modality") : source("modality");
     const field = getBusinessModalityFields(next).find(f => f.id === "biz-modality");
-    if (selected === "remoto" && next.business["biz-intent"] === "remoto" && field && allowed(field, selected) && canWrite("business.biz-modality", source("modality"))) {
+    if (selected && field && allowed(field, selected) && canWrite("business.biz-modality", modalityOrigin)) {
       next = { ...next, business: { ...next.business, "biz-modality": selected } };
-      mark("business.biz-modality", source("modality"));
+      mark("business.biz-modality", modalityOrigin);
     }
   }
   if (URGENCY_OPTIONS.some(o => o.value === input.urgency) && canWrite("urgency", source("urgency"))) {
@@ -323,12 +369,17 @@ export function applyChatExtraction(
   const severity = ({ baixa: "baixa", media: "média", alta: "alta" } as Record<string,string>)[estimatedUrgency];
   const notes = [
     "🛠️ *Solicitação via Triagem IA - Site*",
-    description && !(next.equipment === "outro" && next.symptom === description) ? `• *Sintoma relatado:* ${description}` : "",
-    diagnosis ? `• Diagnóstico provável (IA): ${diagnosis}` : "",
+    description && !(next.equipment === "outro" && next.symptom === description) && next.business["biz-descricao"] !== description ? `• *Sintoma relatado:* ${description}` : "",
+    diagnosis ? `• Serviço sugerido (preliminar): ${diagnosis}` : "",
     severity ? `• Nível de urgência estimado (IA): ${severity}` : "",
-    "Gostaria de confirmar o diagnóstico e agendar o atendimento.",
+    "Gostaria de confirmar a avaliação e agendar o atendimento.",
   ].filter(Boolean).join("\n");
-  if ((description || diagnosis) && !next.finalNotes.includes(notes)) next = { ...next, finalNotes: [next.finalNotes, notes].filter(Boolean).join("\n\n") };
+  if (description || diagnosis) {
+    // Replace only our generated block; manually written notes and the
+    // full newest relato stay intact. Never append repeated AI reports.
+    const manual = next.finalNotes.replace(/🛠️ \*Solicitação via Triagem IA - Site\*[\s\S]*?Gostaria de confirmar (?:o diagnóstico|a avaliação) e agendar o atendimento\./g, "").trim();
+    next = { ...next, finalNotes: [manual, notes].filter(Boolean).join("\n\n") };
+  }
   // A new diagnosis never constitutes an acceptance.
   next = { ...next, termsAccepted: {} };
   const values = answerValues(next);

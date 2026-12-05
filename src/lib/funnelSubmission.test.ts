@@ -1,0 +1,72 @@
+import { describe, expect, it, vi } from "vitest";
+import { buildSubmissionRow, createSubmissionRecorder, makeSubmissionId, receiptFromInsert, type SubmissionPayload } from "./funnelSubmissionCore";
+
+const payload = (): SubmissionPayload & { submissionId: string } => ({
+  submissionId: makeSubmissionId()!, sessionId: "qa-r4", equipamento: "PC / Notebook",
+  sintoma: "instalar-configurar", waMessage: "Teste sintético revisado. _Triagem T-QA-123_",
+  minimumAccepted: true, ctaLocation: "qa_r4", originPath: "/servicos/formatacao",
+  utms: { utm_source: "qa-r4", utm_medium: "test" },
+});
+
+describe("R4 receipt and authorized lead identity (pure, no providers)", () => {
+  it("acknowledges only a successful INSERT and deduplicates a pending or confirmed review", async () => {
+    const insert = vi.fn(async (data: SubmissionPayload & { submissionId: string }) => receiptFromInsert({ error: null }, data.submissionId));
+    const record = createSubmissionRecorder(insert);
+    const data = payload();
+    const first = record(data);
+    expect(record(data)).toBe(first);
+    expect(await first).toEqual({ status: "persisted", leadId: data.submissionId });
+    expect(await record(data)).toEqual({ status: "persisted", leadId: data.submissionId });
+    expect(insert).toHaveBeenCalledOnce();
+  });
+  it("retries with the identical ID; duplicate conflict does not prove persistence", async () => {
+    const data = payload();
+    const insert = vi.fn()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce(receiptFromInsert({ error: { code: "23505" } }, data.submissionId))
+      .mockResolvedValueOnce(receiptFromInsert({ error: null }, data.submissionId));
+    const record = createSubmissionRecorder(insert);
+    expect(await record(data)).toEqual({ status: "unconfirmed" });
+    expect(await record(data)).toEqual({ status: "unconfirmed" });
+    expect(await record(data)).toEqual({ status: "persisted", leadId: data.submissionId });
+    expect(insert.mock.calls.map(([row]) => row.submissionId)).toEqual(Array(3).fill(data.submissionId));
+  });
+  it("keeps distinct authorized requests separate and does not persist before acceptance", async () => {
+    const insert = vi.fn(async (data: SubmissionPayload & { submissionId: string }) => receiptFromInsert({ error: null }, data.submissionId));
+    const record = createSubmissionRecorder(insert);
+    const data = payload();
+    expect(await record({ ...data, minimumAccepted: false })).toEqual({ status: "unconfirmed" });
+    expect(insert).not.toHaveBeenCalled();
+    const second = payload();
+    await Promise.all([record(data), record(second)]);
+    expect(insert).toHaveBeenCalledTimes(2);
+    expect(data.submissionId).not.toBe(second.submissionId);
+  });
+  it("separates reviewed locality from acquisition route and does not infer an unknown city", () => {
+    const data = payload();
+    const context = { route: "/bairros/batel", route_family: "neighborhood", city: "curitiba", neighborhood_slug: "batel" };
+    const attribution = { journeyId: "qa-journey" };
+    expect(buildSubmissionRow({ ...data, reviewedLocality: "Pinhais, PR" }, context, attribution)).toMatchObject({
+      city: "pinhais", neighborhood_slug: null, origin_route: "/bairros/batel",
+    });
+    expect(buildSubmissionRow({ ...data, reviewedLocality: "Água Verde, Curitiba" }, context, attribution)).toMatchObject({
+      city: "curitiba", neighborhood_slug: "agua_verde", origin_route: "/bairros/batel",
+    });
+    for (const reviewedLocality of [undefined, "Batel", "Localidade externa, SP"]) {
+      expect(buildSubmissionRow({ ...data, reviewedLocality }, context, attribution)).toMatchObject({
+        city: null, neighborhood_slug: null, origin_route: "/bairros/batel",
+      });
+    }
+  });
+  it("preserves origin, UUID, technical reference, authorized reviewed text and bounded tracking", () => {
+    const data = { ...payload(), waMessage: "a".repeat(6000) + "_Triagem T-QA-456_" };
+    const row = buildSubmissionRow(data, { route: data.originPath!, route_family: "service", service_slug: "formatacao" }, { journeyId: "qa-journey" });
+    expect(row).toMatchObject({
+      id: data.submissionId, equipamento: data.equipamento, sintoma: data.sintoma,
+      origin_route: "/servicos/formatacao", utm_source: "qa-r4",
+    });
+    expect(row.wa_message.length).toBeLessThanOrEqual(4000);
+    expect(row.wa_message).toContain("T-QA-456");
+    expect(row.wa_message).toContain("minimum_accepted=true");
+  });
+});

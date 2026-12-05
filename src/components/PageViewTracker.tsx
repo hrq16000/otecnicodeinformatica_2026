@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { funnelTelemetryPath } from "@/lib/funnelOrigin";
 import { ANALYTICS_EVENTS, buildRouteContext, getJourneyId, recordTouchpoint } from "@/lib/analyticsContract";
 import { track, registrarPageView, registrarAbandonoSePendente } from "@/lib/funnelAnalytics";
 
@@ -11,7 +12,7 @@ import { track, registrarPageView, registrarAbandonoSePendente } from "@/lib/fun
 export const PageViewTracker = ({ path }: { path?: string }) => {
   useEffect(() => {
     try {
-      const ctx = buildRouteContext(path);
+      const ctx = buildRouteContext(funnelTelemetryPath());
       const touch = recordTouchpoint(ctx);
       track(ANALYTICS_EVENTS.pageView, {
         ...ctx,
