@@ -102,7 +102,7 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
       // Already classified profile/equipment/power/symptom/event/urgency.
       async function click(label: string) {
         await act(async () => {
-          scoped.getByRole("button", { name: label, exact: true }).click();
+          scoped.getByRole("button", { name: label }).click();
         });
       }
       // All technical details were prefilled; the canonical funnel skips

@@ -13,7 +13,8 @@
  *   direto    — sem referrer e sem UTM
  *   campanha  — UTM presente que não é pago nem social (e-mail, parceiro, QR)
  */
-import { readUtms } from "./utmCapture";
+import { captureUtmsFromUrl } from "./utmCapture";
+import { funnelTelemetryPath } from "./funnelOrigin";
 
 export const ATTRIBUTION_CHANNELS = ["ads", "seo", "social", "referral", "direto", "campanha"] as const;
 export type AttributionChannel = (typeof ATTRIBUTION_CHANNELS)[number];
@@ -33,7 +34,7 @@ export type Attribution = {
 
 function detect(): Attribution {
   const search = new URLSearchParams(window.location.search);
-  const utms = readUtms();
+  const utms = captureUtmsFromUrl();
   const referrer = document.referrer || "";
   let refHost = "";
   try {
@@ -44,8 +45,8 @@ function detect(): Attribution {
   const sameHost = refHost && refHost === window.location.hostname;
 
   const paidClick = PAID_PARAMS.some((p) => search.get(p)) || !!utms.gclid;
-  const utmMedium = (search.get("utm_medium") || utms.utm_medium || "").trim();
-  const utmSource = (search.get("utm_source") || utms.utm_source || "").trim();
+  const utmMedium = (utms.utm_medium || "").trim();
+  const utmSource = (utms.utm_source || "").trim();
 
   let channel: AttributionChannel;
   if (paidClick || PAID_MEDIUMS.test(utmMedium)) channel = "ads";
@@ -60,7 +61,7 @@ function detect(): Attribution {
   return {
     channel,
     source: (utmSource || refHost || "direto").slice(0, 80),
-    landing_page: window.location.pathname,
+    landing_page: funnelTelemetryPath(),
   };
 }
 
@@ -70,7 +71,15 @@ export function captureAttribution(): Attribution {
   if (typeof window === "undefined") return fallback;
   try {
     const raw = sessionStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as Attribution;
+    if (raw) {
+      const prior = JSON.parse(raw) as Attribution;
+      if (ATTRIBUTION_CHANNELS.includes(prior.channel) &&
+          /^[a-zA-Z0-9._-]{1,80}$/.test(prior.source) && !/\d{6,}/.test(prior.source) &&
+          /^\/[a-z0-9/-]{0,180}$/.test(prior.landing_page) && !/\d{6,}/.test(prior.landing_page)) {
+        return prior;
+      }
+      sessionStorage.removeItem(KEY);
+    }
     const found = detect();
     sessionStorage.setItem(KEY, JSON.stringify(found));
     return found;
@@ -82,8 +91,7 @@ export function captureAttribution(): Attribution {
 export function readAttribution(): Attribution {
   if (typeof window === "undefined") return { channel: "direto", source: "direto", landing_page: "/" };
   try {
-    const raw = sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Attribution) : captureAttribution();
+    return captureAttribution();
   } catch {
     return { channel: "direto", source: "direto", landing_page: "/" };
   }

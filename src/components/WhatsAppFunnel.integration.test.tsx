@@ -193,3 +193,29 @@ describe("Triagem V5 — guard de submit", () => {
     expect(within(dialog()).getByText("Outro")).toBeInTheDocument();
   });
 });
+
+
+describe("CTA contextual de serviço", () => {
+  it("preserva o equipamento da rota após a primeira escolha PF", async () => {
+    const previous = window.location.pathname;
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    try {
+      window.history.replaceState(null, "", "/servicos/conserto-tv");
+      canonical.href = window.location.href;
+      document.head.append(canonical);
+      renderFunnel();
+      await act(async () => {
+        window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "service_cta" } }));
+      });
+      await screen.findByRole("dialog");
+      await clickText(/Para mim ou minha residência/i);
+      await waitFor(() => expect(dialog().textContent).not.toMatch(/Qual o equipamento/i));
+      expect(dialog().textContent).toMatch(/TV|televisor/i);
+      expect(openSpy).not.toHaveBeenCalled();
+    } finally {
+      canonical.remove();
+      window.history.replaceState(null, "", previous);
+    }
+  });
+});

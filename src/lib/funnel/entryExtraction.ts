@@ -41,7 +41,7 @@ const pcSymptoms: [string, RegExp][] = [
   ["instalar-configurar", /\b(instalar|configurar) (?:um |o |a )?(programa|software|aplicativo)\b/],
   ["impressora-periferico", /\b(impressora|periferico)\b/],
   ["recuperar-arquivos", /\b(recuperar|recuperacao de) (arquivos|dados)\b/],
-  ["trocar-componente", /\b(upgrade|trocar hd|trocar ssd|instalar ssd|mais ram|aumentar memoria)\b/],
+  ["trocar-componente", /\b(upgrade|trocar hd|trocar ssd|instalar ssd|mais ram|aumentar memoria|montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/],
   ["tela-teclado-bateria", /\b(tela (?:quebrada|trincada|rachada)|teclado|bateria)\b/],
 ];
 const deviceSymptoms: Partial<Record<EquipmentId, [string, RegExp][]>> = {
@@ -63,12 +63,19 @@ const serviceBySymptom: Record<string, string> = {
 
 /** Map explicit statements and the already-existing local heuristic's evidence
  * into canonical catalog IDs. No separate scoring, routing or pricing engine. */
+// A closed device vocabulary is shared by the Home and every other entry.
+export const NAMED_OTHER_DEVICES = ["roteador", "modem", "impressora", "monitor", "scanner", "projetor", "nobreak"] as const;
+export function extractNamedDevice(description: string) {
+  const text = normalizeEntryText(sanitizeChatTranscript(description, 7200));
+  return one(NAMED_OTHER_DEVICES.filter(name => new RegExp(`\\b${name}\\b`).test(text)));
+}
+
 export function extractExplicitTechnical(description: string, knownEquipment?: string, knownCustomerType?: string): FlatExtraction {
   // Redaction/projection also protects recognizers from names, streets and IDs.
   const text = technicalPrompt(description);
   const local = triage(text);
   const detected = deviceRules.filter(([, rule]) => rule.test(text)).map(([id]) => id);
-  const equipment = one(detected) ?? (EQUIPMENTS.some(eq => eq.id === knownEquipment) ? knownEquipment as EquipmentId : undefined);
+  const equipment = one(detected) ?? (EQUIPMENTS.some(eq => eq.id === knownEquipment) ? knownEquipment as EquipmentId : detected.length === 0 && extractNamedDevice(description) ? "outro" : undefined);
   const data: FlatExtraction = { equipment };
   data.customerType = match(text, [
     ["business", /\b(?:para (?:a |uma |minha )?empresa|empresa precisa|na empresa|suporte empresarial|nosso escritorio)\b/],
@@ -118,6 +125,13 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
     else if (!intermittent && noPower && !normal && !noBoot) data.liga = "nao-liga";
     else if (!intermittent && normal && !noPower && !noBoot) data.liga = "liga-normal";
     if (data.symptom) data.servicoSlug = serviceBySymptom[data.symptom];
+    // Assembly is a known service, not an upgrade diagnosis. New builds do
+    // not imply that a PC already powers on or that a quote was accepted.
+    if (data.symptom === "trocar-componente" &&
+        /\b(?:montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/.test(text)) {
+      data.servicoSlug = "montagem-de-pc";
+      if (!data.tipo && /\b(?:pc|computador) gamer\b/.test(text)) data.tipo = "desktop";
+    }
   } else if (equipment === "celular") {
     data.tipo = match(text, [["celular", /\b(?:celular|smartphone|iphone)\b/], ["tablet", /\b(?:tablet|ipad)\b/]]);
   } else if (equipment === "tv") {
@@ -176,6 +190,11 @@ export function resolveEntry(
     const eq = getEquipment(equipment ?? null);
     const compatible = (c: Candidate) => !c.value.equipment || c.value.equipment === equipment;
     if (eq) {
+      const named = equipment === "outro" ? extractNamedDevice(description) : undefined;
+      if (named) {
+        fields["equip-nome"] = named;
+        provenance["fields.equip-nome"] = { source: "explicit", confirmed: false };
+      }
       technical.symptom = pick("symptom", v => Boolean(eq.symptomField.options?.some(o => o.value === v)), "symptom", compatible);
       for (const field of ["liga","tipo"] as const) {
         const selected = pick(field, v => Boolean(eq.identityFields.find(f => f.id === field)?.options?.some(o => o.value === v)), `fields.${field}`, compatible);

@@ -4,12 +4,12 @@ import type {
 } from "@/components/ConversationalEntry";
 import {
   resolveEntry,
+  extractNamedDevice,
   type FlatExtraction,
 } from "@/lib/funnel/entryExtraction";
 import type { ConversationalEntry } from "@/lib/funnel/entryContract";
 import {
   normalizeEntryText,
-  sanitizeChatTranscript,
 } from "@/lib/funnel/entryPrivacy";
 import {
   CUSTOMER_TYPE_OPTIONS,
@@ -36,22 +36,7 @@ type State = {
 };
 // Keep preliminary triage short; the canonical funnel collects any remaining answers.
 const MAX_QUESTIONS = 2;
-const OTHER_DEVICES = [
-  "roteador",
-  "modem",
-  "impressora",
-  "monitor",
-  "scanner",
-  "projetor",
-  "nobreak",
-] as const;
-const deviceName = (text: string) => {
-  const normalized = normalizeEntryText(sanitizeChatTranscript(text, 7200));
-  const matches = OTHER_DEVICES.filter((name) =>
-    new RegExp(`\\b${name}\\b`).test(normalized),
-  );
-  return matches.length === 1 ? matches[0] : undefined;
-};
+const deviceName = extractNamedDevice;
 function answerFor(
   question: Question,
   reply: string,

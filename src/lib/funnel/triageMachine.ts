@@ -40,6 +40,7 @@ import {
   type TriageAnswers,
 } from "./triageConfig";
 import { buildTemplateOpening, buildTrackingLine } from "@/lib/whatsappTemplates";
+import { parseExplicitLocality } from "@/lib/geoContext";
 
 // ─────────────────────────────────────────────────────────────
 // ETAPAS — a sequência depende do ramo (PF × PJ), mas o motor é o mesmo.
@@ -723,6 +724,7 @@ export function buildWhatsAppMessage(
     buildTrackingLine({
       cat: business ? "empresa" : (a.equipment ?? "outro"),
       sym: business ? businessLabel(BUSINESS_INTENT_OPTIONS, a.business["biz-intent"]) : getSymptomLabel(a),
+      cidade: parseExplicitLocality(a.fields.bairro || "").locality?.city || "nao-informado",
       bairro: a.fields.bairro,
       servico: getPricingRules(a).routeLabel,
     }),

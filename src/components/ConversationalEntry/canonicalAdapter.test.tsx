@@ -10,16 +10,6 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/triagemChat.functions", () => ({ triagemChat: mocks.analyze }));
 vi.mock("@/lib/funnel/chatBridge", () => ({ openFunilComChat: mocks.open }));
-vi.mock("@/lib/funnel/triageConfig", () => ({
-  CUSTOMER_TYPE_OPTIONS: [],
-  EQUIPMENTS: [{ id: "pc", label: "Computador" }, { id: "tv", label: "TV" }],
-  getEquipment: (id: string) => id === "pc" ? {
-    symptomField: { options: [{ value: "virus-lentidao", label: "Lentidão" }] }, identityFields: [],
-  } : undefined,
-  BUSINESS_FIELDS: {},
-  URGENCY_OPTIONS: [],
-  ROUTE_LABEL: { remoto: "Remoto" },
-}));
 const entry: CanonicalEntry = {
   version: 1, status: "local", localityPending: false, questionsAsked: 0,
   technical: { equipment: "pc", symptom: "virus-lentidao", fields: {}, business: {}, modality: "remoto" },
@@ -35,7 +25,7 @@ describe("canonicalEntryAdapter / F1 extension", () => {
     mocks.analyze.mockResolvedValueOnce({ entrada: entry, extracao: {}, pronto: true,
       proximaPergunta: null, motivo: "Classificação preliminar." });
     const result = await adapter.analyze(request);
-    expect(mocks.analyze).toHaveBeenCalledWith({ data: { mensagens: [{ role: "user", content: request.description }], known: {} } });
+    expect(mocks.analyze).toHaveBeenCalledWith({ data: { mensagens: [{ role: "user", content: request.description }], known: {} }, signal: expect.any(AbortSignal) });
     expect(result.fields.find((field) => field.id === "equipment")?.source).toBe("reported");
     expect(await adapter.continue({ ...request, previous: result, edits: { equipment: "tv" } })).toBe("requested");
     const [extraction, transcript, location] = mocks.open.mock.calls.at(-1)!;
@@ -68,7 +58,7 @@ describe("canonicalEntryAdapter / F1 extension", () => {
     expect(mocks.analyze).toHaveBeenLastCalledWith({ data: {
       mensagens: [{ role: "user", content: request.description }],
       known: {}, preset: { equipment: "tv", symptom: undefined, source: "servico_tv" },
-    } });
+    }, signal: expect.any(AbortSignal) });
     expect(await adapter.continue({ ...request, context, previous: result })).toBe("requested");
     expect(mocks.open).toHaveBeenLastCalledWith({ entrada: entry }, request.description, context.ctaLocation);
   });
@@ -87,10 +77,38 @@ describe("canonicalEntryAdapter / F1 extension", () => {
     } finally { window.removeEventListener("wa-funnel:open", listener); }
   });
 
-  it("fails closed when the v1 extension has not yet been deployed", async () => {
+  it("uses a local dossier when the v1 extension is missing", async () => {
     mocks.analyze.mockResolvedValueOnce({ extracao: {}, pronto: true, proximaPergunta: null, motivo: "resultado legado" });
-    await expect(adapter.analyze(request)).rejects.toThrow("F1 contract unavailable");
+    const result = await adapter.analyze(request);
+    expect(result.status).toBe("unavailable");
+    expect(result.question).toBeUndefined();
+    expect((result.state as { entry: CanonicalEntry }).entry.technical).toMatchObject({
+      equipment: "pc", symptom: "virus-lentidao",
+    });
   });
+
+  it("preserves the second answer when the transport fails and never retries", async () => {
+    mocks.analyze.mockResolvedValueOnce({ entrada: entry, extracao: {}, pronto: false,
+      proximaPergunta: "O computador liga normalmente?", motivo: "Classificação preliminar." });
+    const first = await adapter.analyze(request);
+    mocks.analyze.mockRejectedValueOnce(new Error("private provider details"));
+    const result = await adapter.analyze({ ...request, previous: first, reply: "Liga normalmente, preciso esta semana." });
+    expect(result.status).toBe("unavailable");
+    expect(result.question).toBeUndefined();
+    expect((result.state as { entry: CanonicalEntry }).entry.technical).toMatchObject({
+      equipment: "pc", fields: { liga: "liga-normal" }, urgency: "semana",
+    });
+    expect(result.summary).not.toContain("private");
+    await adapter.continue({ ...request, previous: result });
+    expect(mocks.open.mock.calls.at(-1)?.[1]).toBe(request.description + "\nLiga normalmente, preciso esta semana.");
+  });
+
+  it("bounds a stalled request and produces a usable local result", async () => {
+    mocks.analyze.mockImplementationOnce(() => new Promise(() => {}));
+    const result = await adapter.analyze(request);
+    expect(result.status).toBe("unavailable");
+    expect(result.question).toBeUndefined();
+  }, 5000);
 
   it("keeps a real error independent from an unavailable bridge", async () => {
     expect(await adapter.continue({ ...request, context: { ...request.context, surface: "error" } })).toBe("unavailable");

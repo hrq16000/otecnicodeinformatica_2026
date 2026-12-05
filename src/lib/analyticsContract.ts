@@ -365,7 +365,15 @@ export function readTouchpoint(qual: "first" | "last"): Touchpoint | undefined {
   if (typeof window === "undefined") return undefined;
   try {
     const raw = sessionStorage.getItem(qual === "first" ? FIRST_KEY : LAST_KEY);
-    return raw ? (JSON.parse(raw) as Touchpoint) : undefined;
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as Touchpoint;
+    if (!/^\/[a-z0-9/-]{0,180}$/.test(parsed.landing_route) ||
+        /\d{6,}/.test(parsed.landing_route)) {
+      sessionStorage.removeItem(qual === "first" ? FIRST_KEY : LAST_KEY);
+      return undefined;
+    }
+    // Derive dimensions from the route rather than trusting old stored fields.
+    return toTouchpoint(buildRouteContext(parsed.landing_route));
   } catch {
     return undefined;
   }

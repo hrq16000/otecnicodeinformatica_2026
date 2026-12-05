@@ -1,3 +1,6 @@
+import { captureUtmsFromUrl } from "./utmCapture";
+import { safeFunnelOrigin } from "./funnelOrigin";
+
 /** Gera um ID de sessão estável por aba do navegador. */
 export function getSessionId(): string {
   try {
@@ -34,20 +37,12 @@ export async function recordSubmission(payload: {
   } catch {
     /* sem sessionStorage: segue com o envio */
   }
-  const sp = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
-  const utm = {
-    utm_source: sp.get("utm_source") || undefined,
-    utm_medium: sp.get("utm_medium") || undefined,
-    utm_campaign: sp.get("utm_campaign") || undefined,
-    utm_term: sp.get("utm_term") || undefined,
-    utm_content: sp.get("utm_content") || undefined,
-    gclid: sp.get("gclid") || undefined,
-  };
+  const utm = captureUtmsFromUrl();
   try {
     const { supabase } = await import("@/integrations/supabase/client");
     // RODADA 6 — vínculo lead ↔ rota de origem (sem PII, sem fallback falso).
     const { buildRouteContext, getJourneyId, readTouchpoint } = await import("@/lib/analyticsContract");
-    const ctx = buildRouteContext();
+    const ctx = buildRouteContext(safeFunnelOrigin() || "/unknown");
     // Insert puro: visitantes anônimos têm apenas INSERT (sem SELECT) nesta
     // tabela. Um .select() aqui faria o PostgREST aplicar RETURNING, que o
     // RLS rejeita (42501) e descarta a solicitação inteira.
@@ -94,8 +89,8 @@ export async function recordSubmission(payload: {
     } catch {
       /* analytics é best-effort */
     }
-  } catch (err) {
-    // eslint-disable-next-line no-console
-    console.warn("[funnel] failed to record submission", err);
+  } catch {
+    // Do not serialize provider errors or request payloads to console.
+    console.warn("[funnel] failed to record submission");
   }
 }

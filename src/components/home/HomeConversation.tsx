@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, MessageCircle, Send, X } from "lucide-react";
+import { waitForFunnel } from "@/components/ConversationalEntry/waitForFunnel";
 import {
   canonicalEntryAdapter,
   type EntryAssessment,
@@ -29,39 +30,6 @@ const suggestions: readonly EntrySuggestion[] = [
   { label: "Wi-Fi instável", text: "O Wi-Fi fica caindo durante o uso." },
 ];
 
-function waitForFunnel(signal: AbortSignal): Promise<void> {
-  const isOpen = () => Boolean(document.querySelector('[data-triage="1"]'));
-  if (isOpen()) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const observer = new MutationObserver(check);
-    const timeout = window.setTimeout(() => finish(false), 12000);
-    function finish(ok: boolean) {
-      observer.disconnect();
-      window.clearTimeout(timeout);
-      signal.removeEventListener("abort", abort);
-      if (ok) resolve();
-      else reject(new Error("funnel unavailable"));
-    }
-    function abort() {
-      finish(false);
-    }
-    function check() {
-      if (isOpen()) finish(true);
-      else if (document.querySelector("[data-f4-funnel-unavailable]"))
-        finish(false);
-    }
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["data-triage-open"],
-    });
-    signal.addEventListener("abort", abort, { once: true });
-    if (signal.aborted) abort();
-    else check();
-  });
-}
-
 /** The Home collects real catalog answers; commercial validation and WhatsApp delivery stay in the canonical funnel. */
 export function HomeConversation({
   locality,
@@ -76,6 +44,7 @@ export function HomeConversation({
   const request = useRef<AbortController | null>(null);
   const confirmed = useRef<ConfirmedHomeLocality | null>(null);
   const latest = useRef<EntryAssessment | undefined>(undefined);
+  const analysisFailedRef = useRef(false);
   const transcript = useRef<string[]>([]);
   const dialogCanceled = useRef(false);
   const [opening, setOpening] = useState(false);
@@ -158,6 +127,7 @@ export function HomeConversation({
       });
       if (controller.signal.aborted) return;
       latest.current = next;
+      analysisFailedRef.current = false;
       setAssessment(next);
       if (!next.question) handoff = next;
       setReply("");
@@ -174,6 +144,7 @@ export function HomeConversation({
     } catch {
       if (!controller.signal.aborted) {
         failed = true;
+        analysisFailedRef.current = true;
         setNotice(
           "A análise está indisponível. Vou abrir o atendimento com seu relato.",
         );
@@ -200,12 +171,13 @@ export function HomeConversation({
     dialogCanceled.current = false;
     if (!dialog.current?.open) dialog.current?.showModal();
     if (description === text && messages.length) {
-      if (latest.current && !latest.current.question)
-        void continueToFunnel(latest.current, text, false, true);
+      if (analysisFailedRef.current || (latest.current && !latest.current.question))
+        void continueToFunnel(latest.current, text, analysisFailedRef.current, true);
       return;
     }
     transcript.current = [text];
     latest.current = undefined;
+    analysisFailedRef.current = false;
     confirmed.current = null;
     setConfirmedLabel("");
     setDescription(text);
@@ -265,7 +237,7 @@ export function HomeConversation({
   async function continueToFunnel(
     previous = latest.current,
     initial = description,
-    analysisFailed = false,
+    analysisFailed = analysisFailedRef.current,
     automatic = false,
   ) {
     if (request.current) return;
@@ -364,7 +336,8 @@ export function HomeConversation({
           {notice}{" "}
           <button type="button" onClick={() => void continueToFunnel()}>
             Tentar novamente
-          </button>
+          </button>{" · "}
+          <a href="/atendimento">Acessar atendimento</a>
         </p>
       )}
       <noscript>
@@ -466,7 +439,7 @@ export function HomeConversation({
         )}
         {notice && (
           <p role="status" className="oti-home-chat__notice">
-            {notice}
+            {notice}{" "}<a href="/atendimento">Acessar atendimento</a>
           </p>
         )}
         <div className="oti-home-chat__location">

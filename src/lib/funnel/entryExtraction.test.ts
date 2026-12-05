@@ -87,3 +87,22 @@ describe("F1 locality conflicts and address", () => {
     expect(resolveEntry("Notebook não está lento", {}).technical.symptom).toBeUndefined();
   });
 });
+
+describe("Fila zero — relato técnico e serviço existente", () => {
+  it("classifica montagem gamer sem inventar funcionamento nem orçamento", () => {
+    const entry = resolveEntry("Quero montagem de PC gamer. É para mim em casa. Sem pressa.", {});
+    expect(entry.technical).toMatchObject({ equipment: "pc", symptom: "trocar-componente",
+      category: "montagem-de-pc", fields: { tipo: "desktop" }, urgency: "sem-pressa" });
+    expect(entry.technical.fields.liga).toBeUndefined();
+  });
+  it("identifica roteador sem presumir um computador", () => {
+    expect(resolveEntry("Meu roteador Wi-Fi está falhando em casa.", {}).technical).toMatchObject({
+      equipment: "outro", customerType: "residential", fields: { "equip-nome": "roteador" },
+    });
+  });
+  it("preserva objetivo remoto e não infere uma janela comercial", () => {
+    expect(resolveEntry("Notebook liga normalmente. Preciso instalar um programa por acesso remoto.", {}).technical)
+      .toMatchObject({ equipment: "pc", symptom: "instalar-configurar", modality: "remoto" });
+    expect(resolveEntry("Notebook liga normalmente. Preciso instalar um programa por acesso remoto.", {}).technical.urgency).toBeUndefined();
+  });
+});

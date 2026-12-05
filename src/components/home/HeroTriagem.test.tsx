@@ -77,13 +77,13 @@ describe("Home — compact conversational entry", () => {
       target: { value: "Meu notebook precisa de ajuda." },
     });
     fireEvent.click(
-      within(composer).getByRole("button", { name: "Não liga", exact: true }),
+      within(composer).getByRole("button", { name: "Não liga" }),
     );
     fireEvent.click(
-      within(composer).getByRole("button", { name: "Tela preta", exact: true }),
+      within(composer).getByRole("button", { name: "Tela preta" }),
     );
     fireEvent.click(
-      within(composer).getByRole("button", { name: "Não liga", exact: true }),
+      within(composer).getByRole("button", { name: "Não liga" }),
     );
     expect(input).toHaveValue(
       "Meu notebook precisa de ajuda. Meu computador não liga. Meu notebook liga, mas a tela fica preta.",
