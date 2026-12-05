@@ -7,6 +7,12 @@ import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 type JourneyContext={supabase:SupabaseClient<Database>;userId:string};
+type LeadRow = Database["public"]["Tables"]["funnel_submissions"]["Row"];
+type OrderRow = Database["public"]["Tables"]["ordens_servico"]["Row"];
+type LinkedOrder = Pick<OrderRow, "id" | "protocolo">;
+type LeadAttribution = Pick<LeadRow, "id" | "created_at" | "session_id" | "utm_source" | "utm_medium" | "utm_campaign" | "journey_id" | "origin_route" | "city" | "neighborhood_slug" | "service_slug">;
+type CreateOrderLead = LeadAttribution & Pick<LeadRow, "sintoma" | "equipamento" | "marca">;
+type LinkOrderSnapshot = Pick<OrderRow, "id" | "lead_id" | "created_at" | "updated_at" | "etapas">;
 async function requireJourneyAdmin(context:JourneyContext){
   const {data,error}=await context.supabase.rpc("has_role",{_user_id:context.userId,_role:"admin"});
   if(error||data!==true)throw new Error("Acesso restrito à administração");
@@ -30,7 +36,7 @@ async function readMutationRow<T>(context:JourneyContext,read:()=>PromiseLike<Jo
 }
 async function findLeadOrder(context:JourneyContext,leadId:string,afterWrite=false){
   // Two matches are an integrity conflict: never hide them by selecting the first.
-  return readMutationRow(context,()=>context.supabase.from("ordens_servico").select("id,protocolo").eq("lead_id",leadId).limit(2).maybeSingle(),afterWrite,true);
+  return readMutationRow<LinkedOrder>(context,async()=>await context.supabase.from("ordens_servico").select("id,protocolo").eq("lead_id",leadId).limit(2).maybeSingle(),afterWrite,true);
 }
 
 export const createSeoOrder = createServerFn({method:"POST"})
@@ -43,7 +49,7 @@ export const createSeoOrder = createServerFn({method:"POST"})
   })
   .handler(async({data,context})=>{
     await requireJourneyAdmin(context);
-    const lead=await readMutationRow(context,()=>context.supabase.from("funnel_submissions").select("id,created_at,session_id,utm_source,utm_medium,utm_campaign,journey_id,origin_route,city,neighborhood_slug,service_slug,sintoma,equipamento,marca").eq("id",data.leadId).maybeSingle());
+    const lead=await readMutationRow<CreateOrderLead>(context,async()=>await context.supabase.from("funnel_submissions").select("id,created_at,session_id,utm_source,utm_medium,utm_campaign,journey_id,origin_route,city,neighborhood_slug,service_slug,sintoma,equipamento,marca").eq("id",data.leadId).maybeSingle());
     if(!lead)throw new Error("Chamado não encontrado");
     if(isQaEvent(lead))throw new Error("Chamado de teste não pode gerar atendimento comercial");
     const existing=await findLeadOrder(context,lead.id);
@@ -87,13 +93,13 @@ export const linkSeoOrder = createServerFn({method:"POST"})
   .validator((input:unknown)=>z.object({leadId:z.string().uuid(),orderId:z.string().uuid(),expectedUpdatedAt:z.string().min(1).max(80).refine(v=>Number.isFinite(Date.parse(v)))}).strict().parse(input))
   .handler(async({data,context})=>{
     await requireJourneyAdmin(context);
-    const lead=await readMutationRow(context,()=>context.supabase.from("funnel_submissions").select("id,journey_id,origin_route,city,neighborhood_slug,service_slug,created_at,session_id,utm_source,utm_medium,utm_campaign").eq("id",data.leadId).maybeSingle());
+    const lead=await readMutationRow<LeadAttribution>(context,async()=>await context.supabase.from("funnel_submissions").select("id,journey_id,origin_route,city,neighborhood_slug,service_slug,created_at,session_id,utm_source,utm_medium,utm_campaign").eq("id",data.leadId).maybeSingle());
     if(!lead)throw new Error("Solicitação não encontrada");
     if(isQaEvent(lead))throw new Error("Chamado de teste não pode ser vinculado a uma ordem comercial");
     const linked=await findLeadOrder(context,lead.id);
     if(linked?.id===data.orderId)return {ok:true as const};
     if(linked)throw new Error("Já existe vínculo com outra OS.");
-    const before=await readMutationRow(context,()=>context.supabase.from("ordens_servico").select("id,lead_id,created_at,updated_at,etapas").eq("id",data.orderId).maybeSingle());
+    const before=await readMutationRow<LinkOrderSnapshot>(context,async()=>await context.supabase.from("ordens_servico").select("id,lead_id,created_at,updated_at,etapas").eq("id",data.orderId).maybeSingle());
     if(!before)throw new Error("OS indisponível");
     if(before.lead_id!==null || before.updated_at!==data.expectedUpdatedAt || before.created_at<lead.created_at)throw new Error("OS alterada, já vinculada ou anterior à solicitação. Atualize e selecione novamente.");
     if(!Array.isArray(before.etapas))throw new Error("Histórico incompatível; revise a ordem antes de vincular.");
