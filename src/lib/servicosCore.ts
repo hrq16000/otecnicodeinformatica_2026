@@ -21,7 +21,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     trackingKey: "formatacao",
     metaTitle: "Formatação de PC e Notebook em Curitiba | Windows",
     metaDescription:
-      "Formatação de PC e notebook em Curitiba com backup, Windows original, drivers e programas essenciais. Diagnóstico a partir de R$ 99,99. Atendimento via WhatsApp.",
+      "Formatação de PC e notebook em Curitiba com backup, Windows original, drivers e programas essenciais. Diagnóstico conforme modalidade aprovada. Atendimento via WhatsApp.",
     serviceName: "Formatação de Computador e Notebook",
     serviceDescription:
       "Formatação com backup prévio, Windows 10/11 original, drivers atualizados e programas essenciais, com atendimento em Curitiba e região.",

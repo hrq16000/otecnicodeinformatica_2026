@@ -1,13 +1,13 @@
-import { TEMPO_VISITA_INICIAL_LABEL, VALOR_VISITA_INICIAL_LABEL, TEMPO_VISITA_LABEL, TEMPO_SUPORTE_REMOTO_LABEL, VALOR_SUPORTE_REMOTO_LABEL, REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO, VALOR_COLETA_MINIMO_LABEL } from "@/lib/precosConfig";
+import { TEMPO_VISITA_INICIAL_LABEL, VALOR_VISITA_INICIAL_LABEL, HORARIO_NORMAL_LABEL, TEMPO_SUPORTE_REMOTO_LABEL, VALOR_SUPORTE_REMOTO_LABEL, REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL, POLITICA_DESLOCAMENTO, VALOR_COLETA_MINIMO_LABEL } from "@/lib/precosConfig";
 import { Link } from "@/lib/router-compat";
 import { DollarSign, Check, ArrowRight, Sparkles, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const precos = [
-  { servico: `Visita presencial (até ${TEMPO_VISITA_INICIAL_LABEL}; opção de ${TEMPO_VISITA_LABEL})`, valor: `A partir de ${VALOR_VISITA_INICIAL_LABEL}` },
-  { servico: "Formatação Completa (1h)", valor: "A partir de R$ 168,99" },
-  { servico: "Remoção de Vírus", valor: "A partir de R$ 99,99" },
-  { servico: `Suporte remoto (somente se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL})`, valor: VALOR_SUPORTE_REMOTO_LABEL },
+  { servico: `Atendimento presencial (até ${TEMPO_VISITA_INICIAL_LABEL}, ${HORARIO_NORMAL_LABEL})`, valor: `A partir de ${VALOR_VISITA_INICIAL_LABEL}` },
+  { servico: "Formatação", valor: "Sob orçamento" },
+  { servico: "Remoção de vírus", valor: "Sob orçamento" },
+  { servico: `Suporte remoto (somente se resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL})`, valor: `A partir de ${VALOR_SUPORTE_REMOTO_LABEL}` },
 ];
 
 export const HomePricingBlock = () => {

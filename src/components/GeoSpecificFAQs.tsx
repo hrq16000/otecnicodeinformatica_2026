@@ -1,5 +1,6 @@
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import React from "react";
+import { VALOR_DIAGNOSTICO_LABEL } from "@/lib/precosConfig";
 import {
   Accordion,
   AccordionContent,
@@ -38,7 +39,7 @@ export const bairroFAQs: Record<string, GeoFAQ[]> = {
   "batel": [
     {
       question: "Quanto custa formatação de notebook no Batel?",
-      answer: "A formatação de notebook no Batel parte de R$ 99,99. O valor final depende da complexidade: backup de dados, instalação de programas específicos, etc. atendimento sem compromisso."
+      answer: `Quando aplicável, o diagnóstico parte de ${VALOR_DIAGNOSTICO_LABEL}; não é o preço fechado da formatação. Backup, programas específicos e modalidade influenciam o orçamento, aprovado antes da execução.`
     },
     {
       question: "Atendem residências e apartamentos no Batel?",
@@ -82,7 +83,7 @@ export const bairroFAQs: Record<string, GeoFAQ[]> = {
     },
     {
       question: "Como é definido o valor de atendimento na CIC?",
-      answer: "O diagnóstico parte de R$ 99,99 quando aplicável. O valor final depende do equipamento, da complexidade, da modalidade de atendimento e de eventuais peças, sempre informado antes da execução."
+      answer: `O diagnóstico parte de ${VALOR_DIAGNOSTICO_LABEL} quando aplicável. O valor final depende do equipamento, da complexidade, da modalidade de atendimento e de eventuais peças, sempre informado antes da execução.`
     }
   ],
 
@@ -126,7 +127,7 @@ export const bairroFAQs: Record<string, GeoFAQ[]> = {
     },
     {
       question: "Como é definido o valor do atendimento em Araucária?",
-      answer: "O diagnóstico parte de R$ 99,99 quando aplicável. O valor final depende do equipamento, da complexidade, da modalidade e de eventuais peças, sempre aprovado antes da execução."
+      answer: `O diagnóstico parte de ${VALOR_DIAGNOSTICO_LABEL} quando aplicável. O valor final depende do equipamento, da complexidade, da modalidade e de eventuais peças, sempre aprovado antes da execução.`
     },
     {
       question: "Atendem indústrias em Araucária?",
