@@ -5,9 +5,12 @@ on:
 permissions:
   contents: read
 jobs:
-  editorial-parser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
+  motion-confirmation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -16,14 +19,26 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-visual
+          restore-keys: |
+            playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-webkit
       - run: npm ci --no-audit --no-fund
-      - name: Formatar apenas o parser e novos testes
-        run: |
-          npx --no-install prettier --write scripts/check-editorial-governance.mjs scripts/lib/editorial-registry-source.mjs scripts/__tests__/editorial-registry-source.test.mjs
-          node -e 'const fs=require("node:fs"); for (const f of ["scripts/check-editorial-governance.mjs","scripts/lib/editorial-registry-source.mjs","scripts/__tests__/editorial-registry-source.test.mjs"]) { const b=fs.readFileSync(f).toString("base64"); for(let i=0;i<b.length;i+=1000) console.log("R6_REGISTRY_FORMAT:"+f+":"+i+":"+b.slice(i,i+1000)); }'
-      - name: Revalidar apenas o gate editorial reprovado e o novo contrato
-        run: |
-          npx --no-install vitest run --project scripts scripts/__tests__/editorial-registry-source.test.mjs
-          npm run check:editorial-governance
-          npm run check:promocao-index
-          npm run test:list
+      - run: npx playwright install --with-deps chromium
+      - name: Build SSR do candidato isolado
+        run: npm run build
+      - name: Start single SSR preview and verify readiness
+        run: bash scripts/start-ci-preview.sh
+        env:
+          CI: "true"
+      - name: Reexecutar exclusivamente os três cenários de progresso reprovados
+        run: npx playwright test e2e/visual-reduced-motion.spec.ts --project=chromium --grep "R6: progresso contextual"
+      - name: Upload evidências de regressão visual
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-motion-r6-focal
+          path: test-results
+          if-no-files-found: ignore

@@ -517,7 +517,24 @@ for (const width of widths) {
     await expect(progress).toHaveAttribute("aria-valuenow", "2");
     await back.click();
     await expect(progress).toHaveAttribute("aria-valuenow", "1");
-    await page.keyboard.press("Escape");
+    // A saída com respostas exige confirmação do usuário (contrato F2).
+    // O Playwright descarta dialogs nativos por padrão; testar a recusa e o aceite reais.
+    const refused = page.waitForEvent("dialog");
+    const firstEscape = page.keyboard.press("Escape");
+    const refusal = await refused;
+    expect(refusal.type()).toBe("confirm");
+    expect(refusal.message()).toContain("Fechar a triagem?");
+    await refusal.dismiss();
+    await firstEscape;
+    await expect(modal).toBeVisible();
+
+    const accepted = page.waitForEvent("dialog");
+    const secondEscape = page.keyboard.press("Escape");
+    const confirmation = await accepted;
+    expect(confirmation.type()).toBe("confirm");
+    expect(confirmation.message()).toContain("Fechar a triagem?");
+    await confirmation.accept();
+    await secondEscape;
     await expect(modal).toBeHidden();
     expect(page.url()).toBe(origin);
 
