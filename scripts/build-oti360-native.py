@@ -1,4 +1,4 @@
-"""Create/check the reproducible, portable OTI collector with the web report renderer."""
+"""Create/check the reproducible, frozen portable OTI R2.1 collector."""
 import argparse
 import hashlib
 import io
@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools/oti-diagnostico360"
 PUBLIC = ROOT / "public/diagnostico360/v2"
 NAME = "OTI-Diagnostico360-R2.1"
+# The web editor continues evolving independently. This input is the exact
+# source from the checkpoint that produced the signed-off R2.1 ZIP.
+FROZEN_REPORT = SOURCE / "laudo-r2.1.source.html"
 FILES = (
     "COLETAR-OTI.cmd", "INICIAR-OTI.cmd", "LEIA-ME.md", "OTI-Active.cs",
     "OTI-Advanced.ps1", "OTI-Diagnostico.ps1", "TESTAR-OTI.cmd",
@@ -19,7 +22,7 @@ def build():
     template, count = re.subn(
         r'(<script type="application/json" id="report-data">).*?(</script>)',
         r'\g<1>__OTI_REPORT_JSON__\g<2>',
-        (PUBLIC / "laudo.html").read_text(encoding="utf-8"),
+        FROZEN_REPORT.read_text(encoding="utf-8"),
         flags=re.S,
     )
     if count != 1:

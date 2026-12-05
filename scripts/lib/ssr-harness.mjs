@@ -22,7 +22,15 @@
  *   - Nenhuma lista de rotas é mantida aqui: quem chama informa as rotas, que
  *     vêm sempre das policies/sitemaps reais (FASE 5).
  */
-import { readFileSync, existsSync, mkdirSync, writeFileSync, copyFileSync, readdirSync, statSync } from "node:fs";
+import {
+  readFileSync,
+  existsSync,
+  mkdirSync,
+  writeFileSync,
+  copyFileSync,
+  readdirSync,
+  statSync,
+} from "node:fs";
 import { join, dirname } from "node:path";
 
 export const REASONS = {
@@ -52,13 +60,17 @@ const estado = {
 };
 
 const normalizar = (p) => {
-  const limpo = String(p || "/").split("#")[0].split("?")[0];
+  const limpo = String(p || "/")
+    .split("#")[0]
+    .split("?")[0];
   const sem = limpo.replace(/\/+$/, "");
   return sem === "" ? "/" : sem.startsWith("/") ? sem : `/${sem}`;
 };
 
 const arquivoDaRota = (dist, rota) =>
-  rota === "/" ? join(dist, "index.html") : join(dist, `${rota.replace(/^\//, "")}/index.html`);
+  rota === "/"
+    ? join(dist, "index.html")
+    : join(dist, `${rota.replace(/^\//, "")}/index.html`);
 
 const caminhoManifesto = (dist) => join(dist, "ssr-snapshot-manifest.json");
 
@@ -67,7 +79,11 @@ function lerManifesto(dist) {
   if (!existsSync(f)) return { geradoEm: 0, base: null, rotas: {} };
   try {
     const m = JSON.parse(readFileSync(f, "utf8"));
-    return { geradoEm: m.geradoEm ?? 0, base: m.base ?? null, rotas: m.rotas ?? {} };
+    return {
+      geradoEm: m.geradoEm ?? 0,
+      base: m.base ?? null,
+      rotas: m.rotas ?? {},
+    };
   } catch {
     return { geradoEm: 0, base: null, rotas: {} };
   }
@@ -75,7 +91,10 @@ function lerManifesto(dist) {
 
 function gravarManifesto(dist, manifesto) {
   mkdirSync(dist, { recursive: true });
-  writeFileSync(caminhoManifesto(dist), `${JSON.stringify(manifesto, null, 2)}\n`);
+  writeFileSync(
+    caminhoManifesto(dist),
+    `${JSON.stringify(manifesto, null, 2)}\n`,
+  );
 }
 
 /**
@@ -106,7 +125,12 @@ const ASSINATURA = assinaturaFonte();
 const limparRuidoDev = (html) => html.replace(/\sdata-tsd-source="[^"]*"/g, "");
 
 const fresco = (entrada) =>
-  Boolean(entrada) && entrada.status === 200 && Number.isInteger(entrada.bytes) && entrada.bytes > 0 && entrada.assinatura === ASSINATURA && Date.now() - (entrada.renderizadoEm ?? 0) < TTL_MS;
+  Boolean(entrada) &&
+  entrada.status === 200 &&
+  Number.isInteger(entrada.bytes) &&
+  entrada.bytes > 0 &&
+  entrada.assinatura === ASSINATURA &&
+  Date.now() - (entrada.renderizadoEm ?? 0) < TTL_MS;
 
 async function descobrirBase() {
   if (estado.base !== null) return estado.base;
@@ -149,7 +173,9 @@ export async function prepararSsr(rotas, opcoes = {}) {
   const dist = opcoes.dist || estado.dist;
   estado.dist = dist;
   const alvo = [...new Set((rotas ?? []).map(normalizar))].sort();
-  const manifesto = process.env.SSR_FORCE_REFRESH ? { geradoEm: 0, base: null, rotas: {} } : lerManifesto(dist);
+  const manifesto = process.env.SSR_FORCE_REFRESH
+    ? { geradoEm: 0, base: null, rotas: {} }
+    : lerManifesto(dist);
   estado.manifesto = manifesto;
 
   const pendentes = alvo.filter((r) => {
@@ -188,10 +214,20 @@ export async function prepararSsr(rotas, opcoes = {}) {
         const destino = arquivoDaRota(dist, r.rota);
         mkdirSync(dirname(destino), { recursive: true });
         writeFileSync(destino, r.html);
-        manifesto.rotas[r.rota] = { status: 200, renderizadoEm: Date.now(), assinatura: ASSINATURA, bytes: r.html.length };
+        manifesto.rotas[r.rota] = {
+          status: 200,
+          renderizadoEm: Date.now(),
+          assinatura: ASSINATURA,
+          bytes: r.html.length,
+        };
         estado.renderizadas++;
       } else {
-        manifesto.rotas[r.rota] = { status: r.status, renderizadoEm: Date.now(), assinatura: ASSINATURA, erro: r.erro ?? null };
+        manifesto.rotas[r.rota] = {
+          status: r.status,
+          renderizadoEm: Date.now(),
+          assinatura: ASSINATURA,
+          erro: r.erro ?? null,
+        };
         estado.falhas.push(`${r.rota} → HTTP ${r.status}`);
       }
     }
@@ -200,7 +236,8 @@ export async function prepararSsr(rotas, opcoes = {}) {
   // Se a fonte mudou enquanto renderizávamos (HMR em andamento), os snapshots
   // podem conter conteúdo antigo: marcamos como inválidos para forçar novo render.
   if (assinaturaFonte() !== ASSINATURA) {
-    for (const r of pendentes) if (manifesto.rotas[r]) manifesto.rotas[r].assinatura = -1;
+    for (const r of pendentes)
+      if (manifesto.rotas[r]) manifesto.rotas[r].assinatura = -1;
   }
   manifesto.geradoEm = Date.now();
   gravarManifesto(dist, manifesto);
@@ -212,7 +249,11 @@ export async function prepararSsr(rotas, opcoes = {}) {
 export function copiarEstaticos(dist = estado.dist) {
   if (!existsSync("public")) return;
   mkdirSync(dist, { recursive: true });
-  const arquivos = ["robots.txt", "llms.txt", ...readdirSync("public").filter((n) => /^sitemap.*\.xml$/.test(n))];
+  const arquivos = [
+    "robots.txt",
+    "llms.txt",
+    ...readdirSync("public").filter((n) => /^sitemap.*\.xml$/.test(n)),
+  ];
   for (const f of arquivos) {
     const src = join("public", f);
     if (existsSync(src)) copyFileSync(src, join(dist, f));
@@ -226,20 +267,30 @@ export function copiarEstaticos(dist = estado.dist) {
  */
 export function htmlDaRota(rota, dist = estado.dist) {
   const r = normalizar(rota);
-  const manifesto = dist === estado.dist && estado.manifesto ? estado.manifesto : lerManifesto(dist);
+  const manifesto =
+    dist === estado.dist && estado.manifesto
+      ? estado.manifesto
+      : lerManifesto(dist);
   const entrada = manifesto.rotas?.[r];
   const arquivo = arquivoDaRota(dist, r);
   if (!existsSync(arquivo)) return null;
   // HTML sem proveniência no manifesto é resquício do stack antigo: não confiável.
   if (!fresco(entrada)) return null;
   const html = readFileSync(arquivo, "utf8");
-  return html.length === entrada.bytes && html.includes("</html>") ? html : null;
+  return html.length === entrada.bytes && html.includes("</html>")
+    ? html
+    : null;
 }
 
 /** Status original da navegação, sem seguir redirecionamentos. */
 export function statusDaRota(rota) {
   const entrada = estado.manifesto?.rotas?.[normalizar(rota)];
-  if (!entrada || entrada.assinatura !== ASSINATURA || Date.now() - (entrada.renderizadoEm ?? 0) >= TTL_MS) return null;
+  if (
+    !entrada ||
+    entrada.assinatura !== ASSINATURA ||
+    Date.now() - (entrada.renderizadoEm ?? 0) >= TTL_MS
+  )
+    return null;
   return entrada.status || null;
 }
 

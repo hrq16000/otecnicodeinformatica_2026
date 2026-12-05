@@ -2,7 +2,14 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { htmlDaRota, prepararSsr, ssrBloqueado, resumo, REASONS, assinaturaFonte } from "../lib/ssr-harness.mjs";
+import {
+  htmlDaRota,
+  prepararSsr,
+  ssrBloqueado,
+  resumo,
+  REASONS,
+  assinaturaFonte,
+} from "../lib/ssr-harness.mjs";
 
 /**
  * Fixtures do contrato do harness SSR (Micro-Rodada Local 1.1):
@@ -22,17 +29,39 @@ beforeAll(() => {
     writeFileSync(join(dist, `bairros/${nome}/index.html`), html);
   }
   mkdirSync(join(dist, "bairros/orfao"), { recursive: true });
-  writeFileSync(join(dist, "bairros/orfao/index.html"), "<html><title>legado</title></html>");
+  writeFileSync(
+    join(dist, "bairros/orfao/index.html"),
+    "<html><title>legado</title></html>",
+  );
   writeFileSync(
     join(dist, "ssr-snapshot-manifest.json"),
     JSON.stringify({
       geradoEm: Date.now(),
       base: "http://localhost:8080",
       rotas: {
-        "/bairros/valido": { status: 200, renderizadoEm: Date.now(), assinatura: assinaturaFonte(), bytes: html.length },
-        "/bairros/antigo": { status: 200, renderizadoEm: 0, assinatura: assinaturaFonte(), bytes: html.length },
-        "/bairros/incompleto": { status: 200, renderizadoEm: Date.now(), assinatura: assinaturaFonte() },
-        "/bairros/redirect": { status: 302, renderizadoEm: Date.now(), assinatura: assinaturaFonte(), bytes: html.length },
+        "/bairros/valido": {
+          status: 200,
+          renderizadoEm: Date.now(),
+          assinatura: assinaturaFonte(),
+          bytes: html.length,
+        },
+        "/bairros/antigo": {
+          status: 200,
+          renderizadoEm: 0,
+          assinatura: assinaturaFonte(),
+          bytes: html.length,
+        },
+        "/bairros/incompleto": {
+          status: 200,
+          renderizadoEm: Date.now(),
+          assinatura: assinaturaFonte(),
+        },
+        "/bairros/redirect": {
+          status: 302,
+          renderizadoEm: Date.now(),
+          assinatura: assinaturaFonte(),
+          bytes: html.length,
+        },
       },
     }),
   );
@@ -49,9 +78,12 @@ describe("ssr-harness", () => {
     expect(htmlDaRota("/bairros/orfao", dist)).toBeNull();
   });
 
-  it.each(["antigo", "incompleto", "redirect"])("FAIL: rejeita snapshot %s", (nome) => {
-    expect(htmlDaRota(`/bairros/${nome}`, dist)).toBeNull();
-  });
+  it.each(["antigo", "incompleto", "redirect"])(
+    "FAIL: rejeita snapshot %s",
+    (nome) => {
+      expect(htmlDaRota(`/bairros/${nome}`, dist)).toBeNull();
+    },
+  );
 
   it("FAIL: rota inexistente devolve null (nunca string vazia)", () => {
     expect(htmlDaRota("/bairros/inexistente", dist)).toBeNull();

@@ -8,7 +8,7 @@
 
 ## 04/12/2026 — OTI FILA ZERO / F1 R2 (candidata isolada)
 
-- Código `OTI-FILA-ZERO-F1-R2-20261204`. Integração de cinco pais preservando #617; matriz, SHAs-fonte, conflitos e evidências prévias em `docs/OTI-FILA-ZERO-F1-R2-20261204.md`. Gates do novo SHA são obrigatórios; nenhum merge em main ou publicação.
+- Código `OTI-FILA-ZERO-F1-R2-20261204`. Integração de cinco pais preservando #617; reparos agrupados após unit PASS: Prettier 15 arquivos conforme runner, compatibilidade Nitro tipada, fonte congelada ZIP Windows e scanner Semgrep atualizado sem reduzir regras. Main avançou externamente; somente delta de social proof trazido à candidata; matriz, SHAs-fonte, conflitos e evidências prévias em `docs/OTI-FILA-ZERO-F1-R2-20261204.md`. Gates do novo SHA são obrigatórios; nenhum merge em main ou publicação.
 
 ## 04/12/2026 — Fila Zero F5 R1 operacional
 - **Checkpoint:** `OTI-FILA-ZERO-F5-R1-20261204`; branch `fix/fila-zero-f5-operational`, base #617 `4e00078a42b9914fff0713b84acf82ccabd46f52`.

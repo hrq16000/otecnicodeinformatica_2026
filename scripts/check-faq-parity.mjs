@@ -35,7 +35,12 @@ let pages = 0;
 let questions = 0;
 
 for (const file of files.sort()) {
-  const rel = "/" + path.relative(DIST, file).replace(/index\.html$/, "").replace(/\\/g, "/");
+  const rel =
+    "/" +
+    path
+      .relative(DIST, file)
+      .replace(/index\.html$/, "")
+      .replace(/\\/g, "/");
   const route = rel.replace(/\/$/, "") || "/";
   const result = inspectFaqParity(route, readFileSync(file, "utf8"));
   errors.push(...result.errors);
@@ -50,4 +55,6 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`OK — ${questions} perguntas em ${pages} FAQPage(s) com paridade 1:1 com o conteúdo visível.`);
+console.log(
+  `OK — ${questions} perguntas em ${pages} FAQPage(s) com paridade 1:1 com o conteúdo visível.`,
+);

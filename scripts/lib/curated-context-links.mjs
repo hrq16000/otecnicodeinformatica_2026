@@ -51,7 +51,8 @@ function streamTargets(document) {
     counts.set(target, (counts.get(target) ?? 0) + 1);
   }
   for (const [source, target] of targets) {
-    if (ambiguous.has(source) || counts.get(target) !== 1) targets.delete(source);
+    if (ambiguous.has(source) || counts.get(target) !== 1)
+      targets.delete(source);
   }
   return targets;
 }
@@ -59,7 +60,7 @@ function streamTargets(document) {
 function excluded(node, content, targets, selector = NON_CONTEXTUAL) {
   let inside = false;
   const visited = new Set();
-  for (let current = node; current; ) {
+  for (let current = node; current;) {
     if (visited.has(current) || current.matches(selector)) return true;
     if (
       current.style.display === "none" ||
@@ -86,7 +87,10 @@ export function inspectCuratedContent(html, { pagePath } = {}) {
     const { document } = window;
     const headValues = (selector, attr) =>
       [...document.head.querySelectorAll(selector)].map((node) =>
-        (attr ? node.getAttribute(attr) ?? "" : node.textContent ?? "").trim(),
+        (attr
+          ? (node.getAttribute(attr) ?? "")
+          : (node.textContent ?? "")
+        ).trim(),
       );
     const meta = {
       titles: headValues("title"),
@@ -131,10 +135,18 @@ export function inspectCuratedContent(html, { pagePath } = {}) {
     // Segmentos podem estar fora de main antes do transporte SSR. A relação
     // lógica com o template, e não a posição bruta da div, decide o contexto.
     for (const anchor of document.querySelectorAll("a[href]")) {
-      if (excluded(anchor, content, targets, `${NON_CONTEXTUAL}, .sr-only, .hidden:not([class*=":block"]):not([class*=":flex"]):not([class*=":grid"]):not([class*=":inline"]):not([class*=":table"])`)) continue;
-    // Links dentro de detalhes recolhidos não são destinos contextuais de leitura inicial.
-    const details = anchor.closest("details:not([open])");
-    if (details && !anchor.closest("summary")) continue;
+      if (
+        excluded(
+          anchor,
+          content,
+          targets,
+          `${NON_CONTEXTUAL}, .sr-only, .hidden:not([class*=":block"]):not([class*=":flex"]):not([class*=":grid"]):not([class*=":inline"]):not([class*=":table"])`,
+        )
+      )
+        continue;
+      // Links dentro de detalhes recolhidos não são destinos contextuais de leitura inicial.
+      const details = anchor.closest("details:not([open])");
+      if (details && !anchor.closest("summary")) continue;
       // Um noscript dentro do main não pode inflar o resultado moderno.
       if (anchor.closest("noscript") !== content.closest("noscript")) continue;
       const href = anchor.getAttribute("href") ?? "";

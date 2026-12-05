@@ -88,15 +88,21 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: bash scripts/run-gitleaks-ci.sh
 
-      # 3) Static analysis on JS/TS.
+      # 3) Same diff-aware JS/TS rulesets, pinned supported scanner.
+      # The legacy agent v1 shipped 1.36.0 and swallowed invalid MEDIUM severity.
       - name: Semgrep (OWASP/React rulesets)
-        uses: returntocorp/semgrep-action@v1
-        with:
-          config: >-
+        env:
+          SEMGREP_RULES: >-
             p/owasp-top-ten
             p/javascript
             p/typescript
             p/react
+          SEMGREP_SEND_METRICS: "off"
+        run: |
+          python3 -m venv "$RUNNER_TEMP/oti-semgrep"
+          "$RUNNER_TEMP/oti-semgrep/bin/python" -m pip install 'semgrep==1.187.0'
+          "$RUNNER_TEMP/oti-semgrep/bin/semgrep" --version
+          "$RUNNER_TEMP/oti-semgrep/bin/semgrep" ci --no-suppress-errors --metrics=off
 
       # 4) Guard against regressions in security HTTP headers.
       - name: Verify security headers in public/_headers

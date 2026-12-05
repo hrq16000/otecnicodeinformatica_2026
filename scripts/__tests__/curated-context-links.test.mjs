@@ -137,7 +137,8 @@ test("segmento inserido no main: não conta query como destinos extras", () => {
 });
 
 test("H1 e introdução são do conteúdo, não da navegação ou hidden", () => {
-  const result = inspectCuratedContent(`<header><h1>Menu</h1><p>Menu</p></header>
+  const result =
+    inspectCuratedContent(`<header><h1>Menu</h1><p>Menu</p></header>
   <main><div style="display:none"><h1>Oculto</h1></div>
   <header><h1>Artigo</h1><p>Introdução real</p></header>
   <div id="dup"></div><span id="dup"></span></main>`);

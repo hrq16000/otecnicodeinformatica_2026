@@ -17,7 +17,12 @@
  */
 import { writeFileSync, mkdirSync } from "node:fs";
 import { wave3cUrls } from "./lib/priority-urls.mjs";
-import { resolveSite, searchAnalytics, inspectUrl, dayOffset } from "./lib/gsc-client.mjs";
+import {
+  resolveSite,
+  searchAnalytics,
+  inspectUrl,
+  dayOffset,
+} from "./lib/gsc-client.mjs";
 
 const ALERT = process.argv.includes("--alert");
 mkdirSync("reports", { recursive: true });
@@ -73,9 +78,10 @@ try {
 } catch {
   console.error("[weekly-3c] UNKNOWN GSC_UNAVAILABLE — HTTP independente");
 }
-const delta = (a, b) => a == null || b == null ? null : a - b;
+const delta = (a, b) => (a == null || b == null ? null : a - b);
 const display = (value) => value ?? "—";
-const signed = (value) => value == null ? "—" : `${value >= 0 ? "+" : ""}${value}`;
+const signed = (value) =>
+  value == null ? "—" : `${value >= 0 ? "+" : ""}${value}`;
 
 const rows = [];
 for (const { path, url } of urls) {
@@ -85,25 +91,43 @@ for (const { path, url } of urls) {
   let http = null;
   let redirect = null;
   try {
-    const res = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(15000) });
+    const res = await fetch(url, {
+      redirect: "manual",
+      signal: AbortSignal.timeout(15000),
+    });
     http = res.status;
     redirect = res.headers.get("location");
   } catch {
     http = "HTTP_UNAVAILABLE";
   }
 
-  let index = { verdict: "UNKNOWN", coverageState: null, error: "GSC_UNAVAILABLE" };
+  let index = {
+    verdict: "UNKNOWN",
+    coverageState: null,
+    error: "GSC_UNAVAILABLE",
+  };
   let queries = null;
   if (gscAvailable) {
     try {
       index = await inspectUrl(site, url);
-      if (["ERROR", "UNKNOWN", "VERDICT_UNSPECIFIED"].includes(index.verdict) || index.error) {
-        index = { verdict: "UNKNOWN", coverageState: null, error: "GSC_INSPECTION_UNAVAILABLE" };
+      if (
+        ["ERROR", "UNKNOWN", "VERDICT_UNSPECIFIED"].includes(index.verdict) ||
+        index.error
+      ) {
+        index = {
+          verdict: "UNKNOWN",
+          coverageState: null,
+          error: "GSC_INSPECTION_UNAVAILABLE",
+        };
         sourcePartial = true;
       }
     } catch {
       sourcePartial = true;
-      index = { verdict: "UNKNOWN", coverageState: null, error: "GSC_INSPECTION_UNAVAILABLE" };
+      index = {
+        verdict: "UNKNOWN",
+        coverageState: null,
+        error: "GSC_INSPECTION_UNAVAILABLE",
+      };
     }
     try {
       queries = await queriesFor(url);
@@ -117,21 +141,35 @@ for (const { path, url } of urls) {
     url,
     http,
     redirect,
-    index: { verdict: index.verdict, coverageState: index.coverageState ?? null, error: index.error ?? null },
+    index: {
+      verdict: index.verdict,
+      coverageState: index.coverageState ?? null,
+      error: index.error ?? null,
+    },
     current: a,
     previous: b,
     delta: {
       clicks: delta(a.clicks, b.clicks),
       impressions: delta(a.impressions, b.impressions),
-      ctr: a.ctr != null && b.ctr != null ? Number((a.ctr - b.ctr).toFixed(2)) : null,
-      position: a.position != null && b.position != null ? Number((a.position - b.position).toFixed(1)) : null,
+      ctr:
+        a.ctr != null && b.ctr != null
+          ? Number((a.ctr - b.ctr).toFixed(2))
+          : null,
+      position:
+        a.position != null && b.position != null
+          ? Number((a.position - b.position).toFixed(1))
+          : null,
     },
     queries,
   });
 }
 
 const problems = rows.filter(
-  (r) => r.http !== 200 || (r.index.verdict !== "PASS" && r.index.verdict !== "UNKNOWN") || (r.delta.impressions != null && r.delta.impressions < -0.3 * r.previous.impressions),
+  (r) =>
+    r.http !== 200 ||
+    (r.index.verdict !== "PASS" && r.index.verdict !== "UNKNOWN") ||
+    (r.delta.impressions != null &&
+      r.delta.impressions < -0.3 * r.previous.impressions),
 );
 
 const report = {
@@ -140,8 +178,12 @@ const report = {
   site,
   window: { current, previous },
   totals: {
-    clicks: rows.every((r) => r.current.clicks != null) ? rows.reduce((s, r) => s + r.current.clicks, 0) : null,
-    impressions: rows.every((r) => r.current.impressions != null) ? rows.reduce((s, r) => s + r.current.impressions, 0) : null,
+    clicks: rows.every((r) => r.current.clicks != null)
+      ? rows.reduce((s, r) => s + r.current.clicks, 0)
+      : null,
+    impressions: rows.every((r) => r.current.impressions != null)
+      ? rows.reduce((s, r) => s + r.current.impressions, 0)
+      : null,
   },
   rows,
   problems: problems.map((r) => ({
@@ -173,8 +215,13 @@ const md = [
     r.queries == null
       ? "- consultas desconhecidas (GSC indisponível)"
       : r.queries.length
-      ? r.queries.map((q) => `- ${q.query} — ${q.impressions} impr., ${q.clicks} cliques, pos. ${q.position}`).join("\n")
-      : "- sem consultas com dados reportados na janela",
+        ? r.queries
+            .map(
+              (q) =>
+                `- ${q.query} — ${q.impressions} impr., ${q.clicks} cliques, pos. ${q.position}`,
+            )
+            .join("\n")
+        : "- sem consultas com dados reportados na janela",
   ]),
   "",
   problems.length
@@ -185,4 +232,5 @@ const md = [
 writeFileSync("reports/weekly-3c.md", md);
 
 console.log(md);
-if (ALERT && (problems.length || !gscAvailable || sourcePartial)) process.exit(1);
+if (ALERT && (problems.length || !gscAvailable || sourcePartial))
+  process.exit(1);

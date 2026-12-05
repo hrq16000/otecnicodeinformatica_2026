@@ -14,7 +14,9 @@ import { BASE_URL } from "./lib/site-env.mjs";
 import { resolveRemoteMonitorBase } from "./lib/edge-monitor-inventory.mjs";
 
 const args = process.argv.slice(2);
-const explicitBase = args.find((a) => a.startsWith("--base="))?.slice("--base=".length);
+const explicitBase = args
+  .find((a) => a.startsWith("--base="))
+  ?.slice("--base=".length);
 const envBase = process.env.CHECK_BASE_URL || process.env.SITE_BASE_URL;
 const remoteRequested = explicitBase !== undefined || Boolean(envBase);
 const DIST = path.resolve("dist");
@@ -72,15 +74,26 @@ const reportPath = path.resolve("reports", "soft-404.json");
 
 async function writeReport(error = null) {
   await fs.mkdir(path.dirname(reportPath), { recursive: true });
-  await fs.writeFile(reportPath, JSON.stringify({
-    generated_at: new Date().toISOString(),
-    mode: remoteRequested ? "remote" : "local",
-    checks,
-    status: error?.startsWith("UNKNOWN_HTTP_BASE_") ? "unknown" : error || failures.length ? "failed" : "passed",
-    notes,
-    failures,
-    error,
-  }, null, 2) + "\n");
+  await fs.writeFile(
+    reportPath,
+    JSON.stringify(
+      {
+        generated_at: new Date().toISOString(),
+        mode: remoteRequested ? "remote" : "local",
+        checks,
+        status: error?.startsWith("UNKNOWN_HTTP_BASE_")
+          ? "unknown"
+          : error || failures.length
+            ? "failed"
+            : "passed",
+        notes,
+        failures,
+        error,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
 }
 
 function assert(cond, msg) {
@@ -110,26 +123,45 @@ async function get(base, url, { redirect = "manual" } = {}) {
 
 async function main() {
   let server;
-  let base = resolveRemoteMonitorBase({ explicit: explicitBase, envBase, configured: BASE_URL });
+  let base = resolveRemoteMonitorBase({
+    explicit: explicitBase,
+    envBase,
+    configured: BASE_URL,
+  });
   let manifest;
   if (base) {
     // O monitor remoto deve usar as mesmas fontes do manifesto estático,
     // sem depender do artefato legado que não existe no build SSR/Nitro.
-    manifest = { curated: [...CURATED_PATHS].sort(), redirects: await readRedirectMatrix() };
-    notes.push(`HTTP remoto em ${base}; inventário curado e matriz de aliases do repositório`);
+    manifest = {
+      curated: [...CURATED_PATHS].sort(),
+      redirects: await readRedirectMatrix(),
+    };
+    notes.push(
+      `HTTP remoto em ${base}; inventário curado e matriz de aliases do repositório`,
+    );
   } else {
-    manifest = JSON.parse(await fs.readFile(path.join(DIST, "route-manifest.json"), "utf8"));
+    manifest = JSON.parse(
+      await fs.readFile(path.join(DIST, "route-manifest.json"), "utf8"),
+    );
     server = await createServer({ distDir: DIST });
     await new Promise((r) => server.listen(PORT, r));
     base = `http://localhost:${PORT}`;
     notes.push(`servidor local de paridade em ${base}`);
   }
 
-  if (!Array.isArray(manifest.curated) || !manifest.curated.length ||
-      !Array.isArray(manifest.redirects) || !manifest.redirects.length) {
-    throw new Error("Inventário curado ou matriz de aliases vazia: gate bloqueado.");
+  if (
+    !Array.isArray(manifest.curated) ||
+    !manifest.curated.length ||
+    !Array.isArray(manifest.redirects) ||
+    !manifest.redirects.length
+  ) {
+    throw new Error(
+      "Inventário curado ou matriz de aliases vazia: gate bloqueado.",
+    );
   }
-  notes.push(`${manifest.curated.length} rotas curadas, ${manifest.redirects.length} aliases`);
+  notes.push(
+    `${manifest.curated.length} rotas curadas, ${manifest.redirects.length} aliases`,
+  );
 
   // Teste 1 — URLs indexáveis do manifesto curado.
   for (const p of manifest.curated) {
@@ -144,10 +176,16 @@ async function main() {
       r.status === 301 || r.status === 308,
       `[alias] ${rule.from} → ${r.status} (esperado 301/308)`,
     );
-    assert(r.location === rule.to, `[alias] ${rule.from} → Location ${r.location} (esperado ${rule.to})`);
+    assert(
+      r.location === rule.to,
+      `[alias] ${rule.from} → Location ${r.location} (esperado ${rule.to})`,
+    );
     if (r.location === rule.to) {
       const hop = await get(base, r.location);
-      assert(hop.status === 200, `[alias] destino ${r.location} → ${hop.status} (esperado 200, salto único)`);
+      assert(
+        hop.status === 200,
+        `[alias] destino ${r.location} → ${hop.status} (esperado 200, salto único)`,
+      );
     }
   }
 
@@ -160,22 +198,46 @@ async function main() {
   // Teste 4 — Conteúdo da resposta 404.
   const home = await get(base, "/");
   const nf = await get(base, "/rota-inexistente-001");
-  assert(/Página não encontrada/i.test(nf.body), "[404-body] falta o texto 'Página não encontrada'");
-  assert(/noindex,\s*nofollow/i.test(nf.body), "[404-body] falta meta robots noindex, nofollow");
-  assert(!/rel=["']canonical["']/i.test(nf.body), "[404-body] resposta 404 não pode emitir canonical");
-  assert(!/application\/ld\+json/i.test(nf.body), "[404-body] resposta 404 não pode emitir JSON-LD");
+  assert(
+    /Página não encontrada/i.test(nf.body),
+    "[404-body] falta o texto 'Página não encontrada'",
+  );
+  assert(
+    /noindex,\s*nofollow/i.test(nf.body),
+    "[404-body] falta meta robots noindex, nofollow",
+  );
+  assert(
+    !/rel=["']canonical["']/i.test(nf.body),
+    "[404-body] resposta 404 não pode emitir canonical",
+  );
+  assert(
+    !/application\/ld\+json/i.test(nf.body),
+    "[404-body] resposta 404 não pode emitir JSON-LD",
+  );
   assert(
     !/Técnico de Informática em Curitiba<\/h1>/i.test(nf.body),
     "[404-body] resposta 404 não pode reusar o H1 da home",
   );
-  assert(normalize(nf.body) !== normalize(home.body), "[404-body] hash normalizado igual ao da home");
+  assert(
+    normalize(nf.body) !== normalize(home.body),
+    "[404-body] hash normalizado igual ao da home",
+  );
 
   // Teste 5 — Query strings.
   const utmInvalid = await get(base, "/rota-inexistente-001?utm_source=teste");
-  assert(utmInvalid.status === 404, `[utm] rota inválida com UTM → ${utmInvalid.status} (esperado 404)`);
+  assert(
+    utmInvalid.status === 404,
+    `[utm] rota inválida com UTM → ${utmInvalid.status} (esperado 404)`,
+  );
   const utmValid = await get(base, "/servicos?utm_source=teste");
-  assert(utmValid.status === 200, `[utm] /servicos?utm_source=teste → ${utmValid.status} (esperado 200)`);
-  const aliasUtm = await get(base, `${manifest.redirects[0].from}?utm_source=teste`);
+  assert(
+    utmValid.status === 200,
+    `[utm] /servicos?utm_source=teste → ${utmValid.status} (esperado 200)`,
+  );
+  const aliasUtm = await get(
+    base,
+    `${manifest.redirects[0].from}?utm_source=teste`,
+  );
   assert(
     (aliasUtm.location || "").includes("utm_source=teste"),
     "[utm] alias deve preservar a query string de campanha",
@@ -184,13 +246,24 @@ async function main() {
   // Teste 5b — Combinações de query string em rota válida e inválida.
   for (const qs of QUERY_COMBOS) {
     const ok = await get(base, `/servicos${qs}`);
-    assert(ok.status === 200, `[qs] /servicos${qs} → ${ok.status} (esperado 200)`);
+    assert(
+      ok.status === 200,
+      `[qs] /servicos${qs} → ${ok.status} (esperado 200)`,
+    );
     const bad = await get(base, `/rota-inexistente-001${qs}`);
-    assert(bad.status === 404, `[qs] /rota-inexistente-001${qs} → ${bad.status} (esperado 404)`);
+    assert(
+      bad.status === 404,
+      `[qs] /rota-inexistente-001${qs} → ${bad.status} (esperado 404)`,
+    );
   }
 
   // Teste 6 — Assets.
-  for (const asset of ["/robots.txt", "/sitemap-index.xml", "/logo.webp", "/manifest.json"]) {
+  for (const asset of [
+    "/robots.txt",
+    "/sitemap-index.xml",
+    "/logo.webp",
+    "/manifest.json",
+  ]) {
     const r = await get(base, asset);
     assert(r.status === 200, `[asset] ${asset} → ${r.status} (esperado 200)`);
   }
@@ -210,7 +283,9 @@ async function main() {
     failures.forEach((f) => console.error(`  - ${f}`));
     process.exit(1);
   }
-  console.log("✔ URLs válidas 200, aliases 301 de salto único, URLs inválidas 404 sem conteúdo da home.");
+  console.log(
+    "✔ URLs válidas 200, aliases 301 de salto único, URLs inválidas 404 sem conteúdo da home.",
+  );
 }
 
 main().catch(async (err) => {
@@ -218,7 +293,10 @@ main().catch(async (err) => {
   try {
     await writeReport(String(err?.message ?? err));
   } catch (reportError) {
-    console.error("[check-soft-404] falha ao registrar relatório:", reportError);
+    console.error(
+      "[check-soft-404] falha ao registrar relatório:",
+      reportError,
+    );
   }
   process.exit(1);
 });

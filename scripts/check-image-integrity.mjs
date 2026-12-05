@@ -15,17 +15,28 @@
  * Uso: node scripts/check-image-integrity.mjs [dist] [--strict]
  * Saída: reports/image-integrity.json
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { BASE_URL, SITE_CONFIGURED } from "./lib/site-env.mjs";
 
-const DIST = path.resolve(process.argv[2]?.startsWith("--") ? "dist" : process.argv[2] || "dist");
+const DIST = path.resolve(
+  process.argv[2]?.startsWith("--") ? "dist" : process.argv[2] || "dist",
+);
 const STRICT = process.argv.includes("--strict");
 const MIN_BYTES = 12_000;
 const RASTER = /\.(jpe?g|png|webp|avif)$/i;
-const AI_NAME = /\b(ai[-_]?gen|generated[-_]?ai|midjourney|dalle|dall-e|stable[-_]?diffusion|firefly|sdxl|ia[-_]?gerad)/i;
-const AI_EXIF = /(midjourney|dall[·.]?e|openai|stable diffusion|automatic1111|comfyui|adobe firefly|leonardo\.ai|ideogram|flux\.1|imagen)/i;
+const AI_NAME =
+  /\b(ai[-_]?gen|generated[-_]?ai|midjourney|dalle|dall-e|stable[-_]?diffusion|firefly|sdxl|ia[-_]?gerad)/i;
+const AI_EXIF =
+  /(midjourney|dall[·.]?e|openai|stable diffusion|automatic1111|comfyui|adobe firefly|leonardo\.ai|ideogram|flux\.1|imagen)/i;
 
 if (!existsSync(DIST)) {
   console.error(`BLOQUEADO: ${DIST} não existe — rode "npm run build" antes.`);
@@ -43,7 +54,10 @@ function exifText(buf) {
     if (marker === 0xe1) {
       const seg = buf.subarray(off + 4, off + 2 + size);
       // Apenas ASCII legível: suficiente para detectar assinatura de gerador.
-      return seg.toString("latin1").replace(/[^\x20-\x7e]+/g, " ").trim();
+      return seg
+        .toString("latin1")
+        .replace(/[^\x20-\x7e]+/g, " ")
+        .trim();
     }
     if (marker === 0xda) break; // início dos dados comprimidos
     off += 2 + size;
@@ -75,13 +89,21 @@ const paginas = [];
 
 for (const file of htmlFiles.sort()) {
   const html = readFileSync(file, "utf8");
-  const robots = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] ?? "";
+  const robots =
+    html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] ?? "";
   if (/noindex/i.test(robots)) continue;
   const route =
-    ("/" + path.relative(DIST, file).replace(/index\.html$/, "").replace(/\\/g, "/")).replace(/\/$/, "") || "/";
+    (
+      "/" +
+      path
+        .relative(DIST, file)
+        .replace(/index\.html$/, "")
+        .replace(/\\/g, "/")
+    ).replace(/\/$/, "") || "/";
 
   const srcs = new Set();
-  for (const m of html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/gi)) srcs.add(m[1]);
+  for (const m of html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/gi))
+    srcs.add(m[1]);
   for (const m of html.matchAll(/<source\b[^>]*?\ssrcset="([^"]+)"/gi))
     m[1].split(",").forEach((p) => srcs.add(p.trim().split(/\s+/)[0]));
 
@@ -105,7 +127,10 @@ for (const file of htmlFiles.sort()) {
     if (!RASTER.test(rel) || seen.has(rel)) continue;
     seen.add(rel);
     // dist/ (snapshots SSR) e dist/client/ (assets do build TanStack Start).
-    const abs = [path.join(DIST, rel), path.join(DIST, "client", rel)].find((p) => existsSync(p)) ?? path.join(DIST, rel);
+    const abs =
+      [path.join(DIST, rel), path.join(DIST, "client", rel)].find((p) =>
+        existsSync(p),
+      ) ?? path.join(DIST, rel);
     if (!existsSync(abs)) {
       errors.push(`${route}: imagem ausente no build → ${src}`);
       continue;
@@ -127,7 +152,13 @@ for (const file of htmlFiles.sort()) {
     const sig = blockSignature(buf);
     byHash.set(hash, new Set([...(byHash.get(hash) ?? []), rel]));
     bySignature.set(sig, new Set([...(bySignature.get(sig) ?? []), rel]));
-    imagens.push({ src: rel, bytes: buf.length, hash, sig, exif: Boolean(exif) });
+    imagens.push({
+      src: rel,
+      bytes: buf.length,
+      hash,
+      sig,
+      exif: Boolean(exif),
+    });
   }
   paginas.push({ route, total: imagens.length, imagens });
 }
@@ -135,16 +166,23 @@ for (const file of htmlFiles.sort()) {
 // Reuso relevante = ARQUIVOS diferentes com o mesmo conteúdo (cópia duplicada).
 // A mesma foto aparecer em listagem + página do post não é duplicidade.
 for (const [hash, files] of byHash) {
-  if (files.size > 1) warnings.push(`arquivo duplicado (${hash}): ${[...files].join(" · ")}`);
+  if (files.size > 1)
+    warnings.push(`arquivo duplicado (${hash}): ${[...files].join(" · ")}`);
 }
 // Cobertura fotográfica: página indexável cujo único "conteúdo visual" é a marca.
 const BRAND = /\/(logo|og-|favicon)/i;
 for (const p of paginas) {
   const reais = p.imagens.filter((i) => !BRAND.test(i.src));
-  if (!reais.length) warnings.push(`${p.route}: sem foto real (apenas marca) — priorizar na próxima onda`);
+  if (!reais.length)
+    warnings.push(
+      `${p.route}: sem foto real (apenas marca) — priorizar na próxima onda`,
+    );
 }
 for (const [sig, files] of bySignature) {
-  if (files.size > 1) warnings.push(`baixa originalidade (assinatura ${sig}): ${[...files].join(" · ")}`);
+  if (files.size > 1)
+    warnings.push(
+      `baixa originalidade (assinatura ${sig}): ${[...files].join(" · ")}`,
+    );
 }
 
 const relatorio = {
@@ -154,7 +192,9 @@ const relatorio = {
   paginas: paginas.length,
   imagens: paginas.reduce((n, p) => n + p.total, 0),
   unicas: byHash.size,
-  semFotoReal: paginas.filter((p) => p.imagens.every((i) => /\/(logo|og-|favicon)/i.test(i.src))).map((p) => p.route),
+  semFotoReal: paginas
+    .filter((p) => p.imagens.every((i) => /\/(logo|og-|favicon)/i.test(i.src)))
+    .map((p) => p.route),
   semImagem: paginas.filter((p) => p.total === 0).map((p) => p.route),
   errors,
   warnings,
@@ -162,13 +202,18 @@ const relatorio = {
 };
 
 mkdirSync("reports", { recursive: true });
-writeFileSync("reports/image-integrity.json", `${JSON.stringify(relatorio, null, 2)}\n`);
+writeFileSync(
+  "reports/image-integrity.json",
+  `${JSON.stringify(relatorio, null, 2)}\n`,
+);
 
 console.log(
   `Imagens: ${relatorio.imagens} referências · ${relatorio.unicas} únicas em ${relatorio.paginas} páginas indexáveis`,
 );
 if (relatorio.semImagem.length)
-  console.log(`Páginas indexáveis sem imagem: ${relatorio.semImagem.length} → ${relatorio.semImagem.slice(0, 10).join(", ")}`);
+  console.log(
+    `Páginas indexáveis sem imagem: ${relatorio.semImagem.length} → ${relatorio.semImagem.slice(0, 10).join(", ")}`,
+  );
 for (const w of warnings.slice(0, 20)) console.log(`  ⚠ ${w}`);
 
 if (errors.length) {
@@ -177,7 +222,9 @@ if (errors.length) {
   process.exit(1);
 }
 if (STRICT && warnings.length) {
-  console.error(`\n✖ modo --strict: ${warnings.length} alerta(s) tratados como erro.`);
+  console.error(
+    `\n✖ modo --strict: ${warnings.length} alerta(s) tratados como erro.`,
+  );
   process.exit(1);
 }
 console.log("✔ Nenhuma imagem de IA, ausente ou bloqueante.");

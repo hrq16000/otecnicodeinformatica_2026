@@ -39,9 +39,19 @@ export const TARGET_QUERIES = [
 ];
 
 const LOCAL_HINTS = [
-  "curitiba", "colombo", "pinhais", "araucaria", "araucária", "campo largo",
-  "são josé dos pinhais", "sao jose dos pinhais", "fazenda rio grande",
-  "piraquara", "quatro barras", "almirante tamandaré", "perto de mim",
+  "curitiba",
+  "colombo",
+  "pinhais",
+  "araucaria",
+  "araucária",
+  "campo largo",
+  "são josé dos pinhais",
+  "sao jose dos pinhais",
+  "fazenda rio grande",
+  "piraquara",
+  "quatro barras",
+  "almirante tamandaré",
+  "perto de mim",
 ];
 const isLocal = (q) => LOCAL_HINTS.some((h) => q.toLowerCase().includes(h));
 
@@ -84,7 +94,10 @@ try {
     drops: null,
     rows: [],
   };
-  writeFileSync("reports/rank-tracking.json", JSON.stringify(unavailable, null, 2));
+  writeFileSync(
+    "reports/rank-tracking.json",
+    JSON.stringify(unavailable, null, 2),
+  );
   writeFileSync(
     "reports/rank-tracking.md",
     "# Rank tracking local\n\nGSC indisponível: métricas desconhecidas; não indica falha do portal nem tráfego zero. Baseline preservado.\n",
@@ -104,7 +117,10 @@ const rows = [...now.values()]
       position: round(r.position),
       positionWow: past?.position ? round(past.position - r.position) : null, // + = subiu
       impressions: r.impressions,
-      impressionsWow: r.impressions == null || past?.impressions == null ? null : r.impressions - past.impressions,
+      impressionsWow:
+        r.impressions == null || past?.impressions == null
+          ? null
+          : r.impressions - past.impressions,
       clicks: r.clicks,
       ctr: r.ctr == null ? null : round(r.ctr * 100, 2),
       target: TARGET_QUERIES.includes(r.keys[0].toLowerCase()),
@@ -116,11 +132,17 @@ const missingTargets = TARGET_QUERIES.filter(
   (q) => !rows.some((r) => r.query.toLowerCase() === q),
 );
 
-const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, "utf8")) : null;
-const prevBaseline = new Map((baseline?.rows ?? []).map((r) => [`${r.query}||${r.url}`, r]));
+const baseline = existsSync(BASELINE)
+  ? JSON.parse(readFileSync(BASELINE, "utf8"))
+  : null;
+const prevBaseline = new Map(
+  (baseline?.rows ?? []).map((r) => [`${r.query}||${r.url}`, r]),
+);
 const drops = rows.filter((r) => {
   const b = prevBaseline.get(`${r.query}||${r.url}`);
-  return b?.position != null && r.position != null && r.position - b.position >= 3;
+  return (
+    b?.position != null && r.position != null && r.position - b.position >= 3
+  );
 });
 
 const report = {
@@ -162,7 +184,9 @@ writeFileSync(
   ].join("\n"),
 );
 
-console.log(`✔ reports/rank-tracking.md gerado (${rows.length} pares consulta×URL, ${drops.length} queda(s)).`);
+console.log(
+  `✔ reports/rank-tracking.md gerado (${rows.length} pares consulta×URL, ${drops.length} queda(s)).`,
+);
 
 if (SAVE || !baseline) {
   writeFileSync(BASELINE, JSON.stringify(report, null, 2));

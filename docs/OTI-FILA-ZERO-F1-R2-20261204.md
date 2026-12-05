@@ -58,3 +58,11 @@ Todas as PRs ainda abertas permanecem abertas. Não confundir ancestralidade com
 - F5 CI 47459354965: unit/build/E2E SSR/serviços PASS, Lighthouse mobile reprovado.
 - Confirmar gates novos (typecheck, unit/integration/Node, build, Quality, SSR, e2e, LH, Windows, segurança/SEO). Sem relaxar budgets e sem publicar.
 - #383: medição consolidada, corrigir causas de qualquer regressão. #590: validar staging autorizado sem aplicar em prod. #561/#567 interfaces visuais coordenadas com F3; #483 bloqueio externo Lovable fora desta operação.
+
+### Validação da primeira árvore consolidada e reparos
+
+- SHA `ec5defea7c3226c1d676e9d4ee61ec429b5cf3ea`: unit/integration/Node aprovados no job 145497815279. Typecheck job 145497815007 apontou somente a opção compatibilityDate (wrapper estreito). Corrigir todo objeto Nitro por assignment estrutural preservando runtime/data. Quality job 145497814363: 15 arquivos exclusivamente Prettier; diff exato fornecido pelo runner isolado 47464614010/job 145498209282, sem reduzir qualquer critério.
+- Windows job 145497814362: ZIP R2.1 stale por editor web R2 atualizado. Preservar ZIP e checksum originais; congelar a fonte R2.1 exata de #617 (blob bcc28d95a12c903c946982dde36d144940167973) em tools/oti-diagnostico360/laudo-r2.1.source.html e manter o check de reprodução integral (sem ler o ZIP como fonte). Editor web continua na versão F5.
+- Security job 145497814975: scanner legado 1.36.0 abortou com invalid rule severity MEDIUM sem falhar seu passo; substituir pelo release oficial 1.187.0 (GitHub semgrep/semgrep tag v1.187.0), mesmos quatro rulesets, diff-aware ci, --no-suppress-errors. Gate público Supabase e Security Recurring 145497852990 permanecem bloqueados por configuração externa ausente; testes de OS 8/8 e mocks de gate 3/3 aprovados. Nenhum ajuste de credencial/migration.
+- Durante a operação, main avançou externamente para 0d8395a20746197a917fbae81b9693d70c44c4ae (duas alterações social-proof, ambos blobs da candidata idênticos à base antiga). Integrar somente de main para a candidata, não para main. Nenhum workflow de publicação por push foi disparado pela branch integradora.
+- A branch de formatação isolada não é parte da candidata e não tem PR/deploy; foi utilizada só para ler o resultado do Prettier.
