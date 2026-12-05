@@ -1,0 +1,43 @@
+name: OTI R4 — validação isolada SQL e formatação focal
+on:
+  push:
+    branches: [integration/oti-fila-zero-security-r4-20261205]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: synthetic_fixture_only
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Executar migrations e provas no contêiner descartável
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/tests/r4_synthetic_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
+  format-focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Gerar correção exata do Prettier (não escrever no GitHub)
+        run: |
+          npx --no-install prettier --write scripts/__tests__/editorial-promotion-evidence.test.mjs scripts/check-editorial-technical-review.mjs scripts/check-promocao-index.mjs scripts/lib/editorial-promotion-evidence.mjs
+          npx --no-install prettier --check scripts/__tests__/editorial-promotion-evidence.test.mjs scripts/check-editorial-technical-review.mjs scripts/check-promocao-index.mjs scripts/lib/editorial-promotion-evidence.mjs
+          git diff -- scripts/__tests__/editorial-promotion-evidence.test.mjs scripts/check-editorial-technical-review.mjs scripts/check-promocao-index.mjs scripts/lib/editorial-promotion-evidence.mjs
