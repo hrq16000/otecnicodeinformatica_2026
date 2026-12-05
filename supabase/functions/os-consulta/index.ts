@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import type { OsSecurityDatabase } from "../_shared/osSecurityDatabase.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { normalizePhone, sha256, signOsToken, verifyOsTokenClaims } from "../_shared/osToken.ts";
 
@@ -52,7 +53,7 @@ Deno.serve(async (req) => {
   const session = await verifyOsTokenClaims(payload.sessionToken, "session");
   let verificado = false;
 
-  const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+  const supabase = createClient<OsSecurityDatabase>(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
 
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||

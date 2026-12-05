@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import type { OsSecurityDatabase } from "../_shared/osSecurityDatabase.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { normalizePhone, sha256, signOsToken, verifyOsTokenClaims } from "../_shared/osToken.ts";
 import { generateOsCode, confirmOsCode } from "../_shared/osVerification.ts";
@@ -38,7 +39,7 @@ const hashCode = (id: string, codigo: string) => sha256(`code:${id}:${codigo}`);
 async function requireAdmin(req: Request): Promise<{ id: string; email: string | null } | null> {
   const authorization = req.headers.get("Authorization") ?? "";
   if (!authorization.toLowerCase().startsWith("bearer ")) return null;
-  const client = createClient(SUPABASE_URL, ANON_KEY, {
+  const client = createClient<OsSecurityDatabase>(SUPABASE_URL, ANON_KEY, {
     auth: { persistSession: false },
     global: { headers: { Authorization: authorization } },
   });
@@ -69,7 +70,7 @@ Deno.serve(async (req) => {
   if (payload.action !== undefined && !["request", "issue", "verify", "revoke"].includes(String(payload.action))) return json({ error: "invalid_action" }, 400);
   const action =
     payload.action === "revoke" ? "revoke" : payload.action === "verify" ? "verify" : payload.action === "issue" ? "issue" : "request";
-  const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+  const supabase = createClient<OsSecurityDatabase>(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
 
   // The bearer session can revoke only its own cryptographically bound registry row.
   if (action === "revoke") {
@@ -191,15 +192,16 @@ Deno.serve(async (req) => {
     return invalidCode();
   }
 
+  const expectedHash = registro.code_hash;
   const esperado = await hashCode(registro.id, codigo);
   const sid = crypto.randomUUID();
   // Fail before consumption if the token cannot be signed.
-  const matching = esperado === registro.code_hash;
+  const matching = esperado === expectedHash;
   const sessionToken = matching ? await signOsToken(telefone, "session", 30 * 60, sid) : null;
   const result = await confirmOsCode(matching, registro.attempts ?? 0, MAX_ATTEMPTS, async (accepted, nextAttempts) => {
     if (accepted) {
       const { data: consumed, error } = await supabase.rpc("consume_os_code_r5", {
-        p_id: registro.id, p_expected_hash: registro.code_hash,
+        p_id: registro.id, p_expected_hash: expectedHash,
         p_expected_attempts: registro.attempts, p_expected_expiry: registro.expires_at, p_sid: sid,
       });
       if (error || typeof consumed !== "boolean") throw new Error("verification_write_failed");
@@ -208,7 +210,7 @@ Deno.serve(async (req) => {
     const patch = { attempts: nextAttempts };
     let query = supabase.from("os_verification_codes").update(patch)
       .eq("id", registro.id)
-      .eq("code_hash", registro.code_hash)
+      .eq("code_hash", expectedHash)
       .eq("expires_at", registro.expires_at)
       .gt("expires_at", new Date().toISOString())
       .is("consumed_at", null);

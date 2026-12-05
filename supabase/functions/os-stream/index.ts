@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import type { OsSecurityDatabase } from "../_shared/osSecurityDatabase.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { verifyOsTokenClaims } from "../_shared/osToken.ts";
 
@@ -32,7 +33,7 @@ Deno.serve(async (req) => {
     });
   }
 
-  const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+  const supabase = createClient<OsSecurityDatabase>(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
   const telefone = claims.tel;
   const encoder = new TextEncoder();
   const sessionActive = async () => {

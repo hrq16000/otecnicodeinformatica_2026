@@ -1,4 +1,4 @@
-name: OTI — validação isolada SQL R4/R5
+name: OTI — validação isolada SQL/Edge R4–R6
 on:
   push:
     branches: [integration/oti-fila-zero-security-r4-20261205]
@@ -25,7 +25,7 @@ jobs:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/migrations/20261205031000_f1_os_revocable_sessions.sql supabase/tests/r4_synthetic_assertions.sql supabase/tests/r4_session_assertions.sql supabase/migrations/20261205032000_f1_os_lookup_atomic_limit.sql supabase/tests/r4_lookup_limit_assertions.sql supabase/tests/r5_code_setup.sql supabase/migrations/20261205033000_f1_os_code_atomic.sql supabase/tests/r5_code_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
+          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/migrations/20261205031000_f1_os_revocable_sessions.sql supabase/tests/r4_synthetic_assertions.sql supabase/tests/r4_session_assertions.sql supabase/migrations/20261205032000_f1_os_lookup_atomic_limit.sql supabase/tests/r4_lookup_limit_assertions.sql supabase/tests/r5_code_setup.sql supabase/migrations/20260813022059_789d7b7c-c8e2-4593-b019-ed27e9c7f911.sql supabase/tests/r6_versioned_audit_setup.sql supabase/migrations/20261205033000_f1_os_code_atomic.sql supabase/tests/r5_code_assertions.sql supabase/tests/r6_schema_contract_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
       - name: Provar orçamento sob 16 transações concorrentes
         env:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
@@ -109,3 +109,21 @@ jobs:
           node scripts/check-security-regressions.mjs
           bun scripts/check-rls-migrations.ts
           bunx vitest run --project unit src/__tests__/security-os-codigo.test.ts
+  edge-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Compilar funções Edge contra contrato SQL proposto
+        run: |
+          deno check supabase/functions/os-codigo/index.ts supabase/functions/os-consulta/index.ts supabase/functions/os-stream/index.ts
+      - name: Inventariar DDL versionado das dependências (somente nomes)
+        run: |
+          set -euo pipefail
+          for object in os_verification_codes os_lookup_attempts ordens_servico admin_audit_log user_roles; do
+            printf '\n%s:\n' "$object"
+            git grep -ilE "create[[:space:]]+table[[:space:]]+(if[[:space:]]+not[[:space:]]+exists[[:space:]]+)?(public\\.)?${object}[[:space:](]" -- supabase/migrations || echo 'DDL base não encontrado no histórico versionado atual'
+          done
