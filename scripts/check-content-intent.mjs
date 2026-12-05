@@ -36,7 +36,7 @@ for (const arquivo of [
   "src/data/blogSupplementalPosts.tsx",
 ]) {
   const src = read(arquivo);
-  const entradas = [...src.matchAll(/^  "([a-z0-9-]+)":\s*\{/gm)];
+  const entradas = [...src.matchAll(/^ {2}"([a-z0-9-]+)":\s*\{/gm)];
   for (let i = 0; i < entradas.length; i++) {
     const { index: inicio } = entradas[i];
     const fim = entradas[i + 1]?.index ?? src.indexOf("\n};", inicio);
