@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { createHash, createHmac, webcrypto } from "node:crypto";
+import { transpileModule, ModuleKind, ScriptTarget } from "typescript";
 import { runInNewContext } from "node:vm";
 import { confirmOsCode, generateOsCode } from "../../supabase/functions/_shared/osVerification";
 import { isCompleteOperationalRead, readOperationalPages, slaCompliance } from "@/lib/admin/operationalSnapshot";
@@ -97,5 +98,40 @@ describe("painel operacional paginado e recibo histórico", () => {
     expect(events).toMatchObject([{ titulo: "Etapa registrada: Em reparo", status: "registrada", em: at }, { titulo: "Resposta do atendimento", nota: "Resposta QA", status: "registrada", em: at }]);
     expect(osHistoryProgress(events)).toBeNull();
     expect(osHistoryProgress([...events, ...normalizeOsHistory([{ titulo: "A", status: "concluida" }, { titulo: "B", status: "pendente" }])])).toBe(50);
+  });
+});
+
+describe("tokens OS — criptografia e fronteiras de escopo no código edge real", () => {
+  it("verifica sessão, autentica stream opaco v2, rejeita legado, adulteração e expiração", async () => {
+    const source = readFileSync("supabase/functions/_shared/osToken.ts", "utf8");
+    const moduleExports: Record<string, unknown> = {};
+    const secret = "synthetic-only-no-production-key";
+    const js = transpileModule(source, { compilerOptions: { module: ModuleKind.CommonJS, target: ScriptTarget.ES2022 } }).outputText;
+    runInNewContext(js, { exports: moduleExports, Deno: { env: { get: () => secret } }, crypto: webcrypto, TextEncoder, TextDecoder, atob, btoa });
+    const sign = moduleExports.signOsToken as (tel: string, scope: "stream" | "session", ttl: number) => Promise<string>;
+    const verify = moduleExports.verifyOsToken as (token: unknown, scope: "stream" | "session") => Promise<string | null>;
+    const phone = "41990000000";
+    const stream = await sign(phone, "stream", 30);
+    const session = await sign(phone, "session", 30);
+    expect(stream).toMatch(/^v2\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/);
+    expect(Buffer.from(stream.split(".")[2], "base64url").includes(Buffer.from(phone))).toBe(false);
+    expect(await verify(stream, "stream")).toBe(phone);
+    expect(await verify(session, "session")).toBe(phone);
+    expect(await verify(stream, "session")).toBeNull();
+    const legacyBody = Buffer.from(JSON.stringify({ tel: phone, scope: "stream", exp: Date.now() + 30_000 })).toString("base64url");
+    const legacy = legacyBody + "." + createHmac("sha256", secret).update(legacyBody).digest("base64url");
+    expect(await verify(legacy, "stream")).toBeNull();
+    const [version, iv, cipher] = stream.split(".");
+    const tampered = version + "." + iv + "." + (cipher[0] === "A" ? "B" : "A") + cipher.slice(1);
+    expect(await verify(tampered, "stream")).toBeNull();
+    expect(await verify(await sign(phone, "stream", -1), "stream")).toBeNull();
+  });
+  it("emissão não revela código se a auditoria ou a confirmação de concorrência falham", () => {
+    const source = readFileSync("supabase/functions/os-codigo/index.ts", "utf8");
+    expect(source).toContain('.eq("expires_at", current.expires_at)');
+    expect(source).toContain('issuance.eq("code_hash", current.code_hash)');
+    const issue = source.slice(source.indexOf("if (action === \"issue\")"), source.indexOf("const telefone = normalizePhone"));
+    expect(issue.indexOf("issue_audit_failed")).toBeGreaterThan(0);
+    expect(issue.indexOf("issue_audit_failed")).toBeLessThan(issue.indexOf("codigo,"));
   });
 });
