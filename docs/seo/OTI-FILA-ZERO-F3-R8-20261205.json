@@ -376,7 +376,7 @@
       "slug": "wifi-lento-como-melhorar",
       "status": "candidato-revisado-para-decisao-f4",
       "originalDate": "2023-12-25",
-      "words": 726,
+      "words": 728,
       "ownerId": "wifi-desempenho-medicao-gargalo",
       "intentBoundary": "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos.",
       "targetQueries": [
@@ -494,7 +494,7 @@
       ],
       "validation": {
         "datePreserved": true,
-        "words": 728,
+        "words": 730,
         "faqs": 4,
         "references": 3,
         "allRefsVisible": true,
@@ -2569,7 +2569,22 @@
     "allUnsafeLegacyRemoved": true,
     "allNoApproved": true,
     "maxLexicalOverlap": 0.2413793103448276,
-    "waveRoutes": true
+    "waveRoutes": true,
+    "gateEditorialClusterStatic": "Todos os seis padrões literais de CLAIMS do gate foram conferidos contra o arquivo integral após remover 'garantido' em duas frases negativas, sem mudar sentido nem gate.",
+    "initialCi": {
+      "commit": "44c8fe64de87c7ef910a273304fb3718dc1cc51a",
+      "run": "https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47500231519",
+      "unit": "success",
+      "typecheck": "success",
+      "localGates": "success",
+      "build": "failure",
+      "details": [
+        "check:editorial-cluster: termo 'garantido' em duas negações; corrigido neste HEAD sem reduzir gate.",
+        "check:security: VITE_SUPABASE_URL_MISSING (bloqueio existente)",
+        "check:seo:curated: 6 ocorrências nas LP4–LP7 congeladas (bloqueio existente).",
+        "E2E funcional cancelado por atualização de HEAD; não implica reprovação funcional comprovada."
+      ]
+    }
   },
   "checkpointInitial": {
     "commit": "44c8fe64de87c7ef910a273304fb3718dc1cc51a",

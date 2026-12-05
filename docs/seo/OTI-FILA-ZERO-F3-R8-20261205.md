@@ -8,7 +8,7 @@
 
 | Slug | Palavras úteis | FAQ | Fontes | Entradas do lote | Estado |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `wifi-lento-como-melhorar` | 728 | 4 | 3 | 2 | candidato-revisado-para-decisao-f4 |
+| `wifi-lento-como-melhorar` | 730 | 4 | 3 | 2 | candidato-revisado-para-decisao-f4 |
 | `como-configurar-rede-wifi-empresarial` | 731 | 4 | 4 | 3 | candidato-revisado-para-decisao-f4 |
 | `como-crimpar-cabo-de-rede-rj45` | 710 | 4 | 2 | 1 | condicionado-classificacao-f4 |
 | `como-montar-rack-de-rede` | 706 | 4 | 3 | 2 | candidato-revisado-para-decisao-f4 |
@@ -196,3 +196,9 @@
 - F4 é proprietária da aprovação, `blogEditorialRegistry`, manifesto central, capas/alt para SSR, ondas, Atlas/hubs e sitemap curado. Os campos `.approvalFields`, `.manifest`, `.ownerEntry`, `.waveEntry`, `.atlas` e `.hubSummary` no JSON são propostas, não aprovação. As referências oficiais e créditos já estão no corpo; F4 precisa checar a apresentação final sem duplicar visualmente as fontes.
 - Não alterar arquivo de registro central, sitemap gerado ou coordenar publicação nesta frente. Sem Lovable, Max, deploy, merge main, operação de banco, preço, funil, Home, navegação ou motion.
 - Rollback: reverter exclusivamente os commits desta frente (ou retirar hunks dos 14 slugs e os artefatos F3 de uma integração ainda não publicada), nunca restaurar o arquivo inteiro sobre mudanças paralelas.
+
+## Saneamento de CI do lote inicial
+
+- [Run inicial](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47500231519): typecheck e unit aprovados; gates locais aprovados. `check:editorial-cluster` bloqueou o termo literal `garantido` em duas frases de negação do guia Wi-Fi lento. As frases foram reformuladas sem alterar orientação técnica e os seis padrões do gate original foram verificados contra o arquivo integral; nenhum gate alterado.
+- Build inicial também registrou os bloqueios preexistentes `VITE_SUPABASE_URL_MISSING` e seis ocorrências de breadcrumb/introdução nas LP4–LP7 congeladas. Não alterar nesta frente. O job E2E funcional foi cancelado por avanço de HEAD, não há homologação E2E deste lote.
+- CI do HEAD efetivo deve ser lido na PR; não antecipar resultado.

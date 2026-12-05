@@ -41,7 +41,7 @@ describe("Fila Zero R8 F3 — lote técnico para decisão F4", () => {
     expect(p.raw).toContain("<h2>Perguntas frequentes</h2>");
     expect(p.raw.match(/<h3>/g)).toHaveLength(4);
     expect(p.raw).toContain("<h2>Referências oficiais</h2>");
-    expect(p.raw).not.toMatch(/taxa de recuperação:|ddrescue \/dev\/|técnicos certificados|garantir que seus dados|R\$ 80 mil|notificação à ANPD em até 48h|wa\.me\/|api\.whatsapp\.com/i);
+    expect(p.raw).not.toMatch(/diagn[óo]stico\s+gr[áa]tis|diagn[óo]stico\s+gratuito|paga\s+apenas\s+se|garantido|solu[çc][ãa]o\s+definitiva|no\s+mesmo\s+dia|taxa de recuperação:|ddrescue \/dev\/|técnicos certificados|garantir que seus dados|R\$ 80 mil|notificação à ANPD em até 48h|wa\.me\/|api\.whatsapp\.com/i);
     expect(a.manifest.sources.length).toBeGreaterThanOrEqual(2);
     for (const id of a.manifest.sources) {
       const src = sources.get(id);
