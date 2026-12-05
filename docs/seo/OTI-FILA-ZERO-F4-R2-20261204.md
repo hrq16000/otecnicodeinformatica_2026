@@ -55,3 +55,27 @@ Fontes oficiais já consultadas e registradas no manifesto: Microsoft Support, C
 ## Próxima onda, condicionada às evidências
 
 Linux (cron, Netplan, systemd) — reescrita dos esqueletos genéricos somente após fontes primárias verificadas. Recuperação de dados e segurança antes de receitas destrutivas. Preservar 84 noindex enquanto não qualificadas. F4 não edita snapshots LP4–LP7; as falhas dessas páginas estão explícitas na matriz e exigem decisão do proprietário sobre conteúdo congelado. Não fechar #509 nem #516 antes de validação integral.
+
+## Matriz pós-correções
+
+[CI 47464336682, build 145497829947](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47464336682/job/145497829947), SHA `a4b719a49a467a8546f4f92bd1555220e0fd5335`: 409/409 páginas SSR verificadas, **405 aprovadas (98,99%)**, 168 rotas recuperadas em relação ao baseline, 4 rotas remanescentes, 10 ocorrências (266 a menos). Matriz por número de rotas:
+
+| Categoria | Antes | Depois |
+| --- | ---: | ---: |
+| H1 | 9 | 0 |
+| Introdução | 3 | 2 |
+| Main | 1 | 0 |
+| Links contextuais | 5 | 0 |
+| Canonical | 0 | 0 |
+| Robots | 0 | 0 |
+| Breadcrumbs | 21 | 4 |
+| IDs | 72 | 0 |
+| Slots | 147 | 0 |
+| JSON-LD | 2 | 2 |
+| FAQ | 0 | 0 |
+| Metadados | 9 | 0 |
+| Status HTTP | 0 | 0 |
+
+As únicas falhas curadas: LP4–LP7 sem BreadcrumbList; LP5 repete H1 e introdução da LP4, LP7 repete LP6; LP6 e LP7 emitem ProfessionalService e ComputerRepairService legados. Os quatro snapshots continuam inalterados; nenhuma exceção ou redução de gate. #509 e #516 não encerradas.
+
+1.289 unitários e 38 de integração verdes em [CI do SHA a4b719a](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47464336682/job/145497405845), build SSR executado. Os primeiros 34 gates de deploy:check passaram. O gate de confiança identificou três frases negativas como alegações de estabelecimento físico, e o gate de intenção hiperlocal identificou 31 ocorrências derivadas de uma delas. A redação foi corrigida nos três templates (cobertura geográfica sem indicação de endereço); aguardando revalidação no HEAD seguinte. Não se trata de confirmação de publicação nem de indexação.

@@ -16,7 +16,7 @@ const data: ServicoBairroData = {
   precoBase: "Valor após avaliação",
   precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
-  descricaoLonga: `Em São José dos Pinhais, a escolha da solução depende do ambiente e de como a rede falha. Se o problema aparece em todos os aparelhos, compare a conexão perto do roteador e por cabo quando disponível. Se aparece apenas em um cômodo, investigue distância, obstáculos e interferência. Em escritório, confirme a quantidade de dispositivos, a rede de visitantes e os sistemas internos que precisam de acesso. A necessidade de visita, novo ponto de acesso, cabeamento ou atendimento remoto é definida após o diagnóstico e confirmação da disponibilidade. A cobertura da cidade não indica filial física.`,
+  descricaoLonga: `Em São José dos Pinhais, a escolha da solução depende do ambiente e de como a rede falha. Se o problema aparece em todos os aparelhos, compare a conexão perto do roteador e por cabo quando disponível. Se aparece apenas em um cômodo, investigue distância, obstáculos e interferência. Em escritório, confirme a quantidade de dispositivos, a rede de visitantes e os sistemas internos que precisam de acesso. A necessidade de visita, novo ponto de acesso, cabeamento ou atendimento remoto é definida após o diagnóstico e confirmação da disponibilidade. A página descreve cobertura geográfica, sem indicar endereço de estabelecimento.`,
   
   beneficios: [
     "Configuração profissional de roteador",

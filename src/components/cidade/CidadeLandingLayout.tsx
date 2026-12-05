@@ -133,7 +133,7 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                   <p key={i}>{par}</p>
                 ))}
                 <p>
-                  A cobertura de {data.cidade} não significa que exista uma filial local. Para software e configuração, consulte o <Link to="/atendimento-remoto" className="text-accent underline">atendimento remoto</Link>; para problemas físicos, a triagem confirma visita, coleta ou a possibilidade de atendimento por parceiro, conforme a agenda. Veja também <Link to="/areas-atendidas" className="text-accent underline">áreas atendidas</Link> e modalidades antes de contratar.
+                  A página descreve a cobertura de {data.cidade}, sem indicar endereço de estabelecimento. Para software e configuração, consulte o <Link to="/atendimento-remoto" className="text-accent underline">atendimento remoto</Link>; para problemas físicos, a triagem confirma visita, coleta ou a possibilidade de atendimento por parceiro, conforme a agenda. Veja também <Link to="/areas-atendidas" className="text-accent underline">áreas atendidas</Link> e modalidades antes de contratar.
                 </p>
               </div>
               {/* A proposta local antecede o controle compartilhado: conteúdo regional
