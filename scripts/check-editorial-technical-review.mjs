@@ -42,14 +42,15 @@ const ALL_PILOT_CANDIDATES = [
   "como-saber-se-pc-tem-virus-malware",
   "como-melhorar-sinal-wifi-em-casa",
 ];
-const EXPECTED_PILOTS = ALL_PILOT_CANDIDATES.filter((s) => !EDITORIAL_WAVE_SLUGS.includes(s));
+const EXPECTED_PILOTS = ALL_PILOT_CANDIDATES.filter(
+  (s) => !EDITORIAL_WAVE_SLUGS.includes(s),
+);
 
 // Fechamento técnico (PROMPT 33): os dois desalinhamentos críticos foram
 // resolvidos no conteúdo e realinhados ao slug. Nenhum piloto pode permanecer
 // "pending" e nenhum deve depender de um bloqueio artificial: cada um termina
 // como "reviewed" (com fact-check e fontes ou conhecimento estável justificado)
 // ou "blocked" (com justificativa objetiva em notes).
-
 
 const ALLOWED_SOURCE_HOSTS = new Set([
   "microsoft.com",
@@ -89,41 +90,56 @@ function extractSlugBlocks(src) {
 const registry = read("src/lib/blogEditorialRegistry.ts");
 
 if (/APPROVED_EDITORIAL_CONTENT\.set\s*\(/.test(registry)) {
-  fail("APPROVED_EDITORIAL_CONTENT recebeu .set() — registro de aprovados deve ficar VAZIO.");
+  fail(
+    "APPROVED_EDITORIAL_CONTENT recebeu .set() — registro de aprovados deve ficar VAZIO.",
+  );
 }
-
 
 const slugsMatch = registry.match(/EDITORIAL_PILOT_SLUGS\s*=\s*\[([\s\S]*?)\]/);
 const pilotSlugs = slugsMatch
   ? [...slugsMatch[1].matchAll(/"([^"]+)"/g)].map((m) => m[1])
   : [];
 if (pilotSlugs.length !== EXPECTED_PILOTS.length)
-  fail(`Esperado ${EXPECTED_PILOTS.length} slugs-piloto, encontrados ${pilotSlugs.length}.`);
+  fail(
+    `Esperado ${EXPECTED_PILOTS.length} slugs-piloto, encontrados ${pilotSlugs.length}.`,
+  );
 for (const s of EXPECTED_PILOTS) {
-  if (!pilotSlugs.includes(s)) fail(`Piloto esperado ausente do registro: ${s}`);
+  if (!pilotSlugs.includes(s))
+    fail(`Piloto esperado ausente do registro: ${s}`);
 }
 
-const queueMatch = registry.match(/EDITORIAL_REVIEW_QUEUE\s*=\s*new Map[\s\S]*?\n\);/);
+const queueMatch = registry.match(
+  /EDITORIAL_REVIEW_QUEUE\s*=\s*new Map[\s\S]*?\n\);/,
+);
 if (!queueMatch) {
   fail("EDITORIAL_REVIEW_QUEUE não encontrado.");
 } else {
   const q = queueMatch[0];
-  if (!/status:\s*"in_review"/.test(q)) fail("Fila não define status 'in_review'.");
-  if (/approvedAt\s*:/.test(q)) fail("Fila contém approvedAt — proibido para pilotos.");
-  if (/reviewedAt\s*:/.test(q)) fail("Fila contém reviewedAt — nenhuma revisão material concluída.");
-  if (!/imageOrigin:\s*"unknown"/.test(q)) fail("Fila não mantém imageOrigin 'unknown'.");
-  if (!/authorType:\s*"organization"/.test(q)) fail("Fila não usa autoria 'organization'.");
+  if (!/status:\s*"in_review"/.test(q))
+    fail("Fila não define status 'in_review'.");
+  if (/approvedAt\s*:/.test(q))
+    fail("Fila contém approvedAt — proibido para pilotos.");
+  if (/reviewedAt\s*:/.test(q))
+    fail("Fila contém reviewedAt — nenhuma revisão material concluída.");
+  if (!/imageOrigin:\s*"unknown"/.test(q))
+    fail("Fila não mantém imageOrigin 'unknown'.");
+  if (!/authorType:\s*"organization"/.test(q))
+    fail("Fila não usa autoria 'organization'.");
 }
 
 // ── 2. Manifesto de fontes / revisão técnica ─────────────────
 if (!exists("src/lib/blogEditorialSources.ts")) {
   fail("src/lib/blogEditorialSources.ts ausente.");
 }
-const sourcesSrc = exists("src/lib/blogEditorialSources.ts") ? read("src/lib/blogEditorialSources.ts") : "";
+const sourcesSrc = exists("src/lib/blogEditorialSources.ts")
+  ? read("src/lib/blogEditorialSources.ts")
+  : "";
 
 // Fontes: toda URL absoluta https e host permitido.
 const officialRepositoryUrls = new Set(
-  JSON.parse(read("config/editorial-primary-repository-sources.json")).sources.map((entry) => entry.url),
+  JSON.parse(
+    read("config/editorial-primary-repository-sources.json"),
+  ).sources.map((entry) => entry.url),
 );
 const urls = [...sourcesSrc.matchAll(/url:\s*"([^"]+)"/g)].map((m) => m[1]);
 if (urls.length === 0) warn("Nenhuma fonte cadastrada em EDITORIAL_SOURCES.");
@@ -164,28 +180,36 @@ for (const slug of EXPECTED_PILOTS) {
   const factChecked = /factChecked:\s*true/.test(block);
   const stableKnowledge = /stableKnowledge:\s*true/.test(block);
   const hasNotes = /notes:\s*\n?\s*"/.test(block) || /notes:\s*"/.test(block);
-  const sourceIds = [...(block.match(/sources:\s*\[([\s\S]*?)\]/)?.[1].matchAll(/"([^"]+)"/g) ?? [])].map((m) => m[1]);
+  const sourceIds = [
+    ...(block.match(/sources:\s*\[([\s\S]*?)\]/)?.[1].matchAll(/"([^"]+)"/g) ??
+      []),
+  ].map((m) => m[1]);
 
   // Fechamento técnico: nenhum piloto pode permanecer "pending".
   if (status === "pending") {
-    fail(`"${slug}" ainda está 'pending' — a rodada exige 'reviewed' ou 'blocked'.`);
+    fail(
+      `"${slug}" ainda está 'pending' — a rodada exige 'reviewed' ou 'blocked'.`,
+    );
   }
 
   if (status === "reviewed") {
-    if (!factChecked) fail(`"${slug}" está 'reviewed' mas factChecked não é true.`);
+    if (!factChecked)
+      fail(`"${slug}" está 'reviewed' mas factChecked não é true.`);
     // Reviewed exige fontes materiais OU justificativa explícita de conhecimento estável.
     if (sourceIds.length === 0 && !stableKnowledge) {
-      fail(`"${slug}" está 'reviewed' sem fontes e sem stableKnowledge:true justificado.`);
+      fail(
+        `"${slug}" está 'reviewed' sem fontes e sem stableKnowledge:true justificado.`,
+      );
     }
     if (!hasNotes) fail(`"${slug}" está 'reviewed' sem justificativa (notes).`);
   }
 
   if (status === "blocked") {
-    if (!hasNotes) fail(`"${slug}" está 'blocked' sem justificativa (notes) do bloqueador.`);
+    if (!hasNotes)
+      fail(`"${slug}" está 'blocked' sem justificativa (notes) do bloqueador.`);
   }
   // Ids de fonte referenciados devem existir em EDITORIAL_SOURCES.
   for (const id of sourceIds) {
-
     if (!new RegExp(`"${id}":\\s*\\{`).test(sourcesSrc)) {
       fail(`"${slug}" referencia fonte inexistente: ${id}`);
     }
@@ -196,12 +220,16 @@ for (const slug of EXPECTED_PILOTS) {
 if (!exists("src/lib/blogEditorialImages.ts")) {
   fail("src/lib/blogEditorialImages.ts ausente.");
 }
-const imagesSrc = exists("src/lib/blogEditorialImages.ts") ? read("src/lib/blogEditorialImages.ts") : "";
+const imagesSrc = exists("src/lib/blogEditorialImages.ts")
+  ? read("src/lib/blogEditorialImages.ts")
+  : "";
 const imgSection = imagesSrc.slice(imagesSrc.indexOf("EDITORIAL_IMAGE_BRIEFS"));
 const imgBlocks = extractSlugBlocks(imgSection);
 // Briefings de imagem seguem existindo para todos os candidatos (pilotos + promovidos).
 if (imgBlocks.size !== ALL_PILOT_CANDIDATES.length)
-  fail(`Esperado ${ALL_PILOT_CANDIDATES.length} briefings de imagem, encontrados ${imgBlocks.size}.`);
+  fail(
+    `Esperado ${ALL_PILOT_CANDIDATES.length} briefings de imagem, encontrados ${imgBlocks.size}.`,
+  );
 for (const slug of EXPECTED_PILOTS) {
   const block = imgBlocks.get(slug);
   if (!block) {
@@ -210,9 +238,12 @@ for (const slug of EXPECTED_PILOTS) {
   }
   const statusM = block.match(/status:\s*"(briefed|captured|approved)"/);
   if (!statusM) fail(`"${slug}" briefing sem status válido.`);
-  else if (statusM[1] !== "briefed") fail(`"${slug}" briefing não está 'briefed' (está '${statusM[1]}').`);
-  if (!/aspectRatio:\s*"16:9"/.test(block)) fail(`"${slug}" briefing sem aspectRatio 16:9.`);
-  if (!/textOverlay:\s*false/.test(block)) fail(`"${slug}" briefing sem textOverlay:false.`);
+  else if (statusM[1] !== "briefed")
+    fail(`"${slug}" briefing não está 'briefed' (está '${statusM[1]}').`);
+  if (!/aspectRatio:\s*"16:9"/.test(block))
+    fail(`"${slug}" briefing sem aspectRatio 16:9.`);
+  if (!/textOverlay:\s*false/.test(block))
+    fail(`"${slug}" briefing sem textOverlay:false.`);
 }
 
 // ── 4. Corpo dos artigos: sem autoria pessoal/promessas ──────
@@ -233,7 +264,8 @@ for (const slug of EXPECTED_PILOTS) {
   }
   const low = block.toLowerCase();
   for (const f of forbiddenBody) {
-    if (low.includes(f)) fail(`"${slug}" contém autoria/credencial proibida no corpo: "${f}".`);
+    if (low.includes(f))
+      fail(`"${slug}" contém autoria/credencial proibida no corpo: "${f}".`);
   }
   if (/"@type":\s*"Person"/.test(block) || /schema\.org\/Person/.test(block)) {
     fail(`"${slug}" contém Person no corpo.`);
@@ -241,48 +273,80 @@ for (const slug of EXPECTED_PILOTS) {
 }
 
 // ── 4b. Alinhamento de intenção (desalinhamentos resolvidos) ─
-const titleOf = (slug) => (contentBlocks.get(slug) ?? "").match(/title:\s*"((?:[^"\\]|\\.)*)"/)?.[1] ?? "";
+const titleOf = (slug) =>
+  (contentBlocks.get(slug) ?? "").match(/title:\s*"((?:[^"\\]|\\.)*)"/)?.[1] ??
+  "";
 
 // Notebook: title focado em notebook; sem desktop/computador no title (= H1 renderizado).
 const nbTitle = titleOf("notebook-nao-liga-o-que-fazer").toLowerCase();
 if (!nbTitle) fail("Notebook: title ausente.");
 else {
-  if (!nbTitle.includes("notebook")) fail("Notebook: title/H1 deve focar em notebook.");
-  if (/\bdesktop\b/.test(nbTitle)) fail('Notebook: "desktop" não pode aparecer no title/H1.');
-  if (/\bcomputador(es)?\b/.test(nbTitle)) fail('Notebook: "computador" não pode aparecer no title/H1 (foco é notebook).');
+  if (!nbTitle.includes("notebook"))
+    fail("Notebook: title/H1 deve focar em notebook.");
+  if (/\bdesktop\b/.test(nbTitle))
+    fail('Notebook: "desktop" não pode aparecer no title/H1.');
+  if (/\bcomputador(es)?\b/.test(nbTitle))
+    fail(
+      'Notebook: "computador" não pode aparecer no title/H1 (foco é notebook).',
+    );
 }
 // Notebook: desktop pode aparecer no corpo apenas como menção contextual curta (<= 1 vez).
-const nbBody = (contentBlocks.get("notebook-nao-liga-o-que-fazer") ?? "").toLowerCase();
+const nbBody = (
+  contentBlocks.get("notebook-nao-liga-o-que-fazer") ?? ""
+).toLowerCase();
 const desktopMentions = (nbBody.match(/desktop/g) ?? []).length;
-if (desktopMentions > 1) fail(`Notebook: "desktop" citado ${desktopMentions}x no corpo (máximo 1 menção contextual).`);
+if (desktopMentions > 1)
+  fail(
+    `Notebook: "desktop" citado ${desktopMentions}x no corpo (máximo 1 menção contextual).`,
+  );
 
 // Windows: title focado em instalação limpa do Windows 11.
 const winTitle = titleOf("como-instalar-windows-11-do-zero").toLowerCase();
 if (!winTitle) fail("Windows: title ausente.");
-else if (!(winTitle.includes("windows 11") && /instala/.test(winTitle) && winTitle.includes("limpa"))) {
-  fail('Windows: title/H1 deve focar em instalação limpa do Windows 11.');
+else if (!(
+  winTitle.includes("windows 11") &&
+  /instala/.test(winTitle) &&
+  winTitle.includes("limpa")
+)) {
+  fail("Windows: title/H1 deve focar em instalação limpa do Windows 11.");
 }
-
 
 // Windows: sem ativador/crack/bypass/download não oficial.
 const win = contentBlocks.get("como-instalar-windows-11-do-zero") ?? "";
-for (const bad of ["ativador", "crack", "bypass de licença", "burlar", "kmspico", "serial gratis"]) {
+for (const bad of [
+  "ativador",
+  "crack",
+  "bypass de licença",
+  "burlar",
+  "kmspico",
+  "serial gratis",
+]) {
   if (win.toLowerCase().includes(bad)) {
     // "não fornece ... ativador" / "burlar" em contexto negativo é permitido.
     const negOk = new RegExp(`(não|nao)[^.]{0,80}${bad}`, "i").test(win);
-    if (!negOk) fail(`Windows: contém termo proibido fora de contexto negativo: "${bad}".`);
+    if (!negOk)
+      fail(
+        `Windows: contém termo proibido fora de contexto negativo: "${bad}".`,
+      );
   }
 }
 
 // SSD: sem promessas absolutas.
 const ssd = (contentBlocks.get("quando-trocar-hd-por-ssd") ?? "").toLowerCase();
-for (const bad of ["dez vezes mais rápido", "como novo", "serve em qualquer computador", "fica novo"]) {
+for (const bad of [
+  "dez vezes mais rápido",
+  "como novo",
+  "serve em qualquer computador",
+  "fica novo",
+]) {
   if (ssd.includes(bad)) fail(`SSD: promessa absoluta proibida: "${bad}".`);
 }
 
 // ── 5. Sitemaps não contêm pilotos ──────────────────────────
 const publicDir = rel("public");
-const sitemaps = fs.readdirSync(publicDir).filter((f) => f.startsWith("sitemap") && f.endsWith(".xml"));
+const sitemaps = fs
+  .readdirSync(publicDir)
+  .filter((f) => f.startsWith("sitemap") && f.endsWith(".xml"));
 for (const sm of sitemaps) {
   const xml = fs.readFileSync(path.join(publicDir, sm), "utf8");
   for (const slug of EXPECTED_PILOTS) {
@@ -298,8 +362,12 @@ console.log(`Pilotos: ${EXPECTED_PILOTS.length}`);
 for (const slug of EXPECTED_PILOTS) {
   const b = manifestBlocks.get(slug) ?? "";
   const st = b.match(/technicalReview:\s*"([a-z]+)"/)?.[1] ?? "?";
-  const src = [...(b.match(/sources:\s*\[([\s\S]*?)\]/)?.[1].matchAll(/"([^"]+)"/g) ?? [])].length;
-  console.log(`  • ${slug} → technicalReview=${st}, sources=${src}, image=briefed`);
+  const src = [
+    ...(b.match(/sources:\s*\[([\s\S]*?)\]/)?.[1].matchAll(/"([^"]+)"/g) ?? []),
+  ].length;
+  console.log(
+    `  • ${slug} → technicalReview=${st}, sources=${src}, image=briefed`,
+  );
 }
 if (warnings.length) {
   console.log("\nAvisos:");
