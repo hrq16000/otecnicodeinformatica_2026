@@ -1493,34 +1493,60 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "sinais-computador-com-virus": {
-    title: "5 Sinais de Que Seu Computador Está com Vírus",
-    excerpt: "Aprenda a identificar os principais sintomas de uma infecção por vírus ou malware e saiba quando é hora de procurar um técnico especializado.",
+    title: "Sinais de vírus no computador: o que fazer nos primeiros minutos",
+    excerpt: "Classifique o risco por sinais de urgência, contenha atividade suspeita, proteja contas em outro aparelho e prepare evidências antes de iniciar uma limpeza.",
     date: "2024-01-08",
-    readTime: "4 min",
+    readTime: "5 min",
     category: "Segurança",
+    image: "/blog/como-escolher-um-bom-antivirus.jpg",
     content: (
       <>
-        <p className="lead">Vírus e malwares evoluem constantemente, mas alguns sintomas clássicos continuam sendo bons indicadores de infecção. Conheça os principais sinais.</p>
-        
-        <h2>1. Lentidão Repentina</h2>
-        <p>Se o computador que funcionava bem começou a ficar lento do dia para a noite, pode ser sinal de malware consumindo recursos do sistema em segundo plano.</p>
-        
-        <h2>2. Pop-ups e Propagandas Estranhas</h2>
-        <p>Janelas de propaganda aparecendo mesmo quando você não está navegando, ou anúncios diferentes dos habituais em sites conhecidos, são sinais clássicos de adware.</p>
-        
-        <h2>3. Programas Desconhecidos</h2>
-        <p>Note programas que você não lembra de ter instalado? Barras de ferramentas no navegador? Isso indica que algum software malicioso pode ter se instalado sem seu conhecimento.</p>
-        
-        <h2>4. Redirecionamentos no Navegador</h2>
-        <p>Ao pesquisar no Google você é redirecionado para sites estranhos? Sua página inicial mudou sozinha? Esses são sinais de sequestro de navegador.</p>
-        
-        <h2>5. Arquivos Desaparecendo ou Criptografados</h2>
-        <p>Este é o sinal mais grave. Se seus arquivos sumiram ou aparece uma mensagem pedindo pagamento para recuperá-los, você pode ter sido vítima de ransomware.</p>
-        
-        <div className="bg-destructive/10 rounded-xl p-6 my-8 border border-destructive/20">
-          <h3 className="text-destructive font-bold mb-2">⚠️ Atenção</h3>
-          <p className="text-muted-foreground mb-0">Se você identificou algum desses sinais, evite fazer transações bancárias ou digitar senhas importantes até resolver o problema. Um técnico pode remover as ameaças e garantir que seus dados estejam seguros.</p>
-        </div>
+        <p className="lead">Se surgiram sinais de vírus, a primeira decisão não é qual programa executar: é descobrir se existe dano em andamento. Uma verificação demorada pode atrasar contenção de uma conta ou de arquivos sob ataque. O guia de diagnóstico complementar detalha como identificar malware; este roteiro organiza a decisão nos primeiros minutos, sem apagar evidências nem instalar ferramentas desconhecidas.</p>
+        <h2>Classifique a urgência antes de investigar</h2>
+        <p>Se a lentidão, ventilador ou uso alto de disco são os únicos sinais, registre o contexto e consulte o roteiro de diagnóstico, sem concluir infecção. Trate como atenção elevada alertas repetidos do provedor de segurança ou alterações inexplicadas, mesmo sem dano atual. Trate como urgente arquivos renomeados em massa, controle remoto inesperado, transação suspeita, sessão privilegiada não reconhecida ou sequência de mensagens de resgate. Em urgência, não espere terminar uma varredura para decidir se precisa conter. Se houver sinais físicos do armazenamento, não execute varreduras intensivas.</p>
+
+        <h2>Registre uma linha do tempo curta</h2>
+        <p>Anote quando percebeu o primeiro sinal, quando ocorreu a última atividade normal e que ações foram feitas imediatamente antes: instalador, anexo, login, extensão, ligação ou acesso remoto. Registre se a mensagem veio de página web, do aplicativo de segurança ou de outro canal. Se for seguro, fotografe o aviso com outro dispositivo sem expor detalhes pessoais; não reabra o arquivo suspeito para produzir prova. Diferencie o que foi observado diretamente do que ainda é hipótese. Em computador de trabalho, notifique TI antes de qualquer alteração. Não compartilhe arquivos suspeitos ou logs privados em sites públicos.</p>
+
+        <h2>Separe urgência de diagnóstico</h2>
+        <p>Se estiver em andamento criptografia, acesso remoto suspeito, fraude ou transferência desconhecida, desconecte Ethernet e Wi-Fi do aparelho quando for seguro; não conecte discos de backup. Em empresa, notifique TI imediatamente e siga o procedimento de resposta. Evite reiniciar, limpar logs ou desligar de forma indiscriminada, pois podem desaparecer evidências voláteis; se não consegue isolar e o dano está se propagando, solicite orientação imediata do responsável. Use outro dispositivo confiável para acessar serviços oficiais, conferir sessões, trocar credenciais afetadas e revogar acessos conforme necessidade. Não digite códigos de autenticação no aparelho suspeito. Não aprove pedidos que você não iniciou.</p>
+
+        <h2>Ação de conta em outro aparelho confiável</h2>
+        <p>Se uma senha foi digitada em página falsa, acesso remoto foi concedido ou sessão indevida apareceu, use outro aparelho confiável e os canais oficiais do serviço para verificar atividade, alterar credencial afetada e encerrar sessões. Se for conta financeira, contate o canal oficial imediatamente e não use telefone mostrado em alerta. Se a conta é gerenciada por empresa, avise o administrador para coordenar revogação; não tente encerrar sessões de terceiros sem autorização. Registre o horário de cada ação sem registrar a senha. O computador suspeito pode continuar sob avaliação mesmo depois de proteger as contas.</p>
+
+        <h2>Decida quando consultar o antimalware</h2>
+        <p>Se o equipamento pessoal estiver estável, sem suspeita de dano ativo e sem falha física, abra Segurança do Windows pelo menu Iniciar para consultar Histórico de proteção, provedor ativo e data de atualização. Não restaure item em quarentena. A verificação completa ou offline só deve ser considerada depois de avaliar risco, salvar trabalho e preparar reinício e chave de recuperação quando aplicável. Resultado negativo não demonstra ausência de ataque anterior, e a proteção de um computador não encerra sessões em contas online. O roteiro de diagnóstico citado nos guias complementares dá os próximos testes; não repita verificações durante uma contenção urgente.</p>
+
+        <h2>Prepare informações para o atendimento</h2>
+        <p>Anote sistema e versão, data e sintoma, se o problema volta após reinício, se alguém instalou programa ou concedeu acesso remoto e se existem backups anteriores ao evento. Compartilhe somente com o responsável autorizado, ocultando nomes, caminhos de documentos pessoais e códigos. Não tente reproduzir o comportamento abrindo novamente o arquivo suspeito. Caso haja incidente real, o profissional poderá avaliar o que preservar e se uma reinstalação confiável é necessária.</p>
+
+        <h2>Quando interromper</h2>
+        <p>Pare a intervenção doméstica se houver resgate, contas comprometidas, acesso remoto ativo, cópias de segurança sob risco, detecção recorrente, dados de clientes ou dispositivo sob política corporativa. Não execute scripts de limpeza encontrados em fóruns, não desative proteção nem pague por promessas de desbloqueio. O objetivo é limitar o impacto e preservar caminhos de recuperação, não declarar o equipamento limpo sem evidência.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Qual sinal exige ação imediata?</h3>
+        <p>Arquivos sendo criptografados, controle remoto estranho, fraude ou atividade que pode se espalhar exigem contenção e aviso ao responsável; lentidão isolada não prova ataque.</p>
+        <h3>Aviso com telefone no navegador é do Windows?</h3>
+        <p>Pode ser página fraudulenta. Não telefone nem instale nada; consulte o aplicativo de segurança pelo menu Iniciar.</p>
+        <h3>Devo esperar a verificação acabar antes de isolar?</h3>
+        <p>Não se houver atividade suspeita em andamento. Priorize conter de modo seguro, preserve evidências e siga orientação do responsável.</p>
+        <h3>Posso inserir o disco de backup para salvar arquivos do PC infectado?</h3>
+        <p>Não conecte uma cópia importante a equipamento sob suspeita de atividade maliciosa. Planeje preservação e restauração com o responsável.</p>
+
+        <h2>Guias complementares</h2>
+        <ul>
+          <li><Link to="/blog/como-saber-se-pc-tem-virus-malware" className="text-accent">verificações de suspeita de malware</Link></li>
+          <li><Link to="/blog/como-remover-virus-windows-iniciantes" className="text-accent">remoção controlada no Windows</Link></li>
+          <li><Link to="/blog/como-detectar-invasao-rede" className="text-accent">investigação de eventos de rede</Link></li>
+        </ul>
+
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app" target="_blank" rel="noopener noreferrer">Microsoft — Proteção contra vírus e ameaças no Segurança do Windows</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/defender/troubleshoot-problems-with-detecting-and-removing-malware" target="_blank" rel="noopener noreferrer">Microsoft — Solucionar problemas de detecção e remoção de malware</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf" target="_blank" rel="noopener noreferrer">CISA — Guia StopRansomware</a></li>
+        </ul>
+        <p>Crédito da fotografia: BrayLockBoy (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:MEMZ_Trojan_running_on_Samsung_N130,_13_December_2019.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -2584,37 +2610,64 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "seguranca-digital-empresas-guia-2024": {
-    title: "Segurança Digital Para Empresas: Guia Essencial",
-    excerpt: "Firewall, antivírus corporativo, backup e políticas.",
+    title: "Segurança digital para pequenas empresas: controles prioritários e resposta",
+    excerpt: "Organize identidades, ativos, acesso, atualização, cópias recuperáveis e resposta a incidentes com responsáveis e evidências, sem depender de uma ferramenta única.",
     date: "2024-01-08",
-    readTime: "15 min",
+    readTime: "5 min",
     category: "Segurança",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Empresas são alvos cada vez mais frequentes de ataques cibernéticos. <strong>PMEs são as mais vulneráveis</strong> porque geralmente não investem em segurança. Veja o mínimo necessário.</p>
+        <p className="lead">Segurança digital de uma empresa começa com decisões sobre dados, acesso e continuidade. Comprar um firewall ou contratar antivírus não substitui inventário, responsáveis e verificação periódica. O endereço deste artigo conserva a referência histórica a 2024, mas o roteiro de revisão não pressupõe que produtos ou normas antigas continuem iguais.</p>
+        <h2>Inventário e impacto de uma interrupção</h2>
+        <p>Liste estações, servidores, sistemas, serviços na nuvem, acessos de fornecedores, dados pessoais e dependências de internet. Defina quem é responsável por cada ativo e o que acontece se ele ficar indisponível por horas ou dias. Identifique ativos sem suporte, contas compartilhadas e dispositivos sem proprietário. Escolha prioridades pelo impacto e exposição, não por volume de alertas. Mantenha a lista protegida; ela não deve conter senhas. Se não for possível completar o levantamento conectado à produção sem risco, comece por documentação e entrevistas autorizadas.</p>
 
-        <h2>1. Firewall Configurado</h2>
-        <p>O firewall do Windows deve estar ativo em todos os computadores. Para empresas maiores, um firewall dedicado (hardware) no roteador é recomendado.</p>
+        <h2>Identidade, acesso e atualizações</h2>
+        <p>Use credenciais individuais e gerenciador de senhas autorizado; restrinja privilégios administrativos às funções necessárias. Adote autenticação multifator, preferindo métodos resistentes a phishing quando compatíveis, e um procedimento de ingresso, alteração de função e desligamento. Revogue sessões e credenciais ao fim do vínculo. Planeje atualizações por criticidade, exposição e compatibilidade, com manutenção e retorno; não presuma que um prazo fixo serve para tudo. Garanta que a proteção do endpoint esteja ativa e acompanhada, sem duplicar produtos concorrentes. Restrinja interfaces de administração e acesso remoto: não exponha diretamente serviços internos à internet por conveniência.</p>
 
-        <h2>2. Antivírus Corporativo</h2>
-        <p>O Windows Defender é bom para uso pessoal, mas empresas se beneficiam de soluções como Bitdefender GravityZone ou Kaspersky Small Office, que oferecem gestão centralizada.</p>
+        <h2>Rede e proteção de dados</h2>
+        <p>Separe usuários, visitantes, IoT e sistemas sensíveis conforme necessidade de comunicação, com regras verificadas. Não trate a VLAN como garantia isolada. Mantenha criptografia adequada ao risco e backup de chaves por procedimento controlado; uma chave sem acesso no incidente pode impedir restauração. As ferramentas devem ser escolhidas por integração, suporte, gestão e capacidade da equipe. Registre logs relevantes por período compatível com risco e obrigações, com acesso limitado e relógios sincronizados. Uma empresa pequena pode começar com controles existentes e disciplina de revisão, sem adquirir uma pilha inteira de soluções.</p>
 
-        <h2>3. Backup Automatizado</h2>
-        <p>Regra 3-2-1: 3 cópias, 2 mídias diferentes, 1 fora do local. Use backup na nuvem (OneDrive, Google Workspace) + backup local em HD externo ou NAS.</p>
+        <h2>Backups com recuperação verificável</h2>
+        <p>Defina quais dados são essenciais e quanto atraso ou perda aceitável existe. Mantenha cópias independentes, com ao menos uma fora do alcance normal de alteração por estações comprometidas; considere cópia offline ou imutável conforme infraestrutura. Sincronização sozinha não garante versão independente. Teste a restauração em destino separado, com dados autorizados, e registre data, escopo e tempo observado. Se a restauração falhar, não declare a rotina pronta: corrija e repita. Não deixe a mesma credencial administrativa dar acesso irrestrito à produção e às cópias.</p>
 
-        <h2>4. Senhas e Autenticação</h2>
-        <p>Política de senhas fortes + autenticação em dois fatores (2FA) em todos os acessos críticos. Use gerenciadores de senha corporativos.</p>
+        <h2>Configure resposta antes do incidente</h2>
+        <p>Defina canal interno para relatar phishing, acesso suspeito e indisponibilidade. A equipe deve saber quem pode isolar um computador, preservar evidências, revogar sessões e acionar o responsável. Simule um cenário em ambiente próprio com dados fictícios, sem disparar mensagens externas ou interromper produção. Se houver sinal de ransomware, isole sistemas afetados quando seguro, proteja backups e envolva os responsáveis antes de limpeza ou restauração. Não presuma que pagar resgate recupera arquivos. Aplique a recuperação apenas de fontes confiáveis e valide funcionalidade e segurança antes de retomar.</p>
 
-        <h2>5. Treinamento da Equipe</h2>
-        <p>O maior risco é o fator humano. Treine funcionários para reconhecer phishing, não usar pen drives desconhecidos e não compartilhar senhas.</p>
+        <h2>Dados pessoais e responsabilidades</h2>
+        <p>No Brasil, incidentes com dados pessoais exigem avaliação do controlador. A ANPD estabelece comunicação à autoridade e titulares quando houver risco ou dano relevante, conforme Resolução CD/ANPD 15/2024, em regra no prazo de três dias úteis contado do conhecimento do incidente que afetou dados pessoais, observadas hipóteses e legislação específica. Consulte a orientação oficial e o responsável jurídico ou pela privacidade do empreendimento; não trate todo alerta de antivírus como incidente comunicável nem espere uma auditoria longa para informar o responsável. Preserve documentos do incidente de modo protegido.</p>
 
-        <h2>6. Atualizações em Dia</h2>
-        <p>Mantenha Windows, Office, navegadores e todos os softwares atualizados. Vulnerabilidades conhecidas são as mais exploradas.</p>
+        <h2>Exemplo de priorização</h2>
+        <p>Se o e-mail administrativo usa senha compartilhada e a única cópia de dados fica no mesmo computador, essas duas dependências merecem atenção antes de uma compra generalista de proteção. Defina responsável, conta individual, MFA, destino separado e teste de restauração. Ao revisar, não registre senhas nem dados de clientes como prova. Registre o estado do controle e o resultado observado, não a promessa do fornecedor.</p>
 
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Segurança Para Sua Empresa</h3>
-          <p className="text-muted-foreground mb-0">Fazemos auditoria de segurança, configuração de backup, antivírus e políticas. Suporte empresarial em Curitiba.</p>
-        </div>
+        <h2>Evidências de rotina e limite</h2>
+        <p>Para cada controle, anote responsável, última verificação, evidência e próximo passo: MFA ativo, usuário desligado revogado, backup restaurado, equipamento atualizado, regra revisada. Interrompa implantação quando houver risco de bloqueio administrativo, acesso não autorizado, perda de dados, falha de backup ou indisponibilidade de sistema crítico. Em vez de agir por improviso, faça piloto e plano de retorno. Nenhuma lista prova conformidade completa ou imunidade a incidentes.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Qual controle vem primeiro?</h3>
+        <p>Priorize contas críticas, ativos expostos, atualizações e recuperação de dados conforme o inventário e o impacto.</p>
+        <h3>Antivírus corporativo elimina a necessidade de backup?</h3>
+        <p>Não. Backup separado e restauração testada cobrem outros cenários e reduzem dependência.</p>
+        <h3>Todo evento precisa ser comunicado à ANPD?</h3>
+        <p>A comunicação depende de incidente com dados pessoais e avaliação de risco ou dano relevante, conforme norma aplicável.</p>
+        <h3>Como demonstrar melhora sem inventar índices?</h3>
+        <p>Registre controles realmente ativados, resultados de restauração e pendências, com responsável e data.</p>
+
+        <h2>Guias complementares</h2>
+        <ul>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">segmentação de rede</Link></li>
+          <li><Link to="/blog/como-detectar-invasao-rede" className="text-accent">detecção por logs</Link></li>
+          <li><Link to="/blog/como-fazer-backup-completo-windows-11" className="text-accent">recuperação de estações</Link></li>
+          <li><Link to="/blog/melhores-antivirus-2026-comparativo" className="text-accent">comparativo de proteção de endpoints por cenário</Link></li>
+        </ul>
+
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf" target="_blank" rel="noopener noreferrer">CISA — Metas de desempenho de segurança cibernética intersetoriais</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf" target="_blank" rel="noopener noreferrer">CISA — Guia StopRansomware</a></li>
+          <li><a href="https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis" target="_blank" rel="noopener noreferrer">ANPD — Comunicação de incidente de segurança</a></li>
+        </ul>
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -3322,84 +3375,60 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "como-recuperar-dados-hd-defeituoso": {
-    title: "Como Recuperar Dados de HD Defeituoso: Métodos e Ferramentas",
-    excerpt: "Técnicas profissionais para recuperar arquivos de discos com setores defeituosos.",
+    title: "HD defeituoso: imagem de resgate, cópias e critérios de interrupção",
+    excerpt: "Entenda o fluxo de trabalho de recuperação por imagem, identificação de origem e destino, preservação de mapa e cópia mestre, sem executar comandos destrutivos.",
     date: "2026-04-07",
-    readTime: "13 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/como-recuperar-dados-hd-com-defeito.jpg",
     content: (
       <>
-        <p className="lead">Um HD pode falhar sem aviso. Cliques, travamentos, arquivos corrompidos — quando isso acontece, a prioridade é <strong>recuperar os dados antes que o disco pare de vez</strong>. Este guia cobre os métodos técnicos que usamos para recuperar dados em diferentes cenários de falha.</p>
+        <p className="lead">Se uma avaliação aponta falha de leitura no HD mas a mídia ainda pode ser lida de forma controlada, a decisão técnica é preservar o que for possível antes de tentar reparar estruturas. Este artigo aprofunda o fluxo por imagem, identificação de origem, destino e cópias; o guia de diagnóstico de HD é complementar. Não é um roteiro para executar comandos sem treinamento nem promessa de recuperação.</p>
+        <h2>Registre a origem antes de conectá-la</h2>
+        <p>Uma ficha de preservação deve indicar modelo e número de série da unidade, capacidade, equipamento de origem, tipo de conexão, condição observada e histórico de impacto, líquido, ruído ou erros de I/O. Se houver mais de um disco, registre a posição sem trocar membros. Faça esse registro a partir de informações já disponíveis sem reenergizar mídia que apresentou sinais físicos. Identifique se há criptografia ou RAID. Dados de empresa exigem autorização do responsável e procedimento protegido de custódia. Não anote chaves, senhas ou nomes de arquivos pessoais em relatórios públicos.</p>
 
-        <h2>Tipos de Falha em HDs</h2>
+        <h2>Decida se é seguro sequer tentar copiar</h2>
+        <p>Se houver ruído anormal, queda, superaquecimento, líquido, cheiro de queimado, unidade que desaparece ou dados insubstituíveis sem cópia, desligue de forma segura e procure avaliação especializada antes de voltar a alimentar. Não abra o HD, resfrie em freezer, bata, troque placa por palpite ou conecte repetidamente. Cada energização e leitura pode agravar falha. Dados de empresa, RAID, volumes criptografados ou mídia de valor crítico exigem decisão autorizada sobre cadeia de custódia e recuperação. Não tente transformar um disco defeituoso em unidade de trabalho novamente.</p>
 
-        <h3>Falha Lógica (Software)</h3>
-        <p>O disco funciona fisicamente, mas os dados estão inacessíveis por corrupção do sistema de arquivos, formatação acidental, exclusão de partição ou ataque de vírus/ransomware. <strong>Taxa de recuperação: 80-95%.</strong></p>
+        <h2>Separe a intervenção sobre origem e destino</h2>
+        <p>Se o cenário é apenas exclusão lógica em disco saudável, verifique lixeira, histórico e cópias e use destino diferente para recuperação; não instale o programa na origem. Em falha de leitura, o plano muda: uma equipe habilitada avalia a possibilidade de imagem em vez de reparo imediato. Liste separadamente o disco de origem, o armazenamento da imagem e o local dos resultados. Nenhum deles deve ser identificado apenas por letra no Windows ou nome temporário de dispositivo no Linux. Destino e espaço livre precisam ser comprovados antes de qualquer gravação. Se não há destino saudável separado ou identificação inequívoca, não inicie.</p>
 
-        <h3>Falha Física (Hardware)</h3>
-        <p>Componentes internos do disco estão danificados: cabeças de leitura, motor do spindle, placa controladora ou superfície magnética. Sintomas: cliques rítmicos, HD não gira, não é reconhecido na BIOS. <strong>Taxa de recuperação: 40-70%</strong> (requer sala limpa em casos graves).</p>
+        <h2>Por que uma imagem pode ser necessária</h2>
+        <p>Uma equipe treinada pode decidir criar imagem de leitura antes de examinar um disco instável, somente se o estado físico permitir. O GNU ddrescue trabalha com origem, destino e arquivo de mapa, priorizando regiões legíveis e permitindo retomar; o manual recomenda evitar reparar sistemas de arquivos em unidade com erros de I/O. A direção errada de cópia sobrescreve o destino, e montar origem para escrita pode piorar o caso. Identificar dispositivos por modelo, número de série e capacidade, assegurar destino saudável com espaço suficiente e proteção contra escrita na origem, quando apropriado, são condições prévias. Não copie um comando genérico com nomes de dispositivos: eles variam e um erro pode destruir dados. Não faça múltiplas passagens ou tentativas agressivas em disco com sinais de falha física.</p>
 
-        <h3>Setores Defeituosos (Bad Sectors)</h3>
-        <p>Áreas do disco que não conseguem mais ser lidas. O HD ainda funciona, mas fica lento e alguns arquivos ficam inacessíveis. <strong>Taxa de recuperação: 70-90%.</strong></p>
+        <h2>Trabalhe somente sobre uma cópia preservada</h2>
+        <p>Se a imagem foi obtida por procedimento adequado, mantenha a imagem mestre e seu mapa protegidos, trabalhe em uma cópia separada e escreva arquivos recuperados em terceiro destino saudável. Registre erros e lacunas; ferramentas por assinatura podem recuperar partes sem nomes e estrutura originais, e um arquivo encontrado pode estar incompleto. Não use CHKDSK com correção, reconstrução de partição, testes de superfície prolongados ou desfragmentação na origem com falha. Eles podem aumentar leitura ou modificar metadados. Verifique arquivos recuperados abrindo amostras e conferindo o conteúdo quando possível; não confunda lista de nomes com recuperação válida.</p>
 
-        <h2>Procedimento de Recuperação — Falha Lógica</h2>
+        <h2>Mapa, lacunas e entrega</h2>
+        <p>O mapa de uma imagem de resgate informa quais regiões foram lidas, quais permanecem pendentes e onde ocorreu falha. Preserve-o junto da imagem, com data, identificação protegida da origem e versão da ferramenta. Um encerramento pode ser parcial se houve erro; não preencha lacunas como se fossem dados originais. O relatório deve separar bytes lidos de arquivos recuperados válidos, indicar amostras verificadas e descrever restrições de nomes, metadados e integridade. Se o conteúdo recuperado é sensível, combine forma de entrega e descarte seguro com o titular autorizado.</p>
 
-        <h3>Método 1: Recuva (Gratuito)</h3>
-        <ol>
-          <li>Conecte o HD como disco secundário (nunca instale programas no disco defeituoso)</li>
-          <li>Instale o Recuva em outro disco</li>
-          <li>Execute varredura profunda na partição afetada</li>
-          <li>Selecione os arquivos encontrados e recupere para outro disco</li>
-        </ol>
+        <h2>Proteja criptografia e privacidade</h2>
+        <p>Registre se o volume é protegido por BitLocker ou outro mecanismo e confirme disponibilidade autorizada da chave em local seguro, sem colocá-la no relatório público. Para RAID, não reinicialize arranjo; anote ordem e identificação dos discos sem trocar membros. Não envie imagem integral ou dados pessoais a serviços desconhecidos. Interrompa se houver erros crescentes, instabilidade, perda de detecção ou necessidade de abertura física; preserve o estado e encaminhe para diagnóstico.</p>
 
-        <h3>Método 2: TestDisk + PhotoRec (Gratuito, Open Source)</h3>
-        <p>Para casos mais complexos como partição excluída:</p>
-        <ol>
-          <li><strong>TestDisk:</strong> Analisa e reconstrói a tabela de partições</li>
-          <li><strong>PhotoRec:</strong> Recupera arquivos por assinatura (file carving), ignorando o sistema de arquivos</li>
-        </ol>
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso rodar CHKDSK em HD com setores defeituosos?</h3>
+        <p>Não como tentativa de recuperação da origem com erros de leitura. Priorize preservação por profissional e trabalhe sobre cópia adequada.</p>
+        <h3>O ddrescue garante que todos os arquivos serão salvos?</h3>
+        <p>Não. Ele não repara hardware e pode encontrar regiões ilegíveis. O caso pode exigir laboratório especializado.</p>
+        <h3>Posso salvar arquivos recuperados no mesmo disco?</h3>
+        <p>Não. Use destino separado para evitar sobrescrever dados que ainda poderiam ser recuperados.</p>
+        <h3>Ruído significa sempre cabeças danificadas?</h3>
+        <p>Não é diagnóstico definitivo. Ruído anormal novo ou repetido merece parada e avaliação, sem tentar reproduzir.</p>
 
-        <h3>Método 3: R-Studio (Profissional)</h3>
-        <p>Ferramenta profissional que suporta reconstrução de RAID, recuperação de partições formatadas e varredura por assinatura de arquivo. É o software que usamos para casos complexos.</p>
-
-        <h2>Procedimento de Recuperação — Setores Defeituosos</h2>
-
-        <h3>Clonagem com ddrescue</h3>
-        <p>Antes de tentar recuperar dados de um HD com bad sectors, <strong>clone-o primeiro</strong> usando ddrescue (Linux):</p>
-        <ol>
-          <li>Crie um boot USB com Linux</li>
-          <li>Execute: <code>ddrescue /dev/sdX /dev/sdY rescue.log</code></li>
-          <li>O ddrescue faz múltiplas passagens, priorizando áreas legíveis e retornando às áreas difíceis depois</li>
-          <li>Trabalhe a recuperação de dados sobre o clone, não sobre o disco original</li>
-        </ol>
-
-        <h2>O Que NÃO Fazer</h2>
+        <h2>Guias complementares</h2>
         <ul>
-          <li>❌ <strong>Não formate o disco</strong> achando que vai resolver</li>
-          <li>❌ <strong>Não instale programas no disco defeituoso</strong> — pode sobrescrever dados recuperáveis</li>
-          <li>❌ <strong>Não abra o HD</strong> — a contaminação por poeira destrói a superfície</li>
-          <li>❌ <strong>Não coloque no freezer</strong> — mito que causa condensação e mais danos</li>
-          <li>❌ <strong>Não continue usando o disco</strong> se ouvir cliques — cada hora de uso reduz as chances de recuperação</li>
+          <li><Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">diagnóstico e recuperação de HD</Link></li>
+          <li><Link to="/blog/disco-com-setores-defeituosos-smart-o-que-fazer" className="text-accent">indicadores de saúde do disco</Link></li>
+          <li><Link to="/blog/como-fazer-backup-completo-windows-11" className="text-accent">preparação de cópias recuperáveis</Link></li>
         </ul>
 
-        <h2>Quando Procurar Ajuda Profissional</h2>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>HD fazendo cliques ou não sendo reconhecido</li>
-          <li>Dados críticos (fotos de família, documentos empresariais)</li>
-          <li>Tentativas iniciais de recuperação falharam</li>
-          <li>Suspeita de ransomware</li>
+          <li><a href="https://www.seagate.com/support/kb/identifying-hard-drive-sounds-and-determining-what-they-mean/" target="_blank" rel="noopener noreferrer">Seagate — Identificação de sons de discos rígidos</a></li>
+          <li><a href="https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html" target="_blank" rel="noopener noreferrer">GNU — Manual do GNU ddrescue</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/windows-file-recovery" target="_blank" rel="noopener noreferrer">Microsoft — Windows File Recovery</a></li>
         </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Perdeu Dados? Podemos Ajudar</h3>
-          <p className="text-muted-foreground mb-0">Fazemos diagnóstico e recuperação de dados em HD, SSD e pen drives. Atendimento em Curitiba e região com valor prévio.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">Backup: como proteger seus arquivos</Link></li>
-          <li><Link to="/servicos/recuperacao-de-dados" className="text-accent">Recuperação de dados e backup</Link></li>
-        </ul>
+        <p>Crédito da fotografia: Brian Wong (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Laptop_Hard_Drive.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -3450,6 +3479,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">segmentação por VLAN</Link></li>
           <li><Link to="/blog/como-usar-rede-wifi-para-visitas" className="text-accent">rede de visitantes</Link></li>
           <li><Link to="/blog/como-montar-rack-de-rede" className="text-accent">infraestrutura física</Link></li>
+          <li><Link to="/blog/wifi-lento-como-melhorar" className="text-accent">teste comparável de desempenho de Wi-Fi</Link></li>
         </ul>
 
         <h2>Referências oficiais</h2>
@@ -4854,40 +4884,62 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-fazer-backup-completo-windows-11": {
-    title: "Backup completo do Windows 11: arquivos, recuperação e chave BitLocker",
-    excerpt: "Entenda o que cada cópia protege, prepare os arquivos e a chave BitLocker e teste a recuperação antes de reinstalar ou trocar o disco.",
+    title: "Backup completo no Windows 11: plano de arquivos, sistema e recuperação",
+    excerpt: "Separe backup de arquivos e preferências, mídia de recuperação, imagem quando necessária e chave BitLocker; teste restauração em destino separado antes de manutenção.",
     date: "2026-04-20",
-    readTime: "8 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/historico-de-arquivos-windows-como-configurar.jpg",
     content: (
       <>
-        <p className="lead">Um backup completo para recuperar um computador Windows 11 não é simplesmente copiar a pasta Documentos. Antes de formatar, trocar o SSD ou reinstalar, diferencie os arquivos pessoais, os dados de programas, as configurações e uma eventual imagem do sistema. Cada uma dessas cópias responde a um tipo de perda.</p>
-        <h2>O que preservar antes de alterar o disco</h2>
-        <ul>
-          <li>Arquivos pessoais e de trabalho, inclusive pastas que não estão sincronizadas e arquivos armazenados fora do perfil padrão.</li>
-          <li>Projetos, bancos de dados locais e outras informações que só o próprio aplicativo consegue exportar de forma consistente.</li>
-          <li>Meios de acesso às contas e licenças, sem colocar senhas em arquivos de backup compartilhados.</li>
-          <li>Quando houver BitLocker, confirme que a chave de recuperação correspondente ao equipamento está guardada em local seguro e acessível independentemente do disco original.</li>
-        </ul>
-        <h2>Arquivos, imagem do disco e recuperação do Windows</h2>
-        <p>O Histórico de Arquivos restaura versões de arquivos pessoais quando foi configurado antes da perda. O OneDrive protege pastas selecionadas, não todo o disco. Uma imagem do disco pode incluir o sistema e aplicativos, mas precisa de ferramenta compatível e procedimento de restauração validado. Uma unidade de recuperação ou uma reinstalação do Windows não deve ser confundida com cópia dos seus documentos.</p>
-        <p>Para as opções disponíveis no sistema, leia <Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos</Link>. Antes de usar qualquer opção de recuperação, confira o efeito sobre arquivos, aplicativos e configurações; opções diferentes não preservam os mesmos dados.</p>
-        <h2>Checklist de recuperação</h2>
-        <ol>
-          <li>Faça a cópia em outro destino e confira espaço e conclusão.</li>
-          <li>Restaure para uma pasta separada um documento, uma foto e um arquivo de trabalho. Abra-os.</li>
-          <li>Confira se as chaves de recuperação e os meios de acesso pertencem às contas corretas. Não envie chaves por conversa ou formulário.</li>
-          <li>Se utilizar imagem de disco, valide a leitura da imagem e o procedimento em ambiente separado. Não teste sobrescrevendo a única instalação funcional.</li>
-        </ol>
-        <p>O <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link> ajuda a distinguir cópia feita de recuperação possível. Para futuras trocas de equipamento, veja <Link to="/blog/como-clonar-hd-para-ssd" className="text-accent">clonagem de HD para SSD</Link>; clonagem não substitui uma cópia independente.</p>
+        <p className="lead">Backup completo não significa apertar um botão e ter todos os componentes de um PC disponíveis após qualquer desastre. No Windows 11, dados pessoais, preferências, aplicativos, inicialização e chaves de criptografia têm caminhos diferentes de recuperação. O objetivo é preparar um conjunto de cópias e um plano cujo resultado possa ser conferido sem apagar a instalação original.</p>
+        <h2>Liste o que precisa voltar</h2>
+        <p>Faça inventário de pastas de documentos, área de trabalho, downloads importantes, fotos, projetos, arquivos de programas, e-mail local, perfis, licenças e configurações não sincronizadas. Verifique arquivos apenas na nuvem e o que realmente pode ser aberto em outro dispositivo; arquivos sob diversas contas podem não seguir a mesma política. Defina quanto trabalho recente pode perder e o tempo esperado para retomar. Identifique se o sistema é pessoal ou gerenciado pela empresa; em equipamento corporativo, siga a política de backup e não copie dados para contas pessoais. Não guarde credenciais em texto aberto.</p>
+
+        <h2>Backup do Windows e Histórico de Arquivos</h2>
+        <p>No aplicativo Backup do Windows ou Configurações, Contas, Backup do Windows, confira as pastas selecionadas para sincronização no OneDrive e as preferências e lista de aplicativos que podem ser lembradas. O recurso de consumidor usa conta Microsoft pessoal e não é imagem integral de disco; apps clássicos podem exigir nova instalação e há limites de armazenamento. Verifique o status das pastas e acesso à conta. Mantenha versão independente fora da mesma sincronização. No Histórico de Arquivos, acessível conforme edição e configuração pelo Painel de Controle, escolha unidade externa saudável ou destino de rede autorizado e confira quais bibliotecas e pastas estão cobertas. Não presuma cobertura de todos os volumes; copie separadamente o que ficou fora.</p>
+
+        <h2>Cópia independente e imagem de sistema</h2>
+        <p>Mantenha uma cópia adicional em mídia diferente, preferencialmente com acesso separado e uma versão offline ou protegida. Se precisar restaurar a instalação com aplicações e partições, avalie solução de imagem compatível com Windows 11, UEFI, criptografia e seu hardware, seguindo documentação; o Backup do Windows não cria essa imagem. Identifique discos por modelo e capacidade, escolha destino distinto com espaço suficiente e não grave a imagem na unidade original que deseja proteger. Imagem ou clonagem não substitui versões independentes dos documentos. Evite clone intensivo em disco com defeito; nesse cenário, interrompa e avalie preservação especializada.</p>
+
+        <h2>Mídia de recuperação e BitLocker</h2>
+        <p>A Unidade de Recuperação do Windows permite preparar mídia USB para operações de recuperação conforme as opções selecionadas. Ela não inclui seus arquivos pessoais e a criação pode apagar o conteúdo existente do USB; escolha somente mídia vazia identificada e previamente verificada. Crie a partir de instalação saudável e guarde identificação do equipamento. Confira se a criptografia BitLocker está ativa e se a chave correspondente pode ser obtida de outro dispositivo confiável, via local escolhido ou responsável de TI. Não guarde a única chave no disco criptografado e nunca envie a chave junto com relatório de manutenção. Uma mídia de recuperação também não é prova de que restaurará aplicações e seus arquivos.</p>
+
+        <h2>Teste antes de precisar restaurar</h2>
+        <p>Copie ou restaure amostras de documentos de vários locais em pasta separada a partir da unidade de backup e abra os arquivos. Verifique versões antigas e recentes, tamanho quando pertinente e acesso às contas de recuperação. Confira a lista de programas e instaladores oficiais, sem copiar executáveis suspeitos. Teste reconhecimento da mídia de recuperação pelo menu de boot somente em equipamento próprio autorizado, sem escolher opções de apagar, redefinir ou reinstalar. Para imagem integral, o teste ideal ocorre em destino de laboratório separado e compatível, sem sobrescrever a instalação de produção; se não for viável, registre que restauração integral ainda não foi demonstrada.</p>
+
+        <h2>Exemplo de registro de recuperação</h2>
+        <p>Anote data de execução, origem, destino, quais pastas foram verificadas, último teste de restauração, mídia de inicialização guardada e localização protegida da chave. Marque itens pendentes: por exemplo, arquivo fora de biblioteca, programa cujo instalador ainda não foi localizado ou imagem sem teste integral. Defina nova execução após mudanças importantes. Desconecte a mídia offline de forma segura quando terminar e não mantenha todas as cópias acessíveis pela mesma estação. Uma rotina que não consegue abrir uma amostra precisa ser corrigida.</p>
+
+        <h2>Quando interromper</h2>
+        <p>Pare antes de formatação, troca de disco ou redefinição se houver dados essenciais sem cópia verificada, chave BitLocker indisponível, unidade de origem com falhas ou dúvida sobre o disco de destino. Se houver sinal de ransomware, não conecte backup confiável à estação suspeita. Não use recuperação como teste de rotina em disco único, nem instale ferramenta de imagem sem confirmar os requisitos. Uma restauração pode apagar conteúdo dependendo da opção; leia e verifique destino antes de autorizar.</p>
+
         <h2>Perguntas frequentes</h2>
-        <h3>Posso restaurar programas copiando a pasta de instalação?</h3>
-        <p>Nem sempre. Muitos programas dependem de serviços, configurações e licenças. Siga a orientação do fornecedor e preserve os dados que precisam ser reimportados.</p>
-        <h3>O que fazer se o disco apresentar falhas?</h3>
-        <p>Não reinstale nem repita clonagens por tentativa. Priorize a proteção dos dados e, se necessário, avalie <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de arquivos</Link>.</p>
-        <h3>Devo conferir o backup antes da formatação?</h3>
-        <p>Sim. Uma cópia não testada pode estar incompleta. Só prossiga quando conseguir acessar arquivos essenciais e tiver o caminho de recuperação definido.</p>
-        <EditorialReferences slug="como-fazer-backup-completo-windows-11" />
+        <h3>Backup do Windows copia tudo?</h3>
+        <p>Não. Abrange pastas e preferências selecionadas e pode lembrar aplicativos; não é imagem integral da instalação.</p>
+        <h3>Unidade de Recuperação inclui documentos?</h3>
+        <p>Não. É mídia de recuperação do sistema; arquivos pessoais exigem outro backup.</p>
+        <h3>Posso criar mídia no mesmo USB que contém minha única cópia?</h3>
+        <p>Não. A criação pode apagar o dispositivo. Use mídia separada preparada para esse fim.</p>
+        <h3>Por que guardar a chave BitLocker separadamente?</h3>
+        <p>Pode ser necessária para desbloquear dados após mudanças ou recuperação. Preserve acesso autorizado fora da origem.</p>
+
+        <h2>Guias complementares</h2>
+        <ul>
+          <li><Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos</Link></li>
+          <li><Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link></li>
+          <li><Link to="/blog/como-recuperar-dados-hd-defeituoso" className="text-accent">preservação quando a unidade falha</Link></li>
+        </ul>
+
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup" target="_blank" rel="noopener noreferrer">Microsoft — Backup do Windows: backup e restauração</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/backup-and-restore-with-file-history" target="_blank" rel="noopener noreferrer">Microsoft — Histórico de Arquivos</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/recovery-drive" target="_blank" rel="noopener noreferrer">Microsoft — Unidade de Recuperação</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/security/encryption/back-up-your-bitlocker-recovery-key" target="_blank" rel="noopener noreferrer">Microsoft — Backup da chave BitLocker</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/recovery-options-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — Opções de recuperação do Windows</a></li>
+        </ul>
+        <p>Crédito da fotografia: Sam Frazier (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:External_portable_hard_drive.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -6068,127 +6120,63 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-detectar-invasao-rede": {
-    title: "Como Detectar Invasão na Rede: IDS/IPS, Logs e Análise de Tráfego",
-    excerpt: "Ferramentas e procedimentos para identificar atividades suspeitas: Suricata, Wireshark, fail2ban e análise forense.",
+    title: "Como detectar possível invasão na rede: logs, alertas e investigação segura",
+    excerpt: "Investigue eventos de firewall, autenticação, DNS e endpoints por contexto e horário; diferencie suspeita de confirmação, preserve evidências e aplique contenção autorizada.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "5 min",
     category: "Segurança e Redes",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Segurança digital deixou de ser problema só de grandes corporações. Em 2026, ataques cibernéticos atingem desde pessoas comuns até pequenas empresas em Curitiba todos os dias. Este guia técnico mostra como detectar invasão na rede de forma profissional e eficaz.</p>
+        <p className="lead">Um evento de firewall ou dispositivo desconhecido não comprova invasão. Detectar comprometimento requer conhecer o comportamento esperado e reunir evidências independentes. Este guia usa observação defensiva de logs e dispositivos próprios ou administrados com autorização; não ensina a capturar conteúdo de terceiros nem a testar sistemas reais.</p>
+        <h2>Defina a referência normal</h2>
+        <p>Mantenha inventário autorizado de equipamentos, segmentos, serviços esperados, responsáveis e janelas de manutenção. Registre padrões úteis por horário e finalidade, não publique endereços internos nem nomes de usuários. Endereço IP pode mudar via DHCP e endereço MAC pode ser aleatório; uma nova entrada na lista do roteador pode ser um dispositivo conhecido. Compare dados do inventário e observe se há sessão correspondente. Usuário conectado em outro horário também pode ter justificativa; trate como indicador até confirmar.</p>
 
-        <h2>Cenário de Ameaças em 2026</h2>
-        <p>O custo médio de um incidente de segurança para pequenas empresas brasileiras passou de R$ 80 mil em 2025, segundo levantamentos do setor. Os ataques mais comuns que vemos no atendimento técnico em Curitiba:</p>
+        <h2>Colete sinais sem interferir no tráfego</h2>
+        <p>Consulte fontes já disponíveis e autorizadas: logs de autenticação, registros do firewall, DHCP e DNS administrados, alertas do endpoint, estado de serviços e alterações de configuração. Use exportação somente leitura para cópia protegida quando suportada. Confira origem do horário e sincronização entre sistemas antes de correlacionar; registre fuso e relógio divergente. Não habilite captura de pacotes indiscriminada em rede de terceiros; coleta pode conter dados privados e requer escopo e autorização. Um IDS gera alertas por regras ou comportamento; um IPS pode bloquear tráfego e causar falso positivo, por isso sua configuração exige piloto e acompanhamento.</p>
+
+        <h2>Identifique sinais que pedem investigação</h2>
+        <p>Observe tentativas de acesso repetidas, login bem-sucedido fora do padrão, alteração administrativa sem mudança aprovada, dispositivo falando com destino inesperado ou falhas em massa em estações. Correlacione com atualizações, trabalhos programados e tráfego conhecido. Uma conexão externa bloqueada pode significar somente que o firewall cumpriu a regra; uma porta aberta isolada não comprova exploração. A falta de registros também não prova ausência de evento. O foco é o conjunto de sinais, contexto e autorização vigente.</p>
+
+        <h2>Exemplo de correlação em log fictício</h2>
+        <p>Em laboratório, imagine três registros independentes: uma autenticação administrativa fora do horário esperado, uma alteração de regra na mesma janela e fluxo para destino de teste anteriormente não permitido. Anote horário, sistema de origem, ator identificado pelo identificador interno, resultado e evento relacionado. Confirme se havia mudança autorizada e se os relógios coincidem. Se não há autorização e as fontes sustentam a mesma hipótese, eleve a suspeita e encaminhe ao responsável. Não tente acessar a conta, explorar a porta ou reproduzir ataque em rede real. Isso é um exercício de análise, não uma prova de invasão de um cliente.</p>
+
+        <h2>Preserve evidência e coordene contenção</h2>
+        <p>Registre o que foi observado, quem coletou, período, ferramenta e origem. Faça cópia protegida dos logs relevantes e preserve os originais, controle acessos e evite alterar relógio ou limpar histórico. Em incidente ativo, siga plano aprovado para isolar hosts afetados da rede e preservar backups; não desligue equipamento crítico indiscriminadamente. Mudanças de firewall, revogação de credenciais e coleta forense são do responsável autorizado, que deve considerar disponibilidade de sistemas. Use canal de comunicação confiável que não dependa da máquina suspeita.</p>
+
+        <h2>Melhore visibilidade depois da análise</h2>
+        <p>Em laboratório ou janela aprovada, prepare política de geração, retenção e revisão de registros conforme riscos. Centralização pode proteger contra perda de evidências locais, mas também concentra dados sensíveis; defina acessos e prazo de retenção. Valide com eventos de teste benignos: login de conta fictícia autorizada, alteração administrativa de laboratório e regra de teste. Registre se a ferramenta recebeu evento, correlação e alerta esperado. Não confunda ausência de alerta com sistema seguro. Ajustes que descartem muitos eventos devem ter justificativa e revisão.</p>
+
+        <h2>Diferencie registros ausentes de falhas confirmadas</h2>
+        <p>Se o log de um equipamento não chega ao coletor, verifique a configuração autorizada, disponibilidade e sincronização do relógio. Marque intervalo sem visibilidade como lacuna, não ausência de atividade. Quando um evento é repetido por vários coletores, identifique duplicações antes de contar ocorrências. Uma linha isolada com endereço externo desconhecido não autoriza investigação invasiva; preserve contexto e consulte as ferramentas de defesa.</p>
+
+        <h2>Quando parar e escalar</h2>
+        <p>Interrompa iniciativa autônoma se houver suspeita de ransomware, conta privilegiada comprometida, dados pessoais envolvidos, evidência volátil em risco ou impacto em telefonia, sistemas industriais ou produção. Não tente contra-atacar o IP, acessar equipamento de origem, adivinhar credenciais ou bloquear faixas inteiras. Preserve as evidências de acordo com política da organização e chame o responsável pela resposta a incidentes.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Dispositivo desconhecido é intruso?</h3>
+        <p>Não necessariamente; DHCP, endereços aleatórios e aparelhos legítimos podem mudar. Confirme por inventário autorizado.</p>
+        <h3>IDS e IPS são iguais?</h3>
+        <p>Não. IDS alerta; IPS pode aplicar bloqueio. Ambos exigem política e revisão de falsos positivos.</p>
+        <h3>Firewall bloqueando muitas conexões prova invasão?</h3>
+        <p>Não. Bloqueios podem demonstrar proteção funcionando; correlacione eventos e resultados.</p>
+        <h3>Posso escanear outra rede para confirmar?</h3>
+        <p>Não. Limite-se às fontes que você administra com autorização, e deixe testes invasivos para laboratório próprio ou escopo formalmente autorizado.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Ransomware</strong> — criptografia dos arquivos e cobrança de resgate (R$ 5 mil a R$ 500 mil)</li>
-          <li><strong>Phishing direcionado</strong> — e-mails personalizados que enganam até usuários experientes</li>
-          <li><strong>Engenharia social</strong> — ligações se passando por banco, suporte técnico ou parceiro</li>
-          <li><strong>Invasão por credenciais vazadas</strong> — senhas reutilizadas em sites comprometidos</li>
-          <li><strong>Ataques a roteadores domésticos</strong> — captura de tráfego e redirecionamento DNS</li>
-          <li><strong>Sequestro de WhatsApp Business</strong> — uso da conta para golpes contra clientes</li>
+          <li><Link to="/blog/sinais-computador-com-virus" className="text-accent">triagem de suspeita no computador</Link></li>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">separação e regras de rede</Link></li>
+          <li><Link to="/blog/como-fazer-pentest-basico-rede" className="text-accent">avaliação autorizada em laboratório</Link></li>
         </ul>
 
-        <h2>Princípios Fundamentais de Segurança</h2>
-        <p>Antes de ferramentas e configurações, internalize os princípios. Eles guiam toda decisão de segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Defesa em profundidade</strong> — múltiplas camadas, nunca dependa de uma única proteção</li>
-          <li><strong>Princípio do menor privilégio</strong> — cada usuário e processo só tem acesso ao mínimo necessário</li>
-          <li><strong>Zero Trust</strong> — nunca confie automaticamente, verifique sempre, mesmo dentro da rede</li>
-          <li><strong>Segregação de funções</strong> — quem aprova não é quem executa, quem audita não é quem opera</li>
-          <li><strong>Backup imune</strong> — pelo menos uma cópia offline ou imutável, fora do alcance de ransomware</li>
-          <li><strong>Atualização contínua</strong> — vulnerabilidades conhecidas são as mais exploradas</li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2024-02/Joint-Guidance-Identifying-and-Mitigating-LOTL_V3508c.pdf" target="_blank" rel="noopener noreferrer">CISA — Identificação e mitigação de técnicas living off the land</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf" target="_blank" rel="noopener noreferrer">CISA — Metas de desempenho de segurança cibernética intersetoriais</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf" target="_blank" rel="noopener noreferrer">CISA — Guia StopRansomware</a></li>
         </ul>
-
-        <h2>Avaliação de Riscos Inicial</h2>
-        <p>Não é possível proteger o que você não conhece. O primeiro passo é mapear sua infraestrutura.</p>
-        <p>Faça um inventário completo:</p>
-        <ul>
-          <li>Quais dispositivos estão conectados à rede (computadores, celulares, IoT, impressoras)</li>
-          <li>Quais sistemas e aplicativos são usados (sistemas internos, SaaS, e-mail)</li>
-          <li>Quais dados são tratados (cadastros, financeiro, saúde, propriedade intelectual)</li>
-          <li>Quem tem acesso a quê (usuários, fornecedores, parceiros)</li>
-          <li>Onde estão os backups e qual a frequência</li>
-          <li>Quais ferramentas de segurança já estão em uso</li>
-        </ul>
-        <p>Esse mapeamento revela vulnerabilidades óbvias que muitas vezes passam despercebidas — como aquela impressora que ninguém mais usa mas continua acessível pela rede.</p>
-
-        <h2>Configuração Técnica Recomendada</h2>
-        <p>Com o mapeamento em mãos, parta para a configuração técnica. As recomendações abaixo são baseline mínimo para qualquer ambiente profissional.</p>
-        <ul>
-          <li><strong>Firewall configurado</strong> — bloqueia portas não usadas, limita acesso externo a serviços essenciais</li>
-          <li><strong>Antivírus em todos os endpoints</strong> — Bitdefender, ESET ou Kaspersky em versão corporativa</li>
-          <li><strong>Patch management</strong> — atualizações de SO e aplicativos aplicadas em até 30 dias da liberação</li>
-          <li><strong>EDR (Endpoint Detection and Response)</strong> — para detectar ataques que escapam do antivírus tradicional</li>
-          <li><strong>VPN para acesso remoto</strong> — nada de RDP exposto direto na internet</li>
-          <li><strong>2FA em todos os serviços críticos</strong> — e-mail, ERP, painel administrativo, redes sociais corporativas</li>
-          <li><strong>Logs centralizados</strong> — pelo menos 90 dias de retenção para investigação de incidentes</li>
-        </ul>
-
-        <h2>Procedimento Detalhado de Implementação</h2>
-        <p>Vamos ao passo a passo prático. Adapte ao seu ambiente, mas siga a ordem — pular etapas deixa brechas.</p>
-        <ol>
-          <li><strong>Inventário e classificação</strong> — saiba o que precisa proteger e qual a criticidade de cada ativo</li>
-          <li><strong>Hardening de senhas</strong> — gerenciador de senhas (Bitwarden, 1Password) para todos os usuários</li>
-          <li><strong>2FA universal</strong> — comece pelo e-mail (porta de entrada para tudo), depois bancos, redes sociais e sistemas internos</li>
-          <li><strong>Firewall e segmentação</strong> — separe rede de visitantes, IoT e produção</li>
-          <li><strong>Backup 3-2-1</strong> — 3 cópias, 2 mídias diferentes, 1 offsite</li>
-          <li><strong>Atualizações automáticas</strong> — configure janela de manutenção e aplique patches</li>
-          <li><strong>Treinamento de usuários</strong> — phishing é o vetor #1, e usuário treinado é a melhor defesa</li>
-          <li><strong>Monitoramento contínuo</strong> — logs revisados periodicamente, alertas configurados para anomalias</li>
-          <li><strong>Plano de resposta a incidentes</strong> — quem chamar, o que fazer, como comunicar quando algo der errado</li>
-          <li><strong>Auditoria periódica</strong> — pentest anual e revisão de configurações trimestral</li>
-        </ol>
-
-        <h2>Ferramentas Recomendadas</h2>
-        <p>Mercado de segurança tem centenas de ferramentas. Para o cenário típico de SMB em Curitiba, essa stack cobre o essencial:</p>
-        <ul>
-          <li><strong>Bitdefender GravityZone</strong> ou <strong>ESET Protect</strong> — antivírus + EDR centralizado</li>
-          <li><strong>pfSense</strong> ou <strong>OPNsense</strong> — firewall corporativo open source</li>
-          <li><strong>Bitwarden Business</strong> — gerenciador de senhas com SSO e auditoria</li>
-          <li><strong>Veeam Backup</strong> ou <strong>Acronis</strong> — backup empresarial com replicação</li>
-          <li><strong>Wazuh</strong> — SIEM open source para correlação de logs</li>
-          <li><strong>Cloudflare</strong> — proteção DDoS e WAF para sites e aplicações</li>
-          <li><strong>YubiKey</strong> ou <strong>Authy</strong> — 2FA físico e em apps</li>
-        </ul>
-
-        <h2>Erros Comuns Que Geram Vulnerabilidade</h2>
-        <p>Os ataques bem-sucedidos quase sempre exploram falhas conhecidas e evitáveis.</p>
-        <ul>
-          <li><strong>Senha "12345678"</strong> ou similar em conta administrativa</li>
-          <li><strong>Reutilizar senha</strong> entre serviços pessoais e corporativos</li>
-          <li><strong>Adiar atualizações</strong> de SO e aplicativos por meses ou anos</li>
-          <li><strong>Antivírus expirado</strong> sem que o usuário perceba</li>
-          <li><strong>Backup que nunca é testado</strong> — descobrir que não funciona depois do incidente</li>
-          <li><strong>Compartilhar credenciais</strong> entre funcionários por WhatsApp</li>
-          <li><strong>Acesso remoto direto via RDP</strong> sem VPN</li>
-          <li><strong>Wi-Fi corporativo</strong> com senha conhecida por todos os funcionários, terceiros e clientes</li>
-        </ul>
-
-        <h2>Resposta a Incidentes</h2>
-        <p>Cedo ou tarde, algo vai dar errado. Ter um plano definido é diferença entre incidente controlado e desastre.</p>
-        <ol>
-          <li><strong>Detecção</strong> — usuário relata, alerta de monitoramento dispara, antivírus bloqueia</li>
-          <li><strong>Contenção</strong> — desconectar máquinas afetadas da rede imediatamente</li>
-          <li><strong>Erradicação</strong> — remover malware, fechar vetor de entrada, trocar credenciais comprometidas</li>
-          <li><strong>Recuperação</strong> — restaurar de backup limpo, validar integridade antes de voltar à produção</li>
-          <li><strong>Lições aprendidas</strong> — documentar o que aconteceu, ajustar processos para evitar recorrência</li>
-        </ol>
-        <p><strong>Nunca pague resgate de ransomware sem consultar especialista.</strong> Pagar não garante recuperação dos dados e marca sua empresa como alvo fácil para futuras extorsões.</p>
-
-        <h2>Conformidade e LGPD</h2>
-        <p>Empresas que tratam dados pessoais têm obrigações legais. A LGPD não é opcional, e multas chegam a 2% do faturamento limitado a R$ 50 milhões por infração.</p>
-        <ul>
-          <li><strong>Mapeamento de dados pessoais</strong> coletados e tratados</li>
-          <li><strong>Base legal documentada</strong> para cada tratamento</li>
-          <li><strong>Política de privacidade</strong> clara e acessível</li>
-          <li><strong>Encarregado de proteção de dados</strong> (DPO) designado</li>
-          <li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>
-          <li><strong>Direitos dos titulares</strong> implementados (acesso, correção, exclusão)</li>
-        </ul>
-
-        <h2>Suporte em Segurança em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece consultoria e implementação de segurança digital para empresas em Curitiba e região metropolitana. Auditoria, hardening, configuração de firewall, implementação de backup, treinamento de usuários e resposta a incidentes. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande com técnicos certificados em segurança ofensiva e defensiva.</p>
-
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -6303,127 +6291,62 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "melhores-antivirus-2026-comparativo": {
-    title: "Melhores Antivírus em 2026: Comparativo Real Para Casa e Empresa",
-    excerpt: "Análise técnica de Bitdefender, Kaspersky, ESET, Windows Defender e mais — qual realmente protege.",
+    title: "Antivírus em 2026: comparativo por recursos, gestão e compatibilidade",
+    excerpt: "Compare o Defender integrado, soluções domésticas e proteção gerenciada de endpoints pelos requisitos reais, sem ranking inventado, promessas de detecção ou desativação de proteções.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "5 min",
     category: "Segurança e Redes",
+    image: "/blog/como-escolher-um-bom-antivirus.jpg",
     content: (
       <>
-        <p className="lead">Segurança digital deixou de ser problema só de grandes corporações. Em 2026, ataques cibernéticos atingem desde pessoas comuns até pequenas empresas em Curitiba todos os dias. Este guia técnico mostra como melhores antivírus em 2026 de forma profissional e eficaz.</p>
+        <p className="lead">Não há um antivírus universalmente melhor para toda pessoa e empresa. Um comparativo útil separa proteção residente, suporte, administração e requisitos de sistema. Este texto compara capacidades documentadas em dezembro de 2026 e cenários de adoção; não representa teste de laboratório próprio, ranking de detecção, cotação de preço ou recomendação de compra patrocinada.</p>
+        <h2>Três perfis de decisão</h2>
+        <p>Em um computador Windows doméstico suportado, o Microsoft Defender Antivirus integrado permite proteção em tempo real e verificações pela Segurança do Windows. É uma referência para avaliar se existem lacunas reais antes de adquirir outro produto. Uma solução doméstica por assinatura, como os planos ESET HOME Security, acrescenta recursos dependentes da edição e do sistema; confirme o que de fato está incluído no plano, políticas de privacidade, suporte e renovação. Em empresa com vários endpoints, soluções administradas como Microsoft Defender for Endpoint ou ESET PROTECT permitem gestão de ambientes conforme licença, configuração e plataforma. Não são equivalentes a um antivírus pessoal instalado isoladamente.</p>
 
-        <h2>Cenário de Ameaças em 2026</h2>
-        <p>O custo médio de um incidente de segurança para pequenas empresas brasileiras passou de R$ 80 mil em 2025, segundo levantamentos do setor. Os ataques mais comuns que vemos no atendimento técnico em Curitiba:</p>
+        <h2>Compare critérios, não slogans</h2>
+        <p>Para cada opção, confirme sistema e versão suportados, atualização de assinaturas, proteção em tempo real, método de quarentena e restauração, suporte, idioma, recursos adicionais efetivamente contratados e política de dados. Para empresa, confira administração de políticas, inventário dos endpoints, alertas, permissões do console, registro de ações e possibilidade de desligar um acesso de forma autorizada. EDR adiciona telemetria e resposta, mas exige equipe e procedimentos adequados; não assume o papel de backup, firewall ou gestão de identidade. O valor cobrado varia por região, plano e renovação, portanto consulte diretamente o fornecedor.</p>
+
+        <h2>Não confunda capacidade anunciada com eficácia</h2>
+        <p>As páginas oficiais comprovam o que o fornecedor declara sobre uma função, não que o produto vence competidores ou impede todo ataque. Dados sobre taxa de detecção, falsos positivos, desempenho e proteção contra ameaças novas exigem ensaios independentes com metodologia, versões, período e cenários comparáveis. Sem esse conjunto, não se pode atribuir nota, percentual ou campeão de 2026. Para avaliar desempenho na sua máquina, compare tarefas representativas, uso de recursos e estabilidade em condições semelhantes, sem executar malware. Não teste baixando amostras reais.</p>
+
+        <h2>Faça uma tabela de requisitos antes de decidir</h2>
+        <p>Para uma pessoa com um PC: verifique se o Windows está em suporte, proteção residente ativa, atualizações e necessidade de suporte adicional. Para família com vários dispositivos: verifique as plataformas de cada aparelho, quantidade de licenças, recursos de administração e se as funções desejadas existem em todos. Para empresa: registre necessidade de alertas centralizados, políticas, locais remotos, servidores, compatibilidade com software de negócio e resposta a incidentes. Se um recurso não for confirmado, marque desconhecido e peça documentação. Não trate VPN, gerenciador de senhas ou controle parental agrupados como prova de maior eficácia antimalware.</p>
+
+        <h2>Implantação e comparação segura</h2>
+        <p>Preserve backups e configuração antes de mudar proteção. No Windows, verifique o provedor registrado pelo aplicativo de segurança; dependendo de sistema e integração, o Defender muda seu modo quando outro produto compatível é registrado. Não desative serviços de proteção por tentativa e não imponha modo passivo manual sem documentação e autorização. Em empresa, pilote em máquinas de teste com aplicações representativas e teste atualização, visibilidade no console, quarentena de arquivos benignos de teste fornecidos pelo fabricante quando autorizados e procedimento de retorno. Certifique-se de que proteção ativa permanece após reinício, atualização ou desinstalação.</p>
+
+        <h2>Custo total e sinais para interromper</h2>
+        <p>Registre duração da licença, dispositivos cobertos, recursos que expiram, suporte e renovação, sem inserir dados privados em planilhas públicas. Um produto mais caro pode não atender requisito de gestão ou plataforma. Pare a mudança se não houver proteção residente ativa, console perder visibilidade, software essencial ficar indisponível ou o instalador pedir desabilitação permanente de segurança. Restaure a configuração validada com o responsável. Se houver infecção ativa, trate o incidente antes da avaliação comparativa; não use troca de antivírus como prova de limpeza.</p>
+
+        <h2>Decisão e manutenção</h2>
+        <p>Escolha a opção cuja capacidade documentada atende os requisitos, com suporte e operação que você consegue manter. Revise quando expirar a licença, mudar a versão de sistema ou crescer a equipe. Confirme backups restauráveis, atualizações e MFA independentemente do produto. Recursos de proteção não tornam navegação, anexos e credenciais automaticamente seguros.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Defender basta para todo mundo?</h3>
+        <p>Não há resposta universal. Ele é integrado ao Windows; necessidades de suporte, gestão e outras plataformas podem mudar a decisão.</p>
+        <h3>ESET HOME e ESET PROTECT são o mesmo?</h3>
+        <p>Não. Servem a perfis diferentes; confira edição, plataforma, recursos e licenciamento na documentação.</p>
+        <h3>Posso instalar dois antivírus residentes?</h3>
+        <p>Evite dois mecanismos primários concorrentes. Siga a compatibilidade oficial e confirme qual provedor está ativo.</p>
+        <h3>Por que não há ranking de detecção?</h3>
+        <p>Não houve ensaio próprio comparável; a comparação trata capacidades documentadas, não uma taxa ou nota inventada.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Ransomware</strong> — criptografia dos arquivos e cobrança de resgate (R$ 5 mil a R$ 500 mil)</li>
-          <li><strong>Phishing direcionado</strong> — e-mails personalizados que enganam até usuários experientes</li>
-          <li><strong>Engenharia social</strong> — ligações se passando por banco, suporte técnico ou parceiro</li>
-          <li><strong>Invasão por credenciais vazadas</strong> — senhas reutilizadas em sites comprometidos</li>
-          <li><strong>Ataques a roteadores domésticos</strong> — captura de tráfego e redirecionamento DNS</li>
-          <li><strong>Sequestro de WhatsApp Business</strong> — uso da conta para golpes contra clientes</li>
+          <li><Link to="/blog/como-escolher-um-bom-antivirus" className="text-accent">critérios gerais de seleção</Link></li>
+          <li><Link to="/blog/sinais-computador-com-virus" className="text-accent">sinais de suspeita</Link></li>
+          <li><Link to="/blog/seguranca-digital-empresas-guia-2024" className="text-accent">controles de segurança do negócio</Link></li>
         </ul>
 
-        <h2>Princípios Fundamentais de Segurança</h2>
-        <p>Antes de ferramentas e configurações, internalize os princípios. Eles guiam toda decisão de segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Defesa em profundidade</strong> — múltiplas camadas, nunca dependa de uma única proteção</li>
-          <li><strong>Princípio do menor privilégio</strong> — cada usuário e processo só tem acesso ao mínimo necessário</li>
-          <li><strong>Zero Trust</strong> — nunca confie automaticamente, verifique sempre, mesmo dentro da rede</li>
-          <li><strong>Segregação de funções</strong> — quem aprova não é quem executa, quem audita não é quem opera</li>
-          <li><strong>Backup imune</strong> — pelo menos uma cópia offline ou imutável, fora do alcance de ransomware</li>
-          <li><strong>Atualização contínua</strong> — vulnerabilidades conhecidas são as mais exploradas</li>
+          <li><a href="https://support.microsoft.com/pt-br/defender/antivirus-and-antimalware-software-faq" target="_blank" rel="noopener noreferrer">Microsoft — Perguntas frequentes sobre antivírus e antimalware</a></li>
+          <li><a href="https://learn.microsoft.com/pt-br/defender-endpoint/microsoft-defender-antivirus-compatibility" target="_blank" rel="noopener noreferrer">Microsoft — Compatibilidade do Microsoft Defender Antivirus com outros produtos</a></li>
+          <li><a href="https://www.eset.com/br/antivirus-corporativo/downloads/" target="_blank" rel="noopener noreferrer">ESET — Implantação de proteção empresarial</a></li>
+          <li><a href="https://www.eset.com/br/antivirus-domestico/planos-de-protecao/" target="_blank" rel="noopener noreferrer">ESET — Planos de proteção doméstica</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app" target="_blank" rel="noopener noreferrer">Microsoft — Proteção contra vírus e ameaças no Segurança do Windows</a></li>
         </ul>
-
-        <h2>Avaliação de Riscos Inicial</h2>
-        <p>Não é possível proteger o que você não conhece. O primeiro passo é mapear sua infraestrutura.</p>
-        <p>Faça um inventário completo:</p>
-        <ul>
-          <li>Quais dispositivos estão conectados à rede (computadores, celulares, IoT, impressoras)</li>
-          <li>Quais sistemas e aplicativos são usados (sistemas internos, SaaS, e-mail)</li>
-          <li>Quais dados são tratados (cadastros, financeiro, saúde, propriedade intelectual)</li>
-          <li>Quem tem acesso a quê (usuários, fornecedores, parceiros)</li>
-          <li>Onde estão os backups e qual a frequência</li>
-          <li>Quais ferramentas de segurança já estão em uso</li>
-        </ul>
-        <p>Esse mapeamento revela vulnerabilidades óbvias que muitas vezes passam despercebidas — como aquela impressora que ninguém mais usa mas continua acessível pela rede.</p>
-
-        <h2>Configuração Técnica Recomendada</h2>
-        <p>Com o mapeamento em mãos, parta para a configuração técnica. As recomendações abaixo são baseline mínimo para qualquer ambiente profissional.</p>
-        <ul>
-          <li><strong>Firewall configurado</strong> — bloqueia portas não usadas, limita acesso externo a serviços essenciais</li>
-          <li><strong>Antivírus em todos os endpoints</strong> — Bitdefender, ESET ou Kaspersky em versão corporativa</li>
-          <li><strong>Patch management</strong> — atualizações de SO e aplicativos aplicadas em até 30 dias da liberação</li>
-          <li><strong>EDR (Endpoint Detection and Response)</strong> — para detectar ataques que escapam do antivírus tradicional</li>
-          <li><strong>VPN para acesso remoto</strong> — nada de RDP exposto direto na internet</li>
-          <li><strong>2FA em todos os serviços críticos</strong> — e-mail, ERP, painel administrativo, redes sociais corporativas</li>
-          <li><strong>Logs centralizados</strong> — pelo menos 90 dias de retenção para investigação de incidentes</li>
-        </ul>
-
-        <h2>Procedimento Detalhado de Implementação</h2>
-        <p>Vamos ao passo a passo prático. Adapte ao seu ambiente, mas siga a ordem — pular etapas deixa brechas.</p>
-        <ol>
-          <li><strong>Inventário e classificação</strong> — saiba o que precisa proteger e qual a criticidade de cada ativo</li>
-          <li><strong>Hardening de senhas</strong> — gerenciador de senhas (Bitwarden, 1Password) para todos os usuários</li>
-          <li><strong>2FA universal</strong> — comece pelo e-mail (porta de entrada para tudo), depois bancos, redes sociais e sistemas internos</li>
-          <li><strong>Firewall e segmentação</strong> — separe rede de visitantes, IoT e produção</li>
-          <li><strong>Backup 3-2-1</strong> — 3 cópias, 2 mídias diferentes, 1 offsite</li>
-          <li><strong>Atualizações automáticas</strong> — configure janela de manutenção e aplique patches</li>
-          <li><strong>Treinamento de usuários</strong> — phishing é o vetor #1, e usuário treinado é a melhor defesa</li>
-          <li><strong>Monitoramento contínuo</strong> — logs revisados periodicamente, alertas configurados para anomalias</li>
-          <li><strong>Plano de resposta a incidentes</strong> — quem chamar, o que fazer, como comunicar quando algo der errado</li>
-          <li><strong>Auditoria periódica</strong> — pentest anual e revisão de configurações trimestral</li>
-        </ol>
-
-        <h2>Ferramentas Recomendadas</h2>
-        <p>Mercado de segurança tem centenas de ferramentas. Para o cenário típico de SMB em Curitiba, essa stack cobre o essencial:</p>
-        <ul>
-          <li><strong>Bitdefender GravityZone</strong> ou <strong>ESET Protect</strong> — antivírus + EDR centralizado</li>
-          <li><strong>pfSense</strong> ou <strong>OPNsense</strong> — firewall corporativo open source</li>
-          <li><strong>Bitwarden Business</strong> — gerenciador de senhas com SSO e auditoria</li>
-          <li><strong>Veeam Backup</strong> ou <strong>Acronis</strong> — backup empresarial com replicação</li>
-          <li><strong>Wazuh</strong> — SIEM open source para correlação de logs</li>
-          <li><strong>Cloudflare</strong> — proteção DDoS e WAF para sites e aplicações</li>
-          <li><strong>YubiKey</strong> ou <strong>Authy</strong> — 2FA físico e em apps</li>
-        </ul>
-
-        <h2>Erros Comuns Que Geram Vulnerabilidade</h2>
-        <p>Os ataques bem-sucedidos quase sempre exploram falhas conhecidas e evitáveis.</p>
-        <ul>
-          <li><strong>Senha "12345678"</strong> ou similar em conta administrativa</li>
-          <li><strong>Reutilizar senha</strong> entre serviços pessoais e corporativos</li>
-          <li><strong>Adiar atualizações</strong> de SO e aplicativos por meses ou anos</li>
-          <li><strong>Antivírus expirado</strong> sem que o usuário perceba</li>
-          <li><strong>Backup que nunca é testado</strong> — descobrir que não funciona depois do incidente</li>
-          <li><strong>Compartilhar credenciais</strong> entre funcionários por WhatsApp</li>
-          <li><strong>Acesso remoto direto via RDP</strong> sem VPN</li>
-          <li><strong>Wi-Fi corporativo</strong> com senha conhecida por todos os funcionários, terceiros e clientes</li>
-        </ul>
-
-        <h2>Resposta a Incidentes</h2>
-        <p>Cedo ou tarde, algo vai dar errado. Ter um plano definido é diferença entre incidente controlado e desastre.</p>
-        <ol>
-          <li><strong>Detecção</strong> — usuário relata, alerta de monitoramento dispara, antivírus bloqueia</li>
-          <li><strong>Contenção</strong> — desconectar máquinas afetadas da rede imediatamente</li>
-          <li><strong>Erradicação</strong> — remover malware, fechar vetor de entrada, trocar credenciais comprometidas</li>
-          <li><strong>Recuperação</strong> — restaurar de backup limpo, validar integridade antes de voltar à produção</li>
-          <li><strong>Lições aprendidas</strong> — documentar o que aconteceu, ajustar processos para evitar recorrência</li>
-        </ol>
-        <p><strong>Nunca pague resgate de ransomware sem consultar especialista.</strong> Pagar não garante recuperação dos dados e marca sua empresa como alvo fácil para futuras extorsões.</p>
-
-        <h2>Conformidade e LGPD</h2>
-        <p>Empresas que tratam dados pessoais têm obrigações legais. A LGPD não é opcional, e multas chegam a 2% do faturamento limitado a R$ 50 milhões por infração.</p>
-        <ul>
-          <li><strong>Mapeamento de dados pessoais</strong> coletados e tratados</li>
-          <li><strong>Base legal documentada</strong> para cada tratamento</li>
-          <li><strong>Política de privacidade</strong> clara e acessível</li>
-          <li><strong>Encarregado de proteção de dados</strong> (DPO) designado</li>
-          <li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>
-          <li><strong>Direitos dos titulares</strong> implementados (acesso, correção, exclusão)</li>
-        </ul>
-
-        <h2>Suporte em Segurança em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece consultoria e implementação de segurança digital para empresas em Curitiba e região metropolitana. Auditoria, hardening, configuração de firewall, implementação de backup, treinamento de usuários e resposta a incidentes. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande com técnicos certificados em segurança ofensiva e defensiva.</p>
-
+        <p>Crédito da fotografia: BrayLockBoy (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:MEMZ_Trojan_running_on_Samsung_N130,_13_December_2019.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -6488,127 +6411,63 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-fazer-pentest-basico-rede": {
-    title: "Como Fazer Pentest Básico na Sua Rede: Ferramentas e Procedimento",
-    excerpt: "Introdução prática a nmap, Nessus, OpenVAS e Metasploit para testar a segurança da própria infraestrutura.",
+    title: "Pentest básico de rede: escopo, laboratório autorizado e relatório",
+    excerpt: "Aprenda a estruturar uma avaliação de segurança em laboratório próprio isolado, definir regras de engajamento, verificar controles e registrar achados sem atingir sistemas reais.",
     date: "2026-04-20",
-    readTime: "13 min",
+    readTime: "5 min",
     category: "Segurança e Redes",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Segurança digital deixou de ser problema só de grandes corporações. Em 2026, ataques cibernéticos atingem desde pessoas comuns até pequenas empresas em Curitiba todos os dias. Este guia técnico mostra como fazer pentest básico na sua rede de forma profissional e eficaz.</p>
+        <p className="lead">Pentest é uma avaliação técnica que busca evidenciar riscos dentro de limites formalmente definidos. Não consiste em usar ferramentas contra qualquer endereço encontrado, e não equivale a auditoria completa. Para iniciantes, o exercício seguro é um laboratório próprio, isolado, com dados e contas fictícios; nenhum procedimento deste guia deve ser executado contra sistemas reais.</p>
+        <h2>Escreva as regras antes de ligar o laboratório</h2>
+        <p>Defina objetivo, ativos do laboratório, responsáveis, horário, técnicas permitidas, técnicas proibidas, dados que podem ser coletados, limites de carga e condição de interrupção. As regras de engajamento descritas pelo NIST existem para limitar a atividade e estabelecer autorização antes do teste. Em rede de empresa, autorização precisa vir de quem tem autoridade sobre todos os ativos e dependências no escopo; autorização para usar Wi-Fi não é autorização para testar seus usuários, provedor ou serviços de terceiros. Este roteiro restringe execução ao laboratório próprio.</p>
 
-        <h2>Cenário de Ameaças em 2026</h2>
-        <p>O custo médio de um incidente de segurança para pequenas empresas brasileiras passou de R$ 80 mil em 2025, segundo levantamentos do setor. Os ataques mais comuns que vemos no atendimento técnico em Curitiba:</p>
+        <h2>Prepare um ambiente descartável</h2>
+        <p>Crie máquinas virtuais ou equipamentos de teste sob seu controle, em rede virtual isolada sem bridge para LAN, sem encaminhamento a redes reais e sem acesso desnecessário à internet. Use serviços fictícios, senhas de teste não reutilizadas e dados sintéticos. Registre versões e topologia; faça snapshots e confira o procedimento de retorno. Antes de iniciar, verifique que os endereços do laboratório pertencem ao segmento isolado e que as máquinas não alcançam destinos reais. Se não puder demonstrar isolamento, não execute varreduras nem ferramentas de avaliação ativa.</p>
+
+        <h2>Escolha o objetivo de avaliação</h2>
+        <p>Comece por verificar um controle demonstrável, como acesso de um cliente de teste somente à aplicação fictícia autorizada e bloqueio de uma interface administrativa. Inventarie serviços configurados pelo próprio laboratório a partir das configurações, examine permissões e compare a política esperada com o estado observado. Use cliente normal para testar um destino de teste e confira logs de resultado. Inspeção de configuração, descoberta autorizada e teste de vulnerabilidade são atividades diferentes; um scanner pode indicar hipótese, não exploração confirmada. Nmap e outros instrumentos de inventário devem ser restringidos a ativos de laboratório confirmados; não use modos agressivos, listas de endereços externos ou scripts de exploração. Não utilize credenciais reais.</p>
+
+        <h2>Aprenda a classificar achados por evidência</h2>
+        <p>Em exercício fictício, se uma regra permite alcançar um painel que deveria estar restrito, registre expectativa, condição encontrada, origem e destino sintéticos, data e teste reproduzível dentro do laboratório. Não tente quebrar senha, explorar falhas, coletar dados, persistir acesso ou aumentar privilégio para provar impacto. Uma falha de segmentação já é evidência suficiente para propor correção. Classifique o impacto potencial pelo recurso que ficou acessível e documente limitações; vulnerabilidade reportada por ferramenta deve ser confirmada por documentação, versão e configuração segura antes de afirmar exploração.</p>
+
+        <h2>Relate e corrija</h2>
+        <p>Organize achado, ativos afetados do laboratório, evidência mínima redigida, impacto potencial, causa provável, recomendação, responsável e data de reteste. Separe achados confirmados, suspeitas e controles não testados. Por exemplo, corrija uma regra demasiadamente ampla no ambiente de teste, repita somente os acessos permitidos e proibidos previstos e registre o resultado. Uma correção que bloqueia a aplicação necessária é regressão, não sucesso. O relatório final deve explicar limites da avaliação e nunca conter senhas, chaves, conteúdo de arquivos ou detalhes sensíveis desnecessários.</p>
+
+        <h2>Critérios de parada</h2>
+        <p>Interrompa diante de qualquer endereço fora do escopo, impacto no host, perda de isolamento, tráfego inesperado, consumo de recursos acima do previsto ou acesso a dados reais. Desconecte o laboratório conforme plano e preserve os registros relevantes sem prosseguir na tentativa. Não execute ferramentas contra roteadores de vizinhos, redes de trabalho, internet, clientes ou equipamentos compartilhados. Mesmo em ambiente autorizado, uma avaliação profissional exige janela, responsáveis, regras formais, proteção de dados e critérios de parada específicos.</p>
+
+        <h2>Modelo de ficha de exercício</h2>
+        <p>Antes da avaliação registre identificador do cenário, ativos sintéticos, controle esperado e evidência aceita. Depois, acrescente resultado observado, data e condição de parada. Uma ficha deve permitir que outra pessoa autorizada reproduza somente o mesmo teste no ambiente isolado. Não publique endereços privados, credenciais ou imagens com dados reais.</p>
+
+        <h2>O que o exercício demonstra</h2>
+        <p>O resultado do exercício é aprendizagem sobre metodologia, evidência e correção de um controle dentro de um cenário controlado. Ele não certifica uma organização, não comprova que uma rede de produção está segura e não fornece garantia sobre vulnerabilidades não avaliadas. O próximo passo defensivo é revisar documentação, controles de acesso e monitoramento autorizado, não testar alvos adicionais.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso fazer pentest no Wi-Fi da empresa porque tenho a senha?</h3>
+        <p>Não. Credencial de acesso não é autorização de teste; este guia restringe a execução a laboratório próprio isolado.</p>
+        <h3>Scanner identifica exploração comprovada?</h3>
+        <p>Não necessariamente. Um alerta pode depender de versão, configuração ou falso positivo.</p>
+        <h3>É obrigatório explorar uma falha para relatá-la?</h3>
+        <p>Não. Evidência de controle divergente pode justificar correção, sem causar dano ou acessar dados.</p>
+        <h3>O que fazer se o laboratório alcançar a LAN?</h3>
+        <p>Interrompa imediatamente; corrija isolamento antes de reiniciar o exercício.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Ransomware</strong> — criptografia dos arquivos e cobrança de resgate (R$ 5 mil a R$ 500 mil)</li>
-          <li><strong>Phishing direcionado</strong> — e-mails personalizados que enganam até usuários experientes</li>
-          <li><strong>Engenharia social</strong> — ligações se passando por banco, suporte técnico ou parceiro</li>
-          <li><strong>Invasão por credenciais vazadas</strong> — senhas reutilizadas em sites comprometidos</li>
-          <li><strong>Ataques a roteadores domésticos</strong> — captura de tráfego e redirecionamento DNS</li>
-          <li><strong>Sequestro de WhatsApp Business</strong> — uso da conta para golpes contra clientes</li>
+          <li><Link to="/blog/como-detectar-invasao-rede" className="text-accent">detecção defensiva por logs</Link></li>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">controles de separação</Link></li>
+          <li><Link to="/blog/seguranca-digital-empresas-guia-2024" className="text-accent">gestão de risco</Link></li>
         </ul>
 
-        <h2>Princípios Fundamentais de Segurança</h2>
-        <p>Antes de ferramentas e configurações, internalize os princípios. Eles guiam toda decisão de segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Defesa em profundidade</strong> — múltiplas camadas, nunca dependa de uma única proteção</li>
-          <li><strong>Princípio do menor privilégio</strong> — cada usuário e processo só tem acesso ao mínimo necessário</li>
-          <li><strong>Zero Trust</strong> — nunca confie automaticamente, verifique sempre, mesmo dentro da rede</li>
-          <li><strong>Segregação de funções</strong> — quem aprova não é quem executa, quem audita não é quem opera</li>
-          <li><strong>Backup imune</strong> — pelo menos uma cópia offline ou imutável, fora do alcance de ransomware</li>
-          <li><strong>Atualização contínua</strong> — vulnerabilidades conhecidas são as mais exploradas</li>
+          <li><a href="https://csrc.nist.gov/pubs/sp/800/115/final" target="_blank" rel="noopener noreferrer">NIST — SP 800-115: avaliação e testes de segurança</a></li>
+          <li><a href="https://csrc.nist.gov/glossary/term/Rules_of_Engagement" target="_blank" rel="noopener noreferrer">NIST — Rules of Engagement</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf" target="_blank" rel="noopener noreferrer">CISA — Metas de desempenho de segurança cibernética intersetoriais</a></li>
         </ul>
-
-        <h2>Avaliação de Riscos Inicial</h2>
-        <p>Não é possível proteger o que você não conhece. O primeiro passo é mapear sua infraestrutura.</p>
-        <p>Faça um inventário completo:</p>
-        <ul>
-          <li>Quais dispositivos estão conectados à rede (computadores, celulares, IoT, impressoras)</li>
-          <li>Quais sistemas e aplicativos são usados (sistemas internos, SaaS, e-mail)</li>
-          <li>Quais dados são tratados (cadastros, financeiro, saúde, propriedade intelectual)</li>
-          <li>Quem tem acesso a quê (usuários, fornecedores, parceiros)</li>
-          <li>Onde estão os backups e qual a frequência</li>
-          <li>Quais ferramentas de segurança já estão em uso</li>
-        </ul>
-        <p>Esse mapeamento revela vulnerabilidades óbvias que muitas vezes passam despercebidas — como aquela impressora que ninguém mais usa mas continua acessível pela rede.</p>
-
-        <h2>Configuração Técnica Recomendada</h2>
-        <p>Com o mapeamento em mãos, parta para a configuração técnica. As recomendações abaixo são baseline mínimo para qualquer ambiente profissional.</p>
-        <ul>
-          <li><strong>Firewall configurado</strong> — bloqueia portas não usadas, limita acesso externo a serviços essenciais</li>
-          <li><strong>Antivírus em todos os endpoints</strong> — Bitdefender, ESET ou Kaspersky em versão corporativa</li>
-          <li><strong>Patch management</strong> — atualizações de SO e aplicativos aplicadas em até 30 dias da liberação</li>
-          <li><strong>EDR (Endpoint Detection and Response)</strong> — para detectar ataques que escapam do antivírus tradicional</li>
-          <li><strong>VPN para acesso remoto</strong> — nada de RDP exposto direto na internet</li>
-          <li><strong>2FA em todos os serviços críticos</strong> — e-mail, ERP, painel administrativo, redes sociais corporativas</li>
-          <li><strong>Logs centralizados</strong> — pelo menos 90 dias de retenção para investigação de incidentes</li>
-        </ul>
-
-        <h2>Procedimento Detalhado de Implementação</h2>
-        <p>Vamos ao passo a passo prático. Adapte ao seu ambiente, mas siga a ordem — pular etapas deixa brechas.</p>
-        <ol>
-          <li><strong>Inventário e classificação</strong> — saiba o que precisa proteger e qual a criticidade de cada ativo</li>
-          <li><strong>Hardening de senhas</strong> — gerenciador de senhas (Bitwarden, 1Password) para todos os usuários</li>
-          <li><strong>2FA universal</strong> — comece pelo e-mail (porta de entrada para tudo), depois bancos, redes sociais e sistemas internos</li>
-          <li><strong>Firewall e segmentação</strong> — separe rede de visitantes, IoT e produção</li>
-          <li><strong>Backup 3-2-1</strong> — 3 cópias, 2 mídias diferentes, 1 offsite</li>
-          <li><strong>Atualizações automáticas</strong> — configure janela de manutenção e aplique patches</li>
-          <li><strong>Treinamento de usuários</strong> — phishing é o vetor #1, e usuário treinado é a melhor defesa</li>
-          <li><strong>Monitoramento contínuo</strong> — logs revisados periodicamente, alertas configurados para anomalias</li>
-          <li><strong>Plano de resposta a incidentes</strong> — quem chamar, o que fazer, como comunicar quando algo der errado</li>
-          <li><strong>Auditoria periódica</strong> — pentest anual e revisão de configurações trimestral</li>
-        </ol>
-
-        <h2>Ferramentas Recomendadas</h2>
-        <p>Mercado de segurança tem centenas de ferramentas. Para o cenário típico de SMB em Curitiba, essa stack cobre o essencial:</p>
-        <ul>
-          <li><strong>Bitdefender GravityZone</strong> ou <strong>ESET Protect</strong> — antivírus + EDR centralizado</li>
-          <li><strong>pfSense</strong> ou <strong>OPNsense</strong> — firewall corporativo open source</li>
-          <li><strong>Bitwarden Business</strong> — gerenciador de senhas com SSO e auditoria</li>
-          <li><strong>Veeam Backup</strong> ou <strong>Acronis</strong> — backup empresarial com replicação</li>
-          <li><strong>Wazuh</strong> — SIEM open source para correlação de logs</li>
-          <li><strong>Cloudflare</strong> — proteção DDoS e WAF para sites e aplicações</li>
-          <li><strong>YubiKey</strong> ou <strong>Authy</strong> — 2FA físico e em apps</li>
-        </ul>
-
-        <h2>Erros Comuns Que Geram Vulnerabilidade</h2>
-        <p>Os ataques bem-sucedidos quase sempre exploram falhas conhecidas e evitáveis.</p>
-        <ul>
-          <li><strong>Senha "12345678"</strong> ou similar em conta administrativa</li>
-          <li><strong>Reutilizar senha</strong> entre serviços pessoais e corporativos</li>
-          <li><strong>Adiar atualizações</strong> de SO e aplicativos por meses ou anos</li>
-          <li><strong>Antivírus expirado</strong> sem que o usuário perceba</li>
-          <li><strong>Backup que nunca é testado</strong> — descobrir que não funciona depois do incidente</li>
-          <li><strong>Compartilhar credenciais</strong> entre funcionários por WhatsApp</li>
-          <li><strong>Acesso remoto direto via RDP</strong> sem VPN</li>
-          <li><strong>Wi-Fi corporativo</strong> com senha conhecida por todos os funcionários, terceiros e clientes</li>
-        </ul>
-
-        <h2>Resposta a Incidentes</h2>
-        <p>Cedo ou tarde, algo vai dar errado. Ter um plano definido é diferença entre incidente controlado e desastre.</p>
-        <ol>
-          <li><strong>Detecção</strong> — usuário relata, alerta de monitoramento dispara, antivírus bloqueia</li>
-          <li><strong>Contenção</strong> — desconectar máquinas afetadas da rede imediatamente</li>
-          <li><strong>Erradicação</strong> — remover malware, fechar vetor de entrada, trocar credenciais comprometidas</li>
-          <li><strong>Recuperação</strong> — restaurar de backup limpo, validar integridade antes de voltar à produção</li>
-          <li><strong>Lições aprendidas</strong> — documentar o que aconteceu, ajustar processos para evitar recorrência</li>
-        </ol>
-        <p><strong>Nunca pague resgate de ransomware sem consultar especialista.</strong> Pagar não garante recuperação dos dados e marca sua empresa como alvo fácil para futuras extorsões.</p>
-
-        <h2>Conformidade e LGPD</h2>
-        <p>Empresas que tratam dados pessoais têm obrigações legais. A LGPD não é opcional, e multas chegam a 2% do faturamento limitado a R$ 50 milhões por infração.</p>
-        <ul>
-          <li><strong>Mapeamento de dados pessoais</strong> coletados e tratados</li>
-          <li><strong>Base legal documentada</strong> para cada tratamento</li>
-          <li><strong>Política de privacidade</strong> clara e acessível</li>
-          <li><strong>Encarregado de proteção de dados</strong> (DPO) designado</li>
-          <li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>
-          <li><strong>Direitos dos titulares</strong> implementados (acesso, correção, exclusão)</li>
-        </ul>
-
-        <h2>Suporte em Segurança em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece consultoria e implementação de segurança digital para empresas em Curitiba e região metropolitana. Auditoria, hardening, configuração de firewall, implementação de backup, treinamento de usuários e resposta a incidentes. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande com técnicos certificados em segurança ofensiva e defensiva.</p>
-
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -8870,6 +8729,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><Link to="/blog/como-usar-rede-wifi-para-visitas" className="text-accent">nome de rede de convidados</Link></li>
           <li><Link to="/blog/como-trocar-senha-wifi" className="text-accent">alteração de senha Wi-Fi</Link></li>
           <li><Link to="/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar" className="text-accent">rede que não aparece na lista</Link></li>
+          <li><Link to="/blog/wifi-lento-como-melhorar" className="text-accent">medição de lentidão após os ajustes</Link></li>
         </ul>
 
         <h2>Referências oficiais</h2>
