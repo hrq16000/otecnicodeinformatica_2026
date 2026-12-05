@@ -15,6 +15,7 @@ export type MegaGrupo = {
 /** Navegação desktop progressiva: links nativos e painéis sem armadilha de foco. */
 export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
   const [aberto, setAberto] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const fecharTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -24,6 +25,7 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
   };
   const fechar = () => { cancelarFechamento(); setAberto(null); };
   useEffect(() => {
+    setReady(true);
     const onPointer = (event: PointerEvent) => {
       if (!wrapRef.current?.contains(event.target as Node)) {
         cancelarFechamento();
@@ -78,6 +80,7 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
             <button
               ref={(node) => { triggerRefs.current[g.id] = node; }}
               type="button"
+              disabled={!ready}
               aria-expanded={ativo}
               aria-controls={ativo ? `oti-mega-${g.id}` : undefined}
               onClick={() => { cancelarFechamento(); setAberto(ativo ? null : g.id); }}

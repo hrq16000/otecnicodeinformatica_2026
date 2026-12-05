@@ -411,6 +411,7 @@ export const FastHeader = ({
   homeNavigation?: boolean;
 } = {}) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuReady, setMenuReady] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -446,6 +447,7 @@ export const FastHeader = ({
 
   // Close the disclosure when switching to desktop, for every public page.
   useEffect(() => {
+    setMenuReady(true);
     if (typeof window.matchMedia !== "function") return;
     const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => {
@@ -591,6 +593,7 @@ export const FastHeader = ({
             <button
               ref={buttonRef}
               type="button"
+              disabled={!menuReady}
               onClick={() => setMenuOpen((v) => !v)}
               onKeyDown={onButtonKeyDown}
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}

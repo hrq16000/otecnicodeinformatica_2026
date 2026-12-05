@@ -309,11 +309,17 @@ for (const width of [390, 1440]) {
     if (width >= 1024) {
       const navigation = page.getByRole("navigation", { name: "Navegação principal", exact: true });
       const problems = navigation.getByRole("button", { name: "Problemas", exact: true });
+      // The global hydration marker does not prove the local menu committed.
+      await expect(problems).toBeEnabled();
       await problems.focus();
       await page.keyboard.press("Enter");
+      await expect(problems).toHaveAttribute("aria-expanded", "true");
       cta = navigation.getByRole("region", { name: "Problemas", exact: true }).getByRole("link", { name: "Fazer triagem", exact: true });
     } else {
-      await page.locator('button[aria-controls="site-menu"]').click();
+      const toggle = page.locator('button[aria-controls="site-menu"]');
+      await expect(toggle).toBeEnabled();
+      await toggle.click();
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
       const menu = page.locator("#site-menu");
       await menu.locator("summary").filter({ hasText: /^Meu problema — explorar$/ }).click();
       cta = menu.getByRole("link", { name: "Fazer triagem", exact: true });

@@ -55,6 +55,18 @@ describe("lazy public Supabase boundary", () => {
     expect(mocked.createClient).not.toHaveBeenCalled();
     expect(mocked.client.auth.getSession).not.toHaveBeenCalled();
   });
+  it("lets a local RPC proceed without contacting a mismatched project", async () => {
+    vi.stubEnv("VITE_SUPABASE_URL", "https://different.supabase.co");
+    vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", fixtureKey("anon"));
+    await import("./auth-attacher");
+    const handler = mocked.attach.mock.calls[0][0] as (arg: { next: (arg: unknown) => unknown }) => Promise<unknown>;
+    const next = vi.fn();
+    await handler({ next });
+    expect(next).toHaveBeenCalledWith({ headers: {} });
+    expect(mocked.createClient).not.toHaveBeenCalled();
+    const { supabase } = await import("./client");
+    expect(() => supabase.auth).toThrow("SUPABASE_PROJECT_MISMATCH");
+  });
   it("keeps synchronous method binding, a single instance and isolated SSR auth", async () => {
     vi.stubEnv("VITE_SUPABASE_URL", origin);
     vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", fixtureKey("anon"));

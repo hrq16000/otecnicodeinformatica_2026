@@ -324,7 +324,7 @@ const SejaParceiro = () => {
                   {/* Enviar pelo WhatsApp */}
                   {isFormValid ? (
                     <Button asChild className={cadastroButtonClassName}>
-                      <a href={`https://wa.me/${WHATSAPP}?text=${buildWhatsAppMessage()}`} target="_blank" rel="noopener noreferrer">
+                      <a href={`https://wa.me/${WHATSAPP}?text=${buildWhatsAppMessage()}`} target="_blank" rel="noopener noreferrer" onClick={(event) => { if (!isFormValid) event.preventDefault(); }}>
                         <MessageCircle className="h-5 w-5" />
                         Enviar Cadastro pelo WhatsApp
                       </a>
