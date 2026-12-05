@@ -16,6 +16,7 @@ interface TriageContext {
   triageId?: string;
   ctaLocation?: string;
   savedAt?: number;
+  persistence?: "persisted" | "unconfirmed";
 }
 
 const MODALITY_COPY: Record<Modality, {
@@ -27,8 +28,8 @@ const MODALITY_COPY: Record<Modality, {
   cta: string;
 }> = {
   remoto: {
-    title: "Atendimento remoto em andamento",
-    intro: "Você acabou de abrir a conversa no WhatsApp. Um técnico responde para confirmar o horário e enviar o link seguro de acesso remoto.",
+    title: "Próximos passos do atendimento remoto",
+    intro: "Confira se a conversa abriu e envie a mensagem revisada pelo WhatsApp. O técnico confirma o horário e os próximos passos.",
     prazo: "Resposta em minutos no horário comercial.",
     icon: Monitor,
     steps: [
@@ -36,11 +37,11 @@ const MODALITY_COPY: Record<Modality, {
       "Aguarde o link seguro de acesso remoto pelo WhatsApp.",
       "Você acompanha tudo em tempo real e aprova cada etapa.",
     ],
-    cta: "Reabrir conversa no WhatsApp",
+    cta: "Iniciar nova triagem",
   },
   visita: {
-    title: "Visita técnica em Curitiba",
-    intro: "Sua solicitação foi registrada. O técnico responde no WhatsApp para confirmar endereço, janela de horário e o valor do deslocamento.",
+    title: "Próximos passos do atendimento presencial",
+    intro: "Envie o resumo no WhatsApp para combinar endereço, janela de horário e condições de deslocamento.",
     prazo: "Janelas de atendimento combinadas por WhatsApp.",
     icon: Wrench,
     steps: [
@@ -48,11 +49,11 @@ const MODALITY_COPY: Record<Modality, {
       "Diagnóstico é feito no local antes de qualquer serviço.",
       "Nada é executado sem sua aprovação por escrito.",
     ],
-    cta: "Continuar no WhatsApp",
+    cta: "Iniciar nova triagem",
   },
   coleta: {
-    title: "Coleta e entrega em andamento",
-    intro: "Como o serviço exige bancada, combinamos a coleta do equipamento. O diagnóstico completo acontece em bancada, com registro técnico do que foi verificado.",
+    title: "Próximos passos de coleta e entrega",
+    intro: "Quando o serviço exige bancada, a coleta do equipamento precisa ser combinada pelo WhatsApp. O diagnóstico completo acontece em bancada, com registro técnico do que foi verificado.",
     prazo: "Coleta agendada por WhatsApp; laudo em 1–3 dias úteis após recebimento.",
     icon: Truck,
     steps: [
@@ -60,7 +61,7 @@ const MODALITY_COPY: Record<Modality, {
       "Combine a coleta pelo WhatsApp — endereço e janela de horário.",
       "Após o laudo, você decide se aprova o valor do atendimento.",
     ],
-    cta: "Ver mensagem no WhatsApp",
+    cta: "Iniciar nova triagem",
   },
 };
 
@@ -98,7 +99,7 @@ const Obrigado = () => {
     setMeta(
       'meta[name="description"]',
       "content",
-      "Sua mensagem foi enviada. Veja próximos passos, prazos e como acompanhar o atendimento pelo WhatsApp.",
+      "Confira os próximos passos e envie sua mensagem revisada pelo WhatsApp.",
     );
     upsertCanonical(absoluteUrl("/obrigado"));
     setMeta('meta[property="og:url"]', "content", absoluteUrl("/obrigado"));
@@ -106,7 +107,7 @@ const Obrigado = () => {
     setMeta(
       'meta[property="og:description"]',
       "content",
-      "Sua triagem chegou por WhatsApp. Confira os próximos passos e prazos.",
+      "Confira os próximos passos da triagem e o envio pelo WhatsApp.",
     );
 
     // robots noindex — página de agradecimento não deve indexar
@@ -121,7 +122,12 @@ const Obrigado = () => {
 
     try {
       const raw = sessionStorage.getItem("wa-funnel:last-triage");
-      if (raw) setCtx(JSON.parse(raw) as TriageContext);
+      if (raw) {
+        const value = JSON.parse(raw) as TriageContext;
+        const now = Date.now();
+        if (typeof value.savedAt === "number" && value.savedAt <= now && now - value.savedAt < 30 * 60 * 1000)
+          setCtx(value);
+      }
     } catch { /* noop */ }
     setReady(true);
     trackPageView("/obrigado", "Obrigado");
@@ -132,7 +138,7 @@ const Obrigado = () => {
   }, []);
 
   const modality = ctx?.modality;
-  const copy = modality ? MODALITY_COPY[modality] : null;
+  const copy = modality && Object.hasOwn(MODALITY_COPY, modality) ? MODALITY_COPY[modality] : null;
 
   const localBusinessSchema = useMemo(
     () => ({
@@ -184,7 +190,7 @@ const Obrigado = () => {
         <section className="border-b border-border/60 bg-secondary/40 py-12 md:py-16">
           <div className="container mx-auto max-w-3xl px-4 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
-              <CheckCircle2 className="h-4 w-4" /> Mensagem enviada
+              <CheckCircle2 className="h-4 w-4" /> {ctx ? "Resumo preparado" : "Atendimento"}
             </span>
             <h1 className="mt-5 text-3xl font-heading font-bold leading-tight text-foreground md:text-4xl">
               {ready && copy ? copy.title : GENERIC_COPY.title}
@@ -192,6 +198,11 @@ const Obrigado = () => {
             <p className="mt-4 text-lg text-muted-foreground">
               {ready && copy ? copy.intro : GENERIC_COPY.intro}
             </p>
+            {ready && ctx && (
+              <p role="status" className="mt-3 text-sm text-muted-foreground">
+                {ctx.persistence === "persisted" ? "Registro da solicitação confirmado. Confirme o envio da mensagem no WhatsApp." : "Registro da solicitação não confirmado. Você ainda pode enviar seu resumo pelo WhatsApp."}
+              </p>
+            )}
             {ready && copy ? (
               <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground">
                 <Clock className="h-4 w-4 text-accent" /> {copy.prazo}
@@ -235,7 +246,7 @@ const Obrigado = () => {
                 </ol>
                 {ctx?.equipmentLabel ? (
                   <p className="mt-6 rounded-lg bg-secondary/60 p-3 text-xs text-muted-foreground">
-                    Contexto registrado: <strong className="text-foreground">{ctx.equipmentLabel}</strong>
+                    Contexto da triagem: <strong className="text-foreground">{ctx.equipmentLabel}</strong>
                     {ctx.triageId ? ` · triagem #${ctx.triageId}` : ""}
                   </p>
                 ) : null}

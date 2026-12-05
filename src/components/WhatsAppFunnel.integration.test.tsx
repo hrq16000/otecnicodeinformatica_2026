@@ -7,7 +7,7 @@ import { WhatsAppFunnel } from "./WhatsAppFunnel";
 // Mock Supabase para o funil não bater na rede.
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
-    from: () => ({ insert: vi.fn().mockResolvedValue({ data: null, error: null }) }),
+    from: () => ({ insert: vi.fn(() => ({ abortSignal: vi.fn().mockResolvedValue({ data: null, error: null }) })) }),
     auth: {
       getSession: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
       onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),

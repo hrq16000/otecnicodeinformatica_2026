@@ -12,6 +12,7 @@ import { MemoryRouter } from "@/lib/router-compat";
 import { WhatsAppFunnel } from "@/components/WhatsAppFunnel";
 import { HomeConversation } from "./HomeConversation";
 import { consumeChatIntent } from "@/lib/funnel/chatBridge";
+import type { SubmissionReceipt, SubmissionPayload } from "@/lib/funnelSubmission";
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -29,16 +30,20 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
-const recording = vi.hoisted(() => ({ promise: undefined as Promise<void> | undefined, calls: vi.fn() }));
+const recording = vi.hoisted(() => {
+  const externalFetch = vi.fn().mockRejectedValue(new Error("Network disabled in synthetic tests"));
+  vi.stubGlobal("fetch", externalFetch);
+  return { promise: undefined as Promise<SubmissionReceipt> | undefined, calls: vi.fn(), externalFetch };
+});
 vi.mock("@/lib/funnelSubmission", async importOriginal => {
   const real = await importOriginal<typeof import("@/lib/funnelSubmission")>();
-  return { ...real, recordSubmission: (payload: unknown) => {
+  return { ...real, recordSubmission: (payload: SubmissionPayload) => {
     recording.calls(payload);
-    return recording.promise ?? Promise.resolve();
+    return recording.promise ?? Promise.resolve({ status: "persisted", leadId: payload.submissionId! });
   } };
 });
 
-const openSpy = vi.fn(() => ({}) as Window);
+const openSpy = vi.fn((): Window | null => ({}) as Window);
 beforeEach(() => {
   HTMLDialogElement.prototype.showModal = function () {
     this.setAttribute("open", "");
@@ -46,6 +51,7 @@ beforeEach(() => {
   HTMLDialogElement.prototype.close = function () {
     this.removeAttribute("open");
   };
+  vi.stubGlobal("fetch", recording.externalFetch);
   vi.stubGlobal("open", openSpy);
   vi.stubGlobal("gtag", vi.fn());
   window.history.replaceState(
@@ -66,10 +72,10 @@ afterEach(() => {
 });
 
 describe("Home conversation → real funnel → WhatsApp preview", () => {
-  it(
-    "opens the actual funnel automatically, skips completed steps and produces the final message",
+  it.each(["persisted", "unconfirmed"] as const)(
+    "resumes the reviewed funnel with a %s receipt and preserves WhatsApp continuity",
     { timeout: 20000 },
-    async () => {
+    async (status) => {
       render(
         <MemoryRouter>
           <HomeConversation locality={{ city: "Curitiba", uf: "PR" }} />
@@ -135,16 +141,25 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
       expect(openSpy).not.toHaveBeenCalled();
       // An old reviewed snapshot must not open WhatsApp after the visitor
       // closes the dialog during the bounded recording request.
-      let release!: () => void;
-      recording.promise = new Promise<void>(resolve => { release = resolve; });
+      let release!: (receipt: SubmissionReceipt) => void;
+      recording.promise = new Promise<SubmissionReceipt>(resolve => { release = resolve; });
       const submit = scoped.getByRole("button", { name: "Agendar agora" });
       await act(async () => { submit.click(); submit.click(); });
       await waitFor(() => expect(recording.calls).toHaveBeenCalledOnce());
       vi.stubGlobal("confirm", vi.fn(() => true));
-      await act(async () => {
-        scoped.getByRole("button", { name: /fechar|close/i }).click();
-        release();
-      });
+      if (status === "unconfirmed") {
+        // Navigation while recording must not open a stale reviewed message.
+        window.history.replaceState(null, "", "/servicos");
+        await act(async () => { release({ status: "unconfirmed" }); });
+        expect(openSpy).not.toHaveBeenCalled();
+        window.history.replaceState(null, "", "/?utm_source=qa-home-handoff&utm_medium=test");
+        await act(async () => { scoped.getByRole("button", { name: /fechar|close/i }).click(); });
+      } else {
+        await act(async () => {
+          scoped.getByRole("button", { name: /fechar|close/i }).click();
+          release({ status: "unconfirmed" });
+        });
+      }
       expect(openSpy).not.toHaveBeenCalled();
       recording.promise = undefined;
       // Resume the same session, then submit the explicitly reviewed data.
@@ -154,12 +169,27 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
       const resumed = await screen.findByRole("dialog");
       const resumeSubmit = within(resumed).getByRole("button", { name: "Agendar agora" });
       await waitFor(() => expect((resumeSubmit as HTMLButtonElement).disabled).toBe(false));
+      if (status === "unconfirmed") {
+        recording.promise = Promise.resolve({ status });
+        openSpy.mockReturnValueOnce(null);
+      }
       await act(async () => { resumeSubmit.click(); });
       await waitFor(() => expect(openSpy).toHaveBeenCalled());
       const href = (openSpy.mock.calls as unknown as [string | URL][])
         .map(([value]) => String(value))
         .find((url) => url.includes("wa.me/"));
       expect(href).toBeTruthy();
+      expect(recording.calls).toHaveBeenCalledTimes(2);
+      const first = recording.calls.mock.calls[0][0] as SubmissionPayload;
+      const second = recording.calls.mock.calls[1][0] as SubmissionPayload;
+      expect(first.submissionId).toBeTruthy();
+      expect(second.submissionId).toBe(first.submissionId);
+      expect(second.waMessage).toBe(first.waMessage);
+      expect(JSON.parse(sessionStorage.getItem("wa-funnel:last-triage")!).persistence).toBe(status);
+      if (status === "unconfirmed") {
+        expect(await screen.findByText(/Não foi possível confirmar o registro da solicitação/)).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: /Abrir WhatsApp/i })).toHaveAttribute("href", href);
+      }
       const message = new URL(href!).searchParams.get("text");
       expect(message).toContain("Cliente QA");
       expect(message).toContain("Curitiba");
