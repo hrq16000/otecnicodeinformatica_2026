@@ -5,23 +5,26 @@ import { validateEditorialWavePolicy } from "../lib/editorial-wave-policy.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const registry = read("../../src/lib/blogEditorialRegistry.ts");
-const policy = JSON.parse(read("../../config/editorial-wave-authorizations.json"));
+const policy = JSON.parse(
+  read("../../config/editorial-wave-authorizations.json"),
+);
 const check = (source = registry, build = EDITORIAL_WAVE_SLUGS, p = policy) =>
   validateEditorialWavePolicy(source, build, p);
 
 describe("3O: autorização editorial por onda", () => {
-  it("preserva o histórico de 78 e autoriza as 170 URLs homologadas, sem somar revisões", () => {
+  it("preserva 78 históricos e 170 URLs homologadas sem somar revisões", () => {
     expect(check()).toEqual({ errors: [], unique: 170, historical: 78 });
   });
 
-  it("rejeita inclusão não autorizada mesmo com registry e build em paridade", () => {
+  it("rejeita inclusão não autorizada mesmo com paridade", () => {
     const altered = registry.replace(
       "const WAVE_F4_R8: EditorialApproval[] = [",
       'const WAVE_F4_R8: EditorialApproval[] = [\n  { slug: "nao-autorizado" },',
     );
-    expect(
-      check(altered, [...EDITORIAL_WAVE_SLUGS, "nao-autorizado"]).errors,
-    ).toContain("coorte WAVE_F4_R8: registro diverge da autorização individual");
+    const result = check(altered, [...EDITORIAL_WAVE_SLUGS, "nao-autorizado"]);
+    expect(result.errors).toContain(
+      "coorte WAVE_F4_R8: registro diverge da autorização individual",
+    );
   });
 
   it("rejeita troca de slug que mantém o total", () => {
@@ -42,12 +45,13 @@ describe("3O: autorização editorial por onda", () => {
       `const WAVE_F4_R8: EditorialApproval[] = [\n  { slug: "${original}" },`,
     );
     expect(check(altered).errors).not.toHaveLength(0);
-    expect(check(registry, [...EDITORIAL_WAVE_SLUGS, original]).errors).toContain(
+    const result = check(registry, [...EDITORIAL_WAVE_SLUGS, original]);
+    expect(result.errors).toContain(
       "paridade quebrada entre autorização, registro e onda de build",
     );
   });
 
-  it("rejeita onda declarada e vinculada, mas sem autorização do proprietário", () => {
+  it("rejeita coorte vinculada sem autorização do proprietário", () => {
     const altered = registry
       .replace(
         "export const APPROVED_EDITORIAL_CONTENT",
@@ -57,9 +61,8 @@ describe("3O: autorização editorial por onda", () => {
         "...WAVE_F4_R8.map(",
         "...WAVE_NOVA.map((a) => [a.slug, a]),\n  ...WAVE_F4_R8.map(",
       );
-    expect(check(altered, [...EDITORIAL_WAVE_SLUGS, "nova"]).errors).toContain(
-      "coorte sem autorização: WAVE_NOVA",
-    );
+    const result = check(altered, [...EDITORIAL_WAVE_SLUGS, "nova"]);
+    expect(result.errors).toContain("coorte sem autorização: WAVE_NOVA");
   });
 
   it("rejeita onda autorizada mas órfã, e espelho incompleto", () => {
@@ -68,7 +71,8 @@ describe("3O: autorização editorial por onda", () => {
         registry.replace("...WAVE_F4_R8.map(", "...WAVE_INEXISTENTE.map("),
       ).errors,
     ).not.toHaveLength(0);
-    expect(check(registry, EDITORIAL_WAVE_SLUGS.slice(1)).errors).not.toHaveLength(0);
+    const result = check(registry, EDITORIAL_WAVE_SLUGS.slice(1));
+    expect(result.errors).not.toHaveLength(0);
   });
 
   it("não permite reescrever o teto ou o escopo histórico 3O", () => {
@@ -79,7 +83,8 @@ describe("3O: autorização editorial por onda", () => {
     );
     modified.historical.maxUnique = 78;
     modified.historical.round3O.pop();
-    expect(check(registry, EDITORIAL_WAVE_SLUGS, modified).errors).not.toHaveLength(0);
+    const result = check(registry, EDITORIAL_WAVE_SLUGS, modified);
+    expect(result.errors).not.toHaveLength(0);
   });
 
   it("aceita nova coorte somente com autorização explícita e paridade", () => {
@@ -98,7 +103,8 @@ describe("3O: autorização editorial por onda", () => {
       evidence: "autorização de fixture; não é promoção real",
       slugs: ["nova"],
     });
-    expect(check(altered, [...EDITORIAL_WAVE_SLUGS, "nova"], modified)).toEqual({
+    const result = check(altered, [...EDITORIAL_WAVE_SLUGS, "nova"], modified);
+    expect(result).toEqual({
       errors: [],
       unique: 171,
       historical: 78,
