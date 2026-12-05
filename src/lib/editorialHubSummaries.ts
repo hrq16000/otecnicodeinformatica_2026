@@ -13,6 +13,326 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    slug: "linux-vs-windows-diferencas-qual-escolher",
+    title: "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
+    excerpt: "Compare distribuições Linux e Windows pela organização do sistema, instalação de programas, permissões, atualizações, suporte e compatibilidade; entenda quando WSL é suficiente.",
+    date: "2026-04-13",
+    category: "Linux",
+    readTime: "6 min"
+  },
+  {
+    slug: "distribuicoes-linux-qual-melhor-para-voce",
+    title: "Distribuições Linux: como escolher pelo suporte, desktop e manutenção",
+    excerpt: "Compare Ubuntu, Mint, Debian, Fedora e Arch por ciclo de suporte, ambiente gráfico, pacotes e perfil de manutenção, sem ranking universal.",
+    date: "2026-04-13",
+    category: "Linux",
+    readTime: "6 min"
+  },
+  {
+    slug: "linux-para-pc-antigo-leve-rapido",
+    title: "Linux para PC antigo: teste de viabilidade antes de instalar",
+    excerpt: "Descubra se um computador antigo pode usar Linux com segurança: arquitetura, suporte, saúde do disco, sessão live, memória e tarefas reais.",
+    date: "2026-04-13",
+    category: "Linux",
+    readTime: "6 min"
+  },
+  {
+    slug: "como-criar-conta-usuario-windows-criancas",
+    title: "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
+    excerpt: "Separe contas de criança e responsável, configure a família Microsoft, teste limites de tempo e filtros e entenda as limitações do controle parental.",
+    date: "2026-04-29",
+    category: "Tutoriais Domésticos",
+    readTime: "6 min"
+  },
+  {
+    title: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
+    excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir o gabinete, mesmo fora da tomada.",
+    date: "2026-04-13",
+    readTime: "6 min",
+    category: "Procedimentos Técnicos",
+    slug: "como-fazer-manutencao-nobreak"
+  },
+  {
+    slug: "melhores-ferramentas-ia-gratuitas-2026",
+    title: "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
+    excerpt: "Compare acesso básico ao ChatGPT, Gemini e Copilot e opções locais sem confundir gratuidade, assinatura e consumo de API.",
+    date: "2026-04-13",
+    readTime: "5 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "melhores-ias-para-programacao-2026",
+    title: "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
+    excerpt: "Compare modalidades de assistência e planos de acesso; avalie com testes, revisão e política do repositório.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "sinais-computador-com-virus",
+    title: "Sinais de vírus no computador: o que fazer nos primeiros minutos",
+    excerpt: "Classifique o risco por sinais de urgência, contenha atividade suspeita, proteja contas em outro aparelho e prepare evidências antes de iniciar uma limpeza.",
+    date: "2024-01-08",
+    readTime: "5 min",
+    category: "Segurança"
+  },
+  {
+    slug: "seguranca-digital-empresas-guia-2024",
+    title: "Segurança digital para pequenas empresas: controles prioritários e resposta",
+    excerpt: "Organize identidades, ativos, acesso, atualização, cópias recuperáveis e resposta a incidentes com responsáveis e evidências, sem depender de uma ferramenta única.",
+    date: "2024-01-08",
+    readTime: "5 min",
+    category: "Segurança"
+  },
+  {
+    slug: "como-detectar-invasao-rede",
+    title: "Como detectar possível invasão na rede: logs, alertas e investigação segura",
+    excerpt: "Investigue eventos de firewall, autenticação, DNS e endpoints por contexto e horário; diferencie suspeita de confirmação, preserve evidências e aplique contenção autorizada.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Segurança e Redes"
+  },
+  {
+    slug: "melhores-antivirus-2026-comparativo",
+    title: "Antivírus em 2026: comparativo por recursos, gestão e compatibilidade",
+    excerpt: "Compare o Defender integrado, soluções domésticas e proteção gerenciada de endpoints pelos requisitos reais, sem ranking inventado, promessas de detecção ou desativação de proteções.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Segurança e Redes"
+  },
+  {
+    slug: "como-fazer-pentest-basico-rede",
+    title: "Pentest básico de rede: escopo, laboratório autorizado e relatório",
+    excerpt: "Aprenda a estruturar uma avaliação de segurança em laboratório próprio isolado, definir regras de engajamento, verificar controles e registrar achados sem atingir sistemas reais.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Segurança e Redes"
+  },
+  {
+    slug: "como-recuperar-dados-hd-defeituoso",
+    title: "HD defeituoso: imagem de resgate, cópias e critérios de interrupção",
+    excerpt: "Entenda o fluxo de trabalho de recuperação por imagem, identificação de origem e destino, preservação de mapa e cópia mestre, sem executar comandos destrutivos.",
+    date: "2026-04-07",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-fazer-backup-completo-windows-11",
+    title: "Backup completo no Windows 11: plano de arquivos, sistema e recuperação",
+    excerpt: "Separe backup de arquivos e preferências, mídia de recuperação, imagem quando necessária e chave BitLocker; teste restauração em destino separado antes de manutenção.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-criar-prompts-eficazes-chatgpt",
+    title: "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
+    excerpt: "Aprenda a transformar instruções vagas em pedidos verificáveis, com exemplos para texto, análise de documentos e código.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "ia-para-pequenas-empresas-como-comecar",
+    title: "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
+    excerpt: "Planeje uma adoção pequena: escolha tarefa, limite dados, valide qualidade e controle custo antes de automatizar.",
+    date: "2026-04-13",
+    readTime: "4 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "diferenca-llm-machine-learning-deep-learning",
+    title: "Machine learning, deep learning e LLM: diferenças com exemplos",
+    excerpt: "Entenda a relação entre aprendizado de máquina, redes profundas e modelos de linguagem, sem confundir IA com autonomia.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "office-365-vs-office-tradicional",
+    title: "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
+    excerpt: "Compare modalidades de licença, atualização, colaboração, aplicativo instalado, suporte e custo total para o seu cenário.",
+    date: "2024-01-10",
+    readTime: "5 min",
+    category: "Office 365"
+  },
+  {
+    slug: "configurar-email-outlook-office-365",
+    title: "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
+    excerpt: "Adicione uma conta autorizada, valide autenticação e separe falhas de aplicativo, licença, serviço e DNS.",
+    date: "2024-01-09",
+    readTime: "5 min",
+    category: "Office 365"
+  },
+  {
+    slug: "como-transferir-dados-celular-novo",
+    title: "Como transferir dados para um celular novo e conferir a migração",
+    excerpt: "Planeje a mudança entre aparelhos, escolha o método oficial e valide contas, fotos, mensagens e autenticação antes de apagar o antigo.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
+    slug: "como-recuperar-conta-google-bloqueada",
+    title: "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
+    excerpt: "Identifique o tipo de problema de login, use a recuperação oficial e saiba quando procurar o administrador da conta.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
+    slug: "como-usar-google-fotos-iniciantes",
+    title: "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
+    excerpt: "Aprenda a conferir a conta e o status do backup e entenda a diferença entre liberar espaço local e excluir da biblioteca.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
+    slug: "wifi-lento-como-melhorar",
+    title: "Wi-Fi lento: como identificar o gargalo antes de melhorar a velocidade",
+    excerpt: "Compare cabo, Wi-Fi, dispositivos e horários para separar lentidão do provedor, interferência, saturação e limitações do aparelho, sem comprar equipamento por tentativa.",
+    date: "2023-12-25",
+    readTime: "5 min",
+    category: "Redes"
+  },
+  {
+    slug: "como-configurar-rede-wifi-empresarial",
+    title: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+    excerpt: "Planeje pontos de acesso, capacidade por área, autenticação, segmentação e testes de aceitação, com implantação em etapas e plano de retorno.",
+    date: "2026-04-07",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-crimpar-cabo-de-rede-rj45",
+    title: "Como crimpar cabo de rede RJ45: pinagem T568A, T568B e teste",
+    excerpt: "Veja a ordem dos oito pinos, compatibilidade do conector, preparação sem dano e a diferença entre continuidade, qualificação e certificação do cabeamento.",
+    date: "2026-04-08",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-montar-rack-de-rede",
+    title: "Como montar rack de rede: dimensionamento, segurança e documentação",
+    excerpt: "Escolha o rack por peso, profundidade, unidades, ventilação e energia; organize patch panels e switches com identificação e critérios de aceite.",
+    date: "2026-04-13",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-configurar-vlan-rede-corporativa",
+    title: "Como configurar VLAN em rede corporativa: portas, DHCP, regras e testes",
+    excerpt: "Monte uma segmentação verificável com IDs, portas access e trunk, endereçamento, roteamento e matriz de permissões, mantendo acesso administrativo e rollback.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Segurança e Redes"
+  },
+  {
+    slug: "como-usar-rede-wifi-para-visitas",
+    title: "Como criar Wi-Fi de visitantes e confirmar isolamento da rede principal",
+    excerpt: "Configure um SSID de convidados com senha própria, valide internet e bloqueio de recursos privados, compartilhe com segurança e saiba quando o roteador não suporta a separação.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
+    slug: "como-mudar-nome-rede-wifi",
+    title: "Como mudar o nome da rede Wi-Fi (SSID) sem perder a configuração",
+    excerpt: "Localize o painel oficial, preserve a configuração, renomeie a rede e reconecte dispositivos com um plano de retorno, sem misturar senha, ocultação e segurança.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
+    title: "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
+    excerpt: "Compare o desempenho antes e depois de ajustes de inicialização, armazenamento e aplicativos no Windows, sem desativar proteções nem usar limpadores de registro.",
+    date: "2024-01-10",
+    readTime: "6 min",
+    category: "Dicas",
+    slug: "como-deixar-computador-mais-rapido"
+  },
+  {
+    title: "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+    excerpt: "Compare funcionamento, suporte do sistema, tarefas reais, compatibilidade e custo total antes de decidir entre reparo, upgrade ou substituição de um computador.",
+    date: "2026-04-06",
+    readTime: "6 min",
+    category: "Manutenção",
+    slug: "quando-trocar-computador-ou-reparar"
+  },
+  {
+    title: "Como salvar ou imprimir em PDF no Windows sem impressora física",
+    excerpt: "Use a impressão virtual ou a exportação de documentos para PDF e confira páginas, margens e conteúdo antes de enviar o arquivo.",
+    date: "2026-04-29",
+    readTime: "6 min",
+    category: "Tutoriais Domésticos",
+    slug: "como-imprimir-pdf-windows"
+  },
+  {
+    title: "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
+    excerpt: "Personalize fundo da área de trabalho e tela de bloqueio pelo menu oficial, com opções de ajuste da imagem, apresentação de slides e limites de dispositivos gerenciados.",
+    date: "2026-04-29",
+    readTime: "6 min",
+    category: "Tutoriais Domésticos",
+    slug: "como-trocar-papel-de-parede-tela-bloqueio-windows"
+  },
+  {
+    title: "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
+    excerpt: "Entenda a KB5074105 de 29/01/2026, as builds de Windows 11 24H2 e 25H2, a diferença entre prévia e atualização cumulativa e como verificar seu histórico hoje.",
+    date: "2026-01-30",
+    readTime: "6 min",
+    category: "Windows 11",
+    slug: "windows-11-atualizacao-kb5074105-novidades"
+  },
+  {
+    title: "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
+    excerpt: "Entenda o que diferencia observação, teste, hipótese e confirmação em um diagnóstico de computador, o que pedir no relatório e como decidir antes de autorizar um reparo.",
+    date: "2026-04-05",
+    readTime: "6 min",
+    category: "Atendimento",
+    slug: "diagnostico-tecnico-por-que-e-pago"
+  },
+  {
+    slug: "office-365-guia-completo-empresas",
+    title: "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
+    excerpt: "Entenda as diferenças entre planos empresariais, contas de trabalho, e-mail, aplicativos e administração antes de contratar.",
+    date: "2024-01-11",
+    readTime: "4 min",
+    category: "Office 365"
+  },
+  {
+    slug: "como-rodar-ia-localmente-no-pc",
+    title: "Como rodar IA localmente no PC: requisitos, configuração e limites",
+    excerpt: "Aprenda a escolher um modelo local, medir consumo de memória e testar a execução offline com segurança.",
+    date: "2026-04-20",
+    readTime: "4 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "automatizar-tarefas-com-ia-n8n-make",
+    title: "Automação com IA no n8n e Make: fluxo de teste, custos e segurança",
+    excerpt: "Aprenda a desenhar automações com dados fictícios, revisões humanas, limites de consumo e contingência.",
+    date: "2026-04-20",
+    readTime: "4 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "como-treinar-ia-customizada-fine-tuning",
+    title: "Fine-tuning de IA: quando adaptar um modelo e como avaliar resultados",
+    excerpt: "Entenda a diferença entre prompt, recuperação de documentos e ajuste de parâmetros; prepare dados, testes e limites sem inventar custos.",
+    date: "2026-04-20",
+    readTime: "4 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "como-fazer-backup-celular-android",
+    title: "Backup Android: copie dados e confira a restauração antes de precisar",
+    excerpt: "Entenda backup da conta Google, fotos, arquivos locais e aplicativos; comprove o que pode restaurar antes de redefinir o telefone.",
+    date: "2026-04-29",
+    readTime: "4 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
     "slug": "como-configurar-backup-automatizado",
     "title": "Como configurar backup automatizado e testar a restauração",
     "excerpt": "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",

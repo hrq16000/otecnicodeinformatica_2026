@@ -21,6 +21,366 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "linux-vs-windows-diferencas-qual-escolher": {
+    temaId: "fundamentos",
+    porQue: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração.",
+    proximoPasso: {
+      rotulo: "Decisão de migração Windows para Linux",
+      to: "/blog/trocar-windows-por-linux-vale-a-pena",
+      contexto: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
+    }
+  },
+  "distribuicoes-linux-qual-melhor-para-voce": {
+    temaId: "fundamentos",
+    porQue: "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo.",
+    proximoPasso: {
+      rotulo: "Comparação operacional Linux e Windows",
+      to: "/blog/linux-vs-windows-diferencas-qual-escolher",
+      contexto: "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
+    }
+  },
+  "linux-para-pc-antigo-leve-rapido": {
+    temaId: "hardware-upgrades",
+    porQue: "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking.",
+    proximoPasso: {
+      rotulo: "Escolha de distribuição",
+      to: "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      contexto: "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
+    }
+  },
+  "como-criar-conta-usuario-windows-criancas": {
+    temaId: "fundamentos",
+    porQue: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral.",
+    proximoPasso: {
+      rotulo: "Personalização individual do Windows",
+      to: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+      contexto: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
+    }
+  },
+  "como-fazer-manutencao-nobreak": {
+    temaId: "manutencao-preventiva",
+    porQue: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento.",
+    proximoPasso: {
+      rotulo: "Manutenção preventiva de computador: o guia completo",
+      to: "/blog/manutencao-preventiva-de-computador-guia-completo",
+      contexto: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
+    }
+  },
+  "melhores-ferramentas-ia-gratuitas-2026": {
+    temaId: "fundamentos",
+    porQue: "Comparação de ferramentas de IA por gratuidade, limites condicionais, licença e cobrança de API; não tutorial de prompt nem comparação de programação.",
+    proximoPasso: {
+      rotulo: "Fundamentos de informática",
+      to: "/blog/informatica-basica",
+      contexto: "Comparação de ferramentas de IA por gratuidade, limites condicionais, licença e cobrança de API; não tutorial de prompt nem comparação de programação."
+    }
+  },
+  "melhores-ias-para-programacao-2026": {
+    temaId: "fundamentos",
+    porQue: "Comparação de assistência à programação por contexto, permissões, privacidade, custos e validação humana; não é guia de prompts nem instalação local.",
+    proximoPasso: {
+      rotulo: "Escolher uma workstation conforme a carga de trabalho",
+      to: "/blog/como-escolher-uma-workstation",
+      contexto: "Comparação de assistência à programação por contexto, permissões, privacidade, custos e validação humana; não é guia de prompts nem instalação local."
+    }
+  },
+  "sinais-computador-com-virus": {
+    temaId: "seguranca-privacidade",
+    porQue: "Classificação de urgência e primeiros passos de contenção antes de assistência, especialmente quando há contas, ransomware ou dados em risco; o owner aprovado de diagnóstico por sinais e testes permanece distinto.",
+    proximoPasso: {
+      rotulo: "verificações de suspeita de malware",
+      to: "/blog/como-saber-se-pc-tem-virus-malware",
+      contexto: "Classificação de urgência e primeiros passos de contenção antes de assistência, especialmente quando há contas, ransomware ou dados em risco; o owner aprovado de diagnóstico por sinais e testes permanece distinto."
+    }
+  },
+  "seguranca-digital-empresas-guia-2024": {
+    temaId: "informatica-empresas",
+    porQue: "Gestão e priorização de controles de segurança para PME; não configuração técnica de Wi-Fi/VLAN, pentest ou comparação de produtos.",
+    proximoPasso: {
+      rotulo: "segmentação de rede",
+      to: "/blog/como-configurar-vlan-rede-corporativa",
+      contexto: "Gestão e priorização de controles de segurança para PME; não configuração técnica de Wi-Fi/VLAN, pentest ou comparação de produtos."
+    }
+  },
+  "como-detectar-invasao-rede": {
+    temaId: "seguranca-privacidade",
+    porQue: "Detecção defensiva e correlação de eventos já disponíveis; não varredura ofensiva, pentest, bloqueio indiscriminado ou monitoramento de terceiros.",
+    proximoPasso: {
+      rotulo: "triagem de suspeita no computador",
+      to: "/blog/sinais-computador-com-virus",
+      contexto: "Detecção defensiva e correlação de eventos já disponíveis; não varredura ofensiva, pentest, bloqueio indiscriminado ou monitoramento de terceiros."
+    }
+  },
+  "melhores-antivirus-2026-comparativo": {
+    temaId: "seguranca-privacidade",
+    porQue: "Comparação por perfis e recursos verificáveis, sem ranking numérico de eficácia; guia geral de escolha continua complementar.",
+    proximoPasso: {
+      rotulo: "critérios gerais de seleção",
+      to: "/blog/como-escolher-um-bom-antivirus",
+      contexto: "Comparação por perfis e recursos verificáveis, sem ranking numérico de eficácia; guia geral de escolha continua complementar."
+    }
+  },
+  "como-fazer-pentest-basico-rede": {
+    temaId: "seguranca-privacidade",
+    porQue: "Metodologia de avaliação em ambiente de laboratório próprio com escopo e evidência; não exploração de rede real, guia de ataque ou investigação de incidente.",
+    proximoPasso: {
+      rotulo: "detecção defensiva por logs",
+      to: "/blog/como-detectar-invasao-rede",
+      contexto: "Metodologia de avaliação em ambiente de laboratório próprio com escopo e evidência; não exploração de rede real, guia de ataque ou investigação de incidente."
+    }
+  },
+  "como-recuperar-dados-hd-defeituoso": {
+    temaId: "dados-backup",
+    porQue: "Fluxo técnico de preservação, imagem de resgate, mapa, cópia mestre e entrega verificável após triagem; o artigo aprovado mantém diagnóstico geral do HD defeituoso.",
+    proximoPasso: {
+      rotulo: "diagnóstico e recuperação de HD",
+      to: "/blog/como-recuperar-dados-hd-com-defeito",
+      contexto: "Fluxo técnico de preservação, imagem de resgate, mapa, cópia mestre e entrega verificável após triagem; o artigo aprovado mantém diagnóstico geral do HD defeituoso."
+    }
+  },
+  "como-fazer-backup-completo-windows-11": {
+    temaId: "dados-backup",
+    porQue: "Plano combinado para recuperação após perda do Windows ou migração: dados, configurações, mídia e chaves; não tutorial exclusivo de Histórico de Arquivos nem backup de fotos.",
+    proximoPasso: {
+      rotulo: "Histórico de Arquivos",
+      to: "/blog/historico-de-arquivos-windows-como-configurar",
+      contexto: "Plano combinado para recuperação após perda do Windows ou migração: dados, configurações, mídia e chaves; não tutorial exclusivo de Histórico de Arquivos nem backup de fotos."
+    }
+  },
+  "como-criar-prompts-eficazes-chatgpt": {
+    temaId: "fundamentos",
+    porQue: "Especificar instruções, contexto, formato e teste de resposta; não ajustar parâmetros do modelo nem escolher ferramenta de programação.",
+    proximoPasso: {
+      rotulo: "Informática básica: conhecimentos, conteúdos e habilidades essenciais",
+      to: "/blog/informatica-basica",
+      contexto: "Especificar instruções, contexto, formato e teste de resposta; não ajustar parâmetros do modelo nem escolher ferramenta de programação."
+    }
+  },
+  "ia-para-pequenas-empresas-como-comecar": {
+    temaId: "informatica-empresas",
+    porQue: "Governança e aceite de piloto empresarial de IA, com privacidade e responsável; não implantar automações n8n/Make nem promover contratação.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Governança e aceite de piloto empresarial de IA, com privacidade e responsável; não implantar automações n8n/Make nem promover contratação."
+    }
+  },
+  "diferenca-llm-machine-learning-deep-learning": {
+    temaId: "fundamentos",
+    porQue: "Conceitos e taxonomia técnica com exemplos, sem orientar treinamento, instalação de modelos ou uso de ferramentas específicas.",
+    proximoPasso: {
+      rotulo: "O que é informática? Significado, áreas, exemplos e diferença para TI e computação",
+      to: "/blog/o-que-e-informatica",
+      contexto: "Conceitos e taxonomia técnica com exemplos, sem orientar treinamento, instalação de modelos ou uso de ferramentas específicas."
+    }
+  },
+  "office-365-vs-office-tradicional": {
+    temaId: "informatica-empresas",
+    porQue: "Comparação de direito de uso entre assinatura e compra única, incluindo ciclo de suporte; não planejamento de migração empresarial ou configuração de e-mail.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Comparação de direito de uso entre assinatura e compra única, incluindo ciclo de suporte; não planejamento de migração empresarial ou configuração de e-mail."
+    }
+  },
+  "configurar-email-outlook-office-365": {
+    temaId: "informatica-empresas",
+    porQue: "Configurar cliente Outlook em caixa postal existente e verificar conta/conexão; não decidir plano/licença ou executar migração geral de domínio.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Configurar cliente Outlook em caixa postal existente e verificar conta/conexão; não decidir plano/licença ou executar migração geral de domínio."
+    }
+  },
+  "como-transferir-dados-celular-novo": {
+    temaId: "dados-backup",
+    porQue: "Migração pontual entre dispositivos e aceite antes de apagar o aparelho anterior; backup contínuo e gerenciamento de biblioteca de fotos permanecem separados.",
+    proximoPasso: {
+      rotulo: "Como migrar arquivos para um computador novo sem perder nada",
+      to: "/blog/como-migrar-arquivos-para-um-computador-novo",
+      contexto: "Migração pontual entre dispositivos e aceite antes de apagar o aparelho anterior; backup contínuo e gerenciamento de biblioteca de fotos permanecem separados."
+    }
+  },
+  "como-recuperar-conta-google-bloqueada": {
+    temaId: "seguranca-privacidade",
+    porQue: "Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas.",
+    proximoPasso: {
+      rotulo: "Como Configurar 2FA e MFA sem Perder o Acesso",
+      to: "/blog/como-configurar-2fa-em-tudo",
+      contexto: "Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas."
+    }
+  },
+  "como-usar-google-fotos-iniciantes": {
+    temaId: "dados-backup",
+    porQue: "Gerenciar a biblioteca de fotos/vídeos, exclusão, cópia e espaço local; não fazer backup completo do Android ou migrar telefone.",
+    proximoPasso: {
+      rotulo: "Como fazer backup de fotos no Windows e comprovar que a cópia funciona",
+      to: "/blog/como-fazer-backup-fotos-windows-iniciantes",
+      contexto: "Gerenciar a biblioteca de fotos/vídeos, exclusão, cópia e espaço local; não fazer backup completo do Android ou migrar telefone."
+    }
+  },
+  "wifi-lento-como-melhorar": {
+    temaId: "redes-wifi",
+    porQue: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos.",
+    proximoPasso: {
+      rotulo: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+      to: "/blog/como-configurar-roteador-wifi-iniciantes",
+      contexto: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos."
+    }
+  },
+  "como-configurar-rede-wifi-empresarial": {
+    temaId: "redes-wifi",
+    porQue: "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico.",
+    proximoPasso: {
+      rotulo: "Como Proteger a Rede Wi-Fi da Sua Empresa: Guia Técnico",
+      to: "/blog/como-proteger-rede-wifi-empresa",
+      contexto: "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico."
+    }
+  },
+  "como-crimpar-cabo-de-rede-rj45": {
+    temaId: "redes-wifi",
+    porQue: "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack.",
+    proximoPasso: {
+      rotulo: "Computador não conecta na internet por cabo: o que verificar",
+      to: "/blog/computador-nao-conecta-na-internet-por-cabo",
+      contexto: "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack."
+    }
+  },
+  "como-montar-rack-de-rede": {
+    temaId: "redes-wifi",
+    porQue: "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação.",
+    proximoPasso: {
+      rotulo: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+      to: "/blog/como-configurar-rede-wifi-empresarial",
+      contexto: "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação."
+    }
+  },
+  "como-configurar-vlan-rede-corporativa": {
+    temaId: "redes-wifi",
+    porQue: "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral.",
+    proximoPasso: {
+      rotulo: "Como Proteger a Rede Wi-Fi da Sua Empresa: Guia Técnico",
+      to: "/blog/como-proteger-rede-wifi-empresa",
+      contexto: "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral."
+    }
+  },
+  "como-usar-rede-wifi-para-visitas": {
+    temaId: "redes-wifi",
+    porQue: "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal.",
+    proximoPasso: {
+      rotulo: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+      to: "/blog/como-configurar-roteador-wifi-iniciantes",
+      contexto: "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal."
+    }
+  },
+  "como-mudar-nome-rede-wifi": {
+    temaId: "redes-wifi",
+    porQue: "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador.",
+    proximoPasso: {
+      rotulo: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+      to: "/blog/como-configurar-roteador-wifi-iniciantes",
+      contexto: "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador."
+    }
+  },
+  "como-deixar-computador-mais-rapido": {
+    temaId: "hardware-upgrades",
+    porQue: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados.",
+    proximoPasso: {
+      rotulo: "Windows 11 lento: como deixar o PC mais rápido sem truques",
+      to: "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+      contexto: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados."
+    }
+  },
+  "quando-trocar-computador-ou-reparar": {
+    temaId: "hardware-upgrades",
+    porQue: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners.",
+    proximoPasso: {
+      rotulo: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+      to: "/blog/windows-11-vale-a-pena-atualizar",
+      contexto: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+    }
+  },
+  "como-imprimir-pdf-windows": {
+    temaId: "windows-inicializacao",
+    porQue: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365.",
+    proximoPasso: {
+      rotulo: "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
+      to: "/blog/como-instalar-impressora-windows-passo-a-passo",
+      contexto: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+    }
+  },
+  "como-trocar-papel-de-parede-tela-bloqueio-windows": {
+    temaId: "windows-inicializacao",
+    porQue: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta.",
+    proximoPasso: {
+      rotulo: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+      to: "/blog/windows-11-vale-a-pena-atualizar",
+      contexto: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
+    }
+  },
+  "windows-11-atualizacao-kb5074105-novidades": {
+    temaId: "windows-inicializacao",
+    porQue: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update.",
+    proximoPasso: {
+      rotulo: "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
+      to: "/blog/como-atualizar-windows-corretamente",
+      contexto: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
+    }
+  },
+  "diagnostico-tecnico-por-que-e-pago": {
+    temaId: "manutencao-preventiva",
+    porQue: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica.",
+    proximoPasso: {
+      rotulo: "Como monitorar a temperatura do computador (e quando ela é problema)",
+      to: "/blog/como-monitorar-temperatura-do-computador",
+      contexto: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
+    }
+  },
+  "office-365-guia-completo-empresas": {
+    temaId: "informatica-empresas",
+    porQue: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura."
+    }
+  },
+  "como-rodar-ia-localmente-no-pc": {
+    temaId: "hardware-upgrades",
+    porQue: "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros.",
+    proximoPasso: {
+      rotulo: "Dimensionamento de workstation",
+      to: "/blog/como-escolher-uma-workstation",
+      contexto: "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros."
+    }
+  },
+  "automatizar-tarefas-com-ia-n8n-make": {
+    temaId: "informatica-empresas",
+    porQue: "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA."
+    }
+  },
+  "como-treinar-ia-customizada-fine-tuning": {
+    temaId: "informatica-empresas",
+    porQue: "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada.",
+    proximoPasso: {
+      rotulo: "Inferência local e limites",
+      to: "/blog/como-rodar-ia-localmente-no-pc",
+      contexto: "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada."
+    }
+  },
+  "como-fazer-backup-celular-android": {
+    temaId: "dados-backup",
+    porQue: "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias.",
+    proximoPasso: {
+      rotulo: "Princípios de backup",
+      to: "/blog/backup-como-proteger-seus-arquivos",
+      contexto: "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias."
+    }
+  },
   "como-configurar-backup-automatizado": {
     temaId: "dados-backup",
     porQue: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",

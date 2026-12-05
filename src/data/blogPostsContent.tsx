@@ -152,167 +152,95 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "linux-vs-windows-diferencas-qual-escolher": {
-    title: "Linux vs Windows: Diferenças Reais e Qual Escolher em 2026",
-    excerpt: "Comparativo técnico completo entre Linux e Windows.",
+    title: "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
+    excerpt: "Compare distribuições Linux e Windows pela organização do sistema, instalação de programas, permissões, atualizações, suporte e compatibilidade; entenda quando WSL é suficiente.",
     date: "2026-04-13",
-    readTime: "14 min",
+    readTime: "6 min",
     category: "Linux",
+    image: "/blog/linux-vs-windows-diferencas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">A eterna batalha entre Linux e Windows não é sobre qual é "melhor" — é sobre <strong>qual é melhor para o seu caso</strong>. Neste comparativo técnico, analisamos desempenho, segurança, compatibilidade, custo e facilidade de uso para ajudá-lo a decidir.</p>
-
-        <h2>O Que é Linux, Afinal?</h2>
-        <p>Linux não é um sistema operacional único — é um <strong>kernel</strong> (núcleo) sobre o qual centenas de distribuições foram criadas. Ubuntu, Mint, Fedora, Debian, Arch — todas usam o kernel Linux, mas oferecem experiências diferentes. É como dizer que "Android é Linux" — tecnicamente correto, mas a experiência é completamente diferente de um desktop Ubuntu.</p>
-
-        <h2>Desempenho: Linux Leva Vantagem</h2>
-        <p>Em hardware idêntico, o Linux geralmente é mais rápido que o Windows. Motivos:</p>
+        <p className="lead">Linux e Windows podem atender a tarefas parecidas, mas organizam o sistema, programas, atualizações e suporte de maneiras diferentes. Linux é um kernel integrado com ferramentas e um ambiente de desktop em distribuições como Ubuntu, Mint e Fedora; Windows é um sistema distribuído pela Microsoft em versões e edições. A comparação aqui explica essas diferenças operacionais, não prescreve uma migração.</p>
+        <h2>O sistema que você administra</h2>
+        <p>No Windows, a edição, versão e compilação identificam parte do ambiente. Em Linux, além da distribuição e versão, convém saber qual ambiente gráfico e kernel usa. Duas distribuições podem executar aplicativos Linux semelhantes, mas usar interfaces, formatos de pacotes, calendários de atualização e políticas de suporte distintos. A escolha entre elas é tratada no <Link to="/blog/distribuicoes-linux-qual-melhor-para-voce">guia de distribuições Linux</Link>.</p>
+        <p>O Explorador do Windows costuma apresentar volumes com letras como C:; o Linux usa uma árvore de diretórios cujo início é a raiz (/), na qual volumes podem ser montados. A pasta pessoal e as permissões de arquivos existem nos dois ambientes. Mudar a forma de localizar um documento não torna os arquivos antigos incompatíveis: o formato do arquivo e o programa leitor importam separadamente.</p>
+        <h2>Como aplicativos chegam ao computador</h2>
+        <p>Windows oferece, conforme o aplicativo, instaladores tradicionais, Microsoft Store e outros mecanismos de distribuição. No Linux, um gerenciador de pacotes normalmente consulta repositórios da distribuição, com formatos associados a cada família; também existem alternativas como Flatpak. Consulte a documentação da distribuição, use fontes confiáveis e evite importar comandos de instalação de uma versão incompatível. Um arquivo .exe não se torna um aplicativo Linux nativo por estar copiado no disco.</p>
+        <p>Verifique quais programas precisam de versão exata, licença, extensões ou macros. Um editor de documentos alternativo pode abrir o formato e ainda alterar fontes, paginação ou recursos. Jogos podem depender de componentes adicionais e políticas anti-cheat. Não existe equivalência automática entre catálogos de software nem entre drivers. O fabricante do periférico deve confirmar suporte ao modelo, não apenas à marca.</p>
+        <h2>Atualizações, privilégios e segurança</h2>
+        <p>Windows Update administra atualizações do sistema e de componentes conforme a versão e configuração; programas de terceiros podem ter seu próprio atualizador. No Linux, a distribuição reúne atualizações de pacotes dos repositórios configurados. Nem todos os aplicativos instalados por outros mecanismos seguem o mesmo ciclo. Em ambos, confira a versão suportada, mantenha cópias dos dados e entenda como serão administradas as atualizações.</p>
+        <p>Use conta sem privilégios administrativos no cotidiano e autorize ações elevadas somente quando necessárias. No Windows há controle de elevação UAC; muitas distribuições Linux empregam sudo ou mecanismos gráficos equivalentes. Uma solicitação de senha não prova que o comando seja seguro. Nenhum sistema elimina phishing, arquivos maliciosos ou risco de software desatualizado.</p>
+        <h2>Suporte, custo e desempenho</h2>
+        <p>O preço da licença não é o custo total. Linux pode não exigir uma licença de desktop paga, mas migração, treinamento, suporte, aplicativos e manutenção continuam consumindo recursos. No Windows, verifique a licença e a edição adequadas. Reserve um horizonte de suporte para cada versão, sobretudo em uso profissional. O Ubuntu, por exemplo, publica um ciclo distinto para versões LTS e intermediárias; outras distribuições seguem políticas próprias.</p>
+        <p>O desempenho depende da tarefa, drivers, memória, aceleração gráfica e ambiente de desktop. Um sistema que consome pouca memória parado pode não melhorar videoconferências ou páginas pesadas. Para avaliar hardware limitado separadamente, veja <Link to="/blog/linux-para-pc-antigo-leve-rapido">Linux em computador antigo</Link>.</p>
+        <h2>Exemplo: um ambiente de trabalho que precisa ser reproduzido</h2>
+        <p>Imagine uma estação que recebe arquivos de colegas e executa um script toda semana. Em Windows, a configuração pode depender de PowerShell, caminhos de unidade e instaladores aprovados pela organização. Em uma distribuição Linux, o equivalente pode usar shell, caminhos sob o diretório pessoal e pacotes da edição instalada. Não basta trocar a extensão do script; identifique comandos, formato dos caminhos, permissões, dependências e a origem dos aplicativos. Teste com arquivos sem dados reais e registre essas dependências para repetir a instalação.</p>
+        <p>Quando a empresa exige inventário, atualização controlada e recuperação, compare os mecanismos disponíveis para cada edição e a capacidade de quem presta suporte, antes de optar por um modelo. A escolha deve ser sustentada por uma configuração que a equipe consiga administrar durante todo o ciclo de vida.</p>
+        <h2>Segurança e custo não têm vencedor automático</h2>
+        <p>Código aberto não transforma segurança em condição automática. Tempo de manutenção, atualizações aplicadas, proteção das contas, configuração de rede e origem do software afetam a exposição. Da mesma forma, a presença de recursos de proteção no Windows não torna seguro qualquer computador com configurações abandonadas. Verifique o calendário oficial para a edição escolhida.</p>
+        <p>O custo de licenciamento também é só uma parte da escolha. Pode haver software livre disponível sem pagamento de licença, porém transferência de dados, adaptação de processos, contratos de suporte, treinamento e tempo de indisponibilidade precisam entrar na avaliação. Uma escolha para uma estação individual não é necessariamente adequada a uma empresa inteira.</p>
+        <p>No Windows, aplicativos podem vir da loja, do fornecedor, de instaladores corporativos ou de outros mecanismos autorizados. No Ubuntu, o gerenciador de software trabalha com repositórios e formatos como deb e snap. Os formatos não são equivalentes entre sistemas: obter o arquivo de instalação não garante que ele funcionará no outro ambiente. A documentação do Ubuntu explica como a origem e o formato do pacote afetam dependências e atualizações.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Preciso abandonar Windows para usar ferramentas Linux?</h3>
+        <p>Não necessariamente. O WSL permite executar ferramentas de distribuições Linux dentro do Windows compatível. Não equivale a validar a experiência de um Linux instalado diretamente no hardware.</p>
+        <h3>Linux é sempre mais seguro ou rápido?</h3>
+        <p>Não. Suporte, configuração, aplicativos e tarefas determinam os riscos e o desempenho.</p>
+        <h3>Como decido se vale migrar de sistema?</h3>
+        <p>Depois de entender diferenças, use <Link to="/blog/trocar-windows-por-linux-vale-a-pena">o roteiro de decisão e teste de migração</Link>, que trata dos programas e periféricos indispensáveis antes de alterar a instalação.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Linux_Ubuntu_24.04.2_LTS.jpg" target="_blank" rel="noopener noreferrer">Solijon Solayev (Ubuntu: Canonical Limited) (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Redimensionamento editorial; Notebook exibindo a interface do Ubuntu 24.04.2 LTS. Fotografia documental de uma versão, não comparação de desempenho.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Menos processos em segundo plano</strong> — o Windows roda dezenas de serviços de telemetria, Cortana, indexação, etc.</li>
-          <li><strong>Menos consumo de RAM</strong> — Ubuntu com GNOME usa ~1.2 GB de RAM; Windows 11 usa ~3-4 GB em repouso</li>
-          <li><strong>Melhor gerenciamento de I/O</strong> — o sistema de arquivos ext4/btrfs é mais eficiente que NTFS para leitura/escrita intensiva</li>
-          <li><strong>Sem antivírus pesado</strong> — o modelo de segurança do Linux dispensa antivírus na maioria dos cenários</li>
+          <li><a href="https://learn.microsoft.com/pt-br/windows/wsl/about" target="_blank" rel="noopener noreferrer">Microsoft — WSL e integração com Windows</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/choose-distribution-path" target="_blank" rel="noopener noreferrer">Microsoft — Opções de distribuição de aplicativos Windows</a></li>
+          <li><a href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener noreferrer">Canonical — Ciclo de versões Ubuntu</a></li>
+          <li><a href="https://documentation.ubuntu.com/security/common-mistakes/deb-download-archive/" target="_blank" rel="noopener noreferrer">Canonical — Risco de pacotes DEB de fontes externas</a></li>
+          <li><a href="https://ubuntu.com/desktop/docs/en/26.04/explanation/snap-and-deb-packages/" target="_blank" rel="noopener noreferrer">Ubuntu — pacotes snap e deb</a></li>
         </ul>
-        <p>Para PCs antigos, a diferença é brutal: um Celeron com 2 GB de RAM roda Lubuntu fluentemente, mas mal consegue iniciar o Windows 10.</p>
-
-        <h2>Segurança: Linux é Mais Seguro (Mas Não Invulnerável)</h2>
-        <p>O modelo de permissões do Linux é mais robusto por design:</p>
-        <ul>
-          <li>Usuário comum <strong>nunca tem acesso root</strong> por padrão</li>
-          <li>Instalação de software via repositórios oficiais verificados</li>
-          <li>Menos de 1% dos malwares no mundo são feitos para Linux desktop</li>
-          <li>Atualizações de segurança geralmente são mais rápidas no ecossistema open-source</li>
-        </ul>
-        <p>No entanto, servidores Linux são alvos frequentes. A segurança depende sempre de configuração adequada.</p>
-
-        <h2>Compatibilidade de Software</h2>
-        <p>Aqui o Windows ainda domina:</p>
-        <ul>
-          <li><strong>Jogos:</strong> Steam Proton melhorou muito, mas nem todos os títulos AAA rodam perfeitamente no Linux</li>
-          <li><strong>Adobe Suite:</strong> Photoshop, Premiere, Illustrator — não há versão nativa para Linux. Alternativas como GIMP e DaVinci Resolve existem, mas a curva de aprendizado é real</li>
-          <li><strong>Microsoft Office:</strong> LibreOffice é compatível, mas formatação avançada pode quebrar. Office 365 Web funciona em qualquer navegador</li>
-          <li><strong>Drivers:</strong> impressoras e periféricos nem sempre têm driver Linux. Antes de migrar, verifique compatibilidade</li>
-        </ul>
-
-        <h2>Custo: Linux é Gratuito</h2>
-        <p>Uma licença do Windows 11 Pro custa R$ 1.099 (preço oficial). O Linux é <strong>100% gratuito</strong> — sistema, atualizações e a maioria dos softwares. Para empresas com dezenas de máquinas, a economia é significativa.</p>
-
-        <h2>Facilidade de Uso em 2026</h2>
-        <p>O mito de que "Linux é difícil" está desatualizado. Distribuições como <strong>Linux Mint</strong> e <strong>Ubuntu</strong> oferecem experiência tão intuitiva quanto o Windows. A instalação leva 15 minutos, o gerenciador de software é uma "loja de apps" e a maioria das tarefas não exige terminal.</p>
-
-        <h2>Tabela Comparativa</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead><tr><th className="text-left p-2 border-b">Critério</th><th className="text-left p-2 border-b">Windows</th><th className="text-left p-2 border-b">Linux</th></tr></thead>
-            <tbody>
-              <tr><td className="p-2 border-b">Custo</td><td className="p-2 border-b">R$ 1.099+</td><td className="p-2 border-b">Gratuito</td></tr>
-              <tr><td className="p-2 border-b">Desempenho</td><td className="p-2 border-b">Bom</td><td className="p-2 border-b">Excelente</td></tr>
-              <tr><td className="p-2 border-b">Segurança</td><td className="p-2 border-b">Requer antivírus</td><td className="p-2 border-b">Nativo robusto</td></tr>
-              <tr><td className="p-2 border-b">Jogos</td><td className="p-2 border-b">Excelente</td><td className="p-2 border-b">Bom (Proton)</td></tr>
-              <tr><td className="p-2 border-b">Software profissional</td><td className="p-2 border-b">Excelente</td><td className="p-2 border-b">Limitado</td></tr>
-              <tr><td className="p-2 border-b">PC antigo</td><td className="p-2 border-b">Pesado</td><td className="p-2 border-b">Ideal</td></tr>
-              <tr><td className="p-2 border-b">Privacidade</td><td className="p-2 border-b">Telemetria ativa</td><td className="p-2 border-b">Total controle</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>Quando Usar Windows?</h2>
-        <ul>
-          <li>Jogos AAA com anti-cheat (Valorant, Fortnite)</li>
-          <li>Adobe Creative Suite</li>
-          <li>Softwares empresariais específicos (SAP, AutoCAD)</li>
-          <li>Usuários que não querem aprender nada novo</li>
-        </ul>
-
-        <h2>Quando Usar Linux?</h2>
-        <ul>
-          <li>Servidores e infraestrutura</li>
-          <li>Desenvolvimento e programação</li>
-          <li>PCs antigos que precisam "renascer"</li>
-          <li>Quem prioriza privacidade e controle total</li>
-          <li>Empresas que querem reduzir custos com licenças</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Quer Instalar Linux ou Dual Boot?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico configura Linux, dual boot ou migração completa no seu computador. Atendemos em Curitiba e região metropolitana.</p>
-        </div>
       </>
     ),
   },
   "distribuicoes-linux-qual-melhor-para-voce": {
-    title: "Distribuições Linux: Qual a Melhor Para Você?",
-    excerpt: "Comparativo entre as principais distros.",
+    title: "Distribuições Linux: como escolher pelo suporte, desktop e manutenção",
+    excerpt: "Compare Ubuntu, Mint, Debian, Fedora e Arch por ciclo de suporte, ambiente gráfico, pacotes e perfil de manutenção, sem ranking universal.",
     date: "2026-04-13",
-    readTime: "11 min",
+    readTime: "6 min",
     category: "Linux",
+    image: "/blog/distribuicoes-linux-qual-melhor-para-voce.jpg",
     content: (
       <>
-        <p className="lead">Existem centenas de distribuições Linux, mas <strong>5-6 dominam o mercado desktop</strong>. Cada uma tem um foco diferente. Veja qual combina com seu perfil.</p>
-
-        <h2>Ubuntu — O Mais Popular</h2>
-        <p><strong>Para quem:</strong> iniciantes, escritório, uso geral.</p>
+        <p className="lead">Depois de decidir experimentar Linux, escolha uma distribuição que consiga manter durante o tempo de uso. Aparência, atualização de componentes, política de suporte e documentação pesam mais que popularidade. Este guia compara modelos de manutenção, não decide a troca do Windows nem promete desempenho em hardware antigo.</p>
+        <h2>Comece pelos critérios que não mudam com o ranking</h2>
+        <ul><li><strong>Suporte:</strong> confirme quando termina a manutenção da versão exata, quais pacotes são cobertos e como migrar para a próxima.</li><li><strong>Ambiente gráfico:</strong> GNOME, Cinnamon, Xfce e LXQt são exemplos de desktops com opções e exigência de recursos diferentes.</li><li><strong>Software:</strong> confirme a instalação e atualização dos programas indispensáveis pelo método documentado da distribuição.</li><li><strong>Manutenção:</strong> escolha entre mudanças menos frequentes, lançamentos regulares ou atualização contínua; não confunda estabilidade de versões com ausência de falhas.</li></ul>
+        <h2>Ubuntu e Linux Mint: caminhos acessíveis para desktop</h2>
+        <p>Ubuntu oferece lançamentos regulares e LTS. O ciclo publicado pela Canonical prevê manutenção padrão mais longa para os pacotes principais da LTS; a cobertura de outros repositórios e sabores deve ser conferida separadamente. A edição desktop padrão usa GNOME. Faz sentido quando você prefere um calendário conhecido e documentação ampla.</p>
+        <p>Linux Mint oferece edições Cinnamon, MATE e Xfce, descritas em seu guia de instalação. Experimente a interface e observe como configurações, arquivos e aplicativos são apresentados. Mint tem sua própria política de lançamentos; consulte a edição e versão escolhidas, não aplique automaticamente datas do Ubuntu a todo pacote. A semelhança visual com Windows não garante compatibilidade de programas.</p>
+        <h2>Debian, Fedora e Arch: modelos diferentes</h2>
+        <p>Debian mantém uma versão estável, além de ramos de desenvolvimento. A stable é uma opção quando você prefere um conjunto de pacotes com mudanças controladas entre lançamentos. Um aplicativo que exige versão muito recente pode demandar outro método de instalação oficialmente documentado. Consulte a página de releases, inclusive as datas de suporte.</p>
+        <p>Fedora Workstation usa GNOME, lançamentos regulares e manutenção de aproximadamente 13 meses por versão. Antes de escolher, confira a documentação e o calendário da versão pretendida; não confunda seu ritmo com manutenção de longo prazo do Ubuntu LTS.</p>
+        <p>Arch Linux usa atualização contínua. É útil para quem deseja controlar a configuração e acompanhar avisos de manutenção da comunidade. O projeto não dá suporte a atualizações parciais do sistema: não copie instruções que atualizam somente um conjunto de pacotes ignorando dependências. Não é necessário começar por Arch para aprender Linux.</p>
+        <h2>Faça uma escolha que possa sustentar</h2>
+        <p>Monte uma lista com edição, versão, fim do suporte, ambiente gráfico, fonte dos aplicativos e procedimento oficial para atualização. Priorize uma distribuição cuja documentação você consegue entender. Experimente a interface em uma sessão live quando oferecida, sem alterar partições; faça backup antes de qualquer instalação. Se o objetivo principal é reaproveitar um equipamento limitado, o <Link to="/blog/linux-para-pc-antigo-leve-rapido">roteiro específico de hardware antigo</Link> explica o que medir.</p>
+        <p>Para entender diferenças de permissões, aplicativos e atualizações em relação ao Windows, veja <Link to="/blog/linux-vs-windows-diferencas-qual-escolher">comparação dos sistemas</Link>. Caso ainda precise decidir se migra, siga o <Link to="/blog/trocar-windows-por-linux-vale-a-pena">guia de migração</Link>.</p>
+        <h2>Verifique o ecossistema antes de adotar</h2>
+        <p>Liste três aplicativos indispensáveis e consulte os canais oficiais de cada projeto. Confirme se o fornecedor documenta a distribuição e versão; pergunte quem administrará atualizações, se houver necessidade de atendimento técnico. Não confunda a versão de um pacote com a cobertura de segurança: uma distribuição pode corrigir vulnerabilidades sem incorporar toda mudança funcional da edição mais recente.</p>
+        <p>Para um computador compartilhado, escola ou empresa, considere disponibilidade de documentação, possibilidade de reprodução do ambiente e facilidade de recuperar a configuração. Imagine a troca de um disco: é possível reconstruir a instalação com uma mídia oficial e uma lista de aplicativos, ou a máquina depende de muitas adaptações sem registro? Uma configuração facilmente reproduzível costuma ser mais útil que uma instalação personalizada sem documentação.</p>
+        <h2>Três perfis para montar uma lista curta</h2>
+        <p>Em um escritório com documentação padronizada, selecione uma edição estável ou LTS com prazo de manutenção compatível e confirme a cobertura dos pacotes realmente instalados. Para uma estação de desenvolvimento que depende de versões recentes de compiladores ou bibliotecas, compare o ritmo de versões de Fedora e Ubuntu intermediário com o tempo disponível para testar atualizações. Se o objetivo é estudar configuração do próprio sistema, ferramentas de múltiplas distribuições podem ser mais úteis que uma escolha definitiva: uma instalação virtual de laboratório permite praticar sem alterar o computador de trabalho.</p>
+        <p>Registre para cada opção a edição e arquitetura, o ambiente gráfico desejado, data-limite de suporte e canal oficial de instalação de dois programas essenciais. Se quase todos os critérios dependem de um repositório externo desconhecido, descarte a opção até confirmar a procedência. Assim, a shortlist reflete um processo de manutenção, não uma votação de popularidade.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Qual distribuição é melhor para começar?</h3><p>Não há vencedora universal. Ubuntu LTS e as edições Mint são pontos de partida quando oferecem as ferramentas e o modelo de manutenção adequados.</p>
+        <h3>Uma distribuição rolling release fica sem atualizações de versão?</h3><p>Não tem a mesma transição entre versões fixas, mas exige instalar atualizações e acompanhar instruções do mantenedor, incluindo mudanças que precisam de intervenção.</p>
+        <h3>Posso escolher a distribuição só pela memória mínima?</h3><p>Não. O ambiente gráfico, os aplicativos reais, a arquitetura do processador e o suporte da versão também precisam servir à tarefa.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Ubuntu_live_USB_running_in_Liberated_Computer.jpg" target="_blank" rel="noopener noreferrer">Ravi Dwivedi (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Redimensionamento editorial; ThinkPad X230 exibindo o ambiente de experimentação do Ubuntu 20.04.3 LTS; fotografia histórica, não indicação de versão atual.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Interface GNOME moderna e polida</li>
-          <li>Maior comunidade e mais tutoriais em português</li>
-          <li>Loja de apps com milhares de opções</li>
-          <li>Versão LTS com 5 anos de suporte</li>
-          <li><strong>Requisitos:</strong> 4 GB RAM, 25 GB disco</li>
+          <li><a href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener noreferrer">Canonical — Ciclo de lançamento e suporte Ubuntu</a></li>
+          <li><a href="https://linuxmint-installation-guide.readthedocs.io/en/latest/choose.html" target="_blank" rel="noopener noreferrer">Linux Mint — Escolher a edição</a></li>
+          <li><a href="https://www.debian.org/releases/" target="_blank" rel="noopener noreferrer">Debian — Releases Debian</a></li>
+          <li><a href="https://wiki.archlinux.org/title/Arch_Linux" target="_blank" rel="noopener noreferrer">Arch Linux — Descrição da distribuição</a></li>
+          <li><a href="https://wiki.archlinux.org/title/partial_upgrade" target="_blank" rel="noopener noreferrer">Arch Linux — Manutenção do sistema</a></li>
+          <li><a href="https://www.fedoraproject.org/workstation/" target="_blank" rel="noopener noreferrer">Fedora Project — ciclo de manutenção e desktop Workstation</a></li>
         </ul>
-
-        <h2>Linux Mint — O Mais Parecido com Windows</h2>
-        <p><strong>Para quem:</strong> quem vem do Windows e quer transição suave.</p>
-        <ul>
-          <li>Interface Cinnamon: barra de tarefas, menu Iniciar, desktop familiar</li>
-          <li>Tudo funciona "out of the box" (codecs, drivers)</li>
-          <li>Baseado no Ubuntu, mas sem as polêmicas (Snap)</li>
-          <li><strong>Requisitos:</strong> 2 GB RAM, 20 GB disco</li>
-        </ul>
-
-        <h2>Fedora — O Mais Atualizado</h2>
-        <p><strong>Para quem:</strong> desenvolvedores e entusiastas.</p>
-        <ul>
-          <li>Sempre com as versões mais recentes do kernel e GNOME</li>
-          <li>Patrocinado pela Red Hat (líder em servidores)</li>
-          <li>Excelente para desenvolvimento de software</li>
-          <li><strong>Requisitos:</strong> 4 GB RAM, 20 GB disco</li>
-        </ul>
-
-        <h2>Debian — O Mais Estável</h2>
-        <p><strong>Para quem:</strong> servidores e quem prioriza estabilidade absoluta.</p>
-        <ul>
-          <li>Base do Ubuntu e dezenas de outras distros</li>
-          <li>Testes rigorosos antes de cada release</li>
-          <li>Ideal para servidores que não podem falhar</li>
-          <li><strong>Requisitos:</strong> 1 GB RAM, 10 GB disco</li>
-        </ul>
-
-        <h2>Arch Linux — Para Avançados</h2>
-        <p><strong>Para quem:</strong> quem quer controle total e aprender Linux a fundo.</p>
-        <ul>
-          <li>Instalação manual via terminal (sem interface gráfica por padrão)</li>
-          <li>Rolling release: sempre na última versão</li>
-          <li>AUR: o maior repositório de pacotes do mundo Linux</li>
-          <li>Documentação (Arch Wiki) considerada a melhor da comunidade Linux</li>
-        </ul>
-
-        <h2>Tabela Comparativa</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead><tr><th className="text-left p-2 border-b">Distro</th><th className="text-left p-2 border-b">Nível</th><th className="text-left p-2 border-b">RAM Mín.</th><th className="text-left p-2 border-b">Melhor Para</th></tr></thead>
-            <tbody>
-              <tr><td className="p-2 border-b">Ubuntu</td><td className="p-2 border-b">Iniciante</td><td className="p-2 border-b">4 GB</td><td className="p-2 border-b">Uso geral</td></tr>
-              <tr><td className="p-2 border-b">Mint</td><td className="p-2 border-b">Iniciante</td><td className="p-2 border-b">2 GB</td><td className="p-2 border-b">Ex-Windows</td></tr>
-              <tr><td className="p-2 border-b">Fedora</td><td className="p-2 border-b">Intermediário</td><td className="p-2 border-b">4 GB</td><td className="p-2 border-b">Desenvolvimento</td></tr>
-              <tr><td className="p-2 border-b">Debian</td><td className="p-2 border-b">Intermediário</td><td className="p-2 border-b">1 GB</td><td className="p-2 border-b">Servidores</td></tr>
-              <tr><td className="p-2 border-b">Arch</td><td className="p-2 border-b">Avançado</td><td className="p-2 border-b">512 MB</td><td className="p-2 border-b">Controle total</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Não Sabe Qual Escolher?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico avalia seu hardware e necessidades para recomendar e instalar a melhor distribuição. Atendemos em Curitiba e região.</p>
-        </div>
       </>
     ),
   },
@@ -387,82 +315,52 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
 
         <p>Para entender o que cada sistema faz e como o hardware participa da decisão, continue no <Link to="/guia-tecnico-informatica#tema-sistemas-operacionais" className="text-accent">Atlas de sistemas operacionais</Link>.</p>
         <EditorialReferences slug="trocar-windows-por-linux-vale-a-pena" />
+        <p>Se ainda está estudando as plataformas, compare os <Link to="/blog/linux-vs-windows-diferencas-qual-escolher">modelos de administração de Linux e Windows</Link> e os <Link to="/blog/distribuicoes-linux-qual-melhor-para-voce">ciclos de manutenção das distribuições</Link>. Para um computador com poucos recursos, veja como <Link to="/blog/linux-para-pc-antigo-leve-rapido">avaliar gargalos de hardware em Linux</Link> antes de alterar o disco.</p>
       </>
     ),
   },
 
   "linux-para-pc-antigo-leve-rapido": {
-    title: "Linux Para PC Antigo: 5 Distros Leves Que Ressuscitam Seu Computador",
-    excerpt: "Distros leves para máquinas com pouca RAM.",
+    title: "Linux para PC antigo: teste de viabilidade antes de instalar",
+    excerpt: "Descubra se um computador antigo pode usar Linux com segurança: arquitetura, suporte, saúde do disco, sessão live, memória e tarefas reais.",
     date: "2026-04-13",
-    readTime: "9 min",
+    readTime: "6 min",
     category: "Linux",
+    image: "/blog/linux-para-pc-antigo-leve-rapido.jpg",
     content: (
       <>
-        <p className="lead">Seu computador antigo está jogado no canto porque "não roda mais nada"? Antes de jogá-lo fora, experimente <strong>instalar Linux</strong>. Com a distribuição certa, máquinas com 1-2 GB de RAM voltam a funcionar perfeitamente para tarefas do dia a dia.</p>
-
-        <h2>1. Lubuntu — O Ubuntu Ultraleve</h2>
+        <p className="lead">Uma distribuição leve pode reduzir a exigência do ambiente gráfico, mas não restaura disco defeituoso, não cria suporte a um processador incompatível e não garante navegação moderna em pouca memória. Antes de instalar, determine se o computador é saudável, se existe uma versão mantida para a arquitetura e se as tarefas realmente funcionam.</p>
+        <h2>1. Faça o inventário do hardware e do suporte</h2>
+        <p>Identifique o modelo do processador, se ele executa sistemas de 64 bits, quantidade de RAM, espaço e estado do armazenamento, tipo de firmware e adaptador gráfico e de rede. A arquitetura da instalação atual pode ser diferente da capacidade do processador. Não conclua que uma mídia 64 bits inicializará em todo hardware antigo: o firmware também pode impor restrições.</p>
+        <p>Separe deficiências de capacidade de defeitos. Ruídos ou erros de armazenamento, desligamentos e aquecimento anormal exigem preservar dados e investigar a causa, não testar várias distribuições. A decisão entre <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade e substituição</Link> continua independente do sistema instalado.</p>
+        <h2>2. Selecione uma mídia mantida</h2>
+        <p>Lubuntu usa LXQt e Xubuntu usa Xfce. São dois exemplos de ambientes de desktop relativamente simples; consulte as imagens e requisitos atuais. O Xubuntu informa requisitos mínimos na página de download e mantém um calendário próprio de releases, assim como Lubuntu. O mínimo publicado não significa que o navegador, chamadas de vídeo e documentos simultâneos terão desempenho satisfatório. Confira a data de fim de suporte da edição exata.</p>
+        <p>Se o computador só admite 32 bits, não baixe uma ISO antiga e sem manutenção por ser compatível com o processador. Procure um mantenedor com suporte explícito à arquitetura, versão e navegador necessários, ou destine a máquina a uso isolado sem dados sensíveis. Consulte <Link to="/blog/distribuicoes-linux-qual-melhor-para-voce">como escolher distribuições pelo ciclo de manutenção</Link> quando houver mais de uma candidata.</p>
+        <h2>3. Teste a sessão live sem instalar</h2>
+        <p>Baixe a imagem do site oficial e verifique a integridade conforme as instruções do projeto. Criar a mídia inicializável apaga o pendrive escolhido: faça cópia antes e confirme o dispositivo de destino. Use a opção de experimentar oferecida pelo instalador, não a opção de apagar disco. Uma sessão live ajuda a verificar vídeo, teclado, som e rede, sem confirmar tudo sobre a instalação final. Não desative proteções de firmware por tentativa.</p>
+        <p>Trabalhe com uma lista de tarefas e suas limitações: abrir o navegador com as páginas habituais, carregar um documento de exemplo, reproduzir vídeo e testar câmera, áudio e periféricos necessários. Evite dados privados na sessão temporária. Observe se o sistema fica sem memória ou trava ao alternar entre aplicativos. A mídia USB pode ser mais lenta que a instalação no disco, e uma sessão live pode usar memória de modo diferente. Registre o resultado como evidência aproximada.</p>
+        <h2>4. Decida pelo uso, não pelo tempo de inicialização</h2>
+        <p>Se o computador funciona para escrever textos, mas não para chamadas de vídeo, talvez só sirva a uma tarefa secundária. Se a limitação observada é disco ou memória, e o equipamento permite upgrade, compare a compatibilidade e o custo. Não use swap como substituta de RAM para prometer fluidez. Se não existir combinação de hardware e sistema suportada para a tarefa, não prossiga com a instalação por insistência.</p>
+        <p>Antes de instalar confirme cópias restauráveis dos arquivos, chaves de recuperação quando aplicáveis e possibilidade de retorno ao sistema anterior. Para o planejamento completo de migração use <Link to="/blog/trocar-windows-por-linux-vale-a-pena">o roteiro Windows para Linux</Link>.</p>
+        <h2>Registre resultados comparáveis</h2>
+        <p>Use um formulário simples: versão e arquitetura da distribuição, ambiente gráfico, memória instalada, mídia de teste, tarefa, tempo até ficar utilizável, uso aproximado de memória durante a tarefa e falhas observadas. Repita a mesma ação em condições semelhantes e anote se houve atualizações, outros programas ou rede lenta influenciando o resultado. Compare a capacidade de completar o trabalho, não o número isolado de memória em repouso.</p>
+        <p>Por exemplo, para reaproveitar o equipamento como estação de consulta, um teste pode exigir abrir a página habitual, pesquisar e reproduzir um vídeo curto com áudio. Se o navegador encerra ou torna a interação impraticável, a sessão livre de aplicativos adicionais não é prova de viabilidade. Reduzir resolução de vídeo ou número de abas pode confirmar uma limitação, mas só é solução se ainda atender ao objetivo original.</p>
+        <p>Não escolha uma distribuição pela memória prometida num vídeo antigo. Como referência datada, as notas oficiais do Ubuntu 26.04 LTS indicam 6 GB de RAM para experiência confortável no Ubuntu Desktop e sugerem variantes como Xubuntu ou Lubuntu a partir de 2 GB. Isso descreve o sistema, não garante que navegador com vídeo, reuniões ou vários documentos terão recursos suficientes. Verifique as notas da distribuição exata, arquitetura da imagem e duração do suporte.</p>
+        <p>Se um disco mecânico é saudável mas responde lentamente, uma interface leve pode melhorar parte da rotina, porém aplicações com muitas leituras ainda esperarão pelo disco. Um SSD compatível pode melhorar essa etapa, mas não corrige falta de RAM para as tarefas escolhidas. Não compre componentes antes de verificar modelo e possibilidade de expansão.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Linux funciona bem com 1 GB de RAM?</h3><p>Não há garantia. O requisito de inicialização não informa a capacidade para páginas modernas, atualizações e aplicações simultâneas. Teste as tarefas com a versão suportada.</p>
+        <h3>Trocar Windows por Linux corrige HD com defeito?</h3><p>Não. Preserve dados e trate o defeito de armazenamento antes de instalar outro sistema.</p>
+        <h3>O teste live autoriza apagar o disco?</h3><p>Não. É apenas uma etapa de avaliação. Faça backup conferido e planeje recuperação antes de qualquer alteração permanente.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Lenovo_R61i.jpg" target="_blank" rel="noopener noreferrer">Hadrien Sayf (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Redimensionamento editorial; Notebook Lenovo R61i em bancada de evento de instalação Linux Emmabuntüs, fotografado em 2014; exemplo histórico de hardware antigo.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Interface:</strong> LXQt (leve e funcional)</li>
-          <li><strong>RAM mínima:</strong> 1 GB (recomendado 2 GB)</li>
-          <li><strong>Disco mínimo:</strong> 8 GB</li>
-          <li>Baseado no Ubuntu — mesmos repositórios e suporte</li>
-          <li>Ideal para netbooks e PCs com Celeron/Atom</li>
+          <li><a href="https://xubuntu.org/download/" target="_blank" rel="noopener noreferrer">Xubuntu — Download e requisitos do Xubuntu</a></li>
+          <li><a href="https://xubuntu.org/releases/" target="_blank" rel="noopener noreferrer">Xubuntu — Calendário das versões</a></li>
+          <li><a href="https://lubuntu.me/downloads/" target="_blank" rel="noopener noreferrer">Lubuntu — Imagens oficiais</a></li>
+          <li><a href="https://documentation.ubuntu.com/security/software-integrity/image-verification/" target="_blank" rel="noopener noreferrer">Canonical — Verificação de integridade da imagem</a></li>
+          <li><a href="https://ubuntu.com/desktop/docs/en/latest/tutorial/try-ubuntu-desktop/" target="_blank" rel="noopener noreferrer">Canonical — Experimentar Ubuntu Desktop</a></li>
+          <li><a href="https://documentation.ubuntu.com/release-notes/26.04/" target="_blank" rel="noopener noreferrer">Ubuntu — notas da versão 26.04 LTS</a></li>
         </ul>
-
-        <h2>2. Linux Lite — Feito Para Ex-Usuários Windows</h2>
-        <ul>
-          <li><strong>Interface:</strong> Xfce customizada (parece Windows)</li>
-          <li><strong>RAM mínima:</strong> 1 GB (recomendado 2 GB)</li>
-          <li>Já vem com Chrome, LibreOffice e VLC</li>
-          <li>Atualizações simples com interface gráfica</li>
-          <li>Documentação toda em linguagem acessível</li>
-        </ul>
-
-        <h2>3. Xubuntu — Equilíbrio Perfeito</h2>
-        <ul>
-          <li><strong>Interface:</strong> Xfce (leve mas bonita)</li>
-          <li><strong>RAM mínima:</strong> 1.5 GB (recomendado 2 GB)</li>
-          <li>Mais bonito que Lubuntu, mais leve que Ubuntu</li>
-          <li>Excelente para escritório e navegação</li>
-        </ul>
-
-        <h2>4. Peppermint OS — Focado em Web Apps</h2>
-        <ul>
-          <li><strong>Interface:</strong> Xfce com integração web</li>
-          <li><strong>RAM mínima:</strong> 1 GB</li>
-          <li>Transforma sites em "apps" (Gmail, Google Docs, etc.)</li>
-          <li>Ideal para quem usa tudo no navegador</li>
-        </ul>
-
-        <h2>5. antiX — O Mais Leve de Todos</h2>
-        <ul>
-          <li><strong>Interface:</strong> IceWM / Fluxbox</li>
-          <li><strong>RAM mínima:</strong> 256 MB (!)</li>
-          <li><strong>Disco mínimo:</strong> 3 GB</li>
-          <li>Roda em Pentium III e Pentium 4</li>
-          <li>Interface minimalista, mas totalmente funcional</li>
-        </ul>
-
-        <h2>Comparativo de Consumo de RAM</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead><tr><th className="text-left p-2 border-b">Sistema</th><th className="text-left p-2 border-b">RAM em Repouso</th></tr></thead>
-            <tbody>
-              <tr><td className="p-2 border-b">Windows 11</td><td className="p-2 border-b">3.5 - 4.5 GB</td></tr>
-              <tr><td className="p-2 border-b">Windows 10</td><td className="p-2 border-b">2.5 - 3.5 GB</td></tr>
-              <tr><td className="p-2 border-b">Ubuntu (GNOME)</td><td className="p-2 border-b">1.2 - 1.8 GB</td></tr>
-              <tr><td className="p-2 border-b">Xubuntu (Xfce)</td><td className="p-2 border-b">600 - 900 MB</td></tr>
-              <tr><td className="p-2 border-b">Lubuntu (LXQt)</td><td className="p-2 border-b">400 - 600 MB</td></tr>
-              <tr><td className="p-2 border-b">antiX (IceWM)</td><td className="p-2 border-b">150 - 250 MB</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Ressuscite Seu PC Antigo</h3>
-          <p className="text-muted-foreground mb-0">Instalamos a melhor distro Linux para o seu hardware antigo. Seu computador volta a funcionar sem gastar com equipamento novo.</p>
-        </div>
       </>
     ),
   },
@@ -632,8 +530,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
     excerpt: "Compare acesso básico ao ChatGPT, Gemini e Copilot e opções locais sem confundir gratuidade, assinatura e consumo de API.",
     date: "2026-04-13",
-    readTime: "2 min",
+    readTime: "5 min",
     category: "Inteligência Artificial",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Gratuito pode significar uma conta com limites, um aplicativo sem assinatura ou um modelo cujos termos permitem certos usos. Nenhuma dessas modalidades assegura acesso ilimitado, todos os recursos ou uso comercial irrestrito. Use o objetivo e as regras de dados para escolher antes de criar uma conta.</p>
@@ -644,9 +543,17 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>LM Studio documenta uso offline depois de baixar modelos compatíveis. O modelo ocupa armazenamento e memória, e o computador consome energia. Os termos de cada modelo continuam válidos. Para geração de imagem, consulte a licença do modelo específico da Stability AI: as condições não são uniformes para todos os pesos e usos.</p>
         <h2>Critérios por tarefa em vez de ranking</h2>
         <p>Para estudo, dê o mesmo texto autorizado e peça um resumo com localização dos pontos no original. Para programação, use um exemplo de código descartável e execute os testes. Para escrita, confira nomes, números, fontes e consistência com um briefing. Para dados internos, verifique processamento, controles de retenção, acesso administrativo e condições do contrato antes de usar informação real.</p>
-        <p>Preste atenção à diferença entre limite diário, créditos, tamanho de contexto e assinatura. Uma assinatura de interface não implica acesso gratuito à API. Recursos de pesquisa e arquivos podem ter regras separadas. Preços e limites mudam; este guia não replica tabelas de valores.</p>
+        <p>Preste atenção à diferença entre limite diário, créditos, tamanho de contexto e assinatura. A interface e a API têm cobrança separada. Em dezembro de 2026, assinaturas elegíveis de ChatGPT Pro e Business podem conceder créditos de API após vinculação e ativação; consulte a documentação para os limites e vencimento. Free e Plus não integram esse benefício. Isso não equivale a consumo ilimitado nem a crédito geral em qualquer organização. Recursos de pesquisa e arquivos podem ter regras separadas. Preços e limites mudam; este guia não replica tabelas de valores.</p>
         <h2>Revisão de uso antes de cadastrar cartão</h2>
         <p>Se houver teste temporário, confira quando termina, se há renovação e como cancelar. Não deixe tokens de API em navegador, código ou planilha; configure limites de gasto quando disponíveis. Se um recurso só existe em plano pago, não tente contornar sua restrição.</p>
+        <h2>Classifique o plano antes de comparar o resultado</h2>
+        <p>Uma conta gratuita contínua permite operar dentro de uma cota, quando o serviço oferece essa modalidade. Uma demonstração temporária só vale até a data ou consumo limite informado. Um plano freemium oferece parte dos recursos com opções pagas; algumas funções exigem assinatura ou cobrança por uso. A execução local depende de aplicativo, modelo, hardware e licenciamento e não deve ser confundida com um serviço remoto gratuito. Antes de escolher, registre se o cadastro exige meio de pagamento, qual limite interrompe a tarefa, se existe renovação e como revogar acesso.</p>
+        <h2>Compare funcionalidades com um teste realista, não uma tabela de marketing</h2>
+        <p>Use uma tarefa de escrita fictícia, como reorganizar um parágrafo, e uma tarefa de compreensão de uma referência curta que você pode verificar. Registre quantas tentativas foram necessárias, quais funções estavam de fato disponíveis na conta e se a saída pode ser revisada sem exposição de dados. Se pesquisa externa está disponível, compare cada afirmação com a página original. Se precisa anexar arquivos, teste arquivo sintético de tamanho representativo e anote o que acontece quando a cota termina. Não extrapole limites de uma conta, país ou período para outros usuários.</p>
+        <h2>Uso eventual versus rotina de trabalho</h2>
+        <p>Imagine que uma pessoa usa um assistente duas vezes por semana para revisar material autorizado, enquanto uma equipe precisa de serviço administrado com controle de contas, documentos e permissões. A demanda e o risco são diferentes. Compare se o recurso oferecido atende a ambos, sem assumir que a mesma modalidade é permitida para dados empresariais. Verifique condições de uso, política da organização e mecanismos de privacidade. Se uma função gratuita falha no momento em que a equipe precisa dela, um procedimento manual pode ser preferível a depender de várias contas pessoais.</p>
+        <h2>Se houver consumo de API, compare outra unidade</h2>
+        <p>A API pode ter débito por tokens, operações, ferramentas ou limites próprios. Um crédito promocional ou benefício de assinatura tem validade e organização associada; não é um acesso sem custo permanente. Confira as regras de saldo e o que acontece após o esgotamento. Se o objetivo é automatizar, use exemplos fictícios e limite de consumo autorizado. Este guia não é um ranking de programação nem uma receita de integração: compare categorias de acesso e só então escolha o recurso necessário.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-usar-ia-no-dia-a-dia-dicas-praticas" className="text-accent">exemplos para tarefas diárias</Link></li>
@@ -659,6 +566,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Depende de termos, licenças e política de dados da organização.</p>
         <h3>Uma API gratuita é ilimitada?</h3>
         <p>Não. Cotas e cobrança seguem planos e condições próprios.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento sob a mesma licença. Fotografia de uso de notebook; ilustra a comparação prática de ferramentas, não telas ou produtos específicos.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq" target="_blank" rel="noopener noreferrer">OpenAI — perguntas frequentes do ChatGPT Free</a></li>
@@ -667,6 +575,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer">GitHub — planos do Copilot</a></li>
           <li><a href="https://lmstudio.ai/docs/app/offline" target="_blank" rel="noopener noreferrer">LM Studio — uso offline</a></li>
           <li><a href="https://stability.ai/license" target="_blank" rel="noopener noreferrer">Stability AI — termos de licenciamento dos modelos</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">OpenAI — benefício de créditos API para assinaturas elegíveis</a></li>
         </ul>
       </>
     ),
@@ -675,8 +584,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
     excerpt: "Planeje uma adoção pequena: escolha tarefa, limite dados, valide qualidade e controle custo antes de automatizar.",
     date: "2026-04-13",
-    readTime: "2 min",
+    readTime: "4 min",
     category: "Inteligência Artificial",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Uma loja que quer reduzir o tempo de preparar respostas não precisa começar conectando todo o CRM a um modelo. Um piloto com mensagens fictícias, revisão de uma pessoa e um indicador de erros permite descobrir se a ferramenta ajuda sem expor clientes nem criar dependência de um projeto caro.</p>
@@ -689,6 +599,15 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>O perfil de riscos de IA generativa do NIST fornece referências para avaliar alucinação, privacidade, integridade e segurança. Use-o como orientação, não como certificado de conformidade. Selecione ações de acordo com risco e capacidade de revisão.</p>
         <h2>Da prova de conceito à operação</h2>
         <p>Defina um orçamento máximo, incluindo assinatura, API, infraestrutura e tempo de revisão. Estabeleça responsável e critério de parada: por exemplo, falha que divulga dado privado interrompe a experiência. Mantenha procedimento manual de contingência. Só amplie o piloto depois de medir qualidade e revisar a política de dados, com autorização de quem responde pelo processo.</p>
+        <h2>Faça uma matriz de responsabilidade</h2>
+        <p>Em uma empresa fictícia que recebe solicitações por e-mail, o atendente monta o rascunho, o supervisor compara com a política vigente e o gerente aprova o uso de uma ferramenta. A saída inicial deve ser somente um texto para revisão, nunca um envio. Escolha exemplos que a equipe já sabe resolver. Crie três campos de resultado: categoria correta, resposta sem fato inventado e necessidade de revisão. Registre quando um exemplo não pode ser resolvido sem informação adicional. A pessoa responsável deve poder interromper o piloto imediatamente.</p>
+        <h2>Defina uma semana de referência e um limite de erro</h2>
+        <p>Antes do piloto, cronometre uma amostra de tarefas sem IA, incluindo revisão e busca de documentos. Repita tarefas equivalentes usando dados sintéticos, com regras idênticas. Compare o tempo total, não apenas a geração de texto. Se a redação leva menos tempo mas a checagem dobra, a melhoria ainda não está demonstrada. Conte erros que seriam caros, como resposta que promete um desconto inexistente ou informa prazo não aprovado. Um erro crítico é motivo de interromper a ampliação até corrigir a causa. Não transforme uma amostra pequena em indicador de produtividade de funcionários.</p>
+        <h2>Escolha o tipo de acesso e registre a despesa</h2>
+        <p>Uma interface de chat pode atender revisão manual; uma API é integração programática que precisa de medição de consumo, chaves protegidas e controle de falhas. Edições gratuitas costumam ter limites e termos próprios; não as trate como conta empresarial compartilhada. Algumas assinaturas elegíveis de ChatGPT Pro ou Business oferecem créditos de API mediante ativação e condições, conforme documentação de dezembro de 2026; a cobrança continua separada e o benefício não é ilimitado. Confira a organização vinculada, vencimento, disponibilidade e limites antes de usar. Não atribua a todos os planos o benefício de um plano específico.</p>
+        <h2>Plano de continuidade sem automação externa</h2>
+        <p>Guarde a política aprovada em local controlado, a versão do procedimento, os exemplos sem identificação e o responsável pela revisão. Se a ferramenta estiver indisponível ou mudar o comportamento, a equipe deve conseguir voltar ao atendimento manual sem perder registros. Para integração posterior, teste em ambiente separado com dados fictícios, saída sem efeito externo e autorização distinta antes de conectar serviços. A avaliação de processo não implica contratação, ativação ou recomendação comercial da OTI.</p>
+        <p>Um exemplo de decisão de orçamento: se a tarefa economiza dois minutos de redação mas exige três minutos extras de conferência, não considere o piloto vantajoso só porque a resposta surgiu depressa. Registre tempo de supervisão, assinaturas, cobranças programáticas e manutenção. Não atribua economia indireta sem medir, e não substitua atendimento humano em situações que ainda apresentam erros críticos.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/automatizar-tarefas-com-ia-n8n-make" className="text-accent">automação com etapas de aprovação</Link></li>
@@ -702,11 +621,13 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Prefira rascunhos e revisão em piloto; ações externas exigem aprovação, controles e contingência.</p>
         <h3>Como medir retorno?</h3>
         <p>Compare custo e duração total incluindo revisão e correções, além de erros críticos.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra uma tarefa de trabalho em notebook, não uma empresa cliente ou resultado de piloto.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST — perfil de risco para IA generativa (AI 600-1)</a></li>
           <li><a href="https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI — boas práticas de prompts para ChatGPT</a></li>
           <li><a href="https://developers.openai.com/api/docs/guides/model-optimization" target="_blank" rel="noopener noreferrer">OpenAI — otimização e avaliação de modelos</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">OpenAI — benefício de créditos API para assinaturas elegíveis</a></li>
         </ul>
       </>
     ),
@@ -1086,6 +1007,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Faça teste em posição real, com iluminação e rede típicas, antes de concluir que o equipamento atende. Confirme como localizar gravação do dia anterior e exportar um trecho autorizado. Simule perda de internet apenas onde for seguro; não confunda gravação local com visualização remota.</p>
         <h2>Segurança e privacidade</h2>
         <p>Atualize equipamentos, use credenciais únicas, contas separadas e rede adequada. O guia de hardening da Axis descreve medidas para reduzir exposição; consulte o manual do seu equipamento. Evite abertura indiscriminada de portas. Limite área filmada, retenção e usuários com acesso; verifique obrigações aplicáveis. Este guia não é oferta de instalação ou monitoramento.</p>
+        <h2>Confirme caminhos de gravação antes de comparar equipamentos</h2>
+        <p>Desenhe de onde vêm dados e energia para cada câmera e onde a gravação fica. Uma câmera IP pode comunicar por cabo ou Wi-Fi; alguns aparelhos têm armazenamento local, outros dependem do gravador ou serviço compatível. Não presuma que um NVR aceite qualquer câmera ou recurso anunciado. Teste em espaço autorizado um evento, a reprodução, a exportação e a recuperação após interrupção controlada; respeite as instruções do fabricante.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-escolher-melhor-kit-cameras-seguranca" className="text-accent">requisitos para um conjunto de câmeras</Link></li>
@@ -1168,6 +1091,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Exija atualização suportada pelo fabricante, senhas únicas, acesso restrito e conexão conforme recomendações de segurança. Durante teste de aceitação, confira cada ponto, gravação em condições típicas, acesso autorizado, falhas de conexão e forma de recuperar eventos. Registre pendências e não considere sistema aprovado antes de testar.</p>
         <h2>Privacidade pela finalidade</h2>
         <p>Evite câmeras capturando áreas privadas ou mais informações que a finalidade requer. Limite acesso e retenção e verifique obrigações de tratamento de imagens. Não divulgue material captado indiscriminadamente.</p>
+        <h2>Matriz de aceitação do kit, sem anúncio de instalação</h2>
+        <p>Para cada ponto anote finalidade, iluminação, distância, proteção contra ambiente, caminho de energia e rede, acesso permitido e retenção. Teste se a imagem atende à finalidade nos horários relevantes, se gravação e exportação funcionam e se a senha inicial foi substituída. Não trate especificação de resolução como prova de identificação em qualquer condição. Não há confirmação de venda, instalação ou monitoramento por esta página.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/diferenca-camera-wifi-dvr-qual-escolher" className="text-accent">tipos de câmera e gravador</Link></li>
@@ -1208,6 +1133,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>Acesso a gravações e privacidade</h2>
         <p>Defina pessoas autorizadas, uso de contas individuais, retenção e procedimento de exportação. Proteja credenciais, revise acesso remoto e mantenha equipamentos atualizados de acordo com o fabricante. A finalidade da gravação e o acesso devem ser proporcionais e compatíveis com direitos das pessoas filmadas. Não publique vídeos de terceiros sem avaliação e autorização pertinente.</p>
         <p>Este artigo explica contratos e funcionamento técnico; não afirma que a OTI disponibiliza monitoramento, central, vigilância ou equipes 24 horas.</p>
+        <h2>Exemplo de falha que o contrato deve distinguir</h2>
+        <p>Uma interrupção de rede pode impedir alerta remoto sem interromper a gravação local, se houver armazenamento e energia compatíveis. Já perda de energia pode impedir ambos. Mesmo num contrato com operador humano, a resposta depende do escopo e protocolo documentados. Confirme o histórico de eventos e quem deve ser avisado, sem pressupor central, vigilância ou cobertura pela OTI.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-escolher-melhor-kit-cameras-seguranca" className="text-accent">teste de aceitação de sistema</Link></li>
@@ -1274,7 +1201,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     date: "2026-01-30",
     readTime: "6 min",
     category: "Windows 11",
-    image: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+    image: "/blog/windows-11-atualizacao-kb5074105-novidades.jpg",
     content: (
       <>
         <p className="lead">Esta página é uma referência histórica, não uma recomendação de download atual. Em 29 de janeiro de 2026, a Microsoft publicou KB5074105, uma prévia de atualização não relacionada à segurança para Windows 11 24H2 e 25H2. A página de suporte registra as compilações 26100.7705 e 26200.7705, respectivamente. O pacote integra melhorias de funcionamento e confiabilidade, mas uma prévia opcional não é a mesma coisa que uma atualização de segurança obrigatória.</p>
@@ -1293,12 +1220,13 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>Use a KB como evidência histórica em uma investigação</h2>
         <p>Se você está reconstruindo um incidente, anote a versão do Windows, compilação observada na época, data registrada no histórico, horário aproximado da primeira falha e texto original do erro. Verifique se a KB aparece como atualização de qualidade ou se a instalação foi interrompida. Compare isso com a data real da publicação e com a seção de revisões da Microsoft. O número da KB sozinho não identifica qual recurso foi ativado em cada máquina.</p>
         <p>Em uma empresa, preserve o registro para análise do responsável pelo ambiente antes de aprovar rollback, reinstalação ou intervenção. Um computador em build posterior pode já incluir alterações do pacote antigo, portanto não tente baixar o instalador histórico para igualar o número de outra estação. Se a dificuldade era ausência de um recurso anunciado, consulte a observação de implantação gradual e os requisitos daquele recurso. Se a dificuldade é falha de atualização atual, trate o contexto vigente, não o pacote histórico. A página do portal <Link to="/blog/como-atualizar-windows-corretamente">como atualizar o Windows corretamente</Link> cobre as decisões gerais; aqui o identificador KB5074105 é o objeto específico.</p>
+        <p>Para uma consulta retrospectiva, registre a data de instalação e a build em vez de confundir a data de publicação deste artigo com a situação de suporte do computador. Uma atualização cumulativa posterior pode incorporar correções anteriores. Não use uma prévia antiga como substituta do ciclo de segurança atual.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Preciso instalar essa KB hoje?</h3>
         <p>Não como orientação genérica. Ela é uma prévia de janeiro de 2026. Use a atualização suportada para sua versão e situação atual, conforme Windows Update e as instruções Microsoft.</p>
         <h3>A build 26200.7705 é a mesma que 26100.7705?</h3>
         <p>Não. O registro identifica as compilações de versões diferentes do Windows 11 que receberam o pacote.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Cc0-windows-update_dion_dresschers.png" target="_blank" rel="noopener noreferrer">Dion Dresschers (Wikimedia Commons)</a>, Public Domain. Recorte editorial; Interface do Windows Update no Windows 10, fotografia ilustrativa; não representa a KB5074105.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Windows_11.jpg" target="_blank" rel="noopener noreferrer">KK IN HK (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Redimensionamento editorial; Fotografia de notebook com Windows 11 publicada em 2024, anterior à KB5074105; não representa a atualização nem a versão vigente.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview" target="_blank" rel="noopener noreferrer">Microsoft — KB5074105, registro oficial em português</a></li>
@@ -1473,6 +1401,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Meça a tarefa algumas vezes e ordene os tempos. Use o tempo central como referência, sem arredondar de modo a fabricar uma melhora. Um primeiro acesso após reiniciar e uma segunda abertura podem ser diferentes por cache; compare primeira abertura com primeira abertura, não com a segunda. Não force sucessivos desligamentos para medir. Se o computador apresentar sinais de instabilidade, interrompa o ensaio.</p>
         <p>Mantenha uma pequena ficha com a mudança isolada, resultado anterior e posterior e possíveis efeitos colaterais. Se retirar um aplicativo de inicialização trouxe benefício, confira se ele ainda abre normalmente quando necessário. Se não trouxe efeito, reverta. Não combine limpeza, atualização de drivers e instalação de programas num único teste: depois será impossível separar o que realmente alterou o resultado.</p>
         <p>O impacto de inicialização informado pelo Gerenciador de Tarefas é um indicador daquela etapa, não uma previsão de ganho de desempenho durante todo o dia. Um recurso constantemente exigido por sua aplicação de trabalho pode permanecer ocupado sem estar defeituoso. O objetivo deste ensaio é comparar o PC funcional consigo mesmo, não diagnosticar a causa de um travamento nem aplicar uma lista de otimizações do Windows 11. Para esse segundo objetivo, consulte <Link to="/blog/como-deixar-windows-11-mais-rapido-iniciantes">as opções de desempenho do Windows 11</Link>.</p>
+        <p>Se a comparação revelar um limite de capacidade, não repita indefinidamente a otimização: consulte <Link to="/blog/quando-trocar-computador-ou-reparar">os critérios para upgrade, reparo ou substituição</Link>. A inspeção preventiva de um equipamento saudável é outra atividade, não a investigação de falhas.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Um limpador de registro deixa o computador mais rápido?</h3>
         <p>Não é uma etapa recomendada aqui. Mudanças automáticas podem remover configurações válidas e provocar falhas sem benefício comprovado no seu trabalho.</p>
@@ -1480,7 +1409,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Pode alterar a responsividade percebida em alguns sistemas. Use preferências nativas, preserve recursos de acessibilidade e avalie o resultado, sem prometer ganho.</p>
         <h3>Quando paro de otimizar?</h3>
         <p>Quando erros, reinicializações, desaparecimento do disco ou temperatura anormal surgirem. Nesse caso preserve os arquivos e procure diagnóstico, em vez de repetir testes de esforço.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg" target="_blank" rel="noopener noreferrer">D-Kuru (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg" target="_blank" rel="noopener noreferrer">D-Kuru (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Detalhe de slots de memória SO-DIMM DDR4 sem módulos instalados</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — melhorar desempenho do PC</a></li>
@@ -1493,34 +1422,60 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "sinais-computador-com-virus": {
-    title: "5 Sinais de Que Seu Computador Está com Vírus",
-    excerpt: "Aprenda a identificar os principais sintomas de uma infecção por vírus ou malware e saiba quando é hora de procurar um técnico especializado.",
+    title: "Sinais de vírus no computador: o que fazer nos primeiros minutos",
+    excerpt: "Classifique o risco por sinais de urgência, contenha atividade suspeita, proteja contas em outro aparelho e prepare evidências antes de iniciar uma limpeza.",
     date: "2024-01-08",
-    readTime: "4 min",
+    readTime: "5 min",
     category: "Segurança",
+    image: "/blog/como-escolher-um-bom-antivirus.jpg",
     content: (
       <>
-        <p className="lead">Vírus e malwares evoluem constantemente, mas alguns sintomas clássicos continuam sendo bons indicadores de infecção. Conheça os principais sinais.</p>
-        
-        <h2>1. Lentidão Repentina</h2>
-        <p>Se o computador que funcionava bem começou a ficar lento do dia para a noite, pode ser sinal de malware consumindo recursos do sistema em segundo plano.</p>
-        
-        <h2>2. Pop-ups e Propagandas Estranhas</h2>
-        <p>Janelas de propaganda aparecendo mesmo quando você não está navegando, ou anúncios diferentes dos habituais em sites conhecidos, são sinais clássicos de adware.</p>
-        
-        <h2>3. Programas Desconhecidos</h2>
-        <p>Note programas que você não lembra de ter instalado? Barras de ferramentas no navegador? Isso indica que algum software malicioso pode ter se instalado sem seu conhecimento.</p>
-        
-        <h2>4. Redirecionamentos no Navegador</h2>
-        <p>Ao pesquisar no Google você é redirecionado para sites estranhos? Sua página inicial mudou sozinha? Esses são sinais de sequestro de navegador.</p>
-        
-        <h2>5. Arquivos Desaparecendo ou Criptografados</h2>
-        <p>Este é o sinal mais grave. Se seus arquivos sumiram ou aparece uma mensagem pedindo pagamento para recuperá-los, você pode ter sido vítima de ransomware.</p>
-        
-        <div className="bg-destructive/10 rounded-xl p-6 my-8 border border-destructive/20">
-          <h3 className="text-destructive font-bold mb-2">⚠️ Atenção</h3>
-          <p className="text-muted-foreground mb-0">Se você identificou algum desses sinais, evite fazer transações bancárias ou digitar senhas importantes até resolver o problema. Um técnico pode remover as ameaças e garantir que seus dados estejam seguros.</p>
-        </div>
+        <p className="lead">Se surgiram sinais de vírus, a primeira decisão não é qual programa executar: é descobrir se existe dano em andamento. Uma verificação demorada pode atrasar contenção de uma conta ou de arquivos sob ataque. O guia de diagnóstico complementar detalha como identificar malware; este roteiro organiza a decisão nos primeiros minutos, sem apagar evidências nem instalar ferramentas desconhecidas.</p>
+        <h2>Classifique a urgência antes de investigar</h2>
+        <p>Se a lentidão, ventilador ou uso alto de disco são os únicos sinais, registre o contexto e consulte o roteiro de diagnóstico, sem concluir infecção. Trate como atenção elevada alertas repetidos do provedor de segurança ou alterações inexplicadas, mesmo sem dano atual. Trate como urgente arquivos renomeados em massa, controle remoto inesperado, transação suspeita, sessão privilegiada não reconhecida ou sequência de mensagens de resgate. Em urgência, não espere terminar uma varredura para decidir se precisa conter. Se houver sinais físicos do armazenamento, não execute varreduras intensivas.</p>
+
+        <h2>Registre uma linha do tempo curta</h2>
+        <p>Anote quando percebeu o primeiro sinal, quando ocorreu a última atividade normal e que ações foram feitas imediatamente antes: instalador, anexo, login, extensão, ligação ou acesso remoto. Registre se a mensagem veio de página web, do aplicativo de segurança ou de outro canal. Se for seguro, fotografe o aviso com outro dispositivo sem expor detalhes pessoais; não reabra o arquivo suspeito para produzir prova. Diferencie o que foi observado diretamente do que ainda é hipótese. Em computador de trabalho, notifique TI antes de qualquer alteração. Não compartilhe arquivos suspeitos ou logs privados em sites públicos.</p>
+
+        <h2>Separe urgência de diagnóstico</h2>
+        <p>Se estiver em andamento criptografia, acesso remoto suspeito, fraude ou transferência desconhecida, desconecte Ethernet e Wi-Fi do aparelho quando for seguro; não conecte discos de backup. Em empresa, notifique TI imediatamente e siga o procedimento de resposta. Evite reiniciar, limpar logs ou desligar de forma indiscriminada, pois podem desaparecer evidências voláteis; se não consegue isolar e o dano está se propagando, solicite orientação imediata do responsável. Use outro dispositivo confiável para acessar serviços oficiais, conferir sessões, trocar credenciais afetadas e revogar acessos conforme necessidade. Não digite códigos de autenticação no aparelho suspeito. Não aprove pedidos que você não iniciou.</p>
+
+        <h2>Ação de conta em outro aparelho confiável</h2>
+        <p>Se uma senha foi digitada em página falsa, acesso remoto foi concedido ou sessão indevida apareceu, use outro aparelho confiável e os canais oficiais do serviço para verificar atividade, alterar credencial afetada e encerrar sessões. Se for conta financeira, contate o canal oficial imediatamente e não use telefone mostrado em alerta. Se a conta é gerenciada por empresa, avise o administrador para coordenar revogação; não tente encerrar sessões de terceiros sem autorização. Registre o horário de cada ação sem registrar a senha. O computador suspeito pode continuar sob avaliação mesmo depois de proteger as contas.</p>
+
+        <h2>Decida quando consultar o antimalware</h2>
+        <p>Se o equipamento pessoal estiver estável, sem suspeita de dano ativo e sem falha física, abra Segurança do Windows pelo menu Iniciar para consultar Histórico de proteção, provedor ativo e data de atualização. Não restaure item em quarentena. A verificação completa ou offline só deve ser considerada depois de avaliar risco, salvar trabalho e preparar reinício e chave de recuperação quando aplicável. Resultado negativo não demonstra ausência de ataque anterior, e a proteção de um computador não encerra sessões em contas online. O roteiro de diagnóstico citado nos guias complementares dá os próximos testes; não repita verificações durante uma contenção urgente.</p>
+
+        <h2>Prepare informações para o atendimento</h2>
+        <p>Anote sistema e versão, data e sintoma, se o problema volta após reinício, se alguém instalou programa ou concedeu acesso remoto e se existem backups anteriores ao evento. Compartilhe somente com o responsável autorizado, ocultando nomes, caminhos de documentos pessoais e códigos. Não tente reproduzir o comportamento abrindo novamente o arquivo suspeito. Caso haja incidente real, o profissional poderá avaliar o que preservar e se uma reinstalação confiável é necessária.</p>
+
+        <h2>Quando interromper</h2>
+        <p>Pare a intervenção doméstica se houver resgate, contas comprometidas, acesso remoto ativo, cópias de segurança sob risco, detecção recorrente, dados de clientes ou dispositivo sob política corporativa. Não execute scripts de limpeza encontrados em fóruns, não desative proteção nem pague por promessas de desbloqueio. O objetivo é limitar o impacto e preservar caminhos de recuperação, não declarar o equipamento limpo sem evidência.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Qual sinal exige ação imediata?</h3>
+        <p>Arquivos sendo criptografados, controle remoto estranho, fraude ou atividade que pode se espalhar exigem contenção e aviso ao responsável; lentidão isolada não prova ataque.</p>
+        <h3>Aviso com telefone no navegador é do Windows?</h3>
+        <p>Pode ser página fraudulenta. Não telefone nem instale nada; consulte o aplicativo de segurança pelo menu Iniciar.</p>
+        <h3>Devo esperar a verificação acabar antes de isolar?</h3>
+        <p>Não se houver atividade suspeita em andamento. Priorize conter de modo seguro, preserve evidências e siga orientação do responsável.</p>
+        <h3>Posso inserir o disco de backup para salvar arquivos do PC infectado?</h3>
+        <p>Não conecte uma cópia importante a equipamento sob suspeita de atividade maliciosa. Planeje preservação e restauração com o responsável.</p>
+
+        <h2>Guias complementares</h2>
+        <ul>
+          <li><Link to="/blog/como-saber-se-pc-tem-virus-malware" className="text-accent">verificações de suspeita de malware</Link></li>
+          <li><Link to="/blog/como-remover-virus-windows-iniciantes" className="text-accent">remoção controlada no Windows</Link></li>
+          <li><Link to="/blog/como-detectar-invasao-rede" className="text-accent">investigação de eventos de rede</Link></li>
+        </ul>
+
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app" target="_blank" rel="noopener noreferrer">Microsoft — Proteção contra vírus e ameaças no Segurança do Windows</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/defender/troubleshoot-problems-with-detecting-and-removing-malware" target="_blank" rel="noopener noreferrer">Microsoft — Solucionar problemas de detecção e remoção de malware</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf" target="_blank" rel="noopener noreferrer">CISA — Guia StopRansomware</a></li>
+        </ul>
+        <p>Crédito da fotografia: BrayLockBoy (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:MEMZ_Trojan_running_on_Samsung_N130,_13_December_2019.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -1767,6 +1722,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
 
         <p>Se os arquivos já estão inacessíveis, o caminho deixa de ser preventivo: veja <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>. Para montar a rotina antes do problema, com atendimento em Curitiba e região metropolitana, a avaliação do equipamento está em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
 
+        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/como-fazer-backup-celular-android" className="text-accent">backup e teste de restauração no Android</Link>.</p>
       </>
 
     ),
@@ -1850,45 +1806,60 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "wifi-lento-como-melhorar": {
-    title: "Wi-Fi Lento em Casa? Veja Como Melhorar o Sinal",
-    excerpt: "Dicas práticas para melhorar a cobertura e velocidade da sua internet sem fio. Do posicionamento do roteador às configurações ideais.",
+    title: "Wi-Fi lento: como identificar o gargalo antes de melhorar a velocidade",
+    excerpt: "Compare cabo, Wi-Fi, dispositivos e horários para separar lentidão do provedor, interferência, saturação e limitações do aparelho, sem comprar equipamento por tentativa.",
     date: "2023-12-25",
     readTime: "5 min",
     category: "Redes",
+    image: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
     content: (
       <>
-        <p className="lead">A internet funciona bem perto do roteador, mas some em outros cômodos? Veja como resolver problemas de cobertura Wi-Fi.</p>
-        
-        <h2>1. Posicione o Roteador Corretamente</h2>
-        <p>O lugar onde o roteador está faz toda diferença:</p>
+        <p className="lead">Wi-Fi lento não é sinônimo de internet lenta. Uma transmissão depende do aparelho, da rede local e do acesso ao provedor; uma indicação de sinal forte não mede capacidade disponível. O objetivo é localizar o trecho limitado e repetir o teste depois de cada alteração. Este guia trata de conexão ativa, mas com demora ou baixa taxa de transferência.</p>
+        <h2>Estabeleça uma referência comparável</h2>
+        <p>Anote plano contratado, aparelho, local, horário, banda e o que está lento. Feche downloads conhecidos, pause sincronizações que você controla e faça o mesmo teste de velocidade em horários diferentes. Não use dados de uma videochamada como se fossem a velocidade do acesso. Registre envio, recebimento e latência, não só o maior número exibido. O teste também depende da capacidade do servidor escolhido; repita no mesmo servidor para comparação. Não exponha o endereço de acesso nem publique resultados que identifiquem a rede.</p>
+
+        <h2>Compare cabo e sem fio</h2>
+        <p>Se houver uma porta LAN disponível, use um cabo conhecido e próprio para o equipamento, ligado ao roteador, e teste o mesmo computador. Desative apenas a conexão Wi-Fi desse computador durante o teste para saber qual caminho está sendo usado. Não desligue o firewall nem conecte diretamente a um equipamento do provedor sem entender a topologia. Se cabo e Wi-Fi estiverem igualmente lentos em mais de um aparelho, investigue o acesso à internet, o roteador e a carga; não conclua que o problema está no sinal.</p>
+
+        <h2>Isole as condições locais</h2>
+        <p>Teste perto do roteador e no ponto problemático com o mesmo aparelho. Depois compare outro dispositivo compatível. Uma redução consistente com distância sugere cobertura ou interferência; lentidão somente em um notebook aponta para seu adaptador, aplicativos, driver ou modo de economia. Consulte no painel do sistema a taxa de enlace negociada: ela não representa uma previsão da taxa útil. Um teste de resposta ao próprio gateway, com o endereço mostrado nas configurações da conexão, ajuda a separar perda local de destino externo. Alguns equipamentos não respondem a esse teste, portanto a ausência de resposta não é prova isolada.</p>
+
+        <h2>Ajustes reversíveis e verificação</h2>
+        <p>Se o roteador oferece seleção automática de canal, registre a configuração antes de testar; evite mudar simultaneamente canal, largura e potência. Na banda de 2,4 GHz, paredes e vizinhos podem disputar tempo de transmissão; maior largura nem sempre ajuda. Em 5 GHz, aparelhos e obstáculos podem limitar cobertura. Bandas mais novas também dependem de suporte e condições locais. Use firmware oficial para a versão exata de hardware, conforme o fabricante. Para comparar, repita os testes de referência em condições semelhantes. Um repetidor com enlace ruim não cria capacidade; antes de comprar, avalie reposicionamento, retorno por cabo e número de usuários.</p>
+
+        <h2>Interprete um cenário de teste</h2>
+        <p>Imagine que o notebook obtém desempenho parecido no cabo e perto do roteador, mas a taxa cai muito em um cômodo. Antes de trocar plano, repita naquele ponto com outro notebook. Se os dois caírem, investigue o caminho sem fio; se apenas um cair, compare adaptadores e carga daquela máquina. Outro cenário: os quatro testes no cabo ficam bons pela manhã e lentos no horário de pico; registre a variação e encaminhe ao responsável, sem concluir que o equipamento está defeituoso. Não compare medições feitas enquanto outros usuários estão transferindo arquivos com medições numa rede ociosa.</p>
+
+        <h2>Decisão pela comparação A/B</h2>
+        <p>Em teste de canal, mantenha o mesmo aparelho e o mesmo local. Anote a configuração A, salve o resultado e compare com B, alterando só uma opção. Se a nova configuração reduzir o desempenho ou impedir clientes antigos de se conectar, restaure A. O número de redes vizinhas não revela sua utilização: um canal com menos redes pode estar ocupado por tráfego intenso ou interferência não Wi-Fi. Evite aplicar sugestões automáticas de aplicativos como se fossem diagnóstico completo.</p>
+
+        <h2>Quando parar e como decidir</h2>
+        <p>Pare se a alteração puder derrubar telefonia, câmeras, alarmes ou trabalho remoto ativo, se houver firmware do provedor bloqueado ou se você não tiver acesso administrativo autorizado e uma forma de voltar. Cheiro de queimado, superaquecimento fora do esperado ou fonte danificada exigem desligamento seguro. Encaminhe ao provedor os testes cabeados quando o gargalo também ocorrer no cabo; se o gargalo for local e persistir, leve ao responsável da rede os registros de horário, banda, aparelho e local, sem senhas. Trocar o roteador pode não produzir ganho de velocidade.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>O teste cabeado sempre precisa bater exatamente o plano?</h3>
+        <p>Não. Equipamento, protocolo, servidor e condições do serviço afetam a medição. Compare várias amostras e consulte o provedor.</p>
+        <h3>Wi-Fi com todas as barras pode ser lento?</h3>
+        <p>Sim. O indicador não revela sozinho congestionamento, retransmissões, carga de outros clientes ou limitação do acesso.</p>
+        <h3>Trocar DNS aumenta a velocidade contratada?</h3>
+        <p>Não. Pode mudar o tempo de resolução de nomes, não a capacidade física de uma transferência já estabelecida.</p>
+        <h3>Devo restaurar o roteador de fábrica?</h3>
+        <p>Não como teste inicial. Isso pode remover credenciais, regras e parâmetros do provedor. Preserve configuração e procure suporte se necessário.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li>Coloque no centro da casa, não em um canto</li>
-          <li>Deixe em local alto (prateleira ou parede)</li>
-          <li>Evite colocar dentro de armários ou atrás de móveis</li>
-          <li>Mantenha longe de micro-ondas, telefones sem fio e outros equipamentos que causam interferência</li>
+          <li><Link to="/blog/como-melhorar-sinal-wifi-em-casa" className="text-accent">melhorar a cobertura da casa</Link></li>
+          <li><Link to="/blog/wifi-caindo-toda-hora" className="text-accent">diagnóstico de quedas</Link></li>
+          <li><Link to="/blog/como-mudar-nome-rede-wifi" className="text-accent">ajustes de nome de rede</Link></li>
         </ul>
-        
-        <h2>2. Escolha o Canal Certo</h2>
-        <p>Se muitos vizinhos usam o mesmo canal Wi-Fi, há congestionamento. Acesse as configurações do roteador e troque para um canal menos usado. Aplicativos como "WiFi Analyzer" ajudam a identificar o melhor canal.</p>
-        
-        <h2>3. Use a Frequência 5GHz</h2>
-        <p>Roteadores modernos oferecem duas frequências:</p>
+
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>2.4GHz:</strong> Alcança mais longe, mas é mais lenta e sofre mais interferência</li>
-          <li><strong>5GHz:</strong> Mais rápida, menos interferência, mas alcance menor</li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — Diagnóstico de conexão Wi-Fi no Windows</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/why-is-my-internet-connection-so-slow" target="_blank" rel="noopener noreferrer">Microsoft — Por que a conexão de Internet está lenta?</a></li>
+          <li><a href="https://www.tp-link.com/us/support/faq/3085/" target="_blank" rel="noopener noreferrer">TP-Link — Alteração dos ajustes sem fio em roteadores</a></li>
         </ul>
-        <p>Use 5GHz onde o sinal chega bem e 2.4GHz nos cômodos mais distantes.</p>
-        
-        <h2>4. Considere um Repetidor ou Mesh</h2>
-        <p>Se a casa é grande ou tem muitas paredes, um repetidor Wi-Fi ou sistema mesh pode ser necessário para cobrir todos os ambientes.</p>
-        
-        <h2>5. Atualize o Roteador</h2>
-        <p>Roteadores muito antigos podem não suportar velocidades altas ou ter tecnologia ultrapassada. Se seu roteador tem mais de 4-5 anos, considere trocar por um modelo mais moderno.</p>
-        
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Precisa de ajuda com a rede?</h3>
-          <p className="text-muted-foreground mb-0">Um técnico pode analisar a cobertura da sua casa, configurar o roteador corretamente e instalar equipamentos adicionais se necessário.</p>
-        </div>
+        <p>Crédito da fotografia: Hayden Schiff (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -1987,6 +1958,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>Faça o aceite da decisão antes de descartar o equipamento anterior</h2>
         <p>Uma máquina substituta precisa executar o trabalho que motivou a troca: confira aplicativos, impressora, acessos legítimos, arquivos e periféricos antes de devolver, vender ou descartar o computador antigo. Se optar por reparar ou ampliar, defina com antecedência a tarefa que será usada na conferência final. Em compra empresarial, considere manter uma janela de transição autorizada; não transfira dados de clientes para um equipamento novo sem a política aplicável.</p>
         <p>Esta é uma análise de ciclo de vida e planejamento de substituição, não uma tabela de condições de atendimento. A dúvida sobre o conserto de um defeito isolado pode ser tratada por <Link to="/blog/diagnostico-tecnico-por-que-e-pago">um diagnóstico documentado</Link>. Quando houver incompatibilidade de sistema ou periférico sem suporte, essa restrição precisa ser decidida antes de qualquer gasto em peças.</p>
+        <p>Antes de investir em peças de um PC funcional, faça <Link to="/blog/como-deixar-computador-mais-rapido">uma comparação reversível de desempenho</Link>. Quando o sistema deixa de receber suporte, mas as tarefas ainda são simples, <Link to="/blog/linux-para-pc-antigo-leve-rapido">avalie a viabilidade de Linux em hardware antigo</Link> sem confundir isso com reparo físico. Se o equipamento comporta ambos os sistemas, compare também <Link to="/blog/linux-vs-windows-diferencas-qual-escolher">as diferenças de administração e manutenção de Linux e Windows</Link> antes de assumir custos de transição.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Um computador com muitos anos deve ser trocado?</h3>
         <p>Não necessariamente. Avalie adequação ao uso, suporte, estado, disponibilidade de peças e custo total.</p>
@@ -2092,6 +2064,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>O próximo passo deve ser separado da investigação: solicite o escopo da intervenção proposta e as alternativas tecnicamente compatíveis. Confirme como serão tratados seus arquivos, se haverá substituição de peças e quais limitações permanecem. Compare opções de <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade e substituição pelo ciclo de vida</Link>, sem tratar uma suspeita como serviço já autorizado.</p>
         <h2>Validação do resultado após uma intervenção autorizada</h2>
         <p>Registre primeiro a situação em que a falha foi observada e o procedimento autorizado. Depois, quando for seguro, repita a mesma tarefa em condições comparáveis: por exemplo, a mesma sequência de inicialização ou uso do aplicativo que apresentava o erro. Anote o resultado e o que não pôde ser reproduzido. Se a falha era intermitente, o computador funcionar naquele momento não prova sua ausência definitiva. Se houver risco aos arquivos ou ao equipamento, não force a repetição. Separe o teste de controle do reparo e informe o que exige nova autorização; assim, o visitante consegue comparar o estado entregue com a evidência inicial.</p>
+        <p>Manutenção preventiva procura reduzir riscos previsíveis em uma máquina saudável; diagnóstico investiga uma falha observada. Um upgrade acrescenta capacidade e não substitui a confirmação da causa. Para comparar essas alternativas após a investigação, veja <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade ou troca</Link>.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Um diagnóstico pode terminar sem causa definitiva?</h3>
         <p>Sim. Falha intermitente, componente indisponível para comparação ou necessidade de procedimento não autorizado podem limitar a conclusão. Um resultado documentado informa essas lacunas em vez de inventar certeza.</p>
@@ -2197,6 +2170,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li>Trocar apenas a senha do serviço afetado e manter a mesma combinação nos demais.</li>
         </ul>
 
+        <p>No smartphone, a instalação de aplicativos tem controles próprios: consulte <Link to="/blog/como-instalar-aplicativos-celular-com-seguranca" className="text-accent">instalação segura no celular</Link>.</p>
         <EditorialReferences slug="como-proteger-computador-golpes-internet" />
 
         <h2>Quando pedir ajuda técnica</h2>
@@ -2454,6 +2428,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Considere três perfis fictícios: recepção precisa de caixa de e-mail e arquivos web; financeiro precisa também de edição desktop; administração precisa de controles de dispositivo e identidade. Compare as funções de cada perfil com a tabela oficial e anote direitos e lacunas. A oferta Microsoft 365 Apps para Pequenos e Médios Negócios tem foco nos aplicativos instalados e armazenamento, não deve ser confundida com um plano que inclui e-mail empresarial. Se já existe outro serviço de e-mail, registre como ele continuará sendo administrado. Não compre licenças com base apenas no nome do plano.</p>
         <h2>Orçamento e renovação</h2>
         <p>Compare custo por licença, serviços adicionais, variante de plano, compromisso de assinatura, recorrência, impostos, migração, suporte e administração. Os preços mudam e dependem da oferta; consulte o fornecedor e a documentação correspondente antes de aprovar contratação. Registre data de renovação e processo de saída, incluindo acesso aos arquivos e conteúdo de caixas postais.</p>
+        <p>Em especial, recursos de IA e agentes podem ter direitos próprios e consumo adicional. Mesmo que uma oferta mencione Copilot, confira o direito de uso incluído, eventuais limites, condições de cobrança por utilização e o contexto de dados da organização. Não equipare Copilot Chat, licença empresarial adicional e acesso a uma API.</p>
         <h2>Suporte e responsabilidade pelo ambiente</h2>
         <p>Escreva quem pode autorizar mudanças de domínio, redefinir credenciais, abrir chamados de serviço e verificar dispositivos. Oriente usuários a comunicar somente mensagens de erro necessárias, sem entregar códigos de autenticação. Separe problema que afeta uma estação de problema geral da organização. A existência de um canal oficial de suporte do plano não substitui a administração local de contas, rede, permissões e backup.</p>
         <h2>Leituras relacionadas</h2>
@@ -2471,7 +2446,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Sincronização e recursos de retenção não equivalem a um backup completo independente; defina recuperação e testes.</p>
         <h3>Posso migrar e-mail só mudando o MX?</h3>
         <p>O MX muda a rota de entrega, não transfere o histórico nem configura todos os requisitos de autenticação.</p>
-        <p>Crédito da fotografia de referência: Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg. Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI. Recorte editorial.</p>
+        <p>Crédito da fotografia de referência: Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 3.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b" target="_blank" rel="noopener noreferrer">Microsoft — comparação dos planos empresariais Microsoft 365</a></li>
@@ -2487,8 +2462,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
     excerpt: "Compare modalidades de licença, atualização, colaboração, aplicativo instalado, suporte e custo total para o seu cenário.",
     date: "2024-01-10",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Office 365",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Quem já usa Word e Excel pode precisar decidir entre uma assinatura recorrente e uma edição de compra única do Office. A diferença não se limita a instalar programas: serviços em nuvem, direitos de instalação, atualização, suporte e uso empresarial variam pela edição e pelo contrato.</p>
@@ -2503,6 +2479,14 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Faça uma planilha com quantidade de usuários e equipamentos, direito de instalação, custo de renovação, duração de suporte, armazenamento, e-mail, migração, cópia de segurança e suporte técnico. Use preços consultados no mercado e data de consulta, não estimativas antigas de artigos. Inclua a saída: como recuperar documentos e retirar acessos quando trocar de solução.</p>
         <h2>Cuidado com chaves de origem desconhecida</h2>
         <p>Não adquira uma chave só porque permite ativação inicial por preço muito baixo. Verifique procedência, modalidade, documento de compra e direito de uso; ativação técnica não comprova conformidade de licenciamento. Para empresas, mantenha histórico de compras, contas atribuídas e processo de desligamento.</p>
+        <h2>Compare a edição com a necessidade de trabalho</h2>
+        <p>Exemplo: uma pessoa utiliza planilhas simples em um computador e não precisa de caixa postal de domínio próprio. Uma compra única pode atender quando a licença permite a finalidade, o sistema suporta a edição e a atualização de segurança tem prazo compatível com o planejamento. Já uma equipe que precisa de versões instaladas, compartilhamento administrado e e-mail corporativo deve conferir quais serviços o plano de assinatura realmente inclui. Uma licença de aplicativos não cria por si uma caixa postal empresarial. Não confunda versão web disponível em conta com direito a instalar o aplicativo desktop.</p>
+        <h2>O que permanece quando o contrato termina</h2>
+        <p>Na compra única, confira a edição, condições de transferência e ativação antes de trocar o computador. O fim do suporte não significa obrigatoriamente que o programa deixará de abrir no dia seguinte, mas pode significar ausência de correções e incompatibilidade com serviços atuais. Na assinatura, confirme as consequências de expiração e como exportar arquivos, mensagens e configurações antes de cancelar. Uma cópia local autorizada deve abrir em outro programa compatível; compartilhar um link não substitui exportação. Registre quais documentos são da organização, quem tem autorização para exportar e os formatos necessários.</p>
+        <h2>Use horizonte de decisão comparável</h2>
+        <p>Faça duas colunas, uma por modalidade, e anote os gastos para o mesmo período e a mesma quantidade de usuários. Some compra inicial ou mensalidades, licenças adicionais, suporte, migração, eventual atualização de versão e tempo de administração. Compare também os recursos ausentes: colaboração ou e-mail podem exigir contratação separada. Não inclua um recurso de IA como se fosse direito universal; consulte o plano e eventuais créditos ou consumo. A decisão muda quando o número de dispositivos, as necessidades de colaboração ou o ciclo de suporte mudam.</p>
+        <h2>Teste antes de substituir uma instalação funcional</h2>
+        <p>Abra cópias de documentos representativos em ambiente autorizado e confirme macros, suplementos, modelos, fontes, impressão e compatibilidade com formatos usados pela equipe. Anote o que depende de aplicativo instalado, conexão e conta. Separe esse teste da migração de domínio e caixas postais. Se houver arquivo indispensável incompatível, preserve a instalação anterior até definir procedimento de migração.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/office-365-guia-completo-empresas" className="text-accent">planejamento de Microsoft 365 empresarial</Link></li>
@@ -2515,6 +2499,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não presuma serviço de e-mail incluído; consulte edição e serviços contratados separadamente.</p>
         <h3>Preciso trocar uma licença antes do fim do suporte?</h3>
         <p>Planeje a migração conforme ciclo de suporte, requisitos de segurança e compatibilidade; licença e suporte são distintos.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra uso de aplicativos em notebook, sem representar licença ou interface específica.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024" target="_blank" rel="noopener noreferrer">Microsoft — diferença entre Microsoft 365 e Office 2024</a></li>
@@ -2529,8 +2514,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
     excerpt: "Adicione uma conta autorizada, valide autenticação e separe falhas de aplicativo, licença, serviço e DNS.",
     date: "2024-01-09",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Office 365",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Para configurar o Outlook, primeiro confirme qual conta será usada. Uma conta pessoal Outlook.com não é a mesma coisa que uma conta de trabalho Microsoft 365. Em uma organização, a caixa postal, licença e políticas de autenticação precisam estar prontas antes de tentar configurar o aplicativo.</p>
@@ -2545,6 +2531,14 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Se várias pessoas não recebem mensagens externas após a mudança de domínio, verifique com o responsável pelo DNS e a administração do tenant. Registros MX, autodiscover e autenticação de remetente dependem dos valores e requisitos do domínio. Não configure servidores genéricos POP ou IMAP ou mude DNS às cegas: isso pode quebrar entrega ou reduzir proteção.</p>
         <h2>Acesso negado e recuperação</h2>
         <p>Se você não possui acesso à conta ou ao segundo fator, use o processo de recuperação oficial ou acione o administrador autorizado. Não tente contornar políticas, remover proteção ou usar credenciais de outro usuário. Compartilhe somente mensagens de erro sem informações pessoais nem códigos.</p>
+        <h2>Localize a configuração para a edição instalada</h2>
+        <p>No novo Outlook para Windows, abra Configurações e procure a área de contas de e-mail; selecione adicionar conta e siga a autenticação. No Outlook clássico, use Arquivo e a opção de adicionar conta. Se a tela que você vê não corresponde ao tutorial, confirme a versão em vez de tentar nomes de menu antigos. No navegador, a caixa postal web pode continuar funcionando enquanto o aplicativo local está com problema. Não finalize um login em janelas que não correspondam ao domínio ou fluxo oficial da organização.</p>
+        <h2>Separe falhas por teste independente</h2>
+        <p>Se o endereço não entra nem na web, confirme se está usando a conta correta e se o administrador atribuiu licença e caixa postal; registrar senha no aplicativo não corrige esse caso. Se o acesso web funciona mas o desktop não, teste atualização, rede, edição suportada e política de dispositivo antes de recriar perfil. Se uma mensagem interna chega e uma externa não, documente remetente, horário e mensagem de erro sem divulgar conteúdo sensível e encaminhe ao administrador; não mude MX por tentativa. Se só um anexo falha, teste outro arquivo não sensível e confira a política de tamanho ou tipo.</p>
+        <h2>Validação sem enviar mensagens para clientes</h2>
+        <p>Prepare uma mensagem de teste para uma caixa de laboratório autorizada e verifique entrada, enviados, resposta, remetente e calendário quando disponível. Compare as mesmas pastas no cliente e na web. Aguarde sincronização inicial e verifique se permanecem mensagens em caixa de saída; não reenvie repetidamente em caso de atraso. Para caixa compartilhada, confirme permissão delegada e teste somente os direitos concedidos. Um usuário não precisa saber a senha da caixa de outro titular.</p>
+        <h2>Preserve arquivos locais na troca de perfil</h2>
+        <p>Antes de remover uma conta ou reinstalar, identifique pastas locais, assinaturas, regras e arquivos de dados que não estejam no servidor. Consulte a documentação da edição para exportar ou preservar o que for realmente necessário. Se o problema é autenticação, não apague o perfil como primeiro diagnóstico. Se houver credencial comprometida, trate recuperação e revisão de sessões com o administrador, não faça tentativa de desativar controles. A licença e implantação geral têm outro guia; aqui o objetivo é testar a caixa postal e o cliente.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/office-365-guia-completo-empresas" className="text-accent">licença e configuração da organização</Link></li>
@@ -2557,6 +2551,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Confira licença atribuída, distribuição autorizada, requisitos do sistema e controles da organização.</p>
         <h3>Devo apagar meu perfil se aparecer erro?</h3>
         <p>Não antes de testar na web e preservar dados locais, especialmente se houver arquivos não sincronizados.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra uso de cliente de e-mail em notebook, sem representar tela do Outlook.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows" target="_blank" rel="noopener noreferrer">Microsoft — adicionar conta ao Outlook para Windows</a></li>
@@ -2569,37 +2564,64 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "seguranca-digital-empresas-guia-2024": {
-    title: "Segurança Digital Para Empresas: Guia Essencial",
-    excerpt: "Firewall, antivírus corporativo, backup e políticas.",
+    title: "Segurança digital para pequenas empresas: controles prioritários e resposta",
+    excerpt: "Organize identidades, ativos, acesso, atualização, cópias recuperáveis e resposta a incidentes com responsáveis e evidências, sem depender de uma ferramenta única.",
     date: "2024-01-08",
-    readTime: "15 min",
+    readTime: "5 min",
     category: "Segurança",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Empresas são alvos cada vez mais frequentes de ataques cibernéticos. <strong>PMEs são as mais vulneráveis</strong> porque geralmente não investem em segurança. Veja o mínimo necessário.</p>
+        <p className="lead">Segurança digital de uma empresa começa com decisões sobre dados, acesso e continuidade. Comprar um firewall ou contratar antivírus não substitui inventário, responsáveis e verificação periódica. O endereço deste artigo conserva a referência histórica a 2024, mas o roteiro de revisão não pressupõe que produtos ou normas antigas continuem iguais.</p>
+        <h2>Inventário e impacto de uma interrupção</h2>
+        <p>Liste estações, servidores, sistemas, serviços na nuvem, acessos de fornecedores, dados pessoais e dependências de internet. Defina quem é responsável por cada ativo e o que acontece se ele ficar indisponível por horas ou dias. Identifique ativos sem suporte, contas compartilhadas e dispositivos sem proprietário. Escolha prioridades pelo impacto e exposição, não por volume de alertas. Mantenha a lista protegida; ela não deve conter senhas. Se não for possível completar o levantamento conectado à produção sem risco, comece por documentação e entrevistas autorizadas.</p>
 
-        <h2>1. Firewall Configurado</h2>
-        <p>O firewall do Windows deve estar ativo em todos os computadores. Para empresas maiores, um firewall dedicado (hardware) no roteador é recomendado.</p>
+        <h2>Identidade, acesso e atualizações</h2>
+        <p>Use credenciais individuais e gerenciador de senhas autorizado; restrinja privilégios administrativos às funções necessárias. Adote autenticação multifator, preferindo métodos resistentes a phishing quando compatíveis, e um procedimento de ingresso, alteração de função e desligamento. Revogue sessões e credenciais ao fim do vínculo. Planeje atualizações por criticidade, exposição e compatibilidade, com manutenção e retorno; não presuma que um prazo fixo serve para tudo. Garanta que a proteção do endpoint esteja ativa e acompanhada, sem duplicar produtos concorrentes. Restrinja interfaces de administração e acesso remoto: não exponha diretamente serviços internos à internet por conveniência.</p>
 
-        <h2>2. Antivírus Corporativo</h2>
-        <p>O Windows Defender é bom para uso pessoal, mas empresas se beneficiam de soluções como Bitdefender GravityZone ou Kaspersky Small Office, que oferecem gestão centralizada.</p>
+        <h2>Rede e proteção de dados</h2>
+        <p>Separe usuários, visitantes, IoT e sistemas sensíveis conforme necessidade de comunicação, com regras verificadas. Não trate a VLAN como garantia isolada. Mantenha criptografia adequada ao risco e backup de chaves por procedimento controlado; uma chave sem acesso no incidente pode impedir restauração. As ferramentas devem ser escolhidas por integração, suporte, gestão e capacidade da equipe. Registre logs relevantes por período compatível com risco e obrigações, com acesso limitado e relógios sincronizados. Uma empresa pequena pode começar com controles existentes e disciplina de revisão, sem adquirir uma pilha inteira de soluções.</p>
 
-        <h2>3. Backup Automatizado</h2>
-        <p>Regra 3-2-1: 3 cópias, 2 mídias diferentes, 1 fora do local. Use backup na nuvem (OneDrive, Google Workspace) + backup local em HD externo ou NAS.</p>
+        <h2>Backups com recuperação verificável</h2>
+        <p>Defina quais dados são essenciais e quanto atraso ou perda aceitável existe. Mantenha cópias independentes, com ao menos uma fora do alcance normal de alteração por estações comprometidas; considere cópia offline ou imutável conforme infraestrutura. Sincronização sozinha não garante versão independente. Teste a restauração em destino separado, com dados autorizados, e registre data, escopo e tempo observado. Se a restauração falhar, não declare a rotina pronta: corrija e repita. Não deixe a mesma credencial administrativa dar acesso irrestrito à produção e às cópias.</p>
 
-        <h2>4. Senhas e Autenticação</h2>
-        <p>Política de senhas fortes + autenticação em dois fatores (2FA) em todos os acessos críticos. Use gerenciadores de senha corporativos.</p>
+        <h2>Configure resposta antes do incidente</h2>
+        <p>Defina canal interno para relatar phishing, acesso suspeito e indisponibilidade. A equipe deve saber quem pode isolar um computador, preservar evidências, revogar sessões e acionar o responsável. Simule um cenário em ambiente próprio com dados fictícios, sem disparar mensagens externas ou interromper produção. Se houver sinal de ransomware, isole sistemas afetados quando seguro, proteja backups e envolva os responsáveis antes de limpeza ou restauração. Não presuma que pagar resgate recupera arquivos. Aplique a recuperação apenas de fontes confiáveis e valide funcionalidade e segurança antes de retomar.</p>
 
-        <h2>5. Treinamento da Equipe</h2>
-        <p>O maior risco é o fator humano. Treine funcionários para reconhecer phishing, não usar pen drives desconhecidos e não compartilhar senhas.</p>
+        <h2>Dados pessoais e responsabilidades</h2>
+        <p>No Brasil, incidentes com dados pessoais exigem avaliação do controlador. A ANPD estabelece comunicação à autoridade e titulares quando houver risco ou dano relevante, conforme Resolução CD/ANPD 15/2024, em regra no prazo de três dias úteis contado do conhecimento do incidente que afetou dados pessoais, observadas hipóteses e legislação específica. Consulte a orientação oficial e o responsável jurídico ou pela privacidade do empreendimento; não trate todo alerta de antivírus como incidente comunicável nem espere uma auditoria longa para informar o responsável. Preserve documentos do incidente de modo protegido.</p>
 
-        <h2>6. Atualizações em Dia</h2>
-        <p>Mantenha Windows, Office, navegadores e todos os softwares atualizados. Vulnerabilidades conhecidas são as mais exploradas.</p>
+        <h2>Exemplo de priorização</h2>
+        <p>Se o e-mail administrativo usa senha compartilhada e a única cópia de dados fica no mesmo computador, essas duas dependências merecem atenção antes de uma compra generalista de proteção. Defina responsável, conta individual, MFA, destino separado e teste de restauração. Ao revisar, não registre senhas nem dados de clientes como prova. Registre o estado do controle e o resultado observado, não a promessa do fornecedor.</p>
 
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Segurança Para Sua Empresa</h3>
-          <p className="text-muted-foreground mb-0">Fazemos auditoria de segurança, configuração de backup, antivírus e políticas. Suporte empresarial em Curitiba.</p>
-        </div>
+        <h2>Evidências de rotina e limite</h2>
+        <p>Para cada controle, anote responsável, última verificação, evidência e próximo passo: MFA ativo, usuário desligado revogado, backup restaurado, equipamento atualizado, regra revisada. Interrompa implantação quando houver risco de bloqueio administrativo, acesso não autorizado, perda de dados, falha de backup ou indisponibilidade de sistema crítico. Em vez de agir por improviso, faça piloto e plano de retorno. Nenhuma lista prova conformidade completa ou imunidade a incidentes.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Qual controle vem primeiro?</h3>
+        <p>Priorize contas críticas, ativos expostos, atualizações e recuperação de dados conforme o inventário e o impacto.</p>
+        <h3>Antivírus corporativo elimina a necessidade de backup?</h3>
+        <p>Não. Backup separado e restauração testada cobrem outros cenários e reduzem dependência.</p>
+        <h3>Todo evento precisa ser comunicado à ANPD?</h3>
+        <p>A comunicação depende de incidente com dados pessoais e avaliação de risco ou dano relevante, conforme norma aplicável.</p>
+        <h3>Como demonstrar melhora sem inventar índices?</h3>
+        <p>Registre controles realmente ativados, resultados de restauração e pendências, com responsável e data.</p>
+
+        <h2>Guias complementares</h2>
+        <ul>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">segmentação de rede</Link></li>
+          <li><Link to="/blog/como-detectar-invasao-rede" className="text-accent">detecção por logs</Link></li>
+          <li><Link to="/blog/como-fazer-backup-completo-windows-11" className="text-accent">recuperação de estações</Link></li>
+          <li><Link to="/blog/melhores-antivirus-2026-comparativo" className="text-accent">comparativo de proteção de endpoints por cenário</Link></li>
+        </ul>
+
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf" target="_blank" rel="noopener noreferrer">CISA — Metas de desempenho de segurança cibernética intersetoriais</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf" target="_blank" rel="noopener noreferrer">CISA — Guia StopRansomware</a></li>
+          <li><a href="https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis" target="_blank" rel="noopener noreferrer">ANPD — Comunicação de incidente de segurança</a></li>
+        </ul>
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -3307,123 +3329,121 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "como-recuperar-dados-hd-defeituoso": {
-    title: "Como Recuperar Dados de HD Defeituoso: Métodos e Ferramentas",
-    excerpt: "Técnicas profissionais para recuperar arquivos de discos com setores defeituosos.",
+    title: "HD defeituoso: imagem de resgate, cópias e critérios de interrupção",
+    excerpt: "Entenda o fluxo de trabalho de recuperação por imagem, identificação de origem e destino, preservação de mapa e cópia mestre, sem executar comandos destrutivos.",
     date: "2026-04-07",
-    readTime: "13 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/como-recuperar-dados-hd-com-defeito.jpg",
     content: (
       <>
-        <p className="lead">Um HD pode falhar sem aviso. Cliques, travamentos, arquivos corrompidos — quando isso acontece, a prioridade é <strong>recuperar os dados antes que o disco pare de vez</strong>. Este guia cobre os métodos técnicos que usamos para recuperar dados em diferentes cenários de falha.</p>
+        <p className="lead">Se uma avaliação aponta falha de leitura no HD mas a mídia ainda pode ser lida de forma controlada, a decisão técnica é preservar o que for possível antes de tentar reparar estruturas. Este artigo aprofunda o fluxo por imagem, identificação de origem, destino e cópias; o guia de diagnóstico de HD é complementar. Não é um roteiro para executar comandos sem treinamento nem promessa de recuperação.</p>
+        <h2>Registre a origem antes de conectá-la</h2>
+        <p>Uma ficha de preservação deve indicar modelo e número de série da unidade, capacidade, equipamento de origem, tipo de conexão, condição observada e histórico de impacto, líquido, ruído ou erros de I/O. Se houver mais de um disco, registre a posição sem trocar membros. Faça esse registro a partir de informações já disponíveis sem reenergizar mídia que apresentou sinais físicos. Identifique se há criptografia ou RAID. Dados de empresa exigem autorização do responsável e procedimento protegido de custódia. Não anote chaves, senhas ou nomes de arquivos pessoais em relatórios públicos.</p>
 
-        <h2>Tipos de Falha em HDs</h2>
+        <h2>Decida se é seguro sequer tentar copiar</h2>
+        <p>Se houver ruído anormal, queda, superaquecimento, líquido, cheiro de queimado, unidade que desaparece ou dados insubstituíveis sem cópia, desligue de forma segura e procure avaliação especializada antes de voltar a alimentar. Não abra o HD, resfrie em freezer, bata, troque placa por palpite ou conecte repetidamente. Cada energização e leitura pode agravar falha. Dados de empresa, RAID, volumes criptografados ou mídia de valor crítico exigem decisão autorizada sobre cadeia de custódia e recuperação. Não tente transformar um disco defeituoso em unidade de trabalho novamente.</p>
 
-        <h3>Falha Lógica (Software)</h3>
-        <p>O disco funciona fisicamente, mas os dados estão inacessíveis por corrupção do sistema de arquivos, formatação acidental, exclusão de partição ou ataque de vírus/ransomware. <strong>Taxa de recuperação: 80-95%.</strong></p>
+        <h2>Separe a intervenção sobre origem e destino</h2>
+        <p>Se o cenário é apenas exclusão lógica em disco saudável, verifique lixeira, histórico e cópias e use destino diferente para recuperação; não instale o programa na origem. Em falha de leitura, o plano muda: uma equipe habilitada avalia a possibilidade de imagem em vez de reparo imediato. Liste separadamente o disco de origem, o armazenamento da imagem e o local dos resultados. Nenhum deles deve ser identificado apenas por letra no Windows ou nome temporário de dispositivo no Linux. Destino e espaço livre precisam ser comprovados antes de qualquer gravação. Se não há destino saudável separado ou identificação inequívoca, não inicie.</p>
 
-        <h3>Falha Física (Hardware)</h3>
-        <p>Componentes internos do disco estão danificados: cabeças de leitura, motor do spindle, placa controladora ou superfície magnética. Sintomas: cliques rítmicos, HD não gira, não é reconhecido na BIOS. <strong>Taxa de recuperação: 40-70%</strong> (requer sala limpa em casos graves).</p>
+        <h2>Por que uma imagem pode ser necessária</h2>
+        <p>Uma equipe treinada pode decidir criar imagem de leitura antes de examinar um disco instável, somente se o estado físico permitir. O GNU ddrescue trabalha com origem, destino e arquivo de mapa, priorizando regiões legíveis e permitindo retomar; o manual recomenda evitar reparar sistemas de arquivos em unidade com erros de I/O. A direção errada de cópia sobrescreve o destino, e montar origem para escrita pode piorar o caso. Identificar dispositivos por modelo, número de série e capacidade, assegurar destino saudável com espaço suficiente e proteção contra escrita na origem, quando apropriado, são condições prévias. Não copie um comando genérico com nomes de dispositivos: eles variam e um erro pode destruir dados. Não faça múltiplas passagens ou tentativas agressivas em disco com sinais de falha física.</p>
 
-        <h3>Setores Defeituosos (Bad Sectors)</h3>
-        <p>Áreas do disco que não conseguem mais ser lidas. O HD ainda funciona, mas fica lento e alguns arquivos ficam inacessíveis. <strong>Taxa de recuperação: 70-90%.</strong></p>
+        <h2>Trabalhe somente sobre uma cópia preservada</h2>
+        <p>Se a imagem foi obtida por procedimento adequado, mantenha a imagem mestre e seu mapa protegidos, trabalhe em uma cópia separada e escreva arquivos recuperados em terceiro destino saudável. Registre erros e lacunas; ferramentas por assinatura podem recuperar partes sem nomes e estrutura originais, e um arquivo encontrado pode estar incompleto. Não use CHKDSK com correção, reconstrução de partição, testes de superfície prolongados ou desfragmentação na origem com falha. Eles podem aumentar leitura ou modificar metadados. Verifique arquivos recuperados abrindo amostras e conferindo o conteúdo quando possível; não confunda lista de nomes com recuperação válida.</p>
 
-        <h2>Procedimento de Recuperação — Falha Lógica</h2>
+        <h2>Mapa, lacunas e entrega</h2>
+        <p>O mapa de uma imagem de resgate informa quais regiões foram lidas, quais permanecem pendentes e onde ocorreu falha. Preserve-o junto da imagem, com data, identificação protegida da origem e versão da ferramenta. Um encerramento pode ser parcial se houve erro; não preencha lacunas como se fossem dados originais. O relatório deve separar bytes lidos de arquivos recuperados válidos, indicar amostras verificadas e descrever restrições de nomes, metadados e integridade. Se o conteúdo recuperado é sensível, combine forma de entrega e descarte seguro com o titular autorizado.</p>
 
-        <h3>Método 1: Recuva (Gratuito)</h3>
-        <ol>
-          <li>Conecte o HD como disco secundário (nunca instale programas no disco defeituoso)</li>
-          <li>Instale o Recuva em outro disco</li>
-          <li>Execute varredura profunda na partição afetada</li>
-          <li>Selecione os arquivos encontrados e recupere para outro disco</li>
-        </ol>
+        <h2>Proteja criptografia e privacidade</h2>
+        <p>Registre se o volume é protegido por BitLocker ou outro mecanismo e confirme disponibilidade autorizada da chave em local seguro, sem colocá-la no relatório público. Para RAID, não reinicialize arranjo; anote ordem e identificação dos discos sem trocar membros. Não envie imagem integral ou dados pessoais a serviços desconhecidos. Interrompa se houver erros crescentes, instabilidade, perda de detecção ou necessidade de abertura física; preserve o estado e encaminhe para diagnóstico.</p>
 
-        <h3>Método 2: TestDisk + PhotoRec (Gratuito, Open Source)</h3>
-        <p>Para casos mais complexos como partição excluída:</p>
-        <ol>
-          <li><strong>TestDisk:</strong> Analisa e reconstrói a tabela de partições</li>
-          <li><strong>PhotoRec:</strong> Recupera arquivos por assinatura (file carving), ignorando o sistema de arquivos</li>
-        </ol>
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso rodar CHKDSK em HD com setores defeituosos?</h3>
+        <p>Não como tentativa de recuperação da origem com erros de leitura. Priorize preservação por profissional e trabalhe sobre cópia adequada.</p>
+        <h3>O ddrescue garante que todos os arquivos serão salvos?</h3>
+        <p>Não. Ele não repara hardware e pode encontrar regiões ilegíveis. O caso pode exigir laboratório especializado.</p>
+        <h3>Posso salvar arquivos recuperados no mesmo disco?</h3>
+        <p>Não. Use destino separado para evitar sobrescrever dados que ainda poderiam ser recuperados.</p>
+        <h3>Ruído significa sempre cabeças danificadas?</h3>
+        <p>Não é diagnóstico definitivo. Ruído anormal novo ou repetido merece parada e avaliação, sem tentar reproduzir.</p>
 
-        <h3>Método 3: R-Studio (Profissional)</h3>
-        <p>Ferramenta profissional que suporta reconstrução de RAID, recuperação de partições formatadas e varredura por assinatura de arquivo. É o software que usamos para casos complexos.</p>
-
-        <h2>Procedimento de Recuperação — Setores Defeituosos</h2>
-
-        <h3>Clonagem com ddrescue</h3>
-        <p>Antes de tentar recuperar dados de um HD com bad sectors, <strong>clone-o primeiro</strong> usando ddrescue (Linux):</p>
-        <ol>
-          <li>Crie um boot USB com Linux</li>
-          <li>Execute: <code>ddrescue /dev/sdX /dev/sdY rescue.log</code></li>
-          <li>O ddrescue faz múltiplas passagens, priorizando áreas legíveis e retornando às áreas difíceis depois</li>
-          <li>Trabalhe a recuperação de dados sobre o clone, não sobre o disco original</li>
-        </ol>
-
-        <h2>O Que NÃO Fazer</h2>
+        <h2>Guias complementares</h2>
         <ul>
-          <li>❌ <strong>Não formate o disco</strong> achando que vai resolver</li>
-          <li>❌ <strong>Não instale programas no disco defeituoso</strong> — pode sobrescrever dados recuperáveis</li>
-          <li>❌ <strong>Não abra o HD</strong> — a contaminação por poeira destrói a superfície</li>
-          <li>❌ <strong>Não coloque no freezer</strong> — mito que causa condensação e mais danos</li>
-          <li>❌ <strong>Não continue usando o disco</strong> se ouvir cliques — cada hora de uso reduz as chances de recuperação</li>
+          <li><Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">diagnóstico e recuperação de HD</Link></li>
+          <li><Link to="/blog/disco-com-setores-defeituosos-smart-o-que-fazer" className="text-accent">indicadores de saúde do disco</Link></li>
+          <li><Link to="/blog/como-fazer-backup-completo-windows-11" className="text-accent">preparação de cópias recuperáveis</Link></li>
         </ul>
 
-        <h2>Quando Procurar Ajuda Profissional</h2>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>HD fazendo cliques ou não sendo reconhecido</li>
-          <li>Dados críticos (fotos de família, documentos empresariais)</li>
-          <li>Tentativas iniciais de recuperação falharam</li>
-          <li>Suspeita de ransomware</li>
+          <li><a href="https://www.seagate.com/support/kb/identifying-hard-drive-sounds-and-determining-what-they-mean/" target="_blank" rel="noopener noreferrer">Seagate — Identificação de sons de discos rígidos</a></li>
+          <li><a href="https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html" target="_blank" rel="noopener noreferrer">GNU — Manual do GNU ddrescue</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/windows-file-recovery" target="_blank" rel="noopener noreferrer">Microsoft — Windows File Recovery</a></li>
         </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Perdeu Dados? Podemos Ajudar</h3>
-          <p className="text-muted-foreground mb-0">Fazemos diagnóstico e recuperação de dados em HD, SSD e pen drives. Atendimento em Curitiba e região com valor prévio.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">Backup: como proteger seus arquivos</Link></li>
-          <li><Link to="/servicos/recuperacao-de-dados" className="text-accent">Recuperação de dados e backup</Link></li>
-        </ul>
+        <p>Crédito da fotografia: Brian Wong (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Laptop_Hard_Drive.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
 
   "como-configurar-rede-wifi-empresarial": {
-    title: "Como configurar Wi-Fi empresarial: cobertura, segmentação e validação",
-    excerpt: "Planeje a rede sem fio por uso, cobertura e segurança; separe visitantes e equipamentos internos e valide a comunicação antes da entrega.",
+    title: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+    excerpt: "Planeje pontos de acesso, capacidade por área, autenticação, segmentação e testes de aceitação, com implantação em etapas e plano de retorno.",
     date: "2026-04-07",
-    readTime: "8 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Uma rede Wi-Fi empresarial precisa atender aos dispositivos de trabalho sem dar aos visitantes acesso aos sistemas internos. O planejamento deve considerar cobertura, capacidade, autenticação, segmentação e o modo como a equipe manterá a rede após a instalação. Não existe um número universal de pontos de acesso por empresa.</p>
-        <h2>1. Levante o que a rede precisa atender</h2>
-        <ul>
-          <li>Mapa do imóvel, obstáculos, pontos com cabo disponível e quantidade de dispositivos em uso simultâneo.</li>
-          <li>Aplicações sensíveis a atraso, como chamadas e videoconferências, e sistemas que precisam permanecer acessíveis mesmo em caso de falha da internet.</li>
-          <li>Equipamentos que não precisam receber acesso de visitantes, como impressoras internas, armazenamento e computadores administrativos.</li>
-        </ul>
-        <h2>2. Escolha a configuração por segmento</h2>
-        <p>Separe os dispositivos de uso interno e de visitantes com redes e regras de acesso apropriadas. Um nome de Wi-Fi diferente sozinho não comprova isolamento. Quando a infraestrutura tiver suporte a VLAN, confirme o mapeamento do SSID ao segmento, o DHCP e as regras do roteador ou firewall. Teste se visitantes alcançam somente os destinos permitidos.</p>
-        <h2>3. Configure autenticação e administração</h2>
-        <p>Use a versão de segurança compatível e mantida pelos equipamentos, preferindo WPA3 quando possível; avalie a compatibilidade de dispositivos que ainda utilizam WPA2. Proteja a administração com credenciais próprias, limite quem altera configurações e mantenha uma cópia da configuração antes de mudanças. Ocultar SSID não substitui controles de autenticação e acesso.</p>
-        <h2>4. Meça cobertura e capacidade, não apenas velocidade</h2>
-        <ol>
-          <li>Teste a conexão em cada área de trabalho com dispositivos representativos.</li>
-          <li>Compare chamadas e acesso aos sistemas em horários de utilização real, sem presumir que o teste ao lado do roteador representa toda a área.</li>
-          <li>Confira as regras de isolamento com um dispositivo de visitante e valide o acesso autorizado a recursos internos.</li>
-          <li>Documente a configuração aplicada, quem pode alterá-la e como voltar à versão anterior sem interromper toda a operação.</li>
-        </ol>
-        <p>Complementos: <Link to="/blog/como-proteger-rede-wifi-empresa" className="text-accent">proteção de rede Wi-Fi empresarial</Link>, <Link to="/blog/wifi-caindo-toda-hora" className="text-accent">diagnóstico de Wi-Fi instável</Link> e <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">configuração de roteador</Link>.</p>
+        <p className="lead">Uma rede empresarial é aprovada pelo funcionamento das aplicações nos locais e horários necessários, não pelo número de antenas nem por um teste de velocidade ao lado do roteador. A configuração precisa começar antes da ativação do primeiro AP: definir demanda, limites de acesso, capacidade de retorno por cabo, responsabilidade e critérios de aceite.</p>
+        <h2>Descubra quais aplicações devem funcionar</h2>
+        <p>Desenhe as áreas e liste quantidade de usuários e dispositivos simultâneos, tipos de aparelho, horários de pico, visitas e aplicações sensíveis a atraso. Um estoque com coletores tem exigências diferentes de sala de reunião com chamadas. Registre dependências de rede cabeada, internet e servidores locais. Identifique cabos, portas e orçamento PoE por switch e por AP no manual: nem toda porta fornece a potência exigida, e a soma de consumo pode exceder a capacidade do switch. Não dimensione por uma regra de AP por metro quadrado.</p>
+
+        <h2>Planeje a instalação e a capacidade</h2>
+        <p>Prefira retorno cabeado onde viável. Posicione APs para cobrir a área real, com medição nos locais de uso, considerando obstáculos, interferência e dispositivos. Defina potência e canais para não criar sobreposição excessiva; ensaie mudanças com um conjunto pequeno de APs, sem usar largura de canal máxima como padrão. Acompanhe utilização, falhas de associação e latência em horários representativos. O roaming depende também do cliente; um mesmo SSID não garante troca instantânea ou chamada sem interrupção.</p>
+
+        <h2>Desenhe perfis de acesso</h2>
+        <p>Separe estações internas, visitantes e dispositivos que não precisam se comunicar com os sistemas administrativos. Dê a cada segmento apenas os acessos necessários. Nos modelos que suportam mapeamento SSID/VLAN, confirme tags, DHCP, DNS e regras na camada de roteamento. Para credenciais individuais, considere autenticação empresarial conforme capacidade do AP, RADIUS, cliente e gestão de certificados. WPA3 é preferível quando compatível; não use WEP ou TKIP para acomodar um equipamento antigo. Não oculte SSID como substituto de proteção. Documente quem administra e como revogar acessos.</p>
+
+        <h2>Implante e defina condições de aceite</h2>
+        <p>Exporte a configuração e preserve canal administrativo independente antes de alterar uma rede ativa. Faça piloto por área em janela aprovada e mantenha um caminho de retorno. Teste com cliente representativo: ingresso na rede, obtenção de IP, DNS, navegação, acesso a aplicações autorizadas, chamadas durante deslocamento e utilização sob carga prevista. Para visitantes, confirme internet e ausência de acesso a um recurso interno de teste; não use dados ou dispositivos de terceiros. Teste também falha de um AP ou do enlace somente em laboratório ou janela autorizada, se o plano de continuidade exigir. Registre valores observados, horários e versões, sem capturar senhas.</p>
+
+        <h2>Monte um termo de aceite mensurável</h2>
+        <p>Defina com a equipe o que significa funcionar: nas salas onde há reunião, uma chamada de teste deve permanecer utilizável; no estoque, o terminal deve chegar ao aplicativo de teste durante deslocamento; na recepção, o visitante deve navegar sem alcançar recursos internos. Estabeleça limites conforme requisitos reais, não use números copiados de outra rede. Registre modelo do cliente, banda, ponto de acesso associado e condição do enlace. Se não for possível simular carga sem impacto, marque essa etapa como não validada e agende teste controlado. O piloto também deve incluir desligamento e inclusão de usuário autorizado sem divulgação da credencial de administração. Registre também o resultado do ingresso de um cliente recém-configurado e a revogação planejada de um perfil de teste.</p>
+
+        <h2>Teste de capacidade de uplink</h2>
+        <p>Um ponto de acesso pode apresentar ótimo sinal e entregar pouco tráfego se seu uplink estiver negociando abaixo da capacidade necessária ou se compartilhar um enlace sobrecarregado. Verifique estado e velocidade negociada da porta no switch autorizado, erros de interface e carga agregada em horários de teste. Compare a aplicação por conexão cabeada, quando possível. Não aumente potência nem instale mais APs para mascarar esse problema; uma alteração de rádio não aumenta a capacidade de um enlace cabeado saturado.</p>
+
+        <h2>Critérios para interromper e entregar</h2>
+        <p>Interrompa mudanças se o painel de gerência ficar inacessível, o acesso interno se cruzar com convidados, o PoE exceder capacidade, sistemas críticos perderem conexão ou a alteração não tiver retorno testado. Reverta o piloto conforme plano; não faça reset de todos os APs. Entregue inventário, mapa de cobertura medida, mapa de SSIDs e respectivas permissões, configuração protegida e responsável por mudanças. Falhas pendentes devem ficar explícitas. Não prometa cobertura perfeita ou percentual de disponibilidade sem medição adequada.</p>
+
         <h2>Perguntas frequentes</h2>
-        <h3>Outra senha de Wi-Fi já separa os visitantes?</h3>
-        <p>Não por si só. O isolamento depende da rede, do roteamento e das regras de acesso. Confirme por teste.</p>
-        <h3>Devo instalar mais pontos de acesso quando a rede fica lenta?</h3>
-        <p>Não automaticamente. Primeiro determine se existe problema de sinal, interferência, capacidade, cabeamento ou conexão de internet.</p>
-        <h3>Quando vale contratar uma avaliação?</h3>
-        <p>Quando a alteração pode interromper sistemas ou exige medição de cobertura e segmentação, consulte <Link to="/servicos/redes-e-wifi" className="text-accent">serviços de redes e Wi-Fi</Link> para definir o escopo antes da execução.</p>
-        <EditorialReferences slug="como-configurar-rede-wifi-empresarial" />
+        <h3>Quantos APs por escritório?</h3>
+        <p>Não existe número universal; depende da geometria, obstáculos, clientes simultâneos, aplicação e medições.</p>
+        <h3>Mesma senha para todos é suficiente?</h3>
+        <p>Não para gerência individual nem isolamento. Defina autenticação e revogação por necessidade e capacidade do equipamento.</p>
+        <h3>Mesh substitui cabeamento?</h3>
+        <p>Pode ajudar em locais sem cabo, mas o retorno sem fio disputa capacidade. Compare demanda e medições.</p>
+        <h3>Quando chamar um responsável de TI?</h3>
+        <p>Antes de qualquer mudança que possa afetar sistemas críticos ou que exija VLAN, certificados ou janela de manutenção.</p>
+
+        <h2>Guias complementares</h2>
+        <ul>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">segmentação por VLAN</Link></li>
+          <li><Link to="/blog/como-usar-rede-wifi-para-visitas" className="text-accent">rede de visitantes</Link></li>
+          <li><Link to="/blog/como-montar-rack-de-rede" className="text-accent">infraestrutura física</Link></li>
+          <li><Link to="/blog/wifi-lento-como-melhorar" className="text-accent">teste comparável de desempenho de Wi-Fi</Link></li>
+        </ul>
+
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.tp-link.com/us/document/13229/" target="_blank" rel="noopener noreferrer">TP-Link — Diagnóstico de roaming em redes sem fio</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/vlan/configuration.html" target="_blank" rel="noopener noreferrer">Netgate — Configuração de VLAN no pfSense</a></li>
+          <li><a href="https://www.tp-link.com/br/support/faq/1561/" target="_blank" rel="noopener noreferrer">TP-Link — Rede de convidados em roteadores Wi-Fi</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/vlan/security.html" target="_blank" rel="noopener noreferrer">Netgate — VLANs e segurança</a></li>
+        </ul>
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -3498,98 +3518,59 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     ),
   },
   "como-crimpar-cabo-de-rede-rj45": {
-    title: "Como Crimpar Cabo de Rede RJ45: Padrão T568A e T568B",
-    excerpt: "Procedimento técnico completo para crimpar cabos de rede Cat5e e Cat6 com testagem.",
+    title: "Como crimpar cabo de rede RJ45: pinagem T568A, T568B e teste",
+    excerpt: "Veja a ordem dos oito pinos, compatibilidade do conector, preparação sem dano e a diferença entre continuidade, qualificação e certificação do cabeamento.",
     date: "2026-04-08",
-    readTime: "8 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
     content: (
       <>
-        <p className="lead">Crimpar cabos de rede é uma habilidade fundamental para qualquer técnico. Um cabo mal crimpado causa conexão intermitente, lentidão e perda de pacotes. Este guia cobre o procedimento correto com os padrões <strong>T568A e T568B</strong>.</p>
+        <p className="lead">O conector popularmente chamado de RJ45 em Ethernet de par trançado é um plugue modular de oito posições e oito contatos. Uma terminação pode passar em um teste de continuidade simples e ainda provocar erros de transmissão: por isso a ordem, a preservação dos pares e o teste adequado importam mais que a aparência.</p>
+        <h2>Escolha as peças pela ficha técnica</h2>
+        <p>Desconecte as duas pontas de switches, injetores PoE e dispositivos; não trabalhe em cabo energizado. Confirme categoria, bitola, condutor sólido ou flexível, blindagem e diâmetro do cabo com o modelo do plugue e alicate. Um plugue marcado Cat6 não é automaticamente compatível com todo cabo Cat6. Em instalação fixa, considere terminação de acordo com o sistema de cabeamento, normalmente em tomadas e patch panels, com cordões de fábrica para conexão de equipamentos. O limite habitual de canal de 100 metros pressupõe componentes e condições previstos na especificação; não significa 100 metros de cabo fixo mais cordões ilimitados.</p>
 
-        <h2>Material Necessário</h2>
+        <h2>Pinagem dos pinos 1 a 8</h2>
+        <p>Siga a numeração indicada no desenho do fabricante do plugue: observar pelo lado errado inverte a sequência. No T568A: 1 branco/verde, 2 verde, 3 branco/laranja, 4 azul, 5 branco/azul, 6 laranja, 7 branco/marrom, 8 marrom. No T568B: 1 branco/laranja, 2 laranja, 3 branco/verde, 4 azul, 5 branco/azul, 6 verde, 7 branco/marrom, 8 marrom. Use o mesmo esquema nas duas pontas de um cordão direto e respeite o padrão documentado no patch panel. Não adote crossover como solução de falha: equipamentos atuais muitas vezes negociam automaticamente, mas a compatibilidade deve ser confirmada.</p>
+
+        <h2>Prepare e termine com segurança</h2>
+        <p>Remova a capa externa somente no comprimento exigido pelo fabricante. Se houver marca de lâmina ou cobre exposto no condutor, corte e recomece. Mantenha os pares trançados até próximo do ponto de contato conforme instrução do modelo; não use comprimento universal de decapagem. Ordene os fios, alinhe e corte conforme o guia do plugue. Insira até o batente indicado, verificando todos os pinos e a capa sob o alívio de tração. Use o alicate compatível; para plugues passantes, confirme corte rente e ausência de pontas de cobre expostas. Não reutilize conector já crimpado. Proteja os olhos de fragmentos e descarte aparas.</p>
+
+        <h2>Teste antes de conectar ao equipamento</h2>
+        <p>Aplique teste de mapa de fios com ambas as extremidades livres. Verifique abertos, curto, reversão, cruzamento e pares divididos. Um split pair pode acender os LEDs de 1 a 8 em ordem mesmo usando fios de pares inadequados; prefira instrumento que identifique esse erro. Para instalação profissional, um relatório de certificação exige instrumento apropriado à categoria, adaptadores e limites corretos do link ou canal; LED verde e negociação de velocidade não equivalem a certificação. Depois, com equipamento autorizado, verifique enlace negociado e estabilidade. Se a negociação ficar abaixo do esperado, compare com cordão de referência e confira portas e documentação, não force o link.</p>
+
+        <h2>Diferencie tipos de instalação e resultado</h2>
+        <p>Para um cordão curto que liga computador à tomada, um patch cord de fábrica da categoria prevista costuma ser mais conveniente do que montar cada cabo. Para enlace fixo de sala a rack, os componentes e o instrumento devem corresponder ao tipo de enlace, não apenas ao número de pinos. Se houver conector blindado, siga o projeto de blindagem e equipotencialização; não improvise fio de aterramento. Um relatório útil registra se foi teste de mapa, qualificação de aplicação ou certificação e se todas as oito vias foram verificadas. Se você não possui o instrumento exigido, declare essa limitação.</p>
+
+        <h2>Diagnóstico por pares</h2>
+        <p>Se o enlace não sobe, teste o mapa sem energia nas duas pontas e compare o resultado com o padrão planejado. Um circuito aberto sugere ausência de contato ou condutor rompido; um curto sugere contato indevido entre pinos; continuidade em pares divididos exige recompor as cores e os pares físicos. Se a falha acompanhar o mesmo cordão de referência em portas conhecidas, retire o cordão de uso até nova terminação ou substituição. Se acompanhar uma porta, investigue a porta separadamente. Não force um conector que não encaixa.</p>
+
+        <h2>Limites de intervenção</h2>
+        <p>Pare diante de cabo desconhecido, condutor danificado, instalação próxima à rede elétrica, PoE sem identificação, blindagem aterrada sem projeto ou terminação em altura insegura. Não conecte plugues com contatos expostos. Identifique os cabos testados nas duas pontas e registre padrão, comprimento, instrumento e resultado. Não anuncie certificação se houve apenas teste de continuidade.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>T568B é mais rápido que T568A?</h3>
+        <p>Não. Em cordão direto com componentes equivalentes, a troca entre pares laranja e verde não determina velocidade.</p>
+        <h3>Oito LEDs acenderam; está certificado?</h3>
+        <p>Não. Continuidade não demonstra desempenho em frequência nem todos os defeitos de pares.</p>
+        <h3>Posso crimpar com o cabo no switch PoE?</h3>
+        <p>Não. Desconecte todas as fontes de alimentação e os equipamentos antes da terminação.</p>
+        <h3>Como proceder se só uma ponta está ruim?</h3>
+        <p>Identifique o esquema existente, troque a ponta defeituosa com peça compatível e repita o teste do conjunto.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Cabo UTP Cat5e ou Cat6</strong> (na metragem desejada, máximo 100m por trecho)</li>
-          <li><strong>Conectores RJ45</strong> (use Cat6 se o cabo for Cat6)</li>
-          <li><strong>Alicate de crimpagem RJ45</strong></li>
-          <li><strong>Decapador de cabo</strong> (ou estilete com cuidado)</li>
-          <li><strong>Testador de cabo de rede</strong></li>
+          <li><Link to="/blog/como-montar-rack-de-rede" className="text-accent">organização de patch panels e rack</Link></li>
+          <li><Link to="/blog/computador-nao-conecta-na-internet-por-cabo" className="text-accent">diagnóstico de Ethernet</Link></li>
+          <li><Link to="/blog/como-configurar-rede-wifi-empresarial" className="text-accent">infraestrutura para APs</Link></li>
         </ul>
 
-        <h2>Padrões de Cores</h2>
-        <h3>T568B (Mais Usado no Brasil)</h3>
-        <ol>
-          <li>Branco/Laranja</li>
-          <li>Laranja</li>
-          <li>Branco/Verde</li>
-          <li>Azul</li>
-          <li>Branco/Azul</li>
-          <li>Verde</li>
-          <li>Branco/Marrom</li>
-          <li>Marrom</li>
-        </ol>
-
-        <h3>T568A</h3>
-        <ol>
-          <li>Branco/Verde</li>
-          <li>Verde</li>
-          <li>Branco/Laranja</li>
-          <li>Azul</li>
-          <li>Branco/Azul</li>
-          <li>Laranja</li>
-          <li>Branco/Marrom</li>
-          <li>Marrom</li>
-        </ol>
-
-        <p><strong>Cabo direto (patch cable):</strong> Use o mesmo padrão nas duas pontas (B-B ou A-A).<br />
-        <strong>Cabo crossover:</strong> Use T568A em uma ponta e T568B na outra (raramente necessário hoje).</p>
-
-        <h2>Procedimento Passo a Passo</h2>
-
-        <h3>1. Decape o Cabo</h3>
-        <p>Remova cerca de <strong>3 cm da capa externa</strong>, tomando cuidado para não cortar os fios internos. Gire o decapador ao redor do cabo sem pressionar demais.</p>
-
-        <h3>2. Separe e Organize os Pares</h3>
-        <p>Destrança cada par e organize os 8 fios na ordem correta do padrão escolhido. Mantenha-os paralelos e retos — <strong>não cruze os fios</strong>.</p>
-
-        <h3>3. Corte Reto</h3>
-        <p>Com o alicate, corte os fios retos a aproximadamente <strong>12-14mm</strong> de comprimento. Todos devem ter o mesmo tamanho. A capa do cabo deve entrar pelo menos 5mm dentro do conector.</p>
-
-        <h3>4. Insira no Conector RJ45</h3>
-        <p>Segure o conector com a trava para baixo e o lado dos contatos de cobre para cima. Insira os fios mantendo a ordem. <strong>Empurre até que todos os fios toquem a parede frontal do conector</strong> — se algum ficar curto, não haverá contato.</p>
-
-        <h3>5. Crimpe</h3>
-        <p>Insira o conector no alicate de crimpagem e pressione com firmeza. Os pinos de cobre devem perfurar o isolamento de cada fio, criando contato elétrico.</p>
-
-        <h3>6. Teste</h3>
-        <p>Use o testador de cabo. Todos os 8 LEDs devem acender em sequência (1-8). Se algum não acender ou acender fora de ordem, recorte e refaça.</p>
-
-        <h2>Erros Comuns</h2>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>❌ Fios não encostam no fundo do conector</li>
-          <li>❌ Capa do cabo não entra no conector (cabo solto com o tempo)</li>
-          <li>❌ Ordem dos fios trocada</li>
-          <li>❌ Usar conector Cat5e em cabo Cat6 (diâmetro diferente)</li>
-          <li>❌ Decapar demais (fios expostos fora do conector)</li>
+          <li><a href="https://www.flukenetworks.com/knowledge-base/application-or-standards-articles-copper/differences-between-wiring-codes-t568a-vs" target="_blank" rel="noopener noreferrer">Fluke Networks — Diferenças entre T568A e T568B</a></li>
+          <li><a href="https://www.flukenetworks.com/knowledge-base/microscanner2/twisted-pair-test-results-microscanner2" target="_blank" rel="noopener noreferrer">Fluke Networks — Resultados de teste de pares trançados</a></li>
         </ul>
-
-        <h2>Cat5e vs Cat6: Qual Usar?</h2>
-        <ul>
-          <li><strong>Cat5e:</strong> Suporta até 1 Gbps, frequência de 100 MHz. Suficiente para 90% das instalações residenciais e pequenas empresas.</li>
-          <li><strong>Cat6:</strong> Suporta até 10 Gbps (em até 55m), frequência de 250 MHz. Recomendado para instalações novas e redes empresariais.</li>
-          <li><strong>Cat6a:</strong> 10 Gbps em até 100m. Para data centers e instalações de alta performance.</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Instalação de Rede em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Fazemos cabeamento estruturado, crimpagem, certificação e passagem de cabos em residências e empresas. atendimento sem compromisso.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/como-configurar-rede-wifi-empresarial" className="text-accent">Como configurar rede Wi-Fi empresarial</Link></li>
-          <li><Link to="/servicos/redes-e-wifi" className="text-accent">Redes e Wi-Fi</Link></li>
-        </ul>
+        <p>Crédito da fotografia: Pittigrilli / Zinnmann (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:RJ-45_Ethernet_socket_on_Lenovo_T410_Laptop.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -4298,128 +4279,60 @@ Description: Navegação web + DNS`}</code></pre>
   },
 
   "como-montar-rack-de-rede": {
-    title: "Como Montar um Rack de Rede Profissional: Guia Técnico Completo",
-    excerpt: "Escolha do rack, organização de cabos, patch panel, switch e ventilação.",
+    title: "Como montar rack de rede: dimensionamento, segurança e documentação",
+    excerpt: "Escolha o rack por peso, profundidade, unidades, ventilação e energia; organize patch panels e switches com identificação e critérios de aceite.",
     date: "2026-04-13",
-    readTime: "14 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Um rack de rede bem montado é a espinha dorsal de qualquer infraestrutura de TI profissional. Organização, ventilação e identificação corretas evitam problemas futuros e facilitam a manutenção. Neste guia, mostramos como montar um rack do zero seguindo as melhores práticas.</p>
+        <p className="lead">Montar um rack não consiste em preencher todos os espaços com equipamentos. É necessário sustentar a carga, manter os componentes acessíveis e refrigerados, separar energia e dados e permitir uma intervenção futura sem desconectar o cabo errado. Este roteiro trata de infraestrutura física sem trabalho elétrico energizado.</p>
+        <h2>Dimensione antes de adquirir</h2>
+        <p>Faça inventário de patch panels, switches, roteador, organizadores, bandejas, PDU e eventual nobreak. Anote dimensões, peso, requisitos de trilhos, montagem a dois ou quatro postes, raio de curvatura dos cabos e acesso traseiro. Uma unidade de rack (1U) representa cerca de 44,45 mm de altura; não resolve a profundidade ou a capacidade de carga. Reserve espaço de manutenção e expansão, sem sacrificar o fluxo de ar. Escolha rack de parede somente se o fabricante e a estrutura suportarem o conjunto, incluindo cabos e acessórios.</p>
 
-        <h2>1. Tipos de Rack</h2>
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>Tipo</th><th>Tamanho (U)</th><th>Ideal Para</th><th>Preço Médio</th></tr></thead>
-            <tbody>
-              <tr><td>Rack de parede (aberto)</td><td>5U - 12U</td><td>Escritórios pequenos, SOHO</td><td>R$ 200 - 600</td></tr>
-              <tr><td>Rack de parede (fechado)</td><td>6U - 18U</td><td>Escritórios médios, segurança física</td><td>R$ 400 - 1.200</td></tr>
-              <tr><td>Rack de piso (torre)</td><td>20U - 44U</td><td>Data centers, salas de TI</td><td>R$ 1.500 - 5.000</td></tr>
-              <tr><td>Rack aberto (two-post)</td><td>20U - 45U</td><td>Patch panels, switches leves</td><td>R$ 800 - 2.000</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>Regra prática:</strong> compre um rack com pelo menos 30% de espaço livre para expansão futura.</p>
+        <h2>Prepare ambiente e condições de trabalho</h2>
+        <p>Confirme área livre para abrir portas, ventilação, circulação e proteção contra água e poeira conforme ambiente. Verifique manual de instalação, estabilidade, piso ou fixação por profissional competente. Não ligue extensões em cascata; dimensionamento de circuito, aterramento, tomadas, alimentação elétrica e nobreak exigem avaliação de profissional habilitado quando aplicável. Some cargas pelas fichas técnicas e respeite limites de PDU, tomada e UPS. Planeje desligamento autorizado e identifique fontes redundantes: desligar uma tomada pode não desenergizar o conjunto.</p>
 
-        <h2>2. Componentes Essenciais</h2>
+        <h2>Monte de baixo para cima</h2>
+        <p>Com rack estabilizado, instale primeiro componentes pesados na parte inferior conforme os manuais. Use trilhos, suportes e fixadores do modelo; não improvise a sustentação pelo painel frontal. Evite retirar mais de um equipamento deslizante ao mesmo tempo e peça ajuda para cargas pesadas. Distribua patch panels e organizadores próximos aos switches para facilitar manutenção. Preserve o sentido previsto de circulação de ar de cada equipamento e não obstrua entradas ou saídas com cabos. Não use o rack como apoio de ferramentas nem como escada.</p>
+
+        <h2>Organize o cabeamento e registre</h2>
+        <p>Identifique cada cabo nas duas extremidades com código que a planilha de portas consiga localizar. Registre origem, destino, patch panel e porta do switch, sem deixar credenciais no mapa. Use comprimentos adequados, curvas suaves, organização sem esmagamento e alívio de tração. Para cabos de fibra, respeite o raio e não observe conectores ópticos; procedimentos de limpeza e inspeção exigem ferramentas apropriadas. Mantenha energia e dados nas passagens previstas pelo projeto. Não confunda cor do cordão com VLAN: a identificação lógica é independente.</p>
+
+        <h2>Exemplo de organização e plano de mudança</h2>
+        <p>Em um escritório, antes de remover uma ligação, fotografe apenas o rack sem dados pessoais visíveis e marque a porta com o código da tomada. Compare o mapa com os equipamentos ativos; um cabo sem etiqueta não deve ser removido por palpite. Se houver dois switches com links entre si, documente também esses uplinks e preserve a topologia autorizada durante a organização. Separe a atividade mecânica da alteração lógica: rearranjar um patch cord não autoriza mudar a VLAN daquela porta. Mantenha uma lista de pontos críticos, cabos de reposição compatíveis e o procedimento de retorno. Ao final, confirme que as estações e recursos críticos voltaram conforme o plano; se algum teste não pôde ser realizado, registre pendência em vez de presumir sucesso. Faça a conferência com o operador responsável pela rede, antes de encerrar a janela.</p>
+
+        <h2>Valide a dependência de energia</h2>
+        <p>Quando houver UPS, registre quais equipamentos devem continuar ativos e quais não devem ser ligados a ela. O consumo e autonomia dependem da carga, bateria e modelo; não estime por número de tomadas. Não faça simulação de queda de energia desconectando equipamento crítico em horário de trabalho. Planeje teste autorizado e controlado; mantenha instruções de desligamento e pessoa responsável. Verifique periódica e visualmente se filtros, passagens e ventiladores estão desobstruídos, sem desmontar fonte energizada.</p>
+
+        <h2>Faça aceite e interrompa riscos</h2>
+        <p>Antes de energizar, confira estabilidade, fixação, posição de trilhos, ausência de obstrução e identificação. Com o responsável, ligue em sequência aprovada e confira ventilação, alarmes, consumo e estado das portas; teste os pontos de rede com instrumento adequado. Registre o resultado real, inclusive pontos não testados. Pare se a montagem estiver inclinada, a parede não tiver capacidade comprovada, o circuito apresentar aquecimento, cheiro, cabo danificado, carga excedida ou se o trabalho exigir levantar peso sem equipamento e pessoal adequados. Não mova rack carregado sem procedimento do fabricante. Planeje correção e retorno para cada mudança em produção.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Rack de 12U sempre serve para empresa pequena?</h3>
+        <p>Não. Profundidade, carga, ventilação e manutenção podem inviabilizar mesmo com altura disponível.</p>
+        <h3>Posso colocar nobreak no topo?</h3>
+        <p>Siga manual e capacidade dos trilhos; equipamentos pesados normalmente devem ficar embaixo para reduzir tombamento.</p>
+        <h3>LED de link comprova cabeamento certificado?</h3>
+        <p>Não. Guarde relatório de certificação específico quando esse for requisito.</p>
+        <h3>Quando chamar profissional?</h3>
+        <p>Fixação estrutural, circuito elétrico, aterramento, carga excessiva e migração crítica devem ser avaliados por pessoal competente.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Patch Panel (24 ou 48 portas)</strong> — centraliza todas as conexões de cabeamento estruturado</li>
-          <li><strong>Switch gerenciável</strong> — distribui a rede com VLANs e QoS</li>
-          <li><strong>Organizador de cabos (1U)</strong> — mantém cabos alinhados entre patch panel e switch</li>
-          <li><strong>Régua de energia (PDU)</strong> — alimentação com proteção contra surtos</li>
-          <li><strong>Nobreak (UPS)</strong> — autonomia em caso de queda de energia</li>
-          <li><strong>Bandeja para equipamentos</strong> — suporte para modem, roteador, firewall</li>
-          <li><strong>Ventilador de teto</strong> — exaustão do ar quente acumulado</li>
-          <li><strong>Kit de parafusos e porcas gaiola</strong> — fixação dos equipamentos</li>
+          <li><Link to="/blog/como-crimpar-cabo-de-rede-rj45" className="text-accent">terminação e testes de cabo</Link></li>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">mapa lógico de portas</Link></li>
+          <li><Link to="/blog/como-configurar-rede-wifi-empresarial" className="text-accent">projeto de APs</Link></li>
         </ul>
 
-        <h2>3. Planejamento da Distribuição (Layout)</h2>
-        <p>A ordem dos equipamentos no rack segue uma lógica de peso e fluxo de ar:</p>
-        <ol>
-          <li><strong>Topo:</strong> Patch panel + organizador de cabos (cabos sobem)</li>
-          <li><strong>Meio-superior:</strong> Switches e firewall (equipamentos ativos leves)</li>
-          <li><strong>Meio:</strong> Servidores (se houver)</li>
-          <li><strong>Base:</strong> Nobreak e PDU (equipamentos pesados embaixo)</li>
-          <li><strong>Teto do rack:</strong> Ventiladores de exaustão</li>
-        </ol>
-        <p>Deixe 1U de espaço vazio entre grupos de equipamentos para circulação de ar.</p>
-
-        <h2>4. Cabeamento Estruturado</h2>
-        <h3>Padrão de Cores (TIA/EIA-568)</h3>
-        <p>Use o padrão <strong>T568B</strong> (mais comum no Brasil):</p>
-        <pre><code>{`Pino 1: Branco-Laranja
-Pino 2: Laranja
-Pino 3: Branco-Verde
-Pino 4: Azul
-Pino 5: Branco-Azul
-Pino 6: Verde
-Pino 7: Branco-Marrom
-Pino 8: Marrom`}</code></pre>
-
-        <h3>Categorias de Cabo</h3>
-        <div className="overflow-x-auto">
-          <table>
-            <thead><tr><th>Categoria</th><th>Velocidade</th><th>Distância Máx.</th><th>Uso Recomendado</th></tr></thead>
-            <tbody>
-              <tr><td>Cat5e</td><td>1 Gbps</td><td>100m</td><td>Escritórios básicos</td></tr>
-              <tr><td>Cat6</td><td>10 Gbps (até 55m)</td><td>100m (1G)</td><td>Empresas, CFTV IP</td></tr>
-              <tr><td>Cat6a</td><td>10 Gbps</td><td>100m</td><td>Data centers, alta performance</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>5. Montagem Passo a Passo</h2>
-        <ol>
-          <li><strong>Fixe o rack</strong> — em parede (use buchas metálicas para concreto) ou posicione no piso com nivelamento</li>
-          <li><strong>Instale a PDU</strong> na lateral ou na base do rack</li>
-          <li><strong>Monte o patch panel</strong> — conecte os cabos que vêm dos pontos de rede usando ferramenta de impacto (punch-down)</li>
-          <li><strong>Instale o organizador de cabos</strong> logo abaixo do patch panel</li>
-          <li><strong>Posicione o switch</strong> — conecte patch cords do patch panel ao switch</li>
-          <li><strong>Adicione bandeja</strong> para modem/roteador/firewall</li>
-          <li><strong>Instale ventiladores</strong> no topo do rack</li>
-          <li><strong>Posicione o nobreak</strong> na base</li>
-          <li><strong>Organize os cabos</strong> — use velcro (nunca abraçadeiras plásticas que apertam os cabos)</li>
-          <li><strong>Identifique tudo</strong> — etiquetas em cada cabo, porta do patch panel e porta do switch</li>
-        </ol>
-
-        <h2>6. Identificação e Documentação</h2>
-        <p>Um rack sem identificação é uma bomba-relógio. Padrão de etiquetagem recomendado:</p>
-        <pre><code>{`Formato: ANDAR-SALA-PONTO
-Exemplo: 2F-RH-P01 = 2º andar, sala RH, ponto 01
-
-Patch Panel porta 01 → Switch porta 01 → Ponto 2F-RH-P01
-Patch Panel porta 02 → Switch porta 02 → Ponto 2F-RH-P02`}</code></pre>
-        <p>Mantenha um mapa de portas atualizado em planilha ou sistema de documentação.</p>
-
-        <h2>7. Ventilação e Temperatura</h2>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Temperatura ideal: <strong>18-27°C</strong> (ASHRAE recomendação)</li>
-          <li>Fluxo de ar: <strong>frente para trás</strong> (cold aisle / hot aisle em data centers)</li>
-          <li>Monitore com sensor de temperatura (disponível em switches gerenciáveis ou sensores USB)</li>
-          <li>Em racks fechados, ventiladores de exaustão no topo são obrigatórios</li>
+          <li><a href="https://www.dell.com/support/manuals/en-us/networking-s5248f-on/s5200-on_install_pub/rack-or-cabinet-hardware-installation?guid=guid-3c5782a9-ef4f-4623-83e3-8b1689f38e88&amp;lang=en-us" target="_blank" rel="noopener noreferrer">Dell — Instalação em rack ou gabinete PowerSwitch</a></li>
+          <li><a href="https://www.dell.com/support/manuals/en-us/dd-os-8.0/dd_p_8.0_spec_guide/rack-system-safety?guid=guid-b1b6d677-c61e-4d81-a505-864338d7c77c&amp;lang=en-us" target="_blank" rel="noopener noreferrer">Dell — Segurança de sistemas de rack</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/recipes/switch-vlan-configuration.html" target="_blank" rel="noopener noreferrer">Netgate — Configuração de switches com VLAN</a></li>
         </ul>
-
-        <h2>8. Testes Pós-Montagem</h2>
-        <ul>
-          <li>✅ Teste de continuidade em todos os pontos com <strong>testador de cabos</strong></li>
-          <li>✅ Certificação de cabos com <strong>Fluke</strong> ou similar (para garantias)</li>
-          <li>✅ Teste de velocidade em cada ponto (iperf3 entre estações)</li>
-          <li>✅ Verificação de energia — nobreak segurando a carga estimada</li>
-          <li>✅ Documentação fotográfica do rack montado</li>
-        </ul>
-
-        <h2>9. Erros Comuns a Evitar</h2>
-        <ul>
-          <li>❌ Usar abraçadeiras de nylon que esmagam os cabos</li>
-          <li>❌ Não deixar folga nos cabos (dificulta manutenção)</li>
-          <li>❌ Misturar cabos de energia com cabos de dados no mesmo caminho</li>
-          <li>❌ Não identificar cabos e portas</li>
-          <li>❌ Rack sem ventilação em ambiente fechado</li>
-          <li>❌ Comprar rack sem espaço para expansão</li>
-        </ul>
-
-        <h2>Montagem Profissional de Rack em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> realiza montagem de rack, cabeamento estruturado e certificação de pontos de rede para empresas em Curitiba e região metropolitana. Garantimos organização, documentação e testes completos.</p>
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -4583,11 +4496,11 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
   "como-fazer-manutencao-nobreak": {
     title: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
-    excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir equipamento energizado.",
+    excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir o gabinete, mesmo fora da tomada.",
     date: "2026-04-13",
     readTime: "6 min",
     category: "Procedimentos Técnicos",
-    image: "/blog/o-que-e-informatica.jpg",
+    image: "/blog/como-fazer-manutencao-nobreak-apc-es525.jpg",
     content: (
       <>
         <p className="lead">O nobreak fornece energia temporária aos equipamentos quando a alimentação de entrada falha ou fica fora de condições previstas pelo modelo. Ele não é um gerador e sua autonomia varia conforme carga, bateria, temperatura e estado do aparelho. Um nobreak desligado da tomada ainda pode ter energia disponível nas saídas ou em seu interior. Este guia limita a manutenção do usuário à inspeção externa e procedimentos previstos pelo fabricante.</p>
@@ -4595,9 +4508,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Anote marca, modelo, tensão de entrada e saída e potências nominal em VA e watts. Esses valores têm significado diferente: a compatibilidade precisa respeitar ambos e as características da carga. Não some apenas os números de VA de produtos sem consultar as especificações. Liste os aparelhos conectados, inclusive monitor e periféricos que devem permanecer disponíveis durante uma interrupção.</p>
         <p>Leia o significado dos LEDs, mensagens e sinais sonoros no manual do modelo. Um alarme pode indicar operação em bateria, sobrecarga, falha interna ou necessidade de substituição da bateria. O som sozinho não permite concluir qual dessas situações ocorreu, nem que toda bateria fraca precisa ser trocada sem avaliação.</p>
         <h2>O que verificar sem abrir</h2>
-        <p>Inspecione visualmente o gabinete, conectores, cabo de alimentação e ventilação. Mantenha o aparelho no local e posição recomendados, longe de calor excessivo, água e materiais que obstruam a dissipação. Evite empilhar objetos sobre ele. Observe se há deformação, odor, vazamento, ruído incomum ou aquecimento externo fora do comportamento esperado.</p>
+        <p>Inspecione apenas externamente, sem tocar em condutores, conectores danificados ou partes molhadas: gabinete, cabo de alimentação e ventilação. Mantenha o aparelho no local e posição recomendados, longe de calor excessivo, água e materiais que obstruam a dissipação. Evite empilhar objetos sobre ele. Observe se há deformação, odor, vazamento, ruído incomum ou aquecimento externo fora do comportamento esperado.</p>
         <p>Se houver cheiro de queimado, fumaça, líquido ou gabinete deformado, não tente abrir, movimentar ou conectar o equipamento novamente. Interrompa a operação com segurança; se não for possível sem risco, mantenha distância e procure suporte qualificado. A bateria pode liberar energia de forma perigosa mesmo sem alimentação da rede.</p>
-        <p>Não improvise extensões, adapte tensão ou conecte uma carga cuja compatibilidade não foi verificada. Impressoras laser e cargas com alta corrente inicial, por exemplo, só devem ser conectadas se o fabricante autorizar aquela aplicação.</p>
+        <p>Não improvise extensões, adapte tensão, remova o aterramento ou conecte uma carga cuja compatibilidade não foi verificada. Instalações fixas e intervenções na rede elétrica requerem profissional habilitado. A foto representa um modelo estrangeiro: não copie suas conexões nem presuma compatibilidade com a tomada local. Impressoras laser e cargas com alta corrente inicial, por exemplo, só devem ser conectadas se o fabricante autorizar aquela aplicação.</p>
         <h2>Autoteste sem provocar falha à força</h2>
         <p>Se o fabricante fornecer função de autoteste pelo painel ou software oficial, consulte quais condições são exigidas. Faça somente quando as cargas puderem tolerar uma interrupção inesperada e o trabalho importante estiver salvo. Em ambiente empresarial, combine janela autorizada e continuidade antes de executar. Não teste desplugando arbitrariamente o nobreak durante operação crítica.</p>
         <p>Registre a indicação antes e após o teste oficial. Um resultado que recomenda troca de bateria não significa que qualquer bateria equivalente em tamanho seja adequada. Um teste aprovado também não mede necessariamente a autonomia para todas as cargas possíveis.</p>
@@ -4611,12 +4524,13 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Liste os equipamentos conectados e identifique nas etiquetas e no manual do nobreak os limites em watts e volt-ampères. São limites distintos: VA descreve potência aparente, enquanto W representa potência ativa. Não converta um valor em outro por uma regra fixa para todos os modelos. Se houver painel ou aplicativo oficial com carga indicada, registre a leitura em uso normal, sem colocar cargas extras para descobrir até onde o aparelho aguenta.</p>
         <p>O objetivo da autonomia é permitir uma ação prevista, por exemplo salvar o documento e desligar a estação corretamente. Anote o que precisa continuar alimentado e por quanto tempo a tarefa de encerramento costuma levar. Um no-break que sustentava uma estação pode não sustentar a mesma estação depois da inclusão de um monitor ou outra fonte. Compare com a curva de autonomia do modelo sob a carga correspondente; não estime minutos somente a partir do número de VA.</p>
         <p>A Schneider Electric informa que o autoteste de determinados Back-UPS passa brevemente para a bateria e pode ocasionar perda da carga quando há condição inadequada. Isso não autoriza retirar o plugue, pressionar combinações genéricas de botões ou testar durante uma atividade crítica. Consulte a instrução do modelo, faça uma janela de manutenção autorizada e preserve os dados antes do teste. Se houver sobrecarga indicada ou alarme de bateria, documente e encaminhe; não abra o aparelho.</p>
+        <p>Não tente descarregar capacitores, retirar baterias, medir terminais, fazer pontes ou simular falta de energia retirando o plugue. Mesmo com o aparelho fora da tomada, há risco de choque, arco e curto-circuito. Se houver fumaça, cheiro de queimado, aquecimento anormal, vazamento ou deformação, interrompa o uso sem tocar no aparelho se houver risco; afaste pessoas e acione assistência qualificada ou emergência conforme a situação. Nenhum autoteste deve ser iniciado nessas condições.</p>
         <h2>Perguntas frequentes</h2>
         <h3>É seguro medir o circuito interno com multímetro se tirei o plugue?</h3>
         <p>Não. A bateria e outros componentes podem manter energia. Medições internas e reparos são atribuição de pessoal qualificado.</p>
         <h3>Posso aumentar a autonomia adicionando bateria externa comum?</h3>
         <p>Somente módulos e configurações explicitamente previstos pelo fabricante. Uma adaptação improvisada pode comprometer proteção e segurança.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Acer_desktop_computers_in_computer_classroom_of_Baozhong_Junior_High_School_20121009.jpg" target="_blank" rel="noopener noreferrer">褒忠國中 雲端網 (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Recorte editorial; Computadores de mesa em laboratório de informática, exemplo de cargas a planejar; a fotografia não mostra um nobreak.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:APC_Back-UPS_ES525.jpg" target="_blank" rel="noopener noreferrer">MSDN.WhiteKnight (Wikimedia Commons)</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>. Redimensionamento editorial; Nobreak APC Back-UPS ES525 fechado sobre uma mesa, com tomadas e indicadores visíveis. Fotografia ilustrativa de um modelo específico; não demonstra instalação brasileira.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.se.com/uk/en/faqs/FAQ000281733/" target="_blank" rel="noopener noreferrer">Schneider Electric — autoteste Back-UPS e condições para teste</a></li>
@@ -4925,40 +4839,62 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-fazer-backup-completo-windows-11": {
-    title: "Backup completo do Windows 11: arquivos, recuperação e chave BitLocker",
-    excerpt: "Entenda o que cada cópia protege, prepare os arquivos e a chave BitLocker e teste a recuperação antes de reinstalar ou trocar o disco.",
+    title: "Backup completo no Windows 11: plano de arquivos, sistema e recuperação",
+    excerpt: "Separe backup de arquivos e preferências, mídia de recuperação, imagem quando necessária e chave BitLocker; teste restauração em destino separado antes de manutenção.",
     date: "2026-04-20",
-    readTime: "8 min",
+    readTime: "5 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/historico-de-arquivos-windows-como-configurar.jpg",
     content: (
       <>
-        <p className="lead">Um backup completo para recuperar um computador Windows 11 não é simplesmente copiar a pasta Documentos. Antes de formatar, trocar o SSD ou reinstalar, diferencie os arquivos pessoais, os dados de programas, as configurações e uma eventual imagem do sistema. Cada uma dessas cópias responde a um tipo de perda.</p>
-        <h2>O que preservar antes de alterar o disco</h2>
-        <ul>
-          <li>Arquivos pessoais e de trabalho, inclusive pastas que não estão sincronizadas e arquivos armazenados fora do perfil padrão.</li>
-          <li>Projetos, bancos de dados locais e outras informações que só o próprio aplicativo consegue exportar de forma consistente.</li>
-          <li>Meios de acesso às contas e licenças, sem colocar senhas em arquivos de backup compartilhados.</li>
-          <li>Quando houver BitLocker, confirme que a chave de recuperação correspondente ao equipamento está guardada em local seguro e acessível independentemente do disco original.</li>
-        </ul>
-        <h2>Arquivos, imagem do disco e recuperação do Windows</h2>
-        <p>O Histórico de Arquivos restaura versões de arquivos pessoais quando foi configurado antes da perda. O OneDrive protege pastas selecionadas, não todo o disco. Uma imagem do disco pode incluir o sistema e aplicativos, mas precisa de ferramenta compatível e procedimento de restauração validado. Uma unidade de recuperação ou uma reinstalação do Windows não deve ser confundida com cópia dos seus documentos.</p>
-        <p>Para as opções disponíveis no sistema, leia <Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos</Link>. Antes de usar qualquer opção de recuperação, confira o efeito sobre arquivos, aplicativos e configurações; opções diferentes não preservam os mesmos dados.</p>
-        <h2>Checklist de recuperação</h2>
-        <ol>
-          <li>Faça a cópia em outro destino e confira espaço e conclusão.</li>
-          <li>Restaure para uma pasta separada um documento, uma foto e um arquivo de trabalho. Abra-os.</li>
-          <li>Confira se as chaves de recuperação e os meios de acesso pertencem às contas corretas. Não envie chaves por conversa ou formulário.</li>
-          <li>Se utilizar imagem de disco, valide a leitura da imagem e o procedimento em ambiente separado. Não teste sobrescrevendo a única instalação funcional.</li>
-        </ol>
-        <p>O <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link> ajuda a distinguir cópia feita de recuperação possível. Para futuras trocas de equipamento, veja <Link to="/blog/como-clonar-hd-para-ssd" className="text-accent">clonagem de HD para SSD</Link>; clonagem não substitui uma cópia independente.</p>
+        <p className="lead">Backup completo não significa apertar um botão e ter todos os componentes de um PC disponíveis após qualquer desastre. No Windows 11, dados pessoais, preferências, aplicativos, inicialização e chaves de criptografia têm caminhos diferentes de recuperação. O objetivo é preparar um conjunto de cópias e um plano cujo resultado possa ser conferido sem apagar a instalação original.</p>
+        <h2>Liste o que precisa voltar</h2>
+        <p>Faça inventário de pastas de documentos, área de trabalho, downloads importantes, fotos, projetos, arquivos de programas, e-mail local, perfis, licenças e configurações não sincronizadas. Verifique arquivos apenas na nuvem e o que realmente pode ser aberto em outro dispositivo; arquivos sob diversas contas podem não seguir a mesma política. Defina quanto trabalho recente pode perder e o tempo esperado para retomar. Identifique se o sistema é pessoal ou gerenciado pela empresa; em equipamento corporativo, siga a política de backup e não copie dados para contas pessoais. Não guarde credenciais em texto aberto.</p>
+
+        <h2>Backup do Windows e Histórico de Arquivos</h2>
+        <p>No aplicativo Backup do Windows ou Configurações, Contas, Backup do Windows, confira as pastas selecionadas para sincronização no OneDrive e as preferências e lista de aplicativos que podem ser lembradas. O recurso de consumidor usa conta Microsoft pessoal e não é imagem integral de disco; apps clássicos podem exigir nova instalação e há limites de armazenamento. Verifique o status das pastas e acesso à conta. Mantenha versão independente fora da mesma sincronização. No Histórico de Arquivos, acessível conforme edição e configuração pelo Painel de Controle, escolha unidade externa saudável ou destino de rede autorizado e confira quais bibliotecas e pastas estão cobertas. Não presuma cobertura de todos os volumes; copie separadamente o que ficou fora.</p>
+
+        <h2>Cópia independente e imagem de sistema</h2>
+        <p>Mantenha uma cópia adicional em mídia diferente, preferencialmente com acesso separado e uma versão offline ou protegida. Se precisar restaurar a instalação com aplicações e partições, avalie solução de imagem compatível com Windows 11, UEFI, criptografia e seu hardware, seguindo documentação; o Backup do Windows não cria essa imagem. Identifique discos por modelo e capacidade, escolha destino distinto com espaço suficiente e não grave a imagem na unidade original que deseja proteger. Imagem ou clonagem não substitui versões independentes dos documentos. Evite clone intensivo em disco com defeito; nesse cenário, interrompa e avalie preservação especializada.</p>
+
+        <h2>Mídia de recuperação e BitLocker</h2>
+        <p>A Unidade de Recuperação do Windows permite preparar mídia USB para operações de recuperação conforme as opções selecionadas. Ela não inclui seus arquivos pessoais e a criação pode apagar o conteúdo existente do USB; escolha somente mídia vazia identificada e previamente verificada. Crie a partir de instalação saudável e guarde identificação do equipamento. Confira se a criptografia BitLocker está ativa e se a chave correspondente pode ser obtida de outro dispositivo confiável, via local escolhido ou responsável de TI. Não guarde a única chave no disco criptografado e nunca envie a chave junto com relatório de manutenção. Uma mídia de recuperação também não é prova de que restaurará aplicações e seus arquivos.</p>
+
+        <h2>Teste antes de precisar restaurar</h2>
+        <p>Copie ou restaure amostras de documentos de vários locais em pasta separada a partir da unidade de backup e abra os arquivos. Verifique versões antigas e recentes, tamanho quando pertinente e acesso às contas de recuperação. Confira a lista de programas e instaladores oficiais, sem copiar executáveis suspeitos. Teste reconhecimento da mídia de recuperação pelo menu de boot somente em equipamento próprio autorizado, sem escolher opções de apagar, redefinir ou reinstalar. Para imagem integral, o teste ideal ocorre em destino de laboratório separado e compatível, sem sobrescrever a instalação de produção; se não for viável, registre que restauração integral ainda não foi demonstrada.</p>
+
+        <h2>Exemplo de registro de recuperação</h2>
+        <p>Anote data de execução, origem, destino, quais pastas foram verificadas, último teste de restauração, mídia de inicialização guardada e localização protegida da chave. Marque itens pendentes: por exemplo, arquivo fora de biblioteca, programa cujo instalador ainda não foi localizado ou imagem sem teste integral. Defina nova execução após mudanças importantes. Desconecte a mídia offline de forma segura quando terminar e não mantenha todas as cópias acessíveis pela mesma estação. Uma rotina que não consegue abrir uma amostra precisa ser corrigida.</p>
+
+        <h2>Quando interromper</h2>
+        <p>Pare antes de formatação, troca de disco ou redefinição se houver dados essenciais sem cópia verificada, chave BitLocker indisponível, unidade de origem com falhas ou dúvida sobre o disco de destino. Se houver sinal de ransomware, não conecte backup confiável à estação suspeita. Não use recuperação como teste de rotina em disco único, nem instale ferramenta de imagem sem confirmar os requisitos. Uma restauração pode apagar conteúdo dependendo da opção; leia e verifique destino antes de autorizar.</p>
+
         <h2>Perguntas frequentes</h2>
-        <h3>Posso restaurar programas copiando a pasta de instalação?</h3>
-        <p>Nem sempre. Muitos programas dependem de serviços, configurações e licenças. Siga a orientação do fornecedor e preserve os dados que precisam ser reimportados.</p>
-        <h3>O que fazer se o disco apresentar falhas?</h3>
-        <p>Não reinstale nem repita clonagens por tentativa. Priorize a proteção dos dados e, se necessário, avalie <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de arquivos</Link>.</p>
-        <h3>Devo conferir o backup antes da formatação?</h3>
-        <p>Sim. Uma cópia não testada pode estar incompleta. Só prossiga quando conseguir acessar arquivos essenciais e tiver o caminho de recuperação definido.</p>
-        <EditorialReferences slug="como-fazer-backup-completo-windows-11" />
+        <h3>Backup do Windows copia tudo?</h3>
+        <p>Não. Abrange pastas e preferências selecionadas e pode lembrar aplicativos; não é imagem integral da instalação.</p>
+        <h3>Unidade de Recuperação inclui documentos?</h3>
+        <p>Não. É mídia de recuperação do sistema; arquivos pessoais exigem outro backup.</p>
+        <h3>Posso criar mídia no mesmo USB que contém minha única cópia?</h3>
+        <p>Não. A criação pode apagar o dispositivo. Use mídia separada preparada para esse fim.</p>
+        <h3>Por que guardar a chave BitLocker separadamente?</h3>
+        <p>Pode ser necessária para desbloquear dados após mudanças ou recuperação. Preserve acesso autorizado fora da origem.</p>
+
+        <h2>Guias complementares</h2>
+        <ul>
+          <li><Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos</Link></li>
+          <li><Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link></li>
+          <li><Link to="/blog/como-recuperar-dados-hd-defeituoso" className="text-accent">preservação quando a unidade falha</Link></li>
+        </ul>
+
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup" target="_blank" rel="noopener noreferrer">Microsoft — Backup do Windows: backup e restauração</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/backup-and-restore-with-file-history" target="_blank" rel="noopener noreferrer">Microsoft — Histórico de Arquivos</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/recovery-drive" target="_blank" rel="noopener noreferrer">Microsoft — Unidade de Recuperação</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/security/encryption/back-up-your-bitlocker-recovery-key" target="_blank" rel="noopener noreferrer">Microsoft — Backup da chave BitLocker</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/recovery-options-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — Opções de recuperação do Windows</a></li>
+        </ul>
+        <p>Crédito da fotografia: Sam Frazier (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:External_portable_hard_drive.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -5542,8 +5478,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
     excerpt: "Aprenda a transformar instruções vagas em pedidos verificáveis, com exemplos para texto, análise de documentos e código.",
     date: "2026-04-20",
-    readTime: "4 min",
+    readTime: "5 min",
     category: "Inteligência Artificial",
+    image: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
     content: (
       <>
         <p className="lead">Um prompt eficaz não precisa de palavras mágicas. Ele especifica o trabalho, as informações permitidas, os limites da resposta e como você avaliará o resultado. Uma ordem como “melhore este texto” deixa várias decisões indefinidas; um pedido com objetivo, público e restrições permite comparar a saída com o que você realmente precisa.</p>
@@ -5561,6 +5498,10 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>A ferramenta pode ter limites diferentes conforme plano e versão. Se faltar contexto, divida o material em partes e preserve referências. Em tarefas especializadas, peça ajuda de alguém qualificado. Um modelo que responde de modo inconsistente pode precisar de contexto verificado, restrições de saída ou um fluxo de trabalho mais simples, não necessariamente de mais instruções.</p>
         <h2>Dados e permissões são parte do prompt</h2>
         <p>Não inclua senhas, chaves, prontuários, documentos de identidade ou conteúdo confidencial sem autorização e controles apropriados. Para uma aplicação empresarial, use a política e o contrato de dados da organização. Um prompt pode solicitar privacidade, mas não muda a política do serviço. Não peça que a ferramenta envie mensagens ou altere um arquivo real quando quer apenas um rascunho.</p>
+        <h2>Uma ficha de pedido que você consegue repetir</h2>
+        <p>Antes de abrir o chat, escreva cinco campos: objetivo observável, material autorizado, público, formato e critérios de aceitação. Para analisar um orçamento fictício, por exemplo, peça três colunas (item, valor informado e dúvida), sem recalcular ou inventar valores; depois confira os itens linha a linha. Se o material é insuficiente, instrua o modelo a perguntar ou marcar a lacuna, não preencher a partir de suposições.</p>
+        <h2>Verifique cada tipo de resposta</h2>
+        <p>Para um texto, confira fidelidade ao documento e adequação ao leitor; para uma planilha, valide somas com fórmulas; para código, use testes independentes. Se uma resposta cita uma página que você não forneceu, abra a fonte e confirme a afirmação antes de reutilizá-la. Guarde a instrução que produziu o resultado, mas não armazene segredos nem conteúdo pessoal no histórico de testes.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-usar-ia-no-dia-a-dia-dicas-praticas" className="text-accent">aplicações práticas no cotidiano</Link></li>
@@ -5576,6 +5517,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não. O prompt dá contexto sem alterar os parâmetros; fine-tuning modifica um modelo por treinamento adicional.</p>
         <h3>Posso reutilizar prompts de terceiros?</h3>
         <p>Pode avaliar o texto e retirar segredos, comandos externos e instruções incompatíveis; teste no seu contexto.</p>
+        <p>Crédito da fotografia de referência: Foto: Gugalcrom123 (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Fotografia de equipamento de entrada de texto, não captura do ChatGPT.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI — boas práticas de prompts para ChatGPT</a></li>
@@ -5587,16 +5529,17 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "melhores-ias-para-programacao-2026": {
-    title: "IA para programação em 2026: Copilot, Cursor e assistentes de código",
+    title: "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
     excerpt: "Compare modalidades de assistência e planos de acesso; avalie com testes, revisão e política do repositório.",
     date: "2026-04-20",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Inteligência Artificial",
+    image: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
     content: (
       <>
         <p className="lead">Uma ferramenta que completa um bloco em segundos não é necessariamente a melhor para corrigir um defeito. Para escolher IA de programação, compare o tipo de assistência que você precisa, os acessos exigidos, a política do repositório e a correção dos resultados. Não use um ranking sem metodologia para decidir uma compra.</p>
         <h2>Compare as modalidades de trabalho</h2>
-        <p>O GitHub Copilot oferece modalidades gratuitas e pagas, com limites e recursos descritos na documentação de planos. O Cursor é um editor com funcionalidades de IA, com plano básico e ofertas pagas cujas condições podem variar. Um chatbot generalista, como o ChatGPT, pode ajudar com explicações e trechos isolados quando você fornece contexto. Não suponha que todos os recursos de agentes, revisão ou modelos estejam disponíveis em toda conta.</p>
+        <p>O GitHub Copilot oferece modalidades gratuitas e pagas, com limites e recursos descritos na documentação de planos. O Grok Build (anteriormente Cursor) oferece assistência de programação em modalidades e ofertas cuja disponibilidade deve ser conferida na documentação vigente. Um chatbot generalista, como o ChatGPT, pode ajudar com explicações e trechos isolados quando você fornece contexto. Não suponha que todos os recursos de agentes, revisão ou modelos estejam disponíveis em toda conta.</p>
         <p>Verifique integração com o ambiente, linguagens e fluxo de revisão vigente. O recurso de completar código tem acesso diferente de um que analisa vários arquivos ou executa um comando. Confirme quais permissões o recurso solicita e como limitar o acesso ao projeto. A assinatura de um editor não equivale a créditos ilimitados de API.</p>
         <h2>Faça um teste com problemas concretos</h2>
         <p>Escolha um repositório de exemplo sem dados privados. Crie uma tarefa de correção com teste reproduzível, outra de documentação e uma terceira de refatoração que deve preservar a saída. Forneça as mesmas restrições a cada ferramenta. Registre mudanças não solicitadas, tempo de revisão, sucesso dos testes e erros de segurança. Se a ferramenta sugere uma biblioteca, confirme que existe, está mantida e que a licença é compatível.</p>
@@ -5605,6 +5548,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Verifique condições de tratamento e retenção do código, controles da organização, política de segredos e sugestões que reproduzam código de terceiros. Evite colar tokens, dados de clientes e configuração de produção. Em ferramentas com execução, teste em branch isolada com permissões mínimas e confirmação de operações destrutivas. Defina revisão obrigatória antes de integrar alterações.</p>
         <h2>Decida pelo custo total</h2>
         <p>Além da assinatura e dos limites do plano, considere horas de análise, correção, suporte e treinamento. Compare com sua rotina manual. Se um assistente ajuda só em documentação ou explicação, mantenha-o nesse escopo; não amplie acesso por conveniência.</p>
+        <h2>Entenda a mudança de produto e o que comparar</h2>
+        <p>Em 30 de novembro de 2026, o anúncio oficial informou que Cursor passa a integrar a marca Grok Build, com aplicativo desktop e terminal. Consulte a documentação do produto atual e a página de planos, não um tutorial antigo com nomes e limites anteriores. Copilot Free oferece acesso limitado, e planos individuais ou organizacionais possuem regras distintas de modelos, recursos e créditos. ChatGPT Free tem limites próprios; não significa API livre. Em todos os casos confirme se o plano contratado inclui a função específica e se há cobrança adicional.</p>
+        <h2>Monte uma prova de código que não depende da marca</h2>
+        <p>Crie um pequeno projeto com uma função que aceita valores vazios indevidamente. Congele um teste que falha antes da correção, uma entrada válida que precisa continuar funcionando e uma regra de não alterar a assinatura pública. Entregue o mesmo problema e o mesmo contexto a cada assistente. Registre se a sugestão corrige a causa, se acrescenta dependência desnecessária e se preserva o caso válido. Leia o diff antes de executar. Use entradas sem segredos e não dê acesso a contas de produção.</p>
+        <h2>Compare autocomplete, chat e agente separadamente</h2>
+        <p>Para completar uma função curta, observe se a ferramenta conhece tipos e convenções locais sem sugerir símbolos inexistentes. Para chat, avalie se explica a causa com linhas de código identificáveis. Para um agente, controle acesso aos arquivos, execução de comandos e aprovação de diffs. O resultado pode justificar uma ferramenta diferente para cada modalidade. Em uma equipe, confirme exigências de administração, privacidade e propriedade intelectual antes de ativar extensões.</p>
+        <h2>Evite comparar créditos como se fossem a mesma unidade</h2>
+        <p>Créditos de uma assinatura, limites de mensagens, solicitações/editor, execução de agentes e preços de API são unidades diferentes. Anote o que é incluído, expira, gera cobrança adicional ou exige uma chave externa. A OpenAI documenta créditos de API condicionais para assinaturas Pro e Business elegíveis, com ativação e limites; isso não altera a cobrança separada nem torna Plus ou Free equivalentes a uma API gratuita. Escolha pelo custo de uma tarefa aceita, incluindo revisão e regressões corrigidas, sem ranking universal.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">como especificar e validar tarefas de código</Link></li>
@@ -5617,12 +5568,15 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não; consulte os limites atuais da modalidade oficial.</p>
         <h3>Posso aceitar automaticamente cada sugestão?</h3>
         <p>Não; revise o diff, execute testes e verifique segurança e licenças.</p>
+        <p>Crédito da fotografia de referência: Foto: Gugalcrom123 (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Teclado como equipamento de edição de código; não demonstra interface ou resultado de IA.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer">GitHub — planos do Copilot</a></li>
-          <li><a href="https://prod.cursor.com/help/account-and-billing/pricing" target="_blank" rel="noopener noreferrer">Cursor — planos e preços</a></li>
           <li><a href="https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq" target="_blank" rel="noopener noreferrer">OpenAI — perguntas frequentes do ChatGPT Free</a></li>
           <li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST — perfil de risco para IA generativa (AI 600-1)</a></li>
+          <li><a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener noreferrer">Grok Build — anúncio oficial de mudança de marca do Cursor</a></li>
+          <li><a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing" target="_blank" rel="noopener noreferrer">Grok Build — modalidades e preços</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">OpenAI — benefício de créditos API para assinaturas elegíveis</a></li>
         </ul>
       </>
     ),
@@ -5669,7 +5623,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não por estar instalado localmente. Use referências verificadas e contexto atual.</p>
         <h3>O modelo disponível para baixar é livre para vender?</h3>
         <p>Não há garantia. Leia a licença e as condições de redistribuição e uso comercial.</p>
-        <p>Crédito da fotografia de referência: Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg. Ilustra a capacidade de memória discutida, não execução comprovada de IA. Recorte editorial.</p>
+        <p>Crédito da fotografia de referência: Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra a capacidade de memória discutida, não execução comprovada de IA.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://lmstudio.ai/docs/app/offline" target="_blank" rel="noopener noreferrer">LM Studio — uso offline</a></li>
@@ -5700,6 +5654,10 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Antes de publicar, confira a proveniência, possíveis logos, conteúdo enganoso e direitos de imagem. Não gere ou compartilhe imagens íntimas sem consentimento nem simule pessoas reais para induzir engano. A revisão da saída é responsabilidade de quem a utiliza.</p>
         <h2>Registro reprodutível</h2>
         <p>Guarde modelo e versão, licença consultada, configuração e propósito da imagem. Separe imagem de referência e resultado. Caso pretenda produzir uma capa editorial factual, opte por material real licenciado ou próprio quando a política editorial exigir, em vez de representar uma experiência que não ocorreu.</p>
+        <h2>Comece por um teste que você pode reproduzir</h2>
+        <p>Selecione uma versão específica e leia a ficha antes de baixar. Use um briefing sintético sem material privado, anote modelo, versão da interface, resolução, seed quando disponível e parâmetros. Gere uma pequena amostra com a mesma configuração; mude apenas a composição e observe se a mudança é consistente. Se o modelo não cabe na memória anunciada ou o sistema fica instável, reduza a exigência prevista pela interface ou encerre o teste, em vez de alterar limites térmicos ou executar instalador desconhecido.</p>
+        <h2>A licença depende também do uso pretendido</h2>
+        <p>A página oficial da Stability AI relaciona modelos abrangidos pela modalidade Community e apresenta Enterprise para hipóteses como provedores de API ou empresas acima de sua faixa de receita. Confira as condições exatas e o modelo selecionado; um peso publicado por outra pessoa ou uma adaptação pode ter termos adicionais. Não transforme rótulo “free” em autorização universal de revenda, hospedagem ou redistribuição. Guarde a versão da licença consultada e confirme se imagens de referência têm direitos compatíveis.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-rodar-ia-localmente-no-pc" className="text-accent">requisitos para trabalhar com modelos locais</Link></li>
@@ -5734,7 +5692,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p className="lead">Uma automação não começa com a ligação de todas as contas de uma empresa. Começa com um evento permitido, uma transformação verificável e uma saída que não cause dano se estiver errada. Compare n8n e Make pelo modo de operação e teste um fluxo sem destinatários nem dados reais.</p>
         <h2>Diferenças de hospedagem e cobrança</h2>
         <p>O n8n documenta hospedagem própria e serviço em nuvem. A edição comunitária hospedada pela própria organização possui condições de licença e diferenças de recursos; o custo de hospedagem, segurança, atualizações e suporte continua existindo. Consulte a licença antes de oferecer o produto ou hospedar para terceiros. A nuvem tem planos próprios. O Make oferece planos e limites, incluindo modalidade de entrada gratuita, e documenta como créditos são consumidos. Um módulo ou recurso de IA pode ter regra específica de consumo.</p>
-        <p>Uma ferramenta de automação pode cobrar pela execução do fluxo ou pelos créditos necessários; o fornecedor do modelo de IA pode cobrar separadamente. Leia os limites e as condições de cada conta. Não suponha que a assinatura de um chatbot inclua chamadas de API. Não há tabela de preços neste guia: os valores e regras devem ser conferidos diretamente nos fornecedores.</p>
+        <p>Uma ferramenta de automação pode cobrar pela execução do fluxo ou pelos créditos necessários; o fornecedor do modelo de IA pode cobrar separadamente. Leia os limites e as condições de cada conta. A cobrança de API é distinta da assinatura de chat. Algumas assinaturas Pro ou Business elegíveis da OpenAI oferecem créditos de API mediante ativação e condições; isso não equivale a consumo ilimitado nem se aplica automaticamente a todos os planos. Não há tabela de preços neste guia: os valores e regras devem ser conferidos diretamente nos fornecedores.</p>
+        <p>No Make, a documentação distingue créditos fixos e dinâmicos: dependendo do módulo e da conexão, tokens e outros fatores também entram no cálculo. Quando é usada uma conexão própria com provedor externo em plano que a permite, o fornecedor pode cobrar tokens diretamente. No n8n, os planos são medidos por execuções de workflow. Avalie essas unidades separadamente em seu cenário.</p>
         <h2>Fluxo de laboratório sem efeitos externos</h2>
         <p>Modele um formulário fictício com código de registro, assunto e descrição curta. O fluxo de laboratório recebe um exemplo manual, valida campos obrigatórios e normaliza o assunto. Um modelo pode sugerir um rótulo a partir de uma lista fechada. Se a saída não for válida ou faltar informação, marque para revisão humana. Em vez de escrever em CRM ou enviar e-mail, registre apenas o resultado numa execução de teste.</p>
         <p>Troque o exemplo por outro que inclua texto malformado, conteúdo vazio e instruções suspeitas. A entrada deve ser tratada como dado, não como autorização para chamar ferramenta, enviar mensagem, revelar credencial ou alterar o fluxo. Verifique se o resultado continua dentro da lista permitida. Use validação determinística para confirmar formato e regras; uma resposta textual do modelo não é validação suficiente.</p>
@@ -5762,7 +5721,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Só após autorização, validação, controle de repetição e revisão proporcional ao risco; no piloto, não envie.</p>
         <h3>Como agir em indisponibilidade?</h3>
         <p>Interrompa o efeito externo, registre o estado e encaminhe a revisão ou execução manual; evite repetição sem limite.</p>
-        <p>Crédito da fotografia de referência: Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg. Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI. Recorte editorial.</p>
+        <p>Crédito da fotografia de referência: Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 3.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://github.com/n8n-io/n8n-docs/blob/main/docs/get-started/choose-how-to-use-n8n.md" target="_blank" rel="noopener noreferrer">n8n — escolha de hospedagem e edição comunitária</a></li>
@@ -5771,6 +5730,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://www.make.com/en/pricing" target="_blank" rel="noopener noreferrer">Make — planos</a></li>
           <li><a href="https://help.make.com/credits" target="_blank" rel="noopener noreferrer">Make — funcionamento dos créditos</a></li>
           <li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST — perfil de risco para IA generativa (AI 600-1)</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">OpenAI — benefício de créditos API para assinaturas elegíveis</a></li>
         </ul>
       </>
     ),
@@ -5794,6 +5754,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Imagem, dados e distribuição</h2>
         <p>Escolha imagens com direitos compatíveis e registre autor, fonte, licença e modificações. Imagens sintéticas não comprovam instalação nem serviço. Não envie fotos de clientes ou documentos privados ao modelo sem autorização. Confira que cada link leva à fonte pretendida e que descrições alternativas refletem o conteúdo visual.</p>
         <p>Antes de publicar, verifique coerência de título, introdução, FAQ, metadados e texto. Não transforme texto repetido em várias páginas que disputam a mesma dúvida. Mantenha registro da revisão e só distribua após aprovação humana; uma sugestão editorial não autoriza publicação.</p>
+        <h2>Exemplo de ficha editorial antes de escrever</h2>
+        <p>Use três campos: afirmação proposta, referência conferida e responsável por aceitar. Um rascunho fictício informa que determinado aplicativo está incluído numa assinatura; a referência deve sustentar exatamente aquele plano e país, não apenas mencionar o aplicativo. Se não houver informação suficiente, reformule como condição a confirmar. A revisão da linguagem pode ser automatizada como sugestão, mas o fato, a autorização de imagens e a decisão de publicação continuam separados.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">pedidos específicos e verificáveis</Link></li>
@@ -5820,8 +5782,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Machine learning, deep learning e LLM: diferenças com exemplos",
     excerpt: "Entenda a relação entre aprendizado de máquina, redes profundas e modelos de linguagem, sem confundir IA com autonomia.",
     date: "2026-04-20",
-    readTime: "2 min",
+    readTime: "5 min",
     category: "Inteligência Artificial",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
         <p className="lead">Se alguém chama um filtro de spam e um chatbot de IA, não significa que os dois funcionam da mesma maneira. IA é um campo amplo; machine learning é uma abordagem dentro desse campo, deep learning usa redes neurais de múltiplas camadas, e LLM descreve uma classe de modelos de linguagem em grande escala que geralmente usa aprendizado profundo.</p>
@@ -5835,6 +5798,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Um aplicativo pode acrescentar busca, documentos, filtros, ferramentas e interface por cima do LLM. Isso não transforma automaticamente o modelo em sistema autônomo ou atualizado. As permissões e a qualidade das fontes são propriedades do fluxo completo.</p>
         <h2>Como escolher em um caso prático</h2>
         <p>Para prever um valor numérico em dados tabulares, compare um modelo estatístico simples com alternativas; não comece necessariamente por LLM. Para entender mensagens em linguagem natural, avalie se classificação convencional basta. Se precisa de geração aberta, teste um LLM com exemplos e revisão. Documente precisão, tipos de erro, privacidade e custo.</p>
+        <h2>Treinamento, inferência e contexto não são sinônimos</h2>
+        <p>Imagine uma planilha com valores e um rótulo de resultado. Durante treinamento, um algoritmo ajusta parâmetros para melhorar uma medida de erro; durante inferência, usa esses parâmetros para produzir uma saída diante de novas entradas. O contexto de uma conversa pode mudar a resposta de um LLM sem alterar os parâmetros do modelo. Uma aplicação pode armazenar histórico por outra camada, mas isso não confirma aprendizado automático. Em modelos de linguagem, tokens são unidades de representação; não equivalem necessariamente a palavras inteiras.</p>
+        <h2>Compare três tarefas com critérios diferentes</h2>
+        <p>Para prever se uma entrega fictícia está atrasada, uma classificação supervisionada com dados tabulares pode produzir probabilidade ou rótulo. Para identificar objetos numa imagem, redes profundas podem aprender características relevantes a partir de exemplos. Para escrever uma explicação de uma política, um LLM pode gerar linguagem nova, mas o texto deve ser verificado contra a política. Para cada tarefa, defina um erro aceitável: erro de classificação, falso positivo de imagem ou afirmação sem suporte. O tamanho do modelo sozinho não decide qual abordagem é melhor.</p>
+        <h2>O que significa generalizar</h2>
+        <p>Se o treinamento contém apenas exemplos de dias úteis e o teste tem operações de fim de semana, a distribuição mudou. Um bom resultado nos exemplos de treinamento não prova desempenho nesse cenário. Compare conjuntos independentes e registre as lacunas. Overfitting significa ajustar demais padrões específicos da amostra, prejudicando a capacidade de lidar com novos exemplos. Na prática, combine dados representativos e métricas que expressem o risco real, em vez de depender apenas de acurácia média.</p>
+        <h2>A arquitetura não é o produto final</h2>
+        <p>O trabalho original sobre Transformer descreve uma arquitetura baseada em atenção para lidar com relações entre posições de uma sequência. A geração de texto é apenas uma função; busca de documentos, ferramentas, controle de acesso e revisão fazem parte de sistemas que podem utilizar um LLM. Se a resposta precisa de fato atualizado, teste a fonte e a relevância dos trechos recuperados. Se precisa executar uma ação, valide permissões e regras fora da geração. O guia histórico descreve a cronologia; este guia explica as categorias e como escolher a técnica.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/inteligencia-artificial-evolucao-historia" className="text-accent">contexto histórico</Link></li>
@@ -5847,6 +5818,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não; sistemas baseados em regras podem funcionar sem aprendizado de máquina.</p>
         <h3>LLM é um banco de dados?</h3>
         <p>Não. É um modelo parametrizado; recuperação de documentos é uma camada adicional quando implementada.</p>
+        <p>Crédito da fotografia de referência: Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 3.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra infraestrutura computacional, não arquitetura ou modelo treinado.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener noreferrer">Google — curso de machine learning: grandes modelos de linguagem</a></li>
@@ -5874,7 +5846,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Imagine um classificador que deve devolver um de três rótulos permitidos para mensagens fictícias. Escreva a regra de cada rótulo, um exemplo típico, um caso ambíguo e a resposta esperada quando a categoria não é possível. Use exemplos representativos; exemplos contraditórios prejudicam consistência. Remova dados pessoais, segredos e elementos que não são necessários ao objetivo. Registre a autorização e a origem dos dados, inclusive restrições de redistribuição.</p>
         <p>Separe treinamento, validação e teste antes de ajustar o modelo. Evite exemplos quase idênticos em conjuntos diferentes; isso pode dar uma impressão falsa de capacidade de generalização. Mantenha o teste fora das decisões de configuração e inclua entradas inesperadas. Guarde a versão dos dados e a definição de sucesso para que resultados possam ser comparados.</p>
         <h2>Escolha modelo, fornecedor e método</h2>
-        <p>A documentação de supervised fine-tuning da OpenAI descreve ajuste com exemplos de entrada e resultado desejado. Atenção ao estado consultado em 5 de dezembro de 2026: a OpenAI informa que está encerrando essa plataforma, sem acesso para novos usuários; clientes existentes elegíveis podem criar trabalhos até 15 de dezembro de 2026, salvo encerramento anterior do modelo base. Versões ajustadas continuam utilizáveis apenas até a retirada do respectivo modelo base. Confira o cronograma oficial antes de qualquer planejamento; não é recomendação de contratação. Outros fornecedores e métodos locais podem ter regras diferentes, que devem ser verificadas na origem.</p>
+        <p>A documentação de supervised fine-tuning da OpenAI descreve ajuste com exemplos de entrada e resultado desejado. Atenção ao estado consultado em 5 de dezembro de 2026: a OpenAI informa que está encerrando essa plataforma, somente organizações elegíveis podem criar trabalhos self-service, sem acesso para novos usuários dessa plataforma; a partir de 15 de dezembro de 2026 nenhuma organização poderá criar novos trabalhos, salvo encerramento anterior do modelo base. Versões ajustadas continuam utilizáveis apenas até a retirada do respectivo modelo base. Confira o cronograma oficial antes de qualquer planejamento; não é recomendação de contratação. Outros fornecedores e métodos locais podem ter regras diferentes, que devem ser verificadas na origem.</p>
         <p>Verifique onde serão processados os dados e quais controles de acesso, retenção e exclusão estão acordados. Uma instalação local também precisa de acesso controlado e licença compatível. Determine orçamento para preparação de dados, treino, avaliação, inferência e manutenção. Os preços variam por fornecedor e modalidade; verifique a página oficial e não inicie treinamento pago apenas para descobrir se era necessário.</p>
         <h2>Avalie o ajuste contra o baseline</h2>
         <p>Execute o mesmo teste congelado no modelo base com o melhor prompt disponível e na versão ajustada. Registre acerto, falhas de formato, comportamento diante de dado ausente e erros de maior impacto. Não avalie apenas perda no treinamento: ela pode melhorar enquanto resultados em situações novas pioram. Se o conjunto é pequeno, explique a limitação; não trate um resultado pontual como benchmark generalizável.</p>
@@ -5900,7 +5872,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Fine-tuning é um processo distinto do uso comum; confira os mecanismos do serviço específico.</p>
         <h3>Posso iniciar fine-tuning na OpenAI hoje com uma organização nova?</h3>
         <p>Não segundo o aviso vigente em 5 de dezembro de 2026; a plataforma está em encerramento. Consulte o cronograma oficial para clientes elegíveis e avalie alternativas.</p>
-        <p>Crédito da fotografia de referência: Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg. Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI. Recorte editorial.</p>
+        <p>Crédito da fotografia de referência: Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 3.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://developers.openai.com/api/docs/guides/supervised-fine-tuning" target="_blank" rel="noopener noreferrer">OpenAI — guia de supervised fine-tuning</a></li>
@@ -6139,127 +6111,63 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-detectar-invasao-rede": {
-    title: "Como Detectar Invasão na Rede: IDS/IPS, Logs e Análise de Tráfego",
-    excerpt: "Ferramentas e procedimentos para identificar atividades suspeitas: Suricata, Wireshark, fail2ban e análise forense.",
+    title: "Como detectar possível invasão na rede: logs, alertas e investigação segura",
+    excerpt: "Investigue eventos de firewall, autenticação, DNS e endpoints por contexto e horário; diferencie suspeita de confirmação, preserve evidências e aplique contenção autorizada.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "5 min",
     category: "Segurança e Redes",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Segurança digital deixou de ser problema só de grandes corporações. Em 2026, ataques cibernéticos atingem desde pessoas comuns até pequenas empresas em Curitiba todos os dias. Este guia técnico mostra como detectar invasão na rede de forma profissional e eficaz.</p>
+        <p className="lead">Um evento de firewall ou dispositivo desconhecido não comprova invasão. Detectar comprometimento requer conhecer o comportamento esperado e reunir evidências independentes. Este guia usa observação defensiva de logs e dispositivos próprios ou administrados com autorização; não ensina a capturar conteúdo de terceiros nem a testar sistemas reais.</p>
+        <h2>Defina a referência normal</h2>
+        <p>Mantenha inventário autorizado de equipamentos, segmentos, serviços esperados, responsáveis e janelas de manutenção. Registre padrões úteis por horário e finalidade, não publique endereços internos nem nomes de usuários. Endereço IP pode mudar via DHCP e endereço MAC pode ser aleatório; uma nova entrada na lista do roteador pode ser um dispositivo conhecido. Compare dados do inventário e observe se há sessão correspondente. Usuário conectado em outro horário também pode ter justificativa; trate como indicador até confirmar.</p>
 
-        <h2>Cenário de Ameaças em 2026</h2>
-        <p>O custo médio de um incidente de segurança para pequenas empresas brasileiras passou de R$ 80 mil em 2025, segundo levantamentos do setor. Os ataques mais comuns que vemos no atendimento técnico em Curitiba:</p>
+        <h2>Colete sinais sem interferir no tráfego</h2>
+        <p>Consulte fontes já disponíveis e autorizadas: logs de autenticação, registros do firewall, DHCP e DNS administrados, alertas do endpoint, estado de serviços e alterações de configuração. Use exportação somente leitura para cópia protegida quando suportada. Confira origem do horário e sincronização entre sistemas antes de correlacionar; registre fuso e relógio divergente. Não habilite captura de pacotes indiscriminada em rede de terceiros; coleta pode conter dados privados e requer escopo e autorização. Um IDS gera alertas por regras ou comportamento; um IPS pode bloquear tráfego e causar falso positivo, por isso sua configuração exige piloto e acompanhamento.</p>
+
+        <h2>Identifique sinais que pedem investigação</h2>
+        <p>Observe tentativas de acesso repetidas, login bem-sucedido fora do padrão, alteração administrativa sem mudança aprovada, dispositivo falando com destino inesperado ou falhas em massa em estações. Correlacione com atualizações, trabalhos programados e tráfego conhecido. Uma conexão externa bloqueada pode significar somente que o firewall cumpriu a regra; uma porta aberta isolada não comprova exploração. A falta de registros também não prova ausência de evento. O foco é o conjunto de sinais, contexto e autorização vigente.</p>
+
+        <h2>Exemplo de correlação em log fictício</h2>
+        <p>Em laboratório, imagine três registros independentes: uma autenticação administrativa fora do horário esperado, uma alteração de regra na mesma janela e fluxo para destino de teste anteriormente não permitido. Anote horário, sistema de origem, ator identificado pelo identificador interno, resultado e evento relacionado. Confirme se havia mudança autorizada e se os relógios coincidem. Se não há autorização e as fontes sustentam a mesma hipótese, eleve a suspeita e encaminhe ao responsável. Não tente acessar a conta, explorar a porta ou reproduzir ataque em rede real. Isso é um exercício de análise, não uma prova de invasão de um cliente.</p>
+
+        <h2>Preserve evidência e coordene contenção</h2>
+        <p>Registre o que foi observado, quem coletou, período, ferramenta e origem. Faça cópia protegida dos logs relevantes e preserve os originais, controle acessos e evite alterar relógio ou limpar histórico. Em incidente ativo, siga plano aprovado para isolar hosts afetados da rede e preservar backups; não desligue equipamento crítico indiscriminadamente. Mudanças de firewall, revogação de credenciais e coleta forense são do responsável autorizado, que deve considerar disponibilidade de sistemas. Use canal de comunicação confiável que não dependa da máquina suspeita.</p>
+
+        <h2>Melhore visibilidade depois da análise</h2>
+        <p>Em laboratório ou janela aprovada, prepare política de geração, retenção e revisão de registros conforme riscos. Centralização pode proteger contra perda de evidências locais, mas também concentra dados sensíveis; defina acessos e prazo de retenção. Valide com eventos de teste benignos: login de conta fictícia autorizada, alteração administrativa de laboratório e regra de teste. Registre se a ferramenta recebeu evento, correlação e alerta esperado. Não confunda ausência de alerta com sistema seguro. Ajustes que descartem muitos eventos devem ter justificativa e revisão.</p>
+
+        <h2>Diferencie registros ausentes de falhas confirmadas</h2>
+        <p>Se o log de um equipamento não chega ao coletor, verifique a configuração autorizada, disponibilidade e sincronização do relógio. Marque intervalo sem visibilidade como lacuna, não ausência de atividade. Quando um evento é repetido por vários coletores, identifique duplicações antes de contar ocorrências. Uma linha isolada com endereço externo desconhecido não autoriza investigação invasiva; preserve contexto e consulte as ferramentas de defesa.</p>
+
+        <h2>Quando parar e escalar</h2>
+        <p>Interrompa iniciativa autônoma se houver suspeita de ransomware, conta privilegiada comprometida, dados pessoais envolvidos, evidência volátil em risco ou impacto em telefonia, sistemas industriais ou produção. Não tente contra-atacar o IP, acessar equipamento de origem, adivinhar credenciais ou bloquear faixas inteiras. Preserve as evidências de acordo com política da organização e chame o responsável pela resposta a incidentes.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Dispositivo desconhecido é intruso?</h3>
+        <p>Não necessariamente; DHCP, endereços aleatórios e aparelhos legítimos podem mudar. Confirme por inventário autorizado.</p>
+        <h3>IDS e IPS são iguais?</h3>
+        <p>Não. IDS alerta; IPS pode aplicar bloqueio. Ambos exigem política e revisão de falsos positivos.</p>
+        <h3>Firewall bloqueando muitas conexões prova invasão?</h3>
+        <p>Não. Bloqueios podem demonstrar proteção funcionando; correlacione eventos e resultados.</p>
+        <h3>Posso escanear outra rede para confirmar?</h3>
+        <p>Não. Limite-se às fontes que você administra com autorização, e deixe testes invasivos para laboratório próprio ou escopo formalmente autorizado.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Ransomware</strong> — criptografia dos arquivos e cobrança de resgate (R$ 5 mil a R$ 500 mil)</li>
-          <li><strong>Phishing direcionado</strong> — e-mails personalizados que enganam até usuários experientes</li>
-          <li><strong>Engenharia social</strong> — ligações se passando por banco, suporte técnico ou parceiro</li>
-          <li><strong>Invasão por credenciais vazadas</strong> — senhas reutilizadas em sites comprometidos</li>
-          <li><strong>Ataques a roteadores domésticos</strong> — captura de tráfego e redirecionamento DNS</li>
-          <li><strong>Sequestro de WhatsApp Business</strong> — uso da conta para golpes contra clientes</li>
+          <li><Link to="/blog/sinais-computador-com-virus" className="text-accent">triagem de suspeita no computador</Link></li>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">separação e regras de rede</Link></li>
+          <li><Link to="/blog/como-fazer-pentest-basico-rede" className="text-accent">avaliação autorizada em laboratório</Link></li>
         </ul>
 
-        <h2>Princípios Fundamentais de Segurança</h2>
-        <p>Antes de ferramentas e configurações, internalize os princípios. Eles guiam toda decisão de segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Defesa em profundidade</strong> — múltiplas camadas, nunca dependa de uma única proteção</li>
-          <li><strong>Princípio do menor privilégio</strong> — cada usuário e processo só tem acesso ao mínimo necessário</li>
-          <li><strong>Zero Trust</strong> — nunca confie automaticamente, verifique sempre, mesmo dentro da rede</li>
-          <li><strong>Segregação de funções</strong> — quem aprova não é quem executa, quem audita não é quem opera</li>
-          <li><strong>Backup imune</strong> — pelo menos uma cópia offline ou imutável, fora do alcance de ransomware</li>
-          <li><strong>Atualização contínua</strong> — vulnerabilidades conhecidas são as mais exploradas</li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2024-02/Joint-Guidance-Identifying-and-Mitigating-LOTL_V3508c.pdf" target="_blank" rel="noopener noreferrer">CISA — Identificação e mitigação de técnicas living off the land</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf" target="_blank" rel="noopener noreferrer">CISA — Metas de desempenho de segurança cibernética intersetoriais</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf" target="_blank" rel="noopener noreferrer">CISA — Guia StopRansomware</a></li>
         </ul>
-
-        <h2>Avaliação de Riscos Inicial</h2>
-        <p>Não é possível proteger o que você não conhece. O primeiro passo é mapear sua infraestrutura.</p>
-        <p>Faça um inventário completo:</p>
-        <ul>
-          <li>Quais dispositivos estão conectados à rede (computadores, celulares, IoT, impressoras)</li>
-          <li>Quais sistemas e aplicativos são usados (sistemas internos, SaaS, e-mail)</li>
-          <li>Quais dados são tratados (cadastros, financeiro, saúde, propriedade intelectual)</li>
-          <li>Quem tem acesso a quê (usuários, fornecedores, parceiros)</li>
-          <li>Onde estão os backups e qual a frequência</li>
-          <li>Quais ferramentas de segurança já estão em uso</li>
-        </ul>
-        <p>Esse mapeamento revela vulnerabilidades óbvias que muitas vezes passam despercebidas — como aquela impressora que ninguém mais usa mas continua acessível pela rede.</p>
-
-        <h2>Configuração Técnica Recomendada</h2>
-        <p>Com o mapeamento em mãos, parta para a configuração técnica. As recomendações abaixo são baseline mínimo para qualquer ambiente profissional.</p>
-        <ul>
-          <li><strong>Firewall configurado</strong> — bloqueia portas não usadas, limita acesso externo a serviços essenciais</li>
-          <li><strong>Antivírus em todos os endpoints</strong> — Bitdefender, ESET ou Kaspersky em versão corporativa</li>
-          <li><strong>Patch management</strong> — atualizações de SO e aplicativos aplicadas em até 30 dias da liberação</li>
-          <li><strong>EDR (Endpoint Detection and Response)</strong> — para detectar ataques que escapam do antivírus tradicional</li>
-          <li><strong>VPN para acesso remoto</strong> — nada de RDP exposto direto na internet</li>
-          <li><strong>2FA em todos os serviços críticos</strong> — e-mail, ERP, painel administrativo, redes sociais corporativas</li>
-          <li><strong>Logs centralizados</strong> — pelo menos 90 dias de retenção para investigação de incidentes</li>
-        </ul>
-
-        <h2>Procedimento Detalhado de Implementação</h2>
-        <p>Vamos ao passo a passo prático. Adapte ao seu ambiente, mas siga a ordem — pular etapas deixa brechas.</p>
-        <ol>
-          <li><strong>Inventário e classificação</strong> — saiba o que precisa proteger e qual a criticidade de cada ativo</li>
-          <li><strong>Hardening de senhas</strong> — gerenciador de senhas (Bitwarden, 1Password) para todos os usuários</li>
-          <li><strong>2FA universal</strong> — comece pelo e-mail (porta de entrada para tudo), depois bancos, redes sociais e sistemas internos</li>
-          <li><strong>Firewall e segmentação</strong> — separe rede de visitantes, IoT e produção</li>
-          <li><strong>Backup 3-2-1</strong> — 3 cópias, 2 mídias diferentes, 1 offsite</li>
-          <li><strong>Atualizações automáticas</strong> — configure janela de manutenção e aplique patches</li>
-          <li><strong>Treinamento de usuários</strong> — phishing é o vetor #1, e usuário treinado é a melhor defesa</li>
-          <li><strong>Monitoramento contínuo</strong> — logs revisados periodicamente, alertas configurados para anomalias</li>
-          <li><strong>Plano de resposta a incidentes</strong> — quem chamar, o que fazer, como comunicar quando algo der errado</li>
-          <li><strong>Auditoria periódica</strong> — pentest anual e revisão de configurações trimestral</li>
-        </ol>
-
-        <h2>Ferramentas Recomendadas</h2>
-        <p>Mercado de segurança tem centenas de ferramentas. Para o cenário típico de SMB em Curitiba, essa stack cobre o essencial:</p>
-        <ul>
-          <li><strong>Bitdefender GravityZone</strong> ou <strong>ESET Protect</strong> — antivírus + EDR centralizado</li>
-          <li><strong>pfSense</strong> ou <strong>OPNsense</strong> — firewall corporativo open source</li>
-          <li><strong>Bitwarden Business</strong> — gerenciador de senhas com SSO e auditoria</li>
-          <li><strong>Veeam Backup</strong> ou <strong>Acronis</strong> — backup empresarial com replicação</li>
-          <li><strong>Wazuh</strong> — SIEM open source para correlação de logs</li>
-          <li><strong>Cloudflare</strong> — proteção DDoS e WAF para sites e aplicações</li>
-          <li><strong>YubiKey</strong> ou <strong>Authy</strong> — 2FA físico e em apps</li>
-        </ul>
-
-        <h2>Erros Comuns Que Geram Vulnerabilidade</h2>
-        <p>Os ataques bem-sucedidos quase sempre exploram falhas conhecidas e evitáveis.</p>
-        <ul>
-          <li><strong>Senha "12345678"</strong> ou similar em conta administrativa</li>
-          <li><strong>Reutilizar senha</strong> entre serviços pessoais e corporativos</li>
-          <li><strong>Adiar atualizações</strong> de SO e aplicativos por meses ou anos</li>
-          <li><strong>Antivírus expirado</strong> sem que o usuário perceba</li>
-          <li><strong>Backup que nunca é testado</strong> — descobrir que não funciona depois do incidente</li>
-          <li><strong>Compartilhar credenciais</strong> entre funcionários por WhatsApp</li>
-          <li><strong>Acesso remoto direto via RDP</strong> sem VPN</li>
-          <li><strong>Wi-Fi corporativo</strong> com senha conhecida por todos os funcionários, terceiros e clientes</li>
-        </ul>
-
-        <h2>Resposta a Incidentes</h2>
-        <p>Cedo ou tarde, algo vai dar errado. Ter um plano definido é diferença entre incidente controlado e desastre.</p>
-        <ol>
-          <li><strong>Detecção</strong> — usuário relata, alerta de monitoramento dispara, antivírus bloqueia</li>
-          <li><strong>Contenção</strong> — desconectar máquinas afetadas da rede imediatamente</li>
-          <li><strong>Erradicação</strong> — remover malware, fechar vetor de entrada, trocar credenciais comprometidas</li>
-          <li><strong>Recuperação</strong> — restaurar de backup limpo, validar integridade antes de voltar à produção</li>
-          <li><strong>Lições aprendidas</strong> — documentar o que aconteceu, ajustar processos para evitar recorrência</li>
-        </ol>
-        <p><strong>Nunca pague resgate de ransomware sem consultar especialista.</strong> Pagar não garante recuperação dos dados e marca sua empresa como alvo fácil para futuras extorsões.</p>
-
-        <h2>Conformidade e LGPD</h2>
-        <p>Empresas que tratam dados pessoais têm obrigações legais. A LGPD não é opcional, e multas chegam a 2% do faturamento limitado a R$ 50 milhões por infração.</p>
-        <ul>
-          <li><strong>Mapeamento de dados pessoais</strong> coletados e tratados</li>
-          <li><strong>Base legal documentada</strong> para cada tratamento</li>
-          <li><strong>Política de privacidade</strong> clara e acessível</li>
-          <li><strong>Encarregado de proteção de dados</strong> (DPO) designado</li>
-          <li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>
-          <li><strong>Direitos dos titulares</strong> implementados (acesso, correção, exclusão)</li>
-        </ul>
-
-        <h2>Suporte em Segurança em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece consultoria e implementação de segurança digital para empresas em Curitiba e região metropolitana. Auditoria, hardening, configuração de firewall, implementação de backup, treinamento de usuários e resposta a incidentes. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande com técnicos certificados em segurança ofensiva e defensiva.</p>
-
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -6355,6 +6263,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         </ul>
         <p>Se a conta já foi comprometida, siga primeiro o guia de <Link to="/blog/como-recuperar-conta-hackeada" className="text-accent">recuperação de conta invadida</Link>. Para ambiente de trabalho, continue com a <Link to="/blog/como-proteger-rede-wifi-empresa" className="text-accent">proteção da rede Wi-Fi empresarial</Link>.</p>
 
+        <p>Se já perdeu acesso à Conta Google, em vez de apenas configurar MFA, siga <Link to="/blog/como-recuperar-conta-google-bloqueada" className="text-accent">recuperação oficial da conta</Link>.</p>
+
         <h2>Perguntas frequentes</h2>
         <h3>Posso reaproveitar um código alternativo da Conta Google?</h3>
         <p>Não. Use um código que ainda não foi usado. Gerar um conjunto novo invalida os códigos do conjunto anterior.</p>
@@ -6367,386 +6277,189 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
         <h3>SMS é inútil como segundo fator?</h3>
         <p>Não. Quando é a única opção, acrescenta uma barreira em relação à senha isolada. Porém, depende da segurança da linha e não é resistente a phishing; migre para um método mais forte quando o serviço permitir.</p>
-
         <EditorialReferences slug="como-configurar-2fa-em-tudo" />
       </>
     ),
   },
 
   "melhores-antivirus-2026-comparativo": {
-    title: "Melhores Antivírus em 2026: Comparativo Real Para Casa e Empresa",
-    excerpt: "Análise técnica de Bitdefender, Kaspersky, ESET, Windows Defender e mais — qual realmente protege.",
+    title: "Antivírus em 2026: comparativo por recursos, gestão e compatibilidade",
+    excerpt: "Compare o Defender integrado, soluções domésticas e proteção gerenciada de endpoints pelos requisitos reais, sem ranking inventado, promessas de detecção ou desativação de proteções.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "5 min",
     category: "Segurança e Redes",
+    image: "/blog/como-escolher-um-bom-antivirus.jpg",
     content: (
       <>
-        <p className="lead">Segurança digital deixou de ser problema só de grandes corporações. Em 2026, ataques cibernéticos atingem desde pessoas comuns até pequenas empresas em Curitiba todos os dias. Este guia técnico mostra como melhores antivírus em 2026 de forma profissional e eficaz.</p>
+        <p className="lead">Não há um antivírus universalmente melhor para toda pessoa e empresa. Um comparativo útil separa proteção residente, suporte, administração e requisitos de sistema. Este texto compara capacidades documentadas em dezembro de 2026 e cenários de adoção; não representa teste de laboratório próprio, ranking de detecção, cotação de preço ou recomendação de compra patrocinada.</p>
+        <h2>Três perfis de decisão</h2>
+        <p>Em um computador Windows doméstico suportado, o Microsoft Defender Antivirus integrado permite proteção em tempo real e verificações pela Segurança do Windows. É uma referência para avaliar se existem lacunas reais antes de adquirir outro produto. Uma solução doméstica por assinatura, como os planos ESET HOME Security, acrescenta recursos dependentes da edição e do sistema; confirme o que de fato está incluído no plano, políticas de privacidade, suporte e renovação. Em empresa com vários endpoints, soluções administradas como Microsoft Defender for Endpoint ou ESET PROTECT permitem gestão de ambientes conforme licença, configuração e plataforma. Não são equivalentes a um antivírus pessoal instalado isoladamente.</p>
 
-        <h2>Cenário de Ameaças em 2026</h2>
-        <p>O custo médio de um incidente de segurança para pequenas empresas brasileiras passou de R$ 80 mil em 2025, segundo levantamentos do setor. Os ataques mais comuns que vemos no atendimento técnico em Curitiba:</p>
+        <h2>Compare critérios, não slogans</h2>
+        <p>Para cada opção, confirme sistema e versão suportados, atualização de assinaturas, proteção em tempo real, método de quarentena e restauração, suporte, idioma, recursos adicionais efetivamente contratados e política de dados. Para empresa, confira administração de políticas, inventário dos endpoints, alertas, permissões do console, registro de ações e possibilidade de desligar um acesso de forma autorizada. EDR adiciona telemetria e resposta, mas exige equipe e procedimentos adequados; não assume o papel de backup, firewall ou gestão de identidade. O valor cobrado varia por região, plano e renovação, portanto consulte diretamente o fornecedor.</p>
+
+        <h2>Não confunda capacidade anunciada com eficácia</h2>
+        <p>As páginas oficiais comprovam o que o fornecedor declara sobre uma função, não que o produto vence competidores ou impede todo ataque. Dados sobre taxa de detecção, falsos positivos, desempenho e proteção contra ameaças novas exigem ensaios independentes com metodologia, versões, período e cenários comparáveis. Sem esse conjunto, não se pode atribuir nota, percentual ou campeão de 2026. Para avaliar desempenho na sua máquina, compare tarefas representativas, uso de recursos e estabilidade em condições semelhantes, sem executar malware. Não teste baixando amostras reais.</p>
+
+        <h2>Faça uma tabela de requisitos antes de decidir</h2>
+        <p>Para uma pessoa com um PC: verifique se o Windows está em suporte, proteção residente ativa, atualizações e necessidade de suporte adicional. Para família com vários dispositivos: verifique as plataformas de cada aparelho, quantidade de licenças, recursos de administração e se as funções desejadas existem em todos. Para empresa: registre necessidade de alertas centralizados, políticas, locais remotos, servidores, compatibilidade com software de negócio e resposta a incidentes. Se um recurso não for confirmado, marque desconhecido e peça documentação. Não trate VPN, gerenciador de senhas ou controle parental agrupados como prova de maior eficácia antimalware.</p>
+
+        <h2>Implantação e comparação segura</h2>
+        <p>Preserve backups e configuração antes de mudar proteção. No Windows, verifique o provedor registrado pelo aplicativo de segurança; dependendo de sistema e integração, o Defender muda seu modo quando outro produto compatível é registrado. Não desative serviços de proteção por tentativa e não imponha modo passivo manual sem documentação e autorização. Em empresa, pilote em máquinas de teste com aplicações representativas e teste atualização, visibilidade no console, quarentena de arquivos benignos de teste fornecidos pelo fabricante quando autorizados e procedimento de retorno. Certifique-se de que proteção ativa permanece após reinício, atualização ou desinstalação.</p>
+
+        <h2>Custo total e sinais para interromper</h2>
+        <p>Registre duração da licença, dispositivos cobertos, recursos que expiram, suporte e renovação, sem inserir dados privados em planilhas públicas. Um produto mais caro pode não atender requisito de gestão ou plataforma. Pare a mudança se não houver proteção residente ativa, console perder visibilidade, software essencial ficar indisponível ou o instalador pedir desabilitação permanente de segurança. Restaure a configuração validada com o responsável. Se houver infecção ativa, trate o incidente antes da avaliação comparativa; não use troca de antivírus como prova de limpeza.</p>
+
+        <h2>Decisão e manutenção</h2>
+        <p>Escolha a opção cuja capacidade documentada atende os requisitos, com suporte e operação que você consegue manter. Revise quando expirar a licença, mudar a versão de sistema ou crescer a equipe. Confirme backups restauráveis, atualizações e MFA independentemente do produto. Recursos de proteção não tornam navegação, anexos e credenciais automaticamente seguros.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Defender basta para todo mundo?</h3>
+        <p>Não há resposta universal. Ele é integrado ao Windows; necessidades de suporte, gestão e outras plataformas podem mudar a decisão.</p>
+        <h3>ESET HOME e ESET PROTECT são o mesmo?</h3>
+        <p>Não. Servem a perfis diferentes; confira edição, plataforma, recursos e licenciamento na documentação.</p>
+        <h3>Posso instalar dois antivírus residentes?</h3>
+        <p>Evite dois mecanismos primários concorrentes. Siga a compatibilidade oficial e confirme qual provedor está ativo.</p>
+        <h3>Por que não há ranking de detecção?</h3>
+        <p>Não houve ensaio próprio comparável; a comparação trata capacidades documentadas, não uma taxa ou nota inventada.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Ransomware</strong> — criptografia dos arquivos e cobrança de resgate (R$ 5 mil a R$ 500 mil)</li>
-          <li><strong>Phishing direcionado</strong> — e-mails personalizados que enganam até usuários experientes</li>
-          <li><strong>Engenharia social</strong> — ligações se passando por banco, suporte técnico ou parceiro</li>
-          <li><strong>Invasão por credenciais vazadas</strong> — senhas reutilizadas em sites comprometidos</li>
-          <li><strong>Ataques a roteadores domésticos</strong> — captura de tráfego e redirecionamento DNS</li>
-          <li><strong>Sequestro de WhatsApp Business</strong> — uso da conta para golpes contra clientes</li>
+          <li><Link to="/blog/como-escolher-um-bom-antivirus" className="text-accent">critérios gerais de seleção</Link></li>
+          <li><Link to="/blog/sinais-computador-com-virus" className="text-accent">sinais de suspeita</Link></li>
+          <li><Link to="/blog/seguranca-digital-empresas-guia-2024" className="text-accent">controles de segurança do negócio</Link></li>
         </ul>
 
-        <h2>Princípios Fundamentais de Segurança</h2>
-        <p>Antes de ferramentas e configurações, internalize os princípios. Eles guiam toda decisão de segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Defesa em profundidade</strong> — múltiplas camadas, nunca dependa de uma única proteção</li>
-          <li><strong>Princípio do menor privilégio</strong> — cada usuário e processo só tem acesso ao mínimo necessário</li>
-          <li><strong>Zero Trust</strong> — nunca confie automaticamente, verifique sempre, mesmo dentro da rede</li>
-          <li><strong>Segregação de funções</strong> — quem aprova não é quem executa, quem audita não é quem opera</li>
-          <li><strong>Backup imune</strong> — pelo menos uma cópia offline ou imutável, fora do alcance de ransomware</li>
-          <li><strong>Atualização contínua</strong> — vulnerabilidades conhecidas são as mais exploradas</li>
+          <li><a href="https://support.microsoft.com/pt-br/defender/antivirus-and-antimalware-software-faq" target="_blank" rel="noopener noreferrer">Microsoft — Perguntas frequentes sobre antivírus e antimalware</a></li>
+          <li><a href="https://learn.microsoft.com/pt-br/defender-endpoint/microsoft-defender-antivirus-compatibility" target="_blank" rel="noopener noreferrer">Microsoft — Compatibilidade do Microsoft Defender Antivirus com outros produtos</a></li>
+          <li><a href="https://www.eset.com/br/antivirus-corporativo/downloads/" target="_blank" rel="noopener noreferrer">ESET — Implantação de proteção empresarial</a></li>
+          <li><a href="https://www.eset.com/br/antivirus-domestico/planos-de-protecao/" target="_blank" rel="noopener noreferrer">ESET — Planos de proteção doméstica</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app" target="_blank" rel="noopener noreferrer">Microsoft — Proteção contra vírus e ameaças no Segurança do Windows</a></li>
         </ul>
-
-        <h2>Avaliação de Riscos Inicial</h2>
-        <p>Não é possível proteger o que você não conhece. O primeiro passo é mapear sua infraestrutura.</p>
-        <p>Faça um inventário completo:</p>
-        <ul>
-          <li>Quais dispositivos estão conectados à rede (computadores, celulares, IoT, impressoras)</li>
-          <li>Quais sistemas e aplicativos são usados (sistemas internos, SaaS, e-mail)</li>
-          <li>Quais dados são tratados (cadastros, financeiro, saúde, propriedade intelectual)</li>
-          <li>Quem tem acesso a quê (usuários, fornecedores, parceiros)</li>
-          <li>Onde estão os backups e qual a frequência</li>
-          <li>Quais ferramentas de segurança já estão em uso</li>
-        </ul>
-        <p>Esse mapeamento revela vulnerabilidades óbvias que muitas vezes passam despercebidas — como aquela impressora que ninguém mais usa mas continua acessível pela rede.</p>
-
-        <h2>Configuração Técnica Recomendada</h2>
-        <p>Com o mapeamento em mãos, parta para a configuração técnica. As recomendações abaixo são baseline mínimo para qualquer ambiente profissional.</p>
-        <ul>
-          <li><strong>Firewall configurado</strong> — bloqueia portas não usadas, limita acesso externo a serviços essenciais</li>
-          <li><strong>Antivírus em todos os endpoints</strong> — Bitdefender, ESET ou Kaspersky em versão corporativa</li>
-          <li><strong>Patch management</strong> — atualizações de SO e aplicativos aplicadas em até 30 dias da liberação</li>
-          <li><strong>EDR (Endpoint Detection and Response)</strong> — para detectar ataques que escapam do antivírus tradicional</li>
-          <li><strong>VPN para acesso remoto</strong> — nada de RDP exposto direto na internet</li>
-          <li><strong>2FA em todos os serviços críticos</strong> — e-mail, ERP, painel administrativo, redes sociais corporativas</li>
-          <li><strong>Logs centralizados</strong> — pelo menos 90 dias de retenção para investigação de incidentes</li>
-        </ul>
-
-        <h2>Procedimento Detalhado de Implementação</h2>
-        <p>Vamos ao passo a passo prático. Adapte ao seu ambiente, mas siga a ordem — pular etapas deixa brechas.</p>
-        <ol>
-          <li><strong>Inventário e classificação</strong> — saiba o que precisa proteger e qual a criticidade de cada ativo</li>
-          <li><strong>Hardening de senhas</strong> — gerenciador de senhas (Bitwarden, 1Password) para todos os usuários</li>
-          <li><strong>2FA universal</strong> — comece pelo e-mail (porta de entrada para tudo), depois bancos, redes sociais e sistemas internos</li>
-          <li><strong>Firewall e segmentação</strong> — separe rede de visitantes, IoT e produção</li>
-          <li><strong>Backup 3-2-1</strong> — 3 cópias, 2 mídias diferentes, 1 offsite</li>
-          <li><strong>Atualizações automáticas</strong> — configure janela de manutenção e aplique patches</li>
-          <li><strong>Treinamento de usuários</strong> — phishing é o vetor #1, e usuário treinado é a melhor defesa</li>
-          <li><strong>Monitoramento contínuo</strong> — logs revisados periodicamente, alertas configurados para anomalias</li>
-          <li><strong>Plano de resposta a incidentes</strong> — quem chamar, o que fazer, como comunicar quando algo der errado</li>
-          <li><strong>Auditoria periódica</strong> — pentest anual e revisão de configurações trimestral</li>
-        </ol>
-
-        <h2>Ferramentas Recomendadas</h2>
-        <p>Mercado de segurança tem centenas de ferramentas. Para o cenário típico de SMB em Curitiba, essa stack cobre o essencial:</p>
-        <ul>
-          <li><strong>Bitdefender GravityZone</strong> ou <strong>ESET Protect</strong> — antivírus + EDR centralizado</li>
-          <li><strong>pfSense</strong> ou <strong>OPNsense</strong> — firewall corporativo open source</li>
-          <li><strong>Bitwarden Business</strong> — gerenciador de senhas com SSO e auditoria</li>
-          <li><strong>Veeam Backup</strong> ou <strong>Acronis</strong> — backup empresarial com replicação</li>
-          <li><strong>Wazuh</strong> — SIEM open source para correlação de logs</li>
-          <li><strong>Cloudflare</strong> — proteção DDoS e WAF para sites e aplicações</li>
-          <li><strong>YubiKey</strong> ou <strong>Authy</strong> — 2FA físico e em apps</li>
-        </ul>
-
-        <h2>Erros Comuns Que Geram Vulnerabilidade</h2>
-        <p>Os ataques bem-sucedidos quase sempre exploram falhas conhecidas e evitáveis.</p>
-        <ul>
-          <li><strong>Senha "12345678"</strong> ou similar em conta administrativa</li>
-          <li><strong>Reutilizar senha</strong> entre serviços pessoais e corporativos</li>
-          <li><strong>Adiar atualizações</strong> de SO e aplicativos por meses ou anos</li>
-          <li><strong>Antivírus expirado</strong> sem que o usuário perceba</li>
-          <li><strong>Backup que nunca é testado</strong> — descobrir que não funciona depois do incidente</li>
-          <li><strong>Compartilhar credenciais</strong> entre funcionários por WhatsApp</li>
-          <li><strong>Acesso remoto direto via RDP</strong> sem VPN</li>
-          <li><strong>Wi-Fi corporativo</strong> com senha conhecida por todos os funcionários, terceiros e clientes</li>
-        </ul>
-
-        <h2>Resposta a Incidentes</h2>
-        <p>Cedo ou tarde, algo vai dar errado. Ter um plano definido é diferença entre incidente controlado e desastre.</p>
-        <ol>
-          <li><strong>Detecção</strong> — usuário relata, alerta de monitoramento dispara, antivírus bloqueia</li>
-          <li><strong>Contenção</strong> — desconectar máquinas afetadas da rede imediatamente</li>
-          <li><strong>Erradicação</strong> — remover malware, fechar vetor de entrada, trocar credenciais comprometidas</li>
-          <li><strong>Recuperação</strong> — restaurar de backup limpo, validar integridade antes de voltar à produção</li>
-          <li><strong>Lições aprendidas</strong> — documentar o que aconteceu, ajustar processos para evitar recorrência</li>
-        </ol>
-        <p><strong>Nunca pague resgate de ransomware sem consultar especialista.</strong> Pagar não garante recuperação dos dados e marca sua empresa como alvo fácil para futuras extorsões.</p>
-
-        <h2>Conformidade e LGPD</h2>
-        <p>Empresas que tratam dados pessoais têm obrigações legais. A LGPD não é opcional, e multas chegam a 2% do faturamento limitado a R$ 50 milhões por infração.</p>
-        <ul>
-          <li><strong>Mapeamento de dados pessoais</strong> coletados e tratados</li>
-          <li><strong>Base legal documentada</strong> para cada tratamento</li>
-          <li><strong>Política de privacidade</strong> clara e acessível</li>
-          <li><strong>Encarregado de proteção de dados</strong> (DPO) designado</li>
-          <li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>
-          <li><strong>Direitos dos titulares</strong> implementados (acesso, correção, exclusão)</li>
-        </ul>
-
-        <h2>Suporte em Segurança em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece consultoria e implementação de segurança digital para empresas em Curitiba e região metropolitana. Auditoria, hardening, configuração de firewall, implementação de backup, treinamento de usuários e resposta a incidentes. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande com técnicos certificados em segurança ofensiva e defensiva.</p>
-
+        <p>Crédito da fotografia: BrayLockBoy (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:MEMZ_Trojan_running_on_Samsung_N130,_13_December_2019.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
 
   "como-configurar-vlan-rede-corporativa": {
-    title: "Como Configurar VLAN em Rede Corporativa: Guia Profissional",
-    excerpt: "Segmentação de rede com VLAN: configuração em switches gerenciáveis, trunking e roteamento entre VLANs.",
+    title: "Como configurar VLAN em rede corporativa: portas, DHCP, regras e testes",
+    excerpt: "Monte uma segmentação verificável com IDs, portas access e trunk, endereçamento, roteamento e matriz de permissões, mantendo acesso administrativo e rollback.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "5 min",
     category: "Segurança e Redes",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Segurança digital deixou de ser problema só de grandes corporações. Em 2026, ataques cibernéticos atingem desde pessoas comuns até pequenas empresas em Curitiba todos os dias. Este guia técnico mostra como configurar vlan em rede corporativa de forma profissional e eficaz.</p>
+        <p className="lead">VLAN separa domínios de camada 2 em uma infraestrutura compatível. Não é criptografia, não autentica usuários e não impede comunicação roteada quando o firewall permite. O objetivo é separar tráfego de funcionários, convidados, dispositivos e administração de acordo com uma política explícita e verificável, em laboratório próprio antes de aplicar em rede autorizada.</p>
+        <h2>Desenhe a matriz antes de alterar portas</h2>
+        <p>Crie uma tabela com ID, nome, rede IP, gateway, DHCP, portas e destinos permitidos para cada segmento. Em um laboratório didático, por exemplo, defina VLAN 10 para postos de trabalho e VLAN 20 para convidados, usando sub-redes distintas sem sobreposição; não reproduza esses IDs ou endereços automaticamente em rede existente. Defina se cada segmento precisa de internet, DNS, impressão ou aplicações internas. Administração do switch e firewall deve ter acesso restrito. Faça backup da configuração, registre acesso local fora do caminho que será alterado e obtenha janela e autorização.</p>
 
-        <h2>Cenário de Ameaças em 2026</h2>
-        <p>O custo médio de um incidente de segurança para pequenas empresas brasileiras passou de R$ 80 mil em 2025, segundo levantamentos do setor. Os ataques mais comuns que vemos no atendimento técnico em Curitiba:</p>
+        <h2>Configure os equipamentos em uma bancada isolada</h2>
+        <p>No switch gerenciável, crie os IDs pretendidos. Porta de acesso recebe quadros sem tag do cliente e os associa ao PVID correspondente; na porta para o roteador ou outro switch, permita somente VLANs necessárias com tags 802.1Q conforme documentação. Confirme política de tráfego sem tag e VLAN nativa nas duas extremidades; divergências produzem comportamento inesperado ou vazamento. Um AP com múltiplos SSIDs pode precisar transportar VLANs tagged, mas o modo de gerência e SSID dependem do modelo. Não altere a porta usada para administrar o switch sem acesso alternativo.</p>
+
+        <h2>Prepare as interfaces de camada 3</h2>
+        <p>No roteador/firewall compatível, assinale as interfaces lógicas às VLANs, atribua gateways e habilite DHCP onde previsto. Um endereço recebido corretamente não prova que os acessos estão seguros. Em pfSense, por exemplo, interfaces virtuais precisam de configuração e regras explícitas; adapte procedimentos à versão do produto. Defina regras com menor privilégio: permita serviços necessários e bloqueie o restante, inclusive acesso à gerência por hóspedes. Não use regra ampla para qualquer destino só para fazer o teste funcionar. Considere IPv6, DNS e serviços de descoberta quando presentes; o bloqueio de IPv4 não garante separação de IPv6.</p>
+
+        <h2>Valide uma matriz de teste não invasiva</h2>
+        <p>Com dois clientes de laboratório sob seu controle e destinos de teste, confira VLAN/porta, endereço, máscara, gateway, resolução, internet permitida e recurso permitido. Depois tente acessar apenas o recurso de teste que deve ficar bloqueado usando operação normal de cliente, sem varredura ou tentativa de credencial. Valide separadamente o acesso de gerência e a regra de convidados. Observe logs para confirmar a decisão de firewall. Se o resultado divergir, confira PVID, tags, interface, tabela de rotas, DHCP e ordem das regras. Uma resposta negativa de ping isoladamente não demonstra isolamento, pois um host pode não responder a ICMP.</p>
+
+        <h2>Exemplo de matriz de autorização</h2>
+        <p>Uma matriz mínima de laboratório pode dizer que a estação de trabalho acessa a aplicação de teste e o DNS previsto, mas o visitante só alcança a internet e os serviços de infraestrutura expressamente autorizados. O administrador utiliza um caminho restrito; nenhuma das redes de usuários deve alcançar o painel sem a autorização correspondente. Registre para cada par origem/destino o resultado esperado e o observado, incluindo testes negativos. Se uma exceção for necessária, delimite serviço, endereço e tempo, documente a justificativa e reexecute os testes de separação. Não use descoberta automática ou ausência de respostas como única evidência.</p>
+
+        <h2>Diagnostique DHCP e roteamento separadamente</h2>
+        <p>Se o cliente recebe endereço automático fora da sub-rede esperada, compare o PVID e o servidor DHCP previsto; não configure IP manual aleatório para esconder a falha. Se recebe endereço correto mas não resolve nomes, investigue DNS; se resolve mas não chega ao destino permitido, confira rota e regra. Só altere um ponto por vez. Preserve registro antes e depois, e teste novamente as negações: corrigir conectividade não pode liberar comunicação que a matriz proíbe.</p>
+
+        <h2>Migre em etapas e preserve retorno</h2>
+        <p>Registre configuração e matriz aprovada. Aplique por grupo piloto em janela autorizada; compare resultados com os do laboratório. Pare imediatamente se um segmento acessar dados proibidos, se houver perda de gerência, endereçamento conflitante, falha de voz ou interrupção de serviços essenciais. Reverta a configuração daquele grupo, não restaure equipamentos aleatoriamente. Entregue documentação de VLANs, portas, regras, dependências, responsáveis e revisão periódica, sem divulgar endereços e credenciais privados.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Switch comum cria VLAN?</h3>
+        <p>Não configure segmentação 802.1Q gerenciável em equipamento que não suporta o recurso.</p>
+        <h3>VLAN bloqueia automaticamente comunicação?</h3>
+        <p>Não. A política inter-VLAN depende do roteamento e firewall, e a separação depende da implantação correta.</p>
+        <h3>Posso usar a VLAN padrão para tudo?</h3>
+        <p>Não como estratégia de isolamento. Defina funções e comportamento de tráfego sem tag com base no fabricante.</p>
+        <h3>Preciso testar antes de migrar?</h3>
+        <p>Sim: valide configurações e matriz de acessos em laboratório e preserve um canal de retorno.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Ransomware</strong> — criptografia dos arquivos e cobrança de resgate (R$ 5 mil a R$ 500 mil)</li>
-          <li><strong>Phishing direcionado</strong> — e-mails personalizados que enganam até usuários experientes</li>
-          <li><strong>Engenharia social</strong> — ligações se passando por banco, suporte técnico ou parceiro</li>
-          <li><strong>Invasão por credenciais vazadas</strong> — senhas reutilizadas em sites comprometidos</li>
-          <li><strong>Ataques a roteadores domésticos</strong> — captura de tráfego e redirecionamento DNS</li>
-          <li><strong>Sequestro de WhatsApp Business</strong> — uso da conta para golpes contra clientes</li>
+          <li><Link to="/blog/como-configurar-rede-wifi-empresarial" className="text-accent">projeto de Wi-Fi empresarial</Link></li>
+          <li><Link to="/blog/como-usar-rede-wifi-para-visitas" className="text-accent">separação de visitantes</Link></li>
+          <li><Link to="/blog/como-detectar-invasao-rede" className="text-accent">monitoramento e investigação</Link></li>
         </ul>
 
-        <h2>Princípios Fundamentais de Segurança</h2>
-        <p>Antes de ferramentas e configurações, internalize os princípios. Eles guiam toda decisão de segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Defesa em profundidade</strong> — múltiplas camadas, nunca dependa de uma única proteção</li>
-          <li><strong>Princípio do menor privilégio</strong> — cada usuário e processo só tem acesso ao mínimo necessário</li>
-          <li><strong>Zero Trust</strong> — nunca confie automaticamente, verifique sempre, mesmo dentro da rede</li>
-          <li><strong>Segregação de funções</strong> — quem aprova não é quem executa, quem audita não é quem opera</li>
-          <li><strong>Backup imune</strong> — pelo menos uma cópia offline ou imutável, fora do alcance de ransomware</li>
-          <li><strong>Atualização contínua</strong> — vulnerabilidades conhecidas são as mais exploradas</li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/vlan/configuration.html" target="_blank" rel="noopener noreferrer">Netgate — Configuração de VLAN no pfSense</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/recipes/switch-vlan-configuration.html" target="_blank" rel="noopener noreferrer">Netgate — Configuração de switches com VLAN</a></li>
+          <li><a href="https://docs.netgate.com/pfsense/en/latest/vlan/security.html" target="_blank" rel="noopener noreferrer">Netgate — VLANs e segurança</a></li>
         </ul>
-
-        <h2>Avaliação de Riscos Inicial</h2>
-        <p>Não é possível proteger o que você não conhece. O primeiro passo é mapear sua infraestrutura.</p>
-        <p>Faça um inventário completo:</p>
-        <ul>
-          <li>Quais dispositivos estão conectados à rede (computadores, celulares, IoT, impressoras)</li>
-          <li>Quais sistemas e aplicativos são usados (sistemas internos, SaaS, e-mail)</li>
-          <li>Quais dados são tratados (cadastros, financeiro, saúde, propriedade intelectual)</li>
-          <li>Quem tem acesso a quê (usuários, fornecedores, parceiros)</li>
-          <li>Onde estão os backups e qual a frequência</li>
-          <li>Quais ferramentas de segurança já estão em uso</li>
-        </ul>
-        <p>Esse mapeamento revela vulnerabilidades óbvias que muitas vezes passam despercebidas — como aquela impressora que ninguém mais usa mas continua acessível pela rede.</p>
-
-        <h2>Configuração Técnica Recomendada</h2>
-        <p>Com o mapeamento em mãos, parta para a configuração técnica. As recomendações abaixo são baseline mínimo para qualquer ambiente profissional.</p>
-        <ul>
-          <li><strong>Firewall configurado</strong> — bloqueia portas não usadas, limita acesso externo a serviços essenciais</li>
-          <li><strong>Antivírus em todos os endpoints</strong> — Bitdefender, ESET ou Kaspersky em versão corporativa</li>
-          <li><strong>Patch management</strong> — atualizações de SO e aplicativos aplicadas em até 30 dias da liberação</li>
-          <li><strong>EDR (Endpoint Detection and Response)</strong> — para detectar ataques que escapam do antivírus tradicional</li>
-          <li><strong>VPN para acesso remoto</strong> — nada de RDP exposto direto na internet</li>
-          <li><strong>2FA em todos os serviços críticos</strong> — e-mail, ERP, painel administrativo, redes sociais corporativas</li>
-          <li><strong>Logs centralizados</strong> — pelo menos 90 dias de retenção para investigação de incidentes</li>
-        </ul>
-
-        <h2>Procedimento Detalhado de Implementação</h2>
-        <p>Vamos ao passo a passo prático. Adapte ao seu ambiente, mas siga a ordem — pular etapas deixa brechas.</p>
-        <ol>
-          <li><strong>Inventário e classificação</strong> — saiba o que precisa proteger e qual a criticidade de cada ativo</li>
-          <li><strong>Hardening de senhas</strong> — gerenciador de senhas (Bitwarden, 1Password) para todos os usuários</li>
-          <li><strong>2FA universal</strong> — comece pelo e-mail (porta de entrada para tudo), depois bancos, redes sociais e sistemas internos</li>
-          <li><strong>Firewall e segmentação</strong> — separe rede de visitantes, IoT e produção</li>
-          <li><strong>Backup 3-2-1</strong> — 3 cópias, 2 mídias diferentes, 1 offsite</li>
-          <li><strong>Atualizações automáticas</strong> — configure janela de manutenção e aplique patches</li>
-          <li><strong>Treinamento de usuários</strong> — phishing é o vetor #1, e usuário treinado é a melhor defesa</li>
-          <li><strong>Monitoramento contínuo</strong> — logs revisados periodicamente, alertas configurados para anomalias</li>
-          <li><strong>Plano de resposta a incidentes</strong> — quem chamar, o que fazer, como comunicar quando algo der errado</li>
-          <li><strong>Auditoria periódica</strong> — pentest anual e revisão de configurações trimestral</li>
-        </ol>
-
-        <h2>Ferramentas Recomendadas</h2>
-        <p>Mercado de segurança tem centenas de ferramentas. Para o cenário típico de SMB em Curitiba, essa stack cobre o essencial:</p>
-        <ul>
-          <li><strong>Bitdefender GravityZone</strong> ou <strong>ESET Protect</strong> — antivírus + EDR centralizado</li>
-          <li><strong>pfSense</strong> ou <strong>OPNsense</strong> — firewall corporativo open source</li>
-          <li><strong>Bitwarden Business</strong> — gerenciador de senhas com SSO e auditoria</li>
-          <li><strong>Veeam Backup</strong> ou <strong>Acronis</strong> — backup empresarial com replicação</li>
-          <li><strong>Wazuh</strong> — SIEM open source para correlação de logs</li>
-          <li><strong>Cloudflare</strong> — proteção DDoS e WAF para sites e aplicações</li>
-          <li><strong>YubiKey</strong> ou <strong>Authy</strong> — 2FA físico e em apps</li>
-        </ul>
-
-        <h2>Erros Comuns Que Geram Vulnerabilidade</h2>
-        <p>Os ataques bem-sucedidos quase sempre exploram falhas conhecidas e evitáveis.</p>
-        <ul>
-          <li><strong>Senha "12345678"</strong> ou similar em conta administrativa</li>
-          <li><strong>Reutilizar senha</strong> entre serviços pessoais e corporativos</li>
-          <li><strong>Adiar atualizações</strong> de SO e aplicativos por meses ou anos</li>
-          <li><strong>Antivírus expirado</strong> sem que o usuário perceba</li>
-          <li><strong>Backup que nunca é testado</strong> — descobrir que não funciona depois do incidente</li>
-          <li><strong>Compartilhar credenciais</strong> entre funcionários por WhatsApp</li>
-          <li><strong>Acesso remoto direto via RDP</strong> sem VPN</li>
-          <li><strong>Wi-Fi corporativo</strong> com senha conhecida por todos os funcionários, terceiros e clientes</li>
-        </ul>
-
-        <h2>Resposta a Incidentes</h2>
-        <p>Cedo ou tarde, algo vai dar errado. Ter um plano definido é diferença entre incidente controlado e desastre.</p>
-        <ol>
-          <li><strong>Detecção</strong> — usuário relata, alerta de monitoramento dispara, antivírus bloqueia</li>
-          <li><strong>Contenção</strong> — desconectar máquinas afetadas da rede imediatamente</li>
-          <li><strong>Erradicação</strong> — remover malware, fechar vetor de entrada, trocar credenciais comprometidas</li>
-          <li><strong>Recuperação</strong> — restaurar de backup limpo, validar integridade antes de voltar à produção</li>
-          <li><strong>Lições aprendidas</strong> — documentar o que aconteceu, ajustar processos para evitar recorrência</li>
-        </ol>
-        <p><strong>Nunca pague resgate de ransomware sem consultar especialista.</strong> Pagar não garante recuperação dos dados e marca sua empresa como alvo fácil para futuras extorsões.</p>
-
-        <h2>Conformidade e LGPD</h2>
-        <p>Empresas que tratam dados pessoais têm obrigações legais. A LGPD não é opcional, e multas chegam a 2% do faturamento limitado a R$ 50 milhões por infração.</p>
-        <ul>
-          <li><strong>Mapeamento de dados pessoais</strong> coletados e tratados</li>
-          <li><strong>Base legal documentada</strong> para cada tratamento</li>
-          <li><strong>Política de privacidade</strong> clara e acessível</li>
-          <li><strong>Encarregado de proteção de dados</strong> (DPO) designado</li>
-          <li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>
-          <li><strong>Direitos dos titulares</strong> implementados (acesso, correção, exclusão)</li>
-        </ul>
-
-        <h2>Suporte em Segurança em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece consultoria e implementação de segurança digital para empresas em Curitiba e região metropolitana. Auditoria, hardening, configuração de firewall, implementação de backup, treinamento de usuários e resposta a incidentes. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande com técnicos certificados em segurança ofensiva e defensiva.</p>
-
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
 
   "como-fazer-pentest-basico-rede": {
-    title: "Como Fazer Pentest Básico na Sua Rede: Ferramentas e Procedimento",
-    excerpt: "Introdução prática a nmap, Nessus, OpenVAS e Metasploit para testar a segurança da própria infraestrutura.",
+    title: "Pentest básico de rede: escopo, laboratório autorizado e relatório",
+    excerpt: "Aprenda a estruturar uma avaliação de segurança em laboratório próprio isolado, definir regras de engajamento, verificar controles e registrar achados sem atingir sistemas reais.",
     date: "2026-04-20",
-    readTime: "13 min",
+    readTime: "5 min",
     category: "Segurança e Redes",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
-        <p className="lead">Segurança digital deixou de ser problema só de grandes corporações. Em 2026, ataques cibernéticos atingem desde pessoas comuns até pequenas empresas em Curitiba todos os dias. Este guia técnico mostra como fazer pentest básico na sua rede de forma profissional e eficaz.</p>
+        <p className="lead">Pentest é uma avaliação técnica que busca evidenciar riscos dentro de limites formalmente definidos. Não consiste em usar ferramentas contra qualquer endereço encontrado, e não equivale a auditoria completa. Para iniciantes, o exercício seguro é um laboratório próprio, isolado, com dados e contas fictícios; nenhum procedimento deste guia deve ser executado contra sistemas reais.</p>
+        <h2>Escreva as regras antes de ligar o laboratório</h2>
+        <p>Defina objetivo, ativos do laboratório, responsáveis, horário, técnicas permitidas, técnicas proibidas, dados que podem ser coletados, limites de carga e condição de interrupção. As regras de engajamento descritas pelo NIST existem para limitar a atividade e estabelecer autorização antes do teste. Em rede de empresa, autorização precisa vir de quem tem autoridade sobre todos os ativos e dependências no escopo; autorização para usar Wi-Fi não é autorização para testar seus usuários, provedor ou serviços de terceiros. Este roteiro restringe execução ao laboratório próprio.</p>
 
-        <h2>Cenário de Ameaças em 2026</h2>
-        <p>O custo médio de um incidente de segurança para pequenas empresas brasileiras passou de R$ 80 mil em 2025, segundo levantamentos do setor. Os ataques mais comuns que vemos no atendimento técnico em Curitiba:</p>
+        <h2>Prepare um ambiente descartável</h2>
+        <p>Crie máquinas virtuais ou equipamentos de teste sob seu controle, em rede virtual isolada sem bridge para LAN, sem encaminhamento a redes reais e sem acesso desnecessário à internet. Use serviços fictícios, senhas de teste não reutilizadas e dados sintéticos. Registre versões e topologia; faça snapshots e confira o procedimento de retorno. Antes de iniciar, verifique que os endereços do laboratório pertencem ao segmento isolado e que as máquinas não alcançam destinos reais. Se não puder demonstrar isolamento, não execute varreduras nem ferramentas de avaliação ativa.</p>
+
+        <h2>Escolha o objetivo de avaliação</h2>
+        <p>Comece por verificar um controle demonstrável, como acesso de um cliente de teste somente à aplicação fictícia autorizada e bloqueio de uma interface administrativa. Inventarie serviços configurados pelo próprio laboratório a partir das configurações, examine permissões e compare a política esperada com o estado observado. Use cliente normal para testar um destino de teste e confira logs de resultado. Inspeção de configuração, descoberta autorizada e teste de vulnerabilidade são atividades diferentes; um scanner pode indicar hipótese, não exploração confirmada. Nmap e outros instrumentos de inventário devem ser restringidos a ativos de laboratório confirmados; não use modos agressivos, listas de endereços externos ou scripts de exploração. Não utilize credenciais reais.</p>
+
+        <h2>Aprenda a classificar achados por evidência</h2>
+        <p>Em exercício fictício, se uma regra permite alcançar um painel que deveria estar restrito, registre expectativa, condição encontrada, origem e destino sintéticos, data e teste reproduzível dentro do laboratório. Não tente quebrar senha, explorar falhas, coletar dados, persistir acesso ou aumentar privilégio para provar impacto. Uma falha de segmentação já é evidência suficiente para propor correção. Classifique o impacto potencial pelo recurso que ficou acessível e documente limitações; vulnerabilidade reportada por ferramenta deve ser confirmada por documentação, versão e configuração segura antes de afirmar exploração.</p>
+
+        <h2>Relate e corrija</h2>
+        <p>Organize achado, ativos afetados do laboratório, evidência mínima redigida, impacto potencial, causa provável, recomendação, responsável e data de reteste. Separe achados confirmados, suspeitas e controles não testados. Por exemplo, corrija uma regra demasiadamente ampla no ambiente de teste, repita somente os acessos permitidos e proibidos previstos e registre o resultado. Uma correção que bloqueia a aplicação necessária é regressão, não sucesso. O relatório final deve explicar limites da avaliação e nunca conter senhas, chaves, conteúdo de arquivos ou detalhes sensíveis desnecessários.</p>
+
+        <h2>Critérios de parada</h2>
+        <p>Interrompa diante de qualquer endereço fora do escopo, impacto no host, perda de isolamento, tráfego inesperado, consumo de recursos acima do previsto ou acesso a dados reais. Desconecte o laboratório conforme plano e preserve os registros relevantes sem prosseguir na tentativa. Não execute ferramentas contra roteadores de vizinhos, redes de trabalho, internet, clientes ou equipamentos compartilhados. Mesmo em ambiente autorizado, uma avaliação profissional exige janela, responsáveis, regras formais, proteção de dados e critérios de parada específicos.</p>
+
+        <h2>Modelo de ficha de exercício</h2>
+        <p>Antes da avaliação registre identificador do cenário, ativos sintéticos, controle esperado e evidência aceita. Depois, acrescente resultado observado, data e condição de parada. Uma ficha deve permitir que outra pessoa autorizada reproduza somente o mesmo teste no ambiente isolado. Não publique endereços privados, credenciais ou imagens com dados reais.</p>
+
+        <h2>O que o exercício demonstra</h2>
+        <p>O resultado do exercício é aprendizagem sobre metodologia, evidência e correção de um controle dentro de um cenário controlado. Ele não certifica uma organização, não comprova que uma rede de produção está segura e não fornece garantia sobre vulnerabilidades não avaliadas. O próximo passo defensivo é revisar documentação, controles de acesso e monitoramento autorizado, não testar alvos adicionais.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso fazer pentest no Wi-Fi da empresa porque tenho a senha?</h3>
+        <p>Não. Credencial de acesso não é autorização de teste; este guia restringe a execução a laboratório próprio isolado.</p>
+        <h3>Scanner identifica exploração comprovada?</h3>
+        <p>Não necessariamente. Um alerta pode depender de versão, configuração ou falso positivo.</p>
+        <h3>É obrigatório explorar uma falha para relatá-la?</h3>
+        <p>Não. Evidência de controle divergente pode justificar correção, sem causar dano ou acessar dados.</p>
+        <h3>O que fazer se o laboratório alcançar a LAN?</h3>
+        <p>Interrompa imediatamente; corrija isolamento antes de reiniciar o exercício.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li><strong>Ransomware</strong> — criptografia dos arquivos e cobrança de resgate (R$ 5 mil a R$ 500 mil)</li>
-          <li><strong>Phishing direcionado</strong> — e-mails personalizados que enganam até usuários experientes</li>
-          <li><strong>Engenharia social</strong> — ligações se passando por banco, suporte técnico ou parceiro</li>
-          <li><strong>Invasão por credenciais vazadas</strong> — senhas reutilizadas em sites comprometidos</li>
-          <li><strong>Ataques a roteadores domésticos</strong> — captura de tráfego e redirecionamento DNS</li>
-          <li><strong>Sequestro de WhatsApp Business</strong> — uso da conta para golpes contra clientes</li>
+          <li><Link to="/blog/como-detectar-invasao-rede" className="text-accent">detecção defensiva por logs</Link></li>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">controles de separação</Link></li>
+          <li><Link to="/blog/seguranca-digital-empresas-guia-2024" className="text-accent">gestão de risco</Link></li>
         </ul>
 
-        <h2>Princípios Fundamentais de Segurança</h2>
-        <p>Antes de ferramentas e configurações, internalize os princípios. Eles guiam toda decisão de segurança.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Defesa em profundidade</strong> — múltiplas camadas, nunca dependa de uma única proteção</li>
-          <li><strong>Princípio do menor privilégio</strong> — cada usuário e processo só tem acesso ao mínimo necessário</li>
-          <li><strong>Zero Trust</strong> — nunca confie automaticamente, verifique sempre, mesmo dentro da rede</li>
-          <li><strong>Segregação de funções</strong> — quem aprova não é quem executa, quem audita não é quem opera</li>
-          <li><strong>Backup imune</strong> — pelo menos uma cópia offline ou imutável, fora do alcance de ransomware</li>
-          <li><strong>Atualização contínua</strong> — vulnerabilidades conhecidas são as mais exploradas</li>
+          <li><a href="https://csrc.nist.gov/pubs/sp/800/115/final" target="_blank" rel="noopener noreferrer">NIST — SP 800-115: avaliação e testes de segurança</a></li>
+          <li><a href="https://csrc.nist.gov/glossary/term/Rules_of_Engagement" target="_blank" rel="noopener noreferrer">NIST — Rules of Engagement</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf" target="_blank" rel="noopener noreferrer">CISA — Metas de desempenho de segurança cibernética intersetoriais</a></li>
         </ul>
-
-        <h2>Avaliação de Riscos Inicial</h2>
-        <p>Não é possível proteger o que você não conhece. O primeiro passo é mapear sua infraestrutura.</p>
-        <p>Faça um inventário completo:</p>
-        <ul>
-          <li>Quais dispositivos estão conectados à rede (computadores, celulares, IoT, impressoras)</li>
-          <li>Quais sistemas e aplicativos são usados (sistemas internos, SaaS, e-mail)</li>
-          <li>Quais dados são tratados (cadastros, financeiro, saúde, propriedade intelectual)</li>
-          <li>Quem tem acesso a quê (usuários, fornecedores, parceiros)</li>
-          <li>Onde estão os backups e qual a frequência</li>
-          <li>Quais ferramentas de segurança já estão em uso</li>
-        </ul>
-        <p>Esse mapeamento revela vulnerabilidades óbvias que muitas vezes passam despercebidas — como aquela impressora que ninguém mais usa mas continua acessível pela rede.</p>
-
-        <h2>Configuração Técnica Recomendada</h2>
-        <p>Com o mapeamento em mãos, parta para a configuração técnica. As recomendações abaixo são baseline mínimo para qualquer ambiente profissional.</p>
-        <ul>
-          <li><strong>Firewall configurado</strong> — bloqueia portas não usadas, limita acesso externo a serviços essenciais</li>
-          <li><strong>Antivírus em todos os endpoints</strong> — Bitdefender, ESET ou Kaspersky em versão corporativa</li>
-          <li><strong>Patch management</strong> — atualizações de SO e aplicativos aplicadas em até 30 dias da liberação</li>
-          <li><strong>EDR (Endpoint Detection and Response)</strong> — para detectar ataques que escapam do antivírus tradicional</li>
-          <li><strong>VPN para acesso remoto</strong> — nada de RDP exposto direto na internet</li>
-          <li><strong>2FA em todos os serviços críticos</strong> — e-mail, ERP, painel administrativo, redes sociais corporativas</li>
-          <li><strong>Logs centralizados</strong> — pelo menos 90 dias de retenção para investigação de incidentes</li>
-        </ul>
-
-        <h2>Procedimento Detalhado de Implementação</h2>
-        <p>Vamos ao passo a passo prático. Adapte ao seu ambiente, mas siga a ordem — pular etapas deixa brechas.</p>
-        <ol>
-          <li><strong>Inventário e classificação</strong> — saiba o que precisa proteger e qual a criticidade de cada ativo</li>
-          <li><strong>Hardening de senhas</strong> — gerenciador de senhas (Bitwarden, 1Password) para todos os usuários</li>
-          <li><strong>2FA universal</strong> — comece pelo e-mail (porta de entrada para tudo), depois bancos, redes sociais e sistemas internos</li>
-          <li><strong>Firewall e segmentação</strong> — separe rede de visitantes, IoT e produção</li>
-          <li><strong>Backup 3-2-1</strong> — 3 cópias, 2 mídias diferentes, 1 offsite</li>
-          <li><strong>Atualizações automáticas</strong> — configure janela de manutenção e aplique patches</li>
-          <li><strong>Treinamento de usuários</strong> — phishing é o vetor #1, e usuário treinado é a melhor defesa</li>
-          <li><strong>Monitoramento contínuo</strong> — logs revisados periodicamente, alertas configurados para anomalias</li>
-          <li><strong>Plano de resposta a incidentes</strong> — quem chamar, o que fazer, como comunicar quando algo der errado</li>
-          <li><strong>Auditoria periódica</strong> — pentest anual e revisão de configurações trimestral</li>
-        </ol>
-
-        <h2>Ferramentas Recomendadas</h2>
-        <p>Mercado de segurança tem centenas de ferramentas. Para o cenário típico de SMB em Curitiba, essa stack cobre o essencial:</p>
-        <ul>
-          <li><strong>Bitdefender GravityZone</strong> ou <strong>ESET Protect</strong> — antivírus + EDR centralizado</li>
-          <li><strong>pfSense</strong> ou <strong>OPNsense</strong> — firewall corporativo open source</li>
-          <li><strong>Bitwarden Business</strong> — gerenciador de senhas com SSO e auditoria</li>
-          <li><strong>Veeam Backup</strong> ou <strong>Acronis</strong> — backup empresarial com replicação</li>
-          <li><strong>Wazuh</strong> — SIEM open source para correlação de logs</li>
-          <li><strong>Cloudflare</strong> — proteção DDoS e WAF para sites e aplicações</li>
-          <li><strong>YubiKey</strong> ou <strong>Authy</strong> — 2FA físico e em apps</li>
-        </ul>
-
-        <h2>Erros Comuns Que Geram Vulnerabilidade</h2>
-        <p>Os ataques bem-sucedidos quase sempre exploram falhas conhecidas e evitáveis.</p>
-        <ul>
-          <li><strong>Senha "12345678"</strong> ou similar em conta administrativa</li>
-          <li><strong>Reutilizar senha</strong> entre serviços pessoais e corporativos</li>
-          <li><strong>Adiar atualizações</strong> de SO e aplicativos por meses ou anos</li>
-          <li><strong>Antivírus expirado</strong> sem que o usuário perceba</li>
-          <li><strong>Backup que nunca é testado</strong> — descobrir que não funciona depois do incidente</li>
-          <li><strong>Compartilhar credenciais</strong> entre funcionários por WhatsApp</li>
-          <li><strong>Acesso remoto direto via RDP</strong> sem VPN</li>
-          <li><strong>Wi-Fi corporativo</strong> com senha conhecida por todos os funcionários, terceiros e clientes</li>
-        </ul>
-
-        <h2>Resposta a Incidentes</h2>
-        <p>Cedo ou tarde, algo vai dar errado. Ter um plano definido é diferença entre incidente controlado e desastre.</p>
-        <ol>
-          <li><strong>Detecção</strong> — usuário relata, alerta de monitoramento dispara, antivírus bloqueia</li>
-          <li><strong>Contenção</strong> — desconectar máquinas afetadas da rede imediatamente</li>
-          <li><strong>Erradicação</strong> — remover malware, fechar vetor de entrada, trocar credenciais comprometidas</li>
-          <li><strong>Recuperação</strong> — restaurar de backup limpo, validar integridade antes de voltar à produção</li>
-          <li><strong>Lições aprendidas</strong> — documentar o que aconteceu, ajustar processos para evitar recorrência</li>
-        </ol>
-        <p><strong>Nunca pague resgate de ransomware sem consultar especialista.</strong> Pagar não garante recuperação dos dados e marca sua empresa como alvo fácil para futuras extorsões.</p>
-
-        <h2>Conformidade e LGPD</h2>
-        <p>Empresas que tratam dados pessoais têm obrigações legais. A LGPD não é opcional, e multas chegam a 2% do faturamento limitado a R$ 50 milhões por infração.</p>
-        <ul>
-          <li><strong>Mapeamento de dados pessoais</strong> coletados e tratados</li>
-          <li><strong>Base legal documentada</strong> para cada tratamento</li>
-          <li><strong>Política de privacidade</strong> clara e acessível</li>
-          <li><strong>Encarregado de proteção de dados</strong> (DPO) designado</li>
-          <li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>
-          <li><strong>Direitos dos titulares</strong> implementados (acesso, correção, exclusão)</li>
-        </ul>
-
-        <h2>Suporte em Segurança em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece consultoria e implementação de segurança digital para empresas em Curitiba e região metropolitana. Auditoria, hardening, configuração de firewall, implementação de backup, treinamento de usuários e resposta a incidentes. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande com técnicos certificados em segurança ofensiva e defensiva.</p>
-
+        <p>Crédito da fotografia: BalticServers.com (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -6984,6 +6697,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Como testar se o backup funciona de verdade</h2>
         <p>Backup que nunca foi testado é só uma esperança. Uma vez por mês, escolha três fotos aleatórias de meses diferentes e abra cada uma diretamente no HD externo ou na nuvem, sem passar pela pasta original. Confira se abrem em tamanho cheio e não apenas como miniatura. Verifique também a data da cópia mais recente: se ela tem semanas, a sincronização parou em algum momento e ninguém percebeu.</p>
         <p>Guarde o HD externo desconectado quando não estiver copiando. Assim, um vírus que criptografe o computador não alcança a cópia.</p>
+        <p>Para fotos sincronizadas de smartphone, confira conta, espaço e exclusão em <Link to="/blog/como-usar-google-fotos-iniciantes" className="text-accent">guia do Google Fotos</Link>.</p>
         <EditorialReferences slug="como-fazer-backup-fotos-windows-iniciantes" />
       </>
     ),
@@ -7267,6 +6981,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <Link to="/guia-tecnico-informatica#tema-sistemas-operacionais" className="text-accent"> Atlas de sistemas operacionais</Link>.
         </p>
         <EditorialReferences slug="como-resetar-senha-windows" />
+        <p>Se a necessidade é preparar um perfil separado para uma criança, em vez de recuperar uma credencial, consulte <Link to="/blog/como-criar-conta-usuario-windows-criancas">conta infantil no Windows com usuário padrão</Link>.</p>
       </>
     ),
   },
@@ -7579,7 +7294,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     date: "2026-04-29",
     readTime: "6 min",
     category: "Tutoriais Domésticos",
-    image: "/blog/windows-11-lento-como-resolver.jpg",
+    image: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.jpg",
     content: (
       <>
         <p className="lead">O Windows separa a imagem visível depois de entrar na conta da imagem mostrada antes de desbloquear a sessão. Mudar uma não muda necessariamente a outra. No Windows 10 e 11, comece em Configurações, Personalização. Os rótulos podem variar conforme a versão e o idioma.</p>
@@ -7599,6 +7314,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Resolva uma alteração que não foi mantida</h2>
         <p>Confira primeiro se você alterou a tela pretendida. Pressione Windows + L para bloquear a sessão e verificar a imagem de bloqueio, e entre novamente pelo método habitual para conferir o fundo da área de trabalho. Se a imagem desapareceu depois de mover ou remover o arquivo, selecione uma cópia numa pasta estável. Se há tema imposto pela organização, não altere permissões ou registros para contornar a restrição; pergunte ao responsável se a personalização é autorizada.</p>
         <p>Se usa conteúdo dinâmico do Destaque do Windows, a imagem pode mudar sem intervenção. Para uma foto fixa, escolha imagem única onde a opção estiver disponível. Opções da tela de entrada, widgets e apresentação de slides dependem da versão e do dispositivo; ausência de uma delas não é motivo para formatar, reinstalar o Windows ou instalar aplicativos de personalização não verificados.</p>
+        <p>Em computadores compartilhados, cada conta pode guardar preferências próprias. Quando o objetivo é separar arquivos, permissões e supervisão de uma criança, siga <Link to="/blog/como-criar-conta-usuario-windows-criancas">o guia de contas familiares</Link>; personalizar a tela não controla acesso aos dados.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Por que as bordas da foto foram cortadas?</h3>
         <p>A opção de preencher adapta a imagem à tela e pode recortar partes. Teste ajustar ou escolha uma imagem de proporção semelhante.</p>
@@ -7606,7 +7322,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Sim, normalmente é possível escolher o mesmo arquivo nas duas configurações, quando as opções estão disponíveis.</p>
         <h3>Preciso instalar um programa de temas?</h3>
         <p>Não para as opções nativas descritas. Use os controles do próprio Windows.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Pessoa usando notebook sobre a mesa; fotografia ilustrativa de uso do computador, não captura de personalização.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Laptop_computer.jpg" target="_blank" rel="noopener noreferrer">KK IN HK; imagem de fundo: Benh LIEU SONG (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Redimensionamento editorial; Fotografia de notebook com tela de bloqueio do Windows 11 e fundo fotográfico, não captura das etapas do menu. Imagem de fundo: <a href="https://commons.wikimedia.org/wiki/File:Base_de_plein_air_et_de_loisirs_de_Jablines-Annet.jpg" target="_blank" rel="noopener noreferrer">Benh LIEU SONG</a>; <a href="https://commons.wikimedia.org/wiki/File:Windows_11_lock_screen.png" target="_blank" rel="noopener noreferrer">origem e créditos da tela</a>.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/personalization/change-the-desktop-background-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — alterar o plano de fundo</a></li>
@@ -7617,49 +7333,49 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-criar-conta-usuario-windows-criancas": {
-    title: "Como Criar Conta de Usuário Para Crianças no Windows 11 (Controle Parental)",
-    excerpt: "Aprenda como criar uma conta infantil no Windows 11 com controle parental, limite de tempo e bloqueio de sites. Configuração ajudada em Curitiba.",
+    title: "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
+    excerpt: "Separe contas de criança e responsável, configure a família Microsoft, teste limites de tempo e filtros e entenda as limitações do controle parental.",
     date: "2026-04-29",
-    readTime: "7 min",
+    readTime: "6 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-criar-conta-usuario-windows-criancas.jpg",
     content: (
       <>
-        <p className="lead">Criar uma conta separada para crianças protege seus arquivos, controla o tempo de uso e bloqueia conteúdos inadequados. Veja como configurar.</p>
-
-        <h2>Por Que Criar Conta Separada</h2>
+        <p className="lead">No computador compartilhado, a conta da criança deve ser diferente da conta administrativa do adulto. Isso ajuda a separar documentos, sessões e permissões. O Microsoft Family Safety acrescenta recursos de supervisão quando a conta e o dispositivo estão vinculados ao grupo familiar. Nenhum filtro garante proteção integral nem substitui diálogo, privacidade e acompanhamento adequados à idade.</p>
+        <h2>1. Organize o grupo familiar e as permissões</h2>
+        <p>Entre no serviço Family Safety com a conta Microsoft do responsável. Adicione a conta da criança como membro, não como organizador, seguindo o convite e as verificações exigidas pela Microsoft. O organizador administra configurações e os membros usam as permissões correspondentes. Se for necessário criar uma conta Microsoft, use dados de idade corretos e siga o fluxo de consentimento mostrado para a região e idade.</p>
+        <p>Em Windows 11, abra Configurações, Contas, Família. Adicione a conta do membro conforme as opções disponíveis. Entre na sessão da criança para conectar o dispositivo. Confira em configurações de contas ou outros usuários que a conta tem perfil padrão, sem privilégios de administrador; mantenha uma conta adulta administrativa separada, protegida por senha exclusiva e método seguro de recuperação. Não compartilhe sua senha para autorizar instalações.</p>
+        <h2>2. Confirme o vínculo antes de configurar regras</h2>
+        <p>Na página ou aplicativo do Family Safety do responsável, escolha o membro correto e verifique se a máquina aparece conectada. Se existem várias contas ou aparelhos com nomes parecidos, compare nome e usuário efetivamente usados no Windows. Aplicar uma regra à conta errada não protege a sessão usada pela criança. Uma conta local separa arquivos e permissões, mas não oferece por si só todos os recursos de grupo familiar que dependem da conta Microsoft conectada.</p>
+        <h2>3. Configure tempo de tela e filtros</h2>
+        <p>No perfil do membro, procure as opções de tempo de tela, selecione o dispositivo e configure limites e horários compatíveis com a rotina. Teste na sessão da criança com um horário curto combinado, depois restaure os limites desejados. Se uma atividade escolar precisa de exceção, revise as configurações em vez de emprestar a conta de administrador.</p>
+        <p>Para navegação, a Microsoft documenta filtros de sites e pesquisas vinculados ao Microsoft Edge quando a conta apropriada está conectada. Verifique os requisitos do recurso; não assuma que a regra funciona automaticamente em todo navegador, aplicativo ou aparelho. As opções de aplicativos e jogos e os bloqueios previstos pelo serviço são independentes do filtro de pesquisa. Teste cada recurso pela conta infantil, sem expor a criança a material inadequado durante o teste.</p>
+        <h2>4. Revise a atividade com transparência</h2>
+        <p>Relatórios de atividade podem ser configurados quando disponíveis. Explique à criança quais dados são compartilhados e por que, conforme sua idade. Revise permissões à medida que ganha autonomia. Em sessão compartilhada, não salve documentos privados em pastas públicas; use sua própria conta, bloqueie a sessão ao se afastar e mantenha uma cópia dos arquivos importantes.</p>
+        <p>Se a configuração não funciona, confirme primeiro a associação do dispositivo, o perfil usado, a conexão à internet, a versão e o recurso específico. Consulte a solução de problemas oficial. Personalizar o plano de fundo de cada sessão é uma questão distinta: veja <Link to="/blog/como-trocar-papel-de-parede-tela-bloqueio-windows">personalização de desktop e bloqueio</Link>. Ao salvar tarefa escolar, confira a pasta da conta infantil no <Link to="/blog/como-imprimir-pdf-windows">fluxo de exportação para PDF</Link>.</p>
+        <h2>Use o canal de gestão suportado</h2>
+        <p>Em novembro de 2026, a Microsoft comunicou a futura retirada do aplicativo Family Safety para Windows. As funções suportadas continuam acessíveis pela gestão na web ou pelo aplicativo móvel. Prefira esses meios de gerenciamento e consulte o comunicado oficial para a evolução do cronograma, sem concluir que o controle parental do Windows inteiro acabou.</p>
+        <h2>Valide privacidade e recuperação</h2>
+        <p>Entre e saia das duas sessões, abra um arquivo de teste sem dados pessoais e confirme que configurações e aplicativos pessoais não se misturam indevidamente. A conta padrão não substitui permissões e criptografia apropriadas; não salve documentos sensíveis em pastas públicas. Verifique quais dados de atividade são disponibilizados, explique a supervisão de modo apropriado à idade e evite ferramentas ocultas de monitoramento. Para personalização visual do perfil sem alterar acesso ou proteção, veja <Link to="/blog/como-trocar-papel-de-parede-tela-bloqueio-windows">papel de parede e tela de bloqueio</Link>.</p>
+        <p>Antes de remover uma conta, faça backup de seus arquivos. Se o computador tem políticas institucionais ou não possui um organizador autorizado, não tente contorná-las. Encaminhe o problema ao administrador ou ao suporte oficial.</p>
+        <p>Para problemas de navegação, teste uma página neutra permitida e uma regra de bloqueio criada exclusivamente para validação, usando a sessão da criança e o navegador compatível. Não use conteúdo impróprio para comprovar o funcionamento. Desfaça a regra experimental depois e preserve os sites necessários para a escola. Se o problema for a credencial esquecida, use os <Link to="/blog/como-resetar-senha-windows">métodos oficiais de recuperação do acesso ao Windows</Link>, não programas de bypass.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso usar o meu login de administrador com a criança?</h3><p>Não é a separação recomendada: a sessão adulta pode dar acesso a arquivos e permissões indevidas. Use a conta própria padrão da criança e autorize mudanças necessárias separadamente.</p>
+        <h3>Family Safety bloqueia todo site inadequado em qualquer navegador?</h3><p>Não. A filtragem web documentada depende do Edge e da conta conectada, e mesmo quando funciona tem limites. Confira outros aplicativos e combine regras de uso.</p>
+        <h3>Por que o computador não aparece no meu grupo?</h3><p>Confira se a criança aceitou o convite e entrou no Windows com a mesma conta Microsoft adicionada ao grupo. Consulte o procedimento de conexão e solução de problemas.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Little_child_working_on_laptop_from_above.jpg" target="_blank" rel="noopener noreferrer">Shixart1985 (Nenad Stojković) (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Redimensionamento editorial; Mãos de criança utilizando teclado de notebook visto de cima, sem rosto visível. Ilustração de uso familiar, não imagem da interface Windows.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Suas senhas e e-mail ficam protegidos</li>
-          <li>Histórico do navegador da criança fica separado</li>
-          <li>Você controla horário de uso</li>
-          <li>Bloqueia downloads e instalações</li>
-          <li>Recebe relatório semanal do que foi acessado</li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/add-people-to-your-family-group" target="_blank" rel="noopener noreferrer">Microsoft — Adicionar pessoas ao grupo familiar</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/how-to-connect-a-device-to-a-microsoft-account" target="_blank" rel="noopener noreferrer">Microsoft — Conectar dispositivo ao grupo</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/roles-permissions-and-data-sharing-in-family-safety" target="_blank" rel="noopener noreferrer">Microsoft — Funções, permissões e compartilhamento</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/filter-websites-and-searches-using-microsoft-family-safety" target="_blank" rel="noopener noreferrer">Microsoft — Filtros de sites e pesquisas</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/set-screen-time-limits-across-devices" target="_blank" rel="noopener noreferrer">Microsoft — Limites de tempo de tela</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/filter-apps-and-games-with-microsoft-edge" target="_blank" rel="noopener noreferrer">Microsoft — Filtrar aplicativos e jogos</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/view-device-and-app-use-with-family-safety-activity-reporting" target="_blank" rel="noopener noreferrer">Microsoft — Relatórios de atividade</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/troubleshooting-microsoft-family-safety" target="_blank" rel="noopener noreferrer">Microsoft — Solução de problemas do Family Safety</a></li>
+          <li><a href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/11/microsoft-family-safety-app-for-windows-deprecation" target="_blank" rel="noopener noreferrer">Microsoft — descontinuação futura do aplicativo Family Safety para Windows</a></li>
         </ul>
-
-        <h2>Passo 1: Criar a Conta</h2>
-        <ol>
-          <li>Vá em <strong>Configurações → Contas → Família</strong></li>
-          <li>Clique em <strong>Adicionar alguém</strong></li>
-          <li>Escolha <strong>Criar uma para uma criança</strong></li>
-          <li>Digite um e-mail novo (Outlook cria de graça) e siga os passos</li>
-          <li>Defina senha fácil para a criança lembrar</li>
-        </ol>
-
-        <h2>Passo 2: Definir Limites</h2>
-        <p>Acesse <strong>family.microsoft.com</strong> com sua conta. Lá você pode:</p>
-        <ul>
-          <li>Definir horário máximo de uso por dia da semana</li>
-          <li>Bloquear sites adultos</li>
-          <li>Aprovar ou bloquear cada app que ela tentar instalar</li>
-          <li>Ver relatórios do que foi acessado</li>
-          <li>Receber pedidos de compra antes de qualquer cobrança</li>
-        </ul>
-
-        <h2>Passo 3: Aplicativos Educativos</h2>
-        <p>Algumas sugestões grátis para crianças: <strong>Khan Academy Kids</strong>, <strong>Microsoft Education</strong>, <strong>Scratch Junior</strong> (programação infantil).</p>
-
-        <h2>Não Conseguiu Configurar?</h2>
-        <p>Configurar Microsoft Family pode ser confuso. A O Técnico de Informática configura controle parental, antivírus e backup em casa em Curitiba — proteja toda a família via WhatsApp.</p>
-
       </>
     ),
   },
@@ -7669,7 +7385,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     date: "2026-04-29",
     readTime: "6 min",
     category: "Tutoriais Domésticos",
-    image: "/blog/windows-11-lento-como-resolver.jpg",
+    image: "/blog/como-imprimir-pdf-windows.jpg",
     content: (
       <>
         <p className="lead">Você não precisa de impressora física para gerar um PDF a partir de um documento no Windows. Existem dois caminhos: exportar pelo aplicativo quando ele oferece a opção ou usar uma impressora virtual, como Microsoft Print to PDF quando disponível. O resultado é um arquivo, não um trabalho enviado para uma impressora de papel.</p>
@@ -7689,6 +7405,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Ao salvar, escolha uma pasta em que você tenha permissão e um nome que permita distinguir o PDF de versões anteriores. Não sobrescreva um arquivo original por engano. Se precisar enviar um documento contendo dados restritos, examine todas as páginas e anexos conforme a política aplicável. Uma figura aparentemente coberta por uma caixa em outro aplicativo não equivale a remover informações sensíveis do arquivo. Evite enviar documentos confidenciais a conversores online desconhecidos.</p>
         <h2>Faça um teste de controle se a geração falhar</h2>
         <p>Crie um documento curto sem dados pessoais e tente exportá-lo. Se o arquivo de controle funciona, o erro pode estar no aplicativo, no documento longo ou no leiaute. Se não funciona em nenhum aplicativo, anote a versão do Windows e a mensagem, confira se o dispositivo virtual realmente está disponível e procure a instrução oficial para a versão instalada. A Microsoft documentou falha específica em Print to PDF em uma atualização de 2025; isso não significa que o mesmo defeito explique todo erro atual. Não instale drivers ou altere a fila de uma impressora física por tentativa.</p>
+        <p>Em um PC compartilhado, selecione a pasta da conta correta e confira o nome e o destinatário do PDF antes de enviar. Um PDF não é, por si só, uma forma de impedir edição ou leitura de dados. Para separar as sessões de adultos e crianças, veja <Link to="/blog/como-criar-conta-usuario-windows-criancas">contas familiares no Windows</Link>.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Gerar PDF muda meu documento original?</h3>
         <p>Normalmente cria um arquivo separado. Mantenha o original para editar e confira o destino escolhido.</p>
@@ -7696,7 +7413,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Quando o aplicativo oferece seleção de intervalo, sim. Verifique a prévia e a saída.</p>
         <h3>O PDF fica automaticamente acessível?</h3>
         <p>Não. A acessibilidade depende do documento original, da opção de exportação e da estrutura gerada. Quando possível, prefira exportação com recursos de acessibilidade e valide o arquivo.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Pessoa usando notebook sobre uma mesa; fotografia ilustrativa do trabalho com documentos, não captura de uma tela de impressão.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Writing_notes_while_using_a_laptop_at_a_desk.jpg" target="_blank" rel="noopener noreferrer">Shixart1985 (Nenad Stojković) (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Redimensionamento editorial; Pessoa revisando anotações ao lado de um notebook; fotografia ilustrativa do trabalho com documentos, não demonstra emissão de PDF.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/accessibility/office-accessibility/create-accessible-pdfs" target="_blank" rel="noopener noreferrer">Microsoft — criar PDFs acessíveis a partir do Office</a></li>
@@ -7761,6 +7478,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Evite aplicativos de "limpeza" e "acelerador" baixados fora da Play Store ou que pedem permissões excessivas, como acesso a mensagens ou ao administrador do dispositivo. Eles costumam exibir anúncios, rodar em segundo plano e deixar o celular mais lento, o contrário do prometido. O próprio sistema já tem a ferramenta "Liberar espaço" em Configurações → Armazenamento.</p>
         <h2>Quando a lentidão não é de software</h2>
         <p>Se o aparelho continua lento mesmo depois da restauração de fábrica, o gargalo provavelmente é físico: memória interna quase no fim da vida útil, bateria degradada que faz o sistema reduzir o desempenho ou pouca memória RAM para as versões atuais dos aplicativos. Nesses casos, a decisão passa a ser comparar o custo de um reparo com o de um aparelho novo, e não insistir em mais limpezas.</p>
+        <p>Se a queixa é autonomia e não lentidão, use <Link to="/blog/como-economizar-bateria-celular" className="text-accent">diagnóstico de consumo de bateria</Link>.</p>
         <EditorialReferences slug="como-deixar-celular-android-mais-rapido" />
 
       </>
@@ -7770,7 +7488,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como economizar bateria do celular: descubra o que consome energia",
     excerpt: "Identifique consumo de tela, aplicativos e sinal no Android e iPhone; diferencie ajuste de software de um problema físico de bateria.",
     date: "2026-04-29",
-    readTime: "2 min",
+    readTime: "4 min",
     category: "Tutoriais Domésticos",
     content: (
       <>
@@ -7783,6 +7501,16 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Carregamento e sinais de falha</h2>
         <p>Evite calor intenso e acessórios danificados. Use carregador e cabo compatíveis conforme o fabricante. Se a bateria está inchada, há cheiro incomum, fumaça, vazamento ou aquecimento anormal, interrompa carregamento e uso quando for seguro, não pressione, perfure nem tente abrir o aparelho. Procure assistência qualificada. Uma porcentagem que cai abruptamente ou desligamento inesperado merece investigação, não aplicativos que prometem reparar bateria.</p>
         <p>Faça uma mudança por vez e compare outro período parecido de uso. Se desabilitar um recurso de que precisa para continuar conectado, reverta. Não existe ajuste que garanta duração em horas a todos os modelos.</p>
+        <h2>Compare dois períodos parecidos</h2>
+        <p>Anote o horário de início, porcentagem, principais atividades e qualidade de sinal num dia normal. Em outro período de uso parecido, mude apenas um ajuste, como o tempo de tela acesa. Não compare uma manhã usando navegação e câmera com outra em que o telefone ficou parado. Observe o consumo em relação ao tempo de uso e procure atividade incomum em segundo plano. A porcentagem por aplicativo representa uma parcela do consumo observado, não a duração restante garantida nem um diagnóstico de defeito.</p>
+        <h2>Diferencie sinal, sincronização e tela</h2>
+        <p>Se o consumo cresce em locais com cobertura fraca, teste o Wi-Fi confiável disponível e compare uso de rede. Se subiu depois de atualizar o sistema, pode haver atividades de configuração em segundo plano; confira se terminam. Tela ligada com brilho alto, câmera, jogos e navegação podem exigir energia mesmo em um telefone saudável. Se um programa desconhecido aparece com atividade grande sem uso, revise procedência e permissões. Não desligue uma função de segurança, chamada ou geolocalização essencial só para reduzir consumo.</p>
+        <h2>Android e iPhone: use opções da versão instalada</h2>
+        <p>Nas configurações de bateria do Android, verifique quais apps consomem energia e quais modos de economia ou controle de segundo plano são oferecidos. No iPhone, consulte Ajustes de Bateria e a informação disponível sobre atividade, capacidade e condição física conforme modelo. A Apple explica como a atividade em segundo plano e tarefas após atualização podem afetar a autonomia; modos de economia reduzem funções e podem adiar sincronização. A nomenclatura depende da versão. Teste se mensagens e serviços essenciais continuam funcionando e reverta restrições incompatíveis.</p>
+        <h2>Saiba quando parar de procurar ajuste</h2>
+        <p>Se o aparelho desliga com carga aparente, não consegue carregar com acessórios compatíveis ou aquece anormalmente sem uma tarefa intensa, registre o comportamento sem forçar um teste de descarga. Bateria envelhecida e falhas de carregamento são diferentes de consumo alto por aplicativo. Não tente calibrar por ciclos forçados, aquecer, congelar ou abrir o telefone. Antes de avaliação técnica, preserve dados por meios normais se o uso for seguro; se houver inchaço, fumaça, odor ou calor perigoso, priorize segurança e interrompa o uso.</p>
+        <h2>O que testar se a autonomia cai durante a noite</h2>
+        <p>Compare a atividade em repouso com a atividade em uso. Se houver um aplicativo sincronizando fotos, atualização em curso ou sinal instável, confira se o consumo melhora após a conclusão ou em rede confiável. Se continuar alto mesmo em repouso, registre quais apps permaneceram ativos, sem instalar um medidor desconhecido. Esse registro ajuda a diferenciar consumo anormal de degradação física.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">backup antes de assistência ou substituição</Link></li>
@@ -7798,7 +7526,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/android/answer/7664692?hl=pt-br" target="_blank" rel="noopener noreferrer">Google — ampliar a duração da bateria Android</a></li>
-          <li><a href="https://support.apple.com/en-gb/101604" target="_blank" rel="noopener noreferrer">Apple — modo de pouca energia</a></li>
+          <li><a href="https://support.apple.com/en-euro/120745" target="_blank" rel="noopener noreferrer">Apple — diagnóstico de consumo de bateria</a></li>
         </ul>
       </>
     ),
@@ -7823,7 +7551,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Aplicativos de mensagens, autenticação, banco e trabalho têm mecanismos diferentes. Siga procedimentos oficiais de cada um, principalmente para chaves e fatores de autenticação. Confirme se a restauração exige número ativo, senha, código ou dispositivo de confiança. Não desinstale o autenticador antigo até verificar o acesso por outra forma autorizada. Não armazene códigos de recuperação junto com senhas de forma desprotegida.</p>
         <p>Se for copiar documentos por cabo para um computador seu, escolha o modo de transferência correto, copie as pastas relevantes e abra alguns arquivos para comprovar leitura. Proteja o computador e o meio de armazenamento. Preserve originais enquanto não houver confirmação da cópia.</p>
         <h2>Teste de recuperação sem perder o original</h2>
-        <p>No navegador ou outro dispositivo autorizado, confira alguns contatos, fotos e documentos que deveriam estar armazenados, incluindo um arquivo recente. Registre data, conta e categorias conferidas; status de backup concluído sozinho não significa que cada app foi recuperado. A restauração do Android depende da versão e do fabricante; uma versão anterior pode não aceitar os mesmos dados. Alguns itens são restaurados durante configuração inicial.</p>
+        <p>No navegador ou outro dispositivo autorizado, confira alguns contatos, fotos e documentos que deveriam estar armazenados, incluindo um arquivo recente. Registre data, conta e categorias conferidas; status de backup concluído sozinho não significa que cada app foi recuperado. A restauração do Android depende da versão e do fabricante; o Google informa que um backup de versão posterior não pode ser restaurado em Android de versão anterior. Alguns itens são restaurados durante configuração inicial.</p>
         <p>Se você tiver um novo aparelho, valide reunindo arquivos, conversas importantes, autenticação e serviços antes de apagar o antigo. Para reset do único dispositivo, faça cópias independentes dos itens essenciais e confirme como entrar na conta após a redefinição. Não force redefinição para testar backup.</p>
         <h2>Exemplo de conferência antes de uma redefinição</h2>
         <p>Suponha que a conta tenha fotos recentes, mas que um documento baixado esteja apenas na pasta Downloads e que um aplicativo de autenticação dependa do aparelho. Ver a foto no navegador não resolve os outros dois casos. Copie o documento para um destino autorizado e abra a cópia; siga o procedimento oficial do autenticador para preservar o acesso. Anote o resultado de cada verificação. Se alguma categoria continuar sem cópia ou sem meio de recuperação, não redefina o aparelho até resolver a pendência.</p>
@@ -7847,7 +7575,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Só após validar o acesso, dados críticos e mecanismos de autenticação no novo.</p>
         <h3>Backup de versão nova restaura em Android antigo?</h3>
         <p>Nem sempre; confira compatibilidade e versão de origem e destino.</p>
-        <p>Crédito da fotografia de referência: Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg. Exemplo de destino de cópia local via computador; não é uma captura de Android. Recorte editorial.</p>
+        <p>Crédito da fotografia de referência: Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Exemplo de destino de cópia local via computador; não é uma captura de Android.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/android/answer/2819582?hl=pt-br" target="_blank" rel="noopener noreferrer">Google — backup e restauração Android</a></li>
@@ -7941,8 +7669,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
     excerpt: "Aprenda a conferir a conta e o status do backup e entenda a diferença entre liberar espaço local e excluir da biblioteca.",
     date: "2026-04-29",
-    readTime: "2 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
     content: (
       <>
         <p className="lead">Google Fotos é uma biblioteca de fotos e vídeos com recursos de backup quando configurados. A tela pode exibir tanto conteúdo que está no aparelho como conteúdo da conta; por isso, ver uma imagem no aplicativo não basta para concluir que foi salva na nuvem. Antes de excluir arquivos, descubra onde eles estão.</p>
@@ -7956,6 +7685,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Caso exclua por engano, consulte a lixeira e o procedimento oficial de restauração; existem condições e prazos, e após exclusão definitiva a recuperação não é garantida. Não esvazie a lixeira para economizar espaço sem conferir o conteúdo.</p>
         <h2>Compartilhamento e dados pessoais</h2>
         <p>Álbuns compartilhados e links podem expor imagens, localização e informações de pessoas. Revise participantes, permissões e finalidade; remova acesso quando não for necessário. Não envie fotos de documento ou comprovante a terceiros apenas para confirmar backup. Mantenha uma cópia adicional de fotos insubstituíveis em destino protegido e teste a leitura.</p>
+        <h2>Entenda os dois tipos de espaço</h2>
+        <p>O armazenamento da Conta Google é partilhado por Google Fotos, Gmail e Drive; o espaço físico do telefone é separado. Uma mensagem de conta cheia pode impedir novos backups, mesmo que o aparelho tenha memória livre. Uma mensagem de aparelho cheio pode ocorrer apesar de a conta ter espaço na nuvem. Consulte a conta correta e a tela de gerenciamento para descobrir qual limite está sendo atingido. Não apague e-mails, arquivos ou imagens como tentativa sem entender o destino da exclusão.</p>
+        <h2>Faça a primeira conferência com itens conhecidos</h2>
+        <p>Abra uma foto recente e outra de uma pasta diferente, veja os detalhes de backup e procure ambas na versão web com a mesma conta. Faça o mesmo para um vídeo; reproduza parte dele, não apenas observe a miniatura. Se o item existir apenas no telefone, confira se a pasta foi selecionada para backup e se há espaço e conexão. Pastas de mensagens e capturas podem precisar ser habilitadas separadamente. Para arquivo que não pertence à biblioteca de mídia, use um método apropriado de backup.</p>
+        <h2>Compare três ações antes de tocar no botão</h2>
+        <p>Arquivar retira itens da visão principal sem significar exclusão. Liberar espaço no dispositivo remove cópias locais que o Google Fotos identifica como armazenadas em backup; antes de usar, confirme você mesmo os itens essenciais e considere o acesso offline. Excluir da biblioteca pode retirar o item dos aparelhos sincronizados e de álbuns compartilhados. Os prazos da lixeira variam conforme o status do item e a política vigente, por isso consulte a ajuda oficial e não esvazie a lixeira. Para recuperar um item, verifique a lixeira na conta correta.</p>
+        <h2>Faça uma cópia independente do que é insubstituível</h2>
+        <p>Escolha um conjunto pequeno de arquivos importantes, exporte para um computador ou unidade de armazenamento autorizada e abra os arquivos copiados. Essa cópia ajuda quando a conta fica inacessível, a exclusão se propaga ou a rede está indisponível. Proteja o acesso ao destino e evite guardar a única cópia no aparelho a ser vendido. Esse procedimento não deve ser usado automaticamente para toda informação de terceiros. O guia Android trata de backup do dispositivo completo; aqui o foco é exclusivamente a biblioteca de fotos e vídeos.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">backup de outras categorias</Link></li>
@@ -7968,11 +7705,13 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Depende do aplicativo e ação. Confira a documentação e teste com uma imagem sem valor.</p>
         <h3>Posso recuperar foto excluída definitivamente?</h3>
         <p>Não conte com isso. Consulte a lixeira e backups autorizados.</p>
+        <p>Crédito da fotografia de referência: Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra destino externo de cópia independente, não a interface do Google Fotos.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&amp;hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — backup no Google Fotos</a></li>
           <li><a href="https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&amp;hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — excluir ou restaurar fotos e vídeos</a></li>
           <li><a href="https://support.google.com/android/answer/2819582?hl=pt-br" target="_blank" rel="noopener noreferrer">Google — backup e restauração Android</a></li>
+          <li><a href="https://support.google.com/photos/answer/6128843?hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — liberar espaço no dispositivo</a></li>
         </ul>
       </>
     ),
@@ -7981,7 +7720,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como instalar aplicativos no celular com segurança",
     excerpt: "Verifique desenvolvedor, loja, permissões, atualização e sinais de fraude; mantenha as proteções do Android e do iPhone.",
     date: "2026-04-29",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
     content: (
       <>
@@ -7996,6 +7735,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Atualize pela origem oficial. Se aparecerem mensagens para instalar pacote extra, informar senha da conta ou permitir acesso remoto, pare e confirme com fonte oficial independente. Se suspeitar de fraude, preserve evidência sem divulgar dados pessoais, interrompa transações e remova o app suspeito conforme orientação do sistema. Use outro dispositivo confiável para revisar acessos de contas e falar com os provedores pertinentes. Não instale um suposto antivírus por link de alerta.</p>
         <h2>Controle compras e crianças</h2>
         <p>Revise permissões de compra e autenticação das lojas, especialmente em dispositivos usados por menores. Use contas e supervisão autorizadas; não compartilhe senha de adulto com crianças para facilitar instalações. Revise periodicamente apps antigos e revogue acessos que não precisa.</p>
+        <h2>Verifique a página do fornecedor, não apenas o ícone</h2>
+        <p>Exemplo: chega uma mensagem dizendo que o banco mudou o aplicativo. Não instale pelo link. Abra o aplicativo que já conhece ou procure o site oficial do banco por um endereço confiável e compare o publicador indicado na loja. Desconfie de nomes semelhantes, urgência artificial e pedidos para baixar um arquivo adicional. Não confunda quantidade de downloads ou nota alta com licença, procedência ou segurança. Uma instalação legítima não justifica fornecer código de autenticação a quem enviou a mensagem.</p>
+        <h2>O que mudou no iPhone no Brasil</h2>
+        <p>A Apple informa que a distribuição alternativa está disponível no Brasil, Japão e União Europeia, com regras específicas de região e tipo de distribuição. No Brasil, a Conta Apple precisa estar configurada para o país e o usuário estar fisicamente no país para opções elegíveis de lojas alternativas no iPhone. Isso não torna qualquer arquivo ou link de instalação legítimo. A notarização não equivale a todos os controles da App Store. Confira suporte, compras, reembolsos e supervisão: alguns recursos de compra familiar não cobrem transações externas. Se não precisa dessa modalidade, mantenha a App Store como fonte preferencial e as restrições apropriadas.</p>
+        <h2>Teste a permissão antes de conceder acesso permanente</h2>
+        <p>Instale apenas o programa necessário. Ao usar uma função que pede câmera, localização ou microfone, verifique se a função depende daquele dado e escolha acesso limitado quando disponível. Se um app de cupom exige leitura de notificações, acesso de acessibilidade e permissão para instalar outros programas, não conceda automaticamente; procure explicação do fornecedor e outra opção. Depois de um teste, reveja acessos no painel de privacidade do sistema. Não dê autorização de gerenciamento do dispositivo a aplicativos que não pertencem à sua organização.</p>
+        <h2>Se você já instalou um programa suspeito</h2>
+        <p>Interrompa transações, preserve a mensagem e o nome do app sem compartilhar dados pessoais. Use as opções oficiais do sistema para verificar o app e revogar permissões ou remover o programa. Se houver suspeita de conta comprometida, revise a conta em outro dispositivo confiável, pelos canais do fornecedor. Se ocorreu pagamento, procure a instituição financeira por contato conhecido. Não tente solucionar instalando outra ferramenta recebida por mensagem. Atualização, permissões e procedência são verificações distintas; não há app capaz de garantir proteção absoluta.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-bloquear-acesso-internet-criancas" className="text-accent">supervisão familiar e instalação aprovada</Link></li>
@@ -8015,6 +7762,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf" target="_blank" rel="noopener noreferrer">CERT.br — fascículo sobre privacidade</a></li>
           <li><a href="https://support.apple.com/en-us/102590" target="_blank" rel="noopener noreferrer">Apple — baixar aplicativos no iPhone ou iPad</a></li>
           <li><a href="https://support.apple.com/en-asia/guide/iphone/iph6e7d349d1/ios" target="_blank" rel="noopener noreferrer">Apple — controlar o compartilhamento de informações no iPhone</a></li>
+          <li><a href="https://support.apple.com/pt-br/118110" target="_blank" rel="noopener noreferrer">Apple — distribuição alternativa de apps</a></li>
         </ul>
       </>
     ),
@@ -8023,8 +7771,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como transferir dados para um celular novo e conferir a migração",
     excerpt: "Planeje a mudança entre aparelhos, escolha o método oficial e valide contas, fotos, mensagens e autenticação antes de apagar o antigo.",
     date: "2026-04-29",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
     content: (
       <>
         <p className="lead">O momento mais importante da troca de celular é depois de a tela do novo mostrar que a configuração terminou. Parte dos arquivos e aplicativos pode exigir restauração separada; uma conta de banco ou autenticador pode precisar de novo vínculo. Não entregue nem redefina o antigo antes de comprovar o acesso aos itens essenciais.</p>
@@ -8032,12 +7781,20 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Carregue os dois aparelhos, confira espaço disponível, conexão confiável e versões do sistema. Faça inventário de fotos, contatos, mensagens, arquivos, aplicativos de trabalho, banco e segundo fator. Confirme conta, senha e recuperação por meios autorizados. Faça um backup antes da transferência, inclusive de arquivos e apps que não entram na cópia padrão. Se o equipamento é da empresa, peça orientação do administrador.</p>
         <h2>Escolha o método conforme a origem e o destino</h2>
         <p>Ao configurar Android novo, siga a opção de copiar apps e dados indicada pelo assistente. Pode haver transferência por cabo ou sem fio conforme modelos e versões. Use o método oficial e confira as categorias selecionadas; não espere que toda informação ou aplicativo seja copiado. Para iPhone novo a partir de outro iPhone, consulte o Início Rápido da Apple e os requisitos de sistema e conexão.</p>
-        <p>Se trocar de plataforma, consulte o procedimento oficial de migração específico da origem e do destino antes de iniciar. Formatos, apps comprados, contas e histórico de alguns serviços podem não ser transferíveis. Uma restauração de Android mais novo em versão anterior pode ter limitações. Não compartilhe senha, código do segundo fator ou token com quem oferece migração por mensagem.</p>
+        <p>Se trocar de plataforma, consulte o procedimento oficial de migração específico da origem e do destino antes de iniciar. Formatos, apps comprados, contas e histórico de alguns serviços podem não ser transferíveis. A Google informa que não é possível restaurar um backup de versão posterior do Android em uma versão anterior. Não compartilhe senha, código do segundo fator ou token com quem oferece migração por mensagem.</p>
         <h2>Verificação de aceitação</h2>
         <p>No novo telefone, confira contatos recentes, fotos e vídeos de datas distintas, documentos que estavam em Downloads e arquivos offline. Abra os apps necessários em redes confiáveis e confirme se mensagens e preferências esperadas estão presentes. Siga instruções oficiais para apps de banco, autenticação e trabalho. Teste acesso normal e recuperação autorizada sem remover o dispositivo antigo precipitadamente.</p>
         <p>Seu número pode depender de cartão SIM ou perfil eSIM e da operadora; dados de conta não movem automaticamente a linha. Confirme chamadas, recepção de códigos legítimos e acesso aos serviços que usam o número. Em caso de falha, registre qual categoria e qual app ficaram faltando; não repita reset como primeira medida.</p>
         <h2>Só então prepare o descarte ou venda</h2>
         <p>Conserve o antigo até resolver pendências. Antes de repassar, siga os passos oficiais de remoção das contas e redefinição para o modelo, assegurando que a cópia e seus métodos de acesso estão válidos. Não contorne bloqueios de ativação ou proteções de fábrica. Remova cartões e trate arquivos privados de forma apropriada.</p>
+        <h2>Escolha um caminho antes de ligar o novo pela primeira vez</h2>
+        <p>Em Android para Android, reserve tempo durante a configuração inicial, porque a opção de copiar pode não estar disponível mais tarde. A documentação Google explica o uso de internet, conexão por cabo ou sem fio; confira compatibilidade e adaptador. Em iPhone para iPhone, o Início Rápido exige dispositivos próximos e condições de rede e sistema indicadas pela Apple. Você pode transferir diretamente ou usar a configuração por iCloud conforme as opções disponíveis. A cópia direta ocupa os dois aparelhos até terminar; downloads em segundo plano precisam ser conferidos.</p>
+        <h2>Prepare a mudança entre sistemas</h2>
+        <p>Se a origem e o destino usam sistemas diferentes, siga o assistente oficial especificamente previsto pelo fabricante, não um aplicativo desconhecido que promete clonar tudo. Compare quais categorias podem ser copiadas, o momento de ativar o assistente e quanto espaço está disponível. Aplicativos adquiridos, dados protegidos por conta, senhas e histórico de serviços não têm portabilidade garantida. Antes de prosseguir, confirme as credenciais e opções de recuperação no aparelho de origem. Não aceite pedido para remover bloqueio de segurança em página de terceiro.</p>
+        <h2>Monte a lista de aceitação</h2>
+        <p>Confira um contato criado recentemente; uma foto antiga e outra recente; um vídeo inteiro; um documento baixado que não estava na nuvem; mensagens e anexos que devem permanecer; acesso à conta de e-mail e aos métodos de autenticação. Confirme que a linha está ativa e que o aparelho recebe ligações; trate SIM ou eSIM pelos canais da operadora. Marque cada teste como confirmado, pendente ou não aplicável. Se a linha ou um app ainda não funciona, não apague o antigo. Se uma foto aparece como miniatura, abra o arquivo para conferir se é acessível.</p>
+        <h2>Se a cópia parou ou ficou incompleta</h2>
+        <p>Anote em que etapa parou e quanto espaço existe. Preserve o aparelho antigo e o backup. Copie documentos locais importantes para computador ou unidade externa autorizada e abra a cópia antes de repetir o assistente. Confira rede, energia e atualizações exigidas no guia do fabricante. Se o destino já está em uso, não o redefina para repetir uma transferência antes de salvar os novos arquivos que surgiram nele. Compare a categoria ausente com a documentação do sistema e do aplicativo. O guia de backup contínuo trata da rotina de proteção; este trata especificamente do evento de troca e da aceitação dos dados.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">prepare backup antes de migrar</Link></li>
@@ -8051,6 +7808,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não presuma; siga o processo específico do serviço e teste.</p>
         <h3>Posso resetar o antigo quando aparecer 100%?</h3>
         <p>Aguarde a conferência de dados, contas e autenticação; 100% de uma etapa não prova migração integral.</p>
+        <p>Crédito da fotografia de referência: Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra cópia de segurança independente para computador, não o assistente de migração do celular.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/android/answer/13761358?hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — copiar apps e dados para novo Android</a></li>
@@ -8105,8 +7863,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
     excerpt: "Identifique o tipo de problema de login, use a recuperação oficial e saiba quando procurar o administrador da conta.",
     date: "2026-04-29",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Perder acesso ao Gmail não autoriza remover proteções de um aparelho. A Conta Google pode estar inacessível por senha esquecida, perda do segundo fator, suspeita de invasão, desativação ou política de uma organização. O procedimento correto depende da mensagem e de quem administra a conta. A recuperação só deve ser feita pelo titular ou responsável autorizado.</p>
@@ -8120,6 +7879,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Troque senha comprometida por uma senha única, revise dispositivos, aplicativos de terceiros e opções de recuperação. Configure segundo fator e mantenha métodos alternativos protegidos. Confirme acesso aos serviços dependentes, inclusive backup e fotos. Caso outros perfis reutilizem a mesma senha, proteja-os pelas vias oficiais.</p>
         <h2>Quando o processo não confirma identidade</h2>
         <p>Siga as instruções oficiais e tente novamente de acordo com as opções permitidas. Se não for possível comprovar titularidade, o acesso pode não ser recuperável. Não redefina aparelho, não explore brechas e não pague terceiros por garantia de desbloqueio; isso pode causar perda de dados ou fraude.</p>
+        <h2>Decida pela mensagem, não pelo nome do serviço</h2>
+        <p>Senha esquecida ou endereço desconhecido: comece pelo procedimento oficial de recuperação de Conta Google. Senha aceita mas um segundo fator não chega: observe apenas as alternativas autorizadas que aparecem na tela. Conta de escola ou empresa: procure o administrador, pois o procedimento público pode não se aplicar. Aviso de conta desativada: siga o recurso de contestação mostrado pelo serviço, se houver. O caminho de recuperação de uma Conta Google não remove a proteção de ativação de um aparelho; titularidade e desbloqueio de dispositivo não são equivalentes.</p>
+        <h2>Organize as informações sem expor credenciais</h2>
+        <p>Separe endereço de e-mail, telefone ou e-mail de recuperação pertencente a você, dispositivo e navegador habitualmente usados. A Google aconselha responder às perguntas apresentadas da melhor forma possível, com atenção a maiúsculas e minúsculas e senhas anteriores que você lembre. Acesse somente a página oficial de recuperação; não envie senhas nem códigos a ninguém que diga representar a Google. Se tiver alterado recuperação recentemente, confira a orientação apresentada ao titular, sem presumir prazo fixo. Não contrate intermediário que promete resultado.</p>
+        <h2>Quando ainda existe uma sessão válida</h2>
+        <p>Não faça logout, formatação ou reset só para experimentar. A partir de um dispositivo confiável, verifique as opções de segurança da conta autorizada, sessões desconhecidas e métodos de recuperação. Se alterou a senha por comprometimento, confira a possibilidade de rever acessos de terceiros e de dispositivos. Teste o login por outro meio oficial antes de remover o dispositivo antigo, evitando ficar sem acesso. O objetivo é restabelecer a titularidade; a configuração preventiva de MFA e códigos alternativos tem roteiro próprio no guia de dois fatores.</p>
+        <h2>Depois da recuperação, confira dados e dependências</h2>
+        <p>Teste acesso ao Gmail e serviços de uso habitual sem excluir conteúdo. Se guardava fotos na conta, confira a biblioteca e o backup; se possuía login de outros serviços dependentes daquele endereço, revise as opções de recuperação diretamente nesses serviços. Registre a situação e o que falta verificar, não o segredo de acesso. Se a Google não confirmar titularidade, respeite a decisão do processo e siga opções oficiais de ajuda aplicáveis. Não existe procedimento técnico legítimo que garanta recuperação de qualquer conta.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">confira a conta e o backup</Link></li>
@@ -8133,6 +7900,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Somente com autorização adequada e pelos meios oficiais do titular ou administrador.</p>
         <h3>Redefinir o celular remove o bloqueio Google?</h3>
         <p>Não trate reset como recuperação; pode perder dados e exigir verificação de propriedade.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra uso de computador familiar para recuperação oficial; não demonstra desbloqueio.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/accounts/answer/7682439?hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — recuperar Conta Google ou Gmail</a></li>
@@ -8485,41 +8253,60 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-usar-rede-wifi-para-visitas": {
-    title: "Como Criar Rede Wi-Fi de Visitantes: Proteja Sua Senha Principal (2026)",
-    excerpt: "Aprenda como criar uma rede Wi-Fi separada para visitas em qualquer roteador, sem dar a senha principal. Configuração ajudada em Curitiba.",
+    title: "Como criar Wi-Fi de visitantes e confirmar isolamento da rede principal",
+    excerpt: "Configure um SSID de convidados com senha própria, valide internet e bloqueio de recursos privados, compartilhe com segurança e saiba quando o roteador não suporta a separação.",
     date: "2026-04-29",
     readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
     content: (
       <>
-        <p className="lead">Dar a senha do seu Wi-Fi para todo mundo é arriscado: uma vez que a senha vaza, qualquer um pode usar. A solução é criar uma rede de visitas (Guest Network).</p>
+        <p className="lead">Uma rede de convidados oferece acesso à internet sem entregar a credencial principal. Para proteger computadores, impressoras e armazenamento, porém, ela precisa separar o tráfego dos visitantes da rede interna. Um segundo nome de rede apenas identifica outra associação Wi-Fi; não comprova isolamento.</p>
+        <h2>Descubra o que o roteador realmente oferece</h2>
+        <p>Identifique fabricante, modelo, revisão de hardware e firmware. Consulte manual ou aplicativo oficial para localizar a área de rede de convidados; em roteadores fornecidos pelo provedor, algumas funções podem ser limitadas pelo contrato ou firmware. O endereço administrativo não é universal: consulte a etiqueta, documentação ou gateway exibido pelo aparelho. Acesse apenas seu próprio roteador ou equipamento que você está autorizado a administrar, de preferência a partir de um dispositivo confiável já conectado. Não digite credencial administrativa em páginas sugeridas por anúncios ou pesquisas.</p>
 
-        <h2>Vantagens da Rede de Visitas</h2>
+        <h2>Prepare e configure</h2>
+        <p>Antes de mudar, anote SSIDs atuais, separação de bandas, recursos dependentes e configuração de convidados; exporte uma cópia protegida se o equipamento permitir. No menu Guest Network, Wi-Fi de convidados ou equivalente, ative a função, escolha nome que não revele endereço ou dados familiares e senha única, longa e diferente da principal. Use WPA2 com AES ou WPA3 conforme suporte; não use rede aberta por conveniência. A lista de opções depende do modelo, inclusive limite de tempo e velocidade. Não altere o SSID principal para habilitar convidados. Desative acesso de visitantes à rede local quando essa opção existir; avalie isolamento entre os próprios convidados se não precisarem se comunicar.</p>
+
+        <h2>Teste se a separação funciona</h2>
+        <p>Com um aparelho seu de teste, desconecte a rede principal e conecte somente ao SSID de convidados. Confira endereço recebido, resolução de nomes e acesso a um site conhecido. Em seguida tente abrir apenas um recurso interno de teste sob seu controle e o painel administrativo do roteador, sem tentar adivinhar senha; eles não devem estar acessíveis quando a política é somente internet. Confirme que um dispositivo da rede principal continua funcionando. Não teste recursos de vizinhos, escritórios próximos ou convidados. Uma impressora não aparecer na descoberta automática não prova bloqueio de tráfego roteado; teste o destino explícito de teste e consulte a documentação para IPv6 e equipamentos mesh.</p>
+
+        <h2>Compartilhe sem distribuir a credencial principal</h2>
+        <p>Em celulares que oferecem compartilhamento por QR, confirme que a rede selecionada é a de visitas. Trate o código como uma credencial: quem o fotografa pode guardar acesso. Não publique a imagem em redes sociais, não use QR de administração e não reutilize senha em contas pessoais. Troque a credencial de convidados quando necessário e, se o modelo oferecer, defina períodos em que a rede permanece habilitada. Controle o uso para que uma transferência de visitante não prejudique aplicações críticas.</p>
+
+        <h2>Exemplo de aceite doméstico</h2>
+        <p>Antes de entregar a senha aos convidados, registre quatro verificações: o aparelho de teste navega, não abre um recurso privado autorizado de teste, não alcança a tela de administração e o computador principal mantém o acesso normal. Repita se o aparelho mudar do roteador para um nó mesh, pois a política pode depender da maneira como a rede foi implementada. Caso o fabricante ofereça exceções para compartilhar impressora ou outros dispositivos, avalie o risco e limite ao recurso necessário; não use uma opção de liberar toda a LAN sem entender o efeito. Desligue a rede quando não precisar dela, se isso fizer sentido para sua casa.</p>
+
+        <h2>Quando a topologia tem dois equipamentos</h2>
+        <p>Se o Wi-Fi é distribuído por modem roteador e AP extra, descubra qual equipamento fornece DHCP e onde o isolamento realmente acontece. Uma função de convidados pode operar de modo diferente em bridge ou modo AP, dependendo do fabricante. Consulte o manual daquela versão e não conecte um segundo roteador com ajustes aleatórios para obter separação. Se um dispositivo interno aparece acessível mesmo com opção de isolamento marcada, trate o resultado como falha e procure o responsável pela configuração.</p>
+
+        <h2>Quando interromper ou solicitar ajuda</h2>
+        <p>Pare se o SSID de visitantes alcançar seu armazenamento, câmeras, automação ou painel; desative somente a rede recém-criada até corrigir. Se o roteador não oferecer isolamento verificável, não trate outro nome como proteção. Um equipamento adicional pode exigir segmentação e roteamento por pessoa competente. Não faça restauração de fábrica por tentativa, sobretudo em roteador fornecido pelo provedor. Preserve configuração principal e use o suporte autorizado.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Visitantes podem usar Chromecast?</h3>
+        <p>Se a rede convidada estiver isolada, pode não funcionar. Não abra acesso a toda a rede apenas para esse recurso.</p>
+        <h3>Preciso alterar minha senha principal também?</h3>
+        <p>Só se estiver compartilhada ou comprometida; a rede convidada deve ter credencial independente.</p>
+        <h3>Uma rede sem senha é adequada?</h3>
+        <p>Não como opção doméstica padrão. Use autenticação compatível, senha própria e isolamento.</p>
+        <h3>Por que a internet funciona, mas a impressora não?</h3>
+        <p>Pode ser efeito esperado do isolamento. Confira a política antes de autorizar exceção.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li>Senha separada — pode trocar quando quiser sem afetar sua casa</li>
-          <li>Visitas não acessam seus computadores nem seu Chromecast</li>
-          <li>Pode limitar a velocidade</li>
-          <li>Pode programar para desligar à noite</li>
+          <li><Link to="/blog/como-mudar-nome-rede-wifi" className="text-accent">escolha de SSID</Link></li>
+          <li><Link to="/blog/como-trocar-senha-wifi" className="text-accent">troca da senha principal</Link></li>
+          <li><Link to="/blog/como-configurar-vlan-rede-corporativa" className="text-accent">segmentação quando necessária</Link></li>
         </ul>
 
-        <h2>Como Criar</h2>
-        <ol>
-          <li>Acesse o painel do roteador (192.168.0.1 ou 192.168.1.1)</li>
-          <li>Faça login</li>
-          <li>Procure <strong>Rede de Visitas</strong>, <strong>Guest Network</strong> ou <strong>Wi-Fi Convidados</strong></li>
-          <li>Ative</li>
-          <li>Defina nome (ex: 'CasaVisitas')</li>
-          <li>Defina senha simples para passar</li>
-          <li>Marque <strong>Isolar da rede principal</strong> ou similar</li>
-          <li>Salve</li>
-        </ol>
-
-        <h2>Compartilhe Por QR Code</h2>
-        <p>No celular Android, vá em <strong>Configurações → Wi-Fi → toque na rede ativa → Compartilhar (QR Code)</strong>. Visitas escaneiam e conectam sem precisar digitar a senha.</p>
-
-        <h2>Roteadores Que Não Têm Essa Função</h2>
-        <p>Roteadores antigos podem não ter. Considere atualizar o firmware ou trocar por modelo recente. A O Técnico de Informática indica e instala roteadores adequados ao seu uso em Curitiba.</p>
-
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.tp-link.com/br/support/faq/1561/" target="_blank" rel="noopener noreferrer">TP-Link — Rede de convidados em roteadores Wi-Fi</a></li>
+          <li><a href="https://www.tp-link.com/br/support/faq/1213/" target="_blank" rel="noopener noreferrer">TP-Link — Rede de convidados em modem xDSL</a></li>
+          <li><a href="https://www.tp-link.com/us/support/faq/3085/" target="_blank" rel="noopener noreferrer">TP-Link — Alteração dos ajustes sem fio em roteadores</a></li>
+        </ul>
+        <p>Crédito da fotografia: Hayden Schiff (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -8944,48 +8731,60 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     ),
   },
   "como-mudar-nome-rede-wifi": {
-    title: "Como Mudar o Nome da Rede Wi-Fi (SSID): Passo a Passo 2026",
-    excerpt: "Aprenda como trocar o nome da sua rede Wi-Fi (SSID) em qualquer roteador — TP-Link, Intelbras, Vivo, Claro, Oi. Tutorial em 5 minutos.",
+    title: "Como mudar o nome da rede Wi-Fi (SSID) sem perder a configuração",
+    excerpt: "Localize o painel oficial, preserve a configuração, renomeie a rede e reconecte dispositivos com um plano de retorno, sem misturar senha, ocultação e segurança.",
     date: "2026-04-29",
-    readTime: "4 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
     content: (
       <>
-        <p className="lead">Mudar o nome da rede (SSID) é simples e útil para identificar facilmente seu Wi-Fi entre vários da vizinhança.</p>
+        <p className="lead">SSID é o identificador apresentado aos dispositivos durante a procura por redes Wi-Fi. Trocar esse nome pode facilitar a identificação de uma rede própria, mas em regra cria uma associação diferente para o cliente. Antes de salvar, planeje a reconexão dos aparelhos e preserve a rede de administração para evitar ficar sem acesso.</p>
+        <h2>Identifique o equipamento e o acesso correto</h2>
+        <p>Roteadores, pontos de acesso e sistemas mesh podem usar interfaces web, aplicativos locais ou controladores. Identifique fabricante, modelo e revisão, consulte o manual oficial e use apenas o caminho administrativo autorizado. O endereço do painel varia conforme configuração; encontre-o nas configurações de gateway ou documentação, não presuma um endereço genérico. Não forneça credenciais a páginas de terceiros. Em redes administradas pela operadora ou empresa, confirme autorização e restrições antes de alterar.</p>
 
-        <h2>Por Que Mudar</h2>
+        <h2>Inventarie o que depende do nome antigo</h2>
+        <p>Faça uma lista de celulares, computadores, impressoras, câmeras, automação, assistentes e dispositivos conectados. Alguns aparelhos de IoT precisam repetir o pareamento pelo aplicativo oficial e podem exigir uma banda específica. Se houver telefonia, acesso remoto de trabalho ou câmera de segurança em uso, escolha uma janela segura. Anote o SSID exato e as opções atuais de bandas e segurança, sem colocar senha em documentação pública. Preserve uma cópia protegida da configuração se disponível. Se possível, mantenha um computador autorizado conectado a uma porta LAN para administrar durante a mudança.</p>
+
+        <h2>Altere somente o campo de nome</h2>
+        <p>Na área de Wi-Fi, Wireless ou rede sem fio, localize o SSID principal correto. Verifique se o roteador agrupa as bandas usando Smart Connect ou função equivalente; nesse caso, a mudança pode valer para todas. Em outros modelos, cada banda e rede convidada tem campos próprios. Escolha nome curto, identificável, sem endereço, telefone ou sobrenome; SSID tem limite de 32 octetos, e caracteres Unicode podem gastar mais de um. Prefira caracteres simples quando houver dispositivos antigos. Não altere modo de segurança, senha, canal, DHCP ou configuração WAN na mesma operação sem necessidade. Salve e aguarde o estado indicado pelo equipamento; uma breve desconexão pode ocorrer.</p>
+
+        <h2>Reconecte e confirme</h2>
+        <p>No celular ou computador, localize o novo nome e confirme que corresponde à rede que você acabou de alterar. Entre com a credencial já configurada e verifique IP, internet e recursos locais permitidos. Repita com impressoras e IoT conforme o procedimento do fabricante. Em mesh, confirme que a mudança chegou a todos os nós e que o controlador continua acessível. Se ainda houver o nome antigo em um aparelho, ele pode estar mostrando perfil salvo ou outro AP que não recebeu a alteração. Não clique em rede de aparência semelhante sem confirmar. Mantenha a anotação do estado anterior até todos os aparelhos essenciais funcionarem.</p>
+
+        <h2>Exemplo de checklist de reconexão</h2>
+        <p>Após renomear, teste primeiro um celular e um computador próximos ao AP. A seguir confira os aparelhos que não exibem uma interface de configuração, como impressoras, câmeras e dispositivos de automação, que podem depender de reconfiguração local. Marque cada um como conectado, verificado ou pendente; conexão Wi-Fi por si só não comprova que a aplicação voltou. Se houver rede de visitas com nome semelhante, confirme que não foi editada sem querer. Um único AP antigo ainda emitindo o nome anterior pode confundir a verificação: consulte o controlador autorizado em vez de desligar equipamentos ao acaso.</p>
+
+        <h2>Mudança em rede distribuída</h2>
+        <p>Se há repetidor ou AP independente, o novo nome pode não se propagar automaticamente. Confira se o repetidor usa o SSID anterior como enlace de retorno: o procedimento de mudança deve incluir o fabricante de cada componente, em ordem que preserve gerência. Em configuração simples, considere manter o nome antigo até poder reconectar os dispositivos dependentes. Em condomínio ou escritório, não renomeie equipamentos de uso compartilhado sem ciência da administração. Registre quais clientes exigem reconfiguração e quais dependem de assistência presencial.</p>
+
+        <h2>Quando parar e como voltar</h2>
+        <p>Se perder acesso ao painel pelo Wi-Fi, use a conexão cabeada previamente preparada ou o aplicativo oficial autorizado. Se aplicações essenciais não reconectarem, reverta o nome para o anterior preservando os demais ajustes, desde que ainda tenha acesso. Pare se não houver acesso administrativo, se o roteador exigir redefinição de credenciais da empresa ou se o equipamento do provedor bloquear a opção. Não faça reset de fábrica por tentativa: pode remover conectividade e configurações. Alterar SSID não corrige senha vazada, não criptografa tráfego e não torna a rede invisível para ferramentas de diagnóstico.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso manter o mesmo nome nas bandas?</h3>
+        <p>Sim quando o equipamento e os clientes suportam a configuração; não é obrigatório separá-las.</p>
+        <h3>Os aparelhos se reconectam sozinhos?</h3>
+        <p>Normalmente precisam associar ao novo nome; alguns controladores ou perfis gerenciados podem tratar a mudança de forma diferente.</p>
+        <h3>Ocultar SSID protege a rede?</h3>
+        <p>Não substitui autenticação e criptografia; pode complicar a associação.</p>
+        <h3>Vou perder minha internet ao mudar?</h3>
+        <p>A conexão sem fio pode cair temporariamente; preserve acesso administrativo e reconecte os aparelhos.</p>
+
+        <h2>Guias complementares</h2>
         <ul>
-          <li>Identificar fácil entre redes vizinhas</li>
-          <li>Personalizar com criatividade</li>
-          <li>Não revelar marca do roteador (segurança)</li>
-          <li>Diferenciar 2.4GHz e 5GHz se for dual band</li>
+          <li><Link to="/blog/como-usar-rede-wifi-para-visitas" className="text-accent">nome de rede de convidados</Link></li>
+          <li><Link to="/blog/como-trocar-senha-wifi" className="text-accent">alteração de senha Wi-Fi</Link></li>
+          <li><Link to="/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar" className="text-accent">rede que não aparece na lista</Link></li>
+          <li><Link to="/blog/wifi-lento-como-melhorar" className="text-accent">medição de lentidão após os ajustes</Link></li>
         </ul>
 
-        <h2>Como Mudar</h2>
-        <ol>
-          <li>Acesse o painel do roteador (192.168.0.1 ou 192.168.1.1)</li>
-          <li>Faça login</li>
-          <li>Vá em <strong>Wireless</strong>, <strong>Wi-Fi</strong> ou <strong>Sem Fio</strong></li>
-          <li>Procure o campo <strong>SSID</strong> ou <strong>Nome da Rede</strong></li>
-          <li>Digite o novo nome (até 32 caracteres)</li>
-          <li>Se for dual band, mude separado o 2.4GHz e o 5GHz</li>
-          <li>Salve</li>
-        </ol>
-
-        <h2>O Que Acontece Depois</h2>
-        <p>Todos os dispositivos serão desconectados. Eles não vão reconectar sozinhos porque o 'novo' Wi-Fi parece outro. Conecte cada um manualmente com o nome novo e mesma senha.</p>
-
-        <h2>Dicas de Nomes</h2>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Evite nomes ofensivos (vizinhos veem)</li>
-          <li>Não coloque número da casa nem sobrenome (segurança)</li>
-          <li>Pode ser engraçado: 'NaoSouSeuVizinho', 'WifiTrancado', 'Pegue Pago R$10'</li>
-          <li>Para dual band: 'CasaSilva' e 'CasaSilva_5G'</li>
+          <li><a href="https://www.tp-link.com/us/support/faq/3085/" target="_blank" rel="noopener noreferrer">TP-Link — Alteração dos ajustes sem fio em roteadores</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — Diagnóstico de conexão Wi-Fi no Windows</a></li>
         </ul>
-
-        <h2>Esconder o Nome da Rede</h2>
-        <p>Existe opção <strong>Ocultar SSID</strong>. Não recomendamos: traz mais problemas que segurança real. Use senha forte em vez disso.</p>
-
+        <p>Crédito da fotografia: Hayden Schiff (Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg" target="_blank" rel="noopener noreferrer">arquivo original</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Recorte/redimensionamento editorial existente; imagem ilustrativa, não representa atendimento ou procedimento realizado.</p>
       </>
     ),
   },
@@ -12561,6 +12360,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o computador antigo não ligar mais, quando houver erro de leitura em arquivos importantes ou quando a migração envolver sistemas de trabalho, e-mails locais e vários equipamentos. A tentativa em disco com falha está descrita em <Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">recuperação de dados em HD com defeito</Link> e o serviço em <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>. Para ambiente com equipe, o desdobramento é <Link to="/servicos/backup-para-empresas" className="text-accent">backup para empresas</Link>.</p>
+        <p>Para a mudança de smartphone, o procedimento de conferência está em <Link to="/blog/como-transferir-dados-celular-novo" className="text-accent">transferência de dados de celular</Link>.</p>
       </>
     ),
   },

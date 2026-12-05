@@ -98,6 +98,41 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
+        to: "/blog/como-criar-conta-usuario-windows-criancas",
+        contexto: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
+      },
+      {
+        rotulo: "Distribuições Linux: como escolher pelo suporte, desktop e manutenção",
+        to: "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        contexto: "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
+      },
+      {
+        rotulo: "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
+        to: "/blog/linux-vs-windows-diferencas-qual-escolher",
+        contexto: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
+      },
+      {
+        rotulo: "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
+        to: "/blog/melhores-ias-para-programacao-2026",
+        contexto: "Comparação de assistência à programação por contexto, permissões, privacidade, custos e validação humana; não é guia de prompts nem instalação local."
+      },
+      {
+        rotulo: "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
+        to: "/blog/melhores-ferramentas-ia-gratuitas-2026",
+        contexto: "Comparação de ferramentas de IA por gratuidade, limites condicionais, licença e cobrança de API; não tutorial de prompt nem comparação de programação."
+      },
+      {
+        rotulo: "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
+        to: "/blog/como-criar-prompts-eficazes-chatgpt",
+        contexto: "Especificar instruções, contexto, formato e teste de resposta; não ajustar parâmetros do modelo nem escolher ferramenta de programação."
+      },
+      {
+        rotulo: "Machine learning, deep learning e LLM: diferenças com exemplos",
+        to: "/blog/diferenca-llm-machine-learning-deep-learning",
+        contexto: "Conceitos e taxonomia técnica com exemplos, sem orientar treinamento, instalação de modelos ou uso de ferramentas específicas."
+      },
+      {
         rotulo: "Scripts Bash para iniciantes",
         to: "/blog/como-criar-script-bash-iniciantes",
         contexto: "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",
@@ -188,6 +223,21 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Como salvar ou imprimir em PDF no Windows sem impressora física",
+        to: "/blog/como-imprimir-pdf-windows",
+        contexto: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+      },
+      {
+        rotulo: "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
+        to: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        contexto: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
+      },
+      {
+        rotulo: "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
+        to: "/blog/windows-11-atualizacao-kb5074105-novidades",
+        contexto: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
+      },
       {
         rotulo: "Windows 11 em PC antigo: como verificar compatibilidade antes de instalar",
         to: "/blog/como-instalar-windows-11-pc-antigo",
@@ -298,6 +348,26 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Linux para PC antigo: teste de viabilidade antes de instalar",
+        to: "/blog/linux-para-pc-antigo-leve-rapido",
+        contexto: "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
+      },
+      {
+        rotulo: "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
+        to: "/blog/como-deixar-computador-mais-rapido",
+        contexto: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados."
+      },
+      {
+        rotulo: "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+        to: "/blog/quando-trocar-computador-ou-reparar",
+        contexto: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+      },
+      {
+        rotulo: "Como rodar IA localmente no PC: requisitos, configuração e limites",
+        to: "/blog/como-rodar-ia-localmente-no-pc",
+        contexto: "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros."
+      },
+      {
         rotulo: "Como montar um PC do zero: sequência, compatibilidade e primeiro boot",
         to: "/blog/como-montar-pc-do-zero-guia-completo",
         contexto: "Guia de montagem física de desktop: preparação da bancada, placa-mãe, processador, memória, armazenamento, alimentação, refrigeração e validação do primeiro POST.",
@@ -405,6 +475,41 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Wi-Fi lento: como identificar o gargalo antes de melhorar a velocidade",
+        to: "/blog/wifi-lento-como-melhorar",
+        contexto: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos."
+      },
+      {
+        rotulo: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+        to: "/blog/como-configurar-rede-wifi-empresarial",
+        contexto: "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico."
+      },
+      {
+        rotulo: "Como crimpar cabo de rede RJ45: pinagem T568A, T568B e teste",
+        to: "/blog/como-crimpar-cabo-de-rede-rj45",
+        contexto: "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack."
+      },
+      {
+        rotulo: "Como montar rack de rede: dimensionamento, segurança e documentação",
+        to: "/blog/como-montar-rack-de-rede",
+        contexto: "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação."
+      },
+      {
+        rotulo: "Como configurar VLAN em rede corporativa: portas, DHCP, regras e testes",
+        to: "/blog/como-configurar-vlan-rede-corporativa",
+        contexto: "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral."
+      },
+      {
+        rotulo: "Como criar Wi-Fi de visitantes e confirmar isolamento da rede principal",
+        to: "/blog/como-usar-rede-wifi-para-visitas",
+        contexto: "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal."
+      },
+      {
+        rotulo: "Como mudar o nome da rede Wi-Fi (SSID) sem perder a configuração",
+        to: "/blog/como-mudar-nome-rede-wifi",
+        contexto: "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador."
+      },
+      {
         rotulo: "Configuração de rede com Netplan",
         to: "/blog/como-configurar-rede-linux-netplan",
         contexto: "Mudanças no endereço e na rota exigem validar o gerenciador da rede e planejar recuperação de acesso.",
@@ -496,6 +601,31 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Pentest básico de rede: escopo, laboratório autorizado e relatório",
+        to: "/blog/como-fazer-pentest-basico-rede",
+        contexto: "Metodologia de avaliação em ambiente de laboratório próprio com escopo e evidência; não exploração de rede real, guia de ataque ou investigação de incidente."
+      },
+      {
+        rotulo: "Antivírus em 2026: comparativo por recursos, gestão e compatibilidade",
+        to: "/blog/melhores-antivirus-2026-comparativo",
+        contexto: "Comparação por perfis e recursos verificáveis, sem ranking numérico de eficácia; guia geral de escolha continua complementar."
+      },
+      {
+        rotulo: "Como detectar possível invasão na rede: logs, alertas e investigação segura",
+        to: "/blog/como-detectar-invasao-rede",
+        contexto: "Detecção defensiva e correlação de eventos já disponíveis; não varredura ofensiva, pentest, bloqueio indiscriminado ou monitoramento de terceiros."
+      },
+      {
+        rotulo: "Sinais de vírus no computador: o que fazer nos primeiros minutos",
+        to: "/blog/sinais-computador-com-virus",
+        contexto: "Classificação de urgência e primeiros passos de contenção antes de assistência, especialmente quando há contas, ransomware ou dados em risco; o owner aprovado de diagnóstico por sinais e testes permanece distinto."
+      },
+      {
+        rotulo: "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
+        to: "/blog/como-recuperar-conta-google-bloqueada",
+        contexto: "Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas."
+      },
       {
         rotulo: "Phishing: como reconhecer mensagens falsas e proteger contas",
         to: "/blog/phishing-como-identificar-golpes",
@@ -590,6 +720,31 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Backup completo no Windows 11: plano de arquivos, sistema e recuperação",
+        to: "/blog/como-fazer-backup-completo-windows-11",
+        contexto: "Plano combinado para recuperação após perda do Windows ou migração: dados, configurações, mídia e chaves; não tutorial exclusivo de Histórico de Arquivos nem backup de fotos."
+      },
+      {
+        rotulo: "HD defeituoso: imagem de resgate, cópias e critérios de interrupção",
+        to: "/blog/como-recuperar-dados-hd-defeituoso",
+        contexto: "Fluxo técnico de preservação, imagem de resgate, mapa, cópia mestre e entrega verificável após triagem; o artigo aprovado mantém diagnóstico geral do HD defeituoso."
+      },
+      {
+        rotulo: "Como transferir dados para um celular novo e conferir a migração",
+        to: "/blog/como-transferir-dados-celular-novo",
+        contexto: "Migração pontual entre dispositivos e aceite antes de apagar o aparelho anterior; backup contínuo e gerenciamento de biblioteca de fotos permanecem separados."
+      },
+      {
+        rotulo: "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
+        to: "/blog/como-usar-google-fotos-iniciantes",
+        contexto: "Gerenciar a biblioteca de fotos/vídeos, exclusão, cópia e espaço local; não fazer backup completo do Android ou migrar telefone."
+      },
+      {
+        rotulo: "Backup Android: copie dados e confira a restauração antes de precisar",
+        to: "/blog/como-fazer-backup-celular-android",
+        contexto: "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias."
+      },
       { rotulo: "Como configurar backup automatizado e testar a restauração", to: "/blog/como-configurar-backup-automatizado", contexto: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões." },
       {
         rotulo: "Dual boot Ubuntu e Windows",
@@ -689,6 +844,16 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
+        to: "/blog/como-fazer-manutencao-nobreak",
+        contexto: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
+      },
+      {
+        rotulo: "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
+        to: "/blog/diagnostico-tecnico-por-que-e-pago",
+        contexto: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
+      },
+      {
         rotulo: "Manutenção preventiva de computador: rotina segura para desktop",
         to: "/blog/manutencao-preventiva-computador-guia",
         contexto: "Checklist de manutenção preventiva de PC de mesa: ventilação, conexões, armazenamento, atualizações, registro de sintomas e limites da limpeza doméstica.",
@@ -783,6 +948,41 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Segurança digital para pequenas empresas: controles prioritários e resposta",
+        to: "/blog/seguranca-digital-empresas-guia-2024",
+        contexto: "Gestão e priorização de controles de segurança para PME; não configuração técnica de Wi-Fi/VLAN, pentest ou comparação de produtos."
+      },
+      {
+        rotulo: "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
+        to: "/blog/ia-para-pequenas-empresas-como-comecar",
+        contexto: "Governança e aceite de piloto empresarial de IA, com privacidade e responsável; não implantar automações n8n/Make nem promover contratação."
+      },
+      {
+        rotulo: "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
+        to: "/blog/office-365-vs-office-tradicional",
+        contexto: "Comparação de direito de uso entre assinatura e compra única, incluindo ciclo de suporte; não planejamento de migração empresarial ou configuração de e-mail."
+      },
+      {
+        rotulo: "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
+        to: "/blog/configurar-email-outlook-office-365",
+        contexto: "Configurar cliente Outlook em caixa postal existente e verificar conta/conexão; não decidir plano/licença ou executar migração geral de domínio."
+      },
+      {
+        rotulo: "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
+        to: "/blog/office-365-guia-completo-empresas",
+        contexto: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura."
+      },
+      {
+        rotulo: "Automação com IA no n8n e Make: fluxo de teste, custos e segurança",
+        to: "/blog/automatizar-tarefas-com-ia-n8n-make",
+        contexto: "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA."
+      },
+      {
+        rotulo: "Fine-tuning de IA: quando adaptar um modelo e como avaliar resultados",
+        to: "/blog/como-treinar-ia-customizada-fine-tuning",
+        contexto: "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada."
+      },
       {
         rotulo: "Apache e Nginx no Linux",
         to: "/blog/como-configurar-servidor-web-apache-nginx-linux",

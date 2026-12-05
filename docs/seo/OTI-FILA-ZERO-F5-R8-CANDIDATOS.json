@@ -1,0 +1,3033 @@
+{
+  "code": "OTI-FILA-ZERO-F5-R8-20261205",
+  "base": "13000aacc29437b1abe08efcff8e357159e8aa39",
+  "phase": "handoff-final",
+  "promotionRequiresF4": true,
+  "actuallyIndexable": 0,
+  "counts": {
+    "candidates": 15
+  },
+  "sources": [
+    {
+      "id": "r8-f5-melhores-ferramentas-ia-gratuitas-2026-1",
+      "title": "OpenAI — perguntas frequentes do ChatGPT Free",
+      "url": "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "perguntas frequentes do ChatGPT Free"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ferramentas-ia-gratuitas-2026-2",
+      "title": "OpenAI — o que é ChatGPT Plus",
+      "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "o que é ChatGPT Plus"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ferramentas-ia-gratuitas-2026-3",
+      "title": "Google — limites e recursos do Gemini",
+      "url": "https://support.google.com/gemini/answer/16275805?gl=US&hl=en",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "limites e recursos do Gemini"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ferramentas-ia-gratuitas-2026-4",
+      "title": "GitHub — planos do Copilot",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "publisher": "GitHub",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "planos do Copilot"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ferramentas-ia-gratuitas-2026-5",
+      "title": "LM Studio — uso offline",
+      "url": "https://lmstudio.ai/docs/app/offline",
+      "publisher": "LM Studio",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "uso offline"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ferramentas-ia-gratuitas-2026-6",
+      "title": "Stability AI — termos de licenciamento dos modelos",
+      "url": "https://stability.ai/license",
+      "publisher": "Stability AI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "termos de licenciamento dos modelos"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ferramentas-ia-gratuitas-2026-7",
+      "title": "OpenAI — benefício de créditos API para assinaturas elegíveis",
+      "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Créditos de API condicionais, separação de cobrança"
+      ]
+    },
+    {
+      "id": "r8-f5-ia-para-pequenas-empresas-como-comecar-1",
+      "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "publisher": "NIST",
+      "accessedAt": "2026-12-05",
+      "sourceType": "standard",
+      "supports": [
+        "perfil de risco para IA generativa (AI 600-1)"
+      ]
+    },
+    {
+      "id": "r8-f5-ia-para-pequenas-empresas-como-comecar-2",
+      "title": "OpenAI — boas práticas de prompts para ChatGPT",
+      "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "boas práticas de prompts para ChatGPT"
+      ]
+    },
+    {
+      "id": "r8-f5-ia-para-pequenas-empresas-como-comecar-3",
+      "title": "OpenAI — otimização e avaliação de modelos",
+      "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "otimização e avaliação de modelos"
+      ]
+    },
+    {
+      "id": "r8-f5-ia-para-pequenas-empresas-como-comecar-4",
+      "title": "OpenAI — benefício de créditos API para assinaturas elegíveis",
+      "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Créditos de API condicionais, separação de cobrança"
+      ]
+    },
+    {
+      "id": "r8-f5-office-365-guia-completo-empresas-1",
+      "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+      "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "comparação dos planos empresariais Microsoft 365"
+      ]
+    },
+    {
+      "id": "r8-f5-office-365-guia-completo-empresas-2",
+      "title": "Microsoft — diferença entre Microsoft 365 e Office 2024",
+      "url": "https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "diferença entre Microsoft 365 e Office 2024"
+      ]
+    },
+    {
+      "id": "r8-f5-office-365-guia-completo-empresas-3",
+      "title": "Microsoft — criar registros DNS em provedor de domínio",
+      "url": "https://learn.microsoft.com/pt-br/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "criar registros DNS em provedor de domínio"
+      ]
+    },
+    {
+      "id": "r8-f5-office-365-guia-completo-empresas-4",
+      "title": "Microsoft — adicionar conta ao Outlook para Windows",
+      "url": "https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "adicionar conta ao Outlook para Windows"
+      ]
+    },
+    {
+      "id": "r8-f5-office-365-vs-office-tradicional-1",
+      "title": "Microsoft — diferença entre Microsoft 365 e Office 2024",
+      "url": "https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "diferença entre Microsoft 365 e Office 2024"
+      ]
+    },
+    {
+      "id": "r8-f5-office-365-vs-office-tradicional-2",
+      "title": "Microsoft — FAQ Office 2024 e Office LTSC 2024",
+      "url": "https://support.microsoft.com/pt-br/office/lifecycle/office-2024-and-office-ltsc-2024-faq",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "FAQ Office 2024 e Office LTSC 2024"
+      ]
+    },
+    {
+      "id": "r8-f5-office-365-vs-office-tradicional-3",
+      "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+      "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "comparação dos planos empresariais Microsoft 365"
+      ]
+    },
+    {
+      "id": "r8-f5-configurar-email-outlook-office-365-1",
+      "title": "Microsoft — adicionar conta ao Outlook para Windows",
+      "url": "https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "adicionar conta ao Outlook para Windows"
+      ]
+    },
+    {
+      "id": "r8-f5-configurar-email-outlook-office-365-2",
+      "title": "Microsoft — adicionar uma conta Outlook.com ou Microsoft 365",
+      "url": "https://support.microsoft.com/pt-br/outlook/training/add-an-outlook-com-or-microsoft-365-account",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "adicionar uma conta Outlook.com ou Microsoft 365"
+      ]
+    },
+    {
+      "id": "r8-f5-configurar-email-outlook-office-365-3",
+      "title": "Microsoft — criar registros DNS em provedor de domínio",
+      "url": "https://learn.microsoft.com/pt-br/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "criar registros DNS em provedor de domínio"
+      ]
+    },
+    {
+      "id": "r8-f5-configurar-email-outlook-office-365-4",
+      "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+      "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+      "publisher": "Microsoft",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "comparação dos planos empresariais Microsoft 365"
+      ]
+    },
+    {
+      "id": "r8-f5-como-criar-prompts-eficazes-chatgpt-1",
+      "title": "OpenAI — boas práticas de prompts para ChatGPT",
+      "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "boas práticas de prompts para ChatGPT"
+      ]
+    },
+    {
+      "id": "r8-f5-como-criar-prompts-eficazes-chatgpt-2",
+      "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "publisher": "NIST",
+      "accessedAt": "2026-12-05",
+      "sourceType": "standard",
+      "supports": [
+        "perfil de risco para IA generativa (AI 600-1)"
+      ]
+    },
+    {
+      "id": "r8-f5-como-criar-prompts-eficazes-chatgpt-3",
+      "title": "OpenAI — otimização e avaliação de modelos",
+      "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "otimização e avaliação de modelos"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ias-para-programacao-2026-1",
+      "title": "GitHub — planos do Copilot",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "publisher": "GitHub",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "planos do Copilot"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ias-para-programacao-2026-2",
+      "title": "OpenAI — perguntas frequentes do ChatGPT Free",
+      "url": "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "perguntas frequentes do ChatGPT Free"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ias-para-programacao-2026-3",
+      "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "publisher": "NIST",
+      "accessedAt": "2026-12-05",
+      "sourceType": "standard",
+      "supports": [
+        "perfil de risco para IA generativa (AI 600-1)"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ias-para-programacao-2026-4",
+      "title": "Grok Build — anúncio oficial de mudança de marca do Cursor",
+      "url": "https://grok.com/news/cursor-is-now-grok-build",
+      "publisher": "Grok Build",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Anúncio de 30/11/2026"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ias-para-programacao-2026-5",
+      "title": "Grok Build — modalidades e preços",
+      "url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+      "publisher": "Grok Build",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Planos, uso e modelos"
+      ]
+    },
+    {
+      "id": "r8-f5-melhores-ias-para-programacao-2026-6",
+      "title": "OpenAI — benefício de créditos API para assinaturas elegíveis",
+      "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Créditos de API condicionais, separação de cobrança"
+      ]
+    },
+    {
+      "id": "r8-f5-como-rodar-ia-localmente-no-pc-1",
+      "title": "LM Studio — uso offline",
+      "url": "https://lmstudio.ai/docs/app/offline",
+      "publisher": "LM Studio",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "uso offline"
+      ]
+    },
+    {
+      "id": "r8-f5-como-rodar-ia-localmente-no-pc-2",
+      "title": "LM Studio — primeiros passos",
+      "url": "https://lmstudio.ai/docs/app/basics",
+      "publisher": "LM Studio",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "primeiros passos"
+      ]
+    },
+    {
+      "id": "r8-f5-como-rodar-ia-localmente-no-pc-3",
+      "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "publisher": "NIST",
+      "accessedAt": "2026-12-05",
+      "sourceType": "standard",
+      "supports": [
+        "perfil de risco para IA generativa (AI 600-1)"
+      ]
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-1",
+      "title": "n8n — escolha de hospedagem e edição comunitária",
+      "url": "https://github.com/n8n-io/n8n-docs/blob/main/docs/get-started/choose-how-to-use-n8n.md",
+      "publisher": "n8n",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "escolha de hospedagem e edição comunitária"
+      ]
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-2",
+      "title": "n8n — planos",
+      "url": "https://n8n.io/pricing/",
+      "publisher": "n8n",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "planos"
+      ]
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-3",
+      "title": "n8n — licença e casos de uso",
+      "url": "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case",
+      "publisher": "n8n",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "licença e casos de uso"
+      ]
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-4",
+      "title": "Make — planos",
+      "url": "https://www.make.com/en/pricing",
+      "publisher": "Make",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "planos"
+      ]
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-5",
+      "title": "Make — funcionamento dos créditos",
+      "url": "https://help.make.com/credits",
+      "publisher": "Make",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "funcionamento dos créditos"
+      ]
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-6",
+      "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "publisher": "NIST",
+      "accessedAt": "2026-12-05",
+      "sourceType": "standard",
+      "supports": [
+        "perfil de risco para IA generativa (AI 600-1)"
+      ]
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-7",
+      "title": "OpenAI — benefício de créditos API para assinaturas elegíveis",
+      "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Créditos de API condicionais, separação de cobrança"
+      ]
+    },
+    {
+      "id": "r8-f5-diferenca-llm-machine-learning-deep-learning-1",
+      "title": "Google — curso de machine learning: grandes modelos de linguagem",
+      "url": "https://developers.google.com/machine-learning/crash-course/llm",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "curso de machine learning: grandes modelos de linguagem"
+      ]
+    },
+    {
+      "id": "r8-f5-diferenca-llm-machine-learning-deep-learning-2",
+      "title": "Google — curso de machine learning: redes neurais",
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "curso de machine learning: redes neurais"
+      ]
+    },
+    {
+      "id": "r8-f5-diferenca-llm-machine-learning-deep-learning-3",
+      "title": "Vaswani et al. — Attention Is All You Need (2017)",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "publisher": "Vaswani et al.",
+      "accessedAt": "2026-12-05",
+      "sourceType": "primary_research",
+      "supports": [
+        "Attention Is All You Need (2017)"
+      ]
+    },
+    {
+      "id": "r8-f5-como-treinar-ia-customizada-fine-tuning-1",
+      "title": "OpenAI — guia de supervised fine-tuning",
+      "url": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "guia de supervised fine-tuning"
+      ]
+    },
+    {
+      "id": "r8-f5-como-treinar-ia-customizada-fine-tuning-2",
+      "title": "OpenAI — otimização e avaliação de modelos",
+      "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "otimização e avaliação de modelos"
+      ]
+    },
+    {
+      "id": "r8-f5-como-treinar-ia-customizada-fine-tuning-3",
+      "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "publisher": "NIST",
+      "accessedAt": "2026-12-05",
+      "sourceType": "standard",
+      "supports": [
+        "perfil de risco para IA generativa (AI 600-1)"
+      ]
+    },
+    {
+      "id": "r8-f5-como-treinar-ia-customizada-fine-tuning-4",
+      "title": "OpenAI — boas práticas de prompts para ChatGPT",
+      "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "boas práticas de prompts para ChatGPT"
+      ]
+    },
+    {
+      "id": "r8-f5-como-treinar-ia-customizada-fine-tuning-5",
+      "title": "OpenAI — disponibilidade e encerramento do fine-tuning self-service",
+      "url": "https://help.openai.com/en/articles/11162441-getting-started-with-fine-tuning",
+      "publisher": "OpenAI",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "disponibilidade e encerramento do fine-tuning self-service"
+      ]
+    },
+    {
+      "id": "r8-f5-como-fazer-backup-celular-android-1",
+      "title": "Google — backup e restauração Android",
+      "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "backup e restauração Android"
+      ]
+    },
+    {
+      "id": "r8-f5-como-fazer-backup-celular-android-2",
+      "title": "Google — backup no Google Fotos",
+      "url": "https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "backup no Google Fotos"
+      ]
+    },
+    {
+      "id": "r8-f5-como-fazer-backup-celular-android-3",
+      "title": "Google — copiar apps e dados para novo Android",
+      "url": "https://support.google.com/android/answer/13761358?hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "copiar apps e dados para novo Android"
+      ]
+    },
+    {
+      "id": "r8-f5-como-fazer-backup-celular-android-4",
+      "title": "Google — recuperar Conta Google ou Gmail",
+      "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "recuperar Conta Google ou Gmail"
+      ]
+    },
+    {
+      "id": "r8-f5-como-usar-google-fotos-iniciantes-1",
+      "title": "Google — backup no Google Fotos",
+      "url": "https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "backup no Google Fotos"
+      ]
+    },
+    {
+      "id": "r8-f5-como-usar-google-fotos-iniciantes-2",
+      "title": "Google — excluir ou restaurar fotos e vídeos",
+      "url": "https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "excluir ou restaurar fotos e vídeos"
+      ]
+    },
+    {
+      "id": "r8-f5-como-usar-google-fotos-iniciantes-3",
+      "title": "Google — backup e restauração Android",
+      "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "backup e restauração Android"
+      ]
+    },
+    {
+      "id": "r8-f5-como-usar-google-fotos-iniciantes-4",
+      "title": "Google — liberar espaço no dispositivo",
+      "url": "https://support.google.com/photos/answer/6128843?hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Remoção local de itens já guardados na biblioteca"
+      ]
+    },
+    {
+      "id": "r8-f5-como-transferir-dados-celular-novo-1",
+      "title": "Google — copiar apps e dados para novo Android",
+      "url": "https://support.google.com/android/answer/13761358?hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "copiar apps e dados para novo Android"
+      ]
+    },
+    {
+      "id": "r8-f5-como-transferir-dados-celular-novo-2",
+      "title": "Apple — transferir dados para novo iPhone com Início Rápido",
+      "url": "https://support.apple.com/en-euro/102659",
+      "publisher": "Apple",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "transferir dados para novo iPhone com Início Rápido"
+      ]
+    },
+    {
+      "id": "r8-f5-como-transferir-dados-celular-novo-3",
+      "title": "Google — backup e restauração Android",
+      "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "backup e restauração Android"
+      ]
+    },
+    {
+      "id": "r8-f5-como-transferir-dados-celular-novo-4",
+      "title": "Google — recuperar Conta Google ou Gmail",
+      "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "recuperar Conta Google ou Gmail"
+      ]
+    },
+    {
+      "id": "r8-f5-como-recuperar-conta-google-bloqueada-1",
+      "title": "Google — recuperar Conta Google ou Gmail",
+      "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "recuperar Conta Google ou Gmail"
+      ]
+    },
+    {
+      "id": "r8-f5-como-recuperar-conta-google-bloqueada-2",
+      "title": "Google — dicas para etapas de recuperação",
+      "url": "https://support.google.com/accounts/answer/7299973?hl=pt-BR",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "dicas para etapas de recuperação"
+      ]
+    },
+    {
+      "id": "r8-f5-como-recuperar-conta-google-bloqueada-3",
+      "title": "CERT.br — dicas rápidas de segurança",
+      "url": "https://cartilha.cert.br/dicas-rapidas/",
+      "publisher": "CERT.br",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "dicas rápidas de segurança"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "melhores-ferramentas-ia-gratuitas-2026",
+      "title": "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
+      "originalDate": "2026-04-13",
+      "category": "Inteligência Artificial",
+      "owner": "Escolha de ferramentas por limites e custo",
+      "ownerId": "r8-f5-melhores-ferramentas-ia-gratuitas-2026",
+      "status": "qualificado-para-decisao-f4",
+      "words": 777,
+      "wordsR7": 385,
+      "modifiedInR8": true,
+      "linksOut": [
+        "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+        "/blog/melhores-ias-para-programacao-2026"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI — perguntas frequentes do ChatGPT Free",
+          "url": "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perguntas frequentes do ChatGPT Free"
+          ]
+        },
+        {
+          "title": "OpenAI — o que é ChatGPT Plus",
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "o que é ChatGPT Plus"
+          ]
+        },
+        {
+          "title": "Google — limites e recursos do Gemini",
+          "url": "https://support.google.com/gemini/answer/16275805?gl=US&hl=en",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "limites e recursos do Gemini"
+          ]
+        },
+        {
+          "title": "GitHub — planos do Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos do Copilot"
+          ]
+        },
+        {
+          "title": "LM Studio — uso offline",
+          "url": "https://lmstudio.ai/docs/app/offline",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "uso offline"
+          ]
+        },
+        {
+          "title": "Stability AI — termos de licenciamento dos modelos",
+          "url": "https://stability.ai/license",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "termos de licenciamento dos modelos"
+          ]
+        },
+        {
+          "title": "OpenAI — benefício de créditos API para assinaturas elegíveis",
+          "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Créditos de API condicionais, separação de cobrança"
+          ]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+        "path": "/blog/windows-11-lento-como-resolver.jpg",
+        "blobSha": "525f463e365345988ee1f353ecbb9deae484c618",
+        "byteLength": 95019,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "Fotografia de uso de notebook; ilustra a comparação prática de ferramentas, não telas ou produtos específicos.",
+        "verifiedAt": "2026-12-05",
+        "transform": "Recorte/redimensionamento editorial existente sob a mesma licença."
+      },
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "inboundActual": {
+        "from": "/blog/informatica-basica",
+        "to": "/blog/melhores-ferramentas-ia-gratuitas-2026",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "similarity": {
+        "value": 0.2129032258064516,
+        "against": "melhores-ias-para-programacao-2026"
+      },
+      "hostsPendingF4": [
+        "help.openai.com",
+        "docs.github.com",
+        "lmstudio.ai",
+        "stability.ai"
+      ],
+      "linksInActual": [
+        {
+          "from": "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/informatica-basica",
+          "approved": true,
+          "origin": "supplemental"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "intentBoundary": "Escolha de ferramentas por limites e custo",
+      "approvalFields": {
+        "slug": "melhores-ferramentas-ia-gratuitas-2026",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "notes": "Fotografia de uso de notebook; ilustra a comparação prática de ferramentas, não telas ou produtos específicos."
+      },
+      "hubSummary": {
+        "slug": "melhores-ferramentas-ia-gratuitas-2026",
+        "title": "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
+        "excerpt": "Compare acesso básico ao ChatGPT, Gemini e Copilot e opções locais sem confundir gratuidade, assinatura e consumo de API.",
+        "date": "2026-04-13",
+        "readTime": "5 min",
+        "category": "Inteligência Artificial"
+      },
+      "doNotDuplicate": [
+        "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+        "/blog/melhores-ias-para-programacao-2026"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "melhores-ferramentas-ia-gratuitas-2026",
+        "sources": [
+          "r8-f5-melhores-ferramentas-ia-gratuitas-2026-1",
+          "r8-f5-melhores-ferramentas-ia-gratuitas-2026-2",
+          "r8-f5-melhores-ferramentas-ia-gratuitas-2026-3",
+          "r8-f5-melhores-ferramentas-ia-gratuitas-2026-4",
+          "r8-f5-melhores-ferramentas-ia-gratuitas-2026-5",
+          "r8-f5-melhores-ferramentas-ia-gratuitas-2026-6",
+          "r8-f5-melhores-ferramentas-ia-gratuitas-2026-7"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "ia-para-pequenas-empresas-como-comecar",
+      "title": "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
+      "originalDate": "2026-04-13",
+      "words": 756,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Adoção empresarial de IA com supervisão",
+      "ownerId": "r8-f5-ia-para-pequenas-empresas-como-comecar",
+      "intentBoundary": "Adoção empresarial de IA com supervisão",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+        "path": "/blog/windows-11-lento-como-resolver.jpg",
+        "blobSha": "525f463e365345988ee1f353ecbb9deae484c618",
+        "byteLength": 95019,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "Ilustra uma tarefa de trabalho em notebook, não uma empresa cliente ou resultado de piloto.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975"
+      },
+      "inboundActual": {
+        "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "to": "/blog/ia-para-pequenas-empresas-como-comecar",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/automatizar-tarefas-com-ia-n8n-make",
+        "/blog/como-treinar-ia-customizada-fine-tuning",
+        "/blog/organizacao-de-ti-para-pequenos-escritorios"
+      ],
+      "sources": [
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "OpenAI — boas práticas de prompts para ChatGPT",
+          "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "boas práticas de prompts para ChatGPT"
+          ]
+        },
+        {
+          "title": "OpenAI — otimização e avaliação de modelos",
+          "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "otimização e avaliação de modelos"
+          ]
+        },
+        {
+          "title": "OpenAI — benefício de créditos API para assinaturas elegíveis",
+          "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Créditos de API condicionais, separação de cobrança"
+          ]
+        }
+      ],
+      "hostsPendingF4": [
+        "help.openai.com",
+        "developers.openai.com"
+      ],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado"
+      ],
+      "category": "Inteligência Artificial",
+      "wordsR7": 350,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.21764705882352942,
+        "against": "automatizar-tarefas-com-ia-n8n-make"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+          "approved": true,
+          "origin": "supplemental"
+        },
+        {
+          "from": "/blog/ia-substituir-empregos-mitos-verdades",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/automatizar-tarefas-com-ia-n8n-make",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "ia-para-pequenas-empresas-como-comecar",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "notes": "Ilustra uma tarefa de trabalho em notebook, não uma empresa cliente ou resultado de piloto."
+      },
+      "hubSummary": {
+        "slug": "ia-para-pequenas-empresas-como-comecar",
+        "title": "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
+        "excerpt": "Planeje uma adoção pequena: escolha tarefa, limite dados, valide qualidade e controle custo antes de automatizar.",
+        "date": "2026-04-13",
+        "readTime": "4 min",
+        "category": "Inteligência Artificial"
+      },
+      "doNotDuplicate": [
+        "/blog/automatizar-tarefas-com-ia-n8n-make",
+        "/blog/como-treinar-ia-customizada-fine-tuning"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "ia-para-pequenas-empresas-como-comecar",
+        "sources": [
+          "r8-f5-ia-para-pequenas-empresas-como-comecar-1",
+          "r8-f5-ia-para-pequenas-empresas-como-comecar-2",
+          "r8-f5-ia-para-pequenas-empresas-como-comecar-3",
+          "r8-f5-ia-para-pequenas-empresas-como-comecar-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "office-365-guia-completo-empresas",
+      "title": "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
+      "originalDate": "2024-01-11",
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Escolha e implantação empresarial de Microsoft 365",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "backup-nuvem-empresas-qual-escolher",
+        "src": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "alt": "Corredor de data center com racks de servidores usados para armazenamento e backup",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI.",
+        "path": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "blobSha": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+        "byteLength": 121113,
+        "jpeg": true,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "transform": "Recorte/redimensionamento editorial existente; versão derivada mantida sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "1e1e59346d0bdde0ab3f8c4c985882ae7d4d520dacad57899bdcdadfb2d1198b"
+      },
+      "inboundActual": {
+        "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "to": "/blog/office-365-guia-completo-empresas",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "sources": [
+        {
+          "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+          "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "comparação dos planos empresariais Microsoft 365"
+          ]
+        },
+        {
+          "title": "Microsoft — diferença entre Microsoft 365 e Office 2024",
+          "url": "https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "diferença entre Microsoft 365 e Office 2024"
+          ]
+        },
+        {
+          "title": "Microsoft — criar registros DNS em provedor de domínio",
+          "url": "https://learn.microsoft.com/pt-br/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "criar registros DNS em provedor de domínio"
+          ]
+        },
+        {
+          "title": "Microsoft — adicionar conta ao Outlook para Windows",
+          "url": "https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "adicionar conta ao Outlook para Windows"
+          ]
+        }
+      ],
+      "officialRecheck": {
+        "date": "2026-12-05",
+        "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+        "note": "Ofertas com/sem Teams e direitos/conjunto de recursos dependem da variante; determinados recursos avançados de IA podem cobrar por uso."
+      },
+      "pendingF4": [
+        "allowlist exata de hosts oficiais fora do registro (se aplicável)",
+        "owner/hub e registro central",
+        "renderização SSR e JSON-LD após registro",
+        "decisão de promoção"
+      ],
+      "words": 805,
+      "hostsPendingF4": [],
+      "category": "Office 365",
+      "ownerId": "r8-f5-office-365-guia-completo-empresas",
+      "wordsR7": 743,
+      "modifiedInR8": true,
+      "linksOut": [
+        "/blog/office-365-vs-office-tradicional",
+        "/blog/configurar-email-outlook-office-365",
+        "/blog/organizacao-de-ti-para-pequenos-escritorios"
+      ],
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.25042301184433163,
+        "against": "office-365-vs-office-tradicional"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+          "approved": true,
+          "origin": "supplemental"
+        },
+        {
+          "from": "/blog/office-365-vs-office-tradicional",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/configurar-email-outlook-office-365",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "intentBoundary": "Escolha e implantação empresarial de Microsoft 365",
+      "approvalFields": {
+        "slug": "office-365-guia-completo-empresas",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageAttribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "notes": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI."
+      },
+      "hubSummary": {
+        "slug": "office-365-guia-completo-empresas",
+        "title": "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
+        "excerpt": "Entenda as diferenças entre planos empresariais, contas de trabalho, e-mail, aplicativos e administração antes de contratar.",
+        "date": "2024-01-11",
+        "readTime": "4 min",
+        "category": "Office 365"
+      },
+      "doNotDuplicate": [
+        "/blog/office-365-vs-office-tradicional",
+        "/blog/configurar-email-outlook-office-365"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "office-365-guia-completo-empresas",
+        "sources": [
+          "r8-f5-office-365-guia-completo-empresas-1",
+          "r8-f5-office-365-guia-completo-empresas-2",
+          "r8-f5-office-365-guia-completo-empresas-3",
+          "r8-f5-office-365-guia-completo-empresas-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "office-365-vs-office-tradicional",
+      "title": "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
+      "originalDate": "2024-01-10",
+      "words": 773,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Comparação de licenciamento e ciclo de suporte",
+      "ownerId": "r8-f5-office-365-vs-office-tradicional",
+      "intentBoundary": "Comparação de licenciamento e ciclo de suporte",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+        "path": "/blog/windows-11-lento-como-resolver.jpg",
+        "blobSha": "525f463e365345988ee1f353ecbb9deae484c618",
+        "byteLength": 95019,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "Ilustra uso de aplicativos em notebook, sem representar licença ou interface específica.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975"
+      },
+      "inboundActual": {
+        "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "to": "/blog/office-365-vs-office-tradicional",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/office-365-guia-completo-empresas",
+        "/blog/configurar-email-outlook-office-365"
+      ],
+      "sources": [
+        {
+          "title": "Microsoft — diferença entre Microsoft 365 e Office 2024",
+          "url": "https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "diferença entre Microsoft 365 e Office 2024"
+          ]
+        },
+        {
+          "title": "Microsoft — FAQ Office 2024 e Office LTSC 2024",
+          "url": "https://support.microsoft.com/pt-br/office/lifecycle/office-2024-and-office-ltsc-2024-faq",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "FAQ Office 2024 e Office LTSC 2024"
+          ]
+        },
+        {
+          "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+          "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "comparação dos planos empresariais Microsoft 365"
+          ]
+        }
+      ],
+      "hostsPendingF4": [],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado"
+      ],
+      "category": "Office 365",
+      "wordsR7": 444,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.2504201680672269,
+        "against": "office-365-guia-completo-empresas"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+          "approved": true,
+          "origin": "supplemental"
+        },
+        {
+          "from": "/blog/office-365-guia-completo-empresas",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/configurar-email-outlook-office-365",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "office-365-vs-office-tradicional",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "notes": "Ilustra uso de aplicativos em notebook, sem representar licença ou interface específica."
+      },
+      "hubSummary": {
+        "slug": "office-365-vs-office-tradicional",
+        "title": "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
+        "excerpt": "Compare modalidades de licença, atualização, colaboração, aplicativo instalado, suporte e custo total para o seu cenário.",
+        "date": "2024-01-10",
+        "readTime": "5 min",
+        "category": "Office 365"
+      },
+      "doNotDuplicate": [
+        "/blog/office-365-guia-completo-empresas",
+        "/blog/configurar-email-outlook-office-365"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "office-365-vs-office-tradicional",
+        "sources": [
+          "r8-f5-office-365-vs-office-tradicional-1",
+          "r8-f5-office-365-vs-office-tradicional-2",
+          "r8-f5-office-365-vs-office-tradicional-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "configurar-email-outlook-office-365",
+      "title": "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
+      "originalDate": "2024-01-09",
+      "words": 789,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Configuração de caixa postal e diagnóstico do cliente Outlook",
+      "ownerId": "r8-f5-configurar-email-outlook-office-365",
+      "intentBoundary": "Configuração de caixa postal e diagnóstico do cliente Outlook",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+        "path": "/blog/windows-11-lento-como-resolver.jpg",
+        "blobSha": "525f463e365345988ee1f353ecbb9deae484c618",
+        "byteLength": 95019,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "Ilustra uso de cliente de e-mail em notebook, sem representar tela do Outlook.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975"
+      },
+      "inboundActual": {
+        "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "to": "/blog/configurar-email-outlook-office-365",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/office-365-guia-completo-empresas",
+        "/blog/office-365-vs-office-tradicional"
+      ],
+      "sources": [
+        {
+          "title": "Microsoft — adicionar conta ao Outlook para Windows",
+          "url": "https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "adicionar conta ao Outlook para Windows"
+          ]
+        },
+        {
+          "title": "Microsoft — adicionar uma conta Outlook.com ou Microsoft 365",
+          "url": "https://support.microsoft.com/pt-br/outlook/training/add-an-outlook-com-or-microsoft-365-account",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "adicionar uma conta Outlook.com ou Microsoft 365"
+          ]
+        },
+        {
+          "title": "Microsoft — criar registros DNS em provedor de domínio",
+          "url": "https://learn.microsoft.com/pt-br/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "criar registros DNS em provedor de domínio"
+          ]
+        },
+        {
+          "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+          "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "comparação dos planos empresariais Microsoft 365"
+          ]
+        }
+      ],
+      "hostsPendingF4": [],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado"
+      ],
+      "category": "Office 365",
+      "wordsR7": 451,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.21247892074198987,
+        "against": "office-365-guia-completo-empresas"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+          "approved": true,
+          "origin": "supplemental"
+        },
+        {
+          "from": "/blog/office-365-guia-completo-empresas",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/office-365-vs-office-tradicional",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "configurar-email-outlook-office-365",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "notes": "Ilustra uso de cliente de e-mail em notebook, sem representar tela do Outlook."
+      },
+      "hubSummary": {
+        "slug": "configurar-email-outlook-office-365",
+        "title": "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
+        "excerpt": "Adicione uma conta autorizada, valide autenticação e separe falhas de aplicativo, licença, serviço e DNS.",
+        "date": "2024-01-09",
+        "readTime": "5 min",
+        "category": "Office 365"
+      },
+      "doNotDuplicate": [
+        "/blog/office-365-guia-completo-empresas",
+        "/blog/office-365-vs-office-tradicional"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "configurar-email-outlook-office-365",
+        "sources": [
+          "r8-f5-configurar-email-outlook-office-365-1",
+          "r8-f5-configurar-email-outlook-office-365-2",
+          "r8-f5-configurar-email-outlook-office-365-3",
+          "r8-f5-configurar-email-outlook-office-365-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "como-criar-prompts-eficazes-chatgpt",
+      "title": "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
+      "originalDate": "2026-04-20",
+      "words": 780,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Especificação e avaliação de prompts",
+      "ownerId": "r8-f5-como-criar-prompts-eficazes-chatgpt",
+      "intentBoundary": "Especificação e avaliação de prompts",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "teclado-de-notebook-nao-funciona-o-que-verificar",
+        "src": "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+        "alt": "Teclado de notebook visto de cima, com as teclas em detalhe",
+        "path": "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+        "blobSha": "b1400f044f300cb141361cf80f52755b9ee7909f",
+        "byteLength": 180477,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Gugalcrom123 (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "Fotografia de equipamento de entrada de texto, não captura do ChatGPT.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "7091956d2ba18a4796e350326bbbb32c38bf1fde84f11b906f7d835ba420eb52"
+      },
+      "inboundActual": {
+        "from": "/blog/informatica-basica",
+        "to": "/blog/como-criar-prompts-eficazes-chatgpt",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+        "/blog/como-treinar-ia-customizada-fine-tuning",
+        "/blog/ia-para-criacao-conteudo-profissional"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI — boas práticas de prompts para ChatGPT",
+          "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "boas práticas de prompts para ChatGPT"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "OpenAI — otimização e avaliação de modelos",
+          "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "otimização e avaliação de modelos"
+          ]
+        }
+      ],
+      "hostsPendingF4": [
+        "help.openai.com",
+        "developers.openai.com"
+      ],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado"
+      ],
+      "category": "Inteligência Artificial",
+      "wordsR7": 639,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.18326118326118326,
+        "against": "como-treinar-ia-customizada-fine-tuning"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/melhores-ias-para-programacao-2026",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/automatizar-tarefas-com-ia-n8n-make",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/ia-para-criacao-conteudo-profissional",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-treinar-ia-customizada-fine-tuning",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/informatica-basica",
+          "approved": true,
+          "origin": "supplemental"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "como-criar-prompts-eficazes-chatgpt",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Gugalcrom123 (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg",
+        "notes": "Fotografia de equipamento de entrada de texto, não captura do ChatGPT."
+      },
+      "hubSummary": {
+        "slug": "como-criar-prompts-eficazes-chatgpt",
+        "title": "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
+        "excerpt": "Aprenda a transformar instruções vagas em pedidos verificáveis, com exemplos para texto, análise de documentos e código.",
+        "date": "2026-04-20",
+        "readTime": "5 min",
+        "category": "Inteligência Artificial"
+      },
+      "doNotDuplicate": [
+        "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+        "/blog/como-treinar-ia-customizada-fine-tuning",
+        "/blog/ia-para-criacao-conteudo-profissional"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "como-criar-prompts-eficazes-chatgpt",
+        "sources": [
+          "r8-f5-como-criar-prompts-eficazes-chatgpt-1",
+          "r8-f5-como-criar-prompts-eficazes-chatgpt-2",
+          "r8-f5-como-criar-prompts-eficazes-chatgpt-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "melhores-ias-para-programacao-2026",
+      "title": "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
+      "originalDate": "2026-04-20",
+      "words": 733,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Escolha e avaliação de assistência de programação",
+      "ownerId": "r8-f5-melhores-ias-para-programacao-2026",
+      "intentBoundary": "Escolha e avaliação de assistência de programação",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "teclado-de-notebook-nao-funciona-o-que-verificar",
+        "src": "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+        "alt": "Teclado de notebook visto de cima, com as teclas em detalhe",
+        "path": "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+        "blobSha": "b1400f044f300cb141361cf80f52755b9ee7909f",
+        "byteLength": 180477,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Gugalcrom123 (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "Teclado como equipamento de edição de código; não demonstra interface ou resultado de IA.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "7091956d2ba18a4796e350326bbbb32c38bf1fde84f11b906f7d835ba420eb52"
+      },
+      "inboundActual": {
+        "from": "/blog/como-escolher-uma-workstation",
+        "to": "/blog/melhores-ias-para-programacao-2026",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-rodar-ia-localmente-no-pc"
+      ],
+      "sources": [
+        {
+          "title": "GitHub — planos do Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos do Copilot"
+          ]
+        },
+        {
+          "title": "OpenAI — perguntas frequentes do ChatGPT Free",
+          "url": "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perguntas frequentes do ChatGPT Free"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "Grok Build — anúncio oficial de mudança de marca do Cursor",
+          "url": "https://grok.com/news/cursor-is-now-grok-build",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Anúncio de 30/11/2026"
+          ]
+        },
+        {
+          "title": "Grok Build — modalidades e preços",
+          "url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Planos, uso e modelos"
+          ]
+        },
+        {
+          "title": "OpenAI — benefício de créditos API para assinaturas elegíveis",
+          "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Créditos de API condicionais, separação de cobrança"
+          ]
+        }
+      ],
+      "hostsPendingF4": [
+        "docs.github.com",
+        "help.openai.com",
+        "forum.cursor.com",
+        "docs.grok.com"
+      ],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado"
+      ],
+      "category": "Inteligência Artificial",
+      "wordsR7": 407,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.20545746388443017,
+        "against": "melhores-ferramentas-ia-gratuitas-2026"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/como-escolher-uma-workstation",
+          "approved": true,
+          "origin": "supplemental"
+        },
+        {
+          "from": "/blog/melhores-ferramentas-ia-gratuitas-2026",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "melhores-ias-para-programacao-2026",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Gugalcrom123 (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg",
+        "notes": "Teclado como equipamento de edição de código; não demonstra interface ou resultado de IA."
+      },
+      "hubSummary": {
+        "slug": "melhores-ias-para-programacao-2026",
+        "title": "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
+        "excerpt": "Compare modalidades de assistência e planos de acesso; avalie com testes, revisão e política do repositório.",
+        "date": "2026-04-20",
+        "readTime": "5 min",
+        "category": "Inteligência Artificial"
+      },
+      "doNotDuplicate": [
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-rodar-ia-localmente-no-pc"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "melhores-ias-para-programacao-2026",
+        "sources": [
+          "r8-f5-melhores-ias-para-programacao-2026-1",
+          "r8-f5-melhores-ias-para-programacao-2026-2",
+          "r8-f5-melhores-ias-para-programacao-2026-3",
+          "r8-f5-melhores-ias-para-programacao-2026-4",
+          "r8-f5-melhores-ias-para-programacao-2026-5",
+          "r8-f5-melhores-ias-para-programacao-2026-6"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "como-rodar-ia-localmente-no-pc",
+      "title": "Como rodar IA localmente no PC: requisitos, configuração e limites",
+      "originalDate": "2026-04-20",
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Dimensionamento, instalação e verificação offline",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "memoria-ram-insuficiente-sintomas",
+        "src": "/blog/memoria-ram-insuficiente-sintomas.jpg",
+        "alt": "Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Ilustra a capacidade de memória discutida, não execução comprovada de IA.",
+        "path": "/blog/memoria-ram-insuficiente-sintomas.jpg",
+        "blobSha": "aae7c2e8c2a6e2e939918bad706ad1a0b525b83b",
+        "byteLength": 101738,
+        "jpeg": true,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "transform": "Recorte/redimensionamento editorial existente; versão derivada mantida sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "2595432e47018a9ec2a5639b340121a183e93f95d429b91acfc1499a68057465"
+      },
+      "inboundActual": {
+        "from": "/blog/como-escolher-uma-workstation",
+        "to": "/blog/como-rodar-ia-localmente-no-pc",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "sources": [
+        {
+          "title": "LM Studio — uso offline",
+          "url": "https://lmstudio.ai/docs/app/offline",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "uso offline"
+          ]
+        },
+        {
+          "title": "LM Studio — primeiros passos",
+          "url": "https://lmstudio.ai/docs/app/basics",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "primeiros passos"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        }
+      ],
+      "officialRecheck": {
+        "date": "2026-12-05",
+        "url": "https://lmstudio.ai/docs/app/offline",
+        "note": "Inferência, RAG com arquivos e servidor local podem funcionar offline após download; catálogo e download usam rede."
+      },
+      "pendingF4": [
+        "allowlist exata de hosts oficiais fora do registro (se aplicável)",
+        "owner/hub e registro central",
+        "renderização SSR e JSON-LD após registro",
+        "decisão de promoção"
+      ],
+      "words": 773,
+      "hostsPendingF4": [
+        "lmstudio.ai"
+      ],
+      "category": "Inteligência Artificial",
+      "ownerId": "r8-f5-como-rodar-ia-localmente-no-pc",
+      "wordsR7": 752,
+      "modifiedInR8": true,
+      "linksOut": [
+        "/blog/como-escolher-uma-workstation",
+        "/blog/diferenca-llm-machine-learning-deep-learning",
+        "/blog/como-criar-imagens-com-stable-diffusion"
+      ],
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.18565400843881857,
+        "against": "como-escolher-uma-workstation"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/como-escolher-uma-workstation",
+          "approved": true,
+          "origin": "supplemental"
+        },
+        {
+          "from": "/blog/melhores-ias-para-programacao-2026",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-criar-imagens-com-stable-diffusion",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-treinar-ia-customizada-fine-tuning",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "intentBoundary": "Dimensionamento, instalação e verificação offline",
+      "approvalFields": {
+        "slug": "como-rodar-ia-localmente-no-pc",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+        "notes": "Ilustra a capacidade de memória discutida, não execução comprovada de IA."
+      },
+      "hubSummary": {
+        "slug": "como-rodar-ia-localmente-no-pc",
+        "title": "Como rodar IA localmente no PC: requisitos, configuração e limites",
+        "excerpt": "Aprenda a escolher um modelo local, medir consumo de memória e testar a execução offline com segurança.",
+        "date": "2026-04-20",
+        "readTime": "4 min",
+        "category": "Inteligência Artificial"
+      },
+      "doNotDuplicate": [
+        "/blog/diferenca-llm-machine-learning-deep-learning",
+        "/blog/como-criar-imagens-com-stable-diffusion"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "como-rodar-ia-localmente-no-pc",
+        "sources": [
+          "r8-f5-como-rodar-ia-localmente-no-pc-1",
+          "r8-f5-como-rodar-ia-localmente-no-pc-2",
+          "r8-f5-como-rodar-ia-localmente-no-pc-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "automatizar-tarefas-com-ia-n8n-make",
+      "title": "Automação com IA no n8n e Make: fluxo de teste, custos e segurança",
+      "originalDate": "2026-04-20",
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Desenho e teste de automações com IA",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "backup-nuvem-empresas-qual-escolher",
+        "src": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "alt": "Corredor de data center com racks de servidores usados para armazenamento e backup",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI.",
+        "path": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "blobSha": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+        "byteLength": 121113,
+        "jpeg": true,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "transform": "Recorte/redimensionamento editorial existente; versão derivada mantida sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "1e1e59346d0bdde0ab3f8c4c985882ae7d4d520dacad57899bdcdadfb2d1198b"
+      },
+      "inboundActual": {
+        "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "to": "/blog/automatizar-tarefas-com-ia-n8n-make",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "sources": [
+        {
+          "title": "n8n — escolha de hospedagem e edição comunitária",
+          "url": "https://github.com/n8n-io/n8n-docs/blob/main/docs/get-started/choose-how-to-use-n8n.md",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "escolha de hospedagem e edição comunitária"
+          ]
+        },
+        {
+          "title": "n8n — planos",
+          "url": "https://n8n.io/pricing/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos"
+          ]
+        },
+        {
+          "title": "n8n — licença e casos de uso",
+          "url": "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "licença e casos de uso"
+          ]
+        },
+        {
+          "title": "Make — planos",
+          "url": "https://www.make.com/en/pricing",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos"
+          ]
+        },
+        {
+          "title": "Make — funcionamento dos créditos",
+          "url": "https://help.make.com/credits",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "funcionamento dos créditos"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "OpenAI — benefício de créditos API para assinaturas elegíveis",
+          "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Créditos de API condicionais, separação de cobrança"
+          ]
+        }
+      ],
+      "officialRecheck": {
+        "date": "2026-12-05",
+        "url": "https://help.make.com/credits",
+        "note": "Créditos podem variar por operações, tokens e conexão; chave própria paga diretamente ao fornecedor quando aplicável; n8n cobra planos por execuções."
+      },
+      "pendingF4": [
+        "allowlist exata de hosts oficiais fora do registro (se aplicável)",
+        "owner/hub e registro central",
+        "renderização SSR e JSON-LD após registro",
+        "decisão de promoção"
+      ],
+      "words": 812,
+      "hostsPendingF4": [
+        "github.com",
+        "n8n.io",
+        "support.n8n.io",
+        "www.make.com",
+        "help.make.com",
+        "help.openai.com"
+      ],
+      "category": "Inteligência Artificial",
+      "ownerId": "r8-f5-automatizar-tarefas-com-ia-n8n-make",
+      "wordsR7": 722,
+      "modifiedInR8": true,
+      "linksOut": [
+        "/blog/ia-para-pequenas-empresas-como-comecar",
+        "/blog/como-criar-prompts-eficazes-chatgpt"
+      ],
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.2011747430249633,
+        "against": "ia-para-pequenas-empresas-como-comecar"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/organizacao-de-ti-para-pequenos-escritorios",
+          "approved": true,
+          "origin": "supplemental"
+        },
+        {
+          "from": "/blog/ia-para-pequenas-empresas-como-comecar",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "intentBoundary": "Desenho e teste de automações com IA",
+      "approvalFields": {
+        "slug": "automatizar-tarefas-com-ia-n8n-make",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageAttribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "notes": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI."
+      },
+      "hubSummary": {
+        "slug": "automatizar-tarefas-com-ia-n8n-make",
+        "title": "Automação com IA no n8n e Make: fluxo de teste, custos e segurança",
+        "excerpt": "Aprenda a desenhar automações com dados fictícios, revisões humanas, limites de consumo e contingência.",
+        "date": "2026-04-20",
+        "readTime": "4 min",
+        "category": "Inteligência Artificial"
+      },
+      "doNotDuplicate": [
+        "/blog/ia-para-pequenas-empresas-como-comecar",
+        "/blog/como-criar-prompts-eficazes-chatgpt"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "automatizar-tarefas-com-ia-n8n-make",
+        "sources": [
+          "r8-f5-automatizar-tarefas-com-ia-n8n-make-1",
+          "r8-f5-automatizar-tarefas-com-ia-n8n-make-2",
+          "r8-f5-automatizar-tarefas-com-ia-n8n-make-3",
+          "r8-f5-automatizar-tarefas-com-ia-n8n-make-4",
+          "r8-f5-automatizar-tarefas-com-ia-n8n-make-5",
+          "r8-f5-automatizar-tarefas-com-ia-n8n-make-6",
+          "r8-f5-automatizar-tarefas-com-ia-n8n-make-7"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "diferenca-llm-machine-learning-deep-learning",
+      "title": "Machine learning, deep learning e LLM: diferenças com exemplos",
+      "originalDate": "2026-04-20",
+      "words": 723,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Conceitos e taxonomia",
+      "ownerId": "r8-f5-diferenca-llm-machine-learning-deep-learning",
+      "intentBoundary": "Conceitos e taxonomia",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "backup-nuvem-empresas-qual-escolher",
+        "src": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "alt": "Corredor de data center com racks de servidores usados para armazenamento e backup",
+        "path": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "blobSha": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+        "byteLength": 121113,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "note": "Ilustra infraestrutura computacional, não arquitetura ou modelo treinado.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "1e1e59346d0bdde0ab3f8c4c985882ae7d4d520dacad57899bdcdadfb2d1198b"
+      },
+      "inboundActual": {
+        "from": "/blog/o-que-e-informatica",
+        "to": "/blog/diferenca-llm-machine-learning-deep-learning",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/inteligencia-artificial-evolucao-historia",
+        "/blog/como-treinar-ia-customizada-fine-tuning"
+      ],
+      "sources": [
+        {
+          "title": "Google — curso de machine learning: grandes modelos de linguagem",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "curso de machine learning: grandes modelos de linguagem"
+          ]
+        },
+        {
+          "title": "Google — curso de machine learning: redes neurais",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "curso de machine learning: redes neurais"
+          ]
+        },
+        {
+          "title": "Vaswani et al. — Attention Is All You Need (2017)",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Attention Is All You Need (2017)"
+          ]
+        }
+      ],
+      "hostsPendingF4": [
+        "developers.google.com",
+        "arxiv.org"
+      ],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado"
+      ],
+      "category": "Inteligência Artificial",
+      "wordsR7": 389,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.17767295597484276,
+        "against": "como-treinar-ia-customizada-fine-tuning"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/inteligencia-artificial-evolucao-historia",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-rodar-ia-localmente-no-pc",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-treinar-ia-customizada-fine-tuning",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/o-que-e-informatica",
+          "approved": true,
+          "origin": "supplemental"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "diferenca-llm-machine-learning-deep-learning",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageAttribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "notes": "Ilustra infraestrutura computacional, não arquitetura ou modelo treinado."
+      },
+      "hubSummary": {
+        "slug": "diferenca-llm-machine-learning-deep-learning",
+        "title": "Machine learning, deep learning e LLM: diferenças com exemplos",
+        "excerpt": "Entenda a relação entre aprendizado de máquina, redes profundas e modelos de linguagem, sem confundir IA com autonomia.",
+        "date": "2026-04-20",
+        "readTime": "5 min",
+        "category": "Inteligência Artificial"
+      },
+      "doNotDuplicate": [
+        "/blog/inteligencia-artificial-evolucao-historia",
+        "/blog/como-treinar-ia-customizada-fine-tuning"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "diferenca-llm-machine-learning-deep-learning",
+        "sources": [
+          "r8-f5-diferenca-llm-machine-learning-deep-learning-1",
+          "r8-f5-diferenca-llm-machine-learning-deep-learning-2",
+          "r8-f5-diferenca-llm-machine-learning-deep-learning-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "como-treinar-ia-customizada-fine-tuning",
+      "title": "Fine-tuning de IA: quando adaptar um modelo e como avaliar resultados",
+      "originalDate": "2026-04-20",
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Decisão, preparação e avaliação de adaptação de modelos",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "backup-nuvem-empresas-qual-escolher",
+        "src": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "alt": "Corredor de data center com racks de servidores usados para armazenamento e backup",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI.",
+        "path": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "blobSha": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+        "byteLength": 121113,
+        "jpeg": true,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "transform": "Recorte/redimensionamento editorial existente; versão derivada mantida sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "1e1e59346d0bdde0ab3f8c4c985882ae7d4d520dacad57899bdcdadfb2d1198b"
+      },
+      "inboundActual": {
+        "from": "/blog/como-escolher-uma-workstation",
+        "to": "/blog/como-treinar-ia-customizada-fine-tuning",
+        "origin": "supplemental",
+        "sourceApproved": true
+      },
+      "sources": [
+        {
+          "title": "OpenAI — guia de supervised fine-tuning",
+          "url": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de supervised fine-tuning"
+          ]
+        },
+        {
+          "title": "OpenAI — otimização e avaliação de modelos",
+          "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "otimização e avaliação de modelos"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "OpenAI — boas práticas de prompts para ChatGPT",
+          "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "boas práticas de prompts para ChatGPT"
+          ]
+        },
+        {
+          "title": "OpenAI — disponibilidade e encerramento do fine-tuning self-service",
+          "url": "https://help.openai.com/en/articles/11162441-getting-started-with-fine-tuning",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "disponibilidade e encerramento do fine-tuning self-service"
+          ]
+        }
+      ],
+      "officialRecheck": {
+        "date": "2026-12-05",
+        "url": "https://help.openai.com/en/articles/11162441-getting-started-with-fine-tuning",
+        "note": "Somente organizações elegíveis; a partir de 15/12/2026 não serão criados novos trabalhos self-service; modelos já ajustados persistem até a retirada do modelo-base."
+      },
+      "pendingF4": [
+        "allowlist exata de hosts oficiais fora do registro (se aplicável)",
+        "owner/hub e registro central",
+        "renderização SSR e JSON-LD após registro",
+        "decisão de promoção"
+      ],
+      "words": 767,
+      "hostsPendingF4": [
+        "developers.openai.com",
+        "help.openai.com"
+      ],
+      "category": "Inteligência Artificial",
+      "ownerId": "r8-f5-como-treinar-ia-customizada-fine-tuning",
+      "wordsR7": 746,
+      "modifiedInR8": true,
+      "linksOut": [
+        "/blog/diferenca-llm-machine-learning-deep-learning",
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-rodar-ia-localmente-no-pc"
+      ],
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.19912152269399708,
+        "against": "ia-para-pequenas-empresas-como-comecar"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/como-escolher-uma-workstation",
+          "approved": true,
+          "origin": "supplemental"
+        },
+        {
+          "from": "/blog/ia-para-pequenas-empresas-como-comecar",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-criar-prompts-eficazes-chatgpt",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/diferenca-llm-machine-learning-deep-learning",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "intentBoundary": "Decisão, preparação e avaliação de adaptação de modelos",
+      "approvalFields": {
+        "slug": "como-treinar-ia-customizada-fine-tuning",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageAttribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "notes": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI."
+      },
+      "hubSummary": {
+        "slug": "como-treinar-ia-customizada-fine-tuning",
+        "title": "Fine-tuning de IA: quando adaptar um modelo e como avaliar resultados",
+        "excerpt": "Entenda a diferença entre prompt, recuperação de documentos e ajuste de parâmetros; prepare dados, testes e limites sem inventar custos.",
+        "date": "2026-04-20",
+        "readTime": "4 min",
+        "category": "Inteligência Artificial"
+      },
+      "doNotDuplicate": [
+        "/blog/diferenca-llm-machine-learning-deep-learning",
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-rodar-ia-localmente-no-pc"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "como-treinar-ia-customizada-fine-tuning",
+        "sources": [
+          "r8-f5-como-treinar-ia-customizada-fine-tuning-1",
+          "r8-f5-como-treinar-ia-customizada-fine-tuning-2",
+          "r8-f5-como-treinar-ia-customizada-fine-tuning-3",
+          "r8-f5-como-treinar-ia-customizada-fine-tuning-4",
+          "r8-f5-como-treinar-ia-customizada-fine-tuning-5"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "como-fazer-backup-celular-android",
+      "title": "Backup Android: copie dados e confira a restauração antes de precisar",
+      "originalDate": "2026-04-29",
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Backup Android contínuo e verificação de recuperação",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "como-migrar-arquivos-para-um-computador-novo",
+        "src": "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+        "alt": "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+        "license": "CC BY 4.0",
+        "attribution": "Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Exemplo de destino de cópia local via computador; não é uma captura de Android.",
+        "path": "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+        "blobSha": "fe88ae4c91186beb29d6b8158ad6cac8777a0ae6",
+        "byteLength": 90280,
+        "jpeg": true,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "transform": "Recorte/redimensionamento editorial existente; versão derivada mantida sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "902fbbe5ecd970ec55b90ef516ffddf758d7409eaa908603e4acdce5c7704473"
+      },
+      "inboundActual": {
+        "from": "/blog/backup-como-proteger-seus-arquivos",
+        "to": "/blog/como-fazer-backup-celular-android",
+        "origin": "manual",
+        "sourceApproved": true
+      },
+      "sources": [
+        {
+          "title": "Google — backup e restauração Android",
+          "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup e restauração Android"
+          ]
+        },
+        {
+          "title": "Google — backup no Google Fotos",
+          "url": "https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup no Google Fotos"
+          ]
+        },
+        {
+          "title": "Google — copiar apps e dados para novo Android",
+          "url": "https://support.google.com/android/answer/13761358?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "copiar apps e dados para novo Android"
+          ]
+        },
+        {
+          "title": "Google — recuperar Conta Google ou Gmail",
+          "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "recuperar Conta Google ou Gmail"
+          ]
+        }
+      ],
+      "officialRecheck": {
+        "date": "2026-12-05",
+        "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+        "note": "Não restaura backup de versão posterior em Android anterior; perfis/dispositivos de trabalho têm limitações."
+      },
+      "pendingF4": [
+        "allowlist exata de hosts oficiais fora do registro (se aplicável)",
+        "owner/hub e registro central",
+        "renderização SSR e JSON-LD após registro",
+        "decisão de promoção"
+      ],
+      "words": 759,
+      "hostsPendingF4": [],
+      "category": "Tutoriais Domésticos",
+      "ownerId": "r8-f5-como-fazer-backup-celular-android",
+      "wordsR7": 727,
+      "modifiedInR8": true,
+      "linksOut": [
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/como-recuperar-conta-google-bloqueada",
+        "/blog/backup-como-proteger-seus-arquivos"
+      ],
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.2820976491862568,
+        "against": "como-transferir-dados-celular-novo"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/backup-como-proteger-seus-arquivos",
+          "approved": true,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-economizar-bateria-celular",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-usar-google-fotos-iniciantes",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-transferir-dados-celular-novo",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-recuperar-conta-google-bloqueada",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "intentBoundary": "Backup Android contínuo e verificação de recuperação",
+      "approvalFields": {
+        "slug": "como-fazer-backup-celular-android",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY 4.0",
+        "imageAttribution": "Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "notes": "Exemplo de destino de cópia local via computador; não é uma captura de Android."
+      },
+      "hubSummary": {
+        "slug": "como-fazer-backup-celular-android",
+        "title": "Backup Android: copie dados e confira a restauração antes de precisar",
+        "excerpt": "Entenda backup da conta Google, fotos, arquivos locais e aplicativos; comprove o que pode restaurar antes de redefinir o telefone.",
+        "date": "2026-04-29",
+        "readTime": "4 min",
+        "category": "Tutoriais Domésticos"
+      },
+      "doNotDuplicate": [
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "como-fazer-backup-celular-android",
+        "sources": [
+          "r8-f5-como-fazer-backup-celular-android-1",
+          "r8-f5-como-fazer-backup-celular-android-2",
+          "r8-f5-como-fazer-backup-celular-android-3",
+          "r8-f5-como-fazer-backup-celular-android-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "como-usar-google-fotos-iniciantes",
+      "title": "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
+      "originalDate": "2026-04-29",
+      "words": 731,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Biblioteca de mídia e impactos da exclusão",
+      "ownerId": "r8-f5-como-usar-google-fotos-iniciantes",
+      "intentBoundary": "Biblioteca de mídia e impactos da exclusão",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "como-migrar-arquivos-para-um-computador-novo",
+        "src": "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+        "alt": "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+        "path": "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+        "blobSha": "fe88ae4c91186beb29d6b8158ad6cac8777a0ae6",
+        "byteLength": 90280,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY 4.0",
+        "attribution": "Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "note": "Ilustra destino externo de cópia independente, não a interface do Google Fotos.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "902fbbe5ecd970ec55b90ef516ffddf758d7409eaa908603e4acdce5c7704473"
+      },
+      "inboundActual": {
+        "from": "/blog/como-fazer-backup-fotos-windows-iniciantes",
+        "to": "/blog/como-usar-google-fotos-iniciantes",
+        "origin": "manual",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo"
+      ],
+      "sources": [
+        {
+          "title": "Google — backup no Google Fotos",
+          "url": "https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup no Google Fotos"
+          ]
+        },
+        {
+          "title": "Google — excluir ou restaurar fotos e vídeos",
+          "url": "https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "excluir ou restaurar fotos e vídeos"
+          ]
+        },
+        {
+          "title": "Google — backup e restauração Android",
+          "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup e restauração Android"
+          ]
+        },
+        {
+          "title": "Google — liberar espaço no dispositivo",
+          "url": "https://support.google.com/photos/answer/6128843?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Remoção local de itens já guardados na biblioteca"
+          ]
+        }
+      ],
+      "hostsPendingF4": [],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado"
+      ],
+      "category": "Tutoriais Domésticos",
+      "wordsR7": 399,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.2294776119402985,
+        "against": "como-fazer-backup-celular-android"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/como-fazer-backup-fotos-windows-iniciantes",
+          "approved": true,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-fazer-backup-celular-android",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-transferir-dados-celular-novo",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-fazer-print-tela-celular",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "como-usar-google-fotos-iniciantes",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY 4.0",
+        "imageAttribution": "Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "notes": "Ilustra destino externo de cópia independente, não a interface do Google Fotos."
+      },
+      "hubSummary": {
+        "slug": "como-usar-google-fotos-iniciantes",
+        "title": "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
+        "excerpt": "Aprenda a conferir a conta e o status do backup e entenda a diferença entre liberar espaço local e excluir da biblioteca.",
+        "date": "2026-04-29",
+        "readTime": "5 min",
+        "category": "Tutoriais Domésticos"
+      },
+      "doNotDuplicate": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "como-usar-google-fotos-iniciantes",
+        "sources": [
+          "r8-f5-como-usar-google-fotos-iniciantes-1",
+          "r8-f5-como-usar-google-fotos-iniciantes-2",
+          "r8-f5-como-usar-google-fotos-iniciantes-3",
+          "r8-f5-como-usar-google-fotos-iniciantes-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "como-transferir-dados-celular-novo",
+      "title": "Como transferir dados para um celular novo e conferir a migração",
+      "originalDate": "2026-04-29",
+      "words": 792,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Troca de aparelho e teste de aceitação",
+      "ownerId": "r8-f5-como-transferir-dados-celular-novo",
+      "intentBoundary": "Troca de aparelho e teste de aceitação",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "como-migrar-arquivos-para-um-computador-novo",
+        "src": "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+        "alt": "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+        "path": "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+        "blobSha": "fe88ae4c91186beb29d6b8158ad6cac8777a0ae6",
+        "byteLength": 90280,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY 4.0",
+        "attribution": "Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "note": "Ilustra cópia de segurança independente para computador, não o assistente de migração do celular.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "902fbbe5ecd970ec55b90ef516ffddf758d7409eaa908603e4acdce5c7704473"
+      },
+      "inboundActual": {
+        "from": "/blog/como-migrar-arquivos-para-um-computador-novo",
+        "to": "/blog/como-transferir-dados-celular-novo",
+        "origin": "manual",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "sources": [
+        {
+          "title": "Google — copiar apps e dados para novo Android",
+          "url": "https://support.google.com/android/answer/13761358?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "copiar apps e dados para novo Android"
+          ]
+        },
+        {
+          "title": "Apple — transferir dados para novo iPhone com Início Rápido",
+          "url": "https://support.apple.com/en-euro/102659",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "transferir dados para novo iPhone com Início Rápido"
+          ]
+        },
+        {
+          "title": "Google — backup e restauração Android",
+          "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup e restauração Android"
+          ]
+        },
+        {
+          "title": "Google — recuperar Conta Google ou Gmail",
+          "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "recuperar Conta Google ou Gmail"
+          ]
+        }
+      ],
+      "hostsPendingF4": [
+        "support.apple.com"
+      ],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado"
+      ],
+      "category": "Tutoriais Domésticos",
+      "wordsR7": 423,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.2787769784172662,
+        "against": "como-fazer-backup-celular-android"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/como-fazer-backup-celular-android",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-usar-google-fotos-iniciantes",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-recuperar-conta-google-bloqueada",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-migrar-arquivos-para-um-computador-novo",
+          "approved": true,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "como-transferir-dados-celular-novo",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY 4.0",
+        "imageAttribution": "Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "notes": "Ilustra cópia de segurança independente para computador, não o assistente de migração do celular."
+      },
+      "hubSummary": {
+        "slug": "como-transferir-dados-celular-novo",
+        "title": "Como transferir dados para um celular novo e conferir a migração",
+        "excerpt": "Planeje a mudança entre aparelhos, escolha o método oficial e valide contas, fotos, mensagens e autenticação antes de apagar o antigo.",
+        "date": "2026-04-29",
+        "readTime": "5 min",
+        "category": "Tutoriais Domésticos"
+      },
+      "doNotDuplicate": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "como-transferir-dados-celular-novo",
+        "sources": [
+          "r8-f5-como-transferir-dados-celular-novo-1",
+          "r8-f5-como-transferir-dados-celular-novo-2",
+          "r8-f5-como-transferir-dados-celular-novo-3",
+          "r8-f5-como-transferir-dados-celular-novo-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    },
+    {
+      "slug": "como-recuperar-conta-google-bloqueada",
+      "title": "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
+      "originalDate": "2026-04-29",
+      "words": 751,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Recuperação legítima da conta, não desbloqueio de aparelho",
+      "ownerId": "r8-f5-como-recuperar-conta-google-bloqueada",
+      "intentBoundary": "Recuperação legítima da conta, não desbloqueio de aparelho; recuperação reativa de titularidade, não configuração preventiva de MFA nem FRP.",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+        "path": "/blog/windows-11-lento-como-resolver.jpg",
+        "blobSha": "525f463e365345988ee1f353ecbb9deae484c618",
+        "byteLength": 95019,
+        "width": 1200,
+        "height": 630,
+        "jpeg": true,
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "Ilustra uso de computador familiar para recuperação oficial; não demonstra desbloqueio.",
+        "transform": "Recorte/redimensionamento editorial já existente, sob a licença indicada.",
+        "verifiedAt": "2026-12-05",
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975"
+      },
+      "inboundActual": {
+        "from": "/blog/como-configurar-2fa-em-tudo",
+        "to": "/blog/como-recuperar-conta-google-bloqueada",
+        "origin": "manual",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/como-configurar-2fa-em-tudo"
+      ],
+      "sources": [
+        {
+          "title": "Google — recuperar Conta Google ou Gmail",
+          "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "recuperar Conta Google ou Gmail"
+          ]
+        },
+        {
+          "title": "Google — dicas para etapas de recuperação",
+          "url": "https://support.google.com/accounts/answer/7299973?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas para etapas de recuperação"
+          ]
+        },
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        }
+      ],
+      "hostsPendingF4": [],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "confirmação de adequação visual do ativo editorial reutilizado",
+        "confirmar owner complementar com guia de 2FA já aprovado"
+      ],
+      "category": "Tutoriais Domésticos",
+      "wordsR7": 410,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "F4: validar owner/intent, adequação visual do ativo e fontes/hosts, registro central, sitemap, SSR e JSON-LD; sem aprovação nesta frente.",
+      "similarity": {
+        "value": 0.2140468227424749,
+        "against": "como-configurar-2fa-em-tudo"
+      },
+      "linksInActual": [
+        {
+          "from": "/blog/preciso-de-um-para-tecnicos-informatica",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-configurar-2fa-em-tudo",
+          "approved": true,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-fazer-backup-celular-android",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-transferir-dados-celular-novo",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "approvalFields": {
+        "slug": "como-recuperar-conta-google-bloqueada",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "notes": "Ilustra uso de computador familiar para recuperação oficial; não demonstra desbloqueio."
+      },
+      "hubSummary": {
+        "slug": "como-recuperar-conta-google-bloqueada",
+        "title": "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
+        "excerpt": "Identifique o tipo de problema de login, use a recuperação oficial e saiba quando procurar o administrador da conta.",
+        "date": "2026-04-29",
+        "readTime": "5 min",
+        "category": "Tutoriais Domésticos"
+      },
+      "doNotDuplicate": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo"
+      ],
+      "sourceVerification": "Fontes primárias da R7 (mesma data) preservadas; rechecagem R8 das restrições de produtos e referências adicionadas. F4 valida registro/allowlist.",
+      "manifest": {
+        "slug": "como-recuperar-conta-google-bloqueada",
+        "sources": [
+          "r8-f5-como-recuperar-conta-google-bloqueada-1",
+          "r8-f5-como-recuperar-conta-google-bloqueada-2",
+          "r8-f5-como-recuperar-conta-google-bloqueada-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica editorial; não implica aprovação ou teste físico."
+      }
+    }
+  ],
+  "notice": "Campos de proposta; não importar status, approvedAt ou indexabilidade automaticamente. Nenhuma alteração do registro central."
+}

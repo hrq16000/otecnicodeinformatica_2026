@@ -10,6 +10,12 @@ const files = ["PRIORIDADE", "RESIDUAL"].map((phase) =>
   ),
 );
 const articles = files.flatMap((file) => file.articles);
+// R7 permanece histórico; verificar tanto o arquivo original quanto o vigente em R8.
+const r8Covers = new Map(
+  JSON.parse(
+    readFileSync("docs/seo/OTI-FILA-ZERO-F2-R8-LOTE.json", "utf8"),
+  ).articles.map((a) => [a.slug, a.cover]),
+);
 const sources = new Map(
   files.flatMap((file) => file.sources).map((source) => [source.id, source]),
 );
@@ -101,8 +107,15 @@ describe("R7: lote editorial sem promoção automática", () => {
           .update(readFileSync("public" + a.cover.src))
           .digest("hex"),
       ).toBe(a.cover.sha256);
-      expect(p.raw).toContain(a.cover.sourceUrl);
-      if (a.cover.licenseUrl) expect(p.raw).toContain(a.cover.licenseUrl);
+      const activeCover = r8Covers.get(a.slug) || a.cover;
+      expect(
+        createHash("sha256")
+          .update(readFileSync("public" + activeCover.src))
+          .digest("hex"),
+      ).toBe(activeCover.sha256);
+      expect(p.raw).toContain(activeCover.sourceUrl);
+      if (activeCover.licenseUrl)
+        expect(p.raw).toContain(activeCover.licenseUrl);
       for (const link of [a.inboundActual, ...(a.inboundAdditional || [])]) {
         const from = bySlug.get(link.from.slice(6));
         expect(from?.raw).toContain(`to="${link.to}"`);

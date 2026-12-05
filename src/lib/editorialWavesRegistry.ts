@@ -1352,7 +1352,698 @@ const WAVE_F4_R6_BATCH: EditorialWaveEntry[] = [
   },
 ];
 
+const WAVE_F4_R8_BATCH: EditorialWaveEntry[] = [
+  {
+    wave: "11A",
+    batch: "31",
+    url: "/blog/linux-vs-windows-diferencas-qual-escolher",
+    slug: "linux-vs-windows-diferencas-qual-escolher",
+    ownerId: "sistemas-diferencas-operacionais",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "diferenças de funcionamento Linux Windows",
+      "comparar instalação programas e suporte"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      "/blog/linux-para-pc-antigo-leve-rapido"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "31",
+    url: "/blog/distribuicoes-linux-qual-melhor-para-voce",
+    slug: "distribuicoes-linux-qual-melhor-para-voce",
+    ownerId: "linux-selecao-distribuicao-ciclo-suporte",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "escolher distribuição Linux por ciclo de suporte e desktop"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/linux-vs-windows-diferencas-qual-escolher",
+      "/blog/linux-para-pc-antigo-leve-rapido"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "31",
+    url: "/blog/linux-para-pc-antigo-leve-rapido",
+    slug: "linux-para-pc-antigo-leve-rapido",
+    ownerId: "linux-hardware-antigo-teste-viabilidade",
+    cluster: "hardware-upgrades",
+    role: "satelite",
+    targetQueries: [
+      "testar Linux leve em PC antigo arquitetura memória"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      "/blog/quando-trocar-computador-ou-reparar"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "31",
+    url: "/blog/como-criar-conta-usuario-windows-criancas",
+    slug: "como-criar-conta-usuario-windows-criancas",
+    ownerId: "windows-conta-infantil-family-safety",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "criar conta infantil Windows 11 Family Safety configurar"
+    ],
+    doNotDuplicate: [
+      "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "/blog/como-escolher-um-bom-antivirus"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "30",
+    url: "/blog/como-fazer-manutencao-nobreak",
+    slug: "como-fazer-manutencao-nobreak",
+    ownerId: "nobreak-carga-autoteste-inspecao-externa",
+    cluster: "manutencao-preventiva",
+    role: "satelite",
+    targetQueries: [
+      "nobreak inspeção externa carga autoteste alarmes"
+    ],
+    doNotDuplicate: [
+      "/blog/manutencao-preventiva-de-computador-guia-completo"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "30",
+    url: "/blog/melhores-ferramentas-ia-gratuitas-2026",
+    slug: "melhores-ferramentas-ia-gratuitas-2026",
+    ownerId: "ia-ferramentas-gratuitas-limites-custos",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "IA grátis limites assinatura consumo API comparar ferramentas"
+    ],
+    doNotDuplicate: [
+      "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+      "/blog/melhores-ias-para-programacao-2026"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "30",
+    url: "/blog/melhores-ias-para-programacao-2026",
+    slug: "melhores-ias-para-programacao-2026",
+    ownerId: "ia-programacao-avaliacao-codigo-privacidade",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "assistentes IA programação comparar código permissões custo"
+    ],
+    doNotDuplicate: [
+      "/blog/como-criar-prompts-eficazes-chatgpt",
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/sinais-computador-com-virus",
+    slug: "sinais-computador-com-virus",
+    ownerId: "malware-primeiros-minutos-contencao-evidencia",
+    cluster: "seguranca-identidade",
+    role: "satelite",
+    targetQueries: [
+      "sinais de vírus no computador"
+    ],
+    doNotDuplicate: [
+      "/blog/como-saber-se-pc-tem-virus-malware",
+      "/blog/como-remover-virus-windows-iniciantes",
+      "/blog/como-escolher-um-bom-antivirus"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/seguranca-digital-empresas-guia-2024",
+    slug: "seguranca-digital-empresas-guia-2024",
+    ownerId: "empresa-seguranca-controles-governanca",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "segurança digital para pequenas empresas"
+    ],
+    doNotDuplicate: [
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-detectar-invasao-rede",
+      "/blog/como-fazer-pentest-basico-rede"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/como-detectar-invasao-rede",
+    slug: "como-detectar-invasao-rede",
+    ownerId: "rede-deteccao-correlacao-triagem-incidente",
+    cluster: "seguranca-infra",
+    role: "satelite",
+    targetQueries: [
+      "como detectar possível invasão na rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-pentest-basico-rede",
+      "/blog/como-saber-quem-esta-usando-meu-wifi",
+      "/blog/seguranca-digital-empresas-guia-2024"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/melhores-antivirus-2026-comparativo",
+    slug: "melhores-antivirus-2026-comparativo",
+    ownerId: "antivirus-comparacao-cenarios-residencial-empresarial",
+    cluster: "seguranca-privacidade",
+    role: "satelite",
+    targetQueries: [
+      "antivírus em 2026"
+    ],
+    doNotDuplicate: [
+      "/blog/como-escolher-um-bom-antivirus",
+      "/blog/como-remover-virus-windows-iniciantes",
+      "/blog/sinais-computador-com-virus"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/como-fazer-pentest-basico-rede",
+    slug: "como-fazer-pentest-basico-rede",
+    ownerId: "pentest-laboratorio-escopo-relatorio",
+    cluster: "seguranca-infra",
+    role: "satelite",
+    targetQueries: [
+      "pentest básico de rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-detectar-invasao-rede",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/seguranca-digital-empresas-guia-2024"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/como-recuperar-dados-hd-defeituoso",
+    slug: "como-recuperar-dados-hd-defeituoso",
+    ownerId: "hd-imagem-resgate-cadeia-copias",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "hd defeituoso"
+    ],
+    doNotDuplicate: [
+      "/blog/como-recuperar-dados-hd-com-defeito",
+      "/blog/disco-com-setores-defeituosos-smart-o-que-fazer",
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/como-fazer-backup-completo-windows-11",
+    slug: "como-fazer-backup-completo-windows-11",
+    ownerId: "windows11-backup-plano-recuperacao-completo",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "backup completo no windows 11"
+    ],
+    doNotDuplicate: [
+      "/blog/historico-de-arquivos-windows-como-configurar",
+      "/blog/como-testar-restauracao-de-backup",
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/como-criar-prompts-eficazes-chatgpt",
+    slug: "como-criar-prompts-eficazes-chatgpt",
+    ownerId: "ia-prompts-especificacao-verificacao",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "ChatGPT especificar prompt contexto formato verificar resposta"
+    ],
+    doNotDuplicate: [
+      "/blog/como-treinar-ia-customizada-fine-tuning"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/ia-para-pequenas-empresas-como-comecar",
+    slug: "ia-para-pequenas-empresas-como-comecar",
+    ownerId: "ia-empresas-piloto-supervisao",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "pequena empresa iniciar piloto IA medir critérios supervisionar"
+    ],
+    doNotDuplicate: [
+      "/blog/automatizar-tarefas-com-ia-n8n-make",
+      "/blog/office-365-guia-completo-empresas"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/diferenca-llm-machine-learning-deep-learning",
+    slug: "diferenca-llm-machine-learning-deep-learning",
+    ownerId: "ia-taxonomia-ml-dl-llm",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "diferenças machine learning deep learning LLM taxonomia"
+    ],
+    doNotDuplicate: [
+      "/blog/como-treinar-ia-customizada-fine-tuning",
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/office-365-vs-office-tradicional",
+    slug: "office-365-vs-office-tradicional",
+    ownerId: "microsoft365-office2024-licenca-comparacao",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "Microsoft 365 Office 2024 compra única assinatura ciclo suporte"
+    ],
+    doNotDuplicate: [
+      "/blog/office-365-guia-completo-empresas",
+      "/blog/configurar-email-outlook-office-365"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/configurar-email-outlook-office-365",
+    slug: "configurar-email-outlook-office-365",
+    ownerId: "outlook365-caixa-postal-configuracao-diagnostico",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "Outlook conectar caixa postal Microsoft 365 diagnosticar autenticação"
+    ],
+    doNotDuplicate: [
+      "/blog/office-365-guia-completo-empresas",
+      "/blog/office-365-vs-office-tradicional"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/como-transferir-dados-celular-novo",
+    slug: "como-transferir-dados-celular-novo",
+    ownerId: "celular-troca-migracao-aceitacao",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "celular novo transferência aparelho teste migração aceitação"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-usar-google-fotos-iniciantes"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/como-recuperar-conta-google-bloqueada",
+    slug: "como-recuperar-conta-google-bloqueada",
+    ownerId: "conta-google-recuperacao-legitima-reativa",
+    cluster: "seguranca-privacidade",
+    role: "satelite",
+    targetQueries: [
+      "Google conta bloqueada recuperação titular etapas identificação"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-2fa-em-tudo",
+      "/blog/como-recuperar-conta-hackeada"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/como-usar-google-fotos-iniciantes",
+    slug: "como-usar-google-fotos-iniciantes",
+    ownerId: "google-fotos-biblioteca-exclusao-controle",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "Google Fotos biblioteca mídia exclusão liberar espaço backup"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-transferir-dados-celular-novo"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/wifi-lento-como-melhorar",
+    slug: "wifi-lento-como-melhorar",
+    ownerId: "wifi-desempenho-medicao-gargalo",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "wi-fi lento"
+    ],
+    doNotDuplicate: [
+      "/blog/como-melhorar-sinal-wifi-em-casa",
+      "/blog/wifi-caindo-toda-hora",
+      "/blog/como-configurar-roteador-wifi-iniciantes"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-configurar-rede-wifi-empresarial",
+    slug: "como-configurar-rede-wifi-empresarial",
+    ownerId: "wifi-empresa-projeto-capacidade-aceite",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como configurar wi-fi empresarial"
+    ],
+    doNotDuplicate: [
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/como-usar-rede-wifi-para-visitas"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-crimpar-cabo-de-rede-rj45",
+    slug: "como-crimpar-cabo-de-rede-rj45",
+    ownerId: "ethernet-terminacao-rj45-pinagem-teste",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como crimpar cabo de rede rj45"
+    ],
+    doNotDuplicate: [
+      "/blog/computador-nao-conecta-na-internet-por-cabo",
+      "/blog/como-montar-rack-de-rede"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-montar-rack-de-rede",
+    slug: "como-montar-rack-de-rede",
+    ownerId: "rack-rede-dimensionamento-montagem-aceite",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como montar rack de rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-crimpar-cabo-de-rede-rj45",
+      "/blog/como-configurar-vlan-rede-corporativa"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-configurar-vlan-rede-corporativa",
+    slug: "como-configurar-vlan-rede-corporativa",
+    ownerId: "vlan-segmentacao-logica-regras-aceite",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como configurar vlan em rede corporativa"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-rede-wifi-empresarial",
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-configurar-firewall-pfsense"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-usar-rede-wifi-para-visitas",
+    slug: "como-usar-rede-wifi-para-visitas",
+    ownerId: "wifi-convidados-isolamento-residencial",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como criar wi-fi de visitantes e confirmar isolamento da rede principal"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-rede-wifi-empresarial",
+      "/blog/como-trocar-senha-wifi",
+      "/blog/como-configurar-vlan-rede-corporativa"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-mudar-nome-rede-wifi",
+    slug: "como-mudar-nome-rede-wifi",
+    ownerId: "wifi-ssid-renomeacao-reconexao",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como mudar o nome da rede wi-fi (ssid) sem perder a configuração"
+    ],
+    doNotDuplicate: [
+      "/blog/como-trocar-senha-wifi",
+      "/blog/como-configurar-roteador-wifi-iniciantes",
+      "/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-deixar-computador-mais-rapido",
+    slug: "como-deixar-computador-mais-rapido",
+    ownerId: "otimizacao-pc-funcional-medicao-reversivel",
+    cluster: "hardware-upgrades",
+    role: "satelite",
+    targetQueries: [
+      "otimização computador funcional medir ganho antes depois"
+    ],
+    doNotDuplicate: [
+      "/blog/computador-lento-causas-solucoes",
+      "/blog/windows-11-lento-como-resolver",
+      "/blog/como-deixar-windows-11-mais-rapido-iniciantes"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/quando-trocar-computador-ou-reparar",
+    slug: "quando-trocar-computador-ou-reparar",
+    ownerId: "ciclo-vida-computador-reparo-upgrade-troca",
+    cluster: "hardware-upgrades",
+    role: "satelite",
+    targetQueries: [
+      "planejar vida útil computador reparar upgrade substituir"
+    ],
+    doNotDuplicate: [
+      "/quando-nao-compensa"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-imprimir-pdf-windows",
+    slug: "como-imprimir-pdf-windows",
+    ownerId: "windows-impressao-virtual-pdf-exportacao",
+    cluster: "windows-inicializacao",
+    role: "satelite",
+    targetQueries: [
+      "Windows imprimir PDF impressora virtual exportar páginas"
+    ],
+    doNotDuplicate: [
+      "/blog/como-instalar-impressora-windows-passo-a-passo"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+    slug: "como-trocar-papel-de-parede-tela-bloqueio-windows",
+    ownerId: "windows-personalizacao-fundo-bloqueio",
+    cluster: "windows-inicializacao",
+    role: "satelite",
+    targetQueries: [
+      "Windows 10 11 alterar papel parede tela bloqueio monitores"
+    ],
+    doNotDuplicate: [
+      "/blog/windows-update-nao-funciona-o-que-verificar"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/windows-11-atualizacao-kb5074105-novidades",
+    slug: "windows-11-atualizacao-kb5074105-novidades",
+    ownerId: "windows11-kb5074105-arquivo-historico",
+    cluster: "windows-inicializacao",
+    role: "satelite",
+    targetQueries: [
+      "KB5074105 histórico 26200.7705 26100.7705"
+    ],
+    doNotDuplicate: [
+      "/blog/como-atualizar-windows-corretamente",
+      "/blog/windows-update-nao-funciona-o-que-verificar"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/diagnostico-tecnico-por-que-e-pago",
+    slug: "diagnostico-tecnico-por-que-e-pago",
+    ownerId: "diagnostico-tecnico-evidencia-validacao",
+    cluster: "manutencao-preventiva",
+    role: "satelite",
+    targetQueries: [
+      "diagnóstico técnico registro evidências relatório validar reparo"
+    ],
+    doNotDuplicate: [
+      "/diagnostico-tecnico",
+      "/quando-nao-compensa"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/office-365-guia-completo-empresas",
+    slug: "office-365-guia-completo-empresas",
+    ownerId: "microsoft365-escolha-licencas-implantacao",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "Microsoft 365 empresarial seleção licenças implantação por usuários"
+    ],
+    doNotDuplicate: [
+      "/blog/organizacao-de-ti-para-pequenos-escritorios"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-rodar-ia-localmente-no-pc",
+    slug: "como-rodar-ia-localmente-no-pc",
+    ownerId: "ia-local-dimensionamento-inferencia-offline",
+    cluster: "hardware-upgrades",
+    role: "satelite",
+    targetQueries: [
+      "IA local dimensionar memória testar inferência offline"
+    ],
+    doNotDuplicate: [
+      "/blog/como-escolher-uma-workstation"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/automatizar-tarefas-com-ia-n8n-make",
+    slug: "automatizar-tarefas-com-ia-n8n-make",
+    ownerId: "ia-automacao-n8n-make-contingencia",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "n8n Make fluxo piloto automação IA contingência"
+    ],
+    doNotDuplicate: [
+      "/blog/organizacao-de-ti-para-pequenos-escritorios"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-treinar-ia-customizada-fine-tuning",
+    slug: "como-treinar-ia-customizada-fine-tuning",
+    ownerId: "ia-ajuste-modelo-avaliacao-dados",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "fine tuning avaliar adaptação parâmetros conjuntos independentes"
+    ],
+    doNotDuplicate: [
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-fazer-backup-celular-android",
+    slug: "como-fazer-backup-celular-android",
+    ownerId: "android-backup-continuo-restauracao",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "backup Android testar recuperação dados aplicativos conta Google"
+    ],
+    doNotDuplicate: [
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    publishedAt: "2026-12-05"
+  },
+];
+
 export const EDITORIAL_WAVES: EditorialWaveEntry[] = [
+  ...WAVE_F4_R8_BATCH,
   ...WAVE_F4_R7_BATCH,
   ...WAVE_F4_R6_BATCH,
   ...WAVE_11V_BATCH_1,

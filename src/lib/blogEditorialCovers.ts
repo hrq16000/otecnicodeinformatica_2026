@@ -19,6 +19,246 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "linux-vs-windows-diferencas-qual-escolher": {
+    src: "/blog/linux-vs-windows-diferencas-qual-escolher.jpg",
+    alt: "Notebook exibindo a interface do Ubuntu 24.04.2 LTS. Fotografia documental de uma versão, não comparação de desempenho.",
+    width: 1200,
+    height: 630
+  },
+  "distribuicoes-linux-qual-melhor-para-voce": {
+    src: "/blog/distribuicoes-linux-qual-melhor-para-voce.jpg",
+    alt: "ThinkPad X230 exibindo o ambiente de experimentação do Ubuntu 20.04.3 LTS; fotografia histórica, não indicação de versão atual.",
+    width: 1200,
+    height: 630
+  },
+  "linux-para-pc-antigo-leve-rapido": {
+    src: "/blog/linux-para-pc-antigo-leve-rapido.jpg",
+    alt: "Notebook Lenovo R61i em bancada de evento de instalação Linux Emmabuntüs, fotografado em 2014; exemplo histórico de hardware antigo.",
+    width: 1200,
+    height: 630
+  },
+  "como-criar-conta-usuario-windows-criancas": {
+    src: "/blog/como-criar-conta-usuario-windows-criancas.jpg",
+    alt: "Mãos de criança utilizando teclado de notebook visto de cima, sem rosto visível. Ilustração de uso familiar, não imagem da interface Windows.",
+    width: 1200,
+    height: 630
+  },
+  "como-fazer-manutencao-nobreak": {
+    src: "/blog/como-fazer-manutencao-nobreak-apc-es525.jpg",
+    alt: "Nobreak APC Back-UPS ES525 fechado sobre uma mesa, com tomadas e indicadores visíveis. Fotografia ilustrativa de um modelo específico; não demonstra instalação brasileira.",
+    width: 1200,
+    height: 630
+  },
+  "melhores-ferramentas-ia-gratuitas-2026": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "melhores-ias-para-programacao-2026": {
+    src: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+    alt: "Teclado de notebook visto de cima, com as teclas em detalhe",
+    width: 1200,
+    height: 630
+  },
+  "sinais-computador-com-virus": {
+    src: "/blog/como-escolher-um-bom-antivirus.jpg",
+    alt: "Notebook exibindo sintomas de programa malicioso em execução, fotografia histórica ilustrativa",
+    width: 1200,
+    height: 630
+  },
+  "seguranca-digital-empresas-guia-2024": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-detectar-invasao-rede": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "melhores-antivirus-2026-comparativo": {
+    src: "/blog/como-escolher-um-bom-antivirus.jpg",
+    alt: "Notebook exibindo sintomas de programa malicioso em execução, fotografia histórica ilustrativa",
+    width: 1200,
+    height: 630
+  },
+  "como-fazer-pentest-basico-rede": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-recuperar-dados-hd-defeituoso": {
+    src: "/blog/como-recuperar-dados-hd-com-defeito.jpg",
+    alt: "Disco rígido de notebook de 2,5 polegadas fora do equipamento",
+    width: 1200,
+    height: 630
+  },
+  "como-fazer-backup-completo-windows-11": {
+    src: "/blog/historico-de-arquivos-windows-como-configurar.jpg",
+    alt: "HD externo portátil usado como destino de backup",
+    width: 1200,
+    height: 630
+  },
+  "como-criar-prompts-eficazes-chatgpt": {
+    src: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+    alt: "Teclado de notebook visto de cima, com as teclas em detalhe",
+    width: 1200,
+    height: 630
+  },
+  "ia-para-pequenas-empresas-como-comecar": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "diferenca-llm-machine-learning-deep-learning": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores usados para armazenamento e backup",
+    width: 1200,
+    height: 630
+  },
+  "office-365-vs-office-tradicional": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "configurar-email-outlook-office-365": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "como-transferir-dados-celular-novo": {
+    src: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    alt: "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+    width: 1200,
+    height: 630
+  },
+  "como-recuperar-conta-google-bloqueada": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "como-usar-google-fotos-iniciantes": {
+    src: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    alt: "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+    width: 1200,
+    height: 630
+  },
+  "wifi-lento-como-melhorar": {
+    src: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    alt: "Roteador Wi-Fi doméstico com antenas externas sobre uma superfície clara",
+    width: 1200,
+    height: 630
+  },
+  "como-configurar-rede-wifi-empresarial": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-crimpar-cabo-de-rede-rj45": {
+    src: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
+    alt: "Porta Ethernet RJ-45 em notebook, referência ao conector de cobre",
+    width: 1200,
+    height: 630
+  },
+  "como-montar-rack-de-rede": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-configurar-vlan-rede-corporativa": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-usar-rede-wifi-para-visitas": {
+    src: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    alt: "Roteador Wi-Fi doméstico com antenas externas sobre uma superfície clara",
+    width: 1200,
+    height: 630
+  },
+  "como-mudar-nome-rede-wifi": {
+    src: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    alt: "Roteador Wi-Fi doméstico com antenas externas sobre uma superfície clara",
+    width: 1200,
+    height: 630
+  },
+  "como-deixar-computador-mais-rapido": {
+    src: "/blog/memoria-ram-insuficiente-sintomas.jpg",
+    alt: "Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook",
+    width: 1200,
+    height: 630
+  },
+  "quando-trocar-computador-ou-reparar": {
+    src: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+    alt: "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+    width: 1200,
+    height: 630
+  },
+  "como-imprimir-pdf-windows": {
+    src: "/blog/como-imprimir-pdf-windows.jpg",
+    alt: "Pessoa revisando anotações ao lado de um notebook; fotografia ilustrativa do trabalho com documentos, não demonstra emissão de PDF.",
+    width: 1200,
+    height: 630
+  },
+  "como-trocar-papel-de-parede-tela-bloqueio-windows": {
+    src: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.jpg",
+    alt: "Fotografia de notebook com tela de bloqueio do Windows 11 e fundo fotográfico, não captura das etapas do menu.",
+    width: 1200,
+    height: 630
+  },
+  "windows-11-atualizacao-kb5074105-novidades": {
+    src: "/blog/windows-11-atualizacao-kb5074105-novidades.jpg",
+    alt: "Fotografia de notebook com Windows 11 publicada em 2024, anterior à KB5074105; não representa a atualização nem a versão vigente.",
+    width: 1200,
+    height: 630
+  },
+  "diagnostico-tecnico-por-que-e-pago": {
+    src: "/blog/quanto-custa-formatar-um-computador.jpg",
+    alt: "Técnico substituindo componentes internos de um computador sobre bancada de trabalho",
+    width: 1200,
+    height: 630
+  },
+  "office-365-guia-completo-empresas": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores usados para armazenamento e backup",
+    width: 1200,
+    height: 630
+  },
+  "como-rodar-ia-localmente-no-pc": {
+    src: "/blog/memoria-ram-insuficiente-sintomas.jpg",
+    alt: "Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook",
+    width: 1200,
+    height: 630
+  },
+  "automatizar-tarefas-com-ia-n8n-make": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores usados para armazenamento e backup",
+    width: 1200,
+    height: 630
+  },
+  "como-treinar-ia-customizada-fine-tuning": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores usados para armazenamento e backup",
+    width: 1200,
+    height: 630
+  },
+  "como-fazer-backup-celular-android": {
+    src: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    alt: "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+    width: 1200,
+    height: 630
+  },
   "como-configurar-backup-automatizado": {
     src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     alt: "Corredor de data center com racks de servidores, fotografia de referência de infraestrutura",
