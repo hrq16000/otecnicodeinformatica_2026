@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { ServicoLandingLayout } from "@/components/servico/ServicoLandingLayout";
 import { VISUAL_3S_SERVICO_SLUGS } from "@/lib/visualEmpresarial3s";
 import { visual3T } from "@/lib/visualEmpresarial3t";
@@ -12,17 +13,37 @@ import { FichaComercialServico } from "@/components/servico/FichaComercialServic
 import { AtlasPonteServico } from "@/components/informatica/AtlasPonteServico";
 import { BibliotecaPonte } from "@/components/informatica/BibliotecaPonte";
 
-import { MontagemWizard } from "@/components/servico/MontagemWizard";
-import { ProvasVisuaisMonitor } from "@/components/servico/ProvasVisuaisMonitor";
-import { WorkstationSection } from "@/components/servico/WorkstationSection";
-import { SuporteModalidadesSection } from "@/components/servico/SuporteModalidadesSection";
-import { SuporteEmpresarialBlocos } from "@/components/servico/SuporteEmpresarialBlocos";
 import { SERVICOS_CORE } from "@/lib/servicosCore";
 import { SERVICOS_LOCAL } from "@/lib/servicosLocal";
 import { visualDoServico } from "@/lib/servicoVisual3q";
 import { visualEmpresarial } from "@/lib/servicoVisual3r";
 import { siteConfig } from "@/lib/siteConfig";
 import { commercialConfig } from "@/lib/config/commercial";
+
+// SSR keeps the real, complete markup of the selected service. On the client,
+// only load the optional branch used by the current slug — unrelated wizard,
+// media and support UI must not compete with the B2B routes' hydration.
+const [montagemSsr, monitorSsr, workstationSsr, modalidadesSsr, suporteSsr] = import.meta.env.SSR
+  ? await Promise.all([
+      import("@/components/servico/MontagemWizard"),
+      import("@/components/servico/ProvasVisuaisMonitor"),
+      import("@/components/servico/WorkstationSection"),
+      import("@/components/servico/SuporteModalidadesSection"),
+      import("@/components/servico/SuporteEmpresarialBlocos"),
+    ])
+  : [null, null, null, null, null];
+
+const MontagemWizard = montagemSsr?.MontagemWizard
+  ?? lazy(() => import("@/components/servico/MontagemWizard").then(module => ({ default: module.MontagemWizard })));
+const ProvasVisuaisMonitor = monitorSsr?.ProvasVisuaisMonitor
+  ?? lazy(() => import("@/components/servico/ProvasVisuaisMonitor").then(module => ({ default: module.ProvasVisuaisMonitor })));
+const WorkstationSection = workstationSsr?.WorkstationSection
+  ?? lazy(() => import("@/components/servico/WorkstationSection").then(module => ({ default: module.WorkstationSection })));
+const SuporteModalidadesSection = modalidadesSsr?.SuporteModalidadesSection
+  ?? lazy(() => import("@/components/servico/SuporteModalidadesSection").then(module => ({ default: module.SuporteModalidadesSection })));
+const SuporteEmpresarialBlocos = suporteSsr?.SuporteEmpresarialBlocos
+  ?? lazy(() => import("@/components/servico/SuporteEmpresarialBlocos").then(module => ({ default: module.SuporteEmpresarialBlocos })));
+
 
 
 /**
@@ -49,8 +70,10 @@ const ServicoCore = ({ slug }: { slug: keyof typeof SERVICOS_CORE }) => {
   const extra =
     slug === "suporte-tecnico-empresarial" ? (
       <>
-        <SuporteEmpresarialBlocos />
-        <SuporteModalidadesSection />
+        <Suspense fallback={null}>
+          <SuporteEmpresarialBlocos />
+          <SuporteModalidadesSection />
+        </Suspense>
       </>
     ) : slug === "montagem-de-pc" ? (
       <>
@@ -70,11 +93,15 @@ const ServicoCore = ({ slug }: { slug: keyof typeof SERVICOS_CORE }) => {
             <p className="mt-4 text-sm text-muted-foreground">Valores de referência de mão de obra, não de um computador completo. Peças, deslocamento e adicionais dependem do escopo e do orçamento aprovado. {commercialConfig.pricingDisclaimer}</p>
           </div>
         </section>
-        <WorkstationSection />
-        <MontagemWizard />
+        <Suspense fallback={null}>
+          <WorkstationSection />
+          <MontagemWizard />
+        </Suspense>
       </>
     ) : slug === "conserto-monitor" ? (
-      <ProvasVisuaisMonitor />
+      <Suspense fallback={null}>
+        <ProvasVisuaisMonitor />
+      </Suspense>
     ) : undefined;
 
   // Rodada 3P — piloto visual de serviço (manutenção de notebook).
