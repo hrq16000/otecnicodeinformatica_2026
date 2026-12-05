@@ -154,3 +154,18 @@ test("não conta transporte ambíguo para o mesmo template", () => {
     ["/real"],
   );
 });
+
+test("extrai metadados reais do head, inclusive duplicatas", () => {
+  const result = inspectCuratedContent(`<html><head>
+    <title>Guia</title><meta content="Resposta" name="description">
+    <link href="/guia" rel="canonical"><meta name="robots" content="index,follow">
+    <meta property="og:url" content="/guia"><meta name="robots" content="noindex">
+    </head><body><main><h1>Guia</h1><p>Introdução</p></main></body></html>`);
+  assert.deepEqual(result.meta, {
+    titles: ["Guia"],
+    descriptions: ["Resposta"],
+    canonicals: ["/guia"],
+    robots: ["index,follow", "noindex"],
+    ogUrls: ["/guia"],
+  });
+});

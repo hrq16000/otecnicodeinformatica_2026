@@ -46,7 +46,7 @@ const LOCAL_HINTS = [
 const isLocal = (q) => LOCAL_HINTS.some((h) => q.toLowerCase().includes(h));
 
 mkdirSync("reports", { recursive: true });
-const site = await resolveSite(priorityUrls()[0].url);
+let site;
 
 // GSC entrega dados com ~2 dias de atraso.
 const current = { start: dayOffset(-9), end: dayOffset(-3) };
@@ -63,7 +63,35 @@ const fetchPairs = (range) =>
 const keyOf = (row) => `${row.keys[0]}||${row.keys[1]}`;
 const index = (rows) => new Map(rows.map((r) => [keyOf(r), r]));
 
-const [now, before] = await Promise.all([fetchPairs(current).then(index), fetchPairs(previous).then(index)]);
+let now;
+let before;
+try {
+  site = await resolveSite(priorityUrls()[0].url);
+  [now, before] = await Promise.all([
+    fetchPairs(current).then(index),
+    fetchPairs(previous).then(index),
+  ]);
+} catch {
+  const unavailable = {
+    status: "UNKNOWN",
+    reason: "GSC_UNAVAILABLE",
+    generatedAt: new Date().toISOString(),
+    site: site ?? null,
+    window: current,
+    comparedTo: previous,
+    tracked: null,
+    missingTargets: null,
+    drops: null,
+    rows: [],
+  };
+  writeFileSync("reports/rank-tracking.json", JSON.stringify(unavailable, null, 2));
+  writeFileSync(
+    "reports/rank-tracking.md",
+    "# Rank tracking local\n\nGSC indisponível: métricas desconhecidas; não indica falha do portal nem tráfego zero. Baseline preservado.\n",
+  );
+  console.error("[rank-tracking] UNKNOWN GSC_UNAVAILABLE");
+  process.exit(1);
+}
 
 const round = (n, d = 1) => (n == null ? null : Number(n.toFixed(d)));
 const rows = [...now.values()]
@@ -96,6 +124,7 @@ const drops = rows.filter((r) => {
 });
 
 const report = {
+  status: "OBSERVED",
   generatedAt: new Date().toISOString(),
   site,
   window: current,

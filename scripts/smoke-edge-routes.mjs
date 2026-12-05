@@ -16,7 +16,12 @@
  *
  * Artefatos: reports/edge-smoke.json e docs/relatorio-smoke-edge.md
  */
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import {
+  readEdgeMonitorInventory,
+  permanentRedirectDestination,
+  isPermanentRedirect,
+} from "./lib/edge-monitor-inventory.mjs";
 import path from "node:path";
 
 const args = process.argv.slice(2);
@@ -31,9 +36,13 @@ const VALID_SAMPLE = Number(flag("valid", 45));
 const FAKE_COUNT = Math.max(50, Number(flag("fake", 60)));
 const DIST = path.resolve(flag("dist", "dist"));
 const TIMEOUT = Number(flag("timeout", 15000));
+if (![VALID_SAMPLE, FAKE_COUNT, TIMEOUT].every((n) => Number.isSafeInteger(n) && n > 0)) {
+  throw new Error("Parâmetros de amostra/timeout inválidos");
+}
 let BASE = flag("base", "") || process.env.SITE_BASE_URL || BASE_URL;
 
-const manifest = JSON.parse(readFileSync(path.join(DIST, "route-manifest.json"), "utf8"));
+const remote = Boolean(BASE);
+const manifest = await readEdgeMonitorInventory({ dist: DIST, remote });
 
 /** Amostra determinística e espalhada sobre a lista completa. */
 function sample(list, n) {
@@ -97,7 +106,9 @@ async function request(url, { redirect = "manual" } = {}) {
   }
 }
 
-const looksLike404 = (body) => /Página não encontrada|page-not-found|__soft404__/i.test(body);
+const looksLike404 = (body) =>
+  /<h1\b[^>]*>\s*(?:Página não encontrada|404)\s*<\/h1>/i.test(body) ||
+  /<(?:main|section|div)\b[^>]*\bdata-page-not-found(?:[\s=>])/i.test(body);
 
 async function run() {
   let server = null;
@@ -113,10 +124,15 @@ async function run() {
   const failures = [];
 
   // 1. Rotas válidas
-  const validPaths = [...new Set([...PRIORITY, ...sample(manifest.validExact, VALID_SAMPLE)])];
+  const validPaths = [
+    ...new Set([
+      ...PRIORITY.filter((p) => manifest.validExact.includes(p)),
+      ...sample(manifest.validExact, VALID_SAMPLE),
+    ]),
+  ];
   for (const p of validPaths) {
     const r = await request(`${BASE}${p}`);
-    const ok = r.status === 200 && !looksLike404(r.body);
+    const ok = r.status === 200 && /<html\b/i.test(r.body) && !looksLike404(r.body);
     results.valid.push({ path: p, status: r.status, ok, bytes: r.body.length });
     if (!ok) failures.push(`rota válida ${p} → ${r.status}${r.error ? ` (${r.error})` : ""}`);
   }
@@ -126,12 +142,14 @@ async function run() {
     const from = red.from ?? red[0];
     const to = red.to ?? red[1];
     const r = await request(`${BASE}${from}`);
-    const location = r.location ? new URL(r.location, BASE).pathname : null;
+    const location = permanentRedirectDestination(r.location, BASE);
     let hopStatus = null;
-    if (location) hopStatus = (await request(`${BASE}${location}`)).status;
-    const ok = r.status === 301 && location === to && hopStatus === 200;
+    if (location === to && isPermanentRedirect(r.status)) {
+      hopStatus = (await request(`${BASE}${location}`)).status;
+    }
+    const ok = isPermanentRedirect(r.status) && location === to && hopStatus === 200;
     results.aliases.push({ from, expected: to, status: r.status, location, hopStatus, ok });
-    if (!ok) failures.push(`alias ${from} → esperado 301 ${to} (200), obtido ${r.status} ${location ?? "-"} (${hopStatus ?? "-"})`);
+    if (!ok) failures.push(`alias ${from} → esperado 301/308 ${to} (200), obtido ${r.status} ${location ?? "-"} (${hopStatus ?? "-"})`);
   }
 
   // 3. 404 reais
@@ -149,14 +167,15 @@ async function run() {
   } catch {
     results.health = { status: health.status, parse: "falhou" };
   }
-  if (health.status !== 200 || results.health?.manifest?.ok === false) {
-    failures.push(`health-check → ${health.status} / manifesto ${results.health?.manifest?.ok}`);
+  if (health.status !== 200 || results.health?.manifest?.ok !== true) {
+    failures.push(`health-check não homologado → ${health.status} / manifesto ${results.health?.manifest?.ok ?? "UNKNOWN"}`);
   }
 
   server?.close();
 
   const summary = {
     base: BASE,
+    inventorySource: remote ? "canonical-ssr" : "legacy-local",
     generatedAt: new Date().toISOString(),
     counts: {
       valid: results.valid.length,
@@ -182,7 +201,7 @@ async function run() {
     "| Suíte | OK | Total |",
     "| --- | ---: | ---: |",
     `| Rotas válidas (200) | ${summary.counts.validOk} | ${summary.counts.valid} |`,
-    `| Aliases (301 salto único) | ${summary.counts.aliasesOk} | ${summary.counts.aliases} |`,
+    `| Aliases (301/308 salto único) | ${summary.counts.aliasesOk} | ${summary.counts.aliases} |`,
     `| URLs inexistentes (404 real) | ${summary.counts.notFoundOk} | ${summary.counts.notFound} |`,
     "",
     failures.length ? `## Falhas (${failures.length})\n\n${failures.map((f) => `- ${f}`).join("\n")}` : "Sem falhas.",

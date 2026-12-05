@@ -85,6 +85,8 @@ async function checkCurated(distDir: string) {
   abortarSeBloqueado("seo-check curated");
   const routes = paths.map((path) => ({ path }));
   const seen = new Map<string, string>();
+  const seenTitles = new Map<string, string>();
+  const seenDescriptions = new Map<string, string>();
   // H1 real da home no build atual — nenhuma rota interna pode repeti-lo.
   const homeHtml = htmlDaRota("/") ?? "";
   const homeH1 = inspectCuratedContent(homeHtml).h1s[0] ?? "";
@@ -119,17 +121,27 @@ async function checkCurated(distDir: string) {
     }
     if (!intro) fail(route.path, "sem primeiro parágrafo estático");
 
-    const canonicalNodes = [...html.matchAll(/<link[^>]+rel=["']canonical["'][^>]*>/gi)];
-    if (canonicalNodes.length !== 1) {
-      fail(route.path, `esperado exatamente 1 <link rel="canonical">, encontrou ${canonicalNodes.length}`);
-    }
-    const canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+    const { meta } = structure;
     const expected = `${SITE}${route.path === "/" ? "/" : route.path}`;
-    if (canonical !== expected) fail(route.path, `canonical "${canonical}" != self "${expected}"`);
-
-    const robots = html.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1];
-    if (!robots) fail(route.path, "sem meta robots explícito");
-    else if (/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(robots)) fail(route.path, "rota curada marcada noindex");
+    if (meta.canonicals.length !== 1) fail(route.path, `esperado exatamente 1 canonical no head, encontrou ${meta.canonicals.length}`);
+    if (meta.canonicals[0] !== expected) fail(route.path, `canonical "${meta.canonicals[0]}" != self "${expected}"`);
+    if (meta.robots.length !== 1 || !meta.robots[0]) fail(route.path, "esperado exatamente 1 meta robots explícito no head");
+    else if (/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(meta.robots[0])) fail(route.path, "rota curada marcada noindex");
+    for (const [label, values, limit, previous] of [
+      ["title", meta.titles, 70, seenTitles],
+      ["description", meta.descriptions, 170, seenDescriptions],
+    ] as Array<[string, string[], number, Map<string, string>]>) {
+      if (values.length !== 1 || !values[0]) {
+        fail(route.path, `esperado exatamente 1 ${label} não vazio no head`);
+        continue;
+      }
+      const value = values[0].replace(/\s+/g, " ").trim();
+      if (/^(lovable app|lovable generated project)$/i.test(value) || value.length > limit) fail(route.path, `${label} inválido ou longo (${value.length} chars)`);
+      const key = value.toLocaleLowerCase("pt-BR");
+      if (previous.has(key)) fail(route.path, `${label} duplicado com ${previous.get(key)}`);
+      else previous.set(key, route.path);
+    }
+    if (meta.ogUrls.length !== 1 || meta.ogUrls[0] !== expected) fail(route.path, "og:url ausente, duplicado ou divergente do canonical");
 
     const scripts = [...html.matchAll(
       /<script([^>]*)type=["']application\/ld\+json["']([^>]*)>([\s\S]*?)<\/script>/gi,

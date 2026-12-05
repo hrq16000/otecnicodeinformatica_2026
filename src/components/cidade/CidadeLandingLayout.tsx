@@ -50,7 +50,7 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ComputerRepairService"],
+    "@type": ["LocalBusiness"],
     "@id": `${absoluteUrl(path)}#localbusiness`,
     name: `${siteConfig.brandName} — ${data.cidade}`,
     description: data.metaDescription,

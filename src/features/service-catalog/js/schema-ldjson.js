@@ -63,7 +63,7 @@ function localNode(business, canonical) {
   // Keep the verified NAP and IDs from the shared builder. Do not copy ratings,
   // invented offers, arbitrary external fields or unverified address literals.
   const node = {
-    "@type": [...new Set(["LocalBusiness", "ProfessionalService", ...types(business).filter((type) => TYPE_LOCAL.has(type))])],
+    "@type": ["LocalBusiness"],
     "@id": id.href,
     name: business.name,
     url: site.href,

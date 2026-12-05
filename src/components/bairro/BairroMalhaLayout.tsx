@@ -75,7 +75,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
     SCHEMA_SLOTS.localBusiness,
     {
       "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "ComputerRepairService"],
+      "@type": ["LocalBusiness"],
       "@id": `${absoluteUrl(path)}#localbusiness`,
       name: `${siteConfig.brandName} — ${bairro.nome}`,
       description: descricao,

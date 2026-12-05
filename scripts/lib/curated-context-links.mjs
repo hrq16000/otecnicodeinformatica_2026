@@ -84,11 +84,23 @@ export function inspectCuratedContent(html, { pagePath } = {}) {
   const { window } = new JSDOM(html);
   try {
     const { document } = window;
+    const headValues = (selector, attr) =>
+      [...document.head.querySelectorAll(selector)].map((node) =>
+        (attr ? node.getAttribute(attr) ?? "" : node.textContent ?? "").trim(),
+      );
+    const meta = {
+      titles: headValues("title"),
+      descriptions: headValues('meta[name="description" i]', "content"),
+      canonicals: headValues('link[rel~="canonical" i]', "href"),
+      robots: headValues('meta[name="robots" i]', "content"),
+      ogUrls: headValues('meta[property="og:url" i]', "content"),
+    };
     const mains = [...document.querySelectorAll("main")].filter(
       (node) => !node.closest("noscript"),
     );
     // Não usar um shell como fallback quando o SSR tem landmarks ambíguos.
     const empty = {
+      meta,
       links: [],
       h1s: [],
       intro: "",
@@ -150,6 +162,7 @@ export function inspectCuratedContent(html, { pagePath } = {}) {
         !excluded(node, document.body, targets, NON_CONTENTUAL),
     ).length;
     return {
+      meta,
       links: [...links],
       h1s,
       intro,
