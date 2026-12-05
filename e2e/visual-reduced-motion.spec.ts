@@ -548,6 +548,8 @@ for (const width of widths) {
     await expect(step).toHaveText("1");
     await expect(step).toHaveCSS("transition-duration", "0.16s, 0.16s");
     await expect(funnel).toHaveAttribute("aria-busy", "false");
+    await expect(page.getByTestId("whatsapp-float")).toHaveCount(0);
+    await expect(page.getByRole("banner").getByRole("button", { name: "Iniciar atendimento técnico" })).toBeVisible();
     const description = funnel.getByLabel(/Conte com suas palavras/i);
     await expect(description).toBeEnabled();
     await description.pressSequentially("Computador lento");
