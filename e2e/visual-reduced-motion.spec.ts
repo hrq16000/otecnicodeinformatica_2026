@@ -425,7 +425,7 @@ test.describe("R3 — editorial and catalogue SSR without JavaScript", () => {
   test("Services keeps its optional controls unavailable without JavaScript", async ({ page }) => {
     await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3");
     const controls = page.locator(".oti-catalog__controls").first();
-    await expect(controls).toHaveAttribute("hidden", "");
+    await expect(controls).toHaveAttribute("data-catalog-pending", "");
     await expect(controls).toHaveCSS("display", "none");
     await expect(controls.locator("select").first()).toBeHidden();
     await expect(controls.locator("select").first()).toBeDisabled();
@@ -453,7 +453,7 @@ test("Services reserves identical control geometry during delayed hydration", as
   let before: number[] = [];
   try {
     await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3", { waitUntil: "commit" });
-    await expect(controls).toHaveAttribute("hidden", "");
+    await expect(controls).toHaveAttribute("data-catalog-pending", "");
     await expect(controls).toHaveCSS("display", "grid");
     await expect(controls).toBeHidden();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -463,6 +463,7 @@ test("Services reserves identical control geometry during delayed hydration", as
     release();
   }
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  await expect(controls).not.toHaveAttribute("data-catalog-pending");
   await expect(controls).toBeVisible();
   await expect(controls.locator("select").first()).toBeEnabled();
   const after = await size();

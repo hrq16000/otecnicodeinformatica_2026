@@ -118,13 +118,16 @@
   }
 }
 
-/* Preserve the existing no-JS/disabled catalogue contract. In a scripting
-   browser the initial, already-hidden controls reserve their final grid
-   geometry; hydration only makes them interactive, never inserts a row.
-   With scripting disabled the original hidden/display:none fallback remains. */
-@media (scripting: enabled) {
-  .f3-servicos [data-oti-catalog] .oti-catalog__controls[hidden] {
-    display: grid !important;
-    visibility: hidden;
+/* Keep the previously unavailable controls in their natural grid before
+   hydration. Do not override the layered Tailwind [hidden] reset; this
+   explicit pending state reserves geometry while native controls are disabled.
+   Without scripting, the optional control block remains absent as before. */
+.f3-servicos [data-oti-catalog] .oti-catalog__controls[data-catalog-pending] {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .f3-servicos [data-oti-catalog] .oti-catalog__controls[data-catalog-pending] {
+    display: none;
   }
 }
