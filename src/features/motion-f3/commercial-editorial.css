@@ -77,34 +77,10 @@
   overflow-wrap: anywhere;
 }
 
-/* Respect F1's static SSR and opacity-only reveal contract on the legacy
-   AnimatedSection until F1 lands. Never hide or shift semantic content.
-   F1's replacement no longer emits these legacy classes. */
-.f3-empresas .f3-scenario-reveal.anim-ready,
-.f3-empresas .f3-scenario-reveal.anim-visible {
-  opacity: 1;
-  transform: none;
-  filter: none;
-  will-change: auto;
-  transition: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-reduced-motion="true"]) .f3-empresas .f3-scenario-reveal.anim-ready:not(.anim-visible) {
-    opacity: 0.98;
-  }
-
-  html:not([data-reduced-motion="true"]) .f3-empresas .f3-scenario-reveal.anim-visible {
-    transition: opacity var(--oti-motion-duration-fast, var(--motion-duration-fast)) var(--oti-motion-ease-enter, var(--motion-ease-enter));
-  }
-
-  /* Decorative lighting of already existing service links; no translation
-     or enlargement of the link itself, and no hover effects on touch. */
-  @media (hover: hover) and (pointer: fine) {
-    html:not([data-reduced-motion="true"]) .f3-servicos .f3-catalog-card:hover,
-    html:not([data-reduced-motion="true"]) .f3-servicos .f3-context-card:hover {
-      box-shadow: 0 4px 16px hsl(var(--foreground) / 0.07);
-    }
+@media (hover: hover) and (pointer: fine) {
+  .f3-servicos .f3-catalog-card:hover,
+  .f3-servicos .f3-context-card:hover {
+    box-shadow: 0 4px 16px hsl(var(--foreground) / 0.07);
   }
 }
 
