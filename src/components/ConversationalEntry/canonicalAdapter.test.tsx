@@ -146,3 +146,13 @@ describe("Fila zero R2 — respostas concorrentes", () => {
     expect(result.fields.find(f => f.id === "equipment")?.value).toBe("pc");
   });
 });
+
+it("R3 complete report skips the redundant RPC, while preserving the local entry", async () => {
+  mocks.analyze.mockClear();
+  const complete = { ...request, description: "Meu notebook liga mas não dá imagem. É para uso pessoal em casa. Preciso esta semana." };
+  const result = await adapter.analyze(complete);
+  expect(mocks.analyze).not.toHaveBeenCalled();
+  expect(result.status).toBe("local");
+  expect(result.question).toBeUndefined();
+  expect(result.fields.find(f => f.id === "fields.liga")?.value).toBe("liga-nao-inicia");
+});

@@ -151,3 +151,65 @@ describe("Fila zero R2 — classificação sem diagnóstico definitivo", () => {
     expect(result.technical).toMatchObject({ equipment: "pc", symptom: "virus-lentidao", fields: { liga: "liga-normal" } });
   });
 });
+
+describe("R3: contextual symptoms, colloquial reports and business evidence", () => {
+  it.each([
+    ["Meu notbook não liga", "nao-liga-placa", "nao-liga"],
+    ["Meu PC liga mas não dá imagem", "nao-liga-placa", "liga-nao-inicia"],
+    ["Notebook liga sem sinal de vídeo", "nao-liga-placa", "liga-nao-inicia"],
+    ["Notebook não carrega", "tela-teclado-bateria", undefined],
+    ["Computdor com Windos travndo", "virus-lentidao", undefined],
+    ["Meu PC tela azul e reiniciando", "windows-sistema", undefined],
+    ["PC reinicia sozinho", "outro", undefined],
+    ["Notebook com perda de arquivos", "recuperar-arquivos", undefined],
+    ["PC precisa de configuração de programa", "instalar-configurar", undefined],
+  ])("interprets %s without inventing a diagnosis", (description, symptom, power) => {
+    const entry = resolveEntry(description, {});
+    expect(entry.technical.symptom).toBe(symptom);
+    expect(entry.technical.fields.liga).toBe(power);
+    if (symptom === "windows-sistema") expect(entry.technical.category).not.toBe("formatacao");
+  });
+  it("does not turn a dead display or ambiguous power state into no power", () => {
+    expect(resolveEntry("Notebook não liga a tela", {}).technical.fields.liga).toBeUndefined();
+    expect(resolveEntry("Notebook sem imagem", {}).technical.fields.liga).toBeUndefined();
+  });
+  it("recognizes multiple independent needs without selecting one", () => {
+    expect(resolveEntry("Notebook não carrega e está muito lento", {}, { symptom: "virus-lentidao" }).technical.symptom).toBeUndefined();
+  });
+  it("does not treat a request today as a symptom onset or promised slot", () => {
+    const entry = resolveEntry("Meu notebook está lento. Atendimento urgente hoje.", {});
+    expect(entry.technical.estimatedUrgency).toBe("alta");
+    expect(entry.technical.urgency).toBeUndefined();
+    expect(entry.technical.fields.__event).toBeUndefined();
+  });
+  it("preserves explicit commercial context and modality only within the catalog", () => {
+    const entry = resolveEntry("Backup empresarial do nosso servidor. Atendimento avulso. Atendimento presencial. A empresa inteira está afetada.", {});
+    expect(entry.technical).toMatchObject({ customerType: "business", modality: "visita", business: {
+      "biz-intent": "dados", "biz-engagement": "one_time", "biz-environment": "servidor",
+      "biz-impact": "empresa-toda", "biz-modality": "visita",
+    } });
+    expect(entry.provenance["business.biz-modality"]?.source).toBe("explicit");
+    const unavailable = resolveEntry("Backup empresarial. Atendimento avulso. Atendimento remoto.", {});
+    expect(unavailable.technical.business["biz-modality"]).toBeUndefined();
+  });
+  it("recognizes business server outage, preventive intent and network without assuming a contract", () => {
+    const outage = resolveEntry("Servidor da empresa caiu. Equipe inteira sem acesso.", {});
+    expect(outage.technical).toMatchObject({ customerType: "business", business: {
+      "biz-intent": "pontual", "biz-environment": "servidor", "biz-impact": "empresa-toda",
+    } });
+    const preventive = resolveEntry("Manutenção preventiva empresarial.", {});
+    expect(preventive.technical.business["biz-impact"]).toBe("preventiva");
+    expect(preventive.technical.business["biz-engagement"]).toBeUndefined();
+    expect(resolveEntry("Rede empresarial instável.", {}).technical.business["biz-intent"]).toBe("rede");
+  });
+  it("keeps technical typo aliases closed and does not mistake 'nas próximas' for a NAS", () => {
+    expect(technicalPrompt("notbook windos wfi bkp pessoa@exemplo.invalid segredo")).toBe("notebook windows wifi backup");
+    expect(resolveEntry("Preciso de suporte empresarial nas próximas 72 horas.", {}).technical.business["biz-environment"]).toBeUndefined();
+  });
+});
+
+it("R3 preserves business environment when the customer only corrects the attendance window", () => {
+  const entry = resolveEntry("Backup empresarial do nosso servidor. Atendimento avulso. Preciso esta semana.\nNa verdade, sem pressa.", {});
+  expect(entry.technical.business["biz-environment"]).toBe("servidor");
+  expect(entry.technical.urgency).toBe("sem-pressa");
+});

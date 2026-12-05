@@ -3,7 +3,7 @@ import { parseExplicitLocality } from "../geoContext";
 import { normalizeEntryText, technicalPrompt, sanitizeChatTranscript } from "./entryPrivacy";
 import { ENTRY_VERSION, type ConversationalEntry, type EntryProvenance, type EntrySource, type EntryStatus, type EntryTechnical } from "./entryContract";
 import { EQUIPMENTS, EMPTY_ANSWERS, getEquipment, BUSINESS_INTENT_OPTIONS, BUSINESS_ENGAGEMENT_OPTIONS,
-  getBusinessModalityValues, URGENCY_OPTIONS, type EquipmentId, type TriageAnswers } from "./triageConfig";
+  getBusinessModalityValues, BUSINESS_FIELDS, URGENCY_OPTIONS, type EquipmentId, type TriageAnswers } from "./triageConfig";
 import { determineServiceRoute, getEventField } from "./triageMachine";
 import type { TriagePreset } from "../triagePreset";
 
@@ -36,14 +36,14 @@ const deviceRules: [EquipmentId, RegExp][] = [
   ["videogame", /\b(videogame|playstation|xbox|nintendo switch|console)\b/],
 ];
 const pcSymptoms: [string, RegExp][] = [
-  ["nao-liga-placa", /\b(nao liga|nao inicia|nao inicializa|nao da sinal de energia|sem sinal de energia|sem boot|tela preta|sem video|sem imagem|cheiro de queimado)\b/],
-  ["virus-lentidao", /\b(lentidao|lent[oa]s?|virus|malware|engasga|engasgando|congelando|travando|demora muito)\b/],
-  ["windows-sistema", /\b(tela azul|formatar|formatacao|erro no sistema|windows com erro|linux com erro|erro no windows|erro no linux|instalar (?:o )?(?:windows|linux|ubuntu|macos|sistema operacional))\b/],
-  ["instalar-configurar", /\b(instalar|configurar) (?:um |o |a )?(programa|software|aplicativo)\b/],
+  ["nao-liga-placa", /\b(nao liga|nao inicia|nao inicializa|nao da sinal de energia|sem sinal de energia|sem boot|tela preta|sem video|sem imagem|sem sinal de video|nao (?:da|apresenta|mostra|exibe|aparece) (?:imagem|video)|cheiro de queimado)\b/],
+  ["virus-lentidao", /\b(lentidao|lent[oa]s?|virus|malware|engasga|engasgando|congelando|travando|travou|travam|congelou|demora muito)\b/],
+  ["windows-sistema", /\b(tela azul|formatar|formatacao|erro no sistema|windows com erro|linux com erro|erro no windows|erro no linux|windows (?:fica )?(?:reinicia|reiniciando|reiniciou)|instalar (?:o )?(?:windows|linux|ubuntu|macos|sistema operacional))\b/],
+  ["instalar-configurar", /\b(instalar|configurar) (?:um |o |a )?(programa|software|aplicativo)|\b(?:instalacao|configuracao) de (?:programa|software|aplicativo)\b/],
   ["impressora-periferico", /\b(impressora|periferico|mouse|webcam|nao imprime|impressao)\b/],
-  ["recuperar-arquivos", /\b(recuperar|recuperacao de) (arquivos|dados)\b|\b(?:perdi|sumiram) (?:os |meus )?(?:arquivos|dados)\b|\b(?:arquivos|dados) (?:apagados|perdidos|deletados|excluidos|corrompidos)\b/],
+  ["recuperar-arquivos", /\b(recuperar|recuperacao de) (arquivos|dados)\b|\b(?:perdi|perda de|sumiram|desapareceu|perdeu) (?:os |meus )?(?:arquivos|dados)\b|\b(?:arquivos|dados) (?:apagados|perdidos|deletados|excluidos|corrompidos)\b/],
   ["trocar-componente", /\b(upgrade|trocar hd|trocar ssd|instalar ssd|mais ram|aumentar memoria|instalar memoria|trocar memoria|montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/],
-  ["tela-teclado-bateria", /\b(tela (?:quebrada|trincada|rachada)|teclado|bateria)\b/],
+  ["tela-teclado-bateria", /\b(tela (?:quebrada|trincada|rachada)|teclado|bateria|nao carrega|nao esta carregando|sem carga)\b/],
   ["outro", /\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|limpeza interna|manutencao preventiva|(?:hd|ssd|disco|armazenamento) (?:nao reconhece|nao reconhecido|nao detectado|com falha|falhando|sumiu|corrompido))\b/],
 ];
 const deviceSymptoms: Partial<Record<EquipmentId, [string, RegExp][]>> = {
@@ -57,18 +57,28 @@ const deviceSymptoms: Partial<Record<EquipmentId, [string, RegExp][]>> = {
   som: [["nao-liga", /\bnao liga\b/], ["liga-sem-som", /\b(?:sem som|sem audio)\b/], ["ruido", /\b(?:ruido|chiado)\b/], ["desliga-sozinho", /\bdesliga sozinho\b/]],
   videogame: [["nao-liga", /\bnao liga\b/], ["sem-imagem", /\b(?:sem imagem|tela preta)\b/], ["superaquece", /\b(?:superaquece|esquenta)\b/], ["nao-le-disco", /\bnao le disco\b/], ["hdmi", /\bhdmi\b/]],
 };
+// Preserve the distinction between a catalog symptom and a confirmed repair.
+const NO_VIDEO = /\b(?:tela preta|sem (?:imagem|video|sinal de video)|nao (?:da|apresenta|mostra|exibe|aparece) (?:imagem|video))\b/;
+function pcSymptomMatches(text: string) {
+  const symptoms = matchesFor(text, pcSymptoms);
+  // A restart is a symptom, not proof of a Windows or component fault.
+  if (!symptoms.includes("windows-sistema") &&
+      matchesFor(text, [["outro", /\b(?:reinicia|reiniciando|reiniciou|reinicios|reiniciacoes|desliga sozinho)\b/]]).length)
+    symptoms.push("outro");
+  return symptoms;
+}
 const serviceBySymptom: Record<string, string> = {
   "nao-liga-placa": "computador-nao-liga", "virus-lentidao": "computador-lento",
-  "windows-sistema": "formatacao", "recuperar-arquivos": "recuperacao-de-dados",
+  "recuperar-arquivos": "recuperacao-de-dados",
   "trocar-componente": "upgrade-ssd-ram",
 };
 
 /** Map explicit statements and the already-existing local heuristic's evidence
  * into canonical catalog IDs. No separate scoring, routing or pricing engine. */
 // A closed device vocabulary is shared by the Home and every other entry.
-export const NAMED_OTHER_DEVICES = ["roteador", "modem", "impressora", "monitor", "scanner", "projetor", "nobreak"] as const;
+export const NAMED_OTHER_DEVICES = ["roteador", "modem", "impressora", "monitor", "scanner", "projetor", "nobreak", "servidor"] as const;
 export function extractNamedDevice(description: string) {
-  const text = normalizeEntryText(sanitizeChatTranscript(description, 7200));
+  const text = technicalPrompt(description);
   return one(NAMED_OTHER_DEVICES.filter(name => new RegExp(`\\b${name}\\b`).test(text)));
 }
 
@@ -80,7 +90,7 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
   const equipment = one(detected) ?? (EQUIPMENTS.some(eq => eq.id === knownEquipment) ? knownEquipment as EquipmentId : detected.length === 0 && extractNamedDevice(description) ? "outro" : undefined);
   const data: FlatExtraction = { equipment };
   data.customerType = match(text, [
-    ["business", /\b(?:para (?:a |uma |minha |nossa )?empresa|empresa precisa|na empresa|suporte empresarial|nosso escritorio|para (?:minha |nossa |a )?(?:loja|comercio|consultorio|negocio)|pj)\b/],
+    ["business", /\b(?:para (?:a |uma |minha |nossa )?empresa|empresa precisa|na empresa|da (?:minha |nossa )?empresa|(?:backup|rede|manutencao preventiva|suporte|atendimento) empresarial|nosso servidor|nosso escritorio|para (?:minha |nossa |a )?(?:loja|comercio|consultorio|negocio)|pj)\b/],
     ["residential", /\b(?:para mim|uso pessoal|em casa|minha casa|residencial)\b/],
   ]);
   data.urgency = match(text, [
@@ -93,19 +103,28 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
   if (/\b(?:em|nas proximas|ate)\s+72\s*(?:h|horas)\b/.test(raw) && !data.urgency) data.urgency = "72h";
   if (data.customerType === "business" || knownCustomerType === "business") {
     data.businessIntent = match(text, [
-      ["recorrente", /\b(?:suporte|atendimento|manutencao) recorrente\b/],
+      ["recorrente", /\b(?:suporte|atendimento|manutencao) (?:recorrente|mensal|periodic[ao])\b/],
       ["rede", /\b(?:rede|wifi|wi fi|roteador|cabeamento|ethernet|lan|switch)\b/], ["dados", /\b(?:backup|recuperar arquivos|recuperacao de dados)\b/],
       ["remoto", /\bsuporte remoto\b/], ["pontual", /\b(?:problema pontual|atendimento avulso)\b/],
     ]);
+    // Explicit technical need outranks modality wording. Multiple technical
+    // needs remain open for clarification rather than choosing arbitrarily.
+    const specificIntents = matchesFor(text, [
+      ["rede", /\b(?:rede|wifi|wi fi|roteador|cabeamento|ethernet|lan|switch)\b/],
+      ["dados", /\b(?:backup|recuperar arquivos|recuperacao de dados)\b/],
+    ]);
+    if (specificIntents.length) data.businessIntent = one(specificIntents);
+    else if (!data.businessIntent && /\b(?:servidor|servidores)\b/.test(text) &&
+      /\b(?:problema|parou|caiu|falha|indisponivel|offline|nao funciona|sem acesso)\b/.test(text)) data.businessIntent = "pontual";
     data.businessEngagement = match(text, [
-      ["recurring_evaluation", /\brecorrente\b/], ["one_time", /\b(?:pontual|avulso)\b/],
+      ["recurring_evaluation", /\b(?:recorrente|mensal|periodic[ao])\b/], ["one_time", /\b(?:pontual|avulso)\b/],
     ]);
   }
   const eq = getEquipment(equipment ?? null);
   if (/\b(?:urgente|urgencia|emergencia|emergencial|imediatamente)\b/.test(text)) data.urgencia = "alta";
   if (!eq) return data;
   const rules = equipment === "pc" ? pcSymptoms : deviceSymptoms[equipment!];
-  data.symptom = rules ? match(text, rules) : undefined;
+  data.symptom = equipment === "pc" ? one(pcSymptomMatches(text)) : rules ? match(text, rules) : undefined;
   if (equipment === "tv" && /\b(?:tela escura|tela preta|sem imagem).{0,25}\b(?:com som|tem som)\b/.test(text)) data.symptom = "tela-escura-som";
   // The existing rule detects electrical risk even when a precise symptom is unclear.
   if (local.urgency === "Crítica") {
@@ -121,13 +140,20 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
     data.tipo = match(text, [["notebook", /\b(?:notebooks?|note|laptop)\b/], ["desktop", /\bdesktop\b/], ["all-in-one", /\ball in one\b/]]);
     const intermittent = /\b(?:as vezes|volta a ligar|liga e desliga|liga mas desliga)\b/.test(text);
     const noPower = /\b(?:nao liga|nao da sinal de energia|sem sinal de energia)\b/.test(text) && !/\bnao liga (?:a )?(?:tela|monitor)\b/.test(text);
-    const noBoot = /\b(?:liga mas|liga e nao)\b.*\b(?:tela preta|nao inicia|sem imagem|sem video|nao inicializa|sistema)\b/.test(text);
+    const powered = /\b(?:liga|ligado|acende)\b/.test(text) && !noPower;
+    const noBoot = powered && (NO_VIDEO.test(text) ||
+      /\b(?:liga mas|liga e nao)\b.*\b(?:nao inicia|nao inicializa)\b/.test(text));
     const normal = /\b(?:liga normalmente|liga e inicia|inicia normalmente|funciona normalmente)\b/.test(text);
     if (/\b(?:liga e desliga|liga mas desliga)\b/.test(text)) data.liga = "liga-desliga";
     else if (!intermittent && !normal && noBoot && !noPower) data.liga = "liga-nao-inicia";
     else if (!intermittent && noPower && !normal && !noBoot) data.liga = "nao-liga";
     else if (!intermittent && normal && !noPower && !noBoot) data.liga = "liga-normal";
     if (data.symptom) data.servicoSlug = serviceBySymptom[data.symptom];
+    if (data.symptom === "nao-liga-placa" && !noPower && (NO_VIDEO.test(text) || /\bnao liga (?:a )?(?:tela|monitor)\b/.test(text)))
+      data.servicoSlug = data.tipo === "notebook" ? "manutencao-de-notebook" : "manutencao-de-computador";
+    if (data.symptom === "windows-sistema" &&
+      /\b(?:formatar|formatacao|instalar (?:o )?(?:windows|linux|ubuntu|macos|sistema operacional))\b/.test(text))
+      data.servicoSlug = "formatacao";
     if (data.symptom === "outro") {
       if (/\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|limpeza interna|manutencao preventiva)\b/.test(text))
         data.servicoSlug = data.tipo === "notebook" ? "manutencao-de-notebook" : "manutencao-de-computador";
@@ -239,12 +265,47 @@ export function resolveEntry(
     const engagement = pick("businessEngagement", v => BUSINESS_ENGAGEMENT_OPTIONS.some(o => o.value === v), "business.biz-engagement");
     if (intent) business["biz-intent"] = intent;
     if (engagement) business["biz-engagement"] = engagement;
+    // Reuse only evidence that fits existing business fields and options.
+    const setBusiness = (id: string, value?: string) => {
+      const field = Object.values(BUSINESS_FIELDS).find(f => f.id === id);
+      if (!value || !field?.options || !value.split(",").every(v => field.options!.some(o => o.value === v))) return;
+      business[id] = value;
+      provenance[`business.${id}`] = { source: "explicit", confirmed: false };
+    };
+    const environmentRules: [string, RegExp][] = [
+      ["servidor", /\bservidor(?:es)?\b/],
+      ["nas", /\bnas\b(?= (?:central|backup|compartilhamento|indisponivel|offline|parou|da empresa))|\b(?:um|o|nosso) nas\b/],
+      ["pc-central", /\b(?:pc|computador) central\b/],
+      ["rede", /\b(?:rede|wifi|wi fi|roteador|cabeamento)\b/],
+    ];
+    const previousContext = !evidence.equipmentChanged && !evidence.profileChanged &&
+      !/\b(?:outro|outra) (?:problema|assunto)\b/.test(activeText) ? technicalPrompt(earlier) : "";
+    const environment = matchesFor(activeText, environmentRules);
+    const oldEnvironment = matchesFor(previousContext, environmentRules);
+    if (environment.length) setBusiness("biz-environment", environment.join(","));
+    else if (oldEnvironment.length && !/\b(?:servidor|servidores|nas|rede|roteador|central)\b/.test(activeText))
+      setBusiness("biz-environment", oldEnvironment.join(","));
+    const impactRules: [string, RegExp][] = [
+      ["empresa-toda", /\b(?:empresa (?:toda|inteira)|toda (?:a )?empresa|todos (?:os )?funcionarios|equipe inteira)\b/],
+      ["algumas", /\b(?:algumas|varias) pessoas\b/],
+      ["uma-pessoa", /\buma pessoa\b/],
+      ["preventiva", /\b(?:manutencao|avaliacao) preventiva\b/],
+    ];
+    setBusiness("biz-impact", match(activeText, impactRules) ??
+      (!/\b(?:pessoa|pessoas|empresa|equipe|preventiva|avaliacao)\b/.test(activeText) ? match(previousContext, impactRules) : undefined));
     if (intent && engagement) {
-      // Only the intent that explicitly requests remote can set a modality;
-      // otherwise the canon requires a selection from eligible modes.
+      const preferred = match(activeText, [
+        ["remoto", /\b(?:atendimento remoto|suporte remoto|remotamente|a distancia)\b/],
+        ["visita", /\b(?:atendimento presencial|visita presencial|visita tecnica)\b/],
+        ["coleta", /\b(?:coleta e entrega|atendimento por coleta|coleta)\b/],
+        ["orientacao", /\b(?:preciso|quero) de orientacao\b/],
+      ]);
+      if (preferred && getBusinessModalityValues(intent, engagement).some(o => o.value === preferred))
+        setBusiness("biz-modality", preferred);
+      // Preserve the legacy remote inference; every other modality must be explicitly selected or reported.
       const recommended = intent === "remoto" && getBusinessModalityValues(intent, engagement).some(o => o.value === "remoto") ? "remoto" : "orientacao";
-      technical.modality = recommended;
-      provenance.modality = { source: "derived", confirmed: false };
+      technical.modality = (business["biz-modality"] as EntryTechnical["modality"]) ?? recommended;
+      provenance.modality = provenance["business.biz-modality"] ?? { source: "derived", confirmed: false };
     }
   } else {
     // A separate named device or multiple computer types can be a second
@@ -267,7 +328,7 @@ export function resolveEntry(
         provenance["fields.equip-nome"] = { source: "explicit", confirmed: false };
       }
       const rules = equipment === "pc" ? pcSymptoms : deviceSymptoms[equipment!];
-      const symptomConflict = equipment === "pc" && rules && new Set(matchesFor(activeText, rules)).size > 1;
+      const symptomConflict = equipment === "pc" && rules && new Set(pcSymptomMatches(activeText)).size > 1;
       technical.symptom = pick("symptom", v => Boolean(eq.symptomField.options?.some(o => o.value === v)), "symptom",
         c => compatible(c) && ((!symptomConflict && deviceCount <= 1) || c.source === "confirmed"));
       for (const field of ["liga","tipo"] as const) {
@@ -281,7 +342,7 @@ export function resolveEntry(
         ["hoje", /\bhoje\b/], ["poucos-dias", /\bha poucos dias\b/], ["semanas", /\bha (?:algumas )?semanas\b/],
         ["meses", /\bha meses\b/], ["sempre", /\bsempre\b/], ["as-vezes", /\bas vezes\b/],
       ]);
-      if (eventValue && event?.options?.some(o => o.value === eventValue) && !/\b(?:preciso|quero|atendimento|visita|coleta) (?:para |ate )?hoje\b/.test(text)) {
+      if (eventValue && event?.options?.some(o => o.value === eventValue) && !/\b(?:preciso|quero|atendimento|visita|coleta|urgente|emergencial) (?:para |ate |pra )?hoje\b/.test(text)) {
         fields.__event = eventValue;
         provenance["fields.__event"] = { source: "explicit", confirmed: false };
       }
@@ -291,7 +352,8 @@ export function resolveEntry(
         provenance.modality = { source: "derived", confirmed: false };
       }
       const category = pick("servicoSlug", v => /^[a-z0-9-]+$/.test(v), "category", c =>
-        compatible(c) && (!c.value.symptom || c.value.symptom === technical.symptom));
+        compatible(c) && (!c.value.symptom || c.value.symptom === technical.symptom) &&
+        !(c.value.servicoSlug === "formatacao" && explicit.symptom === "windows-sistema" && explicit.servicoSlug !== "formatacao"));
       if (category) technical.category = category;
     }
   }

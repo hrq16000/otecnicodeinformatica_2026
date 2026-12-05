@@ -22,6 +22,7 @@ import {
   getEquipment,
   type FieldOption,
 } from "@/lib/funnel/triageConfig";
+import { powerReply } from "@/lib/funnel/entryReplies";
 import { getEventField } from "@/lib/funnel/triageMachine";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -38,6 +39,8 @@ type State = {
 // Keep preliminary triage short; the canonical funnel collects any remaining answers.
 const MAX_QUESTIONS = 2;
 const deviceName = extractNamedDevice;
+const previousQuestionContext = (question: Question): FlatExtraction =>
+  question.key.startsWith("business") ? { customerType: "business" } : {};
 function answerFor(
   question: Question,
   reply: string,
@@ -48,39 +51,40 @@ function answerFor(
     question.options.some((option) => option.value === selection)
   )
     return selection;
-  const text = normalizeEntryText(reply);
+  const text = normalizeEntryText(reply).replace(/[.!?]+$/g, "").trim();
   const exact = question.options.find(
     (option) =>
       normalizeEntryText(option.label) === text || option.value === text,
   );
   if (exact) return exact.value;
-  if (/^(?:nao sei(?: informar)?|nao lembro|desconheco)$/.test(text))
+  if (/^(?:nao sei(?: informar)?|n sei|nn sei|nao lembro|desconheco|sei la)$/.test(text))
     return question.options.find(o => o.value === "nao-sei")?.value;
   if (question.key === "equipment") {
     if (deviceName(reply)) return "outro";
     return resolveEntry(reply, {}).technical.equipment;
   }
   if (question.key === "customerType") {
-    if (/^(empresa|pj|negocio|organizacao)$/.test(text)) return "business";
-    if (/^(casa|residencia|residencial|pessoa fisica|pf|para mim)$/.test(text))
+    if (/^(empresa|minha empresa|na empresa|pj|negocio|organizacao)$/.test(text)) return "business";
+    if (/^(casa|em casa|residencia|residencial|pessoa fisica|pf|para mim|pra mim)$/.test(text))
       return "residential";
   }
   if (question.key === "liga") {
-    const candidates =
-      text === "sim" ||
-      text === "liga" ||
-      text === "ligado" ||
-      text === "liga normalmente"
-        ? ["liga-normal", "sim"]
-        : /^(nao liga|nao da sinal de energia)$/.test(text)
-          ? ["nao-liga", "nao"]
-          : [];
-    return candidates.find((value) =>
-      question.options.some((option) => option.value === value),
-    );
+    const value = powerReply(reply, /normalmente/i.test(question.text));
+    const candidates = value === "liga-normal" ? ["liga-normal", "sim"] :
+      value === "nao-liga" ? ["nao-liga", "nao"] :
+      value === "liga-nao-inicia" || value === "liga-desliga" ? [value, "sim"] :
+      value ? [value] : [];
+    return candidates.find(value => question.options.some(option => option.value === value));
   }
-  if (question.key === "tipo" && /^(notebook|laptop)$/.test(text))
-    return question.options.find((o) => o.value === "notebook")?.value;
+  if (question.key === "tipo") {
+    const value = resolveEntry(reply, {}, {}, "local").technical.fields.tipo;
+    if (value && question.options.some(o => o.value === value)) return value;
+  }
+  const technical = resolveEntry(reply, previousQuestionContext(question)).technical;
+  const extracted = question.key === "urgency" ? technical.urgency :
+    question.key === "businessIntent" ? technical.business["biz-intent"] :
+    question.key === "businessEngagement" ? technical.business["biz-engagement"] : undefined;
+  if (extracted && question.options.some(o => o.value === extracted)) return extracted;
   return undefined;
 }
 

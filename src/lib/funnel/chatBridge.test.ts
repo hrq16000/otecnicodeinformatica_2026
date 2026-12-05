@@ -212,3 +212,19 @@ it("R2: mensagem privada preserva observação manual e só um relato atualizado
   expect(msg).toContain("Corrigindo: tela azul");
   expect(msg.match(/Solicitação via Triagem IA/g)).toHaveLength(1);
 });
+
+describe("R3 business dossier continuity", () => {
+  it("reuses reported environment, operational impact, and eligible modality", async () => {
+    const { resolveEntry } = await import("./entryExtraction");
+    const description = "Backup empresarial do nosso servidor. Atendimento avulso. Atendimento presencial. A empresa inteira está afetada.";
+    const entrada = resolveEntry(description, {});
+    const { answers, provenance } = applyChatExtraction(EMPTY_ANSWERS, { entrada, description });
+    expect(answers.business).toMatchObject({
+      "biz-intent": "dados", "biz-engagement": "one_time", "biz-environment": "servidor",
+      "biz-impact": "empresa-toda", "biz-modality": "visita", "biz-descricao": description,
+    });
+    expect(provenance["business.biz-modality"]?.source).toBe("explicit");
+    const changed = { ...entrada, technical: { ...entrada.technical, business: { ...entrada.technical.business, "biz-modality": "remoto" } } };
+    expect(applyChatExtraction(EMPTY_ANSWERS, { entrada: changed, description }).answers.business["biz-modality"]).toBeUndefined();
+  });
+});

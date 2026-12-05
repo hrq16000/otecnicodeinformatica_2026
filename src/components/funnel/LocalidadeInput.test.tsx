@@ -1,0 +1,43 @@
+// @vitest-environment jsdom
+import { fireEvent, render, screen, waitFor, cleanup } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useState } from "react";
+import { LocalidadeInput } from "./LocalidadeInput";
+
+const { lookup, geo } = vi.hoisted(() => ({ lookup: vi.fn(), geo: vi.fn() }));
+vi.mock("@/lib/cepLookup", async importOriginal => ({
+  ...(await importOriginal<typeof import("@/lib/cepLookup")>()),
+  lookupCep: lookup,
+}));
+vi.mock("@/lib/geoContext", async importOriginal => ({
+  ...(await importOriginal<typeof import("@/lib/geoContext")>()),
+  setGeoFromUser: geo,
+}));
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
+
+function Fixture() {
+  const [value, setValue] = useState("");
+  return <><label htmlFor="localidade">Bairro e cidade</label><LocalidadeInput id="localidade" value={value} onChange={setValue} /></>;
+}
+
+describe("R3 locality continuity", () => {
+  it("does not overwrite a manual choice or geo context with a late CEP response", async () => {
+    let resolve!: (value: { city: string; region: string; cep: string }) => void;
+    lookup.mockReturnValueOnce(new Promise(r => { resolve = r; }));
+    render(<Fixture />);
+    fireEvent.change(screen.getByLabelText(/prefere pelo cep/i), { target: { value: "00000000" } });
+    fireEvent.change(screen.getByLabelText("Bairro e cidade"), { target: { value: "Batel, Curitiba" } });
+    fireEvent.blur(screen.getByLabelText("Bairro e cidade"));
+    resolve({ city: "Outra cidade", region: "PR", cep: "00000-000" });
+    await waitFor(() => expect(screen.getByLabelText("Bairro e cidade")).toHaveValue("Batel, Curitiba"));
+    expect(geo).not.toHaveBeenCalledWith(expect.objectContaining({ city: "Outra cidade" }));
+  });
+  it("keeps manual input available after an unknown CEP", async () => {
+    lookup.mockResolvedValueOnce(null);
+    render(<Fixture />);
+    fireEvent.change(screen.getByLabelText(/prefere pelo cep/i), { target: { value: "00000000" } });
+    expect(await screen.findByText(/CEP não encontrado/)).toBeVisible();
+    fireEvent.change(screen.getByLabelText("Bairro e cidade"), { target: { value: "Curitiba" } });
+    expect(screen.getByLabelText("Bairro e cidade")).toHaveValue("Curitiba");
+  });
+});

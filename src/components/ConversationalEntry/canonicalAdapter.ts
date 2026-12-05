@@ -27,7 +27,17 @@ function fieldsFor(entry: CanonicalEntry, catalog: Catalog): EntryField[] {
     }
   }
   for (const field of Object.values(catalog.BUSINESS_FIELDS)) {
-    if (field.options && field.type !== "multi") add("business." + field.id, field.label, technical.business[field.id], field.options);
+    if (!field.options) continue;
+    const value = technical.business[field.id];
+    if (field.type === "multi" && value) {
+      const labels = value.split(",").map(id => field.options?.find(o => o.value === id)?.label).filter(Boolean);
+      if (labels.length) add("business." + field.id, field.label, labels.join(", "), undefined, true);
+    } else {
+      const options = field.id === "biz-modality"
+        ? catalog.getBusinessModalityValues(technical.business["biz-intent"], technical.business["biz-engagement"])
+        : field.options;
+      add("business." + field.id, field.label, value, options);
+    }
   }
   add("urgency", "Janela de atendimento", technical.urgency, catalog.URGENCY_OPTIONS);
   if (technical.estimatedUrgency) add("estimatedUrgency", "Prioridade técnica preliminar",
@@ -155,6 +165,25 @@ export const canonicalEntryAdapter: EntryAdapter = {
     const preset = (request.context.surface === "commercial" || request.context.surface === "campaign") && request.context.route
       ? (await import("@/lib/triagePreset")).resolveTriagePreset(request.context.route) : null;
     if (request.signal.aborted) throw new Error("cancelled");
+    // A complete, unambiguous first report already has a canonical path.
+    // Avoid loading the RPC/provider path or waiting on a redundant analysis.
+    const { resolveEntry } = await import("@/lib/funnel/entryExtraction");
+    const description = messages.filter(m => m.role === "user").map(m => m.content).join("\n");
+    const local = resolveEntry(description, known, {}, "local", Math.min(2, messages.filter(m => m.role === "assistant").length), preset);
+    const t = local.technical;
+    const explicit = (key: string) => ["explicit", "confirmed"].includes(local.provenance[key]?.source ?? "");
+    const complete = t.customerType === "residential" && explicit("customerType") &&
+      t.equipment === "pc" && t.symptom && t.fields.liga && t.fields.tipo && t.urgency &&
+      ["equipment", "symptom", "fields.liga", "fields.tipo", "urgency"].every(explicit);
+    if (complete && !previous && !request.signal.aborted) {
+      return {
+        summary: "Entendi seu relato. Vamos continuar com os dados já preenchidos.",
+        status: local.status,
+        fields: fieldsFor(local, await import("@/lib/funnel/triageConfig")),
+        state: { entry: local, messages } satisfies ViewState,
+      };
+    }
+    if (request.signal.aborted) throw new Error("cancelled");
     let result: Result;
     try {
       result = await requestWithDeadline(async signal => {
@@ -171,10 +200,7 @@ export const canonicalEntryAdapter: EntryAdapter = {
     } catch {
       if (request.signal.aborted) throw new Error("cancelled");
       // Reuse the same deterministic resolver, never retry a failing gateway.
-      const { resolveEntry } = await import("@/lib/funnel/entryExtraction");
-      const description = messages.filter(m => m.role === "user").map(m => m.content).join("\n");
-      const entrada = resolveEntry(description, known, {}, "unavailable",
-        Math.min(2, messages.filter(m => m.role === "assistant").length), preset);
+      const entrada = { ...local, status: "unavailable" as const };
       return {
         summary: "Organizamos seu relato localmente. Revise os dados no atendimento.",
         status: entrada.status,
