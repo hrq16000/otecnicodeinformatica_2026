@@ -38,6 +38,15 @@ const resolveAppVersion = () => {
 };
 
 
+// Nitro accepts the generated Wrangler override at runtime; the wrapper
+// has narrower Cloudflare options. Structural assignment keeps
+// nodeCompat/deployConfig type-checked without a cast or suppression.
+const cloudflareOptions = {
+  nodeCompat: true,
+  deployConfig: true,
+  wrangler: { compatibility_date: "2026-12-04" },
+};
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -62,11 +71,7 @@ export default defineConfig({
       serverDir: "dist/server",
       publicDir: "dist/client",
     },
-    cloudflare: {
-      nodeCompat: true,
-      deployConfig: true,
-      wrangler: { compatibility_date: "2026-12-04" },
-    },
+    cloudflare: cloudflareOptions,
   },
   vite: {
     plugins: [imagetools()],

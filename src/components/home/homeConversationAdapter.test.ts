@@ -127,3 +127,27 @@ describe("Home triage: real catalog → canonical prefill", () => {
     ).toEqual({ ...explicit, previous: explicitAssessment });
   });
 });
+
+describe("Fila zero R2 — continuidade em dois turnos", () => {
+  it("troca assunto em vez de mesclar sintoma de equipamento antigo", async () => {
+    const original = "Meu notebook não liga";
+    const first = await analyzeHomeConversation(request(original));
+    expect(first.question).toBeDefined();
+    const second = await analyzeHomeConversation(request(original, first, "Corrigindo: TV sem som em casa"));
+    expect(entry(second).technical).toMatchObject({ equipment: "tv", symptom: "sem-som", customerType: "residential" });
+    expect(texts(second)).toContain(original);
+    expect(texts(second)).toContain("Corrigindo");
+    const final = second.question ? await analyzeHomeConversation(request(original, second, "Não sei")) : second;
+    expect(final.question).toBeUndefined();
+    expect(entry(final).questionsAsked).toBeLessThanOrEqual(2);
+  });
+  it("equipamento incerto não é inventado e não repete pergunta", async () => {
+    const original = "Preciso de ajuda em casa";
+    const first = await analyzeHomeConversation(request(original));
+    const second = await analyzeHomeConversation(request(original, first, "Não sei"));
+    expect(second.question).not.toBe(first.question);
+    const final = second.question ? await analyzeHomeConversation(request(original, second, "Não sei")) : second;
+    expect(final.question).toBeUndefined();
+    expect(entry(final).technical.equipment).toBeUndefined();
+  });
+});

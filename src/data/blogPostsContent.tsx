@@ -2823,42 +2823,59 @@ docker run -d --name db --network minha-rede postgres
   },
 
   "windows-11-vale-a-pena-atualizar": {
-    title: "Windows 11: Vale a Pena Atualizar?",
-    excerpt: "Requisitos, novidades, vantagens e desvantagens.",
+    title: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+    excerpt: "Decida pela compatibilidade do equipamento, programas essenciais, backup restaurável, chave BitLocker e plano de retorno — não por promessa de velocidade.",
     date: "2026-01-15",
-    readTime: "8 min",
+    readTime: "12 min",
     category: "Windows 11",
     content: (
       <>
-        <p className="lead">O Windows 11 já está maduro e estável. Mas <strong>será que vale a pena atualizar?</strong> Depende do seu hardware e do que você faz no computador.</p>
+        <p className="lead"><strong>Vale planejar a migração quando o PC é oficialmente compatível, os programas essenciais foram verificados e existe recuperação preparada.</strong> Aparência e promessa de velocidade não bastam. A decisão precisa separar suporte do sistema, capacidade do equipamento e continuidade do trabalho.</p>
+        <p>Revisão técnica e consulta de fontes: <time dateTime="2026-10-31">31 de outubro de 2026</time>. A data original de publicação foi preservada.</p>
 
-        <h2>Vantagens do Windows 11</h2>
+        <h2>Resposta direta: escolha pelo cenário</h2>
         <ul>
-          <li>Interface moderna e mais organizada</li>
-          <li>Melhor gerenciamento de múltiplas janelas (Snap Layouts)</li>
-          <li>Desempenho superior em jogos (DirectStorage, Auto HDR)</li>
-          <li>Integração com Android (apps no PC)</li>
-          <li>Segurança aprimorada com TPM 2.0</li>
+          <li><strong>Compatível e ambiente validado:</strong> programe a atualização oferecida pelo Windows Update, com backup e janela de manutenção.</li>
+          <li><strong>Compatível, mas com programa crítico sem confirmação:</strong> teste a dependência antes de mudar o computador de produção.</li>
+          <li><strong>Hardware incompatível:</strong> não trate bypass como caminho suportado; compare transição por ESU quando elegível, substituição ou outro sistema compatível com seu uso.</li>
+          <li><strong>Disco instável, dados únicos ou chave BitLocker desconhecida:</strong> interrompa o plano e resolva preservação e acesso primeiro.</li>
         </ul>
 
-        <h2>Desvantagens</h2>
-        <ul>
-          <li>Requisitos de hardware mais exigentes</li>
-          <li>Barra de tarefas com menos opções de personalização</li>
-          <li>Alguns programas antigos podem ter incompatibilidade</li>
-          <li>Menu Iniciar centralizado (nem todos gostam)</li>
-        </ul>
+        <h2>1. O suporte regular do Windows 10 já terminou</h2>
+        <p>O fim do suporte regular ocorreu em 14 de outubro de 2025. O computador continua funcionando, mas permanecer em uma instalação comum sem uma opção válida de atualizações de segurança não é equivalente a manter um sistema suportado. Edições com ciclo próprio, como determinadas LTSC, exigem consulta específica da edição; não aplique a regra doméstica a qualquer instalação chamada Windows 10.</p>
+        <p>O ESU é uma ponte temporária para dispositivos elegíveis, não uma renovação completa do produto. Confira inscrição, cobertura e condições atuais no programa oficial correspondente ao uso doméstico ou empresarial. Ter antivírus instalado ou receber atualização de um aplicativo não comprova que o próprio Windows esteja recebendo as correções necessárias.</p>
 
-        <h2>Quando Atualizar</h2>
-        <p>Se seu PC atende os requisitos e você usa Windows 10, <strong>vale atualizar</strong>. O Windows 10 perde suporte em outubro de 2025. Após isso, não recebe mais atualizações de segurança.</p>
+        <h2>2. Confirme a elegibilidade com a ferramenta oficial</h2>
+        <p>Comece pelo Windows Update e pela Verificação de Integridade do PC. Anote o motivo de uma reprovação antes de comprar peças ou alterar o firmware. Não presuma que todo bloqueio seja resolvido habilitando TPM: processador, firmware e outros requisitos também podem limitar a migração.</p>
+        <p>TPM e Inicialização Segura podem existir e estar desabilitados em certos equipamentos, mas o procedimento depende do fabricante e do modelo. Registre a configuração atual, confirme a chave de recuperação e consulte a documentação antes de mudar qualquer opção. Não troque UEFI por Legacy, nem altere o modo do controlador de armazenamento para tentar fazer a verificação passar.</p>
 
-        <h2>Quando NÃO Atualizar</h2>
-        <p>Se seu PC não tem TPM 2.0 nativamente, se você usa softwares específicos que podem não ser compatíveis, ou se está satisfeito e não quer arriscar instabilidades.</p>
+        <h2>3. Instalar não significa receber suporte</h2>
+        <p>A Microsoft não recomenda instalar Windows 11 em hardware inelegível. Nessa condição, o dispositivo não recebe suporte e as atualizações, inclusive de segurança, não são garantidas. Um instalador que conclui sem erro não comprova compatibilidade duradoura. Avalie esse risco antes de depender da máquina para trabalho ou dados importantes.</p>
+        <p>Compare alternativas pelo custo total: adaptar o uso, manter uma transição elegível, substituir o equipamento ou escolher outro sistema suportado. Inclua programas, periféricos e aprendizado nessa conta; uma mudança barata no primeiro dia pode exigir mais trabalho para reconstruir o ambiente.</p>
 
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Quer Atualizar Com Segurança?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico verifica compatibilidade, faz backup e atualiza sem risco de perder dados.</p>
-        </div>
+        <h2>4. Faça um inventário do que precisa continuar funcionando</h2>
+        <p>Liste aplicativos e versões, licenças, impressoras, scanners, VPN, certificados digitais, tokens e dispositivos especiais. Confirme suporte com cada fornecedor. Em máquina de empresa ou escola, a autorização da equipe responsável vem antes de uma atualização individual.</p>
+        <p>Não teste apenas se o aplicativo abre. Reproduza uma tarefa essencial: imprimir, assinar documento, importar arquivo, acessar o servidor ou concluir uma operação de trabalho. Registre o resultado e como reinstalar o recurso. Isso cria um critério de aprovação concreto, em vez de depender da impressão de que tudo parece normal.</p>
+
+        <h2>5. Separe migração de desempenho</h2>
+        <p>Uma versão mais recente do sistema não resolve automaticamente pouca memória, disco com defeito, aquecimento ou carga excessiva. Também não existe ganho universal em jogos. A escolha por suporte e segurança é diferente da escolha de hardware para corrigir um gargalo medido.</p>
+        <p>Se a máquina já está lenta ou instável, investigue antes de mudar várias variáveis. Use o guia de <Link to="/blog/windows-11-lento-como-resolver">diagnóstico de lentidão no Windows 11</Link> e registre quando o sintoma ocorre. Depois compare a mesma tarefa antes e depois; não atribua toda diferença à versão do sistema.</p>
+
+        <h2>6. Prepare backup e recuperação antes de iniciar</h2>
+        <p>Guarde os arquivos importantes em destino separado e abra uma amostra da cópia. Inclua pastas fora das bibliotecas habituais, arquivos locais de aplicativos e dados de outros usuários. Sincronização pode propagar exclusões: confirme se existe uma versão recuperável e não apenas uma segunda visualização do mesmo arquivo.</p>
+        <p>Localize a chave BitLocker fora do computador e confirme que ela corresponde ao dispositivo. Anote contas e licenças necessárias para reinstalação, sem compartilhar senhas ou chaves em mensagens públicas. O <Link to="/blog/como-testar-restauracao-de-backup">teste de restauração de backup</Link> ajuda a verificar a cópia antes de depender dela em uma emergência.</p>
+
+        <h2>7. Atualize pelo caminho suportado e valide a operação</h2>
+        <p>Prefira aguardar a oferta pelo Windows Update, conforme a orientação da Microsoft. Use downloads oficiais, energia estável e tempo suficiente para interrupções. Não confunda atualização preservando ambiente com <Link to="/blog/como-instalar-windows-11-do-zero">instalação limpa do Windows 11</Link>, que exige reconstrução e pode apagar dados conforme as escolhas feitas.</p>
+        <p>Depois, valide ativação, atualizações, rede, som, vídeo, suspensão e as tarefas do inventário. Registre falhas com mensagens e horários. Não apague imediatamente a cópia anterior ou os arquivos de retorno só para liberar espaço enquanto ainda verifica compatibilidade.</p>
+
+        <h2>8. Planeje o retorno e saiba quando parar</h2>
+        <p>A opção de voltar à versão anterior tem prazo limitado, normalmente dez dias, e depende da preservação dos arquivos exigidos pelo Windows. Ela não substitui backup e pode afetar aplicativos, drivers e configurações alterados depois da migração. Depois dessa janela, retornar pode exigir reinstalação e restauração dos dados.</p>
+        <p>Pare se o backup não foi testado, a chave necessária não está disponível, um recurso essencial segue sem validação ou o disco apresenta falhas. Voltar temporariamente ao Windows 10 pode recuperar uma operação, mas não resolve sozinho a necessidade de manter o ambiente protegido e suportado.</p>
+
+        <h2>Decisão final</h2>
+        <p>Atualize com uma lista de condições verificadas, não por pressão do instalador ou promessa comercial. Se a decisão depender de firmware, compatibilidade ou recuperação que você não consegue confirmar, reúna as evidências para um <Link to="/diagnostico-tecnico">diagnóstico técnico</Link>. Nenhum atendimento elimina todo risco; preservar dados e definir limites continua sendo parte do processo.</p>
+        <EditorialReferences slug="windows-11-vale-a-pena-atualizar" />
       </>
     ),
   },
@@ -8479,57 +8496,72 @@ crontab -e
   },
 
   "como-configurar-2fa-em-tudo": {
-    title: "Como Configurar 2FA (Autenticação de Dois Fatores) em Tudo",
-    excerpt: "Guia prático para ativar 2FA em e-mail, redes sociais, bancos, servidores e aplicações empresariais.",
+    title: "Como Configurar 2FA e MFA sem Perder o Acesso",
+    excerpt: "Guia para escolher um segundo fator, preparar a recuperação, ativar MFA com segurança e reagir a solicitações inesperadas.",
     date: "2026-04-20",
-    readTime: "10 min",
+    readTime: "12 min",
     category: "Segurança e Redes",
     content: (
       <>
-        <p className="lead">A verificação em duas etapas (2FA) pede, além da senha, uma segunda prova de que é você: um código gerado no celular, uma chave física ou uma confirmação no aplicativo. Se a senha vazar, o invasor ainda para nessa segunda porta. Este guia mostra em que ordem ativar, qual método escolher em cada conta e como não ficar trancado para fora.</p>
+        <p className="lead">Ativar 2FA ou MFA reduz o dano de uma senha exposta, mas uma configuração sem recuperação pode bloquear o próprio titular. O caminho seguro é escolher o método adequado, cadastrar uma alternativa independente, guardar os códigos de recuperação e testar uma nova entrada antes de encerrar a sessão que já funciona.</p>
 
-        <h2>O que muda quando o 2FA está ligado</h2>
-        <p>Senha é algo que você sabe. O segundo fator é algo que você tem (celular, chave USB) ou algo que você é (digital, rosto). A CISA recomenda a autenticação multifator como uma das medidas de maior impacto para contas pessoais e de trabalho, justamente porque a maioria das invasões começa com senha reaproveitada ou capturada em página falsa.</p>
-        <p>O 2FA não substitui senha forte e única. Ele cobre o cenário em que a senha já não é segredo.</p>
+        <h2>2FA e MFA não são exatamente a mesma coisa</h2>
+        <p>2FA combina dois fatores; MFA combina dois ou mais. Os fatores podem ser algo que você sabe, algo que possui ou uma característica biométrica usada para liberar um autenticador. Duas senhas continuam pertencendo à mesma categoria e não formam 2FA por si só.</p>
+        <p>MFA não substitui senha exclusiva, atualização do dispositivo nem revisão de sessões. Ela acrescenta uma barreira quando uma credencial deixa de ser segredo.</p>
 
-        <h2>Os métodos, do mais fraco ao mais forte</h2>
-        <ul>
-          <li><strong>Código por SMS</strong> — melhor que nada, mas vulnerável a clonagem de chip (troca de SIM). Use só quando o serviço não oferece outra opção.</li>
-          <li><strong>Código por e-mail</strong> — depende da segurança da própria caixa de e-mail; se ela cair, cai tudo junto.</li>
-          <li><strong>Aplicativo autenticador (TOTP)</strong> — Microsoft Authenticator, Google Authenticator, Aegis ou 2FAS geram um código de 6 dígitos que muda a cada 30 segundos, sem depender da operadora.</li>
-          <li><strong>Notificação no aplicativo</strong> — prático, mas exige atenção: nunca aprove um pedido que você não iniciou.</li>
-          <li><strong>Chave de segurança e passkeys (FIDO2/WebAuthn)</strong> — resistem a páginas falsas porque a chave só responde ao site verdadeiro. O NIST (SP 800-63B) classifica esse tipo de autenticador como resistente a phishing.</li>
-        </ul>
+        <h2>Compare os métodos pelo risco que eles cobrem</h2>
+        <table>
+          <thead>
+            <tr><th>Método</th><th>Vantagem</th><th>Limite principal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SMS ou ligação</td><td>Disponível em muitos serviços</td><td>Depende da linha telefônica e não é resistente a phishing</td></tr>
+            <tr><td>Código TOTP</td><td>Pode ser gerado sem sinal da operadora</td><td>O código pode ser entregue a uma página falsa</td></tr>
+            <tr><td>Confirmação no aplicativo</td><td>Entrada simples e contextual</td><td>Pedidos inesperados podem induzir aprovação</td></tr>
+            <tr><td>Passkey ou chave FIDO</td><td>Usa criptografia vinculada ao serviço legítimo</td><td>Exige suporte do serviço e recuperação planejada</td></tr>
+          </tbody>
+        </table>
+        <p>O NIST diferencia códigos digitados manualmente de autenticadores criptográficos resistentes a phishing. Quando a conta oferecer passkey ou chave de segurança, essa opção tende a proteger melhor contra páginas impostoras. Quando não oferecer, TOTP ou mesmo SMS ainda podem acrescentar uma barreira em relação à senha isolada.</p>
 
-        <h2>Ordem recomendada de ativação</h2>
-        <p>Não tente ligar tudo numa tarde. Siga a ordem de impacto:</p>
+        <h2>Priorize as contas que recuperam as demais</h2>
         <ol>
-          <li><strong>E-mail principal</strong> — é por ele que se recupera a senha de quase todo o resto.</li>
-          <li><strong>Conta Microsoft ou Google do celular e do computador</strong> — guardam fotos, contatos, backups e senhas salvas.</li>
-          <li><strong>WhatsApp</strong> — em Configurações → Conta → Confirmação em duas etapas, crie um PIN de seis dígitos e cadastre um e-mail de recuperação.</li>
-          <li><strong>Bancos e carteiras digitais</strong> — use o token do próprio aplicativo do banco.</li>
-          <li><strong>Redes sociais e lojas online</strong> — Instagram, Facebook, Mercado Livre, Amazon.</li>
-          <li><strong>Serviços de trabalho</strong> — sistema de gestão, contabilidade, painel do site, provedor de domínio.</li>
+          <li><strong>E-mail principal</strong>, usado para redefinir outras senhas.</li>
+          <li><strong>Gerenciador de senhas e identidade principal</strong> do computador ou celular.</li>
+          <li><strong>Contas financeiras, governamentais e de comunicação</strong>.</li>
+          <li><strong>Administração de domínio, nuvem, site e acesso remoto</strong>.</li>
+          <li><strong>Redes sociais, lojas e demais serviços</strong>.</li>
         </ol>
 
-        <h2>Passo a passo genérico com aplicativo autenticador</h2>
+        <h2>Prepare a recuperação antes de ativar</h2>
+        <ul>
+          <li>Confirme telefone e e-mail de recuperação atuais.</li>
+          <li>Defina onde guardar códigos de recuperação sem depender da mesma conta.</li>
+          <li>Quando possível, registre dois autenticadores independentes ou uma chave reserva.</li>
+          <li>Em empresa, documente responsável, substituição de aparelho e saída de colaborador.</li>
+          <li>Não deixe QR Code, segredo TOTP e códigos de recuperação apenas na galeria do aparelho principal.</li>
+        </ul>
+
+        <h3>Como guardar códigos de recuperação</h3>
+        <p>Cada código de recuperação costuma funcionar uma única vez. Trate esse conjunto como uma credencial: não envie por mensagem, não cole em documento compartilhado e não o mantenha somente no e-mail protegido pelo próprio 2FA. Uma opção é guardar uma cópia impressa em local controlado; outra é usar um gerenciador de senhas protegido e acessível por um caminho de recuperação independente. Depois de usar um código, confira no serviço se ele foi invalidado e gere um novo conjunto quando necessário.</p>
+
+        <h3>Dispositivo confiável não substitui método reserva</h3>
+        <p>Marcar um computador como confiável apenas reduz pedidos de autenticação naquele navegador. Cookies podem expirar, o equipamento pode ser formatado e sessões podem ser revogadas pelo serviço. Por isso, confirme que o método reserva funciona sem depender desse computador. Em contas de equipe, evite concentrar todos os fatores no aparelho pessoal de uma única pessoa; mantenha responsáveis identificados e um procedimento autorizado para contingência.</p>
+
+        <h2>Ativação segura, passo a passo</h2>
         <ol>
-          <li>Instale o autenticador no celular antes de começar.</li>
-          <li>No serviço, abra Segurança → Verificação em duas etapas (o nome varia).</li>
-          <li>Escolha "aplicativo autenticador" e leia o QR Code com o celular.</li>
-          <li>Digite o código de 6 dígitos que aparecer para confirmar.</li>
-          <li>Salve os <strong>códigos de recuperação</strong> oferecidos no final — imprima ou guarde num gerenciador de senhas.</li>
-          <li>Teste o novo método em outro navegador ou aparelho sem encerrar a sessão que já funciona.</li>
+          <li>Abra o aplicativo legítimo ou digite o endereço oficial; não comece por um link recebido.</li>
+          <li>Entre nas configurações de segurança e revise primeiro os dados de recuperação.</li>
+          <li>Escolha o método mais forte compatível com o serviço e com seus dispositivos.</li>
+          <li>Conclua o cadastro e guarde os códigos de recuperação em local separado.</li>
+          <li>Adicione um método reserva, quando disponível.</li>
+          <li>Abra uma janela privativa ou outro dispositivo e teste uma nova entrada antes de encerrar a sessão válida.</li>
         </ol>
 
-        <h2>Verificação segura: não fique trancado para fora</h2>
-        <p>Perder o único aparelho de verificação pode bloquear seu acesso. Antes de ativar em muitas contas:</p>
-        <ul>
-          <li>Guarde os códigos de recuperação fora do celular.</li>
-          <li>Use um autenticador com backup criptografado ou exportação (Microsoft Authenticator, 2FAS, Aegis).</li>
-          <li>Cadastre um segundo método em contas críticas: uma chave física reserva ou um segundo aparelho.</li>
-          <li>Ao trocar de celular, transfira o autenticador <strong>antes</strong> de apagar o aparelho antigo.</li>
-        </ul>
+        <h2>Se chegar uma solicitação que você não iniciou</h2>
+        <p>Recuse a solicitação. Não aprove para interromper notificações e não informe códigos a quem entrou em contato. Abra a conta diretamente, revise sessões e dispositivos, encerre acessos desconhecidos e troque a senha se houver sinal de uso indevido. Preserve os alertas e horários quando existir impacto financeiro ou corporativo.</p>
+
+        <h2>Troca ou perda do celular</h2>
+        <p>Com o aparelho antigo ainda disponível, confirme como cada serviço transfere ou recadastra o autenticador. Registre o novo aparelho, teste uma entrada e só então remova o anterior. Não presuma que todos os códigos TOTP serão transferidos automaticamente. Se o aparelho foi perdido, use um método reserva ou o processo oficial de recuperação e revogue o dispositivo ausente.</p>
 
         <h2>Perdi ou troquei o celular da Conta Google: por onde começo?</h2>
         <ol>
@@ -8541,24 +8573,18 @@ crontab -e
         <p>Se o celular foi roubado, use um dispositivo confiável para encerrar a sessão do aparelho perdido e trocar a senha assim que tiver acesso. Revise também os métodos de verificação e recuperação vinculados ao aparelho. Se houver sinais de uso indevido, siga o <Link to="/blog/como-recuperar-conta-hackeada" className="text-accent underline">guia de resposta a uma conta comprometida</Link>.</p>
         <p>Em uma conta de trabalho ou escola, procure o administrador pelo canal interno. Não envie senha, códigos nem QR de transferência a quem prometa desbloquear sua conta.</p>
 
-        <h2>Golpes que tentam driblar o 2FA</h2>
-        <ul>
-          <li><strong>"Me passa o código que chegou aí"</strong> — nenhuma empresa séria pede o código por telefone ou mensagem. Quem pede está tentando entrar na sua conta.</li>
-          <li><strong>Fadiga de notificação</strong> — dezenas de pedidos de aprovação seguidos até você tocar em "sim". Recuse e troque a senha.</li>
-          <li><strong>Página falsa em tempo real</strong> — copia senha e código ao mesmo tempo. Só passkeys e chaves físicas bloqueiam esse ataque.</li>
-        </ul>
+        <h2>Limites: quando parar e pedir ajuda</h2>
+        <p>Se todos os fatores foram perdidos, use somente o processo oficial do provedor. Um técnico pode ajudar a proteger o dispositivo e organizar evidências, mas não pode contornar a verificação de identidade. Em contas corporativas, o administrador autorizado deve revogar sessões e redefinir métodos pelo console oficial.</p>
 
-        <h2>Limites: quando pedir ajuda</h2>
-        <p>Se você já perdeu o acesso a uma conta com 2FA e não tem códigos de recuperação, o caminho é o processo oficial de recuperação do próprio serviço — ninguém de fora consegue "desbloquear" a conta. Em empresas com várias pessoas, faz sentido centralizar a política (quem usa qual método, onde ficam os códigos) em vez de cada um decidir sozinho.</p>
-
-        <h2>Decisão rápida</h2>
+        <h2>Checklist final</h2>
         <ul>
-          <li>Uso pessoal: autenticador no celular + códigos de recuperação impressos.</li>
-          <li>Conta de administrador ou financeiro: chave física ou passkey.</li>
-          <li>Serviço que só oferece SMS: ative mesmo assim e peça à operadora bloqueio de troca de chip sem presença.</li>
+          <li>As contas que recuperam outras contas foram priorizadas.</li>
+          <li>O método mais forte disponível foi escolhido.</li>
+          <li>Existe um método reserva independente.</li>
+          <li>Os códigos de recuperação estão fora do aparelho principal.</li>
+          <li>Uma nova entrada foi testada antes de encerrar a sessão válida.</li>
         </ul>
-        <p>Revise as contas a cada seis meses: remova aparelhos antigos da lista de dispositivos confiáveis, confirme que o e-mail e o telefone de recuperação ainda são seus e gere novos códigos de recuperação se usou algum.</p>
-        <p>Para a parte de rede do escritório, que é outro assunto, veja o guia de proteção da rede Wi-Fi da empresa.</p>
+        <p>Se a conta já foi comprometida, siga primeiro o guia de <Link to="/blog/como-recuperar-conta-hackeada" className="text-accent">recuperação de conta invadida</Link>. Para ambiente de trabalho, continue com a <Link to="/blog/como-proteger-rede-wifi-empresa" className="text-accent">proteção da rede Wi-Fi empresarial</Link>.</p>
 
         <h2>Perguntas frequentes</h2>
         <h3>Posso reaproveitar um código alternativo da Conta Google?</h3>
@@ -8570,8 +8596,10 @@ crontab -e
         <h3>E se perdi o celular usado na conta de trabalho ou escola?</h3>
         <p>Procure o administrador pelo canal interno. As opções de recuperação podem depender da política da organização.</p>
 
-        <EditorialReferences slug="como-configurar-2fa-em-tudo" />
+        <h3>SMS é inútil como segundo fator?</h3>
+        <p>Não. Quando é a única opção, acrescenta uma barreira em relação à senha isolada. Porém, depende da segurança da linha e não é resistente a phishing; migre para um método mais forte quando o serviço permitir.</p>
 
+        <EditorialReferences slug="como-configurar-2fa-em-tudo" />
       </>
     ),
   },
@@ -14726,66 +14754,42 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
   "teclado-de-notebook-nao-funciona-o-que-verificar": {
     title: "Teclado de notebook não funciona: o que verificar antes de trocar",
     excerpt:
-      "Teclas mortas, teclado inteiro parado ou caracteres trocados são problemas diferentes. Como separar sujeira, configuração, cabo flat e dano por líquido antes de comprar peça.",
+      "Teclas sem resposta, caracteres trocados ou teclado inteiro parado? Faça testes sem abrir o notebook e saiba quando interrompê-los após contato com líquido.",
     date: "2026-09-03",
     readTime: "10 min",
     category: "Diagnóstico",
     content: (
       <>
-        <p className="lead">"O teclado parou" descreve pelo menos quatro situações distintas, e cada uma leva a um caminho diferente. Trocar o teclado sem separá-las é a forma mais cara de descobrir que o problema era configuração de idioma ou um conector solto.</p>
+        <p className="lead">Se o notebook está seco e sem sinais de dano, compare as mesmas teclas em dois programas e depois com um teclado USB que você sabe que funciona. Se houve derramamento recente, pule esses testes: o primeiro passo é desligar o notebook com segurança.</p>
 
-        <h2>Resposta curta</h2>
-        <p>Ligue um teclado USB externo. Se ele funciona, o restante do computador está bem e a investigação fica restrita ao teclado interno, ao cabo flat e à sujeira. Se nem o externo responde, o assunto deixa de ser teclado e passa a ser sistema, porta ou inicialização.</p>
+        <h2>Caiu líquido? Pare antes de testar</h2>
+        <p>Se for seguro tocar no equipamento, desligue-o e desconecte o carregador. Não volte a ligar nem coloque para carregar só para ver se funciona. Não use secador, não abra o gabinete para soltar a bateria interna e siga a orientação do fabricante para o seu modelo. Se houver fumaça, faíscas ou calor anormal, não manuseie o equipamento. Mesmo que a superfície pareça seca, isso não mostra o estado dos componentes internos.</p>
 
-        <h2>Quatro sintomas, quatro causas prováveis</h2>
-        <ul>
-          <li><strong>Teclado inteiro sem resposta:</strong> conector flat solto, cabo danificado ou falha após abertura recente do equipamento.</li>
-          <li><strong>Algumas teclas não respondem:</strong> sujeira sob a membrana, resíduo de líquido ou trilha interrompida em uma linha específica.</li>
-          <li><strong>Caracteres saem trocados:</strong> layout de teclado errado no sistema — nada de hardware. Acento agudo virando aspas é o caso clássico de ABNT2 configurado como internacional.</li>
-          <li><strong>Teclas repetem sozinhas ou travam:</strong> membrana pressionada, chassi empenado ou tecla presa por resíduo.</li>
-        </ul>
-        <p>Anotar qual dos quatro é o seu evita percorrer testes que não têm relação com o sintoma.</p>
-
-        <h2>A sequência de verificação</h2>
+        <h2>O que o sintoma ajuda a separar</h2>
+        <p>Use texto descartável, nunca sua senha, e teste a mesma sequência em dois campos de texto, por exemplo no Bloco de Notas e em um campo de busca. Se a falha aparecer em apenas um programa, confira as configurações dele antes de mexer no Windows.</p>
         <table>
           <thead>
-            <tr><th>Ordem</th><th>Verificação</th><th>O que ela elimina</th></tr>
+            <tr><th scope="col">Sintoma</th><th scope="col">Primeira verificação</th><th scope="col">Como interpretar</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>Conectar um teclado USB e digitar</td><td>Falha do sistema, do usuário logado ou da inicialização</td></tr>
-            <tr><td>2</td><td>Testar as mesmas teclas na tela de senha do sistema</td><td>Programa aberto travado ou perfil com configuração própria</td></tr>
-            <tr><td>3</td><td>Conferir o layout de teclado configurado</td><td>Caracteres trocados sem defeito físico</td></tr>
-            <tr><td>4</td><td>Verificar teclas de bloqueio numérico e função (Fn)</td><td>Bloco numérico sobreposto às letras em teclado compacto</td></tr>
-            <tr><td>5</td><td>Desligar, remover a alimentação e reiniciar sem periféricos</td><td>Estado travado do controlador de entrada</td></tr>
-            <tr><td>6</td><td>Observar se o teclado responde antes do sistema carregar (tela da BIOS)</td><td>Driver ou sistema — se responde ali, o hardware está vivo</td></tr>
+            <tr><td>Caracteres diferentes do que está impresso</td><td>Compare acentos e pontuação com o layout de entrada ativo. Use ABNT2 se ele corresponder ao teclado físico.</td><td>Se o ajuste resolve de modo repetível, não há motivo para comprar uma peça por esse sintoma.</td></tr>
+            <tr><td>Letras viram números ou o bloco numérico não digita</td><td>Confira Num Lock ou a combinação com Fn descrita no manual, se o modelo tiver essa função.</td><td>O modo numérico muda o que algumas teclas digitam; não explica, por si só, um teclado inteiro sem resposta.</td></tr>
+            <tr><td>Algumas teclas falham, prendem ou repetem</td><td>Anote as teclas e compare em dois programas. Se toques rápidos forem ignorados, confira se Teclas de Filtro está ativa.</td><td>Um grupo que falha sempre só no teclado interno justifica inspeção, mas não identifica a peça. Preserve recursos de acessibilidade usados de propósito.</td></tr>
+            <tr><td>Nenhuma tecla funciona</td><td>Veja se o ponteiro e a interface respondem. Teste um teclado USB com fio, diretamente no notebook.</td><td>Se o USB digita no mesmo campo, a falha é específica do teclado interno naquele teste. Isso não separa teclado, cabo, conector e outras causas.</td></tr>
           </tbody>
         </table>
-        <p>Se o teclado funciona na tela da BIOS e falha depois, o problema é de software. Se não funciona em lugar nenhum e o externo funciona, é o teclado interno ou o cabo dele.</p>
 
-        <h2>Quando houve líquido</h2>
-        <p>Líquido derramado exige conduta diferente do restante: desligue imediatamente, desconecte a fonte, não tente secar com secador quente e não ligue "só para testar". A urgência não é o teclado — é impedir que o líquido alcance a placa principal. Nesses casos, a abertura para secagem e limpeza deve ser feita o quanto antes, e o custo de esperar costuma ser bem maior que o de uma peça.</p>
+        <h2>Use um teclado externo para comparar, não para fechar o diagnóstico</h2>
+        <p>Use um teclado USB com fio já testado, sem hub, e repita a mesma sequência no mesmo campo. Se não funcionar, experimente outra porta. Se o ponteiro também parou ou o Windows não chegou à tela de entrada, o teste não isolou o teclado: siga o diagnóstico de <Link to="/blog/dispositivo-usb-nao-reconhecido-o-que-fazer" className="text-accent">USB não reconhecido</Link> ou de <Link to="/blog/notebook-nao-liga-o-que-fazer" className="text-accent">notebook que não liga</Link>, conforme o caso.</p>
+        <p>Se o ponteiro ainda funciona, o Teclado Virtual do Windows pode ajudar a digitar temporariamente. Na tela de entrada, procure-o no menu Acessibilidade, quando disponível. Ele ajuda a usar o sistema, mas não testa o teclado físico.</p>
 
-        <h2>Sujeira, poeira e uso</h2>
-        <p>Teclado que falha aos poucos, em teclas específicas e usadas com frequência, costuma acumular resíduo sob a membrana. A limpeza interna do equipamento, descrita em <Link to="/blog/como-limpar-notebook-por-dentro" className="text-accent">como limpar o notebook por dentro</Link>, resolve parte dos casos e faz parte da <Link to="/blog/manutencao-preventiva-de-computador-guia-completo" className="text-accent">rotina de manutenção preventiva</Link>. O que não resolve é o teclado com trilha rompida: nele, a peça precisa ser substituída.</p>
+        <h2>O que um teste fora do Windows consegue mostrar</h2>
+        <p>Se o fabricante documentar um diagnóstico de teclado para o seu modelo, siga o teste oficial. Num menu de inicialização, só interprete as teclas que ele realmente aceita. Se o teclado interno responde ali, o resultado vale para as teclas testadas e não exclui falha intermitente. Não altere BIOS, firmware ou proteções para fazer a comparação. Em equipamento de trabalho, acione o suporte interno antes de alterar drivers ou configurações administradas.</p>
 
-        <h2>Quando o teclado externo também não responde</h2>
-        <p>Aí o problema deixou de ser o teclado. Vale verificar se a porta reconhece outros dispositivos, caminho descrito em <Link to="/blog/dispositivo-usb-nao-reconhecido-o-que-fazer" className="text-accent">dispositivo USB não reconhecido</Link>, e se o equipamento realmente concluiu a inicialização, conforme <Link to="/blog/notebook-nao-liga-o-que-fazer" className="text-accent">notebook que não liga</Link>. Teclado morto em conjunto com touchpad morto aponta para o controlador de entrada, não para duas peças que falharam ao mesmo tempo.</p>
-
-        <h2>O que NÃO fazer</h2>
-        <ul>
-          <li>Comprar teclado novo antes de testar um teclado USB externo.</li>
-          <li>Lavar o teclado ou aplicar líquido de limpeza direto nas teclas.</li>
-          <li>Arrancar teclas com força para "limpar embaixo" — o clipe plástico quebra.</li>
-          <li>Ligar o equipamento logo após derramamento de líquido.</li>
-          <li>Reinstalar o sistema por causa de caracteres trocados.</li>
-          <li>Forçar o cabo flat no conector: ele entra sem resistência quando alinhado.</li>
-        </ul>
-
-        <h2>Quando parar</h2>
-        <p>Pare se houver cheiro de queimado, se o equipamento aquecer de forma anormal, se houver oxidação visível ou se o teclado tiver recebido líquido. Pare também quando a abertura exigir desmontagem completa do chassi: retirar dezenas de parafusos sem referência costuma criar um segundo problema.</p>
-
-        <h2>Quando chamar um técnico</h2>
-        <p>Chame quando o teclado interno estiver confirmado como morto, quando houver contato com líquido ou quando teclado e touchpad falharem juntos. A avaliação com peça de teste está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>; a substituição e a limpeza interna, em <Link to="/servicos/manutencao-de-notebook" className="text-accent">manutenção de notebook</Link>.</p>
+        <h2>Quando parar e o que anotar</h2>
+        <p>Se houver apenas poeira visível e nenhum sinal de dano, siga a limpeza externa do fabricante. Não arranque teclas, não borrife produto no teclado e não abra o gabinete como parte do teste. Se a falha se repetir no teclado interno e o externo funcionar, anote modelo, teclas afetadas, quando começou e onde você conseguiu reproduzir. Registre se houve queda, líquido ou manutenção recente. Esse registro ajuda a decidir o que inspecionar antes de autorizar uma troca.</p>
+        <p>Em notebook seco e estável, o teclado USB pode servir temporariamente para trabalhar e fazer <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">backup dos arquivos importantes</Link>. Se a falha exigir inspeção interna, a avaliação entra no escopo de <Link to="/servicos/manutencao-de-notebook" className="text-accent">manutenção de notebook</Link>.</p>
+        <EditorialReferences slug="teclado-de-notebook-nao-funciona-o-que-verificar" />
       </>
     ),
   },
@@ -14870,6 +14874,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Resposta curta</h2>
         <p>Comece pelo estado da Ethernet no Windows e pelo encaixe do cabo. Se aparece “cabo de rede desconectado”, teste outro cabo conhecido e outra porta do roteador. Se a conexão aparece ativa, registre endereço IPv4, gateway e DNS com <code>ipconfig /all</code> antes de alterar qualquer coisa. Esses dados mostram em qual camada continuar; nenhuma luz ou comando, sozinho, identifica a peça defeituosa.</p>
+        <p><strong>Confirme por onde o teste saiu:</strong> num computador pessoal que você está usando presencialmente, desligue o Wi-Fi só durante o teste por cabo e religue-o ao terminar. No celular usado para comparação, pause os dados móveis e confirme que ele está no Wi-Fi do mesmo roteador. Se a sessão for remota ou a rede for gerenciada, não desligue interfaces nem desconecte a VPN por conta própria.</p>
 
         <h2>Fundamento: as cinco camadas do teste</h2>
         <table>
@@ -14890,7 +14895,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <p>Faça os testes por substituição, mudando uma variável por vez:</p>
         <table>
           <thead>
-            <tr><th>Ordem</th><th>Verificação</th><th>O que ela elimina</th></tr>
+            <tr><th scope="col">Ordem</th><th scope="col">Verificação</th><th scope="col">O que o resultado sugere</th></tr>
           </thead>
           <tbody>
             <tr><td>1</td><td>Reencaixar o cabo nas duas pontas</td><td>Conector parcialmente solto</td></tr>
@@ -14901,11 +14906,12 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
           </tbody>
         </table>
         <p>Observe também adaptadores USB, docks e conversores: testar outra porta USB ou ligar o cabo diretamente, quando possível, separa falha do acessório de falha da Ethernet integrada.</p>
+        <p><strong>Exemplo:</strong> o mesmo notebook e a mesma porta não dão enlace com o cabo da parede, mas funcionam com um cabo curto ligado diretamente ao roteador. Isso desloca a investigação para o trecho que ficou de fora: cabos das pontas, tomadas ou cabeamento embutido. Não identifica qual deles falhou. Se nem o teste direto funcionar, repita-o com outro computador antes de condenar a porta.</p>
 
         <h2>2. Leia a configuração sem modificá-la</h2>
         <p>Abra o Terminal ou Prompt de Comando e execute:</p>
         <pre><code>{`ipconfig /all`}</code></pre>
-        <p>Localize o adaptador Ethernet correto e anote o estado da mídia, o endereço IPv4, o gateway padrão e os servidores DNS. Um endereço automático na faixa <code>169.254.x.x</code>, acompanhado da ausência de gateway, indica que o Windows não recebeu uma concessão IPv4 por DHCP. Isso aponta para o caminho entre computador e servidor DHCP; não prova, por si só, defeito do roteador ou do provedor.</p>
+        <p>Localize o adaptador Ethernet correto, não o do Wi-Fi nem o da VPN. Anote o estado da mídia, se DHCP está habilitado, o IPv4, o gateway e os servidores DNS. Se a rede deveria entregar IPv4 por DHCP, um endereço de autoconfiguração na faixa <code>169.254.x.x</code> sem gateway IPv4 sugere que o Windows não obteve uma configuração IPv4 utilizável. Investigue DHCP e o caminho até ele, sem copiar o IP de outro computador. Esse sinal não diz se o IPv6 funciona e não prova falha do provedor.</p>
         <p>Não digite endereço IP, máscara, gateway ou DNS encontrados em tutorial. Em redes empresariais, VLANs, autenticação, IP fixo e políticas podem ser intencionais. Fotografe ou exporte a configuração antes de qualquer alteração e consulte quem administra a rede.</p>
 
         <h2>3. Separe rede local, DNS e internet</h2>
@@ -14914,15 +14920,15 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <p>Resposta consistente reforça que o caminho local alcança o roteador. Falta de resposta é um indício, não uma sentença: firewall ou política do equipamento pode bloquear ICMP. Confirme com o painel do roteador, outro dispositivo ou a equipe responsável pela rede antes de concluir.</p>
         <p>Depois, consulte um nome público:</p>
         <pre><code>{`nslookup example.com`}</code></pre>
-        <p>O <code>nslookup</code> mostra qual servidor DNS foi consultado e se houve resposta. Se a rede local funciona, mas a consulta falha, investigue DNS; se a consulta responde e o navegador não abre páginas, examine proxy, VPN, firewall, data e hora do sistema e o próprio navegador. Não “corrija” uma falha de DNS trocando cabo nem atribua toda falha de navegação ao provedor.</p>
+        <p>O <code>nslookup</code> mostra qual servidor DNS foi consultado e se ele respondeu. Uma resposta não comprova que o navegador usa o mesmo DNS nem que a conexão HTTPS abre. Se o nome resolve, mas só um navegador ou site falha, teste outro site conhecido e anote a mensagem antes de mexer em DNS, proxy ou VPN. Não ignore alertas de certificado nem desative o firewall para fazer a comparação.</p>
 
         <h2>4. Use Wi-Fi e outros dispositivos como comparação</h2>
         <p>Wi-Fi funcionando no mesmo roteador torna mais provável uma falha restrita ao caminho Ethernet, mas não exclui todas as causas externas. As interfaces podem receber DNS, endereço, VLAN, regras ou rotas diferentes; o roteador também pode tratar portas separadamente. Já cabo e Wi-Fi falhando em vários dispositivos ao mesmo tempo deslocam a suspeita para roteador, modem ou serviço externo.</p>
-        <p>Registre horário, dispositivos afetados e resultado de cada camada. Se há navegação, mas o desempenho é ruim, use o protocolo de <Link to="/blog/internet-lenta-provedor-ou-roteador" className="text-accent">internet lenta: provedor ou roteador</Link>. Para rever DHCP, nome e portas do equipamento doméstico, consulte <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">como configurar o roteador</Link>.</p>
+        <p>Para encaminhar o problema, anote horário, adaptador, cabo e porta usados, estado do enlace, se houve IPv4/gateway e quais dispositivos falharam. Envie o relatório completo de rede apenas ao suporte autorizado; evite publicar endereços, nomes internos ou identificadores de adaptador. Se há navegação, mas o desempenho é ruim, use o protocolo de <Link to="/blog/internet-lenta-provedor-ou-roteador" className="text-accent">internet lenta: provedor ou roteador</Link>. Para rever DHCP, nome e portas do equipamento doméstico, consulte <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">como configurar o roteador</Link>.</p>
 
         <h2>5. Driver e redefinição vêm depois</h2>
         <p>Se o adaptador sumiu, está desabilitado ou apresenta erro no Gerenciador de Dispositivos, confirme primeiro o modelo e obtenha o driver no fabricante do computador ou da placa. Em adaptador externo, siga também o diagnóstico de <Link to="/blog/dispositivo-usb-nao-reconhecido-o-que-fazer" className="text-accent">dispositivo USB não reconhecido</Link>.</p>
-        <p>A Redefinição de Rede do Windows deve ficar perto do fim, depois que cabo, porta, endereço, gateway, DNS e driver foram documentados. Ela remove e reinstala adaptadores e restaura configurações padrão; VPNs, adaptadores virtuais e parâmetros empresariais podem precisar de nova configuração. Em ambiente de trabalho, obtenha autorização antes.</p>
+        <p>A Redefinição de Rede do Windows é o último recurso do lado do computador, não um teste para o roteador. Ela remove e reinstala adaptadores e restaura configurações padrão; VPNs, adaptadores virtuais e parâmetros empresariais podem precisar de nova configuração. Só considere depois de documentar o diagnóstico, confirmar que consegue restaurar a configuração e que tem acesso presencial. Em equipamento de trabalho, encaminhe à TI.</p>
 
         <h2>Matriz de decisão</h2>
         <table>

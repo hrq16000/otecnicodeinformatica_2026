@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { normalizePhone, sha256, signOsToken, verifyOsToken } from "../_shared/osToken.ts";
+import { normalizePhone, sha256, signOsToken, verifyOsTokenClaims } from "../_shared/osToken.ts";
 
 /**
  * Consulta pública de Ordens de Serviço pelo celular do cliente.
@@ -24,7 +24,7 @@ const MAX_PER_PHONE = 8;
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }
 
@@ -37,6 +37,7 @@ Deno.serve(async (req) => {
   let payload: Record<string, unknown>;
   try {
     payload = await req.json();
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("invalid_json");
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
@@ -49,11 +50,11 @@ Deno.serve(async (req) => {
     );
   }
 
-  const path = typeof payload.path === "string" ? payload.path.slice(0, 120) : null;
+  const path = "/status"; // não persistir caminho arbitrário do visitante
 
   // Sessão confirmada por código libera sintomas e fotos.
-  const telVerificado = await verifyOsToken(payload.sessionToken, "session");
-  const verificado = telVerificado === telefone;
+  const session = await verifyOsTokenClaims(payload.sessionToken, "session");
+  const verificado = session?.tel === telefone;
 
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
 
@@ -75,7 +76,7 @@ Deno.serve(async (req) => {
       latency_ms: Date.now() - iniciado,
     });
 
-  const [{ count: ipCount }, { count: telCount }] = await Promise.all([
+  const [{ count: ipCount, error: ipError }, { count: telCount, error: telError }] = await Promise.all([
     supabase
       .from("os_lookup_attempts")
       .select("id", { count: "exact", head: true })
@@ -88,7 +89,8 @@ Deno.serve(async (req) => {
       .gte("created_at", since),
   ]);
 
-  if ((ipCount ?? 0) >= MAX_PER_IP || (telCount ?? 0) >= MAX_PER_PHONE) {
+  if (ipError || telError || ipCount === null || telCount === null) return json({ error: "lookup_failed" }, 503);
+  if (ipCount >= MAX_PER_IP || telCount >= MAX_PER_PHONE) {
     await auditar("rate_limited", false);
     return json(
       {
@@ -99,22 +101,29 @@ Deno.serve(async (req) => {
     );
   }
 
+  // Identical response for known and unknown phones until ownership is confirmed.
+  if (!verificado) {
+    const { error } = await auditar("ok_restrito", false);
+    if (error) return json({ error: "lookup_failed" }, 503);
+    return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
+  }
   const { data, error } = await supabase
     .from("ordens_servico")
     .select(
-      "protocolo, cliente_nome, equipamento, marca_modelo, sintomas, fotos, modalidade, status, etapas, previsao_conclusao, observacoes_publicas, created_at, updated_at",
+      "protocolo, equipamento, marca_modelo, sintomas, fotos, modalidade, status, etapas, previsao_conclusao, observacoes_publicas, created_at, updated_at",
     )
     .eq("telefone", telefone)
     .order("created_at", { ascending: false })
     .limit(10);
 
   if (error) {
-    console.error("os-consulta falhou:", error.message);
+    console.error("os-consulta falhou:");
     await auditar("lookup_failed", false);
     return json({ error: "lookup_failed", message: "Não foi possível consultar agora." }, 500);
   }
 
-  await auditar(verificado ? "ok_verificado" : "ok_restrito", (data?.length ?? 0) > 0);
+  const { error: auditError } = await auditar("ok_verificado", (data?.length ?? 0) > 0);
+  if (auditError) return json({ error: "lookup_failed" }, 503);
 
   const ordens = await Promise.all(
     (data ?? []).map(async (os) => {
@@ -126,10 +135,8 @@ Deno.serve(async (req) => {
           .createSignedUrls(paths as string[], 600);
         fotos = (signed ?? []).map((s) => s.signedUrl).filter((u): u is string => Boolean(u));
       }
-      const primeiroNome = (os.cliente_nome ?? "").trim().split(/\s+/)[0] ?? "";
       return {
         ...os,
-        cliente_nome: primeiroNome,
         // Dados sensíveis da triagem ficam ocultos até a confirmação por código.
         sintomas: verificado ? os.sintomas : null,
         fotos,
@@ -139,11 +146,13 @@ Deno.serve(async (req) => {
     }),
   );
 
+  const remainingSeconds = Math.floor(((session?.exp ?? 0) - Date.now()) / 1000);
+  if (remainingSeconds <= 0) return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
   return json({
     ordens,
     verificado,
     consultadoEm: new Date().toISOString(),
     // Token curto só para autenticar o stream SSE (EventSource não envia cabeçalhos).
-    streamToken: await signOsToken(telefone, "stream", 15 * 60),
+    streamToken: await signOsToken(telefone, "stream", Math.min(15 * 60, remainingSeconds)),
   });
 });

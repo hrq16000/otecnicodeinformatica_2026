@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { PortalEntry } from "@/components/commercial/PortalEntry";
 import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
@@ -10,7 +11,6 @@ import { Footer } from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CLUSTER_PROBLEMAS } from "@/lib/clusterProblemas";
 import { trackPageView } from "@/lib/analytics";
-import { AnimatedSection } from "@/components/AnimatedSection";
 import { ComoProduzimosConteudo } from "@/components/editorial/ComoProduzimosConteudo";
 import { ATLAS_REVISADO_EM } from "@/lib/atlasInformatica";
 
@@ -83,11 +83,11 @@ const ProblemasHub = () => {
         <PortalEntry entry={entry} />
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {todos.map((p, i) => (
-            <AnimatedSection key={p.path} delay={Math.min(i, 6) * 60} className="h-full">
+          {todos.map((p) => (
+            <div key={p.path} className="h-full">
             <Link
               to={p.path}
-              className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-accent"
+              className="f5-editorial-card group flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6"
             >
               <div>
                 <h2 className="font-heading text-xl font-bold text-foreground">{p.titulo}</h2>
@@ -95,10 +95,10 @@ const ProblemasHub = () => {
               </div>
               <span className="mt-5 inline-flex items-center gap-2 font-heading text-sm font-bold text-accent">
                 Ver o que costuma causar
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
-            </AnimatedSection>
+            </div>
           ))}
         </div>
 

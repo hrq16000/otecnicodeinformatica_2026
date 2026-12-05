@@ -5,6 +5,7 @@
 
 const KEY = "utm_payload_v1";
 import { cleanUrlUtms, sanitizeUtms, utmsFromSearch, type UtmPayload } from "./trackingPrivacy";
+export { sanitizeUtms } from "./trackingPrivacy";
 export type { UtmPayload } from "./trackingPrivacy";
 
 export function captureUtmsFromUrl(): UtmPayload {
@@ -15,7 +16,7 @@ export function captureUtmsFromUrl(): UtmPayload {
     // Primeiro hit ganha (atribuição); só sobrescreve se vier algo novo
     const merged: UtmPayload = { ...incoming, ...existing };
     if (Object.keys(merged).length > 0) {
-      sessionStorage.setItem(KEY, JSON.stringify(merged));
+      try { sessionStorage.setItem(KEY, JSON.stringify(merged)); } catch { /* still return safe campaign tokens */ }
     }
     return merged;
   } catch {

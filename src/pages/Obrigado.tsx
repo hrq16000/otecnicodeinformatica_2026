@@ -137,7 +137,7 @@ const Obrigado = () => {
   const localBusinessSchema = useMemo(
     () => ({
       "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "ComputerRepairService"],
+      "@type": ["LocalBusiness"],
       name: siteConfig.brandName,
       url: absoluteUrl("/"),
       telephone: siteConfig.phoneE164,

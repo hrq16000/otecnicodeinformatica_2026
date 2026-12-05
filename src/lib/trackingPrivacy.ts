@@ -27,7 +27,7 @@ export function sanitizeUtms(input: unknown): UtmPayload {
   for (const key of UTM_KEYS) {
     if (!Object.prototype.hasOwnProperty.call(input, key)) continue;
     const value = safeTrackingLabel((input as Record<string, unknown>)[key], key === "gclid" ? 200 : 64);
-    if (value) out[key] = value;
+    if (value && (key === "gclid" ? /^[A-Za-z0-9_-]+$/.test(value) : !/\d{6,}/.test(value))) out[key] = value;
   }
   return out;
 }

@@ -96,3 +96,15 @@ test("Laudo: importa módulos de coleta local e distingue dado fictício", async
   await expect(page.locator("#meta")).toContainText("Equipamento QA Modelo QA");
   expect(await page.locator("main").evaluate(el => el.scrollWidth <= document.documentElement.clientWidth)).toBeTruthy();
 });
+
+test("Laudo: rejeita comparação incompatível sem alterar o laudo atual", async ({ page }) => {
+  await page.goto("/diagnostico360/v2/laudo.html");
+  await page.locator("#client").fill("Cliente sintético");
+  await page.locator("#previous-json").setInputFiles({
+    name: "versao-incompativel.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ version: "incompatível", sections: {} })),
+  });
+  await expect(page.locator("#compare-message")).toContainText(/importação não realizada/i);
+  await expect(page.locator("#client")).toHaveValue("Cliente sintético");
+});

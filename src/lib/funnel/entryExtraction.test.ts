@@ -87,3 +87,67 @@ describe("F1 locality conflicts and address", () => {
     expect(resolveEntry("Notebook não está lento", {}).technical.symptom).toBeUndefined();
   });
 });
+
+describe("Fila zero — relato técnico e serviço existente", () => {
+  it("classifica montagem gamer sem inventar funcionamento nem orçamento", () => {
+    const entry = resolveEntry("Quero montagem de PC gamer. É para mim em casa. Sem pressa.", {});
+    expect(entry.technical).toMatchObject({ equipment: "pc", symptom: "trocar-componente",
+      category: "montagem-de-pc", fields: { tipo: "desktop" }, urgency: "sem-pressa" });
+    expect(entry.technical.fields.liga).toBeUndefined();
+  });
+  it("identifica roteador sem presumir um computador", () => {
+    expect(resolveEntry("Meu roteador Wi-Fi está falhando em casa.", {}).technical).toMatchObject({
+      equipment: "outro", customerType: "residential", fields: { "equip-nome": "roteador" },
+    });
+  });
+  it("preserva objetivo remoto e não infere uma janela comercial", () => {
+    expect(resolveEntry("Notebook liga normalmente. Preciso instalar um programa por acesso remoto.", {}).technical)
+      .toMatchObject({ equipment: "pc", symptom: "instalar-configurar", modality: "remoto" });
+    expect(resolveEntry("Notebook liga normalmente. Preciso instalar um programa por acesso remoto.", {}).technical.urgency).toBeUndefined();
+  });
+});
+
+describe("Fila zero R2 — classificação sem diagnóstico definitivo", () => {
+  it.each([
+    ["Meu note não dá sinal de energia", "nao-liga-placa"],
+    ["Notebook com tela azul", "windows-sistema"],
+    ["Notebook está superaquecendo", "outro"],
+    ["Computador engasgando", "virus-lentidao"],
+    ["PC com SSD não reconhecido", "outro"],
+    ["Perdi meus arquivos no computador", "recuperar-arquivos"],
+    ["Meu computador não imprime", "impressora-periferico"],
+    ["Quero montagem de PC gamer", "trocar-componente"],
+    ["Preciso instalar mais RAM no computador", "trocar-componente"],
+    ["Instalar Linux no computador", "windows-sistema"],
+    ["Meu computador com problema no mouse", "impressora-periferico"],
+    ["Manutenção preventiva do notebook", "outro"],
+  ])("classifica %s com catálogo existente", (relato, symptom) => {
+    expect(resolveEntry(relato, {}).technical).toMatchObject({ equipment: "pc", symptom });
+  });
+  it("distingue rede empresarial e Wi-Fi residencial", () => {
+    expect(resolveEntry("Preciso de cabeamento para minha empresa", {}).technical)
+      .toMatchObject({ customerType: "business", business: { "biz-intent": "rede" } });
+    expect(resolveEntry("Meu roteador Wi-Fi está instável", {}).technical)
+      .toMatchObject({ equipment: "outro", fields: { "equip-nome": "roteador" } });
+  });
+  it("urgência não promete janela comercial", () => {
+    const result = resolveEntry("Meu computador está lento. Preciso urgente.", {}).technical;
+    expect(result.estimatedUrgency).toBe("alta");
+    expect(result.urgency).toBeUndefined();
+  });
+  it("não escolhe um problema ou aparelho entre vários", () => {
+    expect(resolveEntry("Meu notebook e minha impressora estão com problemas", {}, { equipment: "pc" }).technical.equipment).toBeUndefined();
+    expect(resolveEntry("Meu computador está lento e com tela azul", {}, { symptom: "windows-sistema" }).technical.symptom).toBeUndefined();
+  });
+  it("correção explícita troca equipamento sem perder localidade e janela", () => {
+    const result = resolveEntry("Meu notebook não liga. Moro em Curitiba, PR. Nesta semana.\nCorrigindo: TV sem som", { equipment: "pc", symptom: "nao-liga-placa", tipo: "notebook", liga: "nao-liga" });
+    expect(result.technical).toMatchObject({ equipment: "tv", symptom: "sem-som", urgency: "semana" });
+    expect(result.technical.fields.tipo).toBeUndefined();
+    expect(result.locality?.city).toBe("Curitiba");
+    expect(result.provenance.equipment?.source).toBe("explicit");
+  });
+  it("corrige funcionamento e sintoma explicitamente", () => {
+    const result = resolveEntry("Meu notebook não liga.\nNa verdade liga normalmente, problema de lentidão", { equipment: "pc", symptom: "nao-liga-placa", liga: "nao-liga" });
+    expect(result.technical).toMatchObject({ equipment: "pc", symptom: "virus-lentidao", fields: { liga: "liga-normal" } });
+  });
+});

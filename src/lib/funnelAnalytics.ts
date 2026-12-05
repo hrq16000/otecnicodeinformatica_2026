@@ -1,3 +1,4 @@
+import { funnelTelemetryPath as telemetryPath } from "./funnelOrigin";
 import { containsTrackingPII, safeTrackingPath, sanitizeUtms, UTM_KEYS } from "./trackingPrivacy";
 /**
  * Helpers de tracking de eventos do funil para GA4 (window.gtag).
@@ -54,7 +55,7 @@ function gtag(): GtagFn | null {
 
 function baseParams(extra: Record<string, unknown> = {}) {
   const location = extra.click_location || extra.cta_location || "unknown";
-  const path = typeof window !== "undefined" ? safeTrackingPath(window.location.pathname) : "/";
+  const path = telemetryPath();
   const utms = readUtms();
   return {
     event_category: "wa_funnel",
@@ -131,7 +132,7 @@ export function resolveCustomerType(): "residential" | "business" | "unknown" {
   } catch {
     /* sessão indisponível — segue para a dica de rota */
   }
-  const path = safeTrackingPath(window.location.pathname);
+  const path = telemetryPath();
   if (BUSINESS_PATH_HINTS.some((p) => path === p || path.startsWith(`${p}/`))) return "business";
   return "unknown";
 }
@@ -427,7 +428,7 @@ const STAGE_BY_EVENT: Record<string, FunnelStage> = {
 
 function persistClickEvent(eventType: string, location: string, ctx: { modalidade: string; problema: string; equipamento: string }, extra: Record<string, unknown>) {
   if (typeof window === "undefined") return;
-  const path = safeTrackingPath(window.location.pathname);
+  const path = telemetryPath();
   const utms = readUtms();
   const contrato = buildRouteContext(path);
   const acquisition = readAttribution();
@@ -619,8 +620,8 @@ export const trackProblemaLinkBroken = (params: {
   });
 
 /** Marcos de scroll depth (25/50/75/100). Uma emissão por marco por sessão+página. */
-export const trackScrollDepth = (percent: number, path: string, extra: Record<string, unknown> = {}) =>
-  track("scroll_depth", { percent, page_path: path, ...extra });
+export const trackScrollDepth = (percent: number, _path: string, extra: Record<string, unknown> = {}) =>
+  track("scroll_depth", { percent, ...extra, page_path: telemetryPath() });
 
 /** Visibilidade de CTA (>=50% visível por 400ms). */
 export const trackCtaVisible = (params: {
@@ -654,13 +655,13 @@ export const trackFunnelQualification = (params: {
   const payload = {
     // nome não é enviado em claro ao analytics: só o indicador de preenchimento.
     has_nome: Boolean(params.nome?.trim()),
-    bairro: params.bairro?.trim() || "unknown",
+    bairro: "unknown",
     urgencia: params.urgencia || "unknown",
     sintoma: params.sintoma || "unknown",
     categoria: params.categoria || "unknown",
     modalidade: params.modalidade || "unknown",
     triage_id: params.triageId || "unknown",
-    origin_url: params.originUrl || "unknown",
+    origin_url: telemetryPath(),
   };
   track("wa_funnel_qualification", payload);
   try {
@@ -677,7 +678,7 @@ export const trackFunnelQualification = (params: {
     w.__APP_ERRORS__ = w.__APP_ERRORS__ || [];
     w.__APP_ERRORS__.push({ kind: "funnel_qualification", ...sanitizeTelemetry(payload), ts: Date.now() });
     window.dispatchEvent(
-      new CustomEvent("app:funnel-qualification", { detail: payload }),
+      new CustomEvent("app:funnel-qualification", { detail: sanitizeTelemetry(payload) }),
     );
   } catch {
     /* noop */
@@ -723,7 +724,7 @@ export const trackReviewSubmit = (params: {
     rating: params.rating,
     authorized_publication: params.authorized,
     servico: params.servico || "unknown",
-    regiao: params.bairro || "unknown",
+    regiao: "unknown",
   });
 
 /** Exibição/uso de QR code de contato. */
@@ -777,7 +778,7 @@ export const trackAgendamentoDeepLinkClick = (params: {
   preset?: string | null;
 }) =>
   track("agendamento_deeplink_click", {
-    href: params.href?.slice(0, 120),
+    href: "#agendamento",
     cta_location: params.origem || "deep_link_agendamento",
     preset_source: params.preset || "none",
   });
@@ -813,7 +814,7 @@ export const trackTriagePreview = (action: "open" | "confirm", extra: Record<str
 
 /** Fallback: triagem aberta em nova aba porque o popup falhou/foi bloqueado. */
 export const trackTriageFallbackTab = (params: { motivo: string; url: string }) =>
-  track("wa_funnel_fallback_tab", { motivo: params.motivo, url: params.url.slice(0, 160) });
+  track("wa_funnel_fallback_tab", { motivo: params.motivo, url: telemetryPath() });
 
 /**
  * Cópia manual da mensagem pronta antes de abrir o WhatsApp.
@@ -829,7 +830,7 @@ export const trackTriageMessageCopy = (params: {
     cta_location: params.ctaLocation,
     equipamento: params.equipamento || undefined,
     sintoma: params.sintoma || undefined,
-    page_path: typeof window !== "undefined" ? safeTrackingPath(window.location.pathname).slice(0, 120) : undefined,
+    page_path: telemetryPath(),
     copy_status: params.ok ? "ok" : "blocked",
   });
 

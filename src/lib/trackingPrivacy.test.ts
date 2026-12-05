@@ -6,6 +6,7 @@ import { auditWhatsAppUrl } from "./whatsappUtm";
 import { validarDestino, validarValorUtm, sanitizarValorUtm, construirLinkAquisicao } from "./utmLinkBuilder";
 import { readAttribution } from "./attribution";
 import { sanitizeTelemetry } from "./funnelAnalytics";
+import { funnelTelemetryPath } from "./funnelOrigin";
 
 describe("F5: tracking privacy", () => {
   beforeEach(() => { sessionStorage.clear(); history.replaceState(null, "", "/"); });
@@ -16,6 +17,11 @@ describe("F5: tracking privacy", () => {
       email: "fake@example.invalid", text: "private"
     })).toEqual({ utm_source: "google", utm_medium: "cpc", utm_campaign: "curitiba-notebook", gclid: "AbCdEf_1234" });
     expect(utmsFromSearch("?utm_campaign=https%3A%2F%2Fexample.invalid&utm_source=a&utm_source=b")).toEqual({});
+  });
+  it("does not retain six-digit personal campaign tokens or unknown routes", () => {
+    expect(sanitizeUtms({ utm_term: "cliente-123456", utm_source: "site" })).toEqual({ utm_source: "site" });
+    history.replaceState(null, "", "/privado/cliente-teste?utm_source=site");
+    expect(funnelTelemetryPath()).toBe("/unknown");
   });
   it("scrubs poisoned storage and preserves first-touch attribution", () => {
     sessionStorage.setItem("utm_payload_v1", JSON.stringify({ utm_source: "google", utm_term: "000-000-0000", text: "private", unknown: "private" }));

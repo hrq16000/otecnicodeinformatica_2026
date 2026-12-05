@@ -6,6 +6,15 @@
 **HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
 
 
+## 04/12/2026 — OTI FILA ZERO / F1 R2 (candidata isolada)
+
+- Código `OTI-FILA-ZERO-F1-R2-20261204`. Integração de cinco pais preservando #617; matriz, SHAs-fonte, conflitos e evidências prévias em `docs/OTI-FILA-ZERO-F1-R2-20261204.md`. Gates do novo SHA são obrigatórios; nenhum merge em main ou publicação.
+
+## 04/12/2026 — Fila Zero F5 R1 operacional
+- **Checkpoint:** `OTI-FILA-ZERO-F5-R1-20261204`; branch `fix/fila-zero-f5-operational`, base #617 `4e00078a42b9914fff0713b84acf82ccabd46f52`.
+- **Feito na branch:** recuperação de deltas operacionais, rascunho/concorrência de OS, busca combinada de serviços, validação de laudo local, fallback e limites do catálogo compartilhado, estado de falha no diretório e pré-análise offline de importação sem identificadores reais. Contrato canônico preservado.
+- **Pendente:** CI do novo SHA, homologação física Windows, demais módulos administrativos e decisões de parceiros. Handoff F1/F2/F3/F4 em `docs/OTI-FILA-ZERO-F5-R1-20261204.md`. Sem merge ou publicação.
+
 ## 04/12/2026 — OTI FILA ZERO / F1 R1 (integração isolada, NÃO PUBLICAR)
 
 **Código:** `OTI-FILA-ZERO-F1-R1-20261204`. Main de referência: `9aaa2cf8ee7fc1325ba5d7664771ad93beab614e`; integradora `integration/oti-fila-zero-20261204` criada a partir de #617 `4e00078a42b9914fff0713b84acf82ccabd46f52`. Nenhum merge em main/deploy/Lovable/DNS. O checkpoint de recuperação `64b91008f9f6bf0917a44928853f239a0da60873` contém somente 13 arquivos novos/modificados da #497 e da camada de telemetria da #590; comparação Git verificada, sem reescrever história. 
@@ -417,3 +426,20 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 
 ## OTI-PENDENCIAS-20261204 — conciliação com #649/#651 integradas
 - A #649 (HEAD `da0642c884766fdefd0535e8bc07697fe015515d`) foi homologada nos sete workflows oficiais e integrada em main `9aaa2cf8ee7fc1325ba5d7664771ad93beab614e`, com prova social da #651 por ancestralidade. O relatório da rodada anterior atribuiu CLS 0,13266 à fonte Figtree tardia; preload restaurado. Logo Home otimizado e priorização baixa, AVIF v2, carrossel e prova social preservados pelos blobs já aprovados da main. A #617 `edf18c0cdbe6179c315df61c58c871c858fa0084` continha ajuste alternativo do logo; substituído pela versão comprovada da main. Merge de dois pais preserva também a triagem determinística, handoff, testes E2E completos (incluindo transferência automática), política comercial, Windows e LPs isoladas. Ledger concatenado sem descartar histórico. Não mesclar PRs já ancestrais/encerradas. Validação única da árvore combinada; nenhum gate ou threshold alterado. Publicar somente após aprovação e confirmação do SHA sincronizado no ambiente oficial.
+
+
+## OTI-FILA-ZERO-F2-R1-20261204 — continuidade funcional (04/12/2026)
+- **Implementado:** branch `fix/fila-zero-f2-conversion`, sobre candidata #617 `4e00078a`. #647/#605 já ancestrais, sem patch duplicado. Deadline/fallback local, extração gamer/periféricos, continuidade automática com modal comprovado, preset contextual, edição/revisão e minimização de telemetria/UTMs. Preservados SSR, recuperação independente e funil canônico. Handoff técnico: [OTI-FILA-ZERO-F2-R1-20261204](OTI-FILA-ZERO-F2-R1-20261204.md).
+- **Validação focal:** 170 unitários e 28 integração aprovados; recuperação 500 e Home Chromium 8/8; contratos CTA, analytics e regressões de segurança aprovados. Gates globais não presumidos verdes. TypeScript global bloqueado na base por `vite.config.ts:68` (tipo da opção wrangler), reservado à F1.
+- **Pendente:** F1 conciliar delta e validar SHA integrado; F3 conservar contratos funcionais e homologar foco/visual. Sem merge para main, sem publicação, sem lead real. Rollback focal por revert do commit F2.
+
+
+## OTI-FILA-ZERO-F2-R2-20261204 — continuidade avançada (04/12/2026)
+- **Feito:** PR #659, branch `fix/fila-zero-f2-conversion`, retomada R1 `14969ff5`. Extração contextual ampliada, confirmação/correção explícita, ambiguidade, retomada idempotente, invalidação de respostas e submits antigos, mensagens compactas. Corrigido teste R1 que esperava o fallback manual obsoleto. Revisadas listas de deltas das 22 PRs antigas; sem cherry-pick duplicado.
+- **Evidências:** matriz focal 142 unitários, 28 integração, 48 cenários E2E distintos (Chromium desktop/mobile e Firefox) e 4 gates locais aprovados. [Checkpoint e handoff R2](OTI-FILA-ZERO-F2-R2-20261204.md). WebKit indisponível por bibliotecas do host; TypeScript global bloqueado na base; suíte global local interrompida por acesso externo não autorizado. F1 aguarda CI do SHA R2 e validação do candidato consolidado.
+- **Pendente:** F1 sanitização compartilhada e validação oficial sem reduzir gates; F3 homologação visual sobre contratos existentes. Sem merge, publicação, dependências/workflows ou snapshots congelados alterados; sem envio real
+
+
+### OTI-FILA-ZERO-F5-R2-20261204 — #657 (candidata, sem publicação)
+- Retomada exata R1 `bff390169e194bc0c78cc90e294b742e199c0728`. Correções de autorização e consumo de código, protocolo/concorrência de criação OS, indicadores administrativos confiáveis, validação de laudo, isolamento/cancelamento do adaptador e revisão geográfica offline de parceiros.
+- Testes focais no código; gates no SHA R2 via checks da #657. Preservada R1, ZIP R2.1, preço canônico e Servicos.tsx; sem produção, merge, dados reais, LPs, integrações ou migrations. Handoff F1/F2/F3/F4 e rollback: [R2](OTI-FILA-ZERO-F5-R2-20261204.md)

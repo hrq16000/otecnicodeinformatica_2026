@@ -120,6 +120,8 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     const deadline = screen.getByLabelText("Previsão de conclusão");
     fireEvent.change(deadline, { target: { value: "2026-12-05" } });
     fireEvent.blur(deadline);
+    expect(receipts).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Salvar previsão de conclusão" }));
     await waitFor(() => expect(receipts).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Atender ordem" }));
     const response = screen.getByLabelText("Resposta ao cliente (pública na consulta da OS)");
@@ -144,6 +146,8 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     const deadline = screen.getByLabelText("Previsão de conclusão");
     fireEvent.change(deadline, { target: { value: "2026-12-05" } });
     fireEvent.blur(deadline);
+    expect(receipts).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Salvar previsão de conclusão" }));
     await waitFor(() => expect(receipts).toHaveLength(1));
 
     mounted.unmount();
@@ -207,6 +211,45 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     await screen.findByRole("alert");
     expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
     expect(screen.queryByText("Nenhuma ordem encontrada com esses filtros.")).toBeNull();
+  });
+
+  it("não grava novamente um campo intacto após refresh", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    row = { ...row, observacoes_publicas: "Valor confirmado em outra sessão", updated_at: "2026-12-01T00:00:00Z" };
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    const field = screen.getByLabelText("Observação pública") as HTMLTextAreaElement;
+    await waitFor(() => expect(field.value).toBe("Valor confirmado em outra sessão"));
+    fireEvent.blur(field);
+    expect(receipts).toHaveLength(0);
+  });
+
+  it("preserva rascunho e não sobrescreve alteração concorrente do mesmo campo", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    const field = screen.getByLabelText("Observação pública") as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: "Rascunho local" } });
+    row = { ...row, observacoes_publicas: "Valor concorrente", updated_at: "2026-12-01T00:00:00Z" };
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    await screen.findByText("O valor foi alterado no servidor.", { exact: false });
+    fireEvent.blur(field);
+    expect(field.value).toBe("Rascunho local");
+    expect(receipts).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Descartar edição de observação pública" }));
+    expect(field.value).toBe("Valor concorrente");
+  });
+
+  it("mantém o rascunho quando o compare-and-swap falha", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    const field = screen.getByLabelText("Observação pública") as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: "Preservar este rascunho" } });
+    row = { ...row, updated_at: "2026-12-01T00:00:00Z" };
+    fireEvent.click(screen.getByRole("button", { name: "Salvar observação pública" }));
+    await waitFor(() => expect(appliedTokens).toHaveLength(1));
+    await waitFor(() => expect(field.disabled).toBe(false));
+    expect(field.value).toBe("Preservar este rascunho");
+    expect(receipts).toHaveLength(0);
   });
 
   it("devolve versão exata e rejeita versões realmente antigas", async () => {

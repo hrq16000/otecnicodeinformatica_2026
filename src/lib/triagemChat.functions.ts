@@ -12,7 +12,7 @@ import {
 } from "./funnel/triageConfig";
 import { determineServiceRoute } from "./funnel/triageMachine";
 import { triage } from "./triage-engine.js";
-import { resolveEntry, type FlatExtraction } from "./funnel/entryExtraction";
+import { resolveEntry, NAMED_OTHER_DEVICES, type FlatExtraction } from "./funnel/entryExtraction";
 import { technicalPrompt } from "./funnel/entryPrivacy";
 import { parseExplicitLocality, validateEntryLocality } from "./geoContext";
 import type { ConversationalEntry, EntryStatus } from "./funnel/entryContract";
@@ -169,7 +169,7 @@ const EntrySchema = z.object({
     problem: z.enum(values(catalog.flatMap(item => item.symptom.map(o => o.label)))).optional(),
     purpose: z.enum(values([...catalog.flatMap(item => item.symptom.map(o => o.value)), ...BUSINESS_INTENT_OPTIONS.map(o => o.value)])).optional(),
     functioning: fields.liga.optional(),
-    fields: z.object({ liga: fields.liga.optional(), tipo: fields.tipo.optional(), __event: z.string().max(30).optional() }).strict(),
+    fields: z.object({ liga: fields.liga.optional(), tipo: fields.tipo.optional(), __event: z.string().max(30).optional(), "equip-nome": z.enum(NAMED_OTHER_DEVICES).optional() }).strict(),
     business: z.object({ "biz-intent": fields.businessIntent.optional(), "biz-engagement": fields.businessEngagement.optional() }).strict(),
     urgency: fields.urgency.optional(),
     estimatedUrgency: fields.urgencia.optional(),
@@ -295,7 +295,7 @@ function finish(data: TriagemChatInput, model: FlatExtraction = {}, status: Entr
   const candidates: string[] = [];
   if (t.customerType !== "business") {
     if (!t.equipment) candidates.push(Questions.equipment);
-    if (!t.symptom || t.symptom === "outro") candidates.push(Questions.symptom);
+    if (!t.symptom || (t.symptom === "outro" && !t.category)) candidates.push(Questions.symptom);
     if (t.equipment === "pc" && !t.fields.liga && !danger && t.symptom &&
         !t.modality) candidates.push(Questions.liga);
     if (!t.estimatedUrgency && t.equipment && t.symptom) candidates.push(Questions.urgency);
@@ -344,7 +344,7 @@ export const triagemChat = createServerFn({ method: "POST" })
         }),
         maxOutputTokens: 1200,
         maxRetries: 0,
-        abortSignal: AbortSignal.timeout(20000),
+        abortSignal: AbortSignal.timeout(1800),
         experimental_telemetry: { isEnabled: false },
         onError: () => {},
         providerOptions: {

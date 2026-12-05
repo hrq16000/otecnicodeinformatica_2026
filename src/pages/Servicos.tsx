@@ -35,11 +35,13 @@ import "@/components/contextual-navigation-motion.css";
 import { createCatalogModel, matchesCatalogFaq } from "@/features/service-catalog/js/catalog-renderer.js";
 import { buildCatalogFaqSchema } from "@/features/service-catalog/js/schema-ldjson.js";
 import { commercialConfig } from "@/lib/config/commercial";
+import { matchesCatalogServiceSearch } from "@/features/service-catalog/service-search";
 import { foto } from "@/lib/fotosLicenciadas";
 import { imagensParaServico } from "@/lib/servicoImagens";
 import { IMAGES } from "@/lib/images";
 import { creditFor } from "@/lib/imageCredits";
 import "@/features/service-catalog/css/catalog-faq.css";
+import "@/features/motion-f3/commercial-editorial.css";
 
 const EXISTING_FAQS = [
   {
@@ -220,6 +222,7 @@ const Servicos = () => {
   const [hydrated, setHydrated] = useState(false);
   const [category, setCategory] = useState("");
   const [equipment, setEquipment] = useState("");
+  const [serviceQuery, setServiceQuery] = useState("");
   const [faqInput, setFaqInput] = useState("");
   const [faqQuery, setFaqQuery] = useState("");
   useEffect(() => setHydrated(true), []);
@@ -227,7 +230,17 @@ const Servicos = () => {
     const timer = setTimeout(() => setFaqQuery(faqInput), 180);
     return () => clearTimeout(timer);
   }, [faqInput]);
-  const matchesService = (slug: string) => (!category || categoryFor(slug) === category) && (!equipment || EQUIPMENTS[slug]?.includes(equipment));
+  const matchesService = (slug: string) => {
+    if (category && categoryFor(slug) !== category) return false;
+    if (equipment && !EQUIPMENTS[slug]?.includes(equipment)) return false;
+    const card = CARDS.find((item) => item.slug === slug);
+    const detail = SERVICE_DETAILS.get("/servicos/" + slug);
+    const equipmentLabels = EQUIPMENT_FILTERS.filter(([id]) => EQUIPMENTS[slug]?.includes(id)).map(([, label]) => label);
+    return matchesCatalogServiceSearch(serviceQuery, [
+      slug, SERVICOS_CORE[slug]?.serviceName ?? "", card?.blurb ?? "",
+      detail?.name ?? "", detail?.description ?? "", ...(detail?.tags ?? []), ...equipmentLabels,
+    ]);
+  };
   const serviceCount = CARDS.filter((card) => matchesService(card.slug)).length;
   const faqCount = FAQS.filter((item) => matchesCatalogFaq(item, faqQuery)).length;
   const heroEntry = createPortalEntry({
@@ -263,7 +276,7 @@ const Servicos = () => {
       />
       <Header />
       <Breadcrumbs items={[{ label: "Serviços" }]} />
-      <main id="conteudo">
+      <main id="conteudo" className="f3-servicos">
 
       {/* Hero — identidade "centro técnico local premium" */}
       <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
@@ -354,6 +367,9 @@ const Servicos = () => {
           </p>
           <div data-oti-catalog className="oti-catalog--integrated">
             <div className="oti-catalog__controls" hidden={!hydrated}>
+              <label htmlFor="servicos-busca">Buscar serviços</label>
+              <input id="servicos-busca" type="search" aria-controls="servicos-lista" autoComplete="off" maxLength={160}
+                value={serviceQuery} onChange={(event) => setServiceQuery(event.target.value)} />
               <label htmlFor="servicos-categoria">Filtrar por categoria</label>
               <select id="servicos-categoria" aria-controls="servicos-lista" value={category} onChange={(event) => setCategory(event.target.value)}>
                 <option value="">Todas as categorias</option>
@@ -365,7 +381,7 @@ const Servicos = () => {
                 {EQUIPMENT_FILTERS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
               </select>
               <p role="status" className="oti-catalog__results">{serviceCount} {serviceCount === 1 ? "serviço" : "serviços"}.</p>
-              {(category || equipment) && <button type="button" className="min-h-11 self-start rounded-md border border-border px-4 text-sm font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-accent" onClick={() => { setCategory(""); setEquipment(""); }}>Limpar filtros</button>}
+              {(category || equipment || serviceQuery) && <button type="button" className="min-h-11 self-start rounded-md border border-border px-4 text-sm font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-accent" onClick={() => { setCategory(""); setEquipment(""); setServiceQuery(""); }}>Limpar filtros</button>}
             </div>
           </div>
           {/* Ecossistemas: informática domina; correlatos fecham em peso secundário. */}
@@ -378,19 +394,21 @@ const Servicos = () => {
                 .filter((c) => matchesService(c.slug));
               if (cards.length === 0) return null;
               return (
-                <div key={eco.id}>
+                <div key={eco.id} className="f3-catalog-group">
+                  <div className="f3-catalog-heading">
                   <h3 className="font-heading text-xl font-bold tracking-tight text-foreground md:text-2xl">
                     {eco.titulo}
                   </h3>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {eco.descricao}
                   </p>
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  </div>
+                  <div className="f3-catalog-grid mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {cards.map(({ slug, icon: Icon, blurb }) => {
                       const data = SERVICOS_CORE[slug];
                       const detail = SERVICE_DETAILS.get("/servicos/" + slug);
                       return (
-                        <article key={slug} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
+                        <article key={slug} className="f3-catalog-card flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
                           <CatalogPhoto slug={slug} />
                           <Link
                           to={`/servicos/${slug}`}
@@ -413,7 +431,7 @@ const Servicos = () => {
                             </dl>
                           ) : <p className="mt-4 font-semibold text-foreground">Sob orçamento</p>}
                           {detail && (
-                            <div className="mt-3 space-y-2 text-sm text-muted-foreground">
+                            <div className="f3-catalog-detail mt-3 space-y-2 text-sm text-muted-foreground">
                               <p>{detail.description}</p>
                               <p><strong>Prazo:</strong> {detail.duration}</p>
                               <p><strong>Garantia:</strong> {detail.warranty}</p>
@@ -421,7 +439,7 @@ const Servicos = () => {
 
                             </div>
                           )}
-                          <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
+                          <span className="f3-catalog-action mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
                             Ver serviço
                             <ArrowRight className="context-motion-arrow h-4 w-4" aria-hidden="true" />
                           </span>
@@ -438,7 +456,7 @@ const Servicos = () => {
       </section>
 
       {/* Como o atendimento começa */}
-      <section className="py-14 md:py-16 bg-secondary">
+      <section className="f3-triagem-band py-14 md:py-16 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
@@ -491,7 +509,7 @@ const Servicos = () => {
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               <Link
                 to="/empresa-de-ti-curitiba"
-                className="context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="f3-context-card context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                   Empresa de TI em Curitiba
@@ -505,7 +523,7 @@ const Servicos = () => {
               </Link>
               <Link
                 to="/atendimento-remoto"
-                className="context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="f3-context-card context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                   Suporte técnico remoto

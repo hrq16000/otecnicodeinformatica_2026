@@ -283,7 +283,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(url.hostname).toBe("wa.me");
     expect(message).toContain(relato);
     expect(message).toContain("R$ 299,99");
-    expect(message).toContain("Diagnóstico provável (IA)");
+    expect(message).toContain("Serviço sugerido (preliminar)");
     expect(mock.record).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(
       relato,

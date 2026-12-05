@@ -1,0 +1,108 @@
+/**
+ * Offline review contract for a possible future partner import (#421).
+ * Input contains only opaque source identifiers/deduplication keys and eligibility flags.
+ * No raw contact, source access, network, writes, billing, invitations or publication.
+ */
+export const PARTNER_IMPORT_CONTRACT_VERSION = 1;
+export type PartnerImportCandidate = Readonly<{
+  sourceId: string;
+  deduplicationKey: string;
+  consentConfirmed: boolean;
+  eligible: boolean;
+  blocked: boolean;
+}>;
+type Decision = "manual-review" | "invalid" | "duplicate" | "blocked" | "no-consent" | "ineligible";
+const isRow = (row: unknown): row is PartnerImportCandidate => !!row && typeof row === "object" && !Array.isArray(row);
+const opaque = /^[a-zA-Z0-9_-]{8,128}$/;
+
+/** All repetitions are quarantined, even if a previous occurrence was eligible. */
+export function reviewPartnerImport(
+  candidates: readonly PartnerImportCandidate[],
+  existingKeys: readonly string[] = [],
+): { version: number; counts: Record<Decision, number> } {
+  const counts: Record<Decision, number> = {
+    "manual-review": 0, invalid: 0, duplicate: 0, blocked: 0, "no-consent": 0, ineligible: 0,
+  };
+  const ids = new Map<string, number>();
+  const keys = new Map<string, number>();
+  const existing = new Set(existingKeys);
+  for (const row of candidates) {
+    if (!isRow(row)) continue;
+    ids.set(row.sourceId, (ids.get(row.sourceId) ?? 0) + 1);
+    keys.set(row.deduplicationKey, (keys.get(row.deduplicationKey) ?? 0) + 1);
+  }
+  for (const row of candidates) {
+    let result: Decision;
+    if (!isRow(row) || typeof row.sourceId !== "string" || typeof row.deduplicationKey !== "string" ||
+        !opaque.test(row.sourceId) || !opaque.test(row.deduplicationKey) ||
+        typeof row.blocked !== "boolean" || typeof row.consentConfirmed !== "boolean" ||
+        typeof row.eligible !== "boolean") result = "invalid";
+    else if (row.blocked) result = "blocked";
+    else if (!row.consentConfirmed) result = "no-consent";
+    else if (!row.eligible) result = "ineligible";
+    else if (existing.has(row.deduplicationKey) || (ids.get(row.sourceId) ?? 0) > 1 ||
+        (keys.get(row.deduplicationKey) ?? 0) > 1) result = "duplicate";
+    else result = "manual-review";
+    counts[result]++;
+  }
+  return { version: PARTNER_IMPORT_CONTRACT_VERSION, counts };
+}
+
+// v2 is an offline review envelope, not an import or an availability assertion.
+export const PARTNER_IMPORT_GEOGRAPHY_VERSION = 2;
+export type PartnerMunicipality = Readonly<{ city: string; uf: string }>;
+type GeographicCandidate = PartnerImportCandidate & { city: string; uf: string; provenance: "voluntary" | "authorized-register" };
+const ufs = new Set("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" "));
+const cityKey = (value: unknown): string => typeof value === "string" && value.length <= 120
+  ? value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().replace(/\s+/g, " ").toLowerCase()
+  : "";
+const ufKey = (value: unknown): string => typeof value === "string" ? value.trim().toUpperCase() : "";
+const municipalityKey = (city: unknown, uf: unknown) => {
+  const c = cityKey(city), u = ufKey(uf);
+  return c && ufs.has(u) ? u + ":" + c : "";
+};
+
+/** A caller supplies a verified local municipality registry; no external resolution or contact data. */
+export function reviewPartnerImportGeography(
+  input: unknown,
+  municipalities: readonly PartnerMunicipality[],
+  existingKeys: readonly string[] = [],
+) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return { version: 2 as const, status: "invalid" as const };
+  const envelope = input as { version?: unknown; candidates?: unknown };
+  if (envelope.version !== PARTNER_IMPORT_GEOGRAPHY_VERSION || !Array.isArray(envelope.candidates) || envelope.candidates.length > 5000) {
+    return { version: 2 as const, status: "invalid" as const };
+  }
+  const registry = new Set(municipalities.map(row => municipalityKey(row.city, row.uf)).filter(Boolean));
+  const rows = envelope.candidates.map((row: unknown) => {
+    if (!isRow(row)) return null;
+    const candidate = row as GeographicCandidate;
+    const normalized = municipalityKey(candidate.city, candidate.uf);
+    if (!registry.has(normalized) || !["voluntary", "authorized-register"].includes(candidate.provenance)) return null;
+    return candidate;
+  });
+  // Preserve all duplicate evidence, including rows with an invalid location/provenance.
+  const ids = new Map<string, number>(), keys = new Map<string, number>();
+  for (const row of envelope.candidates) {
+    if (!isRow(row)) continue;
+    ids.set(row.sourceId, (ids.get(row.sourceId) ?? 0) + 1);
+    keys.set(row.deduplicationKey, (keys.get(row.deduplicationKey) ?? 0) + 1);
+  }
+  const duplicates = new Set(existingKeys);
+  for (const row of rows) {
+    if (row && ((ids.get(row.sourceId) ?? 0) > 1 || (keys.get(row.deduplicationKey) ?? 0) > 1)) duplicates.add(row.deduplicationKey);
+  }
+  const counts = { "manual-review": 0, invalid: 0, duplicate: 0, blocked: 0, "no-consent": 0, ineligible: 0 };
+  const geography: Record<string, number> = Object.create(null);
+  const duplicateKeys = Array.from(duplicates);
+  for (const row of rows) {
+    if (!row) { counts.invalid++; continue; }
+    const single = reviewPartnerImport([row], duplicateKeys).counts;
+    for (const key of Object.keys(counts) as Decision[]) counts[key] += single[key];
+    if (single["manual-review"]) {
+      const key = municipalityKey(row.city, row.uf);
+      geography[key] = (geography[key] ?? 0) + 1;
+    }
+  }
+  return { version: PARTNER_IMPORT_GEOGRAPHY_VERSION, status: "review-only" as const, counts, geography };
+}

@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { BlocosRedes4e } from "@/components/redes/BlocosRedes4e";
 import { Link, useLocation, useParams } from "@/lib/router-compat";
@@ -89,13 +90,13 @@ const ClusterSolucaoPage = () => {
         ]}
       />
       <Header />
-      <main className="container mx-auto max-w-4xl px-4 py-10">
+      <main className="container mx-auto max-w-4xl px-4 py-10 f5-editorial-main">
         <Breadcrumbs items={[{ label: "Soluções", href: "/solucoes" }, { label: dados.titulo }]} />
 
-        <h1 className="mt-6 font-heading text-3xl font-bold leading-tight text-foreground md:text-4xl">
+        <h1 className="f5-editorial-title mt-6 font-heading text-3xl font-bold leading-tight text-foreground md:text-4xl">
           {dados.titulo}
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{dados.resumo}</p>
+        <p className="f5-editorial-lead mt-4 text-lg leading-relaxed text-muted-foreground">{dados.resumo}</p>
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild size="lg">

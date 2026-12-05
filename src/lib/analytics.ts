@@ -1,4 +1,6 @@
-import { safeTrackingPath, utmsFromSearch, containsTrackingPII, safeAnalyticsLocation, safeTrackingLabel, safeAnalyticsReferrer } from "./trackingPrivacy";
+import { funnelTelemetryPath } from "./funnelOrigin";
+import { captureUtmsFromUrl } from "./utmCapture";
+import { safeTrackingPath, containsTrackingPII, safeAnalyticsLocation, safeTrackingLabel, safeAnalyticsReferrer } from "./trackingPrivacy";
 import { GA4_EVENTS, cityFromPath, neighborhoodSlugFromPath, normalizeTrackingLabel, routeTypeFromPath, serviceSlugFromPath, viewportBucket } from '@/lib/trackingTaxonomy';
 import { capturarEvento } from '@/lib/observability';
 
@@ -34,7 +36,7 @@ export const initGoogleTags = () => {
   if (typeof window === 'undefined' || !GA4_ID) return;
   if ((window as unknown as { __gtagLoaded?: boolean }).__gtagLoaded) return;
   (window as unknown as { __gtagLoaded?: boolean }).__gtagLoaded = true;
-  const page_location = safeAnalyticsLocation(window.location.pathname, window.location.origin, window.location.search);
+  const page_location = safeAnalyticsLocation(funnelTelemetryPath(), window.location.origin, window.location.search);
   const page_referrer = safeAnalyticsReferrer(document.referrer);
   // Do not let a third-party tag infer arbitrary query strings or referrer URLs.
   window.gtag?.('set', { page_location, page_referrer });
@@ -81,7 +83,7 @@ export const gtagReportConversion = (url?: string) => {
 // Read UTM params from current URL (set by Ads autotag / SEO campaigns)
 const getUtmContext = () => {
   if (typeof window === 'undefined') return {};
-  return utmsFromSearch(window.location.search);
+  return captureUtmsFromUrl();
 };
 
 // Device dimension: habilita relatório "conversões/CTR por dispositivo" no GA4
@@ -140,14 +142,14 @@ export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLoca
       cta_type: ctaType,
       cta_location: location,
       click_location: location,
-      page_path: safeTrackingPath(window.location.pathname),
+      page_path: funnelTelemetryPath(),
       // Segmenta conversão real por tipo de rota (home/pf/pj/servico/local).
-      route_type: routeTypeFromPath(safeTrackingPath(window.location.pathname)),
+      route_type: routeTypeFromPath(funnelTelemetryPath()),
       // Conversão por cidade e por serviço (metas GA4/Ads da Rodada 5D).
-      city: cityFromPath(safeTrackingPath(window.location.pathname)),
-      service_slug: serviceSlugFromPath(safeTrackingPath(window.location.pathname)),
+      city: cityFromPath(funnelTelemetryPath()),
+      service_slug: serviceSlugFromPath(funnelTelemetryPath()),
       // Bairro como taxonomia editorial (slug categórico), nunca endereço.
-      neighborhood_slug: neighborhoodSlugFromPath(safeTrackingPath(window.location.pathname)),
+      neighborhood_slug: neighborhoodSlugFromPath(funnelTelemetryPath()),
       value: 1,
       lead_id: leadId,
       app_version: appVersion,
@@ -194,7 +196,7 @@ export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLoca
       neighborhood_slug: payload.neighborhood_slug,
       lead_id: leadId,
       first_of_session: isNew,
-      path: safeTrackingPath(window.location.pathname),
+      path: funnelTelemetryPath(),
       utm_source: utm.utm_source,
       utm_medium: utm.utm_medium,
       utm_campaign: utm.utm_campaign,
@@ -223,8 +225,8 @@ export const trackFaqToggle = (
     faq_question: containsTrackingPII(question) ? undefined : question.slice(0, 100),
     faq_section: normalizeTrackingLabel(section),
     ...(typeof index === 'number' ? { faq_index: index + 1 } : {}),
-    page_path: safeTrackingPath(window.location.pathname),
-    route_type: routeTypeFromPath(safeTrackingPath(window.location.pathname)),
+    page_path: funnelTelemetryPath(),
+    route_type: routeTypeFromPath(funnelTelemetryPath()),
     ...getDeviceContext(),
     ...getUtmContext(),
   };
@@ -254,8 +256,8 @@ export const trackFaqLinkClick = (
       faq_section: normalizeTrackingLabel(section),
       link_target: target.startsWith("/") ? safeTrackingPath(target) : safeTrackingLabel(target.replace(/^#/, "")),
       click_location: normalizeTrackingLabel(`${section}_${kind}`),
-      page_path: safeTrackingPath(window.location.pathname),
-      route_type: routeTypeFromPath(safeTrackingPath(window.location.pathname)),
+      page_path: funnelTelemetryPath(),
+      route_type: routeTypeFromPath(funnelTelemetryPath()),
       ...getDeviceContext(),
       ...getUtmContext(),
     },
@@ -281,8 +283,8 @@ export const trackFaqSectionDepth = (
     faq_question: containsTrackingPII(question) ? undefined : question.slice(0, 100),
     faq_depth: depth,
     ...(typeof pageScroll === 'number' ? { page_scroll_bucket: pageScroll } : {}),
-    page_path: safeTrackingPath(window.location.pathname),
-    route_type: routeTypeFromPath(safeTrackingPath(window.location.pathname)),
+    page_path: funnelTelemetryPath(),
+    route_type: routeTypeFromPath(funnelTelemetryPath()),
     ...getDeviceContext(),
     ...getUtmContext(),
   });
@@ -305,8 +307,8 @@ export const trackFileDownload = (fileName: string, rawLocation: string) => {
     file_extension: safeTrackingLabel(fileName.split('.').pop(), 10) || '',
     cta_location: location,
     click_location: location,
-    page_path: safeTrackingPath(window.location.pathname),
-    route_type: routeTypeFromPath(safeTrackingPath(window.location.pathname)),
+    page_path: funnelTelemetryPath(),
+    route_type: routeTypeFromPath(funnelTelemetryPath()),
     ...getDeviceContext(),
     ...getUtmContext(),
   });
@@ -314,16 +316,16 @@ export const trackFileDownload = (fileName: string, rawLocation: string) => {
 
 // Track page views
 
-export const trackPageView = (pagePath: string, pageTitle: string) => {
+export const trackPageView = (_pagePath: string, pageTitle: string) => {
   if (typeof window !== 'undefined' && window.gtag && GA4_ID) {
-    const page_location = safeAnalyticsLocation(pagePath, window.location.origin, window.location.search);
+    const page_location = safeAnalyticsLocation(funnelTelemetryPath(), window.location.origin, window.location.search);
     const page_referrer = safeAnalyticsReferrer(document.referrer);
     window.gtag('set', { page_location, page_referrer });
     window.gtag('config', GA4_ID, {
-      page_path: safeTrackingPath(pagePath),
+      page_path: funnelTelemetryPath(),
       page_location,
       page_referrer,
-      page_title: containsTrackingPII(pageTitle) ? undefined : pageTitle
+      page_title: funnelTelemetryPath() === "/unknown" || containsTrackingPII(pageTitle) ? undefined : pageTitle
     });
   }
 
@@ -350,8 +352,8 @@ export const trackTocInteraction = (
     toc_heading_text: containsTrackingPII(headingText) ? undefined : headingText.slice(0, 100),
     toc_position: position,
     click_location: 'article_toc',
-    page_path: safeTrackingPath(window.location.pathname),
-    route_type: routeTypeFromPath(safeTrackingPath(window.location.pathname)),
+    page_path: funnelTelemetryPath(),
+    route_type: routeTypeFromPath(funnelTelemetryPath()),
     ...getDeviceContext(),
     ...getUtmContext(),
   });

@@ -77,12 +77,12 @@ export function HomeBackToTop() {
   }, []);
 
   function goToTop() {
-    const reducedMotion = window.matchMedia(
+    const reducedMotion = typeof window.matchMedia !== "function" || window.matchMedia(
       "(prefers-reduced-motion: reduce)",
-    ).matches;
+    ).matches || document.documentElement.dataset.reducedMotion === "true";
     document
       .querySelector<HTMLElement>(
-        '[data-home-local-first="active"] > header a[href="/"]',
+        '[data-home-local-first="active"] [data-testid="site-header"] a[href="/"]',
       )
       ?.focus({ preventScroll: true });
     window.scrollTo({

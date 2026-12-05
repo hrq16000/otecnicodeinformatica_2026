@@ -13,8 +13,9 @@
  *   direto    — sem referrer e sem UTM
  *   campanha  — UTM presente que não é pago nem social (e-mail, parceiro, QR)
  */
-import { readUtms } from "./utmCapture";
-import { safeTrackingLabel, safeTrackingPath, utmsFromSearch } from "./trackingPrivacy";
+import { captureUtmsFromUrl } from "./utmCapture";
+import { funnelTelemetryPath } from "./funnelOrigin";
+import { safeTrackingLabel, safeTrackingPath } from "./trackingPrivacy";
 
 export const ATTRIBUTION_CHANNELS = ["ads", "seo", "social", "referral", "direto", "campanha"] as const;
 export type AttributionChannel = (typeof ATTRIBUTION_CHANNELS)[number];
@@ -34,7 +35,7 @@ export type Attribution = {
 
 function detect(): Attribution {
   const search = new URLSearchParams(window.location.search);
-  const utms = { ...readUtms(), ...utmsFromSearch(search) };
+  const utms = captureUtmsFromUrl();
   const referrer = document.referrer || "";
   let refHost = "";
   try {
@@ -61,7 +62,7 @@ function detect(): Attribution {
   return {
     channel,
     source: utmSource || (safeTrackingLabel(refHost.replace(/^www\./i, ""), 80) ? refHost : "direto"),
-    landing_page: safeTrackingPath(window.location.pathname),
+    landing_page: funnelTelemetryPath(),
   };
 }
 

@@ -1,4 +1,5 @@
-import { utmsFromSearch, safeTrackingLabel, safeTrackingPath } from "./trackingPrivacy";
+import { captureUtmsFromUrl } from "./utmCapture";
+import { safeTrackingLabel, safeTrackingPath } from "./trackingPrivacy";
 /** Gera um ID de sessão estável por aba do navegador. */
 export function getSessionId(): string {
   try {
@@ -35,7 +36,7 @@ export async function recordSubmission(payload: {
   } catch {
     /* sem sessionStorage: segue com o envio */
   }
-  const utm = utmsFromSearch(typeof window !== "undefined" ? window.location.search : "");
+  const utm = captureUtmsFromUrl();
   try {
     const { supabase } = await import("@/integrations/supabase/client");
     // RODADA 6 — vínculo lead ↔ rota de origem (sem PII, sem fallback falso).

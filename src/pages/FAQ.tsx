@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { commercialConfig } from "@/lib/config/commercial";
 import { useEffect } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -10,8 +11,6 @@ import { BlocoInteligencia } from "@/components/BlocoInteligencia";
 import { RealImageSection } from "@/components/RealImageSection";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
-import { FloatingParticles } from "@/components/FloatingParticles";
-import { AnimatedSection } from "@/components/AnimatedSection";
 import { trackPageView, trackFaqToggle } from "@/lib/analytics";
 import { HelpCircle } from "lucide-react";
 import {
@@ -167,30 +166,30 @@ const FAQ = () => {
       <Breadcrumbs items={[{ label: "FAQ" }]} />
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden">
+        <section className="f5-editorial-masthead relative overflow-hidden">
           <div className="absolute inset-0 premium-gradient" />
-          <FloatingParticles count={20} />
+
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px] animate-breathe" />
-            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px] animate-breathe" style={{ animationDelay: "2.5s" }} />
+            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px]" />
+            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px]" />
           </div>
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: '32px 32px' }} />
-          <div className="container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
-            <AnimatedSection animation="fade-up">
+          <div className="f5-editorial-masthead-inner container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
+            <div>
               <div className="max-w-3xl mx-auto text-center">
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm font-medium text-white/90 mb-6 border border-white/15 shimmer">
                   <HelpCircle className="h-4 w-4 text-accent" />
                   <span>Tire suas dúvidas</span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-5">
+                <h1 className="f5-editorial-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-5">
                   Perguntas frequentes: <span className="gradient-text-animated">o que perguntam antes de chamar</span>
                 </h1>
-                <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
+                <p className="f5-editorial-lead text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
                   Triagem, modalidades, valores, garantias e limites técnicos — sem rodeio
                 </p>
                 <div className="glow-separator max-w-[200px] mx-auto mt-6" />
               </div>
-            </AnimatedSection>
+            </div>
           </div>
           <div className="absolute bottom-0 left-0 right-0">
             <svg viewBox="0 0 1440 60" fill="none" className="w-full" preserveAspectRatio="none">

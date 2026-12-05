@@ -170,7 +170,7 @@ const ProblemaPage = () => {
 
   const localBusinessSchema = data ? {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ComputerRepairService"],
+    "@type": ["LocalBusiness"],
     name: siteConfig.brandName,
     url: absoluteUrl(`/problemas/${data.slug}`),
     telephone: siteConfig.phoneE164,

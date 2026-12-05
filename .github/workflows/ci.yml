@@ -65,6 +65,22 @@ jobs:
           path: reports/test-inventory.json
           if-no-files-found: warn
 
+  # Independente dos unitários para não cancelar a bateria SSR/E2E quando
+  # um diagnóstico TypeScript ainda precisa ser corrigido.
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+      - name: TypeScript (sem emissão)
+        run: npx --no-install tsc --noEmit
+
   build:
     needs: unit
     runs-on: ubuntu-latest
