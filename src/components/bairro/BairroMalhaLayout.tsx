@@ -1,5 +1,6 @@
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
+import "@/components/commercial/commercial-layouts.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { MapPin, MessageCircle, ArrowRight, ShieldCheck, Truck, Home } from "lucide-react";
@@ -168,7 +169,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
         />
 
 
-        <section className="border-b border-border/60 bg-secondary/40">
+        <section className="commercial-hero border-b border-border/60 bg-secondary/40">
           <div className="container mx-auto py-12 md:py-16">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
               <MapPin className="h-4 w-4" />
@@ -216,7 +217,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
         </section>
 
         <section className="container mx-auto py-12 md:py-16">
-          <h2 className="text-2xl font-heading font-bold text-foreground md:text-3xl">
+          <h2 className="commercial-chapter text-2xl font-heading font-bold text-foreground md:text-3xl">
             Serviços que atendemos no {bairro.nome}
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -227,7 +228,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
               >
                 <Link to={servico.to} className="block">
                   <span className="text-base font-semibold text-foreground">{servico.label}</span>
-                  <ArrowRight className="mt-3 h-4 w-4 text-accent transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="mt-3 h-4 w-4 text-accent commercial-editorial-arrow" />
                 </Link>
                 {/* Deep link com serviço + bairro já no texto da mensagem. */}
                 <a
@@ -254,7 +255,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
 
         <section className="border-y border-border/60 bg-secondary/30">
           <div className="container mx-auto py-12 md:py-16">
-            <h2 className="text-2xl font-heading font-bold text-foreground md:text-3xl">
+            <h2 className="commercial-chapter text-2xl font-heading font-bold text-foreground md:text-3xl">
               Como o atendimento funciona nesta região
             </h2>
             <div className="mt-6 grid gap-5 md:grid-cols-3">

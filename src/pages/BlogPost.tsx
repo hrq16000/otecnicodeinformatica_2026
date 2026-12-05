@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect, useMemo } from "react";
 import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet";
@@ -8,8 +9,6 @@ import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
-import { FloatingParticles } from "@/components/FloatingParticles";
-import { AnimatedSection } from "@/components/AnimatedSection";
 import { trackPageView } from "@/lib/analytics";
 import { Calendar, Clock, ArrowLeft } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
@@ -256,15 +255,15 @@ const BlogPost = () => {
       <Header editorialContext={post.title} />
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden">
+        <section className="f5-editorial-masthead relative overflow-hidden">
           <div className="absolute inset-0 premium-gradient" />
-          <FloatingParticles count={20} />
+
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px] animate-breathe" />
-            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px] animate-breathe" style={{ animationDelay: "2.5s" }} />
+            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px]" />
+            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px]" />
           </div>
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: '32px 32px' }} />
-          <div className="container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
+          <div className="f5-editorial-masthead-inner container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
             <div className="max-w-3xl mx-auto">
               {/* Trilha visível em paridade com o BreadcrumbList do JSON-LD. */}
               <nav aria-label="breadcrumb" data-breadcrumb className="mb-4 text-sm text-white/75">
@@ -280,13 +279,13 @@ const BlogPost = () => {
                 to="/blog"
                 className="inline-flex items-center gap-2 text-white/85 hover:text-white mb-6 transition-colors group"
               >
-                <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+                <ArrowLeft className="h-4 w-4 " />
                 Voltar ao Blog
               </Link>
               
-              <AnimatedSection animation="fade-up">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="text-xs font-medium bg-white/15 backdrop-blur-md text-white px-3 py-1.5 rounded-full border border-white/20 shimmer">
+              <div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
+                  <span className="text-xs font-medium bg-white/15 backdrop-blur-md text-white px-3 py-1.5 rounded-full border border-white/20">
                     {post.category}
                   </span>
                   <div className="flex items-center gap-1 text-white/85 text-xs">
@@ -299,11 +298,11 @@ const BlogPost = () => {
                   </div>
                 </div>
                 
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white leading-tight">
+                <h1 className="f5-editorial-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white leading-tight">
                   {post.title}
                 </h1>
                 <div className="glow-separator max-w-[160px] mt-6" />
-              </AnimatedSection>
+              </div>
             </div>
           </div>
           <div className="absolute bottom-0 left-0 right-0">
@@ -371,7 +370,7 @@ const BlogPost = () => {
                 </div>
               </aside>
             )}
-            <article className="max-w-3xl mx-auto prose prose-lg prose-headings:text-primary prose-headings:font-heading prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-a:text-accent">
+            <article className="f5-editorial-reading max-w-3xl mx-auto prose prose-lg prose-headings:text-primary prose-headings:font-heading prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-a:text-accent">
               {toc.render && <ArticleToc headings={toc.headings} />}
               {toc.content}
 

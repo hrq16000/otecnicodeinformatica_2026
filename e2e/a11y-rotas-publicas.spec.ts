@@ -127,6 +127,10 @@ for (const width of [390, 768, 1440]) {
     // o acionador visível de cada breakpoint, não um botão CSS-oculto.
     const mobileMenu = page.locator('button[aria-controls="site-menu"]');
     await expect(mobileMenu).toHaveCount(1);
+    const mobilePanel = page.locator("#site-menu");
+    await expect(mobilePanel).toHaveCount(1);
+    await expect(mobilePanel).toBeHidden();
+    await expect(mobilePanel.locator("a, button, summary")).toHaveCount(0);
     const desktop = width >= 1024;
     const desktopMenu = page.getByRole("navigation", { name: "Navegação principal", exact: true }).getByRole("button", { name: "Serviços", exact: true });
     if (desktop) await expect(mobileMenu).toBeHidden();
@@ -147,7 +151,39 @@ for (const width of [390, 768, 1440]) {
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(menu).toBeFocused();
     if (desktop) await expect(page.getByRole("region", { name: "Serviços", exact: true })).toBeHidden();
+    else {
+      await expect(mobilePanel).toHaveCount(1);
+      await expect(mobilePanel).toBeHidden();
+      await expect(mobilePanel.locator("a, button, summary")).toHaveCount(0);
+      await expect(mobileMenu).toHaveAttribute("aria-controls", "site-menu");
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
+  });
+}
+
+// F3 R2: representative internal surfaces, no real lead or offsite navigation.
+for (const width of [390, 768, 1440]) {
+  test(`F3 R2 — páginas internas, breadcrumb e conteúdo estático — ${width}px`, async ({ page, request }, info) => {
+    test.skip(info.project.name !== "chromium", "Matriz explícita em Chromium");
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+    for (const path of ["/contato", "/atendimento-remoto", "/solucoes", "/faq"]) {
+      const url = `${path}?utm_source=qa&utm_medium=e2e&utm_campaign=fila_zero_f3_r2`;
+      const html = await request.get(url);
+      expect(html.ok()).toBe(true);
+      expect(await html.text()).toMatch(/<h1\b/i);
+      const response = await page.goto(url, { waitUntil: "domcontentloaded" });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      const crumb = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
+      await expect(crumb.locator('[aria-current="page"]')).toBeVisible();
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+      await expect(page.locator(".anim-ready:not(.anim-visible)")).toHaveCount(0);
+    }
   });
 }

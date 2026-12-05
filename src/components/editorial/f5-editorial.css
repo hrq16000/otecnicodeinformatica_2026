@@ -56,3 +56,35 @@
     border-color: hsl(var(--accent) / 0.65);
   }
 }
+
+/* R2: only the explicitly opted-in article, not the funnel or frozen pages. */
+.f5-editorial-main {
+  padding-block: clamp(2rem, 1.25rem + 2.5vw, 4rem);
+}
+
+.f5-editorial-reading {
+  max-inline-size: 72ch;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+
+.f5-editorial-reading > :is(p, ul, ol, blockquote) {
+  line-height: 1.78;
+}
+
+.f5-editorial-reading > :is(h2, h3) {
+  margin-block-start: clamp(1.75rem, 1.25rem + 1.2vw, 2.5rem);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.f5-editorial-reading > :is(p, ul, ol, blockquote) a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.f5-editorial-reading > :is(p, ul, ol, blockquote) a:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}

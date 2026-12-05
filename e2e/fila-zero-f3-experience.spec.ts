@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 const widths = [390, 768, 1440];
-const routes = ["/", "/servicos", "/empresas", "/blog"];
+const routes = ["/", "/servicos", "/empresas", "/blog", "/guia-tecnico-informatica", "/solucoes", "/contato", "/atendimento-remoto"];
 
 test.describe("Fila zero F3 — experiência ativa", () => {
   test.beforeEach(async ({ page, baseURL }) => {
@@ -14,11 +14,12 @@ test.describe("Fila zero F3 — experiência ativa", () => {
   for (const width of widths) {
     test(`conteúdo e navegação em ${width}px`, async ({ page }, info) => {
       test.skip(info.project.name !== "chromium", "Matriz explícita em Chromium");
+      test.setTimeout(90_000);
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: "reduce" });
 
       for (const path of routes) {
-        const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+        const response = await page.goto(`${path}?utm_source=qa&utm_medium=e2e&utm_campaign=fila_zero_f3_r2`, { waitUntil: "domcontentloaded" });
         expect(response?.status()).toBe(200);
         await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
