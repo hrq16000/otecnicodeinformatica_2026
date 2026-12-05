@@ -39,6 +39,13 @@ describe("Home social proof", () => {
       expect(
         screen.getAllByRole("link", { name: "Entender o serviço" }),
       ).toHaveLength(3);
+      expect(screen.getAllByText("Mensagem simulada")).toHaveLength(3);
+      expect(screen.getByText(/Meu notebook apagou do nada/)).toBeVisible();
+      expect(screen.getByText(/Meu PC demora para ligar/)).toBeVisible();
+      expect(
+        screen.getByText(/A internet cai quando vou para o quarto/),
+      ).toBeVisible();
+      expect(screen.getAllByText("O que seria avaliado")).toHaveLength(3);
       expect(
         container.querySelectorAll("blockquote, svg.lucide-star"),
       ).toHaveLength(0);

@@ -154,28 +154,35 @@ export function SocialProof({
             O atendimento na prática
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Entenda como a triagem ajuda a definir o próximo passo. Estes são
-            exemplos de situações, não relatos de serviços já realizados.
+            Veja como uma conversa de atendimento pode começar e quais pontos
+            seriam avaliados. As mensagens abaixo são simuladas, não relatos de
+            serviços já realizados.
           </p>
         </header>
         <ul className="grid gap-3 sm:grid-cols-3" role="list">
           {[
             {
               problem: "Notebook que não liga",
+              message:
+                "Meu notebook apagou do nada. Liguei no carregador e não dá sinal. Tenho arquivos do trabalho nele, dá para avaliar sem apagar nada?",
               next: "Identificar os sintomas e avaliar alimentação, carregador e equipamento antes de definir o reparo.",
               href: "/servicos/manutencao-de-notebook",
             },
             {
               problem: "Computador muito lento",
+              message:
+                "Meu PC demora para ligar e trava até para abrir o navegador. Queria saber o que compensa fazer antes de gastar com outro computador.",
               next: "Entender as tarefas, investigar armazenamento e memória e orientar opções compatíveis.",
               href: "/servicos/manutencao-de-computador",
             },
             {
               problem: "Wi-Fi instável",
+              message:
+                "A internet cai quando vou para o quarto. No celular e no notebook acontece a mesma coisa. Será que é o roteador ou o sinal?",
               next: "Investigar se a dificuldade está no dispositivo, sinal ou rede antes de indicar uma intervenção.",
               href: "/servicos/redes-e-wifi",
             },
-          ].map(({ problem, next, href }) => (
+          ].map(({ problem, message, next, href }) => (
             <li
               key={href}
               className="rounded-lg border border-border bg-background p-4"
@@ -183,7 +190,18 @@ export function SocialProof({
               <h3 className="font-heading font-semibold text-foreground">
                 {problem}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <div className="mt-3 rounded-lg border border-border bg-card px-3 py-2.5">
+                <p className="text-xs font-semibold text-muted-foreground">
+                  Mensagem simulada
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-foreground">
+                  “{message}”
+                </p>
+              </div>
+              <p className="mt-3 text-xs font-semibold text-foreground">
+                O que seria avaliado
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {next}
               </p>
               <a
