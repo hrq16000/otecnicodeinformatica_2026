@@ -34,12 +34,12 @@ if [[ "$copy" == "$workspace/"* ]] ||
   echo "::notice::Isolamento indisponível no orçamento de cópia; execução sequencial."
   # Cleanup the incomplete copy before validators scan the workspace.
   rm -rf -- "$copy"
-  npm run verify -- --skip=test || verify_status=$?
+  npm run verify -- --skip=test --continue || verify_status=$?
   npm run deploy:check || deploy_status=$?
 else
   echo "::notice::verify e deploy:check em diretórios independentes."
   # setsid gives cancellation a process group, including npm descendants.
-  setsid bash -c 'cd "$1"; exec npm run verify -- --skip=test' _ "$copy" \
+  setsid bash -c 'cd "$1"; exec npm run verify -- --skip=test --continue' _ "$copy" \
     >"$verify_log" 2>&1 &
   verify_pid=$!
   npm run deploy:check || deploy_status=$?
