@@ -13,6 +13,9 @@ Código: OTI-FILA-ZERO-F4-R1-20261204. PR #655. Branch `fix/fila-zero-f4-seo-edi
 - #518: smoke/coverage usam fonte canônica no SSR remoto e manifesto legado só para servidor legado; redirects 301/308 devem ser de salto único, mesma origem, sem query/hash. Rank e relatório 3C distinguem indisponibilidade GSC (UNKNOWN/PARTIAL) dos problemas HTTP. Baseline não sobrescrito quando GSC indisponível; nenhuma medição de produção fabricada. Health-check e execução semanal ainda precisam comprovação.
 - #361: incorpora delta ancestral de #362; não reaplicar. Verificação de paridade e duplicidade ainda depende dos gates.
 - #209: missão histórica de #210 recuperada em `docs/missao-descoberta-google-ia.md`; métricas antigas explicitamente históricas.
+- #397: recuperada a revisão focal de #398 (PR não ancestral): Windows 11, suporte Windows 10, compatibilidade, backup/BitLocker e retorno. Seis fontes Microsoft registradas e cinco FAQs próprias. Continua noindex, sem novo owner/capa declarados, promoção pendente.
+- #104: revisão de métodos, recuperação e MFA da #352 (não ancestral) reconciliada com as quatro FAQs e fluxo oficial Google da #432 (ancestral). A quinta FAQ sobre SMS vem da #352; schema derivado do mesmo conteúdo visível, aprovação e data original preservadas.
+- #32: #33 não ancestral; pendente conciliar Markdown/schema do guia dinâmico e revisão de bateria com dados autorizados. Nenhuma migração nesta frente.
 - #49, #97, #397, #104 e #32: inventário atualizado em [FILA-ZERO-F4-R1-INVENTARIO.md](FILA-ZERO-F4-R1-INVENTARIO.md), próxima onda preservada sem promoção automática.
 
 ## Checklist para F1 e F5
@@ -24,4 +27,4 @@ Código: OTI-FILA-ZERO-F4-R1-20261204. PR #655. Branch `fix/fila-zero-f4-seo-edi
 
 ## Estado de validação
 
-Alterações por GitHub; execução pelo CI existente. Gates que não dispõem de job ou SSR real registrado permanecem **não homologados**. Sem deploy, DNS, Search Console ou indexação.
+Alterações por GitHub; execução pelo CI existente. Primeiro commit c2e07d82: unit 1271/1271 e integration 38/38 (run 47458613606); gates locais SSR aprovados (run 47458613652), sitemap gerado confirmou 409 URLs. Jobs restantes do primeiro CI cancelados quando novo HEAD foi enviado. As evidências desse checkpoint não equivalem à aprovação do HEAD final. Gates que não dispõem de job ou SSR real registrado permanecem **não homologados**. Sem deploy, DNS, Search Console ou indexação.

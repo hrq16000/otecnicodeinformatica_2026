@@ -25,15 +25,18 @@ describe("Recuperação da Conta Google no guia de 2FA", () => {
     expect(html).toContain("https://accounts.google.com/signin/recovery");
     expect(html).toContain("preserve essa sessão");
     expect(html).toContain("Não há garantia de recuperar o acesso");
+    expect(html).toContain("2FA combina dois fatores; MFA combina dois ou mais.");
+    expect(html).toContain("revise sessões e dispositivos");
     const google = getArticleSources(slug).filter(({ url }) => url.startsWith("https://support.google.com/"));
     expect(google).toHaveLength(4);
     for (const source of google) expect(html).toContain(source.url);
   });
 
-  it("gera quatro FAQs estruturadas a partir das respostas visíveis sem duplicar o bloco", () => {
+  it("gera cinco FAQs estruturadas, preserva as quatro de recuperação e não duplica o bloco", () => {
     const items = extractEmbeddedFaq(post.content);
     const article = renderToStaticMarkup(post.content);
-    expect(items).toHaveLength(4);
+    expect(items).toHaveLength(5);
+    expect(items.map((item) => item.q)).toContain("SMS é inútil como segundo fator?");
     expect(renderToStaticMarkup(<BlogPostFAQ slug={slug} category={post.category} embeddedItems={items} />)).toBe("");
     const schema = jsonLd.slot.mock.calls.at(-1)?.[1];
     expect(schema?.["@type"]).toBe("FAQPage");

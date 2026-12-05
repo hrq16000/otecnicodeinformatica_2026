@@ -6,8 +6,8 @@ Fonte: chaves superiores de `src/data/blogPostsContent.tsx` (180) e `src/data/bl
 
 Classificação de triagem: confirmação de política vigente não equivale a revisão factual nova. Os rótulos de candidatos são hipóteses de trabalho, não decisões de redirect/remoção. Nenhum slug, canonical ou política de indexabilidade alterado por este inventário. Não há novos candidatos a promoção comprovados nesta rodada; duplicidade conclusiva depende de revisão de conteúdo.
 
-- Qualificado — revisão recuperada: 5
-- Necessita revisão: 60
+- Qualificado — revisão recuperada: 6
+- Necessita revisão: 59
 - Qualificado (política vigente): 99
 - Candidato a consolidação: 14
 - Necessita reescrita: 6
@@ -33,7 +33,7 @@ Classificação de triagem: confirmação de política vigente não equivale a r
 | `como-clonar-hd-para-ssd` | index | Qualificado (política vigente) | Espelho de aprovação; revalidação editorial individual não executada |
 | `como-conectar-celular-tv` | noindex | Necessita revisão | Triagem conservadora — revisão factual, intenção e gate pendentes |
 | `como-conectar-wifi-tv-nao-conecta` | index | Qualificado (política vigente) | Espelho de aprovação; revalidação editorial individual não executada |
-| `como-configurar-2fa-em-tudo` | index | Necessita revisão | #104: MFA, recuperação e FAQ; indexabilidade vigente preservada |
+| `como-configurar-2fa-em-tudo` | index | Qualificado — revisão recuperada | #352 + #432: métodos, recuperação, cinco FAQs visíveis; CI atual pendente |
 | `como-configurar-active-directory` | index | Qualificado (política vigente) | Espelho de aprovação; revalidação editorial individual não executada |
 | `como-configurar-backup-automatizado` | noindex | Necessita revisão | Triagem conservadora — revisão factual, intenção e gate pendentes |
 | `como-configurar-bios-uefi-corretamente` | index | Qualificado (política vigente) | Espelho de aprovação; revalidação editorial individual não executada |
@@ -200,15 +200,15 @@ Classificação de triagem: confirmação de política vigente não equivale a r
 | `wifi-lento-como-melhorar` | noindex | Candidato a consolidação | Comparar intenção com /blog/como-melhorar-sinal-wifi-em-casa; não redirecionar sem prova |
 | `windows-11-atualizacao-kb5074105-novidades` | noindex | Necessita revisão | Triagem conservadora — revisão factual, intenção e gate pendentes |
 | `windows-11-lento-como-resolver` | index | Qualificado (política vigente) | Espelho de aprovação; revalidação editorial individual não executada |
-| `windows-11-vale-a-pena-atualizar` | noindex | Necessita revisão | #397: suporte Windows 10, compatibilidade e backup; permanece noindex |
+| `windows-11-vale-a-pena-atualizar` | noindex | Necessita revisão | #398: revisão material e seis fontes recuperadas, cinco FAQs; capa/owner e gates de promoção pendentes |
 | `windows-reparo-automatico-em-loop` | index | Qualificado (política vigente) | Espelho de aprovação; revalidação editorial individual não executada |
 | `windows-update-nao-funciona-o-que-verificar` | index | Qualificado (política vigente) | Espelho de aprovação; revalidação editorial individual não executada |
 | `windows-update-travado-desfazendo-alteracoes` | index | Qualificado (política vigente) | Espelho de aprovação; revalidação editorial individual não executada |
 
 ## Próxima onda controlada
 
-1. #397: decisão Windows 11 (suporte Windows 10, compatibilidade, backup); sem promoção prévia.
-2. #104: MFA/2FA e plano de recuperação; revisar fontes NIST/CISA, FAQ visível.
+1. #397: revisão de Windows 11 recuperada de #398; manter noindex até proveniência, aprovação e gates completos.
+2. #104: revisão MFA de #352 conciliada com a recuperação Google #432 (ancestral); validar a paridade de cinco FAQs após integração.
 3. #97: cron, Bash, Netplan e monitoramento Linux; revisão técnica e reescrita autônoma, não template.
 4. Backup e recuperação: comparar owners e evitar duplicações; priorizar segurança dos dados.
 5. #32: guia dinâmico de bateria e dados estruturados; não contabilizado no estoque estático; revisão segura e paridade SSR.
