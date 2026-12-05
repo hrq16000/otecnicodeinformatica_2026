@@ -47,3 +47,7 @@ Recomendação conservadora: quatro issues podem sair do residual **funcional** 
 - **Build base reprovado**, [145559538065](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47483254194/job/145559538065): gate de configuração Supabase `VITE_SUPABASE_URL_MISSING`. Security e recurring também não verdes. Não contornar, não mexer no ambiente; F1. Os gates curados/congelamento permanecem sob decisão F4/proprietário.
 
 Handoff F1: integrar unicamente estes hunks após conferência do CI do SHA R7; atualizar matriz central com os requisitos e ressalvas acima. Preservar LP4–LP7, Home, catálogo, SSR, R6, LCP/CLS, política comercial, contratos de triagem, regras e histórico. Não há outra funcionalidade F3 recuperável comprovada nos itens examinados além das correções focais descritas. Nenhum merge na main, publicação, deploy, operação externa, ativação, SQL remoto ou alteração de workflows.
+
+## Reconciliação seletiva R8 F1 — #668
+
+O delta `101b9737a61fe7f9770793785f5acd2b38eff708` é não ancestral por deliberada seleção. R7 já corrige readiness real desktop/mobile e preserva ativação por teclado; a prova focal integrada 47488730647 e o CI final 47491391166 aprovaram o contrato. Aproveitadas somente as asserções adicionais de estado fechado e foco do link, mantendo todas as asserções e teclado da candidata; não reintroduzir networkidle nem sobrescrever a prova integrada. A nova prova pertence à bateria do SHA consolidado R8.

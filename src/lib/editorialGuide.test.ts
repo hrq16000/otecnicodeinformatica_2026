@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { extractGuideFaq, guideIsComplete, safeGuideUrl } from "./editorialGuide";
 
@@ -20,5 +21,28 @@ describe("editorialGuide", () => {
     ]);
     expect(extractGuideFaq("## Perguntas frequentes\n### Duplicada\nOk\n### Duplicada\nOutra")).toEqual([]);
     expect(extractGuideFaq("## Perguntas frequentes\n### Q\n<script>foo</script>")).toEqual([]);
+  });
+});
+
+describe("recovered battery guide SQL (issue #32)", () => {
+  const migration = readFileSync(
+    new URL("../../supabase/migrations/20261205090000_refina_guia_bateria.sql", import.meta.url),
+    "utf8",
+  );
+  const markdown = migration.match(/\$conteudo\$([\s\S]*?)\$conteudo\$/)?.[1] ?? "";
+  it("preserves the original row guard, slug and publication/indexing flags", () => {
+    expect(migration).toMatch(/WHERE slug = 'bateria-do-notebook-dura-pouco'\s+AND titulo = 'Bateria do notebook dura pouco: desgaste, configuração ou defeito\?'\s+AND updated_at = created_at;/);
+    const updatedColumns = migration.match(/\nSET\s+([\s\S]*?)\nWHERE /)?.[1] ?? "";
+    expect(updatedColumns).toContain("conteudo = $conteudo$");
+    expect(updatedColumns).not.toMatch(/^\s*(?:slug|publicado|indexavel|tipo|id|created_at)\s*=/m);
+  });
+  it("has five visible FAQs and the safety guidance before the diagnostic", () => {
+    expect(markdown).toContain("powercfg /batteryreport");
+    expect(markdown).toContain("não existe um percentual universal");
+    expect(markdown).toContain("interrompa o uso");
+    expect(markdown.indexOf("Antes de testar")).toBeLessThan(markdown.indexOf("Gere o relatório"));
+    expect(extractGuideFaq(markdown)).toHaveLength(5);
+    expect(markdown).toContain("https://support.microsoft.com/");
+    expect(markdown).toContain("https://learn.microsoft.com/");
   });
 });

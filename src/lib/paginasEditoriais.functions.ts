@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { resolvePublicSupabaseConfig } from "@/integrations/supabase/publicConfig";
 
 export type PaginaEditorial = {
   id: string;
@@ -21,9 +22,19 @@ const CAMPOS =
 
 /** Cliente publicável somente-leitura (RLS anon: apenas páginas publicadas). */
 function clientePublico() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  const url = process.env["SUPABASE_URL"];
-  if (!key || !url) throw new Error("Conteúdo editorial indisponível");
+  // The server-side read boundary is public-only and project-bound, just
+  // like the lazy browser facade. Do not initialize a client for invalid env.
+  let config: ReturnType<typeof resolvePublicSupabaseConfig>;
+  try {
+    config = resolvePublicSupabaseConfig(
+      process.env["SUPABASE_URL"],
+      process.env["SUPABASE_PUBLISHABLE_KEY"],
+    );
+  } catch {
+    throw new Error("Conteúdo editorial indisponível");
+  }
+  if (!config) throw new Error("Conteúdo editorial indisponível");
+  const { url, key } = config;
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {

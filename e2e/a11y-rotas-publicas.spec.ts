@@ -311,6 +311,7 @@ for (const width of [390, 1440]) {
       const problems = navigation.getByRole("button", { name: "Problemas", exact: true });
       // The global hydration marker does not prove the local menu committed.
       await expect(problems).toBeEnabled();
+      await expect(problems).toHaveAttribute("aria-expanded", "false");
       await problems.focus();
       await page.keyboard.press("Enter");
       await expect(problems).toHaveAttribute("aria-expanded", "true");
@@ -318,6 +319,7 @@ for (const width of [390, 1440]) {
     } else {
       const toggle = page.locator('button[aria-controls="site-menu"]');
       await expect(toggle).toBeEnabled();
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
       await toggle.click();
       await expect(toggle).toHaveAttribute("aria-expanded", "true");
       const menu = page.locator("#site-menu");
@@ -326,6 +328,7 @@ for (const width of [390, 1440]) {
     }
     await expect(cta).toHaveAttribute("href", "/#diagnostico-ia");
     await cta.focus();
+    await expect(cta).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/#diagnostico-ia$/);
     await expect(page.locator("#diagnostico-ia")).toBeInViewport();
