@@ -27,67 +27,67 @@ export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
     proximoPasso: { rotulo: "Teste de restauração de backup", to: "/blog/como-testar-restauracao-de-backup", contexto: "Verifique se as cópias permitem restaurar os arquivos." },
   },
   "como-fazer-manutencao-impressora": {
-    temaId: "manutencao-preventiva",
-    porQue: "Aprenda a identificar falhas de alimentação de papel, manchas, linhas e qualidade de impressão, distinguindo cuidados em impressoras jato de tinta e laser.",
-    proximoPasso: {
-      rotulo: "como instalar impressora windows passo a passo",
-      to: "/blog/como-instalar-impressora-windows-passo-a-passo",
-      contexto: "Revise o procedimento relacionado para complementar a decisão.",
-    },
+    "temaId": "manutencao-preventiva",
+    "porQue": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios.",
+    "proximoPasso": {
+      "rotulo": "Instalação da impressora no Windows",
+      "to": "/blog/como-instalar-impressora-windows-passo-a-passo",
+      "contexto": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios."
+    }
   },
   "como-fazer-overclock-cpu-com-seguranca": {
-    temaId: "hardware-upgrades",
-    porQue: "Entenda quando overclock de CPU é suportado, o que medir primeiro, como interpretar temperatura e estabilidade e por que não existe ajuste universal de tensão.",
-    proximoPasso: {
-      rotulo: "como monitorar temperatura do computador",
-      to: "/blog/como-monitorar-temperatura-do-computador",
-      contexto: "Revise o procedimento relacionado para complementar a decisão.",
-    },
+    "temaId": "hardware-upgrades",
+    "porQue": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo.",
+    "proximoPasso": {
+      "rotulo": "Temperatura e sinais de limite",
+      "to": "/blog/como-monitorar-temperatura-do-computador",
+      "contexto": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo."
+    }
   },
   "como-instalar-windows-11-pc-antigo": {
-    temaId: "windows-inicializacao",
-    porQue: "Descubra se seu PC antigo pode receber Windows 11 por um caminho suportado, como avaliar TPM, processador, UEFI e as alternativas quando não atende aos requisitos.",
-    proximoPasso: {
-      rotulo: "como instalar windows 11 do zero",
-      to: "/blog/como-instalar-windows-11-do-zero",
-      contexto: "Revise o procedimento relacionado para complementar a decisão.",
-    },
+    "temaId": "windows-inicializacao",
+    "porQue": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada.",
+    "proximoPasso": {
+      "rotulo": "Windows 11: avaliar a migração",
+      "to": "/blog/windows-11-vale-a-pena-atualizar",
+      "contexto": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada."
+    }
   },
   "como-montar-pc-do-zero-guia-completo": {
-    temaId: "hardware-upgrades",
-    porQue: "Guia de montagem física de desktop: preparação da bancada, placa-mãe, processador, memória, armazenamento, alimentação, refrigeração e validação do primeiro POST.",
-    proximoPasso: {
-      rotulo: "como fazer upgrade ssd nvme",
-      to: "/blog/como-fazer-upgrade-ssd-nvme",
-      contexto: "Revise o procedimento relacionado para complementar a decisão.",
-    },
+    "temaId": "hardware-upgrades",
+    "porQue": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente.",
+    "proximoPasso": {
+      "rotulo": "Planejamento de configuração",
+      "to": "/blog/como-montar-pc-gamer-2026",
+      "contexto": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente."
+    }
   },
   "como-montar-pc-gamer-2026": {
-    temaId: "decisoes-compra-reparo",
-    porQue: "Planeje o PC gamer pela resolução, jogos, taxa de quadros, compatibilidade de peças, consumo e margem de expansão, sem configuração universal nem preços inventados.",
-    proximoPasso: {
-      rotulo: "como fazer upgrade ssd nvme",
-      to: "/blog/como-fazer-upgrade-ssd-nvme",
-      contexto: "Revise o procedimento relacionado para complementar a decisão.",
-    },
+    "temaId": "hardware-upgrades",
+    "porQue": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial.",
+    "proximoPasso": {
+      "rotulo": "Montagem física e primeiro POST",
+      "to": "/blog/como-montar-pc-do-zero-guia-completo",
+      "contexto": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial."
+    }
   },
   "dicas-manter-notebook-funcionando-bem": {
-    temaId: "manutencao-preventiva",
-    porQue: "Rotina prática para preservar notebook, tela, bateria, conectores e ventilação, com sinais que exigem interromper o uso e procurar assistência.",
-    proximoPasso: {
-      rotulo: "como monitorar temperatura do computador",
-      to: "/blog/como-monitorar-temperatura-do-computador",
-      contexto: "Revise o procedimento relacionado para complementar a decisão.",
-    },
+    "temaId": "manutencao-preventiva",
+    "porQue": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega.",
+    "proximoPasso": {
+      "rotulo": "Limpeza interna do notebook",
+      "to": "/blog/como-limpar-notebook-por-dentro",
+      "contexto": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega."
+    }
   },
   "manutencao-preventiva-computador-guia": {
-    temaId: "manutencao-preventiva",
-    porQue: "Checklist de manutenção preventiva de PC de mesa: ventilação, conexões, armazenamento, atualizações, registro de sintomas e limites da limpeza doméstica.",
-    proximoPasso: {
-      rotulo: "como monitorar temperatura do computador",
-      to: "/blog/como-monitorar-temperatura-do-computador",
-      contexto: "Revise o procedimento relacionado para complementar a decisão.",
-    },
+    "temaId": "manutencao-preventiva",
+    "porQue": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso.",
+    "proximoPasso": {
+      "rotulo": "Monitoramento térmico",
+      "to": "/blog/como-monitorar-temperatura-do-computador",
+      "contexto": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso."
+    }
   },
   "phishing-como-identificar-golpes": {
     temaId: "seguranca-privacidade",

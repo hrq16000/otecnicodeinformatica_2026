@@ -58,6 +58,10 @@ export interface ArticleSourceManifest {
 // Domínios permitidos para fontes primárias/oficiais. Qualquer URL fora
 // desta lista é rejeitada pelo gate a menos que reclassificada.
 export const ALLOWED_SOURCE_HOSTS = [
+  "www.seagate.com",
+  "www.amd.com",
+  "br.msi.com",
+  "download-2.msi.com",
   "www.gnu.org",
   "httpd.apache.org",
   "nginx.org",
@@ -279,12 +283,12 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
   },
   "r7-f2-dicas-manter-notebook-funcionando-bem-2": {
     id: "r7-f2-dicas-manter-notebook-funcionando-bem-2",
-    title: "Dell — como lidar com baterias de íons de lítio inchadas",
+    title: "Dell — manual de serviço: bateria de lítio inchada",
     publisher: "Dell",
-    url: "https://dl.dell.com/manuals/common/Swollen_Battery_TechSheet.PDF",
+    url: "https://www.dell.com/support/manuals/en-uk/inspiron-15-5591-2-in-1-laptop/inspiron-5591-2n1-service-manual/handling-swollen-lithium-ion-batteries?guid=guid-e3342b2e-3097-42e7-a605-284fd4d652a4&lang=en-us",
     accessedAt: "2026-12-05",
     sourceType: "official",
-    supports: ["como lidar com baterias de íons de lítio inchadas"],
+    supports: ["Interromper uso diante de bateria inchada e não pressionar, perfurar ou tentar liberar o pack preso; procurar suporte."],
   },
   "r7-f2-dicas-manter-notebook-funcionando-bem-3": {
     id: "r7-f2-dicas-manter-notebook-funcionando-bem-3",

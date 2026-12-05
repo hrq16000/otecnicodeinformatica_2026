@@ -1567,15 +1567,16 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não. Pode alterar o fluxo de ar em alguns modelos, mas não resolve ventoinha defeituosa, obstrução interna ou montagem inadequada do dissipador.</p>
         <h3>Caiu líquido, mas ainda funciona. Posso testar?</h3>
         <p>Não insista. Desligue, desconecte a alimentação se for seguro, não carregue e não use calor para secar. A ausência de falha imediata não exclui dano interno.</p>
-        <p>Crédito da fotografia de referência: Foto: Intel Free Press (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg" target="_blank" rel="noopener noreferrer">Intel Free Press (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.dell.com/support/kbdoc/en-us/000124304/notebook-best-practices-for-care-and-use" target="_blank" rel="noopener noreferrer">Dell — boas práticas de cuidado e limpeza de notebooks</a></li>
           <li><a href="https://dl.dell.com/manuals/common/Swollen_Battery_TechSheet.PDF" target="_blank" rel="noopener noreferrer">Dell — como lidar com baterias de íons de lítio inchadas</a></li>
+          <li><a href="https://www.dell.com/support/manuals/en-uk/inspiron-15-5591-2-in-1-laptop/inspiron-5591-2n1-service-manual/handling-swollen-lithium-ion-batteries?guid=guid-e3342b2e-3097-42e7-a605-284fd4d652a4&amp;lang=en-us" target="_blank" rel="noopener noreferrer">Dell — manual de serviço: orientações para bateria de lítio inchada</a></li>
           <li><a href="https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer" target="_blank" rel="noopener noreferrer">Dell — manutenção geral do computador</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/manutencao-de-notebook" className="text-accent">manutenção de notebooks</Link> para conhecer o escopo do atendimento.</p>
-        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -2169,7 +2170,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não. Limite-se à inspeção externa e ao fluxo de ar permitido pelo manual. O interior da fonte deve ser tratado por pessoal qualificado.</p>
         <h3>Manutenção preventiva melhora sempre a velocidade?</h3>
         <p>Não necessariamente. Pode preservar condições de funcionamento e evitar desperdício de recursos, mas uma CPU ou memória insuficiente para a carga necessária exige outra decisão.</p>
-        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg" target="_blank" rel="noopener noreferrer">Darkone (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer" target="_blank" rel="noopener noreferrer">Dell — limpeza e manutenção de computadores</a></li>
@@ -2177,7 +2178,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — como melhorar o desempenho do PC</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computadores</Link> para conhecer o escopo do atendimento.</p>
-        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -2348,7 +2349,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não faça isso sem conhecer o esquema de partições, o modo de instalação e a recuperação do dispositivo. Um sistema que iniciava pode deixar de iniciar após essa alteração.</p>
         <h3>Comprar um SSD resolve o bloqueio?</h3>
         <p>Só resolve limitações associadas ao armazenamento ou ao desempenho. Não altera a geração da CPU nem adiciona automaticamente TPM 2.0 ou suporte de firmware.</p>
-        <p>Crédito da fotografia de referência: Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Usb_flash_drive_on_a_laptop_closeup.jpg" target="_blank" rel="noopener noreferrer">Shixart1985 (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/en-gb/windows/experience/compatibility/windows-11-system-requirements" target="_blank" rel="noopener noreferrer">Microsoft — requisitos do Windows 11</a></li>
@@ -2357,7 +2358,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025" target="_blank" rel="noopener noreferrer">Microsoft — fim do suporte ao Windows 10</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/formatacao" className="text-accent">formatação e instalação de sistemas</Link> para conhecer o escopo do atendimento.</p>
-        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link> e <Link to="/blog/windows-11-vale-a-pena-atualizar" className="text-accent">Windows 11: avaliar a migração</Link>.</p>
       </>
     ),
   },
@@ -2522,6 +2523,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
 
         <h2>Decisão final</h2>
         <p>Atualize com uma lista de condições verificadas, não por pressão do instalador ou promessa comercial. Se a decisão depender de firmware, compatibilidade ou recuperação que você não consegue confirmar, reúna as evidências para um <Link to="/diagnostico-tecnico">diagnóstico técnico</Link>. Nenhum atendimento elimina todo risco; preservar dados e definir limites continua sendo parte do processo.</p>
+        <p>Se a dúvida é sobre bloqueios de processador, TPM e UEFI em um equipamento já antigo, consulte <Link to="/blog/como-instalar-windows-11-pc-antigo">como identificar a elegibilidade oficial antes de instalar o Windows 11 em PC antigo</Link>. Esse roteiro é voltado ao motivo técnico da incompatibilidade, não à recomendação geral de migração.</p>
+
         <EditorialReferences slug="windows-11-vale-a-pena-atualizar" />
       </>
     ),
@@ -3499,6 +3502,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
 
         <h2>Resumo prático</h2>
         <p>Poeira compactada nas aletas é a causa mais comum de aquecimento em notebook com alguns anos de uso, e a limpeza interna bem feita devolve o comportamento original do aparelho. Ela não corrige ventoinha gasta, projeto térmico limitado nem lentidão de origem lógica. Antes de abrir, confirme que o sintoma é realmente térmico; ao abrir, corte a energia da bateria e trate parafuso, trava plástica e conector com o cuidado que eles exigem.</p>
+        <p>Para prevenir danos entre intervenções internas, veja <Link to="/blog/dicas-manter-notebook-funcionando-bem">cuidados cotidianos com bateria, transporte e ventilação do notebook</Link>. Limpeza interna e conservação diária são tarefas diferentes.</p>
+
       </>
     ),
   },
@@ -3916,14 +3921,14 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não no primeiro teste. Valide o conjunto em padrão antes de alterar frequência, tensão ou perfis de memória.</p>
         <h3>Quando interromper?</h3>
         <p>Cheiro de queimado, fumaça, faísca, conector derretendo, ventoinha travada ou temperatura anormal exigem interrupção. Não tente ligar repetidamente para descobrir a causa.</p>
-        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg" target="_blank" rel="noopener noreferrer">Darkone (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — guia de montagem e componentes</a></li>
           <li><a href="https://www.dell.com/support/kbdoc/en-kz/000137973/safety-precautions-when-working-with-electrical-equipment" target="_blank" rel="noopener noreferrer">Dell — segurança elétrica e descarga eletrostática</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/montagem-de-pc" className="text-accent">montagem de PCs</Link> para conhecer o escopo do atendimento.</p>
-        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link> e <Link to="/blog/como-montar-pc-gamer-2026" className="text-accent">Planejamento de configuração</Link>.</p>
       </>
     ),
   },
@@ -4331,7 +4336,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Somente se o manual daquele modelo indicar produto, concentração e procedimento. Solventes inadequados podem alterar a superfície.</p>
         <h3>A impressora diz offline; precisa de limpeza?</h3>
         <p>Não é indicação suficiente. O estado offline envolve comunicação ou configuração. Veja <Link to="/problemas/impressora-nao-imprime" className="text-accent">o que verificar quando a impressora não imprime</Link>.</p>
-        <p>Crédito da fotografia de referência: Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg" target="_blank" rel="noopener noreferrer">Somebody in the WWW (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.hp.com/us-en/document/ish_4513541-4038068-16" target="_blank" rel="noopener noreferrer">HP — problemas de qualidade e limpeza do cabeçote (Smart Tank)</a></li>
@@ -4339,7 +4344,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.hp.com/br-pt/document/ish_14746154-14746200-16?fallbackLocale=us-en&amp;validated=true" target="_blank" rel="noopener noreferrer">HP — impressora não imprime e recursos de diagnóstico</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/conserto-impressora-curitiba" className="text-accent">atendimento para impressoras mediante avaliação</Link> para conhecer o escopo do atendimento.</p>
-        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -5008,6 +5013,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
         <h2>Próximos passos relacionados</h2>
         <p>Para verificar se a lentidão realmente vem do armazenamento, use o <Link to="/diagnostico-tecnico">diagnóstico técnico</Link>. Se o plano já estiver definido, veja <Link to="/servicos/upgrade-ssd-ram">instalação de SSD e upgrade de memória</Link>. Para migrar um sistema existente, o guia de <Link to="/blog/como-clonar-hd-para-ssd">clonagem de HD para SSD</Link> complementa esta decisão; para instalação nova do sistema, consulte <Link to="/servicos/formatacao">formatação e instalação</Link>.</p>
+        <p>Se você está construindo um computador novo, confirme o armazenamento junto aos demais componentes no <Link to="/blog/como-montar-pc-gamer-2026">planejamento de configuração gamer</Link>. A instalação física e os testes iniciais estão no <Link to="/blog/como-montar-pc-do-zero-guia-completo">roteiro de montagem e primeiro POST</Link>.</p>
+
       </>
     ),
   },
@@ -5462,7 +5469,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não. Firmware, placa, refrigeração e variação física dos componentes podem mudar o comportamento.</p>
         <h3>O que fazer se a máquina ficar lenta mesmo com overclock?</h3>
         <p>Retorne ao padrão conforme o manual e meça o trabalho real. Veja <Link to="/blog/memoria-ram-insuficiente-sintomas" className="text-accent">como investigar pressão de memória</Link> e <Link to="/blog/como-montar-pc-gamer-2026" className="text-accent">como planejar uma configuração gamer</Link> antes de propor outra alteração.</p>
-        <p>Crédito da fotografia de referência: Foto: Siarhei Besarab (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg" target="_blank" rel="noopener noreferrer">Siarhei Besarab (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.intel.com/content/www/us/en/support/articles/000097808/processors/intel-core-processors.html" target="_blank" rel="noopener noreferrer">Intel — requisitos de hardware para overclock</a></li>
@@ -5470,7 +5477,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://www.intel.com/content/www/us/en/support/articles/000094219/processors.html" target="_blank" rel="noopener noreferrer">Intel — efeitos de alteração de frequência ou tensão e garantia</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/upgrade-ssd-ram" className="text-accent">avaliação de hardware e upgrades</Link> para conhecer o escopo do atendimento.</p>
-        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -5508,7 +5515,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Sim, se placa-mãe, gabinete, fonte e conectores atenderem ao modelo futuro que pretende usar. A compatibilidade não pode ser prometida sem conhecê-lo.</p>
         <h3>Preciso de refrigeração líquida?</h3>
         <p>Não necessariamente. Compare o calor do processador, espaço, ruído e manutenção. Um bom cooler a ar pode atender diversas configurações; siga a especificação da plataforma.</p>
-        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg" target="_blank" rel="noopener noreferrer">Darkone (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/gaming-cpu.html" target="_blank" rel="noopener noreferrer">Intel — como escolher processador para jogos</a></li>
@@ -5516,7 +5523,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-prebuilt-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — critérios para computador gamer pré-montado</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/montagem-de-pc" className="text-accent">montagem de computadores, inclusive gamer</Link> para conhecer o escopo do atendimento.</p>
-        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -7805,6 +7812,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
         <h2>Resumo prático</h2>
         <p>Impressora em rede não some por defeito: some porque o endereço dela mudou. Conecte o aparelho à rede primeiro, imprima a página de configuração, reserve o endereço no roteador, instale o driver oficial e adicione a impressora pelo endereço em cada computador. Se mesmo assim ela não aparece, verifique faixas de Wi-Fi diferentes, rede de visitantes, isolamento de clientes e fila travada — nessa ordem.</p>
+        <p>Quando o dispositivo recebe o trabalho mas imprime com manchas, linhas falhadas ou atolamento, a investigação passa à <Link to="/blog/como-fazer-manutencao-impressora">manutenção física e qualidade de impressão</Link>; reinstalar o driver não resolve todo defeito mecânico.</p>
+
       </>
     ),
   },
@@ -12960,6 +12969,8 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a limpeza não reduzir a temperatura, quando a ventoinha precisar ser substituída, quando houver suspeita de dissipador mal fixado após um reparo anterior ou quando o desligamento por calor já estiver interrompendo o trabalho. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>, e o serviço correspondente em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
+        <p>A leitura de temperatura pode integrar a <Link to="/blog/manutencao-preventiva-computador-guia">rotina preventiva do desktop</Link>. Antes de alterar parâmetros além da especificação, entenda <Link to="/blog/como-fazer-overclock-cpu-com-seguranca">compatibilidade e riscos do overclock da CPU</Link>.</p>
+
         <EditorialReferences slug="como-monitorar-temperatura-do-computador" />
       </>
     ),
