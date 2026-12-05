@@ -125,7 +125,7 @@ export const PageHero = ({ title, subtitle, ctaText = "Chame no WhatsApp", whats
       </div>
 
       <div className="absolute bottom-0 left-0 right-0">
-        <svg aria-hidden="true" viewBox="0 0 1440 60" fill="none" className="w-full" preserveAspectRatio="none">
+        <svg aria-hidden="true" width={1440} height={60} viewBox="0 0 1440 60" fill="none" className="block h-auto w-full" preserveAspectRatio="none">
           <path d="M0 60L48 52C96 44 192 28 288 22C384 16 480 20 576 28C672 36 768 48 864 50C960 52 1056 44 1152 36C1248 28 1344 20 1392 16L1440 12V60H0Z" className="fill-background" />
         </svg>
       </div>

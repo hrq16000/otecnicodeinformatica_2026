@@ -187,6 +187,7 @@ for (const rota of rotasComLoading) {
         const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
         return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
       });
+      console.log(`[visual-cls] ${rota.path} 1280px loading: ${cls}`);
       expect(cls, `CLS na troca esqueleto → conteúdo em ${rota.path}: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
     });
   });
@@ -372,4 +373,63 @@ test.describe("Campaign SSR without JavaScript", () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
     });
   }
+});
+
+
+/**
+ * R3 — real SSR/slow hydration geometry at the three target viewports.
+ * Delay the same real page modules as the original gate, without stubbing
+ * responses, hiding elements, adjusting CLS_MAX or waiting away shifts.
+ */
+for (const width of widths) {
+  for (const path of ["/blog", "/servicos"]) {
+    test(`R3: ${path} preserves initial geometry at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await observarLayoutShift(page);
+      await page.route(/\/src\/pages\/|\/assets\/.*\.js|\/rest\/v1\//, async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        await route.continue();
+      });
+      const response = await page.goto(`${path}?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3`, { waitUntil: "commit" });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("h1").first()).toBeVisible({ timeout: 20000 });
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth))
+        .toBeLessThanOrEqual(width + 1);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      console.log(`[visual-cls] ${path} ${width}px loading: ${cls}`);
+      expect(cls, `CLS ${path} at ${width}px: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
+    });
+  }
+}
+
+test.describe("R3 — editorial and catalogue SSR without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("Blog includes its final masthead geometry in the document CSS", async ({ page }) => {
+    await page.goto("/blog?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3");
+    await expect(page.locator(".f5-editorial-masthead-inner")).toBeVisible();
+    const headingStyle = await page.locator(".f5-editorial-masthead h1").evaluate((el) => {
+      const style = getComputedStyle(el);
+      return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+    });
+    expect(headingStyle).toBeCloseTo(1.13, 2);
+    await expect(page.locator(".f5-editorial-masthead svg").last()).toHaveAttribute("height", "60");
+  });
+
+  test("Services reserves the real catalogue and FAQ controls before hydration", async ({ page }) => {
+    await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3");
+    const controls = page.locator(".oti-catalog__controls").first();
+    await expect(controls).toBeVisible();
+    await expect(controls).toHaveCSS("display", "grid");
+    await expect(controls.locator("select").first()).toBeDisabled();
+    await expect(page.locator("#servicos-faq-busca")).toBeVisible();
+    await expect(page.locator("#servicos-faq-busca")).toBeDisabled();
+    await expect(page.locator("[data-service-id]").first()).toBeVisible();
+  });
 });

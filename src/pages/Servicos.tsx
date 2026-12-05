@@ -131,9 +131,9 @@ function ServiceFaq({ hydrated, query, setQuery, filteredQuery, count, accordion
 }) {
   return (
     <div data-oti-catalog data-accordion={accordion} className="oti-catalog--integrated">
-      <div className="oti-catalog__controls" hidden={!hydrated}>
+      <div className="oti-catalog__controls">
         <label htmlFor="servicos-faq-busca">Buscar nas perguntas frequentes</label>
-        <input id="servicos-faq-busca" type="search" autoComplete="off" maxLength={160}
+        <input id="servicos-faq-busca" disabled={!hydrated} type="search" autoComplete="off" maxLength={160}
           placeholder="Ex.: backup, garantia ou Wi-Fi" aria-controls="servicos-faq-lista"
           value={query} onChange={(event) => setQuery(event.target.value)} />
         <p role="status" className="oti-catalog__results">{count ? count + (count === 1 ? " pergunta encontrada." : " perguntas encontradas.") : "Nenhuma pergunta encontrada. Tente outro termo."}</p>
@@ -289,9 +289,9 @@ const Servicos = () => {
             .
           </p>
           <div data-oti-catalog className="oti-catalog--integrated">
-            <div className="oti-catalog__controls" hidden={!hydrated}>
+            <div className="oti-catalog__controls">
               <label htmlFor="servicos-categoria">Filtrar por categoria</label>
-              <select id="servicos-categoria" aria-controls="servicos-lista" value={category} onChange={(event) => setCategory(event.target.value)}>
+              <select id="servicos-categoria" disabled={!hydrated} aria-controls="servicos-lista" value={category} onChange={(event) => setCategory(event.target.value)}>
                 <option value="">Todas as categorias</option>
                 {CATEGORIES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
               </select>
