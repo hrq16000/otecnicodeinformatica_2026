@@ -1,9 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { HeroTriagem, HomeHeroDiscovery } from "@/components/home/HeroTriagem";
-import { HomeBackToTop } from "@/components/home/HomeBackToTop";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
 import { HomeTrustStrip } from "@/components/home/HomeTrustAndKnowledge";
@@ -13,14 +12,31 @@ import "@/components/home/home-local-first.css";
 
 const Index = () => {
   const homeRef = useRef<HTMLDivElement>(null);
+  const [BackToTop, setBackToTop] = useState<ComponentType | null>(null);
   useEffect(() => {
+    let requested = false;
+    let active = true;
     const update = () => {
+      const y = window.scrollY;
       const root = homeRef.current;
-      if (root) root.dataset.homeScrolled = window.scrollY > 42 ? "1" : "0";
+      if (root) root.dataset.homeScrolled = y > 42 ? "1" : "0";
+      if (!requested && y > 600) {
+        requested = true;
+        // This optional control is not present above the fold. Request its
+        // module only once it can be used; a failed chunk must not break Home.
+        void import("@/components/home/HomeBackToTop")
+          .then(({ HomeBackToTop }) => {
+            if (active) setBackToTop(() => HomeBackToTop);
+          })
+          .catch(() => undefined);
+      }
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      active = false;
+      window.removeEventListener("scroll", update);
+    };
   }, []);
   useEffect(() => {
     const id = window.setTimeout(() => {
@@ -73,7 +89,7 @@ const Index = () => {
         </div>
       </main>
       <Footer />
-      <HomeBackToTop />
+      {BackToTop && <BackToTop />}
     </div>
   );
 };
