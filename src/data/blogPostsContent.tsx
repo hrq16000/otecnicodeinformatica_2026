@@ -152,167 +152,81 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "linux-vs-windows-diferencas-qual-escolher": {
-    title: "Linux vs Windows: Diferenças Reais e Qual Escolher em 2026",
-    excerpt: "Comparativo técnico completo entre Linux e Windows.",
+    title: "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
+    excerpt: "Compare distribuições Linux e Windows pela organização do sistema, instalação de programas, permissões, atualizações, suporte e compatibilidade; entenda quando WSL é suficiente.",
     date: "2026-04-13",
-    readTime: "14 min",
+    readTime: "6 min",
     category: "Linux",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
-        <p className="lead">A eterna batalha entre Linux e Windows não é sobre qual é "melhor" — é sobre <strong>qual é melhor para o seu caso</strong>. Neste comparativo técnico, analisamos desempenho, segurança, compatibilidade, custo e facilidade de uso para ajudá-lo a decidir.</p>
-
-        <h2>O Que é Linux, Afinal?</h2>
-        <p>Linux não é um sistema operacional único — é um <strong>kernel</strong> (núcleo) sobre o qual centenas de distribuições foram criadas. Ubuntu, Mint, Fedora, Debian, Arch — todas usam o kernel Linux, mas oferecem experiências diferentes. É como dizer que "Android é Linux" — tecnicamente correto, mas a experiência é completamente diferente de um desktop Ubuntu.</p>
-
-        <h2>Desempenho: Linux Leva Vantagem</h2>
-        <p>Em hardware idêntico, o Linux geralmente é mais rápido que o Windows. Motivos:</p>
+        <p className="lead">Linux e Windows podem atender a tarefas parecidas, mas organizam o sistema, programas, atualizações e suporte de maneiras diferentes. Linux é um kernel integrado com ferramentas e um ambiente de desktop em distribuições como Ubuntu, Mint e Fedora; Windows é um sistema distribuído pela Microsoft em versões e edições. A comparação aqui explica essas diferenças operacionais, não prescreve uma migração.</p>
+        <h2>O sistema que você administra</h2>
+        <p>No Windows, a edição, versão e compilação identificam parte do ambiente. Em Linux, além da distribuição e versão, convém saber qual ambiente gráfico e kernel usa. Duas distribuições podem executar aplicativos Linux semelhantes, mas usar interfaces, formatos de pacotes, calendários de atualização e políticas de suporte distintos. A escolha entre elas é tratada no <Link to="/blog/distribuicoes-linux-qual-melhor-para-voce">guia de distribuições Linux</Link>.</p>
+        <p>O Explorador do Windows costuma apresentar volumes com letras como C:; o Linux usa uma árvore de diretórios cujo início é a raiz (/), na qual volumes podem ser montados. A pasta pessoal e as permissões de arquivos existem nos dois ambientes. Mudar a forma de localizar um documento não torna os arquivos antigos incompatíveis: o formato do arquivo e o programa leitor importam separadamente.</p>
+        <h2>Como aplicativos chegam ao computador</h2>
+        <p>Windows oferece, conforme o aplicativo, instaladores tradicionais, Microsoft Store e outros mecanismos de distribuição. No Linux, um gerenciador de pacotes normalmente consulta repositórios da distribuição, com formatos associados a cada família; também existem alternativas como Flatpak. Consulte a documentação da distribuição, use fontes confiáveis e evite importar comandos de instalação de uma versão incompatível. Um arquivo .exe não se torna um aplicativo Linux nativo por estar copiado no disco.</p>
+        <p>Verifique quais programas precisam de versão exata, licença, extensões ou macros. Um editor de documentos alternativo pode abrir o formato e ainda alterar fontes, paginação ou recursos. Jogos podem depender de componentes adicionais e políticas anti-cheat. Não existe equivalência automática entre catálogos de software nem entre drivers. O fabricante do periférico deve confirmar suporte ao modelo, não apenas à marca.</p>
+        <h2>Atualizações, privilégios e segurança</h2>
+        <p>Windows Update administra atualizações do sistema e de componentes conforme a versão e configuração; programas de terceiros podem ter seu próprio atualizador. No Linux, a distribuição reúne atualizações de pacotes dos repositórios configurados. Nem todos os aplicativos instalados por outros mecanismos seguem o mesmo ciclo. Em ambos, confira a versão suportada, mantenha cópias dos dados e entenda como serão administradas as atualizações.</p>
+        <p>Use conta sem privilégios administrativos no cotidiano e autorize ações elevadas somente quando necessárias. No Windows há controle de elevação UAC; muitas distribuições Linux empregam sudo ou mecanismos gráficos equivalentes. Uma solicitação de senha não prova que o comando seja seguro. Nenhum sistema elimina phishing, arquivos maliciosos ou risco de software desatualizado.</p>
+        <h2>Suporte, custo e desempenho</h2>
+        <p>O preço da licença não é o custo total. Linux pode não exigir uma licença de desktop paga, mas migração, treinamento, suporte, aplicativos e manutenção continuam consumindo recursos. No Windows, verifique a licença e a edição adequadas. Reserve um horizonte de suporte para cada versão, sobretudo em uso profissional. O Ubuntu, por exemplo, publica um ciclo distinto para versões LTS e intermediárias; outras distribuições seguem políticas próprias.</p>
+        <p>O desempenho depende da tarefa, drivers, memória, aceleração gráfica e ambiente de desktop. Um sistema que consome pouca memória parado pode não melhorar videoconferências ou páginas pesadas. Para avaliar hardware limitado separadamente, veja <Link to="/blog/linux-para-pc-antigo-leve-rapido">Linux em computador antigo</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Preciso abandonar Windows para usar ferramentas Linux?</h3>
+        <p>Não necessariamente. O WSL permite executar ferramentas de distribuições Linux dentro do Windows compatível. Não equivale a validar a experiência de um Linux instalado diretamente no hardware.</p>
+        <h3>Linux é sempre mais seguro ou rápido?</h3>
+        <p>Não. Suporte, configuração, aplicativos e tarefas determinam os riscos e o desempenho.</p>
+        <h3>Como decido se vale migrar de sistema?</h3>
+        <p>Depois de entender diferenças, use <Link to="/blog/trocar-windows-por-linux-vale-a-pena">o roteiro de decisão e teste de migração</Link>, que trata dos programas e periféricos indispensáveis antes de alterar a instalação.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Notebook com a tela de bloqueio do Windows, fotografia contextual para comparação de sistemas; recorte editorial.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Menos processos em segundo plano</strong> — o Windows roda dezenas de serviços de telemetria, Cortana, indexação, etc.</li>
-          <li><strong>Menos consumo de RAM</strong> — Ubuntu com GNOME usa ~1.2 GB de RAM; Windows 11 usa ~3-4 GB em repouso</li>
-          <li><strong>Melhor gerenciamento de I/O</strong> — o sistema de arquivos ext4/btrfs é mais eficiente que NTFS para leitura/escrita intensiva</li>
-          <li><strong>Sem antivírus pesado</strong> — o modelo de segurança do Linux dispensa antivírus na maioria dos cenários</li>
+          <li><a href="https://learn.microsoft.com/pt-br/windows/wsl/about" target="_blank" rel="noopener noreferrer">Microsoft — WSL e integração com Windows</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/choose-distribution-path" target="_blank" rel="noopener noreferrer">Microsoft — Opções de distribuição de aplicativos Windows</a></li>
+          <li><a href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener noreferrer">Canonical — Ciclo de versões Ubuntu</a></li>
+          <li><a href="https://documentation.ubuntu.com/security/common-mistakes/deb-download-archive/" target="_blank" rel="noopener noreferrer">Canonical — Risco de pacotes DEB de fontes externas</a></li>
         </ul>
-        <p>Para PCs antigos, a diferença é brutal: um Celeron com 2 GB de RAM roda Lubuntu fluentemente, mas mal consegue iniciar o Windows 10.</p>
-
-        <h2>Segurança: Linux é Mais Seguro (Mas Não Invulnerável)</h2>
-        <p>O modelo de permissões do Linux é mais robusto por design:</p>
-        <ul>
-          <li>Usuário comum <strong>nunca tem acesso root</strong> por padrão</li>
-          <li>Instalação de software via repositórios oficiais verificados</li>
-          <li>Menos de 1% dos malwares no mundo são feitos para Linux desktop</li>
-          <li>Atualizações de segurança geralmente são mais rápidas no ecossistema open-source</li>
-        </ul>
-        <p>No entanto, servidores Linux são alvos frequentes. A segurança depende sempre de configuração adequada.</p>
-
-        <h2>Compatibilidade de Software</h2>
-        <p>Aqui o Windows ainda domina:</p>
-        <ul>
-          <li><strong>Jogos:</strong> Steam Proton melhorou muito, mas nem todos os títulos AAA rodam perfeitamente no Linux</li>
-          <li><strong>Adobe Suite:</strong> Photoshop, Premiere, Illustrator — não há versão nativa para Linux. Alternativas como GIMP e DaVinci Resolve existem, mas a curva de aprendizado é real</li>
-          <li><strong>Microsoft Office:</strong> LibreOffice é compatível, mas formatação avançada pode quebrar. Office 365 Web funciona em qualquer navegador</li>
-          <li><strong>Drivers:</strong> impressoras e periféricos nem sempre têm driver Linux. Antes de migrar, verifique compatibilidade</li>
-        </ul>
-
-        <h2>Custo: Linux é Gratuito</h2>
-        <p>Uma licença do Windows 11 Pro custa R$ 1.099 (preço oficial). O Linux é <strong>100% gratuito</strong> — sistema, atualizações e a maioria dos softwares. Para empresas com dezenas de máquinas, a economia é significativa.</p>
-
-        <h2>Facilidade de Uso em 2026</h2>
-        <p>O mito de que "Linux é difícil" está desatualizado. Distribuições como <strong>Linux Mint</strong> e <strong>Ubuntu</strong> oferecem experiência tão intuitiva quanto o Windows. A instalação leva 15 minutos, o gerenciador de software é uma "loja de apps" e a maioria das tarefas não exige terminal.</p>
-
-        <h2>Tabela Comparativa</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead><tr><th className="text-left p-2 border-b">Critério</th><th className="text-left p-2 border-b">Windows</th><th className="text-left p-2 border-b">Linux</th></tr></thead>
-            <tbody>
-              <tr><td className="p-2 border-b">Custo</td><td className="p-2 border-b">R$ 1.099+</td><td className="p-2 border-b">Gratuito</td></tr>
-              <tr><td className="p-2 border-b">Desempenho</td><td className="p-2 border-b">Bom</td><td className="p-2 border-b">Excelente</td></tr>
-              <tr><td className="p-2 border-b">Segurança</td><td className="p-2 border-b">Requer antivírus</td><td className="p-2 border-b">Nativo robusto</td></tr>
-              <tr><td className="p-2 border-b">Jogos</td><td className="p-2 border-b">Excelente</td><td className="p-2 border-b">Bom (Proton)</td></tr>
-              <tr><td className="p-2 border-b">Software profissional</td><td className="p-2 border-b">Excelente</td><td className="p-2 border-b">Limitado</td></tr>
-              <tr><td className="p-2 border-b">PC antigo</td><td className="p-2 border-b">Pesado</td><td className="p-2 border-b">Ideal</td></tr>
-              <tr><td className="p-2 border-b">Privacidade</td><td className="p-2 border-b">Telemetria ativa</td><td className="p-2 border-b">Total controle</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>Quando Usar Windows?</h2>
-        <ul>
-          <li>Jogos AAA com anti-cheat (Valorant, Fortnite)</li>
-          <li>Adobe Creative Suite</li>
-          <li>Softwares empresariais específicos (SAP, AutoCAD)</li>
-          <li>Usuários que não querem aprender nada novo</li>
-        </ul>
-
-        <h2>Quando Usar Linux?</h2>
-        <ul>
-          <li>Servidores e infraestrutura</li>
-          <li>Desenvolvimento e programação</li>
-          <li>PCs antigos que precisam "renascer"</li>
-          <li>Quem prioriza privacidade e controle total</li>
-          <li>Empresas que querem reduzir custos com licenças</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Quer Instalar Linux ou Dual Boot?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico configura Linux, dual boot ou migração completa no seu computador. Atendemos em Curitiba e região metropolitana.</p>
-        </div>
       </>
     ),
   },
   "distribuicoes-linux-qual-melhor-para-voce": {
-    title: "Distribuições Linux: Qual a Melhor Para Você?",
-    excerpt: "Comparativo entre as principais distros.",
+    title: "Distribuições Linux: como escolher pelo suporte, desktop e manutenção",
+    excerpt: "Compare Ubuntu, Mint, Debian, Fedora e Arch por ciclo de suporte, ambiente gráfico, pacotes e perfil de manutenção, sem ranking universal.",
     date: "2026-04-13",
-    readTime: "11 min",
+    readTime: "6 min",
     category: "Linux",
+    image: "/blog/como-instalar-windows-11-do-zero.jpg",
     content: (
       <>
-        <p className="lead">Existem centenas de distribuições Linux, mas <strong>5-6 dominam o mercado desktop</strong>. Cada uma tem um foco diferente. Veja qual combina com seu perfil.</p>
-
-        <h2>Ubuntu — O Mais Popular</h2>
-        <p><strong>Para quem:</strong> iniciantes, escritório, uso geral.</p>
+        <p className="lead">Depois de decidir experimentar Linux, escolha uma distribuição que consiga manter durante o tempo de uso. Aparência, atualização de componentes, política de suporte e documentação pesam mais que popularidade. Este guia compara modelos de manutenção, não decide a troca do Windows nem promete desempenho em hardware antigo.</p>
+        <h2>Comece pelos critérios que não mudam com o ranking</h2>
+        <ul><li><strong>Suporte:</strong> confirme quando termina a manutenção da versão exata, quais pacotes são cobertos e como migrar para a próxima.</li><li><strong>Ambiente gráfico:</strong> GNOME, Cinnamon, Xfce e LXQt são exemplos de desktops com opções e exigência de recursos diferentes.</li><li><strong>Software:</strong> confirme a instalação e atualização dos programas indispensáveis pelo método documentado da distribuição.</li><li><strong>Manutenção:</strong> escolha entre mudanças menos frequentes, lançamentos regulares ou atualização contínua; não confunda estabilidade de versões com ausência de falhas.</li></ul>
+        <h2>Ubuntu e Linux Mint: caminhos acessíveis para desktop</h2>
+        <p>Ubuntu oferece lançamentos regulares e LTS. O ciclo publicado pela Canonical prevê manutenção padrão mais longa para os pacotes principais da LTS; a cobertura de outros repositórios e sabores deve ser conferida separadamente. A edição desktop padrão usa GNOME. Faz sentido quando você prefere um calendário conhecido e documentação ampla.</p>
+        <p>Linux Mint oferece edições Cinnamon, MATE e Xfce, descritas em seu guia de instalação. Experimente a interface e observe como configurações, arquivos e aplicativos são apresentados. Mint tem sua própria política de lançamentos; consulte a edição e versão escolhidas, não aplique automaticamente datas do Ubuntu a todo pacote. A semelhança visual com Windows não garante compatibilidade de programas.</p>
+        <h2>Debian, Fedora e Arch: modelos diferentes</h2>
+        <p>Debian mantém uma versão estável, além de ramos de desenvolvimento. A stable é uma opção quando você prefere um conjunto de pacotes com mudanças controladas entre lançamentos. Um aplicativo que exige versão muito recente pode demandar outro método de instalação oficialmente documentado. Consulte a página de releases, inclusive as datas de suporte.</p>
+        <p>Fedora Workstation usa GNOME, lançamentos regulares e manutenção de aproximadamente 13 meses por versão. Antes de escolher, confira a documentação e o calendário da versão pretendida; não confunda seu ritmo com manutenção de longo prazo do Ubuntu LTS.</p>
+        <p>Arch Linux usa atualização contínua. É útil para quem deseja controlar a configuração e acompanhar avisos de manutenção da comunidade. O projeto não dá suporte a atualizações parciais do sistema: não copie instruções que atualizam somente um conjunto de pacotes ignorando dependências. Não é necessário começar por Arch para aprender Linux.</p>
+        <h2>Faça uma escolha que possa sustentar</h2>
+        <p>Monte uma lista com edição, versão, fim do suporte, ambiente gráfico, fonte dos aplicativos e procedimento oficial para atualização. Priorize uma distribuição cuja documentação você consegue entender. Experimente a interface em uma sessão live quando oferecida, sem alterar partições; faça backup antes de qualquer instalação. Se o objetivo principal é reaproveitar um equipamento limitado, o <Link to="/blog/linux-para-pc-antigo-leve-rapido">roteiro específico de hardware antigo</Link> explica o que medir.</p>
+        <p>Para entender diferenças de permissões, aplicativos e atualizações em relação ao Windows, veja <Link to="/blog/linux-vs-windows-diferencas-qual-escolher">comparação dos sistemas</Link>. Caso ainda precise decidir se migra, siga o <Link to="/blog/trocar-windows-por-linux-vale-a-pena">guia de migração</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Qual distribuição é melhor para começar?</h3><p>Não há vencedora universal. Ubuntu LTS e as edições Mint são pontos de partida quando oferecem as ferramentas e o modelo de manutenção adequados.</p>
+        <h3>Uma distribuição rolling release fica sem atualizações de versão?</h3><p>Não tem a mesma transição entre versões fixas, mas exige instalar atualizações e acompanhar instruções do mantenedor, incluindo mudanças que precisam de intervenção.</p>
+        <h3>Posso escolher a distribuição só pela memória mínima?</h3><p>Não. O ambiente gráfico, os aplicativos reais, a arquitetura do processador e o suporte da versão também precisam servir à tarefa.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/w/index.php?curid=194512723" target="_blank" rel="noopener noreferrer">Shixart1985 (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Pendrive metálico sobre notebook, exemplo de mídia para experimentar uma distribuição; recorte editorial.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Interface GNOME moderna e polida</li>
-          <li>Maior comunidade e mais tutoriais em português</li>
-          <li>Loja de apps com milhares de opções</li>
-          <li>Versão LTS com 5 anos de suporte</li>
-          <li><strong>Requisitos:</strong> 4 GB RAM, 25 GB disco</li>
+          <li><a href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener noreferrer">Canonical — Ciclo de lançamento e suporte Ubuntu</a></li>
+          <li><a href="https://linuxmint-installation-guide.readthedocs.io/en/latest/choose.html" target="_blank" rel="noopener noreferrer">Linux Mint — Escolher a edição</a></li>
+          <li><a href="https://www.debian.org/releases/" target="_blank" rel="noopener noreferrer">Debian — Releases Debian</a></li>
+          <li><a href="https://wiki.archlinux.org/title/Arch_Linux" target="_blank" rel="noopener noreferrer">Arch Linux — Descrição da distribuição</a></li>
+          <li><a href="https://wiki.archlinux.org/title/partial_upgrade" target="_blank" rel="noopener noreferrer">Arch Linux — Manutenção do sistema</a></li>
+          <li><a href="https://www.fedoraproject.org/workstation/" target="_blank" rel="noopener noreferrer">Fedora Project — ciclo de manutenção e desktop Workstation</a></li>
         </ul>
-
-        <h2>Linux Mint — O Mais Parecido com Windows</h2>
-        <p><strong>Para quem:</strong> quem vem do Windows e quer transição suave.</p>
-        <ul>
-          <li>Interface Cinnamon: barra de tarefas, menu Iniciar, desktop familiar</li>
-          <li>Tudo funciona "out of the box" (codecs, drivers)</li>
-          <li>Baseado no Ubuntu, mas sem as polêmicas (Snap)</li>
-          <li><strong>Requisitos:</strong> 2 GB RAM, 20 GB disco</li>
-        </ul>
-
-        <h2>Fedora — O Mais Atualizado</h2>
-        <p><strong>Para quem:</strong> desenvolvedores e entusiastas.</p>
-        <ul>
-          <li>Sempre com as versões mais recentes do kernel e GNOME</li>
-          <li>Patrocinado pela Red Hat (líder em servidores)</li>
-          <li>Excelente para desenvolvimento de software</li>
-          <li><strong>Requisitos:</strong> 4 GB RAM, 20 GB disco</li>
-        </ul>
-
-        <h2>Debian — O Mais Estável</h2>
-        <p><strong>Para quem:</strong> servidores e quem prioriza estabilidade absoluta.</p>
-        <ul>
-          <li>Base do Ubuntu e dezenas de outras distros</li>
-          <li>Testes rigorosos antes de cada release</li>
-          <li>Ideal para servidores que não podem falhar</li>
-          <li><strong>Requisitos:</strong> 1 GB RAM, 10 GB disco</li>
-        </ul>
-
-        <h2>Arch Linux — Para Avançados</h2>
-        <p><strong>Para quem:</strong> quem quer controle total e aprender Linux a fundo.</p>
-        <ul>
-          <li>Instalação manual via terminal (sem interface gráfica por padrão)</li>
-          <li>Rolling release: sempre na última versão</li>
-          <li>AUR: o maior repositório de pacotes do mundo Linux</li>
-          <li>Documentação (Arch Wiki) considerada a melhor da comunidade Linux</li>
-        </ul>
-
-        <h2>Tabela Comparativa</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead><tr><th className="text-left p-2 border-b">Distro</th><th className="text-left p-2 border-b">Nível</th><th className="text-left p-2 border-b">RAM Mín.</th><th className="text-left p-2 border-b">Melhor Para</th></tr></thead>
-            <tbody>
-              <tr><td className="p-2 border-b">Ubuntu</td><td className="p-2 border-b">Iniciante</td><td className="p-2 border-b">4 GB</td><td className="p-2 border-b">Uso geral</td></tr>
-              <tr><td className="p-2 border-b">Mint</td><td className="p-2 border-b">Iniciante</td><td className="p-2 border-b">2 GB</td><td className="p-2 border-b">Ex-Windows</td></tr>
-              <tr><td className="p-2 border-b">Fedora</td><td className="p-2 border-b">Intermediário</td><td className="p-2 border-b">4 GB</td><td className="p-2 border-b">Desenvolvimento</td></tr>
-              <tr><td className="p-2 border-b">Debian</td><td className="p-2 border-b">Intermediário</td><td className="p-2 border-b">1 GB</td><td className="p-2 border-b">Servidores</td></tr>
-              <tr><td className="p-2 border-b">Arch</td><td className="p-2 border-b">Avançado</td><td className="p-2 border-b">512 MB</td><td className="p-2 border-b">Controle total</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Não Sabe Qual Escolher?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico avalia seu hardware e necessidades para recomendar e instalar a melhor distribuição. Atendemos em Curitiba e região.</p>
-        </div>
       </>
     ),
   },
@@ -392,77 +306,40 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "linux-para-pc-antigo-leve-rapido": {
-    title: "Linux Para PC Antigo: 5 Distros Leves Que Ressuscitam Seu Computador",
-    excerpt: "Distros leves para máquinas com pouca RAM.",
+    title: "Linux para PC antigo: teste de viabilidade antes de instalar",
+    excerpt: "Descubra se um computador antigo pode usar Linux com segurança: arquitetura, suporte, saúde do disco, sessão live, memória e tarefas reais.",
     date: "2026-04-13",
-    readTime: "9 min",
+    readTime: "6 min",
     category: "Linux",
+    image: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
     content: (
       <>
-        <p className="lead">Seu computador antigo está jogado no canto porque "não roda mais nada"? Antes de jogá-lo fora, experimente <strong>instalar Linux</strong>. Com a distribuição certa, máquinas com 1-2 GB de RAM voltam a funcionar perfeitamente para tarefas do dia a dia.</p>
-
-        <h2>1. Lubuntu — O Ubuntu Ultraleve</h2>
+        <p className="lead">Uma distribuição leve pode reduzir a exigência do ambiente gráfico, mas não restaura disco defeituoso, não cria suporte a um processador incompatível e não garante navegação moderna em pouca memória. Antes de instalar, determine se o computador é saudável, se existe uma versão mantida para a arquitetura e se as tarefas realmente funcionam.</p>
+        <h2>1. Faça o inventário do hardware e do suporte</h2>
+        <p>Identifique o modelo do processador, se ele executa sistemas de 64 bits, quantidade de RAM, espaço e estado do armazenamento, tipo de firmware e adaptador gráfico e de rede. A arquitetura da instalação atual pode ser diferente da capacidade do processador. Não conclua que uma mídia 64 bits inicializará em todo hardware antigo: o firmware também pode impor restrições.</p>
+        <p>Separe deficiências de capacidade de defeitos. Ruídos ou erros de armazenamento, desligamentos e aquecimento anormal exigem preservar dados e investigar a causa, não testar várias distribuições. A decisão entre <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade e substituição</Link> continua independente do sistema instalado.</p>
+        <h2>2. Selecione uma mídia mantida</h2>
+        <p>Lubuntu usa LXQt e Xubuntu usa Xfce. São dois exemplos de ambientes de desktop relativamente simples; consulte as imagens e requisitos atuais. O Xubuntu informa requisitos mínimos na página de download e mantém um calendário próprio de releases, assim como Lubuntu. O mínimo publicado não significa que o navegador, chamadas de vídeo e documentos simultâneos terão desempenho satisfatório. Confira a data de fim de suporte da edição exata.</p>
+        <p>Se o computador só admite 32 bits, não baixe uma ISO antiga e sem manutenção por ser compatível com o processador. Procure um mantenedor com suporte explícito à arquitetura, versão e navegador necessários, ou destine a máquina a uso isolado sem dados sensíveis. Consulte <Link to="/blog/distribuicoes-linux-qual-melhor-para-voce">como escolher distribuições pelo ciclo de manutenção</Link> quando houver mais de uma candidata.</p>
+        <h2>3. Teste a sessão live sem instalar</h2>
+        <p>Baixe a imagem do site oficial e verifique a integridade conforme as instruções do projeto. Criar a mídia inicializável apaga o pendrive escolhido: faça cópia antes e confirme o dispositivo de destino. Use a opção de experimentar oferecida pelo instalador, não a opção de apagar disco. Uma sessão live ajuda a verificar vídeo, teclado, som e rede, sem confirmar tudo sobre a instalação final. Não desative proteções de firmware por tentativa.</p>
+        <p>Trabalhe com uma lista de tarefas e suas limitações: abrir o navegador com as páginas habituais, carregar um documento de exemplo, reproduzir vídeo e testar câmera, áudio e periféricos necessários. Evite dados privados na sessão temporária. Observe se o sistema fica sem memória ou trava ao alternar entre aplicativos. A mídia USB pode ser mais lenta que a instalação no disco, e uma sessão live pode usar memória de modo diferente. Registre o resultado como evidência aproximada.</p>
+        <h2>4. Decida pelo uso, não pelo tempo de inicialização</h2>
+        <p>Se o computador funciona para escrever textos, mas não para chamadas de vídeo, talvez só sirva a uma tarefa secundária. Se a limitação observada é disco ou memória, e o equipamento permite upgrade, compare a compatibilidade e o custo. Não use swap como substituta de RAM para prometer fluidez. Se não existir combinação de hardware e sistema suportada para a tarefa, não prossiga com a instalação por insistência.</p>
+        <p>Antes de instalar confirme cópias restauráveis dos arquivos, chaves de recuperação quando aplicáveis e possibilidade de retorno ao sistema anterior. Para o planejamento completo de migração use <Link to="/blog/trocar-windows-por-linux-vale-a-pena">o roteiro Windows para Linux</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Linux funciona bem com 1 GB de RAM?</h3><p>Não há garantia. O requisito de inicialização não informa a capacidade para páginas modernas, atualizações e aplicações simultâneas. Teste as tarefas com a versão suportada.</p>
+        <h3>Trocar Windows por Linux corrige HD com defeito?</h3><p>Não. Preserve dados e trate o defeito de armazenamento antes de instalar outro sistema.</p>
+        <h3>O teste live autoriza apagar o disco?</h3><p>Não. É apenas uma etapa de avaliação. Faça backup conferido e planeje recuperação antes de qualquer alteração permanente.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg" target="_blank" rel="noopener noreferrer">Darkone (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>. Placa-mãe de desktop antigo ASRock K7VT4A Pro, exemplo de plataforma cujo suporte deve ser verificado; recorte editorial.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li><strong>Interface:</strong> LXQt (leve e funcional)</li>
-          <li><strong>RAM mínima:</strong> 1 GB (recomendado 2 GB)</li>
-          <li><strong>Disco mínimo:</strong> 8 GB</li>
-          <li>Baseado no Ubuntu — mesmos repositórios e suporte</li>
-          <li>Ideal para netbooks e PCs com Celeron/Atom</li>
+          <li><a href="https://xubuntu.org/download/" target="_blank" rel="noopener noreferrer">Xubuntu — Download e requisitos do Xubuntu</a></li>
+          <li><a href="https://xubuntu.org/releases/" target="_blank" rel="noopener noreferrer">Xubuntu — Calendário das versões</a></li>
+          <li><a href="https://lubuntu.me/downloads/" target="_blank" rel="noopener noreferrer">Lubuntu — Imagens oficiais</a></li>
+          <li><a href="https://documentation.ubuntu.com/security/software-integrity/image-verification/" target="_blank" rel="noopener noreferrer">Canonical — Verificação de integridade da imagem</a></li>
+          <li><a href="https://ubuntu.com/desktop/docs/en/latest/tutorial/try-ubuntu-desktop/" target="_blank" rel="noopener noreferrer">Canonical — Experimentar Ubuntu Desktop</a></li>
         </ul>
-
-        <h2>2. Linux Lite — Feito Para Ex-Usuários Windows</h2>
-        <ul>
-          <li><strong>Interface:</strong> Xfce customizada (parece Windows)</li>
-          <li><strong>RAM mínima:</strong> 1 GB (recomendado 2 GB)</li>
-          <li>Já vem com Chrome, LibreOffice e VLC</li>
-          <li>Atualizações simples com interface gráfica</li>
-          <li>Documentação toda em linguagem acessível</li>
-        </ul>
-
-        <h2>3. Xubuntu — Equilíbrio Perfeito</h2>
-        <ul>
-          <li><strong>Interface:</strong> Xfce (leve mas bonita)</li>
-          <li><strong>RAM mínima:</strong> 1.5 GB (recomendado 2 GB)</li>
-          <li>Mais bonito que Lubuntu, mais leve que Ubuntu</li>
-          <li>Excelente para escritório e navegação</li>
-        </ul>
-
-        <h2>4. Peppermint OS — Focado em Web Apps</h2>
-        <ul>
-          <li><strong>Interface:</strong> Xfce com integração web</li>
-          <li><strong>RAM mínima:</strong> 1 GB</li>
-          <li>Transforma sites em "apps" (Gmail, Google Docs, etc.)</li>
-          <li>Ideal para quem usa tudo no navegador</li>
-        </ul>
-
-        <h2>5. antiX — O Mais Leve de Todos</h2>
-        <ul>
-          <li><strong>Interface:</strong> IceWM / Fluxbox</li>
-          <li><strong>RAM mínima:</strong> 256 MB (!)</li>
-          <li><strong>Disco mínimo:</strong> 3 GB</li>
-          <li>Roda em Pentium III e Pentium 4</li>
-          <li>Interface minimalista, mas totalmente funcional</li>
-        </ul>
-
-        <h2>Comparativo de Consumo de RAM</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead><tr><th className="text-left p-2 border-b">Sistema</th><th className="text-left p-2 border-b">RAM em Repouso</th></tr></thead>
-            <tbody>
-              <tr><td className="p-2 border-b">Windows 11</td><td className="p-2 border-b">3.5 - 4.5 GB</td></tr>
-              <tr><td className="p-2 border-b">Windows 10</td><td className="p-2 border-b">2.5 - 3.5 GB</td></tr>
-              <tr><td className="p-2 border-b">Ubuntu (GNOME)</td><td className="p-2 border-b">1.2 - 1.8 GB</td></tr>
-              <tr><td className="p-2 border-b">Xubuntu (Xfce)</td><td className="p-2 border-b">600 - 900 MB</td></tr>
-              <tr><td className="p-2 border-b">Lubuntu (LXQt)</td><td className="p-2 border-b">400 - 600 MB</td></tr>
-              <tr><td className="p-2 border-b">antiX (IceWM)</td><td className="p-2 border-b">150 - 250 MB</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Ressuscite Seu PC Antigo</h3>
-          <p className="text-muted-foreground mb-0">Instalamos a melhor distro Linux para o seu hardware antigo. Seu computador volta a funcionar sem gastar com equipamento novo.</p>
-        </div>
       </>
     ),
   },
@@ -1274,7 +1151,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     date: "2026-01-30",
     readTime: "6 min",
     category: "Windows 11",
-    image: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+    image: "/blog/windows-update-travado-desfazendo-alteracoes.jpg",
     content: (
       <>
         <p className="lead">Esta página é uma referência histórica, não uma recomendação de download atual. Em 29 de janeiro de 2026, a Microsoft publicou KB5074105, uma prévia de atualização não relacionada à segurança para Windows 11 24H2 e 25H2. A página de suporte registra as compilações 26100.7705 e 26200.7705, respectivamente. O pacote integra melhorias de funcionamento e confiabilidade, mas uma prévia opcional não é a mesma coisa que uma atualização de segurança obrigatória.</p>
@@ -1293,12 +1170,13 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>Use a KB como evidência histórica em uma investigação</h2>
         <p>Se você está reconstruindo um incidente, anote a versão do Windows, compilação observada na época, data registrada no histórico, horário aproximado da primeira falha e texto original do erro. Verifique se a KB aparece como atualização de qualidade ou se a instalação foi interrompida. Compare isso com a data real da publicação e com a seção de revisões da Microsoft. O número da KB sozinho não identifica qual recurso foi ativado em cada máquina.</p>
         <p>Em uma empresa, preserve o registro para análise do responsável pelo ambiente antes de aprovar rollback, reinstalação ou intervenção. Um computador em build posterior pode já incluir alterações do pacote antigo, portanto não tente baixar o instalador histórico para igualar o número de outra estação. Se a dificuldade era ausência de um recurso anunciado, consulte a observação de implantação gradual e os requisitos daquele recurso. Se a dificuldade é falha de atualização atual, trate o contexto vigente, não o pacote histórico. A página do portal <Link to="/blog/como-atualizar-windows-corretamente">como atualizar o Windows corretamente</Link> cobre as decisões gerais; aqui o identificador KB5074105 é o objeto específico.</p>
+        <p>Para uma consulta retrospectiva, registre a data de instalação e a build em vez de confundir a data de publicação deste artigo com a situação de suporte do computador. Uma atualização cumulativa posterior pode incorporar correções anteriores. Não use uma prévia antiga como substituta do ciclo de segurança atual.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Preciso instalar essa KB hoje?</h3>
         <p>Não como orientação genérica. Ela é uma prévia de janeiro de 2026. Use a atualização suportada para sua versão e situação atual, conforme Windows Update e as instruções Microsoft.</p>
         <h3>A build 26200.7705 é a mesma que 26100.7705?</h3>
         <p>Não. O registro identifica as compilações de versões diferentes do Windows 11 que receberam o pacote.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Cc0-windows-update_dion_dresschers.png" target="_blank" rel="noopener noreferrer">Dion Dresschers (Wikimedia Commons)</a>, Public Domain. Recorte editorial; Interface do Windows Update no Windows 10, fotografia ilustrativa; não representa a KB5074105.</p>
+        <p>Crédito da fotografia de referência: a capa é uma captura histórica do Windows Update, Windows 11 24H2 em VirtualBox em 2025, <a href="https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png" target="_blank" rel="noopener noreferrer">PantheraLeo1359531 (Wikimedia Commons)</a>, domínio público. Não é fotografia nem representação da KB5074105. A referência ilustrativa anterior era <a href="https://commons.wikimedia.org/wiki/File:Cc0-windows-update_dion_dresschers.png" target="_blank" rel="noopener noreferrer">Dion Dresschers, Windows Update do Windows 10, domínio público</a>.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview" target="_blank" rel="noopener noreferrer">Microsoft — KB5074105, registro oficial em português</a></li>
@@ -1473,6 +1351,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Meça a tarefa algumas vezes e ordene os tempos. Use o tempo central como referência, sem arredondar de modo a fabricar uma melhora. Um primeiro acesso após reiniciar e uma segunda abertura podem ser diferentes por cache; compare primeira abertura com primeira abertura, não com a segunda. Não force sucessivos desligamentos para medir. Se o computador apresentar sinais de instabilidade, interrompa o ensaio.</p>
         <p>Mantenha uma pequena ficha com a mudança isolada, resultado anterior e posterior e possíveis efeitos colaterais. Se retirar um aplicativo de inicialização trouxe benefício, confira se ele ainda abre normalmente quando necessário. Se não trouxe efeito, reverta. Não combine limpeza, atualização de drivers e instalação de programas num único teste: depois será impossível separar o que realmente alterou o resultado.</p>
         <p>O impacto de inicialização informado pelo Gerenciador de Tarefas é um indicador daquela etapa, não uma previsão de ganho de desempenho durante todo o dia. Um recurso constantemente exigido por sua aplicação de trabalho pode permanecer ocupado sem estar defeituoso. O objetivo deste ensaio é comparar o PC funcional consigo mesmo, não diagnosticar a causa de um travamento nem aplicar uma lista de otimizações do Windows 11. Para esse segundo objetivo, consulte <Link to="/blog/como-deixar-windows-11-mais-rapido-iniciantes">as opções de desempenho do Windows 11</Link>.</p>
+        <p>Se a comparação revelar um limite de capacidade, não repita indefinidamente a otimização: consulte <Link to="/blog/quando-trocar-computador-ou-reparar">os critérios para upgrade, reparo ou substituição</Link>. A inspeção preventiva de um equipamento saudável é outra atividade, não a investigação de falhas.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Um limpador de registro deixa o computador mais rápido?</h3>
         <p>Não é uma etapa recomendada aqui. Mudanças automáticas podem remover configurações válidas e provocar falhas sem benefício comprovado no seu trabalho.</p>
@@ -1480,7 +1359,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Pode alterar a responsividade percebida em alguns sistemas. Use preferências nativas, preserve recursos de acessibilidade e avalie o resultado, sem prometer ganho.</p>
         <h3>Quando paro de otimizar?</h3>
         <p>Quando erros, reinicializações, desaparecimento do disco ou temperatura anormal surgirem. Nesse caso preserve os arquivos e procure diagnóstico, em vez de repetir testes de esforço.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg" target="_blank" rel="noopener noreferrer">D-Kuru (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg" target="_blank" rel="noopener noreferrer">D-Kuru (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Detalhe de slots de memória SO-DIMM DDR4 sem módulos instalados</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — melhorar desempenho do PC</a></li>
@@ -1987,6 +1866,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>Faça o aceite da decisão antes de descartar o equipamento anterior</h2>
         <p>Uma máquina substituta precisa executar o trabalho que motivou a troca: confira aplicativos, impressora, acessos legítimos, arquivos e periféricos antes de devolver, vender ou descartar o computador antigo. Se optar por reparar ou ampliar, defina com antecedência a tarefa que será usada na conferência final. Em compra empresarial, considere manter uma janela de transição autorizada; não transfira dados de clientes para um equipamento novo sem a política aplicável.</p>
         <p>Esta é uma análise de ciclo de vida e planejamento de substituição, não uma tabela de condições de atendimento. A dúvida sobre o conserto de um defeito isolado pode ser tratada por <Link to="/blog/diagnostico-tecnico-por-que-e-pago">um diagnóstico documentado</Link>. Quando houver incompatibilidade de sistema ou periférico sem suporte, essa restrição precisa ser decidida antes de qualquer gasto em peças.</p>
+        <p>Antes de investir em peças de um PC funcional, faça <Link to="/blog/como-deixar-computador-mais-rapido">uma comparação reversível de desempenho</Link>. Quando o sistema deixa de receber suporte, mas as tarefas ainda são simples, <Link to="/blog/linux-para-pc-antigo-leve-rapido">avalie a viabilidade de Linux em hardware antigo</Link> sem confundir isso com reparo físico.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Um computador com muitos anos deve ser trocado?</h3>
         <p>Não necessariamente. Avalie adequação ao uso, suporte, estado, disponibilidade de peças e custo total.</p>
@@ -2092,6 +1972,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>O próximo passo deve ser separado da investigação: solicite o escopo da intervenção proposta e as alternativas tecnicamente compatíveis. Confirme como serão tratados seus arquivos, se haverá substituição de peças e quais limitações permanecem. Compare opções de <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade e substituição pelo ciclo de vida</Link>, sem tratar uma suspeita como serviço já autorizado.</p>
         <h2>Validação do resultado após uma intervenção autorizada</h2>
         <p>Registre primeiro a situação em que a falha foi observada e o procedimento autorizado. Depois, quando for seguro, repita a mesma tarefa em condições comparáveis: por exemplo, a mesma sequência de inicialização ou uso do aplicativo que apresentava o erro. Anote o resultado e o que não pôde ser reproduzido. Se a falha era intermitente, o computador funcionar naquele momento não prova sua ausência definitiva. Se houver risco aos arquivos ou ao equipamento, não force a repetição. Separe o teste de controle do reparo e informe o que exige nova autorização; assim, o visitante consegue comparar o estado entregue com a evidência inicial.</p>
+        <p>Manutenção preventiva procura reduzir riscos previsíveis em uma máquina saudável; diagnóstico investiga uma falha observada. Um upgrade acrescenta capacidade e não substitui a confirmação da causa. Para comparar essas alternativas após a investigação, veja <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade ou troca</Link>.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Um diagnóstico pode terminar sem causa definitiva?</h3>
         <p>Sim. Falha intermitente, componente indisponível para comparação ou necessidade de procedimento não autorizado podem limitar a conclusão. Um resultado documentado informa essas lacunas em vez de inventar certeza.</p>
@@ -4583,11 +4464,11 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
   "como-fazer-manutencao-nobreak": {
     title: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
-    excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir equipamento energizado.",
+    excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir o gabinete, mesmo fora da tomada.",
     date: "2026-04-13",
     readTime: "6 min",
     category: "Procedimentos Técnicos",
-    image: "/blog/o-que-e-informatica.jpg",
+    image: "/blog/como-aprender-informatica.jpg",
     content: (
       <>
         <p className="lead">O nobreak fornece energia temporária aos equipamentos quando a alimentação de entrada falha ou fica fora de condições previstas pelo modelo. Ele não é um gerador e sua autonomia varia conforme carga, bateria, temperatura e estado do aparelho. Um nobreak desligado da tomada ainda pode ter energia disponível nas saídas ou em seu interior. Este guia limita a manutenção do usuário à inspeção externa e procedimentos previstos pelo fabricante.</p>
@@ -4611,12 +4492,13 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Liste os equipamentos conectados e identifique nas etiquetas e no manual do nobreak os limites em watts e volt-ampères. São limites distintos: VA descreve potência aparente, enquanto W representa potência ativa. Não converta um valor em outro por uma regra fixa para todos os modelos. Se houver painel ou aplicativo oficial com carga indicada, registre a leitura em uso normal, sem colocar cargas extras para descobrir até onde o aparelho aguenta.</p>
         <p>O objetivo da autonomia é permitir uma ação prevista, por exemplo salvar o documento e desligar a estação corretamente. Anote o que precisa continuar alimentado e por quanto tempo a tarefa de encerramento costuma levar. Um no-break que sustentava uma estação pode não sustentar a mesma estação depois da inclusão de um monitor ou outra fonte. Compare com a curva de autonomia do modelo sob a carga correspondente; não estime minutos somente a partir do número de VA.</p>
         <p>A Schneider Electric informa que o autoteste de determinados Back-UPS passa brevemente para a bateria e pode ocasionar perda da carga quando há condição inadequada. Isso não autoriza retirar o plugue, pressionar combinações genéricas de botões ou testar durante uma atividade crítica. Consulte a instrução do modelo, faça uma janela de manutenção autorizada e preserve os dados antes do teste. Se houver sobrecarga indicada ou alarme de bateria, documente e encaminhe; não abra o aparelho.</p>
+        <p>Não tente descarregar capacitores, retirar baterias, medir terminais, fazer pontes ou simular falta de energia retirando o plugue. Mesmo com o aparelho fora da tomada, há risco de choque, arco e curto-circuito. Se houver fumaça, cheiro de queimado, aquecimento anormal, vazamento ou deformação, interrompa o uso sem tocar no aparelho se houver risco; afaste pessoas e acione assistência qualificada ou emergência conforme a situação. Nenhum autoteste deve ser iniciado nessas condições.</p>
         <h2>Perguntas frequentes</h2>
         <h3>É seguro medir o circuito interno com multímetro se tirei o plugue?</h3>
         <p>Não. A bateria e outros componentes podem manter energia. Medições internas e reparos são atribuição de pessoal qualificado.</p>
         <h3>Posso aumentar a autonomia adicionando bateria externa comum?</h3>
         <p>Somente módulos e configurações explicitamente previstos pelo fabricante. Uma adaptação improvisada pode comprometer proteção e segurança.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Acer_desktop_computers_in_computer_classroom_of_Baozhong_Junior_High_School_20121009.jpg" target="_blank" rel="noopener noreferrer">褒忠國中 雲端網 (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Recorte editorial; Computadores de mesa em laboratório de informática, exemplo de cargas a planejar; a fotografia não mostra um nobreak.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg" target="_blank" rel="noopener noreferrer">Michael Surran (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Recorte editorial de laboratório de informática, exemplo de cargas a planejar; não mostra um nobreak. A capa anterior não correspondia à <a href="https://commons.wikimedia.org/wiki/File:Acer_desktop_computers_in_computer_classroom_of_Baozhong_Junior_High_School_20121009.jpg" target="_blank" rel="noopener noreferrer">origem declarada</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">licença do arquivo de origem</a>) e foi substituída.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.se.com/uk/en/faqs/FAQ000281733/" target="_blank" rel="noopener noreferrer">Schneider Electric — autoteste Back-UPS e condições para teste</a></li>
@@ -7599,6 +7481,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Resolva uma alteração que não foi mantida</h2>
         <p>Confira primeiro se você alterou a tela pretendida. Pressione Windows + L para bloquear a sessão e verificar a imagem de bloqueio, e entre novamente pelo método habitual para conferir o fundo da área de trabalho. Se a imagem desapareceu depois de mover ou remover o arquivo, selecione uma cópia numa pasta estável. Se há tema imposto pela organização, não altere permissões ou registros para contornar a restrição; pergunte ao responsável se a personalização é autorizada.</p>
         <p>Se usa conteúdo dinâmico do Destaque do Windows, a imagem pode mudar sem intervenção. Para uma foto fixa, escolha imagem única onde a opção estiver disponível. Opções da tela de entrada, widgets e apresentação de slides dependem da versão e do dispositivo; ausência de uma delas não é motivo para formatar, reinstalar o Windows ou instalar aplicativos de personalização não verificados.</p>
+        <p>Em computadores compartilhados, cada conta pode guardar preferências próprias. Quando o objetivo é separar arquivos, permissões e supervisão de uma criança, siga <Link to="/blog/como-criar-conta-usuario-windows-criancas">o guia de contas familiares</Link>; personalizar a tela não controla acesso aos dados.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Por que as bordas da foto foram cortadas?</h3>
         <p>A opção de preencher adapta a imagem à tela e pode recortar partes. Teste ajustar ou escolha uma imagem de proporção semelhante.</p>
@@ -7606,7 +7489,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Sim, normalmente é possível escolher o mesmo arquivo nas duas configurações, quando as opções estão disponíveis.</p>
         <h3>Preciso instalar um programa de temas?</h3>
         <p>Não para as opções nativas descritas. Use os controles do próprio Windows.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Pessoa usando notebook sobre a mesa; fotografia ilustrativa de uso do computador, não captura de personalização.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Notebook fotografado sobre mesa, com imagem e indicação de destaque do Windows na tela de bloqueio; não demonstra o menu de configuração.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/personalization/change-the-desktop-background-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — alterar o plano de fundo</a></li>
@@ -7617,49 +7500,42 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "como-criar-conta-usuario-windows-criancas": {
-    title: "Como Criar Conta de Usuário Para Crianças no Windows 11 (Controle Parental)",
-    excerpt: "Aprenda como criar uma conta infantil no Windows 11 com controle parental, limite de tempo e bloqueio de sites. Configuração ajudada em Curitiba.",
+    title: "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
+    excerpt: "Separe contas de criança e responsável, configure a família Microsoft, teste limites de tempo e filtros e entenda as limitações do controle parental.",
     date: "2026-04-29",
-    readTime: "7 min",
+    readTime: "6 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-aprender-informatica.jpg",
     content: (
       <>
-        <p className="lead">Criar uma conta separada para crianças protege seus arquivos, controla o tempo de uso e bloqueia conteúdos inadequados. Veja como configurar.</p>
-
-        <h2>Por Que Criar Conta Separada</h2>
+        <p className="lead">No computador compartilhado, a conta da criança deve ser diferente da conta administrativa do adulto. Isso ajuda a separar documentos, sessões e permissões. O Microsoft Family Safety acrescenta recursos de supervisão quando a conta e o dispositivo estão vinculados ao grupo familiar. Nenhum filtro garante proteção integral nem substitui diálogo, privacidade e acompanhamento adequados à idade.</p>
+        <h2>1. Organize o grupo familiar e as permissões</h2>
+        <p>Entre no serviço Family Safety com a conta Microsoft do responsável. Adicione a conta da criança como membro, não como organizador, seguindo o convite e as verificações exigidas pela Microsoft. O organizador administra configurações e os membros usam as permissões correspondentes. Se for necessário criar uma conta Microsoft, use dados de idade corretos e siga o fluxo de consentimento mostrado para a região e idade.</p>
+        <p>Em Windows 11, abra Configurações, Contas, Família. Adicione a conta do membro conforme as opções disponíveis. Entre na sessão da criança para conectar o dispositivo. Confira em configurações de contas ou outros usuários que a conta tem perfil padrão, sem privilégios de administrador; mantenha uma conta adulta administrativa separada, protegida por senha exclusiva e método seguro de recuperação. Não compartilhe sua senha para autorizar instalações.</p>
+        <h2>2. Confirme o vínculo antes de configurar regras</h2>
+        <p>Na página ou aplicativo do Family Safety do responsável, escolha o membro correto e verifique se a máquina aparece conectada. Se existem várias contas ou aparelhos com nomes parecidos, compare nome e usuário efetivamente usados no Windows. Aplicar uma regra à conta errada não protege a sessão usada pela criança. Uma conta local separa arquivos e permissões, mas não oferece por si só todos os recursos de grupo familiar que dependem da conta Microsoft conectada.</p>
+        <h2>3. Configure tempo de tela e filtros</h2>
+        <p>No perfil do membro, procure as opções de tempo de tela, selecione o dispositivo e configure limites e horários compatíveis com a rotina. Teste na sessão da criança com um horário curto combinado, depois restaure os limites desejados. Se uma atividade escolar precisa de exceção, revise as configurações em vez de emprestar a conta de administrador.</p>
+        <p>Para navegação, a Microsoft documenta filtros de sites e pesquisas vinculados ao Microsoft Edge quando a conta apropriada está conectada. Verifique os requisitos do recurso; não assuma que a regra funciona automaticamente em todo navegador, aplicativo ou aparelho. As opções de aplicativos e jogos e os bloqueios previstos pelo serviço são independentes do filtro de pesquisa. Teste cada recurso pela conta infantil, sem expor a criança a material inadequado durante o teste.</p>
+        <h2>4. Revise a atividade com transparência</h2>
+        <p>Relatórios de atividade podem ser configurados quando disponíveis. Explique à criança quais dados são compartilhados e por que, conforme sua idade. Revise permissões à medida que ganha autonomia. Em sessão compartilhada, não salve documentos privados em pastas públicas; use sua própria conta, bloqueie a sessão ao se afastar e mantenha uma cópia dos arquivos importantes.</p>
+        <p>Se a configuração não funciona, confirme primeiro a associação do dispositivo, o perfil usado, a conexão à internet, a versão e o recurso específico. Consulte a solução de problemas oficial. Personalizar o plano de fundo de cada sessão é uma questão distinta: veja <Link to="/blog/como-trocar-papel-de-parede-tela-bloqueio-windows">personalização de desktop e bloqueio</Link>. Ao salvar tarefa escolar, confira a pasta da conta infantil no <Link to="/blog/como-imprimir-pdf-windows">fluxo de exportação para PDF</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso usar o meu login de administrador com a criança?</h3><p>Não é a separação recomendada: a sessão adulta pode dar acesso a arquivos e permissões indevidas. Use a conta própria padrão da criança e autorize mudanças necessárias separadamente.</p>
+        <h3>Family Safety bloqueia todo site inadequado em qualquer navegador?</h3><p>Não. A filtragem web documentada depende do Edge e da conta conectada, e mesmo quando funciona tem limites. Confira outros aplicativos e combine regras de uso.</p>
+        <h3>Por que o computador não aparece no meu grupo?</h3><p>Confira se a criança aceitou o convite e entrou no Windows com a mesma conta Microsoft adicionada ao grupo. Consulte o procedimento de conexão e solução de problemas.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg" target="_blank" rel="noopener noreferrer">Michael Surran (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Estudantes usando computadores em laboratório, fotografia contextual de uso por menores em equipamento compartilhado; recorte editorial.</p>
+        <h2>Referências oficiais</h2>
         <ul>
-          <li>Suas senhas e e-mail ficam protegidos</li>
-          <li>Histórico do navegador da criança fica separado</li>
-          <li>Você controla horário de uso</li>
-          <li>Bloqueia downloads e instalações</li>
-          <li>Recebe relatório semanal do que foi acessado</li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/add-people-to-your-family-group" target="_blank" rel="noopener noreferrer">Microsoft — Adicionar pessoas ao grupo familiar</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/how-to-connect-a-device-to-a-microsoft-account" target="_blank" rel="noopener noreferrer">Microsoft — Conectar dispositivo ao grupo</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/roles-permissions-and-data-sharing-in-family-safety" target="_blank" rel="noopener noreferrer">Microsoft — Funções, permissões e compartilhamento</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/filter-websites-and-searches-using-microsoft-family-safety" target="_blank" rel="noopener noreferrer">Microsoft — Filtros de sites e pesquisas</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/set-screen-time-limits-across-devices" target="_blank" rel="noopener noreferrer">Microsoft — Limites de tempo de tela</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/filter-apps-and-games-with-microsoft-edge" target="_blank" rel="noopener noreferrer">Microsoft — Filtrar aplicativos e jogos</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/view-device-and-app-use-with-family-safety-activity-reporting" target="_blank" rel="noopener noreferrer">Microsoft — Relatórios de atividade</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/family-safety/troubleshooting-microsoft-family-safety" target="_blank" rel="noopener noreferrer">Microsoft — Solução de problemas do Family Safety</a></li>
         </ul>
-
-        <h2>Passo 1: Criar a Conta</h2>
-        <ol>
-          <li>Vá em <strong>Configurações → Contas → Família</strong></li>
-          <li>Clique em <strong>Adicionar alguém</strong></li>
-          <li>Escolha <strong>Criar uma para uma criança</strong></li>
-          <li>Digite um e-mail novo (Outlook cria de graça) e siga os passos</li>
-          <li>Defina senha fácil para a criança lembrar</li>
-        </ol>
-
-        <h2>Passo 2: Definir Limites</h2>
-        <p>Acesse <strong>family.microsoft.com</strong> com sua conta. Lá você pode:</p>
-        <ul>
-          <li>Definir horário máximo de uso por dia da semana</li>
-          <li>Bloquear sites adultos</li>
-          <li>Aprovar ou bloquear cada app que ela tentar instalar</li>
-          <li>Ver relatórios do que foi acessado</li>
-          <li>Receber pedidos de compra antes de qualquer cobrança</li>
-        </ul>
-
-        <h2>Passo 3: Aplicativos Educativos</h2>
-        <p>Algumas sugestões grátis para crianças: <strong>Khan Academy Kids</strong>, <strong>Microsoft Education</strong>, <strong>Scratch Junior</strong> (programação infantil).</p>
-
-        <h2>Não Conseguiu Configurar?</h2>
-        <p>Configurar Microsoft Family pode ser confuso. A O Técnico de Informática configura controle parental, antivírus e backup em casa em Curitiba — proteja toda a família via WhatsApp.</p>
-
       </>
     ),
   },
@@ -7669,7 +7545,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     date: "2026-04-29",
     readTime: "6 min",
     category: "Tutoriais Domésticos",
-    image: "/blog/windows-11-lento-como-resolver.jpg",
+    image: "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
     content: (
       <>
         <p className="lead">Você não precisa de impressora física para gerar um PDF a partir de um documento no Windows. Existem dois caminhos: exportar pelo aplicativo quando ele oferece a opção ou usar uma impressora virtual, como Microsoft Print to PDF quando disponível. O resultado é um arquivo, não um trabalho enviado para uma impressora de papel.</p>
@@ -7689,6 +7565,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Ao salvar, escolha uma pasta em que você tenha permissão e um nome que permita distinguir o PDF de versões anteriores. Não sobrescreva um arquivo original por engano. Se precisar enviar um documento contendo dados restritos, examine todas as páginas e anexos conforme a política aplicável. Uma figura aparentemente coberta por uma caixa em outro aplicativo não equivale a remover informações sensíveis do arquivo. Evite enviar documentos confidenciais a conversores online desconhecidos.</p>
         <h2>Faça um teste de controle se a geração falhar</h2>
         <p>Crie um documento curto sem dados pessoais e tente exportá-lo. Se o arquivo de controle funciona, o erro pode estar no aplicativo, no documento longo ou no leiaute. Se não funciona em nenhum aplicativo, anote a versão do Windows e a mensagem, confira se o dispositivo virtual realmente está disponível e procure a instrução oficial para a versão instalada. A Microsoft documentou falha específica em Print to PDF em uma atualização de 2025; isso não significa que o mesmo defeito explique todo erro atual. Não instale drivers ou altere a fila de uma impressora física por tentativa.</p>
+        <p>Em um PC compartilhado, selecione a pasta da conta correta e confira o nome e o destinatário do PDF antes de enviar. Um PDF não é, por si só, uma forma de impedir edição ou leitura de dados. Para separar as sessões de adultos e crianças, veja <Link to="/blog/como-criar-conta-usuario-windows-criancas">contas familiares no Windows</Link>.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Gerar PDF muda meu documento original?</h3>
         <p>Normalmente cria um arquivo separado. Mantenha o original para editar e confira o destino escolhido.</p>
@@ -7696,7 +7573,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Quando o aplicativo oferece seleção de intervalo, sim. Verifique a prévia e a saída.</p>
         <h3>O PDF fica automaticamente acessível?</h3>
         <p>Não. A acessibilidade depende do documento original, da opção de exportação e da estrutura gerada. Quando possível, prefira exportação com recursos de acessibilidade e valide o arquivo.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Pessoa usando notebook sobre uma mesa; fotografia ilustrativa do trabalho com documentos, não captura de uma tela de impressão.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg" target="_blank" rel="noopener noreferrer">Somebody in the WWW (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte editorial de uma impressora física, usada como contraponto: gerar PDF não exige esse equipamento. A antiga foto de <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero, CC BY-SA 4.0</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">licença</a>), foi substituída por não mostrar a tarefa.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/accessibility/office-accessibility/create-accessible-pdfs" target="_blank" rel="noopener noreferrer">Microsoft — criar PDFs acessíveis a partir do Office</a></li>

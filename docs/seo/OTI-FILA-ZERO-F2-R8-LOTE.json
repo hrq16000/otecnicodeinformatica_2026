@@ -1,0 +1,1841 @@
+{
+  "code": "OTI-FILA-ZERO-F2-R8-20261205",
+  "phase": "lote-material",
+  "base": "13000aacc29437b1abe08efcff8e357159e8aa39",
+  "ownerOfApproval": "F4",
+  "sources": [
+    {
+      "id": "r7-f2-como-deixar-computador-mais-rapido-1",
+      "title": "Microsoft — melhorar desempenho do PC",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Desempenho, efeitos de medidas reversíveis e limites"
+      ]
+    },
+    {
+      "id": "r7-f2-como-deixar-computador-mais-rapido-2",
+      "title": "Microsoft — configurar aplicativos de inicialização",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/startup-boot/configure-startup-applications-in-windows",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "gerenciar inicialização"
+      ]
+    },
+    {
+      "id": "r7-f2-como-deixar-computador-mais-rapido-3",
+      "title": "Microsoft — liberar espaço em disco",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "limpeza e espaço disponível."
+      ]
+    },
+    {
+      "id": "r7-f2-quando-trocar-computador-ou-reparar-1",
+      "title": "Microsoft — quando considerar um novo computador",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/experience/compatibility/how-to-know-it-s-time-for-a-new-pc",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Critérios para novo PC"
+      ]
+    },
+    {
+      "id": "r7-f2-quando-trocar-computador-ou-reparar-2",
+      "title": "Microsoft — fim de suporte do Windows 10",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "ciclo regular de suporte Windows 10"
+      ]
+    },
+    {
+      "id": "r7-f2-quando-trocar-computador-ou-reparar-3",
+      "title": "Intel — compatibilidade de componentes de desktop",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "compatibilidade entre componentes."
+      ]
+    },
+    {
+      "id": "r7-f2-como-fazer-manutencao-nobreak-1",
+      "title": "Schneider Electric — autoteste Back-UPS e condições para teste",
+      "publisher": "Schneider Electric/APC",
+      "url": "https://www.se.com/uk/en/faqs/FAQ000281733/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Autoteste conforme modelo"
+      ]
+    },
+    {
+      "id": "r7-f2-como-fazer-manutencao-nobreak-2",
+      "title": "Schneider Electric — causas de desligamentos em Smart-UPS, carga e autonomia",
+      "publisher": "Schneider Electric/APC",
+      "url": "https://www.se.com/us/en/faqs/FA156513/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "sobrecarga e condições de alimentação"
+      ]
+    },
+    {
+      "id": "r7-f2-como-fazer-manutencao-nobreak-3",
+      "title": "APC/Schneider Electric — guia de segurança de UPS e baterias",
+      "publisher": "Schneider Electric/APC",
+      "url": "https://iportal.se.com/Contents/docs/UPS-ASTE-6Z8LFW_R0_EN.PDF",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "risco elétrico com bateria"
+      ]
+    },
+    {
+      "id": "r7-f2-como-fazer-manutencao-nobreak-4",
+      "title": "APC/Schneider Electric — manual Smart-UPS, segurança da bateria",
+      "publisher": "Schneider Electric/APC",
+      "url": "https://download.se.com/files?p_Doc_Ref=SPD_SCON-7NBSEM_EN",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "segurança específica do Smart-UPS."
+      ]
+    },
+    {
+      "id": "r7-f2-como-imprimir-pdf-windows-1",
+      "title": "Microsoft — criar PDFs acessíveis a partir do Office",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/accessibility/office-accessibility/create-accessible-pdfs",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Exportação acessível"
+      ]
+    },
+    {
+      "id": "r7-f2-como-imprimir-pdf-windows-2",
+      "title": "Microsoft — dimensionar uma planilha",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/excel/scale-a-worksheet",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "dimensionamento de planilha"
+      ]
+    },
+    {
+      "id": "r7-f2-como-imprimir-pdf-windows-3",
+      "title": "Microsoft — salvar ou converter em PDF no Office",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "PDF/XPS do Office"
+      ]
+    },
+    {
+      "id": "r7-f2-como-imprimir-pdf-windows-4",
+      "title": "Microsoft — impressão no Edge",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/edge/print-in-microsoft-edge",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "impressão no Edge"
+      ]
+    },
+    {
+      "id": "r7-f2-como-imprimir-pdf-windows-5",
+      "title": "Microsoft — KB5058411 (registro do problema histórico Print to PDF)",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/servicing/os/windows-11/2025/05/may-13-2025-kb5058411-os-build-26100-4061",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "incidente histórico específico do Print to PDF."
+      ]
+    },
+    {
+      "id": "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-1",
+      "title": "Microsoft — alterar o plano de fundo",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/personalization/change-the-desktop-background-in-windows",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Opções de fundo, ajuste e monitores"
+      ]
+    },
+    {
+      "id": "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-2",
+      "title": "Microsoft — personalização da tela de bloqueio",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/personalization/customize-the-lock-screen-in-windows",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "imagem, destaque e apresentação da tela de bloqueio."
+      ]
+    },
+    {
+      "id": "r7-f2-windows-11-atualizacao-kb5074105-novidades-1",
+      "title": "Microsoft — KB5074105, registro oficial em português",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Boletim histórico, builds, correções e implantação gradual"
+      ]
+    },
+    {
+      "id": "r7-f2-windows-11-atualizacao-kb5074105-novidades-2",
+      "title": "Microsoft — KB5074105, histórico de revisões",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "revisões do changelog em 2026."
+      ]
+    },
+    {
+      "id": "r7-f2-diagnostico-tecnico-por-que-e-pago-1",
+      "title": "Dell — categorias de falha de energia, POST, boot e vídeo",
+      "publisher": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000125609/resolve-no-power-no-post-no-boot-or-no-video-issues-with-your-dell-computer",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Distinção energia/POST/boot/vídeo"
+      ]
+    },
+    {
+      "id": "r7-f2-diagnostico-tecnico-por-que-e-pago-2",
+      "title": "Dell — testes integrados de hardware antes da inicialização",
+      "publisher": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000181163",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "teste pré-boot e registro de código"
+      ]
+    },
+    {
+      "id": "r7-f2-diagnostico-tecnico-por-que-e-pago-3",
+      "title": "Microsoft — reinicializações inesperadas e códigos de parada",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "interpretação cautelosa de códigos de parada Windows."
+      ]
+    },
+    {
+      "id": "r8-f2-linux-vs-windows-diferencas-qual-escolher-1",
+      "publisher": "Microsoft",
+      "title": "WSL e integração com Windows",
+      "url": "https://learn.microsoft.com/pt-br/windows/wsl/about",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Limites e uso de ferramentas Linux no Windows"
+      ]
+    },
+    {
+      "id": "r8-f2-linux-vs-windows-diferencas-qual-escolher-2",
+      "publisher": "Microsoft",
+      "title": "Opções de distribuição de aplicativos Windows",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/choose-distribution-path",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Instalação por mecanismos diferentes"
+      ]
+    },
+    {
+      "id": "r8-f2-linux-vs-windows-diferencas-qual-escolher-3",
+      "publisher": "Canonical",
+      "title": "Ciclo de versões Ubuntu",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Suporte LTS e versões intermediárias"
+      ]
+    },
+    {
+      "id": "r8-f2-linux-vs-windows-diferencas-qual-escolher-4",
+      "publisher": "Canonical",
+      "title": "Risco de pacotes DEB de fontes externas",
+      "url": "https://documentation.ubuntu.com/security/common-mistakes/deb-download-archive/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Integridade e origem de pacotes"
+      ]
+    },
+    {
+      "id": "r8-f2-distribuicoes-linux-qual-melhor-para-voce-1",
+      "publisher": "Canonical",
+      "title": "Ciclo de lançamento e suporte Ubuntu",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "LTS, intermediárias e cobertura"
+      ]
+    },
+    {
+      "id": "r8-f2-distribuicoes-linux-qual-melhor-para-voce-2",
+      "publisher": "Linux Mint",
+      "title": "Escolher a edição",
+      "url": "https://linuxmint-installation-guide.readthedocs.io/en/latest/choose.html",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Cinnamon, MATE, Xfce"
+      ]
+    },
+    {
+      "id": "r8-f2-distribuicoes-linux-qual-melhor-para-voce-3",
+      "publisher": "Debian",
+      "title": "Releases Debian",
+      "url": "https://www.debian.org/releases/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Stable e demais ramos"
+      ]
+    },
+    {
+      "id": "r8-f2-distribuicoes-linux-qual-melhor-para-voce-4",
+      "publisher": "Arch Linux",
+      "title": "Descrição da distribuição",
+      "url": "https://wiki.archlinux.org/title/Arch_Linux",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Modelo rolling release"
+      ]
+    },
+    {
+      "id": "r8-f2-distribuicoes-linux-qual-melhor-para-voce-5",
+      "publisher": "Arch Linux",
+      "title": "Manutenção do sistema",
+      "url": "https://wiki.archlinux.org/title/partial_upgrade",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Atualizações parciais não suportadas"
+      ]
+    },
+    {
+      "id": "r8-f2-distribuicoes-linux-qual-melhor-para-voce-6",
+      "publisher": "Fedora Project",
+      "title": "Fedora Workstation — ciclo de manutenção e desktop",
+      "url": "https://www.fedoraproject.org/workstation/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "GNOME e manutenção aproximada de 13 meses por versão"
+      ]
+    },
+    {
+      "id": "r8-f2-linux-para-pc-antigo-leve-rapido-1",
+      "publisher": "Xubuntu",
+      "title": "Download e requisitos do Xubuntu",
+      "url": "https://xubuntu.org/download/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Arquitetura e requisitos de download"
+      ]
+    },
+    {
+      "id": "r8-f2-linux-para-pc-antigo-leve-rapido-2",
+      "publisher": "Xubuntu",
+      "title": "Calendário das versões",
+      "url": "https://xubuntu.org/releases/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Datas de suporte por release"
+      ]
+    },
+    {
+      "id": "r8-f2-linux-para-pc-antigo-leve-rapido-3",
+      "publisher": "Lubuntu",
+      "title": "Imagens oficiais",
+      "url": "https://lubuntu.me/downloads/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Versões e mídias disponíveis"
+      ]
+    },
+    {
+      "id": "r8-f2-linux-para-pc-antigo-leve-rapido-4",
+      "publisher": "Canonical",
+      "title": "Verificação de integridade da imagem",
+      "url": "https://documentation.ubuntu.com/security/software-integrity/image-verification/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Verificação de ISO"
+      ]
+    },
+    {
+      "id": "r8-f2-linux-para-pc-antigo-leve-rapido-5",
+      "publisher": "Canonical",
+      "title": "Experimentar Ubuntu Desktop",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/try-ubuntu-desktop/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Teste live antes de instalar"
+      ]
+    },
+    {
+      "id": "r8-f2-como-criar-conta-usuario-windows-criancas-1",
+      "publisher": "Microsoft",
+      "title": "Adicionar pessoas ao grupo familiar",
+      "url": "https://support.microsoft.com/pt-br/family-safety/add-people-to-your-family-group",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Convites de membros e organizadores"
+      ]
+    },
+    {
+      "id": "r8-f2-como-criar-conta-usuario-windows-criancas-2",
+      "publisher": "Microsoft",
+      "title": "Conectar dispositivo ao grupo",
+      "url": "https://support.microsoft.com/pt-br/family-safety/how-to-connect-a-device-to-a-microsoft-account",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Vincular sessões e dispositivos"
+      ]
+    },
+    {
+      "id": "r8-f2-como-criar-conta-usuario-windows-criancas-3",
+      "publisher": "Microsoft",
+      "title": "Funções, permissões e compartilhamento",
+      "url": "https://support.microsoft.com/pt-br/family-safety/roles-permissions-and-data-sharing-in-family-safety",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Organizadores, membros e transparência"
+      ]
+    },
+    {
+      "id": "r8-f2-como-criar-conta-usuario-windows-criancas-4",
+      "publisher": "Microsoft",
+      "title": "Filtros de sites e pesquisas",
+      "url": "https://support.microsoft.com/pt-br/family-safety/filter-websites-and-searches-using-microsoft-family-safety",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Limite de filtro Edge e conta"
+      ]
+    },
+    {
+      "id": "r8-f2-como-criar-conta-usuario-windows-criancas-5",
+      "publisher": "Microsoft",
+      "title": "Limites de tempo de tela",
+      "url": "https://support.microsoft.com/pt-br/family-safety/set-screen-time-limits-across-devices",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Configuração de tempo por dispositivo"
+      ]
+    },
+    {
+      "id": "r8-f2-como-criar-conta-usuario-windows-criancas-6",
+      "publisher": "Microsoft",
+      "title": "Filtrar aplicativos e jogos",
+      "url": "https://support.microsoft.com/pt-br/family-safety/filter-apps-and-games-with-microsoft-edge",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Configuração de filtros de aplicativos e jogos"
+      ]
+    },
+    {
+      "id": "r8-f2-como-criar-conta-usuario-windows-criancas-7",
+      "publisher": "Microsoft",
+      "title": "Relatórios de atividade",
+      "url": "https://support.microsoft.com/pt-br/family-safety/view-device-and-app-use-with-family-safety-activity-reporting",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Dados de atividade e opções"
+      ]
+    },
+    {
+      "id": "r8-f2-como-criar-conta-usuario-windows-criancas-8",
+      "publisher": "Microsoft",
+      "title": "Solução de problemas do Family Safety",
+      "url": "https://support.microsoft.com/pt-br/family-safety/troubleshooting-microsoft-family-safety",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Verificação do vínculo e regras"
+      ]
+    }
+  ],
+  "hostProposals": [
+    {
+      "host": "www.se.com",
+      "urls": [
+        "https://www.se.com/uk/en/faqs/FAQ000281733/",
+        "https://www.se.com/us/en/faqs/FA156513/"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    },
+    {
+      "host": "iportal.se.com",
+      "urls": [
+        "https://iportal.se.com/Contents/docs/UPS-ASTE-6Z8LFW_R0_EN.PDF"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    },
+    {
+      "host": "download.se.com",
+      "urls": [
+        "https://download.se.com/files?p_Doc_Ref=SPD_SCON-7NBSEM_EN"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    },
+    {
+      "host": "linuxmint-installation-guide.readthedocs.io",
+      "urls": [
+        "https://linuxmint-installation-guide.readthedocs.io/en/latest/choose.html"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    },
+    {
+      "host": "www.debian.org",
+      "urls": [
+        "https://www.debian.org/releases/"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    },
+    {
+      "host": "wiki.archlinux.org",
+      "urls": [
+        "https://wiki.archlinux.org/title/Arch_Linux",
+        "https://wiki.archlinux.org/title/partial_upgrade"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    },
+    {
+      "host": "www.fedoraproject.org",
+      "urls": [
+        "https://www.fedoraproject.org/workstation/"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    },
+    {
+      "host": "xubuntu.org",
+      "urls": [
+        "https://xubuntu.org/download/",
+        "https://xubuntu.org/releases/"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    },
+    {
+      "host": "lubuntu.me",
+      "urls": [
+        "https://lubuntu.me/downloads/"
+      ],
+      "purpose": "Documentação primária do mantenedor/fabricante; classificar pela F4."
+    }
+  ],
+  "articles": [
+    {
+      "slug": "como-deixar-computador-mais-rapido",
+      "status": "qualificado-para-decisao-f4",
+      "words": 820,
+      "originalDate": "2024-01-10",
+      "ownerId": "otimizacao-pc-funcional-medicao-reversivel",
+      "intentBoundary": "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados.",
+      "targetQueries": [
+        "otimização computador funcional medir ganho antes depois"
+      ],
+      "doNotDuplicate": [
+        "/blog/computador-lento-causas-solucoes",
+        "/blog/windows-11-lento-como-resolver",
+        "/blog/como-deixar-windows-11-mais-rapido-iniciantes"
+      ],
+      "cover": {
+        "candidateFrom": "memoria-ram-insuficiente-sintomas",
+        "src": "/blog/memoria-ram-insuficiente-sintomas.jpg",
+        "alt": "Detalhe de slots de memória SO-DIMM DDR4 sem módulos instalados",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+        "sha256": "2595432e47018a9ec2a5639b340121a183e93f95d429b91acfc1499a68057465",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "transform": "Recorte/redimensionamento existente no acervo, sob licença original. Imagem ilustrativa; não é equipamento de cliente nem captura do procedimento.",
+        "blob": "aae7c2e8c2a6e2e939918bad706ad1a0b525b83b"
+      },
+      "approvalFields": {
+        "slug": "como-deixar-computador-mais-rapido",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+        "notes": "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados."
+      },
+      "manifest": {
+        "slug": "como-deixar-computador-mais-rapido",
+        "sources": [
+          "r7-f2-como-deixar-computador-mais-rapido-1",
+          "r7-f2-como-deixar-computador-mais-rapido-2",
+          "r7-f2-como-deixar-computador-mais-rapido-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+      },
+      "waveEntry": {
+        "slug": "como-deixar-computador-mais-rapido",
+        "pilar": "/servicos/upgrade-ssd-ram",
+        "pilarLabel": "Avaliação de upgrades",
+        "apoio": "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+        "apoioLabel": "Windows 11 lento: como deixar o PC mais rápido sem truques",
+        "cover": "/blog/memoria-ram-insuficiente-sintomas.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-deixar-computador-mais-rapido",
+        "slug": "como-deixar-computador-mais-rapido",
+        "ownerId": "otimizacao-pc-funcional-medicao-reversivel",
+        "cluster": "hardware-upgrades",
+        "role": "satelite",
+        "targetQueries": [
+          "otimização computador funcional medir ganho antes depois"
+        ],
+        "doNotDuplicate": [
+          "/blog/computador-lento-causas-solucoes",
+          "/blog/windows-11-lento-como-resolver",
+          "/blog/como-deixar-windows-11-mais-rapido-iniciantes"
+        ]
+      },
+      "atlas": {
+        "temaId": "hardware-upgrades",
+        "porQue": "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados.",
+        "proximoPasso": {
+          "rotulo": "Windows 11 lento: como deixar o PC mais rápido sem truques",
+          "to": "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+          "contexto": "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+        "to": "/blog/como-deixar-computador-mais-rapido"
+      },
+      "inboundProposal": {
+        "path": "/servicos/upgrade-ssd-ram",
+        "slug": "como-deixar-computador-mais-rapido",
+        "label": "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
+        "hint": "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados."
+      },
+      "hubSummary": {
+        "title": "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
+        "excerpt": "Compare o desempenho antes e depois de ajustes de inicialização, armazenamento e aplicativos no Windows, sem desativar proteções nem usar limpadores de registro.",
+        "date": "2024-01-10",
+        "readTime": "6 min",
+        "category": "Dicas",
+        "slug": "como-deixar-computador-mais-rapido"
+      },
+      "linksOut": [
+        "/blog/computador-lento-causas-solucoes",
+        "/blog/memoria-ram-insuficiente-sintomas",
+        "/blog/como-fazer-upgrade-ssd-nvme",
+        "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+        "/blog/quando-trocar-computador-ou-reparar",
+        "/servicos/upgrade-ssd-ram"
+      ],
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+      }
+    },
+    {
+      "slug": "quando-trocar-computador-ou-reparar",
+      "status": "qualificado-para-decisao-f4",
+      "words": 795,
+      "originalDate": "2026-04-06",
+      "ownerId": "ciclo-vida-computador-reparo-upgrade-troca",
+      "intentBoundary": "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners.",
+      "targetQueries": [
+        "planejar vida útil computador reparar upgrade substituir"
+      ],
+      "doNotDuplicate": [
+        "/quando-nao-compensa"
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+        "license": "CC BY-SA 2.5",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "sha256": "a982c33e5e0d9a717721788380a80d9f495c487d9304fd8eb747fbd3d905fb45",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "transform": "Recorte/redimensionamento existente no acervo, sob licença original. Imagem ilustrativa; não é equipamento de cliente nem captura do procedimento.",
+        "blob": "93afbec49190ed2b97e26d4ad18aeb918f5fabc0"
+      },
+      "approvalFields": {
+        "slug": "quando-trocar-computador-ou-reparar",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 2.5",
+        "imageAttribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "notes": "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+      },
+      "manifest": {
+        "slug": "quando-trocar-computador-ou-reparar",
+        "sources": [
+          "r7-f2-quando-trocar-computador-ou-reparar-1",
+          "r7-f2-quando-trocar-computador-ou-reparar-2",
+          "r7-f2-quando-trocar-computador-ou-reparar-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+      },
+      "waveEntry": {
+        "slug": "quando-trocar-computador-ou-reparar",
+        "pilar": "/quando-nao-compensa",
+        "pilarLabel": "Quando avaliar alternativa ao reparo",
+        "apoio": "/blog/windows-11-vale-a-pena-atualizar",
+        "apoioLabel": "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+        "cover": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/quando-trocar-computador-ou-reparar",
+        "slug": "quando-trocar-computador-ou-reparar",
+        "ownerId": "ciclo-vida-computador-reparo-upgrade-troca",
+        "cluster": "hardware-upgrades",
+        "role": "satelite",
+        "targetQueries": [
+          "planejar vida útil computador reparar upgrade substituir"
+        ],
+        "doNotDuplicate": [
+          "/quando-nao-compensa"
+        ]
+      },
+      "atlas": {
+        "temaId": "hardware-upgrades",
+        "porQue": "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners.",
+        "proximoPasso": {
+          "rotulo": "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+          "to": "/blog/windows-11-vale-a-pena-atualizar",
+          "contexto": "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/windows-11-vale-a-pena-atualizar",
+        "to": "/blog/quando-trocar-computador-ou-reparar"
+      },
+      "inboundProposal": {
+        "path": "/quando-nao-compensa",
+        "slug": "quando-trocar-computador-ou-reparar",
+        "label": "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+        "hint": "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+      },
+      "hubSummary": {
+        "title": "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+        "excerpt": "Compare funcionamento, suporte do sistema, tarefas reais, compatibilidade e custo total antes de decidir entre reparo, upgrade ou substituição de um computador.",
+        "date": "2026-04-06",
+        "readTime": "6 min",
+        "category": "Manutenção",
+        "slug": "quando-trocar-computador-ou-reparar"
+      },
+      "linksOut": [
+        "/blog/como-instalar-windows-11-pc-antigo",
+        "/blog/memoria-ram-insuficiente-sintomas",
+        "/blog/diagnostico-tecnico-por-que-e-pago",
+        "/blog/como-deixar-computador-mais-rapido",
+        "/blog/linux-para-pc-antigo-leve-rapido",
+        "/quando-nao-compensa"
+      ],
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+      }
+    },
+    {
+      "slug": "como-fazer-manutencao-nobreak",
+      "status": "condicionado-classificacao-e-capa-f4",
+      "words": 861,
+      "originalDate": "2026-04-13",
+      "ownerId": "nobreak-carga-autoteste-inspecao-externa",
+      "intentBoundary": "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento.",
+      "targetQueries": [
+        "nobreak inspeção externa carga autoteste alarmes"
+      ],
+      "doNotDuplicate": [
+        "/blog/manutencao-preventiva-de-computador-guia-completo"
+      ],
+      "cover": {
+        "candidateFrom": "como-aprender-informatica",
+        "src": "/blog/como-aprender-informatica.jpg",
+        "alt": "Estudantes em laboratório de informática, exemplo de carga a proteger; nenhum nobreak visível.",
+        "license": "CC BY-SA 2.0",
+        "attribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "727355a8d87c0587e1c934af27413867ca49b210e103e034022b8d07dca53f05",
+        "blob": "0ae7cd15dfe2f5db12320da0e0cf5a9cc55fd76d",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "como-fazer-manutencao-nobreak",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 2.0",
+        "imageAttribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "notes": "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
+      },
+      "manifest": {
+        "slug": "como-fazer-manutencao-nobreak",
+        "sources": [
+          "r7-f2-como-fazer-manutencao-nobreak-1",
+          "r7-f2-como-fazer-manutencao-nobreak-2",
+          "r7-f2-como-fazer-manutencao-nobreak-3",
+          "r7-f2-como-fazer-manutencao-nobreak-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+      },
+      "waveEntry": {
+        "slug": "como-fazer-manutencao-nobreak",
+        "pilar": "/servicos/manutencao-de-computador",
+        "pilarLabel": "Manutenção de computadores",
+        "apoio": "/blog/manutencao-preventiva-de-computador-guia-completo",
+        "apoioLabel": "Manutenção preventiva de computador: o guia completo",
+        "cover": "/blog/como-aprender-informatica.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-fazer-manutencao-nobreak",
+        "slug": "como-fazer-manutencao-nobreak",
+        "ownerId": "nobreak-carga-autoteste-inspecao-externa",
+        "cluster": "manutencao-preventiva",
+        "role": "satelite",
+        "targetQueries": [
+          "nobreak inspeção externa carga autoteste alarmes"
+        ],
+        "doNotDuplicate": [
+          "/blog/manutencao-preventiva-de-computador-guia-completo"
+        ]
+      },
+      "atlas": {
+        "temaId": "manutencao-preventiva",
+        "porQue": "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento.",
+        "proximoPasso": {
+          "rotulo": "Manutenção preventiva de computador: o guia completo",
+          "to": "/blog/manutencao-preventiva-de-computador-guia-completo",
+          "contexto": "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/manutencao-preventiva-de-computador-guia-completo",
+        "to": "/blog/como-fazer-manutencao-nobreak"
+      },
+      "inboundProposal": {
+        "path": "/servicos/manutencao-de-computador",
+        "slug": "como-fazer-manutencao-nobreak",
+        "label": "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
+        "hint": "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
+      },
+      "hubSummary": {
+        "title": "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
+        "excerpt": "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir o gabinete, mesmo fora da tomada.",
+        "date": "2026-04-13",
+        "readTime": "6 min",
+        "category": "Procedimentos Técnicos",
+        "slug": "como-fazer-manutencao-nobreak"
+      },
+      "linksOut": [
+        "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "/blog/manutencao-preventiva-computador-guia"
+      ],
+      "remaining": [
+        "Classificar www.se.com, iportal.se.com e download.se.com no gate central.",
+        "Foto dedicada de nobreak com licença verificada ainda não adquirida; acervo anterior divergia da origem declarada e foi substituído por foto real contextual. Não promover enquanto a exigência de foto do equipamento não for satisfeita."
+      ],
+      "dedicatedCoverCandidate": {
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
+        "creator": "Work With Sounds",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "status": "licenca-verificada-sem-blob; download direto indisponível"
+      },
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+      }
+    },
+    {
+      "slug": "como-imprimir-pdf-windows",
+      "status": "qualificado-para-decisao-f4",
+      "words": 752,
+      "originalDate": "2026-04-29",
+      "ownerId": "windows-impressao-virtual-pdf-exportacao",
+      "intentBoundary": "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365.",
+      "targetQueries": [
+        "Windows imprimir PDF impressora virtual exportar páginas"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-instalar-impressora-windows-passo-a-passo"
+      ],
+      "cover": {
+        "candidateFrom": "como-instalar-impressora-windows-passo-a-passo",
+        "src": "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
+        "alt": "Impressora física Epson Stylus C45; contraponto à impressão virtual que dispensa equipamento físico.",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "6137af25369cf972c3d6d16c70ed7de3619e53a1711205b129e67272a72c5bb9",
+        "blob": "bf4ca233f4633fa731f1b6580208de5bf740f701",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05",
+        "transform": "Recorte existente no acervo; sem nova transformação."
+      },
+      "approvalFields": {
+        "slug": "como-imprimir-pdf-windows",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageAttribution": "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "notes": "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+      },
+      "manifest": {
+        "slug": "como-imprimir-pdf-windows",
+        "sources": [
+          "r7-f2-como-imprimir-pdf-windows-1",
+          "r7-f2-como-imprimir-pdf-windows-2",
+          "r7-f2-como-imprimir-pdf-windows-3",
+          "r7-f2-como-imprimir-pdf-windows-4",
+          "r7-f2-como-imprimir-pdf-windows-5"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+      },
+      "waveEntry": {
+        "slug": "como-imprimir-pdf-windows",
+        "pilar": "/conserto-impressora-curitiba",
+        "pilarLabel": "Assistência de impressoras físicas",
+        "apoio": "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "apoioLabel": "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
+        "cover": "/blog/como-instalar-impressora-windows-passo-a-passo.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-imprimir-pdf-windows",
+        "slug": "como-imprimir-pdf-windows",
+        "ownerId": "windows-impressao-virtual-pdf-exportacao",
+        "cluster": "windows-inicializacao",
+        "role": "satelite",
+        "targetQueries": [
+          "Windows imprimir PDF impressora virtual exportar páginas"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-instalar-impressora-windows-passo-a-passo"
+        ]
+      },
+      "atlas": {
+        "temaId": "windows-inicializacao",
+        "porQue": "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365.",
+        "proximoPasso": {
+          "rotulo": "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
+          "to": "/blog/como-instalar-impressora-windows-passo-a-passo",
+          "contexto": "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "to": "/blog/como-imprimir-pdf-windows"
+      },
+      "inboundProposal": {
+        "path": "/conserto-impressora-curitiba",
+        "slug": "como-imprimir-pdf-windows",
+        "label": "Como salvar ou imprimir em PDF no Windows sem impressora física",
+        "hint": "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+      },
+      "hubSummary": {
+        "title": "Como salvar ou imprimir em PDF no Windows sem impressora física",
+        "excerpt": "Use a impressão virtual ou a exportação de documentos para PDF e confira páginas, margens e conteúdo antes de enviar o arquivo.",
+        "date": "2026-04-29",
+        "readTime": "6 min",
+        "category": "Tutoriais Domésticos",
+        "slug": "como-imprimir-pdf-windows"
+      },
+      "linksOut": [
+        "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "/blog/como-criar-conta-usuario-windows-criancas"
+      ],
+      "coverNote": "Fotografia real como contraponto entre saída física e virtual; não simulação de interface. Foto anterior exibia tela de bloqueio.",
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+      }
+    },
+    {
+      "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "status": "qualificado-para-decisao-f4",
+      "words": 757,
+      "originalDate": "2026-04-29",
+      "ownerId": "windows-personalizacao-fundo-bloqueio",
+      "intentBoundary": "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta.",
+      "targetQueries": [
+        "Windows 10 11 alterar papel parede tela bloqueio monitores"
+      ],
+      "doNotDuplicate": [
+        "/blog/windows-update-nao-funciona-o-que-verificar"
+      ],
+      "cover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Notebook fotografado sobre mesa, com indicação de destaque do Windows na tela de bloqueio; sem demonstração do menu de configuração.",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "transform": "Recorte/redimensionamento existente no acervo, sob licença original. Imagem ilustrativa; não é equipamento de cliente nem captura do procedimento.",
+        "blob": "525f463e365345988ee1f353ecbb9deae484c618"
+      },
+      "approvalFields": {
+        "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "notes": "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
+      },
+      "manifest": {
+        "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "sources": [
+          "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-1",
+          "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-2"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+      },
+      "waveEntry": {
+        "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "pilar": "/servicos/formatacao",
+        "pilarLabel": "Configuração de sistema",
+        "apoio": "/blog/windows-11-vale-a-pena-atualizar",
+        "apoioLabel": "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+        "cover": "/blog/windows-11-lento-como-resolver.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "ownerId": "windows-personalizacao-fundo-bloqueio",
+        "cluster": "windows-inicializacao",
+        "role": "satelite",
+        "targetQueries": [
+          "Windows 10 11 alterar papel parede tela bloqueio monitores"
+        ],
+        "doNotDuplicate": [
+          "/blog/windows-update-nao-funciona-o-que-verificar"
+        ]
+      },
+      "atlas": {
+        "temaId": "windows-inicializacao",
+        "porQue": "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta.",
+        "proximoPasso": {
+          "rotulo": "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+          "to": "/blog/windows-11-vale-a-pena-atualizar",
+          "contexto": "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/windows-11-vale-a-pena-atualizar",
+        "to": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows"
+      },
+      "inboundProposal": {
+        "path": "/servicos/formatacao",
+        "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "label": "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
+        "hint": "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
+      },
+      "hubSummary": {
+        "title": "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
+        "excerpt": "Personalize fundo da área de trabalho e tela de bloqueio pelo menu oficial, com opções de ajuste da imagem, apresentação de slides e limites de dispositivos gerenciados.",
+        "date": "2026-04-29",
+        "readTime": "6 min",
+        "category": "Tutoriais Domésticos",
+        "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows"
+      },
+      "linksOut": [
+        "/blog/windows-update-nao-funciona-o-que-verificar",
+        "/blog/como-criar-conta-usuario-windows-criancas"
+      ],
+      "coverNote": "Fotografia licenciada ilustrativa de uso de notebook, identificada como tal, não captura de tela específica.",
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+      }
+    },
+    {
+      "slug": "windows-11-atualizacao-kb5074105-novidades",
+      "status": "condicionado-capa-f4",
+      "words": 787,
+      "originalDate": "2026-01-30",
+      "ownerId": "windows11-kb5074105-arquivo-historico",
+      "intentBoundary": "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update.",
+      "targetQueries": [
+        "KB5074105 histórico 26200.7705 26100.7705"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-atualizar-windows-corretamente",
+        "/blog/windows-update-nao-funciona-o-que-verificar"
+      ],
+      "cover": {
+        "candidateFrom": "windows-update-travado-desfazendo-alteracoes",
+        "src": "/blog/windows-update-travado-desfazendo-alteracoes.jpg",
+        "alt": "Captura em alemão do Windows Update em Windows 11 24H2 VirtualBox (2025), não corresponde à KB5074105.",
+        "license": "Public Domain",
+        "attribution": "PantheraLeo1359531 (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
+        "licenseUrl": null,
+        "transform": "Recorte de captura histórica existente no acervo.",
+        "sha256": "4427e562d5052c45f0034198dd28ea76da4f4a174484aad015ee4265793c79f6",
+        "blob": "1e20bad932b74b34ee749b60d76ccf04ae8fa050",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "windows-11-atualizacao-kb5074105-novidades",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "Public Domain",
+        "imageAttribution": "PantheraLeo1359531 (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
+        "notes": "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
+      },
+      "manifest": {
+        "slug": "windows-11-atualizacao-kb5074105-novidades",
+        "sources": [
+          "r7-f2-windows-11-atualizacao-kb5074105-novidades-1",
+          "r7-f2-windows-11-atualizacao-kb5074105-novidades-2"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+      },
+      "waveEntry": {
+        "slug": "windows-11-atualizacao-kb5074105-novidades",
+        "pilar": "/servicos/formatacao",
+        "pilarLabel": "Sistema operacional",
+        "apoio": "/blog/como-atualizar-windows-corretamente",
+        "apoioLabel": "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
+        "cover": "/blog/windows-update-travado-desfazendo-alteracoes.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/windows-11-atualizacao-kb5074105-novidades",
+        "slug": "windows-11-atualizacao-kb5074105-novidades",
+        "ownerId": "windows11-kb5074105-arquivo-historico",
+        "cluster": "windows-inicializacao",
+        "role": "satelite",
+        "targetQueries": [
+          "KB5074105 histórico 26200.7705 26100.7705"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-atualizar-windows-corretamente",
+          "/blog/windows-update-nao-funciona-o-que-verificar"
+        ]
+      },
+      "atlas": {
+        "temaId": "windows-inicializacao",
+        "porQue": "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update.",
+        "proximoPasso": {
+          "rotulo": "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
+          "to": "/blog/como-atualizar-windows-corretamente",
+          "contexto": "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-atualizar-windows-corretamente",
+        "to": "/blog/windows-11-atualizacao-kb5074105-novidades"
+      },
+      "inboundProposal": {
+        "path": "/servicos/formatacao",
+        "slug": "windows-11-atualizacao-kb5074105-novidades",
+        "label": "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
+        "hint": "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
+      },
+      "hubSummary": {
+        "title": "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
+        "excerpt": "Entenda a KB5074105 de 29/01/2026, as builds de Windows 11 24H2 e 25H2, a diferença entre prévia e atualização cumulativa e como verificar seu histórico hoje.",
+        "date": "2026-01-30",
+        "readTime": "6 min",
+        "category": "Windows 11",
+        "slug": "windows-11-atualizacao-kb5074105-novidades"
+      },
+      "linksOut": [
+        "/blog/windows-update-nao-funciona-o-que-verificar",
+        "/blog/como-atualizar-windows-corretamente"
+      ],
+      "demand": "Boletim específico, intenção histórica única; não há evidência de demanda GSC. F4 pode reter se exigir demanda externa.",
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+      },
+      "remaining": [
+        "Captura real licenciada de Windows Update em Windows 11 24H2 (2025), não foto nem evidência da KB. F4 só promover se houver foto pertinente ou admitir expressamente captura documental como exceção."
+      ]
+    },
+    {
+      "slug": "diagnostico-tecnico-por-que-e-pago",
+      "status": "qualificado-para-decisao-f4",
+      "words": 788,
+      "originalDate": "2026-04-05",
+      "ownerId": "diagnostico-tecnico-evidencia-validacao",
+      "intentBoundary": "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica.",
+      "targetQueries": [
+        "diagnóstico técnico registro evidências relatório validar reparo"
+      ],
+      "doNotDuplicate": [
+        "/diagnostico-tecnico",
+        "/quando-nao-compensa"
+      ],
+      "cover": {
+        "candidateFrom": "quanto-custa-formatar-um-computador",
+        "src": "/blog/quanto-custa-formatar-um-computador.jpg",
+        "alt": "Técnico substituindo componentes internos de um computador sobre bancada de trabalho",
+        "license": "Domínio público (obra do governo federal dos EUA)",
+        "attribution": "Foto: Airman 1st Class Jordyn Fetter, U.S. Air Force (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Replacing_hardware_160210-F-KR223-021.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Replacing_hardware_160210-F-KR223-021.jpg",
+        "sha256": "fbaa8994643fdd08d4e760a83fe9458e2396f269094de7547a31d39e33a657b7",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05",
+        "licenseUrl": null,
+        "transform": "Recorte/redimensionamento existente no acervo, sob licença original. Imagem ilustrativa; não é equipamento de cliente nem captura do procedimento.",
+        "blob": "54f05b4eb85e30b4445d2b2880e7264953b8a738"
+      },
+      "approvalFields": {
+        "slug": "diagnostico-tecnico-por-que-e-pago",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "Domínio público (obra do governo federal dos EUA)",
+        "imageAttribution": "Foto: Airman 1st Class Jordyn Fetter, U.S. Air Force (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Replacing_hardware_160210-F-KR223-021.jpg",
+        "notes": "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
+      },
+      "manifest": {
+        "slug": "diagnostico-tecnico-por-que-e-pago",
+        "sources": [
+          "r7-f2-diagnostico-tecnico-por-que-e-pago-1",
+          "r7-f2-diagnostico-tecnico-por-que-e-pago-2",
+          "r7-f2-diagnostico-tecnico-por-que-e-pago-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+      },
+      "waveEntry": {
+        "slug": "diagnostico-tecnico-por-que-e-pago",
+        "pilar": "/diagnostico-tecnico",
+        "pilarLabel": "Diagnóstico técnico: escopo comercial",
+        "apoio": "/blog/como-monitorar-temperatura-do-computador",
+        "apoioLabel": "Como monitorar a temperatura do computador (e quando ela é problema)",
+        "cover": "/blog/quanto-custa-formatar-um-computador.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/diagnostico-tecnico-por-que-e-pago",
+        "slug": "diagnostico-tecnico-por-que-e-pago",
+        "ownerId": "diagnostico-tecnico-evidencia-validacao",
+        "cluster": "manutencao-preventiva",
+        "role": "satelite",
+        "targetQueries": [
+          "diagnóstico técnico registro evidências relatório validar reparo"
+        ],
+        "doNotDuplicate": [
+          "/diagnostico-tecnico",
+          "/quando-nao-compensa"
+        ]
+      },
+      "atlas": {
+        "temaId": "manutencao-preventiva",
+        "porQue": "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica.",
+        "proximoPasso": {
+          "rotulo": "Como monitorar a temperatura do computador (e quando ela é problema)",
+          "to": "/blog/como-monitorar-temperatura-do-computador",
+          "contexto": "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-monitorar-temperatura-do-computador",
+        "to": "/blog/diagnostico-tecnico-por-que-e-pago"
+      },
+      "inboundProposal": {
+        "path": "/diagnostico-tecnico",
+        "slug": "diagnostico-tecnico-por-que-e-pago",
+        "label": "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
+        "hint": "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
+      },
+      "hubSummary": {
+        "title": "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
+        "excerpt": "Entenda o que diferencia observação, teste, hipótese e confirmação em um diagnóstico de computador, o que pedir no relatório e como decidir antes de autorizar um reparo.",
+        "date": "2026-04-05",
+        "readTime": "6 min",
+        "category": "Atendimento",
+        "slug": "diagnostico-tecnico-por-que-e-pago"
+      },
+      "linksOut": [
+        "/blog/quando-trocar-computador-ou-reparar",
+        "/diagnostico-tecnico"
+      ],
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+      }
+    },
+    {
+      "slug": "linux-vs-windows-diferencas-qual-escolher",
+      "status": "qualificado-para-decisao-f4",
+      "words": 564,
+      "originalDate": "2026-04-13",
+      "ownerId": "sistemas-diferencas-operacionais",
+      "intentBoundary": "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração.",
+      "targetQueries": [
+        "diferenças de funcionamento Linux Windows",
+        "comparar instalação programas e suporte"
+      ],
+      "doNotDuplicate": [
+        "/blog/trocar-windows-por-linux-vale-a-pena",
+        "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        "/blog/linux-para-pc-antigo-leve-rapido"
+      ],
+      "cover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Notebook com a tela de bloqueio do Windows, fotografia contextual para comparação de sistemas",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975",
+        "blob": "525f463e365345988ee1f353ecbb9deae484c618",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "linux-vs-windows-diferencas-qual-escolher",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "notes": "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
+      },
+      "manifest": {
+        "slug": "linux-vs-windows-diferencas-qual-escolher",
+        "sources": [
+          "r8-f2-linux-vs-windows-diferencas-qual-escolher-1",
+          "r8-f2-linux-vs-windows-diferencas-qual-escolher-2",
+          "r8-f2-linux-vs-windows-diferencas-qual-escolher-3",
+          "r8-f2-linux-vs-windows-diferencas-qual-escolher-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão documental; não aprovação nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "linux-vs-windows-diferencas-qual-escolher",
+        "pilar": "/servicos/formatacao",
+        "pilarLabel": "Formatação e instalação de sistemas",
+        "apoio": "/blog/trocar-windows-por-linux-vale-a-pena",
+        "apoioLabel": "Decisão de migração Windows para Linux",
+        "cover": "/blog/windows-11-lento-como-resolver.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/linux-vs-windows-diferencas-qual-escolher",
+        "slug": "linux-vs-windows-diferencas-qual-escolher",
+        "ownerId": "sistemas-diferencas-operacionais",
+        "cluster": "fundamentos",
+        "role": "satelite",
+        "targetQueries": [
+          "diferenças de funcionamento Linux Windows",
+          "comparar instalação programas e suporte"
+        ],
+        "doNotDuplicate": [
+          "/blog/trocar-windows-por-linux-vale-a-pena",
+          "/blog/distribuicoes-linux-qual-melhor-para-voce",
+          "/blog/linux-para-pc-antigo-leve-rapido"
+        ]
+      },
+      "atlas": {
+        "temaId": "fundamentos",
+        "porQue": "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração.",
+        "proximoPasso": {
+          "rotulo": "Decisão de migração Windows para Linux",
+          "to": "/blog/trocar-windows-por-linux-vale-a-pena",
+          "contexto": "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        "to": "/blog/linux-vs-windows-diferencas-qual-escolher"
+      },
+      "inboundProposal": {
+        "path": "/servicos/formatacao",
+        "slug": "linux-vs-windows-diferencas-qual-escolher",
+        "label": "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
+        "hint": "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
+      },
+      "hubSummary": {
+        "slug": "linux-vs-windows-diferencas-qual-escolher",
+        "title": "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
+        "excerpt": "Compare distribuições Linux e Windows pela organização do sistema, instalação de programas, permissões, atualizações, suporte e compatibilidade; entenda quando WSL é suficiente.",
+        "date": "2026-04-13",
+        "category": "Linux",
+        "readTime": "6 min"
+      },
+      "linksOut": [
+        "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        "/blog/linux-para-pc-antigo-leve-rapido",
+        "/blog/trocar-windows-por-linux-vale-a-pena"
+      ],
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
+        "sourceReview": "Fonte primária consultada em R8.",
+        "inbound": "Link contextual no lote."
+      }
+    },
+    {
+      "slug": "distribuicoes-linux-qual-melhor-para-voce",
+      "status": "condicionado-classificacao-f4",
+      "words": 520,
+      "originalDate": "2026-04-13",
+      "ownerId": "linux-selecao-distribuicao-ciclo-suporte",
+      "intentBoundary": "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo.",
+      "targetQueries": [
+        "escolher distribuição Linux por ciclo de suporte e desktop"
+      ],
+      "doNotDuplicate": [
+        "/blog/trocar-windows-por-linux-vale-a-pena",
+        "/blog/linux-vs-windows-diferencas-qual-escolher",
+        "/blog/linux-para-pc-antigo-leve-rapido"
+      ],
+      "cover": {
+        "candidateFrom": "como-instalar-windows-11-do-zero",
+        "src": "/blog/como-instalar-windows-11-do-zero.jpg",
+        "alt": "Pendrive metálico sobre notebook, exemplo de mídia para experimentar uma distribuição",
+        "license": "CC BY 2.0",
+        "attribution": "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723",
+        "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=194512723",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "f1c8103f9d595f27135cf75f4549f6ba665638cee7b93c6e5e741340a36cf42e",
+        "blob": "c4f89a1297c0f45f65455452c6929174af9d473e",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "distribuicoes-linux-qual-melhor-para-voce",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY 2.0",
+        "imageAttribution": "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723",
+        "notes": "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
+      },
+      "manifest": {
+        "slug": "distribuicoes-linux-qual-melhor-para-voce",
+        "sources": [
+          "r8-f2-distribuicoes-linux-qual-melhor-para-voce-1",
+          "r8-f2-distribuicoes-linux-qual-melhor-para-voce-2",
+          "r8-f2-distribuicoes-linux-qual-melhor-para-voce-3",
+          "r8-f2-distribuicoes-linux-qual-melhor-para-voce-4",
+          "r8-f2-distribuicoes-linux-qual-melhor-para-voce-5",
+          "r8-f2-distribuicoes-linux-qual-melhor-para-voce-6"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão documental; não aprovação nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "distribuicoes-linux-qual-melhor-para-voce",
+        "pilar": "/servicos/formatacao",
+        "pilarLabel": "Formatação e instalação de sistemas",
+        "apoio": "/blog/linux-vs-windows-diferencas-qual-escolher",
+        "apoioLabel": "Comparação operacional Linux e Windows",
+        "cover": "/blog/como-instalar-windows-11-do-zero.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        "slug": "distribuicoes-linux-qual-melhor-para-voce",
+        "ownerId": "linux-selecao-distribuicao-ciclo-suporte",
+        "cluster": "fundamentos",
+        "role": "satelite",
+        "targetQueries": [
+          "escolher distribuição Linux por ciclo de suporte e desktop"
+        ],
+        "doNotDuplicate": [
+          "/blog/trocar-windows-por-linux-vale-a-pena",
+          "/blog/linux-vs-windows-diferencas-qual-escolher",
+          "/blog/linux-para-pc-antigo-leve-rapido"
+        ]
+      },
+      "atlas": {
+        "temaId": "fundamentos",
+        "porQue": "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo.",
+        "proximoPasso": {
+          "rotulo": "Comparação operacional Linux e Windows",
+          "to": "/blog/linux-vs-windows-diferencas-qual-escolher",
+          "contexto": "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/linux-vs-windows-diferencas-qual-escolher",
+        "to": "/blog/distribuicoes-linux-qual-melhor-para-voce"
+      },
+      "inboundProposal": {
+        "path": "/servicos/formatacao",
+        "slug": "distribuicoes-linux-qual-melhor-para-voce",
+        "label": "Distribuições Linux: como escolher pelo suporte, desktop e manutenção",
+        "hint": "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
+      },
+      "hubSummary": {
+        "slug": "distribuicoes-linux-qual-melhor-para-voce",
+        "title": "Distribuições Linux: como escolher pelo suporte, desktop e manutenção",
+        "excerpt": "Compare Ubuntu, Mint, Debian, Fedora e Arch por ciclo de suporte, ambiente gráfico, pacotes e perfil de manutenção, sem ranking universal.",
+        "date": "2026-04-13",
+        "category": "Linux",
+        "readTime": "6 min"
+      },
+      "linksOut": [
+        "/blog/linux-para-pc-antigo-leve-rapido",
+        "/blog/linux-vs-windows-diferencas-qual-escolher",
+        "/blog/trocar-windows-por-linux-vale-a-pena"
+      ],
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
+        "sourceReview": "Fonte primária consultada em R8.",
+        "inbound": "Link contextual no lote."
+      },
+      "remaining": [
+        "F4: classificar hosts oficiais ainda fora da allowlist: linuxmint-installation-guide.readthedocs.io, www.debian.org, wiki.archlinux.org, www.fedoraproject.org."
+      ]
+    },
+    {
+      "slug": "linux-para-pc-antigo-leve-rapido",
+      "status": "condicionado-classificacao-f4",
+      "words": 552,
+      "originalDate": "2026-04-13",
+      "ownerId": "linux-hardware-antigo-teste-viabilidade",
+      "intentBoundary": "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking.",
+      "targetQueries": [
+        "testar Linux leve em PC antigo arquitetura memória"
+      ],
+      "doNotDuplicate": [
+        "/blog/trocar-windows-por-linux-vale-a-pena",
+        "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        "/blog/quando-trocar-computador-ou-reparar"
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de desktop antigo ASRock K7VT4A Pro, exemplo de plataforma cujo suporte deve ser verificado",
+        "license": "CC BY-SA 2.5",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "a982c33e5e0d9a717721788380a80d9f495c487d9304fd8eb747fbd3d905fb45",
+        "blob": "93afbec49190ed2b97e26d4ad18aeb918f5fabc0",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "linux-para-pc-antigo-leve-rapido",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 2.5",
+        "imageAttribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "notes": "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
+      },
+      "manifest": {
+        "slug": "linux-para-pc-antigo-leve-rapido",
+        "sources": [
+          "r8-f2-linux-para-pc-antigo-leve-rapido-1",
+          "r8-f2-linux-para-pc-antigo-leve-rapido-2",
+          "r8-f2-linux-para-pc-antigo-leve-rapido-3",
+          "r8-f2-linux-para-pc-antigo-leve-rapido-4",
+          "r8-f2-linux-para-pc-antigo-leve-rapido-5"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão documental; não aprovação nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "linux-para-pc-antigo-leve-rapido",
+        "pilar": "/servicos/upgrade-ssd-ram",
+        "pilarLabel": "Avaliação de capacidade",
+        "apoio": "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        "apoioLabel": "Escolha de distribuição",
+        "cover": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/linux-para-pc-antigo-leve-rapido",
+        "slug": "linux-para-pc-antigo-leve-rapido",
+        "ownerId": "linux-hardware-antigo-teste-viabilidade",
+        "cluster": "hardware-upgrades",
+        "role": "satelite",
+        "targetQueries": [
+          "testar Linux leve em PC antigo arquitetura memória"
+        ],
+        "doNotDuplicate": [
+          "/blog/trocar-windows-por-linux-vale-a-pena",
+          "/blog/distribuicoes-linux-qual-melhor-para-voce",
+          "/blog/quando-trocar-computador-ou-reparar"
+        ]
+      },
+      "atlas": {
+        "temaId": "hardware-upgrades",
+        "porQue": "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking.",
+        "proximoPasso": {
+          "rotulo": "Escolha de distribuição",
+          "to": "/blog/distribuicoes-linux-qual-melhor-para-voce",
+          "contexto": "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/quando-trocar-computador-ou-reparar",
+        "to": "/blog/linux-para-pc-antigo-leve-rapido"
+      },
+      "inboundProposal": {
+        "path": "/servicos/upgrade-ssd-ram",
+        "slug": "linux-para-pc-antigo-leve-rapido",
+        "label": "Linux para PC antigo: teste de viabilidade antes de instalar",
+        "hint": "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
+      },
+      "hubSummary": {
+        "slug": "linux-para-pc-antigo-leve-rapido",
+        "title": "Linux para PC antigo: teste de viabilidade antes de instalar",
+        "excerpt": "Descubra se um computador antigo pode usar Linux com segurança: arquitetura, suporte, saúde do disco, sessão live, memória e tarefas reais.",
+        "date": "2026-04-13",
+        "category": "Linux",
+        "readTime": "6 min"
+      },
+      "linksOut": [
+        "/blog/quando-trocar-computador-ou-reparar",
+        "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        "/blog/trocar-windows-por-linux-vale-a-pena"
+      ],
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
+        "sourceReview": "Fonte primária consultada em R8.",
+        "inbound": "Link contextual no lote."
+      },
+      "remaining": [
+        "F4: classificar hosts oficiais ainda fora da allowlist: xubuntu.org, lubuntu.me."
+      ]
+    },
+    {
+      "slug": "como-criar-conta-usuario-windows-criancas",
+      "status": "qualificado-para-decisao-f4",
+      "words": 562,
+      "originalDate": "2026-04-29",
+      "ownerId": "windows-conta-infantil-family-safety",
+      "intentBoundary": "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral.",
+      "targetQueries": [
+        "criar conta infantil Windows 11 Family Safety configurar"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "/blog/como-escolher-um-bom-antivirus"
+      ],
+      "cover": {
+        "candidateFrom": "como-aprender-informatica",
+        "src": "/blog/como-aprender-informatica.jpg",
+        "alt": "Estudantes usando computadores em laboratório, fotografia contextual de uso por menores em equipamento compartilhado",
+        "license": "CC BY-SA 2.0",
+        "attribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "727355a8d87c0587e1c934af27413867ca49b210e103e034022b8d07dca53f05",
+        "blob": "0ae7cd15dfe2f5db12320da0e0cf5a9cc55fd76d",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "como-criar-conta-usuario-windows-criancas",
+        "authorType": "organization",
+        "authorId": "org:tecnico-em-curitiba",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 2.0",
+        "imageAttribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "notes": "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
+      },
+      "manifest": {
+        "slug": "como-criar-conta-usuario-windows-criancas",
+        "sources": [
+          "r8-f2-como-criar-conta-usuario-windows-criancas-1",
+          "r8-f2-como-criar-conta-usuario-windows-criancas-2",
+          "r8-f2-como-criar-conta-usuario-windows-criancas-3",
+          "r8-f2-como-criar-conta-usuario-windows-criancas-4",
+          "r8-f2-como-criar-conta-usuario-windows-criancas-5",
+          "r8-f2-como-criar-conta-usuario-windows-criancas-6",
+          "r8-f2-como-criar-conta-usuario-windows-criancas-7",
+          "r8-f2-como-criar-conta-usuario-windows-criancas-8"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão documental; não aprovação nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "como-criar-conta-usuario-windows-criancas",
+        "pilar": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "pilarLabel": "Configuração do Windows por conta",
+        "apoio": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "apoioLabel": "Personalização individual do Windows",
+        "cover": "/blog/como-aprender-informatica.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-criar-conta-usuario-windows-criancas",
+        "slug": "como-criar-conta-usuario-windows-criancas",
+        "ownerId": "windows-conta-infantil-family-safety",
+        "cluster": "fundamentos",
+        "role": "satelite",
+        "targetQueries": [
+          "criar conta infantil Windows 11 Family Safety configurar"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+          "/blog/como-escolher-um-bom-antivirus"
+        ]
+      },
+      "atlas": {
+        "temaId": "fundamentos",
+        "porQue": "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral.",
+        "proximoPasso": {
+          "rotulo": "Personalização individual do Windows",
+          "to": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+          "contexto": "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "to": "/blog/como-criar-conta-usuario-windows-criancas"
+      },
+      "inboundProposal": {
+        "path": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "slug": "como-criar-conta-usuario-windows-criancas",
+        "label": "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
+        "hint": "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
+      },
+      "hubSummary": {
+        "slug": "como-criar-conta-usuario-windows-criancas",
+        "title": "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
+        "excerpt": "Separe contas de criança e responsável, configure a família Microsoft, teste limites de tempo e filtros e entenda as limitações do controle parental.",
+        "date": "2026-04-29",
+        "category": "Tutoriais Domésticos",
+        "readTime": "6 min"
+      },
+      "linksOut": [
+        "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "/blog/como-imprimir-pdf-windows"
+      ],
+      "evidence": {
+        "contentPath": "src/data/blogPostsContent.tsx",
+        "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
+        "sourceReview": "Fonte primária consultada em R8.",
+        "inbound": "Link contextual no lote."
+      }
+    }
+  ],
+  "instructions": [
+    "Consolidado do lote; substitui evidência preliminar R8 sem modificar R7.",
+    "F4 decide promoção por slug e registra metadados e autoria no registro central; F2 não edita sitemap nem LPs.",
+    "Queries são hipóteses de intenção, não demanda GSC medida.",
+    "Capas conferidas visualmente e por SHA-256; não admitir origem incompatível."
+  ]
+}

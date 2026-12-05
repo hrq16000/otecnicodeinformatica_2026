@@ -1,0 +1,77 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import ts from "typescript";
+import { getBlogPosts } from "../prerender-cities.mjs";
+
+const report = JSON.parse(readFileSync("docs/seo/OTI-FILA-ZERO-F2-R8-LOTE.json", "utf8"));
+const { posts, duplicates } = await getBlogPosts();
+const bySlug = new Map(posts.map((p) => [p.slug, p]));
+const sources = new Map(report.sources.map((s) => [s.id, s]));
+const file = readFileSync("src/data/blogPostsContent.tsx", "utf8");
+const routes = readFileSync("src/routeTree.gen.ts", "utf8");
+const approvedHosts = readFileSync("src/lib/blogEditorialSources.ts", "utf8")
+  .split("export const ALLOWED_SOURCE_HOSTS = [")[1].split("]")[0];
+const proposed = new Set(report.hostProposals.map((h) => h.host));
+const routeExists = (path) => path.startsWith("/blog/")
+  ? bySlug.has(path.slice(6)) : routes.includes(`fullPath: '${path}'`);
+const candidateSlugs = new Set(report.articles.map((a) => a.slug));
+
+describe("R8 F2: revisão editorial sem promoção", () => {
+  it("preserva a sintaxe TSX, slugs únicos e decisão independente de F4", () => {
+    const ast = ts.createSourceFile("blogPostsContent.tsx", file, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    expect(ast.parseDiagnostics).toEqual([]);
+    expect(duplicates).toEqual([]);
+    expect(candidateSlugs.size).toBe(11);
+    expect(new Set(report.articles.map((a) => a.ownerId)).size).toBe(11);
+    expect(report.ownerOfApproval).toBe("F4");
+    for (const a of report.articles) {
+      expect(a.approvalFields.authorType).toBe("organization");
+      expect(a.approvalFields.authorId).toBe("org:tecnico-em-curitiba");
+      expect(a.approvalFields).not.toHaveProperty("approvedAt");
+      expect(a.approvalFields).not.toHaveProperty("status");
+    }
+  });
+  it.each(report.articles)("$slug: metadados, FAQ, referências, rotas, capa e entrada", (a) => {
+    const p = bySlug.get(a.slug);
+    expect(p?.origin).toBe("manual");
+    expect(p.date).toBe(a.originalDate);
+    for (const k of ["title", "excerpt", "category", "readTime"]) expect(p[k]).toBe(a.hubSummary[k]);
+    expect(p.raw).toContain("<h2>Perguntas frequentes</h2>");
+    expect(p.raw).toContain("<h2>Referências oficiais</h2>");
+    expect(p.raw).toContain(`image: "${a.cover.src}"`);
+    expect(p.raw).toContain(a.cover.sourceUrl);
+    if (a.cover.licenseUrl) expect(p.raw).toContain(a.cover.licenseUrl);
+    expect(createHash("sha256").update(readFileSync("public" + a.cover.src)).digest("hex")).toBe(a.cover.sha256);
+    expect(a.manifest.sources.length).toBeGreaterThanOrEqual(2);
+    for (const id of a.manifest.sources) {
+      const s = sources.get(id);
+      expect(s?.supports.length).toBeGreaterThan(0);
+      expect(p.raw).toContain(s.url.replaceAll("&", "&amp;"));
+      const host = new URL(s.url).hostname;
+      if (!approvedHosts.includes(`"${host}"`)) {
+        expect(proposed.has(host)).toBe(true);
+        // Depois da classificação F4, a condição pode ser removida no registro central.
+        expect(a.status).toMatch(/^condicionado/);
+      }
+    }
+    const link = a.inboundActual;
+    expect(bySlug.get(link.from.slice(6))?.raw).toContain(`to="${link.to}"`);
+    for (const path of [...a.linksOut, ...a.doNotDuplicate, a.waveEntry.pilar, a.waveEntry.apoio]) {
+      expect(routeExists(path), path).toBe(true);
+    }
+    expect(p.raw).not.toMatch(/wa\.me\/|api\.whatsapp\.com/);
+  });
+  it("mantém limites elétricos e documentação histórica", () => {
+    const ups = bySlug.get("como-fazer-manutencao-nobreak").raw;
+    const kb = bySlug.get("windows-11-atualizacao-kb5074105-novidades").raw;
+    expect(ups).toContain("sem abrir o gabinete, mesmo fora da tomada");
+    expect(ups).toContain("Não tente descarregar capacitores");
+    expect(ups).toContain("Nenhum autoteste deve ser iniciado nessas condições");
+    expect(kb).toContain("referência histórica, não uma recomendação de download atual");
+    expect(kb).toContain("26100.7705");
+    expect(kb).toContain("26200.7705");
+    expect(kb).toContain("Não é fotografia nem representação da KB5074105");
+    expect(report.articles.find(a => a.slug === "como-fazer-manutencao-nobreak").status).toMatch(/^condicionado/);
+  });
+});
