@@ -113,24 +113,6 @@ jobs:
           }
           if (failed) process.exitCode = 1;
           NODE
-      # Temporary, branch-scoped diagnostics; no write to Git, no lowered assertions.
-      - name: Export formatting corrections for F1-owned files
-        if: always() && !cancelled() && github.event.pull_request.head.ref == 'integration/oti-fila-zero-20261204'
-        shell: bash
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs';
-          import prettier from 'prettier';
-          const files = ["scripts/__tests__/editorial-audit-10c.test.mjs","scripts/__tests__/pwa-privacy.test.mjs","scripts/audit-editorial-10c.mjs","scripts/check-public-data-exposure.mjs","scripts/check-security-findings-baseline.mjs","scripts/lib/security-public-data.mjs","scripts/lib/security-public-data.test.mjs"];
-          for (const file of files) {
-            const input = readFileSync(file, 'utf8');
-            const config = await prettier.resolveConfig(file, { editorconfig: true });
-            const result = await prettier.format(input, { ...config, filepath: file });
-            for (let offset = 0; offset < result.length; offset += 1000) {
-              console.log("OTI_FMT " + JSON.stringify({ file, offset, chunk: result.slice(offset, offset + 1000) }));
-            }
-          }
-          NODE
       - name: Verify internal links and sitemap using the SSR route inventory
         if: always() && !cancelled()
         run: node scripts/check-internal-links.mjs
