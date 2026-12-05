@@ -541,6 +541,7 @@ for (const width of widths) {
 
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/atendimento?utm_source=qa&utm_medium=e2e&utm_campaign=motion_r6");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     await expect(page.locator("html")).toHaveAttribute("data-reduced-motion", "false");
     const funnel = page.getByRole("region", { name: "Funil de atendimento em quatro etapas" });
     const step = funnel.locator('[aria-current="step"]');
@@ -548,7 +549,10 @@ for (const width of widths) {
     await expect(step).toHaveCSS("transition-duration", "0.16s, 0.16s");
     const description = funnel.getByLabel(/Conte com suas palavras/i);
     await description.fill("Computador lento");
-    await funnel.getByRole("button", { name: "Continuar", exact: true }).click();
+    await expect(description).toHaveValue("Computador lento");
+    const next = funnel.getByRole("button", { name: "Continuar", exact: true });
+    await expect(next).toBeEnabled();
+    await next.click();
     await expect(step).toHaveText("2");
     await page.locator("html").evaluate((el) => el.setAttribute("data-reduced-motion", "true"));
     await expect.poll(() => step.evaluate((el) => parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(0.01);
