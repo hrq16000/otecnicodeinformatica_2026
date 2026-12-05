@@ -547,8 +547,10 @@ for (const width of widths) {
     const step = funnel.locator('[aria-current="step"]');
     await expect(step).toHaveText("1");
     await expect(step).toHaveCSS("transition-duration", "0.16s, 0.16s");
+    await expect(funnel).toHaveAttribute("aria-busy", "false");
     const description = funnel.getByLabel(/Conte com suas palavras/i);
-    await description.fill("Computador lento");
+    await expect(description).toBeEnabled();
+    await description.pressSequentially("Computador lento");
     await expect(description).toHaveValue("Computador lento");
     const next = funnel.getByRole("button", { name: "Continuar", exact: true });
     await expect(next).toBeEnabled();
