@@ -186,6 +186,9 @@ function primeiraEtapaIncompleta(a: TriageAnswers): number {
 
 export const WhatsAppFunnel = () => {
   const [open, setOpen] = useState(false);
+  const openRef = useRef(false);
+  // Private, in-memory idempotency only: reopening the same handoff is not a new review.
+  const lastHandoff = useRef<string | undefined>(undefined);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<TriageAnswers>(EMPTY_ANSWERS);
   const [originLocation, setOriginLocation] = useState("cta");
@@ -199,6 +202,11 @@ export const WhatsAppFunnel = () => {
   const [previewCopied, setPreviewCopied] = useState(false);
 
   const submittingRef = useRef(false);
+  const openingReviewedRef = useRef(false);
+  const submissionEpoch = useRef(0);
+  const [submitting, setSubmitting] = useState(false);
+  useEffect(() => () => { submissionEpoch.current++; }, []);
+  const entryUrlRef = useRef<string | undefined>(undefined);
   const isTransitioning = useRef(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pulseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -243,6 +251,7 @@ export const WhatsAppFunnel = () => {
 
   const commit = useCallback((next: TriageAnswers) => {
     const previous = answersRef.current;
+    if (submittingRef.current && next !== previous) submissionEpoch.current++;
     next = removeUnneededAddress(next);
     for (const key of Object.keys(suggestedRef.current)) {
       const [kind, id] = key.split(".");
@@ -274,8 +283,7 @@ export const WhatsAppFunnel = () => {
   const [criteriosOk, setCriteriosOk] = useState(false);
   const [coleta, setColeta] = useState<ColetaGateState>({ prerequisitos: [], status: "", ok: false });
   const composeMessage = useCallback((triageId: string) => {
-    const origin = typeof window !== "undefined" && safeFunnelOrigin()
-      ? `${window.location.origin}${safeFunnelOrigin()}` : undefined;
+    const origin = entryUrlRef.current;
     const base = buildWhatsAppMessage(answers, triageId, origin);
     const logistics = rules.route === "coleta" && coleta.faixa ? [
       "", `*Coleta:* ${coleta.faixa.nome} · ${coleta.faixa.taxaLabel}`,
@@ -302,6 +310,7 @@ export const WhatsAppFunnel = () => {
 
   // ---------- navigation ----------
   const goTo = useCallback((s: number) => {
+    if (submittingRef.current) submissionEpoch.current++;
     setStep(Math.max(0, Math.min(s, totalSteps - 1)));
     setInvalidField(null);
   }, [totalSteps]);
@@ -466,7 +475,7 @@ export const WhatsAppFunnel = () => {
       const next = prefilledFirstChoice && value === "residential"
         ? { ...answers, customerType: value }
         : { ...resetForCustomerType(answers, value),
-            ...(prefilledFirstChoice ? { finalNotes: answers.finalNotes } : {}) };
+            ...(chatSessionRef.current || prefilledFirstChoice ? { finalNotes: answers.finalNotes } : {}) };
 
       commit(next);
       setFunnelBranchContext({ customer_type: value });
@@ -535,7 +544,10 @@ export const WhatsAppFunnel = () => {
     suggestedRef.current = {};
     provenanceRef.current = {};
     chatSessionRef.current = false;
+    lastHandoff.current = undefined;
     entryOriginRef.current = null;
+    entryUrlRef.current = undefined;
+    submissionEpoch.current++;
     clearChatResult();
     commit(EMPTY_ANSWERS);
     clearPersisted(STORAGE_KEY);
@@ -563,30 +575,33 @@ export const WhatsAppFunnel = () => {
   };
 
   // ---------- open / close ----------
-  const lastOpenRef = useRef(0);
-
   const openFunnel = useCallback((loc: string, preset?: string) => {
     loc = /^[a-z0-9_-]{1,80}$/.test(loc) ? loc : "cta";
-    const now = Date.now();
-    if (now - lastOpenRef.current < 600) return;
-    lastOpenRef.current = now;
+    if (openRef.current) return;
     openerRef.current = (document.activeElement as HTMLElement) ?? null;
     const chat = consumeChatIntent(loc);
     if (!entryOriginRef.current || (!chatSessionRef.current && chat)) {
       entryOriginRef.current = loc;
+      const path = safeFunnelOrigin();
+      entryUrlRef.current = path ? `${window.location.origin}${path}` : undefined;
       setPresetMessage(chat ? null : preset ?? null);
     }
     setOriginLocation(entryOriginRef.current);
     setFallback(null);
-    if (chat) {
+    const signature = chat ? JSON.stringify(chat) : undefined;
+    if (chat && signature !== lastHandoff.current) {
+      lastHandoff.current = signature;
       chatSessionRef.current = true;
-      chatDescriptionRef.current = typeof chat.description === "string" ? chat.description.trim().slice(0, 1200) : "";
+      const incomingDescription = typeof chat.description === "string" ? chat.description.trim().slice(0, 1200) : "";
+      const allowExplicitCorrection = incomingDescription !== chatDescriptionRef.current;
+      chatDescriptionRef.current = incomingDescription;
       clearTimers();
       isTransitioning.current = false;
       const applied = applyChatExtraction(answersRef.current, chat, {
         routePreset: resolveTriagePreset(window.location.pathname),
         suggested: suggestedRef.current,
         provenance: provenanceRef.current,
+        allowExplicitCorrection,
       });
       suggestedRef.current = applied.suggested;
       provenanceRef.current = applied.provenance;
@@ -635,6 +650,7 @@ export const WhatsAppFunnel = () => {
         setStep(primeiraEtapaIncompleta(current));
       }
     }
+    openRef.current = true;
     setOpen(true);
     // Contexto de rota/IP não representa a localização do visitante.
     // O LocalidadeInput permite edição manual; apenas relato validado entra automaticamente.
@@ -661,7 +677,6 @@ export const WhatsAppFunnel = () => {
   // Global click interception for any WhatsApp anchor.
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (submittingRef.current) return;
       const target = e.target as HTMLElement | null;
       const a = target?.closest("a") as HTMLAnchorElement | null;
       if (!a) return;
@@ -709,7 +724,7 @@ export const WhatsAppFunnel = () => {
     const originalOpen = window.open.bind(window);
     window.open = ((url?: string | URL, targetName?: string, features?: string) => {
       try {
-        if (submittingRef.current) return originalOpen(url, targetName, features);
+        if (openingReviewedRef.current) return originalOpen(url, targetName, features);
         const href = typeof url === "string" ? url : url?.toString();
         if (href && isWhatsAppHref(href)) {
           let preset: string | undefined;
@@ -776,7 +791,10 @@ export const WhatsAppFunnel = () => {
         if (document.querySelector('[role="dialog"][data-triage="1"]')) return;
         const url = appendUtmsToUrl(new URL(safeFunnelOrigin() || "/atendimento", window.location.origin));
         url.hash = "agendamento";
-        const win = window.open(url.toString(), "_blank", "noopener,noreferrer");
+        let win: Window | null;
+      openingReviewedRef.current = true;
+      try { win = window.open(url.toString(), "_blank", "noopener,noreferrer"); }
+      finally { openingReviewedRef.current = false; }
         trackTriageFallbackTab({ motivo: win ? "dialog_nao_montou" : "nova_aba_bloqueada", url: url.toString() });
       }, 1200);
     },
@@ -892,11 +910,13 @@ export const WhatsAppFunnel = () => {
         const ok = window.confirm("Fechar a triagem? Suas respostas ficam disponíveis nesta página.");
         if (!ok) return;
       }
+      submissionEpoch.current++;
       trackFunnelClose(step, answers.equipment);
       clearTimers();
       isTransitioning.current = false;
       openerRef.current?.focus?.();
     }
+    openRef.current = v;
     setOpen(v);
   };
 
@@ -931,6 +951,8 @@ export const WhatsAppFunnel = () => {
       return;
     }
     submittingRef.current = true;
+    setSubmitting(true);
+    const epoch = ++submissionEpoch.current;
     try {
       const triageId = makeTriageId();
       trackFunnelQualification({
@@ -971,6 +993,9 @@ export const WhatsAppFunnel = () => {
         trackFunnelBlocked("insert_failed", answers.equipment);
       }
 
+      // Closing/navigating/editing during the bounded CRM wait invalidates
+      // this reviewed snapshot. Never open an older WhatsApp message.
+      if (epoch !== submissionEpoch.current || !openRef.current) return;
       const url = buildWhatsAppLink({ message: finalMessage, reviewConfirmed: true }, getTriageWhatsappNumber());
       appendUtms(url);
 
@@ -1005,7 +1030,10 @@ export const WhatsAppFunnel = () => {
         sessionStorage.setItem("wa-funnel:last-triage", JSON.stringify(ctx));
       } catch { /* storage indisponível: segue silenciosamente */ }
 
-      const win = window.open(url.toString(), "_blank", "noopener,noreferrer");
+      let win: Window | null;
+      openingReviewedRef.current = true;
+      try { win = window.open(url.toString(), "_blank", "noopener,noreferrer"); }
+      finally { openingReviewedRef.current = false; }
       if (!win) {
         // Popup bloqueado: preserva triagem e oferece cópia da mensagem.
         setFallback({ message: finalMessage, url: url.toString() });
@@ -1018,10 +1046,13 @@ export const WhatsAppFunnel = () => {
         suggestedRef.current = {};
         provenanceRef.current = {};
         entryOriginRef.current = null;
+        entryUrlRef.current = undefined;
         chatSessionRef.current = false;
+        lastHandoff.current = undefined;
         setStep(0);
         clearDeepLinkContext();
         trackTriagePreview("confirm", { equipamento: answers.equipment || undefined });
+        openRef.current = false;
         setOpen(false);
         // Navega para /obrigado usando o mesmo mecanismo do InstantNavigation.
         try {
@@ -1033,7 +1064,7 @@ export const WhatsAppFunnel = () => {
         } catch { /* fallback silencioso */ }
       }
     } finally {
-      setTimeout(() => { submittingRef.current = false; }, 300);
+      setTimeout(() => { submittingRef.current = false; setSubmitting(false); }, 300);
     }
   }, [answers, equipment, rules, originLocation, presetMessage, sessionId, focusFirstIncomplete, criteriosOk, coleta, composeMessage]);
 
@@ -1402,7 +1433,7 @@ export const WhatsAppFunnel = () => {
                     </div>
                     <p className="text-[11px] text-muted-foreground">
                       Leia também os{" "}
-                      <a href="/termos-e-condicoes" data-funnel-skip="1" className="underline hover:text-foreground" onClick={() => setOpen(false)}>
+                      <a href="/termos-e-condicoes" data-funnel-skip="1" className="underline hover:text-foreground" onClick={() => { submissionEpoch.current++; openRef.current = false; setOpen(false); }}>
                         Termos e Condições
                       </a>.
                     </p>
@@ -1492,7 +1523,7 @@ export const WhatsAppFunnel = () => {
                       </Button>
                       <Button
                         ref={agendarBtnRef}
-                        onClick={submit}
+                        onClick={submit} disabled={submitting} aria-busy={submitting}
                         className="ml-auto gap-2 bg-[hsl(var(--whatsapp))] text-white hover:bg-[hsl(var(--whatsapp-hover))]"
                       >
                         <MessageCircle className="h-4 w-4" /> Agendar agora

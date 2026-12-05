@@ -1,5 +1,5 @@
 import { SERVICOS_IA, type DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
-import { resolveEntry, type FlatExtraction } from "./entryExtraction";
+import { resolveEntry, reconcileConfirmedCorrection, type FlatExtraction } from "./entryExtraction";
 import { sanitizeChatTranscript } from "./entryPrivacy";
 import { parseExplicitLocality, parsePrivateAddress, validateEntryLocality } from "../geoContext";
 import type { ConversationalEntry, EntryOrigin, EntryPrivateAddress, EntryProvenance } from "./entryContract";
@@ -42,6 +42,8 @@ type MergeOptions = {
    * provenance from equality with a route or from restored legacy answers. */
   suggested?: Suggestions;
   provenance?: EntryProvenance;
+  /** Only when the current interaction supplies a new explicit correction. */
+  allowExplicitCorrection?: boolean;
 };
 
 const bounded = (value: unknown, max = 1200) =>
@@ -182,7 +184,10 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
   }
   if (entry.locality) inputFields.bairro = entry.locality.label;
   delete inputFields.nome;
-  const description = sanitizeChatTranscript(raw);
+  const safeTranscript = sanitizeChatTranscript(raw, 7200);
+  const description = safeTranscript.length > 1200
+    ? safeTranscript.slice(0, 680) + "\n…\n" + safeTranscript.slice(-510)
+    : safeTranscript;
   const reportedLocation = parseExplicitLocality(raw);
   const addressMatches = !reportedLocation.localityPending && (!reportedLocation.locality || reportedLocation.locality.label === entry.locality?.label);
   return {
@@ -236,8 +241,26 @@ export function applyChatExtraction(
   }
   const source = (key: string, fallback: EntryOrigin["source"] = "ai"): EntryOrigin =>
     input.entrada?.provenance?.[key] ?? { source: fallback, confirmed: false };
+  const priorKnown: FlatExtraction = {
+    equipment: next.equipment ?? undefined, symptom: next.symptom ?? undefined,
+    liga: next.fields.liga, tipo: next.fields.tipo, customerType: next.customerType ?? undefined,
+    urgency: next.urgency ?? undefined, businessIntent: next.business["biz-intent"],
+    businessEngagement: next.business["biz-engagement"],
+  };
+  const reconciled = options.allowExplicitCorrection
+    ? reconcileConfirmedCorrection(bounded(input.description), priorKnown) : priorKnown;
+  const correctionKeys: Record<string, keyof FlatExtraction> = {
+    equipment: "equipment", symptom: "symptom", "fields.liga": "liga", "fields.tipo": "tipo",
+    customerType: "customerType", urgency: "urgency", "business.biz-intent": "businessIntent",
+    "business.biz-engagement": "businessEngagement",
+  };
   const canWrite = (key: string, incoming: EntryOrigin) => {
     const previous = provenance[key];
+    const corrected = correctionKeys[key];
+    // Only evidence in a new explicit correction can supersede confirmed
+    // answers; ordinary reports, model output and route presets cannot.
+    if (corrected && priorKnown[corrected] && !reconciled[corrected] &&
+        (incoming.source === "explicit" || incoming.confirmed)) return true;
     return !previous || (!previous.confirmed && priority[incoming.source] >= priority[previous.source]);
   };
   const mark = (key: string, origin: EntryOrigin) => { provenance[key] = origin; };
@@ -245,7 +268,7 @@ export function applyChatExtraction(
   if ((customer === "business" || customer === "residential") && canWrite("customerType", source("customerType"))) {
     // Initial PF classification should not drop valid pre-filled device fields.
     if (next.customerType !== customer) next = !next.customerType && customer === "residential"
-      ? { ...next, customerType: customer } : resetForCustomerType(next, customer);
+      ? { ...next, customerType: customer } : { ...resetForCustomerType(next, customer), finalNotes: next.finalNotes };
     mark("customerType", source("customerType"));
   }
   const chatEq = validEquipment(input.equipment);
@@ -323,12 +346,17 @@ export function applyChatExtraction(
   const severity = ({ baixa: "baixa", media: "média", alta: "alta" } as Record<string,string>)[estimatedUrgency];
   const notes = [
     "🛠️ *Solicitação via Triagem IA - Site*",
-    description && !(next.equipment === "outro" && next.symptom === description) ? `• *Sintoma relatado:* ${description}` : "",
-    diagnosis ? `• Diagnóstico provável (IA): ${diagnosis}` : "",
+    description && !(next.equipment === "outro" && next.symptom === description) && next.business["biz-descricao"] !== description ? `• *Sintoma relatado:* ${description}` : "",
+    diagnosis ? `• Serviço sugerido (preliminar): ${diagnosis}` : "",
     severity ? `• Nível de urgência estimado (IA): ${severity}` : "",
-    "Gostaria de confirmar o diagnóstico e agendar o atendimento.",
+    "Gostaria de confirmar a avaliação e agendar o atendimento.",
   ].filter(Boolean).join("\n");
-  if ((description || diagnosis) && !next.finalNotes.includes(notes)) next = { ...next, finalNotes: [next.finalNotes, notes].filter(Boolean).join("\n\n") };
+  if (description || diagnosis) {
+    // Replace only our generated block; manually written notes and the
+    // full newest relato stay intact. Never append repeated AI reports.
+    const manual = next.finalNotes.replace(/🛠️ \*Solicitação via Triagem IA - Site\*[\s\S]*?Gostaria de confirmar (?:o diagnóstico|a avaliação) e agendar o atendimento\./g, "").trim();
+    next = { ...next, finalNotes: [manual, notes].filter(Boolean).join("\n\n") };
+  }
   // A new diagnosis never constitutes an acceptance.
   next = { ...next, termsAccepted: {} };
   const values = answerValues(next);

@@ -5,6 +5,7 @@ import type {
 import {
   resolveEntry,
   extractNamedDevice,
+  reconcileConfirmedCorrection,
   type FlatExtraction,
 } from "@/lib/funnel/entryExtraction";
 import type { ConversationalEntry } from "@/lib/funnel/entryContract";
@@ -53,6 +54,8 @@ function answerFor(
       normalizeEntryText(option.label) === text || option.value === text,
   );
   if (exact) return exact.value;
+  if (/^(?:nao sei(?: informar)?|nao lembro|desconheco)$/.test(text))
+    return question.options.find(o => o.value === "nao-sei")?.value;
   if (question.key === "equipment") {
     if (deviceName(reply)) return "outro";
     return resolveEntry(reply, {}).technical.equipment;
@@ -89,7 +92,7 @@ export async function analyzeHomeConversation(
 ): Promise<EntryAssessment> {
   if (request.signal.aborted) throw new Error("cancelled");
   const previous = request.previous?.state as State | undefined;
-  const known = { ...previous?.known };
+  let known = { ...previous?.known };
   const selections = { ...previous?.selections };
   const asked = [...(previous?.asked ?? [])];
   const messages: Message[] =
@@ -101,6 +104,10 @@ export async function analyzeHomeConversation(
         ]
       : [{ role: "user", content: request.description }];
   if (previous?.question && request.reply) {
+    const priorKnown = known;
+    known = reconcileConfirmedCorrection(request.reply, known);
+    if (priorKnown.equipment !== known.equipment || priorKnown.customerType !== known.customerType ||
+        priorKnown.symptom !== known.symptom) delete selections.__event;
     const key = previous.question.key;
     const selected = answerFor(
       previous.question,
@@ -132,34 +139,16 @@ export async function analyzeHomeConversation(
     .filter((m) => m.role === "user")
     .map((m) => m.content)
     .join("\n");
-  const other = deviceName(transcript);
-  let entry = resolveEntry(
+  const entry = resolveEntry(
     transcript,
     known,
     {},
     "local",
     Math.min(MAX_QUESTIONS, asked.length),
   );
-  // Specific router/modem/etc. is represented by the existing "Outro"
-  // equipment branch, not by an invented diagnosis or a PC.
-  if (other && !entry.technical.equipment && !known.equipment) {
-    entry = resolveEntry(
-      transcript,
-      { ...known, equipment: "outro" },
-      {},
-      "local",
-      Math.min(MAX_QUESTIONS, asked.length),
-    );
-    entry.provenance.equipment = { source: "explicit", confirmed: false };
-  }
+  // The shared resolver owns device ambiguity and typed corrections.
   const t = entry.technical;
-  if (t.equipment === "outro" && other) {
-    t.fields["equip-nome"] = other;
-    entry.provenance["fields.equip-nome"] = {
-      source: "explicit",
-      confirmed: false,
-    };
-  }
+  const other = t.fields["equip-nome"];
   const eq = getEquipment(t.equipment ?? null);
   const event = getEventField({
     ...EMPTY_ANSWERS,

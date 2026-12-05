@@ -47,6 +47,8 @@ export function HomeConversation({
   const analysisFailedRef = useRef(false);
   const transcript = useRef<string[]>([]);
   const dialogCanceled = useRef(false);
+  const geoEpoch = useRef(0);
+  const pendingTurn = useRef<{ text: string; answer?: string; previous?: EntryAssessment; selection?: string } | null>(null);
   const [opening, setOpening] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [draft, setDraft] = useState("");
@@ -84,6 +86,7 @@ export function HomeConversation({
   useEffect(() => {
     setHydrated(true);
     return () => {
+      geoEpoch.current++;
       request.current?.abort();
       request.current = null;
     };
@@ -112,6 +115,7 @@ export function HomeConversation({
     if (request.current) return;
     const controller = new AbortController();
     request.current = controller;
+    pendingTurn.current = { text, answer, previous, selection };
     setBusy(true);
     setNotice("");
     let handoff: EntryAssessment | undefined;
@@ -126,6 +130,7 @@ export function HomeConversation({
         signal: controller.signal,
       });
       if (controller.signal.aborted) return;
+      pendingTurn.current = null;
       latest.current = next;
       analysisFailedRef.current = false;
       setAssessment(next);
@@ -144,6 +149,7 @@ export function HomeConversation({
     } catch {
       if (!controller.signal.aborted) {
         failed = true;
+        pendingTurn.current = null;
         analysisFailedRef.current = true;
         setNotice(
           "A análise está indisponível. Vou abrir o atendimento com seu relato.",
@@ -171,10 +177,15 @@ export function HomeConversation({
     dialogCanceled.current = false;
     if (!dialog.current?.open) dialog.current?.showModal();
     if (description === text && messages.length) {
-      if (analysisFailedRef.current || (latest.current && !latest.current.question))
+      const pending = pendingTurn.current;
+      if (pending) void analyze(pending.text, pending.answer, pending.previous, pending.selection);
+      else if (analysisFailedRef.current || (latest.current && !latest.current.question))
         void continueToFunnel(latest.current, text, analysisFailedRef.current, true);
       return;
     }
+    geoEpoch.current++;
+    setGeoBusy(false);
+    pendingTurn.current = null;
     transcript.current = [text];
     latest.current = undefined;
     analysisFailedRef.current = false;
@@ -185,6 +196,20 @@ export function HomeConversation({
     setReply("");
     setMessages([{ role: "user", text }]);
     void analyze(text);
+  }
+
+  function pauseConversation() {
+    dialogCanceled.current = true;
+    geoEpoch.current++;
+    setGeoBusy(false);
+    // A stale async result cannot open the funnel after closing. Keep the
+    // pending user turn in memory, so reopening resumes it exactly once.
+    if (request.current && !opening) {
+      request.current.abort();
+      request.current = null;
+      setBusy(false);
+    }
+    dialog.current?.close();
   }
 
   function sendReply(text: string, selection?: string) {
@@ -209,10 +234,13 @@ export function HomeConversation({
 
   async function requestLocation() {
     // User action inside the conversation; no GPS request during page load.
+    const epoch = ++geoEpoch.current;
+    const prior = confirmed.current;
     setGeoBusy(true);
     try {
       const { requestPreciseLocation } = await import("@/lib/geoContext");
       const result = await requestPreciseLocation(true);
+      if (epoch !== geoEpoch.current || confirmed.current !== prior) return;
       const value = readHomeLocality({
         city: result?.city,
         uf: result?.region,
@@ -226,11 +254,12 @@ export function HomeConversation({
           "Não foi possível obter a localização. Você pode continuar e revisar o endereço no atendimento.",
         );
     } catch {
+      if (epoch !== geoEpoch.current || confirmed.current !== prior) return;
       setNotice(
         "Não foi possível obter a localização. Você pode continuar sem ela.",
       );
     } finally {
-      setGeoBusy(false);
+      if (epoch === geoEpoch.current) setGeoBusy(false);
     }
   }
 
@@ -347,9 +376,7 @@ export function HomeConversation({
         ref={dialog}
         className="oti-home-chat"
         aria-labelledby={id + "-chat-title"}
-        onCancel={() => {
-          dialogCanceled.current = true;
-        }}
+        onCancel={(event) => { event.preventDefault(); pauseConversation(); }}
       >
         <div className="oti-home-chat__heading">
           <div>
@@ -359,10 +386,7 @@ export function HomeConversation({
           <button
             type="button"
             aria-label="Fechar conversa"
-            onClick={() => {
-              dialogCanceled.current = true;
-              dialog.current?.close();
-            }}
+            onClick={pauseConversation}
           >
             <X size={22} aria-hidden="true" />
           </button>

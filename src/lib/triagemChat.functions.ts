@@ -295,7 +295,7 @@ function finish(data: TriagemChatInput, model: FlatExtraction = {}, status: Entr
   const candidates: string[] = [];
   if (t.customerType !== "business") {
     if (!t.equipment) candidates.push(Questions.equipment);
-    if (!t.symptom || t.symptom === "outro") candidates.push(Questions.symptom);
+    if (!t.symptom || (t.symptom === "outro" && !t.category)) candidates.push(Questions.symptom);
     if (t.equipment === "pc" && !t.fields.liga && !danger && t.symptom &&
         !t.modality) candidates.push(Questions.liga);
     if (!t.estimatedUrgency && t.equipment && t.symptom) candidates.push(Questions.urgency);

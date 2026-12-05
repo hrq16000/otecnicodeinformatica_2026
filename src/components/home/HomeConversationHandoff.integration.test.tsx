@@ -29,6 +29,15 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
+const recording = vi.hoisted(() => ({ promise: undefined as Promise<void> | undefined, calls: vi.fn() }));
+vi.mock("@/lib/funnelSubmission", async importOriginal => {
+  const real = await importOriginal<typeof import("@/lib/funnelSubmission")>();
+  return { ...real, recordSubmission: (payload: unknown) => {
+    recording.calls(payload);
+    return recording.promise ?? Promise.resolve();
+  } };
+});
+
 const openSpy = vi.fn(() => ({}) as Window);
 beforeEach(() => {
   HTMLDialogElement.prototype.showModal = function () {
@@ -45,6 +54,7 @@ beforeEach(() => {
     "/?utm_source=qa-home-handoff&utm_medium=test",
   );
   sessionStorage.clear();
+  recording.promise = undefined;
 });
 afterEach(() => {
   cleanup();
@@ -123,7 +133,28 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
         expect(funnel.textContent).toMatch(/Triagem completa/i),
       );
       expect(openSpy).not.toHaveBeenCalled();
-      await click("Agendar agora");
+      // An old reviewed snapshot must not open WhatsApp after the visitor
+      // closes the dialog during the bounded recording request.
+      let release!: () => void;
+      recording.promise = new Promise<void>(resolve => { release = resolve; });
+      const submit = scoped.getByRole("button", { name: "Agendar agora" });
+      await act(async () => { submit.click(); submit.click(); });
+      await waitFor(() => expect(recording.calls).toHaveBeenCalledOnce());
+      vi.stubGlobal("confirm", vi.fn(() => true));
+      await act(async () => {
+        scoped.getByRole("button", { name: /fechar|close/i }).click();
+        release();
+      });
+      expect(openSpy).not.toHaveBeenCalled();
+      recording.promise = undefined;
+      // Resume the same session, then submit the explicitly reviewed data.
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Analisar" }));
+      });
+      const resumed = await screen.findByRole("dialog");
+      const resumeSubmit = within(resumed).getByRole("button", { name: "Agendar agora" });
+      await waitFor(() => expect((resumeSubmit as HTMLButtonElement).disabled).toBe(false));
+      await act(async () => { resumeSubmit.click(); });
       await waitFor(() => expect(openSpy).toHaveBeenCalled());
       const href = (openSpy.mock.calls as unknown as [string | URL][])
         .map(([value]) => String(value))

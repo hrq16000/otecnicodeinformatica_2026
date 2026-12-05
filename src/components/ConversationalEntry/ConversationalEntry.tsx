@@ -147,16 +147,16 @@ export function ConversationalEntry({
     if (adapter && !controller.signal.aborted &&
         (context.surface !== "error" || context.ctaLocation === "recovery_not_found_entry") &&
         (handoff || failed)) {
-      void continueToFunnel(handoff ?? assessment, handoff ? "" : reply.trim() || undefined);
+      void continueToFunnel(handoff ?? assessment, handoff ? "" : reply.trim() || undefined, failed);
     }
   }
 
-  async function continueToFunnel(previous = assessment, pendingReply = reply.trim() || undefined) {
+  async function continueToFunnel(previous = assessment, pendingReply = reply.trim() || undefined, preserveNotice = false) {
     if (!adapter || request.current) return;
     const controller = new AbortController();
     request.current = controller;
     setBusy("handoff");
-    setNotice("");
+    if (!preserveNotice) setNotice("");
     try {
       const outcome = await adapter.continue({
         context, description: description.trim(), previous, edits,

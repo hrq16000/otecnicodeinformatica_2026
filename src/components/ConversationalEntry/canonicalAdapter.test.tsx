@@ -114,3 +114,35 @@ describe("canonicalEntryAdapter / F1 extension", () => {
     expect(await adapter.continue({ ...request, context: { ...request.context, surface: "error" } })).toBe("unavailable");
   });
 });
+
+describe("Fila zero R2 — respostas concorrentes", () => {
+  it("cancela transporte antigo; resposta tardia não entrega um handoff", async () => {
+    let resolveOld!: (value: unknown) => void;
+    mocks.analyze.mockImplementationOnce(() => new Promise(resolve => { resolveOld = resolve; }));
+    const controller = new AbortController();
+    const old = adapter.analyze({ ...request, signal: controller.signal });
+    const rejection = expect(old).rejects.toThrow("cancelled");
+    await vi.waitFor(() => expect(resolveOld).toBeTypeOf("function"));
+    controller.abort();
+    await rejection;
+    mocks.analyze.mockResolvedValueOnce({
+      entrada: { ...entry, technical: { equipment: "tv", symptom: "sem-som", fields: {}, business: {} } },
+      motivo: "Relato atualizado", proximaPergunta: null,
+    });
+    const fresh = await adapter.analyze({ ...request, description: "TV sem som" });
+    resolveOld({ entrada: entry, motivo: "Relato antigo", proximaPergunta: null });
+    expect(fresh.fields.find(f => f.id === "equipment")?.value).toBe("tv");
+    expect(await adapter.continue({ ...request, previous: fresh, description: "TV sem som" })).toBe("requested");
+    expect(mocks.open.mock.calls.at(-1)?.[1]).toBe("TV sem som");
+  });
+  it("rejeita v1 malformado sem expor erro do provedor", async () => {
+    mocks.analyze.mockResolvedValueOnce({
+      entrada: { ...entry, technical: { fields: [], business: {} } },
+      motivo: "internal details",
+    });
+    const result = await adapter.analyze(request);
+    expect(result.status).toBe("unavailable");
+    expect(result.summary).not.toContain("internal");
+    expect(result.fields.find(f => f.id === "equipment")?.value).toBe("pc");
+  });
+});

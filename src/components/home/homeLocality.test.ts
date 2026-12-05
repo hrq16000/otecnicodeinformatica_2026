@@ -170,7 +170,7 @@ describe("F3 — localidade brasileira sem inferir cobertura ou endereço", () =
       expect(applyEntryLocation(EMPTY_ANSWERS, intent).fields.bairro).toBe(
         "Rebouças, Curitiba",
       );
-      expect(event.mock.calls[0][0].detail).toEqual({
+      expect((event.mock.calls[0][0] as CustomEvent).detail).toEqual({
         location: REQUEST.context.ctaLocation,
       });
       expect(mocked.analyze).not.toHaveBeenCalled();
@@ -294,7 +294,7 @@ describe("F3 — localidade brasileira sem inferir cobertura ou endereço", () =
     expect(screen.queryByText(/Sugestão aproximada/)).toBeNull();
   });
 
-  it("falha da rede e da IA não bloqueiam relato e handoff manual", async () => {
+  it("falha da rede e da IA não bloqueiam relato e handoff automático", async () => {
     mocked.suggest.mockRejectedValueOnce(new Error("offline"));
     mocked.analyze.mockRejectedValueOnce(new Error("offline"));
     render(createElement(HomeLocalizedEntry));
@@ -310,31 +310,38 @@ describe("F3 — localidade brasileira sem inferir cobertura ou endereço", () =
     fireEvent.click(screen.getByRole("button", { name: "Confirmar local" }));
     const area = screen.getByLabelText("O que está acontecendo?");
     fireEvent.change(area, { target: { value: REQUEST.description } });
-    fireEvent.click(
-      screen.getByRole("button", { name: "Analisar e preparar atendimento" }),
-    );
-    await screen.findByText(/Não foi possível concluir a análise/);
-    expect(area).toHaveValue(REQUEST.description);
-    expect(mocked.analyze).toHaveBeenCalledWith({
-      data: {
-        mensagens: [{ role: "user", content: REQUEST.description }],
-        known: {},
-      },
-    });
-    const event = vi.fn();
+    // The RPC failure now resolves locally and opens the canonical funnel
+    // automatically. Install the listener BEFORE the analysis, exactly as
+    // the real funnel does, and prove that no second click is necessary.
+    const dialog = document.createElement("div");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("data-triage", "1");
+    const event = vi.fn((_event: Event) => document.body.append(dialog));
     window.addEventListener("wa-funnel:open", event);
     try {
       fireEvent.click(
-        screen.getByRole("button", { name: "Continuar sem análise" }),
+        screen.getByRole("button", { name: "Analisar e preparar atendimento" }),
       );
       await waitFor(() => expect(event).toHaveBeenCalledOnce());
+      expect(area).toHaveValue(REQUEST.description);
+      expect(mocked.analyze).toHaveBeenCalledOnce();
+      expect(mocked.analyze).toHaveBeenCalledWith({
+        data: {
+          mensagens: [{ role: "user", content: REQUEST.description }],
+          known: {},
+        },
+        signal: expect.objectContaining({ aborted: false }),
+      });
       const intent = consumeChatIntent(REQUEST.context.ctaLocation)!;
       expect(intent.entrada?.locality?.neighborhood).toBe("Rebouças");
-      expect(event.mock.calls[0][0].detail).toEqual({
+      expect(intent.entrada?.technical.equipment).toBe("pc");
+      expect(intent.entrada?.technical.symptom).toBe("nao-liga-placa");
+      expect((event.mock.calls[0][0] as CustomEvent).detail).toEqual({
         location: REQUEST.context.ctaLocation,
       });
     } finally {
       window.removeEventListener("wa-funnel:open", event);
+      dialog.remove();
     }
   });
 });

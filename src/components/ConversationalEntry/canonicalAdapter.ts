@@ -138,7 +138,7 @@ export const canonicalEntryAdapter: EntryAdapter = {
       : [{ role: "user", content: request.description }];
     if (request.signal.aborted) throw new Error("cancelled");
     const edited = previous ? withCorrections(previous.entry, request) : undefined;
-    const known: TriagemChatInput["known"] = {};
+    let known: TriagemChatInput["known"] = {};
     // Only explicit canonical selections become known; no inferred locality.
     if (edited?.provenance.equipment?.confirmed && edited.technical.equipment) known.equipment = edited.technical.equipment;
     if (edited?.provenance.symptom?.confirmed && edited.technical.symptom) known.symptom = edited.technical.symptom;
@@ -148,6 +148,10 @@ export const canonicalEntryAdapter: EntryAdapter = {
     if (edited?.provenance.urgency?.confirmed && edited.technical.urgency) known.urgency = edited.technical.urgency;
     if (edited?.provenance["business.biz-intent"]?.confirmed && edited.technical.business["biz-intent"]) known.businessIntent = edited.technical.business["biz-intent"];
     if (edited?.provenance["business.biz-engagement"]?.confirmed && edited.technical.business["biz-engagement"]) known.businessEngagement = edited.technical.business["biz-engagement"];
+    if (request.reply) {
+      const { reconcileConfirmedCorrection } = await import("@/lib/funnel/entryExtraction");
+      known = reconcileConfirmedCorrection(request.reply, known);
+    }
     const preset = (request.context.surface === "commercial" || request.context.surface === "campaign") && request.context.route
       ? (await import("@/lib/triagePreset")).resolveTriagePreset(request.context.route) : null;
     if (request.signal.aborted) throw new Error("cancelled");
@@ -159,7 +163,11 @@ export const canonicalEntryAdapter: EntryAdapter = {
       }, request.signal);
       if (!result.entrada || result.entrada.version !== 1 || !result.entrada.technical?.fields ||
           !result.entrada.technical.business || !result.entrada.provenance ||
-          typeof result.motivo !== "string") throw new Error("invalid analysis");
+          typeof result.motivo !== "string" ||
+          !["local","ai","unavailable","rate-limited","quota","invalid-response"].includes(result.entrada.status) ||
+          Array.isArray(result.entrada.technical.fields) || Array.isArray(result.entrada.technical.business) ||
+          Array.isArray(result.entrada.provenance) ||
+          (result.proximaPergunta != null && typeof result.proximaPergunta !== "string")) throw new Error("invalid analysis");
     } catch {
       if (request.signal.aborted) throw new Error("cancelled");
       // Reuse the same deterministic resolver, never retry a failing gateway.
@@ -210,7 +218,36 @@ export const canonicalEntryAdapter: EntryAdapter = {
     // The F1 bridge revalidates explicit locality/address from the visitor's
     // own words in memory. Only the bounded CTA ID goes into the open event.
     // Never serialize the transcript or the failed URL here.
-    const extraction = previous ? { entrada: withCorrections(previous.entry, request) } : {};
+    let extraction = previous ? { entrada: withCorrections(previous.entry, request) } : {};
+    if (previous && request.reply?.trim()) {
+      const corrected = withCorrections(previous.entry, request);
+      const t = corrected.technical, p = corrected.provenance;
+      const known = {
+        equipment: p.equipment?.confirmed ? t.equipment : undefined,
+        symptom: p.symptom?.confirmed ? t.symptom : undefined,
+        liga: p["fields.liga"]?.confirmed ? t.fields.liga : undefined,
+        tipo: p["fields.tipo"]?.confirmed ? t.fields.tipo : undefined,
+        customerType: p.customerType?.confirmed ? t.customerType : undefined,
+        urgency: p.urgency?.confirmed ? t.urgency : undefined,
+        businessIntent: p["business.biz-intent"]?.confirmed ? t.business["biz-intent"] : undefined,
+        businessEngagement: p["business.biz-engagement"]?.confirmed ? t.business["biz-engagement"] : undefined,
+      };
+      const { resolveEntry } = await import("@/lib/funnel/entryExtraction");
+      const next = resolveEntry(transcript, known, {}, "local", corrected.questionsAsked);
+      // Preserve an explicitly selected locality unless the new turn explicitly
+      // corrected locality; never downgrade a visitor choice to a route guess.
+      const { parseExplicitLocality } = await import("@/lib/geoContext");
+      const latestLocation = parseExplicitLocality(request.reply);
+      if (p["locality.city"]?.confirmed && corrected.locality && !latestLocation.locality && !latestLocation.localityPending) {
+        next.localityPending = false;
+        next.locality = corrected.locality;
+        for (const key of Object.keys(p)) if (key.startsWith("locality.")) next.provenance[key] = p[key];
+      }
+      // Home's selected locality adapter can create a dossier even when the
+      // visitor chooses not to run analysis. Do not lose that selection.
+      extraction = { entrada: next };
+    }
+    if (request.signal.aborted) return "unavailable";
     openFunilComChat(extraction, transcript, request.context.ctaLocation);
     return "requested";
   },
