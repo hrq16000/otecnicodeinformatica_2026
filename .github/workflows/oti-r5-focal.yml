@@ -1,0 +1,40 @@
+name: OTI R5 — conciliação focal isolada
+on:
+  push:
+    branches: [integration/oti-fila-zero-r5-focal-20261205]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: TypeScript
+        run: npx --no-install tsc --noEmit
+      - name: Sobreposições de conversão, aquisição, widgets, catálogo e administração
+        run: |
+          npx --no-install vitest run --project unit src/lib/funnelSubmission.test.ts src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts src/lib/funnel/entryBusinessContract.test.ts src/lib/funnel/routePresetHint.test.ts src/components/home/HomeWidgets.test.tsx src/components/home/HeroPhotoScene.test.tsx src/lib/os/orderMutationReceipt.test.ts src/lib/partners-import-review.r4.test.ts src/lib/seoJourney.r4.test.ts src/__tests__/diagnostico360-r4.test.ts
+          npx --no-install vitest run --project integration src/components/WhatsAppFunnel.integration.test.tsx src/components/home/DiagnosticoIa.integration.test.tsx src/components/home/HomeConversationHandoff.integration.test.tsx src/components/admin/OrdensServicoPanel.integration.test.tsx
+      - name: PWA privado e recuperação do Worker
+        run: |
+          npx --no-install vitest run --project scripts scripts/__tests__/pwa-privacy.test.mjs
+          node --test scripts/cloudflare-worker-release.test.mjs scripts/run-ci-gates.test.mjs
+      - name: Detectar formatação do JS e parsear laudo HTML (mesmas ferramentas do Quality CI)
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          import { parse } from "parse5";
+          const path = "public/diagnostico360/v2/laudo.html";
+          const errors = [];
+          parse(readFileSync(path,"utf8"), {onParseError: error => errors.push(error)});
+          if (errors.length) throw new Error(JSON.stringify(errors));
+          console.log("PASS: laudo HTML parse");
+          NODE

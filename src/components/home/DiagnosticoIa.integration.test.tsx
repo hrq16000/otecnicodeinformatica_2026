@@ -37,6 +37,7 @@ vi.mock("@/lib/diagnosticoIa.functions", () => ({
 }));
 vi.mock("@/lib/funnelSubmission", () => ({
   getSessionId: () => "qa-chat-bridge",
+  makeSubmissionId: () => "00000000-0000-4000-8000-000000000001",
   recordSubmission: mock.record,
 }));
 vi.mock("@/integrations/supabase/client", () => ({

@@ -16,6 +16,7 @@ import { triage } from "./triage-engine.js";
 import { resolveEntry, NAMED_OTHER_DEVICES, type FlatExtraction } from "./funnel/entryExtraction";
 import { technicalPrompt } from "./funnel/entryPrivacy";
 import { parseExplicitLocality, validateEntryLocality } from "./geoContext";
+import { EntryBusinessSchema } from "./funnel/entryBusinessContract";
 import type { ConversationalEntry, EntryStatus } from "./funnel/entryContract";
 import { BUSINESS_INTENT_OPTIONS, BUSINESS_ENGAGEMENT_OPTIONS, URGENCY_OPTIONS } from "./funnel/triageConfig";
 
@@ -156,7 +157,7 @@ export const TriagemChatInputSchema = z
         }
       }),
     known: Extraction.default({}),
-    preset: z.object({ equipment: fields.equipment.optional(), symptom: fields.symptom.optional(), source: z.string().regex(/^[a-z0-9_-]{1,80}$/) }).strict().optional(),
+    preset: z.object({ equipment: fields.equipment.optional(), symptom: fields.symptom.optional(), namedDevice: z.enum(["monitor", "impressora"]).optional(), businessIntent: z.literal("dados").optional(), businessImpact: z.literal("preventiva").optional(), source: z.string().regex(/^[a-z0-9_-]{1,80}$/) }).strict().optional(),
   })
   .strict();
 
@@ -171,7 +172,7 @@ const EntrySchema = z.object({
     purpose: z.enum(values([...catalog.flatMap(item => item.symptom.map(o => o.value)), ...BUSINESS_INTENT_OPTIONS.map(o => o.value)])).optional(),
     functioning: fields.liga.optional(),
     fields: z.object({ liga: fields.liga.optional(), tipo: fields.tipo.optional(), __event: z.string().max(30).optional(), "equip-nome": z.enum(NAMED_OTHER_DEVICES).optional() }).strict(),
-    business: z.object({ "biz-intent": fields.businessIntent.optional(), "biz-engagement": fields.businessEngagement.optional() }).strict(),
+    business: EntryBusinessSchema,
     urgency: fields.urgency.optional(),
     estimatedUrgency: fields.urgencia.optional(),
     modality: fields.modalidade.optional(),

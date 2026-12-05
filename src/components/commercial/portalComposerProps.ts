@@ -1,6 +1,6 @@
 /** Presentation adapter only: route data remains a suggestion, never a confirmed answer. */
 import { canonicalEntryAdapter, type ConversationalEntryProps, type EntryContext } from "@/components/ConversationalEntry";
-import { resolveTriagePreset, type TriagePreset } from "@/lib/triagePreset";
+import { resolveTriagePresetHint, type TriagePreset } from "@/lib/funnel/routePresetHint";
 import { CONTACT_FALLBACK_URL } from "@/lib/siteConfig";
 import type { PortalEntryContext } from "./portalEntryContext";
 
@@ -17,7 +17,7 @@ export function portalComposerProps(entry: PortalEntryContext): ConversationalEn
       route: entry.route,
       ctaLocation: entry.ctaLocation.replace(/_hero$/, "") + "_composer",
       message: entry.message,
-      preset: resolveTriagePreset(entry.route) ?? undefined,
+      preset: resolveTriagePresetHint(entry.route) ?? undefined,
       suggestedArea: entry.suggestedArea,
       audienceHint: entry.audienceHint,
       serviceSlug: entry.serviceSlug,

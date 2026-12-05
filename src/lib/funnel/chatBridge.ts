@@ -316,11 +316,15 @@ export function applyChatExtraction(
         for (const field of [...getIdentityFields(next), ...(!input.symptom || chatSymptom === next.symptom ? getDetailsFields(next) : [])]) {
           // Only the closed device-name vocabulary above may populate a text field.
           if ((!field.options && !(chosen.id === "outro" && field.id === "equip-nome")) || ["symptom", "bairro", "nome"].includes(field.id)) continue;
-          const value = allowed(field, input.fields?.[field.id]);
+          const reported = allowed(field, input.fields?.[field.id]);
+          const routeName = !reported && chosen.id === "outro" && routeEq?.id === "outro" && field.id === "equip-nome" &&
+            options.routePreset?.namedDevice ? allowed(field, options.routePreset.namedDevice) : "";
+          const value = reported || routeName;
           const key = `fields.${field.id}`;
-          if (value && canWrite(key, source(key))) {
+          const origin = routeName ? { source: "route" as const, confirmed: false } : source(key);
+          if (value && canWrite(key, origin)) {
             next = { ...next, fields: { ...next.fields, [field.id]: value } };
-            mark(key, source(key));
+            mark(key, origin);
           }
         }
       }
@@ -329,11 +333,15 @@ export function applyChatExtraction(
     const business = input.entrada?.technical.business ?? {};
     for (const field of [...getBusinessNeedFields(next), ...getBusinessContextFields(next)]) {
       if (!field.options || !field.id.startsWith("biz-")) continue;
-      const value = allowed(field, business[field.id]);
+      const reported = allowed(field, business[field.id]);
+      const hinted = !reported ? allowed(field, field.id === "biz-intent" ? options.routePreset?.businessIntent :
+        field.id === "biz-impact" ? options.routePreset?.businessImpact : undefined) : "";
+      const value = reported || hinted;
       const key = `business.${field.id}`;
-      if (value && canWrite(key, source(key))) {
+      const origin = hinted ? { source: "route" as const, confirmed: false } : source(key);
+      if (value && canWrite(key, origin)) {
         next = resetBusinessDependents({ ...next, business: { ...next.business, [field.id]: value } });
-        mark(key, source(key));
+        mark(key, origin);
       }
     }
     // A redacted description is private and useful for the already-required PJ field.
