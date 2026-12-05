@@ -23,6 +23,7 @@ import {
 import { BASE_URL, WHATSAPP_NUMBER } from "./lib/site-env.mjs";
 import { getBlogPosts } from "./prerender-cities.mjs";
 import { readEditorialRegistrySource } from "./lib/editorial-registry-source.mjs";
+import { validateEditorialWavePolicy } from "./lib/editorial-wave-policy.mjs";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
@@ -78,6 +79,17 @@ async function checkRegistry() {
   // Rejeita data futura.
   if (!/>\s*Date\.now\(\)/.test(src))
     fail("registro: aprovação deve rejeitar data de aprovação no futuro");
+
+  // Autorização por coorte é obrigatória também no gate oficial de governança.
+  const policy = JSON.parse(
+    await read(path.join(ROOT, "config/editorial-wave-authorizations.json")),
+  );
+  const authorization = validateEditorialWavePolicy(
+    src,
+    EDITORIAL_WAVE_SLUGS,
+    policy,
+  );
+  for (const error of authorization.errors) fail(error);
 
   // Paridade runtime × build: toda onda deve ser declarada e ligada ao Map.
   const { registered, unused, undeclared, duplicateWaves, mapFound } =

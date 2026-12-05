@@ -1,0 +1,543 @@
+{
+  "version": 1,
+  "authorization": {
+    "order": "OTI-FILA-ZERO-F4-R10",
+    "approvedBase": "10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+    "history": "4946ae240553413fc9bb7c3b0138f053c0527ec0",
+    "evidence": "docs/seo/OTI-FILA-ZERO-F4-R9-20261205.md"
+  },
+  "historical": {
+    "through": "WAVE_11G",
+    "maxUnique": 78,
+    "round3O": [
+      "organizacao-de-ti-para-pequenos-escritorios",
+      "como-escolher-uma-workstation"
+    ]
+  },
+  "cohorts": [
+    {
+      "id": "FIRST_WAVE_SLUGS",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "quando-trocar-hd-por-ssd",
+        "como-saber-se-pc-tem-virus-malware",
+        "backup-como-proteger-seus-arquivos",
+        "como-melhorar-sinal-wifi-em-casa",
+        "notebook-superaquecendo-o-que-fazer",
+        "organizacao-de-ti-para-pequenos-escritorios",
+        "como-escolher-uma-workstation"
+      ]
+    },
+    {
+      "id": "WAVE_4X",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-instalar-windows-11-do-zero"
+      ]
+    },
+    {
+      "id": "WAVE_4Y",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-resolver-tela-azul-windows",
+        "como-trocar-tela-notebook-passo-a-passo"
+      ]
+    },
+    {
+      "id": "WAVE_4Z",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "notebook-nao-liga-o-que-fazer",
+        "computador-lento-causas-solucoes"
+      ]
+    },
+    {
+      "id": "WAVE_5A",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-recuperar-dados-hd-com-defeito",
+        "como-fazer-upgrade-ssd-nvme"
+      ]
+    },
+    {
+      "id": "WAVE_5B",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-configurar-roteador-wifi-iniciantes",
+        "como-saber-quem-esta-usando-meu-wifi"
+      ]
+    },
+    {
+      "id": "WAVE_5C",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-escolher-um-bom-antivirus",
+        "como-proteger-computador-golpes-internet"
+      ]
+    },
+    {
+      "id": "WAVE_5D",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-limpar-notebook-por-dentro",
+        "como-trocar-pasta-termica-notebook"
+      ]
+    },
+    {
+      "id": "WAVE_5E",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-clonar-hd-para-ssd",
+        "como-instalar-segundo-ssd-notebook"
+      ]
+    },
+    {
+      "id": "WAVE_5F",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "ransomware-como-proteger-empresa",
+        "backup-nuvem-empresas-qual-escolher"
+      ]
+    },
+    {
+      "id": "WAVE_5G",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-instalar-impressora-windows-passo-a-passo",
+        "como-conectar-wifi-tv-nao-conecta"
+      ]
+    },
+    {
+      "id": "WAVE_5H",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-testar-fonte-de-alimentacao-pc",
+        "como-diagnosticar-placa-mae-defeituosa"
+      ]
+    },
+    {
+      "id": "WAVE_5I",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "windows-11-lento-como-resolver",
+        "como-remover-virus-windows-iniciantes"
+      ]
+    },
+    {
+      "id": "WAVE_8E",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-formatar-pc-sem-perder-arquivos",
+        "quanto-custa-formatar-um-computador"
+      ]
+    },
+    {
+      "id": "WAVE_9B",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "o-que-e-informatica",
+        "informatica-basica",
+        "como-aprender-informatica"
+      ]
+    },
+    {
+      "id": "WAVE_9C",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "computador-entra-direto-na-bios",
+        "erro-no-bootable-device-como-resolver",
+        "troquei-o-ssd-e-o-pc-so-abre-a-bios"
+      ]
+    },
+    {
+      "id": "WAVE_10C",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "limpar-arquivos-temporarios-windows",
+        "memoria-ram-insuficiente-sintomas",
+        "codigos-de-erro-tela-azul-windows",
+        "testar-memoria-ram-memtest86"
+      ]
+    },
+    {
+      "id": "WAVE_10D",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "botao-power-nao-funciona-jump-start-placa-mae",
+        "curto-circuito-placa-mae-como-identificar",
+        "bios-corrompida-reset-cmos-atualizacao"
+      ]
+    },
+    {
+      "id": "WAVE_10E",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "internet-lenta-provedor-ou-roteador",
+        "impressora-offline-como-resolver",
+        "fila-de-impressao-travada-spooler-windows"
+      ]
+    },
+    {
+      "id": "WAVE_10F",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "hd-nao-e-reconhecido-na-bios-o-que-fazer",
+        "ssd-nvme-nao-aparece-no-gerenciador-de-discos",
+        "disco-com-setores-defeituosos-smart-o-que-fazer",
+        "computador-sem-som-o-que-verificar",
+        "fone-de-ouvido-nao-e-reconhecido-no-pc",
+        "servico-de-audio-do-windows-nao-esta-em-execucao"
+      ]
+    },
+    {
+      "id": "WAVE_10G",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "webcam-nao-funciona-o-que-verificar",
+        "permissoes-de-camera-no-windows",
+        "webcam-usb-nao-e-detectada",
+        "windows-update-nao-funciona-o-que-verificar",
+        "limpar-cache-do-windows-update-softwaredistribution",
+        "windows-update-travado-desfazendo-alteracoes"
+      ]
+    },
+    {
+      "id": "WAVE_11A",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "boot-uefi-ou-legacy-como-identificar",
+        "ordem-de-boot-na-bios-como-configurar",
+        "windows-reparo-automatico-em-loop"
+      ]
+    },
+    {
+      "id": "WAVE_11C",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "manutencao-preventiva-de-computador-guia-completo",
+        "dispositivo-usb-nao-reconhecido-o-que-fazer",
+        "como-testar-restauracao-de-backup"
+      ]
+    },
+    {
+      "id": "WAVE_11D",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-monitorar-temperatura-do-computador",
+        "pendrive-somente-leitura-protegido-contra-gravacao",
+        "historico-de-arquivos-windows-como-configurar"
+      ]
+    },
+    {
+      "id": "WAVE_11E",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "monitor-sem-sinal-o-que-verificar",
+        "bateria-de-notebook-nao-carrega-o-que-verificar",
+        "como-migrar-arquivos-para-um-computador-novo"
+      ]
+    },
+    {
+      "id": "WAVE_11F",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "teclado-de-notebook-nao-funciona-o-que-verificar",
+        "computador-desliga-sozinho-o-que-verificar",
+        "computador-nao-conecta-na-internet-por-cabo"
+      ]
+    },
+    {
+      "id": "WAVE_11G",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "ventoinha-do-computador-fazendo-barulho-o-que-verificar",
+        "rede-wifi-nao-aparece-na-lista-o-que-verificar",
+        "arquivo-corrompido-nao-abre-o-que-fazer"
+      ]
+    },
+    {
+      "id": "WAVE_11H",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-configurar-2fa-em-tudo",
+        "como-proteger-rede-wifi-empresa",
+        "como-configurar-firewall-pfsense",
+        "como-configurar-active-directory",
+        "como-deixar-celular-android-mais-rapido"
+      ]
+    },
+    {
+      "id": "WAVE_11I",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-configurar-repetidor-wifi",
+        "trocar-windows-por-linux-vale-a-pena",
+        "erros-comuns-upgrade-computador",
+        "como-configurar-vpn-empresarial",
+        "como-recuperar-conta-hackeada"
+      ]
+    },
+    {
+      "id": "WAVE_11J",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-deixar-windows-11-mais-rapido-iniciantes",
+        "como-fazer-backup-fotos-windows-iniciantes",
+        "como-atualizar-windows-corretamente",
+        "como-recuperar-arquivos-apagados-windows",
+        "como-fazer-teste-velocidade-internet"
+      ]
+    },
+    {
+      "id": "WAVE_11K",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-resetar-senha-windows",
+        "como-organizar-arquivos-windows-iniciantes",
+        "como-trocar-senha-wifi"
+      ]
+    },
+    {
+      "id": "WAVE_11L",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-configurar-bios-uefi-corretamente",
+        "como-configurar-servidor-de-arquivos",
+        "como-configurar-firewall-ufw-linux"
+      ]
+    },
+    {
+      "id": "WAVE_11M",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-fazer-backup-na-nuvem"
+      ]
+    },
+    {
+      "id": "WAVE_11N",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "wifi-caindo-toda-hora"
+      ]
+    },
+    {
+      "id": "WAVE_11O",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "pc-nao-liga-o-que-fazer"
+      ]
+    },
+    {
+      "id": "WAVE_11P",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "ssd-nao-aparece-no-instalador-do-windows"
+      ]
+    },
+    {
+      "id": "WAVE_11Q",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-instalar-ubuntu-do-zero"
+      ]
+    },
+    {
+      "id": "WAVE_11R",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-usar-rsync-backup-linux"
+      ]
+    },
+    {
+      "id": "WAVE_11S",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-configurar-ssh-seguro-linux"
+      ]
+    },
+    {
+      "id": "WAVE_11T",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-gerenciar-pacotes-apt-dnf-linux"
+      ]
+    },
+    {
+      "id": "WAVE_11U",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "comandos-linux-essenciais-iniciantes"
+      ]
+    },
+    {
+      "id": "WAVE_11V",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-saber-se-pc-tem-virus-malware"
+      ]
+    },
+    {
+      "id": "WAVE_11W",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "notebook-superaquecendo-o-que-fazer"
+      ]
+    },
+    {
+      "id": "WAVE_11X",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-escolher-uma-workstation"
+      ]
+    },
+    {
+      "id": "WAVE_11Y",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-melhorar-sinal-wifi-em-casa"
+      ]
+    },
+    {
+      "id": "WAVE_11Z",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-organizar-arquivos-windows-iniciantes"
+      ]
+    },
+    {
+      "id": "WAVE_12A",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-resolver-tela-azul-windows"
+      ]
+    },
+    {
+      "id": "WAVE_12B",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-instalar-windows-11-do-zero"
+      ]
+    },
+    {
+      "id": "WAVE_12C",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-remover-virus-windows-iniciantes"
+      ]
+    },
+    {
+      "id": "WAVE_12D",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "organizacao-de-ti-para-pequenos-escritorios"
+      ]
+    },
+    {
+      "id": "WAVE_12E",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "ordem-de-boot-na-bios-como-configurar"
+      ]
+    },
+    {
+      "id": "WAVE_12F",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "windows-update-nao-funciona-o-que-verificar"
+      ]
+    },
+    {
+      "id": "WAVE_12G",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-configurar-bios-uefi-corretamente"
+      ]
+    },
+    {
+      "id": "WAVE_F4R4",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "windows-11-vale-a-pena-atualizar",
+        "como-configurar-cron-jobs-linux",
+        "como-configurar-rede-linux-netplan",
+        "como-usar-systemd-linux",
+        "como-monitorar-servidor-linux",
+        "como-instalar-postgresql-linux",
+        "como-usar-docker-linux-guia-completo"
+      ]
+    },
+    {
+      "id": "WAVE_F4_R7",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-configurar-backup-automatizado",
+        "como-fazer-manutencao-impressora",
+        "como-fazer-overclock-cpu-com-seguranca",
+        "como-instalar-windows-11-pc-antigo",
+        "como-montar-pc-do-zero-guia-completo",
+        "como-montar-pc-gamer-2026",
+        "dicas-manter-notebook-funcionando-bem",
+        "manutencao-preventiva-computador-guia",
+        "phishing-como-identificar-golpes"
+      ]
+    },
+    {
+      "id": "WAVE_F4_R6",
+      "evidence": "registry@10204f953b25b6dcb97ad27e3e169e6ecea3704c",
+      "slugs": [
+        "como-criar-script-bash-iniciantes",
+        "como-configurar-servidor-web-apache-nginx-linux",
+        "como-instalar-lamp-stack-ubuntu",
+        "como-instalar-linux-dual-boot-windows"
+      ]
+    },
+    {
+      "id": "WAVE_F4_R8",
+      "evidence": "docs/seo/OTI-FILA-ZERO-F4-R9-20261205.md",
+      "slugs": [
+        "como-economizar-bateria-celular",
+        "como-instalar-aplicativos-celular-com-seguranca",
+        "linux-vs-windows-diferencas-qual-escolher",
+        "distribuicoes-linux-qual-melhor-para-voce",
+        "linux-para-pc-antigo-leve-rapido",
+        "como-criar-conta-usuario-windows-criancas",
+        "como-fazer-manutencao-nobreak",
+        "melhores-ferramentas-ia-gratuitas-2026",
+        "melhores-ias-para-programacao-2026",
+        "sinais-computador-com-virus",
+        "seguranca-digital-empresas-guia-2024",
+        "como-detectar-invasao-rede",
+        "melhores-antivirus-2026-comparativo",
+        "como-fazer-pentest-basico-rede",
+        "como-recuperar-dados-hd-defeituoso",
+        "como-fazer-backup-completo-windows-11",
+        "como-criar-prompts-eficazes-chatgpt",
+        "ia-para-pequenas-empresas-como-comecar",
+        "diferenca-llm-machine-learning-deep-learning",
+        "office-365-vs-office-tradicional",
+        "configurar-email-outlook-office-365",
+        "como-transferir-dados-celular-novo",
+        "como-recuperar-conta-google-bloqueada",
+        "como-usar-google-fotos-iniciantes",
+        "wifi-lento-como-melhorar",
+        "como-configurar-rede-wifi-empresarial",
+        "como-crimpar-cabo-de-rede-rj45",
+        "como-montar-rack-de-rede",
+        "como-configurar-vlan-rede-corporativa",
+        "como-usar-rede-wifi-para-visitas",
+        "como-mudar-nome-rede-wifi",
+        "como-deixar-computador-mais-rapido",
+        "quando-trocar-computador-ou-reparar",
+        "como-imprimir-pdf-windows",
+        "como-trocar-papel-de-parede-tela-bloqueio-windows",
+        "windows-11-atualizacao-kb5074105-novidades",
+        "diagnostico-tecnico-por-que-e-pago",
+        "office-365-guia-completo-empresas",
+        "como-rodar-ia-localmente-no-pc",
+        "automatizar-tarefas-com-ia-n8n-make",
+        "como-treinar-ia-customizada-fine-tuning",
+        "como-fazer-backup-celular-android"
+      ]
+    }
+  ]
+}
