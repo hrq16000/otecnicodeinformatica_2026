@@ -688,7 +688,7 @@
     {
       "slug": "quando-trocar-computador-ou-reparar",
       "status": "qualificado-para-decisao-f4",
-      "words": 795,
+      "words": 817,
       "originalDate": "2026-04-06",
       "ownerId": "ciclo-vida-computador-reparo-upgrade-troca",
       "intentBoundary": "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners.",
@@ -789,6 +789,7 @@
         "/blog/diagnostico-tecnico-por-que-e-pago",
         "/blog/como-deixar-computador-mais-rapido",
         "/blog/linux-para-pc-antigo-leve-rapido",
+        "/blog/linux-vs-windows-diferencas-qual-escolher",
         "/quando-nao-compensa"
       ],
       "evidence": {
@@ -911,7 +912,7 @@
         "/blog/manutencao-preventiva-computador-guia"
       ],
       "remaining": [
-        "Classificar www.se.com, iportal.se.com e download.se.com no gate central. Fotografia dedicada já incorporada com licença e crédito."
+        "Hosts www.se.com, iportal.se.com e download.se.com têm classificação observada na branch F4, SHA 86dc5628ae0a29c5f86eedf7ac0271114a35da5c; falta incorporar a evidência atual ao registro central, com capa dedicada. Na branch F2 a allowlist permanece intocada."
       ],
       "dedicatedCoverCandidate": {
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
@@ -924,7 +925,17 @@
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
         "coverVisual": "Fotografia dedicada de equipamentos UPS em sala técnica, recorte real verificado, crédito e origem confirmados na fonte e espelho.",
-        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico.",
+        "f4SourceClassificationObserved": {
+          "commit": "86dc5628ae0a29c5f86eedf7ac0271114a35da5c",
+          "pr": 672,
+          "hosts": [
+            "www.se.com",
+            "iportal.se.com",
+            "download.se.com"
+          ],
+          "note": "Observação de outra branch; não constitui aprovação nem alteração F2."
+        }
       }
     },
     {
@@ -1457,7 +1468,7 @@
         }
       },
       "inboundActual": {
-        "from": "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        "from": "/blog/quando-trocar-computador-ou-reparar",
         "to": "/blog/linux-vs-windows-diferencas-qual-escolher"
       },
       "inboundProposal": {
@@ -1483,8 +1494,14 @@
         "contentPath": "src/data/blogPostsContent.tsx",
         "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
         "sourceReview": "Fonte primária consultada em R8.",
-        "inbound": "Link contextual no lote."
-      }
+        "inbound": "Link contextual de entrada do guia de ciclo de vida (candidato R7 conferido) e do guia de distribuição Linux; ambos no lote."
+      },
+      "inboundAdditional": [
+        {
+          "from": "/blog/distribuicoes-linux-qual-melhor-para-voce",
+          "to": "/blog/linux-vs-windows-diferencas-qual-escolher"
+        }
+      ]
     },
     {
       "slug": "distribuicoes-linux-qual-melhor-para-voce",

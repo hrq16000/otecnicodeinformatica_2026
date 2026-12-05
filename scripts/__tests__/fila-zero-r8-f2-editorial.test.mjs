@@ -55,12 +55,34 @@ describe("R8 F2: revisão editorial sem promoção", () => {
         expect(a.status).toMatch(/^condicionado/);
       }
     }
-    const link = a.inboundActual;
-    expect(bySlug.get(link.from.slice(6))?.raw).toContain(`to="${link.to}"`);
+    for (const link of [a.inboundActual, ...(a.inboundAdditional || [])]) {
+      expect(bySlug.get(link.from.slice(6))?.raw).toContain(`to="${link.to}"`);
+    }
     for (const path of [...a.linksOut, ...a.doNotDuplicate, a.waveEntry.pilar, a.waveEntry.apoio]) {
       expect(routeExists(path), path).toBe(true);
     }
     expect(p.raw).not.toMatch(/wa\.me\/|api\.whatsapp\.com/);
+  });
+  it("separa os três objetivos Linux e o guia aprovado de migração", () => {
+    const ids = [
+      "linux-vs-windows-diferencas-qual-escolher",
+      "distribuicoes-linux-qual-melhor-para-voce",
+      "linux-para-pc-antigo-leve-rapido",
+      "trocar-windows-por-linux-vale-a-pena",
+    ];
+    const words = (raw) => new Set(raw
+      .split("content: (").at(-1).split("<p>Crédito da fotografia")[0]
+      .replace(/<[^>]*>/g, " ").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/).filter((w) => w.length > 3));
+    for (let i = 0; i < ids.length; i++) {
+      const a = words(bySlug.get(ids[i]).raw);
+      for (let j = i + 1; j < ids.length; j++) {
+        const b = words(bySlug.get(ids[j]).raw);
+        const common = [...a].filter((w) => b.has(w)).length;
+        expect(common / (a.size + b.size - common || 1), `${ids[i]} × ${ids[j]}`).toBeLessThanOrEqual(0.6);
+      }
+    }
   });
   it("mantém limites elétricos e documentação histórica", () => {
     const ups = bySlug.get("como-fazer-manutencao-nobreak").raw;
