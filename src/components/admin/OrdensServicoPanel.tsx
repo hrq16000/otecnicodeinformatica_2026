@@ -21,6 +21,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { respondToOrder } from "@/lib/os/orderAttendance.functions";
 import { OrderResponseChart } from "./OrderResponseChart";
 import { orderAgeDays } from "@/lib/os/orderMetrics";
+import { orderMargin } from "@/lib/os/orderProfit";
+import { OrderProfitPanel } from "./OrderProfitPanel";
 
 interface OrdemRow {
   id: string;
@@ -38,10 +40,12 @@ interface OrdemRow {
   neighborhood_slug: string | null;
   marca_modelo: string | null;
   etapas: Json;
+  valor_cobrado: number | null;
+  custo_real: number | null;
 }
 
 const CAMPOS =
-  "id, protocolo, status, modalidade, equipamento, cliente_nome, previsao_conclusao, observacoes_publicas, created_at, updated_at, sintomas, city, neighborhood_slug, marca_modelo, etapas";
+  "id, protocolo, status, modalidade, equipamento, cliente_nome, previsao_conclusao, observacoes_publicas, created_at, updated_at, sintomas, city, neighborhood_slug, marca_modelo, etapas, valor_cobrado, custo_real";
 const duration=(ms:number|null)=>ms===null?"Sem registro":`${(ms/3600000).toLocaleString("pt-BR",{maximumFractionDigits:1})} h`;
 
 /**
@@ -100,7 +104,7 @@ export const OrdensServicoPanel = () => {
     });
   }, [ordens, codigo, modalidade, status]);
 
-  const atualizar = async (id: string, patch: Partial<Pick<OrdemRow, "status" | "previsao_conclusao" | "observacoes_publicas">>) => {
+  const atualizar = async (id: string, patch: Partial<Pick<OrdemRow, "status" | "previsao_conclusao" | "observacoes_publicas" | "valor_cobrado" | "custo_real">>) => {
     const anterior=ordens.find(o=>o.id===id);
     if(!anterior || salvando) return;
     const metric=patch.status ? statusMilestone(anterior.status,patch.status) : null;
@@ -112,7 +116,7 @@ export const OrdensServicoPanel = () => {
       .from("ordens_servico")
       .update({ ...updated, updated_at: at })
       .eq("id", id).eq("status",anterior.status).eq("updated_at",anterior.updated_at)
-      .select("status,previsao_conclusao,observacoes_publicas,etapas,updated_at").maybeSingle();
+      .select("status,previsao_conclusao,observacoes_publicas,etapas,updated_at,valor_cobrado,custo_real").maybeSingle();
     setSalvando(null);
     if (error || !data) {
       toast.error(`Falha ao atualizar: ${error?.message ?? "Ordem alterada por outra pessoa; atualize a lista"}`);
@@ -152,6 +156,7 @@ export const OrdensServicoPanel = () => {
         <h2 className="mt-5 text-lg font-semibold">Tempo médio por sintoma e bairro</h2>
         <p className="text-sm text-muted-foreground">Primeira resposta publicada na OS, desde sua criação. Conclusão: criação até serviço pronto. Não inclui mensagens externas do WhatsApp.</p>
         <OrderResponseChart rows={metricas.durations} />
+        <OrderProfitPanel rows={ordens} />
         <div className="overflow-x-auto"><table className="mt-3 w-full text-sm"><thead><tr className="text-left"><th>Sintoma · bairro</th><th>Primeira resposta</th><th>OS medidas</th><th>Conclusão</th><th>OS medidas</th></tr></thead><tbody>{metricas.durations.map(d=><tr key={d.key}><td className="py-2">{d.key}</td><td>{duration(d.responseMs)}</td><td>{d.responseCount}</td><td>{duration(d.completionMs)}</td><td>{d.completionCount}</td></tr>)}</tbody></table></div>
         {!metricas.durations.length && <p className="py-3 text-muted-foreground">Sem tempos registrados no período.</p>}
       </section>
@@ -230,6 +235,12 @@ export const OrdensServicoPanel = () => {
 
               <p className="mt-3 text-sm">{os.cliente_nome || "Cliente não informado"} · {os.marca_modelo || "Modelo não informado"}</p>
               <p className="text-sm">{os.sintomas || "Sintoma não informado"} · {os.city || "Cidade não informada"} · {os.neighborhood_slug || "Bairro não informado"}</p>
+              <div className="mt-3 flex flex-wrap items-end gap-3">
+                {(["valor_cobrado","custo_real"] as const).map(campo=><label key={campo} className="text-sm">{campo==="valor_cobrado"?"Valor cobrado (R$)":"Custo real (R$) — peças, deslocamento e gastos"}
+                  <input type="number" min="0" step="0.01" inputMode="decimal" className="mt-1 block w-40 rounded-md border border-input bg-background px-2 py-1" defaultValue={os[campo] ?? ""} disabled={salvando===os.id}
+                    onBlur={e=>{const v=e.target.value===""?null:Number(e.target.value); if(v!==os[campo] && (v===null||v>=0)) void atualizar(os.id,{[campo]:v});}} /></label>)}
+                {(()=>{const m=orderMargin(os.valor_cobrado,os.custo_real);return <p className="text-sm">{m?`Lucro ${m.lucro.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})} · margem ${m.margem===null?"—":`${(m.margem*100).toFixed(1)}%`}`:"Preencha valor e custo para ver o lucro"}</p>;})()}
+              </div>
               <Button variant="outline" className="mt-3" onClick={()=>{setSelected(selected===os.id?null:os.id);setReply("");}}>Atender ordem</Button>
               {selected===os.id && <section className="mt-4 space-y-3 border-t border-border pt-4" aria-label={`Atendimento ${os.protocolo}`}>
                 <h4 className="font-semibold">Histórico de respostas</h4>
