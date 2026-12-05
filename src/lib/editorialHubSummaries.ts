@@ -13,6 +13,78 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    "slug": "como-configurar-backup-automatizado",
+    "title": "Como configurar backup automatizado e testar a restauração",
+    "excerpt": "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",
+    "date": "2026-04-08",
+    "readTime": "7 min",
+    "category": "Procedimentos Técnicos"
+  },
+  {
+    "slug": "como-fazer-manutencao-impressora",
+    "title": "Manutenção de impressora jato de tinta e laser: o que pode verificar com segurança",
+    "excerpt": "Aprenda a identificar falhas de alimentação de papel, manchas, linhas e qualidade de impressão, distinguindo cuidados em impressoras jato de tinta e laser.",
+    "date": "2026-04-13",
+    "readTime": "5 min",
+    "category": "Procedimentos Técnicos"
+  },
+  {
+    "slug": "como-fazer-overclock-cpu-com-seguranca",
+    "title": "Overclock de CPU: compatibilidade, ganhos possíveis e riscos antes de alterar frequência",
+    "excerpt": "Entenda quando overclock de CPU é suportado, o que medir primeiro, como interpretar temperatura e estabilidade e por que não existe ajuste universal de tensão.",
+    "date": "2026-04-20",
+    "readTime": "5 min",
+    "category": "Procedimentos Técnicos"
+  },
+  {
+    "slug": "como-instalar-windows-11-pc-antigo",
+    "title": "Windows 11 em PC antigo: como verificar compatibilidade antes de instalar",
+    "excerpt": "Descubra se seu PC antigo pode receber Windows 11 por um caminho suportado, como avaliar TPM, processador, UEFI e as alternativas quando não atende aos requisitos.",
+    "date": "2024-01-14",
+    "readTime": "5 min",
+    "category": "Windows 11"
+  },
+  {
+    "slug": "como-montar-pc-do-zero-guia-completo",
+    "title": "Como montar um PC do zero: sequência, compatibilidade e primeiro boot",
+    "excerpt": "Guia de montagem física de desktop: preparação da bancada, placa-mãe, processador, memória, armazenamento, alimentação, refrigeração e validação do primeiro POST.",
+    "date": "2026-04-08",
+    "readTime": "5 min",
+    "category": "Procedimentos Técnicos"
+  },
+  {
+    "slug": "como-montar-pc-gamer-2026",
+    "title": "Como planejar um PC gamer em 2026: escolha de componentes sem gargalo presumido",
+    "excerpt": "Planeje o PC gamer pela resolução, jogos, taxa de quadros, compatibilidade de peças, consumo e margem de expansão, sem configuração universal nem preços inventados.",
+    "date": "2026-04-20",
+    "readTime": "5 min",
+    "category": "Procedimentos Técnicos"
+  },
+  {
+    "slug": "dicas-manter-notebook-funcionando-bem",
+    "title": "Como cuidar do notebook no dia a dia: bateria, transporte e ventilação",
+    "excerpt": "Rotina prática para preservar notebook, tela, bateria, conectores e ventilação, com sinais que exigem interromper o uso e procurar assistência.",
+    "date": "2024-02-01",
+    "readTime": "5 min",
+    "category": "Manutenção"
+  },
+  {
+    "slug": "manutencao-preventiva-computador-guia",
+    "title": "Manutenção preventiva de computador: rotina segura para desktop",
+    "excerpt": "Checklist de manutenção preventiva de PC de mesa: ventilação, conexões, armazenamento, atualizações, registro de sintomas e limites da limpeza doméstica.",
+    "date": "2026-04-06",
+    "readTime": "5 min",
+    "category": "Manutenção"
+  },
+  {
+    "slug": "phishing-como-identificar-golpes",
+    "title": "Phishing: como reconhecer mensagens falsas e proteger contas",
+    "excerpt": "Aprenda a verificar links e remetentes sem abrir mensagens suspeitas e saiba o que fazer após clicar, informar senha ou instalar um arquivo.",
+    "date": "2024-01-06",
+    "readTime": "6 min",
+    "category": "Segurança"
+  },
+  {
     "slug": "como-criar-script-bash-iniciantes",
     "title": "Scripts Bash para iniciantes: argumentos, testes e automação segura no Linux",
     "excerpt": "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",

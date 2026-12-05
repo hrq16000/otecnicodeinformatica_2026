@@ -1,20 +1,19 @@
-name: OTI R7 — bootstrap SSR focal (sem publicação)
+name: OTI R7 — convergência editorial e qualidade focal (sem publicação)
 on:
   push:
     branches: [integration/oti-fila-zero-r7-bootstrap-proof-20261205]
 permissions:
   contents: read
 jobs:
-  bootstrap:
+  convergence:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     env:
       VITE_SUPABASE_URL: ""
       VITE_SUPABASE_PUBLISHABLE_KEY: ""
       SUPABASE_URL: ""
       SUPABASE_PUBLISHABLE_KEY: ""
       SUPABASE_SERVICE_ROLE_KEY: ""
-      WRANGLER_SEND_METRICS: "false"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -25,33 +24,29 @@ jobs:
         with:
           bun-version: 1.4.2
       - run: npm ci --no-audit --no-fund
-      - name: Node e contrato de pipeline
-        run: node --test scripts/run-ci-gates.test.mjs scripts/ssr-bootstrap-r7.test.mjs
-      - name: TypeScript
+      - name: Formatação exata da Quality CI
+        run: |
+          npx --no-install prettier --write scripts/with-ssr-server.mjs scripts/ssr-bootstrap-r7.test.mjs scripts/run-ci-gates.test.mjs scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs
+          git diff --check
+          for path in scripts/with-ssr-server.mjs scripts/ssr-bootstrap-r7.test.mjs scripts/run-ci-gates.test.mjs scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs; do
+            if ! git diff --quiet -- "$path"; then
+              echo "FORMAT-BEGIN $path"
+              base64 -w 1200 "$path"
+              echo "FORMAT-END"
+            fi
+          done
+          npx --no-install prettier --check scripts/with-ssr-server.mjs scripts/ssr-bootstrap-r7.test.mjs scripts/run-ci-gates.test.mjs scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs
+      - name: Node e regressões da fronteira
+        run: |
+          node --test scripts/run-ci-gates.test.mjs scripts/ssr-bootstrap-r7.test.mjs
+          npx vitest run --project unit src/integrations/supabase/client.test.ts src/lib/funnelAnalytics.unconfigured.test.ts src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts
+      - name: TypeScript consolidado
         run: npx --no-install tsc --noEmit
-      - name: Regressões do cliente e telemetria
-        run: npx vitest run --project unit src/integrations/supabase/client.test.ts src/lib/funnelAnalytics.unconfigured.test.ts src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts
-      - name: Prova de SSR dev sem Supabase
+      - name: Governança, revisão, capas e ondas editoriais
         run: |
-          node scripts/with-ssr-server.mjs node -e 'const assert=require("node:assert/strict"); (async()=>{for(const path of ["/","/atendimento","/servicos/redes-e-wifi","/blog"]){const r=await fetch(process.env.SSR_BASE_URL+path,{redirect:"manual"});assert.equal(r.status,200,path);assert.ok(!r.headers.has("x-oti-recovery"),path);const html=await r.text();assert.match(html,/<h1[ >]/i,path);assert.match(html,/<\/html>/i,path);console.log("SSR 200:",path)}})().catch(e=>{console.error(e);process.exitCode=1})'
-      - name: Build SSR sem credenciais
-        run: npm run build
-      - name: Prova do preview compilado e gate remoto fail-closed
-        run: |
-          node scripts/with-ssr-server.mjs --preview node -e 'const assert=require("node:assert/strict"); (async()=>{for(const path of ["/","/atendimento","/servicos/redes-e-wifi","/blog"]){const r=await fetch(process.env.SSR_BASE_URL+path,{redirect:"manual"});assert.equal(r.status,200,path);assert.ok(!r.headers.has("x-oti-recovery"),path);assert.match(await r.text(),/<h1[ >]/i,path);console.log("SSR 200:",path)}})().catch(e=>{console.error(e);process.exitCode=1})'
-          set +e
-          npm run check:public-data-exposure > /tmp/oti-r7-remote.log 2>&1
-          status=$?
-          set -e
-          cat /tmp/oti-r7-remote.log
-          test "$status" -ne 0
-          grep -F VITE_SUPABASE_URL_MISSING /tmp/oti-r7-remote.log
-      - name: Verificação focal dos contratos de HTML SSR
-        run: npm run deploy:check -- --only=snapshot:dist,check:editorial-governance:dist,check:editorial-sitemap,check:seo:curated
-      - name: Evidência dos gates
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: r7-bootstrap-reports
-          path: reports/pipeline-*.json
-          if-no-files-found: ignore
+          npm run check:editorial-governance
+          npm run check:editorial-technical-review
+          npm run check:editorial-assets
+          npm run check:editorial-wave-3o
+      - name: Gate editorial de canibalização
+        run: npm run check:editorial-cannibalization

@@ -1,0 +1,904 @@
+{
+  "code": "OTI-FILA-ZERO-F2-R7-20261205",
+  "phase": "prioridade-absoluta-R6",
+  "base": "51fe201645ee2bf2c84ab101372ae2d8217c94f1",
+  "ownerOfApproval": "F4",
+  "instructions": [
+    "Não importar automaticamente como aprovação. F4 confere status, datas approval/publishedAt e paridade; IDs de fontes já existentes podem ser reutilizados pela URL.",
+    "Links de entrada reais foram adicionados às páginas aprovadas indicadas; MAPA tem limite de três; não criar entradas invisíveis.",
+    "A política técnica legada tem allowlist divergente da canônica; F4 deve reconciliar hosts oficiais já classificados, sem desabilitar gate.",
+    "Capas possuem licença confirmada no acervo e fonte pública, arquivo com hash, atribuição visível e link da licença. Registrar src e alt sem gerar arquivo novo."
+  ],
+  "sources": [
+    {
+      "id": "r7-f2-como-fazer-manutencao-impressora-1",
+      "title": "HP — problemas de qualidade e limpeza do cabeçote (Smart Tank)",
+      "publisher": "HP",
+      "url": "https://support.hp.com/us-en/document/ish_4513541-4038068-16",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["problemas de qualidade e limpeza do cabeçote (Smart Tank)"]
+    },
+    {
+      "id": "r7-f2-como-fazer-manutencao-impressora-2",
+      "title": "HP — atolamento de papel em impressoras laser",
+      "publisher": "HP",
+      "url": "https://support.hp.com/us-en/document/ish_11863900-11864026-16",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["atolamento de papel em impressoras laser"]
+    },
+    {
+      "id": "r7-f2-como-fazer-manutencao-impressora-3",
+      "title": "HP — impressora não imprime e recursos de diagnóstico",
+      "publisher": "HP",
+      "url": "https://support.hp.com/br-pt/document/ish_14746154-14746200-16?fallbackLocale=us-en&validated=true",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["impressora não imprime e recursos de diagnóstico"]
+    },
+    {
+      "id": "r7-f2-como-fazer-overclock-cpu-com-seguranca-1",
+      "title": "Intel — requisitos de hardware para overclock",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000097808/processors/intel-core-processors.html",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["requisitos de hardware para overclock"]
+    },
+    {
+      "id": "r7-f2-como-fazer-overclock-cpu-com-seguranca-2",
+      "title": "Intel — princípios e procedimentos de overclock de processador desbloqueado",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-overclock.html",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "princípios e procedimentos de overclock de processador desbloqueado"
+      ]
+    },
+    {
+      "id": "r7-f2-como-fazer-overclock-cpu-com-seguranca-3",
+      "title": "Intel — efeitos de alteração de frequência ou tensão e garantia",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000094219/processors.html",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["efeitos de alteração de frequência ou tensão e garantia"]
+    },
+    {
+      "id": "r7-f2-como-instalar-windows-11-pc-antigo-1",
+      "title": "Microsoft — requisitos do Windows 11",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/en-gb/windows/experience/compatibility/windows-11-system-requirements",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["requisitos do Windows 11"]
+    },
+    {
+      "id": "r7-f2-como-instalar-windows-11-pc-antigo-2",
+      "title": "Microsoft — formas de instalar o Windows 11",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/ways-to-install-windows-11",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["formas de instalar o Windows 11"]
+    },
+    {
+      "id": "r7-f2-como-instalar-windows-11-pc-antigo-3",
+      "title": "Microsoft — instalação em equipamentos incompatíveis",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/compatibility/windows-11-on-devices-that-don-t-meet-minimum-system-requirements",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["instalação em equipamentos incompatíveis"]
+    },
+    {
+      "id": "r7-f2-como-instalar-windows-11-pc-antigo-4",
+      "title": "Microsoft — fim do suporte ao Windows 10",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["fim do suporte ao Windows 10"]
+    },
+    {
+      "id": "r7-f2-como-montar-pc-do-zero-guia-completo-1",
+      "title": "Intel — guia de montagem e componentes",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["guia de montagem e componentes"]
+    },
+    {
+      "id": "r7-f2-como-montar-pc-do-zero-guia-completo-2",
+      "title": "Dell — segurança elétrica e descarga eletrostática",
+      "publisher": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-kz/000137973/safety-precautions-when-working-with-electrical-equipment",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["segurança elétrica e descarga eletrostática"]
+    },
+    {
+      "id": "r7-f2-como-montar-pc-gamer-2026-1",
+      "title": "Intel — como escolher processador para jogos",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/gaming-cpu.html",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["como escolher processador para jogos"]
+    },
+    {
+      "id": "r7-f2-como-montar-pc-gamer-2026-3",
+      "title": "Intel — critérios para computador gamer pré-montado",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-prebuilt-gaming-pc.html",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["critérios para computador gamer pré-montado"]
+    },
+    {
+      "id": "r7-f2-dicas-manter-notebook-funcionando-bem-1",
+      "title": "Dell — boas práticas de cuidado e limpeza de notebooks",
+      "publisher": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000124304/notebook-best-practices-for-care-and-use",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["boas práticas de cuidado e limpeza de notebooks"]
+    },
+    {
+      "id": "r7-f2-dicas-manter-notebook-funcionando-bem-2",
+      "title": "Dell — manual de serviço: bateria de lítio inchada",
+      "publisher": "Dell",
+      "url": "https://www.dell.com/support/manuals/en-uk/inspiron-15-5591-2-in-1-laptop/inspiron-5591-2n1-service-manual/handling-swollen-lithium-ion-batteries?guid=guid-e3342b2e-3097-42e7-a605-284fd4d652a4&lang=en-us",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Interromper uso diante de bateria inchada e não pressionar, perfurar ou tentar liberar o pack preso; procurar suporte."
+      ]
+    },
+    {
+      "id": "r7-f2-dicas-manter-notebook-funcionando-bem-3",
+      "title": "Dell — manutenção geral do computador",
+      "publisher": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["manutenção geral do computador"]
+    },
+    {
+      "id": "r7-f2-manutencao-preventiva-computador-guia-2",
+      "title": "Dell — problemas térmicos e desligamentos",
+      "publisher": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000130867/how-to-troubleshoot-a-overheating-shutdown-or-thermal-issue-on-a-dell-pc",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["problemas térmicos e desligamentos"]
+    },
+    {
+      "id": "r7-f2-manutencao-preventiva-computador-guia-3",
+      "title": "Microsoft — como melhorar o desempenho do PC",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": ["como melhorar o desempenho do PC"]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "como-fazer-manutencao-impressora",
+      "status": "qualificado-para-decisao-f4",
+      "words": 741,
+      "originalDate": "2026-04-13",
+      "ownerId": "impressora-qualidade-papel-manutencao-fisica",
+      "intentBoundary": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios.",
+      "targetQueries": [
+        "manutenção impressora falhas de impressão papel toner tinta"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "/blog/impressora-offline-como-resolver"
+      ],
+      "cover": {
+        "candidateFrom": "como-instalar-impressora-windows-passo-a-passo",
+        "src": "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
+        "alt": "Impressora jato de tinta doméstica sobre mesa, usada para instalação em rede",
+        "attribution": "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "license": "CC BY-SA 3.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "6137af25369cf972c3d6d16c70ed7de3619e53a1711205b129e67272a72c5bb9",
+        "transform": "Recorte/redimensionamento editorial já existente no acervo; não representa instalação, diagnóstico ou equipamento de cliente.",
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "como-fazer-manutencao-impressora",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageAttribution": "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "notes": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios."
+      },
+      "manifest": {
+        "slug": "como-fazer-manutencao-impressora",
+        "sources": [
+          "r7-f2-como-fazer-manutencao-impressora-1",
+          "r7-f2-como-fazer-manutencao-impressora-2",
+          "r7-f2-como-fazer-manutencao-impressora-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "R6/R7: conteúdo técnico conferido com documentação primária e limites explícitos; não implica aprovação editorial nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "como-fazer-manutencao-impressora",
+        "pilar": "/conserto-impressora-curitiba",
+        "pilarLabel": "Conserto de impressora",
+        "apoio": "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "apoioLabel": "Instalação da impressora no Windows",
+        "cover": "/blog/como-instalar-impressora-windows-passo-a-passo.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-fazer-manutencao-impressora",
+        "slug": "como-fazer-manutencao-impressora",
+        "ownerId": "impressora-qualidade-papel-manutencao-fisica",
+        "cluster": "manutencao-preventiva",
+        "role": "satelite",
+        "targetQueries": [
+          "manutenção impressora falhas de impressão papel toner tinta"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-instalar-impressora-windows-passo-a-passo",
+          "/blog/impressora-offline-como-resolver"
+        ]
+      },
+      "atlas": {
+        "temaId": "manutencao-preventiva",
+        "porQue": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios.",
+        "proximoPasso": {
+          "rotulo": "Instalação da impressora no Windows",
+          "to": "/blog/como-instalar-impressora-windows-passo-a-passo",
+          "contexto": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "to": "/blog/como-fazer-manutencao-impressora"
+      },
+      "inboundProposal": {
+        "path": "/conserto-impressora-curitiba",
+        "slug": "como-fazer-manutencao-impressora",
+        "label": "Manutenção de impressora jato de tinta e laser: o que pode verificar com segurança",
+        "hint": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios."
+      },
+      "hubSummary": {
+        "title": "Manutenção de impressora jato de tinta e laser: o que pode verificar com segurança",
+        "excerpt": "Aprenda a identificar falhas de alimentação de papel, manchas, linhas e qualidade de impressão, distinguindo cuidados em impressoras jato de tinta e laser.",
+        "date": "2026-04-13",
+        "readTime": "5 min",
+        "category": "Procedimentos Técnicos",
+        "slug": "como-fazer-manutencao-impressora"
+      }
+    },
+    {
+      "slug": "como-fazer-overclock-cpu-com-seguranca",
+      "status": "qualificado-para-decisao-f4",
+      "words": 723,
+      "originalDate": "2026-04-20",
+      "ownerId": "cpu-overclock-decisao-compatibilidade-risco",
+      "intentBoundary": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo.",
+      "targetQueries": [
+        "compatibilidade riscos overclock CPU antes de alterar frequência"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-monitorar-temperatura-do-computador",
+        "/blog/como-montar-pc-gamer-2026"
+      ],
+      "cover": {
+        "candidateFrom": "como-monitorar-temperatura-do-computador",
+        "src": "/blog/como-monitorar-temperatura-do-computador.jpg",
+        "alt": "Conjunto de ventoinha e dissipador de calor removido de um notebook",
+        "attribution": "Foto: Siarhei Besarab (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg",
+        "license": "CC BY-SA 4.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "7310a6179c41f1865b4e36a90a4ddf440d4efee2331ca82701643a095b452ed1",
+        "transform": "Recorte/redimensionamento editorial já existente no acervo; não representa instalação, diagnóstico ou equipamento de cliente.",
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "como-fazer-overclock-cpu-com-seguranca",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Siarhei Besarab (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg",
+        "notes": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo."
+      },
+      "manifest": {
+        "slug": "como-fazer-overclock-cpu-com-seguranca",
+        "sources": [
+          "r7-f2-como-fazer-overclock-cpu-com-seguranca-1",
+          "r7-f2-como-fazer-overclock-cpu-com-seguranca-2",
+          "r7-f2-como-fazer-overclock-cpu-com-seguranca-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "R6/R7: conteúdo técnico conferido com documentação primária e limites explícitos; não implica aprovação editorial nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "como-fazer-overclock-cpu-com-seguranca",
+        "pilar": "/servicos/upgrade-ssd-ram",
+        "pilarLabel": "Avaliação de hardware e upgrades",
+        "apoio": "/blog/como-monitorar-temperatura-do-computador",
+        "apoioLabel": "Temperatura e sinais de limite",
+        "cover": "/blog/como-monitorar-temperatura-do-computador.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-fazer-overclock-cpu-com-seguranca",
+        "slug": "como-fazer-overclock-cpu-com-seguranca",
+        "ownerId": "cpu-overclock-decisao-compatibilidade-risco",
+        "cluster": "hardware-upgrades",
+        "role": "satelite",
+        "targetQueries": [
+          "compatibilidade riscos overclock CPU antes de alterar frequência"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-monitorar-temperatura-do-computador",
+          "/blog/como-montar-pc-gamer-2026"
+        ]
+      },
+      "atlas": {
+        "temaId": "hardware-upgrades",
+        "porQue": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo.",
+        "proximoPasso": {
+          "rotulo": "Temperatura e sinais de limite",
+          "to": "/blog/como-monitorar-temperatura-do-computador",
+          "contexto": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-monitorar-temperatura-do-computador",
+        "to": "/blog/como-fazer-overclock-cpu-com-seguranca"
+      },
+      "inboundProposal": {
+        "path": "/servicos/upgrade-ssd-ram",
+        "slug": "como-fazer-overclock-cpu-com-seguranca",
+        "label": "Overclock de CPU: compatibilidade, ganhos possíveis e riscos antes de alterar frequência",
+        "hint": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo."
+      },
+      "hubSummary": {
+        "title": "Overclock de CPU: compatibilidade, ganhos possíveis e riscos antes de alterar frequência",
+        "excerpt": "Entenda quando overclock de CPU é suportado, o que medir primeiro, como interpretar temperatura e estabilidade e por que não existe ajuste universal de tensão.",
+        "date": "2026-04-20",
+        "readTime": "5 min",
+        "category": "Procedimentos Técnicos",
+        "slug": "como-fazer-overclock-cpu-com-seguranca"
+      }
+    },
+    {
+      "slug": "como-instalar-windows-11-pc-antigo",
+      "status": "qualificado-para-decisao-f4",
+      "words": 741,
+      "originalDate": "2024-01-14",
+      "ownerId": "windows-pc-antigo-elegibilidade-tpm-uefi",
+      "intentBoundary": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada.",
+      "targetQueries": [
+        "PC antigo incompatível com Windows 11 TPM UEFI",
+        "como verificar bloqueio de CPU Windows 11"
+      ],
+      "doNotDuplicate": [
+        "/blog/windows-11-vale-a-pena-atualizar",
+        "/blog/como-instalar-windows-11-do-zero"
+      ],
+      "cover": {
+        "candidateFrom": "como-instalar-windows-11-do-zero",
+        "src": "/blog/como-instalar-windows-11-do-zero.jpg",
+        "alt": "Pendrive com mídia de instalação conectado à lateral de um notebook sobre mesa clara",
+        "attribution": "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723",
+        "license": "CC BY 2.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Usb_flash_drive_on_a_laptop_closeup.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sha256": "f1c8103f9d595f27135cf75f4549f6ba665638cee7b93c6e5e741340a36cf42e",
+        "transform": "Recorte/redimensionamento editorial já existente no acervo; não representa instalação, diagnóstico ou equipamento de cliente.",
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "como-instalar-windows-11-pc-antigo",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY 2.0",
+        "imageAttribution": "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Usb_flash_drive_on_a_laptop_closeup.jpg",
+        "notes": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada."
+      },
+      "manifest": {
+        "slug": "como-instalar-windows-11-pc-antigo",
+        "sources": [
+          "r7-f2-como-instalar-windows-11-pc-antigo-1",
+          "r7-f2-como-instalar-windows-11-pc-antigo-2",
+          "r7-f2-como-instalar-windows-11-pc-antigo-3",
+          "r7-f2-como-instalar-windows-11-pc-antigo-4"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "R6/R7: conteúdo técnico conferido com documentação primária e limites explícitos; não implica aprovação editorial nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "como-instalar-windows-11-pc-antigo",
+        "pilar": "/servicos/formatacao",
+        "pilarLabel": "Formatação e instalação de sistema",
+        "apoio": "/blog/windows-11-vale-a-pena-atualizar",
+        "apoioLabel": "Windows 11: avaliar a migração",
+        "cover": "/blog/como-instalar-windows-11-do-zero.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-instalar-windows-11-pc-antigo",
+        "slug": "como-instalar-windows-11-pc-antigo",
+        "ownerId": "windows-pc-antigo-elegibilidade-tpm-uefi",
+        "cluster": "windows-inicializacao",
+        "role": "satelite",
+        "targetQueries": [
+          "PC antigo incompatível com Windows 11 TPM UEFI",
+          "como verificar bloqueio de CPU Windows 11"
+        ],
+        "doNotDuplicate": [
+          "/blog/windows-11-vale-a-pena-atualizar",
+          "/blog/como-instalar-windows-11-do-zero"
+        ]
+      },
+      "atlas": {
+        "temaId": "windows-inicializacao",
+        "porQue": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada.",
+        "proximoPasso": {
+          "rotulo": "Windows 11: avaliar a migração",
+          "to": "/blog/windows-11-vale-a-pena-atualizar",
+          "contexto": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/windows-11-vale-a-pena-atualizar",
+        "to": "/blog/como-instalar-windows-11-pc-antigo"
+      },
+      "inboundProposal": {
+        "path": "/servicos/formatacao",
+        "slug": "como-instalar-windows-11-pc-antigo",
+        "label": "Windows 11 em PC antigo: como verificar compatibilidade antes de instalar",
+        "hint": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada."
+      },
+      "hubSummary": {
+        "title": "Windows 11 em PC antigo: como verificar compatibilidade antes de instalar",
+        "excerpt": "Descubra se seu PC antigo pode receber Windows 11 por um caminho suportado, como avaliar TPM, processador, UEFI e as alternativas quando não atende aos requisitos.",
+        "date": "2024-01-14",
+        "readTime": "5 min",
+        "category": "Windows 11",
+        "slug": "como-instalar-windows-11-pc-antigo"
+      }
+    },
+    {
+      "slug": "como-montar-pc-do-zero-guia-completo",
+      "status": "qualificado-para-decisao-f4",
+      "words": 701,
+      "originalDate": "2026-04-08",
+      "ownerId": "desktop-montagem-fisica-primeiro-post",
+      "intentBoundary": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente.",
+      "targetQueries": [
+        "montagem física PC do zero primeiro POST",
+        "sequência montagem computador peças compatíveis"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-montar-pc-gamer-2026",
+        "/blog/como-diagnosticar-placa-mae-defeituosa"
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "license": "CC BY-SA 2.5",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "sha256": "a982c33e5e0d9a717721788380a80d9f495c487d9304fd8eb747fbd3d905fb45",
+        "transform": "Recorte/redimensionamento editorial já existente no acervo; não representa instalação, diagnóstico ou equipamento de cliente.",
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "como-montar-pc-do-zero-guia-completo",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 2.5",
+        "imageAttribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "notes": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente."
+      },
+      "manifest": {
+        "slug": "como-montar-pc-do-zero-guia-completo",
+        "sources": [
+          "r7-f2-como-montar-pc-do-zero-guia-completo-1",
+          "r7-f2-como-montar-pc-do-zero-guia-completo-2"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "R6/R7: conteúdo técnico conferido com documentação primária e limites explícitos; não implica aprovação editorial nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "como-montar-pc-do-zero-guia-completo",
+        "pilar": "/servicos/montagem-de-pc",
+        "pilarLabel": "Montagem de PC",
+        "apoio": "/blog/como-montar-pc-gamer-2026",
+        "apoioLabel": "Planejamento de configuração",
+        "cover": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-montar-pc-do-zero-guia-completo",
+        "slug": "como-montar-pc-do-zero-guia-completo",
+        "ownerId": "desktop-montagem-fisica-primeiro-post",
+        "cluster": "hardware-upgrades",
+        "role": "satelite",
+        "targetQueries": [
+          "montagem física PC do zero primeiro POST",
+          "sequência montagem computador peças compatíveis"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-montar-pc-gamer-2026",
+          "/blog/como-diagnosticar-placa-mae-defeituosa"
+        ]
+      },
+      "atlas": {
+        "temaId": "hardware-upgrades",
+        "porQue": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente.",
+        "proximoPasso": {
+          "rotulo": "Planejamento de configuração",
+          "to": "/blog/como-montar-pc-gamer-2026",
+          "contexto": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-fazer-upgrade-ssd-nvme",
+        "to": "/blog/como-montar-pc-do-zero-guia-completo"
+      },
+      "inboundProposal": {
+        "path": "/servicos/montagem-de-pc",
+        "slug": "como-montar-pc-do-zero-guia-completo",
+        "label": "Como montar um PC do zero: sequência, compatibilidade e primeiro boot",
+        "hint": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente."
+      },
+      "hubSummary": {
+        "title": "Como montar um PC do zero: sequência, compatibilidade e primeiro boot",
+        "excerpt": "Guia de montagem física de desktop: preparação da bancada, placa-mãe, processador, memória, armazenamento, alimentação, refrigeração e validação do primeiro POST.",
+        "date": "2026-04-08",
+        "readTime": "5 min",
+        "category": "Procedimentos Técnicos",
+        "slug": "como-montar-pc-do-zero-guia-completo"
+      }
+    },
+    {
+      "slug": "como-montar-pc-gamer-2026",
+      "status": "qualificado-para-decisao-f4",
+      "words": 727,
+      "originalDate": "2026-04-20",
+      "ownerId": "pc-gamer-planejamento-carga-resolucao-orcamento",
+      "intentBoundary": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial.",
+      "targetQueries": [
+        "planejar configuração PC gamer por jogo resolução e carga",
+        "escolher peças equilibradas PC gamer"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-montar-pc-do-zero-guia-completo",
+        "/blog/como-fazer-upgrade-ssd-nvme"
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "license": "CC BY-SA 2.5",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "sha256": "a982c33e5e0d9a717721788380a80d9f495c487d9304fd8eb747fbd3d905fb45",
+        "transform": "Recorte/redimensionamento editorial já existente no acervo; não representa instalação, diagnóstico ou equipamento de cliente.",
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "como-montar-pc-gamer-2026",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 2.5",
+        "imageAttribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "notes": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial."
+      },
+      "manifest": {
+        "slug": "como-montar-pc-gamer-2026",
+        "sources": [
+          "r7-f2-como-montar-pc-gamer-2026-1",
+          "r7-f2-como-montar-pc-do-zero-guia-completo-1",
+          "r7-f2-como-montar-pc-gamer-2026-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "R6/R7: conteúdo técnico conferido com documentação primária e limites explícitos; não implica aprovação editorial nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "como-montar-pc-gamer-2026",
+        "pilar": "/servicos/montagem-de-pc",
+        "pilarLabel": "Montagem de PC",
+        "apoio": "/blog/como-montar-pc-do-zero-guia-completo",
+        "apoioLabel": "Montagem física e primeiro POST",
+        "cover": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/como-montar-pc-gamer-2026",
+        "slug": "como-montar-pc-gamer-2026",
+        "ownerId": "pc-gamer-planejamento-carga-resolucao-orcamento",
+        "cluster": "hardware-upgrades",
+        "role": "satelite",
+        "targetQueries": [
+          "planejar configuração PC gamer por jogo resolução e carga",
+          "escolher peças equilibradas PC gamer"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-montar-pc-do-zero-guia-completo",
+          "/blog/como-fazer-upgrade-ssd-nvme"
+        ]
+      },
+      "atlas": {
+        "temaId": "hardware-upgrades",
+        "porQue": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial.",
+        "proximoPasso": {
+          "rotulo": "Montagem física e primeiro POST",
+          "to": "/blog/como-montar-pc-do-zero-guia-completo",
+          "contexto": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-fazer-upgrade-ssd-nvme",
+        "to": "/blog/como-montar-pc-gamer-2026"
+      },
+      "inboundProposal": {
+        "path": "/servicos/montagem-de-pc",
+        "slug": "como-montar-pc-gamer-2026",
+        "label": "Como planejar um PC gamer em 2026: escolha de componentes sem gargalo presumido",
+        "hint": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial."
+      },
+      "hubSummary": {
+        "title": "Como planejar um PC gamer em 2026: escolha de componentes sem gargalo presumido",
+        "excerpt": "Planeje o PC gamer pela resolução, jogos, taxa de quadros, compatibilidade de peças, consumo e margem de expansão, sem configuração universal nem preços inventados.",
+        "date": "2026-04-20",
+        "readTime": "5 min",
+        "category": "Procedimentos Técnicos",
+        "slug": "como-montar-pc-gamer-2026"
+      }
+    },
+    {
+      "slug": "dicas-manter-notebook-funcionando-bem",
+      "status": "qualificado-para-decisao-f4",
+      "words": 704,
+      "originalDate": "2024-02-01",
+      "ownerId": "notebook-cuidados-cotidianos-bateria-transporte",
+      "intentBoundary": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega.",
+      "targetQueries": [
+        "cuidados diários com notebook bateria transporte ventilação"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-limpar-notebook-por-dentro",
+        "/blog/bateria-de-notebook-nao-carrega-o-que-verificar"
+      ],
+      "cover": {
+        "candidateFrom": "bateria-de-notebook-nao-carrega-o-que-verificar",
+        "src": "/blog/bateria-de-notebook-nao-carrega-o-que-verificar.jpg",
+        "alt": "Notebook aberto com a bateria removida ao lado da carcaça",
+        "attribution": "Foto: Intel Free Press (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg",
+        "license": "CC BY-SA 2.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sha256": "7294c185cb09a4e58fb4d6d12b39ebca38bfdae3f5f6c7b38c9a77cb188d07dc",
+        "transform": "Recorte/redimensionamento editorial já existente no acervo; não representa instalação, diagnóstico ou equipamento de cliente.",
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "dicas-manter-notebook-funcionando-bem",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 2.0",
+        "imageAttribution": "Foto: Intel Free Press (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg",
+        "notes": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega."
+      },
+      "manifest": {
+        "slug": "dicas-manter-notebook-funcionando-bem",
+        "sources": [
+          "r7-f2-dicas-manter-notebook-funcionando-bem-1",
+          "r7-f2-dicas-manter-notebook-funcionando-bem-2",
+          "r7-f2-dicas-manter-notebook-funcionando-bem-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "R6/R7: conteúdo técnico conferido com documentação primária e limites explícitos; não implica aprovação editorial nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "dicas-manter-notebook-funcionando-bem",
+        "pilar": "/servicos/manutencao-de-notebook",
+        "pilarLabel": "Manutenção de notebook",
+        "apoio": "/blog/como-limpar-notebook-por-dentro",
+        "apoioLabel": "Limpeza interna do notebook",
+        "cover": "/blog/bateria-de-notebook-nao-carrega-o-que-verificar.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/dicas-manter-notebook-funcionando-bem",
+        "slug": "dicas-manter-notebook-funcionando-bem",
+        "ownerId": "notebook-cuidados-cotidianos-bateria-transporte",
+        "cluster": "manutencao-preventiva",
+        "role": "satelite",
+        "targetQueries": [
+          "cuidados diários com notebook bateria transporte ventilação"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-limpar-notebook-por-dentro",
+          "/blog/bateria-de-notebook-nao-carrega-o-que-verificar"
+        ]
+      },
+      "atlas": {
+        "temaId": "manutencao-preventiva",
+        "porQue": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega.",
+        "proximoPasso": {
+          "rotulo": "Limpeza interna do notebook",
+          "to": "/blog/como-limpar-notebook-por-dentro",
+          "contexto": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-limpar-notebook-por-dentro",
+        "to": "/blog/dicas-manter-notebook-funcionando-bem"
+      },
+      "inboundProposal": {
+        "path": "/servicos/manutencao-de-notebook",
+        "slug": "dicas-manter-notebook-funcionando-bem",
+        "label": "Como cuidar do notebook no dia a dia: bateria, transporte e ventilação",
+        "hint": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega."
+      },
+      "hubSummary": {
+        "title": "Como cuidar do notebook no dia a dia: bateria, transporte e ventilação",
+        "excerpt": "Rotina prática para preservar notebook, tela, bateria, conectores e ventilação, com sinais que exigem interromper o uso e procurar assistência.",
+        "date": "2024-02-01",
+        "readTime": "5 min",
+        "category": "Manutenção",
+        "slug": "dicas-manter-notebook-funcionando-bem"
+      }
+    },
+    {
+      "slug": "manutencao-preventiva-computador-guia",
+      "status": "qualificado-para-decisao-f4",
+      "words": 746,
+      "originalDate": "2026-04-06",
+      "ownerId": "desktop-rotina-preventiva-registro-controle",
+      "intentBoundary": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso.",
+      "targetQueries": [
+        "rotina manutenção preventiva computador desktop checklist"
+      ],
+      "doNotDuplicate": [
+        "/blog/como-monitorar-temperatura-do-computador",
+        "/blog/dicas-manter-notebook-funcionando-bem"
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "license": "CC BY-SA 2.5",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "sha256": "a982c33e5e0d9a717721788380a80d9f495c487d9304fd8eb747fbd3d905fb45",
+        "transform": "Recorte/redimensionamento editorial já existente no acervo; não representa instalação, diagnóstico ou equipamento de cliente.",
+        "verifiedAt": "2026-12-05"
+      },
+      "approvalFields": {
+        "slug": "manutencao-preventiva-computador-guia",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "CC BY-SA 2.5",
+        "imageAttribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "notes": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso."
+      },
+      "manifest": {
+        "slug": "manutencao-preventiva-computador-guia",
+        "sources": [
+          "r7-f2-dicas-manter-notebook-funcionando-bem-3",
+          "r7-f2-manutencao-preventiva-computador-guia-2",
+          "r7-f2-manutencao-preventiva-computador-guia-3"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "R6/R7: conteúdo técnico conferido com documentação primária e limites explícitos; não implica aprovação editorial nem teste físico."
+      },
+      "waveEntry": {
+        "slug": "manutencao-preventiva-computador-guia",
+        "pilar": "/servicos/manutencao-de-computador",
+        "pilarLabel": "Manutenção de computador",
+        "apoio": "/blog/como-monitorar-temperatura-do-computador",
+        "apoioLabel": "Monitoramento térmico",
+        "cover": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg"
+      },
+      "ownerEntry": {
+        "url": "/blog/manutencao-preventiva-computador-guia",
+        "slug": "manutencao-preventiva-computador-guia",
+        "ownerId": "desktop-rotina-preventiva-registro-controle",
+        "cluster": "manutencao-preventiva",
+        "role": "satelite",
+        "targetQueries": [
+          "rotina manutenção preventiva computador desktop checklist"
+        ],
+        "doNotDuplicate": [
+          "/blog/como-monitorar-temperatura-do-computador",
+          "/blog/dicas-manter-notebook-funcionando-bem"
+        ]
+      },
+      "atlas": {
+        "temaId": "manutencao-preventiva",
+        "porQue": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso.",
+        "proximoPasso": {
+          "rotulo": "Monitoramento térmico",
+          "to": "/blog/como-monitorar-temperatura-do-computador",
+          "contexto": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso."
+        }
+      },
+      "inboundActual": {
+        "from": "/blog/como-monitorar-temperatura-do-computador",
+        "to": "/blog/manutencao-preventiva-computador-guia"
+      },
+      "inboundProposal": {
+        "path": "/servicos/manutencao-de-computador",
+        "slug": "manutencao-preventiva-computador-guia",
+        "label": "Manutenção preventiva de computador: rotina segura para desktop",
+        "hint": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso."
+      },
+      "hubSummary": {
+        "title": "Manutenção preventiva de computador: rotina segura para desktop",
+        "excerpt": "Checklist de manutenção preventiva de PC de mesa: ventilação, conexões, armazenamento, atualizações, registro de sintomas e limites da limpeza doméstica.",
+        "date": "2026-04-06",
+        "readTime": "5 min",
+        "category": "Manutenção",
+        "slug": "manutencao-preventiva-computador-guia"
+      }
+    }
+  ]
+}

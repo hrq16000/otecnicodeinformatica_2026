@@ -1567,14 +1567,16 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não. Pode alterar o fluxo de ar em alguns modelos, mas não resolve ventoinha defeituosa, obstrução interna ou montagem inadequada do dissipador.</p>
         <h3>Caiu líquido, mas ainda funciona. Posso testar?</h3>
         <p>Não insista. Desligue, desconecte a alimentação se for seguro, não carregue e não use calor para secar. A ausência de falha imediata não exclui dano interno.</p>
-        <p>Crédito da fotografia de referência: Foto: Intel Free Press (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg" target="_blank" rel="noopener noreferrer">Intel Free Press (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.dell.com/support/kbdoc/en-us/000124304/notebook-best-practices-for-care-and-use" target="_blank" rel="noopener noreferrer">Dell — boas práticas de cuidado e limpeza de notebooks</a></li>
           <li><a href="https://dl.dell.com/manuals/common/Swollen_Battery_TechSheet.PDF" target="_blank" rel="noopener noreferrer">Dell — como lidar com baterias de íons de lítio inchadas</a></li>
+          <li><a href="https://www.dell.com/support/manuals/en-uk/inspiron-15-5591-2-in-1-laptop/inspiron-5591-2n1-service-manual/handling-swollen-lithium-ion-batteries?guid=guid-e3342b2e-3097-42e7-a605-284fd4d652a4&amp;lang=en-us" target="_blank" rel="noopener noreferrer">Dell — manual de serviço: orientações para bateria de lítio inchada</a></li>
           <li><a href="https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer" target="_blank" rel="noopener noreferrer">Dell — manutenção geral do computador</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/manutencao-de-notebook" className="text-accent">manutenção de notebooks</Link> para conhecer o escopo do atendimento.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -2168,7 +2170,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não. Limite-se à inspeção externa e ao fluxo de ar permitido pelo manual. O interior da fonte deve ser tratado por pessoal qualificado.</p>
         <h3>Manutenção preventiva melhora sempre a velocidade?</h3>
         <p>Não necessariamente. Pode preservar condições de funcionamento e evitar desperdício de recursos, mas uma CPU ou memória insuficiente para a carga necessária exige outra decisão.</p>
-        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg" target="_blank" rel="noopener noreferrer">Darkone (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer" target="_blank" rel="noopener noreferrer">Dell — limpeza e manutenção de computadores</a></li>
@@ -2176,6 +2178,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — como melhorar o desempenho do PC</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computadores</Link> para conhecer o escopo do atendimento.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -2346,7 +2349,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não faça isso sem conhecer o esquema de partições, o modo de instalação e a recuperação do dispositivo. Um sistema que iniciava pode deixar de iniciar após essa alteração.</p>
         <h3>Comprar um SSD resolve o bloqueio?</h3>
         <p>Só resolve limitações associadas ao armazenamento ou ao desempenho. Não altera a geração da CPU nem adiciona automaticamente TPM 2.0 ou suporte de firmware.</p>
-        <p>Crédito da fotografia de referência: Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Usb_flash_drive_on_a_laptop_closeup.jpg" target="_blank" rel="noopener noreferrer">Shixart1985 (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/en-gb/windows/experience/compatibility/windows-11-system-requirements" target="_blank" rel="noopener noreferrer">Microsoft — requisitos do Windows 11</a></li>
@@ -2355,6 +2358,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025" target="_blank" rel="noopener noreferrer">Microsoft — fim do suporte ao Windows 10</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/formatacao" className="text-accent">formatação e instalação de sistemas</Link> para conhecer o escopo do atendimento.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link> e <Link to="/blog/windows-11-vale-a-pena-atualizar" className="text-accent">Windows 11: avaliar a migração</Link>.</p>
       </>
     ),
   },
@@ -2519,6 +2523,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
 
         <h2>Decisão final</h2>
         <p>Atualize com uma lista de condições verificadas, não por pressão do instalador ou promessa comercial. Se a decisão depender de firmware, compatibilidade ou recuperação que você não consegue confirmar, reúna as evidências para um <Link to="/diagnostico-tecnico">diagnóstico técnico</Link>. Nenhum atendimento elimina todo risco; preservar dados e definir limites continua sendo parte do processo.</p>
+        <p>Se a dúvida é sobre bloqueios de processador, TPM e UEFI em um equipamento já antigo, consulte <Link to="/blog/como-instalar-windows-11-pc-antigo">como identificar a elegibilidade oficial antes de instalar o Windows 11 em PC antigo</Link>. Esse roteiro é voltado ao motivo técnico da incompatibilidade, não à recomendação geral de migração.</p>
+
         <EditorialReferences slug="windows-11-vale-a-pena-atualizar" />
       </>
     ),
@@ -2765,6 +2771,16 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Quando houver dados ou transações financeiras envolvidos, contate diretamente a instituição pelos canais conhecidos. Não envie senhas, códigos ou chaves de recuperação a terceiros.</p>
         <h2>Proteção após o incidente</h2>
         <p>Revise <Link to="/blog/como-configurar-2fa-em-tudo" className="text-accent">autenticação em dois fatores</Link> e proteja cópias seguindo o <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">guia de backup</Link>. Caso apareçam arquivos criptografados ou pedidos de resgate, consulte o guia de <Link to="/blog/ransomware-como-proteger-empresa" className="text-accent">prevenção e resposta a ransomware</Link>.</p>
+        <h2>Um roteiro de verificação para mensagens que parecem legítimas</h2>
+        <p>Comece separando o contexto da mensagem da identidade real de quem a enviou. Se uma cobrança parece combinar com uma compra recente, confira o histórico da compra no aplicativo em que você fez o pedido. Se alguém afirma ser do suporte da empresa, procure o contato no diretório interno já conhecido e pergunte se houve chamado aberto. Se um colega diz que mudou de telefone e pede dinheiro, confirme em outro meio que já usava com ele. A verificação não deve depender de nenhum telefone, endereço ou código fornecido na própria mensagem suspeita.</p>
+        <p>Um endereço de remetente parecido com o verdadeiro não elimina a necessidade de confirmação. O endereço pode ter caracteres semelhantes, subdomínios enganosos ou até pertencer a uma conta real comprometida. O cadeado do navegador também não prova a identidade da empresa representada: ele informa que existe uma conexão protegida com aquele endereço, não que o conteúdo ou a solicitação sejam legítimos. Se a página exige a senha de um serviço no qual você já estava autenticado, interrompa e reinicie a navegação pelo aplicativo oficial.</p>
+        <h2>Exemplos práticos para casa e pequenas empresas</h2>
+        <p>Uma mensagem de entrega pode pedir uma taxa para liberar um pacote. Antes de pagar, consulte o pedido e o rastreamento pelo canal onde a compra foi realizada. Uma mensagem de banco pode pedir confirmação de uma operação; em vez de responder, abra o aplicativo bancário conhecido e confira as notificações. Em uma empresa, uma solicitação de alteração de dados bancários de fornecedor deve seguir a rotina de aprovação com confirmação independente, mesmo quando o nome, o valor e o assunto parecem coerentes com uma negociação em andamento.</p>
+        <p>Quando houver risco de pagamento indevido, registre apenas as informações necessárias para identificar a transação e contate a instituição responsável. Não encaminhe mensagens com dados pessoais para grupos públicos. A equipe autorizada pode analisar o cabeçalho original do email, sem precisar clicar no endereço incluído. Em ambiente corporativo, não apague evidências antes de consultar a política de incidentes, pois o horário, remetente e ações realizadas ajudam a delimitar o evento.</p>
+        <h2>Como organizar a recuperação da conta</h2>
+        <p>Priorize o email principal quando ele controla a recuperação de outras contas. Revise endereços alternativos, números de telefone, regras de encaminhamento, aplicativos autorizados e sessões existentes. Se uma credencial foi reutilizada, altere também as demais contas afetadas, utilizando senhas diferentes. Se a conta pertence à empresa, solicite ao administrador a revogação de sessões e a avaliação dos acessos. Não tente instalar ferramentas enviadas por telefone ou chat como condição para recuperar o acesso.</p>
+        <p>Quando o serviço oferecer autenticação resistente a phishing, como chaves de segurança ou passkeys compatíveis, considere essa opção de acordo com a política e os dispositivos usados. Métodos adicionais baseados em códigos ainda podem ser úteis, mas não compartilhe códigos nem aprove solicitações que você não iniciou. Teste o mecanismo de recuperação em situação normal e mantenha os meios alternativos em local seguro. A proteção de uma conta não substitui a avaliação do dispositivo se houve instalação de arquivo suspeito.</p>
+        <p>Para criar uma rotina de verificação aplicável a outros incidentes, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Uma mensagem com erros de português sempre é phishing?</h3>
         <p>Não. Erros são apenas um sinal possível. Mensagens falsas também podem ser escritas corretamente.</p>
@@ -3486,6 +3502,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
 
         <h2>Resumo prático</h2>
         <p>Poeira compactada nas aletas é a causa mais comum de aquecimento em notebook com alguns anos de uso, e a limpeza interna bem feita devolve o comportamento original do aparelho. Ela não corrige ventoinha gasta, projeto térmico limitado nem lentidão de origem lógica. Antes de abrir, confirme que o sintoma é realmente térmico; ao abrir, corte a energia da bateria e trate parafuso, trava plástica e conector com o cuidado que eles exigem.</p>
+        <p>Para prevenir danos entre intervenções internas, veja <Link to="/blog/dicas-manter-notebook-funcionando-bem">cuidados cotidianos com bateria, transporte e ventilação do notebook</Link>. Limpeza interna e conservação diária são tarefas diferentes.</p>
+
       </>
     ),
   },
@@ -3903,13 +3921,14 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não no primeiro teste. Valide o conjunto em padrão antes de alterar frequência, tensão ou perfis de memória.</p>
         <h3>Quando interromper?</h3>
         <p>Cheiro de queimado, fumaça, faísca, conector derretendo, ventoinha travada ou temperatura anormal exigem interrupção. Não tente ligar repetidamente para descobrir a causa.</p>
-        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg" target="_blank" rel="noopener noreferrer">Darkone (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — guia de montagem e componentes</a></li>
           <li><a href="https://www.dell.com/support/kbdoc/en-kz/000137973/safety-precautions-when-working-with-electrical-equipment" target="_blank" rel="noopener noreferrer">Dell — segurança elétrica e descarga eletrostática</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/montagem-de-pc" className="text-accent">montagem de PCs</Link> para conhecer o escopo do atendimento.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link> e <Link to="/blog/como-montar-pc-gamer-2026" className="text-accent">Planejamento de configuração</Link>.</p>
       </>
     ),
   },
@@ -3978,6 +3997,15 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>4. Evite exclusões automáticas e valide o resultado</h2>
         <p>Uma tarefa de espelhamento com exclusão pode apagar no destino um arquivo que foi removido da origem por engano. Evite opções destrutivas como Robocopy com /MIR em um destino que contém a única cópia restante. Registre data, arquivo restaurado, destino e resultado; em caso de falha, investigue o espaço, a conexão e as permissões antes de alterar arquivos.</p>
         <p>Leia o <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">procedimento de teste de restauração</Link> e compare <Link to="/blog/backup-nuvem-empresas-qual-escolher" className="text-accent">backup em nuvem e sincronização</Link>.</p>
+        <h2>5. Transforme a frequência em uma rotina que pode ser auditada</h2>
+        <p>Para definir o intervalo, imagine que o computador deixe de funcionar agora. Liste quais arquivos foram alterados desde a última cópia e quanto tempo seria necessário para reconstruí-los. Uma pasta de modelos que muda uma vez por mês pode ter rotina diferente de documentos de faturamento produzidos diariamente. Defina a janela da tarefa, a pessoa responsável por verificar falhas e a forma de acessar a cópia quando o equipamento principal não estiver disponível.</p>
+        <p>Registre também quais arquivos ficam fora do escopo. Um programa de gestão pode armazenar informações em banco de dados, não na pasta de documentos; copiar arquivos abertos diretamente pode não produzir uma cópia consistente. Consulte o procedimento de exportação ou backup do fabricante do aplicativo, confirme as credenciais necessárias e mantenha a chave de recuperação separadamente. Se o programa não oferece um procedimento documentado, não improvise uma cópia dos arquivos internos em produção.</p>
+        <h2>6. Controle versões, espaço e alertas</h2>
+        <p>Calcule o espaço com base no tamanho dos dados e no volume de alterações, não apenas na capacidade do disco de origem. Observe durante as primeiras execuções quanto o destino cresce. Se a política prevê remoção de versões antigas, verifique quais serão eliminadas e quando. Ao trocar a unidade de destino, mantenha a cópia antiga até confirmar que a nova contém o conjunto esperado. Uma rotina automatizada não deve depender de excluir a última versão utilizável para liberar espaço.</p>
+        <p>Em uma empresa, dê à pessoa responsável um meio de saber quando a execução foi interrompida, quando o destino ficou indisponível ou quando a retenção está prestes a vencer. Use a interface ou registros da ferramenta que realmente utiliza; não considere a ausência de mensagem como sucesso. Proteja a conta de administração da ferramenta por acesso separado da conta cotidiana, sempre que possível. Guarde informações de recuperação e acesso em local autorizado, sem incluir senhas em planilhas compartilhadas.</p>
+        <h2>7. Exemplo de uma rotina doméstica ou de pequeno escritório</h2>
+        <p>Escolha uma pasta de teste com três arquivos sem informação pessoal. Copie automaticamente para um destino independente, altere um dos arquivos e aguarde a próxima execução. Em seguida, restaure as duas versões para pastas diferentes e abra cada uma. Desconecte o destino de teste apenas quando a ferramenta estiver ociosa e confira o que ela informa na próxima tentativa. Reconecte, execute novamente e registre o horário, o resultado e a versão recuperada. Esse exercício verifica a rotina sem colocar dados reais em risco.</p>
+        <p>O catálogo de procedimentos no <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link> ajuda a separar backup, recuperação de dados e manutenção preventiva. Não inicie restaurações sobre os originais apenas para testar a sua configuração.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Uma tarefa com status de sucesso garante que a cópia serve?</h3>
         <p>Não. Restaure uma amostra para outro local e abra os arquivos. Confira se a versão corresponde à data desejada.</p>
@@ -4308,7 +4336,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Somente se o manual daquele modelo indicar produto, concentração e procedimento. Solventes inadequados podem alterar a superfície.</p>
         <h3>A impressora diz offline; precisa de limpeza?</h3>
         <p>Não é indicação suficiente. O estado offline envolve comunicação ou configuração. Veja <Link to="/problemas/impressora-nao-imprime" className="text-accent">o que verificar quando a impressora não imprime</Link>.</p>
-        <p>Crédito da fotografia de referência: Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg" target="_blank" rel="noopener noreferrer">Somebody in the WWW (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.hp.com/us-en/document/ish_4513541-4038068-16" target="_blank" rel="noopener noreferrer">HP — problemas de qualidade e limpeza do cabeçote (Smart Tank)</a></li>
@@ -4316,6 +4344,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.hp.com/br-pt/document/ish_14746154-14746200-16?fallbackLocale=us-en&amp;validated=true" target="_blank" rel="noopener noreferrer">HP — impressora não imprime e recursos de diagnóstico</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/conserto-impressora-curitiba" className="text-accent">atendimento para impressoras mediante avaliação</Link> para conhecer o escopo do atendimento.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -4984,6 +5013,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
         <h2>Próximos passos relacionados</h2>
         <p>Para verificar se a lentidão realmente vem do armazenamento, use o <Link to="/diagnostico-tecnico">diagnóstico técnico</Link>. Se o plano já estiver definido, veja <Link to="/servicos/upgrade-ssd-ram">instalação de SSD e upgrade de memória</Link>. Para migrar um sistema existente, o guia de <Link to="/blog/como-clonar-hd-para-ssd">clonagem de HD para SSD</Link> complementa esta decisão; para instalação nova do sistema, consulte <Link to="/servicos/formatacao">formatação e instalação</Link>.</p>
+        <p>Se você está construindo um computador novo, confirme o armazenamento junto aos demais componentes no <Link to="/blog/como-montar-pc-gamer-2026">planejamento de configuração gamer</Link>. A instalação física e os testes iniciais estão no <Link to="/blog/como-montar-pc-do-zero-guia-completo">roteiro de montagem e primeiro POST</Link>.</p>
+
       </>
     ),
   },
@@ -5438,7 +5469,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não. Firmware, placa, refrigeração e variação física dos componentes podem mudar o comportamento.</p>
         <h3>O que fazer se a máquina ficar lenta mesmo com overclock?</h3>
         <p>Retorne ao padrão conforme o manual e meça o trabalho real. Veja <Link to="/blog/memoria-ram-insuficiente-sintomas" className="text-accent">como investigar pressão de memória</Link> e <Link to="/blog/como-montar-pc-gamer-2026" className="text-accent">como planejar uma configuração gamer</Link> antes de propor outra alteração.</p>
-        <p>Crédito da fotografia de referência: Foto: Siarhei Besarab (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg" target="_blank" rel="noopener noreferrer">Siarhei Besarab (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.intel.com/content/www/us/en/support/articles/000097808/processors/intel-core-processors.html" target="_blank" rel="noopener noreferrer">Intel — requisitos de hardware para overclock</a></li>
@@ -5446,6 +5477,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://www.intel.com/content/www/us/en/support/articles/000094219/processors.html" target="_blank" rel="noopener noreferrer">Intel — efeitos de alteração de frequência ou tensão e garantia</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/upgrade-ssd-ram" className="text-accent">avaliação de hardware e upgrades</Link> para conhecer o escopo do atendimento.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -5483,7 +5515,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Sim, se placa-mãe, gabinete, fonte e conectores atenderem ao modelo futuro que pretende usar. A compatibilidade não pode ser prometida sem conhecê-lo.</p>
         <h3>Preciso de refrigeração líquida?</h3>
         <p>Não necessariamente. Compare o calor do processador, espaço, ruído e manutenção. Um bom cooler a ar pode atender diversas configurações; siga a especificação da plataforma.</p>
-        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg" target="_blank" rel="noopener noreferrer">Darkone (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>. Recorte/redimensionamento editorial sob a licença indicada; a imagem ilustra o tema, não o equipamento do leitor.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/gaming-cpu.html" target="_blank" rel="noopener noreferrer">Intel — como escolher processador para jogos</a></li>
@@ -5491,6 +5523,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-prebuilt-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — critérios para computador gamer pré-montado</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/montagem-de-pc" className="text-accent">montagem de computadores, inclusive gamer</Link> para conhecer o escopo do atendimento.</p>
+        <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -7779,6 +7812,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
         <h2>Resumo prático</h2>
         <p>Impressora em rede não some por defeito: some porque o endereço dela mudou. Conecte o aparelho à rede primeiro, imprima a página de configuração, reserve o endereço no roteador, instale o driver oficial e adicione a impressora pelo endereço em cada computador. Se mesmo assim ela não aparece, verifique faixas de Wi-Fi diferentes, rede de visitantes, isolamento de clientes e fila travada — nessa ordem.</p>
+        <p>Quando o dispositivo recebe o trabalho mas imprime com manchas, linhas falhadas ou atolamento, a investigação passa à <Link to="/blog/como-fazer-manutencao-impressora">manutenção física e qualidade de impressão</Link>; reinstalar o driver não resolve todo defeito mecânico.</p>
+
       </>
     ),
   },
@@ -12934,6 +12969,8 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a limpeza não reduzir a temperatura, quando a ventoinha precisar ser substituída, quando houver suspeita de dissipador mal fixado após um reparo anterior ou quando o desligamento por calor já estiver interrompendo o trabalho. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>, e o serviço correspondente em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
+        <p>A leitura de temperatura pode integrar a <Link to="/blog/manutencao-preventiva-computador-guia">rotina preventiva do desktop</Link>. Antes de alterar parâmetros além da especificação, entenda <Link to="/blog/como-fazer-overclock-cpu-com-seguranca">compatibilidade e riscos do overclock da CPU</Link>.</p>
+
         <EditorialReferences slug="como-monitorar-temperatura-do-computador" />
       </>
     ),

@@ -252,3 +252,76 @@ for (const width of [390, 768, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
   });
 }
+
+
+// F3 R7 (#409) — informação honesta no SSR e cadastro operável, sem enviar dados.
+test("F3 R7 — parceiro: informação sem promessa e controles acessíveis", async ({ page, request }) => {
+  const response = await request.get("/seja-parceiro");
+  expect(response.ok()).toBeTruthy();
+  const html = await response.text();
+  expect(html).toContain("sem garantia de chamados ou contratação");
+  expect(html).not.toMatch(/maior rede de assistência técnica|demanda constante|receba chamados técnicos|mais chamados recebe/i);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+  await page.goto("/seja-parceiro", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(main.locator("a button, a[href] a[href], button a[href]")).toHaveCount(0);
+  await expect(main.getByText(/A participação depende de avaliação, sem garantia de chamados ou contratação/)).toBeVisible();
+  const cta = main.getByRole("link", { name: "Quero me cadastrar", exact: true });
+  await expect(cta).toHaveAttribute("href", "#formulario");
+  await cta.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#formulario$/);
+  const form = main.locator("#formulario");
+  await expect(form.getByRole("button", { name: "Enviar Cadastro pelo WhatsApp" })).toBeDisabled();
+  await expect(form.getByRole("combobox", { name: "Tempo de experiência" })).toBeVisible();
+  await expect(form.getByRole("combobox", { name: "Possui ferramentas próprias?" })).toBeVisible();
+  await form.getByLabel("Nome completo *", { exact: true }).fill("QA Sintético");
+  await form.getByLabel("Cidade / Região de atuação *", { exact: true }).fill("Curitiba");
+  await form.getByRole("combobox", { name: "Principal especialidade *", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("option", { name: "Conserto de PC e Notebook", exact: true }).click();
+  const submit = form.getByRole("link", { name: "Enviar Cadastro pelo WhatsApp", exact: true });
+  await expect(submit).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+  await expect(submit).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(main.locator("a button, a[href] a[href], button a[href]")).toHaveCount(0);
+  await form.getByLabel("Nome completo *", { exact: true }).fill("");
+  await expect(form.getByRole("button", { name: "Enviar Cadastro pelo WhatsApp" })).toBeDisabled();
+  // O teste não clica no WhatsApp nem no cadastro da plataforma externa.
+});
+
+// F3 R7 (#642/#641): o convite à triagem no menu deve apontar para a entrada SSR vigente.
+for (const width of [390, 1440]) {
+  test(`F3 R7 — atalho do menu chega à triagem Local First — ${width}px`, async ({ page, request }) => {
+    const home = await request.get("/");
+    expect(home.ok()).toBeTruthy();
+    expect(await home.text()).toMatch(/id="diagnostico-ia"/);
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+    await page.goto("/problemas", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    let cta: ReturnType<typeof page.getByRole>;
+    if (width >= 1024) {
+      const navigation = page.getByRole("navigation", { name: "Navegação principal", exact: true });
+      const explore = navigation.getByRole("button", { name: "Explorar", exact: true });
+      await explore.focus();
+      await page.keyboard.press("Enter");
+      cta = navigation.getByRole("region", { name: "Explorar", exact: true }).getByRole("link", { name: "Fazer triagem", exact: true });
+    } else {
+      await page.locator('button[aria-controls="site-menu"]').click();
+      const menu = page.locator("#site-menu");
+      await menu.locator("summary").filter({ hasText: /^Guias — explorar$/ }).click();
+      cta = menu.getByRole("link", { name: "Fazer triagem", exact: true });
+    }
+    await expect(cta).toHaveAttribute("href", "/#diagnostico-ia");
+    await cta.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/#diagnostico-ia$/);
+    await expect(page.locator("#diagnostico-ia")).toBeInViewport();
+  });
+}

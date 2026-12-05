@@ -19,6 +19,60 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "como-configurar-backup-automatizado": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores, fotografia de referência de infraestrutura",
+    width: 1200,
+    height: 630,
+  },
+  "como-fazer-manutencao-impressora": {
+    src: "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
+    alt: "Impressora jato de tinta doméstica sobre mesa, usada para instalação em rede",
+    width: 1200,
+    height: 630,
+  },
+  "como-fazer-overclock-cpu-com-seguranca": {
+    src: "/blog/como-monitorar-temperatura-do-computador.jpg",
+    alt: "Conjunto de ventoinha e dissipador de calor removido de um notebook",
+    width: 1200,
+    height: 630,
+  },
+  "como-instalar-windows-11-pc-antigo": {
+    src: "/blog/como-instalar-windows-11-do-zero.jpg",
+    alt: "Pendrive com mídia de instalação conectado à lateral de um notebook sobre mesa clara",
+    width: 1200,
+    height: 630,
+  },
+  "como-montar-pc-do-zero-guia-completo": {
+    src: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+    alt: "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+    width: 1200,
+    height: 630,
+  },
+  "como-montar-pc-gamer-2026": {
+    src: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+    alt: "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+    width: 1200,
+    height: 630,
+  },
+  "dicas-manter-notebook-funcionando-bem": {
+    src: "/blog/bateria-de-notebook-nao-carrega-o-que-verificar.jpg",
+    alt: "Notebook aberto com a bateria removida ao lado da carcaça",
+    width: 1200,
+    height: 630,
+  },
+  "manutencao-preventiva-computador-guia": {
+    src: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+    alt: "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+    width: 1200,
+    height: 630,
+  },
+  "phishing-como-identificar-golpes": {
+    src: "/blog/como-configurar-2fa-em-tudo.svg",
+    alt: "Ilustração editorial de autenticação multifator com cadeado e verificações independentes",
+    width: 1200,
+    height: 630,
+  },
   "como-criar-script-bash-iniciantes": {
     src: "/blog/como-instalar-ubuntu-do-zero.svg",
     alt: "Ilustração editorial de ambiente Linux, referência ao estudo do sistema",
