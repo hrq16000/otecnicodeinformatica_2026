@@ -24,11 +24,21 @@ const DiretorioProfissionais = () => {
   const [config, setConfig] = useState<ProgramSettings | null>(null);
   const [termo, setTermo] = useState("");
   const [estado, setEstado] = useState("");
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void listPartners().then(setParceiros);
-    void getProgramSettings().then(setConfig);
-  }, []);
+    let active = true;
+    void listPartners({ strict: true }).then(
+      (rows) => { if (active) setParceiros(rows); },
+      () => { if (active) setLoadError(true); },
+    );
+    void getProgramSettings().then(
+      (settings) => { if (active) setConfig(settings); },
+      () => { if (active) setConfig(null); },
+    );
+    return () => { active = false; };
+  }, [attempt]);
 
   const estados = useMemo(
     () => Array.from(new Set((parceiros ?? []).map((p) => p.estado))).sort(),
@@ -108,7 +118,13 @@ const DiretorioProfissionais = () => {
         </section>
 
         <section className="container mx-auto py-12">
-          {parceiros === null ? (
+          {loadError ? (
+            <div role="alert" className="rounded-2xl border border-border bg-card p-8">
+              <h2 className="font-heading text-xl font-bold">Não foi possível consultar a rede</h2>
+              <p className="mt-3 text-muted-foreground">A consulta está indisponível. Tente novamente; não é possível confirmar a cobertura neste momento.</p>
+              <button type="button" className="mt-5 min-h-12 rounded-xl border border-border px-6 font-semibold" onClick={() => { setLoadError(false); setAttempt((value) => value + 1); }}>Tentar novamente</button>
+            </div>
+          ) : parceiros === null ? (
             <div role="status" aria-live="polite" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <span className="sr-only">Carregando profissionais…</span>
               {Array.from({ length: 6 }).map((_, i) => (

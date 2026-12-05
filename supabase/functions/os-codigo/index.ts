@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { normalizePhone, sha256, signOsToken } from "../_shared/osToken.ts";
+import { generateOsCode, confirmOsCode } from "../_shared/osVerification.ts";
 
 /**
  * Confirmação por código para liberar fotos da triagem e descrição dos sintomas.
@@ -28,7 +29,7 @@ const MAX_ATTEMPTS = 5;
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }
 
@@ -64,10 +65,12 @@ Deno.serve(async (req) => {
   let payload: Record<string, unknown>;
   try {
     payload = await req.json();
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("invalid_json");
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
 
+  if (payload.action !== undefined && !["request", "issue", "verify"].includes(String(payload.action))) return json({ error: "invalid_action" }, 400);
   const action =
     payload.action === "verify" ? "verify" : payload.action === "issue" ? "issue" : "request";
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
@@ -80,9 +83,13 @@ Deno.serve(async (req) => {
     const id = typeof payload.id === "string" ? payload.id : "";
     if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: "invalid_id" }, 400);
 
-    const codigo = String(Math.floor(100000 + Math.random() * 900000));
+    const { data: current, error: readError } = await supabase.from("os_verification_codes")
+      .select("id, code_hash, attempts, expires_at").eq("id", id).is("consumed_at", null).maybeSingle();
+    if (readError) return json({ error: "issue_failed" }, 503);
+    if (!current) return json({ error: "code_not_found" }, 404);
+    const codigo = generateOsCode();
     const emitidoEm = new Date().toISOString();
-    const { data, error } = await supabase
+    let issuance = supabase
       .from("os_verification_codes")
       .update({
         code_hash: await hashCode(id, codigo),
@@ -90,15 +97,17 @@ Deno.serve(async (req) => {
         expires_at: new Date(Date.now() + CODE_TTL_MIN * 60_000).toISOString(),
       })
       .eq("id", id)
-      .is("consumed_at", null)
-      .select("id, telefone_masked, expires_at")
-      .maybeSingle();
+      .eq("expires_at", current.expires_at)
+      .is("consumed_at", null);
+    issuance = current.code_hash === null ? issuance.is("code_hash", null) : issuance.eq("code_hash", current.code_hash);
+    issuance = current.attempts === null ? issuance.is("attempts", null) : issuance.eq("attempts", current.attempts);
+    const { data, error } = await issuance.select("id, telefone_masked, expires_at").maybeSingle();
 
     if (error) {
       console.error("os-codigo issue falhou:", error.message);
       return json({ error: "issue_failed" }, 500);
     }
-    if (!data) return json({ error: "code_not_found" }, 404);
+    if (!data) return json({ error: "code_changed", message: "O pedido mudou. Atualize a lista antes de emitir." }, 409);
 
     // Auditoria administrativa: quem emitiu, para qual registro e quando.
     // O código em texto puro NUNCA entra no log.
@@ -115,7 +124,11 @@ Deno.serve(async (req) => {
         codeStorage: "sha256_hash_only",
       },
     });
-    if (auditError) console.error("os-codigo auditoria falhou:", auditError.message);
+    if (auditError) {
+      console.error("os-codigo auditoria falhou:", auditError.message);
+      // The hash may already be persisted, but never disclose an unaudited code.
+      return json({ error: "issue_audit_failed", message: "Não foi possível confirmar a emissão. Tente novamente." }, 503);
+    }
 
     return json({
       ok: true,
@@ -140,7 +153,7 @@ Deno.serve(async (req) => {
 
   if (action === "request") {
     const since = new Date(Date.now() - 60 * 60_000).toISOString();
-    const [{ count: porTel }, { count: porIp }] = await Promise.all([
+    const [{ count: porTel, error: telError }, { count: porIp, error: ipError }] = await Promise.all([
       supabase
         .from("os_verification_codes")
         .select("id", { count: "exact", head: true })
@@ -153,7 +166,8 @@ Deno.serve(async (req) => {
         .gte("created_at", since),
     ]);
 
-    if ((porTel ?? 0) >= MAX_CODES_PER_HOUR || (porIp ?? 0) >= MAX_CODES_PER_IP_HOUR) {
+    if (telError || ipError || porTel === null || porIp === null) return json({ error: "request_failed" }, 503);
+    if (porTel >= MAX_CODES_PER_HOUR || porIp >= MAX_CODES_PER_IP_HOUR) {
       return json(
         {
           error: "rate_limited",
@@ -165,24 +179,26 @@ Deno.serve(async (req) => {
 
     // Reaproveita o pedido em aberto do mesmo telefone: um novo insert criaria
     // uma linha mais nova sem hash e invalidaria um código já enviado.
-    const { data: aberto } = await supabase
+    const { data: aberto, error: openError } = await supabase
       .from("os_verification_codes")
-      .select("id, code_hash")
+      .select("id, code_hash, expires_at")
       .eq("telefone_hash", telHash)
       .is("consumed_at", null)
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
 
-    const novoPrazo = new Date(
-      Date.now() + (aberto?.code_hash ? CODE_TTL_MIN : REQUEST_TTL_MIN) * 60_000,
-    ).toISOString();
-
+    if (openError) return json({ error: "request_failed" }, 503);
+    // Anonymous repetitions must never prolong an issued code or reset its attempts.
+    const novoPrazo = new Date(Date.now() + REQUEST_TTL_MIN * 60_000).toISOString();
     const { error } = aberto
       ? await supabase
           .from("os_verification_codes")
-          .update({ expires_at: novoPrazo, telefone_masked: mask(telefone), ip_hash: ipHash })
+          .update({ expires_at: novoPrazo, code_hash: null, attempts: 0 })
           .eq("id", aberto.id)
+          .eq("expires_at", aberto.expires_at)
+          .is("consumed_at", null)
+          .lt("expires_at", new Date().toISOString())
       : await supabase.from("os_verification_codes").insert({
           telefone_hash: telHash,
           ip_hash: ipHash,
@@ -234,7 +250,7 @@ Deno.serve(async (req) => {
       400,
     );
   }
-  if (new Date(registro.expires_at).getTime() < Date.now()) {
+  if (!Number.isFinite(Date.parse(registro.expires_at)) || Date.parse(registro.expires_at) <= Date.now()) {
     return json({ error: "code_expired", message: "Código expirado. Peça um novo." }, 400);
   }
   if ((registro.attempts ?? 0) >= MAX_ATTEMPTS) {
@@ -242,22 +258,28 @@ Deno.serve(async (req) => {
   }
 
   const esperado = await hashCode(registro.id, codigo);
-  if (esperado !== registro.code_hash) {
-    await supabase
-      .from("os_verification_codes")
-      .update({ attempts: (registro.attempts ?? 0) + 1 })
-      .eq("id", registro.id);
-    return json(
-      { error: "code_mismatch", message: "Código incorreto.", tentativasRestantes: MAX_ATTEMPTS - (registro.attempts ?? 0) - 1 },
-      400,
-    );
-  }
-
-  await supabase
-    .from("os_verification_codes")
-    .update({ consumed_at: new Date().toISOString(), code_hash: null })
-    .eq("id", registro.id);
-
+  const result = await confirmOsCode(esperado === registro.code_hash, registro.attempts ?? 0, MAX_ATTEMPTS, async (accepted, nextAttempts) => {
+    const patch = accepted
+      ? { consumed_at: new Date().toISOString(), code_hash: null }
+      : { attempts: nextAttempts };
+    let query = supabase.from("os_verification_codes").update(patch)
+      .eq("id", registro.id)
+      .eq("code_hash", registro.code_hash)
+      .eq("expires_at", registro.expires_at)
+      .gt("expires_at", new Date().toISOString())
+      .is("consumed_at", null);
+    query = registro.attempts === null ? query.is("attempts", null) : query.eq("attempts", registro.attempts);
+    const { data: updated, error } = await query.select("id").maybeSingle();
+    if (error) throw new Error("verification_write_failed");
+    return Boolean(updated);
+  });
+  if (result === "unavailable") return json({ error: "verify_failed" }, 503);
+  if (result === "conflict") return json({ error: "code_changed", message: "Código alterado ou já utilizado. Tente novamente." }, 409);
+  if (result === "limited") return json({ error: "too_many_attempts" }, 429);
+  if (result === "mismatch") return json(
+    { error: "code_mismatch", message: "Código incorreto.", tentativasRestantes: MAX_ATTEMPTS - (registro.attempts ?? 0) - 1 },
+    400,
+  );
 
   return json({
     ok: true,

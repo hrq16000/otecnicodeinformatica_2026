@@ -5,6 +5,11 @@
 **Branch oficial:** `main`  
 **HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
 
+## 04/12/2026 — Fila Zero F5 R1 operacional
+- **Checkpoint:** `OTI-FILA-ZERO-F5-R1-20261204`; branch `fix/fila-zero-f5-operational`, base #617 `4e00078a42b9914fff0713b84acf82ccabd46f52`.
+- **Feito na branch:** recuperação de deltas operacionais, rascunho/concorrência de OS, busca combinada de serviços, validação de laudo local, fallback e limites do catálogo compartilhado, estado de falha no diretório e pré-análise offline de importação sem identificadores reais. Contrato canônico preservado.
+- **Pendente:** CI do novo SHA, homologação física Windows, demais módulos administrativos e decisões de parceiros. Handoff F1/F2/F3/F4 em `docs/OTI-FILA-ZERO-F5-R1-20261204.md`. Sem merge ou publicação.
+ 
 ## 04/12/2026 — Hero fotográfico premium (#649)
 - **Checkpoint:** `OTI-HOME-HERO-PHOTO-CROSSFADE-20261204`. Branch `feat/home-hero-photo-crossfade`, base `7849d4a`, candidato inicial `54ec73f`.
 - **Feito:** cinco fotos licenciadas no Hero ativo, crossfade de 1,25 s e permanência de 9 s, pausa/avanço, alternativa estática reduced-motion e carregamento progressivo; LPs congeladas intocadas. Build, verify 37/37 e deploy:check 38/38 aprovados no candidato inicial; quatro workflows oficiais verdes.
@@ -398,3 +403,14 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 
 ## OTI-PENDENCIAS-20261204 — conciliação com #649/#651 integradas
 - A #649 (HEAD `da0642c884766fdefd0535e8bc07697fe015515d`) foi homologada nos sete workflows oficiais e integrada em main `9aaa2cf8ee7fc1325ba5d7664771ad93beab614e`, com prova social da #651 por ancestralidade. O relatório da rodada anterior atribuiu CLS 0,13266 à fonte Figtree tardia; preload restaurado. Logo Home otimizado e priorização baixa, AVIF v2, carrossel e prova social preservados pelos blobs já aprovados da main. A #617 `edf18c0cdbe6179c315df61c58c871c858fa0084` continha ajuste alternativo do logo; substituído pela versão comprovada da main. Merge de dois pais preserva também a triagem determinística, handoff, testes E2E completos (incluindo transferência automática), política comercial, Windows e LPs isoladas. Ledger concatenado sem descartar histórico. Não mesclar PRs já ancestrais/encerradas. Validação única da árvore combinada; nenhum gate ou threshold alterado. Publicar somente após aprovação e confirmação do SHA sincronizado no ambiente oficial.
+
+### OTI-FILA-ZERO-F5-R2-20261204 — #657 (candidata, sem publicação)
+- Retomada exata R1 `bff390169e194bc0c78cc90e294b742e199c0728`. Correções de autorização e consumo de código, protocolo/concorrência de criação OS, indicadores administrativos confiáveis, validação de laudo, isolamento/cancelamento do adaptador e revisão geográfica offline de parceiros.
+- Testes focais no código; gates no SHA R2 via checks da #657. Preservada R1, ZIP R2.1, preço canônico e Servicos.tsx; sem produção, merge, dados reais, LPs, integrações ou migrations. Handoff F1/F2/F3/F4 e rollback: [R2](OTI-FILA-ZERO-F5-R2-20261204.md).
+
+### OTI-FILA-ZERO-F5-R3-20261204 — #657 (draft, sem publicação)
+- Retoma R2 `fc4b980864bf551d2e862f05c2a8b398aceb13b5`: leitura/escrita OS autenticada, confirmação operacional, integridade de rascunhos e histórico, vínculo de lead, resumo sem PII, robustez de importação de laudos e revisão offline de parceiros. Testes sintéticos, sem ambiente real.
+- [Relatório R3](OTI-FILA-ZERO-F5-R3-20261204.md) — evidências e limitações; gates da candidata no GitHub Actions. Handoff F1 para RLS/concorrência transacional e gates globais. Preservar Windows R2.1, contratos comerciais, LPs e conectores desativados. Não publicar nem integrar à main.
+
+### OTI-FILA-ZERO-F5-R4-20261205 — #657 draft, sem publicação
+- Retoma R3 `36321eead7cee70ada0fa6c6d6577c6382c4e61a` (CI/SSR/performance serviços aprovados). Recibo operacional idempotente CAS com reconciliação, revogação revalidada, vínculo legado com versão, criação com leitura pós-escrita, exportação de laudos reimportáveis e revogação em pré-análise offline. [Relatório R4](OTI-FILA-ZERO-F5-R4-20261205.md). Gates no SHA da candidata. Handoff F1/F2; sem banco, cobrança, mensagem, publicação ou merge na main.
