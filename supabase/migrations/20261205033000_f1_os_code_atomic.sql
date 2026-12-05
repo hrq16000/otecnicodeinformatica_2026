@@ -113,7 +113,7 @@ END $$;
 -- Consume and register the revocable session as one transaction.
 CREATE FUNCTION public.consume_os_code_r5(p_id uuid,p_expected_hash text,p_expected_attempts int,
   p_expected_expiry timestamptz,p_sid uuid)
-RETURNS boolean LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $
+RETURNS boolean LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
 DECLARE consumed_id uuid;
 BEGIN
   UPDATE public.os_verification_codes SET consumed_at=clock_timestamp(),code_hash=NULL
@@ -124,7 +124,7 @@ BEGIN
   IF consumed_id IS NULL THEN RETURN false; END IF;
   INSERT INTO public.os_public_sessions(id,expires_at) VALUES(p_sid,clock_timestamp()+interval '30 minutes');
   RETURN true;
-END $;
+END $$;
 REVOKE ALL ON FUNCTION public.consume_os_code_r5(uuid,text,int,timestamptz,uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.consume_os_code_r5(uuid,text,int,timestamptz,uuid) TO service_role;
 
