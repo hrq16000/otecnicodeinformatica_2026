@@ -39,6 +39,35 @@ async function chooseResidential(dialog: ReturnType<Page["getByRole"]>) {
 test.describe("Entrada editorial da triagem", () => {
   const article = "/blog/como-trocar-senha-wifi";
 
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as Window & { __r7events: unknown[]; __waFunnelIntentReady?: boolean; __waFunnelQueue?: unknown[] };
+      w.__r7events = [];
+      const describe = (el: Element | null) => el ? [el.tagName, el.id, el.getAttribute("data-cta-location"), el.closest("[data-cta-location]")?.getAttribute("data-cta-location"), el.getAttribute("data-wa-editorial-ready"), String(el.className).slice(0, 120)] : null;
+      const record = (event: Event) => {
+        const mouse = event as MouseEvent;
+        const footer = document.querySelector('button[data-cta-location="footer_primary"]');
+        const rect = footer?.getBoundingClientRect();
+        const cta = (event.target as Element | null)?.closest?.("[data-cta-location]") ?? null;
+        w.__r7events.push({ type: event.type, phase: event.eventPhase, target: describe(event.target instanceof Element ? event.target : null), cta: describe(cta),
+          hit: typeof mouse.clientX === "number" ? describe(document.elementFromPoint(mouse.clientX, mouse.clientY)) : null,
+          x: mouse.clientX, y: mouse.clientY, scrollY: window.scrollY, footer: rect ? [rect.x, rect.y, rect.width, rect.height] : null, root: document.documentElement.dataset.hydrated, bridge: w.__waFunnelIntentReady, pending: document.body?.hasAttribute("data-f4-funnel-pending"), modal: [...document.querySelectorAll('[role="dialog"],[role="alertdialog"],[data-f4-search] > *')].map(describe),
+          queue: w.__waFunnelQueue?.length, canceled: event.defaultPrevented });
+      };
+      for (const e of ["pointerdown", "pointerup", "mousedown", "mouseup", "click", "wa-funnel:open"]) window.addEventListener(e, record, true);
+      window.addEventListener("error", (e) => w.__r7events.push({type:"error", message: String(e.message).slice(0, 180)}));
+    });
+  });
+  test.afterEach(async ({page}, testInfo) => {
+    if (testInfo.status === testInfo.expectedStatus) return;
+    const evidence = await page.evaluate(() => {
+      const w = window as unknown as { __r7events: unknown[]; __waFunnelIntentReady?: boolean; __waFunnelQueue?: unknown[] };
+      return { events: w.__r7events, bridge: w.__waFunnelIntentReady, queueLength: w.__waFunnelQueue?.length, pending: document.body.hasAttribute("data-f4-funnel-pending"), modal: Boolean(document.querySelector('[data-triage="1"]')) };
+    });
+    console.log("R7_CTA_DIAG=" + JSON.stringify(evidence));
+  });
+
+
   for (const { width, location } of [
     { width: 390, location: "header_agendar" },
     { width: 768, location: "final_cta_guide" },
