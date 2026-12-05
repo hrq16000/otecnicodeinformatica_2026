@@ -59,11 +59,9 @@ export function HomeReviewWidget() {
         <a href="/depoimentos">Ver depoimentos</a>
         <a href="/como-avaliar">Avaliar atendimento</a>
       </nav>
-      {requested && (
-        <ReviewBoundary>
-          <SocialProof />
-        </ReviewBoundary>
-      )}
+      <ReviewBoundary>
+        <SocialProof requested={requested} />
+      </ReviewBoundary>
     </section>
   );
 }
