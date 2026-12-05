@@ -141,7 +141,7 @@ for (const [width, variant, title] of [
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       el.complete && el.naturalWidth > 0)).toBe(true);
-    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact.avif" : width < 1024 ? "640.webp" : "1280.webp"}`;
+    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact-v2.avif" : width < 1024 ? "640.webp" : "1280.webp"}`;
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       new URL(el.currentSrc).pathname)).toBe(expectedPhoto);
     expect(heroRequests).toEqual([expectedPhoto]);
