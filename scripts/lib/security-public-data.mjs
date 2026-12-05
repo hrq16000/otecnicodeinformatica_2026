@@ -28,7 +28,9 @@ export function publicConfigurationReason(error) {
     "SUPABASE_PROJECT_MISMATCH",
     "SUPABASE_PUBLIC_KEY_INVALID",
   ];
-  return codes.includes(error?.code) ? error.code : "PUBLIC_CONFIGURATION_INVALID";
+  return codes.includes(error?.code)
+    ? error.code
+    : "PUBLIC_CONFIGURATION_INVALID";
 }
 
 export function publicCredentials({
@@ -79,7 +81,8 @@ export function publicCredentials({
     url.hash
   )
     throw configurationError("SUPABASE_PROJECT_MISMATCH");
-  if (!isPublicKey(key, project)) throw configurationError("SUPABASE_PUBLIC_KEY_INVALID");
+  if (!isPublicKey(key, project))
+    throw configurationError("SUPABASE_PUBLIC_KEY_INVALID");
   return { origin: url.origin, key };
 }
 
@@ -119,11 +122,17 @@ export async function runPublicDataGate({
 } = {}) {
   let auth;
   try {
-    auth = credentials ?? publicCredentials(
-      process.env.GITHUB_ACTIONS === "true" ? { envFile: "", viteOnly: true } : {},
-    );
+    auth =
+      credentials ??
+      publicCredentials(
+        process.env.GITHUB_ACTIONS === "true"
+          ? { envFile: "", viteOnly: true }
+          : {},
+      );
   } catch (error) {
-    log.error(`[FAIL] Public Supabase configuration: ${publicConfigurationReason(error)}.`);
+    log.error(
+      `[FAIL] Public Supabase configuration: ${publicConfigurationReason(error)}.`,
+    );
     return false;
   }
   let ok = true;
