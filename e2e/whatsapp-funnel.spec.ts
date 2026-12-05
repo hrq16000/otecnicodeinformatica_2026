@@ -87,7 +87,10 @@ test.describe("Entrada editorial da triagem", () => {
       // Reproduz deterministicamente o marcador global adiantado enquanto
       // os handlers da rota ainda não foram instalados pelos bundles.
       await page.evaluate(() => { document.documentElement.dataset.hydrated = "1"; });
-      await entry.click();
+      // Isola o evento nativo do marcador artificial, sem depender da
+      // geometria da página SSR com todos os scripts retidos. Os três casos
+      // reais acima continuam usando o clique físico Playwright.
+      await entry.evaluate((button: HTMLButtonElement) => button.click());
       expect(await page.evaluate(() => (window as unknown as {
         __waFunnelQueue?: { location: string; message?: string }[];
       }).__waFunnelQueue)).toEqual([{ location: "footer_primary", message: preset }]);
@@ -96,9 +99,12 @@ test.describe("Entrada editorial da triagem", () => {
     }
     await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(1);
     await expect.poll(() => page.evaluate(() => {
-      const log = (window as unknown as { __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
-      return log.filter((item) => item.cta_location === "footer_primary" && item.has_preset).length;
-    })).toBe(1);
+      const log = (window as unknown as { __waFunnelOpenLog?: { fase: string; cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
+      return log.filter((item) => item.cta_location === "footer_primary" && item.has_preset).map((item) => item.fase);
+    })).toEqual(["enfileirado", "enviado"]);
+    const events = await page.evaluate(() => (window as unknown as { __waFunnelEvents?: { name: string }[] }).__waFunnelEvents ?? []);
+    expect(events.filter((item) => item.name === "wa_funnel_open")).toHaveLength(1);
+    expect(events.filter((item) => item.name === "triage_start")).toHaveLength(1);
     expect(new URL(page.url()).pathname).toBe(article);
     expect(new URL(page.url()).search).toBe(UTM_QS);
   });
@@ -117,9 +123,12 @@ test.describe("Entrada editorial da triagem", () => {
     await entry.click();
     await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(1);
     await expect.poll(() => page.evaluate(() => {
-      const log = (window as unknown as { __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
-      return log.filter((item) => item.cta_location === "footer_primary" && item.has_preset).length;
-    })).toBe(1);
+      const log = (window as unknown as { __waFunnelOpenLog?: { fase: string; cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
+      return log.filter((item) => item.cta_location === "footer_primary" && item.has_preset).map((item) => item.fase);
+    })).toEqual(["enfileirado", "enviado"]);
+    const events = await page.evaluate(() => (window as unknown as { __waFunnelEvents?: { name: string }[] }).__waFunnelEvents ?? []);
+    expect(events.filter((item) => item.name === "wa_funnel_open")).toHaveLength(1);
+    expect(events.filter((item) => item.name === "triage_start")).toHaveLength(1);
     expect(new URL(page.url()).pathname).toBe(article);
     expect(new URL(page.url()).search).toBe(UTM_QS);
   });
