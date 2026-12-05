@@ -1807,7 +1807,7 @@ const WAVE_12G: EditorialApproval[] = [
 
 
 // R4 F4: aprovação editorial na candidata; nenhuma publicação ou solicitação de indexação.
-const WAVE_11V: EditorialApproval[] = [
+const WAVE_F4_R4: EditorialApproval[] = [
   {
     slug: "windows-11-vale-a-pena-atualizar",
     status: "approved",
@@ -1895,7 +1895,7 @@ const WAVE_11V: EditorialApproval[] = [
 ];
 
 export const APPROVED_EDITORIAL_CONTENT = new Map<string, EditorialApproval>([
-  ...WAVE_11V.map((a) => [a.slug, a] as [string, EditorialApproval]),
+  ...WAVE_F4_R4.map((a) => [a.slug, a] as [string, EditorialApproval]),
 
   ...FIRST_WAVE_SLUGS.map((slug) => [
     slug,
