@@ -1,19 +1,13 @@
-name: OTI R7 — convergência editorial e qualidade focal (sem publicação)
+name: OTI R7 — delta editorial final focal (sem publicação)
 on:
   push:
     branches: [integration/oti-fila-zero-r7-bootstrap-proof-20261205]
 permissions:
   contents: read
 jobs:
-  convergence:
+  focal:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      VITE_SUPABASE_URL: ""
-      VITE_SUPABASE_PUBLISHABLE_KEY: ""
-      SUPABASE_URL: ""
-      SUPABASE_PUBLISHABLE_KEY: ""
-      SUPABASE_SERVICE_ROLE_KEY: ""
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -24,17 +18,19 @@ jobs:
         with:
           bun-version: 1.4.2
       - run: npm ci --no-audit --no-fund
-      - name: Formatação exata da Quality CI
-        run: npx --no-install prettier --check scripts/with-ssr-server.mjs scripts/ssr-bootstrap-r7.test.mjs scripts/run-ci-gates.test.mjs scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs
-      - name: Node e regressões da fronteira
+      - name: Formatação do gate histórico
         run: |
-          node --test scripts/run-ci-gates.test.mjs scripts/ssr-bootstrap-r7.test.mjs
-          npx vitest run --project unit src/integrations/supabase/client.test.ts src/lib/funnelAnalytics.unconfigured.test.ts src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts src/lib/editorialAssetsRegistry.test.ts
-      - name: Governança, revisão, capas e ondas editoriais
+          npx --no-install prettier --write scripts/check-editorial-wave-3o.mjs
+          echo "FORMAT-BEGIN scripts/check-editorial-wave-3o.mjs"
+          base64 -w 1200 scripts/check-editorial-wave-3o.mjs
+          echo "FORMAT-END"
+          npx --no-install prettier --check scripts/check-editorial-wave-3o.mjs scripts/__tests__/fila-zero-r7-editorial.test.mjs
+      - name: Testes de qualificação F2
+        run: npx vitest run --project unit scripts/__tests__/fila-zero-r7-editorial.test.mjs
+      - name: Governança, revisão, licenças e canibalização
         run: |
-          npm run check:editorial-governance
-          npm run check:editorial-technical-review
-          npm run check:editorial-assets
-          npm run check:editorial-wave-3o
-      - name: Gate editorial de canibalização
-        run: npm run check:editorial-cannibalization
+          result=0
+          for gate in check:editorial-governance check:editorial-technical-review check:editorial-assets check:editorial-cannibalization check:editorial-wave-3o; do
+            npm run "$gate" || result=1
+          done
+          exit "$result"

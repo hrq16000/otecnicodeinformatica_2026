@@ -1413,7 +1413,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
     excerpt: "Entenda a KB5074105 de 29/01/2026, as builds de Windows 11 24H2 e 25H2, a diferença entre prévia e atualização cumulativa e como verificar seu histórico hoje.",
     date: "2026-01-30",
-    readTime: "3 min",
+    readTime: "6 min",
     category: "Windows 11",
     image: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
     content: (
@@ -1428,12 +1428,18 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>Se a atualização causou um sintoma</h2>
         <p>Registre o erro literal, data de início, versão atual e se o problema surgiu logo após uma reinicialização. A sequência temporal ajuda a investigação, mas não comprova causalidade. Evite instalar novamente uma prévia antiga para tentar resolver problemas atuais. Verifique correções mais recentes oferecidas pelo canal oficial e a seção de problemas conhecidos antes de qualquer intervenção.</p>
         <p>Se houver falha de instalação ou atualização parada, siga o roteiro <Link to="/blog/windows-update-nao-funciona-o-que-verificar" className="text-accent">Windows Update não funciona: o que verificar</Link>. Não remova uma atualização de segurança por tentativa nem altere pastas internas repetidamente sem entender a causa.</p>
+        <h2>O que mudou no próprio histórico da KB</h2>
+        <p>O boletim em inglês preserva um registro cronológico das alterações de redação. Em 11 de fevereiro de 2026, a Microsoft retirou da descrição uma mudança planejada no Smart App Control. Em 19 de fevereiro, retirou a indicação de um cartão de informações do dispositivo na página inicial de Configurações. Em 9 de abril, a mudança planejada na compatibilidade de segurança aprimorada de entrada com leitores de impressão digital periféricos também foi retirada. Essas correções documentais não significam que seja necessário modificar qualquer proteção manualmente.</p>
+        <p>O registro inclui revisões das informações para instalação manual, em fevereiro e junho. Isso mostra por que listas copiadas no dia do lançamento não substituem a versão atual do boletim. Um exemplo de correção que permanece descrita é a falha em que o ícone relacionado à opção de senha podia não aparecer na tela de entrada após determinadas atualizações anteriores. Aplique a interpretação ao problema e à versão descritos pelo fabricante, não a toda falha de login.</p>
+        <h2>Use a KB como evidência histórica em uma investigação</h2>
+        <p>Se você está reconstruindo um incidente, anote a versão do Windows, compilação observada na época, data registrada no histórico, horário aproximado da primeira falha e texto original do erro. Verifique se a KB aparece como atualização de qualidade ou se a instalação foi interrompida. Compare isso com a data real da publicação e com a seção de revisões da Microsoft. O número da KB sozinho não identifica qual recurso foi ativado em cada máquina.</p>
+        <p>Em uma empresa, preserve o registro para análise do responsável pelo ambiente antes de aprovar rollback, reinstalação ou intervenção. Um computador em build posterior pode já incluir alterações do pacote antigo, portanto não tente baixar o instalador histórico para igualar o número de outra estação. Se a dificuldade era ausência de um recurso anunciado, consulte a observação de implantação gradual e os requisitos daquele recurso. Se a dificuldade é falha de atualização atual, trate o contexto vigente, não o pacote histórico. A página do portal <Link to="/blog/como-atualizar-windows-corretamente">como atualizar o Windows corretamente</Link> cobre as decisões gerais; aqui o identificador KB5074105 é o objeto específico.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Preciso instalar essa KB hoje?</h3>
         <p>Não como orientação genérica. Ela é uma prévia de janeiro de 2026. Use a atualização suportada para sua versão e situação atual, conforme Windows Update e as instruções Microsoft.</p>
         <h3>A build 26200.7705 é a mesma que 26100.7705?</h3>
         <p>Não. O registro identifica as compilações de versões diferentes do Windows 11 que receberam o pacote.</p>
-        <p>Crédito da fotografia de referência: Foto: Dion Dresschers (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Cc0-windows-update_dion_dresschers.png. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Cc0-windows-update_dion_dresschers.png" target="_blank" rel="noopener noreferrer">Dion Dresschers (Wikimedia Commons)</a>, Public Domain. Recorte editorial; Interface do Windows Update no Windows 10, fotografia ilustrativa; não representa a KB5074105.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview" target="_blank" rel="noopener noreferrer">Microsoft — KB5074105, registro oficial em português</a></li>
@@ -1585,7 +1591,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
     excerpt: "Compare o desempenho antes e depois de ajustes de inicialização, armazenamento e aplicativos no Windows, sem desativar proteções nem usar limpadores de registro.",
     date: "2024-01-10",
-    readTime: "4 min",
+    readTime: "6 min",
     category: "Dicas",
     image: "/blog/memoria-ram-insuficiente-sintomas.jpg",
     content: (
@@ -1603,6 +1609,11 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Memória ocupada não é automaticamente problema: o sistema utiliza memória disponível para manter dados acessíveis. Se várias tarefas deixam o sistema pouco responsivo e há atividade persistente de disco, investigue a pressão de memória conforme <Link to="/blog/memoria-ram-insuficiente-sintomas" className="text-accent">os sintomas de RAM insuficiente</Link>. Feche programas de que não precisa e compare a tarefa. Nunca desative o arquivo de paginação apenas para forçar o uso da RAM.</p>
         <h2>Valide e mantenha somente o que ajudou</h2>
         <p>Registre o resultado e reverta alterações sem benefício. Se o aplicativo demora pelo acesso à rede ou espera de servidor, trocar uma peça local pode não ajudar. Se o sistema está atualizado e permanece limitado pela carga real, compare um SSD compatível ou expansão de memória. Consulte <Link to="/blog/como-fazer-upgrade-ssd-nvme" className="text-accent">como avaliar SSD NVMe</Link>. Não compre antes de saber qual componente e interface a máquina aceita.</p>
+        <h2>Use um ensaio antes/depois em vez de confiar na impressão</h2>
+        <p>Distinguir sensação de rapidez de mudança observável evita uma sequência de ajustes inúteis. Escolha uma tarefa local que você realmente repete: abrir o mesmo projeto, iniciar o mesmo aplicativo ou concluir a exportação de um arquivo de teste. Não use páginas de internet como única medição; o tempo pode variar pela rede ou pelo servidor. Anote as condições: computador ligado à tomada quando aplicável, arquivos fechados, versão do aplicativo e presença de atualizações em andamento.</p>
+        <p>Meça a tarefa algumas vezes e ordene os tempos. Use o tempo central como referência, sem arredondar de modo a fabricar uma melhora. Um primeiro acesso após reiniciar e uma segunda abertura podem ser diferentes por cache; compare primeira abertura com primeira abertura, não com a segunda. Não force sucessivos desligamentos para medir. Se o computador apresentar sinais de instabilidade, interrompa o ensaio.</p>
+        <p>Mantenha uma pequena ficha com a mudança isolada, resultado anterior e posterior e possíveis efeitos colaterais. Se retirar um aplicativo de inicialização trouxe benefício, confira se ele ainda abre normalmente quando necessário. Se não trouxe efeito, reverta. Não combine limpeza, atualização de drivers e instalação de programas num único teste: depois será impossível separar o que realmente alterou o resultado.</p>
+        <p>O impacto de inicialização informado pelo Gerenciador de Tarefas é um indicador daquela etapa, não uma previsão de ganho de desempenho durante todo o dia. Um recurso constantemente exigido por sua aplicação de trabalho pode permanecer ocupado sem estar defeituoso. O objetivo deste ensaio é comparar o PC funcional consigo mesmo, não diagnosticar a causa de um travamento nem aplicar uma lista de otimizações do Windows 11. Para esse segundo objetivo, consulte <Link to="/blog/como-deixar-windows-11-mais-rapido-iniciantes">as opções de desempenho do Windows 11</Link>.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Um limpador de registro deixa o computador mais rápido?</h3>
         <p>Não é uma etapa recomendada aqui. Mudanças automáticas podem remover configurações válidas e provocar falhas sem benefício comprovado no seu trabalho.</p>
@@ -1610,7 +1621,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Pode alterar a responsividade percebida em alguns sistemas. Use preferências nativas, preserve recursos de acessibilidade e avalie o resultado, sem prometer ganho.</p>
         <h3>Quando paro de otimizar?</h3>
         <p>Quando erros, reinicializações, desaparecimento do disco ou temperatura anormal surgirem. Nesse caso preserve os arquivos e procure diagnóstico, em vez de repetir testes de esforço.</p>
-        <p>Crédito da fotografia de referência: Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg" target="_blank" rel="noopener noreferrer">D-Kuru (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — melhorar desempenho do PC</a></li>
@@ -2090,7 +2101,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
     excerpt: "Compare funcionamento, suporte do sistema, tarefas reais, compatibilidade e custo total antes de decidir entre reparo, upgrade ou substituição de um computador.",
     date: "2026-04-06",
-    readTime: "3 min",
+    readTime: "6 min",
     category: "Manutenção",
     image: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
     content: (
@@ -2111,6 +2122,12 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>O custo de uma máquina nova não é apenas o valor do equipamento; o custo de recuperar uma antiga pode incluir risco de novos problemas. Peça estimativa por escrito e critérios de aceite, sem supor prazo, valor ou diagnóstico que ainda não foi confirmado.</p>
         <h2>Não deixe os arquivos para depois</h2>
         <p>Antes de qualquer intervenção que possa afetar armazenamento ou sistema, defina onde estão os arquivos essenciais e confirme uma cópia acessível. Preserve licenças e métodos legítimos de acesso conforme a autorização do responsável. Não forneça senhas em mensagens abertas. Se optar por substituir, confira os arquivos no equipamento de destino antes de decidir o que fazer com o antigo.</p>
+        <h2>Planeje a vida útil que a decisão precisa atender</h2>
+        <p>Antes de pedir orçamento, determine o uso previsto, o período em que pretende continuar com a máquina e os requisitos que não podem ficar de fora. Uma estação que imprime etiquetas e usa um sistema web tem requisitos distintos de outra que processa projetos pesados. Em empresa, identifique quem ficará sem trabalhar durante a intervenção, quais licenças permitem a migração e quais periféricos precisam continuar funcionando. Em casa, pense também na disponibilidade de arquivos e no custo de refazer configurações pessoais.</p>
+        <p>Registre três alternativas para a mesma necessidade, sem comparar um reparo simples a uma máquina nova que resolve tarefas diferentes. Em cada cenário, solicite informação sobre o que estará operacional, quais limitações continuarão, quais componentes não fazem parte do serviço, suporte ao sistema, compatibilidade e como será conferido o resultado. Separe custo inicial, itens necessários à instalação, dependências e indisponibilidade; só some valores realmente informados. Não use uma regra percentual automática.</p>
+        <h2>Faça o aceite da decisão antes de descartar o equipamento anterior</h2>
+        <p>Uma máquina substituta precisa executar o trabalho que motivou a troca: confira aplicativos, impressora, acessos legítimos, arquivos e periféricos antes de devolver, vender ou descartar o computador antigo. Se optar por reparar ou ampliar, defina com antecedência a tarefa que será usada na conferência final. Em compra empresarial, considere manter uma janela de transição autorizada; não transfira dados de clientes para um equipamento novo sem a política aplicável.</p>
+        <p>Esta é uma análise de ciclo de vida e planejamento de substituição, não uma tabela de condições de atendimento. A dúvida sobre o conserto de um defeito isolado pode ser tratada por <Link to="/blog/diagnostico-tecnico-por-que-e-pago">um diagnóstico documentado</Link>. Quando houver incompatibilidade de sistema ou periférico sem suporte, essa restrição precisa ser decidida antes de qualquer gasto em peças.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Um computador com muitos anos deve ser trocado?</h3>
         <p>Não necessariamente. Avalie adequação ao uso, suporte, estado, disponibilidade de peças e custo total.</p>
@@ -2118,7 +2135,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não. Ajuda apenas quando esses recursos são adequados à intervenção e constituem a limitação. Não corrige dano de placa-mãe, alimentação ou incompatibilidade de sistema.</p>
         <h3>Existe uma regra de preço para saber quando não compensa?</h3>
         <p>Não existe percentual universal. Para compreender a decisão no contexto do portal, consulte <Link to="/quando-nao-compensa" className="text-accent">quando reparar não compensa</Link>, sem tomar a página como orçamento.</p>
-        <p>Crédito da fotografia de referência: Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg. Recorte editorial; a imagem ilustra o tema, não o equipamento do leitor.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg" target="_blank" rel="noopener noreferrer">Darkone (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>. Recorte editorial; Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/en-us/windows/experience/compatibility/how-to-know-it-s-time-for-a-new-pc" target="_blank" rel="noopener noreferrer">Microsoft — quando considerar um novo computador</a></li>
@@ -2163,6 +2180,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         </ul>
         <h2>Quando a rotina deixa de ser prevenção</h2>
         <p>Tela azul repetida, alerta térmico, desligamento durante trabalho leve e ausência de imagem são sintomas a investigar. Não trate um desligamento simplesmente como sujeira. O guia sobre <Link to="/blog/computador-desliga-sozinho-o-que-verificar" className="text-accent">computador que desliga sozinho</Link> ajuda a organizar observações antes de pedir auxílio. Pare imediatamente em caso de fumaça, cheiro de queimado ou dano elétrico visível.</p>
+        <h2>Ficha de inspeção: registre a mudança, não apenas a data</h2>
+        <p>Em cada visita ou inspeção externa, registre identificação da máquina, condição encontrada, tarefa observada, resultado, ação autorizada e responsável. Compare com a ficha anterior: um conector que apresenta folga recorrente ou um ruído novo merece atenção mesmo sem completar o calendário de manutenção. Guarde a evidência e marque o que ainda precisa ser confirmado; não registre hipótese como defeito confirmado.</p>
+        <p>Use <Link to="/blog/manutencao-preventiva-de-computador-guia-completo">o guia completo de planejamento preventivo</Link> quando a dúvida for frequência, escopo geral e prioridades de manutenção. A ficha deste artigo tem outro papel: acompanhar a condição de um desktop específico e decidir se a mudança observada merece investigação.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Preciso formatar o computador todo ano?</h3>
         <p>Não. Reinstalar é uma intervenção específica, não uma etapa obrigatória de prevenção. Primeiro identifique o problema e faça uma cópia verificada dos arquivos importantes.</p>
@@ -2184,35 +2204,50 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
   },
 
   "diagnostico-tecnico-por-que-e-pago": {
-    title: "Por Que o Diagnóstico Técnico é Pago? Entenda de Uma Vez",
-    excerpt: "Explicamos por que o diagnóstico tem custo, o que ele envolve e como evita prejuízos maiores.",
+    title: "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
+    excerpt: "Entenda o que diferencia observação, teste, hipótese e confirmação em um diagnóstico de computador, o que pedir no relatório e como decidir antes de autorizar um reparo.",
     date: "2026-04-05",
-    readTime: "7 min",
+    readTime: "6 min",
     category: "Atendimento",
+    image: "/blog/quanto-custa-formatar-um-computador.jpg",
     content: (
       <>
-        <p className="lead">Muitos clientes perguntam: <strong>"Por que cobram pelo diagnóstico?"</strong>. A resposta é simples: diagnóstico técnico é um serviço especializado que exige conhecimento, ferramentas e tempo.</p>
-
-        <h2>O Que Envolve um Diagnóstico</h2>
+        <p className="lead">Diagnosticar um computador não é apenas olhar o defeito ou indicar uma peça provável. É investigar em quais condições o sintoma ocorre, quais testes podem ser executados com segurança, o que foi observado e o que ainda não é possível afirmar. Este guia trata da qualidade dessa investigação e não estabelece valor, abatimento, garantia, prazo ou condição de contratação.</p>
+        <h2>Comece distinguindo o sintoma da causa</h2>
+        <p>Um computador que aparenta não ligar pode estar sem alimentação, pode ter alimentação mas não concluir o autoteste inicial, pode concluir essa fase sem carregar o sistema ou ainda estar funcionando sem imagem. A Dell identifica essas situações como categorias distintas em seu roteiro de diagnóstico. Descrever se há LEDs, ventoinhas, logotipo, avisos sonoros, mensagem e atividade aparente ajuda a separar os ramos da investigação. Isso não comprova que um componente específico esteja danificado.</p>
+        <p>O mesmo vale para lentidão: uma aplicação pode demorar por armazenamento, processamento, memória, conexão, aplicativo ou trabalho simultâneo. Anote a tarefa e a mudança de comportamento antes de tentar apagar arquivos, instalar otimizadores ou formatar. A reprodução do problema é uma evidência útil; a ausência do problema durante um teste não garante que a falha intermitente foi resolvida.</p>
+        <h2>O que registrar antes de qualquer intervenção</h2>
         <ul>
-          <li>Testes de hardware: memória, HD/SSD, processador, placa de vídeo</li>
-          <li>Análise de software: sistema operacional, drivers, malwares</li>
-          <li>Verificação de temperatura e voltagem</li>
-          <li>Identificação da causa raiz, não apenas do sintoma</li>
-          <li>Valor detalhado com opções de solução</li>
+          <li>Identificação do equipamento e versão do sistema, sem divulgar chaves, senhas ou dados pessoais em uma mensagem pública.</li>
+          <li>Momento em que começou, condições de ocorrência, frequência, mensagens e alterações recentes que o responsável autorize registrar.</li>
+          <li>Estado inicial, limites de acesso, necessidade de preservar dados e procedimentos que podem interromper o trabalho.</li>
+          <li>Resultado pretendido pelo usuário: por exemplo, voltar a iniciar ou concluir determinada tarefa sem o erro observado.</li>
         </ul>
-
-        <h2>Por Que Não é Grátis?</h2>
-        <p>O diagnóstico é a parte mais importante do atendimento. Um diagnóstico errado leva a reparos desnecessários e prejuízo. O técnico usa anos de experiência e ferramentas especializadas para chegar à causa correta.</p>
-        <p><strong>Analogia:</strong> Você não espera que um médico faça exames de graça. O diagnóstico técnico segue a mesma lógica.</p>
-
-        <h2>E Se Eu Aprovar o Serviço?</h2>
-        <p>Na maioria dos casos, <strong>o valor do diagnóstico é abatido do serviço</strong>. Ou seja, se você aprovar o reparo, o diagnóstico sai "grátis" na prática.</p>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Diagnóstico Profissional</h3>
-          <p className="text-muted-foreground mb-0">A partir de R$ 99,99. Atendimento a domicílio em Curitiba e região metropolitana. Valor abatido em caso de aprovação do serviço.</p>
-        </div>
+        <p>Em uma máquina corporativa, a pessoa que opera o computador nem sempre tem autorização para instalar programas, alterar firmware ou permitir acesso aos arquivos. Confirme com o responsável quais verificações são aceitáveis. Em casa, defina se existe uma cópia atualizada do que é importante antes de qualquer procedimento que possa afetar arquivos.</p>
+        <h2>Teste, evidência e limitações são elementos diferentes</h2>
+        <p>Um teste integrado de hardware pode indicar falha ou apresentar um código de validação. A documentação da Dell recomenda registrar o código de erro e validação quando a ferramenta de pré-inicialização identifica um problema. Isso deve ser interpretado no contexto do modelo e da ferramenta. Se o teste passa, ainda podem existir falhas que dependem de temperatura, carga, conexão ou software. Não presuma que todos os componentes foram verificados em todas as condições possíveis.</p>
+        <p>Em uma reinicialização inesperada, códigos de parada do Windows ajudam a identificar classes de problema, mas a Microsoft descreve causas possíveis em hardware, drivers e software. Um código isolado não justifica comprar uma peça nem reinstalar o sistema. Registre se o erro ocorre durante a inicialização, quando a máquina aquece, após uma alteração ou em tarefa específica. Compare a informação com o manual e os resultados do teste.</p>
+        <p>Se houver cheiro de queimado, líquido, bateria deformada, ruídos anormais de armazenamento ou risco de choque, interrompa as tentativas e encaminhe. Não abrir fontes e não testar repetidamente equipamentos instáveis é um limite do método. Preservar o estado e os arquivos pode ser mais importante do que repetir a falha.</p>
+        <h2>Como ler e aceitar a conclusão</h2>
+        <p>Peça que a avaliação distinga constatações de hipóteses. Um relato pode dizer que determinada unidade não foi detectada nas condições testadas sem afirmar que os dados estão perdidos. Pode informar que uma falha não foi reproduzida, mas que existe um histórico de desligamento. Pergunte quais verificações foram realizadas, quais seriam necessárias para confirmar a hipótese, se dependem de autorização e que resultado seria utilizado para validar eventual reparo.</p>
+        <p>O próximo passo deve ser separado da investigação: solicite o escopo da intervenção proposta e as alternativas tecnicamente compatíveis. Confirme como serão tratados seus arquivos, se haverá substituição de peças e quais limitações permanecem. Compare opções de <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade e substituição pelo ciclo de vida</Link>, sem tratar uma suspeita como serviço já autorizado.</p>
+        <h2>Validação do resultado após uma intervenção autorizada</h2>
+        <p>Registre primeiro a situação em que a falha foi observada e o procedimento autorizado. Depois, quando for seguro, repita a mesma tarefa em condições comparáveis: por exemplo, a mesma sequência de inicialização ou uso do aplicativo que apresentava o erro. Anote o resultado e o que não pôde ser reproduzido. Se a falha era intermitente, o computador funcionar naquele momento não prova sua ausência definitiva. Se houver risco aos arquivos ou ao equipamento, não force a repetição. Separe o teste de controle do reparo e informe o que exige nova autorização; assim, o visitante consegue comparar o estado entregue com a evidência inicial.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Um diagnóstico pode terminar sem causa definitiva?</h3>
+        <p>Sim. Falha intermitente, componente indisponível para comparação ou necessidade de procedimento não autorizado podem limitar a conclusão. Um resultado documentado informa essas lacunas em vez de inventar certeza.</p>
+        <h3>Um código de erro informa qual peça comprar?</h3>
+        <p>Não necessariamente. O significado depende do modelo, teste e contexto. É preciso validar a interpretação antes de decidir por uma substituição.</p>
+        <h3>É obrigatório formatar para descobrir o problema?</h3>
+        <p>Não. A reinstalação altera o estado da máquina e pode afetar dados; faça verificações proporcionais à hipótese primeiro.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Replacing_hardware_160210-F-KR223-021.jpg" target="_blank" rel="noopener noreferrer">Airman 1st Class Jordyn Fetter, U.S. Air Force (Wikimedia Commons)</a>, domínio público, obra federal dos EUA. Recorte editorial; não é fotografia de cliente nem da operação do portal.</p>
+        <h2>Referências oficiais</h2>
+        <ul>
+          <li><a href="https://www.dell.com/support/kbdoc/en-us/000125609/resolve-no-power-no-post-no-boot-or-no-video-issues-with-your-dell-computer" target="_blank" rel="noopener noreferrer">Dell — categorias de falha de energia, POST, boot e vídeo</a></li>
+          <li><a href="https://www.dell.com/support/kbdoc/en-us/000181163" target="_blank" rel="noopener noreferrer">Dell — testes integrados de hardware antes da inicialização</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors" target="_blank" rel="noopener noreferrer">Microsoft — reinicializações inesperadas e códigos de parada</a></li>
+        </ul>
+        <p>Para informações comerciais vigentes e escopo de atendimento, consulte <Link to="/diagnostico-tecnico">a página canônica de diagnóstico técnico</Link>. Nenhuma intervenção é autorizada por este texto.</p>
       </>
     ),
   },
@@ -2358,6 +2393,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025" target="_blank" rel="noopener noreferrer">Microsoft — fim do suporte ao Windows 10</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/formatacao" className="text-accent">formatação e instalação de sistemas</Link> para conhecer o escopo do atendimento.</p>
+        <p>Quando a incompatibilidade exige escolher outro equipamento, compare <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade ou substituição pelo ciclo de vida</Link>.</p>
+
         <p>Consulte também o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link> e <Link to="/blog/windows-11-vale-a-pena-atualizar" className="text-accent">Windows 11: avaliar a migração</Link>.</p>
       </>
     ),
@@ -2524,6 +2561,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>Decisão final</h2>
         <p>Atualize com uma lista de condições verificadas, não por pressão do instalador ou promessa comercial. Se a decisão depender de firmware, compatibilidade ou recuperação que você não consegue confirmar, reúna as evidências para um <Link to="/diagnostico-tecnico">diagnóstico técnico</Link>. Nenhum atendimento elimina todo risco; preservar dados e definir limites continua sendo parte do processo.</p>
         <p>Se a dúvida é sobre bloqueios de processador, TPM e UEFI em um equipamento já antigo, consulte <Link to="/blog/como-instalar-windows-11-pc-antigo">como identificar a elegibilidade oficial antes de instalar o Windows 11 em PC antigo</Link>. Esse roteiro é voltado ao motivo técnico da incompatibilidade, não à recomendação geral de migração.</p>
+
+        <p>Se a compatibilidade exigir trocar de máquina, compare <Link to="/blog/quando-trocar-computador-ou-reparar">reparo, upgrade e substituição considerando o ciclo de vida</Link>. Se o sistema já está funcionando e a dúvida é apenas a aparência, consulte <Link to="/blog/como-trocar-papel-de-parede-tela-bloqueio-windows">as configurações de fundo e tela de bloqueio</Link>, sem modificar requisitos de segurança.</p>
 
         <EditorialReferences slug="windows-11-vale-a-pena-atualizar" />
       </>
@@ -4858,8 +4897,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
     excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir equipamento energizado.",
     date: "2026-04-13",
-    readTime: "4 min",
+    readTime: "6 min",
     category: "Procedimentos Técnicos",
+    image: "/blog/o-que-e-informatica.jpg",
     content: (
       <>
         <p className="lead">O nobreak fornece energia temporária aos equipamentos quando a alimentação de entrada falha ou fica fora de condições previstas pelo modelo. Ele não é um gerador e sua autonomia varia conforme carga, bateria, temperatura e estado do aparelho. Um nobreak desligado da tomada ainda pode ter energia disponível nas saídas ou em seu interior. Este guia limita a manutenção do usuário à inspeção externa e procedimentos previstos pelo fabricante.</p>
@@ -4879,13 +4919,20 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Quando o encaminhamento é necessário</h2>
         <p>Falha interna, desligamento frequente sem sobrecarga identificada, alerta de substituição persistente ou autonomia inadequada para uma carga conhecida exigem avaliação. Entregue ao profissional modelo, mensagens, carga conectada, comportamento e histórico. Descarte de bateria deve seguir canal apropriado de coleta, não lixo doméstico.</p>
         <p>O <Link to="/blog/organizacao-de-ti-para-pequenos-escritorios" className="text-accent">guia de organização de TI para escritórios</Link> complementa a decisão sobre quais equipamentos precisam de continuidade. A <Link to="/blog/manutencao-preventiva-computador-guia" className="text-accent">manutenção preventiva do computador</Link> trata o PC, não o circuito interno do nobreak.</p>
+        <h2>Registre a carga protegida sem mexer no circuito</h2>
+        <p>Liste os equipamentos conectados e identifique nas etiquetas e no manual do nobreak os limites em watts e volt-ampères. São limites distintos: VA descreve potência aparente, enquanto W representa potência ativa. Não converta um valor em outro por uma regra fixa para todos os modelos. Se houver painel ou aplicativo oficial com carga indicada, registre a leitura em uso normal, sem colocar cargas extras para descobrir até onde o aparelho aguenta.</p>
+        <p>O objetivo da autonomia é permitir uma ação prevista, por exemplo salvar o documento e desligar a estação corretamente. Anote o que precisa continuar alimentado e por quanto tempo a tarefa de encerramento costuma levar. Um no-break que sustentava uma estação pode não sustentar a mesma estação depois da inclusão de um monitor ou outra fonte. Compare com a curva de autonomia do modelo sob a carga correspondente; não estime minutos somente a partir do número de VA.</p>
+        <p>A Schneider Electric informa que o autoteste de determinados Back-UPS passa brevemente para a bateria e pode ocasionar perda da carga quando há condição inadequada. Isso não autoriza retirar o plugue, pressionar combinações genéricas de botões ou testar durante uma atividade crítica. Consulte a instrução do modelo, faça uma janela de manutenção autorizada e preserve os dados antes do teste. Se houver sobrecarga indicada ou alarme de bateria, documente e encaminhe; não abra o aparelho.</p>
         <h2>Perguntas frequentes</h2>
         <h3>É seguro medir o circuito interno com multímetro se tirei o plugue?</h3>
         <p>Não. A bateria e outros componentes podem manter energia. Medições internas e reparos são atribuição de pessoal qualificado.</p>
         <h3>Posso aumentar a autonomia adicionando bateria externa comum?</h3>
         <p>Somente módulos e configurações explicitamente previstos pelo fabricante. Uma adaptação improvisada pode comprometer proteção e segurança.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Acer_desktop_computers_in_computer_classroom_of_Baozhong_Junior_High_School_20121009.jpg" target="_blank" rel="noopener noreferrer">褒忠國中 雲端網 (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Recorte editorial; Computadores de mesa em laboratório de informática, exemplo de cargas a planejar; a fotografia não mostra um nobreak.</p>
         <h2>Referências oficiais</h2>
         <ul>
+          <li><a href="https://www.se.com/uk/en/faqs/FAQ000281733/" target="_blank" rel="noopener noreferrer">Schneider Electric — autoteste Back-UPS e condições para teste</a></li>
+          <li><a href="https://www.se.com/us/en/faqs/FA156513/" target="_blank" rel="noopener noreferrer">Schneider Electric — causas de desligamentos em Smart-UPS, carga e autonomia</a></li>
           <li><a href="https://iportal.se.com/Contents/docs/UPS-ASTE-6Z8LFW_R0_EN.PDF" target="_blank" rel="noopener noreferrer">APC/Schneider Electric — guia de segurança de UPS e baterias</a></li>
           <li><a href="https://download.se.com/files?p_Doc_Ref=SPD_SCON-7NBSEM_EN" target="_blank" rel="noopener noreferrer">APC/Schneider Electric — manual Smart-UPS, segurança da bateria</a></li>
         </ul>
@@ -7683,6 +7730,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Para entender o raciocínio completo em vez de seguir receitas isoladas, continue no <Link to="/guia-tecnico-informatica#tema-hardware-upgrades" className="text-accent">Atlas de hardware e desempenho</Link>.</p>
         <h2>Limite deste guia</h2>
         <p>Nenhum ajuste desta lista exige desativar antivírus, Secure Boot ou controle de conta de usuário. Se alguém recomendar isso para ganhar velocidade, desconfie: o ganho é mínimo e o risco é alto.</p>
+        <p>Se a máquina já funciona e a pergunta é se um ajuste trouxe ganho verificável, confira <Link to="/blog/como-deixar-computador-mais-rapido">como medir antes e depois de uma otimização reversível</Link>, sem confundir melhoria com diagnóstico de defeito.</p>
+
         <EditorialReferences slug="como-deixar-windows-11-mais-rapido-iniciantes" />
       </>
     ),
@@ -7813,6 +7862,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Resumo prático</h2>
         <p>Impressora em rede não some por defeito: some porque o endereço dela mudou. Conecte o aparelho à rede primeiro, imprima a página de configuração, reserve o endereço no roteador, instale o driver oficial e adicione a impressora pelo endereço em cada computador. Se mesmo assim ela não aparece, verifique faixas de Wi-Fi diferentes, rede de visitantes, isolamento de clientes e fila travada — nessa ordem.</p>
         <p>Quando o dispositivo recebe o trabalho mas imprime com manchas, linhas falhadas ou atolamento, a investigação passa à <Link to="/blog/como-fazer-manutencao-impressora">manutenção física e qualidade de impressão</Link>; reinstalar o driver não resolve todo defeito mecânico.</p>
+
+        <p>Quando o objetivo é apenas gerar um arquivo digital, não é necessário instalar uma impressora de papel: consulte <Link to="/blog/como-imprimir-pdf-windows">impressão virtual e exportação em PDF</Link>.</p>
 
       </>
     ),
@@ -8261,6 +8312,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Verificação segura depois de atualizar</h2>
         <p>Depois de cada atualização grande, confira três pontos. Primeiro, em Configurações → Windows Update → Histórico de atualizações, veja se o item aparece como instalado com sucesso e não como falha. Segundo, abra os programas que você usa todo dia, como navegador, e-mail e sistemas do trabalho, e confirme que funcionam normalmente. Terceiro, teste impressora, câmera e som, que são os dispositivos que mais sofrem com troca de driver.</p>
         <p>Se algo quebrou, a Microsoft permite desinstalar atualizações recentes pelo próprio histórico e, nos primeiros dez dias após uma atualização de versão, voltar à versão anterior em Configurações → Sistema → Recuperação. Não desative o Windows Update de forma permanente para evitar problemas: pausar por algumas semanas resolve o incômodo sem deixar o computador exposto a falhas de segurança já corrigidas.</p>
+        <p>Se estiver investigando o boletim opcional de 29 de janeiro de 2026, consulte o <Link to="/blog/windows-11-atualizacao-kb5074105-novidades">histórico específico da KB5074105</Link>; ele não substitui as atualizações vigentes.</p>
+
         <EditorialReferences slug="como-atualizar-windows-corretamente" />
       </>
     ),
@@ -8341,8 +8394,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
     excerpt: "Personalize fundo da área de trabalho e tela de bloqueio pelo menu oficial, com opções de ajuste da imagem, apresentação de slides e limites de dispositivos gerenciados.",
     date: "2026-04-29",
-    readTime: "3 min",
+    readTime: "6 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">O Windows separa a imagem visível depois de entrar na conta da imagem mostrada antes de desbloquear a sessão. Mudar uma não muda necessariamente a outra. No Windows 10 e 11, comece em Configurações, Personalização. Os rótulos podem variar conforme a versão e o idioma.</p>
@@ -8353,6 +8407,15 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Em Personalização, Tela de bloqueio, escolha a opção disponível, por exemplo imagem, apresentação de slides ou Destaque do Windows. A tela de entrada pode ter opção de utilizar o mesmo fundo, dependendo da versão. Essa configuração visual não remove PIN, senha ou biometria e não exige alterar as proteções de acesso.</p>
         <h2>Quando as opções estiverem indisponíveis</h2>
         <p>Computadores de trabalho ou escola podem ter políticas que definem fundo e tela de bloqueio. Não contorne tais políticas pelo registro. Consulte a administração do dispositivo. Em equipamento pessoal, verifique ativação e configuração do Windows pelo menu oficial antes de alterar outras partes do sistema. Se o menu não abre após uma atualização, organize o sintoma com <Link to="/blog/windows-update-nao-funciona-o-que-verificar" className="text-accent">o roteiro de Windows Update</Link>.</p>
+        <h2>Escolha o encaixe conforme a imagem e a tela</h2>
+        <p>Uma fotografia vertical em uma tela larga precisa de algum tipo de acomodação. Preencher preserva a proporção e ocupa a tela, mas corta áreas nas bordas; Ajustar preserva a fotografia inteira, deixando espaço ao redor quando as proporções não coincidem. Esticar pode deformar pessoas e objetos. Centralizar mantém a imagem em seu tamanho de exibição e Mosaico repete a imagem. Antes de aplicar, veja se a parte importante da foto fica visível; não é preciso editar ou apagar a imagem original para experimentar outra opção.</p>
+        <p>Escolha uma imagem com tamanho adequado à tela para evitar aparência quadriculada. Uma foto de baixa resolução não ganha novos detalhes por ser ampliada. Se usa a máquina para trabalhar, deixe o fundo suficientemente legível para identificar ícones e atalhos. Para solicitar ajuda, não envie uma captura que revele fotos pessoais, documentos, nomes de usuário ou informações exibidas na tela de bloqueio.</p>
+        <h2>Apresentação de slides, monitores e áreas de trabalho</h2>
+        <p>Para alternar imagens, selecione a opção de apresentação de slides e indique uma pasta que contenha apenas as fotografias escolhidas. Evite apontar para pasta temporária, unidade removível ou pasta de trabalho que muda frequentemente. Confira a frequência disponível nas configurações, e observe se o comportamento varia em bateria. Em uma máquina compartilhada, escolha arquivos que possam aparecer diante de outras pessoas.</p>
+        <p>Monitores físicos e áreas de trabalho virtuais não são a mesma coisa. Em versões que oferecem essa configuração, pode ser possível usar uma foto diferente por monitor a partir das imagens recentes. Com várias áreas de trabalho virtuais, a Microsoft descreve a seleção de fundos por área de trabalho, mas registra limitações: configuração por monitor e apresentação de slides podem não estar disponíveis nessa combinação. Portanto, não trate a falta de uma opção como defeito de vídeo; confira se está usando múltiplas áreas de trabalho e a versão do sistema.</p>
+        <h2>Resolva uma alteração que não foi mantida</h2>
+        <p>Confira primeiro se você alterou a tela pretendida. Pressione Windows + L para bloquear a sessão e verificar a imagem de bloqueio, e entre novamente pelo método habitual para conferir o fundo da área de trabalho. Se a imagem desapareceu depois de mover ou remover o arquivo, selecione uma cópia numa pasta estável. Se há tema imposto pela organização, não altere permissões ou registros para contornar a restrição; pergunte ao responsável se a personalização é autorizada.</p>
+        <p>Se usa conteúdo dinâmico do Destaque do Windows, a imagem pode mudar sem intervenção. Para uma foto fixa, escolha imagem única onde a opção estiver disponível. Opções da tela de entrada, widgets e apresentação de slides dependem da versão e do dispositivo; ausência de uma delas não é motivo para formatar, reinstalar o Windows ou instalar aplicativos de personalização não verificados.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Por que as bordas da foto foram cortadas?</h3>
         <p>A opção de preencher adapta a imagem à tela e pode recortar partes. Teste ajustar ou escolha uma imagem de proporção semelhante.</p>
@@ -8360,6 +8423,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Sim, normalmente é possível escolher o mesmo arquivo nas duas configurações, quando as opções estão disponíveis.</p>
         <h3>Preciso instalar um programa de temas?</h3>
         <p>Não para as opções nativas descritas. Use os controles do próprio Windows.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Pessoa usando notebook sobre a mesa; fotografia ilustrativa de uso do computador, não captura de personalização.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/personalization/change-the-desktop-background-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — alterar o plano de fundo</a></li>
@@ -8420,8 +8484,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como salvar ou imprimir em PDF no Windows sem impressora física",
     excerpt: "Use a impressão virtual ou a exportação de documentos para PDF e confira páginas, margens e conteúdo antes de enviar o arquivo.",
     date: "2026-04-29",
-    readTime: "3 min",
+    readTime: "6 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Você não precisa de impressora física para gerar um PDF a partir de um documento no Windows. Existem dois caminhos: exportar pelo aplicativo quando ele oferece a opção ou usar uma impressora virtual, como Microsoft Print to PDF quando disponível. O resultado é um arquivo, não um trabalho enviado para uma impressora de papel.</p>
@@ -8433,6 +8498,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>A impressão virtual não é uma ferramenta universal para juntar documentos ou digitalizar papel físico. A sequência de páginas dependerá do aplicativo e da configuração selecionada.</p>
         <h2>Se Microsoft Print to PDF não aparecer</h2>
         <p>Teste outro aplicativo para separar problema daquele programa de indisponibilidade do recurso. Em máquina administrada, confirme políticas de impressão antes de instalar ou alterar componentes. Consulte a documentação e atualizações oficiais para a versão do Windows. Evite drivers de sites desconhecidos. Se o problema for de impressora física, use <Link to="/blog/como-instalar-impressora-windows-passo-a-passo" className="text-accent">o guia de instalação no Windows</Link>.</p>
+        <h2>Controle a página antes de criar o arquivo</h2>
+        <p>Use a prévia de impressão para identificar o tamanho de papel exigido pelo destinatário, a orientação e os limites da página. Se a borda de uma tabela fica cortada no retrato, tente paisagem e confira o resultado em vez de reduzir tudo automaticamente. No Excel, escolha as folhas ou área de impressão necessárias e confira a escala; ajustar uma planilha extensa a uma única página pode deixar os caracteres pequenos demais. Se a tabela precisa ocupar várias páginas, ajuste o leiaute no documento original e inspecione as quebras.</p>
+        <p>Para uma página web no Edge, verifique se a prévia contém menus, avisos ou partes repetidas que não deveriam compor o documento. Quando houver opção de intervalo, selecione as páginas desejadas depois de conferir a numeração da prévia. A numeração impressa no rodapé de um relatório nem sempre coincide com a posição da página no arquivo. Confirme também se cabeçalhos e rodapés contêm data, URL ou dados que não deseja distribuir.</p>
+        <h2>Escolha a exportação quando a estrutura é importante</h2>
+        <p>Um PDF com texto selecionável não é necessariamente acessível. Hierarquia de títulos, ordem de leitura, texto alternativo e estrutura de tabela podem ser necessários para leitores de tela. A documentação do Microsoft 365 orienta verificar problemas de acessibilidade no arquivo de origem e usar exportação que produza marcas quando disponível. Se o destinatário requer PDF com recursos específicos, confirme essas condições antes de substituir a exportação pela impressora virtual.</p>
+        <p>Ao salvar, escolha uma pasta em que você tenha permissão e um nome que permita distinguir o PDF de versões anteriores. Não sobrescreva um arquivo original por engano. Se precisar enviar um documento contendo dados restritos, examine todas as páginas e anexos conforme a política aplicável. Uma figura aparentemente coberta por uma caixa em outro aplicativo não equivale a remover informações sensíveis do arquivo. Evite enviar documentos confidenciais a conversores online desconhecidos.</p>
+        <h2>Faça um teste de controle se a geração falhar</h2>
+        <p>Crie um documento curto sem dados pessoais e tente exportá-lo. Se o arquivo de controle funciona, o erro pode estar no aplicativo, no documento longo ou no leiaute. Se não funciona em nenhum aplicativo, anote a versão do Windows e a mensagem, confira se o dispositivo virtual realmente está disponível e procure a instrução oficial para a versão instalada. A Microsoft documentou falha específica em Print to PDF em uma atualização de 2025; isso não significa que o mesmo defeito explique todo erro atual. Não instale drivers ou altere a fila de uma impressora física por tentativa.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Gerar PDF muda meu documento original?</h3>
         <p>Normalmente cria um arquivo separado. Mantenha o original para editar e confira o destino escolhido.</p>
@@ -8440,8 +8513,11 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Quando o aplicativo oferece seleção de intervalo, sim. Verifique a prévia e a saída.</p>
         <h3>O PDF fica automaticamente acessível?</h3>
         <p>Não. A acessibilidade depende do documento original, da opção de exportação e da estrutura gerada. Quando possível, prefira exportação com recursos de acessibilidade e valide o arquivo.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Laurabatanero (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recorte editorial; Pessoa usando notebook sobre uma mesa; fotografia ilustrativa do trabalho com documentos, não captura de uma tela de impressão.</p>
         <h2>Referências oficiais</h2>
         <ul>
+          <li><a href="https://support.microsoft.com/pt-br/accessibility/office-accessibility/create-accessible-pdfs" target="_blank" rel="noopener noreferrer">Microsoft — criar PDFs acessíveis a partir do Office</a></li>
+          <li><a href="https://support.microsoft.com/pt-br/excel/scale-a-worksheet" target="_blank" rel="noopener noreferrer">Microsoft — dimensionar uma planilha</a></li>
           <li><a href="https://support.microsoft.com/pt-br/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps" target="_blank" rel="noopener noreferrer">Microsoft — salvar ou converter em PDF no Office</a></li>
           <li><a href="https://support.microsoft.com/en-us/edge/print-in-microsoft-edge" target="_blank" rel="noopener noreferrer">Microsoft — impressão no Edge</a></li>
           <li><a href="https://support.microsoft.com/pt-br/servicing/os/windows-11/2025/05/may-13-2025-kb5058411-os-build-26100-4061" target="_blank" rel="noopener noreferrer">Microsoft — KB5058411 (registro do problema histórico Print to PDF)</a></li>
@@ -12728,6 +12804,8 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a temperatura continuar alta depois da limpeza externa, quando o equipamento estiver em garantia (abrir pode encerrá-la), quando houver desligamento sob carga, quando o armazenamento indicar desgaste ou quando o parque de máquinas for de uso profissional e a parada tiver custo. A avaliação inicial está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link> e a execução em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
+        <p>Além das verificações do gabinete, se a máquina é protegida por nobreak, conheça <Link to="/blog/como-fazer-manutencao-nobreak">inspeção externa, alarmes e carga protegida</Link>. Para acompanhar um desktop ao longo do tempo, use <Link to="/blog/manutencao-preventiva-computador-guia">a ficha de inspeção e registro de mudanças</Link>.</p>
+
       </>
     ),
   },
@@ -12970,6 +13048,8 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a limpeza não reduzir a temperatura, quando a ventoinha precisar ser substituída, quando houver suspeita de dissipador mal fixado após um reparo anterior ou quando o desligamento por calor já estiver interrompendo o trabalho. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>, e o serviço correspondente em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
         <p>A leitura de temperatura pode integrar a <Link to="/blog/manutencao-preventiva-computador-guia">rotina preventiva do desktop</Link>. Antes de alterar parâmetros além da especificação, entenda <Link to="/blog/como-fazer-overclock-cpu-com-seguranca">compatibilidade e riscos do overclock da CPU</Link>.</p>
+
+        <p>Quando uma leitura precisa integrar uma avaliação formal, veja <Link to="/blog/diagnostico-tecnico-por-que-e-pago">o que registrar como evidência no diagnóstico</Link>. Uma temperatura isolada não é uma conclusão.</p>
 
         <EditorialReferences slug="como-monitorar-temperatura-do-computador" />
       </>

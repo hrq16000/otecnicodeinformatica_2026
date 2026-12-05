@@ -802,16 +802,17 @@
     {
       "slug": "manutencao-preventiva-computador-guia",
       "status": "qualificado-para-decisao-f4",
-      "words": 746,
+      "words": 841,
       "originalDate": "2026-04-06",
       "ownerId": "desktop-rotina-preventiva-registro-controle",
-      "intentBoundary": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso.",
+      "intentBoundary": "Ficha de inspeção individual de desktop, registro comparável de condição encontrada e mudança observada; o guia geral aprovado é proprietário do calendário e escopo preventivo.",
       "targetQueries": [
-        "rotina manutenção preventiva computador desktop checklist"
+        "ficha inspeção preventiva desktop registro condição mudanças"
       ],
       "doNotDuplicate": [
         "/blog/como-monitorar-temperatura-do-computador",
-        "/blog/dicas-manter-notebook-funcionando-bem"
+        "/blog/dicas-manter-notebook-funcionando-bem",
+        "/blog/manutencao-preventiva-de-computador-guia-completo"
       ],
       "cover": {
         "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
@@ -836,7 +837,7 @@
         "imageOrigin": "licensed",
         "imageLicense": "CC BY-SA 2.5",
         "imageAttribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
-        "notes": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso."
+        "notes": "Ficha de inspeção individual de desktop, registro comparável de condição encontrada e mudança observada; o guia geral aprovado é proprietário do calendário e escopo preventivo."
       },
       "manifest": {
         "slug": "manutencao-preventiva-computador-guia",
@@ -865,20 +866,21 @@
         "cluster": "manutencao-preventiva",
         "role": "satelite",
         "targetQueries": [
-          "rotina manutenção preventiva computador desktop checklist"
+          "ficha inspeção preventiva desktop registro condição mudanças"
         ],
         "doNotDuplicate": [
           "/blog/como-monitorar-temperatura-do-computador",
-          "/blog/dicas-manter-notebook-funcionando-bem"
+          "/blog/dicas-manter-notebook-funcionando-bem",
+          "/blog/manutencao-preventiva-de-computador-guia-completo"
         ]
       },
       "atlas": {
         "temaId": "manutencao-preventiva",
-        "porQue": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso.",
+        "porQue": "Ficha de inspeção individual de desktop, registro comparável de condição encontrada e mudança observada; o guia geral aprovado é proprietário do calendário e escopo preventivo.",
         "proximoPasso": {
           "rotulo": "Monitoramento térmico",
           "to": "/blog/como-monitorar-temperatura-do-computador",
-          "contexto": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso."
+          "contexto": "Ficha de inspeção individual de desktop, registro comparável de condição encontrada e mudança observada; o guia geral aprovado é proprietário do calendário e escopo preventivo."
         }
       },
       "inboundActual": {
@@ -889,7 +891,7 @@
         "path": "/servicos/manutencao-de-computador",
         "slug": "manutencao-preventiva-computador-guia",
         "label": "Manutenção preventiva de computador: rotina segura para desktop",
-        "hint": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso."
+        "hint": "Ficha de inspeção individual de desktop, registro comparável de condição encontrada e mudança observada; o guia geral aprovado é proprietário do calendário e escopo preventivo."
       },
       "hubSummary": {
         "title": "Manutenção preventiva de computador: rotina segura para desktop",
@@ -898,7 +900,13 @@
         "readTime": "5 min",
         "category": "Manutenção",
         "slug": "manutencao-preventiva-computador-guia"
-      }
+      },
+      "inboundAdditional": [
+        {
+          "from": "/blog/manutencao-preventiva-de-computador-guia-completo",
+          "to": "/blog/manutencao-preventiva-computador-guia"
+        }
+      ]
     }
   ]
 }

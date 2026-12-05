@@ -18,6 +18,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { EDITORIAL_WAVE, EDITORIAL_WAVE_SLUGS } from "./lib/editorial-wave.mjs";
+import { readEditorialRegistrySource } from "./lib/editorial-registry-source.mjs";
 
 const ROOT = process.cwd();
 const read = (p) => fs.readFile(path.join(ROOT, p), "utf8");
@@ -85,15 +86,13 @@ async function main() {
   const clusters = await read("src/lib/editorialClusters.ts");
 
   // 1. Limite total de indexáveis (derivado do registro, não hardcodado no valor).
-  // Parser genérico: FIRST_WAVE_SLUGS + qualquer bloco WAVE_XX do registro.
-  // Não editar a cada nova onda — basta declarar o bloco em blogEditorialRegistry.ts.
-  const registered = (registry.match(/FIRST_WAVE_SLUGS\s*=\s*\[([\s\S]*?)\]/) || [])[1] ?? "";
-  const waveBlocks = [...registry.matchAll(/WAVE_[0-9A-Z]+:\s*EditorialApproval\[\]\s*=\s*\[([\s\S]*?)\n\];/g)].map((m) => m[1]);
-  const registeredSlugs = [
-    ...[...registered.matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]),
-    ...waveBlocks.flatMap((b) => [...b.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1])),
-  ];
-  if (registeredSlugs.length !== EDITORIAL_WAVE_SLUGS.length)
+  const { registered: registeredSlugs, unused, undeclared, duplicateWaves, mapFound } =
+    readEditorialRegistrySource(registry);
+  if (!mapFound || unused.length || undeclared.length || duplicateWaves.length)
+    fail("registro editorial contém ondas inválidas, órfãs ou duplicadas");
+  if (registeredSlugs.length !== EDITORIAL_WAVE_SLUGS.length ||
+      new Set(EDITORIAL_WAVE_SLUGS).size !== EDITORIAL_WAVE_SLUGS.length ||
+      registeredSlugs.some((slug) => !EDITORIAL_WAVE_SLUGS.includes(slug)))
     fail(`paridade quebrada: registro tem ${registeredSlugs.length} slugs, onda de build tem ${EDITORIAL_WAVE_SLUGS.length}`);
   if (EDITORIAL_WAVE_SLUGS.length > MAX_INDEXAVEIS)
     fail(`onda editorial: ${EDITORIAL_WAVE_SLUGS.length} artigos indexáveis (máximo ${MAX_INDEXAVEIS})`);
