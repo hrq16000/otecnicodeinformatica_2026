@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HomeBackToTop, HomeReviewWidget } from "./HomeWidgets";
+import { HomeReviewWidget } from "./HomeWidgets";
+import { HomeBackToTop } from "./HomeBackToTop";
 
 const fixtures = vi.hoisted(() => ({ obstructed: false }));
 vi.mock("@/components/ConsentBanner", () => ({

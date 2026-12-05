@@ -21,6 +21,141 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "como-trocar-tela-notebook-passo-a-passo": {
+    temaId: "hardware-upgrades",
+    porQue: "A compatibilidade do painel e o caminho do sinal precisam ser confirmados antes de substituir a tela.",
+    proximoPasso: {
+      rotulo: "Monitor sem sinal",
+      to: "/blog/monitor-sem-sinal-o-que-verificar",
+      contexto: "Separe ausência de imagem de problema de inicialização antes de escolher uma peça.",
+    },
+  },
+  "fila-de-impressao-travada-spooler-windows": {
+    temaId: "informatica-empresas",
+    porQue: "Uma fila travada pode comprometer várias estações de trabalho sem indicar defeito físico da impressora.",
+    proximoPasso: {
+      rotulo: "Impressora não imprime",
+      to: "/problemas/impressora-nao-imprime",
+      contexto: "Diferencie fila de software, conexão e falha do equipamento.",
+    },
+  },
+  "fone-de-ouvido-nao-e-reconhecido-no-pc": {
+    temaId: "hardware-upgrades",
+    porQue: "A seleção da saída e o tipo de conexão precisam ser separados de defeitos de porta ou periférico.",
+    proximoPasso: {
+      rotulo: "Computador sem som",
+      to: "/blog/computador-sem-som-o-que-verificar",
+      contexto: "Investigue se o problema afeta apenas um periférico ou todas as saídas.",
+    },
+  },
+  "servico-de-audio-do-windows-nao-esta-em-execucao": {
+    temaId: "windows-inicializacao",
+    porQue: "O estado do serviço do sistema não substitui a conferência de dispositivo e driver.",
+    proximoPasso: {
+      rotulo: "Computador sem som",
+      to: "/blog/computador-sem-som-o-que-verificar",
+      contexto: "Separe a falha do serviço da ausência de saída de áudio.",
+    },
+  },
+  "permissoes-de-camera-no-windows": {
+    temaId: "seguranca-privacidade",
+    porQue: "A câmera depende de camadas de autorização; liberar acesso indiscriminadamente não é diagnóstico.",
+    proximoPasso: {
+      rotulo: "Webcam não funciona",
+      to: "/blog/webcam-nao-funciona-o-que-verificar",
+      contexto: "Se o dispositivo não funciona nem no aplicativo de teste, volte à detecção e ao driver.",
+    },
+  },
+  "limpar-cache-do-windows-update-softwaredistribution": {
+    temaId: "windows-inicializacao",
+    porQue: "Reconstruir arquivos temporários exige distinguir erro de atualização de falha de rede ou armazenamento.",
+    proximoPasso: {
+      rotulo: "Windows Update não funciona",
+      to: "/blog/windows-update-nao-funciona-o-que-verificar",
+      contexto: "Comece pelo erro e pelo estágio real antes de mexer no cache.",
+    },
+  },
+  "ordem-de-boot-na-bios-como-configurar": {
+    temaId: "windows-inicializacao",
+    porQue: "A seleção de mídia temporária e a prioridade permanente têm efeitos distintos na inicialização.",
+    proximoPasso: {
+      rotulo: "Roteiro de falha de inicialização",
+      to: "/ferramentas/roteiro-falha-de-inicializacao",
+      contexto: "Registre o estágio do problema e evite mudanças cumulativas de firmware.",
+    },
+  },
+  "windows-reparo-automatico-em-loop": {
+    temaId: "windows-inicializacao",
+    porQue: "Um laço na recuperação exige preservar dados e chave de criptografia antes de procedimentos de escrita.",
+    proximoPasso: {
+      rotulo: "Formatar ou reparar",
+      to: "/decisoes/formatar-ou-reparar",
+      contexto: "Decida pelo estágio da falha e pela possibilidade de retorno.",
+    },
+  },
+  "windows-11-vale-a-pena-atualizar": {
+    temaId: "windows-inicializacao",
+    porQue: "A migração depende de suporte, compatibilidade, aplicações, backup testado e possibilidade de retorno.",
+    proximoPasso: {
+      rotulo: "Matriz de decisão Windows 11",
+      to: "/decisoes/atualizar-para-windows-11",
+      contexto: "Use a decisão resumida antes de preparar a janela de migração.",
+    },
+  },
+  "como-configurar-cron-jobs-linux": {
+    temaId: "dados-backup",
+    porQue: "Uma rotina de cópia agendada precisa de identidade, ambiente, verificação de saída e teste de restauração.",
+    proximoPasso: {
+      rotulo: "Rsync: cópia e sincronização",
+      to: "/blog/como-usar-rsync-backup-linux",
+      contexto: "Separe a execução periódica do conteúdo e da integridade de cada cópia.",
+    },
+  },
+  "como-configurar-rede-linux-netplan": {
+    temaId: "redes-wifi",
+    porQue: "Mudanças no endereço e na rota exigem validar o gerenciador da rede e planejar recuperação de acesso.",
+    proximoPasso: {
+      rotulo: "SSH com acesso controlado",
+      to: "/blog/como-configurar-ssh-seguro-linux",
+      contexto: "Proteja o acesso administrativo antes de alterar a rede de uma máquina remota.",
+    },
+  },
+  "como-usar-systemd-linux": {
+    temaId: "informatica-empresas",
+    porQue: "O estado da unidade, a configuração efetiva e os registros ajudam a investigar falhas sem reiniciar de imediato.",
+    proximoPasso: {
+      rotulo: "Comandos Linux essenciais",
+      to: "/blog/comandos-linux-essenciais-iniciantes",
+      contexto: "Revise a operação de processos e arquivos antes de intervir em unidades de serviço.",
+    },
+  },
+  "como-monitorar-servidor-linux": {
+    temaId: "informatica-empresas",
+    porQue: "Sinais de infraestrutura e testes funcionais devem ser interpretados em conjunto, inclusive quando faltam métricas.",
+    proximoPasso: {
+      rotulo: "Organização de TI de escritório",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Defina responsável, inventário e critérios de continuidade antes de escolher alertas.",
+    },
+  },
+  "como-instalar-postgresql-linux": {
+    temaId: "dados-backup",
+    porQue: "Um banco precisa de acesso mínimo, cópias coerentes e restauração verificada antes de operar dados importantes.",
+    proximoPasso: {
+      rotulo: "Teste de restauração",
+      to: "/blog/como-testar-restauracao-de-backup",
+      contexto: "Comprove a capacidade de recuperar os dados, não apenas a criação de um arquivo.",
+    },
+  },
+  "como-usar-docker-linux-guia-completo": {
+    temaId: "informatica-empresas",
+    porQue: "O contêiner não dispensa controle de acesso, armazenamento persistente e recuperação da aplicação.",
+    proximoPasso: {
+      rotulo: "Firewall no Linux",
+      to: "/blog/como-configurar-firewall-ufw-linux",
+      contexto: "Verifique limites de exposição e diferenças da publicação de portas antes de tornar um serviço acessível.",
+    },
+  },
   "comandos-linux-essenciais-iniciantes": {
     temaId: "fundamentos",
     porQue:

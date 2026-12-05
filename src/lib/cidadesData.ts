@@ -113,12 +113,12 @@ export const CIDADES: Record<string, CidadeData> = {
       "Atendimento técnico em informática na capital paranaense, com triagem por WhatsApp, valor transparente e garantia sobre o serviço realizado.",
     whatsappMessage: "Olá! Preciso de um técnico de informática em Curitiba. Pode me orientar?",
     proposta: [
-      "Curitiba concentra muita gente que depende do computador todos os dias: home office, faculdade, profissionais liberais e empresas de todos os portes. Quando o notebook trava, o PC fica lento ou o Wi-Fi cai no meio de uma reunião, a rotina para. Nosso foco é resolver isso com clareza, sem termos técnicos confusos e sem cobrança surpresa.",
+      "Em Curitiba, informe se o problema afeta o computador de uso pessoal, home office ou a rede de uma empresa. O impacto muda a triagem: um notebook que trava em reunião exige entender se a falha é do equipamento, do aplicativo ou da conexão. O escopo e o orçamento são apresentados antes da intervenção.",
       "Atendemos residências e empresas em Curitiba com atendimento a domicílio ou por coleta e entrega, conforme o tipo de problema. Casos simples costumam ser resolvidos na primeira visita; reparos de bancada (placa, tela de notebook, recuperação de dados) seguem para a oficina com o seu acompanhamento.",
       "Trabalhamos com diagnóstico primeiro, valor do atendimento depois. Você entende o que está acontecendo com o equipamento antes de aprovar qualquer coisa — e decide com calma.",
     ],
     contextoLocal: [
-      "Curitiba tem um parque de equipamentos muito diverso: bairros de perfil corporativo com frota de notebooks e docks, regiões residenciais com desktops antigos ainda em uso diário e áreas industriais onde o computador é parte da linha de produção. Por isso a triagem começa sempre pelo uso real do equipamento, e não pela marca ou pela idade dele — a mesma lentidão significa coisas diferentes em uma estação de trabalho de edição e em um PC doméstico usado para navegação e boletos.",
+      "O diagnóstico considera o uso real do equipamento. Uma estação de trabalho para edição, um computador doméstico e uma máquina ligada a um processo empresarial têm critérios diferentes de acesso, continuidade e autorização. Informe a função afetada, o bairro e se é possível interromper o uso; a modalidade e a agenda são confirmadas conforme o caso.",
       "O inverno curitibano, mais úmido e frio, também aparece nos chamados: máquinas guardadas em ambientes sem ventilação, condensação em equipamentos trazidos de fora e fontes antigas que passam a falhar quando a carga aumenta. Nada disso é diagnosticado por telefone. A avaliação técnica identifica a causa antes de qualquer reparo, e o valor só é informado depois dela.",
     ],
     logisticaLocal: [
@@ -319,7 +319,7 @@ export const CIDADES: Record<string, CidadeData> = {
     ],
     contextoLocal: [
       "Colombo tem grande extensão territorial e bairros com perfil bem distinto entre si, do comércio mais adensado próximo à divisa com Curitiba às regiões residenciais mais afastadas. Isso torna a definição da modalidade de atendimento parte do diagnóstico: casos de software e configuração costumam ser resolvidos remotamente, enquanto defeitos de hardware pedem avaliação presencial ou coleta para bancada.",
-      "Entre os equipamentos, aparecem com frequência desktops de uso familiar prolongado e notebooks que passaram por reparos anteriores mal executados — parafusos faltando, pasta térmica ressecada, dobradiça forçada. Nesses casos, o diagnóstico documenta o estado encontrado antes de propor qualquer serviço, para que a garantia de 90 dias cubra exatamente o defeito tratado.",
+      "Se houver reparos anteriores, informe quais peças ou procedimentos foram realizados. Em caso de parafuso ausente, dobradiça forçada ou aquecimento após manutenção, a avaliação registra o estado observado antes de propor uma intervenção. A garantia segue o serviço executado e a condição registrada no orçamento aprovado.",
     ],
     logisticaLocal: [
       "Colombo se estende por uma área grande e com relevo irregular, e a diferença de tempo entre atender perto da divisa com Curitiba e atender em um bairro mais afastado é considerável. O endereço e o ponto de referência são confirmados na triagem justamente para dimensionar deslocamento com honestidade, em vez de prometer uma janela curta que não se sustenta.",
@@ -443,12 +443,12 @@ export const CIDADES: Record<string, CidadeData> = {
       "Como em toda a região, o método é o mesmo: entender o problema primeiro, avaliar o valor depois e executar apenas com a sua aprovação.",
     ],
     contextoLocal: [
-      "Campo Largo tem centro urbano definido e áreas afastadas de perfil rural, o que torna o planejamento do atendimento parte do serviço. Muitos chamados chegam de casas e pequenos negócios com internet via rádio ou fibra recente, onde a instabilidade percebida como 'computador ruim' na verdade vem do enlace ou da instalação interna da rede.",
+      "Para atendimento em Campo Largo, confirme a localidade e a possibilidade de deslocamento antes do agendamento. Em queixas de internet, teste se a interrupção afeta apenas o computador ou também outros aparelhos. Essa informação ajuda a distinguir falha do dispositivo, rede interna e conexão externa, sem presumir a tecnologia de acesso do imóvel.",
       "Entre os equipamentos atendidos, predominam desktops e notebooks de uso doméstico com vários anos de serviço, além de impressoras multifuncionais. Para esses casos, o roteiro é o mesmo aplicado no restante da região: cópia dos arquivos importantes antes de qualquer intervenção, diagnóstico para identificar a causa e valor informado só depois — com coleta sem custo quando o reparo exige bancada.",
     ],
     logisticaLocal: [
       "Campo Largo é a mais distante entre as cidades atendidas, e isso muda a forma de trabalhar. O deslocamento é informado separadamente e aprovado antes, e sempre que o caso permite priorizamos resolver por acesso remoto, sem custo de viagem para o cliente. Quando a visita é necessária, o agendamento tende a ser em bloco, para que uma única ida cubra tudo o que puder ser resolvido no endereço.",
-      "O perfil predominante é de residências e pequenos negócios com equipamentos que precisam durar: computador de escritório com anos de uso, notebook compartilhado pela família e rede simples com um roteador só. Para esse cenário, a recomendação técnica costuma ir na direção da manutenção preventiva — limpeza periódica, controle de temperatura, backup automatizado e substituição planejada de disco antes da falha, que é sempre mais barata que a recuperação depois dela.",
+      "Para residências e pequenos negócios, organize a manutenção considerando os equipamentos essenciais, o estado da refrigeração, as cópias de dados e o tempo em que cada máquina pode ficar indisponível. Uma substituição planejada deve considerar diagnóstico, compatibilidade e possibilidade de restauração, antes de aprovar qualquer compra. A visita ou o remoto depende da triagem e da agenda.",
       "Como a distância encarece o retorno, em Campo Largo a avaliação procura resolver o conjunto de pendências em uma única ida: além do defeito relatado, verificamos temperatura, armazenamento, estado da fonte e situação do backup, e informamos o que ainda pode falhar em curto prazo para que a decisão seja tomada de uma vez.",
     ],
     perfilLocal: [

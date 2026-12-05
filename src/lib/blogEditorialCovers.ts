@@ -19,6 +19,48 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "windows-11-vale-a-pena-atualizar": {
+    src: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+    alt: "Tela do Windows Update exibindo o progresso de uma atualização",
+    width: 1200,
+    height: 630,
+  },
+  "como-configurar-cron-jobs-linux": {
+    src: "/blog/historico-de-arquivos-windows-como-configurar.jpg",
+    alt: "HD externo portátil conectado a computador; referência a cópias de arquivos",
+    width: 1200,
+    height: 630,
+  },
+  "como-configurar-rede-linux-netplan": {
+    src: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
+    alt: "Conector de rede RJ-45 na lateral de um notebook",
+    width: 1200,
+    height: 630,
+  },
+  "como-usar-systemd-linux": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores; fotografia de referência para administração de infraestrutura",
+    width: 1200,
+    height: 630,
+  },
+  "como-monitorar-servidor-linux": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores; fotografia de referência para administração de infraestrutura",
+    width: 1200,
+    height: 630,
+  },
+  "como-instalar-postgresql-linux": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores; fotografia de referência para administração de infraestrutura",
+    width: 1200,
+    height: 630,
+  },
+  "como-usar-docker-linux-guia-completo": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores; fotografia de referência para administração de infraestrutura",
+    width: 1200,
+    height: 630,
+  },
   "como-configurar-roteador-wifi-iniciantes": {
     src: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
     alt: "Roteador Wi-Fi doméstico com antenas externas sobre superfície clara",

@@ -13,6 +13,62 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    "slug": "windows-11-vale-a-pena-atualizar",
+    "title": "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+    "excerpt": "Decida pela compatibilidade do equipamento, programas essenciais, backup restaurável, chave BitLocker e plano de retorno — não por promessa de velocidade.",
+    "date": "2026-01-15",
+    "readTime": "12 min",
+    "category": "Windows 11"
+  },
+  {
+    "slug": "como-configurar-cron-jobs-linux",
+    "title": "Agendar tarefas com cron no Linux: horários, logs e teste seguro",
+    "excerpt": "Entenda a sintaxe do crontab, a identidade de execução, o ambiente reduzido e como verificar uma rotina sem comprometer arquivos.",
+    "date": "2026-04-20",
+    "readTime": "8 min",
+    "category": "Linux"
+  },
+  {
+    "slug": "como-configurar-rede-linux-netplan",
+    "title": "Netplan no Linux: DHCP, IP fixo e mudança de rede sem perder acesso",
+    "excerpt": "Aprenda a identificar interfaces e o gerenciador de rede, validar YAML e usar o modo de teste com plano de retorno.",
+    "date": "2026-04-20",
+    "readTime": "8 min",
+    "category": "Linux"
+  },
+  {
+    "slug": "como-usar-systemd-linux",
+    "title": "systemd no Linux: diagnosticar serviços, ler logs e aplicar mudanças",
+    "excerpt": "Aprenda a separar estado de execução e inicialização automática, entender unidades e escolher alterações reversíveis.",
+    "date": "2026-04-20",
+    "readTime": "8 min",
+    "category": "Linux"
+  },
+  {
+    "slug": "como-monitorar-servidor-linux",
+    "title": "Monitoramento de servidor Linux: estado, logs e alertas que ajudam",
+    "excerpt": "Defina uma medida funcional, use os registros do sistema e planeje coleta de métricas sem expor dados internos.",
+    "date": "2026-04-20",
+    "readTime": "8 min",
+    "category": "Linux"
+  },
+  {
+    "slug": "como-instalar-postgresql-linux",
+    "title": "PostgreSQL no Linux: preparação, acessos restritos e backup restaurável",
+    "excerpt": "Um roteiro seguro para instalar, separar usuários de aplicações, controlar conexão e verificar a recuperação de um banco.",
+    "date": "2026-04-20",
+    "readTime": "9 min",
+    "category": "Linux"
+  },
+  {
+    "slug": "como-usar-docker-linux-guia-completo",
+    "title": "Docker no Linux: instalação, persistência e rede com segurança",
+    "excerpt": "Aprenda a preparar um ambiente de laboratório, separar dados de contêineres e verificar portas antes de qualquer implantação.",
+    "date": "2026-04-13",
+    "readTime": "8 min",
+    "category": "Linux"
+  },
+  {
     "slug": "organizacao-de-ti-para-pequenos-escritorios",
     "title": "Organização de TI para pequenos escritórios: o guia prático",
     "excerpt": "Como organizar equipamentos, arquivos, acessos e rotina de manutenção em um escritório pequeno, sem contratar estrutura de TI que não cabe no negócio.",
@@ -406,7 +462,7 @@ const rows: Array<EditorialHubSummary & { slug: string }> = [
   },
   {
     "slug": "ssd-nvme-nao-aparece-no-gerenciador-de-discos",
-    "title": "SSD aparece na BIOS mas não no Windows: como inicializar o disco",
+    "title": "SSD aparece na BIOS mas não no Windows: como investigar sem perder dados",
     "excerpt": "Disco novo chega sem inicialização, sem partição e sem letra. O que fazer no Gerenciamento de Disco, como escolher GPT ou MBR e o cuidado antes de mexer em disco com dados.",
     "date": "2026-08-26",
     "readTime": "9 min",

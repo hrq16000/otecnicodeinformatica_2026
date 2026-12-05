@@ -639,6 +639,8 @@ sudo certbot renew --dry-run`}</code></pre>
         <p>Antes de mover o serviço para uma rede utilizada por terceiros, anote de forma segura as imagens e versões previstas, o destino dos dados, a configuração de acesso e as dependências externas. Valide a aplicação em uma rede de teste e procure portas inesperadas. As rotinas que antes gravavam no disco do host podem precisar de permissões específicas no volume. Se uma migração de esquema de banco ocorrer durante a atualização, a imagem antiga por si só pode não recuperar o estado anterior; ensaie a recuperação em uma cópia independente antes de aprovar a mudança. Estabeleça o critério de sucesso para a operação real e quem tem autorização de parar ou retornar o serviço. Quando a aplicação inicia, confira também se processos externos conseguem realizar somente o acesso autorizado. A documentação da arquitetura deve permitir diagnosticar o problema sem extração de senhas, abertura de toda a rede ou remoção de dados.</p>
         <h2>Verifique o serviço, não apenas o contêiner</h2>
         <p>Confira se a função da aplicação funciona, se o armazenamento esperado está montado e se a reinicialização de teste não perde os dados. Registre o que mudou e revise rede, logs e permissões. Se for um serviço com banco, use o procedimento de cópia específico do banco. Veja <a href="/blog/como-gerenciar-pacotes-apt-dnf-linux">gestão de pacotes</a>, <a href="/blog/como-configurar-firewall-ufw-linux">firewall no Linux</a> e <a href="/blog/backup-como-proteger-seus-arquivos">planejamento de backup</a> antes de tornar o serviço crítico.</p>
+        <p>Ao registrar a versão de uma aplicação, anote também o método de persistência e as dependências. Um contêiner novo com uma configuração diferente pode iniciar normalmente e criar um conjunto de dados vazio. Confirme onde estão os dados corretos antes de encaminhar tráfego para ele.</p>
+
         <h2>Perguntas frequentes</h2>
         <h3>Apagar um contêiner apaga todos os dados?</h3>
         <p>Depende de onde a aplicação grava e de como os volumes foram configurados. Identifique e proteja os dados antes de remover qualquer recurso.</p>
@@ -6219,6 +6221,11 @@ crontab -e
         <p>Para uma pequena empresa, comece com três perguntas: o sistema usado pela equipe está disponível, os arquivos críticos podem ser recuperados e existe espaço suficiente para que a atividade planejada prossiga? Um teste de disponibilidade pode acompanhar uma consulta de leitura ou um endpoint próprio sem dados pessoais. Uma rotina de backup precisa de alerta de atraso ou falha e de teste de recuperação periódico registrado. Acompanhamento de espaço deve considerar o destino real em que o aplicativo grava, bem como a tendência, não apenas a indicação geral do disco. Coloque o procedimento de investigação ao lado de cada alerta para que a pessoa responsável saiba o que conferir. Quando o coletor perdeu conexão, deixe explícita a idade da última observação. Uma medição obtida ontem não representa o estado atual; a decisão de intervenção precisa dessa diferença. Assim o monitoramento reduz tentativas aleatórias e facilita a identificação do responsável pelo problema.</p>
         <h2>Relacionamentos técnicos úteis</h2>
         <p>O <a href="/blog/como-configurar-ssh-seguro-linux">guia de SSH</a> orienta o acesso administrativo; <a href="/blog/backup-como-proteger-seus-arquivos">o guia de backup</a> ajuda a planejar a recuperação, e <a href="/blog/organizacao-de-ti-para-pequenos-escritorios">a organização de TI</a> orienta o inventário e a definição de responsabilidades.</p>
+        <h2>Separe indisponibilidade do monitor da indisponibilidade do serviço</h2>
+        <p>Se um coletor falha, teste a função que deveria ser medida a partir de outro ponto autorizado antes de declarar parada. Marque o intervalo sem observação, não preencha gráficos com zeros e corrija a coleta sem alterar retrospectivamente os registros. Isso preserva o significado dos indicadores e evita alertas de recuperação falsos.</p>
+
+        <p>Uma regra de alerta precisa ter uma ação associada. Defina quem investiga, qual evidência observar e quando a falha é encerrada; se o sinal não muda uma decisão, reavalie a coleta. Guarde o intervalo e a unidade de medida para comparar corretamente os períodos.</p>
+
         <h2>Perguntas frequentes</h2>
         <h3>O ping é suficiente para monitorar uma aplicação?</h3>
         <p>Não. Ele não comprova que o serviço específico responde nem que a operação do usuário funciona.</p>
@@ -6255,6 +6262,8 @@ crontab -e
         <p>Imagine uma tarefa que começa no horário correto, mas deixa uma cópia com tamanho menor que o esperado. Separe três possibilidades: o programa terminou com erro, a origem não estava acessível para a conta agendada ou o destino estava cheio. Inspecione o código de saída e o log do programa no mesmo horário. A próxima execução não deve sobrescrever automaticamente o último artefato válido. Em uma rotina de escritório, registre também o caminho de origem e o destino por identificação interna não sensível, sem publicar o conteúdo dos arquivos. Antes de voltar ao agendamento normal, use uma pasta de teste para reproduzir a operação. Uma pessoa diferente do autor do script deve conseguir entender o propósito, o horário e a forma de interromper o job. Esse procedimento é mais útil que uma lista de exemplos de sintaxe sem critério de validação.</p>
         <h2>Quando mudar de ferramenta</h2>
         <p>Se você precisa recuperar execuções perdidas, respeitar dependências de serviços ou acompanhar estados, compare os timers do gerenciador do sistema em vez de empilhar tarefas concorrentes. No portal, consulte <a href="/blog/comandos-linux-essenciais-iniciantes">comandos Linux essenciais</a>, <a href="/blog/backup-como-proteger-seus-arquivos">planejamento de backup</a> e <a href="/blog/como-configurar-ssh-seguro-linux">acesso remoto seguro</a>.</p>
+        <p>Em rotinas executadas por duas máquinas, confirme se ambas realmente precisam disparar o mesmo processo. Uma tarefa de exportação compartilhada pode produzir resultados conflitantes mesmo quando cada agendamento funciona. Defina qual máquina é responsável e acompanhe o resultado em destino autorizado.</p>
+
         <h2>Perguntas frequentes</h2>
         <h3>Cron executa quando o computador está desligado?</h3>
         <p>O agendamento comum não executa enquanto o sistema está desligado. Não presuma compensação automática; verifique a implementação e a ferramenta usada.</p>
@@ -6291,6 +6300,8 @@ crontab -e
         <p>Suponha que a aplicação tenha funcionado em um computador de desenvolvimento e precise operar em um servidor de escritório. As permissões do laboratório não são automaticamente aceitáveis em produção. Liste os tipos de consultas que o usuário da aplicação precisa executar, a forma de aplicar mudanças de estrutura e o processo de criar cópias. Teste cada identidade separadamente: a conta de leitura não deve ganhar poderes de administração apenas por conveniência. Proteja o arquivo de instalação e a configuração do cliente, sem publicar senhas ou arquivos de exportação. Quando o banco mudar de máquina ou versão, ensaie a restauração em outra instância compatível antes de trocar a aplicação para o novo endereço. Combine janela, responsáveis e o critério para voltar ao ambiente anterior. Essas decisões formam a documentação mínima de operação; nenhuma receita de instalação substitui o inventário dos dados e a validação da recuperação.</p>
         <h2>Antes de entregar o ambiente</h2>
         <p>Mantenha inventário, procedimentos de atualização, acesso mínimo e backups independentes. A leitura de <a href="/blog/backup-como-proteger-seus-arquivos">backup e restauração</a>, <a href="/blog/como-configurar-ssh-seguro-linux">SSH com acesso controlado</a> e <a href="/blog/organizacao-de-ti-para-pequenos-escritorios">organização de TI para pequenos escritórios</a> complementa o planejamento.</p>
+        <p>Separe também a configuração que contém caminhos, conexões e permissões dos dados de negócio. Proteja as cópias e faça o teste de restauração com credenciais próprias do ambiente de recuperação. Um arquivo de backup que só pode ser aberto por uma pessoa sem substituto torna a recuperação dependente dessa pessoa; documente o procedimento sem divulgar segredos.</p>
+
         <h2>Perguntas frequentes</h2>
         <h3>O usuário da aplicação precisa ser superusuário?</h3>
         <p>Não como padrão. Conceda apenas os privilégios necessários às operações da aplicação.</p>
@@ -6327,6 +6338,11 @@ crontab -e
         <p>Considere um serviço que inicia e termina segundos depois. O primeiro passo é localizar a unidade, registrar quando o problema apareceu e comparar os últimos eventos do journal com uma mudança de configuração. Se o log indicar caminho inexistente, confirme o arquivo e o usuário de execução em vez de aumentar permissões em toda a pasta. Se indicar porta ocupada, identifique a aplicação autorizada que já usa o recurso antes de interromper qualquer processo. Se o processo recebe uma configuração inválida, revise o arquivo em um ambiente de teste antes de restaurar a última configuração conhecida. Depois de corrigir a causa, acompanhe o estado e o teste de aceitação por um intervalo que faça sentido para o serviço. Se o erro voltar, o ciclo de reinícios pode estar apenas mascarando o problema. Registre o diagnóstico e devolva a unidade à configuração planejada.</p>
         <h2>Aprofundamento com limites</h2>
         <p>Problemas de rede e de aplicação podem produzir sintomas parecidos. Confira <a href="/blog/comandos-linux-essenciais-iniciantes">os comandos básicos de Linux</a>, <a href="/blog/como-gerenciar-pacotes-apt-dnf-linux">a gestão de pacotes</a> e <a href="/blog/como-configurar-ssh-seguro-linux">a configuração segura de acesso administrativo</a>. Em uma parada de servidor de empresa, registre qual função está indisponível e preserve os logs antes de solicitar apoio.</p>
+        <h2>Documente o resultado e a recuperação</h2>
+        <p>Ao devolver o serviço, confirme que o processo voltou a atender a função esperada e que a alteração planejada permanece após o próximo ciclo de manutenção. Registre qual arquivo foi alterado e como restaurar a definição anterior; uma unidade systemd pode depender de outros serviços, de arquivos de ambiente e de permissões que não aparecem no comando de início.</p>
+
+        <p>Ao documentar a mudança, não publique o conteúdo de arquivos de ambiente, nomes de contas de clientes nem detalhes de autenticação. Registre somente a configuração necessária para reconstruir o comportamento esperado.</p>
+
         <h2>Perguntas frequentes</h2>
         <h3>Enable também inicia o serviço?</h3>
         <p>Não necessariamente. O habilitar configura a ativação; iniciar é uma operação própria. Confirme o estado de execução.</p>
@@ -6363,6 +6379,8 @@ crontab -e
         <p>Compare a saída de leitura registrada antes e depois: o nome da interface mudou, o endereço esperado apareceu e a rota aponta para o próximo salto correto? Se a rede local funciona, mas um nome não resolve, confira a configuração de DNS da própria máquina e a forma como ela é aplicada pelo backend. Se o destino local não responde, teste antes um equipamento autorizado do mesmo segmento e confirme o cabeamento ou a associação à rede sem fio. Em uma rede de múltiplas interfaces, identifique qual transporta a sessão administrativa. Faça uma mudança por vez; trocar endereço, gateway e VLAN ao mesmo tempo dificulta identificar a causa. Quando o acesso de gerenciamento volta, registre a configuração efetiva e não apenas o texto do arquivo. Em servidores gerenciados, peça aprovação do responsável antes de tornar permanente qualquer intervenção ou reiniciar o serviço.</p>
         <h2>Escolha o próximo diagnóstico</h2>
         <p>Se apenas um serviço de nomes falha, investigue DNS sem trocar o endereço da interface. Se vários dispositivos não acessam a rede, considere o roteador ou o segmento compartilhado. A leitura do <a href="/blog/como-configurar-ssh-seguro-linux">guia de SSH seguro</a>, de <a href="/blog/como-configurar-firewall-ufw-linux">firewall UFW</a> e do <a href="/servicos/redes-e-wifi">escopo de diagnóstico de redes</a> ajuda a separar problemas de configuração, conectividade física e acesso.</p>
+        <p>Em uma máquina de uso compartilhado, combine o horário de mudança com quem depende daquela interface. Uma configuração válida no YAML pode estar errada para a rede física. Registre o modo anterior, a configuração esperada e como confirmar acesso local e remoto. Avalie um parâmetro por vez; se o acesso se perde, não confirme a alteração até ter certeza de que o caminho de recuperação está disponível.</p>
+
         <h2>Perguntas frequentes</h2>
         <h3>Netplan é obrigatório em qualquer Linux?</h3>
         <p>Não. Confira a distribuição, o gerenciador de rede e o método de provisionamento em uso.</p>
@@ -12401,7 +12419,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
   },
 
   "ssd-nvme-nao-aparece-no-gerenciador-de-discos": {
-    title: "SSD aparece na BIOS mas não no Windows: como inicializar o disco",
+    title: "SSD aparece na BIOS mas não no Windows: como investigar sem perder dados",
     excerpt:
       "Disco novo chega sem inicialização, sem partição e sem letra. O que fazer no Gerenciamento de Disco, como escolher GPT ou MBR e o cuidado antes de mexer em disco com dados.",
     date: "2026-08-26",
@@ -12409,22 +12427,22 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">Quando o disco é listado no Setup mas não aparece em "Este Computador", o hardware já está resolvido. Falta apenas o passo que o Windows não faz sozinho: inicializar, particionar e atribuir uma letra.</p>
+        <p className="lead">Quando o disco é listado no firmware, mas não aparece no Explorador do Windows, a detecção ocorreu em uma etapa da inicialização. Ainda pode haver problema de controlador, conexão, configuração ou mídia. Antes de qualquer escrita, confirme se o disco é novo ou guarda arquivos.</p>
 
         <h2>Resposta curta</h2>
-        <p>O Explorador de Arquivos só mostra volumes formatados e com letra. Disco de fábrica chega vazio, sem tabela de partição — por isso ele existe para a BIOS e para o Gerenciamento de Disco, mas não para a área de trabalho. O procedimento leva poucos minutos e não exige programa extra.</p>
+        <p>Um disco novo sem partição utilizável pode estar visível no Gerenciamento de Disco, mas não no Explorador. Um disco usado que perdeu acesso exige outro caminho: primeiro preservar arquivos e investigar. A ausência no Explorador não demonstra que a mídia está vazia.</p>
 
         <aside className="rounded-lg border border-border bg-muted/40 p-4 not-prose my-6">
           <p className="m-0 text-sm"><strong>Cuidado que muda tudo:</strong> inicializar, particionar e formatar são operações de escrita. Em disco novo, sem conteúdo, não há risco. Em disco usado que "sumiu" com arquivos dentro, essas mesmas operações destroem o que ainda podia ser recuperado. Se há dados importantes, não aceite a sugestão de formatar: trate como <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>.</p>
         </aside>
 
-        <h2>Passo a passo no Gerenciamento de Disco</h2>
+        <h2>Passo a passo exclusivamente para disco novo confirmado</h2>
         <ol>
           <li><strong>Abra</strong> com Windows + X → Gerenciamento de Disco (ou tecla Windows + R e <code>diskmgmt.msc</code>).</li>
-          <li><strong>Localize o disco</strong> na lista inferior. Confira o tamanho para não confundir com a unidade do sistema.</li>
+          <li><strong>Localize o disco</strong> na lista inferior. Confirme modelo, capacidade e identidade; se houver dúvida sobre dados ou unidade, não inicialize.</li>
           <li><strong>Se aparecer "Não inicializado"</strong>, clique com o botão direito no nome do disco → Inicializar Disco. Escolha <strong>GPT</strong> em máquinas modernas com UEFI; MBR só faz sentido em equipamentos antigos ou compatibilidade específica.</li>
           <li><strong>Se aparecer "Não alocado"</strong>, clique com o botão direito na faixa → Novo Volume Simples. Aceite o tamanho total, escolha uma letra e formate em NTFS com alocação padrão. Use rótulo descritivo ("Dados", "Backup").</li>
-          <li><strong>Se o volume existe mas está sem letra</strong>, use Alterar Letra da Unidade e Caminhos → Adicionar.</li>
+          <li><strong>Se o volume de dados reconhecido está sem letra</strong>, use Alterar Letra da Unidade e Caminhos → Adicionar.</li>
           <li><strong>Confirme</strong> abrindo o Explorador e copiando um arquivo pequeno.</li>
         </ol>
 
@@ -12438,11 +12456,11 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Não inicializado</td><td>Sem tabela de partição</td><td>Inicializar em GPT (disco novo)</td></tr>
-            <tr><td>Não alocado</td><td>Inicializado, sem volume</td><td>Criar Novo Volume Simples e formatar</td></tr>
-            <tr><td>Íntegro, sem letra</td><td>Volume existe, não montado</td><td>Atribuir letra de unidade</td></tr>
+            <tr><td>Não inicializado</td><td>Não há tabela reconhecida</td><td>Inicializar somente se a unidade for nova e sem dados</td></tr>
+            <tr><td>Não alocado</td><td>Inicializado, sem volume</td><td>Preparar volume somente em disco novo confirmado</td></tr>
+            <tr><td>Íntegro, sem letra</td><td>Volume existe, não montado</td><td>Atribuir letra se for volume de dados conhecido, não de sistema ou recuperação</td></tr>
             <tr><td>RAW</td><td>Sistema de arquivos ilegível</td><td>Não formatar se houver dados: avaliar recuperação</td></tr>
-            <tr><td>Offline</td><td>Disco marcado como off-line</td><td>Botão direito → Online; se voltar a cair, suspeitar do enlace</td></tr>
+            <tr><td>Offline</td><td>Disco marcado como off-line</td><td>Investigar o motivo antes de mudar o estado, especialmente se houver dados ou clonagem</td></tr>
             <tr><td>Não aparece na lista</td><td>Não foi enumerado</td><td>Ver <Link to="/blog/hd-nao-e-reconhecido-na-bios-o-que-fazer" className="text-accent">disco não reconhecido na BIOS</Link></td></tr>
           </tbody>
         </table>
@@ -12455,8 +12473,15 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         </ul>
         <p>Critérios de compatibilidade e ganho real da troca continuam em <Link to="/blog/como-fazer-upgrade-ssd-nvme" className="text-accent">upgrade para SSD NVMe</Link> e o serviço correspondente em <Link to="/servicos/upgrade-ssd-ram" className="text-accent">upgrade de SSD e memória</Link>.</p>
 
+        <h2>Disco novo ou disco que já tem arquivos?</h2>
+        <p>Antes de clicar em inicializar, confirme a identidade do dispositivo pelo modelo, capacidade e local de conexão. O número atribuído pelo Gerenciamento de Disco pode mudar conforme a ordem de detecção. Não escolha uma unidade apenas porque apareceu por último na lista. Se a máquina contém dois SSDs iguais, confirme a instalação física e a documentação do equipamento antes de qualquer escrita. Desconectar mídias desnecessárias com a máquina desligada pode reduzir o risco de selecionar a unidade errada; não desconecte a unidade que mantém o sistema em funcionamento.</p>
+        <p>Em um SSD comprovadamente novo, sem arquivos, a sequência é inicializar, preparar um volume e atribuir uma letra quando apropriado. A documentação da Microsoft diferencia essa situação de uma unidade que já armazenava dados: no segundo caso, preservar o conteúdo vem antes da inicialização. Um volume de recuperação, de sistema ou usado por programas não deve receber ou trocar letra indiscriminadamente. Alterar uma letra em disco que aplicativos já usam pode quebrar caminhos configurados.</p>
+        <p>Imagine um SSD que funcionava no computador anterior e, instalado em outra máquina, aparece como não inicializado. Isso não comprova que está vazio. Registre o estado exibido, não aceite a caixa de inicialização e evite formatar ou criar volume de teste. Se o conteúdo é importante, se há erros ou a unidade some, procure avaliação de preservação antes de novas tentativas. Em contraste, um disco novo corretamente identificado pode ser preparado sem risco aos arquivos de uma unidade diferente, desde que cada seleção seja conferida.</p>
+        <p>Depois de um procedimento autorizado em unidade nova, confirme que o volume corresponde à capacidade e ao destino esperados, abra e copie um arquivo de teste e verifique o acesso novamente. A presença no Explorador mostra que o volume está acessível naquele momento; não é um laudo de saúde do SSD. Se houver interrupções, registre o comportamento sem insistir em gravações.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o disco alternar entre íntegro e off-line, quando o volume ficar RAW com arquivos dentro, ou quando o sistema travar durante a formatação — comportamento que costuma indicar mídia com defeito, e não configuração. Avaliação em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>.</p>
+        <EditorialReferences slug="ssd-nvme-nao-aparece-no-gerenciador-de-discos" />
       </>
     ),
   },
@@ -12516,6 +12541,12 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Depois da troca</h2>
         <p>Substituído o disco, o passo que evita a repetição do episódio é a rotina de cópia — descrita em <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">backup: como proteger seus arquivos</Link>. Sobre quando a troca compensa em relação ao equipamento, veja <Link to="/blog/quando-trocar-hd-por-ssd" className="text-accent">quando trocar o HD por SSD</Link>.</p>
+
+        <h2>Prepare a retirada da mídia sem perder a última cópia</h2>
+        <p>Se a unidade ainda está legível, faça o inventário do que é insubstituível: dados de trabalho, documentos, fotos e arquivos de aplicações. Não comece um teste longo apenas para obter um número mais preciso de setores se a leitura já falha. A memória de onde os arquivos estão não substitui uma cópia. Se os arquivos únicos estiverem na mídia instável, interrompa tentativas sucessivas e escolha uma abordagem de preservação compatível com a falha.</p>
+        <p>Uma cópia feita em unidade saudável precisa ser conferida antes de descartar a origem. Abra amostras de documentos e valide o conteúdo com o aplicativo que realmente os utiliza. Se a cópia terminou com erro, anote quais itens não foram recuperados; não trate uma pasta parcialmente preenchida como recuperação completa.</p>
+
+        <p>A decisão de substituir uma unidade deve considerar a tendência e a importância dos dados, não um único número. Uma nova mídia exige restauração conferida e um plano de cópia independente; mover o problema para outro disco não corrige a falta de backup.</p>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame antes de rodar qualquer utilitário se os arquivos não existirem em outro lugar. Serviço correspondente em <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>; avaliação do conjunto em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>.</p>
@@ -13645,8 +13676,12 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare se o equipamento desligar sozinho sob carga, se houver cheiro de queimado, se a ventoinha não girar ou se a temperatura em repouso já for alta com o ambiente fresco. Continuar usando nessas condições acelera o desgaste do componente e pode transformar um reparo simples em substituição de peça.</p>
 
+        <h2>Compare leituras do sensor correto</h2>
+        <p>Um programa pode mostrar vários sensores e temperaturas diferentes no mesmo instante. Anote qual componente e qual sensor foi lido, além do estado da máquina e da tarefa em execução. O subsistema hwmon do Linux, por exemplo, distingue entradas e limites por canal; a documentação térmica do kernel também separa zonas e pontos de atuação. Isso ilustra por que um valor isolado, sem identificar o sensor e sua referência, não permite concluir que o notebook está superaquecendo. Não altere controles de refrigeração nem proteções para obter uma medição comparável.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a limpeza não reduzir a temperatura, quando a ventoinha precisar ser substituída, quando houver suspeita de dissipador mal fixado após um reparo anterior ou quando o desligamento por calor já estiver interrompendo o trabalho. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>, e o serviço correspondente em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
+        <EditorialReferences slug="como-monitorar-temperatura-do-computador" />
       </>
     ),
   },
@@ -13843,6 +13878,9 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare se sentir cheiro de queimado, se houver estalo ao ligar, se o gabinete desligar sozinho durante o teste ou se o monitor apresentar mancha e trinca no painel. Também pare quando as verificações da tabela terminarem sem conclusão: repetir o mesmo teste não gera informação nova.</p>
 
+        <h2>Registre o momento exato em que a imagem desaparece</h2>
+        <p>Se aparece a configuração do firmware e depois o monitor perde o sinal quando o sistema carrega, o caminho de vídeo funcionou em pelo menos uma fase. Se não aparece nenhuma imagem desde ligar, a hipótese inclui inicialização incompleta, fonte, saída e monitor. Anote também se outro monitor conhecido apresenta o mesmo comportamento, mas não mude simultaneamente cabo, saída e dispositivo: cada troca deve responder uma pergunta. Essa informação evita comprar um adaptador antes de saber qual etapa falha.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando nenhuma saída de vídeo produzir imagem, quando o equipamento não completar a inicialização ou quando houver suspeita de falha em placa-mãe ou fonte. A avaliação com instrumento e peça de teste está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>; a manutenção do conjunto, em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
       </>
@@ -13908,6 +13946,11 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando parar</h2>
         <p>Pare imediatamente diante de estufamento, vazamento, cheiro forte ou aquecimento anormal com o equipamento ocioso. Pare também se o notebook desligar sozinho durante a carga: seguir testando com célula instável é risco, não diagnóstico.</p>
+
+        <h2>Separe autonomia de interrupção de carga</h2>
+        <p>Em um notebook sem sinais de dano, registre o nível inicial, se o indicador de alimentação muda ao conectar a fonte e se a carga progride durante uso leve. Um equipamento que aceita alimentação, mas mantém o nível limitado por uma política de conservação, apresenta um quadro diferente de um equipamento que alterna continuamente entre bateria e tomada. Consulte a configuração de energia do fabricante e não tente contornar um limite intencional com alterações elétricas. Se há deformação, cheiro, aquecimento anormal ou instabilidade no conector, interrompa o uso e a carga em vez de concluir esse teste.</p>
+
+        <p>Se a fonte também é utilizada em outro equipamento, só faça a comparação quando a compatibilidade estiver documentada para os modelos e conectores envolvidos. Não use carga improvisada.</p>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o conector de energia estiver solto ou com folga na placa, quando a bateria não for reconhecida mesmo com fonte comprovadamente boa ou quando houver qualquer sinal físico de dano na célula. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link> e o serviço em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>. Antes de qualquer intervenção que abra o equipamento, o critério de cópia dos dados está em <Link to="/decisoes/backup-antes-da-manutencao" className="text-accent">backup antes da manutenção</Link>.</p>
@@ -13976,6 +14019,9 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare se a cópia acusar erro de leitura repetido, se o disco de origem emitir ruído incomum ou se o sistema pedir formatação da mídia. Insistir em copiar de um disco com falha reduz a chance de recuperação posterior.</p>
 
+        <h2>Valide o trabalho real antes de entregar a máquina anterior</h2>
+        <p>Monte uma lista curta de tarefas essenciais: abrir documentos de trabalho, localizar conversas arquivadas, acessar o sistema da empresa, usar certificados e recuperar configurações autorizadas. Algumas aplicações guardam dados fora da pasta Documentos ou dependem de autenticação, licença e exportação própria. Copiar a pasta de instalação não significa migrar a aplicação. Confirme cada tarefa no destino com a conta correta e preserve uma cópia independente enquanto a validação estiver incompleta. Só apague a origem depois de autorização do responsável pelos dados e confirmação de que não há obrigação de retenção.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o computador antigo não ligar mais, quando houver erro de leitura em arquivos importantes ou quando a migração envolver sistemas de trabalho, e-mails locais e vários equipamentos. A tentativa em disco com falha está descrita em <Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">recuperação de dados em HD com defeito</Link> e o serviço em <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>. Para ambiente com equipe, o desdobramento é <Link to="/servicos/backup-para-empresas" className="text-accent">backup para empresas</Link>.</p>
       </>
@@ -14016,6 +14062,11 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>O que um teste fora do Windows consegue mostrar</h2>
         <p>Se o fabricante documentar um diagnóstico de teclado para o seu modelo, siga o teste oficial. Num menu de inicialização, só interprete as teclas que ele realmente aceita. Se o teclado interno responde ali, o resultado vale para as teclas testadas e não exclui falha intermitente. Não altere BIOS, firmware ou proteções para fazer a comparação. Em equipamento de trabalho, acione o suporte interno antes de alterar drivers ou configurações administradas.</p>
+
+        <h2>Compare entrada de texto sem expor senhas</h2>
+        <p>Em equipamento seco e estável, use um editor local vazio para testar caracteres comuns, teclas modificadoras e repetição. Não faça o teste usando uma senha verdadeira ou um campo que envia dados a um site. Compare o teclado integrado, um teclado externo e, quando aplicável, o teclado virtual do Windows. Se somente uma aplicação interpreta as teclas de forma incorreta, revise seu layout e os atalhos antes de presumir defeito de hardware. Se o resultado também falhar no teste autorizado do fabricante, registre a diferença entre as entradas e o momento em que ocorre para orientar a inspeção.</p>
+
+        <p>Uma tecla que funciona em outro aplicativo ainda pode falhar em um atalho específico; confira a combinação e o idioma atual. Se o teclado externo também falha, não conclua automaticamente que dois teclados estão quebrados: investigue software e configuração antes de comprar componentes.</p>
 
         <h2>Quando parar e o que anotar</h2>
         <p>Se houver apenas poeira visível e nenhum sinal de dano, siga a limpeza externa do fabricante. Não arranque teclas, não borrife produto no teclado e não abra o gabinete como parte do teste. Se a falha se repetir no teclado interno e o externo funcionar, anote modelo, teclas afetadas, quando começou e onde você conseguiu reproduzir. Registre se houve queda, líquido ou manutenção recente. Esse registro ajuda a decidir o que inspecionar antes de autorizar uma troca.</p>
@@ -14085,6 +14136,9 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando parar</h2>
         <p>Pare imediatamente diante de cheiro de queimado, estalo, faísca na tomada ou aquecimento anormal do cabo de força. Pare também se o equipamento passar a desligar cada vez mais rápido: insistir aumenta o risco de perda de dados e de dano a mais de um componente.</p>
+
+        <h2>O que registrar sem repetir um desligamento perigoso</h2>
+        <p>Anote se a máquina desliga ao entrar em carga, se fica indisponível até esfriar, se reinicia ou se perde energia por completo. Registre as mudanças anteriores, como instalação de componente ou troca de tomada, sem provocar várias interrupções para confirmar uma hipótese. Um desligamento abrupto pode deixar apenas o registro de que a sessão foi interrompida, sem apontar a peça responsável. Em caso de cheiro, ruído elétrico, temperatura anormal ou dados únicos ainda sem cópia, encerre os testes e preserve o equipamento. O histórico observado ajuda mais que um teste de estresse repetido.</p>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o desligamento persistir depois de eliminar temperatura, tomada e periféricos, quando houver suspeita de fonte ou placa e quando o equipamento for de trabalho e a parada estiver custando tempo. A avaliação com instrumento e peça de teste está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>; a intervenção, em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>. Antes de qualquer abertura, garanta a cópia dos arquivos conforme <Link to="/decisoes/backup-antes-da-manutencao" className="text-accent">backup antes da manutenção</Link>.</p>
@@ -14258,6 +14312,11 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare se houver cheiro de queimado, se a ventoinha parar completamente com a máquina quente, se houver marca de calor na placa ou se a abertura exigir desmontagem completa do equipamento. Ventoinha parada com temperatura alta é motivo para desligar imediatamente, não para continuar usando.</p>
 
+        <h2>Distinga rotação elevada de ruído mecânico</h2>
+        <p>Compare o contexto antes de alterar qualquer ajuste: uma ventoinha pode acelerar durante trabalho pesado e reduzir depois, enquanto uma vibração persistente pode indicar fixação, obstrução ou desgaste. Escute de fora do gabinete e registre se a intensidade acompanha a carga ou aparece já ao ligar. Não toque na hélice em movimento, não bloqueie a passagem de ar e não reduza a rotação apenas para calar o ruído. Quando a refrigeração não responde adequadamente ou a temperatura segue aumentando, desligue o equipamento e investigue a causa.</p>
+
+        <p>Depois de uma limpeza autorizada, compare com a mesma tarefa e condições semelhantes. Um ruído que desaparece não prova por si só que a máquina está refrigerando corretamente.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o ruído persistir depois da limpeza, quando a temperatura continuar alta em repouso ou quando a ventoinha precisar de substituição em notebook, onde a peça costuma ser específica do modelo. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link> e a execução em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
       </>
@@ -14324,6 +14383,9 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando parar</h2>
         <p>Pare antes de alterar configurações de provedor, de mexer em equipamento fornecido pela operadora em regime de comodato ou de trocar credenciais de conexão sem tê-las anotadas. Também pare se o roteador estiver quente demais, com luzes apagadas ou reiniciando sozinho: isso é falha de equipamento.</p>
+
+        <h2>Teste com um segundo dispositivo sem reconfigurar a rede</h2>
+        <p>Em um local onde outro aparelho normalmente enxerga o mesmo Wi-Fi, compare as listas no mesmo ponto físico. Se o segundo encontra o nome e o primeiro não, registre quais bandas e modos são suportados pelo adaptador; se nenhum encontra, confira o equipamento que anuncia a rede. Em ambiente administrado por empresa ou provedor, não restaure o roteador para testar uma hipótese: isso pode apagar configuração e interromper outros usuários. Uma rede com nome oculto exige parâmetros conhecidos e autorização, não adivinhação de credenciais. Faça uma mudança por vez e anote o resultado.</p>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a rede sumir para todos os dispositivos, quando houver necessidade de reconfigurar o equipamento do provedor ou quando o ambiente exigir cobertura planejada em mais de um ponto. O serviço correspondente é <Link to="/servicos/redes-e-wifi" className="text-accent">redes e Wi-Fi</Link>; para ambiente com equipe e vários equipamentos, o desdobramento é <Link to="/servicos/suporte-tecnico-empresarial" className="text-accent">suporte técnico empresarial</Link>.</p>

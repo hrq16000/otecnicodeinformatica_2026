@@ -187,3 +187,68 @@ for (const width of [390, 768, 1440]) {
     }
   });
 }
+
+// F3 R4: exercise the real portal, including an actual failed initial image request.
+// Do not replace the image with a mock and do not navigate to the external CTA.
+for (const width of [390, 768, 1440]) {
+  test(`F3 R4 — imagem recuperada, voltar ao topo e procedimentos — ${width}px`, async ({ page }, info) => {
+    test.skip(info.project.name !== "chromium", "Matriz explícita em Chromium");
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+
+    const primary = width < 720
+      ? "hero-640-compact-v2.avif"
+      : width < 1024 ? "hero-640.webp" : "hero-1280.webp";
+    let failures = 0;
+    await page.route(`**/fotos/home-2026/${primary}`, async (route) => {
+      failures++;
+      await route.abort("failed");
+    });
+    const response = await page.goto("/?utm_source=qa&utm_medium=e2e&utm_campaign=fila_zero_f3_r4");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const scene = page.locator("[data-hero-photo-rotation]");
+    const image = scene.locator("img");
+    await expect(image).toHaveCount(1);
+    await expect.poll(() => image.evaluate((element, failedAsset) => {
+      const img = element as HTMLImageElement;
+      return img.complete && img.naturalWidth > 0 && !img.currentSrc.endsWith(failedAsset);
+    }, primary)).toBe(true);
+    expect(failures).toBeGreaterThan(0);
+    await expect(image).toHaveAttribute("fetchpriority", "high");
+    await expect(scene.locator("source")).toHaveCount(0);
+    await expect(scene.getByRole("button")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+
+    const top = page.getByRole("button", { name: "Voltar ao topo", exact: true });
+    await expect(top).toHaveCount(0);
+    await page.evaluate(() => window.scrollTo({ top: 900, left: 0, behavior: "instant" }));
+    await expect(top).toBeVisible();
+    await top.focus();
+    await expect(top).toBeFocused();
+    await top.press("Enter");
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.getByTestId("site-header").locator('a[href="/"]')).toBeFocused();
+    await expect(top).toHaveCount(0);
+
+    const procedures = await page.goto("/procedimentos-placa?utm_source=qa&utm_medium=e2e&utm_campaign=fila_zero_f3_r4");
+    expect(procedures?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(main.locator(".anim-ready, a button, button a")).toHaveCount(0);
+    const comparison = main.getByRole("region", { name: /Comparativo Rápido/ });
+    await expect(comparison.getByRole("columnheader")).toHaveCount(4);
+    await comparison.focus();
+    await expect(comparison).toBeFocused();
+    const cardLink = main.getByRole("link", { name: "Saiba mais sobre Reflow BGA" });
+    await expect(cardLink).toHaveAttribute("href", "/procedimentos/reflow-bga-curitiba");
+    await cardLink.focus();
+    await expect(cardLink).toBeFocused();
+    await expect(main.getByRole("link", { name: "Agendar Coleta" })).toHaveAttribute("href", "/coleta-formulario");
+    await expect(main.getByRole("link", { name: "Consultar via WhatsApp" })).toHaveAttribute("data-cta-location", "procedimentos_placa_cta");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+  });
+}
