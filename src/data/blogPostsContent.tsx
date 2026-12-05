@@ -632,8 +632,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
     excerpt: "Compare acesso básico ao ChatGPT, Gemini e Copilot e opções locais sem confundir gratuidade, assinatura e consumo de API.",
     date: "2026-04-13",
-    readTime: "2 min",
+    readTime: "5 min",
     category: "Inteligência Artificial",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Gratuito pode significar uma conta com limites, um aplicativo sem assinatura ou um modelo cujos termos permitem certos usos. Nenhuma dessas modalidades assegura acesso ilimitado, todos os recursos ou uso comercial irrestrito. Use o objetivo e as regras de dados para escolher antes de criar uma conta.</p>
@@ -647,6 +648,14 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Preste atenção à diferença entre limite diário, créditos, tamanho de contexto e assinatura. A interface e a API têm cobrança separada. Em dezembro de 2026, assinaturas elegíveis de ChatGPT Pro e Business podem conceder créditos de API após vinculação e ativação; consulte a documentação para os limites e vencimento. Free e Plus não integram esse benefício. Isso não equivale a consumo ilimitado nem a crédito geral em qualquer organização. Recursos de pesquisa e arquivos podem ter regras separadas. Preços e limites mudam; este guia não replica tabelas de valores.</p>
         <h2>Revisão de uso antes de cadastrar cartão</h2>
         <p>Se houver teste temporário, confira quando termina, se há renovação e como cancelar. Não deixe tokens de API em navegador, código ou planilha; configure limites de gasto quando disponíveis. Se um recurso só existe em plano pago, não tente contornar sua restrição.</p>
+        <h2>Classifique o plano antes de comparar o resultado</h2>
+        <p>Uma conta gratuita contínua permite operar dentro de uma cota, quando o serviço oferece essa modalidade. Uma demonstração temporária só vale até a data ou consumo limite informado. Um plano freemium oferece parte dos recursos com opções pagas; algumas funções exigem assinatura ou cobrança por uso. A execução local depende de aplicativo, modelo, hardware e licenciamento e não deve ser confundida com um serviço remoto gratuito. Antes de escolher, registre se o cadastro exige meio de pagamento, qual limite interrompe a tarefa, se existe renovação e como revogar acesso.</p>
+        <h2>Compare funcionalidades com um teste realista, não uma tabela de marketing</h2>
+        <p>Use uma tarefa de escrita fictícia, como reorganizar um parágrafo, e uma tarefa de compreensão de uma referência curta que você pode verificar. Registre quantas tentativas foram necessárias, quais funções estavam de fato disponíveis na conta e se a saída pode ser revisada sem exposição de dados. Se pesquisa externa está disponível, compare cada afirmação com a página original. Se precisa anexar arquivos, teste arquivo sintético de tamanho representativo e anote o que acontece quando a cota termina. Não extrapole limites de uma conta, país ou período para outros usuários.</p>
+        <h2>Uso eventual versus rotina de trabalho</h2>
+        <p>Imagine que uma pessoa usa um assistente duas vezes por semana para revisar material autorizado, enquanto uma equipe precisa de serviço administrado com controle de contas, documentos e permissões. A demanda e o risco são diferentes. Compare se o recurso oferecido atende a ambos, sem assumir que a mesma modalidade é permitida para dados empresariais. Verifique condições de uso, política da organização e mecanismos de privacidade. Se uma função gratuita falha no momento em que a equipe precisa dela, um procedimento manual pode ser preferível a depender de várias contas pessoais.</p>
+        <h2>Se houver consumo de API, compare outra unidade</h2>
+        <p>A API pode ter débito por tokens, operações, ferramentas ou limites próprios. Um crédito promocional ou benefício de assinatura tem validade e organização associada; não é um acesso sem custo permanente. Confira as regras de saldo e o que acontece após o esgotamento. Se o objetivo é automatizar, use exemplos fictícios e limite de consumo autorizado. Este guia não é um ranking de programação nem uma receita de integração: compare categorias de acesso e só então escolha o recurso necessário.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-usar-ia-no-dia-a-dia-dicas-praticas" className="text-accent">exemplos para tarefas diárias</Link></li>
@@ -659,6 +668,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Depende de termos, licenças e política de dados da organização.</p>
         <h3>Uma API gratuita é ilimitada?</h3>
         <p>Não. Cotas e cobrança seguem planos e condições próprios.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento sob a mesma licença. Fotografia de uso de notebook; ilustra a comparação prática de ferramentas, não telas ou produtos específicos.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq" target="_blank" rel="noopener noreferrer">OpenAI — perguntas frequentes do ChatGPT Free</a></li>
@@ -1099,6 +1109,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Faça teste em posição real, com iluminação e rede típicas, antes de concluir que o equipamento atende. Confirme como localizar gravação do dia anterior e exportar um trecho autorizado. Simule perda de internet apenas onde for seguro; não confunda gravação local com visualização remota.</p>
         <h2>Segurança e privacidade</h2>
         <p>Atualize equipamentos, use credenciais únicas, contas separadas e rede adequada. O guia de hardening da Axis descreve medidas para reduzir exposição; consulte o manual do seu equipamento. Evite abertura indiscriminada de portas. Limite área filmada, retenção e usuários com acesso; verifique obrigações aplicáveis. Este guia não é oferta de instalação ou monitoramento.</p>
+        <h2>Confirme caminhos de gravação antes de comparar equipamentos</h2>
+        <p>Desenhe de onde vêm dados e energia para cada câmera e onde a gravação fica. Uma câmera IP pode comunicar por cabo ou Wi-Fi; alguns aparelhos têm armazenamento local, outros dependem do gravador ou serviço compatível. Não presuma que um NVR aceite qualquer câmera ou recurso anunciado. Teste em espaço autorizado um evento, a reprodução, a exportação e a recuperação após interrupção controlada; respeite as instruções do fabricante.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-escolher-melhor-kit-cameras-seguranca" className="text-accent">requisitos para um conjunto de câmeras</Link></li>
@@ -1181,6 +1193,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Exija atualização suportada pelo fabricante, senhas únicas, acesso restrito e conexão conforme recomendações de segurança. Durante teste de aceitação, confira cada ponto, gravação em condições típicas, acesso autorizado, falhas de conexão e forma de recuperar eventos. Registre pendências e não considere sistema aprovado antes de testar.</p>
         <h2>Privacidade pela finalidade</h2>
         <p>Evite câmeras capturando áreas privadas ou mais informações que a finalidade requer. Limite acesso e retenção e verifique obrigações de tratamento de imagens. Não divulgue material captado indiscriminadamente.</p>
+        <h2>Matriz de aceitação do kit, sem anúncio de instalação</h2>
+        <p>Para cada ponto anote finalidade, iluminação, distância, proteção contra ambiente, caminho de energia e rede, acesso permitido e retenção. Teste se a imagem atende à finalidade nos horários relevantes, se gravação e exportação funcionam e se a senha inicial foi substituída. Não trate especificação de resolução como prova de identificação em qualquer condição. Não há confirmação de venda, instalação ou monitoramento por esta página.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/diferenca-camera-wifi-dvr-qual-escolher" className="text-accent">tipos de câmera e gravador</Link></li>
@@ -1221,6 +1235,8 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>Acesso a gravações e privacidade</h2>
         <p>Defina pessoas autorizadas, uso de contas individuais, retenção e procedimento de exportação. Proteja credenciais, revise acesso remoto e mantenha equipamentos atualizados de acordo com o fabricante. A finalidade da gravação e o acesso devem ser proporcionais e compatíveis com direitos das pessoas filmadas. Não publique vídeos de terceiros sem avaliação e autorização pertinente.</p>
         <p>Este artigo explica contratos e funcionamento técnico; não afirma que a OTI disponibiliza monitoramento, central, vigilância ou equipes 24 horas.</p>
+        <h2>Exemplo de falha que o contrato deve distinguir</h2>
+        <p>Uma interrupção de rede pode impedir alerta remoto sem interromper a gravação local, se houver armazenamento e energia compatíveis. Já perda de energia pode impedir ambos. Mesmo num contrato com operador humano, a resposta depende do escopo e protocolo documentados. Confirme o histórico de eventos e quem deve ser avisado, sem pressupor central, vigilância ou cobertura pela OTI.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-escolher-melhor-kit-cameras-seguranca" className="text-accent">teste de aceitação de sistema</Link></li>
@@ -5754,6 +5770,10 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Antes de publicar, confira a proveniência, possíveis logos, conteúdo enganoso e direitos de imagem. Não gere ou compartilhe imagens íntimas sem consentimento nem simule pessoas reais para induzir engano. A revisão da saída é responsabilidade de quem a utiliza.</p>
         <h2>Registro reprodutível</h2>
         <p>Guarde modelo e versão, licença consultada, configuração e propósito da imagem. Separe imagem de referência e resultado. Caso pretenda produzir uma capa editorial factual, opte por material real licenciado ou próprio quando a política editorial exigir, em vez de representar uma experiência que não ocorreu.</p>
+        <h2>Comece por um teste que você pode reproduzir</h2>
+        <p>Selecione uma versão específica e leia a ficha antes de baixar. Use um briefing sintético sem material privado, anote modelo, versão da interface, resolução, seed quando disponível e parâmetros. Gere uma pequena amostra com a mesma configuração; mude apenas a composição e observe se a mudança é consistente. Se o modelo não cabe na memória anunciada ou o sistema fica instável, reduza a exigência prevista pela interface ou encerre o teste, em vez de alterar limites térmicos ou executar instalador desconhecido.</p>
+        <h2>A licença depende também do uso pretendido</h2>
+        <p>A página oficial da Stability AI relaciona modelos abrangidos pela modalidade Community e apresenta Enterprise para hipóteses como provedores de API ou empresas acima de sua faixa de receita. Confira as condições exatas e o modelo selecionado; um peso publicado por outra pessoa ou uma adaptação pode ter termos adicionais. Não transforme rótulo “free” em autorização universal de revenda, hospedagem ou redistribuição. Guarde a versão da licença consultada e confirme se imagens de referência têm direitos compatíveis.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-rodar-ia-localmente-no-pc" className="text-accent">requisitos para trabalhar com modelos locais</Link></li>
@@ -5850,6 +5870,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Imagem, dados e distribuição</h2>
         <p>Escolha imagens com direitos compatíveis e registre autor, fonte, licença e modificações. Imagens sintéticas não comprovam instalação nem serviço. Não envie fotos de clientes ou documentos privados ao modelo sem autorização. Confira que cada link leva à fonte pretendida e que descrições alternativas refletem o conteúdo visual.</p>
         <p>Antes de publicar, verifique coerência de título, introdução, FAQ, metadados e texto. Não transforme texto repetido em várias páginas que disputam a mesma dúvida. Mantenha registro da revisão e só distribua após aprovação humana; uma sugestão editorial não autoriza publicação.</p>
+        <h2>Exemplo de ficha editorial antes de escrever</h2>
+        <p>Use três campos: afirmação proposta, referência conferida e responsável por aceitar. Um rascunho fictício informa que determinado aplicativo está incluído numa assinatura; a referência deve sustentar exatamente aquele plano e país, não apenas mencionar o aplicativo. Se não houver informação suficiente, reformule como condição a confirmar. A revisão da linguagem pode ser automatizada como sugestão, mas o fato, a autorização de imagens e a decisão de publicação continuam separados.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">pedidos específicos e verificáveis</Link></li>

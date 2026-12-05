@@ -647,11 +647,11 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           sustentam a operação. Quanto menos conhecimento ficar preso na cabeça de uma pessoa, melhor.
         </p>
 
-        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/office-365-guia-completo-empresas" className="text-accent">planejamento de contas, licenças e migração Microsoft 365</Link>.</p>
-        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/automatizar-tarefas-com-ia-n8n-make" className="text-accent">piloto de automação com revisão e contingência</Link>.</p>
-        <p>Se o inventário inclui IA, defina responsável e teste em <Link to="/blog/ia-para-pequenas-empresas-como-comecar" className="text-accent">piloto de IA para pequenas empresas</Link>.</p>
-        <p>Antes de renovar ferramentas de escritório, confira <Link to="/blog/office-365-vs-office-tradicional" className="text-accent">assinatura versus compra única do Office</Link>.</p>
-        <p>Para a configuração de uma caixa postal já autorizada, use <Link to="/blog/configurar-email-outlook-office-365" className="text-accent">diagnóstico do Outlook e Microsoft 365</Link>.</p>
+        <p>Para uma necessidade específica, consulte o guia de <a href="/blog/office-365-guia-completo-empresas" className="text-accent">planejamento de contas, licenças e migração Microsoft 365</a>.</p>
+        <p>Para uma necessidade específica, consulte o guia de <a href="/blog/automatizar-tarefas-com-ia-n8n-make" className="text-accent">piloto de automação com revisão e contingência</a>.</p>
+        <p>Se o inventário inclui IA, defina responsável e teste em <a href="/blog/ia-para-pequenas-empresas-como-comecar" className="text-accent">piloto de IA para pequenas empresas</a>.</p>
+        <p>Antes de renovar ferramentas de escritório, confira <a href="/blog/office-365-vs-office-tradicional" className="text-accent">assinatura versus compra única do Office</a>.</p>
+        <p>Para a configuração de uma caixa postal já autorizada, use <a href="/blog/configurar-email-outlook-office-365" className="text-accent">diagnóstico do Outlook e Microsoft 365</a>.</p>
         <EditorialReferences slug="organizacao-de-ti-para-pequenos-escritorios" />
       </>
     ),
@@ -3037,9 +3037,9 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           “workstation” sozinho não garante desempenho nem adequação.
         </p>
 
-        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/como-rodar-ia-localmente-no-pc" className="text-accent">teste de execução de IA local antes de dimensionar a estação</Link>.</p>
-        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/como-treinar-ia-customizada-fine-tuning" className="text-accent">decisão entre adaptação de modelos e recuperação de documentos</Link>.</p>
-        <p>Para cargas de programação, diferencie escolha de hardware da escolha de <Link to="/blog/melhores-ias-para-programacao-2026" className="text-accent">assistente de código e seus testes</Link>.</p>
+        <p>Para uma necessidade específica, consulte o guia de <a href="/blog/como-rodar-ia-localmente-no-pc" className="text-accent">teste de execução de IA local antes de dimensionar a estação</a>.</p>
+        <p>Para uma necessidade específica, consulte o guia de <a href="/blog/como-treinar-ia-customizada-fine-tuning" className="text-accent">decisão entre adaptação de modelos e recuperação de documentos</a>.</p>
+        <p>Para cargas de programação, diferencie escolha de hardware da escolha de <a href="/blog/melhores-ias-para-programacao-2026" className="text-accent">assistente de código e seus testes</a>.</p>
         <EditorialReferences slug="como-escolher-uma-workstation" />
       </>
     ),
@@ -5215,7 +5215,7 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           mas não idênticas.
         </p>
 
-        <p>Para compreender as aplicações de IA em computação, compare <Link to="/blog/diferenca-llm-machine-learning-deep-learning" className="text-accent">machine learning, deep learning e LLM</Link>.</p>
+        <p>Para compreender as aplicações de IA em computação, compare <a href="/blog/diferenca-llm-machine-learning-deep-learning" className="text-accent">machine learning, deep learning e LLM</a>.</p>
         <EditorialReferences slug="o-que-e-informatica" />
       </>
     ),
@@ -8550,7 +8550,8 @@ net start spooler`}</code></pre>
         <h2>Resumo final</h2>
         <p><strong>Informática básica é autonomia digital.</strong> O núcleo é saber usar sistema, arquivos, internet, e-mail, documentos, planilhas, nuvem e segurança. A melhor forma de aprender é praticar tarefas reais e entender o motivo de cada ação, não decorar cliques.</p>
 
-        <p>Ao usar um assistente de IA para estudar ou revisar um documento, especifique a tarefa e a verificação como explicado em <Link to="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">prompts eficazes com critérios de aceitação</Link>.</p>
+        <p>Ao usar um assistente de IA para estudar ou revisar um documento, especifique a tarefa e a verificação como explicado em <a href="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">prompts eficazes com critérios de aceitação</a>.</p>
+        <p>Ao escolher um aplicativo de assistência, compare as condições de acesso em <a href="/blog/melhores-ferramentas-ia-gratuitas-2026" className="text-accent">ferramentas de IA gratuitas e seus limites</a>.</p>
         <EditorialReferences slug="informatica-basica" />
       </>
     ),
