@@ -189,6 +189,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Windows 11 em PC antigo: como verificar compatibilidade antes de instalar",
+        to: "/blog/como-instalar-windows-11-pc-antigo",
+        contexto: "Descubra se seu PC antigo pode receber Windows 11 por um caminho suportado, como avaliar TPM, processador, UEFI e as alternativas quando não atende aos requisitos.",
+      },
+      {
         rotulo: "Plano técnico de migração ao Windows 11",
         to: "/blog/windows-11-vale-a-pena-atualizar",
         contexto: "A migração depende de suporte, compatibilidade, aplicações, backup testado e possibilidade de retorno.",
@@ -292,6 +297,16 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Como montar um PC do zero: sequência, compatibilidade e primeiro boot",
+        to: "/blog/como-montar-pc-do-zero-guia-completo",
+        contexto: "Guia de montagem física de desktop: preparação da bancada, placa-mãe, processador, memória, armazenamento, alimentação, refrigeração e validação do primeiro POST.",
+      },
+      {
+        rotulo: "Overclock de CPU: compatibilidade, ganhos possíveis e riscos antes de alterar frequência",
+        to: "/blog/como-fazer-overclock-cpu-com-seguranca",
+        contexto: "Entenda quando overclock de CPU é suportado, o que medir primeiro, como interpretar temperatura e estabilidade e por que não existe ajuste universal de tensão.",
+      },
       {
         rotulo: "Fone não reconhecido no PC",
         to: "/blog/fone-de-ouvido-nao-e-reconhecido-no-pc",
@@ -482,6 +497,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Phishing: como reconhecer mensagens falsas e proteger contas",
+        to: "/blog/phishing-como-identificar-golpes",
+        contexto: "Aprenda a verificar links e remetentes sem abrir mensagens suspeitas e saiba o que fazer após clicar, informar senha ou instalar um arquivo.",
+      },
+      {
         rotulo: "Permissões de câmera no Windows",
         to: "/blog/permissoes-de-camera-no-windows",
         contexto: "A câmera depende de camadas de autorização; liberar acesso indiscriminadamente não é diagnóstico.",
@@ -570,6 +590,7 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      { rotulo: "Como configurar backup automatizado e testar a restauração", to: "/blog/como-configurar-backup-automatizado", contexto: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões." },
       {
         rotulo: "Dual boot Ubuntu e Windows",
         to: "/blog/como-instalar-linux-dual-boot-windows",
@@ -667,6 +688,21 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Manutenção preventiva de computador: rotina segura para desktop",
+        to: "/blog/manutencao-preventiva-computador-guia",
+        contexto: "Checklist de manutenção preventiva de PC de mesa: ventilação, conexões, armazenamento, atualizações, registro de sintomas e limites da limpeza doméstica.",
+      },
+      {
+        rotulo: "Como cuidar do notebook no dia a dia: bateria, transporte e ventilação",
+        to: "/blog/dicas-manter-notebook-funcionando-bem",
+        contexto: "Rotina prática para preservar notebook, tela, bateria, conectores e ventilação, com sinais que exigem interromper o uso e procurar assistência.",
+      },
+      {
+        rotulo: "Manutenção de impressora jato de tinta e laser: o que pode verificar com segurança",
+        to: "/blog/como-fazer-manutencao-impressora",
+        contexto: "Aprenda a identificar falhas de alimentação de papel, manchas, linhas e qualidade de impressão, distinguindo cuidados em impressoras jato de tinta e laser.",
+      },
       {
         rotulo: "Computador esquentando",
         to: "/problemas/computador-esquentando",
@@ -863,6 +899,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Como planejar um PC gamer em 2026: escolha de componentes sem gargalo presumido",
+        to: "/blog/como-montar-pc-gamer-2026",
+        contexto: "Planeje o PC gamer pela resolução, jogos, taxa de quadros, compatibilidade de peças, consumo e margem de expansão, sem configuração universal nem preços inventados.",
+      },
       {
         rotulo: "Trocar o componente ou reparar",
         to: "/decisoes/trocar-componente-ou-reparar",

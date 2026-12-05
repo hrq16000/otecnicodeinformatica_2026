@@ -1575,6 +1575,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer" target="_blank" rel="noopener noreferrer">Dell — manutenção geral do computador</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/manutencao-de-notebook" className="text-accent">manutenção de notebooks</Link> para conhecer o escopo do atendimento.</p>
+        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -2176,6 +2177,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — como melhorar o desempenho do PC</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computadores</Link> para conhecer o escopo do atendimento.</p>
+        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -2355,6 +2357,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025" target="_blank" rel="noopener noreferrer">Microsoft — fim do suporte ao Windows 10</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/formatacao" className="text-accent">formatação e instalação de sistemas</Link> para conhecer o escopo do atendimento.</p>
+        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -2765,6 +2768,16 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Quando houver dados ou transações financeiras envolvidos, contate diretamente a instituição pelos canais conhecidos. Não envie senhas, códigos ou chaves de recuperação a terceiros.</p>
         <h2>Proteção após o incidente</h2>
         <p>Revise <Link to="/blog/como-configurar-2fa-em-tudo" className="text-accent">autenticação em dois fatores</Link> e proteja cópias seguindo o <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">guia de backup</Link>. Caso apareçam arquivos criptografados ou pedidos de resgate, consulte o guia de <Link to="/blog/ransomware-como-proteger-empresa" className="text-accent">prevenção e resposta a ransomware</Link>.</p>
+        <h2>Um roteiro de verificação para mensagens que parecem legítimas</h2>
+        <p>Comece separando o contexto da mensagem da identidade real de quem a enviou. Se uma cobrança parece combinar com uma compra recente, confira o histórico da compra no aplicativo em que você fez o pedido. Se alguém afirma ser do suporte da empresa, procure o contato no diretório interno já conhecido e pergunte se houve chamado aberto. Se um colega diz que mudou de telefone e pede dinheiro, confirme em outro meio que já usava com ele. A verificação não deve depender de nenhum telefone, endereço ou código fornecido na própria mensagem suspeita.</p>
+        <p>Um endereço de remetente parecido com o verdadeiro não elimina a necessidade de confirmação. O endereço pode ter caracteres semelhantes, subdomínios enganosos ou até pertencer a uma conta real comprometida. O cadeado do navegador também não prova a identidade da empresa representada: ele informa que existe uma conexão protegida com aquele endereço, não que o conteúdo ou a solicitação sejam legítimos. Se a página exige a senha de um serviço no qual você já estava autenticado, interrompa e reinicie a navegação pelo aplicativo oficial.</p>
+        <h2>Exemplos práticos para casa e pequenas empresas</h2>
+        <p>Uma mensagem de entrega pode pedir uma taxa para liberar um pacote. Antes de pagar, consulte o pedido e o rastreamento pelo canal onde a compra foi realizada. Uma mensagem de banco pode pedir confirmação de uma operação; em vez de responder, abra o aplicativo bancário conhecido e confira as notificações. Em uma empresa, uma solicitação de alteração de dados bancários de fornecedor deve seguir a rotina de aprovação com confirmação independente, mesmo quando o nome, o valor e o assunto parecem coerentes com uma negociação em andamento.</p>
+        <p>Quando houver risco de pagamento indevido, registre apenas as informações necessárias para identificar a transação e contate a instituição responsável. Não encaminhe mensagens com dados pessoais para grupos públicos. A equipe autorizada pode analisar o cabeçalho original do email, sem precisar clicar no endereço incluído. Em ambiente corporativo, não apague evidências antes de consultar a política de incidentes, pois o horário, remetente e ações realizadas ajudam a delimitar o evento.</p>
+        <h2>Como organizar a recuperação da conta</h2>
+        <p>Priorize o email principal quando ele controla a recuperação de outras contas. Revise endereços alternativos, números de telefone, regras de encaminhamento, aplicativos autorizados e sessões existentes. Se uma credencial foi reutilizada, altere também as demais contas afetadas, utilizando senhas diferentes. Se a conta pertence à empresa, solicite ao administrador a revogação de sessões e a avaliação dos acessos. Não tente instalar ferramentas enviadas por telefone ou chat como condição para recuperar o acesso.</p>
+        <p>Quando o serviço oferecer autenticação resistente a phishing, como chaves de segurança ou passkeys compatíveis, considere essa opção de acordo com a política e os dispositivos usados. Métodos adicionais baseados em códigos ainda podem ser úteis, mas não compartilhe códigos nem aprove solicitações que você não iniciou. Teste o mecanismo de recuperação em situação normal e mantenha os meios alternativos em local seguro. A proteção de uma conta não substitui a avaliação do dispositivo se houve instalação de arquivo suspeito.</p>
+        <p>Para criar uma rotina de verificação aplicável a outros incidentes, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Uma mensagem com erros de português sempre é phishing?</h3>
         <p>Não. Erros são apenas um sinal possível. Mensagens falsas também podem ser escritas corretamente.</p>
@@ -3910,6 +3923,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://www.dell.com/support/kbdoc/en-kz/000137973/safety-precautions-when-working-with-electrical-equipment" target="_blank" rel="noopener noreferrer">Dell — segurança elétrica e descarga eletrostática</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/montagem-de-pc" className="text-accent">montagem de PCs</Link> para conhecer o escopo do atendimento.</p>
+        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -3978,6 +3992,15 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <h2>4. Evite exclusões automáticas e valide o resultado</h2>
         <p>Uma tarefa de espelhamento com exclusão pode apagar no destino um arquivo que foi removido da origem por engano. Evite opções destrutivas como Robocopy com /MIR em um destino que contém a única cópia restante. Registre data, arquivo restaurado, destino e resultado; em caso de falha, investigue o espaço, a conexão e as permissões antes de alterar arquivos.</p>
         <p>Leia o <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">procedimento de teste de restauração</Link> e compare <Link to="/blog/backup-nuvem-empresas-qual-escolher" className="text-accent">backup em nuvem e sincronização</Link>.</p>
+        <h2>5. Transforme a frequência em uma rotina que pode ser auditada</h2>
+        <p>Para definir o intervalo, imagine que o computador deixe de funcionar agora. Liste quais arquivos foram alterados desde a última cópia e quanto tempo seria necessário para reconstruí-los. Uma pasta de modelos que muda uma vez por mês pode ter rotina diferente de documentos de faturamento produzidos diariamente. Defina a janela da tarefa, a pessoa responsável por verificar falhas e a forma de acessar a cópia quando o equipamento principal não estiver disponível.</p>
+        <p>Registre também quais arquivos ficam fora do escopo. Um programa de gestão pode armazenar informações em banco de dados, não na pasta de documentos; copiar arquivos abertos diretamente pode não produzir uma cópia consistente. Consulte o procedimento de exportação ou backup do fabricante do aplicativo, confirme as credenciais necessárias e mantenha a chave de recuperação separadamente. Se o programa não oferece um procedimento documentado, não improvise uma cópia dos arquivos internos em produção.</p>
+        <h2>6. Controle versões, espaço e alertas</h2>
+        <p>Calcule o espaço com base no tamanho dos dados e no volume de alterações, não apenas na capacidade do disco de origem. Observe durante as primeiras execuções quanto o destino cresce. Se a política prevê remoção de versões antigas, verifique quais serão eliminadas e quando. Ao trocar a unidade de destino, mantenha a cópia antiga até confirmar que a nova contém o conjunto esperado. Uma rotina automatizada não deve depender de excluir a última versão utilizável para liberar espaço.</p>
+        <p>Em uma empresa, dê à pessoa responsável um meio de saber quando a execução foi interrompida, quando o destino ficou indisponível ou quando a retenção está prestes a vencer. Use a interface ou registros da ferramenta que realmente utiliza; não considere a ausência de mensagem como sucesso. Proteja a conta de administração da ferramenta por acesso separado da conta cotidiana, sempre que possível. Guarde informações de recuperação e acesso em local autorizado, sem incluir senhas em planilhas compartilhadas.</p>
+        <h2>7. Exemplo de uma rotina doméstica ou de pequeno escritório</h2>
+        <p>Escolha uma pasta de teste com três arquivos sem informação pessoal. Copie automaticamente para um destino independente, altere um dos arquivos e aguarde a próxima execução. Em seguida, restaure as duas versões para pastas diferentes e abra cada uma. Desconecte o destino de teste apenas quando a ferramenta estiver ociosa e confira o que ela informa na próxima tentativa. Reconecte, execute novamente e registre o horário, o resultado e a versão recuperada. Esse exercício verifica a rotina sem colocar dados reais em risco.</p>
+        <p>O catálogo de procedimentos no <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link> ajuda a separar backup, recuperação de dados e manutenção preventiva. Não inicie restaurações sobre os originais apenas para testar a sua configuração.</p>
         <h2>Perguntas frequentes</h2>
         <h3>Uma tarefa com status de sucesso garante que a cópia serve?</h3>
         <p>Não. Restaure uma amostra para outro local e abra os arquivos. Confira se a versão corresponde à data desejada.</p>
@@ -4316,6 +4339,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://support.hp.com/br-pt/document/ish_14746154-14746200-16?fallbackLocale=us-en&amp;validated=true" target="_blank" rel="noopener noreferrer">HP — impressora não imprime e recursos de diagnóstico</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/conserto-impressora-curitiba" className="text-accent">atendimento para impressoras mediante avaliação</Link> para conhecer o escopo do atendimento.</p>
+        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -5446,6 +5470,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://www.intel.com/content/www/us/en/support/articles/000094219/processors.html" target="_blank" rel="noopener noreferrer">Intel — efeitos de alteração de frequência ou tensão e garantia</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/upgrade-ssd-ram" className="text-accent">avaliação de hardware e upgrades</Link> para conhecer o escopo do atendimento.</p>
+        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },
@@ -5491,6 +5516,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-prebuilt-gaming-pc.html" target="_blank" rel="noopener noreferrer">Intel — critérios para computador gamer pré-montado</a></li>
         </ul>
         <p>Se a verificação exigir intervenção técnica, consulte <Link to="/servicos/montagem-de-pc" className="text-accent">montagem de computadores, inclusive gamer</Link> para conhecer o escopo do atendimento.</p>
+        <p>Para relacionar o procedimento a outros diagnósticos e decisões, consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>.</p>
       </>
     ),
   },

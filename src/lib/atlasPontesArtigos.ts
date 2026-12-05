@@ -21,6 +21,83 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "como-configurar-backup-automatizado": {
+    temaId: "dados-backup",
+    porQue: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",
+    proximoPasso: { rotulo: "Teste de restauração de backup", to: "/blog/como-testar-restauracao-de-backup", contexto: "Verifique se as cópias permitem restaurar os arquivos." },
+  },
+  "como-fazer-manutencao-impressora": {
+    temaId: "manutencao-preventiva",
+    porQue: "Aprenda a identificar falhas de alimentação de papel, manchas, linhas e qualidade de impressão, distinguindo cuidados em impressoras jato de tinta e laser.",
+    proximoPasso: {
+      rotulo: "como instalar impressora windows passo a passo",
+      to: "/blog/como-instalar-impressora-windows-passo-a-passo",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
+  "como-fazer-overclock-cpu-com-seguranca": {
+    temaId: "hardware-upgrades",
+    porQue: "Entenda quando overclock de CPU é suportado, o que medir primeiro, como interpretar temperatura e estabilidade e por que não existe ajuste universal de tensão.",
+    proximoPasso: {
+      rotulo: "como monitorar temperatura do computador",
+      to: "/blog/como-monitorar-temperatura-do-computador",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
+  "como-instalar-windows-11-pc-antigo": {
+    temaId: "windows-inicializacao",
+    porQue: "Descubra se seu PC antigo pode receber Windows 11 por um caminho suportado, como avaliar TPM, processador, UEFI e as alternativas quando não atende aos requisitos.",
+    proximoPasso: {
+      rotulo: "como instalar windows 11 do zero",
+      to: "/blog/como-instalar-windows-11-do-zero",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
+  "como-montar-pc-do-zero-guia-completo": {
+    temaId: "hardware-upgrades",
+    porQue: "Guia de montagem física de desktop: preparação da bancada, placa-mãe, processador, memória, armazenamento, alimentação, refrigeração e validação do primeiro POST.",
+    proximoPasso: {
+      rotulo: "como fazer upgrade ssd nvme",
+      to: "/blog/como-fazer-upgrade-ssd-nvme",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
+  "como-montar-pc-gamer-2026": {
+    temaId: "decisoes-compra-reparo",
+    porQue: "Planeje o PC gamer pela resolução, jogos, taxa de quadros, compatibilidade de peças, consumo e margem de expansão, sem configuração universal nem preços inventados.",
+    proximoPasso: {
+      rotulo: "como fazer upgrade ssd nvme",
+      to: "/blog/como-fazer-upgrade-ssd-nvme",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
+  "dicas-manter-notebook-funcionando-bem": {
+    temaId: "manutencao-preventiva",
+    porQue: "Rotina prática para preservar notebook, tela, bateria, conectores e ventilação, com sinais que exigem interromper o uso e procurar assistência.",
+    proximoPasso: {
+      rotulo: "como monitorar temperatura do computador",
+      to: "/blog/como-monitorar-temperatura-do-computador",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
+  "manutencao-preventiva-computador-guia": {
+    temaId: "manutencao-preventiva",
+    porQue: "Checklist de manutenção preventiva de PC de mesa: ventilação, conexões, armazenamento, atualizações, registro de sintomas e limites da limpeza doméstica.",
+    proximoPasso: {
+      rotulo: "como monitorar temperatura do computador",
+      to: "/blog/como-monitorar-temperatura-do-computador",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
+  "phishing-como-identificar-golpes": {
+    temaId: "seguranca-privacidade",
+    porQue: "Aprenda a verificar links e remetentes sem abrir mensagens suspeitas e saiba o que fazer após clicar, informar senha ou instalar um arquivo.",
+    proximoPasso: {
+      rotulo: "como configurar 2fa em tudo",
+      to: "/blog/como-configurar-2fa-em-tudo",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
   "como-criar-script-bash-iniciantes": {
     temaId: "fundamentos",
     porQue: "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",
