@@ -10,6 +10,22 @@ type EditorialPillar = { to: string; label: string };
  * explícita antes do CTA e espelha o pilar aprovado na onda de publicação.
  */
 const EDITORIAL_PILLARS: Record<string, EditorialPillar> = {
+  "linux-vs-windows-diferencas-qual-escolher": {
+    to: "/servicos/formatacao",
+    label: "Formatação e instalação de sistemas"
+  },
+  "distribuicoes-linux-qual-melhor-para-voce": {
+    to: "/servicos/formatacao",
+    label: "Formatação e instalação de sistemas"
+  },
+  "linux-para-pc-antigo-leve-rapido": {
+    to: "/servicos/upgrade-ssd-ram",
+    label: "Avaliação de capacidade"
+  },
+  "como-criar-conta-usuario-windows-criancas": {
+    to: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+    label: "Configuração do Windows por conta"
+  },
   "como-fazer-manutencao-nobreak": {
     to: "/servicos/manutencao-de-computador",
     label: "Manutenção de computadores"

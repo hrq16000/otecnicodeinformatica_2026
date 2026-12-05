@@ -13,6 +13,38 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    slug: "linux-vs-windows-diferencas-qual-escolher",
+    title: "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
+    excerpt: "Compare distribuições Linux e Windows pela organização do sistema, instalação de programas, permissões, atualizações, suporte e compatibilidade; entenda quando WSL é suficiente.",
+    date: "2026-04-13",
+    category: "Linux",
+    readTime: "6 min"
+  },
+  {
+    slug: "distribuicoes-linux-qual-melhor-para-voce",
+    title: "Distribuições Linux: como escolher pelo suporte, desktop e manutenção",
+    excerpt: "Compare Ubuntu, Mint, Debian, Fedora e Arch por ciclo de suporte, ambiente gráfico, pacotes e perfil de manutenção, sem ranking universal.",
+    date: "2026-04-13",
+    category: "Linux",
+    readTime: "6 min"
+  },
+  {
+    slug: "linux-para-pc-antigo-leve-rapido",
+    title: "Linux para PC antigo: teste de viabilidade antes de instalar",
+    excerpt: "Descubra se um computador antigo pode usar Linux com segurança: arquitetura, suporte, saúde do disco, sessão live, memória e tarefas reais.",
+    date: "2026-04-13",
+    category: "Linux",
+    readTime: "6 min"
+  },
+  {
+    slug: "como-criar-conta-usuario-windows-criancas",
+    title: "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
+    excerpt: "Separe contas de criança e responsável, configure a família Microsoft, teste limites de tempo e filtros e entenda as limitações do controle parental.",
+    date: "2026-04-29",
+    category: "Tutoriais Domésticos",
+    readTime: "6 min"
+  },
+  {
     title: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
     excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir o gabinete, mesmo fora da tomada.",
     date: "2026-04-13",

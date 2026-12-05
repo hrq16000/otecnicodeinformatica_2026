@@ -21,6 +21,42 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "linux-vs-windows-diferencas-qual-escolher": {
+    temaId: "fundamentos",
+    porQue: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração.",
+    proximoPasso: {
+      rotulo: "Decisão de migração Windows para Linux",
+      to: "/blog/trocar-windows-por-linux-vale-a-pena",
+      contexto: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
+    }
+  },
+  "distribuicoes-linux-qual-melhor-para-voce": {
+    temaId: "fundamentos",
+    porQue: "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo.",
+    proximoPasso: {
+      rotulo: "Comparação operacional Linux e Windows",
+      to: "/blog/linux-vs-windows-diferencas-qual-escolher",
+      contexto: "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
+    }
+  },
+  "linux-para-pc-antigo-leve-rapido": {
+    temaId: "hardware-upgrades",
+    porQue: "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking.",
+    proximoPasso: {
+      rotulo: "Escolha de distribuição",
+      to: "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      contexto: "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
+    }
+  },
+  "como-criar-conta-usuario-windows-criancas": {
+    temaId: "fundamentos",
+    porQue: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral.",
+    proximoPasso: {
+      rotulo: "Personalização individual do Windows",
+      to: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+      contexto: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
+    }
+  },
   "como-fazer-manutencao-nobreak": {
     temaId: "manutencao-preventiva",
     porQue: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento.",

@@ -58,6 +58,12 @@ export interface ArticleSourceManifest {
 // Domínios permitidos para fontes primárias/oficiais. Qualquer URL fora
 // desta lista é rejeitada pelo gate a menos que reclassificada.
 export const ALLOWED_SOURCE_HOSTS = [
+  "linuxmint-installation-guide.readthedocs.io",
+  "www.debian.org",
+  "wiki.archlinux.org",
+  "www.fedoraproject.org",
+  "xubuntu.org",
+  "lubuntu.me",
   "docs.github.com",
   "stability.ai",
   "grok.com",
@@ -141,6 +147,292 @@ export const ALLOWED_SOURCE_HOSTS = [
 // FONTES CONSULTADAS (URLs confirmadas em 2026-07-12).
 // ─────────────────────────────────────────────────────────────
 export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
+  "r8-f2-linux-vs-windows-diferencas-qual-escolher-1": {
+    id: "r8-f2-linux-vs-windows-diferencas-qual-escolher-1",
+    publisher: "Microsoft",
+    title: "WSL e integração com Windows",
+    url: "https://learn.microsoft.com/pt-br/windows/wsl/about",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Limites e uso de ferramentas Linux no Windows"
+    ]
+  },
+  "r8-f2-linux-vs-windows-diferencas-qual-escolher-2": {
+    id: "r8-f2-linux-vs-windows-diferencas-qual-escolher-2",
+    publisher: "Microsoft",
+    title: "Opções de distribuição de aplicativos Windows",
+    url: "https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/choose-distribution-path",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Instalação por mecanismos diferentes"
+    ]
+  },
+  "r8-f2-linux-vs-windows-diferencas-qual-escolher-3": {
+    id: "r8-f2-linux-vs-windows-diferencas-qual-escolher-3",
+    publisher: "Canonical",
+    title: "Ciclo de versões Ubuntu",
+    url: "https://ubuntu.com/about/release-cycle",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Suporte LTS e versões intermediárias"
+    ]
+  },
+  "r8-f2-linux-vs-windows-diferencas-qual-escolher-4": {
+    id: "r8-f2-linux-vs-windows-diferencas-qual-escolher-4",
+    publisher: "Canonical",
+    title: "Risco de pacotes DEB de fontes externas",
+    url: "https://documentation.ubuntu.com/security/common-mistakes/deb-download-archive/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Integridade e origem de pacotes"
+    ]
+  },
+  "r8-f2-ubuntu-packages": {
+    id: "r8-f2-ubuntu-packages",
+    title: "Ubuntu — pacotes snap e deb",
+    publisher: "Canonical",
+    url: "https://ubuntu.com/desktop/docs/en/26.04/explanation/snap-and-deb-packages/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Formas de instalação, repositórios e atualizações no Ubuntu."
+    ]
+  },
+  "r8-f2-distribuicoes-linux-qual-melhor-para-voce-1": {
+    id: "r8-f2-distribuicoes-linux-qual-melhor-para-voce-1",
+    publisher: "Canonical",
+    title: "Ciclo de lançamento e suporte Ubuntu",
+    url: "https://ubuntu.com/about/release-cycle",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "LTS, intermediárias e cobertura"
+    ]
+  },
+  "r8-f2-distribuicoes-linux-qual-melhor-para-voce-2": {
+    id: "r8-f2-distribuicoes-linux-qual-melhor-para-voce-2",
+    publisher: "Linux Mint",
+    title: "Escolher a edição",
+    url: "https://linuxmint-installation-guide.readthedocs.io/en/latest/choose.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Cinnamon, MATE, Xfce"
+    ]
+  },
+  "r8-f2-distribuicoes-linux-qual-melhor-para-voce-3": {
+    id: "r8-f2-distribuicoes-linux-qual-melhor-para-voce-3",
+    publisher: "Debian",
+    title: "Releases Debian",
+    url: "https://www.debian.org/releases/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Stable e demais ramos"
+    ]
+  },
+  "r8-f2-distribuicoes-linux-qual-melhor-para-voce-4": {
+    id: "r8-f2-distribuicoes-linux-qual-melhor-para-voce-4",
+    publisher: "Arch Linux",
+    title: "Descrição da distribuição",
+    url: "https://wiki.archlinux.org/title/Arch_Linux",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Modelo rolling release"
+    ]
+  },
+  "r8-f2-distribuicoes-linux-qual-melhor-para-voce-5": {
+    id: "r8-f2-distribuicoes-linux-qual-melhor-para-voce-5",
+    publisher: "Arch Linux",
+    title: "Manutenção do sistema",
+    url: "https://wiki.archlinux.org/title/partial_upgrade",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Atualizações parciais não suportadas"
+    ]
+  },
+  "r8-f2-distribuicoes-linux-qual-melhor-para-voce-6": {
+    id: "r8-f2-distribuicoes-linux-qual-melhor-para-voce-6",
+    publisher: "Fedora Project",
+    title: "Fedora Workstation — ciclo de manutenção e desktop",
+    url: "https://www.fedoraproject.org/workstation/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "GNOME e manutenção aproximada de 13 meses por versão"
+    ]
+  },
+  "r8-f2-linux-para-pc-antigo-leve-rapido-1": {
+    id: "r8-f2-linux-para-pc-antigo-leve-rapido-1",
+    publisher: "Xubuntu",
+    title: "Download e requisitos do Xubuntu",
+    url: "https://xubuntu.org/download/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Arquitetura e requisitos de download"
+    ]
+  },
+  "r8-f2-linux-para-pc-antigo-leve-rapido-2": {
+    id: "r8-f2-linux-para-pc-antigo-leve-rapido-2",
+    publisher: "Xubuntu",
+    title: "Calendário das versões",
+    url: "https://xubuntu.org/releases/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Datas de suporte por release"
+    ]
+  },
+  "r8-f2-linux-para-pc-antigo-leve-rapido-3": {
+    id: "r8-f2-linux-para-pc-antigo-leve-rapido-3",
+    publisher: "Lubuntu",
+    title: "Imagens oficiais",
+    url: "https://lubuntu.me/downloads/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Versões e mídias disponíveis"
+    ]
+  },
+  "r8-f2-linux-para-pc-antigo-leve-rapido-4": {
+    id: "r8-f2-linux-para-pc-antigo-leve-rapido-4",
+    publisher: "Canonical",
+    title: "Verificação de integridade da imagem",
+    url: "https://documentation.ubuntu.com/security/software-integrity/image-verification/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Verificação de ISO"
+    ]
+  },
+  "r8-f2-linux-para-pc-antigo-leve-rapido-5": {
+    id: "r8-f2-linux-para-pc-antigo-leve-rapido-5",
+    publisher: "Canonical",
+    title: "Experimentar Ubuntu Desktop",
+    url: "https://ubuntu.com/desktop/docs/en/latest/tutorial/try-ubuntu-desktop/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Teste live antes de instalar"
+    ]
+  },
+  "r8-f2-ubuntu-2604": {
+    id: "r8-f2-ubuntu-2604",
+    title: "Ubuntu — notas da versão 26.04 LTS",
+    publisher: "Canonical",
+    url: "https://documentation.ubuntu.com/release-notes/26.04/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Requisitos da edição Desktop e menção a Xubuntu/Lubuntu com 2 GB ou mais; não equivale a garantia de fluidez."
+    ]
+  },
+  "r8-f2-como-criar-conta-usuario-windows-criancas-1": {
+    id: "r8-f2-como-criar-conta-usuario-windows-criancas-1",
+    publisher: "Microsoft",
+    title: "Adicionar pessoas ao grupo familiar",
+    url: "https://support.microsoft.com/pt-br/family-safety/add-people-to-your-family-group",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Convites de membros e organizadores"
+    ]
+  },
+  "r8-f2-como-criar-conta-usuario-windows-criancas-2": {
+    id: "r8-f2-como-criar-conta-usuario-windows-criancas-2",
+    publisher: "Microsoft",
+    title: "Conectar dispositivo ao grupo",
+    url: "https://support.microsoft.com/pt-br/family-safety/how-to-connect-a-device-to-a-microsoft-account",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Vincular sessões e dispositivos"
+    ]
+  },
+  "r8-f2-como-criar-conta-usuario-windows-criancas-3": {
+    id: "r8-f2-como-criar-conta-usuario-windows-criancas-3",
+    publisher: "Microsoft",
+    title: "Funções, permissões e compartilhamento",
+    url: "https://support.microsoft.com/pt-br/family-safety/roles-permissions-and-data-sharing-in-family-safety",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Organizadores, membros e transparência"
+    ]
+  },
+  "r8-f2-como-criar-conta-usuario-windows-criancas-4": {
+    id: "r8-f2-como-criar-conta-usuario-windows-criancas-4",
+    publisher: "Microsoft",
+    title: "Filtros de sites e pesquisas",
+    url: "https://support.microsoft.com/pt-br/family-safety/filter-websites-and-searches-using-microsoft-family-safety",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Limite de filtro Edge e conta"
+    ]
+  },
+  "r8-f2-como-criar-conta-usuario-windows-criancas-5": {
+    id: "r8-f2-como-criar-conta-usuario-windows-criancas-5",
+    publisher: "Microsoft",
+    title: "Limites de tempo de tela",
+    url: "https://support.microsoft.com/pt-br/family-safety/set-screen-time-limits-across-devices",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Configuração de tempo por dispositivo"
+    ]
+  },
+  "r8-f2-como-criar-conta-usuario-windows-criancas-6": {
+    id: "r8-f2-como-criar-conta-usuario-windows-criancas-6",
+    publisher: "Microsoft",
+    title: "Filtrar aplicativos e jogos",
+    url: "https://support.microsoft.com/pt-br/family-safety/filter-apps-and-games-with-microsoft-edge",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Configuração de filtros de aplicativos e jogos"
+    ]
+  },
+  "r8-f2-como-criar-conta-usuario-windows-criancas-7": {
+    id: "r8-f2-como-criar-conta-usuario-windows-criancas-7",
+    publisher: "Microsoft",
+    title: "Relatórios de atividade",
+    url: "https://support.microsoft.com/pt-br/family-safety/view-device-and-app-use-with-family-safety-activity-reporting",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Dados de atividade e opções"
+    ]
+  },
+  "r8-f2-como-criar-conta-usuario-windows-criancas-8": {
+    id: "r8-f2-como-criar-conta-usuario-windows-criancas-8",
+    publisher: "Microsoft",
+    title: "Solução de problemas do Family Safety",
+    url: "https://support.microsoft.com/pt-br/family-safety/troubleshooting-microsoft-family-safety",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Verificação do vínculo e regras"
+    ]
+  },
+  "r8-f2-ms-family-deprecation": {
+    id: "r8-f2-ms-family-deprecation",
+    title: "Microsoft — descontinuação futura do aplicativo Family Safety para Windows",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/11/microsoft-family-safety-app-for-windows-deprecation",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Comunicado de novembro de 2026: migração de gestão para portal Web ou aplicativo móvel; funcionalidade não encerrada."
+    ]
+  },
   "r8-f5-melhores-ferramentas-ia-gratuitas-2026-1": {
     id: "r8-f5-melhores-ferramentas-ia-gratuitas-2026-1",
     title: "OpenAI — perguntas frequentes do ChatGPT Free",
@@ -3813,6 +4105,68 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
 //     (vazio) em blogEditorialRegistry.ts.
 // ─────────────────────────────────────────────────────────────
 export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
+  "linux-vs-windows-diferencas-qual-escolher": {
+    slug: "linux-vs-windows-diferencas-qual-escolher",
+    sources: [
+      "r8-f2-linux-vs-windows-diferencas-qual-escolher-1",
+      "r8-f2-linux-vs-windows-diferencas-qual-escolher-2",
+      "r8-f2-linux-vs-windows-diferencas-qual-escolher-3",
+      "r8-f2-linux-vs-windows-diferencas-qual-escolher-4",
+      "r8-f2-ubuntu-packages"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão documental; não aprovação nem teste físico. Complemento documental e operacional em R8, sem garantia de desempenho ou teste físico."
+  },
+  "distribuicoes-linux-qual-melhor-para-voce": {
+    slug: "distribuicoes-linux-qual-melhor-para-voce",
+    sources: [
+      "r8-f2-distribuicoes-linux-qual-melhor-para-voce-1",
+      "r8-f2-distribuicoes-linux-qual-melhor-para-voce-2",
+      "r8-f2-distribuicoes-linux-qual-melhor-para-voce-3",
+      "r8-f2-distribuicoes-linux-qual-melhor-para-voce-4",
+      "r8-f2-distribuicoes-linux-qual-melhor-para-voce-5",
+      "r8-f2-distribuicoes-linux-qual-melhor-para-voce-6"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão documental; não aprovação nem teste físico. Complemento documental e operacional em R8, sem garantia de desempenho ou teste físico."
+  },
+  "linux-para-pc-antigo-leve-rapido": {
+    slug: "linux-para-pc-antigo-leve-rapido",
+    sources: [
+      "r8-f2-linux-para-pc-antigo-leve-rapido-1",
+      "r8-f2-linux-para-pc-antigo-leve-rapido-2",
+      "r8-f2-linux-para-pc-antigo-leve-rapido-3",
+      "r8-f2-linux-para-pc-antigo-leve-rapido-4",
+      "r8-f2-linux-para-pc-antigo-leve-rapido-5",
+      "r8-f2-ubuntu-2604"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão documental; não aprovação nem teste físico. Complemento documental e operacional em R8, sem garantia de desempenho ou teste físico."
+  },
+  "como-criar-conta-usuario-windows-criancas": {
+    slug: "como-criar-conta-usuario-windows-criancas",
+    sources: [
+      "r8-f2-como-criar-conta-usuario-windows-criancas-1",
+      "r8-f2-como-criar-conta-usuario-windows-criancas-2",
+      "r8-f2-como-criar-conta-usuario-windows-criancas-3",
+      "r8-f2-como-criar-conta-usuario-windows-criancas-4",
+      "r8-f2-como-criar-conta-usuario-windows-criancas-5",
+      "r8-f2-como-criar-conta-usuario-windows-criancas-6",
+      "r8-f2-como-criar-conta-usuario-windows-criancas-7",
+      "r8-f2-como-criar-conta-usuario-windows-criancas-8",
+      "r8-f2-ms-family-deprecation"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão documental; não aprovação nem teste físico. Complemento documental e operacional em R8, sem garantia de desempenho ou teste físico."
+  },
   "melhores-ferramentas-ia-gratuitas-2026": {
     slug: "melhores-ferramentas-ia-gratuitas-2026",
     sources: [

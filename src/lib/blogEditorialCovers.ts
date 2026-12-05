@@ -19,9 +19,33 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "linux-vs-windows-diferencas-qual-escolher": {
+    src: "/blog/linux-vs-windows-diferencas-qual-escolher.jpg",
+    alt: "Notebook exibindo a interface do Ubuntu 24.04.2 LTS. Fotografia documental de uma versão, não comparação de desempenho.",
+    width: 1200,
+    height: 630
+  },
+  "distribuicoes-linux-qual-melhor-para-voce": {
+    src: "/blog/distribuicoes-linux-qual-melhor-para-voce.jpg",
+    alt: "ThinkPad X230 exibindo o ambiente de experimentação do Ubuntu 20.04.3 LTS; fotografia histórica, não indicação de versão atual.",
+    width: 1200,
+    height: 630
+  },
+  "linux-para-pc-antigo-leve-rapido": {
+    src: "/blog/linux-para-pc-antigo-leve-rapido.jpg",
+    alt: "Notebook Lenovo R61i em bancada de evento de instalação Linux Emmabuntüs, fotografado em 2014; exemplo histórico de hardware antigo.",
+    width: 1200,
+    height: 630
+  },
+  "como-criar-conta-usuario-windows-criancas": {
+    src: "/blog/como-criar-conta-usuario-windows-criancas.jpg",
+    alt: "Mãos de criança utilizando teclado de notebook visto de cima, sem rosto visível. Ilustração de uso familiar, não imagem da interface Windows.",
+    width: 1200,
+    height: 630
+  },
   "como-fazer-manutencao-nobreak": {
-    src: "/blog/como-fazer-manutencao-nobreak.jpg",
-    alt: "Nobreaks industriais de grande porte, com painel externo e gabinetes fechados, instalados em sala técnica.",
+    src: "/blog/como-fazer-manutencao-nobreak-apc-es525.jpg",
+    alt: "Nobreak APC Back-UPS ES525 fechado sobre uma mesa, com tomadas e indicadores visíveis. Fotografia ilustrativa de um modelo específico; não demonstra instalação brasileira.",
     width: 1200,
     height: 630
   },
@@ -182,20 +206,20 @@ export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
     height: 630
   },
   "como-imprimir-pdf-windows": {
-    src: "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
-    alt: "Impressora física Epson Stylus C45; contraponto à impressão virtual que dispensa equipamento físico.",
+    src: "/blog/como-imprimir-pdf-windows.jpg",
+    alt: "Pessoa revisando anotações ao lado de um notebook; fotografia ilustrativa do trabalho com documentos, não demonstra emissão de PDF.",
     width: 1200,
     height: 630
   },
   "como-trocar-papel-de-parede-tela-bloqueio-windows": {
-    src: "/blog/windows-11-lento-como-resolver.jpg",
-    alt: "Notebook fotografado sobre mesa, com indicação de destaque do Windows na tela de bloqueio; sem demonstração do menu de configuração.",
+    src: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.jpg",
+    alt: "Fotografia de notebook com tela de bloqueio do Windows 11 e fundo fotográfico, não captura das etapas do menu.",
     width: 1200,
     height: 630
   },
   "windows-11-atualizacao-kb5074105-novidades": {
-    src: "/blog/windows-update-travado-desfazendo-alteracoes.jpg",
-    alt: "Captura em alemão do Windows Update em Windows 11 24H2 VirtualBox (2025), não corresponde à KB5074105.",
+    src: "/blog/windows-11-atualizacao-kb5074105-novidades.jpg",
+    alt: "Fotografia de notebook com Windows 11 publicada em 2024, anterior à KB5074105; não representa a atualização nem a versão vigente.",
     width: 1200,
     height: 630
   },

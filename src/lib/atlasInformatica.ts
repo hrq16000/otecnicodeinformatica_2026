@@ -130,6 +130,9 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       },
     ],
     artigos: [
+      "como-criar-conta-usuario-windows-criancas",
+      "distribuicoes-linux-qual-melhor-para-voce",
+      "linux-vs-windows-diferencas-qual-escolher",
       "melhores-ias-para-programacao-2026",
       "melhores-ferramentas-ia-gratuitas-2026","o-que-e-informatica", "informatica-basica", "como-aprender-informatica",
       "como-criar-prompts-eficazes-chatgpt",
@@ -252,6 +255,7 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       },
     ],
     artigos: [
+      "linux-para-pc-antigo-leve-rapido",
       "quando-trocar-hd-por-ssd",
       "como-fazer-upgrade-ssd-nvme",
       "memoria-ram-insuficiente-sintomas",

@@ -46,7 +46,11 @@ const qualified = [
   "como-fazer-backup-completo-windows-11",
   "como-fazer-manutencao-nobreak",
   "melhores-ferramentas-ia-gratuitas-2026",
-  "melhores-ias-para-programacao-2026"
+  "melhores-ias-para-programacao-2026",
+  "linux-vs-windows-diferencas-qual-escolher",
+  "distribuicoes-linux-qual-melhor-para-voce",
+  "linux-para-pc-antigo-leve-rapido",
+  "como-criar-conta-usuario-windows-criancas"
 ] as const;
 
 describe("R8 F4 — registro editorial individual e paridade", () => {
@@ -80,10 +84,6 @@ describe("R8 F4 — registro editorial individual e paridade", () => {
     expect(ALLOWED_SOURCE_HOSTS).toContain("www.eset.com");
     expect(ALLOWED_SOURCE_HOSTS).toContain("grok.com");
     expect(getArticleSources("melhores-ias-para-programacao-2026").some((s) => s.url === "https://grok.com/news/cursor-is-now-grok-build")).toBe(true);
-    expect(isEditorialApproved("linux-vs-windows-diferencas-qual-escolher")).toBe(false);
-    expect(isEditorialApproved("distribuicoes-linux-qual-melhor-para-voce")).toBe(false);
-    expect(isEditorialApproved("linux-para-pc-antigo-leve-rapido")).toBe(false);
-    expect(isEditorialApproved("como-criar-conta-usuario-windows-criancas")).toBe(false);
   });
 
   it("FAQPage não absorve o crédito editorial posterior à resposta visível", () => {

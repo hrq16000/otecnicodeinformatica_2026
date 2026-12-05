@@ -59,6 +59,90 @@ export const PILOT_CLUSTER_ID = "formatacao-lentidao-diagnostico";
 
 export const CONTENT_INTENT_MAP: ContentNode[] = [
   {
+    url: "/blog/linux-vs-windows-diferencas-qual-escolher",
+    intent: "informational",
+    topic: "sistemas-diferencas-operacionais",
+    queries: [
+      "diferenças de funcionamento Linux Windows",
+      "comparar instalação programas e suporte"
+    ],
+    serviceParent: "/servicos/formatacao",
+    bridgesTo: [
+      "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      "/blog/linux-para-pc-antigo-leve-rapido",
+      "/blog/trocar-windows-por-linux-vale-a-pena"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      "/blog/linux-para-pc-antigo-leve-rapido"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
+  },
+  {
+    url: "/blog/distribuicoes-linux-qual-melhor-para-voce",
+    intent: "informational",
+    topic: "linux-selecao-distribuicao-ciclo-suporte",
+    queries: [
+      "escolher distribuição Linux por ciclo de suporte e desktop"
+    ],
+    serviceParent: "/servicos/formatacao",
+    bridgesTo: [
+      "/blog/linux-para-pc-antigo-leve-rapido",
+      "/blog/linux-vs-windows-diferencas-qual-escolher",
+      "/blog/trocar-windows-por-linux-vale-a-pena"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/linux-vs-windows-diferencas-qual-escolher",
+      "/blog/linux-para-pc-antigo-leve-rapido"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
+  },
+  {
+    url: "/blog/linux-para-pc-antigo-leve-rapido",
+    intent: "informational",
+    topic: "linux-hardware-antigo-teste-viabilidade",
+    queries: [
+      "testar Linux leve em PC antigo arquitetura memória"
+    ],
+    serviceParent: "/servicos/upgrade-ssd-ram",
+    bridgesTo: [
+      "/blog/quando-trocar-computador-ou-reparar",
+      "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      "/blog/trocar-windows-por-linux-vale-a-pena"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      "/blog/quando-trocar-computador-ou-reparar"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
+  },
+  {
+    url: "/blog/como-criar-conta-usuario-windows-criancas",
+    intent: "informational",
+    topic: "windows-conta-infantil-family-safety",
+    queries: [
+      "criar conta infantil Windows 11 Family Safety configurar"
+    ],
+    serviceParent: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+    bridgesTo: [
+      "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "/blog/como-imprimir-pdf-windows",
+      "/blog/como-resetar-senha-windows"
+    ],
+    doNotDuplicate: [
+      "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "/blog/como-escolher-um-bom-antivirus"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
+  },
+  {
     url: "/blog/como-fazer-manutencao-nobreak",
     intent: "informational",
     topic: "nobreak-carga-autoteste-inspecao-externa",

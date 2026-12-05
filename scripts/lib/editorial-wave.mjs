@@ -1240,7 +1240,7 @@ export const EDITORIAL_WAVE = [
     pilarLabel: "Assistência de impressoras físicas",
     apoio: "/blog/como-instalar-impressora-windows-passo-a-passo",
     apoioLabel: "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
-    cover: "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
+    cover: "/blog/como-imprimir-pdf-windows.jpg",
     approvedAt: "2026-12-05"
   },
   {
@@ -1249,7 +1249,7 @@ export const EDITORIAL_WAVE = [
     pilarLabel: "Configuração de sistema",
     apoio: "/blog/windows-11-vale-a-pena-atualizar",
     apoioLabel: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
-    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    cover: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.jpg",
     approvedAt: "2026-12-05"
   },
   {
@@ -1258,7 +1258,7 @@ export const EDITORIAL_WAVE = [
     pilarLabel: "Sistema operacional",
     apoio: "/blog/como-atualizar-windows-corretamente",
     apoioLabel: "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
-    cover: "/blog/windows-update-travado-desfazendo-alteracoes.jpg",
+    cover: "/blog/windows-11-atualizacao-kb5074105-novidades.jpg",
     approvedAt: "2026-12-05"
   },
   {
@@ -1519,7 +1519,7 @@ export const EDITORIAL_WAVE = [
     pilarLabel: "Manutenção de computadores",
     apoio: "/blog/manutencao-preventiva-de-computador-guia-completo",
     apoioLabel: "Manutenção preventiva de computador: o guia completo",
-    cover: "/blog/como-fazer-manutencao-nobreak.jpg",
+    cover: "/blog/como-fazer-manutencao-nobreak-apc-es525.jpg",
     approvedAt: "2026-12-05"
   },
   {
@@ -1538,6 +1538,42 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-escolher-uma-workstation",
     apoioLabel: "Escolher uma workstation conforme a carga de trabalho",
     cover: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "linux-vs-windows-diferencas-qual-escolher",
+    pilar: "/servicos/formatacao",
+    pilarLabel: "Formatação e instalação de sistemas",
+    apoio: "/blog/trocar-windows-por-linux-vale-a-pena",
+    apoioLabel: "Decisão de migração Windows para Linux",
+    cover: "/blog/linux-vs-windows-diferencas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "distribuicoes-linux-qual-melhor-para-voce",
+    pilar: "/servicos/formatacao",
+    pilarLabel: "Formatação e instalação de sistemas",
+    apoio: "/blog/linux-vs-windows-diferencas-qual-escolher",
+    apoioLabel: "Comparação operacional Linux e Windows",
+    cover: "/blog/distribuicoes-linux-qual-melhor-para-voce.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "linux-para-pc-antigo-leve-rapido",
+    pilar: "/servicos/upgrade-ssd-ram",
+    pilarLabel: "Avaliação de capacidade",
+    apoio: "/blog/distribuicoes-linux-qual-melhor-para-voce",
+    apoioLabel: "Escolha de distribuição",
+    cover: "/blog/linux-para-pc-antigo-leve-rapido.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-criar-conta-usuario-windows-criancas",
+    pilar: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+    pilarLabel: "Configuração do Windows por conta",
+    apoio: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+    apoioLabel: "Personalização individual do Windows",
+    cover: "/blog/como-criar-conta-usuario-windows-criancas.jpg",
     approvedAt: "2026-12-05"
   },
 ];

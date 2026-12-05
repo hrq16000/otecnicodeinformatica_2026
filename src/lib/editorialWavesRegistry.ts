@@ -1355,6 +1355,78 @@ const WAVE_F4_R6_BATCH: EditorialWaveEntry[] = [
 const WAVE_F4_R8_BATCH: EditorialWaveEntry[] = [
   {
     wave: "11A",
+    batch: "31",
+    url: "/blog/linux-vs-windows-diferencas-qual-escolher",
+    slug: "linux-vs-windows-diferencas-qual-escolher",
+    ownerId: "sistemas-diferencas-operacionais",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "diferenças de funcionamento Linux Windows",
+      "comparar instalação programas e suporte"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      "/blog/linux-para-pc-antigo-leve-rapido"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "31",
+    url: "/blog/distribuicoes-linux-qual-melhor-para-voce",
+    slug: "distribuicoes-linux-qual-melhor-para-voce",
+    ownerId: "linux-selecao-distribuicao-ciclo-suporte",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "escolher distribuição Linux por ciclo de suporte e desktop"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/linux-vs-windows-diferencas-qual-escolher",
+      "/blog/linux-para-pc-antigo-leve-rapido"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "31",
+    url: "/blog/linux-para-pc-antigo-leve-rapido",
+    slug: "linux-para-pc-antigo-leve-rapido",
+    ownerId: "linux-hardware-antigo-teste-viabilidade",
+    cluster: "hardware-upgrades",
+    role: "satelite",
+    targetQueries: [
+      "testar Linux leve em PC antigo arquitetura memória"
+    ],
+    doNotDuplicate: [
+      "/blog/trocar-windows-por-linux-vale-a-pena",
+      "/blog/distribuicoes-linux-qual-melhor-para-voce",
+      "/blog/quando-trocar-computador-ou-reparar"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "31",
+    url: "/blog/como-criar-conta-usuario-windows-criancas",
+    slug: "como-criar-conta-usuario-windows-criancas",
+    ownerId: "windows-conta-infantil-family-safety",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "criar conta infantil Windows 11 Family Safety configurar"
+    ],
+    doNotDuplicate: [
+      "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "/blog/como-escolher-um-bom-antivirus"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
     batch: "30",
     url: "/blog/como-fazer-manutencao-nobreak",
     slug: "como-fazer-manutencao-nobreak",

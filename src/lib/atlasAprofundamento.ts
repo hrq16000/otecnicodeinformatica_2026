@@ -98,6 +98,21 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Como criar uma conta infantil no Windows 11 e configurar o Family Safety",
+        to: "/blog/como-criar-conta-usuario-windows-criancas",
+        contexto: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
+      },
+      {
+        rotulo: "Distribuições Linux: como escolher pelo suporte, desktop e manutenção",
+        to: "/blog/distribuicoes-linux-qual-melhor-para-voce",
+        contexto: "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
+      },
+      {
+        rotulo: "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
+        to: "/blog/linux-vs-windows-diferencas-qual-escolher",
+        contexto: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
+      },
+      {
         rotulo: "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
         to: "/blog/melhores-ias-para-programacao-2026",
         contexto: "Comparação de assistência à programação por contexto, permissões, privacidade, custos e validação humana; não é guia de prompts nem instalação local."
@@ -332,6 +347,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Linux para PC antigo: teste de viabilidade antes de instalar",
+        to: "/blog/linux-para-pc-antigo-leve-rapido",
+        contexto: "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
+      },
       {
         rotulo: "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
         to: "/blog/como-deixar-computador-mais-rapido",

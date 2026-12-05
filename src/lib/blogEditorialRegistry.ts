@@ -2058,13 +2058,61 @@ const WAVE_F4_R6: EditorialApproval[] = [
 
 const WAVE_F4_R8: EditorialApproval[] = [
   {
-    slug: "como-fazer-manutencao-nobreak",
+    slug: "linux-vs-windows-diferencas-qual-escolher",
     authorType: "organization",
     authorId: INSTITUTIONAL_AUTHOR.id,
     reviewedAt: "2026-12-05",
     imageOrigin: "licensed",
     imageLicense: "CC BY-SA 4.0",
-    imageAttribution: "Foto: Work With Sounds (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
+    imageAttribution: "Foto: Solijon Solayev (Ubuntu: Canonical Limited) (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Linux_Ubuntu_24.04.2_LTS.jpg",
+    notes: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração. Capa real licenciada e 700+ palavras próprias; integrar delta F2.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "distribuicoes-linux-qual-melhor-para-voce",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 4.0",
+    imageAttribution: "Foto: Ravi Dwivedi (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ubuntu_live_USB_running_in_Liberated_Computer.jpg",
+    notes: "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo. Capa real licenciada e 700+ palavras próprias; integrar delta F2.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "linux-para-pc-antigo-leve-rapido",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: Hadrien Sayf (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Lenovo_R61i.jpg",
+    notes: "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking. Capa real licenciada e 700+ palavras próprias; integrar delta F2.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-criar-conta-usuario-windows-criancas",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY 2.0",
+    imageAttribution: "Foto: Shixart1985 (Nenad Stojković) (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Little_child_working_on_laptop_from_above.jpg",
+    notes: "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral. Capa real licenciada e 700+ palavras próprias; integrar delta F2.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-fazer-manutencao-nobreak",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC0",
+    imageAttribution: "Foto: MSDN.WhiteKnight (Wikimedia Commons), CC0 1.0 — https://commons.wikimedia.org/wiki/File:APC_Back-UPS_ES525.jpg",
     notes: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento. Capa real licenciada; integração com o lote de conteúdo correspondente obrigatória.",
     status: "approved",
     approvedAt: "2026-12-05"
@@ -2387,8 +2435,8 @@ const WAVE_F4_R8: EditorialApproval[] = [
     authorId: INSTITUTIONAL_AUTHOR.id,
     reviewedAt: "2026-12-05",
     imageOrigin: "licensed",
-    imageLicense: "CC BY-SA 3.0",
-    imageAttribution: "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+    imageLicense: "CC BY 2.0",
+    imageAttribution: "Foto: Shixart1985 (Nenad Stojković) (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Writing_notes_while_using_a_laptop_at_a_desk.jpg",
     notes: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
     status: "approved",
     approvedAt: "2026-12-05"
@@ -2400,7 +2448,7 @@ const WAVE_F4_R8: EditorialApproval[] = [
     reviewedAt: "2026-12-05",
     imageOrigin: "licensed",
     imageLicense: "CC BY-SA 4.0",
-    imageAttribution: "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+    imageAttribution: "Foto: KK IN HK; imagem de fundo: Benh LIEU SONG (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Laptop_computer.jpg",
     notes: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
     status: "approved",
     approvedAt: "2026-12-05"
@@ -2411,8 +2459,8 @@ const WAVE_F4_R8: EditorialApproval[] = [
     authorId: INSTITUTIONAL_AUTHOR.id,
     reviewedAt: "2026-12-05",
     imageOrigin: "licensed",
-    imageLicense: "Public Domain",
-    imageAttribution: "PantheraLeo1359531 (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
+    imageLicense: "CC BY-SA 4.0",
+    imageAttribution: "Foto: KK IN HK (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Windows_11.jpg",
     notes: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
     status: "approved",
     approvedAt: "2026-12-05"
