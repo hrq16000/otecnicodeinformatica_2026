@@ -517,7 +517,18 @@ for (const width of widths) {
     await expect(progress).toHaveAttribute("aria-valuenow", "2");
     await back.click();
     await expect(progress).toHaveAttribute("aria-valuenow", "1");
-    await page.keyboard.press("Escape");
+    await expect(modal.getByRole("radio", { name: /Para mim ou minha residência/i })).toHaveAttribute("aria-checked", "true");
+    // A seleção permanece ao voltar. O funil real pede confirmação nativa
+    // antes de descartar a sessão; Playwright a recusava automaticamente.
+    const confirmation = page.waitForEvent("dialog");
+    const escape = page.keyboard.press("Escape");
+    const prompt = await confirmation;
+    const promptType = prompt.type();
+    const promptMessage = prompt.message();
+    await prompt.accept();
+    await escape;
+    expect(promptType).toBe("confirm");
+    expect(promptMessage).toContain("Fechar a triagem?");
     await expect(modal).toBeHidden();
     expect(page.url()).toBe(origin);
 
