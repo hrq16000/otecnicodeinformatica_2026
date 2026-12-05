@@ -526,14 +526,18 @@ export const FastHeader = ({
             }
             sizes={
               brandConfig.logoOnLight === "/logo-dark.webp"
-                ? "(min-width: 768px) 250px, (min-width: 640px) 214px, 161px"
+                ? homeNavigation
+                  ? "(min-width: 768px) 153px, 135px"
+                  : "(min-width: 768px) 250px, (min-width: 640px) 214px, 161px"
                 : undefined
             }
             width="304"
             height="68"
-            decoding="sync"
+            // Na Home a foto do Hero é o LCP; o logo mantém suas dimensões e
+            // carregamento imediato, sem competir com prioridade alta/decodificação síncrona.
+            decoding={homeNavigation ? "async" : "sync"}
             // @ts-ignore - fetchpriority is a valid HTML attribute
-            fetchpriority="high"
+            fetchpriority={homeNavigation ? "auto" : "high"}
             // A redução no scroll usa transform (composição), não altura:
             // animar `height` aqui reflui a barra inteira e gerava CLS.
             className="block h-9 w-auto max-w-[148px] object-contain sm:h-11 sm:max-w-[210px] lg:h-11 xl:h-12 xl:max-w-[230px]"

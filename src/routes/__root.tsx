@@ -107,7 +107,7 @@ window.gtag('js', new Date());
 `.trim();
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: ({ matches }) => ({
+  head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
@@ -153,10 +153,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "font/woff2",
         href: "/fonts/figtree-var.woff2",
         crossOrigin: "anonymous",
-        // Na Home móvel, a foto LCP concorre com dois preloads de fonte.
-        // Figtree continua sendo carregada pelo @font-face (swap); a fonte
-        // de títulos mantém seu preload, assim como ambas nas outras rotas.
-        ...(matches.at(-1)?.pathname === "/" ? { media: "(min-width: 720px)" } : {}),
       },
       {
         rel: "preload",
