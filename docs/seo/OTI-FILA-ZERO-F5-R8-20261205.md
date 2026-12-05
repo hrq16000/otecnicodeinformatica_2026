@@ -58,3 +58,8 @@ Base `13000aacc29437b1abe08efcff8e357159e8aa39` · branch exclusiva `fix/fila-ze
 - F1: conciliar por slug nos módulos compartilhados. Preservar efeitos F2/F3/F4. CI intermediária 47500536630 identificou uso de Link sem import no suplementar; corrigido usando âncoras nativas já praticadas no módulo. Nova validação obrigatória.
 - Prova focal reproduzível: `npx vitest run scripts/__tests__/fila-zero-r8-f5-editorial.test.mjs`. Verificação de 261 condições em lote nos blobs preparados sem falhas; similaridade máxima 0.282 (apoio à decisão, não prova de intenção). CI e SSR só podem ser declarados verdes com logs do SHA correspondente.
 - Nenhum registro central, sitemap, preço, catálogo, Supabase, administração, conector, LP congelada, operação comercial, publicação, deploy, merge na main ou solicitação externa de indexação.
+
+## Compatibilidade e revalidação
+
+- CI do SHA `4902e052b8c4177d01adf8c7305aea4836e3e8d5`: teste focal R8 58/58 e TypeScript aprovados; suíte global 1636/1645, com nove regressões pontuais do próprio lote. R7 permanece histórico; teste R7 verifica explicitamente duas URLs e um título atualizados e créditos autorais com hiperlinks. O link para recuperação Google foi movido antes do FAQ 2FA para preservar o texto estruturado. Nova CI necessária.
+- Rechecagem dos blobs efetivamente armazenados: 2782 condições, sem falhas (incluindo comparação lexical com aprovados), no SHA anterior ao ajuste pontual.

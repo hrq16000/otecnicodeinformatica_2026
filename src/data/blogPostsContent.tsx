@@ -5962,7 +5962,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Imagine um classificador que deve devolver um de três rótulos permitidos para mensagens fictícias. Escreva a regra de cada rótulo, um exemplo típico, um caso ambíguo e a resposta esperada quando a categoria não é possível. Use exemplos representativos; exemplos contraditórios prejudicam consistência. Remova dados pessoais, segredos e elementos que não são necessários ao objetivo. Registre a autorização e a origem dos dados, inclusive restrições de redistribuição.</p>
         <p>Separe treinamento, validação e teste antes de ajustar o modelo. Evite exemplos quase idênticos em conjuntos diferentes; isso pode dar uma impressão falsa de capacidade de generalização. Mantenha o teste fora das decisões de configuração e inclua entradas inesperadas. Guarde a versão dos dados e a definição de sucesso para que resultados possam ser comparados.</p>
         <h2>Escolha modelo, fornecedor e método</h2>
-        <p>A documentação de supervised fine-tuning da OpenAI descreve ajuste com exemplos de entrada e resultado desejado. Atenção ao estado consultado em 5 de dezembro de 2026: a OpenAI informa que está encerrando essa plataforma, somente organizações elegíveis podem criar trabalhos self-service; a partir de 15 de dezembro de 2026 nenhuma organização poderá criar novos trabalhos, salvo encerramento anterior do modelo base. Versões ajustadas continuam utilizáveis apenas até a retirada do respectivo modelo base. Confira o cronograma oficial antes de qualquer planejamento; não é recomendação de contratação. Outros fornecedores e métodos locais podem ter regras diferentes, que devem ser verificadas na origem.</p>
+        <p>A documentação de supervised fine-tuning da OpenAI descreve ajuste com exemplos de entrada e resultado desejado. Atenção ao estado consultado em 5 de dezembro de 2026: a OpenAI informa que está encerrando essa plataforma, somente organizações elegíveis podem criar trabalhos self-service, sem acesso para novos usuários dessa plataforma; a partir de 15 de dezembro de 2026 nenhuma organização poderá criar novos trabalhos, salvo encerramento anterior do modelo base. Versões ajustadas continuam utilizáveis apenas até a retirada do respectivo modelo base. Confira o cronograma oficial antes de qualquer planejamento; não é recomendação de contratação. Outros fornecedores e métodos locais podem ter regras diferentes, que devem ser verificadas na origem.</p>
         <p>Verifique onde serão processados os dados e quais controles de acesso, retenção e exclusão estão acordados. Uma instalação local também precisa de acesso controlado e licença compatível. Determine orçamento para preparação de dados, treino, avaliação, inferência e manutenção. Os preços variam por fornecedor e modalidade; verifique a página oficial e não inicie treinamento pago apenas para descobrir se era necessário.</p>
         <h2>Avalie o ajuste contra o baseline</h2>
         <p>Execute o mesmo teste congelado no modelo base com o melhor prompt disponível e na versão ajustada. Registre acerto, falhas de formato, comportamento diante de dado ausente e erros de maior impacto. Não avalie apenas perda no treinamento: ela pode melhorar enquanto resultados em situações novas pioram. Se o conjunto é pequeno, explique a limitação; não trate um resultado pontual como benchmark generalizável.</p>
@@ -6443,6 +6443,8 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         </ul>
         <p>Se a conta já foi comprometida, siga primeiro o guia de <Link to="/blog/como-recuperar-conta-hackeada" className="text-accent">recuperação de conta invadida</Link>. Para ambiente de trabalho, continue com a <Link to="/blog/como-proteger-rede-wifi-empresa" className="text-accent">proteção da rede Wi-Fi empresarial</Link>.</p>
 
+        <p>Se já perdeu acesso à Conta Google, em vez de apenas configurar MFA, siga <Link to="/blog/como-recuperar-conta-google-bloqueada" className="text-accent">recuperação oficial da conta</Link>.</p>
+
         <h2>Perguntas frequentes</h2>
         <h3>Posso reaproveitar um código alternativo da Conta Google?</h3>
         <p>Não. Use um código que ainda não foi usado. Gerar um conjunto novo invalida os códigos do conjunto anterior.</p>
@@ -6455,8 +6457,6 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
         <h3>SMS é inútil como segundo fator?</h3>
         <p>Não. Quando é a única opção, acrescenta uma barreira em relação à senha isolada. Porém, depende da segurança da linha e não é resistente a phishing; migre para um método mais forte quando o serviço permitir.</p>
-
-        <p>Se já perdeu acesso à Conta Google, em vez de apenas configurar MFA, siga <Link to="/blog/como-recuperar-conta-google-bloqueada" className="text-accent">recuperação oficial da conta</Link>.</p>
         <EditorialReferences slug="como-configurar-2fa-em-tudo" />
       </>
     ),

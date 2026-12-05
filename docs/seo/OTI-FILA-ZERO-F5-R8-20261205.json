@@ -3794,6 +3794,33 @@
     "knownIntermediateFailure": {
       "run": 47500536630,
       "cause": "Link não importado em módulo suplementar (TS2304 e inventário Vitest). Corrigido para âncora nativa, padrão existente no módulo; nova CI necessária."
-    }
+    },
+    "githubCIAtPreviousHead": {
+      "sha": "4902e052b8c4177d01adf8c7305aea4836e3e8d5",
+      "run": 47501003710,
+      "focal": {
+        "passed": 58,
+        "failed": 0
+      },
+      "typecheck": "success",
+      "unit": {
+        "passed": 1636,
+        "failed": 9
+      },
+      "regressions": "R7 snapshots de nome de produto e URLs substituídas, créditos com hyperlinks; link de entrada inserido após último FAQ da fonte 2FA alterava resposta estruturada. Ajustes pontuais no próximo commit."
+    },
+    "recheckFetchedHead": {
+      "sha": "4902e052b8c4177d01adf8c7305aea4836e3e8d5",
+      "checks": 2782,
+      "fail": [],
+      "max": [
+        0.2820976491862568,
+        "como-fazer-backup-celular-android",
+        "como-transferir-dados-celular-novo"
+      ],
+      "actualPosts": 206,
+      "approved": 128
+    },
+    "followup": "Compatibilidade do inventário histórico R7 mantida; somente duas URLs e um título substituídos conforme fontes oficiais R8, crédito autor/licença/fonte mantidos com verificação individual; link do artigo aprovado 2FA movido para fora do bloco FAQ."
   }
 }

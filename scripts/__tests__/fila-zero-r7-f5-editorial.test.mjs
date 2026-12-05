@@ -8,6 +8,14 @@ const handoff = JSON.parse(
 );
 const { posts, duplicates } = await getBlogPosts();
 const bySlug = new Map(posts.map((post) => [post.slug, post]));
+// R7 permanece inventário histórico. Somente as substituições documentadas
+// na R8 são verificadas pelas evidências atuais, sem perder os controles R7.
+const r8 = JSON.parse(readFileSync("docs/seo/OTI-FILA-ZERO-F5-R8-20261205.json", "utf8"));
+const current = new Map(r8.articles.map((article) => [article.slug, article]));
+const sourceReplacements = {
+  "https://prod.cursor.com/help/account-and-billing/pricing": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+  "https://support.apple.com/en-gb/101604": "https://support.apple.com/en-euro/120745",
+};
 const proposed = handoff.articles.filter(
   (article) => article.status === "proposto",
 );
@@ -43,7 +51,13 @@ describe("R7 F5 recuperação editorial sem promoção", () => {
     (article) => {
       const post = bySlug.get(article.slug);
       expect(post?.origin).toBe("manual");
-      expect(post.title).toBe(article.title);
+      const revised = current.get(article.slug);
+      expect(post.title).toBe(revised.title);
+      if (article.slug !== "melhores-ias-para-programacao-2026") {
+        expect(revised.title).toBe(article.title);
+      } else {
+        expect(revised.title).toContain("Grok Build (Cursor)");
+      }
       expect(post.date).toBe(article.originalDate);
       expect(post.lead.length).toBeGreaterThan(80);
       expect(post.raw).toContain("<h2>Perguntas frequentes</h2>");
@@ -55,7 +69,9 @@ describe("R7 F5 recuperação editorial sem promoção", () => {
       for (const { url, verifiedAt } of article.sources) {
         expect(url).toMatch(/^https:\/\//);
         expect(verifiedAt).toBe("2026-12-05");
-        expect(post.raw).toContain(url.replaceAll("&", "&amp;"));
+        const resolvedUrl = sourceReplacements[url] ?? url;
+        expect(revised.sources.some((source) => source.url === resolvedUrl)).toBe(true);
+        expect(post.raw).toContain(resolvedUrl.replaceAll("&", "&amp;"));
       }
       for (const link of [
         ...article.linksOut,
@@ -84,7 +100,11 @@ describe("R7 F5 recuperação editorial sem promoção", () => {
       expect(article.cover.license).toMatch(/^CC BY/);
       expect(existsSync(`public${article.cover.src}`)).toBe(true);
       expect(post.raw).toContain(`image: "${article.cover.src}"`);
-      expect(post.raw).toContain(article.cover.attribution);
+      const [credit, originalUrl] = article.cover.attribution.split(" — ");
+      expect(credit).toContain(article.cover.license);
+      expect(post.raw).toContain(credit);
+      expect(post.raw).toContain(`href="${originalUrl}"`);
+      expect(post.raw).toContain(`href="${current.get(article.slug).cover.licenseUrl}"`);
     },
   );
   it("não propõe indexação para intenção comercial incerta ou legado incompatível", () => {
