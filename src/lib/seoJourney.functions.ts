@@ -12,12 +12,25 @@ async function requireJourneyAdmin(context:JourneyContext){
   if(error||data!==true)throw new Error("Acesso restrito à administração");
 }
 const UNKNOWN_LEAD_RESULT="Resultado desconhecido. Atualize a jornada e repita somente o mesmo chamado e a mesma OS.";
-async function findLeadOrder(context:JourneyContext,leadId:string){
-  const result=await context.supabase.from("ordens_servico").select("id,protocolo").eq("lead_id",leadId).limit(2).maybeSingle();
+const PREWRITE_READ_UNAVAILABLE="Consulta indisponível antes de gravar. Atualize e tente novamente.";
+type JourneyRead<T>={data:T|null;error:{code?:string}|null};
+async function readMutationRow<T>(context:JourneyContext,read:()=>PromiseLike<JourneyRead<T>>,afterWrite=false,checkUnique=false){
+  let result:JourneyRead<T>|null=null;
+  try{result=await read()}catch{/* A rejected read is not evidence of absence. */}
   await requireJourneyAdmin(context);
-  // Two matches are an integrity conflict: never hide them by selecting the first.
-  if(result.error)throw new Error("Não foi possível identificar um vínculo único. Revise a jornada antes de operar.");
+  if(!result || result.error){
+    if(checkUnique && result?.error?.code==="PGRST116"){
+      throw new Error(afterWrite
+        ? "Resultado desconhecido. Há conflito de vínculo; atualize a jornada antes de operar."
+        : "Não foi possível identificar um vínculo único. Revise a jornada antes de operar.");
+    }
+    throw new Error(afterWrite?UNKNOWN_LEAD_RESULT:PREWRITE_READ_UNAVAILABLE);
+  }
   return result.data;
+}
+async function findLeadOrder(context:JourneyContext,leadId:string,afterWrite=false){
+  // Two matches are an integrity conflict: never hide them by selecting the first.
+  return readMutationRow(context,()=>context.supabase.from("ordens_servico").select("id,protocolo").eq("lead_id",leadId).limit(2).maybeSingle(),afterWrite,true);
 }
 
 export const createSeoOrder = createServerFn({method:"POST"})
@@ -30,8 +43,8 @@ export const createSeoOrder = createServerFn({method:"POST"})
   })
   .handler(async({data,context})=>{
     await requireJourneyAdmin(context);
-    const {data:lead,error}=await context.supabase.from("funnel_submissions").select("id,created_at,session_id,utm_source,utm_medium,utm_campaign,journey_id,origin_route,city,neighborhood_slug,service_slug,sintoma,equipamento,marca").eq("id",data.leadId).single();
-    if(error || !lead)throw new Error("Chamado não encontrado");
+    const lead=await readMutationRow(context,()=>context.supabase.from("funnel_submissions").select("id,created_at,session_id,utm_source,utm_medium,utm_campaign,journey_id,origin_route,city,neighborhood_slug,service_slug,sintoma,equipamento,marca").eq("id",data.leadId).maybeSingle());
+    if(!lead)throw new Error("Chamado não encontrado");
     if(isQaEvent(lead))throw new Error("Chamado de teste não pode gerar atendimento comercial");
     const existing=await findLeadOrder(context,lead.id);
     if(existing)return {...existing,alreadyExists:true as const};
@@ -43,7 +56,7 @@ export const createSeoOrder = createServerFn({method:"POST"})
     }).select("id,protocolo").single();
     let created: Awaited<ReturnType<typeof insert>>|null=null;
     try{created=await insert()}catch{/* A network exception does not prove rollback. */}
-    const confirmed=await findLeadOrder(context,lead.id);
+    const confirmed=await findLeadOrder(context,lead.id,true);
     if(!confirmed)throw new Error(UNKNOWN_LEAD_RESULT);
     return {...confirmed,alreadyExists:!(created && !created.error && created.data?.id===confirmed.id)};
 
@@ -74,22 +87,22 @@ export const linkSeoOrder = createServerFn({method:"POST"})
   .validator((input:unknown)=>z.object({leadId:z.string().uuid(),orderId:z.string().uuid(),expectedUpdatedAt:z.string().min(1).max(80).refine(v=>Number.isFinite(Date.parse(v)))}).strict().parse(input))
   .handler(async({data,context})=>{
     await requireJourneyAdmin(context);
-    const {data:lead,error}=await context.supabase.from("funnel_submissions").select("id,journey_id,origin_route,city,neighborhood_slug,service_slug,created_at,session_id,utm_source,utm_medium,utm_campaign").eq("id",data.leadId).single();
-    if(error||!lead)throw new Error("Solicitação não encontrada");
+    const lead=await readMutationRow(context,()=>context.supabase.from("funnel_submissions").select("id,journey_id,origin_route,city,neighborhood_slug,service_slug,created_at,session_id,utm_source,utm_medium,utm_campaign").eq("id",data.leadId).maybeSingle());
+    if(!lead)throw new Error("Solicitação não encontrada");
     if(isQaEvent(lead))throw new Error("Chamado de teste não pode ser vinculado a uma ordem comercial");
     const linked=await findLeadOrder(context,lead.id);
     if(linked?.id===data.orderId)return {ok:true as const};
     if(linked)throw new Error("Já existe vínculo com outra OS.");
-    const before=await context.supabase.from("ordens_servico").select("id,lead_id,created_at,updated_at,etapas").eq("id",data.orderId).single();
-    if(before.error||!before.data)throw new Error("OS indisponível");
-    if(before.data.lead_id!==null || before.data.updated_at!==data.expectedUpdatedAt || before.data.created_at<lead.created_at)throw new Error("OS alterada, já vinculada ou anterior à solicitação. Atualize e selecione novamente.");
-    if(!Array.isArray(before.data.etapas))throw new Error("Histórico incompatível; revise a ordem antes de vincular.");
+    const before=await readMutationRow(context,()=>context.supabase.from("ordens_servico").select("id,lead_id,created_at,updated_at,etapas").eq("id",data.orderId).maybeSingle());
+    if(!before)throw new Error("OS indisponível");
+    if(before.lead_id!==null || before.updated_at!==data.expectedUpdatedAt || before.created_at<lead.created_at)throw new Error("OS alterada, já vinculada ou anterior à solicitação. Atualize e selecione novamente.");
+    if(!Array.isArray(before.etapas))throw new Error("Histórico incompatível; revise a ordem antes de vincular.");
     await requireJourneyAdmin(context);
     const at=new Date().toISOString();
-    const etapas=[...before.data.etapas,{operation_kind:"link_lead",at,confirmed_by_operator:true}];
+    const etapas=[...before.etapas,{operation_kind:"link_lead",at,confirmed_by_operator:true}];
     try{await context.supabase.from("ordens_servico").update({lead_id:lead.id,journey_id:lead.journey_id,origin_route:lead.origin_route,city:lead.city,neighborhood_slug:lead.neighborhood_slug,service_slug:lead.service_slug,etapas,updated_at:at})
       .eq("id",data.orderId).eq("updated_at",data.expectedUpdatedAt).is("lead_id",null).gte("created_at",lead.created_at).select("id").maybeSingle()}catch{/* Reconcile rather than guessing rollback. */}
-    const receipt=await findLeadOrder(context,lead.id);
+    const receipt=await findLeadOrder(context,lead.id,true);
     if(receipt?.id===data.orderId)return {ok:true as const};
     if(receipt)throw new Error("Já existe vínculo com outra OS.");
     throw new Error(UNKNOWN_LEAD_RESULT);
