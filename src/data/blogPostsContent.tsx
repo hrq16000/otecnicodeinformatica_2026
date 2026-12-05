@@ -616,211 +616,41 @@ sudo certbot renew --dry-run`}</code></pre>
     ),
   },
   "como-usar-docker-linux-guia-completo": {
-    title: "Como Usar Docker no Linux: Guia Completo Para Iniciantes e Técnicos",
-    excerpt: "Instalação, containers, Docker Compose, volumes, redes e boas práticas para ambientes de produção.",
+    title: "Docker no Linux: instalação, persistência e rede com segurança",
+    excerpt: "Aprenda a preparar um ambiente de laboratório, separar dados de contêineres e verificar portas antes de qualquer implantação.",
     date: "2026-04-13",
-    readTime: "16 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">O Docker revolucionou a forma como deployamos aplicações. Em vez de instalar tudo diretamente no servidor, você empacota a aplicação + dependências em um <strong>container</strong> isolado e portátil. Neste guia, cobrimos desde a instalação até Docker Compose para ambientes de produção.</p>
-
-        <h2>O Que é Docker e Por Que Usar?</h2>
-        <ul>
-          <li><strong>Isolamento:</strong> cada container tem seu próprio sistema de arquivos, rede e processos</li>
-          <li><strong>Portabilidade:</strong> "funciona na minha máquina" vira "funciona em qualquer lugar"</li>
-          <li><strong>Reprodutibilidade:</strong> Dockerfile define exatamente o ambiente necessário</li>
-          <li><strong>Eficiência:</strong> containers são mais leves que VMs — inicializam em segundos</li>
-          <li><strong>Versionamento:</strong> imagens têm tags, permitindo rollback fácil</li>
-        </ul>
-
-        <h2>Instalando Docker no Ubuntu/Debian</h2>
-        <pre><code>{`# Remover versões antigas
-sudo apt remove docker docker-engine docker.io containerd runc
-
-# Instalar dependências
-sudo apt update
-sudo apt install ca-certificates curl gnupg -y
-
-# Adicionar repositório oficial Docker
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-# Instalar Docker
-sudo apt update
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
-
-# Adicionar usuário ao grupo docker (evita sudo)
-sudo usermod -aG docker $USER
-newgrp docker
-
-# Verificar instalação
-docker --version
-docker run hello-world`}</code></pre>
-
-        <h2>Instalando Docker no Fedora/RHEL</h2>
-        <pre><code>{`sudo dnf install dnf-plugins-core -y
-sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
-sudo dnf install docker-ce docker-ce-cli containerd.io docker-compose-plugin -y
-sudo systemctl enable docker
-sudo systemctl start docker
-sudo usermod -aG docker $USER`}</code></pre>
-
-        <h2>Comandos Essenciais do Docker</h2>
-        <pre><code>{`# Baixar imagem
-docker pull nginx:latest
-
-# Listar imagens
-docker images
-
-# Rodar container
-docker run -d --name meu-nginx -p 8080:80 nginx
-
-# Listar containers rodando
-docker ps
-
-# Listar todos (incluindo parados)
-docker ps -a
-
-# Ver logs do container
-docker logs meu-nginx
-
-# Acessar terminal do container
-docker exec -it meu-nginx bash
-
-# Parar container
-docker stop meu-nginx
-
-# Remover container
-docker rm meu-nginx
-
-# Remover imagem
-docker rmi nginx
-
-# Limpar tudo não utilizado
-docker system prune -a`}</code></pre>
-
-        <h2>Criando Seu Próprio Dockerfile</h2>
-        <pre><code>{`# Dockerfile para aplicação Node.js
-FROM node:20-alpine
-
-WORKDIR /app
-
-# Copiar package.json primeiro (cache de camadas)
-COPY package*.json ./
-RUN npm ci --production
-
-# Copiar código
-COPY . .
-
-# Expor porta
-EXPOSE 3000
-
-# Comando de inicialização
-CMD ["node", "server.js"]`}</code></pre>
-        <pre><code>{`# Buildar a imagem
-docker build -t minha-app:1.0 .
-
-# Rodar
-docker run -d -p 3000:3000 --name app minha-app:1.0`}</code></pre>
-
-        <h2>Docker Compose — Múltiplos Containers</h2>
-        <p>Docker Compose orquestra múltiplos containers com um único arquivo:</p>
-        <pre><code>{`# docker-compose.yml
-version: '3.8'
-
-services:
-  web:
-    image: nginx:alpine
-    ports:
-      - "80:80"
-    volumes:
-      - ./site:/usr/share/nginx/html
-    depends_on:
-      - app
-    restart: unless-stopped
-
-  app:
-    build: .
-    ports:
-      - "3000:3000"
-    environment:
-      - DATABASE_URL=postgresql://user:pass@db:5432/mydb
-    depends_on:
-      - db
-    restart: unless-stopped
-
-  db:
-    image: postgres:16-alpine
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: pass
-      POSTGRES_DB: mydb
-    restart: unless-stopped
-
-volumes:
-  postgres_data:`}</code></pre>
-        <pre><code>{`# Subir todos os serviços
-docker compose up -d
-
-# Ver status
-docker compose ps
-
-# Ver logs
-docker compose logs -f
-
-# Parar tudo
-docker compose down
-
-# Parar e remover volumes (⚠️ apaga dados)
-docker compose down -v`}</code></pre>
-
-        <h2>Volumes — Persistência de Dados</h2>
-        <pre><code>{`# Volume nomeado (gerenciado pelo Docker)
-docker run -d -v meus-dados:/var/lib/mysql mysql
-
-# Bind mount (mapeamento direto)
-docker run -d -v /home/user/site:/usr/share/nginx/html nginx
-
-# Listar volumes
-docker volume ls
-
-# Inspecionar volume
-docker volume inspect meus-dados`}</code></pre>
-
-        <h2>Redes no Docker</h2>
-        <pre><code>{`# Criar rede customizada
-docker network create minha-rede
-
-# Rodar containers na mesma rede
-docker run -d --name app --network minha-rede minha-app
-docker run -d --name db --network minha-rede postgres
-
-# Containers na mesma rede se comunicam pelo nome!
-# app pode acessar db via: postgresql://db:5432`}</code></pre>
-
-        <h2>Boas Práticas Para Produção</h2>
-        <ul>
-          <li><strong>Use imagens Alpine:</strong> muito menores (5 MB vs 100+ MB)</li>
-          <li><strong>Multi-stage build:</strong> compile em uma imagem, rode em outra menor</li>
-          <li><strong>Não rode como root:</strong> use <code>USER</code> no Dockerfile</li>
-          <li><strong>Limite recursos:</strong> <code>--memory=512m --cpus=1</code></li>
-          <li><strong>Use .dockerignore:</strong> evite copiar node_modules, .git, etc.</li>
-          <li><strong>Tags específicas:</strong> use <code>nginx:1.25-alpine</code> em vez de <code>nginx:latest</code></li>
-          <li><strong>Health checks:</strong> configure <code>HEALTHCHECK</code> no Dockerfile</li>
-          <li><strong>Logs centralizados:</strong> use driver de log do Docker ou ferramenta externa</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Precisa de Ajuda com Docker?</h3>
-          <p className="text-muted-foreground mb-0">Configuramos ambientes Docker para empresas em Curitiba: desde a instalação até orquestração com Compose, redes customizadas e deploy em produção.</p>
-        </div>
+        <p className="lead">Empacotar uma aplicação em contêiner ajuda a controlar dependências e o modo de execução. Não elimina a necessidade de administrar o host, atualizar imagens, restringir permissões, proteger segredos ou preservar os dados. A primeira instalação deve ocorrer em ambiente de teste, sem credenciais de produção nem acesso aos arquivos reais. Comece pelo objetivo: uma aplicação local, um serviço para rede privada ou um ambiente de desenvolvimento, pois as escolhas de armazenamento e acesso mudam em cada cenário.</p>
+        <h2>Escolha a instalação adequada ao Ubuntu</h2>
+        <p>A documentação oficial de Docker Engine no Ubuntu descreve requisitos da distribuição, pacotes conflitantes e instalação pelo repositório APT mantido pelo fornecedor. Confira a versão e a arquitetura antes de decidir. Em um servidor que já executa contêineres, não remova pacotes automaticamente: inventarie dados, serviços e dependências e planeje a atualização. A documentação descreve o script de conveniência como alternativa para testes e desenvolvimento; evite executá-lo cegamente em uma máquina de operação.</p>
+        <h2>Teste mínimo antes de subir uma aplicação</h2>
+        <p>Depois da instalação e das permissões de administração definidas, o teste oficial hello-world faz download de uma imagem de teste, executa o processo e termina. Isso confirma um caminho básico de execução, não comprova que sua aplicação funciona ou que as portas estejam protegidas. Use uma máquina onde o download e a execução estejam autorizados. Não acrescente privilégios desnecessários ou montagem do diretório principal do host ao exemplo.</p>
+        <pre><code>{"sudo docker run hello-world"}</code></pre>
+        <h2>Dados persistentes não são a imagem</h2>
+        <p>Um volume é gerenciado pelo Docker e permite manter dados independentemente do ciclo de vida do contêiner. Bind mounts apontam para caminhos do host, com efeitos diferentes de portabilidade e acesso. Escolha onde a aplicação realmente grava e documente quem pode acessar o destino. A existência de um volume não equivale a backup: copie ou exporte os dados pelo método consistente com a aplicação e teste recuperação em ambiente separado. Não remova volumes para tentar economizar espaço enquanto ainda houver dados sem cópia validada.</p>
+        <h2>Portas publicadas e firewall</h2>
+        <p>A publicação de portas altera a acessibilidade do serviço. A documentação do Docker alerta que suas regras de encaminhamento podem interagir de forma incompatível com UFW e firewalld; por isso, confiar apenas na regra visualizada em um desses gerenciadores pode não ser suficiente. Planeje primeiro a origem de acesso, a rede e o bind adequado; verifique a exposição a partir de uma máquina autorizada externa ao contêiner. Não desative firewall ou mapeie portas para todas as interfaces como teste genérico.</p>
+        <h2>Composição, segredos e atualização</h2>
+        <p>Um arquivo Compose descreve elementos e configurações da composição. Variáveis de ambiente têm regras de origem e precedência; não confunda um arquivo usado para interpolação com o que chega ao processo. Evite inserir senhas em Compose ou repositório. Use o mecanismo protegido apropriado da sua infraestrutura e confira de maneira segura quais configurações foram aplicadas, sem imprimir segredos. Antes de atualizar a imagem em produção, prepare compatibilidade de dados, versão de retorno e janela autorizada.</p>
+        <h2>Checklist de implantação e volta à versão anterior</h2>
+        <p>Antes de mover o serviço para uma rede utilizada por terceiros, anote de forma segura as imagens e versões previstas, o destino dos dados, a configuração de acesso e as dependências externas. Valide a aplicação em uma rede de teste e procure portas inesperadas. As rotinas que antes gravavam no disco do host podem precisar de permissões específicas no volume. Se uma migração de esquema de banco ocorrer durante a atualização, a imagem antiga por si só pode não recuperar o estado anterior; ensaie a recuperação em uma cópia independente antes de aprovar a mudança. Estabeleça o critério de sucesso para a operação real e quem tem autorização de parar ou retornar o serviço. Quando a aplicação inicia, confira também se processos externos conseguem realizar somente o acesso autorizado. A documentação da arquitetura deve permitir diagnosticar o problema sem extração de senhas, abertura de toda a rede ou remoção de dados.</p>
+        <h2>Verifique o serviço, não apenas o contêiner</h2>
+        <p>Confira se a função da aplicação funciona, se o armazenamento esperado está montado e se a reinicialização de teste não perde os dados. Registre o que mudou e revise rede, logs e permissões. Se for um serviço com banco, use o procedimento de cópia específico do banco. Veja <a href="/blog/como-gerenciar-pacotes-apt-dnf-linux">gestão de pacotes</a>, <a href="/blog/como-configurar-firewall-ufw-linux">firewall no Linux</a> e <a href="/blog/backup-como-proteger-seus-arquivos">planejamento de backup</a> antes de tornar o serviço crítico.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Apagar um contêiner apaga todos os dados?</h3>
+        <p>Depende de onde a aplicação grava e de como os volumes foram configurados. Identifique e proteja os dados antes de remover qualquer recurso.</p>
+        <h3>Posso confiar apenas no UFW para uma porta publicada?</h3>
+        <p>Não presuma isso. Docker documenta interações próprias com o firewall; valide a acessibilidade real de cada origem autorizada.</p>
+        <h3>Hello-world funcionando prova que a aplicação está segura?</h3>
+        <p>Não. Comprova somente a execução básica do teste. Ainda é necessário validar configuração, permissões, persistência e exposição.</p>
+        <EditorialReferences slug="como-usar-docker-linux-guia-completo" />
       </>
     ),
   },
+
   "inteligencia-artificial-evolucao-historia": {
     title: "A Evolução da Inteligência Artificial: De Turing ao ChatGPT",
     excerpt: "Uma jornada pela história da IA.",
@@ -6366,601 +6196,181 @@ crontab -e
   },
 
   "como-monitorar-servidor-linux": {
-    title: "Como Monitorar Servidor Linux: htop, Glances, Netdata e Prometheus",
-    excerpt: "Ferramentas profissionais de monitoramento de CPU, memória, disco, rede e processos em servidores Linux.",
+    title: "Monitoramento de servidor Linux: estado, logs e alertas que ajudam",
+    excerpt: "Defina uma medida funcional, use os registros do sistema e planeje coleta de métricas sem expor dados internos.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Monitorar Servidor Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
-
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
-
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <p className="lead">Um servidor pode ter CPU e memória aparentemente normais quando a aplicação está indisponível. Defina uma verificação funcional segura, como abrir uma página autorizada de teste ou consultar um estado somente de leitura. Registre o resultado esperado e o horário; depois adicione sinais de infraestrutura que ajudem a explicar a falha. Não conclua que todos os serviços estão saudáveis apenas porque o equipamento responde ao ping.</p>
+        <h2>Estabeleça uma referência comparável</h2>
+        <p>Acompanhe o mesmo indicador em janelas conhecidas, distinguindo horário de expediente, rotina de backup e manutenção. Relacione o início da lentidão com mudanças de versão, reinicialização ou aumento de trabalho. Guarde a unidade de medida e o intervalo entre coletas. Evite um limite universal de CPU ou memória: o comportamento normal depende da aplicação e do objetivo. Um pico isolado pode ser esperado; uma sequência de falhas funcionais merece investigação mesmo sem pico.</p>
+        <h2>Investigue uma unidade no Linux com systemd</h2>
+        <p>Quando a distribuição usa systemd, <code>systemctl list-units --failed</code> ajuda a localizar unidades que terminaram em falha, e <code>systemctl status nome.service</code> mostra informações sobre uma delas. Nem toda aplicação é administrada como unidade independente. Selecione a unidade que realmente corresponde ao sistema monitorado. Para comparar eventos recentes, leia o journal filtrando pela unidade e pelo período em torno da falha, em vez de procurar indiscriminadamente por qualquer palavra de erro.</p>
+        <pre><code>{"journalctl -u nome.service -b --since \"1 hour ago\" --no-pager"}</code></pre>
+        <h2>Do indicador ao alerta</h2>
+        <p>Uma ferramenta de coleta periódica como Prometheus configura o intervalo de coleta, o timeout e os conjuntos de alvos em scrape_configs. Arquivos de regras podem ser referenciados em rule_files. Isso permite acompanhar séries e condições definidas pela operação, mas não substitui a verificação funcional. Os alvos precisam expor métricas próprias, e o intervalo deve respeitar sua capacidade. Configure um alerta para perda de observação e trate ausência de dados como estado desconhecido, nunca como zero saudável.</p>
+        <h2>Controle acesso e informações sensíveis</h2>
+        <p>O serviço de coleta e seus endpoints não devem ficar acessíveis a qualquer pessoa. Restrinja a rede administrativa e os usuários autorizados. Evite incluir conteúdo de arquivos, senhas, nomes de clientes, endereços pessoais ou texto de solicitações nos rótulos e logs de métricas. Planeje retenção e capacidade do próprio sistema de monitoramento. Se um gráfico deixa de atualizar, não conclua que o servidor caiu antes de verificar coletor, rede, configuração, autenticação e prazo da última amostra.</p>
+        <h2>Prepare um roteiro de resposta</h2>
+        <p>Para cada alerta, documente qual teste confirmou a falha, quais responsáveis podem atuar e que informações de leitura devem ser coletadas. Defina quando parar uma tarefa pesada em vez de reiniciar a máquina inteira. Em uma intervenção programada, compare a situação antes e depois e mantenha um caminho de retorno. Se a falha envolve armazenamento ou dados críticos, preserve a origem e a última cópia restaurável antes de executar operações de reparo ou limpeza.</p>
+        <h2>Três observações antes de escolher dashboards</h2>
+        <p>Para uma pequena empresa, comece com três perguntas: o sistema usado pela equipe está disponível, os arquivos críticos podem ser recuperados e existe espaço suficiente para que a atividade planejada prossiga? Um teste de disponibilidade pode acompanhar uma consulta de leitura ou um endpoint próprio sem dados pessoais. Uma rotina de backup precisa de alerta de atraso ou falha e de teste de recuperação periódico registrado. Acompanhamento de espaço deve considerar o destino real em que o aplicativo grava, bem como a tendência, não apenas a indicação geral do disco. Coloque o procedimento de investigação ao lado de cada alerta para que a pessoa responsável saiba o que conferir. Quando o coletor perdeu conexão, deixe explícita a idade da última observação. Uma medição obtida ontem não representa o estado atual; a decisão de intervenção precisa dessa diferença. Assim o monitoramento reduz tentativas aleatórias e facilita a identificação do responsável pelo problema.</p>
+        <h2>Relacionamentos técnicos úteis</h2>
+        <p>O <a href="/blog/como-configurar-ssh-seguro-linux">guia de SSH</a> orienta o acesso administrativo; <a href="/blog/backup-como-proteger-seus-arquivos">o guia de backup</a> ajuda a planejar a recuperação, e <a href="/blog/organizacao-de-ti-para-pequenos-escritorios">a organização de TI</a> orienta o inventário e a definição de responsabilidades.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>O ping é suficiente para monitorar uma aplicação?</h3>
+        <p>Não. Ele não comprova que o serviço específico responde nem que a operação do usuário funciona.</p>
+        <h3>Um gráfico sem dados significa consumo zero?</h3>
+        <p>Não. Trate a observação como ausente; investigue a coleta, o alvo e a janela de tempo.</p>
+        <h3>Posso divulgar os logs completos para pedir ajuda?</h3>
+        <p>Não sem revisar e remover credenciais, identificadores e informações confidenciais. Compartilhe apenas o recorte necessário.</p>
+        <EditorialReferences slug="como-monitorar-servidor-linux" />
       </>
     ),
   },
 
   "como-configurar-cron-jobs-linux": {
-    title: "Como Configurar Cron Jobs no Linux: Agendamento de Tarefas",
-    excerpt: "Sintaxe do crontab, exemplos práticos, debug e boas práticas para agendar backups, scripts e manutenção.",
+    title: "Agendar tarefas com cron no Linux: horários, logs e teste seguro",
+    excerpt: "Entenda a sintaxe do crontab, a identidade de execução, o ambiente reduzido e como verificar uma rotina sem comprometer arquivos.",
     date: "2026-04-20",
-    readTime: "10 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Configurar Cron Jobs no Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
-
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
-
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <p className="lead">O cron é adequado para tarefas periódicas de curta duração em uma máquina ligada. Antes de agendar qualquer comando, defina o resultado esperado, o horário permitido, o usuário responsável e a maneira de comprovar que a tarefa terminou. Para uma cópia de segurança, o resultado esperado não é somente um arquivo criado: é a possibilidade de restaurar os dados. Para uma limpeza, o resultado precisa ser verificável sem apagar itens que ainda são necessários.</p>
+        <h2>Escolha o crontab correto</h2>
+        <p>A tarefa do usuário é editada com <code>crontab -e</code> e listada com <code>crontab -l</code>. No crontab de usuário, as cinco colunas de tempo precedem o comando. Arquivos de cron do sistema têm convenções distintas, incluindo um campo de usuário em implementações como Cronie. Não copie uma linha do arquivo de sistema para o crontab pessoal sem conferir a sintaxe. Prefira a conta com a menor permissão que consiga executar a tarefa; não use root apenas para evitar acertar permissões.</p>
+        <h2>Leia as cinco colunas antes de salvar</h2>
+        <p>Minuto (0–59), hora (0–23), dia do mês, mês e dia da semana definem a janela. Um asterisco aceita todos os valores do campo; em Cronie, a combinação de dia do mês e dia da semana restritos tem uma regra de correspondência própria, portanto não presuma que o agendamento exige os dois simultaneamente. Consulte a documentação da implementação instalada, especialmente para fuso horário, mudança de relógio e extensões de sintaxe. O exemplo abaixo registra a hora às 08:15 de segunda a sexta. É propositalmente não destrutivo; confirme antes os caminhos dos programas e da pasta no seu sistema.</p>
+        <pre><code>{"15 8 * * 1-5 /usr/bin/date >> /home/usuario/cron-teste.log 2>&1"}</code></pre>
+        <h2>Ambiente da tarefa e caminhos</h2>
+        <p>O daemon não precisa herdar a sessão gráfica ou o terminal em que você testou um comando. Cronie fornece variáveis como HOME, LOGNAME e SHELL; a interpretação do comando por padrão usa /bin/sh. Se o script exige Bash, declare seu interpretador no arquivo executável ou use o caminho correto do Bash. Use caminhos completos e não dependa de aliases. Coloque a lógica em um arquivo versionado de acesso restrito; o crontab deve apenas chamá-lo. Não inclua senhas, chaves ou dados privados diretamente na linha.</p>
+        <h2>Teste manual e primeira execução</h2>
+        <p>Execute o script como o mesmo usuário, com entradas descartáveis, e confira o código de saída e o arquivo produzido. Depois agende uma execução de teste, acompanhe a hora e procure a mensagem no destino configurado. Se nada acontecer, confirme se o serviço de cron da distribuição está ativo, se a máquina estava ligada e se o fuso corresponde ao horário esperado. O comando pode ter rodado sem acesso ao destino; por isso, verifique a saída, não apenas o registro de início.</p>
+        <h2>Evite sobreposição e perdas</h2>
+        <p>Uma nova execução pode começar enquanto a anterior ainda está trabalhando. Planeje intervalo maior que a duração observada, ou use um mecanismo de exclusão mútua compatível com a distribuição. Não comece a automatizar exclusões sem simular a lista de itens atingidos. Em backup, configure uma cópia independente e teste a restauração de uma amostra em outro local. Defina o responsável por investigar uma falha e a política de retenção dos logs para evitar que o próprio log consuma todo o disco.</p>
+        <h2>Exemplo de investigação de uma rotina de backup</h2>
+        <p>Imagine uma tarefa que começa no horário correto, mas deixa uma cópia com tamanho menor que o esperado. Separe três possibilidades: o programa terminou com erro, a origem não estava acessível para a conta agendada ou o destino estava cheio. Inspecione o código de saída e o log do programa no mesmo horário. A próxima execução não deve sobrescrever automaticamente o último artefato válido. Em uma rotina de escritório, registre também o caminho de origem e o destino por identificação interna não sensível, sem publicar o conteúdo dos arquivos. Antes de voltar ao agendamento normal, use uma pasta de teste para reproduzir a operação. Uma pessoa diferente do autor do script deve conseguir entender o propósito, o horário e a forma de interromper o job. Esse procedimento é mais útil que uma lista de exemplos de sintaxe sem critério de validação.</p>
+        <h2>Quando mudar de ferramenta</h2>
+        <p>Se você precisa recuperar execuções perdidas, respeitar dependências de serviços ou acompanhar estados, compare os timers do gerenciador do sistema em vez de empilhar tarefas concorrentes. No portal, consulte <a href="/blog/comandos-linux-essenciais-iniciantes">comandos Linux essenciais</a>, <a href="/blog/backup-como-proteger-seus-arquivos">planejamento de backup</a> e <a href="/blog/como-configurar-ssh-seguro-linux">acesso remoto seguro</a>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Cron executa quando o computador está desligado?</h3>
+        <p>O agendamento comum não executa enquanto o sistema está desligado. Não presuma compensação automática; verifique a implementação e a ferramenta usada.</p>
+        <h3>A linha do crontab pode conter uma senha?</h3>
+        <p>Evite. Use o mecanismo de credenciais apropriado com permissões limitadas e nunca registre o segredo no log.</p>
+        <h3>Como sei que uma cópia agendada funcionou?</h3>
+        <p>Confira código de saída, destino, conteúdo e uma restauração de teste. O horário registrado pelo cron não prova a integridade da cópia.</p>
+        <EditorialReferences slug="como-configurar-cron-jobs-linux" />
       </>
     ),
   },
 
   "como-instalar-postgresql-linux": {
-    title: "Como Instalar e Configurar PostgreSQL no Linux: Guia Profissional",
-    excerpt: "Instalação, criação de usuários, permissões, backup, restore e tuning básico do PostgreSQL no Ubuntu/Debian.",
+    title: "PostgreSQL no Linux: preparação, acessos restritos e backup restaurável",
+    excerpt: "Um roteiro seguro para instalar, separar usuários de aplicações, controlar conexão e verificar a recuperação de um banco.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "9 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Instalar e Configurar PostgreSQL no Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
-
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
-
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <p className="lead">PostgreSQL é um sistema de banco de dados com servidor e clientes. Em Linux, os detalhes de pacotes, serviço e caminhos variam conforme distribuição e origem escolhida. Verifique qual versão a aplicação exige, o suporte da distribuição e se já existe um cluster com dados. Uma instalação em laboratório pode começar com um banco descartável; em uma máquina utilizada pela empresa, inventarie clientes conectados, extensões, responsáveis e procedimento de recuperação antes de trocar pacotes ou inicializar diretórios.</p>
+        <h2>Instale por uma origem administrada</h2>
+        <p>Prefira pacote oficial ou mantido pela distribuição quando ele atende à versão necessária. Não misture instaladores ou comandos de um tutorial de outra distribuição. A documentação da versão do PostgreSQL explica inicialização, servidor e cliente; os comandos de instalação e a unidade de serviço devem ser confirmados na distribuição usada. Após instalar, verifique a versão do cliente, por exemplo com <code>psql --version</code>, e use a conexão autorizada para confirmar a versão efetivamente executada no servidor.</p>
+        <h2>Identidades de banco e autenticação</h2>
+        <p>PostgreSQL organiza permissões por papéis, que podem ter capacidade de login e outros atributos. Separe o administrador das contas de aplicações e tarefas de backup; a aplicação normalmente não deve operar como superusuário. Configure a autenticação intencionalmente no pg_hba.conf: as regras são avaliadas conforme o primeiro registro correspondente, sem tentar outra regra se a autenticação falhar. Não use trust para liberar acesso de máquinas desconhecidas. SCRAM-SHA-256 é um método de autenticação por senha disponível nas versões que o suportam; verifique a compatibilidade com os clientes e efeitos da migração.</p>
+        <h2>Conexões e rede</h2>
+        <p>O fato de o servidor estar instalado não exige que seja publicado na internet. Configure endereços de escuta, autenticação, rede e firewall em conjunto, de acordo com a arquitetura. Em laboratório local, mantenha o acesso limitado ao ambiente. Para sistemas de empresa, registre as origens autorizadas, o banco e o papel que cada consumidor precisa acessar. Não abra a porta para qualquer origem para contornar uma falha; investigue o ponto onde o acesso foi recusado e use uma interface de administração autorizada.</p>
+        <h2>Cópia lógica e restauração</h2>
+        <p>O utilitário pg_dump cria uma representação consistente de um banco no momento da cópia. Um dump de formato texto pode ser restaurado com psql; um dump em formato custom usa pg_restore. Papéis e outros objetos globais exigem consideração separada, e o dump lógico não é o mesmo que uma estratégia completa de recuperação física e contínua. O exemplo abaixo representa uma base de laboratório e um destino separado; use credenciais e permissões apropriadas e não sobrescreva a única cópia válida. O banco de teste de restauração deve ser vazio e isolado.</p>
+        <pre><code>{"pg_dump -Fc -f copia-lab.dump banco_lab\npg_restore -l copia-lab.dump\npg_restore -d banco_restauracao_lab copia-lab.dump"}</code></pre>
+        <h2>Valide em um ambiente separado</h2>
+        <p>Criar o arquivo e listar seu conteúdo não comprova a recuperação. Restaure em ambiente descartável compatível, confirme tabelas e dados esperados e teste operações de leitura da aplicação. Confira papéis, permissões e extensões necessárias. Registre versão, data, destino, duração observada e resultado do teste. A rotina precisa definir quanto de dados pode ser perdido e quanto tempo é aceitável para retornar. Não execute comandos de remoção ou reinicialização sobre a base original durante um incidente.</p>
+        <h2>Um exemplo de passagem de laboratório para operação</h2>
+        <p>Suponha que a aplicação tenha funcionado em um computador de desenvolvimento e precise operar em um servidor de escritório. As permissões do laboratório não são automaticamente aceitáveis em produção. Liste os tipos de consultas que o usuário da aplicação precisa executar, a forma de aplicar mudanças de estrutura e o processo de criar cópias. Teste cada identidade separadamente: a conta de leitura não deve ganhar poderes de administração apenas por conveniência. Proteja o arquivo de instalação e a configuração do cliente, sem publicar senhas ou arquivos de exportação. Quando o banco mudar de máquina ou versão, ensaie a restauração em outra instância compatível antes de trocar a aplicação para o novo endereço. Combine janela, responsáveis e o critério para voltar ao ambiente anterior. Essas decisões formam a documentação mínima de operação; nenhuma receita de instalação substitui o inventário dos dados e a validação da recuperação.</p>
+        <h2>Antes de entregar o ambiente</h2>
+        <p>Mantenha inventário, procedimentos de atualização, acesso mínimo e backups independentes. A leitura de <a href="/blog/backup-como-proteger-seus-arquivos">backup e restauração</a>, <a href="/blog/como-configurar-ssh-seguro-linux">SSH com acesso controlado</a> e <a href="/blog/organizacao-de-ti-para-pequenos-escritorios">organização de TI para pequenos escritórios</a> complementa o planejamento.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>O usuário da aplicação precisa ser superusuário?</h3>
+        <p>Não como padrão. Conceda apenas os privilégios necessários às operações da aplicação.</p>
+        <h3>O arquivo de dump prova que o banco recupera?</h3>
+        <p>Não. Teste a restauração em banco separado e valide dados, objetos e operação da aplicação.</p>
+        <h3>Posso tornar o PostgreSQL público para resolver um erro de acesso?</h3>
+        <p>Não é uma solução segura. Revise regras de conexão e a origem autorizada, sem expor a porta indiscriminadamente.</p>
+        <EditorialReferences slug="como-instalar-postgresql-linux" />
       </>
     ),
   },
 
   "como-usar-systemd-linux": {
-    title: "Como Usar systemd no Linux: Serviços, Logs e Boot Otimizado",
-    excerpt: "Criar serviços customizados, gerenciar logs com journalctl e otimizar o tempo de boot do Linux.",
+    title: "systemd no Linux: diagnosticar serviços, ler logs e aplicar mudanças",
+    excerpt: "Aprenda a separar estado de execução e inicialização automática, entender unidades e escolher alterações reversíveis.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Usar systemd no Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
-
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
-
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <p className="lead">Systemd controla unidades de diversos tipos, inclusive serviços, timers e montagens. Em uma distribuição que utiliza esse gerenciador, um serviço pode estar carregado mas parado, ativo porém com o aplicativo respondendo mal, ou habilitado para ativação sem estar executando naquele momento. Reiniciar de imediato pode apagar pistas transitórias e interromper outros usuários. Delimite o incidente: qual unidade está relacionada, quando começou e qual operação deixou de funcionar.</p>
+        <h2>Comandos de leitura que ajudam a localizar o problema</h2>
+        <p>Use <code>systemctl status nome.service</code> para inspecionar estado e informações recentes; <code>systemctl is-active nome.service</code> para avaliar o estado ativo; e <code>systemctl list-units --failed</code> para listar unidades com falha. Troque nome.service pelo identificador real e confirme o escopo: unidades do usuário são diferentes das unidades do sistema. Um estado ativo informa a situação do gerenciador, não garante que todas as funções da aplicação estejam corretas. Compare com teste funcional do serviço, sem acionar dados reais.</p>
+        <h2>Analise o journal com recorte</h2>
+        <p>O log de uma máquina pode ser muito extenso. Filtre pela unidade, pelo boot e pela janela temporal do problema. Comece com o comando abaixo, que apenas lê registros. A disponibilidade de logs antigos depende da configuração de persistência e retenção. Investigue o primeiro erro relacionado à falha, não somente o último registro. Não copie logs que contenham tokens, dados de clientes ou segredos para ferramentas públicas.</p>
+        <pre><code>{"journalctl -u nome.service -b --since \"30 min ago\" --no-pager"}</code></pre>
+        <h2>Start, stop, enable e reload não são sinônimos</h2>
+        <p>Start pede ativação e stop pede parada. Enable estabelece vínculos de ativação conforme a definição da unidade, mas não significa que o processo foi iniciado. Restart implica interrupção e nova ativação, com impacto possível nos clientes. Reload, quando o serviço suporta essa operação, pede recarga de sua configuração; daemon-reload faz o gerenciador reler as definições das unidades. Uma mudança na configuração do aplicativo e uma alteração no arquivo de unidade são problemas diferentes. Escolha a operação correspondente e confirme antes a janela de manutenção.</p>
+        <h2>Planeje uma unidade simples e restrita</h2>
+        <p>A seção Service descreve como executar o processo com ExecStart e configura opções como Type e Restart. Use a documentação do serviço real para escolher o tipo; um processo de execução única não tem o mesmo contrato de um daemon permanente. Defina a conta de execução adequada e o caminho do binário. Evite embutir credenciais em arquivos ou linhas de comando. Antes de criar uma unidade para produção, faça um teste em ambiente de desenvolvimento e deixe anotada a forma de remover a alteração.</p>
+        <h2>Validação após uma mudança</h2>
+        <p>Se a unidade foi modificada, preserve a definição anterior e faça o gerenciador reler a configuração. Antes de parar ou habilitar serviços relevantes, verifique dependências e o efeito em aplicações conectadas. Após a alteração planejada, avalie estado, log recente e uma operação funcional específica. Não desabilite unidades desconhecidas apenas para reduzir o tempo de boot. Se um erro reaparece, investigue o motivo de reinício, permissões, configuração ou dependências antes de aumentar a frequência de restart.</p>
+        <h2>Exemplo de diagnóstico de uma aplicação que para</h2>
+        <p>Considere um serviço que inicia e termina segundos depois. O primeiro passo é localizar a unidade, registrar quando o problema apareceu e comparar os últimos eventos do journal com uma mudança de configuração. Se o log indicar caminho inexistente, confirme o arquivo e o usuário de execução em vez de aumentar permissões em toda a pasta. Se indicar porta ocupada, identifique a aplicação autorizada que já usa o recurso antes de interromper qualquer processo. Se o processo recebe uma configuração inválida, revise o arquivo em um ambiente de teste antes de restaurar a última configuração conhecida. Depois de corrigir a causa, acompanhe o estado e o teste de aceitação por um intervalo que faça sentido para o serviço. Se o erro voltar, o ciclo de reinícios pode estar apenas mascarando o problema. Registre o diagnóstico e devolva a unidade à configuração planejada.</p>
+        <h2>Aprofundamento com limites</h2>
+        <p>Problemas de rede e de aplicação podem produzir sintomas parecidos. Confira <a href="/blog/comandos-linux-essenciais-iniciantes">os comandos básicos de Linux</a>, <a href="/blog/como-gerenciar-pacotes-apt-dnf-linux">a gestão de pacotes</a> e <a href="/blog/como-configurar-ssh-seguro-linux">a configuração segura de acesso administrativo</a>. Em uma parada de servidor de empresa, registre qual função está indisponível e preserve os logs antes de solicitar apoio.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Enable também inicia o serviço?</h3>
+        <p>Não necessariamente. O habilitar configura a ativação; iniciar é uma operação própria. Confirme o estado de execução.</p>
+        <h3>Daemon-reload reinicia o processo?</h3>
+        <p>Não. Recarrega as definições do gerenciador. Uma alteração na unidade pode exigir outra ação planejada.</p>
+        <h3>Se status mostra active, posso encerrar o chamado?</h3>
+        <p>Ainda não. Confirme a função esperada em uma operação representativa e examine se existem erros relevantes.</p>
+        <EditorialReferences slug="como-usar-systemd-linux" />
       </>
     ),
   },
 
   "como-configurar-rede-linux-netplan": {
-    title: "Como Configurar Rede no Linux com Netplan: Guia Completo",
-    excerpt: "IP estático, DHCP, múltiplas interfaces, bridge, bonding e VLAN em servidores Ubuntu/Debian modernos.",
+    title: "Netplan no Linux: DHCP, IP fixo e mudança de rede sem perder acesso",
+    excerpt: "Aprenda a identificar interfaces e o gerenciador de rede, validar YAML e usar o modo de teste com plano de retorno.",
     date: "2026-04-20",
-    readTime: "10 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Configurar Rede no Linux com Netplan é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
-
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
-
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <p className="lead">Netplan descreve a configuração de rede em YAML para os backends suportados, como systemd-networkd e NetworkManager. É um recurso presente em sistemas que o adotam; não é a configuração universal de toda distribuição Linux. Descubra primeiro qual gerenciador está ativo e se a máquina foi provisionada por um sistema central. Alterar a configuração de um servidor gerenciado sem consultar o responsável pode resultar em perda de acesso ou em uma mudança que desaparece após reinicialização.</p>
+        <h2>Registre o estado atual e prepare a recuperação</h2>
+        <p>Separe nome da interface, endereço, prefixo, rota padrão e servidores DNS. Comandos de leitura como <code>ip link</code>, <code>ip address</code> e <code>ip route</code> ajudam a distinguir os dados de uma interface do caminho usado para chegar à rede. Não confunda o endereço do roteador com o endereço livre que pretende atribuir à máquina. Se o acesso atual é por SSH, prepare console local ou outro canal administrativo independente e uma cópia dos arquivos existentes; não teste a primeira mudança sobre a única sessão disponível.</p>
+        <h2>DHCP ou IP manual?</h2>
+        <p>DHCP pede ao servidor da rede as informações do endereço e de roteamento. Em equipamentos que precisam de endereço previsível, uma reserva de DHCP gerenciada no roteador pode ser suficiente. Uma configuração estática requer endereço e prefixo corretos, gateway quando necessário, DNS e confirmação de que o endereço não pertence a outro equipamento. Não reutilize parâmetros retirados de outro ambiente. Em redes de escritório, registre quem administra a faixa e verifique a VLAN antes de mudar o endereço.</p>
+        <h2>Exemplo de configuração mínima</h2>
+        <p>O exemplo abaixo é apenas ilustrativo: substitua enp1s0 pelo nome confirmado, preserve outros dispositivos e escolha o renderer que já é usado no sistema. Não cole sobre um arquivo inteiro que também descreve bridges, VLANs, bonding ou interfaces de gestão. YAML usa indentação consistente com espaços. O arquivo deve permanecer sob controle do usuário administrativo e não conter segredos expostos.</p>
+        <pre><code>{"network:\n  version: 2\n  ethernets:\n    enp1s0:\n      dhcp4: true"}</code></pre>
+        <h2>Quando realmente precisar de IP fixo</h2>
+        <p>Netplan documenta <code>addresses</code> para endereços com prefixo, <code>routes</code> para rotas e <code>nameservers</code> para DNS. Uma rota padrão possui destino e próximo salto apropriados. Não inclua uma segunda rota padrão, sem política ou métrica planejada, apenas para tentar corrigir a internet. O exemplo de DHCP anterior não se converte automaticamente em IP fixo até que os parâmetros da rede estejam confirmados. Verifique a sintaxe na versão instalada, pois recursos disponíveis variam.</p>
+        <h2>Validação e rollback</h2>
+        <p>Use a validação de configuração antes de qualquer aplicação, e em ambientes que suportam <code>netplan try</code> teste com uma janela de confirmação. O mecanismo tenta reverter se a configuração não for confirmada a tempo; a documentação alerta que devem ser verificados os efeitos reais do rollback, especialmente com dispositivos virtuais. Não confunda um retorno sem erro com conectividade. Teste endereços locais, rota esperada e resolução de nomes, depois confirme a partir de um segundo ponto da rede. Se falhar, restaure a configuração anterior pelo console autorizado.</p>
+        <h2>Roteiro de diagnóstico quando a alteração não funciona</h2>
+        <p>Compare a saída de leitura registrada antes e depois: o nome da interface mudou, o endereço esperado apareceu e a rota aponta para o próximo salto correto? Se a rede local funciona, mas um nome não resolve, confira a configuração de DNS da própria máquina e a forma como ela é aplicada pelo backend. Se o destino local não responde, teste antes um equipamento autorizado do mesmo segmento e confirme o cabeamento ou a associação à rede sem fio. Em uma rede de múltiplas interfaces, identifique qual transporta a sessão administrativa. Faça uma mudança por vez; trocar endereço, gateway e VLAN ao mesmo tempo dificulta identificar a causa. Quando o acesso de gerenciamento volta, registre a configuração efetiva e não apenas o texto do arquivo. Em servidores gerenciados, peça aprovação do responsável antes de tornar permanente qualquer intervenção ou reiniciar o serviço.</p>
+        <h2>Escolha o próximo diagnóstico</h2>
+        <p>Se apenas um serviço de nomes falha, investigue DNS sem trocar o endereço da interface. Se vários dispositivos não acessam a rede, considere o roteador ou o segmento compartilhado. A leitura do <a href="/blog/como-configurar-ssh-seguro-linux">guia de SSH seguro</a>, de <a href="/blog/como-configurar-firewall-ufw-linux">firewall UFW</a> e do <a href="/servicos/redes-e-wifi">escopo de diagnóstico de redes</a> ajuda a separar problemas de configuração, conectividade física e acesso.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Netplan é obrigatório em qualquer Linux?</h3>
+        <p>Não. Confira a distribuição, o gerenciador de rede e o método de provisionamento em uso.</p>
+        <h3>Posso usar netplan try em um servidor remoto?</h3>
+        <p>Pode ser adequado quando suportado, mas não dependa exclusivamente dele. Prepare acesso alternativo e verifique se a reversão ocorreu.</p>
+        <h3>Por que o computador tem IP, mas não abre sites?</h3>
+        <p>O endereço local sozinho não garante rota padrão, resolução DNS ou acesso ao serviço. Investigue essas camadas separadamente.</p>
+        <EditorialReferences slug="como-configurar-rede-linux-netplan" />
       </>
     ),
   },
