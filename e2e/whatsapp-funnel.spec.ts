@@ -70,6 +70,60 @@ test.describe("Entrada editorial da triagem", () => {
     });
   }
 
+  test("rodapé preserva clique quando marcador raiz antecede hidratação local", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await installGtagSpy(page);
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+    let release!: () => void;
+    const hold = new Promise<void>((resolve) => { release = resolve; });
+    await page.route("**/assets/*.js", async (route) => { await hold; await route.continue(); });
+    try {
+      await page.goto(article + UTM_QS, { waitUntil: "commit" });
+      const entry = page.locator('button[data-cta-location="footer_primary"]');
+      await expect(entry).toBeVisible();
+      await expect(entry).toHaveAttribute("data-wa-editorial-ready", "0");
+      const preset = await entry.getAttribute("data-wa-message");
+      expect(preset).toContain("Contexto:");
+      // Reproduz deterministicamente o marcador global adiantado enquanto
+      // os handlers da rota ainda não foram instalados pelos bundles.
+      await page.evaluate(() => { document.documentElement.dataset.hydrated = "1"; });
+      await entry.click();
+      expect(await page.evaluate(() => (window as unknown as {
+        __waFunnelQueue?: { location: string; message?: string }[];
+      }).__waFunnelQueue)).toEqual([{ location: "footer_primary", message: preset }]);
+    } finally {
+      release();
+    }
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => {
+      const log = (window as unknown as { __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
+      return log.filter((item) => item.cta_location === "footer_primary" && item.has_preset).length;
+    })).toBe(1);
+    expect(new URL(page.url()).pathname).toBe(article);
+    expect(new URL(page.url()).search).toBe(UTM_QS);
+  });
+
+  test("rodapé usa ponte já instalada quando CTA local ainda não está pronto", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await installGtagSpy(page);
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+    await page.goto(article + UTM_QS);
+    const entry = page.locator('button[data-cta-location="footer_primary"]');
+    await expect(entry).toHaveAttribute("data-wa-editorial-ready", "1");
+    await page.waitForFunction(() => (window as unknown as { __waFunnelIntentReady?: boolean }).__waFunnelIntentReady === true);
+    // Simula o intervalo local no DOM já hidratado: a captura precisa
+    // consumir o clique sem também chamar o handler React (replay duplo).
+    await entry.evaluate((button) => button.setAttribute("data-wa-editorial-ready", "0"));
+    await entry.click();
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => {
+      const log = (window as unknown as { __waFunnelOpenLog?: { cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
+      return log.filter((item) => item.cta_location === "footer_primary" && item.has_preset).length;
+    })).toBe(1);
+    expect(new URL(page.url()).pathname).toBe(article);
+    expect(new URL(page.url()).search).toBe(UTM_QS);
+  });
+
   test("toque antes da hidratação conserva mensagem e origem do artigo", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     let release!: () => void;

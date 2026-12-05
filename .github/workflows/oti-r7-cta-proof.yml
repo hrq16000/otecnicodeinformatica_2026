@@ -1,0 +1,38 @@
+name: OTI R7 — regressão focal CTA rodapé
+on:
+  push:
+    branches: [integration/oti-fila-zero-r7-cta-proof-20261205]
+permissions:
+  contents: read
+jobs:
+  cta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    env:
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      VITE_SUPABASE_URL: ""
+      VITE_SUPABASE_PUBLISHABLE_KEY: ""
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          test "$("$RUNNER_TEMP/oti-bun/bin/bun" --version)" = "1.4.2"
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - run: npx --no-install tsc --noEmit
+      - run: npm run check:cta-funnel
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Provas Firefox e Chromium, sem retries
+        run: |
+          PW_BROWSER=firefox npx playwright test --config=playwright.ci.config.ts e2e/whatsapp-funnel.spec.ts e2e/cta-prehidratacao.spec.ts --grep 'Entrada editorial da triagem|CTA flutuante — toque pré-hidratação' --repeat-each=2 --retries=0
+          PW_BROWSER=chromium npx playwright test --config=playwright.ci.config.ts e2e/whatsapp-funnel.spec.ts e2e/cta-prehidratacao.spec.ts --grep 'Entrada editorial da triagem|CTA flutuante — toque pré-hidratação' --retries=0
