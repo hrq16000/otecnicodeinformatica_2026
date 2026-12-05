@@ -1,0 +1,28 @@
+name: F1 R9 focal formatting and bridges
+on:
+  push:
+    branches: [proof/fila-zero-f1-r9-format-20261205]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Format the exact changed MJS files
+        run: |
+          bunx prettier --write scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs scripts/__tests__/fila-zero-r8-f3-editorial.test.mjs scripts/__tests__/fila-zero-r8-f5-editorial.test.mjs scripts/lib/editorial-wave.mjs scripts/check-content-intent.mjs scripts/lib/content-intent.test.mjs scripts/__tests__/fila-zero-r9-f5-mobile.test.mjs
+          bunx prettier --check scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs scripts/__tests__/fila-zero-r8-f3-editorial.test.mjs scripts/__tests__/fila-zero-r8-f5-editorial.test.mjs scripts/lib/editorial-wave.mjs scripts/check-content-intent.mjs scripts/lib/content-intent.test.mjs scripts/__tests__/fila-zero-r9-f5-mobile.test.mjs
+          echo 'F1-R9-DIFF-BEGIN'
+          git -c color.ui=false diff -- scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs scripts/__tests__/fila-zero-r8-f3-editorial.test.mjs scripts/__tests__/fila-zero-r8-f5-editorial.test.mjs scripts/lib/editorial-wave.mjs scripts/check-content-intent.mjs scripts/lib/content-intent.test.mjs scripts/__tests__/fila-zero-r9-f5-mobile.test.mjs
+          echo 'F1-R9-DIFF-END'
+      - name: Check corrected editorial intent
+        run: |
+          node --test scripts/lib/content-intent.test.mjs
+          node scripts/check-content-intent.mjs
+      - name: F5 mobile and historical editorial focal
+        run: bunx vitest run --project scripts scripts/__tests__/fila-zero-r9-f5-mobile.test.mjs scripts/__tests__/fila-zero-r8-f5-editorial.test.mjs
