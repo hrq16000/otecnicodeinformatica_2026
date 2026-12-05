@@ -21,14 +21,14 @@ const MAX_DURATION_MS = 5 * 60_000;
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
-  if (req.method !== "GET") return new Response(null, { status: 405, headers: corsHeaders });
+  if (req.method !== "GET") return new Response(null, { status: 405, headers: { ...corsHeaders, "Cache-Control": "no-store" } });
   const url = new URL(req.url);
   const token = url.searchParams.get("t");
   const telefone = await verifyOsToken(token, "stream");
   if (!telefone) {
     return new Response(JSON.stringify({ error: "invalid_token" }), {
       status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
     });
   }
 
@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
       .eq("telefone", telefone)
       .order("created_at", { ascending: false })
       .limit(10);
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("os_stream_lookup_failed");
     return (data ?? []).map((o) => `${o.protocolo}:${o.status}:${o.updated_at}`).join("|");
   };
 
@@ -86,8 +86,8 @@ Deno.serve(async (req) => {
       let ultima = "";
       try {
         ultima = await assinatura();
-      } catch (e) {
-        console.error("os-stream leitura inicial:", (e as Error).message);
+      } catch {
+        console.error("os-stream leitura inicial falhou");
         encerrar("erro_consulta");
         return;
       }
@@ -106,8 +106,8 @@ Deno.serve(async (req) => {
             ultima = atual;
             send("update", { t: Date.now() });
           }
-        } catch (e) {
-          console.error("os-stream poll:", (e as Error).message);
+        } catch {
+          console.error("os-stream poll falhou");
           encerrar("erro_consulta");
         } finally { polling = false; }
       }, POLL_MS);
@@ -126,7 +126,7 @@ Deno.serve(async (req) => {
     headers: {
       ...corsHeaders,
       "Content-Type": "text/event-stream; charset=utf-8",
-      "Cache-Control": "no-cache, no-transform",
+      "Cache-Control": "no-store, no-transform",
       Connection: "keep-alive",
       "X-Accel-Buffering": "no",
     },
