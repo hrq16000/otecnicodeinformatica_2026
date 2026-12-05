@@ -18,6 +18,7 @@ import path from "node:path";
 import { EDITORIAL_WAVE, EDITORIAL_WAVE_SLUGS, isWaveApproved } from "./lib/editorial-wave.mjs";
 import { BASE_URL, WHATSAPP_NUMBER } from "./lib/site-env.mjs";
 import { getBlogPosts } from "./prerender-cities.mjs";
+import { readEditorialRegistrySource } from "./lib/editorial-registry-source.mjs";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
@@ -62,23 +63,17 @@ async function checkRegistry() {
   if (!/>\s*Date\.now\(\)/.test(src))
     fail("registro: aprovação deve rejeitar data de aprovação no futuro");
 
-  // Paridade runtime × build: o registro só pode aprovar slugs da onda.
-  const waveBlock = src.match(/FIRST_WAVE_SLUGS\s*=\s*\[([\s\S]*?)\]/);
-  // Paridade genérica: qualquer bloco `const WAVE_XX: EditorialApproval[] = [...]`
-  // entra automaticamente na conferência (não precisa editar o gate a cada onda).
-  const waveBlocks = [
-    ...src.matchAll(/WAVE_[0-9A-Z]+:\s*EditorialApproval\[\]\s*=\s*\[([\s\S]*?)\n\];/g),
-  ];
-  const registered = [
-    ...(waveBlock ? [...waveBlock[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]) : []),
-    ...waveBlocks.flatMap((b) => [...b[1].matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1])),
-  ];
+  // Paridade runtime × build: toda onda deve ser declarada e ligada ao Map.
+  const { registered, unused, undeclared, duplicateWaves, mapFound } = readEditorialRegistrySource(src);
+  if (!mapFound) fail("registro: bloco de aprovações não reconhecido");
+  if (unused.length) fail(`registro: ondas declaradas mas não vinculadas ao Map: ${unused.join(", ")}`);
+  if (undeclared.length) fail(`registro: ondas referenciadas sem declaração: ${undeclared.join(", ")}`);
+  if (duplicateWaves.length) fail(`registro: nomes de ondas duplicados: ${duplicateWaves.join(", ")}`);
   const extra = registered.filter((s) => !EDITORIAL_WAVE_SLUGS.includes(s));
   const missing = EDITORIAL_WAVE_SLUGS.filter((s) => !registered.includes(s));
   if (extra.length) fail(`registro: slugs aprovados fora da onda editorial: ${extra.join(", ")}`);
   if (missing.length) fail(`registro: slugs da onda ausentes no registro: ${missing.join(", ")}`);
-  note(`registro editorial: fail-closed + ${registered.length} aprovados em paridade com a onda`);
-
+  note(`registro editorial: fail-closed + ${registered.length} slugs únicos em paridade com a onda`);
 }
 
 // ── 2. Runtime BlogPost ────────────────────────────────────

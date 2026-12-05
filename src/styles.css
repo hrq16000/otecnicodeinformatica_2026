@@ -2919,7 +2919,9 @@ body:not(:has([data-frozen-home])) [data-triage="1"] [role="progressbar"] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) [data-triage="1"][data-state="open"] {
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    [data-triage="1"][data-state="open"] {
     --tw-enter-translate-x: 0px;
     --tw-enter-translate-y: 0px;
     --tw-enter-scale: 1;
@@ -2927,7 +2929,9 @@ body:not(:has([data-frozen-home])) [data-triage="1"] [role="progressbar"] {
     animation-timing-function: var(--motion-ease-enter);
   }
 
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) [data-triage="1"][data-state="closed"] {
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    [data-triage="1"][data-state="closed"] {
     --tw-exit-translate-x: 0px;
     --tw-exit-translate-y: 0px;
     --tw-exit-scale: 1;
@@ -2935,50 +2939,117 @@ body:not(:has([data-frozen-home])) [data-triage="1"] [role="progressbar"] {
     animation-timing-function: var(--motion-ease-exit);
   }
 
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) [data-triage="1"] [role="progressbar"] > div > div {
-    transition: transform var(--motion-duration-normal) var(--motion-ease-standard) !important;
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    [data-triage="1"]
+    [role="progressbar"]
+    > div
+    > div {
+    transition: transform var(--motion-duration-normal)
+      var(--motion-ease-standard) !important;
   }
 
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) section[aria-label="Funil de atendimento em quatro etapas"]
-    ol[aria-label="Etapas do atendimento"] > li > span:first-child {
-    transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
-                color var(--motion-duration-fast) var(--motion-ease-standard);
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    section[aria-label="Funil de atendimento em quatro etapas"]
+    ol[aria-label="Etapas do atendimento"]
+    > li
+    > span:first-child {
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-ease-standard),
+      color var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
-    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]) > :is(.lucide-arrow-left, .lucide-arrow-right) {
-    transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    :is(
+      [data-triage="1"],
+      section[aria-label="Funil de atendimento em quatro etapas"]
+    )
+    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"])
+    > :is(.lucide-arrow-left, .lucide-arrow-right) {
+    transition: transform var(--motion-duration-fast)
+      var(--motion-ease-standard);
   }
 
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
-    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]):focus-visible > .lucide-arrow-right {
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    :is(
+      [data-triage="1"],
+      section[aria-label="Funil de atendimento em quatro etapas"]
+    )
+    button:not(:disabled):not([aria-disabled="true"]):not(
+      [data-blocked="1"]
+    ):focus-visible
+    > .lucide-arrow-right {
     transform: translateX(3px);
   }
 
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
-    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]):focus-visible > .lucide-arrow-left {
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    :is(
+      [data-triage="1"],
+      section[aria-label="Funil de atendimento em quatro etapas"]
+    )
+    button:not(:disabled):not([aria-disabled="true"]):not(
+      [data-blocked="1"]
+    ):focus-visible
+    > .lucide-arrow-left {
     transform: translateX(-3px);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
-    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]):hover > .lucide-arrow-right {
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    :is(
+      [data-triage="1"],
+      section[aria-label="Funil de atendimento em quatro etapas"]
+    )
+    button:not(:disabled):not([aria-disabled="true"]):not(
+      [data-blocked="1"]
+    ):hover
+    > .lucide-arrow-right {
     transform: translateX(3px);
   }
 
-  html:not([data-reduced-motion="true"]) body:not(:has([data-frozen-home])) :is([data-triage="1"], section[aria-label="Funil de atendimento em quatro etapas"])
-    button:not(:disabled):not([aria-disabled="true"]):not([data-blocked="1"]):hover > .lucide-arrow-left {
+  html:not([data-reduced-motion="true"])
+    body:not(:has([data-frozen-home]))
+    :is(
+      [data-triage="1"],
+      section[aria-label="Funil de atendimento em quatro etapas"]
+    )
+    button:not(:disabled):not([aria-disabled="true"]):not(
+      [data-blocked="1"]
+    ):hover
+    > .lucide-arrow-left {
     transform: translateX(-3px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:not(:has([data-frozen-home])) [data-triage="1"] { animation: none !important; }
-  body:not(:has([data-frozen-home])) [data-triage="1"] [role="progressbar"] > div > div { transition: none !important; }
+  body:not(:has([data-frozen-home])) [data-triage="1"] {
+    animation: none !important;
+  }
+  body:not(:has([data-frozen-home]))
+    [data-triage="1"]
+    [role="progressbar"]
+    > div
+    > div {
+    transition: none !important;
+  }
 }
 
-html[data-reduced-motion="true"] body:not(:has([data-frozen-home])) [data-triage="1"] { animation: none !important; }
-html[data-reduced-motion="true"] body:not(:has([data-frozen-home])) [data-triage="1"] [role="progressbar"] > div > div {
+html[data-reduced-motion="true"]
+  body:not(:has([data-frozen-home]))
+  [data-triage="1"] {
+  animation: none !important;
+}
+html[data-reduced-motion="true"]
+  body:not(:has([data-frozen-home]))
+  [data-triage="1"]
+  [role="progressbar"]
+  > div
+  > div {
   transition: none !important;
 }

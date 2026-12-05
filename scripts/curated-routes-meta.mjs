@@ -557,20 +557,17 @@ const BASE_ROUTES = [
   {
     path: "/bairros/cic",
     title: "Técnico de Informática no CIC (Curitiba) | Notebook e PC",
-    description:
-      `Técnico de informática no CIC, Curitiba: conserto de notebook, manutenção de computador, formatação e suporte para empresas. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}.`,
+    description: `Técnico de informática no CIC, Curitiba: conserto de notebook, manutenção de computador, formatação e suporte para empresas. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}.`,
   },
   {
     path: "/bairros/batel",
     title: "Técnico de Informática no Batel (Curitiba) | Notebook e PC",
-    description:
-      `Técnico de informática no Batel, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}. Via WhatsApp.`,
+    description: `Técnico de informática no Batel, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}. Via WhatsApp.`,
   },
   {
     path: "/bairros/agua-verde",
     title: "Técnico de Informática no Água Verde | Notebook e PC",
-    description:
-      `Técnico de informática no Água Verde, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}.`,
+    description: `Técnico de informática no Água Verde, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}.`,
   },
   {
     path: "/bairros/centro",
@@ -835,8 +832,7 @@ const BASE_ROUTES = [
       },
       {
         pergunta: "Como funciona o agendamento?",
-        resposta:
-          `Fazemos uma triagem pelo WhatsApp antes de agendar. Na coleta, identificamos o equipamento e registramos os acessórios recebidos. A taxa mínima pré-aprovada é de ${commercialConfig.collection.minimumLabel}.`,
+        resposta: `Fazemos uma triagem pelo WhatsApp antes de agendar. Na coleta, identificamos o equipamento e registramos os acessórios recebidos. A taxa mínima pré-aprovada é de ${commercialConfig.collection.minimumLabel}.`,
       },
       {
         pergunta: "O reparo é executado direto?",
