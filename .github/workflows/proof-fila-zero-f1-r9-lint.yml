@@ -1,0 +1,28 @@
+name: F1 R9 focal lint
+on:
+  push:
+    branches: [proof/fila-zero-f1-r9-lint-20261205]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: |
+          bunx prettier --check scripts/check-content-intent.mjs
+          node --input-type=module <<'NODE'
+          import { ESLint } from 'eslint';
+          import js from '@eslint/js';
+          import globals from 'globals';
+          const eslint = new ESLint({overrideConfigFile:true,overrideConfig:[js.configs.recommended,{files:['**/*.{js,mjs,cjs,jsx}'],languageOptions:{ecmaVersion:'latest',parserOptions:{ecmaFeatures:{jsx:true}},globals:{...globals.browser,...globals.node}},rules:{'no-unused-vars':'off'}}]});
+          const results=await eslint.lintFiles(['scripts/check-content-intent.mjs']);
+          console.log((await eslint.loadFormatter('stylish')).format(results));
+          if(results.some(r=>r.errorCount||r.warningCount)) process.exit(1);
+          NODE
+          node --test scripts/lib/content-intent.test.mjs
+          node scripts/check-content-intent.mjs
