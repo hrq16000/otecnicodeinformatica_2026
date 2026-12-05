@@ -655,6 +655,32 @@
         "credit": "        <p>Crédito da fotografia de referência: Foto: Andrey Matveev (Pexels), Licença Pexels. <a href=\"https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/\" target=\"_blank\" rel=\"noopener noreferrer\">Fotografia original</a> · <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener noreferrer\">Licença Pexels</a>. Recorte e redimensionamento editorial, sem alteração da interface. Foto de referência de uma loja de aplicativos de fabricante, em outro idioma; não mostra Play Store ou App Store da Apple, não é passo do tutorial nem endosso da loja.</p>\n",
         "baselineSha256": "7b387f746d3ad69dd16c48270781fe7064b9f104e92e5906905d301f27020d37"
       }
+    },
+    "integrationCompatibility": {
+      "integrationRef": "8374818633d5ca5f72981ee8f92a2852d5559726",
+      "reason": "Reconciliação F4/F1 de uma referência oficial Grok Build, previamente registrada na PR #672; F5/R9 não altera os inventários R8.",
+      "from": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623/1",
+      "to": "https://grok.com/news/cursor-is-now-grok-build",
+      "occurrences": {
+        "inventory": 1,
+        "candidates": 2
+      },
+      "originalBlobShas": {
+        "inventory": "43a6f4390cb3cbd69b13530a74b3a79c70cfa3d6",
+        "candidates": "7f4b52e84bc1ef5fcc206b31004d82bd42deca5a"
+      },
+      "observedIntegrationBlobShas": {
+        "inventory": "89536a250838a3fde09b83409387648f6c4956e4",
+        "candidates": "09eea99f37efb9689405f3e1295be95052a41562"
+      }
+    },
+    "githubIntermediateCI": {
+      "run": 47554927085,
+      "sha": "a8258ea910988b4023b95d1c32fc051b1fb48e6b",
+      "r9TestsPassed": 15,
+      "r9TestsFailed": 1,
+      "typecheck": "success",
+      "failure": "Hash histórico do inventário não igual após integração F1 da troca de URL Grok; comparação estrutural confirmou somente a substituição documentada."
     }
   },
   "notice": "A lista de 15 R8 continua válida e é preservada como inventário histórico. Este JSON contém apenas 2 candidatos incrementais. Zero alteração de registro central e operação comercial; F4 decide aprovação e F1 integra os commits."

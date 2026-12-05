@@ -17,14 +17,27 @@ const approved = new Set(EDITORIAL_WAVE.map((entry) => entry.slug));
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const gitBlob = (bytes) => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 const targets = ["como-economizar-bateria-celular", "como-instalar-aplicativos-celular-com-seguranca"];
+// A F1 já integrou a R8 e substituiu exatamente uma URL oficial, conforme
+// instrução F4 #672. A R9 continua sem alterar os arquivos históricos.
+// Reverter apenas essa substituição comprovada recupera o hash R8 exato.
+function assertHistoricalBlob(path, expected, kind) {
+  const bytes = readFileSync(path);
+  if (gitBlob(bytes) === expected) return;
+  const checked = r9.scopeEvidence.integrationCompatibility;
+  expect(gitBlob(bytes)).toBe(checked.observedIntegrationBlobShas[kind]);
+  const text = bytes.toString("utf8");
+  expect(text.split(checked.to).length - 1).toBe(checked.occurrences[kind]);
+  const restored = Buffer.from(text.replaceAll(checked.to, checked.from), "utf8");
+  expect(gitBlob(restored)).toBe(expected);
+}
 const variants = evidence.assets.flatMap((asset) => asset.variants);
 
 describe("F5/R9: duas capas mobile licenciadas, sem reescrita ou aprovação automática", () => {
   it("preserva os inventários históricos e delimita dois candidatos novos", () => {
     expect(duplicates).toEqual([]);
     expect(r8.articles).toHaveLength(39);
-    expect(gitBlob(readFileSync(old))).toBe(r9.scopeEvidence.historicalInventoryBlobSha);
-    expect(gitBlob(readFileSync(oldCandidates))).toBe(r9.scopeEvidence.historicalCandidatesBlobSha);
+    assertHistoricalBlob(old, r9.scopeEvidence.historicalInventoryBlobSha, "inventory");
+    assertHistoricalBlob(oldCandidates, r9.scopeEvidence.historicalCandidatesBlobSha, "candidates");
     expect(read(oldCandidates).articles).toHaveLength(15);
     expect(r9.articles.map((a) => a.slug).sort()).toEqual([...targets].sort());
     expect(r9.scopeEvidence.unchangedArticleSlugs).toHaveLength(37);

@@ -20,3 +20,7 @@ Base R8 `8cfdc56178ff7ee061f7079da366dc33364f1a36`, PR #670. Dois candidatos inc
 - Comparação focal de todos os blocos do módulo comprova apenas os 2 slugs modificados. Outros 37 artigos R8, inventário e 15 candidatos R8 preservados. Os 13 legados CFTV/Preciso de Um não foram tocados.
 - Teste focal `scripts/__tests__/fila-zero-r9-f5-mobile.test.mjs`: conteúdo histórico/hash, licença, links, 12 variantes, decodificação e metadados. Executar no SHA final e informar status real no PR.
 - Não alterados: registro central, catálogo, preços, administração, Supabase, conectores, LPs congeladas, operação comercial. Nenhum deploy, publicação ou merge na main. Validação SSR/indexabilidade após promoção é responsabilidade da F4/F1; alt e atribuição propostos no handoff, não registrados centralmente nesta frente.
+
+## Compatibilidade de integração F1
+
+CI 47554927085 do HEAD anterior: 15/16 focais R9 passaram, incluindo os 12 binários e os dois blocos de conteúdo; TypeScript passou. O único erro foi a igualdade literal do hash histórico R8 após conciliação F4/F1 (substituição da URL antiga do anúncio Grok Build pela oficial). A comparação dos dois JSONs identificou exatamente 1 e 2 ocorrências, respectivamente, e nenhuma outra alteração. O teste atualizado aceita somente os hashes integrados observados e exige que a reversão dessa única URL produza os hashes históricos exatos; sobre a branch F5, os inventários R8 seguem idênticos. Nova CI necessária.
