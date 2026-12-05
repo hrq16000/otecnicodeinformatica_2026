@@ -20,3 +20,11 @@ INSERT INTO public.reviews(id,author_name,verified,published,client_phone) VALUE
   ('10000000-0000-0000-0000-000000000001','Synthetic public',true,true,'fixture'),
   ('10000000-0000-0000-0000-000000000002','Synthetic unpublished',true,false,'fixture'),
   ('10000000-0000-0000-0000-000000000003','Synthetic unverified',false,true,'fixture');
+
+CREATE TABLE public.os_lookup_attempts (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(),
+  ip_hash text NOT NULL, telefone_hash text NOT NULL, found boolean NOT NULL,
+  path text, outcome text, latency_ms int
+);
+ALTER TABLE public.os_lookup_attempts ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT, UPDATE ON public.os_lookup_attempts TO service_role;

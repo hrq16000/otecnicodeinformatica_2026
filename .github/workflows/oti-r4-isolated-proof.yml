@@ -25,7 +25,30 @@ jobs:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/migrations/20261205031000_f1_os_revocable_sessions.sql supabase/tests/r4_synthetic_assertions.sql supabase/tests/r4_session_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
+          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/migrations/20261205031000_f1_os_revocable_sessions.sql supabase/tests/r4_synthetic_assertions.sql supabase/tests/r4_session_assertions.sql supabase/migrations/20261205032000_f1_os_lookup_atomic_limit.sql supabase/tests/r4_lookup_limit_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
+      - name: Provar orçamento sob 16 transações concorrentes
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d)"
+          pids=()
+          for i in $(seq 1 16); do
+            docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -Atq -c "SET ROLE service_role; SELECT allowed FROM public.reserve_os_lookup_r4(repeat('c',64),repeat('d',64));" > "$dir/$i" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          test "$(grep -hxc t "$dir"/* | awk '{s+=$1} END {print s}')" = 8
+          test "$(grep -hxc f "$dir"/* | awk '{s+=$1} END {print s}')" = 8
+          pids=()
+          for i in $(seq 1 16); do
+            docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -Atq -c "SET ROLE service_role; SELECT allowed FROM public.reserve_os_lookup_r4(repeat('e',64),md5('$i') || md5('$i'));" > "$dir/ip-$i" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          test "$(grep -hxc t "$dir"/ip-* | awk '{s+=$1} END {print s}')" = 12
+          test "$(grep -hxc f "$dir"/ip-* | awk '{s+=$1} END {print s}')" = 4
+          echo 'PASS: 16 concurrent transactions; phone 8/16, IP 12/16'
   session-token:
     runs-on: ubuntu-latest
     timeout-minutes: 8

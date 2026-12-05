@@ -18,8 +18,6 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 const WINDOW_MIN = 10;
-const MAX_PER_IP = 12;
-const MAX_PER_PHONE = 8;
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -50,8 +48,6 @@ Deno.serve(async (req) => {
     );
   }
 
-  const path = "/status"; // não persistir caminho arbitrário do visitante
-
   // Sessão confirmada por código libera sintomas e fotos.
   const session = await verifyOsTokenClaims(payload.sessionToken, "session");
   let verificado = false;
@@ -72,33 +68,19 @@ Deno.serve(async (req) => {
     "desconhecido";
   const ipHash = await sha256(`ip:${ip}`);
   const telHash = await sha256(`tel:${telefone}`);
-  const since = new Date(Date.now() - WINDOW_MIN * 60_000).toISOString();
-
+  const { data: reservation, error: reserveError } = await supabase.rpc("reserve_os_lookup_r4", {
+    p_ip_hash: ipHash, p_telefone_hash: telHash,
+  });
+  const attempt = Array.isArray(reservation) ? reservation[0] : null;
+  if (reserveError || typeof attempt?.attempt_id !== "string" || typeof attempt.allowed !== "boolean") {
+    return json({ error: "lookup_failed" }, 503);
+  }
   const auditar = (outcome: string, found: boolean) =>
-    supabase.from("os_lookup_attempts").insert({
-      ip_hash: ipHash,
-      telefone_hash: telHash,
-      found,
-      path,
-      outcome,
-      latency_ms: Date.now() - iniciado,
-    });
+    supabase.from("os_lookup_attempts").update({
+      found, outcome, latency_ms: Date.now() - iniciado,
+    }).eq("id", attempt.attempt_id).select("id").single();
 
-  const [{ count: ipCount, error: ipError }, { count: telCount, error: telError }] = await Promise.all([
-    supabase
-      .from("os_lookup_attempts")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_hash", ipHash)
-      .gte("created_at", since),
-    supabase
-      .from("os_lookup_attempts")
-      .select("id", { count: "exact", head: true })
-      .eq("telefone_hash", telHash)
-      .gte("created_at", since),
-  ]);
-
-  if (ipError || telError || ipCount === null || telCount === null) return json({ error: "lookup_failed" }, 503);
-  if (ipCount >= MAX_PER_IP || telCount >= MAX_PER_PHONE) {
+  if (!attempt.allowed) {
     await auditar("rate_limited", false);
     return json(
       {
