@@ -1,3 +1,4 @@
+import { utmsFromSearch, safeTrackingLabel, safeTrackingPath } from "./trackingPrivacy";
 /** Gera um ID de sessão estável por aba do navegador. */
 export function getSessionId(): string {
   try {
@@ -34,15 +35,7 @@ export async function recordSubmission(payload: {
   } catch {
     /* sem sessionStorage: segue com o envio */
   }
-  const sp = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
-  const utm = {
-    utm_source: sp.get("utm_source") || undefined,
-    utm_medium: sp.get("utm_medium") || undefined,
-    utm_campaign: sp.get("utm_campaign") || undefined,
-    utm_term: sp.get("utm_term") || undefined,
-    utm_content: sp.get("utm_content") || undefined,
-    gclid: sp.get("gclid") || undefined,
-  };
+  const utm = utmsFromSearch(typeof window !== "undefined" ? window.location.search : "");
   try {
     const { supabase } = await import("@/integrations/supabase/client");
     // RODADA 6 — vínculo lead ↔ rota de origem (sem PII, sem fallback falso).
@@ -60,7 +53,7 @@ export async function recordSubmission(payload: {
       media_paths: [],
       wa_message: [
         payload.waMessage,
-        `\n\n[tracking] cta_location=${payload.ctaLocation || "unknown"}; minimum_accepted=${payload.minimumAccepted ? "true" : "false"}`,
+        `\n\n[tracking] cta_location=${safeTrackingLabel(payload.ctaLocation) || "unknown"}; minimum_accepted=${payload.minimumAccepted ? "true" : "false"}`,
       ].join("").slice(0, 4000),
       origin_route: ctx.route,
       route_family: ctx.route_family,
@@ -68,7 +61,7 @@ export async function recordSubmission(payload: {
       neighborhood_slug: ctx.neighborhood_slug ?? null,
       service_slug: ctx.service_slug ?? null,
       journey_id: getJourneyId(),
-      landing_route: readTouchpoint("first")?.landing_route ?? null,
+      landing_route: readTouchpoint("first") ? safeTrackingPath(readTouchpoint("first")?.landing_route) : null,
       ...utm,
     });
     if (error) throw error;
@@ -94,8 +87,8 @@ export async function recordSubmission(payload: {
     } catch {
       /* analytics é best-effort */
     }
-  } catch (err) {
+  } catch {
     // eslint-disable-next-line no-console
-    console.warn("[funnel] failed to record submission", err);
+    console.warn("[funnel] failed to record submission");
   }
 }

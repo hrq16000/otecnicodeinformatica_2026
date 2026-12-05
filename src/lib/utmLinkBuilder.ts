@@ -13,6 +13,8 @@
  *   • nenhuma UTM entra em canonical, sitemap ou href interno permanente.
  */
 import { BASE_URL } from "@/lib/config/domain";
+import { z } from "zod";
+import { containsTrackingPII } from "./trackingPrivacy";
 
 export type PresetAquisicao = {
   id: string;
@@ -93,26 +95,27 @@ export const PRESETS_AQUISICAO: PresetAquisicao[] = [
 /** Presets proibidos como aquisição — checagem explícita para o gate. */
 export const VALORES_PROIBIDOS_SOURCE = ["site", "interno", "internal", "ci", "ga4ci", "qa", "test", "e2e"];
 
-const PII = [
-  /[\w.+-]+@[\w-]+\.[\w.]+/, // e-mail
-  /\b\d{8,}\b/, // telefone/documento
-  /\bcpf\b|\bcnpj\b/i,
-];
+const UtmValueSchema = z.string().min(1).max(64)
+  .regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/)
+  .refine((value) => !containsTrackingPII(value));
 
 export type ResultadoValidacao = { ok: boolean; erro?: string };
 
 export function validarDestino(destino: string): ResultadoValidacao {
-  const valor = (destino || "").trim();
+  if (typeof destino !== "string") return { ok: false, erro: "Caminho inválido." };
+  const valor = destino.trim();
   if (!valor.startsWith("/")) return { ok: false, erro: "O destino precisa ser um caminho interno começando com /." };
   if (valor.startsWith("//")) return { ok: false, erro: "Caminho protocol-relative não é permitido." };
   if (/^\s*(javascript|data|vbscript|mailto|tel):/i.test(valor))
     return { ok: false, erro: "Esquemas customizados não são aceitos." };
   if (/[?#]/.test(valor)) return { ok: false, erro: "Informe apenas o caminho canônico, sem query nem âncora." };
-  if (/[<>"'`\s]/.test(valor)) return { ok: false, erro: "O caminho contém caracteres inválidos." };
+  if (/[<>"'`\s\\%]/.test(valor) || containsTrackingPII(valor)) return { ok: false, erro: "O caminho contém caracteres inválidos." };
+  if (!/^\/[A-Za-z0-9._~/-]*$/.test(valor)) return { ok: false, erro: "Caminho inválido." };
   return { ok: true };
 }
 
 export function sanitizarValorUtm(valor: string): string {
+  if (typeof valor !== "string" || containsTrackingPII(valor)) return "";
   return (valor || "")
     .trim()
     .toLowerCase()
@@ -124,11 +127,12 @@ export function sanitizarValorUtm(valor: string): string {
 }
 
 export function validarValorUtm(campo: string, valor: string): ResultadoValidacao {
-  const bruto = (valor || "").trim();
+  if (typeof valor !== "string") return { ok: false, erro: "Valor inválido." };
+  const bruto = valor.trim();
   if (!bruto) return { ok: false, erro: `${campo} é obrigatório.` };
   if (bruto.length > 64) return { ok: false, erro: `${campo} excede 64 caracteres.` };
-  if (PII.some((r) => r.test(bruto))) return { ok: false, erro: `${campo} não pode conter dado pessoal.` };
-  if (sanitizarValorUtm(bruto) !== bruto.toLowerCase())
+  if (containsTrackingPII(bruto)) return { ok: false, erro: `${campo} não pode conter dado pessoal.` };
+  if (!UtmValueSchema.safeParse(bruto).success || sanitizarValorUtm(bruto) !== bruto.toLowerCase())
     return { ok: false, erro: `${campo} deve usar apenas letras minúsculas, números, hífen e underscore.` };
   return { ok: true };
 }
@@ -141,10 +145,21 @@ export type EntradaLink = {
   utm_content?: string;
 };
 
+const EntradaLinkSchema = z.object({
+  destino: z.string().max(240),
+  utm_source: z.string(),
+  utm_medium: z.string(),
+  utm_campaign: z.string(),
+  utm_content: z.string().optional(),
+});
+
 export type SaidaLink = { ok: boolean; url?: string; erro?: string };
 
 /** Monta a URL final de campanha. Fail-closed: erro claro em vez de link torto. */
 export function construirLinkAquisicao(entrada: EntradaLink, base = BASE_URL): SaidaLink {
+  const parsed = EntradaLinkSchema.safeParse(entrada);
+  if (!parsed.success) return { ok: false, erro: "Campos de campanha inválidos." };
+  entrada = parsed.data;
   const destino = validarDestino(entrada.destino);
   if (!destino.ok) return { ok: false, erro: destino.erro ?? "Destino inválido." };
 
@@ -168,7 +183,9 @@ export function construirLinkAquisicao(entrada: EntradaLink, base = BASE_URL): S
 
   let url: URL;
   try {
-    url = new URL(entrada.destino, base || "https://otecnicodeinformatica.com.br");
+    const origin = new URL(base || BASE_URL);
+    url = new URL(entrada.destino, origin);
+    if (url.origin !== origin.origin) return { ok: false, erro: "Destino externo não permitido." };
   } catch {
     return { ok: false, erro: "Não foi possível montar a URL final." };
   }
