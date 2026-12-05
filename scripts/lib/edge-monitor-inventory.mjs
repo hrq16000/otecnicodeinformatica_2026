@@ -46,3 +46,36 @@ export function permanentRedirectDestination(raw, base) {
     return null;
   }
 }
+
+/** Um --base= vazio explicita o monitor remoto; nunca recai no build legado. */
+export function resolveRemoteMonitorBase({
+  explicit,
+  envBase,
+  configured,
+  defaultRemote = false,
+}) {
+  const remote = explicit !== undefined || Boolean(envBase) || defaultRemote;
+  const raw =
+    explicit?.trim() || envBase?.trim() || (remote && configured?.trim());
+  if (!raw) {
+    if (remote) throw new Error("UNKNOWN_HTTP_BASE_UNAVAILABLE");
+    return "";
+  }
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error("UNKNOWN_HTTP_BASE_INVALID");
+  }
+  if (
+    !["http:", "https:"].includes(url.protocol) ||
+    url.username ||
+    url.password ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash
+  ) {
+    throw new Error("UNKNOWN_HTTP_BASE_INVALID");
+  }
+  return url.origin;
+}

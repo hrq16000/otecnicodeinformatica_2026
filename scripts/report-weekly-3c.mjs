@@ -53,7 +53,7 @@ const queriesFor = async (url) => {
     query: r.keys[0],
     clicks: r.clicks,
     impressions: r.impressions,
-    position: Number((r.position ?? 0).toFixed(1)),
+    position: r.position == null ? null : Number(r.position.toFixed(1)),
   }));
 };
 
@@ -97,7 +97,7 @@ for (const { path, url } of urls) {
   if (gscAvailable) {
     try {
       index = await inspectUrl(site, url);
-      if (index.verdict === "ERROR" || index.error) {
+      if (["ERROR", "UNKNOWN", "VERDICT_UNSPECIFIED"].includes(index.verdict) || index.error) {
         index = { verdict: "UNKNOWN", coverageState: null, error: "GSC_INSPECTION_UNAVAILABLE" };
         sourcePartial = true;
       }

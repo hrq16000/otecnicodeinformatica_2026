@@ -10,9 +10,13 @@ import crypto from "node:crypto";
 import { createServer } from "./serve-dist.mjs";
 import { CURATED_PATHS } from "./lib/curated-urls.mjs";
 import { readRedirectMatrix } from "./lib/route-manifest.mjs";
+import { BASE_URL } from "./lib/site-env.mjs";
+import { resolveRemoteMonitorBase } from "./lib/edge-monitor-inventory.mjs";
 
 const args = process.argv.slice(2);
-const baseArg = args.find((a) => a.startsWith("--base="))?.slice("--base=".length) || process.env.CHECK_BASE_URL || process.env.SITE_BASE_URL || undefined;
+const explicitBase = args.find((a) => a.startsWith("--base="))?.slice("--base=".length);
+const envBase = process.env.CHECK_BASE_URL || process.env.SITE_BASE_URL;
+const remoteRequested = explicitBase !== undefined || Boolean(envBase);
 const DIST = path.resolve("dist");
 const PORT = 4187;
 
@@ -70,9 +74,9 @@ async function writeReport(error = null) {
   await fs.mkdir(path.dirname(reportPath), { recursive: true });
   await fs.writeFile(reportPath, JSON.stringify({
     generated_at: new Date().toISOString(),
-    mode: baseArg ? "remote" : "local",
+    mode: remoteRequested ? "remote" : "local",
     checks,
-    status: error || failures.length ? "failed" : "passed",
+    status: error?.startsWith("UNKNOWN_HTTP_BASE_") ? "unknown" : error || failures.length ? "failed" : "passed",
     notes,
     failures,
     error,
@@ -106,7 +110,7 @@ async function get(base, url, { redirect = "manual" } = {}) {
 
 async function main() {
   let server;
-  let base = baseArg?.replace(/\/+$/, "");
+  let base = resolveRemoteMonitorBase({ explicit: explicitBase, envBase, configured: BASE_URL });
   let manifest;
   if (base) {
     // O monitor remoto deve usar as mesmas fontes do manifesto estático,

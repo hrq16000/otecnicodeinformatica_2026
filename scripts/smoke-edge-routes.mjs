@@ -21,6 +21,7 @@ import {
   readEdgeMonitorInventory,
   permanentRedirectDestination,
   isPermanentRedirect,
+  resolveRemoteMonitorBase,
 } from "./lib/edge-monitor-inventory.mjs";
 import path from "node:path";
 
@@ -39,7 +40,12 @@ const TIMEOUT = Number(flag("timeout", 15000));
 if (![VALID_SAMPLE, FAKE_COUNT, TIMEOUT].every((n) => Number.isSafeInteger(n) && n > 0)) {
   throw new Error("Parâmetros de amostra/timeout inválidos");
 }
-let BASE = flag("base", "") || process.env.SITE_BASE_URL || BASE_URL;
+let BASE = resolveRemoteMonitorBase({
+  explicit: flag("base", undefined),
+  envBase: process.env.SITE_BASE_URL,
+  configured: BASE_URL,
+  defaultRemote: Boolean(BASE_URL),
+});
 
 const remote = Boolean(BASE);
 const manifest = await readEdgeMonitorInventory({ dist: DIST, remote });

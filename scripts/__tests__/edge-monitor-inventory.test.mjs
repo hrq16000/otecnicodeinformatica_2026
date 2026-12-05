@@ -4,6 +4,7 @@ import {
   isPermanentRedirect,
   permanentRedirectDestination,
   readEdgeMonitorInventory,
+  resolveRemoteMonitorBase,
 } from "../lib/edge-monitor-inventory.mjs";
 
 const base = "https://example.test";
@@ -37,4 +38,20 @@ test("redirect permanente exige destino próprio sem normalização silenciosa",
   assert.ok(isPermanentRedirect(301));
   assert.ok(isPermanentRedirect(308));
   assert.equal(isPermanentRedirect(302), false);
+});
+
+test("base vazia em monitor remoto não cai no manifesto legado", () => {
+  assert.equal(
+    resolveRemoteMonitorBase({ explicit: "", configured: base }),
+    base,
+  );
+  assert.throws(
+    () => resolveRemoteMonitorBase({ explicit: "", configured: "" }),
+    /UNKNOWN_HTTP_BASE_UNAVAILABLE/,
+  );
+  assert.equal(resolveRemoteMonitorBase({ configured: base }), "");
+  assert.throws(
+    () => resolveRemoteMonitorBase({ explicit: `${base}/qualquer-rota` }),
+    /UNKNOWN_HTTP_BASE_INVALID/,
+  );
 });

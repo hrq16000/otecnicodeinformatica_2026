@@ -104,9 +104,9 @@ const rows = [...now.values()]
       position: round(r.position),
       positionWow: past?.position ? round(past.position - r.position) : null, // + = subiu
       impressions: r.impressions,
-      impressionsWow: (r.impressions ?? 0) - (past?.impressions ?? 0),
+      impressionsWow: r.impressions == null || past?.impressions == null ? null : r.impressions - past.impressions,
       clicks: r.clicks,
-      ctr: round((r.ctr ?? 0) * 100, 2),
+      ctr: r.ctr == null ? null : round(r.ctr * 100, 2),
       target: TARGET_QUERIES.includes(r.keys[0].toLowerCase()),
     };
   })
