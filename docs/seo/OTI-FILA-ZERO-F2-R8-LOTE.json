@@ -498,6 +498,39 @@
       "supports": [
         "Verificação do vínculo e regras"
       ]
+    },
+    {
+      "id": "r8-f2-ubuntu-packages",
+      "title": "Ubuntu — pacotes snap e deb",
+      "publisher": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/26.04/explanation/snap-and-deb-packages/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Formas de instalação, repositórios e atualizações no Ubuntu."
+      ]
+    },
+    {
+      "id": "r8-f2-ubuntu-2604",
+      "title": "Ubuntu — notas da versão 26.04 LTS",
+      "publisher": "Canonical",
+      "url": "https://documentation.ubuntu.com/release-notes/26.04/",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Requisitos da edição Desktop e menção a Xubuntu/Lubuntu com 2 GB ou mais; não equivale a garantia de fluidez."
+      ]
+    },
+    {
+      "id": "r8-f2-ms-family-deprecation",
+      "title": "Microsoft — descontinuação futura do aplicativo Family Safety para Windows",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/11/microsoft-family-safety-app-for-windows-deprecation",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Comunicado de novembro de 2026: migração de gestão para portal Web ou aplicativo móvel; funcionalidade não encerrada."
+      ]
     }
   ],
   "hostProposals": [
@@ -801,7 +834,7 @@
     {
       "slug": "como-fazer-manutencao-nobreak",
       "status": "condicionado-classificacao-f4",
-      "words": 861,
+      "words": 896,
       "originalDate": "2026-04-13",
       "ownerId": "nobreak-carga-autoteste-inspecao-externa",
       "intentBoundary": "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento.",
@@ -812,28 +845,55 @@
         "/blog/manutencao-preventiva-de-computador-guia-completo"
       ],
       "cover": {
-        "candidateFrom": "Wikimedia Commons via espelho público no GitHub",
-        "src": "/blog/como-fazer-manutencao-nobreak.jpg",
-        "alt": "Nobreaks industriais de grande porte, com painel externo e gabinetes fechados, instalados em sala técnica.",
-        "license": "CC BY-SA 4.0",
-        "attribution": "Foto: Work With Sounds (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "sha256": "3ec8132f884ff519951c8bfbe7a2deb045cf4f069c98c8c97ba273d60f45a1e5",
-        "blob": "e144670408b54730967035b6f37d6c2bc9f0bcd9",
+        "src": "/blog/como-fazer-manutencao-nobreak-apc-es525.jpg",
+        "alt": "Nobreak APC Back-UPS ES525 fechado sobre uma mesa, com tomadas e indicadores visíveis. Fotografia ilustrativa de um modelo específico; não demonstra instalação brasileira.",
+        "license": "CC0 1.0",
+        "attribution": "Foto: MSDN.WhiteKnight (Wikimedia Commons), CC0 1.0 — https://commons.wikimedia.org/wiki/File:APC_Back-UPS_ES525.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:APC_Back-UPS_ES525.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/APC_Back-UPS_ES525.jpg/1280px-APC_Back-UPS_ES525.jpg",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sha256": "5eca058441a92e1899bd710bb22513260d056d4763e1b6c5e8eab1a138fd8a8c",
         "width": 1200,
         "height": 630,
         "verifiedAt": "2026-12-05",
-        "transform": "Arquivo de espelho 1920×1280; recorte central (0,5; 0,55), LANCZOS e JPEG qualidade 88, 1200×630. Licença CC BY-SA 4.0 preservada.",
-        "acquisition": {
-          "mirrorUrl": "https://github.com/ReinaldyDwiAllailKusnadi/toko-komputer/blob/4443dd3c5ad789892a8fe13ff019fc2c4cbdb8e6/assets/cand/ups__0.jpg",
-          "mirrorCreditsUrl": "https://github.com/ReinaldyDwiAllailKusnadi/toko-komputer/blob/4443dd3c5ad789892a8fe13ff019fc2c4cbdb8e6/assets/cand_credits.json",
-          "mirrorBlob": "e2d8862951e1e7572a4bbc0bdc71d78ad4e44ccf",
-          "mirrorSha256": "1e18a8e5fb749ce11358ef6585f2b0a45f6e5eb4856b35b9db5861c6d3ba6962",
-          "originalLicenseProof": "https://commons.wikimedia.org/w/index.php?title=File:UPS_-_uninterruptible_power_supply.JPG&oldid=1232011254",
-          "originalCreator": "Work With Sounds",
-          "originalCaptureDate": "2014-11-20",
-          "visualCheck": "Foto de UPS em instalação técnica, verificada antes e depois do recorte. Não é imagem de cliente."
+        "transform": "Fotografia real; redimensionamento proporcional com margens neutras, conversão JPEG/WebP/AVIF e remoção de EXIF. Licença original preservada; sem alegação de prova de atendimento OTI.",
+        "variants": {
+          "public/blog/como-fazer-manutencao-nobreak-apc-es525.jpg": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "5eca058441a92e1899bd710bb22513260d056d4763e1b6c5e8eab1a138fd8a8c",
+            "bytes": 110479
+          },
+          "public/blog/como-fazer-manutencao-nobreak-apc-es525.webp": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "3d918981bbacbd9a90d9bc4b60477bae5a9a80688e46746bd666397807df10a7",
+            "bytes": 57014
+          },
+          "public/blog/como-fazer-manutencao-nobreak-apc-es525.avif": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "e7870201b18c613f640e1bbeb7179d7898750cf8159b8685c19fe01d1d654713",
+            "bytes": 44567
+          },
+          "public/blog/como-fazer-manutencao-nobreak-apc-es525-768.jpg": {
+            "width": 768,
+            "height": 403,
+            "sha256": "138781cf6c80d0ae46472653a2be1f231f42481851815bdd01cee0624a1f009c",
+            "bytes": 53462
+          },
+          "public/blog/como-fazer-manutencao-nobreak-apc-es525-768.webp": {
+            "width": 768,
+            "height": 403,
+            "sha256": "e1113f8059eec7d7516ddcf32b22340750bd2aedef30a2c8ced0cf25b6d6f63f",
+            "bytes": 30994
+          },
+          "public/blog/como-fazer-manutencao-nobreak-apc-es525-768.avif": {
+            "width": 768,
+            "height": 403,
+            "sha256": "b66c1e089c4d19b67a0aa916b58a82072515c26dead6bfd2e248b3c53bc33ddb",
+            "bytes": 22025
+          }
         }
       },
       "approvalFields": {
@@ -842,8 +902,8 @@
         "authorId": "org:tecnico-em-curitiba",
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
-        "imageLicense": "CC BY-SA 4.0",
-        "imageAttribution": "Foto: Work With Sounds (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
+        "imageLicense": "CC0 1.0",
+        "imageAttribution": "Foto: MSDN.WhiteKnight (Wikimedia Commons), CC0 1.0 — https://commons.wikimedia.org/wiki/File:APC_Back-UPS_ES525.jpg",
         "notes": "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
       },
       "manifest": {
@@ -865,7 +925,7 @@
         "pilarLabel": "Manutenção de computadores",
         "apoio": "/blog/manutencao-preventiva-de-computador-guia-completo",
         "apoioLabel": "Manutenção preventiva de computador: o guia completo",
-        "cover": "/blog/como-fazer-manutencao-nobreak.jpg"
+        "cover": "/blog/como-fazer-manutencao-nobreak-apc-es525.jpg"
       },
       "ownerEntry": {
         "url": "/blog/como-fazer-manutencao-nobreak",
@@ -924,7 +984,7 @@
       },
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Fotografia dedicada de equipamentos UPS em sala técnica, recorte real verificado, crédito e origem confirmados na fonte e espelho.",
+        "coverVisual": "Fotografia nova, origem e licença verificadas, inspeção visual, variantes com hash, dimensões e EXIF removido.",
         "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico.",
         "f4SourceClassificationObserved": {
           "commit": "86dc5628ae0a29c5f86eedf7ac0271114a35da5c",
@@ -936,7 +996,33 @@
           ],
           "note": "Observação de outra branch; não constitui aprovação nem alteração F2."
         }
-      }
+      },
+      "previousCover": {
+        "candidateFrom": "Wikimedia Commons via espelho público no GitHub",
+        "src": "/blog/como-fazer-manutencao-nobreak.jpg",
+        "alt": "Nobreaks industriais de grande porte, com painel externo e gabinetes fechados, instalados em sala técnica.",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Work With Sounds (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "3ec8132f884ff519951c8bfbe7a2deb045cf4f069c98c8c97ba273d60f45a1e5",
+        "blob": "e144670408b54730967035b6f37d6c2bc9f0bcd9",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05",
+        "transform": "Arquivo de espelho 1920×1280; recorte central (0,5; 0,55), LANCZOS e JPEG qualidade 88, 1200×630. Licença CC BY-SA 4.0 preservada.",
+        "acquisition": {
+          "mirrorUrl": "https://github.com/ReinaldyDwiAllailKusnadi/toko-komputer/blob/4443dd3c5ad789892a8fe13ff019fc2c4cbdb8e6/assets/cand/ups__0.jpg",
+          "mirrorCreditsUrl": "https://github.com/ReinaldyDwiAllailKusnadi/toko-komputer/blob/4443dd3c5ad789892a8fe13ff019fc2c4cbdb8e6/assets/cand_credits.json",
+          "mirrorBlob": "e2d8862951e1e7572a4bbc0bdc71d78ad4e44ccf",
+          "mirrorSha256": "1e18a8e5fb749ce11358ef6585f2b0a45f6e5eb4856b35b9db5861c6d3ba6962",
+          "originalLicenseProof": "https://commons.wikimedia.org/w/index.php?title=File:UPS_-_uninterruptible_power_supply.JPG&oldid=1232011254",
+          "originalCreator": "Work With Sounds",
+          "originalCaptureDate": "2014-11-20",
+          "visualCheck": "Foto de UPS em instalação técnica, verificada antes e depois do recorte. Não é imagem de cliente."
+        }
+      },
+      "coverNote": "Nobreak APC Back-UPS ES525 fechado sobre uma mesa, com tomadas e indicadores visíveis. Fotografia ilustrativa de um modelo específico; não demonstra instalação brasileira."
     },
     {
       "slug": "como-imprimir-pdf-windows",
@@ -952,19 +1038,56 @@
         "/blog/como-instalar-impressora-windows-passo-a-passo"
       ],
       "cover": {
-        "candidateFrom": "como-instalar-impressora-windows-passo-a-passo",
-        "src": "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
-        "alt": "Impressora física Epson Stylus C45; contraponto à impressão virtual que dispensa equipamento físico.",
-        "license": "CC BY-SA 3.0",
-        "attribution": "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "sha256": "6137af25369cf972c3d6d16c70ed7de3619e53a1711205b129e67272a72c5bb9",
-        "blob": "bf4ca233f4633fa731f1b6580208de5bf740f701",
+        "src": "/blog/como-imprimir-pdf-windows.jpg",
+        "alt": "Pessoa revisando anotações ao lado de um notebook; fotografia ilustrativa do trabalho com documentos, não demonstra emissão de PDF.",
+        "license": "CC BY 2.0",
+        "attribution": "Foto: Shixart1985 (Nenad Stojković) (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Writing_notes_while_using_a_laptop_at_a_desk.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Writing_notes_while_using_a_laptop_at_a_desk.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Writing_notes_while_using_a_laptop_at_a_desk.jpg/1280px-Writing_notes_while_using_a_laptop_at_a_desk.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sha256": "10525a89fe453189f68e76fbdcc55258e0bfe4a24893f875d298852327de8fc6",
         "width": 1200,
         "height": 630,
         "verifiedAt": "2026-12-05",
-        "transform": "Recorte existente no acervo; sem nova transformação."
+        "transform": "Fotografia real; redimensionamento proporcional com margens neutras, JPEG/WebP/AVIF e remoção de EXIF. Licença original preservada; não é prova de atendimento OTI.",
+        "variants": {
+          "public/blog/como-imprimir-pdf-windows.jpg": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "10525a89fe453189f68e76fbdcc55258e0bfe4a24893f875d298852327de8fc6",
+            "bytes": 59790
+          },
+          "public/blog/como-imprimir-pdf-windows.webp": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "398798971e93e20fce65d3055c3ec09872dcc8d538f9cf0b2bcf03e3363a48f4",
+            "bytes": 27364
+          },
+          "public/blog/como-imprimir-pdf-windows.avif": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "eb92532a87d38ec2f41e2e94ffb0996a02513fc78804025d80276d552e7655af",
+            "bytes": 21012
+          },
+          "public/blog/como-imprimir-pdf-windows-768.jpg": {
+            "width": 768,
+            "height": 403,
+            "sha256": "0b8187d41984bc3781a1f57f1bcf561fb0eb11784a5b12cb9d978c582b7b38a4",
+            "bytes": 30646
+          },
+          "public/blog/como-imprimir-pdf-windows-768.webp": {
+            "width": 768,
+            "height": 403,
+            "sha256": "ccbd6ba28859b08811a44c4a157ff03b6a1b51e7122f828433aee9118cb26da3",
+            "bytes": 15298
+          },
+          "public/blog/como-imprimir-pdf-windows-768.avif": {
+            "width": 768,
+            "height": 403,
+            "sha256": "c9a2485f63c9e65c8a53583ca4216eba36585bf8fa4ffc07c057c592f4ba5dcf",
+            "bytes": 12137
+          }
+        }
       },
       "approvalFields": {
         "slug": "como-imprimir-pdf-windows",
@@ -972,8 +1095,8 @@
         "authorId": "org:tecnico-em-curitiba",
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
-        "imageLicense": "CC BY-SA 3.0",
-        "imageAttribution": "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "imageLicense": "CC BY 2.0",
+        "imageAttribution": "Foto: Shixart1985 (Nenad Stojković) (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Writing_notes_while_using_a_laptop_at_a_desk.jpg",
         "notes": "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
       },
       "manifest": {
@@ -996,7 +1119,7 @@
         "pilarLabel": "Assistência de impressoras físicas",
         "apoio": "/blog/como-instalar-impressora-windows-passo-a-passo",
         "apoioLabel": "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
-        "cover": "/blog/como-instalar-impressora-windows-passo-a-passo.jpg"
+        "cover": "/blog/como-imprimir-pdf-windows.jpg"
       },
       "ownerEntry": {
         "url": "/blog/como-imprimir-pdf-windows",
@@ -1042,12 +1165,27 @@
         "/blog/como-instalar-impressora-windows-passo-a-passo",
         "/blog/como-criar-conta-usuario-windows-criancas"
       ],
-      "coverNote": "Fotografia real como contraponto entre saída física e virtual; não simulação de interface. Foto anterior exibia tela de bloqueio.",
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "coverVisual": "Fotografia nova, origem e licença verificadas, inspeção visual, variantes com hash, dimensões e EXIF removido.",
         "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
-      }
+      },
+      "previousCover": {
+        "candidateFrom": "como-instalar-impressora-windows-passo-a-passo",
+        "src": "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
+        "alt": "Impressora física Epson Stylus C45; contraponto à impressão virtual que dispensa equipamento físico.",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "6137af25369cf972c3d6d16c70ed7de3619e53a1711205b129e67272a72c5bb9",
+        "blob": "bf4ca233f4633fa731f1b6580208de5bf740f701",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05",
+        "transform": "Recorte existente no acervo; sem nova transformação."
+      },
+      "coverNote": "Pessoa revisando anotações ao lado de um notebook; fotografia ilustrativa do trabalho com documentos, não demonstra emissão de PDF."
     },
     {
       "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
@@ -1063,19 +1201,67 @@
         "/blog/windows-update-nao-funciona-o-que-verificar"
       ],
       "cover": {
-        "candidateFrom": "windows-11-lento-como-resolver",
-        "src": "/blog/windows-11-lento-como-resolver.jpg",
-        "alt": "Notebook fotografado sobre mesa, com indicação de destaque do Windows na tela de bloqueio; sem demonstração do menu de configuração.",
+        "src": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.jpg",
+        "alt": "Fotografia de notebook com tela de bloqueio do Windows 11 e fundo fotográfico, não captura das etapas do menu.",
         "license": "CC BY-SA 4.0",
-        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
-        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975",
+        "attribution": "Foto: KK IN HK; imagem de fundo: Benh LIEU SONG (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Laptop_computer.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laptop_computer.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Laptop_computer.jpg/1280px-Laptop_computer.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "184e38fc1443b0dc6c34d39948e63c46c22d3289fffa95fd8d282ee79936486a",
         "width": 1200,
         "height": 630,
         "verifiedAt": "2026-12-05",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "transform": "Recorte/redimensionamento existente no acervo, sob licença original. Imagem ilustrativa; não é equipamento de cliente nem captura do procedimento.",
-        "blob": "525f463e365345988ee1f353ecbb9deae484c618"
+        "transform": "Fotografia real; redimensionamento proporcional com margens neutras, JPEG/WebP/AVIF e remoção de EXIF. Licença original preservada; não é prova de atendimento OTI.",
+        "variants": {
+          "public/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.jpg": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "184e38fc1443b0dc6c34d39948e63c46c22d3289fffa95fd8d282ee79936486a",
+            "bytes": 86517
+          },
+          "public/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.webp": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "f0ca896236e77bbd9d4db1cb251b848aa04f061b844a660d1f1a51c360dac6a5",
+            "bytes": 48624
+          },
+          "public/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.avif": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "adf5b3124dd3904a1a0b64ab2fcc9b99c620cb3b26c204622cfd1670b35bdc8c",
+            "bytes": 35190
+          },
+          "public/blog/como-trocar-papel-de-parede-tela-bloqueio-windows-768.jpg": {
+            "width": 768,
+            "height": 403,
+            "sha256": "0e56bfbea41db6c308635155ff5593593d7b305f4b696b7eb80ab6a9476b2c35",
+            "bytes": 39965
+          },
+          "public/blog/como-trocar-papel-de-parede-tela-bloqueio-windows-768.webp": {
+            "width": 768,
+            "height": 403,
+            "sha256": "431eb44f9d35f963884b7f86813298954854c4af86f1f637cc803bacc756e867",
+            "bytes": 23256
+          },
+          "public/blog/como-trocar-papel-de-parede-tela-bloqueio-windows-768.avif": {
+            "width": 768,
+            "height": 403,
+            "sha256": "4f44811f846b210326fd91b7ef2040f2c9129ac951d7f9477b1c1d708097a857",
+            "bytes": 16647
+          }
+        },
+        "additionalCredits": [
+          {
+            "author": "Benh LIEU SONG",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Base_de_plein_air_et_de_loisirs_de_Jablines-Annet.jpg",
+            "license": "CC BY-SA 4.0"
+          },
+          {
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windows_11_lock_screen.png",
+            "note": "Origem da imagem exibida e créditos da tela."
+          }
+        ]
       },
       "approvalFields": {
         "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
@@ -1084,7 +1270,7 @@
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
         "imageLicense": "CC BY-SA 4.0",
-        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "imageAttribution": "Foto: KK IN HK; imagem de fundo: Benh LIEU SONG (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Laptop_computer.jpg",
         "notes": "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
       },
       "manifest": {
@@ -1104,7 +1290,7 @@
         "pilarLabel": "Configuração de sistema",
         "apoio": "/blog/windows-11-vale-a-pena-atualizar",
         "apoioLabel": "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
-        "cover": "/blog/windows-11-lento-como-resolver.jpg"
+        "cover": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.jpg"
       },
       "ownerEntry": {
         "url": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
@@ -1150,16 +1336,31 @@
         "/blog/windows-update-nao-funciona-o-que-verificar",
         "/blog/como-criar-conta-usuario-windows-criancas"
       ],
-      "coverNote": "Fotografia licenciada ilustrativa de uso de notebook, identificada como tal, não captura de tela específica.",
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "coverVisual": "Fotografia nova, origem e licença verificadas, inspeção visual, variantes com hash, dimensões e EXIF removido.",
         "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
-      }
+      },
+      "previousCover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Notebook fotografado sobre mesa, com indicação de destaque do Windows na tela de bloqueio; sem demonstração do menu de configuração.",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "transform": "Recorte/redimensionamento existente no acervo, sob licença original. Imagem ilustrativa; não é equipamento de cliente nem captura do procedimento.",
+        "blob": "525f463e365345988ee1f353ecbb9deae484c618"
+      },
+      "coverNote": "Fotografia de notebook com tela de bloqueio do Windows 11 e fundo fotográfico, não captura das etapas do menu."
     },
     {
       "slug": "windows-11-atualizacao-kb5074105-novidades",
-      "status": "condicionado-capa-f4",
+      "status": "qualificado-para-decisao-f4",
       "words": 787,
       "originalDate": "2026-01-30",
       "ownerId": "windows11-kb5074105-arquivo-historico",
@@ -1172,19 +1373,56 @@
         "/blog/windows-update-nao-funciona-o-que-verificar"
       ],
       "cover": {
-        "candidateFrom": "windows-update-travado-desfazendo-alteracoes",
-        "src": "/blog/windows-update-travado-desfazendo-alteracoes.jpg",
-        "alt": "Captura em alemão do Windows Update em Windows 11 24H2 VirtualBox (2025), não corresponde à KB5074105.",
-        "license": "Public Domain",
-        "attribution": "PantheraLeo1359531 (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
-        "licenseUrl": null,
-        "transform": "Recorte de captura histórica existente no acervo.",
-        "sha256": "4427e562d5052c45f0034198dd28ea76da4f4a174484aad015ee4265793c79f6",
-        "blob": "1e20bad932b74b34ee749b60d76ccf04ae8fa050",
+        "src": "/blog/windows-11-atualizacao-kb5074105-novidades.jpg",
+        "alt": "Fotografia de notebook com Windows 11 publicada em 2024, anterior à KB5074105; não representa a atualização nem a versão vigente.",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: KK IN HK (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Windows_11.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windows_11.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Windows_11.jpg/1280px-Windows_11.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "1a17a0c8488a54d28e94d72c5ed469c6498ff2b4824a7875b028f0165bf82718",
         "width": 1200,
         "height": 630,
-        "verifiedAt": "2026-12-05"
+        "verifiedAt": "2026-12-05",
+        "transform": "Fotografia real; redimensionamento proporcional com margens neutras, JPEG/WebP/AVIF e remoção de EXIF. Licença original preservada; não é prova de atendimento OTI.",
+        "variants": {
+          "public/blog/windows-11-atualizacao-kb5074105-novidades.jpg": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "1a17a0c8488a54d28e94d72c5ed469c6498ff2b4824a7875b028f0165bf82718",
+            "bytes": 67841
+          },
+          "public/blog/windows-11-atualizacao-kb5074105-novidades.webp": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "78dee94ab2a1e84a8892604fab19865c4b55aec6aef371f11adab1577e0e3ee7",
+            "bytes": 32444
+          },
+          "public/blog/windows-11-atualizacao-kb5074105-novidades.avif": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "a4036e34a1b219c93de31a974647505b29eb86bfac243b69d35ec7ae7b4b2e1a",
+            "bytes": 24527
+          },
+          "public/blog/windows-11-atualizacao-kb5074105-novidades-768.jpg": {
+            "width": 768,
+            "height": 403,
+            "sha256": "1ee95f07849c3bc6737c1deb705646708aeb832f696d4280946296e19dda3577",
+            "bytes": 31404
+          },
+          "public/blog/windows-11-atualizacao-kb5074105-novidades-768.webp": {
+            "width": 768,
+            "height": 403,
+            "sha256": "077b9bd5561bd395774089bf8a5da7c76d08a4676fc997f7ce4063cbb95012d5",
+            "bytes": 16410
+          },
+          "public/blog/windows-11-atualizacao-kb5074105-novidades-768.avif": {
+            "width": 768,
+            "height": 403,
+            "sha256": "27ae3693ce2f2ec4ac770382dfc5a5b0279e2e2d1e65dbe7eb9a0615cbe11d86",
+            "bytes": 12409
+          }
+        }
       },
       "approvalFields": {
         "slug": "windows-11-atualizacao-kb5074105-novidades",
@@ -1192,8 +1430,8 @@
         "authorId": "org:tecnico-em-curitiba",
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
-        "imageLicense": "Public Domain",
-        "imageAttribution": "PantheraLeo1359531 (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: KK IN HK (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Windows_11.jpg",
         "notes": "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
       },
       "manifest": {
@@ -1213,7 +1451,7 @@
         "pilarLabel": "Sistema operacional",
         "apoio": "/blog/como-atualizar-windows-corretamente",
         "apoioLabel": "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
-        "cover": "/blog/windows-update-travado-desfazendo-alteracoes.jpg"
+        "cover": "/blog/windows-11-atualizacao-kb5074105-novidades.jpg"
       },
       "ownerEntry": {
         "url": "/blog/windows-11-atualizacao-kb5074105-novidades",
@@ -1263,12 +1501,26 @@
       "demand": "Boletim específico, intenção histórica única; não há evidência de demanda GSC. F4 pode reter se exigir demanda externa.",
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
-        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
+        "coverVisual": "Fotografia nova, origem e licença verificadas, inspeção visual, variantes com hash, dimensões e EXIF removido.",
+        "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico.",
+        "caveat": "Fotografia de notebook com Windows 11 publicada em 2024, anterior à KB5074105; não representa a atualização nem a versão vigente."
       },
-      "remaining": [
-        "Captura real licenciada de Windows Update em Windows 11 24H2 (2025), não foto nem evidência da KB. F4 só promover se houver foto pertinente ou admitir expressamente captura documental como exceção."
-      ]
+      "previousCover": {
+        "candidateFrom": "windows-update-travado-desfazendo-alteracoes",
+        "src": "/blog/windows-update-travado-desfazendo-alteracoes.jpg",
+        "alt": "Captura em alemão do Windows Update em Windows 11 24H2 VirtualBox (2025), não corresponde à KB5074105.",
+        "license": "Public Domain",
+        "attribution": "PantheraLeo1359531 (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windows_Update_%E2%80%93_VirtualBox_Windows_11_24H2_(Version_10.0.26100.1742)_04_02_2025_18_22_13crop.png",
+        "licenseUrl": null,
+        "transform": "Recorte de captura histórica existente no acervo.",
+        "sha256": "4427e562d5052c45f0034198dd28ea76da4f4a174484aad015ee4265793c79f6",
+        "blob": "1e20bad932b74b34ee749b60d76ccf04ae8fa050",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "coverNote": "Fotografia de notebook com Windows 11 publicada em 2024, anterior à KB5074105; não representa a atualização nem a versão vigente."
     },
     {
       "slug": "diagnostico-tecnico-por-que-e-pago",
@@ -1383,7 +1635,7 @@
     {
       "slug": "linux-vs-windows-diferencas-qual-escolher",
       "status": "qualificado-para-decisao-f4",
-      "words": 564,
+      "words": 847,
       "originalDate": "2026-04-13",
       "ownerId": "sistemas-diferencas-operacionais",
       "intentBoundary": "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração.",
@@ -1397,19 +1649,56 @@
         "/blog/linux-para-pc-antigo-leve-rapido"
       ],
       "cover": {
-        "candidateFrom": "windows-11-lento-como-resolver",
-        "src": "/blog/windows-11-lento-como-resolver.jpg",
-        "alt": "Notebook com a tela de bloqueio do Windows, fotografia contextual para comparação de sistemas",
+        "src": "/blog/linux-vs-windows-diferencas-qual-escolher.jpg",
+        "alt": "Notebook exibindo a interface do Ubuntu 24.04.2 LTS. Fotografia documental de uma versão, não comparação de desempenho.",
         "license": "CC BY-SA 4.0",
-        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "attribution": "Foto: Solijon Solayev (Ubuntu: Canonical Limited) (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Linux_Ubuntu_24.04.2_LTS.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linux_Ubuntu_24.04.2_LTS.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Linux_Ubuntu_24.04.2_LTS.jpg/1280px-Linux_Ubuntu_24.04.2_LTS.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
-        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975",
-        "blob": "525f463e365345988ee1f353ecbb9deae484c618",
+        "sha256": "57f9f2bd0eb159e57be6af133263feab853b09cd2d0edb968d41e746e1dd7848",
         "width": 1200,
         "height": 630,
-        "verifiedAt": "2026-12-05"
+        "verifiedAt": "2026-12-05",
+        "transform": "Fotografia real; redimensionamento proporcional com margens neutras, conversão JPEG/WebP/AVIF e remoção de EXIF. Licença original preservada; sem alegação de prova de atendimento OTI.",
+        "variants": {
+          "public/blog/linux-vs-windows-diferencas-qual-escolher.jpg": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "57f9f2bd0eb159e57be6af133263feab853b09cd2d0edb968d41e746e1dd7848",
+            "bytes": 69881
+          },
+          "public/blog/linux-vs-windows-diferencas-qual-escolher.webp": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "42bc8215a8f57b8b1fdf400ba90fbac05a0e52598a712a5bb4359e3d37aa4582",
+            "bytes": 29078
+          },
+          "public/blog/linux-vs-windows-diferencas-qual-escolher.avif": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "1bfe0b7d7c4d75a013ca29095e94d44985137067b106f8912c8253ca2d75cd2e",
+            "bytes": 24965
+          },
+          "public/blog/linux-vs-windows-diferencas-qual-escolher-768.jpg": {
+            "width": 768,
+            "height": 403,
+            "sha256": "eaa5e311181ac7e00f0ddf7c5dfacfd196704ca7a7364596bcc18911e8eacdbe",
+            "bytes": 33773
+          },
+          "public/blog/linux-vs-windows-diferencas-qual-escolher-768.webp": {
+            "width": 768,
+            "height": 403,
+            "sha256": "14e067397518e6dc4a692f1941c0bcf5a046dd8b340c740df49f283ac939e00b",
+            "bytes": 16118
+          },
+          "public/blog/linux-vs-windows-diferencas-qual-escolher-768.avif": {
+            "width": 768,
+            "height": 403,
+            "sha256": "c7778b883b9ccd2d83756ef28f406a07b67531758f4f1e5c7c3e44420a0c8edc",
+            "bytes": 13361
+          }
+        }
       },
       "approvalFields": {
         "slug": "linux-vs-windows-diferencas-qual-escolher",
@@ -1418,7 +1707,7 @@
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
         "imageLicense": "CC BY-SA 4.0",
-        "imageAttribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "imageAttribution": "Foto: Solijon Solayev (Ubuntu: Canonical Limited) (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Linux_Ubuntu_24.04.2_LTS.jpg",
         "notes": "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração."
       },
       "manifest": {
@@ -1427,12 +1716,13 @@
           "r8-f2-linux-vs-windows-diferencas-qual-escolher-1",
           "r8-f2-linux-vs-windows-diferencas-qual-escolher-2",
           "r8-f2-linux-vs-windows-diferencas-qual-escolher-3",
-          "r8-f2-linux-vs-windows-diferencas-qual-escolher-4"
+          "r8-f2-linux-vs-windows-diferencas-qual-escolher-4",
+          "r8-f2-ubuntu-packages"
         ],
         "technicalReview": "reviewed",
         "factChecked": true,
         "factCheckedAt": "2026-12-05",
-        "notes": "Revisão documental; não aprovação nem teste físico."
+        "notes": "Revisão documental; não aprovação nem teste físico. Complemento documental e operacional em R8, sem garantia de desempenho ou teste físico."
       },
       "waveEntry": {
         "slug": "linux-vs-windows-diferencas-qual-escolher",
@@ -1440,7 +1730,7 @@
         "pilarLabel": "Formatação e instalação de sistemas",
         "apoio": "/blog/trocar-windows-por-linux-vale-a-pena",
         "apoioLabel": "Decisão de migração Windows para Linux",
-        "cover": "/blog/windows-11-lento-como-resolver.jpg"
+        "cover": "/blog/linux-vs-windows-diferencas-qual-escolher.jpg"
       },
       "ownerEntry": {
         "url": "/blog/linux-vs-windows-diferencas-qual-escolher",
@@ -1492,7 +1782,7 @@
       ],
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
+        "coverVisual": "Fotografia nova, origem e licença verificadas, inspeção visual, variantes com hash, dimensões e EXIF removido.",
         "sourceReview": "Fonte primária consultada em R8.",
         "inbound": "Link contextual de entrada do guia de ciclo de vida (candidato R7 conferido) e do guia de distribuição Linux; ambos no lote."
       },
@@ -1500,13 +1790,33 @@
         {
           "from": "/blog/distribuicoes-linux-qual-melhor-para-voce",
           "to": "/blog/linux-vs-windows-diferencas-qual-escolher"
+        },
+        {
+          "from": "/blog/trocar-windows-por-linux-vale-a-pena",
+          "to": "/blog/linux-vs-windows-diferencas-qual-escolher"
         }
-      ]
+      ],
+      "previousCover": {
+        "candidateFrom": "windows-11-lento-como-resolver",
+        "src": "/blog/windows-11-lento-como-resolver.jpg",
+        "alt": "Notebook com a tela de bloqueio do Windows, fotografia contextual para comparação de sistemas",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "e77579a9b7182ae648fc5fde7a5d2da0045c91c17ac2c015cc0486b42c8a3975",
+        "blob": "525f463e365345988ee1f353ecbb9deae484c618",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "coverNote": "Notebook exibindo a interface do Ubuntu 24.04.2 LTS. Fotografia documental de uma versão, não comparação de desempenho."
     },
     {
       "slug": "distribuicoes-linux-qual-melhor-para-voce",
       "status": "condicionado-classificacao-f4",
-      "words": 520,
+      "words": 771,
       "originalDate": "2026-04-13",
       "ownerId": "linux-selecao-distribuicao-ciclo-suporte",
       "intentBoundary": "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo.",
@@ -1519,19 +1829,56 @@
         "/blog/linux-para-pc-antigo-leve-rapido"
       ],
       "cover": {
-        "candidateFrom": "como-instalar-windows-11-do-zero",
-        "src": "/blog/como-instalar-windows-11-do-zero.jpg",
-        "alt": "Pendrive metálico sobre notebook, exemplo de mídia para experimentar uma distribuição",
-        "license": "CC BY 2.0",
-        "attribution": "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723",
-        "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=194512723",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
-        "sha256": "f1c8103f9d595f27135cf75f4549f6ba665638cee7b93c6e5e741340a36cf42e",
-        "blob": "c4f89a1297c0f45f65455452c6929174af9d473e",
+        "src": "/blog/distribuicoes-linux-qual-melhor-para-voce.jpg",
+        "alt": "ThinkPad X230 exibindo o ambiente de experimentação do Ubuntu 20.04.3 LTS; fotografia histórica, não indicação de versão atual.",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Ravi Dwivedi (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ubuntu_live_USB_running_in_Liberated_Computer.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ubuntu_live_USB_running_in_Liberated_Computer.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ubuntu_live_USB_running_in_Liberated_Computer.jpg/1280px-Ubuntu_live_USB_running_in_Liberated_Computer.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "a476436845e18230c2848cb98b8a14cd6d899d3a8a338474f5952e7962027f18",
         "width": 1200,
         "height": 630,
-        "verifiedAt": "2026-12-05"
+        "verifiedAt": "2026-12-05",
+        "transform": "Fotografia real; redimensionamento proporcional com margens neutras, conversão JPEG/WebP/AVIF e remoção de EXIF. Licença original preservada; sem alegação de prova de atendimento OTI.",
+        "variants": {
+          "public/blog/distribuicoes-linux-qual-melhor-para-voce.jpg": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "a476436845e18230c2848cb98b8a14cd6d899d3a8a338474f5952e7962027f18",
+            "bytes": 84482
+          },
+          "public/blog/distribuicoes-linux-qual-melhor-para-voce.webp": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "20ea8e36ab61ba241ed549bbe3154e50fba426d11150beb280173b6898448b30",
+            "bytes": 44736
+          },
+          "public/blog/distribuicoes-linux-qual-melhor-para-voce.avif": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "a795fdea582bf8b899c2c73bb4faba7dce3691578d385ff1e9c535d5002a6f99",
+            "bytes": 31145
+          },
+          "public/blog/distribuicoes-linux-qual-melhor-para-voce-768.jpg": {
+            "width": 768,
+            "height": 403,
+            "sha256": "ef4e8ab56e8f7d97a82698bc34d3c36bb9aed37724c3ebfb98038507d53f0e6c",
+            "bytes": 30382
+          },
+          "public/blog/distribuicoes-linux-qual-melhor-para-voce-768.webp": {
+            "width": 768,
+            "height": 403,
+            "sha256": "2dfa2d73912109a260fd1752fe86a06f5446fa6623eee2ef93ab2a238e176ae2",
+            "bytes": 13230
+          },
+          "public/blog/distribuicoes-linux-qual-melhor-para-voce-768.avif": {
+            "width": 768,
+            "height": 403,
+            "sha256": "de756a2f7057b61b7bdc22a84ddcead4fa619c70f19bb24e809e23f905f3d18a",
+            "bytes": 11762
+          }
+        }
       },
       "approvalFields": {
         "slug": "distribuicoes-linux-qual-melhor-para-voce",
@@ -1539,8 +1886,8 @@
         "authorId": "org:tecnico-em-curitiba",
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
-        "imageLicense": "CC BY 2.0",
-        "imageAttribution": "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Ravi Dwivedi (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ubuntu_live_USB_running_in_Liberated_Computer.jpg",
         "notes": "Escolha de distribuição pelo ciclo de suporte e manutenção; sem ensaio de hardware antigo."
       },
       "manifest": {
@@ -1556,7 +1903,7 @@
         "technicalReview": "reviewed",
         "factChecked": true,
         "factCheckedAt": "2026-12-05",
-        "notes": "Revisão documental; não aprovação nem teste físico."
+        "notes": "Revisão documental; não aprovação nem teste físico. Complemento documental e operacional em R8, sem garantia de desempenho ou teste físico."
       },
       "waveEntry": {
         "slug": "distribuicoes-linux-qual-melhor-para-voce",
@@ -1564,7 +1911,7 @@
         "pilarLabel": "Formatação e instalação de sistemas",
         "apoio": "/blog/linux-vs-windows-diferencas-qual-escolher",
         "apoioLabel": "Comparação operacional Linux e Windows",
-        "cover": "/blog/como-instalar-windows-11-do-zero.jpg"
+        "cover": "/blog/distribuicoes-linux-qual-melhor-para-voce.jpg"
       },
       "ownerEntry": {
         "url": "/blog/distribuicoes-linux-qual-melhor-para-voce",
@@ -1615,18 +1962,40 @@
       ],
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
+        "coverVisual": "Fotografia nova, origem e licença verificadas, inspeção visual, variantes com hash, dimensões e EXIF removido.",
         "sourceReview": "Fonte primária consultada em R8.",
         "inbound": "Link contextual no lote."
       },
       "remaining": [
         "F4: classificar hosts oficiais ainda fora da allowlist: linuxmint-installation-guide.readthedocs.io, www.debian.org, wiki.archlinux.org, www.fedoraproject.org."
+      ],
+      "previousCover": {
+        "candidateFrom": "como-instalar-windows-11-do-zero",
+        "src": "/blog/como-instalar-windows-11-do-zero.jpg",
+        "alt": "Pendrive metálico sobre notebook, exemplo de mídia para experimentar uma distribuição",
+        "license": "CC BY 2.0",
+        "attribution": "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723",
+        "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=194512723",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "f1c8103f9d595f27135cf75f4549f6ba665638cee7b93c6e5e741340a36cf42e",
+        "blob": "c4f89a1297c0f45f65455452c6929174af9d473e",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "coverNote": "ThinkPad X230 exibindo o ambiente de experimentação do Ubuntu 20.04.3 LTS; fotografia histórica, não indicação de versão atual.",
+      "inboundAdditional": [
+        {
+          "from": "/blog/trocar-windows-por-linux-vale-a-pena",
+          "to": "/blog/distribuicoes-linux-qual-melhor-para-voce"
+        }
       ]
     },
     {
       "slug": "linux-para-pc-antigo-leve-rapido",
       "status": "condicionado-classificacao-f4",
-      "words": 552,
+      "words": 791,
       "originalDate": "2026-04-13",
       "ownerId": "linux-hardware-antigo-teste-viabilidade",
       "intentBoundary": "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking.",
@@ -1639,19 +2008,56 @@
         "/blog/quando-trocar-computador-ou-reparar"
       ],
       "cover": {
-        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
-        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
-        "alt": "Placa-mãe de desktop antigo ASRock K7VT4A Pro, exemplo de plataforma cujo suporte deve ser verificado",
-        "license": "CC BY-SA 2.5",
-        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
-        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
-        "sha256": "a982c33e5e0d9a717721788380a80d9f495c487d9304fd8eb747fbd3d905fb45",
-        "blob": "93afbec49190ed2b97e26d4ad18aeb918f5fabc0",
+        "src": "/blog/linux-para-pc-antigo-leve-rapido.jpg",
+        "alt": "Notebook Lenovo R61i em bancada de evento de instalação Linux Emmabuntüs, fotografado em 2014; exemplo histórico de hardware antigo.",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: Hadrien Sayf (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Lenovo_R61i.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lenovo_R61i.jpg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Lenovo_R61i.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "1d2cee5bd9749536e23d9cd03dbfbdd0b97a0c4ac483a6b93ce7abef480e99f9",
         "width": 1200,
         "height": 630,
-        "verifiedAt": "2026-12-05"
+        "verifiedAt": "2026-12-05",
+        "transform": "Fotografia real; redimensionamento proporcional com margens neutras, conversão JPEG/WebP/AVIF e remoção de EXIF. Licença original preservada; sem alegação de prova de atendimento OTI.",
+        "variants": {
+          "public/blog/linux-para-pc-antigo-leve-rapido.jpg": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "1d2cee5bd9749536e23d9cd03dbfbdd0b97a0c4ac483a6b93ce7abef480e99f9",
+            "bytes": 130201
+          },
+          "public/blog/linux-para-pc-antigo-leve-rapido.webp": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "f380f400a643f430738d96779cf0b35c1d1fa3a1cfcc502e7638a6b71f91697e",
+            "bytes": 85552
+          },
+          "public/blog/linux-para-pc-antigo-leve-rapido.avif": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "6c22047d8200af1a27f2909cd069ab5332299d9e8004f44cc64f8089809a81c1",
+            "bytes": 57882
+          },
+          "public/blog/linux-para-pc-antigo-leve-rapido-768.jpg": {
+            "width": 768,
+            "height": 403,
+            "sha256": "fe107abcc1adb9da8fd4a8b6a3390ed7f13f32a2af533bb2591420000da27bbc",
+            "bytes": 62832
+          },
+          "public/blog/linux-para-pc-antigo-leve-rapido-768.webp": {
+            "width": 768,
+            "height": 403,
+            "sha256": "676f872b839f32532df0eec93856f6b2e5e987107839d2201c96da397250bd05",
+            "bytes": 43570
+          },
+          "public/blog/linux-para-pc-antigo-leve-rapido-768.avif": {
+            "width": 768,
+            "height": 403,
+            "sha256": "d0f38fba88e0cb9cadb4ef4d4d964019d72553043fecd7adc65430687ea98388",
+            "bytes": 28881
+          }
+        }
       },
       "approvalFields": {
         "slug": "linux-para-pc-antigo-leve-rapido",
@@ -1659,8 +2065,8 @@
         "authorId": "org:tecnico-em-curitiba",
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
-        "imageLicense": "CC BY-SA 2.5",
-        "imageAttribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageAttribution": "Foto: Hadrien Sayf (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Lenovo_R61i.jpg",
         "notes": "Teste de viabilidade de hardware antigo por arquitetura, saúde, live e tarefas reais; não decisão geral de migração nem ranking."
       },
       "manifest": {
@@ -1670,12 +2076,13 @@
           "r8-f2-linux-para-pc-antigo-leve-rapido-2",
           "r8-f2-linux-para-pc-antigo-leve-rapido-3",
           "r8-f2-linux-para-pc-antigo-leve-rapido-4",
-          "r8-f2-linux-para-pc-antigo-leve-rapido-5"
+          "r8-f2-linux-para-pc-antigo-leve-rapido-5",
+          "r8-f2-ubuntu-2604"
         ],
         "technicalReview": "reviewed",
         "factChecked": true,
         "factCheckedAt": "2026-12-05",
-        "notes": "Revisão documental; não aprovação nem teste físico."
+        "notes": "Revisão documental; não aprovação nem teste físico. Complemento documental e operacional em R8, sem garantia de desempenho ou teste físico."
       },
       "waveEntry": {
         "slug": "linux-para-pc-antigo-leve-rapido",
@@ -1683,7 +2090,7 @@
         "pilarLabel": "Avaliação de capacidade",
         "apoio": "/blog/distribuicoes-linux-qual-melhor-para-voce",
         "apoioLabel": "Escolha de distribuição",
-        "cover": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg"
+        "cover": "/blog/linux-para-pc-antigo-leve-rapido.jpg"
       },
       "ownerEntry": {
         "url": "/blog/linux-para-pc-antigo-leve-rapido",
@@ -1734,18 +2141,40 @@
       ],
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
+        "coverVisual": "Fotografia nova, origem e licença verificadas, inspeção visual, variantes com hash, dimensões e EXIF removido.",
         "sourceReview": "Fonte primária consultada em R8.",
         "inbound": "Link contextual no lote."
       },
       "remaining": [
         "F4: classificar hosts oficiais ainda fora da allowlist: xubuntu.org, lubuntu.me."
+      ],
+      "previousCover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de desktop antigo ASRock K7VT4A Pro, exemplo de plataforma cujo suporte deve ser verificado",
+        "license": "CC BY-SA 2.5",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "a982c33e5e0d9a717721788380a80d9f495c487d9304fd8eb747fbd3d905fb45",
+        "blob": "93afbec49190ed2b97e26d4ad18aeb918f5fabc0",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "coverNote": "Notebook Lenovo R61i em bancada de evento de instalação Linux Emmabuntüs, fotografado em 2014; exemplo histórico de hardware antigo.",
+      "inboundAdditional": [
+        {
+          "from": "/blog/trocar-windows-por-linux-vale-a-pena",
+          "to": "/blog/linux-para-pc-antigo-leve-rapido"
+        }
       ]
     },
     {
       "slug": "como-criar-conta-usuario-windows-criancas",
       "status": "qualificado-para-decisao-f4",
-      "words": 562,
+      "words": 780,
       "originalDate": "2026-04-29",
       "ownerId": "windows-conta-infantil-family-safety",
       "intentBoundary": "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral.",
@@ -1757,19 +2186,56 @@
         "/blog/como-escolher-um-bom-antivirus"
       ],
       "cover": {
-        "candidateFrom": "como-aprender-informatica",
-        "src": "/blog/como-aprender-informatica.jpg",
-        "alt": "Estudantes usando computadores em laboratório, fotografia contextual de uso por menores em equipamento compartilhado",
-        "license": "CC BY-SA 2.0",
-        "attribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
-        "sha256": "727355a8d87c0587e1c934af27413867ca49b210e103e034022b8d07dca53f05",
-        "blob": "0ae7cd15dfe2f5db12320da0e0cf5a9cc55fd76d",
+        "src": "/blog/como-criar-conta-usuario-windows-criancas.jpg",
+        "alt": "Mãos de criança utilizando teclado de notebook visto de cima, sem rosto visível. Ilustração de uso familiar, não imagem da interface Windows.",
+        "license": "CC BY 2.0",
+        "attribution": "Foto: Shixart1985 (Nenad Stojković) (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Little_child_working_on_laptop_from_above.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Little_child_working_on_laptop_from_above.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Little_child_working_on_laptop_from_above.jpg/1280px-Little_child_working_on_laptop_from_above.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sha256": "f88750e6442c920dc6285327b3523d579b0ed6b8331b7d47bfc2e890eac80678",
         "width": 1200,
         "height": 630,
-        "verifiedAt": "2026-12-05"
+        "verifiedAt": "2026-12-05",
+        "transform": "Fotografia real; redimensionamento proporcional com margens neutras, conversão JPEG/WebP/AVIF e remoção de EXIF. Licença original preservada; sem alegação de prova de atendimento OTI.",
+        "variants": {
+          "public/blog/como-criar-conta-usuario-windows-criancas.jpg": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "f88750e6442c920dc6285327b3523d579b0ed6b8331b7d47bfc2e890eac80678",
+            "bytes": 131014
+          },
+          "public/blog/como-criar-conta-usuario-windows-criancas.webp": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "a13a8ac397d829a13d91b0e396e0639d599cdfceaa9d24c625cd196100572ec3",
+            "bytes": 86116
+          },
+          "public/blog/como-criar-conta-usuario-windows-criancas.avif": {
+            "width": 1200,
+            "height": 630,
+            "sha256": "686a206dd71544f3501e30aa90eab05165c81f66a62e2768974af0209a82bcdc",
+            "bytes": 54689
+          },
+          "public/blog/como-criar-conta-usuario-windows-criancas-768.jpg": {
+            "width": 768,
+            "height": 403,
+            "sha256": "47f4c8bbe826fbd73f24c0cada818a2204d88076a3801959b32242eec162b0ff",
+            "bytes": 57592
+          },
+          "public/blog/como-criar-conta-usuario-windows-criancas-768.webp": {
+            "width": 768,
+            "height": 403,
+            "sha256": "327a0ce69b85dab167bc5b6d6b2d42b02250bff1a82dbae42ea909cda2d9687d",
+            "bytes": 34762
+          },
+          "public/blog/como-criar-conta-usuario-windows-criancas-768.avif": {
+            "width": 768,
+            "height": 403,
+            "sha256": "060f740b38fe09c73ab6af7e35a48fd2ab9f2fcba332996541496207d9a6d3cf",
+            "bytes": 25062
+          }
+        }
       },
       "approvalFields": {
         "slug": "como-criar-conta-usuario-windows-criancas",
@@ -1777,8 +2243,8 @@
         "authorId": "org:tecnico-em-curitiba",
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
-        "imageLicense": "CC BY-SA 2.0",
-        "imageAttribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "imageLicense": "CC BY 2.0",
+        "imageAttribution": "Foto: Shixart1985 (Nenad Stojković) (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Little_child_working_on_laptop_from_above.jpg",
         "notes": "Separação de contas, perfil padrão, vínculo familiar e teste de limites; não personalização, antivírus ou proteção geral."
       },
       "manifest": {
@@ -1791,12 +2257,13 @@
           "r8-f2-como-criar-conta-usuario-windows-criancas-5",
           "r8-f2-como-criar-conta-usuario-windows-criancas-6",
           "r8-f2-como-criar-conta-usuario-windows-criancas-7",
-          "r8-f2-como-criar-conta-usuario-windows-criancas-8"
+          "r8-f2-como-criar-conta-usuario-windows-criancas-8",
+          "r8-f2-ms-family-deprecation"
         ],
         "technicalReview": "reviewed",
         "factChecked": true,
         "factCheckedAt": "2026-12-05",
-        "notes": "Revisão documental; não aprovação nem teste físico."
+        "notes": "Revisão documental; não aprovação nem teste físico. Complemento documental e operacional em R8, sem garantia de desempenho ou teste físico."
       },
       "waveEntry": {
         "slug": "como-criar-conta-usuario-windows-criancas",
@@ -1804,7 +2271,7 @@
         "pilarLabel": "Configuração do Windows por conta",
         "apoio": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
         "apoioLabel": "Personalização individual do Windows",
-        "cover": "/blog/como-aprender-informatica.jpg"
+        "cover": "/blog/como-criar-conta-usuario-windows-criancas.jpg"
       },
       "ownerEntry": {
         "url": "/blog/como-criar-conta-usuario-windows-criancas",
@@ -1849,20 +2316,49 @@
       },
       "linksOut": [
         "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
-        "/blog/como-imprimir-pdf-windows"
+        "/blog/como-imprimir-pdf-windows",
+        "/blog/como-resetar-senha-windows"
       ],
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Blob de acervo inspecionado visualmente, hash conferido; crédito e origem documentados.",
+        "coverVisual": "Fotografia nova, origem e licença verificadas, inspeção visual, variantes com hash, dimensões e EXIF removido.",
         "sourceReview": "Fonte primária consultada em R8.",
         "inbound": "Link contextual no lote."
-      }
+      },
+      "previousCover": {
+        "candidateFrom": "como-aprender-informatica",
+        "src": "/blog/como-aprender-informatica.jpg",
+        "alt": "Estudantes usando computadores em laboratório, fotografia contextual de uso por menores em equipamento compartilhado",
+        "license": "CC BY-SA 2.0",
+        "attribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
+        "sha256": "727355a8d87c0587e1c934af27413867ca49b210e103e034022b8d07dca53f05",
+        "blob": "0ae7cd15dfe2f5db12320da0e0cf5a9cc55fd76d",
+        "width": 1200,
+        "height": 630,
+        "verifiedAt": "2026-12-05"
+      },
+      "coverNote": "Mãos de criança utilizando teclado de notebook visto de cima, sem rosto visível. Ilustração de uso familiar, não imagem da interface Windows.",
+      "inboundAdditional": [
+        {
+          "from": "/blog/como-resetar-senha-windows",
+          "to": "/blog/como-criar-conta-usuario-windows-criancas"
+        }
+      ]
     }
   ],
   "instructions": [
     "Consolidado do lote; substitui evidência preliminar R8 sem modificar R7.",
     "F4 decide promoção por slug e registra metadados e autoria no registro central; F2 não edita sitemap nem LPs.",
     "Queries são hipóteses de intenção, não demanda GSC medida.",
-    "Capas conferidas visualmente e por SHA-256; não admitir origem incompatível."
+    "Capas conferidas visualmente e por SHA-256; não admitir origem incompatível.",
+    "Este lote consolidado supersede PRIORIDADE e PRIORIDADE-2 inclusive para capas, fontes e links. Não utilizar metadados de capa das entregas intermediárias.",
+    "Com a fotografia real do Windows 11 anterior à KB, não resta condicionamento de capa da KB; nenhuma representação do patch ou da versão atual é alegada."
+  ],
+  "supersedes": [
+    "docs/seo/OTI-FILA-ZERO-F2-R8-PRIORIDADE.json",
+    "docs/seo/OTI-FILA-ZERO-F2-R8-PRIORIDADE-2.json"
   ]
 }
