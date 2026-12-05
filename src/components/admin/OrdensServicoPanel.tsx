@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -44,6 +44,53 @@ const CAMPOS =
   "id, protocolo, status, modalidade, equipamento, cliente_nome, previsao_conclusao, observacoes_publicas, created_at, updated_at, sintomas, city, neighborhood_slug, marca_modelo, etapas";
 const duration=(ms:number|null)=>ms===null?"Sem registro":`${(ms/3600000).toLocaleString("pt-BR",{maximumFractionDigits:1})} h`;
 
+type Draft = { value: string; baseline: string };
+
+/** Keep an unsaved edit separate from the latest confirmed server value. */
+function OrderDraftField({
+  id,
+  label,
+  persisted,
+  disabled,
+  multiline,
+  onSave,
+}: {
+  id: string;
+  label: string;
+  persisted: string;
+  disabled: boolean;
+  multiline?: boolean;
+  onSave: (value: string) => Promise<boolean>;
+}) {
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const conflict = draft !== null && draft.baseline !== persisted;
+  const value = draft?.value ?? persisted;
+  const save = async () => {
+    if (!draft || conflict || disabled) return;
+    if (await onSave(draft.value)) setDraft((current) => (current === draft ? null : current));
+  };
+  const props = {
+    id,
+    value,
+    disabled,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const next = event.target.value;
+      setDraft((current) => next === persisted ? null : { value: next, baseline: current?.baseline ?? persisted });
+    },
+  };
+  return (
+    <div className="grid gap-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      {multiline ? <Textarea {...props} rows={2} /> : <Input {...props} type="date" />}
+      {conflict && <p role="alert" className="text-sm text-destructive">O valor foi alterado no servidor. Confira o valor atual antes de editar novamente.</p>}
+      {draft && <div className="flex flex-wrap gap-2">
+        <Button type="button" size="sm" variant="outline" disabled={disabled || conflict} onClick={() => void save()}>Salvar {label.toLowerCase()}</Button>
+        <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={() => setDraft(null)}>Descartar edição de {label.toLowerCase()}</Button>
+      </div>}
+    </div>
+  );
+}
+
 /**
  * Painel de ordens de serviço: busca por código único, filtros por modalidade
  * e status, e atualização de etapa/prazo/observação pública.
@@ -75,6 +122,7 @@ export const OrdensServicoPanel = () => {
     setCarregando(true);
     setErro(null);
     const all: OrdemRow[] = [];
+    const seen = new Set<string>();
     try {
       for (let offset = 0; ; offset += 500) {
         const { data, error, status: httpStatus } = await supabase
@@ -95,7 +143,11 @@ export const OrdensServicoPanel = () => {
           setErro(error.message);
           return;
         }
-        all.push(...((data ?? []) as OrdemRow[]));
+        for (const row of (data ?? []) as OrdemRow[]) {
+          if (seen.has(row.id)) throw new Error("A lista mudou durante a leitura. Atualize novamente.");
+          seen.add(row.id);
+          all.push(row);
+        }
         if ((data?.length ?? 0) < 500) break;
       }
       if (generation !== readGeneration.current) return;
@@ -153,7 +205,7 @@ export const OrdensServicoPanel = () => {
 
   const atualizar = async (id: string, patch: Partial<Pick<OrdemRow, "status" | "previsao_conclusao" | "observacoes_publicas">>) => {
     const anterior = ordens.find((o) => o.id === id);
-    if (!anterior || !beginWrite(id)) return;
+    if (!anterior || !beginWrite(id)) return false;
     try {
       const metric = patch.status ? statusMilestone(anterior.status, patch.status) : null;
       const at = new Date().toISOString();
@@ -162,7 +214,7 @@ export const OrdensServicoPanel = () => {
         patch.status && patch.status !== anterior.status
           ? { ...patch, etapas: [...etapas, { status: patch.status, at, ...(metric ? { metric } : {}) }] }
           : patch;
-      const { error, data } = await supabase
+      const { error, data, status: httpStatus } = await supabase
         .from("ordens_servico")
         .update({ ...updated, updated_at: at })
         .eq("id", id)
@@ -171,15 +223,23 @@ export const OrdensServicoPanel = () => {
         .select("status,previsao_conclusao,observacoes_publicas,etapas,updated_at")
         .maybeSingle();
       if (error || !data) {
+        if (httpStatus === 401 || httpStatus === 403 || error?.code === "42501") {
+          setOrdens([]);
+          setSelected(null);
+          setReply("");
+          setErro("Acesso negado.");
+        }
         toast.error(`Falha ao atualizar: ${error?.message ?? "Ordem alterada por outra pessoa; atualize a lista"}`);
-        return;
+        return false;
       }
       // Preserve o recibo efetivamente persistido como token da próxima edição.
       setOrdens((prev) => prev.map((o) => (o.id === id ? { ...o, ...data } : o)));
       if (metric) window.__lovableEvents?.track?.("project.order_service_progressed", { stage: metric });
       toast.success("Ordem atualizada.");
+      return true;
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Não foi possível atualizar a ordem");
+      return false;
     } finally {
       endWrite();
     }
@@ -294,7 +354,7 @@ export const OrdensServicoPanel = () => {
 
               <p className="mt-3 text-sm">{os.cliente_nome || "Cliente não informado"} · {os.marca_modelo || "Modelo não informado"}</p>
               <p className="text-sm">{os.sintomas || "Sintoma não informado"} · {os.city || "Cidade não informada"} · {os.neighborhood_slug || "Bairro não informado"}</p>
-              <Button variant="outline" className="mt-3" onClick={()=>{setSelected(selected===os.id?null:os.id);setReply("");}}>Atender ordem</Button>
+              <Button variant="outline" className="mt-3" disabled={salvando !== null} onClick={()=>{setSelected(selected===os.id?null:os.id);setReply("");}}>Atender ordem</Button>
               {selected===os.id && <section className="mt-4 space-y-3 border-t border-border pt-4" aria-label={`Atendimento ${os.protocolo}`}>
                 <h4 className="font-semibold">Histórico de respostas</h4>
                 <div className="space-y-2">{(Array.isArray(os.etapas)?os.etapas:[]).flatMap((step,index)=>{
@@ -302,7 +362,7 @@ export const OrdensServicoPanel = () => {
                   return <div key={index} className="border-l-2 border-primary pl-3 text-sm"><time className="text-xs text-muted-foreground">{typeof step.at==="string"?new Date(step.at).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}):""}</time><p className="whitespace-pre-wrap break-words">{step.detalhe}</p></div>;
                 })}</div>
                 <Label htmlFor={`reply-${os.id}`}>Resposta ao cliente (pública na consulta da OS)</Label>
-                <Textarea id={`reply-${os.id}`} value={reply} onChange={e=>setReply(e.target.value)} maxLength={4000} rows={4} />
+                <Textarea id={`reply-${os.id}`} value={reply} disabled={salvando !== null} onChange={e=>setReply(e.target.value)} maxLength={4000} rows={4} />
                 <Button disabled={salvando!==null || !reply.trim()} onClick={()=>void responder(os)}>{salvando===os.id?"Salvando…":"Publicar resposta"}</Button>
               </section>}
 
@@ -326,30 +386,27 @@ export const OrdensServicoPanel = () => {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor={`prazo-${os.id}`}>Previsão de conclusão</Label>
-                  <Input
-                    id={`prazo-${os.id}`}
-                    type="date"
-                    defaultValue={os.previsao_conclusao?.slice(0, 10) ?? ""}
-                    onBlur={(e) =>
-                      void atualizar(os.id, {
-                        previsao_conclusao: e.target.value
-                          ? new Date(`${e.target.value}T12:00:00`).toISOString()
-                          : null,
-                      })
-                    }
-                  />
-                </div>
-                <div className="grid gap-1.5 md:col-span-1">
-                  <Label htmlFor={`obs-${os.id}`}>Observação pública</Label>
-                  <Textarea
-                    id={`obs-${os.id}`}
-                    rows={2}
-                    defaultValue={os.observacoes_publicas ?? ""}
-                    onBlur={(e) => void atualizar(os.id, { observacoes_publicas: e.target.value })}
-                  />
-                </div>
+                <OrderDraftField
+                  id={`prazo-${os.id}`}
+                  label="Previsão de conclusão"
+                  persisted={os.previsao_conclusao?.slice(0, 10) ?? ""}
+                  disabled={salvando !== null}
+                  onSave={(value) =>
+                    atualizar(os.id, {
+                      previsao_conclusao: value
+                        ? new Date(`${value}T12:00:00`).toISOString()
+                        : null,
+                    })
+                  }
+                />
+                <OrderDraftField
+                  id={`obs-${os.id}`}
+                  label="Observação pública"
+                  persisted={os.observacoes_publicas ?? ""}
+                  disabled={salvando !== null}
+                  multiline
+                  onSave={(value) => atualizar(os.id, { observacoes_publicas: value })}
+                />
               </div>
 
               <p className="mt-2 text-xs text-muted-foreground">

@@ -5,6 +5,11 @@
 **Branch oficial:** `main`  
 **HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
 
+## 04/12/2026 — Fila Zero F5 R1 operacional
+- **Checkpoint:** `OTI-FILA-ZERO-F5-R1-20261204`; branch `fix/fila-zero-f5-operational`, base #617 `4e00078a42b9914fff0713b84acf82ccabd46f52`.
+- **Feito na branch:** recuperação de deltas operacionais, rascunho/concorrência de OS, busca combinada de serviços, validação de laudo local, fallback e limites do catálogo compartilhado, estado de falha no diretório e pré-análise offline de importação sem identificadores reais. Contrato canônico preservado.
+- **Pendente:** CI do novo SHA, homologação física Windows, demais módulos administrativos e decisões de parceiros. Handoff F1/F2/F3/F4 em `docs/OTI-FILA-ZERO-F5-R1-20261204.md`. Sem merge ou publicação.
+ 
 ## 04/12/2026 — Hero fotográfico premium (#649)
 - **Checkpoint:** `OTI-HOME-HERO-PHOTO-CROSSFADE-20261204`. Branch `feat/home-hero-photo-crossfade`, base `7849d4a`, candidato inicial `54ec73f`.
 - **Feito:** cinco fotos licenciadas no Hero ativo, crossfade de 1,25 s e permanência de 9 s, pausa/avanço, alternativa estática reduced-motion e carregamento progressivo; LPs congeladas intocadas. Build, verify 37/37 e deploy:check 38/38 aprovados no candidato inicial; quatro workflows oficiais verdes.

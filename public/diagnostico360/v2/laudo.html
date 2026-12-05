@@ -182,8 +182,22 @@ function reportMetrics(source){
 const keysCompare=[['model','Modelo informado'],['ram','RAM visível'],['ramUse','Uso de RAM no instante'],['diskCount','Discos identificados'],['battery','Capacidade residual da 1ª bateria'],['smart','Alertas de armazenamento'],['events','Eventos filtrados']];
 let previous=report.comparison&&typeof report.comparison.metrics==='object'&&report.comparison.metrics?{created:String(report.comparison.created||'').slice(0,80),demo:report.comparison.demo===true,metrics:Object.fromEntries(keysCompare.map(([k])=>[k,String(report.comparison.metrics[k]||'Não verificado').slice(0,180)]))}:null;
 function renderComparison(){const node=$('comparison');node.replaceChildren();if(!previous){$('compare-message').textContent='Nenhum laudo anterior selecionado.';return}const current=reportMetrics(report);$('compare-message').textContent='Anterior: '+previous.created+(previous.demo?' · DEMONSTRAÇÃO':'')+' | Atual: '+show(report.created)+(report.demo?' · DEMONSTRAÇÃO':'');if(previous.demo!==Boolean(report.demo))node.append(el('p','Atenção: um dos laudos é demonstrativo. Não use para conclusão técnica.','banner'));if(previous.metrics.model!==current.model)node.append(el('p','Modelos informados diferem. Confirme que os laudos pertencem ao mesmo equipamento.','note'));table(node,['Indicador','Antes','Depois'],keysCompare.map(([k,t])=>[t,previous.metrics[k],current[k]]));node.append(el('p','Snapshots dependem da carga do momento; eventos cobrem janelas diferentes. Diferença não prova melhora ou piora.','note'))}
-$('previous-json').addEventListener('change',async()=>{const f=$('previous-json').files[0];if(!f)return;try{if(f.size>2*1024*1024)throw new Error('Arquivo ultrapassa 2 MiB.');const v=JSON.parse(await f.text());if(!v||typeof v!=='object'||typeof v.version!=='string'||typeof v.sections!=='object'||!v.sections||Array.isArray(v.sections))throw new Error('JSON não é um laudo OTI válido.');previous={created:String(v.created||'Data desconhecida').slice(0,80),metrics:reportMetrics(v),demo:v.demo===true};renderComparison()}catch(e){$('compare-message').textContent='Importação não realizada: '+e.message}finally{$('previous-json').value=''}});
-$('clear-comparison').addEventListener('click',()=>{previous=null;renderComparison()});renderComparison();
+let comparisonGeneration=0;
+$('previous-json').addEventListener('change',async(event)=>{
+ const input=event.currentTarget, generation=++comparisonGeneration, f=input.files[0];
+ if(!f)return;
+ const current=()=>input.isConnected&&generation===comparisonGeneration;
+ try{
+   if(f.size>2*1024*1024)throw new Error('Arquivo ultrapassa 2 MiB.');
+   const raw=await f.text();
+   if(!current())return;
+   const v=validateReport(JSON.parse(raw));
+   previous={created:String(v.created||'Data desconhecida').slice(0,80),metrics:reportMetrics(v),demo:v.demo===true};
+   renderComparison();
+ }catch(e){if(current())$('compare-message').textContent='Importação não realizada: '+e.message}
+ finally{if(current())input.value=''}
+});
+$('clear-comparison').addEventListener('click',()=>{++comparisonGeneration;previous=null;$('previous-json').value='';renderComparison()});renderComparison();
 
 let items=report.quote&&Array.isArray(report.quote.items)?report.quote.items.map(x=>({id:String(x.id),title:String(x.title).slice(0,180),priority:['critical','attention','neutral','manual'].includes(x.priority)?x.priority:'manual',price:Number.isSafeInteger(x.price)&&x.price>=0&&x.price<=1000000000?x.price:null,state:['pending','include','decline'].includes(x.state)?x.state:'pending'})):findings.map(f=>({id:f.id,title:f.suggestion,priority:f.level,price:null,state:'pending'}));
 $('notes').value=report.quote?.notes||'';
@@ -217,16 +231,21 @@ function safeJson(x){return JSON.stringify(x).replace(/</g,'\\u003c').replace(/>
 $('export-json').addEventListener('click',()=>download(JSON.stringify(exported(),null,2),'application/json;charset=utf-8','OTI-laudo-dados.json'));
 $('export-html').addEventListener('click',()=>{const copy=document.documentElement.cloneNode(true);copy.querySelector('#report-data').textContent=safeJson(exported());copy.querySelector('#import-status').textContent='';['notice','meta','metrics','findings','evidence','quote','declined','keyboard-grid','comparison'].forEach(id=>copy.querySelector('#'+id).replaceChildren());download('<!doctype html>\n'+copy.outerHTML,'text/html;charset=utf-8','OTI-laudo-editado.html')});
 $('print').addEventListener('click',()=>{updateIdentity();updateTotal();window.print()});
-$('current-json').addEventListener('change',async()=>{
- const f=$('current-json').files[0];if(!f)return;
+let importGeneration=0;
+$('current-json').addEventListener('change',async(event)=>{
+ const input=event.currentTarget, generation=++importGeneration, f=input.files[0];
+ if(!f)return;
+ const current=()=>input.isConnected&&generation===importGeneration;
  try{
    if(f.size>2*1024*1024)throw new Error('Arquivo ultrapassa 2 MiB.');
-   const v=validateReport(JSON.parse(await f.text()));
+   const raw=await f.text();
+   if(!current())return;
+   const v=validateReport(JSON.parse(raw));
    const previousReport=exported();
    try{initialize(v);$('import-status').textContent='Laudo importado localmente. Revise a identificação e os dados antes de exportar.'}
    catch{initialize(previousReport);$('import-status').textContent='Importação não realizada: estrutura incompatível. O laudo anterior foi preservado.'}
- }catch(e){$('import-status').textContent='Importação não realizada: '+e.message}
- finally{$('current-json').value=''}
+ }catch(e){if(current())$('import-status').textContent='Importação não realizada: '+e.message}
+ finally{if(current())input.value=''}
 });
 renderQuote();
 }

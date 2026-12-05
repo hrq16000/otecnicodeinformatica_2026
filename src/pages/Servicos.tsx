@@ -35,6 +35,7 @@ import "@/components/contextual-navigation-motion.css";
 import { createCatalogModel, matchesCatalogFaq } from "@/features/service-catalog/js/catalog-renderer.js";
 import { buildCatalogFaqSchema } from "@/features/service-catalog/js/schema-ldjson.js";
 import { commercialConfig } from "@/lib/config/commercial";
+import { matchesCatalogServiceSearch } from "@/features/service-catalog/service-search";
 import { foto } from "@/lib/fotosLicenciadas";
 import { imagensParaServico } from "@/lib/servicoImagens";
 import { IMAGES } from "@/lib/images";
@@ -220,6 +221,7 @@ const Servicos = () => {
   const [hydrated, setHydrated] = useState(false);
   const [category, setCategory] = useState("");
   const [equipment, setEquipment] = useState("");
+  const [serviceQuery, setServiceQuery] = useState("");
   const [faqInput, setFaqInput] = useState("");
   const [faqQuery, setFaqQuery] = useState("");
   useEffect(() => setHydrated(true), []);
@@ -227,7 +229,17 @@ const Servicos = () => {
     const timer = setTimeout(() => setFaqQuery(faqInput), 180);
     return () => clearTimeout(timer);
   }, [faqInput]);
-  const matchesService = (slug: string) => (!category || categoryFor(slug) === category) && (!equipment || EQUIPMENTS[slug]?.includes(equipment));
+  const matchesService = (slug: string) => {
+    if (category && categoryFor(slug) !== category) return false;
+    if (equipment && !EQUIPMENTS[slug]?.includes(equipment)) return false;
+    const card = CARDS.find((item) => item.slug === slug);
+    const detail = SERVICE_DETAILS.get("/servicos/" + slug);
+    const equipmentLabels = EQUIPMENT_FILTERS.filter(([id]) => EQUIPMENTS[slug]?.includes(id)).map(([, label]) => label);
+    return matchesCatalogServiceSearch(serviceQuery, [
+      slug, SERVICOS_CORE[slug]?.serviceName ?? "", card?.blurb ?? "",
+      detail?.name ?? "", detail?.description ?? "", ...(detail?.tags ?? []), ...equipmentLabels,
+    ]);
+  };
   const serviceCount = CARDS.filter((card) => matchesService(card.slug)).length;
   const faqCount = FAQS.filter((item) => matchesCatalogFaq(item, faqQuery)).length;
   const heroEntry = createPortalEntry({
@@ -354,6 +366,9 @@ const Servicos = () => {
           </p>
           <div data-oti-catalog className="oti-catalog--integrated">
             <div className="oti-catalog__controls" hidden={!hydrated}>
+              <label htmlFor="servicos-busca">Buscar serviços</label>
+              <input id="servicos-busca" type="search" aria-controls="servicos-lista" autoComplete="off" maxLength={160}
+                value={serviceQuery} onChange={(event) => setServiceQuery(event.target.value)} />
               <label htmlFor="servicos-categoria">Filtrar por categoria</label>
               <select id="servicos-categoria" aria-controls="servicos-lista" value={category} onChange={(event) => setCategory(event.target.value)}>
                 <option value="">Todas as categorias</option>
@@ -365,7 +380,7 @@ const Servicos = () => {
                 {EQUIPMENT_FILTERS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
               </select>
               <p role="status" className="oti-catalog__results">{serviceCount} {serviceCount === 1 ? "serviço" : "serviços"}.</p>
-              {(category || equipment) && <button type="button" className="min-h-11 self-start rounded-md border border-border px-4 text-sm font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-accent" onClick={() => { setCategory(""); setEquipment(""); }}>Limpar filtros</button>}
+              {(category || equipment || serviceQuery) && <button type="button" className="min-h-11 self-start rounded-md border border-border px-4 text-sm font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-accent" onClick={() => { setCategory(""); setEquipment(""); setServiceQuery(""); }}>Limpar filtros</button>}
             </div>
           </div>
           {/* Ecossistemas: informática domina; correlatos fecham em peso secundário. */}
