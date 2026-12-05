@@ -799,7 +799,7 @@
     },
     {
       "slug": "como-fazer-manutencao-nobreak",
-      "status": "condicionado-classificacao-e-capa-f4",
+      "status": "condicionado-classificacao-f4",
       "words": 861,
       "originalDate": "2026-04-13",
       "ownerId": "nobreak-carga-autoteste-inspecao-externa",
@@ -811,19 +811,29 @@
         "/blog/manutencao-preventiva-de-computador-guia-completo"
       ],
       "cover": {
-        "candidateFrom": "como-aprender-informatica",
-        "src": "/blog/como-aprender-informatica.jpg",
-        "alt": "Estudantes em laboratório de informática, exemplo de carga a proteger; nenhum nobreak visível.",
-        "license": "CC BY-SA 2.0",
-        "attribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "transform": "Recorte existente no acervo, sem alteração por R8. Fotografia contextual; não corresponde a cliente nem demonstra interface específica.",
-        "sha256": "727355a8d87c0587e1c934af27413867ca49b210e103e034022b8d07dca53f05",
-        "blob": "0ae7cd15dfe2f5db12320da0e0cf5a9cc55fd76d",
+        "candidateFrom": "Wikimedia Commons via espelho público no GitHub",
+        "src": "/blog/como-fazer-manutencao-nobreak.jpg",
+        "alt": "Nobreaks industriais de grande porte, com painel externo e gabinetes fechados, instalados em sala técnica.",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: Work With Sounds (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "3ec8132f884ff519951c8bfbe7a2deb045cf4f069c98c8c97ba273d60f45a1e5",
+        "blob": "e144670408b54730967035b6f37d6c2bc9f0bcd9",
         "width": 1200,
         "height": 630,
-        "verifiedAt": "2026-12-05"
+        "verifiedAt": "2026-12-05",
+        "transform": "Arquivo de espelho 1920×1280; recorte central (0,5; 0,55), LANCZOS e JPEG qualidade 88, 1200×630. Licença CC BY-SA 4.0 preservada.",
+        "acquisition": {
+          "mirrorUrl": "https://github.com/ReinaldyDwiAllailKusnadi/toko-komputer/blob/4443dd3c5ad789892a8fe13ff019fc2c4cbdb8e6/assets/cand/ups__0.jpg",
+          "mirrorCreditsUrl": "https://github.com/ReinaldyDwiAllailKusnadi/toko-komputer/blob/4443dd3c5ad789892a8fe13ff019fc2c4cbdb8e6/assets/cand_credits.json",
+          "mirrorBlob": "e2d8862951e1e7572a4bbc0bdc71d78ad4e44ccf",
+          "mirrorSha256": "1e18a8e5fb749ce11358ef6585f2b0a45f6e5eb4856b35b9db5861c6d3ba6962",
+          "originalLicenseProof": "https://commons.wikimedia.org/w/index.php?title=File:UPS_-_uninterruptible_power_supply.JPG&oldid=1232011254",
+          "originalCreator": "Work With Sounds",
+          "originalCaptureDate": "2014-11-20",
+          "visualCheck": "Foto de UPS em instalação técnica, verificada antes e depois do recorte. Não é imagem de cliente."
+        }
       },
       "approvalFields": {
         "slug": "como-fazer-manutencao-nobreak",
@@ -831,8 +841,8 @@
         "authorId": "org:tecnico-em-curitiba",
         "reviewedAt": "2026-12-05",
         "imageOrigin": "licensed",
-        "imageLicense": "CC BY-SA 2.0",
-        "imageAttribution": "Foto: Michael Surran (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageAttribution": "Foto: Work With Sounds (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
         "notes": "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
       },
       "manifest": {
@@ -854,7 +864,7 @@
         "pilarLabel": "Manutenção de computadores",
         "apoio": "/blog/manutencao-preventiva-de-computador-guia-completo",
         "apoioLabel": "Manutenção preventiva de computador: o guia completo",
-        "cover": "/blog/como-aprender-informatica.jpg"
+        "cover": "/blog/como-fazer-manutencao-nobreak.jpg"
       },
       "ownerEntry": {
         "url": "/blog/como-fazer-manutencao-nobreak",
@@ -901,19 +911,19 @@
         "/blog/manutencao-preventiva-computador-guia"
       ],
       "remaining": [
-        "Classificar www.se.com, iportal.se.com e download.se.com no gate central.",
-        "Foto dedicada de nobreak com licença verificada ainda não adquirida; acervo anterior divergia da origem declarada e foi substituído por foto real contextual. Não promover enquanto a exigência de foto do equipamento não for satisfeita."
+        "Classificar www.se.com, iportal.se.com e download.se.com no gate central. Fotografia dedicada já incorporada com licença e crédito."
       ],
       "dedicatedCoverCandidate": {
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG",
         "creator": "Work With Sounds",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "status": "licenca-verificada-sem-blob; download direto indisponível"
+        "status": "incorporado-e-verificado",
+        "src": "/blog/como-fazer-manutencao-nobreak.jpg"
       },
       "evidence": {
         "contentPath": "src/data/blogPostsContent.tsx",
-        "coverVisual": "Inspeção visual do blob do acervo em R8; alt descreve o que está visível.",
+        "coverVisual": "Fotografia dedicada de equipamentos UPS em sala técnica, recorte real verificado, crédito e origem confirmados na fonte e espelho.",
         "sourceReview": "Fontes primárias R7 preservadas, sem alegação de ensaio físico."
       }
     },

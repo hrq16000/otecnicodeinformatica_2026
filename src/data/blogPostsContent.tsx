@@ -4468,7 +4468,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     date: "2026-04-13",
     readTime: "6 min",
     category: "Procedimentos Técnicos",
-    image: "/blog/como-aprender-informatica.jpg",
+    image: "/blog/como-fazer-manutencao-nobreak.jpg",
     content: (
       <>
         <p className="lead">O nobreak fornece energia temporária aos equipamentos quando a alimentação de entrada falha ou fica fora de condições previstas pelo modelo. Ele não é um gerador e sua autonomia varia conforme carga, bateria, temperatura e estado do aparelho. Um nobreak desligado da tomada ainda pode ter energia disponível nas saídas ou em seu interior. Este guia limita a manutenção do usuário à inspeção externa e procedimentos previstos pelo fabricante.</p>
@@ -4498,7 +4498,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não. A bateria e outros componentes podem manter energia. Medições internas e reparos são atribuição de pessoal qualificado.</p>
         <h3>Posso aumentar a autonomia adicionando bateria externa comum?</h3>
         <p>Somente módulos e configurações explicitamente previstos pelo fabricante. Uma adaptação improvisada pode comprometer proteção e segurança.</p>
-        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg" target="_blank" rel="noopener noreferrer">Michael Surran (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Recorte editorial de laboratório de informática, exemplo de cargas a planejar; não mostra um nobreak. A capa anterior não correspondia à <a href="https://commons.wikimedia.org/wiki/File:Acer_desktop_computers_in_computer_classroom_of_Baozhong_Junior_High_School_20121009.jpg" target="_blank" rel="noopener noreferrer">origem declarada</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">licença do arquivo de origem</a>) e foi substituída.</p>
+        <p>Crédito da fotografia de referência: <a href="https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG" target="_blank" rel="noopener noreferrer">Work With Sounds (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Nobreaks de grande porte em sala técnica, com gabinetes fechados; recorte e redimensionamento sob a mesma licença. A imagem não representa um aparelho doméstico e não autoriza acesso às instalações. A capa anterior não correspondia à <a href="https://commons.wikimedia.org/wiki/File:Acer_desktop_computers_in_computer_classroom_of_Baozhong_Junior_High_School_20121009.jpg" target="_blank" rel="noopener noreferrer">origem declarada</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">licença do arquivo de origem</a>) e foi substituída.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.se.com/uk/en/faqs/FAQ000281733/" target="_blank" rel="noopener noreferrer">Schneider Electric — autoteste Back-UPS e condições para teste</a></li>
