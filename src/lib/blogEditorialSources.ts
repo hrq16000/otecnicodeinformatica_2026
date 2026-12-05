@@ -1928,6 +1928,34 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
 //     (vazio) em blogEditorialRegistry.ts.
 // ─────────────────────────────────────────────────────────────
 export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
+  "phishing-como-identificar-golpes": {
+    slug: "phishing-como-identificar-golpes",
+    sources: ["ms-phishing-protection","cisa-stop-ransomware"],
+    technicalReview: "pending",
+    factChecked: false,
+    notes: "R2: revisão material com fontes primárias já registradas no repositório; consulta atual, ownership e capa/proveniência ainda não revalidados. Manter noindex até gate de promoção.",
+  },
+  "como-configurar-rede-wifi-empresarial": {
+    slug: "como-configurar-rede-wifi-empresarial",
+    sources: ["cisa-secure-wifi-networks","wifi-alliance-security"],
+    technicalReview: "pending",
+    factChecked: false,
+    notes: "R2: revisão material com fontes primárias já registradas no repositório; consulta atual, ownership e capa/proveniência ainda não revalidados. Manter noindex até gate de promoção.",
+  },
+  "como-fazer-backup-completo-windows-11": {
+    slug: "como-fazer-backup-completo-windows-11",
+    sources: ["ms-file-history","ms-onedrive-folder-backup","ms-bitlocker-backup-key","ms-recovery-options-windows","cisa-backup"],
+    technicalReview: "pending",
+    factChecked: false,
+    notes: "R2: revisão material com fontes primárias já registradas no repositório; consulta atual, ownership e capa/proveniência ainda não revalidados. Manter noindex até gate de promoção.",
+  },
+  "como-configurar-backup-automatizado": {
+    slug: "como-configurar-backup-automatizado",
+    sources: ["cisa-backup","ms-file-history","ms-onedrive-folder-backup","ms-onedrive-version-restore-20261113"],
+    technicalReview: "pending",
+    factChecked: false,
+    notes: "R2: revisão material com fontes primárias já registradas no repositório; consulta atual, ownership e capa/proveniência ainda não revalidados. Manter noindex até gate de promoção.",
+  },
   "comandos-linux-essenciais-iniciantes": {
     slug: "comandos-linux-essenciais-iniciantes",
     sources: ["ubuntu-cli-beginners-2026"],

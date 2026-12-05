@@ -75,3 +75,9 @@ SHA `017c3e094d93fb5dfe1ba641fa2dfd8811072e20`, árvore `9a03f0a43863e31e0394b5d
 - Recurring Security continua bloqueado por ambiente Supabase (sem credenciais no job); resolver apenas com ambiente sintético autorizado e sem alterar produção.
 - #561/#562: evidência R1 preservada: controller 3fba544f, accessibility CSS 6817ea4f, tokens 6b7df712 e instalação idênticos ao HEAD #562. Substituída funcionalmente na candidata, homologação visual/teclado consolidada ainda não concluída.
 - Nenhuma mudança no código runtime em relação à segunda árvore; somente pin das duas ações de typecheck e documentação. Os gates do novo SHA seguem obrigatórios.
+
+### Retomada consolidada — deltas finais F4/F5
+
+- Pais adicionais: F4 `fa6ae7c7871fb02988768820818dba58257501b3`, F5 `fc4b980864bf551d2e862f05c2a8b398aceb13b5`; F2 e F3 permanecem nos SHAs R2 acima. Comparações Git confirmaram somente 47 arquivos F4 e 3 F5, nove sobreposições de blobs, conciliadas por hunks (CSS e markup F3 preservados; SEO F4; emissão CAS e auditoria fail-closed F5 sem mensagem do provedor no log F1). Não reaplicar #617.
+- Evidência fonte F4: 405/409 rotas aprovadas, 168 recuperadas, 10 ocorrências nas quatro LPs congeladas; correção posterior de três frases de cobertura em `fa6ae7c7871fb02988768820818dba58257501b3`. Não declarar a candidata verde antes de medir; nenhum snapshot alterado. Fonte F5: 1.294 testes aprovados e token criptográfico sintético; não equivale a prova RLS remota.
+- Candidata anterior `a0e60236395aa5b14d370d7021ed57ddcf0e9155`: bateria 47465371231 e demais gates iniciados; security recurring 47465371311 reprovado; configuração externa continua pendente. Novo SHA requer bateria consolidada, sem publicação. Próximos: corrigir falhas executáveis de build/quality/Lighthouse, validar RLS em ambiente sintético autorizado; congelamento das LPs impede correções locais nelas sem autorização específica.

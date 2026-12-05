@@ -11,7 +11,7 @@ import { CLUSTER_EQUIPAMENTOS } from "@/lib/clusterEquipamentos";
 import { trackPageView } from "@/lib/analytics";
 
 const PATH = "/equipamentos";
-const TITLE = "Equipamentos atendidos: notebook, PC, impressora e roteador | O Técnico de Informática";
+const TITLE = "Equipamentos atendidos: notebook, PC, impressora e roteador";
 const DESCRIPTION =
   "Entre pelo equipamento: notebook, desktop, impressora ou roteador. Cada página mostra os sintomas mais comuns, o que é verificado na avaliação e a modalidade indicada.";
 

@@ -1,3 +1,4 @@
+import { Link } from "@/lib/router-compat";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { ServiceLandingSchema } from "@/components/ServiceLandingSchema";
@@ -65,6 +66,7 @@ const ConsertoImpressoraCuritiba = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Conserto de Impressora" }]} />
 
+      <main>
       <section className="pt-14 pb-12 bg-gradient-to-br from-primary to-primary/80">
         <div className="container mx-auto px-4 text-center text-white">
           <div className="inline-flex items-center gap-2 bg-white/15 px-4 py-2 rounded-full mb-6">
@@ -239,6 +241,11 @@ const ConsertoImpressoraCuritiba = () => {
         </div>
       </section>
 
+        <section className="container mx-auto max-w-4xl px-4 py-8">
+          <h2 className="text-xl font-semibold text-foreground">Informações relacionadas</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Se a impressora liga mas não imprime, veja <Link to="/problemas/impressora-nao-imprime" className="text-accent underline">o roteiro de diagnóstico de impressão</Link>; para falhas de conexão, confira <Link to="/servicos/redes-e-wifi" className="text-accent underline">redes e Wi-Fi</Link>. Conheça também <Link to="/equipamentos/impressora" className="text-accent underline">os sintomas e modalidades para impressoras</Link> antes de solicitar avaliação.</p>
+        </section>
+      </main>
       <Footer />
     </div>
   );

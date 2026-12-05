@@ -418,7 +418,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
               Formas de atendimento
             </h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">
-              A modalidade é definida na triagem, conforme o equipamento e o problema.
+              A modalidade é definida na triagem, conforme o equipamento e o problema. Esta página descreve uma área de cobertura e não indica endereço de estabelecimento. Visita, coleta ou eventual atendimento por parceiro dependem de confirmação de disponibilidade; problemas de software podem ser avaliados remotamente com autorização.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {MODALIDADES_ATENDIMENTO.map((m) => (

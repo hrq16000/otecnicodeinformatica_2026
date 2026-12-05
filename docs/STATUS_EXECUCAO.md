@@ -10,6 +10,8 @@
 
 - Código `OTI-FILA-ZERO-F1-R2-20261204`. Integração de cinco pais preservando #617; reparos agrupados após unit PASS: Prettier 15 arquivos conforme runner, compatibilidade Nitro tipada, fonte congelada ZIP Windows e scanner Semgrep atualizado sem reduzir regras. Main avançou externamente; somente delta de social proof trazido à candidata; matriz, SHAs-fonte, conflitos e evidências prévias em `docs/OTI-FILA-ZERO-F1-R2-20261204.md`. Gates do novo SHA são obrigatórios; nenhum merge em main ou publicação.
 
+- Retomada: deltas finais F4/F5 conciliados (50 arquivos, 9 sobreposições), fonte SEO 405/409 e fonte F5 1.294 testes; nova bateria obrigatória. Ver ledger R2. Sem alterar main, LPs ou produção.
+
 ## 04/12/2026 — Fila Zero F5 R1 operacional
 - **Checkpoint:** `OTI-FILA-ZERO-F5-R1-20261204`; branch `fix/fila-zero-f5-operational`, base #617 `4e00078a42b9914fff0713b84acf82ccabd46f52`.
 - **Feito na branch:** recuperação de deltas operacionais, rascunho/concorrência de OS, busca combinada de serviços, validação de laudo local, fallback e limites do catálogo compartilhado, estado de falha no diretório e pré-análise offline de importação sem identificadores reais. Contrato canônico preservado.

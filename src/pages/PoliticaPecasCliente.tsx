@@ -165,6 +165,7 @@ const PoliticaPecasCliente = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Política de peças do cliente" }]} />
 
+      <main>
       <section className="bg-[hsl(var(--hero-bg))] text-white">
         <div className="container mx-auto max-w-4xl px-4 py-14">
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
@@ -188,7 +189,7 @@ const PoliticaPecasCliente = () => {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-4xl px-4 py-12">
+      <div className="container mx-auto max-w-4xl px-4 py-12">
         <section className="mb-12">
           <h2 className="mb-3 flex items-center gap-2 text-2xl font-bold text-foreground">
             <PackageCheck className="h-6 w-6 text-[hsl(var(--accent))]" aria-hidden="true" />
@@ -373,6 +374,7 @@ const PoliticaPecasCliente = () => {
             </a>
           </Button>
         </section>
+      </div>
       </main>
 
       <Footer />

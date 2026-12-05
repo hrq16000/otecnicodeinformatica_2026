@@ -92,6 +92,7 @@ export const Footer = ({ editorialContext }: { editorialContext?: string } = {})
       "@context": "https://schema.org",
       "@type": ["LocalBusiness"],
       "@id": `${siteConfig.baseUrl}/#localbusiness`,
+      parentOrganization: { "@id": `${siteConfig.baseUrl}/#organization` },
       name: siteConfig.brandName,
       ...(siteConfig.legalName ? { legalName: siteConfig.legalName } : {}),
       foundingDate: siteConfig.foundedYear,

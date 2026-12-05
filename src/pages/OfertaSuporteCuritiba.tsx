@@ -161,14 +161,14 @@ function OfertaSuporteCuritiba() {
         path={PATH}
         breadcrumbs={[
           { name: "Início", path: "/" },
-          { name: "Atendimento", path: "/atendimento" },
+          { name: "Serviços", path: "/servicos" },
           { name: "Suporte Curitiba e RMC", path: PATH },
         ]}
       />
       <Header editorialContext="Oferta de suporte Curitiba e RMC" />
       <Breadcrumbs
         items={[
-          { label: "Atendimento", href: "/atendimento" },
+          { label: "Serviços", href: "/servicos" },
           { label: "Suporte Curitiba e RMC" },
         ]}
       />

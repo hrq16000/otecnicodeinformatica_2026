@@ -37,7 +37,7 @@ export const CLUSTER_SOLUCOES: ClusterSolucao[] = [
     slug: "diagnostico",
     path: "/solucoes/diagnostico",
     titulo: "Diagnóstico técnico: descobrir a causa antes de trocar qualquer peça",
-    metaTitle: "Diagnóstico técnico de computador e notebook | O Técnico de Informática",
+    metaTitle: "Diagnóstico técnico de computador e notebook | O Técnico",
     metaDescription:
       "Diagnóstico técnico que separa software, energia, armazenamento e temperatura antes de indicar peça. Veja as etapas, o que é medido e como o orçamento é apresentado.",
     resumo:
@@ -109,9 +109,9 @@ export const CLUSTER_SOLUCOES: ClusterSolucao[] = [
     slug: "formatacao",
     path: "/solucoes/formatacao",
     titulo: "Formatação e reinstalação de sistema sem perder o que importa",
-    metaTitle: "Formatação e reinstalação de Windows com backup | O Técnico de Informática",
+    metaTitle: "Formatação e reinstalação do Windows com backup | O Técnico",
     metaDescription:
-      "Formatação feita na ordem correta: backup conferido, sistema limpo, drivers corretos e programas de trabalho restaurados. Veja etapas, riscos e quando formatar não resolve.",
+      "Veja as etapas de formatação do Windows: backup conferido, instalação, drivers e programas. Entenda os riscos e quando formatar não resolve.",
     resumo:
       "Formatar resolve sistema corrompido, infecção persistente e acúmulo de anos de instalação — mas não conserta disco em falha nem memória defeituosa. Por isso a formatação só entra depois do diagnóstico, e sempre com backup conferido antes de qualquer apagamento.",
     waMessage:

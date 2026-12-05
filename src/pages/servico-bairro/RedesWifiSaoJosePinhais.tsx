@@ -1,8 +1,8 @@
 import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplate";
 
 const data: ServicoBairroData = {
-  metaTitle: "Instalação de Redes Wi-Fi em São José dos Pinhais | Técnico Especializado | O Técnico de Informática",
-  metaDescription: "Instalação e configuração de redes Wi-Fi em São José dos Pinhais. Internet rápida em toda casa ou empresa. Roteadores, repetidores e mesh. Consulte valor e disponibilidade.",
+  metaTitle: "Redes e Wi-Fi em São José dos Pinhais | Diagnóstico",
+  metaDescription: "Diagnóstico de Wi-Fi em São José dos Pinhais: sinal, roteador, cabeamento e mesh. Escopo e disponibilidade confirmados na triagem.",
   
   servico: "Redes Wi-Fi",
   servicoSlug: "redes-wifi",
@@ -11,26 +11,22 @@ const data: ServicoBairroData = {
   cidade: "São José dos Pinhais",
   
   h1: "Instalação de Redes Wi-Fi em São José dos Pinhais",
-  subtitulo: "Wi-Fi lento ou com sinal fraco? Instalamos e configuramos redes profissionais para casa e empresa em SJP.",
+  subtitulo: "Wi-Fi lento ou instável? Separe falha de sinal, roteador, internet e dispositivo antes de escolher a solução.",
   
   precoBase: "Valor após avaliação",
   precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
-  descricaoLonga: `Uma rede Wi-Fi bem configurada é essencial para produtividade em São José dos Pinhais, 
-    seja em casa, escritório ou empresa. Nossa equipe configura redes profissionais com cobertura total, 
-    segurança avançada e velocidade máxima. Resolvemos problemas de sinal fraco, internet lenta e 
-    instabilidade. Para empresas do distrito industrial e comércios do Centro, oferecemos soluções 
-    corporativas com access points profissionais e redes mesh. Atendemos toda SJP com técnico local.`,
+  descricaoLonga: `Em São José dos Pinhais, a escolha da solução depende do ambiente e de como a rede falha. Se o problema aparece em todos os aparelhos, compare a conexão perto do roteador e por cabo quando disponível. Se aparece apenas em um cômodo, investigue distância, obstáculos e interferência. Em escritório, confirme a quantidade de dispositivos, a rede de visitantes e os sistemas internos que precisam de acesso. A necessidade de visita, novo ponto de acesso, cabeamento ou atendimento remoto é definida após o diagnóstico e confirmação da disponibilidade. A página descreve cobertura geográfica, sem indicar endereço de estabelecimento.`,
   
   beneficios: [
     "Configuração profissional de roteador",
-    "Cobertura Wi-Fi em toda a área",
+    "Avaliação de cobertura no ambiente",
     "Redes mesh para grandes espaços",
     "Segurança com senha forte e firewall",
     "Separação de rede para visitantes",
     "Otimização de canais e frequência",
-    "Atendimento em toda SJP",
-    "Suporte pós-instalação incluso",
+    "Disponibilidade em SJP sob consulta",
+    "Escopo de suporte informado antes da execução",
   ],
   
   processoPasso: [
@@ -43,19 +39,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês instalam redes Wi-Fi em empresas de SJP?", 
-      resposta: "Sim! Atendemos desde pequenos escritórios até galpões industriais no distrito industrial de SJP com soluções profissionais."
+      resposta: "A triagem confirma o tipo de ambiente, os dispositivos, a infraestrutura existente e a disponibilidade para avaliação da rede empresarial."
     },
     { 
       pergunta: "O que é rede mesh e quando preciso?", 
-      resposta: "Rede mesh usa múltiplos pontos de acesso para cobrir áreas grandes. É ideal para casas com mais de 100m² ou empresas com múltiplos ambientes."
+      resposta: "Uma rede mesh utiliza pontos coordenados para ampliar a cobertura. A necessidade depende de obstáculos, planta, capacidade e cabeamento, não apenas da metragem."
     },
     { 
       pergunta: "Vocês fornecem o roteador?", 
-      resposta: "Podemos indicar o melhor roteador para seu caso ou trabalhar com o equipamento que você já possui. Também vendemos equipamentos com preço competitivo."
+      resposta: "A avaliação verifica se o equipamento existente é compatível; qualquer necessidade de peça ou equipamento deve ser informada antes de contratar."
     },
     { 
       pergunta: "Quanto tempo leva a instalação?", 
-      resposta: "Em média 1 a 2 horas para residências. Empresas com múltiplos pontos de acesso podem levar meio dia."
+      resposta: "O prazo depende do ambiente, quantidade de pontos, cabeamento e testes. É confirmado após definir o escopo."
     },
   ],
   
@@ -68,12 +64,12 @@ const data: ServicoBairroData = {
     "Terminal Central SJP",
   ],
   
-  tempoAtendimento: "Agendamento para Conforme agenda ou próximo",
+  tempoAtendimento: "Agendamento conforme disponibilidade após triagem",
   
   servicosRelacionados: [
-    { nome: "Formatação de Computador", slug: "formatacao-computador" },
-    { nome: "Conserto de Notebook", slug: "conserto-pc-notebook" },
-    { nome: "CFTV e Câmeras", slug: "cftv" },
+    { nome: "Suporte para Home Office", slug: "suporte-home-office" },
+    { nome: "Suporte técnico empresarial", slug: "suporte-tecnico-empresarial" },
+    { nome: "Conserto de notebook", slug: "conserto-notebook" },
   ],
   
   bairrosProximos: [

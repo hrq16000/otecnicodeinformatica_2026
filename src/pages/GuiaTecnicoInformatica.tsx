@@ -333,11 +333,12 @@ const GuiaTecnicoInformatica = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO title={TITLE} description={DESCRIPTION} path={PATH} />
+      <PageSEO title={TITLE} description={DESCRIPTION} path={PATH} breadcrumbs={[{ name: "Início", path: "/" }, { name: "Atlas de Informática", path: PATH }]} />
       <LocalBusinessJsonLd path={PATH} description={DESCRIPTION} />
       <Header />
       <Breadcrumbs items={[{ label: "Atlas de Informática" }]} />
 
+      <main>
       <section className="f5-editorial-masthead bg-[hsl(var(--hero-bg))] text-white">
         <div className="f5-editorial-masthead-inner container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark sm:mb-3 sm:text-sm">
@@ -371,7 +372,7 @@ const GuiaTecnicoInformatica = () => {
         secondaryCaption="Medição em placa durante a investigação de falha"
       />
 
-      <main className="container mx-auto max-w-4xl px-4 py-12 f5-editorial-main">
+      <div className="container mx-auto max-w-4xl px-4 py-12 f5-editorial-main">
         <PageTableOfContents
           className="mb-12"
           items={[
@@ -972,6 +973,7 @@ const GuiaTecnicoInformatica = () => {
             </a>
           </Button>
         </section>
+      </div>
       </main>
 
       <Footer />

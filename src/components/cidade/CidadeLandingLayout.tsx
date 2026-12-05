@@ -49,28 +49,6 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
 
   const handleCta = (location: string) => trackCTAClick("whatsapp", location);
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness"],
-    "@id": `${absoluteUrl(path)}#localbusiness`,
-    name: `${siteConfig.brandName} — ${data.cidade}`,
-    description: data.metaDescription,
-    url: absoluteUrl(path),
-    telephone: siteConfig.phoneE164,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: data.cidade,
-      addressRegion: siteConfig.region,
-      addressCountry: siteConfig.country,
-    },
-    areaServed: {
-      "@type": "City",
-      name: data.areaName,
-      containedInPlace: { "@type": "State", name: "Paraná" },
-    },
-    priceRange: "$$",
-  };
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -82,7 +60,17 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
     })),
   };
 
-  useJsonLdSlot(SCHEMA_SLOTS.localBusiness, localBusinessSchema, SLOT_PRIORITY.page);
+  // A cidade é área atendida do serviço; não uma nova unidade física.
+  useJsonLdSlot(SCHEMA_SLOTS.service, {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absoluteUrl(path)}#service`,
+    name: `Atendimento técnico em ${data.cidade}`,
+    description: data.metaDescription,
+    url: absoluteUrl(path),
+    provider: { "@id": `${siteConfig.baseUrl}/#localbusiness` },
+    areaServed: { "@type": "City", name: data.cidade, containedInPlace: { "@type": "State", name: "Paraná" } },
+  }, SLOT_PRIORITY.page);
   useJsonLdSlot(SCHEMA_SLOTS.faq, faqSchema, SLOT_PRIORITY.page);
 
   return (
@@ -145,6 +133,9 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                 {data.proposta.map((par, i) => (
                   <p key={i}>{par}</p>
                 ))}
+                <p>
+                  A página descreve a cobertura de {data.cidade}, sem indicar endereço de estabelecimento. Para software e configuração, consulte o <Link to="/atendimento-remoto" className="text-accent underline">atendimento remoto</Link>; para problemas físicos, a triagem confirma visita, coleta ou a possibilidade de atendimento por parceiro, conforme a agenda. Veja também <Link to="/areas-atendidas" className="text-accent underline">áreas atendidas</Link> e modalidades antes de contratar.
+                </p>
               </div>
               {/* A proposta local antecede o controle compartilhado: conteúdo regional
                   continua em primeiro plano no HTML e o composer permanece acessível. */}

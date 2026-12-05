@@ -15,9 +15,9 @@ import { ComoProduzimosConteudo } from "@/components/editorial/ComoProduzimosCon
 import { ATLAS_REVISADO_EM } from "@/lib/atlasInformatica";
 
 const PATH = "/problemas";
-const TITLE = "Problemas comuns de computador, rede e dados | O Técnico de Informática";
+const TITLE = "Problemas de computador, rede e dados | O Técnico";
 const DESCRIPTION =
-  "Entre pelo sintoma: computador lento, notebook que não liga, Wi-Fi caindo, tela azul ou arquivos apagados. Cada página explica causas, o que checar e o atendimento indicado.";
+  "Computador lento, notebook que não liga, Wi-Fi caindo, tela azul ou arquivos apagados: veja causas, o que verificar e quando procurar atendimento.";
 
 const entry = createPortalEntry({
   surface: "hub", route: PATH, ctaLocation: "problemas_hub_hero",

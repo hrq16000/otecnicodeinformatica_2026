@@ -1,3 +1,4 @@
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import React from "react";
 import {
   Accordion,
@@ -175,7 +176,6 @@ interface GeoSpecificFAQsProps {
 export const GeoSpecificFAQs = ({ bairroSlug, bairroNome, cidadeNome }: GeoSpecificFAQsProps) => {
   const faqs = bairroFAQs[bairroSlug] || [];
   
-  if (faqs.length === 0) return null;
 
   // Schema FAQPage para SEO
   const faqSchema = {
@@ -191,13 +191,11 @@ export const GeoSpecificFAQs = ({ bairroSlug, bairroNome, cidadeNome }: GeoSpeci
     }))
   };
 
+  useJsonLdSlot(SCHEMA_SLOTS.faq, faqs.length ? faqSchema : null, SLOT_PRIORITY.component);
+  if (!faqs.length) return null;
+
   return (
     <section className="py-12 md:py-16 bg-secondary">
-      {/* Schema FAQPage */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
 
       <div className="container mx-auto">
         <div className="max-w-3xl mx-auto">

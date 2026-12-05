@@ -83,9 +83,13 @@ Deno.serve(async (req) => {
     const id = typeof payload.id === "string" ? payload.id : "";
     if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: "invalid_id" }, 400);
 
+    const { data: current, error: readError } = await supabase.from("os_verification_codes")
+      .select("id, code_hash, attempts, expires_at").eq("id", id).is("consumed_at", null).maybeSingle();
+    if (readError) return json({ error: "issue_failed" }, 503);
+    if (!current) return json({ error: "code_not_found" }, 404);
     const codigo = generateOsCode();
     const emitidoEm = new Date().toISOString();
-    const { data, error } = await supabase
+    let issuance = supabase
       .from("os_verification_codes")
       .update({
         code_hash: await hashCode(id, codigo),
@@ -93,15 +97,17 @@ Deno.serve(async (req) => {
         expires_at: new Date(Date.now() + CODE_TTL_MIN * 60_000).toISOString(),
       })
       .eq("id", id)
-      .is("consumed_at", null)
-      .select("id, telefone_masked, expires_at")
-      .maybeSingle();
+      .eq("expires_at", current.expires_at)
+      .is("consumed_at", null);
+    issuance = current.code_hash === null ? issuance.is("code_hash", null) : issuance.eq("code_hash", current.code_hash);
+    issuance = current.attempts === null ? issuance.is("attempts", null) : issuance.eq("attempts", current.attempts);
+    const { data, error } = await issuance.select("id, telefone_masked, expires_at").maybeSingle();
 
     if (error) {
       console.error("os-codigo issue falhou:");
       return json({ error: "issue_failed" }, 500);
     }
-    if (!data) return json({ error: "code_not_found" }, 404);
+    if (!data) return json({ error: "code_changed", message: "O pedido mudou. Atualize a lista antes de emitir." }, 409);
 
     // Auditoria administrativa: quem emitiu, para qual registro e quando.
     // O código em texto puro NUNCA entra no log.
@@ -118,7 +124,11 @@ Deno.serve(async (req) => {
         codeStorage: "sha256_hash_only",
       },
     });
-    if (auditError) console.error("os-codigo auditoria falhou:");
+    if (auditError) {
+      console.error("os-codigo auditoria falhou:");
+      // The hash may already be persisted, but never disclose an unaudited code.
+      return json({ error: "issue_audit_failed", message: "Não foi possível confirmar a emissão. Tente novamente." }, 503);
+    }
 
     return json({
       ok: true,
