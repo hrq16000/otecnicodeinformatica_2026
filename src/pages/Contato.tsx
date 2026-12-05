@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { PageSEO } from "@/components/PageSEO";
@@ -9,8 +10,6 @@ import { QrContatoBlock } from "@/components/contato/QrContatoBlock";
 import { BlocoInteligencia } from "@/components/BlocoInteligencia";
 import { RealImageSection } from "@/components/RealImageSection";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
-import { FloatingParticles } from "@/components/FloatingParticles";
-import { AnimatedSection } from "@/components/AnimatedSection";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Clock, MapPin, Mail, CheckCircle } from "lucide-react";
@@ -48,33 +47,32 @@ const Contato = () => {
       <Breadcrumbs items={[{ label: "Contato" }]} />
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden">
+        <section className="f5-editorial-masthead relative overflow-hidden">
           <div className="absolute inset-0 premium-gradient" />
-          <FloatingParticles count={25} />
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-[hsl(var(--glow-whatsapp)/0.08)] blur-[120px] animate-breathe" />
-            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-accent/[0.06] blur-[100px] animate-breathe" style={{ animationDelay: "2.5s" }} />
+            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-[hsl(var(--glow-whatsapp)/0.08)] blur-[120px]" />
+            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-accent/[0.06] blur-[100px]" />
           </div>
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: '32px 32px' }} />
-          <div className="container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
-            <AnimatedSection animation="fade-up">
+          <div className="f5-editorial-masthead-inner container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
+            <div>
               <div className="max-w-3xl mx-auto text-center">
-                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm font-medium text-white/90 mb-6 border border-white/15 shimmer">
+                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm font-medium text-white/90 mb-6 border border-white/15">
                   <MessageCircle className="h-4 w-4 text-accent" />
                   <span>Atendimento por WhatsApp</span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-5">
+                <h1 className="f5-editorial-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-5">
                   <span className="block">Fale com o técnico</span>
-                  <span className="block gradient-text-animated">e descreva o problema</span>
+                  <span className="block text-accent-on-dark">e descreva o problema</span>
                 </h1>
-                <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
+                <p className="f5-editorial-lead text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
                   O contato é o começo da triagem, não um formulário perdido. Conte o equipamento e
                   o sintoma; a partir daí definimos a modalidade, o prazo e o valor — sempre antes
                   de executar qualquer coisa.
                 </p>
                 <div className="glow-separator max-w-[200px] mx-auto mt-6" />
               </div>
-            </AnimatedSection>
+            </div>
           </div>
           <div className="absolute bottom-0 left-0 right-0">
             <svg viewBox="0 0 1440 60" fill="none" className="w-full" preserveAspectRatio="none">
@@ -119,7 +117,7 @@ const Contato = () => {
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
           <div className="container mx-auto relative z-10">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center reveal-text">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
                 Antes de mandar a mensagem
               </h2>
 
@@ -174,7 +172,7 @@ const Contato = () => {
                 ].map((item, i) => {
                   const IconComp = item.icon;
                   return (
-                    <div key={i} className="group glass-card gradient-border rounded-xl p-6 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lg)] transition-all duration-300" style={{ animationDelay: `${i * 80}ms` }}>
+                    <div key={i} className="f5-editorial-card rounded-xl border border-border bg-card p-6">
                       <div className="flex items-center gap-3 mb-3">
                         <IconComp className="h-6 w-6 text-accent transition-transform duration-300" />
                         <h3 className="font-semibold text-foreground">{item.title}</h3>
@@ -193,7 +191,7 @@ const Contato = () => {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
           <div className="container mx-auto relative z-10">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 text-center reveal-text">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 text-center">
                 Por Que Falar Conosco?
               </h2>
 
@@ -206,7 +204,7 @@ const Contato = () => {
                   "Valor informado antes de qualquer execução",
                   "Foco em informática: notebook, PC, redes e suporte empresarial",
                 ].map((item, index) => (
-                  <div key={index} className="group flex items-center gap-3 glass-card gradient-border rounded-lg p-4 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] transition-all duration-300 stagger-item" style={{ animationDelay: `${index * 50}ms` }}>
+                  <div key={index} className="f5-editorial-card flex items-center gap-3 rounded-lg border border-border bg-card p-4">
                     <CheckCircle className="h-5 w-5 text-accent flex-shrink-0 transition-transform duration-300" />
                     <span className="text-foreground">{item}</span>
                   </div>

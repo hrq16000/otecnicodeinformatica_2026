@@ -1,6 +1,5 @@
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUp, MessageSquareText } from "lucide-react";
-import { useOverlayObstructed } from "@/components/ConsentBanner";
+import { MessageSquareText } from "lucide-react";
 import { SocialProof } from "@/components/social-proof";
 
 /** Optional reviews can never replace the rest of the Home with an error screen. */
@@ -66,41 +65,4 @@ export function HomeReviewWidget() {
   );
 }
 
-export function HomeBackToTop() {
-  const [visible, setVisible] = useState(false);
-  const obstructed = useOverlayObstructed(visible);
-  useEffect(() => {
-    const update = () => setVisible(window.scrollY > 600);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  function goToTop() {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    document
-      .querySelector<HTMLElement>(
-        '[data-home-local-first="active"] > header a[href="/"]',
-      )
-      ?.focus({ preventScroll: true });
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: reducedMotion ? "instant" : "smooth",
-    });
-  }
-
-  if (!visible || obstructed) return null;
-  return (
-    <button
-      type="button"
-      className="home-back-to-top"
-      aria-label="Voltar ao topo"
-      onClick={goToTop}
-    >
-      <ArrowUp size={22} aria-hidden="true" />
-    </button>
-  );
-}
+export { HomeBackToTop } from "./HomeBackToTop";

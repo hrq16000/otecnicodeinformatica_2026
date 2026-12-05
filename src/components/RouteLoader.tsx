@@ -8,6 +8,7 @@ export const RouteLoader = () => (
   <div
     role="status"
     aria-label="Carregando"
+    aria-busy="true"
     style={{
       minHeight: "100vh",
       display: "grid",
@@ -15,11 +16,11 @@ export const RouteLoader = () => (
       opacity: 1,
       background:
         "linear-gradient(155deg,#ffffff 0%,hsl(200,44%,96%) 55%,hsl(197,52%,90%) 100%)",
-      transition: "opacity 160ms ease",
     }}
   >
-    <style>{`@keyframes routeLogoPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.62;transform:scale(1.06)}}`}</style>
+    <style>{`@keyframes routeLogoPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.62;transform:scale(1.06)}}@media (prefers-reduced-motion:no-preference){.oti-route-loader-logo{animation:routeLogoPulse 720ms ease-in-out infinite}}`}</style>
     <img
+      className="oti-route-loader-logo"
       src="/logo.webp"
       alt="O Técnico de Informática"
       width={304}
@@ -30,7 +31,6 @@ export const RouteLoader = () => (
         height: "auto",
         objectFit: "contain",
         filter: "drop-shadow(0 .5rem 1.25rem rgba(15,40,60,.14))",
-        animation: "routeLogoPulse 720ms ease-in-out infinite",
       }}
     />
   </div>

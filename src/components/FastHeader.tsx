@@ -428,7 +428,8 @@ export const FastHeader = ({
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && menuRef.current?.contains(document.activeElement)) {
+        e.preventDefault();
         setMenuOpen(false);
         buttonRef.current?.focus();
       }
@@ -443,16 +444,17 @@ export const FastHeader = ({
     };
   }, [menuOpen]);
 
-  // Close the Home disclosure when switching to desktop.
+  // Close the disclosure when switching to desktop, for every public page.
   useEffect(() => {
-    if (!homeNavigation) return;
+    if (typeof window.matchMedia !== "function") return;
     const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setMenuOpen(false);
     };
-    desktop.addEventListener("change", closeOnDesktop);
-    return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, [homeNavigation]);
+    closeOnDesktop();
+    desktop.addEventListener?.("change", closeOnDesktop);
+    return () => desktop.removeEventListener?.("change", closeOnDesktop);
+  }, []);
 
   // Ao abrir por teclado, move o foco para o primeiro item do menu.
   useEffect(() => {
@@ -468,7 +470,7 @@ export const FastHeader = ({
   const itemsEls = () =>
     Array.from(
       listRef.current?.querySelectorAll<HTMLElement>("a[href], summary") ?? [],
-    );
+    ).filter((item) => item.getClientRects().length > 0);
 
   // Navegação por setas / Home / End dentro do menu.
   const onMenuKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -487,9 +489,6 @@ export const FastHeader = ({
     } else if (e.key === "End") {
       e.preventDefault();
       items[items.length - 1]?.focus();
-    } else if (e.key === "Tab") {
-      // Fecha ao sair do menu por Tab, mantendo o fluxo natural de foco.
-      setMenuOpen(false);
     }
   };
 
@@ -583,18 +582,11 @@ export const FastHeader = ({
           <div
             ref={menuRef}
             className="relative lg:hidden"
-            onBlur={
-              homeNavigation
-                ? (event) => {
-                    if (
-                      event.relatedTarget &&
-                      !event.currentTarget.contains(event.relatedTarget as Node)
-                    ) {
-                      setMenuOpen(false);
-                    }
-                  }
-                : undefined
-            }
+            onBlur={(event) => {
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) {
+                setMenuOpen(false);
+              }
+            }}
           >
             <button
               ref={buttonRef}
@@ -603,7 +595,6 @@ export const FastHeader = ({
               onKeyDown={onButtonKeyDown}
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={menuOpen}
-              aria-haspopup={homeNavigation ? undefined : "true"}
               aria-controls="site-menu"
               className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
@@ -621,121 +612,126 @@ export const FastHeader = ({
               )}
             </button>
 
-            {menuOpen && (
-              <nav
-                id="site-menu"
-                aria-label={
-                  homeNavigation ? "Menu mobile" : "Menu de navegação"
-                }
-                className={
-                  homeNavigation
+            <nav
+              id="site-menu"
+              hidden={!menuOpen}
+              aria-label={
+                homeNavigation ? "Menu mobile" : "Menu de navegação"
+              }
+              className={
+                !menuOpen
+                  ? "hidden"
+                  : homeNavigation
                     ? "home-mobile-menu"
                     : "menu-panel absolute right-0 top-[calc(100%+8px)] z-50 max-h-[calc(100dvh-var(--site-header-height)-16px)] w-[min(92vw,360px)] origin-top-right overflow-y-auto overscroll-contain rounded-2xl border border-border bg-background p-3 text-foreground shadow-[var(--shadow-xl)]"
-                }
-              >
-                {homeNavigation ? (
-                  <div ref={listRef} className="home-mobile-menu__body">
-                    <p className="home-mobile-menu__eyebrow">Navegação</p>
-                    <HomeMenuLinks onNavigate={() => setMenuOpen(false)} />
-                  </div>
-                ) : (
-                  <div
-                    ref={listRef}
-                    onKeyDown={onMenuKeyDown}
-                    className="space-y-2"
-                  >
-                    <p className="px-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                      Navegação
-                    </p>
-                    {[...primaryNav, ...mobileExtra].map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMenuOpen(false)}
-                        className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
-                      >
-                        <item.icon
-                          className="h-4 w-4 shrink-0 text-accent"
-                          aria-hidden="true"
-                        />
-                        {item.label}
-                      </a>
-                    ))}
-                    <div className="border-t border-border pt-2">
-                      {megaGrupos
-                        .filter((g) => g.colunas?.length)
-                        .map((g) => (
-                          <details
-                            key={g.id}
-                            className="group rounded-lg border border-border/70"
-                          >
-                            <summary className="min-h-11 cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
-                              {g.label} — explorar
-                            </summary>
-                            <div className="space-y-3 px-3 pb-3">
-                              {g.colunas?.map((col) => (
-                                <div key={col.titulo}>
-                                  <p className="py-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                                    {col.titulo}
-                                  </p>
-                                  {col.links.map((link) => (
-                                    <a
-                                      key={link.href}
-                                      href={link.href}
-                                      onClick={() => setMenuOpen(false)}
-                                      className="block min-h-10 rounded-md px-2 py-2 text-sm text-foreground/85 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                                    >
-                                      {link.label}
-                                    </a>
-                                  ))}
-                                </div>
-                              ))}
-                              {g.destaque && (
-                                <a
-                                  href={g.destaque.href}
-                                  onClick={() => setMenuOpen(false)}
-                                  className="block min-h-10 rounded-md px-2 py-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                                >
-                                  {g.destaque.cta}
-                                </a>
-                              )}
-                            </div>
-                          </details>
-                        ))}
+              }
+            >
+              {menuOpen && (
+                <>
+                  {homeNavigation ? (
+                    <div ref={listRef} className="home-mobile-menu__body">
+                      <p className="home-mobile-menu__eyebrow">Navegação</p>
+                      <HomeMenuLinks onNavigate={() => setMenuOpen(false)} />
                     </div>
-                  </div>
-                )}
-                <div
-                  className={
-                    homeNavigation
-                      ? "home-mobile-menu__action"
-                      : "mt-3 border-t border-border pt-3"
-                  }
-                >
-                  <EditorialFunnelButton
-                    location="header_mobile_agendar"
-                    message={
-                      editorialContext
-                        ? `Olá! Quero iniciar atendimento técnico. Contexto: ${editorialContext}.`
-                        : "Olá! Quero iniciar atendimento técnico pela página que estou consultando."
-                    }
-                    onClick={() => setMenuOpen(false)}
-                    className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    Iniciar atendimento
-                  </EditorialFunnelButton>
-                  {!homeNavigation && (
-                    <a
-                      href="/contato"
-                      onClick={() => setMenuOpen(false)}
-                      className="mt-2 block rounded-md p-2 text-center text-sm font-medium text-foreground/80 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  ) : (
+                    <div
+                      ref={listRef}
+                      onKeyDown={onMenuKeyDown}
+                      className="space-y-2"
                     >
-                      Atendimento manual
-                    </a>
+                      <p className="px-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        Navegação
+                      </p>
+                      {[...primaryNav, ...mobileExtra].map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
+                        >
+                          <item.icon
+                            className="h-4 w-4 shrink-0 text-accent"
+                            aria-hidden="true"
+                          />
+                          {item.label}
+                        </a>
+                      ))}
+                      <div className="border-t border-border pt-2">
+                        {megaGrupos
+                          .filter((g) => g.colunas?.length)
+                          .map((g) => (
+                            <details
+                              key={g.id}
+                              className="group rounded-lg border border-border/70"
+                            >
+                              <summary className="min-h-11 cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
+                                {g.label} — explorar
+                              </summary>
+                              <div className="space-y-3 px-3 pb-3">
+                                {g.colunas?.map((col) => (
+                                  <div key={col.titulo}>
+                                    <p className="py-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                                      {col.titulo}
+                                    </p>
+                                    {col.links.map((link) => (
+                                      <a
+                                        key={link.href}
+                                        href={link.href}
+                                        onClick={() => setMenuOpen(false)}
+                                        className="block min-h-11 rounded-md px-2 py-2 text-sm text-foreground/85 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                      >
+                                        {link.label}
+                                      </a>
+                                    ))}
+                                  </div>
+                                ))}
+                                {g.destaque && (
+                                  <a
+                                    href={g.destaque.href}
+                                    onClick={() => setMenuOpen(false)}
+                                    className="block min-h-11 rounded-md px-2 py-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                  >
+                                    {g.destaque.cta}
+                                  </a>
+                                )}
+                              </div>
+                            </details>
+                          ))}
+                      </div>
+                    </div>
                   )}
-                </div>
-              </nav>
-            )}
+                  <div
+                    className={
+                      homeNavigation
+                        ? "home-mobile-menu__action"
+                        : "mt-3 border-t border-border pt-3"
+                    }
+                  >
+                    <EditorialFunnelButton
+                      location="header_mobile_agendar"
+                      message={
+                        editorialContext
+                          ? `Olá! Quero iniciar atendimento técnico. Contexto: ${editorialContext}.`
+                          : "Olá! Quero iniciar atendimento técnico pela página que estou consultando."
+                      }
+                      onClick={() => setMenuOpen(false)}
+                      className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    >
+                      Iniciar atendimento
+                    </EditorialFunnelButton>
+                    {!homeNavigation && (
+                      <a
+                        href="/contato"
+                        onClick={() => setMenuOpen(false)}
+                        className="mt-2 block rounded-md p-2 text-center text-sm font-medium text-foreground/80 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        Atendimento manual
+                      </a>
+                    )}
+                  </div>
+                </>
+              )}
+            </nav>
           </div>
         </div>
       </div>
