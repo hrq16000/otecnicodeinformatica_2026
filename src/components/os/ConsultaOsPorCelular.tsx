@@ -169,11 +169,12 @@ export const ConsultaOsPorCelular = () => {
         setVerificado(false);
         return false;
       }
-      const lista = (data?.ordens ?? []) as OrdemRemota[];
+      if (!data || typeof data.verificado !== "boolean" || !Array.isArray(data.ordens)) throw new Error("invalid_lookup");
+      const lista = (data.verificado ? data.ordens : []) as OrdemRemota[];
       setErro(null);
       setOrdens(lista);
       setVerificado(Boolean(data?.verificado));
-      setStreamToken((data?.streamToken as string) ?? null);
+      setStreamToken(data.verificado && typeof data.streamToken === "string" ? data.streamToken : null);
       setAtualizadoEm(new Date().toISOString());
       ultimoTelefone.current = valor;
       if (!silencioso) {
@@ -198,7 +199,7 @@ export const ConsultaOsPorCelular = () => {
   /** Atualização em tempo quase real (SSE) com fallback automático para polling. */
   const modoAtualizacao = useOsLiveUpdates({
     streamToken,
-    ativo: consentimento && Boolean(ordens?.length),
+    ativo: consentimento && verificado && Boolean(ordens?.length),
     onUpdate: () => {
       if (consentRef.current && ultimoTelefone.current && !verificationBusy.current) void consultar(ultimoTelefone.current, true);
     },
@@ -322,7 +323,7 @@ export const ConsultaOsPorCelular = () => {
             Consultar pelo meu celular
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Digite o celular cadastrado no atendimento. Mostramos as ordens vinculadas com sintomas
+            Digite o celular cadastrado no atendimento e confirme o código. Mostramos as ordens vinculadas com sintomas
             informados, fotos enviadas pelo portal, etapas concluídas e previsão de conclusão.
           </p>
         </div>
@@ -340,7 +341,7 @@ export const ConsultaOsPorCelular = () => {
             de segurança da consulta (data/hora e tentativa), nunca para envio de publicidade.
           </li>
           <li>
-            Ao continuar, são exibidos dados do atendimento: sintomas descritos, etapas com data/hora
+            Após a confirmação por código, são exibidos dados do atendimento: sintomas descritos, etapas com data/hora
             e fotos enviadas no portal, por meio de links temporários que expiram sozinhos.
           </li>
           <li>
@@ -433,32 +434,32 @@ export const ConsultaOsPorCelular = () => {
         </div>
       ) : null}
 
-      {ordens && ordens.length === 0 && !erro ? (
+      {ordens && verificado && ordens.length === 0 && !erro ? (
         <div className="mt-4 rounded-xl border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
           Nenhuma ordem localizada para esse celular. Confira se digitou o mesmo número usado no
           atendimento — se estiver correto, envie o número da OS pelo WhatsApp que confirmamos a etapa.
         </div>
       ) : null}
 
-      {ordens?.length ? (
+      {ordens !== null && (ordens.length > 0 || !verificado) ? (
         <div className="mt-5 space-y-5">
-          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+          {verificado && <p className="flex items-center gap-2 text-xs text-muted-foreground">
             <RefreshCw className="h-3.5 w-3.5" aria-hidden />
             {modoAtualizacao === "sse"
               ? "Atualização em tempo real ativa"
               : "Atualização automática a cada 45s"}{" "}
             · última leitura {fmtDate(atualizadoEm)}
-          </p>
+          </p>}
 
           {/* Confirmação por código: libera fotos da triagem e sintomas. */}
           {!verificado ? (
             <div className="rounded-xl border border-border bg-muted/40 p-4">
               <p className="flex items-start gap-2 text-sm font-semibold text-foreground">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                Confirme para ver fotos e sintomas
+                Confirme para consultar suas ordens
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Por segurança, a descrição dos sintomas e as fotos da triagem só aparecem depois da
+                Por segurança, as ordens e os dados do atendimento só aparecem depois da
                 confirmação de um código de 6 dígitos enviado no WhatsApp do atendimento. O código
                 expira em 10 minutos.
               </p>

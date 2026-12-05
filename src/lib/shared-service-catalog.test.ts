@@ -43,3 +43,17 @@ describe("catálogo compartilhado, piloto desativado", () => {
     expect(await readSharedServiceCatalog(config, request)).toEqual({ status: "local", reason: "unavailable" });
   });
 });
+
+it("limita inclusive um transporte injetado que não respeita AbortSignal", async () => {
+  vi.useFakeTimers();
+  try {
+    const request = vi.fn(() => new Promise<Response>(() => {}));
+    const pending = readSharedServiceCatalog(config, request);
+    await vi.advanceTimersByTimeAsync(2500);
+    expect(await pending).toEqual({ status: "local", reason: "unavailable" });
+  } finally { vi.useRealTimers(); }
+});
+it("rejeita versão desconhecida sem tentar interoperabilidade", async () => {
+  const request = vi.fn(async () => new Response(JSON.stringify({ ...payload, schemaVersion: 99 }), { headers: { "content-type": "application/json" } }));
+  expect(await readSharedServiceCatalog(config, request)).toEqual({ status: "local", reason: "invalid" });
+});

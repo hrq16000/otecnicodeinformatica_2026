@@ -150,13 +150,5 @@ export function osTimeline(record: OsRecord): OsEvento[] {
   return [abertura, ...eventos];
 }
 
-/** Formato oficial do protocolo (ver OS_FORMAT_LABEL em config/commercial). */
-export const OS_PATTERN = /^OS-[A-Z]{2,4}-\d{8}-\d{3,5}$/;
-
-export function normalizeOsNumero(valor: string): string {
-  return valor.trim().toUpperCase().replace(/\s+/g, "");
-}
-
-export function isValidOsNumero(valor: string): boolean {
-  return OS_PATTERN.test(normalizeOsNumero(valor));
-}
+/** Formatos de protocolo reconhecidos, incluindo registros operacionais históricos. */
+export { OS_PATTERN, normalizeOsNumero, isValidOsNumero } from "@/lib/os/osProtocol";

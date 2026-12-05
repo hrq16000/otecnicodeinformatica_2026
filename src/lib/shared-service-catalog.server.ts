@@ -10,17 +10,22 @@ type Result = { status: "shared"; services: Service[] } | { status: "local"; rea
 const PORTAL = "o-tecnico-de-informatica";
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_BYTES = 64 * 1024;
-async function readBounded(response: Response): Promise<unknown> {
+const DEADLINE_MS = 2500;
+export const SHARED_CATALOG_SCHEMA_VERSION = 1;
+async function readBounded(response: Response, signal: AbortSignal): Promise<unknown> {
   if (Number(response.headers.get("content-length")) > MAX_BYTES || !response.body) {
     throw new Error("invalid");
   }
   const reader = response.body.getReader();
+  const abort = () => { void reader.cancel().catch(() => undefined); };
+  signal.addEventListener("abort", abort, { once: true });
   const decoder = new TextDecoder("utf-8", { fatal: true });
   let bytes = 0;
   let result = "";
   try {
     for (;;) {
       const { done, value } = await reader.read();
+      if (signal.aborted) throw new Error("unavailable");
       if (done) break;
       bytes += value.byteLength;
       if (bytes > MAX_BYTES) throw new Error("invalid");
@@ -31,6 +36,7 @@ async function readBounded(response: Response): Promise<unknown> {
     void reader.cancel().catch(() => undefined);
     throw error;
   } finally {
+    signal.removeEventListener("abort", abort);
     reader.releaseLock();
   }
 }
@@ -53,26 +59,39 @@ export async function readSharedServiceCatalog(
   } catch {
     return { status: "local", reason: "configuration" };
   }
-  let data: unknown;
-  try {
-    const headers: Record<string, string> = { Authorization: "Bearer " + config.credential, Accept: "application/json" };
-    if (config.protectionBypass) headers["x-vercel-protection-bypass"] = config.protectionBypass;
-    const response = await fetcher(url, {
-      method: "GET", headers, redirect: "error", cache: "no-store", signal: AbortSignal.timeout(2500),
-    });
-    if (!response.ok) return { status: "local", reason: "unavailable" };
-    if (!/^application\/json(?:\s*;|$)/i.test(response.headers.get("content-type") ?? "")) {
-      return { status: "local", reason: "invalid" };
-    }
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<{ failure: "unavailable" }>((resolve) => {
+    timer = setTimeout(() => { resolve({ failure: "unavailable" }); controller.abort(); }, DEADLINE_MS);
+  });
+  const request = async (): Promise<{ data: unknown } | { failure: "invalid" | "unavailable" }> => {
     try {
-      data = await readBounded(response);
+      const headers: Record<string, string> = { Authorization: "Bearer " + config.credential, Accept: "application/json" };
+      if (config.protectionBypass) headers["x-vercel-protection-bypass"] = config.protectionBypass;
+      const response = await fetcher(url, {
+        method: "GET", headers, redirect: "error", cache: "no-store", signal: controller.signal,
+      });
+      if (controller.signal.aborted || !response.ok) {
+        void response.body?.cancel().catch(() => undefined);
+        return { failure: "unavailable" };
+      }
+      if (!/^application\/json(?:\s*;|$)/i.test(response.headers.get("content-type") ?? "")) {
+        void response.body?.cancel().catch(() => undefined);
+        return { failure: "invalid" };
+      }
+      try {
+        return { data: await readBounded(response, controller.signal) };
+      } catch {
+        return { failure: controller.signal.aborted ? "unavailable" : "invalid" };
+      }
     } catch {
-      return { status: "local", reason: "invalid" };
+      return { failure: "unavailable" };
     }
-  } catch {
-    return { status: "local", reason: "unavailable" };
-  }
-  if (!record(data) || data.mode !== "synthetic-pilot" || !record(data.portal) ||
+  };
+  const outcome = await Promise.race([request(), timeout]).finally(() => clearTimeout(timer));
+  if ("failure" in outcome) return { status: "local", reason: outcome.failure };
+  const data = outcome.data;
+  if (!record(data) || (data.schemaVersion !== undefined && data.schemaVersion !== SHARED_CATALOG_SCHEMA_VERSION) || data.mode !== "synthetic-pilot" || !record(data.portal) ||
       data.portal.slug !== PORTAL || !Array.isArray(data.services) || data.services.length === 0 || data.services.length > 100) {
     return { status: "local", reason: "invalid" };
   }
@@ -85,7 +104,7 @@ export async function readSharedServiceCatalog(
       return { status: "local", reason: "invalid" };
     }
     seen.add(item.slug);
-    services.push({ slug: item.slug, title: item.title, version: item.version });
+    services.push({ slug: item.slug, title: item.title.trim(), version: item.version });
   }
   return { status: "shared", services };
 }

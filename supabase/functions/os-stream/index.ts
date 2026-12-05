@@ -21,8 +21,10 @@ const MAX_DURATION_MS = 5 * 60_000;
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
+  if (req.method !== "GET") return new Response(null, { status: 405, headers: corsHeaders });
   const url = new URL(req.url);
-  const telefone = await verifyOsToken(url.searchParams.get("t"), "stream");
+  const token = url.searchParams.get("t");
+  const telefone = await verifyOsToken(token, "stream");
   if (!telefone) {
     return new Response(JSON.stringify({ error: "invalid_token" }), {
       status: 401,
@@ -34,6 +36,7 @@ Deno.serve(async (req) => {
   const encoder = new TextEncoder();
 
   const assinatura = async () => {
+    if (await verifyOsToken(token, "stream") !== telefone) throw new Error("token_expired");
     const { data, error } = await supabase
       .from("ordens_servico")
       .select("protocolo, status, updated_at")
@@ -48,24 +51,29 @@ Deno.serve(async (req) => {
   let timerBeat: ReturnType<typeof setInterval> | undefined;
   let timerFim: ReturnType<typeof setTimeout> | undefined;
 
+  let fechado = false;
+  let polling = false;
+  const cleanup = () => {
+    clearInterval(timerPoll);
+    clearInterval(timerBeat);
+    clearTimeout(timerFim);
+  };
   const stream = new ReadableStream({
     async start(controller) {
-      let fechado = false;
       const send = (event: string, data: unknown) => {
         if (fechado) return;
         try {
           controller.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
         } catch {
           fechado = true;
+          cleanup();
         }
       };
       const encerrar = (motivo: string) => {
         if (fechado) return;
         send("bye", { motivo });
         fechado = true;
-        clearInterval(timerPoll);
-        clearInterval(timerBeat);
-        clearTimeout(timerFim);
+        cleanup();
         try {
           controller.close();
         } catch {
@@ -73,17 +81,24 @@ Deno.serve(async (req) => {
         }
       };
 
+      req.signal?.addEventListener("abort", () => encerrar("cliente_desconectou"), { once: true });
+      if (req.signal?.aborted) { encerrar("cliente_desconectou"); return; }
       let ultima = "";
       try {
         ultima = await assinatura();
       } catch (e) {
         console.error("os-stream leitura inicial:", (e as Error).message);
+        encerrar("erro_consulta");
+        return;
       }
+      if (fechado) return;
       send("ready", { ok: true, intervaloMs: POLL_MS });
 
       timerBeat = setInterval(() => send("ping", { t: Date.now() }), HEARTBEAT_MS);
 
       timerPoll = setInterval(async () => {
+        if (fechado || polling) return;
+        polling = true;
         try {
           const atual = await assinatura();
           if (atual !== ultima) {
@@ -93,18 +108,16 @@ Deno.serve(async (req) => {
         } catch (e) {
           console.error("os-stream poll:", (e as Error).message);
           encerrar("erro_consulta");
-        }
+        } finally { polling = false; }
       }, POLL_MS);
 
       // Conexões longas em edge são encerradas de forma limpa; o cliente reconecta.
       timerFim = setTimeout(() => encerrar("tempo_maximo"), MAX_DURATION_MS);
 
-      req.signal?.addEventListener("abort", () => encerrar("cliente_desconectou"));
     },
     cancel() {
-      clearInterval(timerPoll);
-      clearInterval(timerBeat);
-      clearTimeout(timerFim);
+      fechado = true;
+      cleanup();
     },
   });
 

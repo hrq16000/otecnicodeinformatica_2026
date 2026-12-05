@@ -71,3 +71,19 @@ describe("consulta por celular — isolamento do contexto local", () => {
     expect(mocks.invoke.mock.calls[1][1].body.sessionToken).toBeNull();
   });
 });
+
+it("solicita confirmação sem revelar existência, detalhes ou stream antes do código", async () => {
+  mocks.invoke.mockResolvedValueOnce({ ...response("OS-NAO-AUTORIZADA"), data: { ...response("OS-NAO-AUTORIZADA").data, verificado: false } })
+    .mockResolvedValueOnce({ data: { ok: true }, error: null });
+  render(<ConsultaOsPorCelular />);
+  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.change(phone(), { target: { value: "41990000000" } });
+  submit();
+  const request = await screen.findByRole("button", { name: "Solicitar código no WhatsApp" });
+  expect(screen.queryByText("OS-NAO-AUTORIZADA")).toBeNull();
+  expect(screen.queryByText(/Nenhuma ordem localizada/)).toBeNull();
+  expect(mocks.live.mock.calls.at(-1)?.[0]).toMatchObject({ ativo: false, streamToken: null });
+  fireEvent.click(request);
+  await screen.findByLabelText("Código de 6 dígitos");
+  expect(mocks.invoke.mock.calls.at(-1)?.[1].body.action).toBe("request");
+});

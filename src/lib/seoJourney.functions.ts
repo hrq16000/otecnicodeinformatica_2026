@@ -17,14 +17,21 @@ export const createSeoOrder = createServerFn({method:"POST"})
     if(isQaEvent(lead))throw new Error("Chamado de teste não pode gerar atendimento comercial");
     const {data:existing,error:existingError}=await context.supabase.from("ordens_servico").select("id,protocolo").eq("lead_id",lead.id).limit(1).maybeSingle();
     if(existingError)throw new Error(existingError.message);
-    if(existing)throw new Error("Este chamado já possui OS; abra a lista de ordens");
+    if(existing)return {...existing, alreadyExists:true as const};
     const {data:order,error:saveError}=await context.supabase.from("ordens_servico").insert({
-      protocolo:`OS-OTI-${crypto.randomUUID()}`,cliente_nome:data.name.trim(),telefone:data.phone,
+      // Deterministic primary key for creation from this lead only. The public protocol remains random.
+      id:lead.id, protocolo:`OS-OTI-${crypto.randomUUID()}`,cliente_nome:data.name.trim(),telefone:data.phone,
       status:"recebida",equipamento:lead.equipamento,sintomas:lead.sintoma,lead_id:lead.id,journey_id:lead.journey_id,
       origin_route:lead.origin_route,city:lead.city,neighborhood_slug:lead.neighborhood_slug,service_slug:lead.service_slug,
     }).select("id,protocolo").single();
-    if(saveError || !order)throw new Error(saveError?.message??"Não foi possível criar a OS");
-    return order;
+    // A concurrent insertion (or a retried request) may have committed first.
+    if(saveError?.code==="23505"){
+      const {data:confirmed,error:confirmError}=await context.supabase.from("ordens_servico")
+        .select("id,protocolo").eq("lead_id",lead.id).limit(1).maybeSingle();
+      if(!confirmError && confirmed)return {...confirmed,alreadyExists:true as const};
+    }
+    if(saveError || !order)throw new Error("Não foi possível confirmar a criação da OS. Atualize a lista antes de tentar novamente.");
+    return {...order,alreadyExists:false as const};
   });
 
 export const readSeoJourney = createServerFn({ method: "POST" })

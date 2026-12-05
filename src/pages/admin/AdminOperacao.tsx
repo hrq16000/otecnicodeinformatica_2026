@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet";
 import { Header } from "@/components/Header";
@@ -31,6 +31,7 @@ import {
   type CategoriaOperacional,
 } from "@/lib/operacaoCategorias";
 import { CONTRATOS_OPERACIONAIS } from "@/lib/contratosOperacionais";
+import { isCompleteOperationalRead, slaCompliance } from "@/lib/admin/operationalSnapshot";
 import { OrdensServicoPanel } from "@/components/admin/OrdensServicoPanel";
 
 import {
@@ -51,9 +52,7 @@ type Lead = {
   id: string;
   created_at: string;
   equipamento: string | null;
-  sintoma: string | null;
   status_atendimento: string;
-  requires_coleta: boolean;
 };
 
 type Ordem = {
@@ -62,9 +61,6 @@ type Ordem = {
   created_at: string;
   status: string;
   equipamento: string | null;
-  modalidade: string | null;
-  cliente_nome: string | null;
-  previsao_conclusao: string | null;
 };
 
 const JANELAS = [
@@ -99,36 +95,64 @@ export default function AdminOperacao() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [ordens, setOrdens] = useState<Ordem[]>([]);
   const [atualizadoEm, setAtualizadoEm] = useState<Date | null>(null);
+  const [erroLeitura, setErroLeitura] = useState<string | null>(null);
+  const [snapshotKey, setSnapshotKey] = useState<string | null>(null);
+  const generation = useRef(0);
+  const userId = session?.user.id;
+  const contextKey = `${userId ?? ""}:${janela}`;
+  const snapshotReady = Boolean(isAdmin && userId && snapshotKey === contextKey && atualizadoEm && !erroLeitura);
   const [categoriaScript, setCategoriaScript] = useState<string>("tv");
   const [checklist, setChecklist] = useState<Record<string, boolean>>({});
 
   const carregar = useCallback(async () => {
+    if (!isAdmin || !userId) return;
+    const read = ++generation.current;
+    const current = () => generation.current === read;
+    setCarregando(true);
+    setErroLeitura(null);
     const desde = new Date(Date.now() - Number(janela) * 3_600_000).toISOString();
-    const [{ data: subs }, { data: os }] = await Promise.all([
-      supabase
-        .from("funnel_submissions")
-        .select("id, created_at, equipamento, sintoma, status_atendimento, requires_coleta")
-        .gte("created_at", desde)
-        .order("created_at", { ascending: false })
-        .limit(1000),
-      supabase
-        .from("ordens_servico")
-        .select("id, protocolo, created_at, status, equipamento, modalidade, cliente_nome, previsao_conclusao")
-        .order("created_at", { ascending: false })
-        .limit(300),
-    ]);
-    setLeads((subs ?? []) as Lead[]);
-    setOrdens((os ?? []) as Ordem[]);
-    setAtualizadoEm(new Date());
-    setCarregando(false);
-  }, [janela]);
+    try {
+      const [subs, os] = await Promise.all([
+        supabase.from("funnel_submissions")
+          .select("id, created_at, equipamento, status_atendimento", { count: "exact" })
+          .gte("created_at", desde).order("created_at", { ascending: false }).limit(1000),
+        supabase.from("ordens_servico")
+          .select("id, protocolo, created_at, status, equipamento", { count: "exact" })
+          .order("created_at", { ascending: false }).limit(1000),
+      ]);
+      if (!current()) return;
+      if (!isCompleteOperationalRead(subs) || !isCompleteOperationalRead(os)) {
+        throw new Error(subs.error || os.error ? "Falha ao consultar os indicadores." : "A consulta excede o limite ou retornou dados incompletos. Os indicadores não foram calculados.");
+      }
+      setLeads(subs.data as Lead[]);
+      setOrdens(os.data as Ordem[]);
+      setSnapshotKey(contextKey);
+      setAtualizadoEm(new Date());
+    } catch (error) {
+      if (!current()) return;
+      setLeads([]);
+      setOrdens([]);
+      setSnapshotKey(null);
+      setAtualizadoEm(null);
+      setErroLeitura(error instanceof Error ? error.message : "Não foi possível carregar os indicadores.");
+    } finally {
+      if (current()) setCarregando(false);
+    }
+  }, [janela, isAdmin, userId, contextKey]);
 
   useEffect(() => {
-    if (!isAdmin) return;
+    setSnapshotKey(null);
+    setAtualizadoEm(null);
+    setLeads([]);
+    setOrdens([]);
+    setErroLeitura(null);
+    if (!isAdmin || !userId) return;
     void carregar();
-    const t = setInterval(() => void carregar(), REFRESH_MS);
-    return () => clearInterval(t);
-  }, [isAdmin, carregar]);
+    const t = setInterval(() => {
+      if (document.visibilityState !== "hidden") void carregar();
+    }, REFRESH_MS);
+    return () => { generation.current++; clearInterval(t); };
+  }, [isAdmin, userId, carregar]);
 
   const capacidade = useMemo(() => calcularCapacidade(), []);
 
@@ -165,19 +189,24 @@ export default function AdminOperacao() {
     const abertas = porCategoria.reduce((s, c) => s + c.abertas, 0);
     const foraSla = porCategoria.reduce((s, c) => s + c.foraSla, 0);
     return {
-      leads: porCategoria.reduce((s, c) => s + c.leads, 0),
+      leads: leads.length,
       abertas,
       foraSla,
-      cumprimento: abertas ? Math.round(((abertas - foraSla) / abertas) * 100) : 100,
+      cumprimento: slaCompliance(abertas, foraSla),
+      abertasSemCategoria: ordens.filter((o) => !STATUS_FINALIZADOS.has((o.status || "").toLowerCase()) && !categoriaPorEquipamento(o.equipamento)).length,
     };
-  }, [porCategoria]);
+  }, [porCategoria, leads, ordens]);
 
   const categoriaSel: CategoriaOperacional =
     getCategoria(categoriaScript) ?? CATEGORIAS_OPERACIONAIS[0];
 
   const copiar = async (texto: string, rotulo: string) => {
-    await navigator.clipboard.writeText(texto);
-    toast({ title: `${rotulo} copiado`, description: "Cole no WhatsApp do cliente." });
+    try {
+      await navigator.clipboard.writeText(texto);
+      toast({ title: `${rotulo} copiado`, description: "Cole no WhatsApp do cliente." });
+    } catch {
+      toast({ title: "Não foi possível copiar", description: "Selecione o texto manualmente.", variant: "destructive" });
+    }
   };
 
   if (authLoading) {
@@ -202,7 +231,7 @@ export default function AdminOperacao() {
             <h1 className="text-2xl font-bold text-foreground">Painel operacional</h1>
             <p className="text-sm text-muted-foreground">
               Leads por categoria, SLA em tempo quase real e logística de coleta até {RAIO_MAXIMO_KM} km.
-              {atualizadoEm && ` Atualizado às ${atualizadoEm.toLocaleTimeString("pt-BR")}.`}
+              {snapshotReady && atualizadoEm && ` Atualizado às ${atualizadoEm.toLocaleTimeString("pt-BR")}.`}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -221,16 +250,19 @@ export default function AdminOperacao() {
           </div>
         </div>
 
+        {erroLeitura && <p role="alert" className="mb-4 text-sm text-destructive">{erroLeitura} Use Atualizar para tentar novamente.</p>}
+        {!snapshotReady && carregando && <p role="status" className="mb-4 text-sm text-muted-foreground">Consultando indicadores…</p>}
+        {snapshotReady && totais.abertasSemCategoria > 0 && <p className="mb-4 text-sm text-muted-foreground">{totais.abertasSemCategoria} OS abertas sem categoria operacional; excluídas do cálculo de SLA.</p>}
         <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {[
             { label: "Leads na janela", valor: totais.leads },
-            { label: "OS abertas", valor: totais.abertas },
+            { label: "OS abertas classificadas", valor: totais.abertas },
             { label: "Fora do SLA", valor: totais.foraSla },
-            { label: "Cumprimento de SLA", valor: `${totais.cumprimento}%` },
+            { label: "Cumprimento de SLA", valor: totais.cumprimento === null ? "Sem base" : `${totais.cumprimento}%` },
           ].map((k) => (
             <Card key={k.label} className="p-4">
               <p className="text-xs text-muted-foreground">{k.label}</p>
-              <p className="mt-1 text-2xl font-bold text-foreground">{k.valor}</p>
+              <p className="mt-1 text-2xl font-bold text-foreground">{snapshotReady ? k.valor : "—"}</p>
             </Card>
           ))}
         </div>
@@ -255,7 +287,7 @@ export default function AdminOperacao() {
           {/* ---------------- LEADS + SLA ---------------- */}
           <TabsContent value="sla" className="mt-4 space-y-4">
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {porCategoria.map((c) => (
+              {(snapshotReady ? porCategoria : []).map((c) => (
                 <Card key={c.cat.id} className="p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -267,7 +299,7 @@ export default function AdminOperacao() {
                       </p>
                     </div>
                     <Badge variant={c.foraSla ? "destructive" : c.emRisco ? "secondary" : "outline"}>
-                      {c.foraSla ? `${c.foraSla} fora do SLA` : c.emRisco ? `${c.emRisco} em risco` : "no prazo"}
+                      {c.foraSla ? `${c.foraSla} fora do SLA` : c.emRisco ? `${c.emRisco} em risco` : c.abertas ? "no prazo" : "sem OS abertas"}
                     </Badge>
                   </div>
 

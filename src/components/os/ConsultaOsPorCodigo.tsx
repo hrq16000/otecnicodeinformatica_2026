@@ -141,7 +141,7 @@ export const ConsultaOsPorCodigo = ({ autoFocus = false }: { autoFocus?: boolean
       >
       {resultado?.tipo === "formato" ? (
         <p className="rounded-lg border border-border bg-card p-4 text-sm" role="status">
-          Código fora do formato esperado (OS-OTI-AAAAMMDD-0000). Confira e tente de novo.
+          Código fora do formato esperado. Use o protocolo completo da OS (com data ou identificador UUID) e tente de novo.
         </p>
       ) : null}
       {resultado?.tipo === "indisponivel" ? (
