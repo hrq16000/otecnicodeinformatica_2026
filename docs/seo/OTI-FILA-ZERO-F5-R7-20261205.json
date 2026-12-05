@@ -1,0 +1,2975 @@
+{
+  "code": "OTI-FILA-ZERO-F5-R7-20261205",
+  "base": "51fe201645ee2bf2c84ab101372ae2d8217c94f1",
+  "baseBranch": "integration/oti-fila-zero-20261204",
+  "branch": "fix/fila-zero-r7-editorial-ia-mobile",
+  "verifiedAt": "2026-12-05",
+  "promotionRequiresF4": true,
+  "counts": {
+    "urlsReviewed": 39,
+    "recoveredUseful": 31,
+    "neutralizedLegacyOrCommercial": 8,
+    "promotionCandidates": 5,
+    "actuallyIndexable": 0,
+    "commercialDecision": 3,
+    "legacyIncompatible": 3,
+    "consolidation": 1,
+    "obsolete": 1,
+    "blockedOrHeld": 34
+  },
+  "scope": "Somente recuperação editorial. 39 URLs existentes sem novo slug, redirecionamento, exclusão, promoção, alteração de preços, administração, banco ou conectores.",
+  "f4": [
+    "Revisar owner único, sobreposição e links de entrada; 5 propostas não são aprovações.",
+    "Registrar fontes e fact-check, autoria, crédito e capa; confirmar indicação e renderização da imagem (ativo é de outro artigo e contém crédito editorial), e validar cobertura de licenças/direitos e dimensões.",
+    "Registrar ondas, mapa de intenção, FAQ, hubs e sitemap curado somente após aprovação. Nenhuma solicitação de indexação nesta frente.",
+    "Retidos por densidade, capa ou conflito de intenção não devem ser promovidos por volume. Definir eventual arquivo/consolidação preservando as URLs até decisão."
+  ],
+  "f1": [
+    "Nenhuma evolução SQL/operacional. F1 valida integração, teste focal, TypeScript/SSR e gates existentes sem publicar.",
+    "Nenhum cadastro, conector, cobertura, monitoramento, equipe, oportunidade, taxa ou condição comercial ativado."
+  ],
+  "articles": [
+    {
+      "slug": "inteligencia-artificial-evolucao-historia",
+      "title": "História da inteligência artificial: de Turing aos modelos de linguagem",
+      "originalDate": "2026-04-13",
+      "category": "Inteligência Artificial",
+      "words": 470,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "História e fundamentos históricos",
+      "changes": [
+        "Revisão material: Entenda como a IA passou de regras explícitas a modelos treinados em dados, e por que fluência não equivale a compreensão ou precisão.",
+        "Seção: 1950: um problema experimental em vez de uma definição de pensamento",
+        "Seção: A proposta de Dartmouth e a ambição inicial",
+        "Seção: Do aprendizado estatístico às redes profundas",
+        "Seção: O Transformer e os modelos generativos",
+        "Seção: O que permanece em aberto",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Alan Turing — Computing Machinery and Intelligence (1950)",
+          "url": "https://academic.oup.com/mind/article/LIX/236/433/986238",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Computing Machinery and Intelligence (1950)"
+          ]
+        },
+        {
+          "title": "John McCarthy e coautores — proposta de Dartmouth (1955)",
+          "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "proposta de Dartmouth (1955)"
+          ]
+        },
+        {
+          "title": "Vaswani et al. — Attention Is All You Need (2017)",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Attention Is All You Need (2017)"
+          ]
+        },
+        {
+          "title": "Google — curso de machine learning: grandes modelos de linguagem",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "curso de machine learning: grandes modelos de linguagem"
+          ]
+        },
+        {
+          "title": "Google — curso de machine learning: redes neurais",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "curso de machine learning: redes neurais"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/diferenca-llm-machine-learning-deep-learning",
+        "/blog/ia-substituir-empregos-mitos-verdades"
+      ],
+      "linksIn": [
+        "/blog/ia-substituir-empregos-mitos-verdades",
+        "/blog/diferenca-llm-machine-learning-deep-learning"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 470,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-usar-ia-no-dia-a-dia-dicas-praticas",
+      "title": "IA no dia a dia: use como assistente, não como fonte infalível",
+      "originalDate": "2026-04-13",
+      "category": "Inteligência Artificial",
+      "words": 334,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Uso pessoal seguro e produtividade cotidiana",
+      "changes": [
+        "Revisão material: Exemplos verificáveis para estudar, organizar tarefas, preparar textos e trabalhar sem compartilhar dados sensíveis.",
+        "Seção: Planejamento e estudo com material conhecido",
+        "Seção: Textos, planilhas e pequenas decisões",
+        "Seção: Rotina de revisão em três passos",
+        "Seção: Faça um teste comparável",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "OpenAI — boas práticas de prompts para ChatGPT",
+          "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "boas práticas de prompts para ChatGPT"
+          ]
+        },
+        {
+          "title": "OpenAI — perguntas frequentes do ChatGPT Free",
+          "url": "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perguntas frequentes do ChatGPT Free"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/melhores-ferramentas-ia-gratuitas-2026"
+      ],
+      "linksIn": [
+        "/blog/melhores-ferramentas-ia-gratuitas-2026",
+        "/blog/como-criar-prompts-eficazes-chatgpt"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 334,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "melhores-ferramentas-ia-gratuitas-2026",
+      "title": "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
+      "originalDate": "2026-04-13",
+      "category": "Inteligência Artificial",
+      "words": 385,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Escolha de ferramentas por limites e custo",
+      "changes": [
+        "Revisão material: Compare acesso básico ao ChatGPT, Gemini e Copilot e opções locais sem confundir gratuidade, assinatura e consumo de API.",
+        "Seção: Acesso gratuito e freemium",
+        "Seção: Execução local: sem mensalidade não significa sem custo",
+        "Seção: Critérios por tarefa em vez de ranking",
+        "Seção: Revisão de uso antes de cadastrar cartão",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "OpenAI — perguntas frequentes do ChatGPT Free",
+          "url": "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perguntas frequentes do ChatGPT Free"
+          ]
+        },
+        {
+          "title": "OpenAI — o que é ChatGPT Plus",
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "o que é ChatGPT Plus"
+          ]
+        },
+        {
+          "title": "Google — limites e recursos do Gemini",
+          "url": "https://support.google.com/gemini/answer/16275805?gl=US&hl=en",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "limites e recursos do Gemini"
+          ]
+        },
+        {
+          "title": "GitHub — planos do Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos do Copilot"
+          ]
+        },
+        {
+          "title": "LM Studio — uso offline",
+          "url": "https://lmstudio.ai/docs/app/offline",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "uso offline"
+          ]
+        },
+        {
+          "title": "Stability AI — termos de licenciamento dos modelos",
+          "url": "https://stability.ai/license",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "termos de licenciamento dos modelos"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+        "/blog/melhores-ias-para-programacao-2026"
+      ],
+      "linksIn": [
+        "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas"
+      ],
+      "linksInRecommended": [
+        "/blog/melhores-ias-para-programacao-2026"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 385,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "ia-para-pequenas-empresas-como-comecar",
+      "title": "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
+      "originalDate": "2026-04-13",
+      "category": "Inteligência Artificial",
+      "words": 350,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Adoção empresarial de IA com supervisão",
+      "changes": [
+        "Revisão material: Planeje uma adoção pequena: escolha tarefa, limite dados, valide qualidade e controle custo antes de automatizar.",
+        "Seção: Escolha um processo testável",
+        "Seção: Monte um conjunto de teste",
+        "Seção: Dados, licenças e responsabilidades",
+        "Seção: Da prova de conceito à operação",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "OpenAI — boas práticas de prompts para ChatGPT",
+          "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "boas práticas de prompts para ChatGPT"
+          ]
+        },
+        {
+          "title": "OpenAI — otimização e avaliação de modelos",
+          "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "otimização e avaliação de modelos"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/automatizar-tarefas-com-ia-n8n-make",
+        "/blog/como-treinar-ia-customizada-fine-tuning",
+        "/blog/organizacao-de-ti-para-pequenos-escritorios"
+      ],
+      "linksIn": [
+        "/blog/ia-substituir-empregos-mitos-verdades",
+        "/blog/automatizar-tarefas-com-ia-n8n-make"
+      ],
+      "linksInRecommended": [
+        "/blog/como-treinar-ia-customizada-fine-tuning",
+        "/blog/organizacao-de-ti-para-pequenos-escritorios"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 350,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "ia-substituir-empregos-mitos-verdades",
+      "title": "IA vai substituir empregos? Exposição de tarefas não significa demissão",
+      "originalDate": "2026-04-13",
+      "category": "Inteligência Artificial",
+      "words": 322,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Interpretação de evidência sobre trabalho",
+      "changes": [
+        "Revisão material: Aprenda a interpretar estudos da OIT, diferenciar exposição de substituição e planejar capacitação sem previsões infundadas.",
+        "Seção: O que um índice de exposição mede",
+        "Seção: Exemplos de transformação",
+        "Seção: O que uma previsão de emprego não pode garantir",
+        "Seção: Avalie uma mudança na sua atividade",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "OIT — Generative AI and Jobs: índice de exposição (2025)",
+          "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Generative AI and Jobs: índice de exposição (2025)"
+          ]
+        },
+        {
+          "title": "OIT — o que os indicadores de exposição ao trabalho dizem e não dizem",
+          "url": "https://www.ilo.org/publications/workers%E2%80%99-exposure-ai-what-indicators-tell-us-%E2%80%93-and-what-they-don%E2%80%99t",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "o que os indicadores de exposição ao trabalho dizem e não dizem"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/ia-para-pequenas-empresas-como-comecar",
+        "/blog/inteligencia-artificial-evolucao-historia"
+      ],
+      "linksIn": [
+        "/blog/inteligencia-artificial-evolucao-historia"
+      ],
+      "linksInRecommended": [
+        "/blog/ia-para-pequenas-empresas-como-comecar"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 322,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "diferenca-camera-wifi-dvr-qual-escolher",
+      "title": "Câmera Wi-Fi, DVR ou NVR: diferenças para planejar um CFTV",
+      "originalDate": "2026-02-14",
+      "category": "CFTV",
+      "words": 362,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Arquitetura de gravação e conectividade",
+      "changes": [
+        "Revisão material: Compare tipos de conexão, gravação, armazenamento e compatibilidade sem assumir que um sistema é superior em todos os casos.",
+        "Seção: Arquiteturas e compatibilidade",
+        "Seção: Compare por cenário",
+        "Seção: Segurança e privacidade",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Intelbras — manual MHDX 1204, 1208 e 1216",
+          "url": "https://backend.intelbras.com/sites/default/files/2025-09/Manual_MHDX_1204_1208_1216_02-25_site.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "manual MHDX 1204, 1208 e 1216"
+          ]
+        },
+        {
+          "title": "Intelbras — gravador digital de vídeo em rede NVD 3016 P",
+          "url": "https://www.intelbras.com/pt-br/ajuda-download/faq/gravador-digital-de-video-em-rede-nvd-3016-p",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "gravador digital de vídeo em rede NVD 3016 P"
+          ]
+        },
+        {
+          "title": "Axis — guia de hardening do Axis OS",
+          "url": "https://help.axis.com/en-us/axis-os-hardening-guide",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de hardening do Axis OS"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-escolher-melhor-kit-cameras-seguranca",
+        "/blog/monitoramento-24-horas-como-funciona"
+      ],
+      "linksIn": [
+        "/blog/seguranca-casas-praia-itapoa-guaratuba",
+        "/blog/como-escolher-melhor-kit-cameras-seguranca",
+        "/blog/monitoramento-24-horas-como-funciona"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 362,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "seguranca-casas-praia-itapoa-guaratuba",
+      "title": "Câmeras em imóvel de praia: cuidados com umidade, rede e privacidade",
+      "originalDate": "2026-02-12",
+      "category": "CFTV",
+      "words": 339,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "F4 deve decidir se intenção geográfica constitui owner distinto sem cobertura local comprovada.",
+      "owner": "Cuidados ambientais e técnicos em imóvel sazonal",
+      "changes": [
+        "Revisão material: Checklist para avaliar gravação, ambiente externo, energia e acesso remoto em imóvel de uso sazonal, sem promessa de cobertura local.",
+        "Seção: Avalie ambiente e manutenção",
+        "Seção: Rede, energia e gravação em ausências prolongadas",
+        "Seção: Quem pode ver as imagens",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Axis — guia de hardening do Axis OS",
+          "url": "https://help.axis.com/en-us/axis-os-hardening-guide",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de hardening do Axis OS"
+          ]
+        },
+        {
+          "title": "Intelbras — manual MHDX 1204, 1208 e 1216",
+          "url": "https://backend.intelbras.com/sites/default/files/2025-09/Manual_MHDX_1204_1208_1216_02-25_site.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "manual MHDX 1204, 1208 e 1216"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        },
+        {
+          "title": "ANPD — guia de segurança da informação para agentes de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de segurança da informação para agentes de pequeno porte"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/diferenca-camera-wifi-dvr-qual-escolher",
+        "/blog/como-escolher-melhor-kit-cameras-seguranca"
+      ],
+      "linksIn": [
+        "/blog/equipe-especializada-cftv-litoral-parana"
+      ],
+      "linksInRecommended": [
+        "/blog/diferenca-camera-wifi-dvr-qual-escolher",
+        "/blog/como-escolher-melhor-kit-cameras-seguranca"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 339,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-escolher-melhor-kit-cameras-seguranca",
+      "title": "Como escolher um kit de câmeras de segurança: requisitos e testes",
+      "originalDate": "2026-02-10",
+      "category": "CFTV",
+      "words": 372,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Especificação e aceitação de kit de CFTV",
+      "changes": [
+        "Revisão material: Monte uma lista de requisitos por ponto, confira compatibilidade, armazenamento, rede e capacidade de recuperação das imagens.",
+        "Seção: Liste pontos e condições",
+        "Seção: Defina retenção e exportação possível",
+        "Seção: Custo total, segurança e teste de aceitação",
+        "Seção: Privacidade pela finalidade",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Intelbras — manual MHDX 1204, 1208 e 1216",
+          "url": "https://backend.intelbras.com/sites/default/files/2025-09/Manual_MHDX_1204_1208_1216_02-25_site.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "manual MHDX 1204, 1208 e 1216"
+          ]
+        },
+        {
+          "title": "Intelbras — gravador digital de vídeo em rede NVD 3016 P",
+          "url": "https://www.intelbras.com/pt-br/ajuda-download/faq/gravador-digital-de-video-em-rede-nvd-3016-p",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "gravador digital de vídeo em rede NVD 3016 P"
+          ]
+        },
+        {
+          "title": "Axis — guia de hardening do Axis OS",
+          "url": "https://help.axis.com/en-us/axis-os-hardening-guide",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de hardening do Axis OS"
+          ]
+        },
+        {
+          "title": "ANPD — guia de segurança da informação para agentes de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de segurança da informação para agentes de pequeno porte"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/diferenca-camera-wifi-dvr-qual-escolher",
+        "/blog/monitoramento-24-horas-como-funciona"
+      ],
+      "linksIn": [
+        "/blog/diferenca-camera-wifi-dvr-qual-escolher",
+        "/blog/seguranca-casas-praia-itapoa-guaratuba",
+        "/blog/monitoramento-24-horas-como-funciona",
+        "/blog/equipe-especializada-cftv-litoral-parana"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 372,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "monitoramento-24-horas-como-funciona",
+      "title": "Monitoramento por câmeras 24 horas: gravação, alerta e resposta são serviços distintos",
+      "originalDate": "2026-02-08",
+      "category": "CFTV",
+      "words": 319,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Explicação técnica de gravação e resposta",
+      "changes": [
+        "Revisão material: Saiba o que avaliar em gravação contínua, detecção de eventos, acesso remoto e eventual operação humana.",
+        "Seção: Três camadas independentes",
+        "Seção: Planeje indisponibilidade",
+        "Seção: Acesso a gravações e privacidade",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Intelbras — manual MHDX 1204, 1208 e 1216",
+          "url": "https://backend.intelbras.com/sites/default/files/2025-09/Manual_MHDX_1204_1208_1216_02-25_site.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "manual MHDX 1204, 1208 e 1216"
+          ]
+        },
+        {
+          "title": "Axis — guia de hardening do Axis OS",
+          "url": "https://help.axis.com/en-us/axis-os-hardening-guide",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de hardening do Axis OS"
+          ]
+        },
+        {
+          "title": "ANPD — guia de segurança da informação para agentes de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de segurança da informação para agentes de pequeno porte"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-escolher-melhor-kit-cameras-seguranca",
+        "/blog/diferenca-camera-wifi-dvr-qual-escolher"
+      ],
+      "linksIn": [
+        "/blog/diferenca-camera-wifi-dvr-qual-escolher",
+        "/blog/como-escolher-melhor-kit-cameras-seguranca"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 319,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "equipe-especializada-cftv-litoral-parana",
+      "title": "Como avaliar um prestador de CFTV no litoral do Paraná",
+      "originalDate": "2026-02-06",
+      "category": "CFTV",
+      "words": 270,
+      "status": "retido",
+      "classificacao": "dependente de confirmação comercial",
+      "hold": "Confirmação comercial explícita de identidade, oferta e cobertura; manter noindex. Não anunciar equipe.",
+      "owner": "Avaliação de prestador regional sem oferta",
+      "changes": [
+        "Revisão material: Checklist técnico para verificar qualificação, escopo, compatibilidade ambiental e documentação antes de contratar.",
+        "Seção: Valide a proposta e o prestador",
+        "Seção: Ambiente e critérios de aceitação",
+        "Seção: Controle de acesso e entrega",
+        "Seção: A decisão comercial permanece separada",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Intelbras — manual MHDX 1204, 1208 e 1216",
+          "url": "https://backend.intelbras.com/sites/default/files/2025-09/Manual_MHDX_1204_1208_1216_02-25_site.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "manual MHDX 1204, 1208 e 1216"
+          ]
+        },
+        {
+          "title": "Axis — guia de hardening do Axis OS",
+          "url": "https://help.axis.com/en-us/axis-os-hardening-guide",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de hardening do Axis OS"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/seguranca-casas-praia-itapoa-guaratuba",
+        "/blog/como-escolher-melhor-kit-cameras-seguranca"
+      ],
+      "linksIn": [],
+      "linksInRecommended": [
+        "/blog/seguranca-casas-praia-itapoa-guaratuba",
+        "/blog/como-escolher-melhor-kit-cameras-seguranca"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 270,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "office-365-guia-completo-empresas",
+      "title": "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
+      "originalDate": "2024-01-11",
+      "category": "Office 365",
+      "words": 743,
+      "status": "proposto",
+      "classificacao": "recuperável",
+      "hold": null,
+      "owner": "Escolha e implantação empresarial de Microsoft 365",
+      "changes": [
+        "Revisão material: Entenda as diferenças entre planos empresariais, contas de trabalho, e-mail, aplicativos e administração antes de contratar.",
+        "Seção: Mapeie necessidades por pessoa e dispositivo",
+        "Seção: Conta de trabalho e e-mail em domínio próprio",
+        "Seção: Prepare segurança e dados antes de migrar",
+        "Seção: Implante em etapas e faça teste de aceitação",
+        "Seção: Exemplo de matriz de licenças",
+        "Seção: Orçamento e renovação",
+        "Seção: Suporte e responsabilidade pelo ambiente",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+          "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "comparação dos planos empresariais Microsoft 365"
+          ]
+        },
+        {
+          "title": "Microsoft — diferença entre Microsoft 365 e Office 2024",
+          "url": "https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "diferença entre Microsoft 365 e Office 2024"
+          ]
+        },
+        {
+          "title": "Microsoft — criar registros DNS em provedor de domínio",
+          "url": "https://learn.microsoft.com/pt-br/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "criar registros DNS em provedor de domínio"
+          ]
+        },
+        {
+          "title": "Microsoft — adicionar conta ao Outlook para Windows",
+          "url": "https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "adicionar conta ao Outlook para Windows"
+          ]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "backup-nuvem-empresas-qual-escolher",
+        "src": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "alt": "Corredor de data center com racks de servidores usados para armazenamento e backup",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI."
+      },
+      "linksOut": [
+        "/blog/office-365-vs-office-tradicional",
+        "/blog/configurar-email-outlook-office-365",
+        "/blog/organizacao-de-ti-para-pequenos-escritorios"
+      ],
+      "linksIn": [
+        "/blog/office-365-vs-office-tradicional",
+        "/blog/configurar-email-outlook-office-365"
+      ],
+      "linksInRecommended": [
+        "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "/blog/office-365-vs-office-tradicional"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 743,
+        "coverCandidateLicensed": true,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "candidato; não indexado"
+      }
+    },
+    {
+      "slug": "office-365-vs-office-tradicional",
+      "title": "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
+      "originalDate": "2024-01-10",
+      "category": "Office 365",
+      "words": 444,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Comparação de licenciamento e ciclo de suporte",
+      "changes": [
+        "Revisão material: Compare modalidades de licença, atualização, colaboração, aplicativo instalado, suporte e custo total para o seu cenário.",
+        "Seção: Assinatura Microsoft 365",
+        "Seção: Compra única: Office 2024 e Office LTSC",
+        "Seção: Compare por cenário e não pela marca",
+        "Seção: Cuidado com chaves de origem desconhecida",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Microsoft — diferença entre Microsoft 365 e Office 2024",
+          "url": "https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "diferença entre Microsoft 365 e Office 2024"
+          ]
+        },
+        {
+          "title": "Microsoft — FAQ Office 2024 e Office LTSC 2024",
+          "url": "https://support.microsoft.com/pt-br/office/lifecycle/office-2024-and-office-ltsc-2024-faq",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "FAQ Office 2024 e Office LTSC 2024"
+          ]
+        },
+        {
+          "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+          "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "comparação dos planos empresariais Microsoft 365"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/office-365-guia-completo-empresas",
+        "/blog/configurar-email-outlook-office-365"
+      ],
+      "linksIn": [
+        "/blog/office-365-guia-completo-empresas",
+        "/blog/configurar-email-outlook-office-365"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 444,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "configurar-email-outlook-office-365",
+      "title": "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
+      "originalDate": "2024-01-09",
+      "category": "Office 365",
+      "words": 451,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Configuração de caixa postal e diagnóstico do cliente Outlook",
+      "changes": [
+        "Revisão material: Adicione uma conta autorizada, valide autenticação e separe falhas de aplicativo, licença, serviço e DNS.",
+        "Seção: Pré-requisitos e teste na web",
+        "Seção: Adicione a conta de trabalho",
+        "Seção: Quando aparece um erro",
+        "Seção: Acesso negado e recuperação",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Microsoft — adicionar conta ao Outlook para Windows",
+          "url": "https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "adicionar conta ao Outlook para Windows"
+          ]
+        },
+        {
+          "title": "Microsoft — adicionar uma conta Outlook.com ou Microsoft 365",
+          "url": "https://support.microsoft.com/pt-br/outlook/training/add-an-outlook-com-or-microsoft-365-account",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "adicionar uma conta Outlook.com ou Microsoft 365"
+          ]
+        },
+        {
+          "title": "Microsoft — criar registros DNS em provedor de domínio",
+          "url": "https://learn.microsoft.com/pt-br/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "criar registros DNS em provedor de domínio"
+          ]
+        },
+        {
+          "title": "Microsoft — comparação dos planos empresariais Microsoft 365",
+          "url": "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "comparação dos planos empresariais Microsoft 365"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/office-365-guia-completo-empresas",
+        "/blog/office-365-vs-office-tradicional"
+      ],
+      "linksIn": [
+        "/blog/office-365-guia-completo-empresas",
+        "/blog/office-365-vs-office-tradicional"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 451,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "preciso-de-um-plataforma-prestadores",
+      "title": "Preciso de Um: registro histórico de uma plataforma de prestadores",
+      "originalDate": "2026-04-08",
+      "category": "Plataformas",
+      "words": 205,
+      "status": "retido",
+      "classificacao": "legado incompatível com a identidade atual",
+      "hold": "F4/F1: confirmar identidade, operação, titularidade e estratégia de URL; sem cadastro, link promocional ou intermediação.",
+      "owner": "Registro histórico da plataforma",
+      "changes": [
+        "Revisão material: Registro editorial histórico sem oferta de cadastro ou intermediação ativa; saiba o que verificar em um marketplace de serviços.",
+        "Seção: Antes de usar uma plataforma",
+        "Seção: O que verificar sobre intermediação",
+        "Seção: Limite deste registro",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/preciso-de-um-para-tecnicos-informatica"
+      ],
+      "linksIn": [
+        "/blog/como-cadastrar-preciso-de-um",
+        "/blog/preciso-de-um-todos-os-ramos",
+        "/blog/por-que-todo-prestador-deve-estar-preciso-de-um",
+        "/blog/preciso-de-um-para-eletricistas",
+        "/blog/preciso-de-um-para-pintores-pedreiros",
+        "/blog/preciso-de-um-para-tecnicos-informatica"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 205,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-cadastrar-preciso-de-um",
+      "title": "Antigo cadastro Preciso de Um: verifique a operação antes de fornecer dados",
+      "originalDate": "2026-04-08",
+      "category": "Plataformas",
+      "words": 196,
+      "status": "retido",
+      "classificacao": "dependente de confirmação comercial",
+      "hold": "Confirmação de operador, consentimento, termos, elegibilidade e autorização de ativação; não promover.",
+      "owner": "Antiga intenção de cadastro; estado não confirmado",
+      "changes": [
+        "Revisão material: Esta página não valida cadastro ativo. Veja como conferir identidade, finalidade, dados exigidos e condições de um cadastro profissional.",
+        "Seção: Checklist de verificação de cadastro",
+        "Seção: Evite fraudes de inscrição",
+        "Seção: Estado da página",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "linksIn": [
+        "/blog/preciso-de-um-vagas-oportunidades"
+      ],
+      "linksInRecommended": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 196,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "preciso-de-um-todos-os-ramos",
+      "title": "Preciso de Um e a antiga lista de áreas profissionais: registro desatualizado",
+      "originalDate": "2026-04-08",
+      "category": "Plataformas",
+      "words": 172,
+      "status": "retido",
+      "classificacao": "obsoleto",
+      "hold": "Obsoleto como catálogo comercial: categorias não verificadas, intenção incompatível; manter URL e noindex até decisão de consolidação/arquivo.",
+      "owner": "Catálogo histórico sem evidência de vigência",
+      "changes": [
+        "Revisão material: A lista histórica de categorias não constitui catálogo vigente e não confirma disponibilidade de profissionais.",
+        "Seção: Por que a lista não é um catálogo",
+        "Seção: Como verificar uma oferta real",
+        "Seção: Encaminhamento editorial",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "linksIn": [],
+      "linksInRecommended": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 172,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "preciso-de-um-vagas-oportunidades",
+      "title": "Antigas oportunidades Preciso de Um: registro sem vagas confirmadas",
+      "originalDate": "2026-04-08",
+      "category": "Plataformas",
+      "words": 203,
+      "status": "retido",
+      "classificacao": "dependente de confirmação comercial",
+      "hold": "Necessita evidência comercial de oportunidades, termos e operação antes de qualquer anúncio.",
+      "owner": "Oportunidades não confirmadas",
+      "changes": [
+        "Revisão material: Não há vagas, chamados ou renda garantidos nesta página; veja cuidados com ofertas de trabalho não verificadas.",
+        "Seção: Antes de responder a uma oferta",
+        "Seção: Sinais de fraude",
+        "Seção: Estado da oportunidade",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-cadastrar-preciso-de-um"
+      ],
+      "linksIn": [],
+      "linksInRecommended": [
+        "/blog/como-cadastrar-preciso-de-um"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 203,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "por-que-todo-prestador-deve-estar-preciso-de-um",
+      "title": "Preciso de Um: por que avaliar uma plataforma antes de aderir",
+      "originalDate": "2026-04-07",
+      "category": "Plataformas",
+      "words": 200,
+      "status": "retido",
+      "classificacao": "candidato a consolidação",
+      "hold": "Candidato a consolidar com preciso-de-um-plataforma-prestadores; nenhum redirecionamento nesta rodada.",
+      "owner": "Critérios de adesão a plataforma (sobrepõe registro histórico)",
+      "changes": [
+        "Revisão material: Registro de uma antiga divulgação, agora com critérios de avaliação de plataformas e sem promessas de vantagens.",
+        "Seção: Critérios práticos de comparação",
+        "Seção: Preserve controle profissional",
+        "Seção: Sobre esta publicação",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "linksIn": [],
+      "linksInRecommended": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 200,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "preciso-de-um-para-eletricistas",
+      "title": "Registro histórico: Preciso de Um e profissionais de elétrica",
+      "originalDate": "2026-04-08",
+      "category": "Plataformas",
+      "words": 124,
+      "status": "retido",
+      "classificacao": "legado incompatível com a identidade atual",
+      "hold": "Identidade e escopo incompatíveis com a OTI; manter noindex, F4 decidir arquivo/consolidação sem exclusão unilateral.",
+      "owner": "Registro externo ao escopo de informática",
+      "changes": [
+        "Revisão material: Menção antiga a uma categoria de prestadores; não comprova cadastro, oferta, qualificação ou atendimento.",
+        "Seção: Verificação de um prestador",
+        "Seção: Dados e contato",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "linksIn": [],
+      "linksInRecommended": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 124,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "preciso-de-um-para-pintores-pedreiros",
+      "title": "Registro histórico: Preciso de Um e profissionais de obras e pintura",
+      "originalDate": "2026-04-08",
+      "category": "Plataformas",
+      "words": 147,
+      "status": "retido",
+      "classificacao": "legado incompatível com a identidade atual",
+      "hold": "Legado incompatível com identidade atual; F4 decidir consolidação/arquivo sem alterar URL nesta rodada.",
+      "owner": "Registro externo ao escopo de informática",
+      "changes": [
+        "Revisão material: Registro de uma antiga divulgação de categorias; nenhuma equipe, contratação ou oportunidade está confirmada.",
+        "Seção: Como avaliar anúncios antigos",
+        "Seção: Proteção de dados",
+        "Seção: Encaminhamento",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "linksIn": [],
+      "linksInRecommended": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 147,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "preciso-de-um-para-tecnicos-informatica",
+      "title": "Prestação de suporte em informática por plataformas: segurança e critérios de aceite",
+      "originalDate": "2026-04-08",
+      "category": "Plataformas",
+      "words": 295,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Intenção útil e alinhada, mas slug histórico referencia projeto não confirmado; F4/F1 avaliar owner e identidade antes de promoção.",
+      "owner": "Orientação de segurança para prestação independente de informática",
+      "changes": [
+        "Revisão material: Aprenda a definir escopo, proteger dados e confirmar a identidade das partes antes de aceitar um chamado técnico.",
+        "Seção: Confirme a origem do chamado",
+        "Seção: Escopo técnico e autorização",
+        "Seção: Evidência, entrega e privacidade",
+        "Seção: Condições comerciais separadas",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        },
+        {
+          "title": "Google — recuperar Conta Google ou Gmail",
+          "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "recuperar Conta Google ou Gmail"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/preciso-de-um-plataforma-prestadores",
+        "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "linksIn": [
+        "/blog/preciso-de-um-plataforma-prestadores"
+      ],
+      "linksInRecommended": [
+        "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 295,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-criar-prompts-eficazes-chatgpt",
+      "title": "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
+      "originalDate": "2026-04-20",
+      "category": "Inteligência Artificial",
+      "words": 639,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Especificação e avaliação de prompts",
+      "changes": [
+        "Revisão material: Aprenda a transformar instruções vagas em pedidos verificáveis, com exemplos para texto, análise de documentos e código.",
+        "Seção: Construa o pedido antes de experimentar",
+        "Seção: Separe instruções do material analisado",
+        "Seção: Exemplo de iteração sem perder o controle",
+        "Seção: Avalie por casos e não por eloquência",
+        "Seção: Dados e permissões são parte do prompt",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "OpenAI — boas práticas de prompts para ChatGPT",
+          "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "boas práticas de prompts para ChatGPT"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "OpenAI — otimização e avaliação de modelos",
+          "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "otimização e avaliação de modelos"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+        "/blog/como-treinar-ia-customizada-fine-tuning",
+        "/blog/ia-para-criacao-conteudo-profissional"
+      ],
+      "linksIn": [
+        "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+        "/blog/melhores-ias-para-programacao-2026",
+        "/blog/automatizar-tarefas-com-ia-n8n-make",
+        "/blog/ia-para-criacao-conteudo-profissional",
+        "/blog/como-treinar-ia-customizada-fine-tuning"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 639,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "melhores-ias-para-programacao-2026",
+      "title": "IA para programação em 2026: Copilot, Cursor e assistentes de código",
+      "originalDate": "2026-04-20",
+      "category": "Inteligência Artificial",
+      "words": 407,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Escolha e avaliação de assistência de programação",
+      "changes": [
+        "Revisão material: Compare modalidades de assistência e planos de acesso; avalie com testes, revisão e política do repositório.",
+        "Seção: Compare as modalidades de trabalho",
+        "Seção: Faça um teste com problemas concretos",
+        "Seção: Repositórios reais e licenciamento",
+        "Seção: Decida pelo custo total",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "GitHub — planos do Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos do Copilot"
+          ]
+        },
+        {
+          "title": "Cursor — planos e preços",
+          "url": "https://prod.cursor.com/help/account-and-billing/pricing",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos e preços"
+          ]
+        },
+        {
+          "title": "OpenAI — perguntas frequentes do ChatGPT Free",
+          "url": "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perguntas frequentes do ChatGPT Free"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-rodar-ia-localmente-no-pc"
+      ],
+      "linksIn": [
+        "/blog/melhores-ferramentas-ia-gratuitas-2026"
+      ],
+      "linksInRecommended": [
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-rodar-ia-localmente-no-pc"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 407,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-rodar-ia-localmente-no-pc",
+      "title": "Como rodar IA localmente no PC: requisitos, configuração e limites",
+      "originalDate": "2026-04-20",
+      "category": "Inteligência Artificial",
+      "words": 752,
+      "status": "proposto",
+      "classificacao": "recuperável",
+      "hold": null,
+      "owner": "Dimensionamento, instalação e verificação offline",
+      "changes": [
+        "Revisão material: Aprenda a escolher um modelo local, medir consumo de memória e testar a execução offline com segurança.",
+        "Seção: Defina a tarefa antes de comprar hardware",
+        "Seção: Escolha a origem e confira a licença",
+        "Seção: Primeira execução controlada",
+        "Seção: Interprete três resultados diferentes",
+        "Seção: Valide a operação offline sem prometer sigilo",
+        "Seção: Quando usar nuvem ou um equipamento diferente",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "LM Studio — uso offline",
+          "url": "https://lmstudio.ai/docs/app/offline",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "uso offline"
+          ]
+        },
+        {
+          "title": "LM Studio — primeiros passos",
+          "url": "https://lmstudio.ai/docs/app/basics",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "primeiros passos"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "memoria-ram-insuficiente-sintomas",
+        "src": "/blog/memoria-ram-insuficiente-sintomas.jpg",
+        "alt": "Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Ilustra a capacidade de memória discutida, não execução comprovada de IA."
+      },
+      "linksOut": [
+        "/blog/como-escolher-uma-workstation",
+        "/blog/diferenca-llm-machine-learning-deep-learning",
+        "/blog/como-criar-imagens-com-stable-diffusion"
+      ],
+      "linksIn": [
+        "/blog/melhores-ias-para-programacao-2026",
+        "/blog/como-criar-imagens-com-stable-diffusion",
+        "/blog/como-treinar-ia-customizada-fine-tuning"
+      ],
+      "linksInRecommended": [
+        "/blog/como-escolher-uma-workstation",
+        "/blog/memoria-ram-insuficiente-sintomas",
+        "/blog/diferenca-llm-machine-learning-deep-learning"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 752,
+        "coverCandidateLicensed": true,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "candidato; não indexado"
+      }
+    },
+    {
+      "slug": "como-criar-imagens-com-stable-diffusion",
+      "title": "Stable Diffusion: como experimentar geração de imagens e verificar licenças",
+      "originalDate": "2026-04-20",
+      "category": "Inteligência Artificial",
+      "words": 404,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Geração de imagens e licenças",
+      "changes": [
+        "Revisão material: Saiba escolher um modelo, elaborar um prompt visual, controlar parâmetros e respeitar direitos e privacidade.",
+        "Seção: Compatibilidade do modelo e ambiente",
+        "Seção: Do briefing à imagem",
+        "Seção: Licenças e conteúdo de referência",
+        "Seção: Registro reprodutível",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Stability AI — catálogo de modelos",
+          "url": "https://stability.ai/core-models",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "catálogo de modelos"
+          ]
+        },
+        {
+          "title": "Stability AI — termos de licenciamento dos modelos",
+          "url": "https://stability.ai/license",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "termos de licenciamento dos modelos"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-rodar-ia-localmente-no-pc",
+        "/blog/ia-para-criacao-conteudo-profissional"
+      ],
+      "linksIn": [
+        "/blog/como-rodar-ia-localmente-no-pc",
+        "/blog/ia-para-criacao-conteudo-profissional"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 404,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "automatizar-tarefas-com-ia-n8n-make",
+      "title": "Automação com IA no n8n e Make: fluxo de teste, custos e segurança",
+      "originalDate": "2026-04-20",
+      "category": "Inteligência Artificial",
+      "words": 722,
+      "status": "proposto",
+      "classificacao": "recuperável",
+      "hold": null,
+      "owner": "Desenho e teste de automações com IA",
+      "changes": [
+        "Revisão material: Aprenda a desenhar automações com dados fictícios, revisões humanas, limites de consumo e contingência.",
+        "Seção: Diferenças de hospedagem e cobrança",
+        "Seção: Fluxo de laboratório sem efeitos externos",
+        "Seção: Controle de acessos, falhas e repetição",
+        "Seção: Teste o caminho de exceção antes de integrar",
+        "Seção: Custos, observabilidade e autorização",
+        "Seção: Como revisar uma execução",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "n8n — escolha de hospedagem e edição comunitária",
+          "url": "https://github.com/n8n-io/n8n-docs/blob/main/docs/get-started/choose-how-to-use-n8n.md",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "escolha de hospedagem e edição comunitária"
+          ]
+        },
+        {
+          "title": "n8n — planos",
+          "url": "https://n8n.io/pricing/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos"
+          ]
+        },
+        {
+          "title": "n8n — licença e casos de uso",
+          "url": "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "licença e casos de uso"
+          ]
+        },
+        {
+          "title": "Make — planos",
+          "url": "https://www.make.com/en/pricing",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "planos"
+          ]
+        },
+        {
+          "title": "Make — funcionamento dos créditos",
+          "url": "https://help.make.com/credits",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "funcionamento dos créditos"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "backup-nuvem-empresas-qual-escolher",
+        "src": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "alt": "Corredor de data center com racks de servidores usados para armazenamento e backup",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI."
+      },
+      "linksOut": [
+        "/blog/ia-para-pequenas-empresas-como-comecar",
+        "/blog/como-criar-prompts-eficazes-chatgpt"
+      ],
+      "linksIn": [
+        "/blog/ia-para-pequenas-empresas-como-comecar"
+      ],
+      "linksInRecommended": [
+        "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "/blog/ia-para-pequenas-empresas-como-comecar",
+        "/blog/como-criar-prompts-eficazes-chatgpt"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 722,
+        "coverCandidateLicensed": true,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "candidato; não indexado"
+      }
+    },
+    {
+      "slug": "ia-para-criacao-conteudo-profissional",
+      "title": "IA para criar conteúdo profissional: pesquisa, briefing, revisão e direitos",
+      "originalDate": "2026-04-20",
+      "category": "Inteligência Artificial",
+      "words": 355,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Processo editorial e responsabilidade",
+      "changes": [
+        "Revisão material: Organize um fluxo de conteúdo assistido com fontes primárias, verificação e controle de autoria.",
+        "Seção: O briefing antecede a geração",
+        "Seção: Revisão por afirmação",
+        "Seção: Imagem, dados e distribuição",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "OpenAI — boas práticas de prompts para ChatGPT",
+          "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "boas práticas de prompts para ChatGPT"
+          ]
+        },
+        {
+          "title": "Stability AI — termos de licenciamento dos modelos",
+          "url": "https://stability.ai/license",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "termos de licenciamento dos modelos"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-criar-imagens-com-stable-diffusion"
+      ],
+      "linksIn": [
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-criar-imagens-com-stable-diffusion"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 355,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "diferenca-llm-machine-learning-deep-learning",
+      "title": "Machine learning, deep learning e LLM: diferenças com exemplos",
+      "originalDate": "2026-04-20",
+      "category": "Inteligência Artificial",
+      "words": 389,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Conceitos e taxonomia",
+      "changes": [
+        "Revisão material: Entenda a relação entre aprendizado de máquina, redes profundas e modelos de linguagem, sem confundir IA com autonomia.",
+        "Seção: Machine learning: aprender padrões para uma tarefa",
+        "Seção: Deep learning: redes com várias representações",
+        "Seção: LLM: linguagem, tokens e geração",
+        "Seção: Como escolher em um caso prático",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — curso de machine learning: grandes modelos de linguagem",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "curso de machine learning: grandes modelos de linguagem"
+          ]
+        },
+        {
+          "title": "Google — curso de machine learning: redes neurais",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "curso de machine learning: redes neurais"
+          ]
+        },
+        {
+          "title": "Vaswani et al. — Attention Is All You Need (2017)",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Attention Is All You Need (2017)"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/inteligencia-artificial-evolucao-historia",
+        "/blog/como-treinar-ia-customizada-fine-tuning"
+      ],
+      "linksIn": [
+        "/blog/inteligencia-artificial-evolucao-historia",
+        "/blog/como-rodar-ia-localmente-no-pc",
+        "/blog/como-treinar-ia-customizada-fine-tuning"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 389,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-treinar-ia-customizada-fine-tuning",
+      "title": "Fine-tuning de IA: quando adaptar um modelo e como avaliar resultados",
+      "originalDate": "2026-04-20",
+      "category": "Inteligência Artificial",
+      "words": 746,
+      "status": "proposto",
+      "classificacao": "recuperável",
+      "hold": null,
+      "owner": "Decisão, preparação e avaliação de adaptação de modelos",
+      "changes": [
+        "Revisão material: Entenda a diferença entre prompt, recuperação de documentos e ajuste de parâmetros; prepare dados, testes e limites sem inventar custos.",
+        "Seção: Selecione a técnica conforme a falha observada",
+        "Seção: Defina um conjunto de exemplos e de validação",
+        "Seção: Escolha modelo, fornecedor e método",
+        "Seção: Avalie o ajuste contra o baseline",
+        "Seção: Controle versões e retorno à operação anterior",
+        "Seção: O que o ajuste não substitui",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "OpenAI — guia de supervised fine-tuning",
+          "url": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "guia de supervised fine-tuning"
+          ]
+        },
+        {
+          "title": "OpenAI — otimização e avaliação de modelos",
+          "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "otimização e avaliação de modelos"
+          ]
+        },
+        {
+          "title": "NIST — perfil de risco para IA generativa (AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "perfil de risco para IA generativa (AI 600-1)"
+          ]
+        },
+        {
+          "title": "OpenAI — boas práticas de prompts para ChatGPT",
+          "url": "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "boas práticas de prompts para ChatGPT"
+          ]
+        },
+        {
+          "title": "OpenAI — disponibilidade e encerramento do fine-tuning self-service",
+          "url": "https://help.openai.com/en/articles/11162441-getting-started-with-fine-tuning",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "disponibilidade e encerramento do fine-tuning self-service"
+          ]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "backup-nuvem-empresas-qual-escolher",
+        "src": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+        "alt": "Corredor de data center com racks de servidores usados para armazenamento e backup",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Ilustra infraestrutura em nuvem; não representa equipamento ou serviço testado pela OTI."
+      },
+      "linksOut": [
+        "/blog/diferenca-llm-machine-learning-deep-learning",
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/como-rodar-ia-localmente-no-pc"
+      ],
+      "linksIn": [
+        "/blog/ia-para-pequenas-empresas-como-comecar",
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/diferenca-llm-machine-learning-deep-learning"
+      ],
+      "linksInRecommended": [
+        "/blog/como-criar-prompts-eficazes-chatgpt",
+        "/blog/diferenca-llm-machine-learning-deep-learning",
+        "/blog/como-rodar-ia-localmente-no-pc"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 746,
+        "coverCandidateLicensed": true,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "candidato; não indexado"
+      }
+    },
+    {
+      "slug": "como-economizar-bateria-celular",
+      "title": "Como economizar bateria do celular: descubra o que consome energia",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 349,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Diagnóstico de consumo e ajustes reversíveis",
+      "changes": [
+        "Revisão material: Identifique consumo de tela, aplicativos e sinal no Android e iPhone; diferencie ajuste de software de um problema físico de bateria.",
+        "Seção: Observe antes de alterar",
+        "Seção: Ajustes reversíveis",
+        "Seção: Carregamento e sinais de falha",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — ampliar a duração da bateria Android",
+          "url": "https://support.google.com/android/answer/7664692?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "ampliar a duração da bateria Android"
+          ]
+        },
+        {
+          "title": "Apple — modo de pouca energia",
+          "url": "https://support.apple.com/en-gb/101604",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "modo de pouca energia"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-instalar-aplicativos-celular-com-seguranca"
+      ],
+      "linksIn": [],
+      "linksInRecommended": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-instalar-aplicativos-celular-com-seguranca"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 349,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-fazer-backup-celular-android",
+      "title": "Backup Android: copie dados e confira a restauração antes de precisar",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 727,
+      "status": "proposto",
+      "classificacao": "recuperável",
+      "hold": null,
+      "owner": "Backup Android contínuo e verificação de recuperação",
+      "changes": [
+        "Revisão material: Entenda backup da conta Google, fotos, arquivos locais e aplicativos; comprove o que pode restaurar antes de redefinir o telefone.",
+        "Seção: Inventário: o que não pode desaparecer",
+        "Seção: Backup pelo Android e fotos separadamente",
+        "Seção: Aplicativos que exigem cuidado próprio",
+        "Seção: Teste de recuperação sem perder o original",
+        "Seção: Exemplo de conferência antes de uma redefinição",
+        "Seção: Rotina de manutenção",
+        "Seção: Se a conta não mostra backup recente",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — backup e restauração Android",
+          "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup e restauração Android"
+          ]
+        },
+        {
+          "title": "Google — backup no Google Fotos",
+          "url": "https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup no Google Fotos"
+          ]
+        },
+        {
+          "title": "Google — copiar apps e dados para novo Android",
+          "url": "https://support.google.com/android/answer/13761358?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "copiar apps e dados para novo Android"
+          ]
+        },
+        {
+          "title": "Google — recuperar Conta Google ou Gmail",
+          "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "recuperar Conta Google ou Gmail"
+          ]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "como-migrar-arquivos-para-um-computador-novo",
+        "src": "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+        "alt": "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+        "license": "CC BY 4.0",
+        "attribution": "Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+        "width": 1200,
+        "height": 630,
+        "note": "Exemplo de destino de cópia local via computador; não é uma captura de Android."
+      },
+      "linksOut": [
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/como-recuperar-conta-google-bloqueada",
+        "/blog/backup-como-proteger-seus-arquivos"
+      ],
+      "linksIn": [
+        "/blog/como-economizar-bateria-celular",
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "linksInRecommended": [
+        "/blog/como-deixar-celular-android-mais-rapido",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/backup-como-proteger-seus-arquivos"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 727,
+        "coverCandidateLicensed": true,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "candidato; não indexado"
+      }
+    },
+    {
+      "slug": "como-conectar-celular-tv",
+      "title": "Como conectar o celular à TV: Cast, AirPlay e compatibilidade por cabo",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 396,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Conexão de mídia e tela a TV",
+      "changes": [
+        "Revisão material: Diferencie transmissão de aplicativos, espelhamento de tela e conexão física; diagnostique incompatibilidade sem instalar apps duvidosos.",
+        "Seção: Transmissão de mídia ou tela inteira?",
+        "Seção: O que conferir quando a conexão falha",
+        "Seção: Conexão por cabo",
+        "Seção: Privacidade na tela compartilhada",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — transmitir de aplicativos compatíveis com Cast",
+          "url": "https://support.google.com/chromecast/answer/3006709?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "transmitir de aplicativos compatíveis com Cast"
+          ]
+        },
+        {
+          "title": "Apple — usar AirPlay para transmitir ou espelhar",
+          "url": "https://support.apple.com/pt-br/102661",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "usar AirPlay para transmitir ou espelhar"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-configurar-roteador-wifi-iniciantes",
+        "/blog/como-fazer-print-tela-celular"
+      ],
+      "linksIn": [
+        "/blog/como-fazer-print-tela-celular"
+      ],
+      "linksInRecommended": [
+        "/blog/como-configurar-roteador-wifi-iniciantes"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 396,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-bloquear-numero-celular",
+      "title": "Como bloquear números no celular Android e iPhone",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 358,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Bloqueio de comunicação e prevenção a fraude",
+      "changes": [
+        "Revisão material: Use os recursos oficiais de bloqueio e saiba a diferença entre chamada, mensagem, aplicativo e denúncia de golpe.",
+        "Seção: No Android",
+        "Seção: No iPhone",
+        "Seção: Quando a ligação parece fraude",
+        "Seção: Conferência e desbloqueio",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — bloquear ou desbloquear número pelo app Telefone",
+          "url": "https://support.google.com/phoneapp/answer/6325463?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "bloquear ou desbloquear número pelo app Telefone"
+          ]
+        },
+        {
+          "title": "Apple — bloquear, filtrar e selecionar comunicações",
+          "url": "https://support.apple.com/guide/personal-safety/block-screen-and-filter-communications-ipsac1e87c54/1.0/web",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "bloquear, filtrar e selecionar comunicações"
+          ]
+        },
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-instalar-aplicativos-celular-com-seguranca",
+        "/blog/como-proteger-computador-golpes-internet"
+      ],
+      "linksIn": [],
+      "linksInRecommended": [
+        "/blog/como-instalar-aplicativos-celular-com-seguranca",
+        "/blog/como-proteger-computador-golpes-internet"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 358,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-usar-google-fotos-iniciantes",
+      "title": "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 399,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Biblioteca de mídia e impactos da exclusão",
+      "changes": [
+        "Revisão material: Aprenda a conferir a conta e o status do backup e entenda a diferença entre liberar espaço local e excluir da biblioteca.",
+        "Seção: Conta, qualidade e armazenamento",
+        "Seção: Verifique se uma foto está salva",
+        "Seção: Excluir foto não é a mesma coisa que liberar espaço",
+        "Seção: Compartilhamento e dados pessoais",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — backup no Google Fotos",
+          "url": "https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup no Google Fotos"
+          ]
+        },
+        {
+          "title": "Google — excluir ou restaurar fotos e vídeos",
+          "url": "https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "excluir ou restaurar fotos e vídeos"
+          ]
+        },
+        {
+          "title": "Google — backup e restauração Android",
+          "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup e restauração Android"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo"
+      ],
+      "linksIn": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/como-fazer-print-tela-celular"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 399,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-instalar-aplicativos-celular-com-seguranca",
+      "title": "Como instalar aplicativos no celular com segurança",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 412,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Verificação de procedência e controle de permissões",
+      "changes": [
+        "Revisão material: Verifique desenvolvedor, loja, permissões, atualização e sinais de fraude; mantenha as proteções do Android e do iPhone.",
+        "Seção: Encontre a versão legítima",
+        "Seção: Permissões proporcionais à tarefa",
+        "Seção: Após instalar e diante de suspeita",
+        "Seção: Controle compras e crianças",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — Play Protect",
+          "url": "https://support.google.com/googleplay/answer/2812853?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Play Protect"
+          ]
+        },
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        },
+        {
+          "title": "Apple — baixar aplicativos no iPhone ou iPad",
+          "url": "https://support.apple.com/en-us/102590",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "baixar aplicativos no iPhone ou iPad"
+          ]
+        },
+        {
+          "title": "Apple — controlar o compartilhamento de informações no iPhone",
+          "url": "https://support.apple.com/en-asia/guide/iphone/iph6e7d349d1/ios",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "controlar o compartilhamento de informações no iPhone"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-bloquear-acesso-internet-criancas",
+        "/blog/como-proteger-computador-golpes-internet"
+      ],
+      "linksIn": [
+        "/blog/como-economizar-bateria-celular",
+        "/blog/como-bloquear-numero-celular",
+        "/blog/como-bloquear-acesso-internet-criancas"
+      ],
+      "linksInRecommended": [
+        "/blog/como-proteger-computador-golpes-internet"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 412,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-transferir-dados-celular-novo",
+      "title": "Como transferir dados para um celular novo e conferir a migração",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 423,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Troca de aparelho e teste de aceitação",
+      "changes": [
+        "Revisão material: Planeje a mudança entre aparelhos, escolha o método oficial e valide contas, fotos, mensagens e autenticação antes de apagar o antigo.",
+        "Seção: Prepare o aparelho de origem",
+        "Seção: Escolha o método conforme a origem e o destino",
+        "Seção: Verificação de aceitação",
+        "Seção: Só então prepare o descarte ou venda",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — copiar apps e dados para novo Android",
+          "url": "https://support.google.com/android/answer/13761358?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "copiar apps e dados para novo Android"
+          ]
+        },
+        {
+          "title": "Apple — transferir dados para novo iPhone com Início Rápido",
+          "url": "https://support.apple.com/en-euro/102659",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "transferir dados para novo iPhone com Início Rápido"
+          ]
+        },
+        {
+          "title": "Google — backup e restauração Android",
+          "url": "https://support.google.com/android/answer/2819582?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "backup e restauração Android"
+          ]
+        },
+        {
+          "title": "Google — recuperar Conta Google ou Gmail",
+          "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "recuperar Conta Google ou Gmail"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "linksIn": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "linksInRecommended": [],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 423,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-fazer-print-tela-celular",
+      "title": "Como tirar print da tela do celular Android ou iPhone",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 341,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Capturas de tela e proteção de informações",
+      "changes": [
+        "Revisão material: Use botões ou recursos nativos para salvar capturas; saiba onde ficam os arquivos e preserve informações privadas.",
+        "Seção: Android",
+        "Seção: iPhone",
+        "Seção: Se a captura aparece preta ou não funciona",
+        "Seção: Antes de compartilhar",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — tirar captura ou gravar tela no Android",
+          "url": "https://support.google.com/android/answer/9075928?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "tirar captura ou gravar tela no Android"
+          ]
+        },
+        {
+          "title": "Apple — tirar captura de tela no iPhone",
+          "url": "https://support.apple.com/guide/iphone/take-a-screenshot-iphc872c0115/ios",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "tirar captura de tela no iPhone"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-usar-google-fotos-iniciantes",
+        "/blog/como-conectar-celular-tv"
+      ],
+      "linksIn": [
+        "/blog/como-conectar-celular-tv"
+      ],
+      "linksInRecommended": [
+        "/blog/como-usar-google-fotos-iniciantes"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 341,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-recuperar-conta-google-bloqueada",
+      "title": "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 410,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Distinguir owner de recuperação reativa de /blog/como-configurar-2fa-em-tudo (owner aprovado com FAQ de recuperação); F4 validar complementaridade ou consolidar.",
+      "owner": "Recuperação legítima da conta, não desbloqueio de aparelho",
+      "changes": [
+        "Revisão material: Identifique o tipo de problema de login, use a recuperação oficial e saiba quando procurar o administrador da conta.",
+        "Seção: Identifique o erro e a conta",
+        "Seção: Perdeu telefone ou segundo fator?",
+        "Seção: Depois de recuperar",
+        "Seção: Quando o processo não confirma identidade",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — recuperar Conta Google ou Gmail",
+          "url": "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "recuperar Conta Google ou Gmail"
+          ]
+        },
+        {
+          "title": "Google — dicas para etapas de recuperação",
+          "url": "https://support.google.com/accounts/answer/7299973?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas para etapas de recuperação"
+          ]
+        },
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/como-configurar-2fa-em-tudo"
+      ],
+      "linksIn": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo",
+        "/blog/preciso-de-um-para-tecnicos-informatica"
+      ],
+      "linksInRecommended": [
+        "/blog/como-configurar-2fa-em-tudo"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 410,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    },
+    {
+      "slug": "como-bloquear-acesso-internet-criancas",
+      "title": "Controle de internet para crianças: supervisão do dispositivo e limites do roteador",
+      "originalDate": "2026-04-29",
+      "category": "Tutoriais Domésticos",
+      "words": 395,
+      "status": "retido",
+      "classificacao": "recuperável",
+      "hold": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente.",
+      "owner": "Supervisão familiar e limites de rede",
+      "changes": [
+        "Revisão material: Configure controles autorizados por perfil, diferencie Wi-Fi de dados móveis e preserve comunicação necessária.",
+        "Seção: Separe controle do aparelho e da rede",
+        "Seção: Estruture regras por finalidade",
+        "Seção: Roteador residencial",
+        "Seção: Privacidade, acompanhamento e lacunas",
+        "Substituição de metadados descritivos, FAQ específica e remoção de CTA ou alegações sem evidência."
+      ],
+      "sources": [
+        {
+          "title": "Google — configurar supervisão do Family Link",
+          "url": "https://support.google.com/families/answer/7101025?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "configurar supervisão do Family Link"
+          ]
+        },
+        {
+          "title": "Google — gerenciar tempo de tela",
+          "url": "https://support.google.com/families/answer/7103340?hl=pt-BR",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "gerenciar tempo de tela"
+          ]
+        },
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        },
+        {
+          "title": "Apple — controles parentais de iPhone e iPad",
+          "url": "https://support.apple.com/en-gb/105121",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "controles parentais de iPhone e iPad"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/como-configurar-roteador-wifi-iniciantes",
+        "/blog/como-instalar-aplicativos-celular-com-seguranca"
+      ],
+      "linksIn": [
+        "/blog/como-instalar-aplicativos-celular-com-seguranca"
+      ],
+      "linksInRecommended": [
+        "/blog/como-configurar-roteador-wifi-iniciantes"
+      ],
+      "criteria": {
+        "slugPreserved": true,
+        "datePreserved": true,
+        "originalLead": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "contextualLinks": true,
+        "metadataCoherent": true,
+        "privacySafetyReviewed": true,
+        "bodyWordsExcludingSourcesCreditsCta": 395,
+        "coverCandidateLicensed": false,
+        "centralRegistrationPendingF4": true,
+        "ownerAndSsrPendingF4": true,
+        "proposedIndexability": "manter noindex"
+      }
+    }
+  ]
+}
