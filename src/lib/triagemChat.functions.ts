@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { createOpenAI } from "@ai-sdk/openai";
 import { Output, streamText } from "ai";
 import { z } from "zod";
-import { SERVICOS_IA } from "./diagnosticoIa.functions";
+import { powerReply } from "./funnel/entryReplies";
+import { SERVICOS_IA } from "./diagnosticoCatalog";
 import { LOCALIDADES } from "./bairrosSelect";
 import {
   EQUIPMENTS,
@@ -264,11 +265,8 @@ function finish(data: TriagemChatInput, model: FlatExtraction = {}, status: Entr
     const previous = data.mensagens[index - 1], reply = data.mensagens[index];
     if (previous.role !== "assistant" || reply.role !== "user") continue;
     if (previous.content === Questions.liga && !data.known.liga) {
-      const value = technicalPrompt(reply.content);
-      if (["sim", "liga normalmente", "sim liga normalmente"].includes(value)) known.liga = "liga-normal";
-      else if (["nao liga", "nao nao liga"].includes(value)) known.liga = "nao-liga";
-      else if (/\bliga (?:mas |e )?nao inicia\b/.test(value)) known.liga = "liga-nao-inicia";
-      else if (/\bliga (?:mas |e )?desliga\b/.test(value)) known.liga = "liga-desliga";
+      const value = powerReply(reply.content, true);
+      if (value && ["liga-normal", "nao-liga", "liga-nao-inicia", "liga-desliga"].includes(value)) known.liga = value;
     }
   }
   const entry = resolveEntry(description, known, model, status, Math.min(2, asked.length), data.preset as import("./triagePreset").TriagePreset | undefined);

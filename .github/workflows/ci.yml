@@ -49,6 +49,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Inventário de testes (isolamento de runners, fail-closed)
         run: npm run test:list
+      - name: Regressão focal de aquisição e determinismo
+        run: npx --no-install vitest run --project unit src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts
       - name: Testes unitários (Vitest — projetos unit + scripts)
         run: npm run test:unit
       - name: Testes de integração (Vitest — jsdom)

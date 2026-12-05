@@ -1,5 +1,6 @@
-import { SERVICOS_IA, type DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
-import { resolveEntry, reconcileConfirmedCorrection, type FlatExtraction } from "./entryExtraction";
+import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
+import { SERVICOS_IA } from "@/lib/diagnosticoCatalog";
+import { resolveEntry, reconcileConfirmedCorrection, NAMED_OTHER_DEVICES, type FlatExtraction } from "./entryExtraction";
 import { sanitizeChatTranscript } from "./entryPrivacy";
 import { parseExplicitLocality, parsePrivateAddress, validateEntryLocality } from "../geoContext";
 import type { ConversationalEntry, EntryOrigin, EntryPrivateAddress, EntryProvenance } from "./entryContract";
@@ -115,6 +116,18 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
   }
   if (dto && t) {
     const validOrigins = ["confirmed", "explicit", "ai", "route", "default", "derived"];
+    if (entry.technical.customerType === "business" && t.customerType === "business") {
+      const businessAnswers = { ...EMPTY_ANSWERS, customerType: "business" as const, business: entry.technical.business };
+      for (const field of [...getBusinessContextFields(businessAnswers), ...getBusinessModalityFields(businessAnswers)]) {
+        if (!field.options || (field.id === "biz-modality" && (!entry.technical.business["biz-intent"] || !entry.technical.business["biz-engagement"]))) continue;
+        const origin = dto.provenance?.[`business.${field.id}`];
+        const value = allowed(field, t.business?.[field.id]);
+        if (value && origin && ["explicit", "confirmed"].includes(origin.source)) {
+          entry.technical.business[field.id] = value;
+          if (field.id === "biz-modality") entry.technical.modality = value as typeof entry.technical.modality;
+        }
+      }
+    }
     // Restore provenance only for validated, matching values. Derived fields
     // (problem/purpose/route) are recomputed, not copied from the consumer.
     const dtoValues: Record<string, unknown> = {
@@ -176,7 +189,7 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
   if (tech.equipment === "outro" && t?.equipment === "outro") {
     const named = t.fields["equip-nome"];
     const origin = dto?.provenance?.["fields.equip-nome"];
-    if (["roteador", "modem", "impressora", "monitor", "scanner", "projetor", "nobreak"].includes(named) &&
+    if (NAMED_OTHER_DEVICES.some(device => device === named) &&
         origin && ["explicit", "confirmed"].includes(origin.source)) {
       inputFields["equip-nome"] = named;
       entry.provenance["fields.equip-nome"] = origin;
@@ -205,7 +218,7 @@ function enrichChat(extraction: ChatExtraction, transcript?: string): ChatExtrac
       fields: Object.fromEntries(Object.entries(inputFields).filter(([key, value]) => key !== "bairro" && typeof value === "string")) as Record<string, string>,
       customerType: tech.customerType,
       business: Object.fromEntries(Object.entries(tech.business).filter(([key,value]) =>
-        [...getBusinessNeedFields(EMPTY_ANSWERS), ...getBusinessContextFields(EMPTY_ANSWERS)].some(f => f.id === key && f.options && allowed(f,value)))),
+        [...getBusinessNeedFields(EMPTY_ANSWERS), ...getBusinessContextFields({ ...EMPTY_ANSWERS, business: tech.business }), ...getBusinessModalityFields({ ...EMPTY_ANSWERS, business: tech.business })].some(f => f.id === key && f.options && allowed(f,value)))),
     } },
     privateAddress: entry.locality && !entry.localityPending && addressMatches && (tech.modality === "visita" || tech.modality === "coleta") ? parsePrivateAddress(raw, tech.modality) ?? extraction.privateAddress : undefined,
   };
@@ -328,11 +341,13 @@ export function applyChatExtraction(
       next = { ...next, business: { ...next.business, "biz-descricao": bounded(input.description) } };
       mark("business.biz-descricao", source("business.biz-descricao", "explicit"));
     }
-    const selected = input.entrada?.technical.modality;
+    const explicitModality = business["biz-modality"];
+    const selected = explicitModality || (next.business["biz-intent"] === "remoto" && input.entrada?.technical.modality === "remoto" ? "remoto" : undefined);
+    const modalityOrigin = explicitModality ? source("business.biz-modality") : source("modality");
     const field = getBusinessModalityFields(next).find(f => f.id === "biz-modality");
-    if (selected === "remoto" && next.business["biz-intent"] === "remoto" && field && allowed(field, selected) && canWrite("business.biz-modality", source("modality"))) {
+    if (selected && field && allowed(field, selected) && canWrite("business.biz-modality", modalityOrigin)) {
       next = { ...next, business: { ...next.business, "biz-modality": selected } };
-      mark("business.biz-modality", source("modality"));
+      mark("business.biz-modality", modalityOrigin);
     }
   }
   if (URGENCY_OPTIONS.some(o => o.value === input.urgency) && canWrite("urgency", source("urgency"))) {

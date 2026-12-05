@@ -69,13 +69,19 @@ export function reviewPartnerImportGeography(
   existingKeys: readonly string[] = [],
 ) {
   if (!input || typeof input !== "object" || Array.isArray(input)) return { version: 2 as const, status: "invalid" as const };
+  if (!Array.isArray(municipalities) || municipalities.length > 10000 ||
+      municipalities.some(row => !row || typeof row !== "object" || !municipalityKey(row.city, row.uf)) ||
+      !Array.isArray(existingKeys) || existingKeys.length > 50000 || existingKeys.some(key => typeof key !== "string" || !opaque.test(key)) ||
+      Object.keys(input).some(key => key !== "version" && key !== "candidates")) return { version: 2 as const, status: "invalid" as const };
   const envelope = input as { version?: unknown; candidates?: unknown };
   if (envelope.version !== PARTNER_IMPORT_GEOGRAPHY_VERSION || !Array.isArray(envelope.candidates) || envelope.candidates.length > 5000) {
     return { version: 2 as const, status: "invalid" as const };
   }
   const registry = new Set(municipalities.map(row => municipalityKey(row.city, row.uf)).filter(Boolean));
+  const allowedFields = new Set(["sourceId", "deduplicationKey", "consentConfirmed", "eligible", "blocked", "city", "uf", "provenance"]);
   const rows = envelope.candidates.map((row: unknown) => {
     if (!isRow(row)) return null;
+    if (Object.keys(row).some(key => !allowedFields.has(key))) return null;
     const candidate = row as GeographicCandidate;
     const normalized = municipalityKey(candidate.city, candidate.uf);
     if (!registry.has(normalized) || !["voluntary", "authorized-register"].includes(candidate.provenance)) return null;
@@ -94,12 +100,13 @@ export function reviewPartnerImportGeography(
   }
   const counts = { "manual-review": 0, invalid: 0, duplicate: 0, blocked: 0, "no-consent": 0, ineligible: 0 };
   const geography: Record<string, number> = Object.create(null);
-  const duplicateKeys = Array.from(duplicates);
   for (const row of rows) {
     if (!row) { counts.invalid++; continue; }
-    const single = reviewPartnerImport([row], duplicateKeys).counts;
-    for (const key of Object.keys(counts) as Decision[]) counts[key] += single[key];
-    if (single["manual-review"]) {
+    const single = reviewPartnerImport([row]).counts;
+    const decision = (Object.keys(single) as Decision[]).find(key => single[key] > 0)!;
+    const finalDecision = decision === "manual-review" && duplicates.has(row.deduplicationKey) ? "duplicate" : decision;
+    counts[finalDecision]++;
+    if (finalDecision === "manual-review") {
       const key = municipalityKey(row.city, row.uf);
       geography[key] = (geography[key] ?? 0) + 1;
     }

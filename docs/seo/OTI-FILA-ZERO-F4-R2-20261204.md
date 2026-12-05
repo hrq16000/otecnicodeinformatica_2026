@@ -58,7 +58,7 @@ Linux (cron, Netplan, systemd) — reescrita dos esqueletos genéricos somente a
 
 ## Matriz pós-correções
 
-[CI 47464336682, build 145497829947](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47464336682/job/145497829947), SHA `a4b719a49a467a8546f4f92bd1555220e0fd5335`: 409/409 páginas SSR verificadas, **405 aprovadas (98,99%)**, 168 rotas recuperadas em relação ao baseline, 4 rotas remanescentes, 10 ocorrências (266 a menos). Matriz por número de rotas:
+[CI 47464336682, build 145497829947](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47464336682/job/145497829947), SHA `a4b719a49a467a8546f4f92bd1555220e0fd5335`: 409/409 páginas SSR verificadas, **405 aprovadas (99,02%)**, 168 rotas recuperadas em relação ao baseline, 4 rotas remanescentes, 10 ocorrências (266 a menos). Matriz por número de rotas:
 
 | Categoria | Antes | Depois |
 | --- | ---: | ---: |

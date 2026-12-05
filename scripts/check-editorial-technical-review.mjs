@@ -122,6 +122,9 @@ if (!exists("src/lib/blogEditorialSources.ts")) {
 const sourcesSrc = exists("src/lib/blogEditorialSources.ts") ? read("src/lib/blogEditorialSources.ts") : "";
 
 // Fontes: toda URL absoluta https e host permitido.
+const officialRepositoryUrls = new Set(
+  JSON.parse(read("config/editorial-primary-repository-sources.json")).sources.map((entry) => entry.url),
+);
 const urls = [...sourcesSrc.matchAll(/url:\s*"([^"]+)"/g)].map((m) => m[1]);
 if (urls.length === 0) warn("Nenhuma fonte cadastrada em EDITORIAL_SOURCES.");
 for (const u of urls) {
@@ -136,7 +139,7 @@ for (const u of urls) {
     fail(`Fonte com URL inválida: ${u}`);
     continue;
   }
-  if (!ALLOWED_SOURCE_HOSTS.has(host)) {
+  if (!ALLOWED_SOURCE_HOSTS.has(host) && !officialRepositoryUrls.has(u)) {
     fail(`Fonte em domínio não permitido/não classificado: ${host} (${u})`);
   }
 }

@@ -14,6 +14,13 @@ import appCss from "../styles.css?url";
 // A query CSS ?url&no-inline é reprocessada como CSS pelo Tailwind no preview.
 // ?url mantém o asset CSS emitido e o link SSR, sem o transform inválido.
 import cinematicCss from "../components/cinematic/cinematic.css?url";
+// Route-owned presentation must be in the initial SSR stylesheet manifest.
+// These opt-in selectors are also imported by lazy consumers; Vite shares them
+// with the root chunk so hydration cannot introduce a second geometry.
+import "@/components/editorial/f5-editorial.css";
+import "@/components/commercial/commercial-layouts.css";
+import "@/features/motion-f3/commercial-editorial.css";
+import "@/features/service-catalog/css/catalog-faq.css";
 import { OS_PREHYDRATION_SCRIPT } from "@/lib/os/osPrehydration";
 
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";

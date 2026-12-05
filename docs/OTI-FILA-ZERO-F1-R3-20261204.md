@@ -16,11 +16,11 @@ Consulta open confirmou 56 PRs (51 históricas + cinco frentes) e 40 issues (39 
 
 | PR | Título | Classificação |
 | --- | --- | --- |
-| #659 | fix(fila-zero): F2 — inteligência conversacional, triagem e conversão | Frente integradora/R2; R3 em andamento |
-| #658 | DO NOT MERGE — OTI Fila Zero R2 F1: integração isolada | Frente integradora/R2; R3 em andamento |
-| #657 | F5 R1 — estabilização operacional, catálogo, OS, Diagnóstico 360° e contratos | Frente integradora/R2; R3 em andamento |
-| #656 | fix(ux): Fila Zero F3 R1 — experiência visual, motion e navegação | Frente integradora/R2; R3 em andamento |
-| #655 | DO NOT MERGE — OTI FILA ZERO F4 R2: SEO integral, SSR e editorial | Frente integradora/R2; R3 em andamento |
+| #659 | fix(fila-zero): F2 — inteligência conversacional, triagem e conversão | Conciliação R3 na candidata R4; draft e homologação consolidada pendente |
+| #658 | DO NOT MERGE — OTI Fila Zero R2 F1: integração isolada | Conciliação R3 na candidata R4; draft e homologação consolidada pendente |
+| #657 | F5 R1 — estabilização operacional, catálogo, OS, Diagnóstico 360° e contratos | Conciliação R3 na candidata R4; draft e homologação consolidada pendente |
+| #656 | fix(ux): Fila Zero F3 R1 — experiência visual, motion e navegação | Conciliação R3 na candidata R4; draft e homologação consolidada pendente |
+| #655 | DO NOT MERGE — OTI FILA ZERO F4 R2: SEO integral, SSR e editorial | Conciliação R3 na candidata R4; draft e homologação consolidada pendente |
 | #647 | fix(home): triagem contínua, saída de emergência e widgets | Incorporado na candidata; ancestralidade e matriz R2; homologação final pendente |
 | #642 | feat(home): Home Elite — conversão, autoridade técnica e cobertura nacional | Composição antiga/sobreposta; preservar Home atual, deltas compatíveis sob F3 |
 | #626 | OTI Diagnóstico 360° R5: coletor Windows real e laudo HTML/JSON | Incorporado na candidata; ancestralidade e matriz R2; homologação final pendente |
@@ -31,11 +31,11 @@ Consulta open confirmou 56 PRs (51 históricas + cinco frentes) e 40 issues (39 
 | #612 | feat(comercial): R2 F2 — política tarifária canônica por horário e montagem | Incorporado na candidata; ancestralidade e matriz R2; homologação final pendente |
 | #605 | feat(home-f3): conversão premium sem formulários concorrentes | Incorporado na candidata; ancestralidade e matriz R2; homologação final pendente |
 | #600 | Piloto R2: catálogo central com conector isolado e desativado | Recuperação seletiva/equivalência documentada nos handoffs R1/R2; não fechar |
-| #590 | sec(f5): endurecer acessos anônimos e privacidade de tracking | Parcial; bloqueio externo Supabase e RLS |
+| #590 | sec(f5): endurecer acessos anônimos e privacidade de tracking | Parcial: gates fail-closed recuperados, migration isolada; bloqueio externo de configuração e prova RLS |
 | #589 | fix(seo): corrigir vocabulário da fonte central LocalBusiness (#516) | Incorporado na candidata; ancestralidade e matriz R2; homologação final pendente |
-| #585 | feat(motion): F3 — Serviços e Empresas, composição editorial e motion acessível | Recuperação seletiva/equivalência documentada nos handoffs R1/R2; não fechar |
-| #584 | feat(motion): F5 editorial — leitura estática, acessibilidade e hierarquia | Recuperação seletiva/equivalência documentada nos handoffs R1/R2; não fechar |
-| #583 | feat(motion): F4 — layouts comerciais e regionais cinematográficos | Recuperação seletiva/equivalência documentada nos handoffs R1/R2; não fechar |
+| #585 | feat(motion): F3 — Serviços e Empresas, composição editorial e motion acessível | Recuperação seletiva R1/R2 + CSS SSR F3 R3, gate visual 29/29 na origem; homologação na candidata pendente |
+| #584 | feat(motion): F5 editorial — leitura estática, acessibilidade e hierarquia | Recuperação seletiva R1/R2 + CSS SSR F3 R3, gate visual 29/29 na origem; homologação na candidata pendente |
+| #583 | feat(motion): F4 — layouts comerciais e regionais cinematográficos | Recuperação seletiva R1/R2 + CSS SSR F3 R3, gate visual 29/29 na origem; homologação na candidata pendente |
 | #579 | feat(motion): F1 — motor reutilizável, SSR estático e motion acessível | Recuperação seletiva/equivalência documentada nos handoffs R1/R2; não fechar |
 | #578 | feat(home): F2 — composição cinematográfica editorial e fallback estático | Composição antiga/sobreposta; preservar Home atual, deltas compatíveis sob F3 |
 | #577 | fix(perf): recuperar baseline e caminho crítico F0 do motion | Parcial; baseline/contratos preservados; homologação ou delta residual pendente |
@@ -59,7 +59,7 @@ Consulta open confirmou 56 PRs (51 históricas + cinco frentes) e 40 issues (39 
 | #531 | F2 — triagem inicial da Home: handoff contextual, privacidade e acessibilidade (#527) | Recuperação seletiva/equivalência documentada nos handoffs R1/R2; não fechar |
 | #523 | fix(seo): adaptar links contextuais do validador curado ao SSR (#509, etapa 1) | Recuperação seletiva/equivalência documentada nos handoffs R1/R2; não fechar |
 | #522 | Evolução Viva 360° R4 — motion contextual na triagem e conversão | Parcial; baseline/contratos preservados; homologação ou delta residual pendente |
-| #517 | fix(os): proteger persistência do painel durante refresh concorrente (F1) | Incorporado na candidata; ancestralidade e matriz R2; homologação final pendente |
+| #517 | fix(os): proteger persistência do painel durante refresh concorrente (F1) | Incorporada R2, reforçada por F5 R3 CAS e testes da OS; homologação na candidata pendente |
 | #514 | docs(gov/seo): governança editorial isolada, evidência SSR e saneamento #460 | Recuperação seletiva/equivalência documentada nos handoffs R1/R2; não fechar |
 | #512 | feat(ux/motion): experiência cinematográfica da Home e campanha Curitiba | Composição antiga/sobreposta; preservar Home atual, deltas compatíveis sob F3 |
 | #508 | docs(gov/seo): homologação local, metadados da campanha e saneamento editorial | Parcial; baseline/contratos preservados; homologação ou delta residual pendente |
@@ -84,12 +84,12 @@ Consulta open confirmou 56 PRs (51 históricas + cinco frentes) e 40 issues (39 
 | #610 | R2 F5 — consistência comercial em FAQs, campanha e páginas regionais | Implementação/equivalência na candidata R2; homologação final pendente |
 | #599 | Piloto do núcleo de serviços: conector de catálogo isolado e desativado | Parcial; evidência e pendências nos handoffs; não fechar |
 | #591 | Padrão universal: entrada conversacional de IA → funil contextual, 404 e campanha | Implementação/equivalência na candidata R2; homologação final pendente |
-| #582 | Motion F3 — Serviços e Empresas (OTI-MOTION-F3-SERVICOS-EMPRESAS-20261202) | Parcial; evidência e pendências nos handoffs; não fechar |
+| #582 | Motion F3 — Serviços e Empresas (OTI-MOTION-F3-SERVICOS-EMPRESAS-20261202) | Parcial: estabilização CSS SSR e CLS zero no HEAD F3 R3; manter demais escopos e homologar candidata |
 | #580 | Motion F4 — composição editorial dos layouts comerciais, serviço e regiões | Parcial; evidência e pendências nos handoffs; não fechar |
 | #576 | OTI-MOTION-F1-ENGINE-20261202 — infraestrutura reutilizável de motion | Parcial; evidência e pendências nos handoffs; não fechar |
 | #572 | F2 UX — CTA contextual, diálogo acessível e FAQ Curitiba | Implementação/equivalência na candidata R2; homologação final pendente |
-| #567 | Motion cinematográfico global — Fase 0: inventário, baseline e fronteiras | Parcial; evidência e pendências nos handoffs; não fechar |
-| #561 | UI/a11y: tokens CSS isolados e controlador de teclado | Parcial; evidência e pendências nos handoffs; não fechar |
+| #567 | Motion cinematográfico global — Fase 0: inventário, baseline e fronteiras | Parcial: estabilização CSS SSR e CLS zero no HEAD F3 R3; manter demais escopos e homologar candidata |
+| #561 | UI/a11y: tokens CSS isolados e controlador de teclado | Parcial: estabilização CSS SSR e CLS zero no HEAD F3 R3; manter demais escopos e homologar candidata |
 | #559 | PWA R1: infraestrutura offline, cache seguro e SEO canônico | Parcial; evidência e pendências nos handoffs; não fechar |
 | #555 | Ponte pura F2 → funil: precedência explícita, proveniência e sanitização PII | Implementação/equivalência na candidata R2; homologação final pendente |
 | #549 | QA F3/F4: testes unitários da ponte chat e contrato E2E | Implementação/equivalência na candidata R2; homologação final pendente |
@@ -99,23 +99,37 @@ Consulta open confirmou 56 PRs (51 históricas + cinco frentes) e 40 issues (39 
 | #527 | Home — homologação da triagem conversacional e handoff contextual (F2→F3→F1→F4) | Implementação/equivalência na candidata R2; homologação final pendente |
 | #521 | Evolução Viva 360° — R4: motion do atendimento e progresso sem interferir na F2 | Parcial; evidência e pendências nos handoffs; não fechar |
 | #518 | SEO semanal: adaptar monitor HTTP/redirects ao SSR e distinguir indisponibilidade do GSC | Parcial; evidência e pendências nos handoffs; não fechar |
-| #516 | SEO: corrigir tipos LocalBusiness fora do vocabulário Schema.org | Parcial; evidência e pendências nos handoffs; não fechar |
-| #515 | F1 — proteger o recibo persistido da OS de leituras atrasadas e erros de refresh | Implementação/equivalência na candidata R2; homologação final pendente |
+| #516 | SEO: corrigir tipos LocalBusiness fora do vocabulário Schema.org | Parcial: schema regional e wrappers LP6/LP7; prova integral pendente |
+| #515 | F1 — proteger o recibo persistido da OS de leituras atrasadas e erros de refresh | Recuperada e reforçada por F5 R3 CAS/rascunho por ordem; integração ainda a homologar |
 | #511 | F2 — Exit-intent contextual e honesto na Home e campanha Curitiba | Parcial; evidência e pendências nos handoffs; não fechar |
-| #509 | SEO: adaptar check:seo:curated ao HTML SSR sem reduzir critérios | Parcial; evidência e pendências nos handoffs; não fechar |
+| #509 | SEO: adaptar check:seo:curated ao HTML SSR sem reduzir critérios | Parcial: validação SSR e wrappers de LP6/LP7 F4 R3; LPs congeladas residuais não alteradas |
 | #483 | Desbloquear build Lovable da main atual e homologar oferta Curitiba/RMC | Bloqueado externamente (Lovable fora de escopo) |
 | #421 | Estudo P1: importar técnicos de informática do Encontrey com conciliação e consentimento | Bloqueado por política/consentimento/integração externa |
 | #409 | Benchmark Curitiba: vencer pela busca local, confiança e comunidade técnica | Parcial; evidência e pendências nos handoffs; não fechar |
 | #399 | Rede nacional: contratação direta, cadastro duplo, taxas fixas e rodízio transparente | Bloqueado por política/consentimento/integração externa |
 | #397 | Conteúdo: transformar decisão sobre Windows 11 em guia técnico revisado | Parcial; evidência e pendências nos handoffs; não fechar |
-| #383 | Performance: reduzir LCP móvel e custo de hidratação dos serviços | Ainda implementável; performance/editorial sob responsáveis |
+| #383 | Performance: reduzir LCP móvel e custo de hidratação dos serviços | Implementável: TBT manutenção empresarial 362/350 ms, LCP Home 3848/3500 ms em branches R3; revalidar candidata sem reduzir budgets |
 | #361 | Fix CTR metadata consistency for gestor and soluções | Implementação/equivalência na candidata R2; homologação final pendente |
 | #209 | Documentar missão de visibilidade no Google e em respostas de IA | Parcial; evidência e pendências nos handoffs; não fechar |
 | #104 | Editorial: atualizar guia de 2FA/MFA com recuperação e FAQ | Parcial; evidência e pendências nos handoffs; não fechar |
-| #97 | SEO: Onda Linux 2 — reescrita fail-closed de conteúdos template | Ainda implementável; performance/editorial sob responsáveis |
-| #49 | SEO: zerar backlog editorial noindex por qualificação em ondas | Ainda implementável; performance/editorial sob responsáveis |
+| #97 | SEO: Onda Linux 2 — reescrita fail-closed de conteúdos template | Parcial: qualificação editorial F4 R3 com prova primária e fail-closed; ondas residuais com F4 |
+| #49 | SEO: zerar backlog editorial noindex por qualificação em ondas | Parcial: evidência de promoção editorial F4 R3; manter noindex enquanto prova incompleta |
 | #32 | Aprimorar guias dinâmicos: Markdown, dados estruturados e revisão do guia de bateria | Parcial; evidência e pendências nos handoffs; não fechar |
 
 ## Handoff R3
 
 HEADs verificados no início: #659 `1f01467a3206a7d7940335b88d4070ded94567ee`; #656 `3999ea00197c2506ec4ad7086a63d471ea182880`; #655 `fa6ae7c7871fb02988768820818dba58257501b3`; #657 `fc4b980864bf551d2e862f05c2a8b398aceb13b5`. Já ancestrais por comparação R2. Nenhum delta R3 disponível nessa consulta; reconfirmar quando as frentes entregarem. Próximos passos mínimos: validar a árvore desta intervenção, integrar somente novos commits, medir Lighthouse e comprovar RLS em ambiente autorizado. Não fechar histórico sem evidência funcional.
+
+
+## Atualização R4 — OTI-FILA-ZERO-F1-R4-20261205
+
+Mesma matriz, sem contagem adicional: 51 PRs históricas + cinco frentes, 39 issues históricas + #654, conforme inventário R3. Os estados alterados acima são evidências de recuperação na candidata, não encerramento na main. As demais classificações da R3 permanecem; nenhuma issue/PR foi fechada.
+
+- Base integradora `4c41ea254998da57909cf338919593d5b6d0bf7b`. Deltas R3 exclusivamente: #659 `9f1fcc89067c3daabb8fa037a4f15f9e2586dca3`, #656 `2bbe6f87d425338e17d60df2a83d51d068ef2418`, #655 `d81e672d934aa4a6654b98a531260e4135dbd25a`, #657 `36321eead7cee70ada0fa6c6d6577c6382c4e61a`. Quatro parents adicionais para rastreabilidade, sem reaplicar R1/R2. Conciliação sem substituir a composição vencedora de Serviços: CatalogPhoto, preço, busca, ambos os filtros e FAQ mantidos; reserva geométrica F3 e controles indisponíveis até hidratação. Ledger preserva os handoffs.
+- CI 47467081069/job 145506580746: cinco falhas de aquisição/deduplicação por import() assíncrono do transporte. Restaurada implementação R2 do transporte (blob 1e12ef61b5b8982f1965ddaca664ccfa9207fb71), mantendo sanitização, QA, deduplicação e contrato de chamada imediata; nenhum teste alterado. A etapa focal executa os dois arquivos antes da suíte completa no mesmo job. Isto restaura a semântica, não comprova performance nem aprovação do novo SHA.
+- F3: [29/29 e CLS zero](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47469497206/job/145517394915) no SHA de origem; não atribuir a medição ao integrador sem reexecução. F2: 178 unitários, 28 integração e 12 E2E focais, conforme handoff. F5: [1.259 unit + 50 integração](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47467837264/job/145508951356), 19 Node; sem alterar pacote Windows. F4: wrappers, dados regionais e evidência editorial no checkpoint R3. LPs congeladas preservadas; patch de metadados/introduções apenas documental, requer autorização.
+- Bloqueio externo único de ambiente remoto: disponibilizar aos runners autorizados VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY vinculadas ao projeto configurado bwyskhzxvgyvyzshxkbf. Para prova de usuário comum, SUPABASE_TEST_USER_ACCESS_TOKEN de conta sintética não admin. Preflight deve rejeitar projeto ou chave privilegiada; sem fallback, sem segredo em log, sem consulta/migration de produção.
+- Encerramento verificável: os itens incorporados/recuperados/substituídos já marcados nesta matriz são candidatos a fechamento *somente* após integração definitiva e evidência funcional (não por ancestralidade isolada). Itens de entrega única e ainda parciais permanecem abertos.
+- Residual atribuído: F1 #383 (Lighthouse traces e caminho crítico Home/empresas; TBT 362/350 no job 145509442475 e LCP 3848/3500 no job 145510582613), #590 (prova RLS/autorização e unicidade, revogação persistente e rate limit atômico da OS; supabase/functions/os-codigo, os-consulta, os-stream), #559 (PWA em candidato consolidado); F3 #582/#580/#576/#567/#561/#521, PRs #642/#578/#512/#577/#568/#522 (preservar visual e equivalência, sem substituir layout); F2 #511 (exit-intent contextual); F4 #518/#516/#509/#409/#397/#209/#104/#97/#49/#32 e PR #508 (gates/editorial, noindex/LPs congeladas e evidência primária); F5 #599/#625 e PR #600 (conector desativado, homologação física Windows e contratos de operação); #421/#399 consentimento/política externa; #483 Lovable fora de escopo. #641 permanece composição concorrente sem autorização de troca. Nenhuma solução remota ou medição inventada.
+
+HOLD: manter #658 draft, nenhuma publicação, merge, migration em produção, alteração de snapshots ou budget. Validar somente o candidato consolidado.

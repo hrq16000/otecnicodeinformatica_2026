@@ -16,6 +16,7 @@ import {
   routeTypeFromPath,
   viewportBucket,
 } from "./trackingTaxonomy";
+import { supabase } from "@/integrations/supabase/client";
 import { podeMedirEvento } from "./clickDedup";
 import { gtagReportConversion, ADS_SEND_TO } from "./analytics";
 import {
@@ -487,13 +488,12 @@ function persistClickEvent(eventType: string, location: string, ctx: { modalidad
     if (value === null) safeRow[key] = null;
   }
   // Fire-and-forget; nunca bloqueia o clique.
-  void import("@/integrations/supabase/client").then(async ({ supabase }) => {
-    const { error } = await supabase.from("click_events").insert(safeRow as never);
+  void supabase.from("click_events").insert(safeRow as never).then(({ error }) => {
     if (error && (window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
       // eslint-disable-next-line no-console
       console.debug("[click_events] insert failed");
     }
-  }).catch(() => { /* optional telemetry must not interrupt conversion */ });
+  });
 }
 
 /**

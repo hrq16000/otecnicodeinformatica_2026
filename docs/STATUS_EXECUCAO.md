@@ -6,6 +6,10 @@
 **HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
 
 
+## 05/12/2026 — OTI FILA ZERO / F1 R4 (candidata isolada)
+
+- Corrigida regressão de aquisição e deduplicação: retorno do transporte de click_events ao contrato síncrono R2; dois testes originais inalterados. Integração dos HEADs R3 F2–F5, sem substituir o catálogo vencedor: pending geométrico em ambos wrappers e todos os inputs/selects desabilitados antes da hidratação. Snapshots congelados preservados. Matriz histórica atualizada no ledger F1 R3, apêndice R4; gates consolidados obrigatórios.
+
 ## 04/12/2026 — OTI FILA ZERO / F1 R3 (candidata isolada)
 
 - **Feito:** diagnóstico exato de configuração Supabase vazia, códigos seguros de validação, contrato de sessão autenticada real no teste de privilégio e transporte Supabase sob demanda na telemetria. Inventário atual de 56 PRs e 40 issues, incluindo as frentes. [Ledger R3](OTI-FILA-ZERO-F1-R3-20261204.md).
@@ -450,3 +454,19 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 ### OTI-FILA-ZERO-F5-R2-20261204 — #657 (candidata, sem publicação)
 - Retomada exata R1 `bff390169e194bc0c78cc90e294b742e199c0728`. Correções de autorização e consumo de código, protocolo/concorrência de criação OS, indicadores administrativos confiáveis, validação de laudo, isolamento/cancelamento do adaptador e revisão geográfica offline de parceiros.
 - Testes focais no código; gates no SHA R2 via checks da #657. Preservada R1, ZIP R2.1, preço canônico e Servicos.tsx; sem produção, merge, dados reais, LPs, integrações ou migrations. Handoff F1/F2/F3/F4 e rollback: [R2](OTI-FILA-ZERO-F5-R2-20261204.md)
+
+## OTI-FILA-ZERO-F2-R3-20261204 — triagem inteligente (04/12/2026)
+- **Feito:** #659 draft, sobre R2 `1f01467a`. Aliases técnicos fechados, funcionamento vs ausência de vídeo/carga, reinícios e prevenção, PJ ambiente/impacto/modalidade por catálogo e proveniência, respostas curtas contextuais, caminho local sem RPC redundante, catálogo de diagnóstico puro, CEP com controle de corrida e fallback manual. [Checkpoint e handoff R3](OTI-FILA-ZERO-F2-R3-20261204.md).
+- **Evidências:** 178 unitários focais, 28 integração, 12 E2E R3 (Chromium desktop/mobile e Firefox em 390/768/1440, SSR sem JS) e 4 gates locais aprovados. TypeScript global: bloqueio anterior wrangler na base; R2 CI funcional e SSR aprovados, Lighthouse mobile Home excedeu orçamento LCP por 6 ms (3506/3500). Novo SHA sujeito aos gates originais. Sem lead real.
+- **Pendente:** F1 gates/Lighthouse e conciliação integrada; F5 modalidade comercial/cobertura, conforme checkpoint. Sem merge/main, publicação, alteração de política, workflow, dependência ou snapshots.
+
+
+### OTI-FILA-ZERO-F5-R3-20261204 — #657 (draft, sem publicação)
+- Retoma R2 `fc4b980864bf551d2e862f05c2a8b398aceb13b5`: leitura/escrita OS autenticada, confirmação operacional, integridade de rascunhos e histórico, vínculo de lead, resumo sem PII, robustez de importação de laudos e revisão offline de parceiros. Testes sintéticos, sem ambiente real.
+- [Relatório R3](OTI-FILA-ZERO-F5-R3-20261204.md) — evidências e limitações; gates da candidata no GitHub Actions. Handoff F1 para RLS/concorrência transacional e gates globais. Preservar Windows R2.1, contratos comerciais, LPs e conectores desativados. Não publicar nem integrar à main.
+
+
+
+## OTI-FILA-ZERO-F1-R4-20261205 — consolidação isolada
+- Conciliados deltas R3 das quatro frentes, com parents explícitos e resolução de Serviços preservando busca, filtros, CatalogPhoto e CLS. Restaurado contrato de persistência de aquisição R2, testes focais antes da suíte completa; sem mudança dos testes existentes.
+- Matriz histórica atualizada no relatório F1 R3 (mesmo inventário, sem dupla contagem); nenhum fechamento antes da main. Supabase remoto permanece fail-closed até configuração autorizada. Candidato em HOLD/draft, sujeito a homologação consolidada. Sem publicação ou migration em produção.

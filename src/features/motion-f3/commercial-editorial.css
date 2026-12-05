@@ -117,3 +117,17 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Keep the previously unavailable controls in their natural grid before
+   hydration. Do not override the layered Tailwind [hidden] reset; this
+   explicit pending state reserves geometry while native controls are disabled.
+   Without scripting, the optional control block remains absent as before. */
+.f3-servicos [data-oti-catalog] .oti-catalog__controls[data-catalog-pending] {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .f3-servicos [data-oti-catalog] .oti-catalog__controls[data-catalog-pending] {
+    display: none;
+  }
+}

@@ -1,13 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 const qa = "/?utm_source=qa-fila-zero&utm_medium=test";
-const relato =
-  "Meu notebook liga normalmente. Preciso instalar um programa há poucos dias. " +
-  "É para mim em casa. Estou em Curitiba, PR. Preciso esta semana.";
+const relatos = [
+  { name: "relato completo", text: "Meu notebook liga normalmente. Preciso instalar um programa há poucos dias. É para mim em casa. Estou em Curitiba, PR. Preciso esta semana." },
+  { name: "R3 relato informal com erro de digitação", text: "Meu notbook liga normalmente. Preciso de configuração de programa há poucos dias. É pra mim em casa. Estou em Curitiba, PR. Preciso esta semana." },
+];
 
 test.describe("Fila Zero: continuidade da entrada Home", () => {
-  for (const width of [390, 768, 1440]) {
-    test(`relato completo, teclado e modal único em ${width}px`, async ({ page, context }) => {
+  for (const { name, text: relato } of relatos) for (const width of [390, 768, 1440]) {
+    test(`${name}, teclado e modal único em ${width}px`, async ({ page, context }) => {
       // Never send a real lead, analytics event or WhatsApp request.
       await context.route(/^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/, (route) => route.abort());
       await page.addInitScript(() => {
@@ -49,6 +50,12 @@ test.describe("Fila Zero: continuidade da entrada Home", () => {
       await expect.poll(() => page.evaluate(() =>
         (window as Window & { __qaWhatsApp?: string[] }).__qaWhatsApp?.some((href) => /^https:\/\/wa\.me\//.test(href)),
       )).toBe(true);
+      const urls = await page.evaluate(() => (window as Window & { __qaWhatsApp?: string[] }).__qaWhatsApp ?? []);
+      expect(urls).toHaveLength(1);
+      const message = new URL(urls[0]).searchParams.get("text") ?? "";
+      expect(message).toContain("Cliente QA");
+      expect(message).toMatch(/Curitiba/i);
+      expect(message).toMatch(/programa/i);
     });
   }
 
