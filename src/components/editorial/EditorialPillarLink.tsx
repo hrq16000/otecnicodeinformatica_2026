@@ -28,6 +28,13 @@ const EDITORIAL_PILLARS: Record<string, EditorialPillar> = {
   "como-fazer-backup-na-nuvem": { to: "/seguranca-dos-dados", label: "Segurança dos dados" },
   "como-instalar-ubuntu-do-zero": { to: "/guia-tecnico-informatica", label: "Guia do técnico de informática" },
   "como-gerenciar-pacotes-apt-dnf-linux": { to: "/blog/comandos-linux-essenciais-iniciantes", label: "Comandos Linux para iniciantes" },
+  "windows-11-vale-a-pena-atualizar": { to: "/guia-tecnico-informatica", label: "Guia técnico de informática" },
+  "como-configurar-cron-jobs-linux": { to: "/guia-tecnico-informatica", label: "Guia técnico de informática" },
+  "como-configurar-rede-linux-netplan": { to: "/guia-tecnico-informatica", label: "Guia técnico de informática" },
+  "como-usar-systemd-linux": { to: "/guia-tecnico-informatica", label: "Guia técnico de informática" },
+  "como-monitorar-servidor-linux": { to: "/guia-tecnico-informatica", label: "Guia técnico de informática" },
+  "como-instalar-postgresql-linux": { to: "/guia-tecnico-informatica", label: "Guia técnico de informática" },
+  "como-usar-docker-linux-guia-completo": { to: "/guia-tecnico-informatica", label: "Guia técnico de informática" },
 };
 
 export function EditorialPillarLink({ slug }: { slug: string }) {

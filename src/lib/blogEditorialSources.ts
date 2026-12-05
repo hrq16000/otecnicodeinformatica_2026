@@ -112,6 +112,43 @@ export const ALLOWED_SOURCE_HOSTS = [
 // FONTES CONSULTADAS (URLs confirmadas em 2026-07-12).
 // ─────────────────────────────────────────────────────────────
 export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
+  "r4-ms-disk-init": {
+    id: "r4-ms-disk-init",
+    title: "Inicializar discos novos no Windows",
+    publisher: "Microsoft",
+    url: "https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/storage/disk-management/initialize-new-disks.md",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Inicializar é destinado à unidade nova sem dados; mídia já utilizada deve ser preservada antes da escrita."],
+  },
+  "r4-ms-drive-letter": {
+    id: "r4-ms-drive-letter",
+    title: "Alterar ou atribuir uma letra de unidade",
+    publisher: "Microsoft",
+    url: "https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/storage/disk-management/change-a-drive-letter.md",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Não trocar letras de unidades que contêm Windows ou aplicações; atribuição exige um volume apropriado."],
+  },
+  "r4-linux-hwmon": {
+    id: "r4-linux-hwmon",
+    title: "Interface sysfs do subsistema hwmon",
+    publisher: "Linux kernel",
+    url: "https://github.com/torvalds/linux/blob/master/Documentation/hwmon/sysfs-interface.rst",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Sensores e limites são representados por canais distintos; identificar o sensor antes de interpretar a leitura."],
+  },
+  "r4-linux-thermal": {
+    id: "r4-linux-thermal",
+    title: "Interface térmica do kernel Linux",
+    publisher: "Linux kernel",
+    url: "https://github.com/torvalds/linux/blob/master/Documentation/driver-api/thermal/sysfs-api.rst",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Zonas térmicas e pontos de atuação são distintos; temperatura em contexto não implica limite universal."],
+  },
+
   "r3-cronie-crontab": {
     id: "r3-cronie-crontab",
     title: "Cronie — crontab(5)",
@@ -2841,13 +2878,12 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
 
   "ssd-nvme-nao-aparece-no-gerenciador-de-discos": {
     slug: "ssd-nvme-nao-aparece-no-gerenciador-de-discos",
-    sources: [],
+    sources: ["r4-ms-disk-init", "r4-ms-drive-letter"],
     technicalReview: "reviewed",
     factChecked: true,
-    factCheckedAt: "2026-08-26",
-    stableKnowledge: true,
+    factCheckedAt: "2026-12-05",
     notes:
-      "Revisão concluída (Onda 10C, Lote 3): estados reais do Gerenciamento de Disco (não inicializado, não alocado, sem letra, RAW, off-line), escolha entre GPT e MBR, modos do slot M.2 e alerta de que formatar destrói dados recuperáveis. Sem marca comercial e sem promessa. Conhecimento técnico estável — sem fonte visível.",
+      "Revisão concluída (Onda 10C, Lote 3): estados reais do Gerenciamento de Disco (não inicializado, não alocado, sem letra, RAW, off-line), escolha entre GPT e MBR, modos do slot M.2 e alerta de que formatar destrói dados recuperáveis. Sem marca comercial e sem promessa. Complemento R4 com consulta de documentação oficial; preservadas as verificações anteriores.",
   },
   "disco-com-setores-defeituosos-smart-o-que-fazer": {
     slug: "disco-com-setores-defeituosos-smart-o-que-fazer",
@@ -3045,13 +3081,12 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
   },
   "como-monitorar-temperatura-do-computador": {
     slug: "como-monitorar-temperatura-do-computador",
-    sources: [],
+    sources: ["r4-linux-hwmon", "r4-linux-thermal"],
     technicalReview: "reviewed",
     factChecked: true,
-    factCheckedAt: "2026-09-03",
-    stableKnowledge: true,
+    factCheckedAt: "2026-12-05",
     notes:
-      "Revisão concluída (Onda 11D): método de medição em repouso e sob carga com registro da temperatura ambiente, leitura de redução de frequência por calor, causas físicas mais frequentes e proibição de desativar proteção térmica. Sem número absoluto apresentado como limite universal. Conhecimento técnico estável — sem fonte visível.",
+      "Revisão concluída (Onda 11D): método de medição em repouso e sob carga com registro da temperatura ambiente, leitura de redução de frequência por calor, causas físicas mais frequentes e proibição de desativar proteção térmica. Sem número absoluto apresentado como limite universal. Complemento R4 com consulta de documentação oficial; preservadas as verificações anteriores.",
   },
   "pendrive-somente-leitura-protegido-contra-gravacao": {
     slug: "pendrive-somente-leitura-protegido-contra-gravacao",

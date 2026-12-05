@@ -1,13 +1,13 @@
-name: OTI R5 — conciliação focal isolada
+name: OTI R5 — prova focal editorial e SSR
 on:
   push:
     branches: [integration/oti-fila-zero-r5-focal-20261205]
 permissions:
   contents: read
 jobs:
-  focal:
+  editorial:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -16,25 +16,29 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
       - run: npm ci --no-audit --no-fund
-      - name: TypeScript
-        run: npx --no-install tsc --noEmit
-      - name: Sobreposições de conversão, aquisição, widgets, catálogo e administração
+      - name: Formatar espelho de onda com Prettier oficial
         run: |
-          npx --no-install vitest run --project unit src/lib/funnelSubmission.test.ts src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts src/lib/funnel/entryBusinessContract.test.ts src/lib/funnel/routePresetHint.test.ts src/components/home/HomeWidgets.test.tsx src/components/home/HeroPhotoScene.test.tsx src/lib/os/orderMutationReceipt.test.ts src/lib/partners-import-review.r4.test.ts src/lib/seoJourney.r4.test.ts src/__tests__/diagnostico360-r4.test.ts
-          npx --no-install vitest run --project integration src/components/WhatsAppFunnel.integration.test.tsx src/components/home/DiagnosticoIa.integration.test.tsx src/components/home/HomeConversationHandoff.integration.test.tsx src/components/admin/OrdensServicoPanel.integration.test.tsx
-      - name: PWA privado e recuperação do Worker
-        run: |
-          npx --no-install vitest run --project scripts scripts/__tests__/pwa-privacy.test.mjs
-          node --test scripts/cloudflare-worker-release.test.mjs scripts/run-ci-gates.test.mjs
-      - name: Detectar formatação do JS e parsear laudo HTML (mesmas ferramentas do Quality CI)
-        run: |
+          npx --no-install prettier --write scripts/lib/editorial-wave.mjs
+          npx --no-install prettier --check scripts/lib/editorial-wave.mjs
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
-          import { parse } from "parse5";
-          const path = "public/diagnostico360/v2/laudo.html";
-          const errors = [];
-          parse(readFileSync(path,"utf8"), {onParseError: error => errors.push(error)});
-          if (errors.length) throw new Error(JSON.stringify(errors));
-          console.log("PASS: laudo HTML parse");
+          import { createHash } from "node:crypto";
+          const file = readFileSync("scripts/lib/editorial-wave.mjs");
+          const base64 = file.toString("base64");
+          console.log("EDITORIAL_FORMAT_SHA256:" + createHash("sha256").update(file).digest("hex"));
+          for (let i = 0; i < base64.length; i += 2000) console.log("EDITORIAL_FORMAT_PART:" + base64.slice(i, i + 2000));
           NODE
+      - name: Validar aprovação, parser e links SSR
+        run: |
+          npx --no-install tsc --noEmit
+          npx --no-install vitest run --project unit src/__tests__/editorial-r4-qualification.test.ts src/__tests__/editorial-r5-ssr.test.tsx src/lib/__tests__/windows11Migration.test.tsx
+          npm run check:editorial-governance
+      - name: Build e governança oficial pós-build com SSR local
+        run: |
+          npm run build
+          node scripts/with-ssr-server.mjs npm run snapshot:dist
+          npm run check:editorial-governance:dist
