@@ -308,14 +308,17 @@ for (const width of [390, 1440]) {
     let cta: ReturnType<typeof page.getByRole>;
     if (width >= 1024) {
       const navigation = page.getByRole("navigation", { name: "Navegação principal", exact: true });
-      const explore = navigation.getByRole("button", { name: "Explorar", exact: true });
-      await explore.focus();
+      const problems = navigation.getByRole("button", { name: "Problemas", exact: true });
+      // The global hydration marker does not prove the local menu committed.
+      await expect(problems).toBeEnabled();
+      await problems.focus();
       await page.keyboard.press("Enter");
-      cta = navigation.getByRole("region", { name: "Explorar", exact: true }).getByRole("link", { name: "Fazer triagem", exact: true });
+      await expect(problems).toHaveAttribute("aria-expanded", "true");
+      cta = navigation.getByRole("region", { name: "Problemas", exact: true }).getByRole("link", { name: "Fazer triagem", exact: true });
     } else {
       await page.locator('button[aria-controls="site-menu"]').click();
       const menu = page.locator("#site-menu");
-      await menu.locator("summary").filter({ hasText: /^Guias — explorar$/ }).click();
+      await menu.locator("summary").filter({ hasText: /^Meu problema — explorar$/ }).click();
       cta = menu.getByRole("link", { name: "Fazer triagem", exact: true });
     }
     await expect(cta).toHaveAttribute("href", "/#diagnostico-ia");
