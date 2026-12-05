@@ -118,7 +118,6 @@
   }
 }
 
-
 /* Preserve the existing no-JS/disabled catalogue contract. In a scripting
    browser the initial, already-hidden controls reserve their final grid
    geometry; hydration only makes them interactive, never inserts a row.
