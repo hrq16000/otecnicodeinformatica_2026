@@ -468,153 +468,45 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     ),
   },
   "como-configurar-servidor-web-apache-nginx-linux": {
-    title: "Como Configurar Servidor Web Apache e Nginx no Linux: Guia Completo",
-    excerpt: "Passo a passo para instalar e configurar Apache e Nginx no Ubuntu/Debian e CentOS/Fedora.",
+    title: "Apache e Nginx no Linux: configurar sites, testar portas e recarregar com segurança",
+    excerpt: "Prepare um servidor web em laboratório, identifique a porta, valide hosts virtuais e faça rollback sem expor serviços desnecessários.",
     date: "2026-04-13",
-    readTime: "15 min",
+    readTime: "9 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Hospedar sites e aplicações web no Linux é uma das tarefas mais comuns para administradores de sistemas. Neste guia, cobrimos <strong>Apache e Nginx</strong> — os dois servidores web mais usados no mundo — com instalação, configuração, virtual hosts, SSL e otimização de performance.</p>
+        <p className="lead">Apache HTTP Server e Nginx podem receber requisições HTTP, entregar arquivos estáticos e encaminhar pedidos para aplicações. Não existe um vencedor universal de desempenho: a escolha depende do aplicativo, da forma de executar código dinâmico, dos módulos, da operação e das medições. Para começar, use apenas um servidor HTTP em uma máquina virtual descartável, com rede isolada e sem encaminhamento de portas do roteador. O objetivo deste roteiro é chegar a uma resposta local previsível e conseguir voltar à configuração anterior.</p>
 
-        <h2>Apache vs Nginx: Qual Escolher?</h2>
-        <p>Ambos são excelentes, mas têm perfis diferentes:</p>
-        <ul>
-          <li><strong>Apache:</strong> Mais antigo, altamente configurável via .htaccess, ideal para hospedagem compartilhada e aplicações PHP tradicionais (WordPress, Laravel)</li>
-          <li><strong>Nginx:</strong> Mais leve, orientado a eventos, excelente como proxy reverso e para servir conteúdo estático. Usado por Netflix, Cloudflare e WordPress.com</li>
-          <li><strong>Recomendação:</strong> para sites PHP simples, Apache. Para alta performance e proxy reverso, Nginx. Para o melhor dos dois mundos, Nginx como proxy + Apache como backend</li>
-        </ul>
+        <h2>Identifique o ambiente e a autoridade</h2>
+        <p>Verifique a distribuição e a versão, o gerenciador de serviços e quem administra a máquina. Antes de instalar, examine serviços já ativos e portas em escuta com ss -ltn. Se houver uma aplicação nas portas 80 ou 443, não encerre o processo sem identificar sua função. Em uma VM Ubuntu de laboratório, o pacote apache2 pode ser instalado com APT; o pacote nginx corresponde à alternativa. Não instale ambos para iniciar o teste. Consulte os repositórios oficiais da versão escolhida e leia a lista de alterações antes de confirmar a instalação. A instalação pode iniciar um serviço automaticamente.</p>
 
-        <h2>Instalando Apache no Ubuntu/Debian</h2>
-        <pre><code>{`sudo apt update
-sudo apt install apache2 -y
-sudo systemctl enable apache2
-sudo systemctl start apache2
+        <h2>Primeira resposta HTTP local</h2>
+        <p>No caso do Apache, use systemctl status apache2; no caso de Nginx, systemctl status nginx. Confirme a porta real e faça uma requisição com curl -i http://127.0.0.1/ na própria máquina. Um código HTTP é uma evidência de que algo respondeu, não prova de que é o site desejado. Compare o corpo da resposta com um arquivo de teste que você mesmo criou. Se a porta não estiver em escuta, consulte o journal da unidade antes de reiniciar. Não libere firewall para diagnosticar uma resposta que ainda não funciona localmente.</p>
 
-# Verificar status
-sudo systemctl status apache2
+        <h2>Separe os arquivos publicados</h2>
+        <p>No Ubuntu, o Apache mantém a configuração central em apache2.conf e inclui arquivos de sites. A estrutura exata depende do pacote; para Nginx, confira a configuração efetiva e seus includes no ambiente instalado. Não deixe arquivos de configuração de banco, chaves privadas, backups ou repositórios Git sob a raiz publicada. O usuário que atende HTTP deve ter somente o acesso que necessita. Use uma pasta de laboratório contendo apenas um HTML simples e sem dados reais; mantenha os arquivos editáveis por uma conta de implantação autorizada, não legíveis ou graváveis indiscriminadamente.</p>
 
-# Testar no navegador: http://IP-DO-SERVIDOR
-# Deve aparecer a página padrão do Apache`}</code></pre>
+        <h2>Hosts virtuais e nome do site</h2>
+        <p>Se dois domínios apontam para uma máquina, cada requisição deve chegar ao bloco de site correspondente. Apache usa VirtualHost e ServerName; Nginx usa server e server_name. Um host padrão pode responder quando o nome solicitado não coincide. Teste com curl -i -H 'Host: laboratorio.example' http://127.0.0.1/ antes de qualquer mudança pública no DNS. O nome reservado do exemplo serve apenas para a prova local. Não use o cabeçalho Host como autenticação; ele é fornecido pelo cliente. Examine o resultado para um nome esperado e outro desconhecido.</p>
 
-        <h2>Configurando Virtual Hosts no Apache</h2>
-        <p>Virtual Hosts permitem hospedar múltiplos sites no mesmo servidor:</p>
-        <pre><code>{`# Criar diretório do site
-sudo mkdir -p /var/www/meusite.com.br/html
-sudo chown -R $USER:$USER /var/www/meusite.com.br
+        <h2>Validação antes do recarregamento</h2>
+        <p>Guarde uma cópia autorizada da configuração anterior fora da raiz pública, anote a alteração e teste a sintaxe. Para Apache, apachectl configtest e apachectl -S ajudam a conferir respectivamente a configuração lida e a associação dos hosts. Para Nginx, nginx -t verifica a sintaxe e tenta abrir os arquivos referenciados. Execute com os privilégios estritamente necessários. Não aplique configuração reprovada; compare a linha indicada com a versão anterior. Após um teste aprovado, systemctl reload da unidade adequada pode aplicar a mudança quando suportado. Confira o estado, os logs e a requisição local novamente. Se a resposta regredir, restaure a configuração anterior, valide e recarregue de novo.</p>
 
-# Criar arquivo de configuração
-sudo nano /etc/apache2/sites-available/meusite.com.br.conf`}</code></pre>
-        <pre><code>{`<VirtualHost *:80>
-    ServerName meusite.com.br
-    ServerAlias www.meusite.com.br
-    DocumentRoot /var/www/meusite.com.br/html
-    ErrorLog \${APACHE_LOG_DIR}/meusite-error.log
-    CustomLog \${APACHE_LOG_DIR}/meusite-access.log combined
-    
-    <Directory /var/www/meusite.com.br/html>
-        AllowOverride All
-        Require all granted
-    </Directory>
-</VirtualHost>`}</code></pre>
-        <pre><code>{`# Ativar o site e desativar o padrão
-sudo a2ensite meusite.com.br.conf
-sudo a2dissite 000-default.conf
-sudo a2enmod rewrite
-sudo systemctl reload apache2`}</code></pre>
+        <h2>Proxy reverso e HTTPS não são apenas uma porta</h2>
+        <p>Quando existe um backend, prefira uma conexão privada ou local documentada; somente a camada frontal precisa receber tráfego público. A aplicação deve conhecer sua URL externa e confiar em cabeçalhos de proxy apenas de intermediários autorizados. Não publique a porta administrativa ou de banco de dados. TLS requer certificado válido para o nome, cadeia correta, proteção da chave privada e renovação monitorada. Antes de redirecionar todas as requisições, teste a resposta HTTPS e o comportamento da aplicação. Esses cuidados não substituem autenticação, autorização nem correções da aplicação. Não use certificados autoassinados como solução transparente para usuários externos.</p>
 
-        <h2>Instalando Nginx no Ubuntu/Debian</h2>
-        <pre><code>{`sudo apt update
-sudo apt install nginx -y
-sudo systemctl enable nginx
-sudo systemctl start nginx
+        <h2>Critérios de parada e acompanhamento</h2>
+        <p>Interrompa se a porta estiver ocupada por serviço desconhecido, se não houver acesso alternativo ao host remoto, se o teste de configuração falhar ou se a mudança afetar clientes sem janela aprovada. Registre códigos HTTP, horário, nome testado e alterações, sem guardar credenciais. Não altere permissões para 777 nem desative proteção de rede para resolver sintomas. Compare tempos de resposta e erros sob uma carga conhecida antes de propor cache ou novos processos. O roteiro não configura alta disponibilidade, renovação automatizada nem segurança de uma aplicação real; esses pontos exigem desenho próprio. Em uma máquina que já trabalha, teste uma cópia da configuração primeiro.</p>
 
-# Verificar: http://IP-DO-SERVIDOR
-# Página "Welcome to nginx!" deve aparecer`}</code></pre>
-
-        <h2>Configurando Server Blocks no Nginx</h2>
-        <pre><code>{`sudo mkdir -p /var/www/meusite.com.br/html
-sudo nano /etc/nginx/sites-available/meusite.com.br`}</code></pre>
-        <pre><code>{`server {
-    listen 80;
-    server_name meusite.com.br www.meusite.com.br;
-    root /var/www/meusite.com.br/html;
-    index index.html index.php;
-
-    location / {
-        try_files $uri $uri/ =404;
-    }
-
-    # Para PHP (com php-fpm)
-    location ~ \\.php$ {
-        include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
-    }
-
-    # Bloquear acesso a .htaccess
-    location ~ /\\.ht {
-        deny all;
-    }
-}`}</code></pre>
-        <pre><code>{`sudo ln -s /etc/nginx/sites-available/meusite.com.br /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo systemctl reload nginx`}</code></pre>
-
-        <h2>SSL Gratuito com Let's Encrypt</h2>
-        <pre><code>{`# Instalar Certbot
-sudo apt install certbot python3-certbot-apache -y  # Para Apache
-sudo apt install certbot python3-certbot-nginx -y   # Para Nginx
-
-# Gerar certificado
-sudo certbot --apache -d meusite.com.br -d www.meusite.com.br
-# ou
-sudo certbot --nginx -d meusite.com.br -d www.meusite.com.br
-
-# Renovação automática (já configurada via cron/timer)
-sudo certbot renew --dry-run`}</code></pre>
-
-        <h2>Nginx como Proxy Reverso (Node.js, Python, etc.)</h2>
-        <pre><code>{`server {
-    listen 80;
-    server_name app.meusite.com.br;
-
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_cache_bypass $http_upgrade;
-    }
-}`}</code></pre>
-
-        <h2>Otimização de Performance</h2>
-        <ul>
-          <li><strong>Gzip:</strong> comprima respostas para reduzir tráfego em 60-80%</li>
-          <li><strong>Cache de arquivos estáticos:</strong> configure headers Expires e Cache-Control</li>
-          <li><strong>Worker processes (Nginx):</strong> ajuste para o número de cores da CPU</li>
-          <li><strong>KeepAlive:</strong> mantenha conexões abertas para múltiplas requisições</li>
-          <li><strong>HTTP/2:</strong> ative para multiplexação e melhor performance</li>
-        </ul>
-
-        <h2>Segurança Essencial</h2>
-        <ul>
-          <li>Desabilite listagem de diretórios (<code>Options -Indexes</code> no Apache)</li>
-          <li>Oculte a versão do servidor (<code>ServerTokens Prod</code> / <code>server_tokens off</code>)</li>
-          <li>Configure headers de segurança: X-Frame-Options, X-Content-Type-Options, CSP</li>
-          <li>Use fail2ban para proteger contra brute-force</li>
-          <li>Mantenha tudo atualizado: <code>sudo apt update && sudo apt upgrade</code></li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Precisa Configurar um Servidor Web?</h3>
-          <p className="text-muted-foreground mb-0">Configuramos servidores Apache e Nginx para empresas em Curitiba e região. Desde a instalação até SSL, proxy reverso e otimização de performance.</p>
-        </div>
+        <h2>Como decidir o próximo passo</h2>
+        <p>Se a resposta local funciona mas outra máquina não alcança o serviço, examine rota, firewall e interface de escuta separadamente. Se o site estático funciona mas a aplicação falha, acompanhe logs do backend e a conexão entre as camadas. Se um nome mostra outro site, examine mapeamento de hosts antes de mexer no DNS. Se precisar de Apache com PHP e MySQL, avance para um laboratório LAMP, sem adicionar componentes que não sejam necessários.</p>
+        <h2>Continue o estudo</h2>
+        <p>Consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>, o roteiro de <Link to="/blog/como-usar-systemd-linux" className="text-accent">Diagnóstico de serviços systemd</Link> e as orientações sobre <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link>.</p>
+        <EditorialReferences slug="como-configurar-servidor-web-apache-nginx-linux" />
       </>
     ),
   },
+
   "como-usar-docker-linux-guia-completo": {
     title: "Docker no Linux: instalação, persistência e rede com segurança",
     excerpt: "Aprenda a preparar um ambiente de laboratório, separar dados de contêineres e verificar portas antes de qualquer implantação.",
@@ -4148,82 +4040,41 @@ sudo certbot renew --dry-run`}</code></pre>
   },
 
   "como-instalar-linux-dual-boot-windows": {
-    title: "Como Instalar Linux em Dual Boot com Windows: Procedimento Seguro",
-    excerpt: "Ubuntu, Mint ou Fedora ao lado do Windows sem perder dados. Procedimento passo a passo.",
+    title: "Dual boot Ubuntu e Windows: planejar instalação sem arriscar os dados",
+    excerpt: "Confira backup, criptografia, modo de boot e espaço antes de instalar Ubuntu ao lado do Windows; saiba quando interromper.",
     date: "2026-04-08",
-    readTime: "10 min",
+    readTime: "9 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">Dual boot permite ter <strong>Windows e Linux no mesmo computador</strong>, escolhendo qual sistema usar a cada inicialização. É ideal para quem quer experimentar Linux sem abandonar o Windows. O procedimento exige cuidado para não perder dados.</p>
+        <p className="lead">Dual boot mantém dois sistemas instalados e permite escolher qual usar ao ligar a máquina. É útil quando se necessita testar Linux diretamente no equipamento ou utilizar recursos que uma VM não reproduz de forma adequada. Para aprender terminal ou experimentar Ubuntu, uma máquina virtual ou sessão de teste pelo USB pode ser suficiente e evita mexer nas partições de trabalho. Este roteiro trata da coexistência com Windows existente, não de apagar o disco nem de converter o modo de inicialização. Não há garantia de preservação dos dados em operações de particionamento.</p>
 
-        <h2>Pré-Requisitos</h2>
-        <ul>
-          <li><strong>Backup completo dos dados importantes</strong> (essencial!)</li>
-          <li>Pen drive de 8 GB ou mais</li>
-          <li>Pelo menos 50 GB de espaço livre no disco</li>
-          <li>Distribuição Linux escolhida (Ubuntu, Linux Mint, Fedora)</li>
-          <li>Software para criar USB bootável: <strong>Rufus</strong> (Windows) ou <strong>Balena Etcher</strong></li>
-        </ul>
+        <h2>Prepare uma cópia e um plano de retorno</h2>
+        <p>Faça uma cópia independente dos documentos e dados de aplicação para outra mídia ou conta protegida. Abra arquivos representativos a partir da cópia, confirme que consegue entrar na conta e que o destino não depende do disco que será alterado. Identifique também como iniciar uma mídia de recuperação e restaurar a instalação original, caso necessário. Arquivos sincronizados podem não abranger tudo. Registre o layout das partições e o modelo e capacidade dos discos. Se for equipamento corporativo, obtenha autorização da pessoa responsável; políticas de gerenciamento, criptografia e segurança podem impedir a instalação adicional.</p>
 
-        <h2>Passo 1: Escolha a Distribuição</h2>
-        <ul>
-          <li><strong>Ubuntu:</strong> Mais popular, maior comunidade, ideal para iniciantes</li>
-          <li><strong>Linux Mint:</strong> Interface similar ao Windows, muito amigável</li>
-          <li><strong>Fedora:</strong> Mais atual, bom para desenvolvedores</li>
-          <li><strong>Pop!_OS:</strong> Excelente para hardware NVIDIA</li>
-        </ul>
+        <h2>Criptografia e firmware antes do instalador</h2>
+        <p>No Windows, verifique se há BitLocker ou criptografia do dispositivo e confirme que a chave de recuperação está acessível fora da máquina. A documentação específica do Ubuntu 24.04 explica que a instalação ao lado de uma partição Windows criptografada pode ser bloqueada; outras versões podem lidar com cenários diferentes. Consulte a documentação da versão exata do instalador e não suponha que a advertência pode ser ignorada. Se o instalador não puder mapear o disco com segurança, não force particionamento. Um disco independente pode ser uma alternativa, mas ainda exige identificar corretamente o destino. Não desative Secure Boot como solução genérica nem mude o modo do controlador de armazenamento por tentativa.</p>
 
-        <h2>Passo 2: Criar Espaço no Disco</h2>
-        <p>No Windows, abra <strong>Gerenciamento de Disco</strong> (diskmgmt.msc):</p>
-        <ol>
-          <li>Clique com botão direito na partição do Windows (geralmente C:)</li>
-          <li>Selecione "Diminuir Volume"</li>
-          <li>Insira o tamanho a reduzir (mínimo 50.000 MB = 50 GB)</li>
-          <li>O espaço ficará como "Não Alocado" — deixe assim</li>
-        </ol>
+        <h2>Espaço livre não é igual a espaço não alocado</h2>
+        <p>Arquivos podem deixar espaço livre dentro da partição Windows, mas a instalação adicional geralmente necessita de área própria. O tamanho adequado depende da versão, programas, dados, atualizações e capacidade real do disco. Não aplique um número mínimo universal. Use o Gerenciamento de Disco para identificar a partição de sistema e a possibilidade de redução. A Microsoft documenta que certos arquivos não podem ser movidos automaticamente, limitando a redução. Não exclua partições EFI ou de recuperação para conseguir espaço. Se a redução não é possível com segurança, pare e considere disco separado ou VM. Não force a ferramenta nem use comandos de limpeza do disco.</p>
 
-        <h2>Passo 3: Criar USB Bootável</h2>
-        <ol>
-          <li>Baixe a ISO da distribuição escolhida (site oficial)</li>
-          <li>Abra o Rufus, selecione o pen drive e a ISO</li>
-          <li>Esquema de partição: <strong>GPT</strong> (para UEFI)</li>
-          <li>Clique em Iniciar e aguarde</li>
-        </ol>
+        <h2>Mídia de instalação e sessão de teste</h2>
+        <p>Baixe a imagem do Ubuntu de origem oficial e siga a instrução de criação de USB para a versão escolhida. A criação da mídia pode apagar o pendrive; confirme identidade e capacidade antes de gravar, desconectando destinos desnecessários. Compare a integridade da imagem quando a distribuição fornecer a verificação correspondente. Use a seleção temporária de boot do firmware, sem alterar configurações permanentes em sequência. Experimente a sessão ao vivo e verifique teclado, vídeo, rede e reconhecimento do armazenamento, sem iniciar a instalação. Se o sistema não reconhece o disco ou pede mudança de modo de armazenamento, interrompa e consulte a documentação do equipamento e do instalador.</p>
 
-        <h2>Passo 4: Desativar Fast Startup e Secure Boot</h2>
-        <ul>
-          <li><strong>Fast Startup:</strong> Painel de Controle → Opções de Energia → "Alterar o que os botões de energia fazem" → Desmarque "Ligar inicialização rápida"</li>
-          <li><strong>Secure Boot:</strong> Desative na BIOS (pode ser reativado depois em algumas distros)</li>
-          <li><strong>BitLocker:</strong> Se ativo, suspenda antes de mexer nas partições</li>
-        </ul>
+        <h2>Escolha de instalação e revisão final</h2>
+        <p>Ao chegar à escolha de armazenamento, confirme que a opção corresponde a instalar ao lado do sistema existente, quando oferecida e suportada. A opção de apagar disco não serve para coexistência. Não confunda discos de capacidade semelhante; compare os identificadores disponíveis com o inventário anotado. Revise as alterações propostas antes de confirmar qualquer escrita. Se o instalador não reconhece o Windows, mostra um esquema inesperado ou exige decisão de partição manual que você não compreende, cancele. Não se baseie apenas em capturas de outra versão da interface. A configuração de criptografia pode exigir decisões adicionais e chaves próprias; não compartilhe essas chaves em mensagens ou imagens.</p>
 
-        <h2>Passo 5: Boot pelo Pen Drive</h2>
-        <p>Reinicie e entre no menu de boot (geralmente F12, F8 ou ESC). Selecione o pen drive USB UEFI.</p>
+        <h2>Valide ambos os sistemas depois da instalação</h2>
+        <p>Ao terminar, use a opção de inicialização oferecida e confira se Ubuntu e Windows iniciam separadamente. Verifique arquivos importantes a partir de cada sistema sem editar partições do outro durante o diagnóstico. Confirme se as proteções previstas estão ativas, se a criptografia está no estado autorizado e se as chaves continuam acessíveis. Não considere apenas a aparição do menu de inicialização como prova de sucesso. Se o Windows pedir a chave de recuperação, siga o procedimento legítimo de recuperação da conta; não tente contornar a criptografia. Se uma entrada não inicia, preserve as partições e levante o estado antes de qualquer reparo de boot.</p>
 
-        <h2>Passo 6: Instalação do Linux</h2>
-        <ol>
-          <li>Escolha "Instalar ao lado do Windows" (opção mais segura)</li>
-          <li>O instalador reconhece o espaço não alocado automaticamente</li>
-          <li>Se preferir particionamento manual: crie partição <strong>EXT4</strong> para / (raiz) e opcionalmente uma partição <strong>swap</strong> (igual à RAM)</li>
-          <li>Selecione o bootloader no disco principal (sda ou nvme0n1)</li>
-          <li>Prossiga com a instalação normalmente</li>
-        </ol>
+        <h2>Quando parar</h2>
+        <p>Pare se houver falha de leitura, disco desaparecendo, corrupção de partições, ausência de backup restaurável, chave desconhecida ou ordem de discos ambígua. Não use comandos encontrados em fóruns para recriar tabelas de partição ou formatar volumes desconhecidos. Se os dados são críticos e não há cópia, o objetivo deixa de ser instalar Linux e passa a ser preservar dados. Para desfazer um dual boot, planeje a recuperação do carregador do sistema que ficará e apenas depois as partições autorizadas; este guia não ensina remoção cega. Uma VM continua sendo opção quando não há condições seguras de coexistência.</p>
 
-        <h2>Passo 7: GRUB (Menu de Boot)</h2>
-        <p>Após reiniciar, o <strong>GRUB</strong> aparecerá oferecendo a escolha entre Linux e Windows. Se o GRUB não aparecer, entre na BIOS e altere a ordem de boot para o Linux primeiro.</p>
-
-        <h2>Problemas Comuns</h2>
-        <ul>
-          <li><strong>Windows não aparece no GRUB:</strong> Execute <code>sudo update-grub</code> no Linux</li>
-          <li><strong>Horário errado alternando entre sistemas:</strong> No Linux, execute <code>timedatectl set-local-rtc 1</code></li>
-          <li><strong>Wi-Fi não funciona no Linux:</strong> Alguns chips Realtek e Broadcom precisam de drivers adicionais</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Instalação de Linux em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Instalamos e configuramos Linux (Ubuntu, Mint, Fedora) em dual boot com Windows, com drivers e aplicativos. Atendimento em domicílio.</p>
-        </div>
+        <h2>Perguntas frequentes na decisão</h2>
+        <p>Preciso desligar Secure Boot? Não como passo padrão; confirme compatibilidade do sistema e preserve a proteção. Posso instalar com BitLocker? Depende da versão, disposição do disco e suporte do instalador; a advertência não deve ser ignorada. Tenho espaço livre, posso usar tudo? Não: reserve capacidade para as duas instalações, atualizações e dados. O que fazer se um dos sistemas não iniciar? Preserve o disco, registre o sintoma e use o plano de recuperação em vez de formatar.</p>
+        <h2>Continue o estudo</h2>
+        <p>Consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>, o roteiro de <Link to="/blog/como-instalar-ubuntu-do-zero" className="text-accent">Instalação de Ubuntu</Link> e as orientações sobre <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">proteção de arquivos</Link>.</p>
+        <EditorialReferences slug="como-instalar-linux-dual-boot-windows" />
       </>
     ),
   },
@@ -6078,121 +5929,40 @@ Ideal: 1000VA / 600W (para crescimento)`}</code></pre>
   },
 
   "como-criar-script-bash-iniciantes": {
-    title: "Como Criar Scripts Bash no Linux: Guia Para Iniciantes e Técnicos",
-    excerpt: "Variáveis, loops, condicionais e funções em Bash — automatize tarefas repetitivas no servidor ou desktop.",
+    title: "Scripts Bash para iniciantes: argumentos, testes e automação segura no Linux",
+    excerpt: "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "9 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Criar Scripts Bash no Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">Um script Bash é um arquivo de instruções interpretadas pelo shell. É útil quando uma verificação precisa ser repetida da mesma maneira, inclusive por outra pessoa. Neste laboratório vamos listar arquivos legíveis em uma pasta informada pelo operador. Não vamos apagar, mover ou alterar arquivos, instalar pacotes ou executar como administrador. O resultado deve ser interpretável mesmo quando o caminho contém espaços ou a pasta está vazia. Antes de automatizar, execute os comandos separadamente e entenda o resultado de cada um.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
+        <h2>Crie um laboratório separado</h2>
+        <p>Trabalhe numa pasta nova dentro do seu diretório pessoal, não em uma pasta compartilhada ou sincronizada. Crie dois arquivos de texto sem informação sensível, um deles com espaço no nome, e uma subpasta. Use um editor para salvar o código como verificar.sh. O exemplo pode ser iniciado com bash verificar.sh seguido do caminho entre aspas. Não depende de uma configuração particular do terminal nem de uma instalação de servidor. Confirme que bash --version identifica o interpretador. Não execute arquivos baixados sem ler o conteúdo completo.</p>
 
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
+        <h2>Argumentos, aspas e retorno</h2>
+        <p>O primeiro argumento é acessado por $1; $# representa quantos argumentos foram recebidos. Uma expansão entre aspas duplas preserva espaços dentro de um argumento. Sem aspas, a expansão pode ser dividida em palavras ou interpretada como padrão de arquivos, mudando o significado. Use printf com formato fixo, não trate dados recebidos como código ou como formato. O retorno zero representa sucesso, enquanto valores diferentes de zero informam falha ou outra condição prevista. O script precisa distinguir uso incorreto de uma execução que encontrou uma pasta vazia.</p>
 
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
+        <h2>Um relatório somente de leitura</h2>
+        <p>O exemplo abaixo usa uma validação explícita dos argumentos, verifica o diretório e percorre entradas comuns sem recorrer a eval. O glob pode não encontrar arquivos e não inclui nomes ocultos; isso é uma limitação deliberada para o primeiro exercício. A execução não modifica o conteúdo dos arquivos. Mesmo com o caminho correto, um usuário pode não conseguir atravessar determinada pasta. O relatório deve deixar claro que uma listagem parcial não significa que todos os arquivos foram inspecionados.</p>
 
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
+        <pre><code>{"#!/usr/bin/env bash\nif [[ $# -ne 1 ]]; then\n  printf '%s\\n' 'Uso: bash verificar.sh PASTA' >&2\n  exit 2\nfi\npasta=$1\nif [[ ! -d \"$pasta\" || ! -r \"$pasta\" || ! -x \"$pasta\" ]]; then\n  printf '%s\\n' 'Diretório inacessível' >&2\n  exit 1\nfi\ntotal=0\nfor arquivo in \"$pasta\"/*; do\n  if [[ -f \"$arquivo\" && -r \"$arquivo\" ]]; then\n    printf '%s\\n' \"$arquivo\"\n    total=$((total + 1))\n  fi\ndone\nprintf 'Arquivos legíveis: %s\\n' \"$total\"\nexit 0"}</code></pre>
 
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
+        <h2>Teste antes de confiar</h2>
+        <p>Execute bash -n verificar.sh para verificar a sintaxe; isso não executa o corpo nem prova que as condições estão corretas. Depois execute com a pasta de laboratório, sem argumento, com uma pasta inexistente e com um caminho que tenha espaço. Após cada caso, examine echo $? imediatamente no terminal. Compare a lista esperada com a saída obtida. O contador deve incluir apenas arquivos regulares legíveis, não diretórios. Se a lista estiver vazia, confira a escolha da pasta e não conclua que os dados foram perdidos. O código zero significa que o roteiro chegou ao final nas condições definidas, não que um backup foi validado.</p>
 
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
+        <h2>Funções e tratamento de falhas</h2>
+        <p>Ao crescer, separe validação de entrada, processamento e apresentação em funções pequenas. Declare responsabilidades e quais códigos de retorno são esperados. Uma função que verifica a existência de um arquivo não deve também remover cópias antigas. Verifique comandos que realmente importam usando condições explícitas; erre de maneira visível e registre mensagens no canal de erro. A opção set -e tem exceções em condições, listas e pipelines, portanto não substitui decisões explícitas. Se criar um pipeline, considere que o estado final pode refletir apenas o último comando. Evite confiar em texto de erro traduzido para decidir se um programa conseguiu executar.</p>
 
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
+        <h2>Quando automatizar de verdade</h2>
+        <p>Um script interativo não recebe necessariamente o mesmo ambiente quando é executado pelo agendador. Identifique a conta de execução, o diretório inicial, os caminhos e as permissões; não copie senhas para o arquivo. Comece com o mesmo relatório somente de leitura, registre data, saída e falha, e confirme manualmente o resultado antes de configurar cron. Não inclua rm, formatação, alterações recursivas de permissão ou sincronização destrutiva no primeiro roteiro. Se começar a operar uma pasta de trabalho real, tenha uma cópia independente e uma revisão da pessoa responsável. Quando um comando muda o sistema, o teste do retorno não desfaz alterações anteriores.</p>
 
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas para testar compreensão</h2>
+        <p>Qual diferença entre verificar sintaxe e executar? A primeira não percorre dados nem mede permissões; a segunda observa o comportamento real. Posso usar sudo para corrigir uma falha de acesso? Não como solução automática: identifique a identidade e o recurso necessário. O que fazer se o script retorna zero e não encontra arquivos? Verifique o escopo e o padrão de busca, e trate a contagem como uma condição do relatório. Para agendar tarefas, passe primeiro pelo guia de cron e registre o resultado esperado de cada execução.</p>
+        <h2>Continue o estudo</h2>
+        <p>Consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>, o roteiro de <Link to="/blog/comandos-linux-essenciais-iniciantes" className="text-accent">Comandos essenciais do Linux</Link> e as orientações sobre <Link to="/blog/como-configurar-cron-jobs-linux" className="text-accent">agendamento seguro de tarefas</Link>.</p>
+        <EditorialReferences slug="como-criar-script-bash-iniciantes" />
       </>
     ),
   },
@@ -6394,121 +6164,41 @@ crontab -e
   },
 
   "como-instalar-lamp-stack-ubuntu": {
-    title: "Como Instalar LAMP Stack no Ubuntu: Apache, MySQL e PHP",
-    excerpt: "Procedimento técnico completo para configurar stack LAMP em servidor Ubuntu de produção com segurança.",
+    title: "LAMP no Ubuntu: instalar Apache, MySQL e PHP em laboratório seguro",
+    excerpt: "Monte a pilha LAMP em ambiente isolado e valide separadamente HTTP, PHP, banco, permissões e restauração.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "9 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Instalar LAMP Stack no Ubuntu é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">LAMP combina sistema Linux, servidor Apache, banco MySQL e PHP para uma aplicação web. O Apache recebe pedidos, PHP processa a lógica e MySQL guarda dados estruturados. Uma instalação que exibe a página padrão do Apache ainda não comprova que o PHP está integrado ou que a aplicação pode acessar seu banco. Neste roteiro o objetivo é validar essas camadas separadamente em uma máquina virtual Ubuntu com rede isolada, sem dados de clientes. O procedimento não presume um servidor público pronto, nem recomenda expor o banco para facilitar o teste.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
+        <h2>Prepare ambiente e retorno</h2>
+        <p>Escolha uma edição Ubuntu suportada e consulte a compatibilidade da aplicação com as versões disponíveis no repositório da distribuição. Anote recursos, utilização de disco e serviços ativos. Se a máquina já recebe tráfego ou contém banco existente, não siga a instalação como se fosse vazia: faça levantamento de dependências, cópia consistente e plano de restauração. Em laboratório, uma VM nova evita conflitos e permite repetir a instalação. Um snapshot da VM pode facilitar o retorno ao teste, mas não substitui backup independente de dados de produção. Use uma conta administrativa autorizada e mantenha a rede isolada.</p>
 
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
+        <h2>Instalação por etapas</h2>
+        <p>Na VM, atualize a lista de pacotes com sudo apt update. Leia o resultado antes de instalar apache2, mysql-server e os componentes PHP. Para um laboratório com o módulo Apache, os pacotes php, libapache2-mod-php e php-mysql compõem uma opção; confirme sua disponibilidade na versão utilizada. Não use -y para aceitar mudanças sem revisar. Instalações podem iniciar serviços. Se aparecer conflito com uma versão existente, pare e entenda o que será substituído. Não remova uma versão usada por outra aplicação para resolver rapidamente uma dependência.</p>
 
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
+        <h2>Valide HTTP sem misturar camadas</h2>
+        <p>Confirme systemctl status apache2 e a requisição curl -i http://127.0.0.1/ dentro da VM. Use um arquivo estático de teste que não contenha informações privadas. Se o servidor responde, verifique qual site respondeu. Para PHP, confira php -v apenas como teste do interpretador de linha de comando; isso não garante o módulo HTTP. Use um arquivo de teste temporário em uma raiz servida exclusiva do laboratório, com uma resposta fixa, e confirme o texto retornado através de HTTP. Não publique phpinfo ou mensagens detalhadas de erro. Remova o arquivo de teste depois de verificar; se o PHP vier como texto, pare e não sirva aplicações com segredos.</p>
 
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
+        <h2>Valide banco e acesso</h2>
+        <p>Use systemctl status mysql e confira portas em escuta com ss -ltn. A documentação do Ubuntu mostra conexão administrativa local por socket nas instalações padrão; não suponha que toda configuração antiga segue esse padrão. Crie uma base fictícia e uma conta separada para a aplicação, restrita a localhost e com privilégios apenas no schema de teste. A conta administrativa não deve ser utilizada pelo código PHP. Defina a senha em um mecanismo protegido da aplicação, fora do diretório público, sem registrá-la em comandos compartilhados, repositórios ou telas de diagnóstico. Não altere bind-address para disponibilizar MySQL externamente.</p>
 
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
+        <h2>Teste de integração mínimo</h2>
+        <p>Verifique primeiro se a conta de teste consegue autenticar no banco usando o cliente local, sem colocar senha na linha de comando. Depois faça uma consulta simples, como SELECT 1, a partir da aplicação de teste usando o driver apropriado. O resultado esperado é um único valor; não precisa escrever dados reais. Se a conexão falhar, separe servidor indisponível, credencial inválida, ausência de privilégio e driver ausente. Não contorne a falha concedendo privilégios globais. Se a resposta HTTP for 500, consulte registros de Apache e PHP com acesso restrito e retorne um erro genérico ao visitante. Não exiba mensagens de conexão no navegador.</p>
 
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
+        <h2>Backup e recuperação não são o mesmo teste</h2>
+        <p>Antes de experimentar uma mudança no schema, exporte a base fictícia com a ferramenta lógica apropriada ao MySQL, verificando o retorno e a integridade do arquivo. O destino não pode ficar disponível por HTTP. Restaure a cópia em outro schema de laboratório vazio, com uma conta autorizada, e compare tabelas e consultas representativas. Uma exportação concluída não assegura recuperação de objetos, usuários ou configurações que não estavam no escopo. Em produção, considere consistência durante escrita, tamanho, janela de recuperação e proteção das credenciais. Nunca restaure sobre a única base de trabalho para ver se um backup funciona.</p>
 
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
+        <h2>Checklist antes de expor uma aplicação</h2>
+        <p>Uma implantação real exige HTTPS, separação de segredos, atualização de dependências, logs protegidos, regras de acesso, backup testado e revisão da aplicação. Verifique portas efetivas e controles de rede; não desative firewall nem use permissões amplas para esconder um erro. Registre versões e arquivos alterados para conseguir reproduzir o ambiente. Faça mudanças em uma janela autorizada com retorno previsto. Um site público ainda precisa de monitoramento de erros e testes de autorização próprios, que não são tratados por uma instalação LAMP.</p>
 
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas de diagnóstico</h2>
+        <p>O Apache funciona mas o PHP não? Confira a execução via HTTP, não apenas a versão no terminal. O PHP funciona mas o banco não conecta? Teste a conta e a conexão local separadamente. Posso usar o mesmo usuário de banco para todos os sistemas? Não é uma boa separação de privilégios; limite cada aplicação ao seu escopo. O que fazer quando a restauração falha? Preserve a cópia original e investigue a ferramenta e a versão em ambiente isolado.</p>
+        <h2>Continue o estudo</h2>
+        <p>Consulte o <Link to="/guia-tecnico-informatica" className="text-accent">guia técnico de informática</Link>, o roteiro de <Link to="/blog/como-configurar-servidor-web-apache-nginx-linux" className="text-accent">Configuração de servidores HTTP</Link> e as orientações sobre <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link>.</p>
+        <EditorialReferences slug="como-instalar-lamp-stack-ubuntu" />
       </>
     ),
   },

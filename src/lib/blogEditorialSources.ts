@@ -58,6 +58,9 @@ export interface ArticleSourceManifest {
 // Domínios permitidos para fontes primárias/oficiais. Qualquer URL fora
 // desta lista é rejeitada pelo gate a menos que reclassificada.
 export const ALLOWED_SOURCE_HOSTS = [
+  "www.gnu.org",
+  "httpd.apache.org",
+  "nginx.org",
   "microsoft.com",
   "learn.microsoft.com",
   "support.microsoft.com",
@@ -112,6 +115,87 @@ export const ALLOWED_SOURCE_HOSTS = [
 // FONTES CONSULTADAS (URLs confirmadas em 2026-07-12).
 // ─────────────────────────────────────────────────────────────
 export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
+  "r6-gnu-bash": {
+    id: "r6-gnu-bash",
+    title: "Bash Reference Manual",
+    publisher: "GNU / Free Software Foundation",
+    url: "https://www.gnu.org/software/bash/manual/bash.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Aspas, expansão, argumentos, controle de fluxo e exceções do tratamento automático de falhas."],
+  },
+  "r6-apache-configtest": {
+    id: "r6-apache-configtest",
+    title: "apachectl: controle e validação de configuração",
+    publisher: "Apache Software Foundation",
+    url: "https://httpd.apache.org/docs/2.4/programs/apachectl.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Validação de sintaxe e recarregamento controlado."],
+  },
+  "r6-apache-vhosts": {
+    id: "r6-apache-vhosts",
+    title: "Virtual Host documentation",
+    publisher: "Apache Software Foundation",
+    url: "https://httpd.apache.org/docs/2.4/vhosts/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Hosts por nome ou endereço e diagnóstico com apachectl -S."],
+  },
+  "r6-nginx-switches": {
+    id: "r6-nginx-switches",
+    title: "Command-line parameters",
+    publisher: "Projeto Nginx",
+    url: "https://nginx.org/en/docs/switches.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Teste de sintaxe e leitura de arquivos com nginx -t; recarregamento."],
+  },
+  "r6-ubuntu-apache": {
+    id: "r6-ubuntu-apache",
+    title: "How to install Apache2",
+    publisher: "Canonical",
+    url: "https://ubuntu.com/server/docs/how-to/web-services/install-apache2/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Instalação e organização de configuração do Apache no Ubuntu."],
+  },
+  "r6-ubuntu-php": {
+    id: "r6-ubuntu-php",
+    title: "How to install and configure PHP",
+    publisher: "Canonical",
+    url: "https://ubuntu.com/server/docs/how-to/web-services/install-php/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Configuração de PHP e integração com Apache e MySQL no Ubuntu."],
+  },
+  "r6-ubuntu-mysql": {
+    id: "r6-ubuntu-mysql",
+    title: "Install and configure a MySQL server",
+    publisher: "Canonical",
+    url: "https://ubuntu.com/server/docs/how-to/databases/install-mysql/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Instalação, status, contas, privilégios, escuta e opções de backup MySQL."],
+  },
+  "r6-ubuntu-dualboot": {
+    id: "r6-ubuntu-dualboot",
+    title: "Install Ubuntu Desktop 24.04",
+    publisher: "Canonical",
+    url: "https://ubuntu.com/desktop/docs/en/24.04/tutorial/install-ubuntu-desktop/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Instalação ao lado de outro sistema, limite com BitLocker e alternativa de disco independente."],
+  },
+  "r6-ms-shrink": {
+    id: "r6-ms-shrink",
+    title: "Shrink a Basic Volume",
+    publisher: "Microsoft Learn",
+    url: "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/shrink-a-basic-volume",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: ["Limites da redução de volume impostos por arquivos não movíveis."],
+  },
   "r4-ms-disk-init": {
     id: "r4-ms-disk-init",
     title: "Inicializar discos novos no Windows",
@@ -2110,6 +2194,38 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
 //     (vazio) em blogEditorialRegistry.ts.
 // ─────────────────────────────────────────────────────────────
 export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
+  "como-criar-script-bash-iniciantes": {
+    slug: "como-criar-script-bash-iniciantes",
+    sources: ["r6-gnu-bash"],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "R6 F4: revisão documental autoral, limites e critérios de parada; comandos de laboratório não executados em equipamento real.",
+  },
+  "como-configurar-servidor-web-apache-nginx-linux": {
+    slug: "como-configurar-servidor-web-apache-nginx-linux",
+    sources: ["r6-apache-configtest","r6-apache-vhosts","r6-nginx-switches","r6-ubuntu-apache"],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "R6 F4: revisão documental autoral, limites e critérios de parada; comandos de laboratório não executados em equipamento real.",
+  },
+  "como-instalar-lamp-stack-ubuntu": {
+    slug: "como-instalar-lamp-stack-ubuntu",
+    sources: ["r6-ubuntu-apache","r6-ubuntu-php","r6-ubuntu-mysql"],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "R6 F4: revisão documental autoral, limites e critérios de parada; comandos de laboratório não executados em equipamento real.",
+  },
+  "como-instalar-linux-dual-boot-windows": {
+    slug: "como-instalar-linux-dual-boot-windows",
+    sources: ["r6-ubuntu-dualboot","r6-ms-shrink","ms-bitlocker-backup-key"],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "R6 F4: revisão documental autoral, limites e critérios de parada; comandos de laboratório não executados em equipamento real.",
+  },
   "como-usar-docker-linux-guia-completo": {
     slug: "como-usar-docker-linux-guia-completo",
     sources: ["r3-docker-ubuntu","r3-docker-volumes","r3-docker-firewall","r3-docker-compose-env"],

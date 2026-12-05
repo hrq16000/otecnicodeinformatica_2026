@@ -1894,7 +1894,59 @@ const WAVE_F4R4: EditorialApproval[] = [
   },
 ];
 
+const WAVE_F4_R6: EditorialApproval[] = [
+  {
+    slug: "como-criar-script-bash-iniciantes",
+    status: "approved",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    approvedAt: "2026-12-05",
+    imageOrigin: "owned",
+    imageLicense: "Todos os direitos reservados",
+    imageAttribution: "Arte editorial original: O Técnico de Informática — https://otecnicodeinformatica.com.br/blog/como-instalar-ubuntu-do-zero",
+    notes: "R6 F4: reescrita documental, owner linux-bash-scripts-validacao, capa existente, links próprios; aprovação na candidata sujeita aos gates.",
+  },
+  {
+    slug: "como-configurar-servidor-web-apache-nginx-linux",
+    status: "approved",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    approvedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    notes: "R6 F4: reescrita documental, owner linux-http-vhosts-proxy-validacao, capa existente, links próprios; aprovação na candidata sujeita aos gates.",
+  },
+  {
+    slug: "como-instalar-lamp-stack-ubuntu",
+    status: "approved",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    approvedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    notes: "R6 F4: reescrita documental, owner linux-lamp-integracao-php-mysql, capa existente, links próprios; aprovação na candidata sujeita aos gates.",
+  },
+  {
+    slug: "como-instalar-linux-dual-boot-windows",
+    status: "approved",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    approvedAt: "2026-12-05",
+    imageOrigin: "owned",
+    imageLicense: "Todos os direitos reservados",
+    imageAttribution: "Arte editorial original: O Técnico de Informática — https://otecnicodeinformatica.com.br/blog/como-instalar-ubuntu-do-zero",
+    notes: "R6 F4: reescrita documental, owner linux-dualboot-planejamento-preservacao, capa existente, links próprios; aprovação na candidata sujeita aos gates.",
+  },
+];
+
 export const APPROVED_EDITORIAL_CONTENT = new Map<string, EditorialApproval>([
+  ...WAVE_F4_R6.map((a) => [a.slug, a] as [string, EditorialApproval]),
   ...WAVE_F4R4.map((a) => [a.slug, a] as [string, EditorialApproval]),
 
   ...FIRST_WAVE_SLUGS.map((slug) => [

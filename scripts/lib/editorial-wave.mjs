@@ -1099,6 +1099,42 @@ export const EDITORIAL_WAVE = [
     apoioLabel: "Firewall no Linux",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
   },
+  {
+    slug: "como-criar-script-bash-iniciantes",
+    approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/comandos-linux-essenciais-iniciantes",
+    apoioLabel: "Comandos essenciais do Linux",
+    cover: "/blog/como-instalar-ubuntu-do-zero.svg",
+  },
+  {
+    slug: "como-configurar-servidor-web-apache-nginx-linux",
+    approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-usar-systemd-linux",
+    apoioLabel: "Diagnóstico de serviços systemd",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+  },
+  {
+    slug: "como-instalar-lamp-stack-ubuntu",
+    approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-configurar-servidor-web-apache-nginx-linux",
+    apoioLabel: "Configuração de servidores HTTP",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+  },
+  {
+    slug: "como-instalar-linux-dual-boot-windows",
+    approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-instalar-ubuntu-do-zero",
+    apoioLabel: "Instalação de Ubuntu",
+    cover: "/blog/como-instalar-ubuntu-do-zero.svg",
+  },
 ];
 
 export const EDITORIAL_WAVE_SLUGS = EDITORIAL_WAVE.map((a) => a.slug);
