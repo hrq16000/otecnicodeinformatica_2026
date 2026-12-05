@@ -13,6 +13,94 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    title: "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
+    excerpt: "Compare o desempenho antes e depois de ajustes de inicialização, armazenamento e aplicativos no Windows, sem desativar proteções nem usar limpadores de registro.",
+    date: "2024-01-10",
+    readTime: "6 min",
+    category: "Dicas",
+    slug: "como-deixar-computador-mais-rapido"
+  },
+  {
+    title: "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+    excerpt: "Compare funcionamento, suporte do sistema, tarefas reais, compatibilidade e custo total antes de decidir entre reparo, upgrade ou substituição de um computador.",
+    date: "2026-04-06",
+    readTime: "6 min",
+    category: "Manutenção",
+    slug: "quando-trocar-computador-ou-reparar"
+  },
+  {
+    title: "Como salvar ou imprimir em PDF no Windows sem impressora física",
+    excerpt: "Use a impressão virtual ou a exportação de documentos para PDF e confira páginas, margens e conteúdo antes de enviar o arquivo.",
+    date: "2026-04-29",
+    readTime: "6 min",
+    category: "Tutoriais Domésticos",
+    slug: "como-imprimir-pdf-windows"
+  },
+  {
+    title: "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
+    excerpt: "Personalize fundo da área de trabalho e tela de bloqueio pelo menu oficial, com opções de ajuste da imagem, apresentação de slides e limites de dispositivos gerenciados.",
+    date: "2026-04-29",
+    readTime: "6 min",
+    category: "Tutoriais Domésticos",
+    slug: "como-trocar-papel-de-parede-tela-bloqueio-windows"
+  },
+  {
+    title: "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
+    excerpt: "Entenda a KB5074105 de 29/01/2026, as builds de Windows 11 24H2 e 25H2, a diferença entre prévia e atualização cumulativa e como verificar seu histórico hoje.",
+    date: "2026-01-30",
+    readTime: "6 min",
+    category: "Windows 11",
+    slug: "windows-11-atualizacao-kb5074105-novidades"
+  },
+  {
+    title: "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
+    excerpt: "Entenda o que diferencia observação, teste, hipótese e confirmação em um diagnóstico de computador, o que pedir no relatório e como decidir antes de autorizar um reparo.",
+    date: "2026-04-05",
+    readTime: "6 min",
+    category: "Atendimento",
+    slug: "diagnostico-tecnico-por-que-e-pago"
+  },
+  {
+    slug: "office-365-guia-completo-empresas",
+    title: "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
+    excerpt: "Entenda as diferenças entre planos empresariais, contas de trabalho, e-mail, aplicativos e administração antes de contratar.",
+    date: "2024-01-11",
+    readTime: "4 min",
+    category: "Office 365"
+  },
+  {
+    slug: "como-rodar-ia-localmente-no-pc",
+    title: "Como rodar IA localmente no PC: requisitos, configuração e limites",
+    excerpt: "Aprenda a escolher um modelo local, medir consumo de memória e testar a execução offline com segurança.",
+    date: "2026-04-20",
+    readTime: "4 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "automatizar-tarefas-com-ia-n8n-make",
+    title: "Automação com IA no n8n e Make: fluxo de teste, custos e segurança",
+    excerpt: "Aprenda a desenhar automações com dados fictícios, revisões humanas, limites de consumo e contingência.",
+    date: "2026-04-20",
+    readTime: "4 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "como-treinar-ia-customizada-fine-tuning",
+    title: "Fine-tuning de IA: quando adaptar um modelo e como avaliar resultados",
+    excerpt: "Entenda a diferença entre prompt, recuperação de documentos e ajuste de parâmetros; prepare dados, testes e limites sem inventar custos.",
+    date: "2026-04-20",
+    readTime: "4 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "como-fazer-backup-celular-android",
+    title: "Backup Android: copie dados e confira a restauração antes de precisar",
+    excerpt: "Entenda backup da conta Google, fotos, arquivos locais e aplicativos; comprove o que pode restaurar antes de redefinir o telefone.",
+    date: "2026-04-29",
+    readTime: "4 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
     "slug": "como-configurar-backup-automatizado",
     "title": "Como configurar backup automatizado e testar a restauração",
     "excerpt": "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",

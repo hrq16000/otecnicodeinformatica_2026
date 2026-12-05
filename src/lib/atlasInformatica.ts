@@ -182,6 +182,9 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       "windows-update-nao-funciona-o-que-verificar",
       "computador-entra-direto-na-bios",
       "como-instalar-windows-11-do-zero",
+      "como-imprimir-pdf-windows",
+      "como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "windows-11-atualizacao-kb5074105-novidades",
     ],
     problemas: [
       { to: "/problemas/windows-nao-inicia", label: "Windows não inicia" },
@@ -250,6 +253,9 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       "testar-memoria-ram-memtest86",
       "como-clonar-hd-para-ssd",
       "como-diagnosticar-placa-mae-defeituosa",
+      "como-deixar-computador-mais-rapido",
+      "quando-trocar-computador-ou-reparar",
+      "como-rodar-ia-localmente-no-pc",
     ],
     problemas: [
       { to: "/problemas/computador-lento", label: "Computador lento" },
@@ -438,6 +444,7 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       "disco-com-setores-defeituosos-smart-o-que-fazer",
       "hd-nao-e-reconhecido-na-bios-o-que-fazer",
       "ssd-nvme-nao-aparece-no-gerenciador-de-discos",
+      "como-fazer-backup-celular-android",
     ],
     problemas: [
       { to: "/problemas/arquivos-apagados", label: "Arquivos apagados" },
@@ -505,6 +512,7 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       "como-trocar-pasta-termica-notebook",
       "limpar-arquivos-temporarios-windows",
       "windows-11-lento-como-resolver",
+      "diagnostico-tecnico-por-que-e-pago",
     ],
     problemas: [
       { to: "/problemas/computador-esquentando", label: "Computador esquentando" },
@@ -559,6 +567,9 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       "backup-nuvem-empresas-qual-escolher",
       "ransomware-como-proteger-empresa",
       "como-escolher-uma-workstation",
+      "office-365-guia-completo-empresas",
+      "automatizar-tarefas-com-ia-n8n-make",
+      "como-treinar-ia-customizada-fine-tuning",
     ],
     problemas: [],
     servicos: [

@@ -1216,6 +1216,105 @@ export const EDITORIAL_WAVE = [
     apoioLabel: "Instalação de Ubuntu",
     cover: "/blog/como-instalar-ubuntu-do-zero.svg",
   },
+  {
+    slug: "como-deixar-computador-mais-rapido",
+    pilar: "/servicos/upgrade-ssd-ram",
+    pilarLabel: "Avaliação de upgrades",
+    apoio: "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+    apoioLabel: "Windows 11 lento: como deixar o PC mais rápido sem truques",
+    cover: "/blog/memoria-ram-insuficiente-sintomas.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "quando-trocar-computador-ou-reparar",
+    pilar: "/quando-nao-compensa",
+    pilarLabel: "Quando avaliar alternativa ao reparo",
+    apoio: "/blog/windows-11-vale-a-pena-atualizar",
+    apoioLabel: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+    cover: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-imprimir-pdf-windows",
+    pilar: "/conserto-impressora-curitiba",
+    pilarLabel: "Assistência de impressoras físicas",
+    apoio: "/blog/como-instalar-impressora-windows-passo-a-passo",
+    apoioLabel: "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
+    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-trocar-papel-de-parede-tela-bloqueio-windows",
+    pilar: "/servicos/formatacao",
+    pilarLabel: "Configuração de sistema",
+    apoio: "/blog/windows-11-vale-a-pena-atualizar",
+    apoioLabel: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "windows-11-atualizacao-kb5074105-novidades",
+    pilar: "/servicos/formatacao",
+    pilarLabel: "Sistema operacional",
+    apoio: "/blog/como-atualizar-windows-corretamente",
+    apoioLabel: "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
+    cover: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "diagnostico-tecnico-por-que-e-pago",
+    pilar: "/diagnostico-tecnico",
+    pilarLabel: "Diagnóstico técnico: escopo comercial",
+    apoio: "/blog/como-monitorar-temperatura-do-computador",
+    apoioLabel: "Como monitorar a temperatura do computador (e quando ela é problema)",
+    cover: "/blog/quanto-custa-formatar-um-computador.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "office-365-guia-completo-empresas",
+    pilar: "/empresa-de-ti-curitiba",
+    pilarLabel: "TI para empresas",
+    apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+    apoioLabel: "Organização de TI para pequenos escritórios",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-rodar-ia-localmente-no-pc",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-escolher-uma-workstation",
+    apoioLabel: "Dimensionamento de workstation",
+    cover: "/blog/memoria-ram-insuficiente-sintomas.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "automatizar-tarefas-com-ia-n8n-make",
+    pilar: "/empresa-de-ti-curitiba",
+    pilarLabel: "TI para empresas",
+    apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+    apoioLabel: "Organização de TI para pequenos escritórios",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-treinar-ia-customizada-fine-tuning",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-rodar-ia-localmente-no-pc",
+    apoioLabel: "Inferência local e limites",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-fazer-backup-celular-android",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/backup-como-proteger-seus-arquivos",
+    apoioLabel: "Princípios de backup",
+    cover: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    approvedAt: "2026-12-05"
+  },
 ];
 
 export const EDITORIAL_WAVE_SLUGS = EDITORIAL_WAVE.map((a) => a.slug);

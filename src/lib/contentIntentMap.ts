@@ -58,6 +58,206 @@ export type ContentNode = {
 export const PILOT_CLUSTER_ID = "formatacao-lentidao-diagnostico";
 
 export const CONTENT_INTENT_MAP: ContentNode[] = [
+  {
+    url: "/blog/como-deixar-computador-mais-rapido",
+    intent: "informational",
+    topic: "otimizacao-pc-funcional-medicao-reversivel",
+    queries: [
+      "otimização computador funcional medir ganho antes depois"
+    ],
+    serviceParent: "/servicos/upgrade-ssd-ram",
+    bridgesTo: [
+      "/blog/computador-lento-causas-solucoes",
+      "/blog/memoria-ram-insuficiente-sintomas",
+      "/blog/como-fazer-upgrade-ssd-nvme",
+      "/blog/como-deixar-windows-11-mais-rapido-iniciantes"
+    ],
+    doNotDuplicate: [
+      "/blog/computador-lento-causas-solucoes",
+      "/blog/windows-11-lento-como-resolver",
+      "/blog/como-deixar-windows-11-mais-rapido-iniciantes"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados."
+  },
+  {
+    url: "/blog/quando-trocar-computador-ou-reparar",
+    intent: "informational",
+    topic: "ciclo-vida-computador-reparo-upgrade-troca",
+    queries: [
+      "planejar vida útil computador reparar upgrade substituir"
+    ],
+    serviceParent: "/quando-nao-compensa",
+    bridgesTo: [
+      "/blog/como-instalar-windows-11-pc-antigo",
+      "/blog/memoria-ram-insuficiente-sintomas",
+      "/blog/diagnostico-tecnico-por-que-e-pago",
+      "/quando-nao-compensa"
+    ],
+    doNotDuplicate: [
+      "/quando-nao-compensa"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+  },
+  {
+    url: "/blog/como-imprimir-pdf-windows",
+    intent: "informational",
+    topic: "windows-impressao-virtual-pdf-exportacao",
+    queries: [
+      "Windows imprimir PDF impressora virtual exportar páginas"
+    ],
+    serviceParent: "/conserto-impressora-curitiba",
+    bridgesTo: [
+      "/blog/como-instalar-impressora-windows-passo-a-passo"
+    ],
+    doNotDuplicate: [
+      "/blog/como-instalar-impressora-windows-passo-a-passo"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+  },
+  {
+    url: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+    intent: "informational",
+    topic: "windows-personalizacao-fundo-bloqueio",
+    queries: [
+      "Windows 10 11 alterar papel parede tela bloqueio monitores"
+    ],
+    serviceParent: "/servicos/formatacao",
+    bridgesTo: [
+      "/blog/windows-update-nao-funciona-o-que-verificar"
+    ],
+    doNotDuplicate: [
+      "/blog/windows-update-nao-funciona-o-que-verificar"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
+  },
+  {
+    url: "/blog/windows-11-atualizacao-kb5074105-novidades",
+    intent: "informational",
+    topic: "windows11-kb5074105-arquivo-historico",
+    queries: [
+      "KB5074105 histórico 26200.7705 26100.7705"
+    ],
+    serviceParent: "/servicos/formatacao",
+    bridgesTo: [
+      "/blog/windows-update-nao-funciona-o-que-verificar",
+      "/blog/como-atualizar-windows-corretamente"
+    ],
+    doNotDuplicate: [
+      "/blog/como-atualizar-windows-corretamente",
+      "/blog/windows-update-nao-funciona-o-que-verificar"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
+  },
+  {
+    url: "/blog/diagnostico-tecnico-por-que-e-pago",
+    intent: "informational",
+    topic: "diagnostico-tecnico-evidencia-validacao",
+    queries: [
+      "diagnóstico técnico registro evidências relatório validar reparo"
+    ],
+    serviceParent: "/diagnostico-tecnico",
+    bridgesTo: [
+      "/blog/quando-trocar-computador-ou-reparar",
+      "/diagnostico-tecnico"
+    ],
+    doNotDuplicate: [
+      "/diagnostico-tecnico",
+      "/quando-nao-compensa"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
+  },
+  {
+    url: "/blog/office-365-guia-completo-empresas",
+    intent: "informational",
+    topic: "microsoft365-escolha-licencas-implantacao",
+    queries: [
+      "Microsoft 365 empresarial seleção licenças implantação por usuários"
+    ],
+    serviceParent: "/empresa-de-ti-curitiba",
+    bridgesTo: [
+      "/blog/organizacao-de-ti-para-pequenos-escritorios"
+    ],
+    doNotDuplicate: [
+      "/blog/organizacao-de-ti-para-pequenos-escritorios"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura."
+  },
+  {
+    url: "/blog/como-rodar-ia-localmente-no-pc",
+    intent: "informational",
+    topic: "ia-local-dimensionamento-inferencia-offline",
+    queries: [
+      "IA local dimensionar memória testar inferência offline"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/como-escolher-uma-workstation"
+    ],
+    doNotDuplicate: [
+      "/blog/como-escolher-uma-workstation"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros."
+  },
+  {
+    url: "/blog/automatizar-tarefas-com-ia-n8n-make",
+    intent: "informational",
+    topic: "ia-automacao-n8n-make-contingencia",
+    queries: [
+      "n8n Make fluxo piloto automação IA contingência"
+    ],
+    serviceParent: "/empresa-de-ti-curitiba",
+    bridgesTo: [
+      "/blog/ia-para-pequenas-empresas-como-comecar",
+      "/blog/como-criar-prompts-eficazes-chatgpt"
+    ],
+    doNotDuplicate: [
+      "/blog/organizacao-de-ti-para-pequenos-escritorios"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA."
+  },
+  {
+    url: "/blog/como-treinar-ia-customizada-fine-tuning",
+    intent: "informational",
+    topic: "ia-ajuste-modelo-avaliacao-dados",
+    queries: [
+      "fine tuning avaliar adaptação parâmetros conjuntos independentes"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    doNotDuplicate: [
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada."
+  },
+  {
+    url: "/blog/como-fazer-backup-celular-android",
+    intent: "informational",
+    topic: "android-backup-continuo-restauracao",
+    queries: [
+      "backup Android testar recuperação dados aplicativos conta Google"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    doNotDuplicate: [
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias."
+  },
   // ── Rodada 8E — cluster piloto formatação / lentidão / diagnóstico.
   {
     url: "/blog/como-formatar-pc-sem-perder-arquivos",

@@ -1352,7 +1352,191 @@ const WAVE_F4_R6_BATCH: EditorialWaveEntry[] = [
   },
 ];
 
+const WAVE_F4_R8_BATCH: EditorialWaveEntry[] = [
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-deixar-computador-mais-rapido",
+    slug: "como-deixar-computador-mais-rapido",
+    ownerId: "otimizacao-pc-funcional-medicao-reversivel",
+    cluster: "hardware-upgrades",
+    role: "satelite",
+    targetQueries: [
+      "otimização computador funcional medir ganho antes depois"
+    ],
+    doNotDuplicate: [
+      "/blog/computador-lento-causas-solucoes",
+      "/blog/windows-11-lento-como-resolver",
+      "/blog/como-deixar-windows-11-mais-rapido-iniciantes"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/quando-trocar-computador-ou-reparar",
+    slug: "quando-trocar-computador-ou-reparar",
+    ownerId: "ciclo-vida-computador-reparo-upgrade-troca",
+    cluster: "hardware-upgrades",
+    role: "satelite",
+    targetQueries: [
+      "planejar vida útil computador reparar upgrade substituir"
+    ],
+    doNotDuplicate: [
+      "/quando-nao-compensa"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-imprimir-pdf-windows",
+    slug: "como-imprimir-pdf-windows",
+    ownerId: "windows-impressao-virtual-pdf-exportacao",
+    cluster: "windows-inicializacao",
+    role: "satelite",
+    targetQueries: [
+      "Windows imprimir PDF impressora virtual exportar páginas"
+    ],
+    doNotDuplicate: [
+      "/blog/como-instalar-impressora-windows-passo-a-passo"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+    slug: "como-trocar-papel-de-parede-tela-bloqueio-windows",
+    ownerId: "windows-personalizacao-fundo-bloqueio",
+    cluster: "windows-inicializacao",
+    role: "satelite",
+    targetQueries: [
+      "Windows 10 11 alterar papel parede tela bloqueio monitores"
+    ],
+    doNotDuplicate: [
+      "/blog/windows-update-nao-funciona-o-que-verificar"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/windows-11-atualizacao-kb5074105-novidades",
+    slug: "windows-11-atualizacao-kb5074105-novidades",
+    ownerId: "windows11-kb5074105-arquivo-historico",
+    cluster: "windows-inicializacao",
+    role: "satelite",
+    targetQueries: [
+      "KB5074105 histórico 26200.7705 26100.7705"
+    ],
+    doNotDuplicate: [
+      "/blog/como-atualizar-windows-corretamente",
+      "/blog/windows-update-nao-funciona-o-que-verificar"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/diagnostico-tecnico-por-que-e-pago",
+    slug: "diagnostico-tecnico-por-que-e-pago",
+    ownerId: "diagnostico-tecnico-evidencia-validacao",
+    cluster: "manutencao-preventiva",
+    role: "satelite",
+    targetQueries: [
+      "diagnóstico técnico registro evidências relatório validar reparo"
+    ],
+    doNotDuplicate: [
+      "/diagnostico-tecnico",
+      "/quando-nao-compensa"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/office-365-guia-completo-empresas",
+    slug: "office-365-guia-completo-empresas",
+    ownerId: "microsoft365-escolha-licencas-implantacao",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "Microsoft 365 empresarial seleção licenças implantação por usuários"
+    ],
+    doNotDuplicate: [
+      "/blog/organizacao-de-ti-para-pequenos-escritorios"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-rodar-ia-localmente-no-pc",
+    slug: "como-rodar-ia-localmente-no-pc",
+    ownerId: "ia-local-dimensionamento-inferencia-offline",
+    cluster: "hardware-upgrades",
+    role: "satelite",
+    targetQueries: [
+      "IA local dimensionar memória testar inferência offline"
+    ],
+    doNotDuplicate: [
+      "/blog/como-escolher-uma-workstation"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/automatizar-tarefas-com-ia-n8n-make",
+    slug: "automatizar-tarefas-com-ia-n8n-make",
+    ownerId: "ia-automacao-n8n-make-contingencia",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "n8n Make fluxo piloto automação IA contingência"
+    ],
+    doNotDuplicate: [
+      "/blog/organizacao-de-ti-para-pequenos-escritorios"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-treinar-ia-customizada-fine-tuning",
+    slug: "como-treinar-ia-customizada-fine-tuning",
+    ownerId: "ia-ajuste-modelo-avaliacao-dados",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "fine tuning avaliar adaptação parâmetros conjuntos independentes"
+    ],
+    doNotDuplicate: [
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "26",
+    url: "/blog/como-fazer-backup-celular-android",
+    slug: "como-fazer-backup-celular-android",
+    ownerId: "android-backup-continuo-restauracao",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "backup Android testar recuperação dados aplicativos conta Google"
+    ],
+    doNotDuplicate: [
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    publishedAt: "2026-12-05"
+  },
+];
+
 export const EDITORIAL_WAVES: EditorialWaveEntry[] = [
+  ...WAVE_F4_R8_BATCH,
   ...WAVE_F4_R7_BATCH,
   ...WAVE_F4_R6_BATCH,
   ...WAVE_11V_BATCH_1,

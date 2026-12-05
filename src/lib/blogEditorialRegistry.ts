@@ -2056,7 +2056,143 @@ const WAVE_F4_R6: EditorialApproval[] = [
   },
 ];
 
+const WAVE_F4_R8: EditorialApproval[] = [
+  {
+    slug: "como-deixar-computador-mais-rapido",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 4.0",
+    imageAttribution: "Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+    notes: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "quando-trocar-computador-ou-reparar",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 2.5",
+    imageAttribution: "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+    notes: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-imprimir-pdf-windows",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 4.0",
+    imageAttribution: "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+    notes: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-trocar-papel-de-parede-tela-bloqueio-windows",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 4.0",
+    imageAttribution: "Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg",
+    notes: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "windows-11-atualizacao-kb5074105-novidades",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "Public Domain",
+    imageAttribution: "Foto: Dion Dresschers (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Cc0-windows-update_dion_dresschers.png",
+    notes: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "diagnostico-tecnico-por-que-e-pago",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "Public Domain",
+    imageAttribution: "Foto: Airman 1st Class Jordyn Fetter, U.S. Air Force (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Replacing_hardware_160210-F-KR223-021.jpg",
+    notes: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "office-365-guia-completo-empresas",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    notes: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-rodar-ia-localmente-no-pc",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 4.0",
+    imageAttribution: "Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+    notes: "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "automatizar-tarefas-com-ia-n8n-make",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    notes: "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-treinar-ia-customizada-fine-tuning",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    notes: "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-fazer-backup-celular-android",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg",
+    notes: "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias. Capa do acervo reaproveitada como referência, com crédito; qualificação F4 R8 em branch, sujeita aos gates de integração.",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+];
+
 export const APPROVED_EDITORIAL_CONTENT = new Map<string, EditorialApproval>([
+  ...WAVE_F4_R8.map((a) => [a.slug, a] as [string, EditorialApproval]),
   ...WAVE_F4_R7.map((a) => [a.slug, a] as [string, EditorialApproval]),
   ...WAVE_F4_R6.map((a) => [a.slug, a] as [string, EditorialApproval]),
   ...WAVE_F4R4.map((a) => [a.slug, a] as [string, EditorialApproval]),

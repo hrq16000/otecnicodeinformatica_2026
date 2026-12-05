@@ -10,6 +10,50 @@ type EditorialPillar = { to: string; label: string };
  * explícita antes do CTA e espelha o pilar aprovado na onda de publicação.
  */
 const EDITORIAL_PILLARS: Record<string, EditorialPillar> = {
+  "como-deixar-computador-mais-rapido": {
+    to: "/servicos/upgrade-ssd-ram",
+    label: "Avaliação de upgrades"
+  },
+  "quando-trocar-computador-ou-reparar": {
+    to: "/quando-nao-compensa",
+    label: "Quando avaliar alternativa ao reparo"
+  },
+  "como-imprimir-pdf-windows": {
+    to: "/conserto-impressora-curitiba",
+    label: "Assistência de impressoras físicas"
+  },
+  "como-trocar-papel-de-parede-tela-bloqueio-windows": {
+    to: "/servicos/formatacao",
+    label: "Configuração de sistema"
+  },
+  "windows-11-atualizacao-kb5074105-novidades": {
+    to: "/servicos/formatacao",
+    label: "Sistema operacional"
+  },
+  "diagnostico-tecnico-por-que-e-pago": {
+    to: "/diagnostico-tecnico",
+    label: "Diagnóstico técnico: escopo comercial"
+  },
+  "office-365-guia-completo-empresas": {
+    to: "/empresa-de-ti-curitiba",
+    label: "TI para empresas"
+  },
+  "como-rodar-ia-localmente-no-pc": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
+  "automatizar-tarefas-com-ia-n8n-make": {
+    to: "/empresa-de-ti-curitiba",
+    label: "TI para empresas"
+  },
+  "como-treinar-ia-customizada-fine-tuning": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
+  "como-fazer-backup-celular-android": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
   "computador-entra-direto-na-bios": { to: "/servicos/manutencao-de-computador", label: "Manutenção e conserto de computador" },
   "botao-power-nao-funciona-jump-start-placa-mae": { to: "/servicos/manutencao-de-computador", label: "Conserto de computador" },
   "bios-corrompida-reset-cmos-atualizacao": { to: "/blog/computador-entra-direto-na-bios", label: "Computador entra direto na BIOS" },

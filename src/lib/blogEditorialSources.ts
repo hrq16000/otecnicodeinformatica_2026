@@ -58,6 +58,17 @@ export interface ArticleSourceManifest {
 // Domínios permitidos para fontes primárias/oficiais. Qualquer URL fora
 // desta lista é rejeitada pelo gate a menos que reclassificada.
 export const ALLOWED_SOURCE_HOSTS = [
+  // F4 R8 — hosts oficiais das fontes primárias consultadas (R7 F2/F5).
+  "lmstudio.ai",
+  "n8n.io",
+  "support.n8n.io",
+  "www.make.com",
+  "help.make.com",
+  "developers.openai.com",
+  "help.openai.com",
+  "www.se.com",
+  "iportal.se.com",
+  "download.se.com",
   "www.seagate.com",
   "www.amd.com",
   "br.msi.com",
@@ -119,6 +130,490 @@ export const ALLOWED_SOURCE_HOSTS = [
 // FONTES CONSULTADAS (URLs confirmadas em 2026-07-12).
 // ─────────────────────────────────────────────────────────────
 export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
+  "r7-f2-como-deixar-computador-mais-rapido-1": {
+    id: "r7-f2-como-deixar-computador-mais-rapido-1",
+    title: "Microsoft — melhorar desempenho do PC",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Desempenho, efeitos de medidas reversíveis e limites"
+    ]
+  },
+  "r7-f2-como-deixar-computador-mais-rapido-2": {
+    id: "r7-f2-como-deixar-computador-mais-rapido-2",
+    title: "Microsoft — configurar aplicativos de inicialização",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/startup-boot/configure-startup-applications-in-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "gerenciar inicialização"
+    ]
+  },
+  "r7-f2-como-deixar-computador-mais-rapido-3": {
+    id: "r7-f2-como-deixar-computador-mais-rapido-3",
+    title: "Microsoft — liberar espaço em disco",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "limpeza e espaço disponível."
+    ]
+  },
+  "r7-f2-quando-trocar-computador-ou-reparar-1": {
+    id: "r7-f2-quando-trocar-computador-ou-reparar-1",
+    title: "Microsoft — quando considerar um novo computador",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/en-us/windows/experience/compatibility/how-to-know-it-s-time-for-a-new-pc",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Critérios para novo PC"
+    ]
+  },
+  "r7-f2-quando-trocar-computador-ou-reparar-2": {
+    id: "r7-f2-quando-trocar-computador-ou-reparar-2",
+    title: "Microsoft — fim de suporte do Windows 10",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "ciclo regular de suporte Windows 10"
+    ]
+  },
+  "r7-f2-quando-trocar-computador-ou-reparar-3": {
+    id: "r7-f2-quando-trocar-computador-ou-reparar-3",
+    title: "Intel — compatibilidade de componentes de desktop",
+    publisher: "Intel",
+    url: "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "compatibilidade entre componentes."
+    ]
+  },
+  "r7-f2-como-imprimir-pdf-windows-1": {
+    id: "r7-f2-como-imprimir-pdf-windows-1",
+    title: "Microsoft — criar PDFs acessíveis a partir do Office",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/accessibility/office-accessibility/create-accessible-pdfs",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Exportação acessível"
+    ]
+  },
+  "r7-f2-como-imprimir-pdf-windows-2": {
+    id: "r7-f2-como-imprimir-pdf-windows-2",
+    title: "Microsoft — dimensionar uma planilha",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/excel/scale-a-worksheet",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "dimensionamento de planilha"
+    ]
+  },
+  "r7-f2-como-imprimir-pdf-windows-3": {
+    id: "r7-f2-como-imprimir-pdf-windows-3",
+    title: "Microsoft — salvar ou converter em PDF no Office",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "PDF/XPS do Office"
+    ]
+  },
+  "r7-f2-como-imprimir-pdf-windows-4": {
+    id: "r7-f2-como-imprimir-pdf-windows-4",
+    title: "Microsoft — impressão no Edge",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/en-us/edge/print-in-microsoft-edge",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "impressão no Edge"
+    ]
+  },
+  "r7-f2-como-imprimir-pdf-windows-5": {
+    id: "r7-f2-como-imprimir-pdf-windows-5",
+    title: "Microsoft — KB5058411 (registro do problema histórico Print to PDF)",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/servicing/os/windows-11/2025/05/may-13-2025-kb5058411-os-build-26100-4061",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "incidente histórico específico do Print to PDF."
+    ]
+  },
+  "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-1": {
+    id: "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-1",
+    title: "Microsoft — alterar o plano de fundo",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/personalization/change-the-desktop-background-in-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Opções de fundo, ajuste e monitores"
+    ]
+  },
+  "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-2": {
+    id: "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-2",
+    title: "Microsoft — personalização da tela de bloqueio",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/personalization/customize-the-lock-screen-in-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "imagem, destaque e apresentação da tela de bloqueio."
+    ]
+  },
+  "r7-f2-windows-11-atualizacao-kb5074105-novidades-1": {
+    id: "r7-f2-windows-11-atualizacao-kb5074105-novidades-1",
+    title: "Microsoft — KB5074105, registro oficial em português",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Boletim histórico, builds, correções e implantação gradual"
+    ]
+  },
+  "r7-f2-windows-11-atualizacao-kb5074105-novidades-2": {
+    id: "r7-f2-windows-11-atualizacao-kb5074105-novidades-2",
+    title: "Microsoft — KB5074105, histórico de revisões",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "revisões do changelog em 2026."
+    ]
+  },
+  "r7-f2-diagnostico-tecnico-por-que-e-pago-1": {
+    id: "r7-f2-diagnostico-tecnico-por-que-e-pago-1",
+    title: "Dell — categorias de falha de energia, POST, boot e vídeo",
+    publisher: "Dell",
+    url: "https://www.dell.com/support/kbdoc/en-us/000125609/resolve-no-power-no-post-no-boot-or-no-video-issues-with-your-dell-computer",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Distinção energia/POST/boot/vídeo"
+    ]
+  },
+  "r7-f2-diagnostico-tecnico-por-que-e-pago-2": {
+    id: "r7-f2-diagnostico-tecnico-por-que-e-pago-2",
+    title: "Dell — testes integrados de hardware antes da inicialização",
+    publisher: "Dell",
+    url: "https://www.dell.com/support/kbdoc/en-us/000181163",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "teste pré-boot e registro de código"
+    ]
+  },
+  "r7-f2-diagnostico-tecnico-por-que-e-pago-3": {
+    id: "r7-f2-diagnostico-tecnico-por-que-e-pago-3",
+    title: "Microsoft — reinicializações inesperadas e códigos de parada",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "interpretação cautelosa de códigos de parada Windows."
+    ]
+  },
+  "r8-f5-office-365-guia-completo-empresas-1": {
+    id: "r8-f5-office-365-guia-completo-empresas-1",
+    title: "Microsoft — comparação dos planos empresariais Microsoft 365",
+    publisher: "Microsoft",
+    url: "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "comparação dos planos empresariais Microsoft 365"
+    ]
+  },
+  "r8-f5-office-365-guia-completo-empresas-2": {
+    id: "r8-f5-office-365-guia-completo-empresas-2",
+    title: "Microsoft — diferença entre Microsoft 365 e Office 2024",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "diferença entre Microsoft 365 e Office 2024"
+    ]
+  },
+  "r8-f5-office-365-guia-completo-empresas-3": {
+    id: "r8-f5-office-365-guia-completo-empresas-3",
+    title: "Microsoft — criar registros DNS em provedor de domínio",
+    publisher: "Microsoft",
+    url: "https://learn.microsoft.com/pt-br/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "criar registros DNS em provedor de domínio"
+    ]
+  },
+  "r8-f5-office-365-guia-completo-empresas-4": {
+    id: "r8-f5-office-365-guia-completo-empresas-4",
+    title: "Microsoft — adicionar conta ao Outlook para Windows",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "adicionar conta ao Outlook para Windows"
+    ]
+  },
+  "r8-f5-como-rodar-ia-localmente-no-pc-1": {
+    id: "r8-f5-como-rodar-ia-localmente-no-pc-1",
+    title: "LM Studio — uso offline",
+    publisher: "LM Studio",
+    url: "https://lmstudio.ai/docs/app/offline",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "uso offline"
+    ]
+  },
+  "r8-f5-como-rodar-ia-localmente-no-pc-2": {
+    id: "r8-f5-como-rodar-ia-localmente-no-pc-2",
+    title: "LM Studio — primeiros passos",
+    publisher: "LM Studio",
+    url: "https://lmstudio.ai/docs/app/basics",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "primeiros passos"
+    ]
+  },
+  "r8-f5-como-rodar-ia-localmente-no-pc-3": {
+    id: "r8-f5-como-rodar-ia-localmente-no-pc-3",
+    title: "NIST — perfil de risco para IA generativa (AI 600-1)",
+    publisher: "NIST",
+    url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "perfil de risco para IA generativa (AI 600-1)"
+    ]
+  },
+  "r8-f5-automatizar-tarefas-com-ia-n8n-make-1": {
+    id: "r8-f5-automatizar-tarefas-com-ia-n8n-make-1",
+    title: "n8n — escolha de hospedagem e edição comunitária",
+    publisher: "n8n",
+    url: "https://github.com/n8n-io/n8n-docs/blob/main/docs/get-started/choose-how-to-use-n8n.md",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "escolha de hospedagem e edição comunitária"
+    ]
+  },
+  "r8-f5-automatizar-tarefas-com-ia-n8n-make-2": {
+    id: "r8-f5-automatizar-tarefas-com-ia-n8n-make-2",
+    title: "n8n — planos",
+    publisher: "n8n",
+    url: "https://n8n.io/pricing/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "planos"
+    ]
+  },
+  "r8-f5-automatizar-tarefas-com-ia-n8n-make-3": {
+    id: "r8-f5-automatizar-tarefas-com-ia-n8n-make-3",
+    title: "n8n — licença e casos de uso",
+    publisher: "n8n",
+    url: "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "licença e casos de uso"
+    ]
+  },
+  "r8-f5-automatizar-tarefas-com-ia-n8n-make-4": {
+    id: "r8-f5-automatizar-tarefas-com-ia-n8n-make-4",
+    title: "Make — planos",
+    publisher: "Make",
+    url: "https://www.make.com/en/pricing",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "planos"
+    ]
+  },
+  "r8-f5-automatizar-tarefas-com-ia-n8n-make-5": {
+    id: "r8-f5-automatizar-tarefas-com-ia-n8n-make-5",
+    title: "Make — funcionamento dos créditos",
+    publisher: "Make",
+    url: "https://help.make.com/credits",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "funcionamento dos créditos"
+    ]
+  },
+  "r8-f5-automatizar-tarefas-com-ia-n8n-make-6": {
+    id: "r8-f5-automatizar-tarefas-com-ia-n8n-make-6",
+    title: "NIST — perfil de risco para IA generativa (AI 600-1)",
+    publisher: "NIST",
+    url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "perfil de risco para IA generativa (AI 600-1)"
+    ]
+  },
+  "r8-f5-como-treinar-ia-customizada-fine-tuning-1": {
+    id: "r8-f5-como-treinar-ia-customizada-fine-tuning-1",
+    title: "OpenAI — guia de supervised fine-tuning",
+    publisher: "OpenAI",
+    url: "https://developers.openai.com/api/docs/guides/supervised-fine-tuning",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "guia de supervised fine-tuning"
+    ]
+  },
+  "r8-f5-como-treinar-ia-customizada-fine-tuning-2": {
+    id: "r8-f5-como-treinar-ia-customizada-fine-tuning-2",
+    title: "OpenAI — otimização e avaliação de modelos",
+    publisher: "OpenAI",
+    url: "https://developers.openai.com/api/docs/guides/model-optimization",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "otimização e avaliação de modelos"
+    ]
+  },
+  "r8-f5-como-treinar-ia-customizada-fine-tuning-3": {
+    id: "r8-f5-como-treinar-ia-customizada-fine-tuning-3",
+    title: "NIST — perfil de risco para IA generativa (AI 600-1)",
+    publisher: "NIST",
+    url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "perfil de risco para IA generativa (AI 600-1)"
+    ]
+  },
+  "r8-f5-como-treinar-ia-customizada-fine-tuning-4": {
+    id: "r8-f5-como-treinar-ia-customizada-fine-tuning-4",
+    title: "OpenAI — boas práticas de prompts para ChatGPT",
+    publisher: "OpenAI",
+    url: "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "boas práticas de prompts para ChatGPT"
+    ]
+  },
+  "r8-f5-como-treinar-ia-customizada-fine-tuning-5": {
+    id: "r8-f5-como-treinar-ia-customizada-fine-tuning-5",
+    title: "OpenAI — disponibilidade e encerramento do fine-tuning self-service",
+    publisher: "OpenAI",
+    url: "https://help.openai.com/en/articles/11162441-getting-started-with-fine-tuning",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "disponibilidade e encerramento do fine-tuning self-service"
+    ]
+  },
+  "r8-f5-como-fazer-backup-celular-android-1": {
+    id: "r8-f5-como-fazer-backup-celular-android-1",
+    title: "Google — backup e restauração Android",
+    publisher: "Google",
+    url: "https://support.google.com/android/answer/2819582?hl=pt-br",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "backup e restauração Android"
+    ]
+  },
+  "r8-f5-como-fazer-backup-celular-android-2": {
+    id: "r8-f5-como-fazer-backup-celular-android-2",
+    title: "Google — backup no Google Fotos",
+    publisher: "Google",
+    url: "https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "backup no Google Fotos"
+    ]
+  },
+  "r8-f5-como-fazer-backup-celular-android-3": {
+    id: "r8-f5-como-fazer-backup-celular-android-3",
+    title: "Google — copiar apps e dados para novo Android",
+    publisher: "Google",
+    url: "https://support.google.com/android/answer/13761358?hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "copiar apps e dados para novo Android"
+    ]
+  },
+  "r8-f5-como-fazer-backup-celular-android-4": {
+    id: "r8-f5-como-fazer-backup-celular-android-4",
+    title: "Google — recuperar Conta Google ou Gmail",
+    publisher: "Google",
+    url: "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "recuperar Conta Google ou Gmail"
+    ]
+  },
+  "r7-f2-como-fazer-manutencao-nobreak-1": {
+    id: "r7-f2-como-fazer-manutencao-nobreak-1",
+    title: "Schneider Electric — autoteste Back-UPS e condições para teste",
+    publisher: "Schneider Electric/APC",
+    url: "https://www.se.com/uk/en/faqs/FAQ000281733/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Autoteste conforme modelo"
+    ]
+  },
+  "r7-f2-como-fazer-manutencao-nobreak-2": {
+    id: "r7-f2-como-fazer-manutencao-nobreak-2",
+    title: "Schneider Electric — causas de desligamentos em Smart-UPS, carga e autonomia",
+    publisher: "Schneider Electric/APC",
+    url: "https://www.se.com/us/en/faqs/FA156513/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "sobrecarga e condições de alimentação"
+    ]
+  },
+  "r7-f2-como-fazer-manutencao-nobreak-3": {
+    id: "r7-f2-como-fazer-manutencao-nobreak-3",
+    title: "APC/Schneider Electric — guia de segurança de UPS e baterias",
+    publisher: "Schneider Electric/APC",
+    url: "https://iportal.se.com/Contents/docs/UPS-ASTE-6Z8LFW_R0_EN.PDF",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "risco elétrico com bateria"
+    ]
+  },
+  "r7-f2-como-fazer-manutencao-nobreak-4": {
+    id: "r7-f2-como-fazer-manutencao-nobreak-4",
+    title: "APC/Schneider Electric — manual Smart-UPS, segurança da bateria",
+    publisher: "Schneider Electric/APC",
+    url: "https://download.se.com/files?p_Doc_Ref=SPD_SCON-7NBSEM_EN",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "segurança específica do Smart-UPS."
+    ]
+  },
   "r7-ms-phishing": {
     id: "r7-ms-phishing",
     title: "Microsoft — como se proteger contra fraudes e ataques online",
@@ -2405,6 +2900,158 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
 //     (vazio) em blogEditorialRegistry.ts.
 // ─────────────────────────────────────────────────────────────
 export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
+  "como-deixar-computador-mais-rapido": {
+    slug: "como-deixar-computador-mais-rapido",
+    sources: [
+      "r7-f2-como-deixar-computador-mais-rapido-1",
+      "r7-f2-como-deixar-computador-mais-rapido-2",
+      "r7-f2-como-deixar-computador-mais-rapido-3"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+  },
+  "quando-trocar-computador-ou-reparar": {
+    slug: "quando-trocar-computador-ou-reparar",
+    sources: [
+      "r7-f2-quando-trocar-computador-ou-reparar-1",
+      "r7-f2-quando-trocar-computador-ou-reparar-2",
+      "r7-f2-quando-trocar-computador-ou-reparar-3"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+  },
+  "como-imprimir-pdf-windows": {
+    slug: "como-imprimir-pdf-windows",
+    sources: [
+      "r7-f2-como-imprimir-pdf-windows-1",
+      "r7-f2-como-imprimir-pdf-windows-2",
+      "r7-f2-como-imprimir-pdf-windows-3",
+      "r7-f2-como-imprimir-pdf-windows-4",
+      "r7-f2-como-imprimir-pdf-windows-5"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+  },
+  "como-trocar-papel-de-parede-tela-bloqueio-windows": {
+    slug: "como-trocar-papel-de-parede-tela-bloqueio-windows",
+    sources: [
+      "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-1",
+      "r7-f2-como-trocar-papel-de-parede-tela-bloqueio-windows-2"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+  },
+  "windows-11-atualizacao-kb5074105-novidades": {
+    slug: "windows-11-atualizacao-kb5074105-novidades",
+    sources: [
+      "r7-f2-windows-11-atualizacao-kb5074105-novidades-1",
+      "r7-f2-windows-11-atualizacao-kb5074105-novidades-2"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+  },
+  "diagnostico-tecnico-por-que-e-pago": {
+    slug: "diagnostico-tecnico-por-que-e-pago",
+    sources: [
+      "r7-f2-diagnostico-tecnico-por-que-e-pago-1",
+      "r7-f2-diagnostico-tecnico-por-que-e-pago-2",
+      "r7-f2-diagnostico-tecnico-por-que-e-pago-3"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada."
+  },
+  "office-365-guia-completo-empresas": {
+    slug: "office-365-guia-completo-empresas",
+    sources: [
+      "r8-f5-office-365-guia-completo-empresas-1",
+      "r8-f5-office-365-guia-completo-empresas-2",
+      "r8-f5-office-365-guia-completo-empresas-3",
+      "r8-f5-office-365-guia-completo-empresas-4"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material R7 F5, reaproveitada pela F4; Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura."
+  },
+  "como-rodar-ia-localmente-no-pc": {
+    slug: "como-rodar-ia-localmente-no-pc",
+    sources: [
+      "r8-f5-como-rodar-ia-localmente-no-pc-1",
+      "r8-f5-como-rodar-ia-localmente-no-pc-2",
+      "r8-f5-como-rodar-ia-localmente-no-pc-3"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material R7 F5, reaproveitada pela F4; Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros."
+  },
+  "automatizar-tarefas-com-ia-n8n-make": {
+    slug: "automatizar-tarefas-com-ia-n8n-make",
+    sources: [
+      "r8-f5-automatizar-tarefas-com-ia-n8n-make-1",
+      "r8-f5-automatizar-tarefas-com-ia-n8n-make-2",
+      "r8-f5-automatizar-tarefas-com-ia-n8n-make-3",
+      "r8-f5-automatizar-tarefas-com-ia-n8n-make-4",
+      "r8-f5-automatizar-tarefas-com-ia-n8n-make-5",
+      "r8-f5-automatizar-tarefas-com-ia-n8n-make-6"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material R7 F5, reaproveitada pela F4; Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA."
+  },
+  "como-treinar-ia-customizada-fine-tuning": {
+    slug: "como-treinar-ia-customizada-fine-tuning",
+    sources: [
+      "r8-f5-como-treinar-ia-customizada-fine-tuning-1",
+      "r8-f5-como-treinar-ia-customizada-fine-tuning-2",
+      "r8-f5-como-treinar-ia-customizada-fine-tuning-3",
+      "r8-f5-como-treinar-ia-customizada-fine-tuning-4",
+      "r8-f5-como-treinar-ia-customizada-fine-tuning-5"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material R7 F5, reaproveitada pela F4; Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada."
+  },
+  "como-fazer-backup-celular-android": {
+    slug: "como-fazer-backup-celular-android",
+    sources: [
+      "r8-f5-como-fazer-backup-celular-android-1",
+      "r8-f5-como-fazer-backup-celular-android-2",
+      "r8-f5-como-fazer-backup-celular-android-3",
+      "r8-f5-como-fazer-backup-celular-android-4"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material R7 F5, reaproveitada pela F4; Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias."
+  },
+  "como-fazer-manutencao-nobreak": {
+    slug: "como-fazer-manutencao-nobreak",
+    sources: [
+      "r7-f2-como-fazer-manutencao-nobreak-1",
+      "r7-f2-como-fazer-manutencao-nobreak-2",
+      "r7-f2-como-fazer-manutencao-nobreak-3",
+      "r7-f2-como-fazer-manutencao-nobreak-4"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada. Fontes oficiais classificadas na R8; conteúdo segue noindex até foto específica de nobreak comprovada."
+  },
   "como-configurar-backup-automatizado": {
     slug: "como-configurar-backup-automatizado",
     sources: ["ms-file-history","ms-onedrive-folder-backup","ms-onedrive-version-restore-20261113","cisa-backup"],

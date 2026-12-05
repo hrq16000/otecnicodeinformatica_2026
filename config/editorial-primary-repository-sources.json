@@ -120,6 +120,12 @@
       "url": "https://github.com/torvalds/linux/blob/master/Documentation/driver-api/thermal/sysfs-api.rst",
       "blobSha": "f73de211bdced452b578fb77fb8707b8e59c9180",
       "consultedAt": "2026-12-05"
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-1",
+      "url": "https://github.com/n8n-io/n8n-docs/blob/main/docs/get-started/choose-how-to-use-n8n.md",
+      "blobSha": "4257881744a96f4e0cf7d7040dc33d5ff370b2f8",
+      "consultedAt": "2026-12-05"
     }
   ]
 }

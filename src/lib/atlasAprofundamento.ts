@@ -189,6 +189,21 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Como salvar ou imprimir em PDF no Windows sem impressora física",
+        to: "/blog/como-imprimir-pdf-windows",
+        contexto: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+      },
+      {
+        rotulo: "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
+        to: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+        contexto: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
+      },
+      {
+        rotulo: "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
+        to: "/blog/windows-11-atualizacao-kb5074105-novidades",
+        contexto: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
+      },
+      {
         rotulo: "Windows 11 em PC antigo: como verificar compatibilidade antes de instalar",
         to: "/blog/como-instalar-windows-11-pc-antigo",
         contexto: "Descubra se seu PC antigo pode receber Windows 11 por um caminho suportado, como avaliar TPM, processador, UEFI e as alternativas quando não atende aos requisitos.",
@@ -297,6 +312,21 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
+        to: "/blog/como-deixar-computador-mais-rapido",
+        contexto: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados."
+      },
+      {
+        rotulo: "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+        to: "/blog/quando-trocar-computador-ou-reparar",
+        contexto: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+      },
+      {
+        rotulo: "Como rodar IA localmente no PC: requisitos, configuração e limites",
+        to: "/blog/como-rodar-ia-localmente-no-pc",
+        contexto: "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros."
+      },
       {
         rotulo: "Como montar um PC do zero: sequência, compatibilidade e primeiro boot",
         to: "/blog/como-montar-pc-do-zero-guia-completo",
@@ -590,6 +620,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Backup Android: copie dados e confira a restauração antes de precisar",
+        to: "/blog/como-fazer-backup-celular-android",
+        contexto: "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias."
+      },
       { rotulo: "Como configurar backup automatizado e testar a restauração", to: "/blog/como-configurar-backup-automatizado", contexto: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões." },
       {
         rotulo: "Dual boot Ubuntu e Windows",
@@ -689,6 +724,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
+        to: "/blog/diagnostico-tecnico-por-que-e-pago",
+        contexto: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
+      },
+      {
         rotulo: "Manutenção preventiva de computador: rotina segura para desktop",
         to: "/blog/manutencao-preventiva-computador-guia",
         contexto: "Checklist de manutenção preventiva de PC de mesa: ventilação, conexões, armazenamento, atualizações, registro de sintomas e limites da limpeza doméstica.",
@@ -783,6 +823,21 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
+        to: "/blog/office-365-guia-completo-empresas",
+        contexto: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura."
+      },
+      {
+        rotulo: "Automação com IA no n8n e Make: fluxo de teste, custos e segurança",
+        to: "/blog/automatizar-tarefas-com-ia-n8n-make",
+        contexto: "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA."
+      },
+      {
+        rotulo: "Fine-tuning de IA: quando adaptar um modelo e como avaliar resultados",
+        to: "/blog/como-treinar-ia-customizada-fine-tuning",
+        contexto: "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada."
+      },
       {
         rotulo: "Apache e Nginx no Linux",
         to: "/blog/como-configurar-servidor-web-apache-nginx-linux",

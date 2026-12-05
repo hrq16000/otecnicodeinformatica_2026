@@ -109,4 +109,35 @@
   <url><loc>https://otecnicodeinformatica.com.br/blog/como-configurar-ssh-seguro-linux</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
   <url><loc>https://otecnicodeinformatica.com.br/blog/como-gerenciar-pacotes-apt-dnf-linux</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
   <url><loc>https://otecnicodeinformatica.com.br/blog/comandos-linux-essenciais-iniciantes</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/windows-11-vale-a-pena-atualizar</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-configurar-cron-jobs-linux</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-configurar-rede-linux-netplan</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-usar-systemd-linux</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-monitorar-servidor-linux</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-instalar-postgresql-linux</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-usar-docker-linux-guia-completo</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-configurar-backup-automatizado</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-fazer-manutencao-impressora</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-fazer-overclock-cpu-com-seguranca</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-instalar-windows-11-pc-antigo</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-montar-pc-do-zero-guia-completo</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-montar-pc-gamer-2026</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/dicas-manter-notebook-funcionando-bem</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/manutencao-preventiva-computador-guia</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/phishing-como-identificar-golpes</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-criar-script-bash-iniciantes</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-configurar-servidor-web-apache-nginx-linux</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-instalar-lamp-stack-ubuntu</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-instalar-linux-dual-boot-windows</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-deixar-computador-mais-rapido</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/quando-trocar-computador-ou-reparar</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-imprimir-pdf-windows</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-trocar-papel-de-parede-tela-bloqueio-windows</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/windows-11-atualizacao-kb5074105-novidades</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/diagnostico-tecnico-por-que-e-pago</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/office-365-guia-completo-empresas</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-rodar-ia-localmente-no-pc</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/automatizar-tarefas-com-ia-n8n-make</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-treinar-ia-customizada-fine-tuning</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
+  <url><loc>https://otecnicodeinformatica.com.br/blog/como-fazer-backup-celular-android</loc><changefreq>monthly</changefreq><priority>0.55</priority></url>
 </urlset>

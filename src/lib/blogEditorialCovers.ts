@@ -19,6 +19,72 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "como-deixar-computador-mais-rapido": {
+    src: "/blog/memoria-ram-insuficiente-sintomas.jpg",
+    alt: "Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook",
+    width: 1200,
+    height: 630
+  },
+  "quando-trocar-computador-ou-reparar": {
+    src: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+    alt: "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+    width: 1200,
+    height: 630
+  },
+  "como-imprimir-pdf-windows": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando notebook sobre uma mesa; fotografia ilustrativa do trabalho com documentos, não captura de uma tela de impressão.",
+    width: 1200,
+    height: 630
+  },
+  "como-trocar-papel-de-parede-tela-bloqueio-windows": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando notebook sobre a mesa; fotografia ilustrativa de uso do computador, não captura de personalização.",
+    width: 1200,
+    height: 630
+  },
+  "windows-11-atualizacao-kb5074105-novidades": {
+    src: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+    alt: "Interface do Windows Update no Windows 10, fotografia ilustrativa; não representa a KB5074105.",
+    width: 1200,
+    height: 630
+  },
+  "diagnostico-tecnico-por-que-e-pago": {
+    src: "/blog/quanto-custa-formatar-um-computador.jpg",
+    alt: "Técnico substituindo componentes internos de um computador sobre bancada de trabalho",
+    width: 1200,
+    height: 630
+  },
+  "office-365-guia-completo-empresas": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores usados para armazenamento e backup",
+    width: 1200,
+    height: 630
+  },
+  "como-rodar-ia-localmente-no-pc": {
+    src: "/blog/memoria-ram-insuficiente-sintomas.jpg",
+    alt: "Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook",
+    width: 1200,
+    height: 630
+  },
+  "automatizar-tarefas-com-ia-n8n-make": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores usados para armazenamento e backup",
+    width: 1200,
+    height: 630
+  },
+  "como-treinar-ia-customizada-fine-tuning": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores usados para armazenamento e backup",
+    width: 1200,
+    height: 630
+  },
+  "como-fazer-backup-celular-android": {
+    src: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    alt: "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+    width: 1200,
+    height: 630
+  },
   "como-configurar-backup-automatizado": {
     src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     alt: "Corredor de data center com racks de servidores, fotografia de referência de infraestrutura",

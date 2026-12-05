@@ -21,6 +21,105 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "como-deixar-computador-mais-rapido": {
+    temaId: "hardware-upgrades",
+    porQue: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados.",
+    proximoPasso: {
+      rotulo: "Windows 11 lento: como deixar o PC mais rápido sem truques",
+      to: "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
+      contexto: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados."
+    }
+  },
+  "quando-trocar-computador-ou-reparar": {
+    temaId: "hardware-upgrades",
+    porQue: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners.",
+    proximoPasso: {
+      rotulo: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+      to: "/blog/windows-11-vale-a-pena-atualizar",
+      contexto: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+    }
+  },
+  "como-imprimir-pdf-windows": {
+    temaId: "windows-inicializacao",
+    porQue: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365.",
+    proximoPasso: {
+      rotulo: "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
+      to: "/blog/como-instalar-impressora-windows-passo-a-passo",
+      contexto: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+    }
+  },
+  "como-trocar-papel-de-parede-tela-bloqueio-windows": {
+    temaId: "windows-inicializacao",
+    porQue: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta.",
+    proximoPasso: {
+      rotulo: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+      to: "/blog/windows-11-vale-a-pena-atualizar",
+      contexto: "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta."
+    }
+  },
+  "windows-11-atualizacao-kb5074105-novidades": {
+    temaId: "windows-inicializacao",
+    porQue: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update.",
+    proximoPasso: {
+      rotulo: "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
+      to: "/blog/como-atualizar-windows-corretamente",
+      contexto: "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update."
+    }
+  },
+  "diagnostico-tecnico-por-que-e-pago": {
+    temaId: "manutencao-preventiva",
+    porQue: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica.",
+    proximoPasso: {
+      rotulo: "Como monitorar a temperatura do computador (e quando ela é problema)",
+      to: "/blog/como-monitorar-temperatura-do-computador",
+      contexto: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
+    }
+  },
+  "office-365-guia-completo-empresas": {
+    temaId: "informatica-empresas",
+    porQue: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura."
+    }
+  },
+  "como-rodar-ia-localmente-no-pc": {
+    temaId: "hardware-upgrades",
+    porQue: "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros.",
+    proximoPasso: {
+      rotulo: "Dimensionamento de workstation",
+      to: "/blog/como-escolher-uma-workstation",
+      contexto: "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros."
+    }
+  },
+  "automatizar-tarefas-com-ia-n8n-make": {
+    temaId: "informatica-empresas",
+    porQue: "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA."
+    }
+  },
+  "como-treinar-ia-customizada-fine-tuning": {
+    temaId: "informatica-empresas",
+    porQue: "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada.",
+    proximoPasso: {
+      rotulo: "Inferência local e limites",
+      to: "/blog/como-rodar-ia-localmente-no-pc",
+      contexto: "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada."
+    }
+  },
+  "como-fazer-backup-celular-android": {
+    temaId: "dados-backup",
+    porQue: "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias.",
+    proximoPasso: {
+      rotulo: "Princípios de backup",
+      to: "/blog/backup-como-proteger-seus-arquivos",
+      contexto: "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias."
+    }
+  },
   "como-configurar-backup-automatizado": {
     temaId: "dados-backup",
     porQue: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",
