@@ -25,38 +25,38 @@ const entry = createPortalEntry({
 });
 const TITLE = "Áreas Atendidas em Curitiba e Região | Bairros e Cidades";
 const DESCRIPTION =
-  "Bairros de Curitiba e cidades da região metropolitana atendidas por O Técnico de Informática, com a modalidade indicada em cada caso: no local.";
+  "Áreas atendidas em Curitiba e Região Metropolitana: confirme bairro, modalidade, agenda e cobertura própria ou por parceiro conforme o caso.";
 
 const REGIONAIS = [
   {
     nome: "Centro e região central",
     bairros: ["Centro", "Centro Cívico", "Alto da Glória", "Alto da XV", "São Francisco", "Rebouças", "Prado Velho"],
-    perfil: "Escritórios, consultórios e comércio: atendimento com hora marcada para não parar o expediente.",
+    perfil: "Para escritório ou comércio, informe o horário de menor impacto para avaliar computadores, impressoras e rede.",
   },
   {
     nome: "Sul",
     bairros: ["Água Verde", "Portão", "Fanny", "Novo Mundo", "Capão Raso", "Pinheirinho", "Xaxim", "Sítio Cercado", "Boqueirão", "Hauer", "Uberaba"],
-    perfil: "Alto volume residencial e home office: notebook lento, formatação, SSD e Wi-Fi instável.",
+    perfil: "Se o notebook é usado para estudo ou home office, informe sintomas de lentidão, falha de armazenamento ou Wi-Fi.",
   },
   {
     nome: "Oeste e CIC",
     bairros: ["CIC (Cidade Industrial)", "Campo Comprido", "Santa Quitéria", "Fazendinha", "Vila Izabel", "Seminário", "Mossunguê", "Ecoville", "Bigorrilho", "Champagnat"],
-    perfil: "Mistura de indústria, comércio e condomínios: manutenção de parque de máquinas e rede.",
+    perfil: "Quando vários computadores ou pontos de rede falham, descreva quais equipamentos e setores foram afetados.",
   },
   {
     nome: "Norte",
     bairros: ["Santa Cândida", "Boa Vista", "Bacacheri", "Bairro Alto", "Abranches", "Pilarzinho", "Ahú", "Cabral", "Juvevê", "São Lourenço", "Barreirinha", "Tarumã"],
-    perfil: "Residências e pequenos negócios: limpeza interna, troca de disco e remoção de vírus.",
+    perfil: "Para falhas físicas, ruídos ou aquecimento, descreva o equipamento antes de decidir entre visita e bancada.",
   },
   {
     nome: "Leste",
     bairros: ["Cristo Rei", "Jardim Botânico", "Jardim das Américas", "Cajuru", "Capão da Imbuia", "Guabirotuba", "Hugo Lange", "Jardim Social", "Vista Alegre"],
-    perfil: "Perfil universitário e profissional liberal: urgência em recuperar arquivos e voltar a produzir.",
+    perfil: "Se há arquivos em risco, informe se existe cópia de segurança e evite gravações adicionais na unidade suspeita.",
   },
   {
     nome: "Santa Felicidade e entorno",
     bairros: ["Santa Felicidade", "Mercês", "São Braz", "Campina do Siqueira", "Lindóia", "Parolin", "Guaíra", "Alto Boqueirão", "Tatuquara", "Umbará"],
-    perfil: "Distâncias maiores: a agenda considera deslocamento, e casos de bancada saem por coleta.",
+    perfil: "A confirmação do endereço e da modalidade ajuda a planejar deslocamento ou coleta quando houver necessidade.",
   },
 ];
 
@@ -79,7 +79,7 @@ const criteriosModalidade = [
     icon: Truck,
     titulo: "Coleta para bancada",
     desc:
-      "Necessária em reparo de placa, tela, conector de energia, TV e monitor: o equipamento é retirado, avaliado em bancada e devolvido ao final.",
+      "Pode ser indicada quando o reparo exige ferramentas de bancada, como em determinadas falhas de placa, tela ou conector. A triagem confirma retirada, avaliação e devolução.",
     to: "/coleta-e-entrega",
   },
 ];
@@ -93,7 +93,7 @@ const faqs = [
   {
     question: "Vocês têm loja física em cada bairro atendido?",
     answer:
-      "Não. O atendimento é agendado: acontece no seu endereço, por acesso remoto ou com coleta do equipamento para bancada. Nenhum bairro tem balcão de loja, e nós não anunciamos endereço que não existe.",
+      "A página identifica áreas de cobertura, não endereços de estabelecimentos. Conforme o problema, o atendimento pode ser no seu endereço, remoto ou mediante coleta agendada para bancada.",
   },
   {
     question: "O valor muda conforme o bairro ou a cidade?",
@@ -113,7 +113,7 @@ const faqs = [
   {
     question: "Existe garantia igual em toda a área atendida?",
     answer:
-      "Sim. A mão de obra do serviço executado tem 90 dias de garantia no mesmo defeito tratado, independentemente do bairro ou da cidade. Peças seguem a garantia do fornecedor ou fabricante.",
+      "A garantia da mão de obra segue o serviço executado e a condição registrada no orçamento aprovado. Peças seguem a garantia do fornecedor ou fabricante.",
   },
 ];
 
@@ -178,10 +178,10 @@ const AreasAtendidas = () => {
                 Áreas atendidas em <span className="text-accent">Curitiba e região</span>
               </h1>
               <p className="mt-5 text-lg text-muted-foreground">
-                Esta página reúne os bairros de Curitiba e as cidades da região metropolitana onde o
-                atendimento acontece, junto com a modalidade indicada em cada situação. Sem promessa de
-                tempo de chegada e sem endereço de loja que não existe: o que existe é agenda combinada,
-                valor e escopo aprovados antes da execução e garantia sobre a mão de obra do serviço executado.
+                Esta página reúne os bairros de Curitiba e as cidades da Região Metropolitana dentro da
+                área consultada pela operação própria. A triagem confirma agenda, modalidade e deslocamento
+                caso a caso. Fora dessa área, pode haver suporte remoto compatível ou encaminhamento a
+                parceiros, sujeito à disponibilidade e às condições confirmadas antes do serviço.
               </p>
               <p className="mt-3 text-sm text-muted-foreground">
                 No horário normal ({commercialConfig.attendanceRates.normal.windowLabel}), o atendimento remoto ou presencial parte de {commercialConfig.attendanceRates.normal.priceLabel} por até {commercialConfig.attendanceRates.normal.unitMinutes} minutos, conforme as condições de cada modalidade. Outras faixas, urgência e deslocamento alteram a proposta; consulte as regras antes de autorizar.
@@ -335,7 +335,7 @@ const AreasAtendidas = () => {
               <p className="mt-6 max-w-3xl text-muted-foreground">
                 Também atendemos, mediante confirmação de agenda e deslocamento:{" "}
                 <strong className="text-foreground">{cidadesSemPagina.join(", ")}</strong>. Nessas cidades o
-                suporte remoto é imediato e o atendimento presencial depende da rota do dia.
+                suporte remoto depende da compatibilidade do problema e da agenda; a visita é confirmada conforme deslocamento e rota.
               </p>
             )}
             <p className="mt-4 text-sm text-muted-foreground">

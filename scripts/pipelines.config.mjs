@@ -94,6 +94,7 @@ export const deployCheckSteps = [
   { name: 'Matriz de cobertura e autoridade', script: 'report:authority-coverage' },
   { name: 'Atribuição /problemas', script: 'report:problemas-attribution' },
   { name: 'Relatório de paridade de FAQ', script: 'report:faq-parity' },
+  { name: 'SEO curado SSR integral (matriz)', script: 'check:seo:curated' },
   { name: 'Status do sitemap enviado', script: 'check:sitemap-status', optional: true, why: 'depende de credenciais do Search Console' },
   { name: 'Vereditos editoriais', script: 'report:editorial-verdicts', optional: true, why: 'depende de dados reais do GSC' },
   { name: 'Smoke pós-deploy', script: 'smoke:pos-deploy', optional: true, why: 'depende do site publicado responder' },

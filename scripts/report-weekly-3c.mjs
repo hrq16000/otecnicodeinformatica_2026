@@ -23,7 +23,9 @@ const ALERT = process.argv.includes("--alert");
 mkdirSync("reports", { recursive: true });
 
 const urls = wave3cUrls();
-const site = await resolveSite(urls[0].url);
+let site = null;
+let gscAvailable = false;
+let sourcePartial = false;
 const current = { start: dayOffset(-9), end: dayOffset(-3) };
 const previous = { start: dayOffset(-16), end: dayOffset(-10) };
 
@@ -51,18 +53,29 @@ const queriesFor = async (url) => {
     query: r.keys[0],
     clicks: r.clicks,
     impressions: r.impressions,
-    position: Number((r.position ?? 0).toFixed(1)),
+    position: r.position == null ? null : Number(r.position.toFixed(1)),
   }));
 };
 
 const m = (row) => ({
-  clicks: row?.clicks ?? 0,
-  impressions: row?.impressions ?? 0,
-  ctr: Number(((row?.ctr ?? 0) * 100).toFixed(2)),
+  clicks: row?.clicks ?? null,
+  impressions: row?.impressions ?? null,
+  ctr: row?.ctr == null ? null : Number((row.ctr * 100).toFixed(2)),
   position: row?.position ? Number(row.position.toFixed(1)) : null,
 });
 
-const [now, before] = await Promise.all([byPage(current), byPage(previous)]);
+let now = new Map();
+let before = new Map();
+try {
+  site = await resolveSite(urls[0].url);
+  [now, before] = await Promise.all([byPage(current), byPage(previous)]);
+  gscAvailable = true;
+} catch {
+  console.error("[weekly-3c] UNKNOWN GSC_UNAVAILABLE — HTTP independente");
+}
+const delta = (a, b) => a == null || b == null ? null : a - b;
+const display = (value) => value ?? "—";
+const signed = (value) => value == null ? "—" : `${value >= 0 ? "+" : ""}${value}`;
 
 const rows = [];
 for (const { path, url } of urls) {
@@ -72,18 +85,31 @@ for (const { path, url } of urls) {
   let http = null;
   let redirect = null;
   try {
-    const res = await fetch(url, { redirect: "manual" });
+    const res = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(15000) });
     http = res.status;
     redirect = res.headers.get("location");
-  } catch (e) {
-    http = `erro: ${e.message}`;
+  } catch {
+    http = "HTTP_UNAVAILABLE";
   }
 
-  let index = { verdict: "ERROR", coverageState: null, error: null };
-  try {
-    index = await inspectUrl(site, url);
-  } catch (e) {
-    index = { verdict: "ERROR", coverageState: null, error: e.message };
+  let index = { verdict: "UNKNOWN", coverageState: null, error: "GSC_UNAVAILABLE" };
+  let queries = null;
+  if (gscAvailable) {
+    try {
+      index = await inspectUrl(site, url);
+      if (["ERROR", "UNKNOWN", "VERDICT_UNSPECIFIED"].includes(index.verdict) || index.error) {
+        index = { verdict: "UNKNOWN", coverageState: null, error: "GSC_INSPECTION_UNAVAILABLE" };
+        sourcePartial = true;
+      }
+    } catch {
+      sourcePartial = true;
+      index = { verdict: "UNKNOWN", coverageState: null, error: "GSC_INSPECTION_UNAVAILABLE" };
+    }
+    try {
+      queries = await queriesFor(url);
+    } catch {
+      sourcePartial = true;
+    }
   }
 
   rows.push({
@@ -95,26 +121,27 @@ for (const { path, url } of urls) {
     current: a,
     previous: b,
     delta: {
-      clicks: a.clicks - b.clicks,
-      impressions: a.impressions - b.impressions,
-      ctr: Number((a.ctr - b.ctr).toFixed(2)),
+      clicks: delta(a.clicks, b.clicks),
+      impressions: delta(a.impressions, b.impressions),
+      ctr: a.ctr != null && b.ctr != null ? Number((a.ctr - b.ctr).toFixed(2)) : null,
       position: a.position != null && b.position != null ? Number((a.position - b.position).toFixed(1)) : null,
     },
-    queries: await queriesFor(url),
+    queries,
   });
 }
 
 const problems = rows.filter(
-  (r) => r.http !== 200 || r.index.verdict !== "PASS" || r.delta.impressions < -0.3 * (r.previous.impressions || 0),
+  (r) => r.http !== 200 || (r.index.verdict !== "PASS" && r.index.verdict !== "UNKNOWN") || (r.delta.impressions != null && r.delta.impressions < -0.3 * r.previous.impressions),
 );
 
 const report = {
+  gscStatus: !gscAvailable ? "UNKNOWN" : sourcePartial ? "PARTIAL" : "OBSERVED",
   generatedAt: new Date().toISOString(),
   site,
   window: { current, previous },
   totals: {
-    clicks: rows.reduce((s, r) => s + r.current.clicks, 0),
-    impressions: rows.reduce((s, r) => s + r.current.impressions, 0),
+    clicks: rows.every((r) => r.current.clicks != null) ? rows.reduce((s, r) => s + r.current.clicks, 0) : null,
+    impressions: rows.every((r) => r.current.impressions != null) ? rows.reduce((s, r) => s + r.current.impressions, 0) : null,
   },
   rows,
   problems: problems.map((r) => ({
@@ -129,30 +156,33 @@ writeFileSync("reports/weekly-3c.json", JSON.stringify(report, null, 2));
 const md = [
   "# Relatório semanal — Rodada 3C",
   "",
-  `Propriedade: \`${site}\` · janela ${current.start} → ${current.end} (WoW vs ${previous.start} → ${previous.end})`,
+  `GSC: ${report.gscStatus}. Dados ausentes não equivalem a zero, falha HTTP ou desindexação.`,
+  `Propriedade: \`${site ?? "indisponível"}\` · janela ${current.start} → ${current.end} (WoW vs ${previous.start} → ${previous.end})`,
   "",
   "| Página | HTTP | Índice | Impr. | Δ | Cliques | Δ | CTR | Posição |",
   "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
   ...rows.map(
     (r) =>
-      `| ${r.path} | ${r.http} | ${r.index.coverageState ?? r.index.verdict} | ${r.current.impressions} | ${r.delta.impressions >= 0 ? "+" : ""}${r.delta.impressions} | ${r.current.clicks} | ${r.delta.clicks >= 0 ? "+" : ""}${r.delta.clicks} | ${r.current.ctr}% | ${r.current.position ?? "—"} |`,
+      `| ${r.path} | ${r.http} | ${r.index.coverageState ?? r.index.verdict} | ${display(r.current.impressions)} | ${signed(r.delta.impressions)} | ${display(r.current.clicks)} | ${signed(r.delta.clicks)} | ${r.current.ctr == null ? "—" : `${r.current.ctr}%`} | ${r.current.position ?? "—"} |`,
   ),
   "",
   "## Consultas por página",
   ...rows.flatMap((r) => [
     "",
     `### ${r.path}`,
-    r.queries.length
+    r.queries == null
+      ? "- consultas desconhecidas (GSC indisponível)"
+      : r.queries.length
       ? r.queries.map((q) => `- ${q.query} — ${q.impressions} impr., ${q.clicks} cliques, pos. ${q.position}`).join("\n")
       : "- sem consultas com dados reportados na janela",
   ]),
   "",
   problems.length
     ? `## Atenção\n${problems.map((p) => `- ${p.path}: HTTP ${p.http} · índice ${p.coverageState ?? p.verdict}`).join("\n")}`
-    : "## Atenção\n- nenhuma página com erro de acesso, perda de indexação ou queda >30% de impressões",
+    : "## Atenção\n- nenhum problema observado nas fontes disponíveis; cobertura desconhecida não é aprovação",
   "",
 ].join("\n");
 writeFileSync("reports/weekly-3c.md", md);
 
 console.log(md);
-if (ALERT && problems.length) process.exit(1);
+if (ALERT && (problems.length || !gscAvailable || sourcePartial)) process.exit(1);

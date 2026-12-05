@@ -91,6 +91,7 @@ const AutoridadeTecnica = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Autoridade técnica" }]} />
 
+      <main>
       <section className="bg-[hsl(var(--hero-bg))] text-white">
         <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark sm:mb-3 sm:text-sm">
@@ -120,7 +121,7 @@ const AutoridadeTecnica = () => {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
+      <div className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
         <nav aria-label="Clusters técnicos" className="mb-10 rounded-xl border border-border bg-card p-5">
           <h2 className="font-heading text-lg font-bold text-foreground">Clusters técnicos do portal</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -334,6 +335,7 @@ const AutoridadeTecnica = () => {
             </Button>
           </div>
         </section>
+      </div>
       </main>
 
       <Footer />

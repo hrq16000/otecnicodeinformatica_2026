@@ -17,46 +17,50 @@
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
 import { priorityUrls } from "./lib/priority-urls.mjs";
 import { resolveSite, inspectUrl } from "./lib/gsc-client.mjs";
+import { observedIndexState, summarizeIndexingObservation } from "./lib/gsc-indexing-observation.mjs";
 
 const ALERT = process.argv.includes("--alert");
 const SAVE = process.argv.includes("--save");
 const BASELINE = "reports/gsc-indexing-baseline.json";
-const INDEXED = new Set(["PASS"]);
 
 const urls = priorityUrls();
 mkdirSync("reports", { recursive: true });
 
-const site = await resolveSite(urls[0].url);
-console.log(`Propriedade: ${site} · ${urls.length} URLs prioritárias`);
+let site = null;
+try {
+  site = await resolveSite(urls[0].url);
+} catch {
+  console.error("[monitor-indexing] UNKNOWN GSC_UNAVAILABLE");
+}
 
 const results = [];
 for (const item of urls) {
   try {
+    if (!site) throw new Error("GSC_UNAVAILABLE");
     const state = await inspectUrl(site, item.url);
-    results.push({ ...item, ...state, indexed: INDEXED.has(state.verdict), error: null });
-  } catch (e) {
-    results.push({ ...item, verdict: "ERROR", indexed: false, error: e.message });
+    const indexed = observedIndexState(state);
+    results.push({ ...item, ...state, indexed, error: indexed === null ? "GSC_INSPECTION_UNAVAILABLE" : null });
+  } catch {
+    results.push({ ...item, verdict: "UNKNOWN", indexed: null, error: "GSC_INSPECTION_UNAVAILABLE" });
   }
 }
 
 const previous = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, "utf8")) : null;
-const prevById = new Map((previous?.results ?? []).map((r) => [r.path, r]));
-
-const regressions = results.filter((r) => {
-  const before = prevById.get(r.path);
-  return before?.indexed && !r.indexed;
-});
-const notIndexed = results.filter((r) => !r.indexed);
-const coverage = results.length ? (results.filter((r) => r.indexed).length / results.length) * 100 : 0;
+const observation = summarizeIndexingObservation(results, previous);
+const { regressions } = observation;
+const notIndexed = results.filter((r) => r.indexed === false);
 const prevCoverage = previous?.coverage ?? null;
 
 const report = {
   generatedAt: new Date().toISOString(),
   site,
-  coverage: Number(coverage.toFixed(1)),
+  gscStatus: observation.status,
+  observed: observation.observed,
+  unknown: observation.unknown,
+  coverage: observation.coverage,
   previousCoverage: prevCoverage,
   total: results.length,
-  indexed: results.filter((r) => r.indexed).length,
+  indexed: observation.indexed,
   regressions: regressions.map((r) => r.path),
   results,
 };
@@ -67,9 +71,10 @@ writeFileSync(
   [
     `# Indexação — URLs prioritárias`,
     ``,
-    `- Propriedade: \`${site}\``,
+    `- Propriedade: \`${site ?? "indisponível"}\``,
+    `- GSC: ${report.gscStatus}; ${report.observed}/${report.total} estados observados; ${report.unknown} desconhecidos.`,
     `- Gerado em: ${report.generatedAt}`,
-    `- Cobertura: **${report.coverage}%** (${report.indexed}/${report.total})` +
+    (report.coverage == null ? "- Cobertura: desconhecida (não equivale a zero)." : `- Cobertura: **${report.coverage}%** (${report.indexed}/${report.total})`) +
       (prevCoverage === null ? "" : ` · anterior: ${prevCoverage}%`),
     ``,
     `| Grupo | URL | Verdict | Cobertura | Canônico Google | Último rastreio |`,
@@ -81,7 +86,7 @@ writeFileSync(
     ``,
     regressions.length
       ? `## ⚠️ Quedas de cobertura\n\n${regressions.map((r) => `- ${r.path} → ${r.coverageState}`).join("\n")}`
-      : `Sem quedas de cobertura em relação ao baseline.`,
+      : `Sem quedas de cobertura comprovadas nos estados observados.`,
   ].join("\n"),
 );
 
@@ -97,7 +102,7 @@ function familia(path) {
   return "other";
 }
 
-writeFileSync(
+if (report.gscStatus === "OBSERVED") writeFileSync(
   "public/indexing-status.json",
   `${JSON.stringify(
     {
@@ -119,13 +124,13 @@ writeFileSync(
   )}\n`,
 );
 
-console.log(`Cobertura: ${report.coverage}% (${report.indexed}/${report.total})`);
+console.log(report.coverage == null ? `Cobertura desconhecida: ${report.unknown} URL(s) sem observação` : `Cobertura: ${report.coverage}% (${report.indexed}/${report.total})`);
 if (notIndexed.length) {
   console.log("Não indexadas:");
   for (const r of notIndexed) console.log(`  · ${r.path} → ${r.error ?? r.coverageState}`);
 }
 
-if (SAVE || !previous) {
+if (report.gscStatus === "OBSERVED" && (SAVE || !previous)) {
   writeFileSync(BASELINE, JSON.stringify(report, null, 2));
   console.log(`Baseline gravado em ${BASELINE}.`);
 }
@@ -134,4 +139,9 @@ if (regressions.length && ALERT) {
   console.error(`\n✖ ALERTA: ${regressions.length} URL(s) prioritária(s) perderam indexação.`);
   process.exit(1);
 }
-console.log("✔ Monitoramento de indexação concluído.");
+if (report.gscStatus !== "OBSERVED") {
+  console.error(`[monitor-indexing] ${report.gscStatus}: GSC_INCOMPLETE — baseline e espelho público preservados`);
+  process.exitCode = 1;
+} else {
+  console.log("✔ Monitoramento de indexação concluído.");
+}

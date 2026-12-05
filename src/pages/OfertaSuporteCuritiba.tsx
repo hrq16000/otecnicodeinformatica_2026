@@ -161,14 +161,14 @@ function OfertaSuporteCuritiba() {
         path={PATH}
         breadcrumbs={[
           { name: "Início", path: "/" },
-          { name: "Atendimento", path: "/atendimento" },
+          { name: "Serviços", path: "/servicos" },
           { name: "Suporte Curitiba e RMC", path: PATH },
         ]}
       />
       <Header editorialContext="Oferta de suporte Curitiba e RMC" />
       <Breadcrumbs
         items={[
-          { label: "Atendimento", href: "/atendimento" },
+          { label: "Serviços", href: "/servicos" },
           { label: "Suporte Curitiba e RMC" },
         ]}
       />
@@ -642,6 +642,15 @@ function OfertaSuporteCuritiba() {
         </section>
 
         <section className="bg-white px-4 py-8 sm:px-6">
+          <p className="mx-auto mb-6 max-w-4xl text-center text-sm leading-relaxed text-slate-600">
+            Para entender qual modalidade é adequada ao seu caso, compare o{" "}
+            <a className="font-semibold text-primary underline" href="/atendimento-remoto">suporte remoto</a>{" "}
+            com o{" "}
+            <a className="font-semibold text-primary underline" href="/atendimento-domicilio">atendimento a domicílio</a>.
+            Consulte também{" "}
+            <a className="font-semibold text-primary underline" href="/como-funciona">como funciona o atendimento</a>{" "}
+            antes de solicitar uma avaliação técnica.
+          </p>
           <nav
             aria-label="Links relacionados"
             className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm"

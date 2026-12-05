@@ -1,10 +1,11 @@
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { upsertCanonical } from "@/lib/canonicalUrl";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { CheckCircle2, MessageCircle, Clock, MapPin, Wrench, Truck, Monitor, ArrowRight } from "lucide-react";
 import { FastHeader } from "@/components/FastHeader";
 import { Footer } from "@/components/Footer";
-import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { absoluteUrl } from "@/lib/siteConfig";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 
 type Modality = "remoto" | "visita" | "coleta";
@@ -134,29 +135,11 @@ const Obrigado = () => {
   const modality = ctx?.modality;
   const copy = modality ? MODALITY_COPY[modality] : null;
 
-  const localBusinessSchema = useMemo(
-    () => ({
-      "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "ComputerRepairService"],
-      name: siteConfig.brandName,
-      url: absoluteUrl("/"),
-      telephone: siteConfig.phoneE164,
-      areaServed: siteConfig.serviceArea.map((n) => ({ "@type": "City", name: n })),
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: siteConfig.primaryCity,
-        addressRegion: siteConfig.region,
-        addressCountry: siteConfig.country,
-      },
-      priceRange: siteConfig.minPriceLabel,
-    }),
-    [],
-  );
-
   const faqSchema = useMemo(
     () => ({
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      "@id": `${absoluteUrl("/obrigado")}#faq`,
       mainEntity: FAQ.map((f) => ({
         "@type": "Question",
         name: f.q,
@@ -165,6 +148,8 @@ const Obrigado = () => {
     }),
     [],
   );
+
+  useJsonLdSlot(SCHEMA_SLOTS.faq, faqSchema, SLOT_PRIORITY.page);
 
   const handleReopenFunnel = () => {
     trackCTAClick("whatsapp", "obrigado_reopen");
@@ -177,8 +162,6 @@ const Obrigado = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <FastHeader />
       <main className="pt-[var(--site-header-height)]">
         <section className="border-b border-border/60 bg-secondary/40 py-12 md:py-16">

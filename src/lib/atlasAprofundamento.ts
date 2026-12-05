@@ -184,6 +184,26 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Plano técnico de migração ao Windows 11",
+        to: "/blog/windows-11-vale-a-pena-atualizar",
+        contexto: "A migração depende de suporte, compatibilidade, aplicações, backup testado e possibilidade de retorno.",
+      },
+      {
+        rotulo: "Ordem de boot na BIOS/UEFI",
+        to: "/blog/ordem-de-boot-na-bios-como-configurar",
+        contexto: "A seleção de mídia temporária e a prioridade permanente têm efeitos distintos na inicialização.",
+      },
+      {
+        rotulo: "Cache do Windows Update",
+        to: "/blog/limpar-cache-do-windows-update-softwaredistribution",
+        contexto: "Reconstruir arquivos temporários exige distinguir erro de atualização de falha de rede ou armazenamento.",
+      },
+      {
+        rotulo: "Serviço de áudio do Windows",
+        to: "/blog/servico-de-audio-do-windows-nao-esta-em-execucao",
+        contexto: "O estado do serviço do sistema não substitui a conferência de dispositivo e driver.",
+      },
+      {
         rotulo: "Windows não inicia",
         to: "/problemas/windows-nao-inicia",
         contexto:
@@ -267,6 +287,16 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Fone não reconhecido no PC",
+        to: "/blog/fone-de-ouvido-nao-e-reconhecido-no-pc",
+        contexto: "A seleção da saída e o tipo de conexão precisam ser separados de defeitos de porta ou periférico.",
+      },
+      {
+        rotulo: "Troca de tela de notebook",
+        to: "/blog/como-trocar-tela-notebook-passo-a-passo",
+        contexto: "A compatibilidade do painel e o caminho do sinal precisam ser confirmados antes de substituir a tela.",
+      },
       {
         rotulo: "Computador lento",
         to: "/problemas/computador-lento",
@@ -355,6 +385,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Configuração de rede com Netplan",
+        to: "/blog/como-configurar-rede-linux-netplan",
+        contexto: "Mudanças no endereço e na rota exigem validar o gerenciador da rede e planejar recuperação de acesso.",
+      },
+      {
         rotulo: "Wi-Fi instável",
         to: "/problemas/wifi-instavel",
         contexto:
@@ -442,6 +477,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Permissões de câmera no Windows",
+        to: "/blog/permissoes-de-camera-no-windows",
+        contexto: "A câmera depende de camadas de autorização; liberar acesso indiscriminadamente não é diagnóstico.",
+      },
+      {
         rotulo: "Remoção de vírus e malware",
         to: "/servicos/remocao-de-virus",
         contexto: "Escopo da limpeza dirigida e o que ela não cobre.",
@@ -525,6 +565,16 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "PostgreSQL, papéis e recuperação",
+        to: "/blog/como-instalar-postgresql-linux",
+        contexto: "Um banco precisa de acesso mínimo, cópias coerentes e restauração verificada antes de operar dados importantes.",
+      },
+      {
+        rotulo: "Agendamento com cron",
+        to: "/blog/como-configurar-cron-jobs-linux",
+        contexto: "Uma rotina de cópia agendada precisa de identidade, ambiente, verificação de saída e teste de restauração.",
+      },
       {
         rotulo: "HD fazendo barulho",
         to: "/problemas/hd-fazendo-barulho",
@@ -687,6 +737,26 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Docker: persistência e rede",
+        to: "/blog/como-usar-docker-linux-guia-completo",
+        contexto: "O contêiner não dispensa controle de acesso, armazenamento persistente e recuperação da aplicação.",
+      },
+      {
+        rotulo: "Monitoramento de servidor Linux",
+        to: "/blog/como-monitorar-servidor-linux",
+        contexto: "Sinais de infraestrutura e testes funcionais devem ser interpretados em conjunto, inclusive quando faltam métricas.",
+      },
+      {
+        rotulo: "Diagnóstico de serviços com systemd",
+        to: "/blog/como-usar-systemd-linux",
+        contexto: "O estado da unidade, a configuração efetiva e os registros ajudam a investigar falhas sem reiniciar de imediato.",
+      },
+      {
+        rotulo: "Fila de impressão e spooler",
+        to: "/blog/fila-de-impressao-travada-spooler-windows",
+        contexto: "Uma fila travada pode comprometer várias estações de trabalho sem indicar defeito físico da impressora.",
+      },
       {
         rotulo: "Empresa de TI em Curitiba",
         to: "/empresa-de-ti-curitiba",

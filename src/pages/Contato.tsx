@@ -1,3 +1,4 @@
+import { Link } from "@/lib/router-compat";
 import { useEffect } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { PageSEO } from "@/components/PageSEO";
@@ -245,6 +246,10 @@ const Contato = () => {
                 </Button>
             </div>
           </div>
+        </section>
+        <section className="container mx-auto max-w-4xl px-4 py-8">
+          <h2 className="text-xl font-semibold text-foreground">Informações relacionadas</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Antes de iniciar a conversa, consulte <Link to="/como-funciona" className="text-accent underline">como funciona o atendimento</Link>, confira <Link to="/areas-atendidas" className="text-accent underline">a cobertura por localidade</Link> e, se já souber o tipo de problema, veja <Link to="/problemas" className="text-accent underline">os sintomas e verificações iniciais</Link>.</p>
         </section>
       </main>
       <RealImageSection imageKey="clienteSatisfeito" caption="Atendimento humanizado e profissional" />

@@ -616,211 +616,43 @@ sudo certbot renew --dry-run`}</code></pre>
     ),
   },
   "como-usar-docker-linux-guia-completo": {
-    title: "Como Usar Docker no Linux: Guia Completo Para Iniciantes e Técnicos",
-    excerpt: "Instalação, containers, Docker Compose, volumes, redes e boas práticas para ambientes de produção.",
+    title: "Docker no Linux: instalação, persistência e rede com segurança",
+    excerpt: "Aprenda a preparar um ambiente de laboratório, separar dados de contêineres e verificar portas antes de qualquer implantação.",
     date: "2026-04-13",
-    readTime: "16 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">O Docker revolucionou a forma como deployamos aplicações. Em vez de instalar tudo diretamente no servidor, você empacota a aplicação + dependências em um <strong>container</strong> isolado e portátil. Neste guia, cobrimos desde a instalação até Docker Compose para ambientes de produção.</p>
+        <p className="lead">Empacotar uma aplicação em contêiner ajuda a controlar dependências e o modo de execução. Não elimina a necessidade de administrar o host, atualizar imagens, restringir permissões, proteger segredos ou preservar os dados. A primeira instalação deve ocorrer em ambiente de teste, sem credenciais de produção nem acesso aos arquivos reais. Comece pelo objetivo: uma aplicação local, um serviço para rede privada ou um ambiente de desenvolvimento, pois as escolhas de armazenamento e acesso mudam em cada cenário.</p>
+        <h2>Escolha a instalação adequada ao Ubuntu</h2>
+        <p>A documentação oficial de Docker Engine no Ubuntu descreve requisitos da distribuição, pacotes conflitantes e instalação pelo repositório APT mantido pelo fornecedor. Confira a versão e a arquitetura antes de decidir. Em um servidor que já executa contêineres, não remova pacotes automaticamente: inventarie dados, serviços e dependências e planeje a atualização. A documentação descreve o script de conveniência como alternativa para testes e desenvolvimento; evite executá-lo cegamente em uma máquina de operação.</p>
+        <h2>Teste mínimo antes de subir uma aplicação</h2>
+        <p>Depois da instalação e das permissões de administração definidas, o teste oficial hello-world faz download de uma imagem de teste, executa o processo e termina. Isso confirma um caminho básico de execução, não comprova que sua aplicação funciona ou que as portas estejam protegidas. Use uma máquina onde o download e a execução estejam autorizados. Não acrescente privilégios desnecessários ou montagem do diretório principal do host ao exemplo.</p>
+        <pre><code>{"sudo docker run hello-world"}</code></pre>
+        <h2>Dados persistentes não são a imagem</h2>
+        <p>Um volume é gerenciado pelo Docker e permite manter dados independentemente do ciclo de vida do contêiner. Bind mounts apontam para caminhos do host, com efeitos diferentes de portabilidade e acesso. Escolha onde a aplicação realmente grava e documente quem pode acessar o destino. A existência de um volume não equivale a backup: copie ou exporte os dados pelo método consistente com a aplicação e teste recuperação em ambiente separado. Não remova volumes para tentar economizar espaço enquanto ainda houver dados sem cópia validada.</p>
+        <h2>Portas publicadas e firewall</h2>
+        <p>A publicação de portas altera a acessibilidade do serviço. A documentação do Docker alerta que suas regras de encaminhamento podem interagir de forma incompatível com UFW e firewalld; por isso, confiar apenas na regra visualizada em um desses gerenciadores pode não ser suficiente. Planeje primeiro a origem de acesso, a rede e o bind adequado; verifique a exposição a partir de uma máquina autorizada externa ao contêiner. Não desative firewall ou mapeie portas para todas as interfaces como teste genérico.</p>
+        <h2>Composição, segredos e atualização</h2>
+        <p>Um arquivo Compose descreve elementos e configurações da composição. Variáveis de ambiente têm regras de origem e precedência; não confunda um arquivo usado para interpolação com o que chega ao processo. Evite inserir senhas em Compose ou repositório. Use o mecanismo protegido apropriado da sua infraestrutura e confira de maneira segura quais configurações foram aplicadas, sem imprimir segredos. Antes de atualizar a imagem em produção, prepare compatibilidade de dados, versão de retorno e janela autorizada.</p>
+        <h2>Checklist de implantação e volta à versão anterior</h2>
+        <p>Antes de mover o serviço para uma rede utilizada por terceiros, anote de forma segura as imagens e versões previstas, o destino dos dados, a configuração de acesso e as dependências externas. Valide a aplicação em uma rede de teste e procure portas inesperadas. As rotinas que antes gravavam no disco do host podem precisar de permissões específicas no volume. Se uma migração de esquema de banco ocorrer durante a atualização, a imagem antiga por si só pode não recuperar o estado anterior; ensaie a recuperação em uma cópia independente antes de aprovar a mudança. Estabeleça o critério de sucesso para a operação real e quem tem autorização de parar ou retornar o serviço. Quando a aplicação inicia, confira também se processos externos conseguem realizar somente o acesso autorizado. A documentação da arquitetura deve permitir diagnosticar o problema sem extração de senhas, abertura de toda a rede ou remoção de dados.</p>
+        <h2>Verifique o serviço, não apenas o contêiner</h2>
+        <p>Confira se a função da aplicação funciona, se o armazenamento esperado está montado e se a reinicialização de teste não perde os dados. Registre o que mudou e revise rede, logs e permissões. Se for um serviço com banco, use o procedimento de cópia específico do banco. Veja <a href="/blog/como-gerenciar-pacotes-apt-dnf-linux">gestão de pacotes</a>, <a href="/blog/como-configurar-firewall-ufw-linux">firewall no Linux</a> e <a href="/blog/backup-como-proteger-seus-arquivos">planejamento de backup</a> antes de tornar o serviço crítico.</p>
+        <p>Ao registrar a versão de uma aplicação, anote também o método de persistência e as dependências. Um contêiner novo com uma configuração diferente pode iniciar normalmente e criar um conjunto de dados vazio. Confirme onde estão os dados corretos antes de encaminhar tráfego para ele.</p>
 
-        <h2>O Que é Docker e Por Que Usar?</h2>
-        <ul>
-          <li><strong>Isolamento:</strong> cada container tem seu próprio sistema de arquivos, rede e processos</li>
-          <li><strong>Portabilidade:</strong> "funciona na minha máquina" vira "funciona em qualquer lugar"</li>
-          <li><strong>Reprodutibilidade:</strong> Dockerfile define exatamente o ambiente necessário</li>
-          <li><strong>Eficiência:</strong> containers são mais leves que VMs — inicializam em segundos</li>
-          <li><strong>Versionamento:</strong> imagens têm tags, permitindo rollback fácil</li>
-        </ul>
-
-        <h2>Instalando Docker no Ubuntu/Debian</h2>
-        <pre><code>{`# Remover versões antigas
-sudo apt remove docker docker-engine docker.io containerd runc
-
-# Instalar dependências
-sudo apt update
-sudo apt install ca-certificates curl gnupg -y
-
-# Adicionar repositório oficial Docker
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-# Instalar Docker
-sudo apt update
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
-
-# Adicionar usuário ao grupo docker (evita sudo)
-sudo usermod -aG docker $USER
-newgrp docker
-
-# Verificar instalação
-docker --version
-docker run hello-world`}</code></pre>
-
-        <h2>Instalando Docker no Fedora/RHEL</h2>
-        <pre><code>{`sudo dnf install dnf-plugins-core -y
-sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
-sudo dnf install docker-ce docker-ce-cli containerd.io docker-compose-plugin -y
-sudo systemctl enable docker
-sudo systemctl start docker
-sudo usermod -aG docker $USER`}</code></pre>
-
-        <h2>Comandos Essenciais do Docker</h2>
-        <pre><code>{`# Baixar imagem
-docker pull nginx:latest
-
-# Listar imagens
-docker images
-
-# Rodar container
-docker run -d --name meu-nginx -p 8080:80 nginx
-
-# Listar containers rodando
-docker ps
-
-# Listar todos (incluindo parados)
-docker ps -a
-
-# Ver logs do container
-docker logs meu-nginx
-
-# Acessar terminal do container
-docker exec -it meu-nginx bash
-
-# Parar container
-docker stop meu-nginx
-
-# Remover container
-docker rm meu-nginx
-
-# Remover imagem
-docker rmi nginx
-
-# Limpar tudo não utilizado
-docker system prune -a`}</code></pre>
-
-        <h2>Criando Seu Próprio Dockerfile</h2>
-        <pre><code>{`# Dockerfile para aplicação Node.js
-FROM node:20-alpine
-
-WORKDIR /app
-
-# Copiar package.json primeiro (cache de camadas)
-COPY package*.json ./
-RUN npm ci --production
-
-# Copiar código
-COPY . .
-
-# Expor porta
-EXPOSE 3000
-
-# Comando de inicialização
-CMD ["node", "server.js"]`}</code></pre>
-        <pre><code>{`# Buildar a imagem
-docker build -t minha-app:1.0 .
-
-# Rodar
-docker run -d -p 3000:3000 --name app minha-app:1.0`}</code></pre>
-
-        <h2>Docker Compose — Múltiplos Containers</h2>
-        <p>Docker Compose orquestra múltiplos containers com um único arquivo:</p>
-        <pre><code>{`# docker-compose.yml
-version: '3.8'
-
-services:
-  web:
-    image: nginx:alpine
-    ports:
-      - "80:80"
-    volumes:
-      - ./site:/usr/share/nginx/html
-    depends_on:
-      - app
-    restart: unless-stopped
-
-  app:
-    build: .
-    ports:
-      - "3000:3000"
-    environment:
-      - DATABASE_URL=postgresql://user:pass@db:5432/mydb
-    depends_on:
-      - db
-    restart: unless-stopped
-
-  db:
-    image: postgres:16-alpine
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: pass
-      POSTGRES_DB: mydb
-    restart: unless-stopped
-
-volumes:
-  postgres_data:`}</code></pre>
-        <pre><code>{`# Subir todos os serviços
-docker compose up -d
-
-# Ver status
-docker compose ps
-
-# Ver logs
-docker compose logs -f
-
-# Parar tudo
-docker compose down
-
-# Parar e remover volumes (⚠️ apaga dados)
-docker compose down -v`}</code></pre>
-
-        <h2>Volumes — Persistência de Dados</h2>
-        <pre><code>{`# Volume nomeado (gerenciado pelo Docker)
-docker run -d -v meus-dados:/var/lib/mysql mysql
-
-# Bind mount (mapeamento direto)
-docker run -d -v /home/user/site:/usr/share/nginx/html nginx
-
-# Listar volumes
-docker volume ls
-
-# Inspecionar volume
-docker volume inspect meus-dados`}</code></pre>
-
-        <h2>Redes no Docker</h2>
-        <pre><code>{`# Criar rede customizada
-docker network create minha-rede
-
-# Rodar containers na mesma rede
-docker run -d --name app --network minha-rede minha-app
-docker run -d --name db --network minha-rede postgres
-
-# Containers na mesma rede se comunicam pelo nome!
-# app pode acessar db via: postgresql://db:5432`}</code></pre>
-
-        <h2>Boas Práticas Para Produção</h2>
-        <ul>
-          <li><strong>Use imagens Alpine:</strong> muito menores (5 MB vs 100+ MB)</li>
-          <li><strong>Multi-stage build:</strong> compile em uma imagem, rode em outra menor</li>
-          <li><strong>Não rode como root:</strong> use <code>USER</code> no Dockerfile</li>
-          <li><strong>Limite recursos:</strong> <code>--memory=512m --cpus=1</code></li>
-          <li><strong>Use .dockerignore:</strong> evite copiar node_modules, .git, etc.</li>
-          <li><strong>Tags específicas:</strong> use <code>nginx:1.25-alpine</code> em vez de <code>nginx:latest</code></li>
-          <li><strong>Health checks:</strong> configure <code>HEALTHCHECK</code> no Dockerfile</li>
-          <li><strong>Logs centralizados:</strong> use driver de log do Docker ou ferramenta externa</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Precisa de Ajuda com Docker?</h3>
-          <p className="text-muted-foreground mb-0">Configuramos ambientes Docker para empresas em Curitiba: desde a instalação até orquestração com Compose, redes customizadas e deploy em produção.</p>
-        </div>
+        <h2>Perguntas frequentes</h2>
+        <h3>Apagar um contêiner apaga todos os dados?</h3>
+        <p>Depende de onde a aplicação grava e de como os volumes foram configurados. Identifique e proteja os dados antes de remover qualquer recurso.</p>
+        <h3>Posso confiar apenas no UFW para uma porta publicada?</h3>
+        <p>Não presuma isso. Docker documenta interações próprias com o firewall; valide a acessibilidade real de cada origem autorizada.</p>
+        <h3>Hello-world funcionando prova que a aplicação está segura?</h3>
+        <p>Não. Comprova somente a execução básica do teste. Ainda é necessário validar configuração, permissões, persistência e exposição.</p>
+        <EditorialReferences slug="como-usar-docker-linux-guia-completo" />
       </>
     ),
   },
+
   "inteligencia-artificial-evolucao-historia": {
     title: "A Evolução da Inteligência Artificial: De Turing ao ChatGPT",
     excerpt: "Uma jornada pela história da IA.",
@@ -2823,42 +2655,59 @@ docker run -d --name db --network minha-rede postgres
   },
 
   "windows-11-vale-a-pena-atualizar": {
-    title: "Windows 11: Vale a Pena Atualizar?",
-    excerpt: "Requisitos, novidades, vantagens e desvantagens.",
+    title: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
+    excerpt: "Decida pela compatibilidade do equipamento, programas essenciais, backup restaurável, chave BitLocker e plano de retorno — não por promessa de velocidade.",
     date: "2026-01-15",
-    readTime: "8 min",
+    readTime: "12 min",
     category: "Windows 11",
     content: (
       <>
-        <p className="lead">O Windows 11 já está maduro e estável. Mas <strong>será que vale a pena atualizar?</strong> Depende do seu hardware e do que você faz no computador.</p>
+        <p className="lead"><strong>Vale planejar a migração quando o PC é oficialmente compatível, os programas essenciais foram verificados e existe recuperação preparada.</strong> Aparência e promessa de velocidade não bastam. A decisão precisa separar suporte do sistema, capacidade do equipamento e continuidade do trabalho.</p>
+        <p>Revisão técnica e consulta de fontes: <time dateTime="2026-10-31">31 de outubro de 2026</time>. A data original de publicação foi preservada.</p>
 
-        <h2>Vantagens do Windows 11</h2>
+        <h2>Resposta direta: escolha pelo cenário</h2>
         <ul>
-          <li>Interface moderna e mais organizada</li>
-          <li>Melhor gerenciamento de múltiplas janelas (Snap Layouts)</li>
-          <li>Desempenho superior em jogos (DirectStorage, Auto HDR)</li>
-          <li>Integração com Android (apps no PC)</li>
-          <li>Segurança aprimorada com TPM 2.0</li>
+          <li><strong>Compatível e ambiente validado:</strong> programe a atualização oferecida pelo Windows Update, com backup e janela de manutenção.</li>
+          <li><strong>Compatível, mas com programa crítico sem confirmação:</strong> teste a dependência antes de mudar o computador de produção.</li>
+          <li><strong>Hardware incompatível:</strong> não trate bypass como caminho suportado; compare transição por ESU quando elegível, substituição ou outro sistema compatível com seu uso.</li>
+          <li><strong>Disco instável, dados únicos ou chave BitLocker desconhecida:</strong> interrompa o plano e resolva preservação e acesso primeiro.</li>
         </ul>
 
-        <h2>Desvantagens</h2>
-        <ul>
-          <li>Requisitos de hardware mais exigentes</li>
-          <li>Barra de tarefas com menos opções de personalização</li>
-          <li>Alguns programas antigos podem ter incompatibilidade</li>
-          <li>Menu Iniciar centralizado (nem todos gostam)</li>
-        </ul>
+        <h2>1. O suporte regular do Windows 10 já terminou</h2>
+        <p>O fim do suporte regular ocorreu em 14 de outubro de 2025. O computador continua funcionando, mas permanecer em uma instalação comum sem uma opção válida de atualizações de segurança não é equivalente a manter um sistema suportado. Edições com ciclo próprio, como determinadas LTSC, exigem consulta específica da edição; não aplique a regra doméstica a qualquer instalação chamada Windows 10.</p>
+        <p>O ESU é uma ponte temporária para dispositivos elegíveis, não uma renovação completa do produto. Confira inscrição, cobertura e condições atuais no programa oficial correspondente ao uso doméstico ou empresarial. Ter antivírus instalado ou receber atualização de um aplicativo não comprova que o próprio Windows esteja recebendo as correções necessárias.</p>
 
-        <h2>Quando Atualizar</h2>
-        <p>Se seu PC atende os requisitos e você usa Windows 10, <strong>vale atualizar</strong>. O Windows 10 perde suporte em outubro de 2025. Após isso, não recebe mais atualizações de segurança.</p>
+        <h2>2. Confirme a elegibilidade com a ferramenta oficial</h2>
+        <p>Comece pelo Windows Update e pela Verificação de Integridade do PC. Anote o motivo de uma reprovação antes de comprar peças ou alterar o firmware. Não presuma que todo bloqueio seja resolvido habilitando TPM: processador, firmware e outros requisitos também podem limitar a migração.</p>
+        <p>TPM e Inicialização Segura podem existir e estar desabilitados em certos equipamentos, mas o procedimento depende do fabricante e do modelo. Registre a configuração atual, confirme a chave de recuperação e consulte a documentação antes de mudar qualquer opção. Não troque UEFI por Legacy, nem altere o modo do controlador de armazenamento para tentar fazer a verificação passar.</p>
 
-        <h2>Quando NÃO Atualizar</h2>
-        <p>Se seu PC não tem TPM 2.0 nativamente, se você usa softwares específicos que podem não ser compatíveis, ou se está satisfeito e não quer arriscar instabilidades.</p>
+        <h2>3. Instalar não significa receber suporte</h2>
+        <p>A Microsoft não recomenda instalar Windows 11 em hardware inelegível. Nessa condição, o dispositivo não recebe suporte e as atualizações, inclusive de segurança, não são garantidas. Um instalador que conclui sem erro não comprova compatibilidade duradoura. Avalie esse risco antes de depender da máquina para trabalho ou dados importantes.</p>
+        <p>Compare alternativas pelo custo total: adaptar o uso, manter uma transição elegível, substituir o equipamento ou escolher outro sistema suportado. Inclua programas, periféricos e aprendizado nessa conta; uma mudança barata no primeiro dia pode exigir mais trabalho para reconstruir o ambiente.</p>
 
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Quer Atualizar Com Segurança?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico verifica compatibilidade, faz backup e atualiza sem risco de perder dados.</p>
-        </div>
+        <h2>4. Faça um inventário do que precisa continuar funcionando</h2>
+        <p>Liste aplicativos e versões, licenças, impressoras, scanners, VPN, certificados digitais, tokens e dispositivos especiais. Confirme suporte com cada fornecedor. Em máquina de empresa ou escola, a autorização da equipe responsável vem antes de uma atualização individual.</p>
+        <p>Não teste apenas se o aplicativo abre. Reproduza uma tarefa essencial: imprimir, assinar documento, importar arquivo, acessar o servidor ou concluir uma operação de trabalho. Registre o resultado e como reinstalar o recurso. Isso cria um critério de aprovação concreto, em vez de depender da impressão de que tudo parece normal.</p>
+
+        <h2>5. Separe migração de desempenho</h2>
+        <p>Uma versão mais recente do sistema não resolve automaticamente pouca memória, disco com defeito, aquecimento ou carga excessiva. Também não existe ganho universal em jogos. A escolha por suporte e segurança é diferente da escolha de hardware para corrigir um gargalo medido.</p>
+        <p>Se a máquina já está lenta ou instável, investigue antes de mudar várias variáveis. Use o guia de <Link to="/blog/windows-11-lento-como-resolver">diagnóstico de lentidão no Windows 11</Link> e registre quando o sintoma ocorre. Depois compare a mesma tarefa antes e depois; não atribua toda diferença à versão do sistema.</p>
+
+        <h2>6. Prepare backup e recuperação antes de iniciar</h2>
+        <p>Guarde os arquivos importantes em destino separado e abra uma amostra da cópia. Inclua pastas fora das bibliotecas habituais, arquivos locais de aplicativos e dados de outros usuários. Sincronização pode propagar exclusões: confirme se existe uma versão recuperável e não apenas uma segunda visualização do mesmo arquivo.</p>
+        <p>Localize a chave BitLocker fora do computador e confirme que ela corresponde ao dispositivo. Anote contas e licenças necessárias para reinstalação, sem compartilhar senhas ou chaves em mensagens públicas. O <Link to="/blog/como-testar-restauracao-de-backup">teste de restauração de backup</Link> ajuda a verificar a cópia antes de depender dela em uma emergência.</p>
+
+        <h2>7. Atualize pelo caminho suportado e valide a operação</h2>
+        <p>Prefira aguardar a oferta pelo Windows Update, conforme a orientação da Microsoft. Use downloads oficiais, energia estável e tempo suficiente para interrupções. Não confunda atualização preservando ambiente com <Link to="/blog/como-instalar-windows-11-do-zero">instalação limpa do Windows 11</Link>, que exige reconstrução e pode apagar dados conforme as escolhas feitas.</p>
+        <p>Depois, valide ativação, atualizações, rede, som, vídeo, suspensão e as tarefas do inventário. Registre falhas com mensagens e horários. Não apague imediatamente a cópia anterior ou os arquivos de retorno só para liberar espaço enquanto ainda verifica compatibilidade.</p>
+
+        <h2>8. Planeje o retorno e saiba quando parar</h2>
+        <p>A opção de voltar à versão anterior tem prazo limitado, normalmente dez dias, e depende da preservação dos arquivos exigidos pelo Windows. Ela não substitui backup e pode afetar aplicativos, drivers e configurações alterados depois da migração. Depois dessa janela, retornar pode exigir reinstalação e restauração dos dados.</p>
+        <p>Pare se o backup não foi testado, a chave necessária não está disponível, um recurso essencial segue sem validação ou o disco apresenta falhas. Voltar temporariamente ao Windows 10 pode recuperar uma operação, mas não resolve sozinho a necessidade de manter o ambiente protegido e suportado.</p>
+
+        <h2>Decisão final</h2>
+        <p>Atualize com uma lista de condições verificadas, não por pressão do instalador ou promessa comercial. Se a decisão depender de firmware, compatibilidade ou recuperação que você não consegue confirmar, reúna as evidências para um <Link to="/diagnostico-tecnico">diagnóstico técnico</Link>. Nenhum atendimento elimina todo risco; preservar dados e definir limites continua sendo parte do processo.</p>
+        <EditorialReferences slug="windows-11-vale-a-pena-atualizar" />
       </>
     ),
   },
@@ -3078,39 +2927,40 @@ docker run -d --name db --network minha-rede postgres
   },
 
   "phishing-como-identificar-golpes": {
-    title: "Phishing: Como Identificar e Evitar Golpes por Email",
-    excerpt: "Reconheça tentativas de phishing e proteja seus dados.",
+    title: "Phishing: como reconhecer mensagens falsas e proteger contas",
+    excerpt: "Aprenda a verificar links e remetentes sem abrir mensagens suspeitas e saiba o que fazer após clicar, informar senha ou instalar um arquivo.",
     date: "2024-01-06",
-    readTime: "7 min",
+    readTime: "6 min",
     category: "Segurança",
     content: (
       <>
-        <p className="lead">Phishing é a técnica de golpe mais comum na internet. O criminoso se passa por uma empresa ou pessoa confiável para <strong>roubar seus dados</strong>. Veja como identificar.</p>
-
-        <h2>Sinais de Um E-mail de Phishing</h2>
+        <p className="lead">Phishing é uma tentativa de induzir a pessoa a fornecer credenciais, autorizar uma ação ou instalar um arquivo fingindo ser alguém confiável. Uma mensagem bem escrita, logotipo correto ou nome conhecido não comprova que o remetente é legítimo.</p>
+        <h2>Como reconhecer o risco sem abrir links</h2>
         <ul>
-          <li><strong>Urgência exagerada:</strong> "Sua conta será bloqueada em 24 horas!"</li>
-          <li><strong>Erros de português:</strong> Empresas grandes revisam seus textos</li>
-          <li><strong>Remetente suspeito:</strong> banco@seguranca-atualizar.com não é do banco</li>
-          <li><strong>Links estranhos:</strong> Passe o mouse sobre o link (sem clicar) e veja o endereço real</li>
-          <li><strong>Pedido de dados pessoais:</strong> Bancos nunca pedem senha por e-mail</li>
+          <li>Pedido inesperado de senha, código de autenticação, pagamento ou alteração de dados.</li>
+          <li>Urgência artificial, ameaça de bloqueio ou solicitação de ação fora do canal habitual.</li>
+          <li>Remetente ou domínio semelhante ao verdadeiro; o nome exibido pode ser diferente do endereço efetivo.</li>
+          <li>Arquivo inesperado, mesmo enviado por uma conta conhecida. Confirme com a pessoa por outro canal antes de abrir.</li>
         </ul>
-
-        <h2>O Que Fazer Se Receber</h2>
-        <ul>
-          <li>Não clique em nenhum link</li>
-          <li>Não baixe anexos</li>
-          <li>Marque como spam/phishing no seu e-mail</li>
-          <li>Se tiver dúvida, acesse o site oficial digitando o endereço no navegador</li>
-        </ul>
-
-        <h2>Caí No Golpe. E Agora?</h2>
-        <p>Troque imediatamente a senha da conta comprometida. Ative 2FA. Se informou dados bancários, entre em contato com o banco. Se instalou algum programa, procure um técnico para limpar o computador.</p>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Caiu em Um Golpe?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico verifica se seu computador foi comprometido, remove ameaças e configura proteção adequada.</p>
-        </div>
+        <p>Se houver dúvida, abra o aplicativo oficial ou digite você mesmo o endereço conhecido. Não dependa do link da mensagem; em celular, não mantenha o dedo pressionado em um link se isso puder abri-lo. Registre e reporte a mensagem pelo mecanismo oficial do serviço.</p>
+        <h2>O que fazer se já interagiu com a mensagem</h2>
+        <ol>
+          <li>Se apenas recebeu a mensagem, não responda nem forneça dados. Use o mecanismo de denúncia disponível.</li>
+          <li>Se informou uma senha, use outro dispositivo confiável e o canal oficial para alterar a credencial comprometida e as reutilizadas. Verifique sessões e dispositivos autorizados.</li>
+          <li>Se aprovou uma solicitação de autenticação inesperada, revise o acesso da conta e procure o suporte oficial. Configure proteção multifator e revise os meios de recuperação.</li>
+          <li>Se instalou um programa suspeito ou percebeu atividade estranha, desconecte o equipamento da rede e evite acessar contas nele até avaliar o incidente. Em empresa, informe a equipe responsável.</li>
+        </ol>
+        <p>Quando houver dados ou transações financeiras envolvidos, contate diretamente a instituição pelos canais conhecidos. Não envie senhas, códigos ou chaves de recuperação a terceiros.</p>
+        <h2>Proteção após o incidente</h2>
+        <p>Revise <Link to="/blog/como-configurar-2fa-em-tudo" className="text-accent">autenticação em dois fatores</Link> e proteja cópias seguindo o <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">guia de backup</Link>. Caso apareçam arquivos criptografados ou pedidos de resgate, consulte o guia de <Link to="/blog/ransomware-como-proteger-empresa" className="text-accent">prevenção e resposta a ransomware</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Uma mensagem com erros de português sempre é phishing?</h3>
+        <p>Não. Erros são apenas um sinal possível. Mensagens falsas também podem ser escritas corretamente.</p>
+        <h3>Trocar a senha resolve todos os efeitos do golpe?</h3>
+        <p>Não. Também pode ser necessário revisar sessões, meios de recuperação, dados expostos e o estado do dispositivo.</p>
+        <h3>Quando buscar apoio técnico?</h3>
+        <p>Se instalou conteúdo suspeito ou surgiram sinais de comprometimento, consulte <Link to="/servicos/remocao-de-virus" className="text-accent">avaliação de segurança do computador</Link>. Nenhuma verificação isolada garante recuperar todos os dados ou acessos.</p>
+        <EditorialReferences slug="phishing-como-identificar-golpes" />
       </>
     ),
   },
@@ -3912,91 +3762,40 @@ docker run -d --name db --network minha-rede postgres
   },
 
   "como-configurar-rede-wifi-empresarial": {
-    title: "Como Configurar Rede Wi-Fi Empresarial: VLANs, QoS e Segurança",
-    excerpt: "Procedimento técnico para montar rede corporativa com segmentação e priorização de tráfego.",
+    title: "Como configurar Wi-Fi empresarial: cobertura, segmentação e validação",
+    excerpt: "Planeje a rede sem fio por uso, cobertura e segurança; separe visitantes e equipamentos internos e valide a comunicação antes da entrega.",
     date: "2026-04-07",
-    readTime: "14 min",
+    readTime: "8 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">Uma rede Wi-Fi empresarial é completamente diferente de uma rede doméstica. Não basta colocar um roteador potente — é preciso <strong>segmentação, segurança, priorização de tráfego e escalabilidade</strong>. Este guia cobre o procedimento técnico que aplicamos em empresas de 5 a 200 funcionários.</p>
-
-        <h2>Planejamento: Antes de Instalar Qualquer Coisa</h2>
-
-        <h3>1. Levantamento de Requisitos</h3>
+        <p className="lead">Uma rede Wi-Fi empresarial precisa atender aos dispositivos de trabalho sem dar aos visitantes acesso aos sistemas internos. O planejamento deve considerar cobertura, capacidade, autenticação, segmentação e o modo como a equipe manterá a rede após a instalação. Não existe um número universal de pontos de acesso por empresa.</p>
+        <h2>1. Levante o que a rede precisa atender</h2>
         <ul>
-          <li><strong>Quantidade de dispositivos simultâneos</strong> (computadores, celulares, impressoras, câmeras)</li>
-          <li><strong>Tipos de uso:</strong> Navegação, VoIP, videoconferência, transferência de arquivos</li>
-          <li><strong>Área de cobertura:</strong> Planta do imóvel, número de andares, paredes</li>
-          <li><strong>Rede de visitantes:</strong> Necessidade de rede separada para clientes</li>
-          <li><strong>Largura de banda contratada</strong> do provedor</li>
+          <li>Mapa do imóvel, obstáculos, pontos com cabo disponível e quantidade de dispositivos em uso simultâneo.</li>
+          <li>Aplicações sensíveis a atraso, como chamadas e videoconferências, e sistemas que precisam permanecer acessíveis mesmo em caso de falha da internet.</li>
+          <li>Equipamentos que não precisam receber acesso de visitantes, como impressoras internas, armazenamento e computadores administrativos.</li>
         </ul>
-
-        <h3>2. Site Survey (Análise do Local)</h3>
-        <p>Antes de posicionar access points, fazemos um site survey para mapear:</p>
-        <ul>
-          <li>Interferências de redes vizinhas (canais congestionados)</li>
-          <li>Obstáculos físicos (paredes de concreto, vidro, metal)</li>
-          <li>Pontos ideais para instalação de APs</li>
-          <li>Necessidade de cabeamento estruturado</li>
-        </ul>
-
-        <h2>Arquitetura Recomendada</h2>
-
-        <h3>Equipamentos</h3>
-        <ul>
-          <li><strong>Firewall/Router:</strong> pfSense, MikroTik ou Ubiquiti EdgeRouter</li>
-          <li><strong>Switch gerenciável:</strong> TP-Link JetStream, Ubiquiti USW ou MikroTik CRS</li>
-          <li><strong>Access Points:</strong> Ubiquiti UniFi, TP-Link Omada ou Aruba Instant On</li>
-          <li><strong>Controlador:</strong> UniFi Controller ou Omada Controller (centraliza configuração)</li>
-        </ul>
-
-        <h3>VLANs (Segmentação de Rede)</h3>
-        <p>VLANs separam o tráfego em redes virtuais independentes:</p>
-        <ul>
-          <li><strong>VLAN 10 — Corporativa:</strong> Computadores e servidores da empresa</li>
-          <li><strong>VLAN 20 — VoIP:</strong> Telefones IP com prioridade de tráfego</li>
-          <li><strong>VLAN 30 — Visitantes:</strong> Acesso limitado à internet (sem acesso à rede interna)</li>
-          <li><strong>VLAN 40 — IoT/Câmeras:</strong> Dispositivos IoT isolados por segurança</li>
-        </ul>
-
-        <h3>QoS (Quality of Service)</h3>
-        <p>Priorização de tráfego para evitar que downloads pesados prejudiquem videoconferências:</p>
-        <ul>
-          <li><strong>Prioridade Alta:</strong> VoIP, videoconferência (Zoom, Teams, Meet)</li>
-          <li><strong>Prioridade Média:</strong> Navegação web, email, ERP</li>
-          <li><strong>Prioridade Baixa:</strong> Downloads, atualizações, streaming</li>
-        </ul>
-
-        <h2>Segurança</h2>
-        <ul>
-          <li><strong>WPA3-Enterprise</strong> com autenticação RADIUS (ou WPA2-Enterprise como mínimo)</li>
-          <li><strong>Portal Captive</strong> para rede de visitantes (aceite de termos de uso)</li>
-          <li><strong>Firewall rules</strong> entre VLANs (visitantes não acessam rede corporativa)</li>
-          <li><strong>DNS filtering</strong> (bloqueio de sites maliciosos via Pi-hole ou OpenDNS)</li>
-          <li><strong>Atualização de firmware</strong> em todos os equipamentos de rede</li>
-        </ul>
-
-        <h2>Monitoramento</h2>
-        <p>Após a instalação, configuramos monitoramento contínuo:</p>
-        <ul>
-          <li>Dashboard centralizado (UniFi Controller / Omada)</li>
-          <li>Alertas de dispositivos offline</li>
-          <li>Gráficos de uso de banda por VLAN</li>
-          <li>Logs de segurança e tentativas de acesso</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Rede Wi-Fi Empresarial em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Projetamos, instalamos e configuramos redes empresariais com VLANs, QoS e segurança. Atendemos empresas de 5 a 200 funcionários em Curitiba e região.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/wifi-lento-como-melhorar" className="text-accent">Wi-Fi lento: como melhorar o sinal</Link></li>
-          <li><Link to="/servicos/redes-e-wifi" className="text-accent">Redes e Wi-Fi</Link></li>
-          <li><Link to="/servicos/suporte-tecnico-empresarial" className="text-accent">Suporte técnico empresarial</Link></li>
-        </ul>
+        <h2>2. Escolha a configuração por segmento</h2>
+        <p>Separe os dispositivos de uso interno e de visitantes com redes e regras de acesso apropriadas. Um nome de Wi-Fi diferente sozinho não comprova isolamento. Quando a infraestrutura tiver suporte a VLAN, confirme o mapeamento do SSID ao segmento, o DHCP e as regras do roteador ou firewall. Teste se visitantes alcançam somente os destinos permitidos.</p>
+        <h2>3. Configure autenticação e administração</h2>
+        <p>Use a versão de segurança compatível e mantida pelos equipamentos, preferindo WPA3 quando possível; avalie a compatibilidade de dispositivos que ainda utilizam WPA2. Proteja a administração com credenciais próprias, limite quem altera configurações e mantenha uma cópia da configuração antes de mudanças. Ocultar SSID não substitui controles de autenticação e acesso.</p>
+        <h2>4. Meça cobertura e capacidade, não apenas velocidade</h2>
+        <ol>
+          <li>Teste a conexão em cada área de trabalho com dispositivos representativos.</li>
+          <li>Compare chamadas e acesso aos sistemas em horários de utilização real, sem presumir que o teste ao lado do roteador representa toda a área.</li>
+          <li>Confira as regras de isolamento com um dispositivo de visitante e valide o acesso autorizado a recursos internos.</li>
+          <li>Documente a configuração aplicada, quem pode alterá-la e como voltar à versão anterior sem interromper toda a operação.</li>
+        </ol>
+        <p>Complementos: <Link to="/blog/como-proteger-rede-wifi-empresa" className="text-accent">proteção de rede Wi-Fi empresarial</Link>, <Link to="/blog/wifi-caindo-toda-hora" className="text-accent">diagnóstico de Wi-Fi instável</Link> e <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">configuração de roteador</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Outra senha de Wi-Fi já separa os visitantes?</h3>
+        <p>Não por si só. O isolamento depende da rede, do roteamento e das regras de acesso. Confirme por teste.</p>
+        <h3>Devo instalar mais pontos de acesso quando a rede fica lenta?</h3>
+        <p>Não automaticamente. Primeiro determine se existe problema de sinal, interferência, capacidade, cabeamento ou conexão de internet.</p>
+        <h3>Quando vale contratar uma avaliação?</h3>
+        <p>Quando a alteração pode interromper sistemas ou exige medição de cobertura e segmentação, consulte <Link to="/servicos/redes-e-wifi" className="text-accent">serviços de redes e Wi-Fi</Link> para definir o escopo antes da execução.</p>
+        <EditorialReferences slug="como-configurar-rede-wifi-empresarial" />
       </>
     ),
   },
@@ -4430,90 +4229,37 @@ docker run -d --name db --network minha-rede postgres
   },
 
   "como-configurar-backup-automatizado": {
-    title: "Como Configurar Backup Automatizado: Local e Nuvem",
-    excerpt: "Procedimento técnico para implementar backup 3-2-1 com agendamento automático.",
+    title: "Como configurar backup automatizado e testar a restauração",
+    excerpt: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",
     date: "2026-04-08",
-    readTime: "9 min",
+    readTime: "7 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">A regra de ouro do backup é a <strong>estratégia 3-2-1</strong>: 3 cópias dos dados, em 2 tipos de mídia diferentes, com 1 cópia off-site (fora do local). Este guia mostra como implementar backup automatizado para residências e empresas.</p>
+        <p className="lead">Automatizar backup significa definir o que será copiado, para onde, com que frequência e como recuperar uma versão anterior. A tarefa agendada só está cumprindo seu objetivo quando os arquivos restaurados abrem e o destino continua acessível após um problema no equipamento original.</p>
 
-        <h2>A Regra 3-2-1 Na Prática</h2>
-        <ul>
-          <li><strong>Cópia 1:</strong> Dados originais no computador (SSD/HD principal)</li>
-          <li><strong>Cópia 2:</strong> Backup local — HD externo, NAS ou outro disco</li>
-          <li><strong>Cópia 3:</strong> Backup na nuvem — Google Drive, OneDrive, Backblaze, etc.</li>
-        </ul>
-
-        <h2>Backup Local Automatizado no Windows</h2>
-
-        <h3>Método 1: Histórico de Arquivos (Windows 10/11)</h3>
+        <h2>1. Separe os dados e os destinos</h2>
+        <p>Liste documentos, fotos, projetos e arquivos de trabalho. Inclua os dados de aplicativos que exigem exportação própria. Mantenha pelo menos uma cópia independente do disco principal e uma cópia fora do equipamento, protegida por acesso separado. A sincronização de uma pasta ajuda contra perda do dispositivo, mas pode propagar alterações ou exclusões; confirme a retenção de versões.</p>
+        <h2>2. Configure a rotina de arquivos pessoais no Windows</h2>
         <ol>
-          <li>Conecte um HD externo</li>
-          <li>Configurações → Atualização e Segurança → Backup</li>
-          <li>Ative "Fazer backup automaticamente dos meus arquivos"</li>
-          <li>Em "Mais opções", configure intervalo (a cada 1 hora é ideal) e quais pastas incluir</li>
+          <li>Conecte um destino de backup com espaço suficiente; não use a própria unidade em que estão os originais.</li>
+          <li>Pesquise por Histórico de Arquivos no Windows. Se disponível, selecione o destino e confira as pastas incluídas. A interface varia conforme a versão.</li>
+          <li>Faça uma primeira cópia e restaure um arquivo de teste para uma pasta diferente. Veja o <Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">guia do Histórico de Arquivos</Link>.</li>
+          <li>Configure a frequência de acordo com quanto trabalho seria aceitável perder entre duas cópias; acompanhe o registro de sucesso e confirme quando o disco estiver desconectado.</li>
         </ol>
-
-        <h3>Método 2: Imagem do Sistema (Backup Completo)</h3>
-        <ol>
-          <li>Painel de Controle → Backup e Restauração (Windows 7)</li>
-          <li>Clique em "Criar uma imagem do sistema"</li>
-          <li>Selecione o disco de destino</li>
-          <li>Inclua todas as partições do sistema</li>
-          <li>Para automatizar, crie uma tarefa no <strong>Agendador de Tarefas</strong> usando <code>wbAdmin</code></li>
-        </ol>
-
-        <h3>Método 3: Robocopy (Para Técnicos)</h3>
-        <p>Script batch automatizado com Robocopy para backup incremental:</p>
-        <p><code>robocopy "C:\Users\Dados" "D:\Backup" /MIR /R:3 /W:10 /LOG:D:\backup.log</code></p>
-        <p>Agende no <strong>Agendador de Tarefas</strong> para rodar diariamente às 2h da manhã.</p>
-
-        <h2>Backup na Nuvem</h2>
-
-        <h3>Opções Gratuitas</h3>
-        <ul>
-          <li><strong>Google Drive:</strong> 15 GB grátis. App Desktop sincroniza pastas automaticamente</li>
-          <li><strong>OneDrive:</strong> 5 GB grátis (15 GB com Microsoft 365). Integrado ao Windows</li>
-          <li><strong>Mega:</strong> 20 GB grátis com criptografia de ponta a ponta</li>
-        </ul>
-
-        <h3>Opções Profissionais (Ilimitado)</h3>
-        <ul>
-          <li><strong>Backblaze:</strong> US$ 7/mês, backup ilimitado, ideal para empresas pequenas</li>
-          <li><strong>Acronis Cyber Protect:</strong> Backup + antivírus + anti-ransomware integrado</li>
-          <li><strong>Veeam:</strong> Solução empresarial, suporta servidores e máquinas virtuais</li>
-        </ul>
-
-        <h2>Backup Para Empresas (NAS)</h2>
-        <p>Para empresas com múltiplos computadores, o ideal é um <strong>NAS (Network Attached Storage)</strong>:</p>
-        <ul>
-          <li><strong>Synology DS220+:</strong> 2 baias, interface web intuitiva, apps de backup automático</li>
-          <li><strong>QNAP TS-251D:</strong> 2 baias, suporte a RAID 1 (espelhamento)</li>
-          <li>Configure <strong>RAID 1</strong> para que se um HD falhar, o outro mantém os dados</li>
-          <li>Sincronize o NAS com nuvem (Synology C2 ou Backblaze B2) para backup off-site</li>
-        </ul>
-
-        <h2>Testando o Backup</h2>
-        <p><strong>Um backup que nunca foi testado não é um backup.</strong> Periodicamente:</p>
-        <ul>
-          <li>Tente restaurar um arquivo aleatório do backup</li>
-          <li>Verifique se o backup mais recente está sendo feito (veja data e hora)</li>
-          <li>Teste a restauração completa do sistema em uma máquina separada</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Configuração de Backup em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Implementamos backup automatizado para sua casa ou empresa. Local + nuvem com monitoramento. Nunca mais perca arquivos importantes.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">Backup: como proteger seus arquivos</Link></li>
-          <li><Link to="/blog/backup-nuvem-empresas-qual-escolher" className="text-accent">Backup na nuvem para empresas</Link></li>
-          <li><Link to="/servicos/recuperacao-de-dados" className="text-accent">Recuperação de dados e backup</Link></li>
-        </ul>
+        <h2>3. Combine uma cópia independente com a nuvem</h2>
+        <p>O OneDrive pode proteger as pastas conhecidas Área de Trabalho, Documentos e Imagens. Confira quais pastas estão realmente incluídas e se os itens somente online podem ser baixados. Teste também o histórico de versões, restaurando uma versão de um arquivo sem importância. Não trate o espelhamento como substituto de toda a rotina de backup.</p>
+        <h2>4. Evite exclusões automáticas e valide o resultado</h2>
+        <p>Uma tarefa de espelhamento com exclusão pode apagar no destino um arquivo que foi removido da origem por engano. Evite opções destrutivas como Robocopy com /MIR em um destino que contém a única cópia restante. Registre data, arquivo restaurado, destino e resultado; em caso de falha, investigue o espaço, a conexão e as permissões antes de alterar arquivos.</p>
+        <p>Leia o <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">procedimento de teste de restauração</Link> e compare <Link to="/blog/backup-nuvem-empresas-qual-escolher" className="text-accent">backup em nuvem e sincronização</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Uma tarefa com status de sucesso garante que a cópia serve?</h3>
+        <p>Não. Restaure uma amostra para outro local e abra os arquivos. Confira se a versão corresponde à data desejada.</p>
+        <h3>O disco de backup deve ficar sempre conectado?</h3>
+        <p>A resposta depende da rotina. Tenha uma cópia independente que não fique exposta continuamente às mesmas falhas e credenciais.</p>
+        <h3>Quando procurar avaliação técnica?</h3>
+        <p>Se os dados já estiverem desaparecendo ou a unidade falhar, interrompa tentativas repetidas de cópia e consulte <Link to="/servicos/recuperacao-de-dados" className="text-accent">opções de recuperação de dados</Link> antes de sobrescrever a origem.</p>
+        <EditorialReferences slug="como-configurar-backup-automatizado" />
       </>
     ),
   },
@@ -5855,116 +5601,40 @@ Ideal: 1000VA / 600W (para crescimento)`}</code></pre>
   },
 
   "como-fazer-backup-completo-windows-11": {
-    title: "Como Fazer Backup Completo do Windows 11: Imagem do Sistema e Arquivos",
-    excerpt: "Procedimento técnico para backup de imagem (Acronis, Macrium) e backup incremental de arquivos críticos.",
+    title: "Backup completo do Windows 11: arquivos, recuperação e chave BitLocker",
+    excerpt: "Entenda o que cada cópia protege, prepare os arquivos e a chave BitLocker e teste a recuperação antes de reinstalar ou trocar o disco.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "8 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">Realizar <strong>fazer backup completo do windows 11</strong> exige procedimento técnico, ferramentas adequadas e atenção a detalhes que separam o trabalho amador do profissional. Neste guia, você vai aprender o passo a passo real usado em laboratórios de assistência técnica em Curitiba.</p>
-
-        <h2>Por Que o Procedimento Importa</h2>
-        <p>Trabalhar em hardware sem método é a principal causa de dano permanente em equipamentos. Pequenos descuidos — descarga eletrostática, parafuso errado, conector mal encaixado — podem transformar um serviço simples em um problema irreversível. Por isso, todo técnico profissional segue um <strong>checklist documentado</strong> antes, durante e depois de cada intervenção.</p>
-        <p>O custo médio de um erro evitável em manutenção de hardware varia entre R$ 200 e R$ 2.000, dependendo da peça danificada. Já o custo de seguir o procedimento correto é apenas o tempo de leitura deste artigo.</p>
-
-        <h2>Ferramentas e Materiais Necessários</h2>
-        <p>Antes de começar, separe todo o material. Interromper o procedimento no meio para buscar uma chave Phillips é como abrir uma cirurgia sem o instrumental.</p>
+        <p className="lead">Um backup completo para recuperar um computador Windows 11 não é simplesmente copiar a pasta Documentos. Antes de formatar, trocar o SSD ou reinstalar, diferencie os arquivos pessoais, os dados de programas, as configurações e uma eventual imagem do sistema. Cada uma dessas cópias responde a um tipo de perda.</p>
+        <h2>O que preservar antes de alterar o disco</h2>
         <ul>
-          <li><strong>Pulseira antiestática</strong> (ESD) — protege componentes contra descarga eletrostática, principal causa silenciosa de morte de placas</li>
-          <li><strong>Chaves Phillips e Torx</strong> — kit de precisão com bits magnéticos, indispensável para notebooks modernos</li>
-          <li><strong>Pasta térmica de qualidade</strong> — Arctic MX-6, Noctua NT-H2 ou Thermal Grizzly Kryonaut (evite genéricas)</li>
-          <li><strong>Álcool isopropílico 99,9%</strong> — para limpeza de pasta térmica antiga e contatos oxidados</li>
-          <li><strong>Pincel antiestático</strong> e pano de microfibra — limpeza segura de placas e dissipadores</li>
-          <li><strong>Pinça de precisão</strong> — manuseio de conectores flat cable e parafusos pequenos</li>
-          <li><strong>Pendrive com Ventoy</strong> — para boot de utilitários (MemTest86, Hiren's BootCD, Hard Disk Sentinel)</li>
+          <li>Arquivos pessoais e de trabalho, inclusive pastas que não estão sincronizadas e arquivos armazenados fora do perfil padrão.</li>
+          <li>Projetos, bancos de dados locais e outras informações que só o próprio aplicativo consegue exportar de forma consistente.</li>
+          <li>Meios de acesso às contas e licenças, sem colocar senhas em arquivos de backup compartilhados.</li>
+          <li>Quando houver BitLocker, confirme que a chave de recuperação correspondente ao equipamento está guardada em local seguro e acessível independentemente do disco original.</li>
         </ul>
-        <p>Investir R$ 300-500 num kit profissional retorna em economia já no primeiro serviço evitando danos.</p>
-
-        <h2>Preparação do Ambiente</h2>
-        <p>O local de trabalho influencia diretamente a qualidade do serviço. Profissionais sérios trabalham em ambientes controlados — não em cima do sofá da sala.</p>
-        <ul>
-          <li><strong>Bancada plana e iluminada</strong> — preferencialmente com manta antiestática</li>
-          <li><strong>Recipientes para parafusos</strong> — separe por etapa da desmontagem (use bandejas magnéticas ou organizadores)</li>
-          <li><strong>Documentação aberta</strong> — manual de serviço do equipamento, vídeos do iFixit, fórum específico</li>
-          <li><strong>Câmera ou celular</strong> — fotografe cada etapa antes de desconectar (especialmente conectores flat)</li>
-          <li><strong>Sem animais ou crianças</strong> — peças pequenas se perdem em frações de segundo</li>
-          <li><strong>Temperatura ambiente</strong> — entre 18-25°C, sem umidade alta (problemas comuns em Curitiba no inverno)</li>
-        </ul>
-
-        <h2>Diagnóstico Inicial</h2>
-        <p>Nunca comece um procedimento sem entender o estado atual do equipamento. O diagnóstico determina se a intervenção planejada é realmente a correta — ou se você está prestes a substituir uma peça boa enquanto o problema real é outro.</p>
-        <p>Documente:</p>
-        <ul>
-          <li>Modelo exato do equipamento e número de série</li>
-          <li>Sintomas relatados pelo usuário e quando começaram</li>
-          <li>Última intervenção realizada (atualização, queda, contato com líquido)</li>
-          <li>Estado físico aparente — pontos de impacto, sinais de líquido, cheiro de queimado</li>
-          <li>Comportamento ao ligar — LEDs, ventoinhas, beeps, mensagens de POST</li>
-        </ul>
-        <p>Esse registro vale ouro: serve de proteção em caso de discussão sobre danos pré-existentes e ajuda a refinar o diagnóstico se o problema persistir.</p>
-
-        <h2>Procedimento Passo a Passo</h2>
-        <p>Com tudo preparado, execute o procedimento na ordem correta. <strong>Pular etapas é o caminho mais curto para o retrabalho.</strong></p>
+        <h2>Arquivos, imagem do disco e recuperação do Windows</h2>
+        <p>O Histórico de Arquivos restaura versões de arquivos pessoais quando foi configurado antes da perda. O OneDrive protege pastas selecionadas, não todo o disco. Uma imagem do disco pode incluir o sistema e aplicativos, mas precisa de ferramenta compatível e procedimento de restauração validado. Uma unidade de recuperação ou uma reinstalação do Windows não deve ser confundida com cópia dos seus documentos.</p>
+        <p>Para as opções disponíveis no sistema, leia <Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos</Link>. Antes de usar qualquer opção de recuperação, confira o efeito sobre arquivos, aplicativos e configurações; opções diferentes não preservam os mesmos dados.</p>
+        <h2>Checklist de recuperação</h2>
         <ol>
-          <li><strong>Backup completo dos dados</strong> — antes de qualquer intervenção em hardware com armazenamento, copie tudo. HD/SSD podem morrer durante o processo.</li>
-          <li><strong>Desligue completamente</strong> — não basta hibernar. Desconecte da tomada e remova a bateria (se removível). Aguarde 30 segundos para descarga residual.</li>
-          <li><strong>Aterre-se</strong> — toque numa parte metálica aterrada antes de manusear componentes. Use pulseira ESD em peças sensíveis (RAM, GPU, SSD NVMe).</li>
-          <li><strong>Desmontagem documentada</strong> — fotografe cada parafuso retirado e cada conector desconectado. Use bandejas separadas por etapa.</li>
-          <li><strong>Execução técnica</strong> — siga o procedimento específico para o tipo de intervenção. Não force nada. Se está duro, há algo errado.</li>
-          <li><strong>Limpeza durante a montagem</strong> — aproveite o equipamento aberto para limpeza completa de coolers, dissipadores e contatos.</li>
-          <li><strong>Remontagem na ordem inversa</strong> — sem pular conectores. Confira cada flat cable e cada parafuso antes de fechar.</li>
-          <li><strong>Teste antes de fechar definitivamente</strong> — ligue com a tampa solta e verifique se tudo funciona. Só então parafuse tudo.</li>
+          <li>Faça a cópia em outro destino e confira espaço e conclusão.</li>
+          <li>Restaure para uma pasta separada um documento, uma foto e um arquivo de trabalho. Abra-os.</li>
+          <li>Confira se as chaves de recuperação e os meios de acesso pertencem às contas corretas. Não envie chaves por conversa ou formulário.</li>
+          <li>Se utilizar imagem de disco, valide a leitura da imagem e o procedimento em ambiente separado. Não teste sobrescrevendo a única instalação funcional.</li>
         </ol>
-
-        <h2>Erros Comuns Que Devem Ser Evitados</h2>
-        <p>Mesmo técnicos experientes cometem erros recorrentes. Conhecê-los previamente reduz drasticamente as chances de problema.</p>
-        <ul>
-          <li><strong>Excesso de pasta térmica</strong> — uma quantidade do tamanho de um grão de arroz é suficiente. Excesso prejudica a dissipação.</li>
-          <li><strong>Apertar parafusos demais</strong> — especialmente em notebooks, pode quebrar o plástico ou empenar a placa</li>
-          <li><strong>Favaliar o valor conectores</strong> — flat cables têm orientação específica. Se está duro, está errado.</li>
-          <li><strong>Misturar parafusos</strong> — usar parafuso longo onde deveria ser curto pode perfurar componentes internos</li>
-          <li><strong>Trabalhar com o equipamento ligado</strong> — exceto em testes específicos, sempre desligue. Curtos acidentais são fatais.</li>
-          <li><strong>Pular o teste pós-procedimento</strong> — fechar tudo sem testar é receita para retrabalho</li>
-        </ul>
-
-        <h2>Validação e Testes Pós-Procedimento</h2>
-        <p>O serviço só está concluído quando passa nos testes. Profissionais entregam o equipamento com relatório de testes, não com base em "tá funcionando".</p>
-        <ul>
-          <li><strong>Teste de boot completo</strong> — entrar no SO sem erros, sem mensagens de POST anormais</li>
-          <li><strong>Stress test de CPU</strong> — Cinebench R23 ou Prime95 por 30 minutos, monitorando temperatura</li>
-          <li><strong>Stress test de GPU</strong> — FurMark ou 3DMark por 20 minutos (em GPUs dedicadas)</li>
-          <li><strong>Teste de memória RAM</strong> — MemTest86 por pelo menos um ciclo completo</li>
-          <li><strong>Teste de disco</strong> — CrystalDiskInfo (saúde) e CrystalDiskMark (performance)</li>
-          <li><strong>Teste de carga prolongada</strong> — uso real por algumas horas antes de devolver ao cliente</li>
-        </ul>
-
-        <h2>Quando Chamar um Profissional</h2>
-        <p>Há situações em que tentar resolver sozinho não compensa. O custo do erro é maior que o do serviço técnico.</p>
-        <ul>
-          <li>Equipamento ainda em garantia — abrir cancela a cobertura do fabricante</li>
-          <li>Problema envolve solda em placa-mãe (BGA, SMD, microsoldagem)</li>
-          <li>Recuperação de dados de HD com falha mecânica (cabeça travada, motor queimado)</li>
-          <li>Contato com líquido — cada minuto sem limpeza profissional causa mais corrosão</li>
-          <li>Falta de ferramenta específica (estação de retrabalho, microscópio, oscilador)</li>
-          <li>Quando o equipamento tem valor sentimental ou contém dados insubstituíveis</li>
-        </ul>
-
-        <h2>Garantia e Documentação do Serviço</h2>
-        <p>Todo serviço técnico profissional vem com <strong>garantia escrita</strong> e documentação. Se o serviço não tem nota fiscal, ordem de serviço e prazo de garantia, não é serviço profissional.</p>
-        <p>Em Curitiba, a {BRAND_NAME} emite ordem de serviço completa com:</p>
-        <ul>
-          <li>Diagnóstico inicial documentado</li>
-          <li>Lista de peças trocadas (com nota fiscal das peças)</li>
-          <li>Procedimentos realizados</li>
-          <li>Testes executados e resultados</li>
-          <li>Garantia mínima de 90 dias para serviços e peças</li>
-        </ul>
-
-        <h2>Fazendo Fazer Backup Completo do Windows 11 em Curitiba</h2>
-        <p>Se você prefere deixar o serviço com quem faz isso todos os dias, a <strong>{BRAND_NAME}</strong> realiza fazer backup completo do windows 11 em Curitiba e região metropolitana. Atendimento a domicílio, laboratório próprio, garantia escrita e valor transparente antes da execução.</p>
-        <p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico via WhatsApp em até 5 minutos.</p>
-
+        <p>O <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link> ajuda a distinguir cópia feita de recuperação possível. Para futuras trocas de equipamento, veja <Link to="/blog/como-clonar-hd-para-ssd" className="text-accent">clonagem de HD para SSD</Link>; clonagem não substitui uma cópia independente.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso restaurar programas copiando a pasta de instalação?</h3>
+        <p>Nem sempre. Muitos programas dependem de serviços, configurações e licenças. Siga a orientação do fornecedor e preserve os dados que precisam ser reimportados.</p>
+        <h3>O que fazer se o disco apresentar falhas?</h3>
+        <p>Não reinstale nem repita clonagens por tentativa. Priorize a proteção dos dados e, se necessário, avalie <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de arquivos</Link>.</p>
+        <h3>Devo conferir o backup antes da formatação?</h3>
+        <p>Sim. Uma cópia não testada pode estar incompleta. Só prossiga quando conseguir acessar arquivos essenciais e tiver o caminho de recuperação definido.</p>
+        <EditorialReferences slug="como-fazer-backup-completo-windows-11" />
       </>
     ),
   },
@@ -6528,601 +6198,197 @@ crontab -e
   },
 
   "como-monitorar-servidor-linux": {
-    title: "Como Monitorar Servidor Linux: htop, Glances, Netdata e Prometheus",
-    excerpt: "Ferramentas profissionais de monitoramento de CPU, memória, disco, rede e processos em servidores Linux.",
+    title: "Monitoramento de servidor Linux: estado, logs e alertas que ajudam",
+    excerpt: "Defina uma medida funcional, use os registros do sistema e planeje coleta de métricas sem expor dados internos.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Monitorar Servidor Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">Um servidor pode ter CPU e memória aparentemente normais quando a aplicação está indisponível. Defina uma verificação funcional segura, como abrir uma página autorizada de teste ou consultar um estado somente de leitura. Registre o resultado esperado e o horário; depois adicione sinais de infraestrutura que ajudem a explicar a falha. Não conclua que todos os serviços estão saudáveis apenas porque o equipamento responde ao ping.</p>
+        <h2>Estabeleça uma referência comparável</h2>
+        <p>Acompanhe o mesmo indicador em janelas conhecidas, distinguindo horário de expediente, rotina de backup e manutenção. Relacione o início da lentidão com mudanças de versão, reinicialização ou aumento de trabalho. Guarde a unidade de medida e o intervalo entre coletas. Evite um limite universal de CPU ou memória: o comportamento normal depende da aplicação e do objetivo. Um pico isolado pode ser esperado; uma sequência de falhas funcionais merece investigação mesmo sem pico.</p>
+        <h2>Investigue uma unidade no Linux com systemd</h2>
+        <p>Quando a distribuição usa systemd, <code>systemctl list-units --failed</code> ajuda a localizar unidades que terminaram em falha, e <code>systemctl status nome.service</code> mostra informações sobre uma delas. Nem toda aplicação é administrada como unidade independente. Selecione a unidade que realmente corresponde ao sistema monitorado. Para comparar eventos recentes, leia o journal filtrando pela unidade e pelo período em torno da falha, em vez de procurar indiscriminadamente por qualquer palavra de erro.</p>
+        <pre><code>{"journalctl -u nome.service -b --since \"1 hour ago\" --no-pager"}</code></pre>
+        <h2>Do indicador ao alerta</h2>
+        <p>Uma ferramenta de coleta periódica como Prometheus configura o intervalo de coleta, o timeout e os conjuntos de alvos em scrape_configs. Arquivos de regras podem ser referenciados em rule_files. Isso permite acompanhar séries e condições definidas pela operação, mas não substitui a verificação funcional. Os alvos precisam expor métricas próprias, e o intervalo deve respeitar sua capacidade. Configure um alerta para perda de observação e trate ausência de dados como estado desconhecido, nunca como zero saudável.</p>
+        <h2>Controle acesso e informações sensíveis</h2>
+        <p>O serviço de coleta e seus endpoints não devem ficar acessíveis a qualquer pessoa. Restrinja a rede administrativa e os usuários autorizados. Evite incluir conteúdo de arquivos, senhas, nomes de clientes, endereços pessoais ou texto de solicitações nos rótulos e logs de métricas. Planeje retenção e capacidade do próprio sistema de monitoramento. Se um gráfico deixa de atualizar, não conclua que o servidor caiu antes de verificar coletor, rede, configuração, autenticação e prazo da última amostra.</p>
+        <h2>Prepare um roteiro de resposta</h2>
+        <p>Para cada alerta, documente qual teste confirmou a falha, quais responsáveis podem atuar e que informações de leitura devem ser coletadas. Defina quando parar uma tarefa pesada em vez de reiniciar a máquina inteira. Em uma intervenção programada, compare a situação antes e depois e mantenha um caminho de retorno. Se a falha envolve armazenamento ou dados críticos, preserve a origem e a última cópia restaurável antes de executar operações de reparo ou limpeza.</p>
+        <h2>Três observações antes de escolher dashboards</h2>
+        <p>Para uma pequena empresa, comece com três perguntas: o sistema usado pela equipe está disponível, os arquivos críticos podem ser recuperados e existe espaço suficiente para que a atividade planejada prossiga? Um teste de disponibilidade pode acompanhar uma consulta de leitura ou um endpoint próprio sem dados pessoais. Uma rotina de backup precisa de alerta de atraso ou falha e de teste de recuperação periódico registrado. Acompanhamento de espaço deve considerar o destino real em que o aplicativo grava, bem como a tendência, não apenas a indicação geral do disco. Coloque o procedimento de investigação ao lado de cada alerta para que a pessoa responsável saiba o que conferir. Quando o coletor perdeu conexão, deixe explícita a idade da última observação. Uma medição obtida ontem não representa o estado atual; a decisão de intervenção precisa dessa diferença. Assim o monitoramento reduz tentativas aleatórias e facilita a identificação do responsável pelo problema.</p>
+        <h2>Relacionamentos técnicos úteis</h2>
+        <p>O <a href="/blog/como-configurar-ssh-seguro-linux">guia de SSH</a> orienta o acesso administrativo; <a href="/blog/backup-como-proteger-seus-arquivos">o guia de backup</a> ajuda a planejar a recuperação, e <a href="/blog/organizacao-de-ti-para-pequenos-escritorios">a organização de TI</a> orienta o inventário e a definição de responsabilidades.</p>
+        <h2>Separe indisponibilidade do monitor da indisponibilidade do serviço</h2>
+        <p>Se um coletor falha, teste a função que deveria ser medida a partir de outro ponto autorizado antes de declarar parada. Marque o intervalo sem observação, não preencha gráficos com zeros e corrija a coleta sem alterar retrospectivamente os registros. Isso preserva o significado dos indicadores e evita alertas de recuperação falsos.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
+        <p>Uma regra de alerta precisa ter uma ação associada. Defina quem investiga, qual evidência observar e quando a falha é encerrada; se o sinal não muda uma decisão, reavalie a coleta. Guarde o intervalo e a unidade de medida para comparar corretamente os períodos.</p>
 
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas frequentes</h2>
+        <h3>O ping é suficiente para monitorar uma aplicação?</h3>
+        <p>Não. Ele não comprova que o serviço específico responde nem que a operação do usuário funciona.</p>
+        <h3>Um gráfico sem dados significa consumo zero?</h3>
+        <p>Não. Trate a observação como ausente; investigue a coleta, o alvo e a janela de tempo.</p>
+        <h3>Posso divulgar os logs completos para pedir ajuda?</h3>
+        <p>Não sem revisar e remover credenciais, identificadores e informações confidenciais. Compartilhe apenas o recorte necessário.</p>
+        <EditorialReferences slug="como-monitorar-servidor-linux" />
       </>
     ),
   },
 
   "como-configurar-cron-jobs-linux": {
-    title: "Como Configurar Cron Jobs no Linux: Agendamento de Tarefas",
-    excerpt: "Sintaxe do crontab, exemplos práticos, debug e boas práticas para agendar backups, scripts e manutenção.",
+    title: "Agendar tarefas com cron no Linux: horários, logs e teste seguro",
+    excerpt: "Entenda a sintaxe do crontab, a identidade de execução, o ambiente reduzido e como verificar uma rotina sem comprometer arquivos.",
     date: "2026-04-20",
-    readTime: "10 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Configurar Cron Jobs no Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">O cron é adequado para tarefas periódicas de curta duração em uma máquina ligada. Antes de agendar qualquer comando, defina o resultado esperado, o horário permitido, o usuário responsável e a maneira de comprovar que a tarefa terminou. Para uma cópia de segurança, o resultado esperado não é somente um arquivo criado: é a possibilidade de restaurar os dados. Para uma limpeza, o resultado precisa ser verificável sem apagar itens que ainda são necessários.</p>
+        <h2>Escolha o crontab correto</h2>
+        <p>A tarefa do usuário é editada com <code>crontab -e</code> e listada com <code>crontab -l</code>. No crontab de usuário, as cinco colunas de tempo precedem o comando. Arquivos de cron do sistema têm convenções distintas, incluindo um campo de usuário em implementações como Cronie. Não copie uma linha do arquivo de sistema para o crontab pessoal sem conferir a sintaxe. Prefira a conta com a menor permissão que consiga executar a tarefa; não use root apenas para evitar acertar permissões.</p>
+        <h2>Leia as cinco colunas antes de salvar</h2>
+        <p>Minuto (0–59), hora (0–23), dia do mês, mês e dia da semana definem a janela. Um asterisco aceita todos os valores do campo; em Cronie, a combinação de dia do mês e dia da semana restritos tem uma regra de correspondência própria, portanto não presuma que o agendamento exige os dois simultaneamente. Consulte a documentação da implementação instalada, especialmente para fuso horário, mudança de relógio e extensões de sintaxe. O exemplo abaixo registra a hora às 08:15 de segunda a sexta. É propositalmente não destrutivo; confirme antes os caminhos dos programas e da pasta no seu sistema.</p>
+        <pre><code>{"15 8 * * 1-5 /usr/bin/date >> /home/usuario/cron-teste.log 2>&1"}</code></pre>
+        <h2>Ambiente da tarefa e caminhos</h2>
+        <p>O daemon não precisa herdar a sessão gráfica ou o terminal em que você testou um comando. Cronie fornece variáveis como HOME, LOGNAME e SHELL; a interpretação do comando por padrão usa /bin/sh. Se o script exige Bash, declare seu interpretador no arquivo executável ou use o caminho correto do Bash. Use caminhos completos e não dependa de aliases. Coloque a lógica em um arquivo versionado de acesso restrito; o crontab deve apenas chamá-lo. Não inclua senhas, chaves ou dados privados diretamente na linha.</p>
+        <h2>Teste manual e primeira execução</h2>
+        <p>Execute o script como o mesmo usuário, com entradas descartáveis, e confira o código de saída e o arquivo produzido. Depois agende uma execução de teste, acompanhe a hora e procure a mensagem no destino configurado. Se nada acontecer, confirme se o serviço de cron da distribuição está ativo, se a máquina estava ligada e se o fuso corresponde ao horário esperado. O comando pode ter rodado sem acesso ao destino; por isso, verifique a saída, não apenas o registro de início.</p>
+        <h2>Evite sobreposição e perdas</h2>
+        <p>Uma nova execução pode começar enquanto a anterior ainda está trabalhando. Planeje intervalo maior que a duração observada, ou use um mecanismo de exclusão mútua compatível com a distribuição. Não comece a automatizar exclusões sem simular a lista de itens atingidos. Em backup, configure uma cópia independente e teste a restauração de uma amostra em outro local. Defina o responsável por investigar uma falha e a política de retenção dos logs para evitar que o próprio log consuma todo o disco.</p>
+        <h2>Exemplo de investigação de uma rotina de backup</h2>
+        <p>Imagine uma tarefa que começa no horário correto, mas deixa uma cópia com tamanho menor que o esperado. Separe três possibilidades: o programa terminou com erro, a origem não estava acessível para a conta agendada ou o destino estava cheio. Inspecione o código de saída e o log do programa no mesmo horário. A próxima execução não deve sobrescrever automaticamente o último artefato válido. Em uma rotina de escritório, registre também o caminho de origem e o destino por identificação interna não sensível, sem publicar o conteúdo dos arquivos. Antes de voltar ao agendamento normal, use uma pasta de teste para reproduzir a operação. Uma pessoa diferente do autor do script deve conseguir entender o propósito, o horário e a forma de interromper o job. Esse procedimento é mais útil que uma lista de exemplos de sintaxe sem critério de validação.</p>
+        <h2>Quando mudar de ferramenta</h2>
+        <p>Se você precisa recuperar execuções perdidas, respeitar dependências de serviços ou acompanhar estados, compare os timers do gerenciador do sistema em vez de empilhar tarefas concorrentes. No portal, consulte <a href="/blog/comandos-linux-essenciais-iniciantes">comandos Linux essenciais</a>, <a href="/blog/backup-como-proteger-seus-arquivos">planejamento de backup</a> e <a href="/blog/como-configurar-ssh-seguro-linux">acesso remoto seguro</a>.</p>
+        <p>Em rotinas executadas por duas máquinas, confirme se ambas realmente precisam disparar o mesmo processo. Uma tarefa de exportação compartilhada pode produzir resultados conflitantes mesmo quando cada agendamento funciona. Defina qual máquina é responsável e acompanhe o resultado em destino autorizado.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
-
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas frequentes</h2>
+        <h3>Cron executa quando o computador está desligado?</h3>
+        <p>O agendamento comum não executa enquanto o sistema está desligado. Não presuma compensação automática; verifique a implementação e a ferramenta usada.</p>
+        <h3>A linha do crontab pode conter uma senha?</h3>
+        <p>Evite. Use o mecanismo de credenciais apropriado com permissões limitadas e nunca registre o segredo no log.</p>
+        <h3>Como sei que uma cópia agendada funcionou?</h3>
+        <p>Confira código de saída, destino, conteúdo e uma restauração de teste. O horário registrado pelo cron não prova a integridade da cópia.</p>
+        <EditorialReferences slug="como-configurar-cron-jobs-linux" />
       </>
     ),
   },
 
   "como-instalar-postgresql-linux": {
-    title: "Como Instalar e Configurar PostgreSQL no Linux: Guia Profissional",
-    excerpt: "Instalação, criação de usuários, permissões, backup, restore e tuning básico do PostgreSQL no Ubuntu/Debian.",
+    title: "PostgreSQL no Linux: preparação, acessos restritos e backup restaurável",
+    excerpt: "Um roteiro seguro para instalar, separar usuários de aplicações, controlar conexão e verificar a recuperação de um banco.",
     date: "2026-04-20",
-    readTime: "12 min",
+    readTime: "9 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Instalar e Configurar PostgreSQL no Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">PostgreSQL é um sistema de banco de dados com servidor e clientes. Em Linux, os detalhes de pacotes, serviço e caminhos variam conforme distribuição e origem escolhida. Verifique qual versão a aplicação exige, o suporte da distribuição e se já existe um cluster com dados. Uma instalação em laboratório pode começar com um banco descartável; em uma máquina utilizada pela empresa, inventarie clientes conectados, extensões, responsáveis e procedimento de recuperação antes de trocar pacotes ou inicializar diretórios.</p>
+        <h2>Instale por uma origem administrada</h2>
+        <p>Prefira pacote oficial ou mantido pela distribuição quando ele atende à versão necessária. Não misture instaladores ou comandos de um tutorial de outra distribuição. A documentação da versão do PostgreSQL explica inicialização, servidor e cliente; os comandos de instalação e a unidade de serviço devem ser confirmados na distribuição usada. Após instalar, verifique a versão do cliente, por exemplo com <code>psql --version</code>, e use a conexão autorizada para confirmar a versão efetivamente executada no servidor.</p>
+        <h2>Identidades de banco e autenticação</h2>
+        <p>PostgreSQL organiza permissões por papéis, que podem ter capacidade de login e outros atributos. Separe o administrador das contas de aplicações e tarefas de backup; a aplicação normalmente não deve operar como superusuário. Configure a autenticação intencionalmente no pg_hba.conf: as regras são avaliadas conforme o primeiro registro correspondente, sem tentar outra regra se a autenticação falhar. Não use trust para liberar acesso de máquinas desconhecidas. SCRAM-SHA-256 é um método de autenticação por senha disponível nas versões que o suportam; verifique a compatibilidade com os clientes e efeitos da migração.</p>
+        <h2>Conexões e rede</h2>
+        <p>O fato de o servidor estar instalado não exige que seja publicado na internet. Configure endereços de escuta, autenticação, rede e firewall em conjunto, de acordo com a arquitetura. Em laboratório local, mantenha o acesso limitado ao ambiente. Para sistemas de empresa, registre as origens autorizadas, o banco e o papel que cada consumidor precisa acessar. Não abra a porta para qualquer origem para contornar uma falha; investigue o ponto onde o acesso foi recusado e use uma interface de administração autorizada.</p>
+        <h2>Cópia lógica e restauração</h2>
+        <p>O utilitário pg_dump cria uma representação consistente de um banco no momento da cópia. Um dump de formato texto pode ser restaurado com psql; um dump em formato custom usa pg_restore. Papéis e outros objetos globais exigem consideração separada, e o dump lógico não é o mesmo que uma estratégia completa de recuperação física e contínua. O exemplo abaixo representa uma base de laboratório e um destino separado; use credenciais e permissões apropriadas e não sobrescreva a única cópia válida. O banco de teste de restauração deve ser vazio e isolado.</p>
+        <pre><code>{"pg_dump -Fc -f copia-lab.dump banco_lab\npg_restore -l copia-lab.dump\npg_restore -d banco_restauracao_lab copia-lab.dump"}</code></pre>
+        <h2>Valide em um ambiente separado</h2>
+        <p>Criar o arquivo e listar seu conteúdo não comprova a recuperação. Restaure em ambiente descartável compatível, confirme tabelas e dados esperados e teste operações de leitura da aplicação. Confira papéis, permissões e extensões necessárias. Registre versão, data, destino, duração observada e resultado do teste. A rotina precisa definir quanto de dados pode ser perdido e quanto tempo é aceitável para retornar. Não execute comandos de remoção ou reinicialização sobre a base original durante um incidente.</p>
+        <h2>Um exemplo de passagem de laboratório para operação</h2>
+        <p>Suponha que a aplicação tenha funcionado em um computador de desenvolvimento e precise operar em um servidor de escritório. As permissões do laboratório não são automaticamente aceitáveis em produção. Liste os tipos de consultas que o usuário da aplicação precisa executar, a forma de aplicar mudanças de estrutura e o processo de criar cópias. Teste cada identidade separadamente: a conta de leitura não deve ganhar poderes de administração apenas por conveniência. Proteja o arquivo de instalação e a configuração do cliente, sem publicar senhas ou arquivos de exportação. Quando o banco mudar de máquina ou versão, ensaie a restauração em outra instância compatível antes de trocar a aplicação para o novo endereço. Combine janela, responsáveis e o critério para voltar ao ambiente anterior. Essas decisões formam a documentação mínima de operação; nenhuma receita de instalação substitui o inventário dos dados e a validação da recuperação.</p>
+        <h2>Antes de entregar o ambiente</h2>
+        <p>Mantenha inventário, procedimentos de atualização, acesso mínimo e backups independentes. A leitura de <a href="/blog/backup-como-proteger-seus-arquivos">backup e restauração</a>, <a href="/blog/como-configurar-ssh-seguro-linux">SSH com acesso controlado</a> e <a href="/blog/organizacao-de-ti-para-pequenos-escritorios">organização de TI para pequenos escritórios</a> complementa o planejamento.</p>
+        <p>Separe também a configuração que contém caminhos, conexões e permissões dos dados de negócio. Proteja as cópias e faça o teste de restauração com credenciais próprias do ambiente de recuperação. Um arquivo de backup que só pode ser aberto por uma pessoa sem substituto torna a recuperação dependente dessa pessoa; documente o procedimento sem divulgar segredos.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
-
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas frequentes</h2>
+        <h3>O usuário da aplicação precisa ser superusuário?</h3>
+        <p>Não como padrão. Conceda apenas os privilégios necessários às operações da aplicação.</p>
+        <h3>O arquivo de dump prova que o banco recupera?</h3>
+        <p>Não. Teste a restauração em banco separado e valide dados, objetos e operação da aplicação.</p>
+        <h3>Posso tornar o PostgreSQL público para resolver um erro de acesso?</h3>
+        <p>Não é uma solução segura. Revise regras de conexão e a origem autorizada, sem expor a porta indiscriminadamente.</p>
+        <EditorialReferences slug="como-instalar-postgresql-linux" />
       </>
     ),
   },
 
   "como-usar-systemd-linux": {
-    title: "Como Usar systemd no Linux: Serviços, Logs e Boot Otimizado",
-    excerpt: "Criar serviços customizados, gerenciar logs com journalctl e otimizar o tempo de boot do Linux.",
+    title: "systemd no Linux: diagnosticar serviços, ler logs e aplicar mudanças",
+    excerpt: "Aprenda a separar estado de execução e inicialização automática, entender unidades e escolher alterações reversíveis.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Usar systemd no Linux é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">Systemd controla unidades de diversos tipos, inclusive serviços, timers e montagens. Em uma distribuição que utiliza esse gerenciador, um serviço pode estar carregado mas parado, ativo porém com o aplicativo respondendo mal, ou habilitado para ativação sem estar executando naquele momento. Reiniciar de imediato pode apagar pistas transitórias e interromper outros usuários. Delimite o incidente: qual unidade está relacionada, quando começou e qual operação deixou de funcionar.</p>
+        <h2>Comandos de leitura que ajudam a localizar o problema</h2>
+        <p>Use <code>systemctl status nome.service</code> para inspecionar estado e informações recentes; <code>systemctl is-active nome.service</code> para avaliar o estado ativo; e <code>systemctl list-units --failed</code> para listar unidades com falha. Troque nome.service pelo identificador real e confirme o escopo: unidades do usuário são diferentes das unidades do sistema. Um estado ativo informa a situação do gerenciador, não garante que todas as funções da aplicação estejam corretas. Compare com teste funcional do serviço, sem acionar dados reais.</p>
+        <h2>Analise o journal com recorte</h2>
+        <p>O log de uma máquina pode ser muito extenso. Filtre pela unidade, pelo boot e pela janela temporal do problema. Comece com o comando abaixo, que apenas lê registros. A disponibilidade de logs antigos depende da configuração de persistência e retenção. Investigue o primeiro erro relacionado à falha, não somente o último registro. Não copie logs que contenham tokens, dados de clientes ou segredos para ferramentas públicas.</p>
+        <pre><code>{"journalctl -u nome.service -b --since \"30 min ago\" --no-pager"}</code></pre>
+        <h2>Start, stop, enable e reload não são sinônimos</h2>
+        <p>Start pede ativação e stop pede parada. Enable estabelece vínculos de ativação conforme a definição da unidade, mas não significa que o processo foi iniciado. Restart implica interrupção e nova ativação, com impacto possível nos clientes. Reload, quando o serviço suporta essa operação, pede recarga de sua configuração; daemon-reload faz o gerenciador reler as definições das unidades. Uma mudança na configuração do aplicativo e uma alteração no arquivo de unidade são problemas diferentes. Escolha a operação correspondente e confirme antes a janela de manutenção.</p>
+        <h2>Planeje uma unidade simples e restrita</h2>
+        <p>A seção Service descreve como executar o processo com ExecStart e configura opções como Type e Restart. Use a documentação do serviço real para escolher o tipo; um processo de execução única não tem o mesmo contrato de um daemon permanente. Defina a conta de execução adequada e o caminho do binário. Evite embutir credenciais em arquivos ou linhas de comando. Antes de criar uma unidade para produção, faça um teste em ambiente de desenvolvimento e deixe anotada a forma de remover a alteração.</p>
+        <h2>Validação após uma mudança</h2>
+        <p>Se a unidade foi modificada, preserve a definição anterior e faça o gerenciador reler a configuração. Antes de parar ou habilitar serviços relevantes, verifique dependências e o efeito em aplicações conectadas. Após a alteração planejada, avalie estado, log recente e uma operação funcional específica. Não desabilite unidades desconhecidas apenas para reduzir o tempo de boot. Se um erro reaparece, investigue o motivo de reinício, permissões, configuração ou dependências antes de aumentar a frequência de restart.</p>
+        <h2>Exemplo de diagnóstico de uma aplicação que para</h2>
+        <p>Considere um serviço que inicia e termina segundos depois. O primeiro passo é localizar a unidade, registrar quando o problema apareceu e comparar os últimos eventos do journal com uma mudança de configuração. Se o log indicar caminho inexistente, confirme o arquivo e o usuário de execução em vez de aumentar permissões em toda a pasta. Se indicar porta ocupada, identifique a aplicação autorizada que já usa o recurso antes de interromper qualquer processo. Se o processo recebe uma configuração inválida, revise o arquivo em um ambiente de teste antes de restaurar a última configuração conhecida. Depois de corrigir a causa, acompanhe o estado e o teste de aceitação por um intervalo que faça sentido para o serviço. Se o erro voltar, o ciclo de reinícios pode estar apenas mascarando o problema. Registre o diagnóstico e devolva a unidade à configuração planejada.</p>
+        <h2>Aprofundamento com limites</h2>
+        <p>Problemas de rede e de aplicação podem produzir sintomas parecidos. Confira <a href="/blog/comandos-linux-essenciais-iniciantes">os comandos básicos de Linux</a>, <a href="/blog/como-gerenciar-pacotes-apt-dnf-linux">a gestão de pacotes</a> e <a href="/blog/como-configurar-ssh-seguro-linux">a configuração segura de acesso administrativo</a>. Em uma parada de servidor de empresa, registre qual função está indisponível e preserve os logs antes de solicitar apoio.</p>
+        <h2>Documente o resultado e a recuperação</h2>
+        <p>Ao devolver o serviço, confirme que o processo voltou a atender a função esperada e que a alteração planejada permanece após o próximo ciclo de manutenção. Registre qual arquivo foi alterado e como restaurar a definição anterior; uma unidade systemd pode depender de outros serviços, de arquivos de ambiente e de permissões que não aparecem no comando de início.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
+        <p>Ao documentar a mudança, não publique o conteúdo de arquivos de ambiente, nomes de contas de clientes nem detalhes de autenticação. Registre somente a configuração necessária para reconstruir o comportamento esperado.</p>
 
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas frequentes</h2>
+        <h3>Enable também inicia o serviço?</h3>
+        <p>Não necessariamente. O habilitar configura a ativação; iniciar é uma operação própria. Confirme o estado de execução.</p>
+        <h3>Daemon-reload reinicia o processo?</h3>
+        <p>Não. Recarrega as definições do gerenciador. Uma alteração na unidade pode exigir outra ação planejada.</p>
+        <h3>Se status mostra active, posso encerrar o chamado?</h3>
+        <p>Ainda não. Confirme a função esperada em uma operação representativa e examine se existem erros relevantes.</p>
+        <EditorialReferences slug="como-usar-systemd-linux" />
       </>
     ),
   },
 
   "como-configurar-rede-linux-netplan": {
-    title: "Como Configurar Rede no Linux com Netplan: Guia Completo",
-    excerpt: "IP estático, DHCP, múltiplas interfaces, bridge, bonding e VLAN em servidores Ubuntu/Debian modernos.",
+    title: "Netplan no Linux: DHCP, IP fixo e mudança de rede sem perder acesso",
+    excerpt: "Aprenda a identificar interfaces e o gerenciador de rede, validar YAML e usar o modo de teste com plano de retorno.",
     date: "2026-04-20",
-    readTime: "10 min",
+    readTime: "8 min",
     category: "Linux",
     content: (
       <>
-        <p className="lead">Configurar Rede no Linux com Netplan é uma das habilidades mais valorizadas em ambientes de servidor e desenvolvimento. Neste guia técnico, vamos cobrir desde os conceitos fundamentais até os comandos avançados que técnicos e sysadmins usam no dia a dia.</p>
+        <p className="lead">Netplan descreve a configuração de rede em YAML para os backends suportados, como systemd-networkd e NetworkManager. É um recurso presente em sistemas que o adotam; não é a configuração universal de toda distribuição Linux. Descubra primeiro qual gerenciador está ativo e se a máquina foi provisionada por um sistema central. Alterar a configuração de um servidor gerenciado sem consultar o responsável pode resultar em perda de acesso ou em uma mudança que desaparece após reinicialização.</p>
+        <h2>Registre o estado atual e prepare a recuperação</h2>
+        <p>Separe nome da interface, endereço, prefixo, rota padrão e servidores DNS. Comandos de leitura como <code>ip link</code>, <code>ip address</code> e <code>ip route</code> ajudam a distinguir os dados de uma interface do caminho usado para chegar à rede. Não confunda o endereço do roteador com o endereço livre que pretende atribuir à máquina. Se o acesso atual é por SSH, prepare console local ou outro canal administrativo independente e uma cópia dos arquivos existentes; não teste a primeira mudança sobre a única sessão disponível.</p>
+        <h2>DHCP ou IP manual?</h2>
+        <p>DHCP pede ao servidor da rede as informações do endereço e de roteamento. Em equipamentos que precisam de endereço previsível, uma reserva de DHCP gerenciada no roteador pode ser suficiente. Uma configuração estática requer endereço e prefixo corretos, gateway quando necessário, DNS e confirmação de que o endereço não pertence a outro equipamento. Não reutilize parâmetros retirados de outro ambiente. Em redes de escritório, registre quem administra a faixa e verifique a VLAN antes de mudar o endereço.</p>
+        <h2>Exemplo de configuração mínima</h2>
+        <p>O exemplo abaixo é apenas ilustrativo: substitua enp1s0 pelo nome confirmado, preserve outros dispositivos e escolha o renderer que já é usado no sistema. Não cole sobre um arquivo inteiro que também descreve bridges, VLANs, bonding ou interfaces de gestão. YAML usa indentação consistente com espaços. O arquivo deve permanecer sob controle do usuário administrativo e não conter segredos expostos.</p>
+        <pre><code>{"network:\n  version: 2\n  ethernets:\n    enp1s0:\n      dhcp4: true"}</code></pre>
+        <h2>Quando realmente precisar de IP fixo</h2>
+        <p>Netplan documenta <code>addresses</code> para endereços com prefixo, <code>routes</code> para rotas e <code>nameservers</code> para DNS. Uma rota padrão possui destino e próximo salto apropriados. Não inclua uma segunda rota padrão, sem política ou métrica planejada, apenas para tentar corrigir a internet. O exemplo de DHCP anterior não se converte automaticamente em IP fixo até que os parâmetros da rede estejam confirmados. Verifique a sintaxe na versão instalada, pois recursos disponíveis variam.</p>
+        <h2>Validação e rollback</h2>
+        <p>Use a validação de configuração antes de qualquer aplicação, e em ambientes que suportam <code>netplan try</code> teste com uma janela de confirmação. O mecanismo tenta reverter se a configuração não for confirmada a tempo; a documentação alerta que devem ser verificados os efeitos reais do rollback, especialmente com dispositivos virtuais. Não confunda um retorno sem erro com conectividade. Teste endereços locais, rota esperada e resolução de nomes, depois confirme a partir de um segundo ponto da rede. Se falhar, restaure a configuração anterior pelo console autorizado.</p>
+        <h2>Roteiro de diagnóstico quando a alteração não funciona</h2>
+        <p>Compare a saída de leitura registrada antes e depois: o nome da interface mudou, o endereço esperado apareceu e a rota aponta para o próximo salto correto? Se a rede local funciona, mas um nome não resolve, confira a configuração de DNS da própria máquina e a forma como ela é aplicada pelo backend. Se o destino local não responde, teste antes um equipamento autorizado do mesmo segmento e confirme o cabeamento ou a associação à rede sem fio. Em uma rede de múltiplas interfaces, identifique qual transporta a sessão administrativa. Faça uma mudança por vez; trocar endereço, gateway e VLAN ao mesmo tempo dificulta identificar a causa. Quando o acesso de gerenciamento volta, registre a configuração efetiva e não apenas o texto do arquivo. Em servidores gerenciados, peça aprovação do responsável antes de tornar permanente qualquer intervenção ou reiniciar o serviço.</p>
+        <h2>Escolha o próximo diagnóstico</h2>
+        <p>Se apenas um serviço de nomes falha, investigue DNS sem trocar o endereço da interface. Se vários dispositivos não acessam a rede, considere o roteador ou o segmento compartilhado. A leitura do <a href="/blog/como-configurar-ssh-seguro-linux">guia de SSH seguro</a>, de <a href="/blog/como-configurar-firewall-ufw-linux">firewall UFW</a> e do <a href="/servicos/redes-e-wifi">escopo de diagnóstico de redes</a> ajuda a separar problemas de configuração, conectividade física e acesso.</p>
+        <p>Em uma máquina de uso compartilhado, combine o horário de mudança com quem depende daquela interface. Uma configuração válida no YAML pode estar errada para a rede física. Registre o modo anterior, a configuração esperada e como confirmar acesso local e remoto. Avalie um parâmetro por vez; se o acesso se perde, não confirme a alteração até ter certeza de que o caminho de recuperação está disponível.</p>
 
-        <h2>Por Que Aprender Esse Recurso do Linux</h2>
-        <p>Linux domina mais de 96% dos servidores web do mundo. Cada loja online, cada streaming, cada API que você usa provavelmente roda em Linux. Dominar suas ferramentas é dominar a infraestrutura moderna.</p>
-        <p>Para profissionais de TI em Curitiba, conhecimento sólido de Linux é diferencial competitivo direto: empresas pagam mais por quem sabe administrar servidores Linux do que por quem só sabe Windows.</p>
-
-        <h2>Pré-Requisitos Antes de Começar</h2>
-        <p>Para acompanhar este guia com proveito, você deve ter:</p>
-        <ul>
-          <li>Uma instalação Linux funcional — Ubuntu 22.04+, Debian 12+ ou derivada</li>
-          <li>Acesso ao terminal com privilégios sudo</li>
-          <li>Conhecimento básico de navegação por linha de comando (cd, ls, mv, cp)</li>
-          <li>Editor de texto preferido (nano para iniciantes, vim para experientes)</li>
-          <li>Conexão à internet para instalação de pacotes</li>
-        </ul>
-        <p>Se nunca usou Linux, comece com nossos artigos sobre comandos essenciais antes de avançar.</p>
-
-        <h2>Conceitos Fundamentais</h2>
-        <p>Antes de digitar qualquer comando, é importante entender <strong>por que</strong> as coisas funcionam de determinada forma no Linux. Diferente do Windows, onde muitas operações são abstraídas pela interface, no Linux você está mais próximo do sistema operacional real.</p>
-        <ul>
-          <li><strong>Tudo é arquivo</strong> — dispositivos, processos, sockets, tudo é representado como arquivo no filesystem</li>
-          <li><strong>Permissões granulares</strong> — leitura, escrita, execução para dono, grupo e outros</li>
-          <li><strong>Pipes e composição</strong> — comandos pequenos que se combinam para tarefas complexas</li>
-          <li><strong>Configuração em texto puro</strong> — quase tudo é configurado em arquivos /etc/* legíveis</li>
-          <li><strong>Open Source</strong> — você pode auditar, modificar e contribuir para qualquer ferramenta</li>
-        </ul>
-
-        <h2>Instalação e Configuração Inicial</h2>
-        <p>A maioria das ferramentas que vamos usar já vem pré-instalada nas distribuições principais. Quando não vem, a instalação é direta:</p>
-        <pre><code>{`sudo apt update
-sudo apt install -y curl wget git build-essential`}</code></pre>
-        <p>Para distribuições baseadas em RHEL (Fedora, Rocky, AlmaLinux), substitua <code>apt</code> por <code>dnf</code>. Para Arch Linux, use <code>pacman -S</code>.</p>
-        <p>Depois da instalação, verifique a versão dos pacotes para garantir compatibilidade com este guia:</p>
-        <pre><code>{`uname -a              # informações do kernel
-lsb_release -a       # versão da distribuição
-which bash python3   # caminho dos interpretadores`}</code></pre>
-
-        <h2>Comandos e Operações Principais</h2>
-        <p>Os comandos básicos que você vai usar com frequência:</p>
-        <ul>
-          <li><strong>ls -lah</strong> — listagem detalhada com tamanhos legíveis</li>
-          <li><strong>grep -r "padrao" .</strong> — busca recursiva por texto em arquivos</li>
-          <li><strong>find /var/log -name "*.log" -mtime -7</strong> — encontra logs modificados nos últimos 7 dias</li>
-          <li><strong>tail -f /var/log/syslog</strong> — monitora arquivo em tempo real</li>
-          <li><strong>ps aux | grep nome</strong> — encontra processos por nome</li>
-          <li><strong>du -sh *</strong> — tamanho de cada diretório no atual</li>
-          <li><strong>df -h</strong> — espaço livre em todas as partições</li>
-          <li><strong>journalctl -u nome.service -f</strong> — logs de serviço em tempo real</li>
-        </ul>
-        <p>Combine comandos com pipes para tarefas complexas. Por exemplo, encontrar os 10 maiores arquivos do sistema:</p>
-        <pre><code>{`sudo find / -type f -exec du -h {} + 2>/dev/null | sort -rh | head -10`}</code></pre>
-
-        <h2>Configuração Avançada</h2>
-        <p>Depois do básico, é hora de aprofundar. As configurações avançadas separam o usuário casual do profissional.</p>
-        <p>Edite o arquivo de configuração com permissão adequada:</p>
-        <pre><code>{`sudo nano /etc/configuracao.conf`}</code></pre>
-        <p>Aplique as alterações:</p>
-        <ul>
-          <li><strong>Recarregar configuração</strong> sem reiniciar o serviço quando possível</li>
-          <li><strong>Reiniciar o serviço</strong> com <code>sudo systemctl restart nome</code></li>
-          <li><strong>Verificar status</strong> com <code>sudo systemctl status nome</code></li>
-          <li><strong>Ver logs recentes</strong> com <code>sudo journalctl -u nome -n 50</code></li>
-        </ul>
-        <p>Sempre faça backup de arquivos de configuração antes de editar:</p>
-        <pre><code>{`sudo cp /etc/configuracao.conf /etc/configuracao.conf.bak`}</code></pre>
-
-        <h2>Boas Práticas de Segurança</h2>
-        <p>Servidores Linux são alvos constantes na internet. Seguir boas práticas não é opcional, é obrigatório.</p>
-        <ul>
-          <li><strong>Nunca rode como root</strong> em uso normal — use sudo apenas quando necessário</li>
-          <li><strong>Mantenha o sistema atualizado</strong> — <code>sudo apt update && sudo apt upgrade</code> semanalmente</li>
-          <li><strong>Configure firewall</strong> — UFW para desktops, iptables/nftables para servidores</li>
-          <li><strong>Desabilite serviços não usados</strong> — menos superfície de ataque</li>
-          <li><strong>Use chaves SSH</strong> em vez de senha — desabilite login por senha em produção</li>
-          <li><strong>Fail2ban</strong> — bloqueia IPs após tentativas falhas de login</li>
-          <li><strong>Monitore logs</strong> — falhas de autenticação suspeitas em /var/log/auth.log</li>
-        </ul>
-
-        <h2>Troubleshooting de Problemas Comuns</h2>
-        <p>Quando algo dá errado — e vai dar — saber depurar é fundamental.</p>
-        <ul>
-          <li><strong>Comando não encontrado</strong> — verifique o PATH com <code>echo $PATH</code></li>
-          <li><strong>Permissão negada</strong> — confira as permissões com <code>ls -la</code> e quem é o dono</li>
-          <li><strong>Disco cheio</strong> — use <code>df -h</code> e <code>du -sh *</code> para encontrar consumidores</li>
-          <li><strong>Processo travado</strong> — identifique com <code>htop</code> e termine com <code>kill -9 PID</code></li>
-          <li><strong>Serviço não inicia</strong> — sempre comece por <code>journalctl -u nome.service</code></li>
-          <li><strong>Rede não funciona</strong> — teste com <code>ping</code>, <code>ip a</code>, <code>ss -tuln</code></li>
-        </ul>
-
-        <h2>Automação e Produtividade</h2>
-        <p>O verdadeiro poder do Linux está em automatizar tudo. Tarefas que levam horas em interfaces gráficas são resolvidas em segundos com scripts.</p>
-        <p>Crie um script bash básico para tarefas repetitivas:</p>
-        <pre><code>{`#!/bin/bash
-set -euo pipefail
-echo "Iniciando manutencao em $(date)"
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove -y
-sudo journalctl --vacuum-time=7d
-echo "Concluido em $(date)"`}</code></pre>
-        <p>Torne executável e agende com cron para rodar automaticamente:</p>
-        <pre><code>{`chmod +x manutencao.sh
-crontab -e
-# adicione: 0 3 * * 0 /caminho/manutencao.sh > /var/log/manut.log 2>&1`}</code></pre>
-
-        <h2>Suporte Linux em Curitiba</h2>
-        <p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, monitoramento, backup e migração de Windows para Linux. Atendemos empresas de todos os portes com SLA definido e técnicos certificados.</p>
-        <p>Cobertura: Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande.</p>
-
+        <h2>Perguntas frequentes</h2>
+        <h3>Netplan é obrigatório em qualquer Linux?</h3>
+        <p>Não. Confira a distribuição, o gerenciador de rede e o método de provisionamento em uso.</p>
+        <h3>Posso usar netplan try em um servidor remoto?</h3>
+        <p>Pode ser adequado quando suportado, mas não dependa exclusivamente dele. Prepare acesso alternativo e verifique se a reversão ocorreu.</p>
+        <h3>Por que o computador tem IP, mas não abre sites?</h3>
+        <p>O endereço local sozinho não garante rota padrão, resolução DNS ou acesso ao serviço. Investigue essas camadas separadamente.</p>
+        <EditorialReferences slug="como-configurar-rede-linux-netplan" />
       </>
     ),
   },
@@ -8479,57 +7745,72 @@ crontab -e
   },
 
   "como-configurar-2fa-em-tudo": {
-    title: "Como Configurar 2FA (Autenticação de Dois Fatores) em Tudo",
-    excerpt: "Guia prático para ativar 2FA em e-mail, redes sociais, bancos, servidores e aplicações empresariais.",
+    title: "Como Configurar 2FA e MFA sem Perder o Acesso",
+    excerpt: "Guia para escolher um segundo fator, preparar a recuperação, ativar MFA com segurança e reagir a solicitações inesperadas.",
     date: "2026-04-20",
-    readTime: "10 min",
+    readTime: "12 min",
     category: "Segurança e Redes",
     content: (
       <>
-        <p className="lead">A verificação em duas etapas (2FA) pede, além da senha, uma segunda prova de que é você: um código gerado no celular, uma chave física ou uma confirmação no aplicativo. Se a senha vazar, o invasor ainda para nessa segunda porta. Este guia mostra em que ordem ativar, qual método escolher em cada conta e como não ficar trancado para fora.</p>
+        <p className="lead">Ativar 2FA ou MFA reduz o dano de uma senha exposta, mas uma configuração sem recuperação pode bloquear o próprio titular. O caminho seguro é escolher o método adequado, cadastrar uma alternativa independente, guardar os códigos de recuperação e testar uma nova entrada antes de encerrar a sessão que já funciona.</p>
 
-        <h2>O que muda quando o 2FA está ligado</h2>
-        <p>Senha é algo que você sabe. O segundo fator é algo que você tem (celular, chave USB) ou algo que você é (digital, rosto). A CISA recomenda a autenticação multifator como uma das medidas de maior impacto para contas pessoais e de trabalho, justamente porque a maioria das invasões começa com senha reaproveitada ou capturada em página falsa.</p>
-        <p>O 2FA não substitui senha forte e única. Ele cobre o cenário em que a senha já não é segredo.</p>
+        <h2>2FA e MFA não são exatamente a mesma coisa</h2>
+        <p>2FA combina dois fatores; MFA combina dois ou mais. Os fatores podem ser algo que você sabe, algo que possui ou uma característica biométrica usada para liberar um autenticador. Duas senhas continuam pertencendo à mesma categoria e não formam 2FA por si só.</p>
+        <p>MFA não substitui senha exclusiva, atualização do dispositivo nem revisão de sessões. Ela acrescenta uma barreira quando uma credencial deixa de ser segredo.</p>
 
-        <h2>Os métodos, do mais fraco ao mais forte</h2>
-        <ul>
-          <li><strong>Código por SMS</strong> — melhor que nada, mas vulnerável a clonagem de chip (troca de SIM). Use só quando o serviço não oferece outra opção.</li>
-          <li><strong>Código por e-mail</strong> — depende da segurança da própria caixa de e-mail; se ela cair, cai tudo junto.</li>
-          <li><strong>Aplicativo autenticador (TOTP)</strong> — Microsoft Authenticator, Google Authenticator, Aegis ou 2FAS geram um código de 6 dígitos que muda a cada 30 segundos, sem depender da operadora.</li>
-          <li><strong>Notificação no aplicativo</strong> — prático, mas exige atenção: nunca aprove um pedido que você não iniciou.</li>
-          <li><strong>Chave de segurança e passkeys (FIDO2/WebAuthn)</strong> — resistem a páginas falsas porque a chave só responde ao site verdadeiro. O NIST (SP 800-63B) classifica esse tipo de autenticador como resistente a phishing.</li>
-        </ul>
+        <h2>Compare os métodos pelo risco que eles cobrem</h2>
+        <table>
+          <thead>
+            <tr><th>Método</th><th>Vantagem</th><th>Limite principal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SMS ou ligação</td><td>Disponível em muitos serviços</td><td>Depende da linha telefônica e não é resistente a phishing</td></tr>
+            <tr><td>Código TOTP</td><td>Pode ser gerado sem sinal da operadora</td><td>O código pode ser entregue a uma página falsa</td></tr>
+            <tr><td>Confirmação no aplicativo</td><td>Entrada simples e contextual</td><td>Pedidos inesperados podem induzir aprovação</td></tr>
+            <tr><td>Passkey ou chave FIDO</td><td>Usa criptografia vinculada ao serviço legítimo</td><td>Exige suporte do serviço e recuperação planejada</td></tr>
+          </tbody>
+        </table>
+        <p>O NIST diferencia códigos digitados manualmente de autenticadores criptográficos resistentes a phishing. Quando a conta oferecer passkey ou chave de segurança, essa opção tende a proteger melhor contra páginas impostoras. Quando não oferecer, TOTP ou mesmo SMS ainda podem acrescentar uma barreira em relação à senha isolada.</p>
 
-        <h2>Ordem recomendada de ativação</h2>
-        <p>Não tente ligar tudo numa tarde. Siga a ordem de impacto:</p>
+        <h2>Priorize as contas que recuperam as demais</h2>
         <ol>
-          <li><strong>E-mail principal</strong> — é por ele que se recupera a senha de quase todo o resto.</li>
-          <li><strong>Conta Microsoft ou Google do celular e do computador</strong> — guardam fotos, contatos, backups e senhas salvas.</li>
-          <li><strong>WhatsApp</strong> — em Configurações → Conta → Confirmação em duas etapas, crie um PIN de seis dígitos e cadastre um e-mail de recuperação.</li>
-          <li><strong>Bancos e carteiras digitais</strong> — use o token do próprio aplicativo do banco.</li>
-          <li><strong>Redes sociais e lojas online</strong> — Instagram, Facebook, Mercado Livre, Amazon.</li>
-          <li><strong>Serviços de trabalho</strong> — sistema de gestão, contabilidade, painel do site, provedor de domínio.</li>
+          <li><strong>E-mail principal</strong>, usado para redefinir outras senhas.</li>
+          <li><strong>Gerenciador de senhas e identidade principal</strong> do computador ou celular.</li>
+          <li><strong>Contas financeiras, governamentais e de comunicação</strong>.</li>
+          <li><strong>Administração de domínio, nuvem, site e acesso remoto</strong>.</li>
+          <li><strong>Redes sociais, lojas e demais serviços</strong>.</li>
         </ol>
 
-        <h2>Passo a passo genérico com aplicativo autenticador</h2>
+        <h2>Prepare a recuperação antes de ativar</h2>
+        <ul>
+          <li>Confirme telefone e e-mail de recuperação atuais.</li>
+          <li>Defina onde guardar códigos de recuperação sem depender da mesma conta.</li>
+          <li>Quando possível, registre dois autenticadores independentes ou uma chave reserva.</li>
+          <li>Em empresa, documente responsável, substituição de aparelho e saída de colaborador.</li>
+          <li>Não deixe QR Code, segredo TOTP e códigos de recuperação apenas na galeria do aparelho principal.</li>
+        </ul>
+
+        <h3>Como guardar códigos de recuperação</h3>
+        <p>Cada código de recuperação costuma funcionar uma única vez. Trate esse conjunto como uma credencial: não envie por mensagem, não cole em documento compartilhado e não o mantenha somente no e-mail protegido pelo próprio 2FA. Uma opção é guardar uma cópia impressa em local controlado; outra é usar um gerenciador de senhas protegido e acessível por um caminho de recuperação independente. Depois de usar um código, confira no serviço se ele foi invalidado e gere um novo conjunto quando necessário.</p>
+
+        <h3>Dispositivo confiável não substitui método reserva</h3>
+        <p>Marcar um computador como confiável apenas reduz pedidos de autenticação naquele navegador. Cookies podem expirar, o equipamento pode ser formatado e sessões podem ser revogadas pelo serviço. Por isso, confirme que o método reserva funciona sem depender desse computador. Em contas de equipe, evite concentrar todos os fatores no aparelho pessoal de uma única pessoa; mantenha responsáveis identificados e um procedimento autorizado para contingência.</p>
+
+        <h2>Ativação segura, passo a passo</h2>
         <ol>
-          <li>Instale o autenticador no celular antes de começar.</li>
-          <li>No serviço, abra Segurança → Verificação em duas etapas (o nome varia).</li>
-          <li>Escolha "aplicativo autenticador" e leia o QR Code com o celular.</li>
-          <li>Digite o código de 6 dígitos que aparecer para confirmar.</li>
-          <li>Salve os <strong>códigos de recuperação</strong> oferecidos no final — imprima ou guarde num gerenciador de senhas.</li>
-          <li>Teste o novo método em outro navegador ou aparelho sem encerrar a sessão que já funciona.</li>
+          <li>Abra o aplicativo legítimo ou digite o endereço oficial; não comece por um link recebido.</li>
+          <li>Entre nas configurações de segurança e revise primeiro os dados de recuperação.</li>
+          <li>Escolha o método mais forte compatível com o serviço e com seus dispositivos.</li>
+          <li>Conclua o cadastro e guarde os códigos de recuperação em local separado.</li>
+          <li>Adicione um método reserva, quando disponível.</li>
+          <li>Abra uma janela privativa ou outro dispositivo e teste uma nova entrada antes de encerrar a sessão válida.</li>
         </ol>
 
-        <h2>Verificação segura: não fique trancado para fora</h2>
-        <p>Perder o único aparelho de verificação pode bloquear seu acesso. Antes de ativar em muitas contas:</p>
-        <ul>
-          <li>Guarde os códigos de recuperação fora do celular.</li>
-          <li>Use um autenticador com backup criptografado ou exportação (Microsoft Authenticator, 2FAS, Aegis).</li>
-          <li>Cadastre um segundo método em contas críticas: uma chave física reserva ou um segundo aparelho.</li>
-          <li>Ao trocar de celular, transfira o autenticador <strong>antes</strong> de apagar o aparelho antigo.</li>
-        </ul>
+        <h2>Se chegar uma solicitação que você não iniciou</h2>
+        <p>Recuse a solicitação. Não aprove para interromper notificações e não informe códigos a quem entrou em contato. Abra a conta diretamente, revise sessões e dispositivos, encerre acessos desconhecidos e troque a senha se houver sinal de uso indevido. Preserve os alertas e horários quando existir impacto financeiro ou corporativo.</p>
+
+        <h2>Troca ou perda do celular</h2>
+        <p>Com o aparelho antigo ainda disponível, confirme como cada serviço transfere ou recadastra o autenticador. Registre o novo aparelho, teste uma entrada e só então remova o anterior. Não presuma que todos os códigos TOTP serão transferidos automaticamente. Se o aparelho foi perdido, use um método reserva ou o processo oficial de recuperação e revogue o dispositivo ausente.</p>
 
         <h2>Perdi ou troquei o celular da Conta Google: por onde começo?</h2>
         <ol>
@@ -8541,24 +7822,18 @@ crontab -e
         <p>Se o celular foi roubado, use um dispositivo confiável para encerrar a sessão do aparelho perdido e trocar a senha assim que tiver acesso. Revise também os métodos de verificação e recuperação vinculados ao aparelho. Se houver sinais de uso indevido, siga o <Link to="/blog/como-recuperar-conta-hackeada" className="text-accent underline">guia de resposta a uma conta comprometida</Link>.</p>
         <p>Em uma conta de trabalho ou escola, procure o administrador pelo canal interno. Não envie senha, códigos nem QR de transferência a quem prometa desbloquear sua conta.</p>
 
-        <h2>Golpes que tentam driblar o 2FA</h2>
-        <ul>
-          <li><strong>"Me passa o código que chegou aí"</strong> — nenhuma empresa séria pede o código por telefone ou mensagem. Quem pede está tentando entrar na sua conta.</li>
-          <li><strong>Fadiga de notificação</strong> — dezenas de pedidos de aprovação seguidos até você tocar em "sim". Recuse e troque a senha.</li>
-          <li><strong>Página falsa em tempo real</strong> — copia senha e código ao mesmo tempo. Só passkeys e chaves físicas bloqueiam esse ataque.</li>
-        </ul>
+        <h2>Limites: quando parar e pedir ajuda</h2>
+        <p>Se todos os fatores foram perdidos, use somente o processo oficial do provedor. Um técnico pode ajudar a proteger o dispositivo e organizar evidências, mas não pode contornar a verificação de identidade. Em contas corporativas, o administrador autorizado deve revogar sessões e redefinir métodos pelo console oficial.</p>
 
-        <h2>Limites: quando pedir ajuda</h2>
-        <p>Se você já perdeu o acesso a uma conta com 2FA e não tem códigos de recuperação, o caminho é o processo oficial de recuperação do próprio serviço — ninguém de fora consegue "desbloquear" a conta. Em empresas com várias pessoas, faz sentido centralizar a política (quem usa qual método, onde ficam os códigos) em vez de cada um decidir sozinho.</p>
-
-        <h2>Decisão rápida</h2>
+        <h2>Checklist final</h2>
         <ul>
-          <li>Uso pessoal: autenticador no celular + códigos de recuperação impressos.</li>
-          <li>Conta de administrador ou financeiro: chave física ou passkey.</li>
-          <li>Serviço que só oferece SMS: ative mesmo assim e peça à operadora bloqueio de troca de chip sem presença.</li>
+          <li>As contas que recuperam outras contas foram priorizadas.</li>
+          <li>O método mais forte disponível foi escolhido.</li>
+          <li>Existe um método reserva independente.</li>
+          <li>Os códigos de recuperação estão fora do aparelho principal.</li>
+          <li>Uma nova entrada foi testada antes de encerrar a sessão válida.</li>
         </ul>
-        <p>Revise as contas a cada seis meses: remova aparelhos antigos da lista de dispositivos confiáveis, confirme que o e-mail e o telefone de recuperação ainda são seus e gere novos códigos de recuperação se usou algum.</p>
-        <p>Para a parte de rede do escritório, que é outro assunto, veja o guia de proteção da rede Wi-Fi da empresa.</p>
+        <p>Se a conta já foi comprometida, siga primeiro o guia de <Link to="/blog/como-recuperar-conta-hackeada" className="text-accent">recuperação de conta invadida</Link>. Para ambiente de trabalho, continue com a <Link to="/blog/como-proteger-rede-wifi-empresa" className="text-accent">proteção da rede Wi-Fi empresarial</Link>.</p>
 
         <h2>Perguntas frequentes</h2>
         <h3>Posso reaproveitar um código alternativo da Conta Google?</h3>
@@ -8570,8 +7845,10 @@ crontab -e
         <h3>E se perdi o celular usado na conta de trabalho ou escola?</h3>
         <p>Procure o administrador pelo canal interno. As opções de recuperação podem depender da política da organização.</p>
 
-        <EditorialReferences slug="como-configurar-2fa-em-tudo" />
+        <h3>SMS é inútil como segundo fator?</h3>
+        <p>Não. Quando é a única opção, acrescenta uma barreira em relação à senha isolada. Porém, depende da segurança da linha e não é resistente a phishing; migre para um método mais forte quando o serviço permitir.</p>
 
+        <EditorialReferences slug="como-configurar-2fa-em-tudo" />
       </>
     ),
   },
@@ -13142,7 +12419,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
   },
 
   "ssd-nvme-nao-aparece-no-gerenciador-de-discos": {
-    title: "SSD aparece na BIOS mas não no Windows: como inicializar o disco",
+    title: "SSD aparece na BIOS mas não no Windows: como investigar sem perder dados",
     excerpt:
       "Disco novo chega sem inicialização, sem partição e sem letra. O que fazer no Gerenciamento de Disco, como escolher GPT ou MBR e o cuidado antes de mexer em disco com dados.",
     date: "2026-08-26",
@@ -13150,22 +12427,22 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">Quando o disco é listado no Setup mas não aparece em "Este Computador", o hardware já está resolvido. Falta apenas o passo que o Windows não faz sozinho: inicializar, particionar e atribuir uma letra.</p>
+        <p className="lead">Quando o disco é listado no firmware, mas não aparece no Explorador do Windows, a detecção ocorreu em uma etapa da inicialização. Ainda pode haver problema de controlador, conexão, configuração ou mídia. Antes de qualquer escrita, confirme se o disco é novo ou guarda arquivos.</p>
 
         <h2>Resposta curta</h2>
-        <p>O Explorador de Arquivos só mostra volumes formatados e com letra. Disco de fábrica chega vazio, sem tabela de partição — por isso ele existe para a BIOS e para o Gerenciamento de Disco, mas não para a área de trabalho. O procedimento leva poucos minutos e não exige programa extra.</p>
+        <p>Um disco novo sem partição utilizável pode estar visível no Gerenciamento de Disco, mas não no Explorador. Um disco usado que perdeu acesso exige outro caminho: primeiro preservar arquivos e investigar. A ausência no Explorador não demonstra que a mídia está vazia.</p>
 
         <aside className="rounded-lg border border-border bg-muted/40 p-4 not-prose my-6">
           <p className="m-0 text-sm"><strong>Cuidado que muda tudo:</strong> inicializar, particionar e formatar são operações de escrita. Em disco novo, sem conteúdo, não há risco. Em disco usado que "sumiu" com arquivos dentro, essas mesmas operações destroem o que ainda podia ser recuperado. Se há dados importantes, não aceite a sugestão de formatar: trate como <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>.</p>
         </aside>
 
-        <h2>Passo a passo no Gerenciamento de Disco</h2>
+        <h2>Passo a passo exclusivamente para disco novo confirmado</h2>
         <ol>
           <li><strong>Abra</strong> com Windows + X → Gerenciamento de Disco (ou tecla Windows + R e <code>diskmgmt.msc</code>).</li>
-          <li><strong>Localize o disco</strong> na lista inferior. Confira o tamanho para não confundir com a unidade do sistema.</li>
+          <li><strong>Localize o disco</strong> na lista inferior. Confirme modelo, capacidade e identidade; se houver dúvida sobre dados ou unidade, não inicialize.</li>
           <li><strong>Se aparecer "Não inicializado"</strong>, clique com o botão direito no nome do disco → Inicializar Disco. Escolha <strong>GPT</strong> em máquinas modernas com UEFI; MBR só faz sentido em equipamentos antigos ou compatibilidade específica.</li>
           <li><strong>Se aparecer "Não alocado"</strong>, clique com o botão direito na faixa → Novo Volume Simples. Aceite o tamanho total, escolha uma letra e formate em NTFS com alocação padrão. Use rótulo descritivo ("Dados", "Backup").</li>
-          <li><strong>Se o volume existe mas está sem letra</strong>, use Alterar Letra da Unidade e Caminhos → Adicionar.</li>
+          <li><strong>Se o volume de dados reconhecido está sem letra</strong>, use Alterar Letra da Unidade e Caminhos → Adicionar.</li>
           <li><strong>Confirme</strong> abrindo o Explorador e copiando um arquivo pequeno.</li>
         </ol>
 
@@ -13179,11 +12456,11 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Não inicializado</td><td>Sem tabela de partição</td><td>Inicializar em GPT (disco novo)</td></tr>
-            <tr><td>Não alocado</td><td>Inicializado, sem volume</td><td>Criar Novo Volume Simples e formatar</td></tr>
-            <tr><td>Íntegro, sem letra</td><td>Volume existe, não montado</td><td>Atribuir letra de unidade</td></tr>
+            <tr><td>Não inicializado</td><td>Não há tabela reconhecida</td><td>Inicializar somente se a unidade for nova e sem dados</td></tr>
+            <tr><td>Não alocado</td><td>Inicializado, sem volume</td><td>Preparar volume somente em disco novo confirmado</td></tr>
+            <tr><td>Íntegro, sem letra</td><td>Volume existe, não montado</td><td>Atribuir letra se for volume de dados conhecido, não de sistema ou recuperação</td></tr>
             <tr><td>RAW</td><td>Sistema de arquivos ilegível</td><td>Não formatar se houver dados: avaliar recuperação</td></tr>
-            <tr><td>Offline</td><td>Disco marcado como off-line</td><td>Botão direito → Online; se voltar a cair, suspeitar do enlace</td></tr>
+            <tr><td>Offline</td><td>Disco marcado como off-line</td><td>Investigar o motivo antes de mudar o estado, especialmente se houver dados ou clonagem</td></tr>
             <tr><td>Não aparece na lista</td><td>Não foi enumerado</td><td>Ver <Link to="/blog/hd-nao-e-reconhecido-na-bios-o-que-fazer" className="text-accent">disco não reconhecido na BIOS</Link></td></tr>
           </tbody>
         </table>
@@ -13196,8 +12473,15 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         </ul>
         <p>Critérios de compatibilidade e ganho real da troca continuam em <Link to="/blog/como-fazer-upgrade-ssd-nvme" className="text-accent">upgrade para SSD NVMe</Link> e o serviço correspondente em <Link to="/servicos/upgrade-ssd-ram" className="text-accent">upgrade de SSD e memória</Link>.</p>
 
+        <h2>Disco novo ou disco que já tem arquivos?</h2>
+        <p>Antes de clicar em inicializar, confirme a identidade do dispositivo pelo modelo, capacidade e local de conexão. O número atribuído pelo Gerenciamento de Disco pode mudar conforme a ordem de detecção. Não escolha uma unidade apenas porque apareceu por último na lista. Se a máquina contém dois SSDs iguais, confirme a instalação física e a documentação do equipamento antes de qualquer escrita. Desconectar mídias desnecessárias com a máquina desligada pode reduzir o risco de selecionar a unidade errada; não desconecte a unidade que mantém o sistema em funcionamento.</p>
+        <p>Em um SSD comprovadamente novo, sem arquivos, a sequência é inicializar, preparar um volume e atribuir uma letra quando apropriado. A documentação da Microsoft diferencia essa situação de uma unidade que já armazenava dados: no segundo caso, preservar o conteúdo vem antes da inicialização. Um volume de recuperação, de sistema ou usado por programas não deve receber ou trocar letra indiscriminadamente. Alterar uma letra em disco que aplicativos já usam pode quebrar caminhos configurados.</p>
+        <p>Imagine um SSD que funcionava no computador anterior e, instalado em outra máquina, aparece como não inicializado. Isso não comprova que está vazio. Registre o estado exibido, não aceite a caixa de inicialização e evite formatar ou criar volume de teste. Se o conteúdo é importante, se há erros ou a unidade some, procure avaliação de preservação antes de novas tentativas. Em contraste, um disco novo corretamente identificado pode ser preparado sem risco aos arquivos de uma unidade diferente, desde que cada seleção seja conferida.</p>
+        <p>Depois de um procedimento autorizado em unidade nova, confirme que o volume corresponde à capacidade e ao destino esperados, abra e copie um arquivo de teste e verifique o acesso novamente. A presença no Explorador mostra que o volume está acessível naquele momento; não é um laudo de saúde do SSD. Se houver interrupções, registre o comportamento sem insistir em gravações.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o disco alternar entre íntegro e off-line, quando o volume ficar RAW com arquivos dentro, ou quando o sistema travar durante a formatação — comportamento que costuma indicar mídia com defeito, e não configuração. Avaliação em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>.</p>
+        <EditorialReferences slug="ssd-nvme-nao-aparece-no-gerenciador-de-discos" />
       </>
     ),
   },
@@ -13257,6 +12541,12 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Depois da troca</h2>
         <p>Substituído o disco, o passo que evita a repetição do episódio é a rotina de cópia — descrita em <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">backup: como proteger seus arquivos</Link>. Sobre quando a troca compensa em relação ao equipamento, veja <Link to="/blog/quando-trocar-hd-por-ssd" className="text-accent">quando trocar o HD por SSD</Link>.</p>
+
+        <h2>Prepare a retirada da mídia sem perder a última cópia</h2>
+        <p>Se a unidade ainda está legível, faça o inventário do que é insubstituível: dados de trabalho, documentos, fotos e arquivos de aplicações. Não comece um teste longo apenas para obter um número mais preciso de setores se a leitura já falha. A memória de onde os arquivos estão não substitui uma cópia. Se os arquivos únicos estiverem na mídia instável, interrompa tentativas sucessivas e escolha uma abordagem de preservação compatível com a falha.</p>
+        <p>Uma cópia feita em unidade saudável precisa ser conferida antes de descartar a origem. Abra amostras de documentos e valide o conteúdo com o aplicativo que realmente os utiliza. Se a cópia terminou com erro, anote quais itens não foram recuperados; não trate uma pasta parcialmente preenchida como recuperação completa.</p>
+
+        <p>A decisão de substituir uma unidade deve considerar a tendência e a importância dos dados, não um único número. Uma nova mídia exige restauração conferida e um plano de cópia independente; mover o problema para outro disco não corrige a falta de backup.</p>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame antes de rodar qualquer utilitário se os arquivos não existirem em outro lugar. Serviço correspondente em <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>; avaliação do conjunto em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>.</p>
@@ -14386,8 +13676,12 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare se o equipamento desligar sozinho sob carga, se houver cheiro de queimado, se a ventoinha não girar ou se a temperatura em repouso já for alta com o ambiente fresco. Continuar usando nessas condições acelera o desgaste do componente e pode transformar um reparo simples em substituição de peça.</p>
 
+        <h2>Compare leituras do sensor correto</h2>
+        <p>Um programa pode mostrar vários sensores e temperaturas diferentes no mesmo instante. Anote qual componente e qual sensor foi lido, além do estado da máquina e da tarefa em execução. O subsistema hwmon do Linux, por exemplo, distingue entradas e limites por canal; a documentação térmica do kernel também separa zonas e pontos de atuação. Isso ilustra por que um valor isolado, sem identificar o sensor e sua referência, não permite concluir que o notebook está superaquecendo. Não altere controles de refrigeração nem proteções para obter uma medição comparável.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a limpeza não reduzir a temperatura, quando a ventoinha precisar ser substituída, quando houver suspeita de dissipador mal fixado após um reparo anterior ou quando o desligamento por calor já estiver interrompendo o trabalho. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>, e o serviço correspondente em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
+        <EditorialReferences slug="como-monitorar-temperatura-do-computador" />
       </>
     ),
   },
@@ -14584,6 +13878,9 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare se sentir cheiro de queimado, se houver estalo ao ligar, se o gabinete desligar sozinho durante o teste ou se o monitor apresentar mancha e trinca no painel. Também pare quando as verificações da tabela terminarem sem conclusão: repetir o mesmo teste não gera informação nova.</p>
 
+        <h2>Registre o momento exato em que a imagem desaparece</h2>
+        <p>Se aparece a configuração do firmware e depois o monitor perde o sinal quando o sistema carrega, o caminho de vídeo funcionou em pelo menos uma fase. Se não aparece nenhuma imagem desde ligar, a hipótese inclui inicialização incompleta, fonte, saída e monitor. Anote também se outro monitor conhecido apresenta o mesmo comportamento, mas não mude simultaneamente cabo, saída e dispositivo: cada troca deve responder uma pergunta. Essa informação evita comprar um adaptador antes de saber qual etapa falha.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando nenhuma saída de vídeo produzir imagem, quando o equipamento não completar a inicialização ou quando houver suspeita de falha em placa-mãe ou fonte. A avaliação com instrumento e peça de teste está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>; a manutenção do conjunto, em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
       </>
@@ -14649,6 +13946,11 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando parar</h2>
         <p>Pare imediatamente diante de estufamento, vazamento, cheiro forte ou aquecimento anormal com o equipamento ocioso. Pare também se o notebook desligar sozinho durante a carga: seguir testando com célula instável é risco, não diagnóstico.</p>
+
+        <h2>Separe autonomia de interrupção de carga</h2>
+        <p>Em um notebook sem sinais de dano, registre o nível inicial, se o indicador de alimentação muda ao conectar a fonte e se a carga progride durante uso leve. Um equipamento que aceita alimentação, mas mantém o nível limitado por uma política de conservação, apresenta um quadro diferente de um equipamento que alterna continuamente entre bateria e tomada. Consulte a configuração de energia do fabricante e não tente contornar um limite intencional com alterações elétricas. Se há deformação, cheiro, aquecimento anormal ou instabilidade no conector, interrompa o uso e a carga em vez de concluir esse teste.</p>
+
+        <p>Se a fonte também é utilizada em outro equipamento, só faça a comparação quando a compatibilidade estiver documentada para os modelos e conectores envolvidos. Não use carga improvisada.</p>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o conector de energia estiver solto ou com folga na placa, quando a bateria não for reconhecida mesmo com fonte comprovadamente boa ou quando houver qualquer sinal físico de dano na célula. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link> e o serviço em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>. Antes de qualquer intervenção que abra o equipamento, o critério de cópia dos dados está em <Link to="/decisoes/backup-antes-da-manutencao" className="text-accent">backup antes da manutenção</Link>.</p>
@@ -14717,6 +14019,9 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare se a cópia acusar erro de leitura repetido, se o disco de origem emitir ruído incomum ou se o sistema pedir formatação da mídia. Insistir em copiar de um disco com falha reduz a chance de recuperação posterior.</p>
 
+        <h2>Valide o trabalho real antes de entregar a máquina anterior</h2>
+        <p>Monte uma lista curta de tarefas essenciais: abrir documentos de trabalho, localizar conversas arquivadas, acessar o sistema da empresa, usar certificados e recuperar configurações autorizadas. Algumas aplicações guardam dados fora da pasta Documentos ou dependem de autenticação, licença e exportação própria. Copiar a pasta de instalação não significa migrar a aplicação. Confirme cada tarefa no destino com a conta correta e preserve uma cópia independente enquanto a validação estiver incompleta. Só apague a origem depois de autorização do responsável pelos dados e confirmação de que não há obrigação de retenção.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o computador antigo não ligar mais, quando houver erro de leitura em arquivos importantes ou quando a migração envolver sistemas de trabalho, e-mails locais e vários equipamentos. A tentativa em disco com falha está descrita em <Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">recuperação de dados em HD com defeito</Link> e o serviço em <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>. Para ambiente com equipe, o desdobramento é <Link to="/servicos/backup-para-empresas" className="text-accent">backup para empresas</Link>.</p>
       </>
@@ -14726,66 +14031,47 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
   "teclado-de-notebook-nao-funciona-o-que-verificar": {
     title: "Teclado de notebook não funciona: o que verificar antes de trocar",
     excerpt:
-      "Teclas mortas, teclado inteiro parado ou caracteres trocados são problemas diferentes. Como separar sujeira, configuração, cabo flat e dano por líquido antes de comprar peça.",
+      "Teclas sem resposta, caracteres trocados ou teclado inteiro parado? Faça testes sem abrir o notebook e saiba quando interrompê-los após contato com líquido.",
     date: "2026-09-03",
     readTime: "10 min",
     category: "Diagnóstico",
     content: (
       <>
-        <p className="lead">"O teclado parou" descreve pelo menos quatro situações distintas, e cada uma leva a um caminho diferente. Trocar o teclado sem separá-las é a forma mais cara de descobrir que o problema era configuração de idioma ou um conector solto.</p>
+        <p className="lead">Se o notebook está seco e sem sinais de dano, compare as mesmas teclas em dois programas e depois com um teclado USB que você sabe que funciona. Se houve derramamento recente, pule esses testes: o primeiro passo é desligar o notebook com segurança.</p>
 
-        <h2>Resposta curta</h2>
-        <p>Ligue um teclado USB externo. Se ele funciona, o restante do computador está bem e a investigação fica restrita ao teclado interno, ao cabo flat e à sujeira. Se nem o externo responde, o assunto deixa de ser teclado e passa a ser sistema, porta ou inicialização.</p>
+        <h2>Caiu líquido? Pare antes de testar</h2>
+        <p>Se for seguro tocar no equipamento, desligue-o e desconecte o carregador. Não volte a ligar nem coloque para carregar só para ver se funciona. Não use secador, não abra o gabinete para soltar a bateria interna e siga a orientação do fabricante para o seu modelo. Se houver fumaça, faíscas ou calor anormal, não manuseie o equipamento. Mesmo que a superfície pareça seca, isso não mostra o estado dos componentes internos.</p>
 
-        <h2>Quatro sintomas, quatro causas prováveis</h2>
-        <ul>
-          <li><strong>Teclado inteiro sem resposta:</strong> conector flat solto, cabo danificado ou falha após abertura recente do equipamento.</li>
-          <li><strong>Algumas teclas não respondem:</strong> sujeira sob a membrana, resíduo de líquido ou trilha interrompida em uma linha específica.</li>
-          <li><strong>Caracteres saem trocados:</strong> layout de teclado errado no sistema — nada de hardware. Acento agudo virando aspas é o caso clássico de ABNT2 configurado como internacional.</li>
-          <li><strong>Teclas repetem sozinhas ou travam:</strong> membrana pressionada, chassi empenado ou tecla presa por resíduo.</li>
-        </ul>
-        <p>Anotar qual dos quatro é o seu evita percorrer testes que não têm relação com o sintoma.</p>
-
-        <h2>A sequência de verificação</h2>
+        <h2>O que o sintoma ajuda a separar</h2>
+        <p>Use texto descartável, nunca sua senha, e teste a mesma sequência em dois campos de texto, por exemplo no Bloco de Notas e em um campo de busca. Se a falha aparecer em apenas um programa, confira as configurações dele antes de mexer no Windows.</p>
         <table>
           <thead>
-            <tr><th>Ordem</th><th>Verificação</th><th>O que ela elimina</th></tr>
+            <tr><th scope="col">Sintoma</th><th scope="col">Primeira verificação</th><th scope="col">Como interpretar</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>Conectar um teclado USB e digitar</td><td>Falha do sistema, do usuário logado ou da inicialização</td></tr>
-            <tr><td>2</td><td>Testar as mesmas teclas na tela de senha do sistema</td><td>Programa aberto travado ou perfil com configuração própria</td></tr>
-            <tr><td>3</td><td>Conferir o layout de teclado configurado</td><td>Caracteres trocados sem defeito físico</td></tr>
-            <tr><td>4</td><td>Verificar teclas de bloqueio numérico e função (Fn)</td><td>Bloco numérico sobreposto às letras em teclado compacto</td></tr>
-            <tr><td>5</td><td>Desligar, remover a alimentação e reiniciar sem periféricos</td><td>Estado travado do controlador de entrada</td></tr>
-            <tr><td>6</td><td>Observar se o teclado responde antes do sistema carregar (tela da BIOS)</td><td>Driver ou sistema — se responde ali, o hardware está vivo</td></tr>
+            <tr><td>Caracteres diferentes do que está impresso</td><td>Compare acentos e pontuação com o layout de entrada ativo. Use ABNT2 se ele corresponder ao teclado físico.</td><td>Se o ajuste resolve de modo repetível, não há motivo para comprar uma peça por esse sintoma.</td></tr>
+            <tr><td>Letras viram números ou o bloco numérico não digita</td><td>Confira Num Lock ou a combinação com Fn descrita no manual, se o modelo tiver essa função.</td><td>O modo numérico muda o que algumas teclas digitam; não explica, por si só, um teclado inteiro sem resposta.</td></tr>
+            <tr><td>Algumas teclas falham, prendem ou repetem</td><td>Anote as teclas e compare em dois programas. Se toques rápidos forem ignorados, confira se Teclas de Filtro está ativa.</td><td>Um grupo que falha sempre só no teclado interno justifica inspeção, mas não identifica a peça. Preserve recursos de acessibilidade usados de propósito.</td></tr>
+            <tr><td>Nenhuma tecla funciona</td><td>Veja se o ponteiro e a interface respondem. Teste um teclado USB com fio, diretamente no notebook.</td><td>Se o USB digita no mesmo campo, a falha é específica do teclado interno naquele teste. Isso não separa teclado, cabo, conector e outras causas.</td></tr>
           </tbody>
         </table>
-        <p>Se o teclado funciona na tela da BIOS e falha depois, o problema é de software. Se não funciona em lugar nenhum e o externo funciona, é o teclado interno ou o cabo dele.</p>
 
-        <h2>Quando houve líquido</h2>
-        <p>Líquido derramado exige conduta diferente do restante: desligue imediatamente, desconecte a fonte, não tente secar com secador quente e não ligue "só para testar". A urgência não é o teclado — é impedir que o líquido alcance a placa principal. Nesses casos, a abertura para secagem e limpeza deve ser feita o quanto antes, e o custo de esperar costuma ser bem maior que o de uma peça.</p>
+        <h2>Use um teclado externo para comparar, não para fechar o diagnóstico</h2>
+        <p>Use um teclado USB com fio já testado, sem hub, e repita a mesma sequência no mesmo campo. Se não funcionar, experimente outra porta. Se o ponteiro também parou ou o Windows não chegou à tela de entrada, o teste não isolou o teclado: siga o diagnóstico de <Link to="/blog/dispositivo-usb-nao-reconhecido-o-que-fazer" className="text-accent">USB não reconhecido</Link> ou de <Link to="/blog/notebook-nao-liga-o-que-fazer" className="text-accent">notebook que não liga</Link>, conforme o caso.</p>
+        <p>Se o ponteiro ainda funciona, o Teclado Virtual do Windows pode ajudar a digitar temporariamente. Na tela de entrada, procure-o no menu Acessibilidade, quando disponível. Ele ajuda a usar o sistema, mas não testa o teclado físico.</p>
 
-        <h2>Sujeira, poeira e uso</h2>
-        <p>Teclado que falha aos poucos, em teclas específicas e usadas com frequência, costuma acumular resíduo sob a membrana. A limpeza interna do equipamento, descrita em <Link to="/blog/como-limpar-notebook-por-dentro" className="text-accent">como limpar o notebook por dentro</Link>, resolve parte dos casos e faz parte da <Link to="/blog/manutencao-preventiva-de-computador-guia-completo" className="text-accent">rotina de manutenção preventiva</Link>. O que não resolve é o teclado com trilha rompida: nele, a peça precisa ser substituída.</p>
+        <h2>O que um teste fora do Windows consegue mostrar</h2>
+        <p>Se o fabricante documentar um diagnóstico de teclado para o seu modelo, siga o teste oficial. Num menu de inicialização, só interprete as teclas que ele realmente aceita. Se o teclado interno responde ali, o resultado vale para as teclas testadas e não exclui falha intermitente. Não altere BIOS, firmware ou proteções para fazer a comparação. Em equipamento de trabalho, acione o suporte interno antes de alterar drivers ou configurações administradas.</p>
 
-        <h2>Quando o teclado externo também não responde</h2>
-        <p>Aí o problema deixou de ser o teclado. Vale verificar se a porta reconhece outros dispositivos, caminho descrito em <Link to="/blog/dispositivo-usb-nao-reconhecido-o-que-fazer" className="text-accent">dispositivo USB não reconhecido</Link>, e se o equipamento realmente concluiu a inicialização, conforme <Link to="/blog/notebook-nao-liga-o-que-fazer" className="text-accent">notebook que não liga</Link>. Teclado morto em conjunto com touchpad morto aponta para o controlador de entrada, não para duas peças que falharam ao mesmo tempo.</p>
+        <h2>Compare entrada de texto sem expor senhas</h2>
+        <p>Em equipamento seco e estável, use um editor local vazio para testar caracteres comuns, teclas modificadoras e repetição. Não faça o teste usando uma senha verdadeira ou um campo que envia dados a um site. Compare o teclado integrado, um teclado externo e, quando aplicável, o teclado virtual do Windows. Se somente uma aplicação interpreta as teclas de forma incorreta, revise seu layout e os atalhos antes de presumir defeito de hardware. Se o resultado também falhar no teste autorizado do fabricante, registre a diferença entre as entradas e o momento em que ocorre para orientar a inspeção.</p>
 
-        <h2>O que NÃO fazer</h2>
-        <ul>
-          <li>Comprar teclado novo antes de testar um teclado USB externo.</li>
-          <li>Lavar o teclado ou aplicar líquido de limpeza direto nas teclas.</li>
-          <li>Arrancar teclas com força para "limpar embaixo" — o clipe plástico quebra.</li>
-          <li>Ligar o equipamento logo após derramamento de líquido.</li>
-          <li>Reinstalar o sistema por causa de caracteres trocados.</li>
-          <li>Forçar o cabo flat no conector: ele entra sem resistência quando alinhado.</li>
-        </ul>
+        <p>Uma tecla que funciona em outro aplicativo ainda pode falhar em um atalho específico; confira a combinação e o idioma atual. Se o teclado externo também falha, não conclua automaticamente que dois teclados estão quebrados: investigue software e configuração antes de comprar componentes.</p>
 
-        <h2>Quando parar</h2>
-        <p>Pare se houver cheiro de queimado, se o equipamento aquecer de forma anormal, se houver oxidação visível ou se o teclado tiver recebido líquido. Pare também quando a abertura exigir desmontagem completa do chassi: retirar dezenas de parafusos sem referência costuma criar um segundo problema.</p>
-
-        <h2>Quando chamar um técnico</h2>
-        <p>Chame quando o teclado interno estiver confirmado como morto, quando houver contato com líquido ou quando teclado e touchpad falharem juntos. A avaliação com peça de teste está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>; a substituição e a limpeza interna, em <Link to="/servicos/manutencao-de-notebook" className="text-accent">manutenção de notebook</Link>.</p>
+        <h2>Quando parar e o que anotar</h2>
+        <p>Se houver apenas poeira visível e nenhum sinal de dano, siga a limpeza externa do fabricante. Não arranque teclas, não borrife produto no teclado e não abra o gabinete como parte do teste. Se a falha se repetir no teclado interno e o externo funcionar, anote modelo, teclas afetadas, quando começou e onde você conseguiu reproduzir. Registre se houve queda, líquido ou manutenção recente. Esse registro ajuda a decidir o que inspecionar antes de autorizar uma troca.</p>
+        <p>Em notebook seco e estável, o teclado USB pode servir temporariamente para trabalhar e fazer <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">backup dos arquivos importantes</Link>. Se a falha exigir inspeção interna, a avaliação entra no escopo de <Link to="/servicos/manutencao-de-notebook" className="text-accent">manutenção de notebook</Link>.</p>
+        <EditorialReferences slug="teclado-de-notebook-nao-funciona-o-que-verificar" />
       </>
     ),
   },
@@ -14851,6 +14137,9 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare imediatamente diante de cheiro de queimado, estalo, faísca na tomada ou aquecimento anormal do cabo de força. Pare também se o equipamento passar a desligar cada vez mais rápido: insistir aumenta o risco de perda de dados e de dano a mais de um componente.</p>
 
+        <h2>O que registrar sem repetir um desligamento perigoso</h2>
+        <p>Anote se a máquina desliga ao entrar em carga, se fica indisponível até esfriar, se reinicia ou se perde energia por completo. Registre as mudanças anteriores, como instalação de componente ou troca de tomada, sem provocar várias interrupções para confirmar uma hipótese. Um desligamento abrupto pode deixar apenas o registro de que a sessão foi interrompida, sem apontar a peça responsável. Em caso de cheiro, ruído elétrico, temperatura anormal ou dados únicos ainda sem cópia, encerre os testes e preserve o equipamento. O histórico observado ajuda mais que um teste de estresse repetido.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o desligamento persistir depois de eliminar temperatura, tomada e periféricos, quando houver suspeita de fonte ou placa e quando o equipamento for de trabalho e a parada estiver custando tempo. A avaliação com instrumento e peça de teste está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>; a intervenção, em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>. Antes de qualquer abertura, garanta a cópia dos arquivos conforme <Link to="/decisoes/backup-antes-da-manutencao" className="text-accent">backup antes da manutenção</Link>.</p>
       </>
@@ -14870,6 +14159,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Resposta curta</h2>
         <p>Comece pelo estado da Ethernet no Windows e pelo encaixe do cabo. Se aparece “cabo de rede desconectado”, teste outro cabo conhecido e outra porta do roteador. Se a conexão aparece ativa, registre endereço IPv4, gateway e DNS com <code>ipconfig /all</code> antes de alterar qualquer coisa. Esses dados mostram em qual camada continuar; nenhuma luz ou comando, sozinho, identifica a peça defeituosa.</p>
+        <p><strong>Confirme por onde o teste saiu:</strong> num computador pessoal que você está usando presencialmente, desligue o Wi-Fi só durante o teste por cabo e religue-o ao terminar. No celular usado para comparação, pause os dados móveis e confirme que ele está no Wi-Fi do mesmo roteador. Se a sessão for remota ou a rede for gerenciada, não desligue interfaces nem desconecte a VPN por conta própria.</p>
 
         <h2>Fundamento: as cinco camadas do teste</h2>
         <table>
@@ -14890,7 +14180,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <p>Faça os testes por substituição, mudando uma variável por vez:</p>
         <table>
           <thead>
-            <tr><th>Ordem</th><th>Verificação</th><th>O que ela elimina</th></tr>
+            <tr><th scope="col">Ordem</th><th scope="col">Verificação</th><th scope="col">O que o resultado sugere</th></tr>
           </thead>
           <tbody>
             <tr><td>1</td><td>Reencaixar o cabo nas duas pontas</td><td>Conector parcialmente solto</td></tr>
@@ -14901,11 +14191,12 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
           </tbody>
         </table>
         <p>Observe também adaptadores USB, docks e conversores: testar outra porta USB ou ligar o cabo diretamente, quando possível, separa falha do acessório de falha da Ethernet integrada.</p>
+        <p><strong>Exemplo:</strong> o mesmo notebook e a mesma porta não dão enlace com o cabo da parede, mas funcionam com um cabo curto ligado diretamente ao roteador. Isso desloca a investigação para o trecho que ficou de fora: cabos das pontas, tomadas ou cabeamento embutido. Não identifica qual deles falhou. Se nem o teste direto funcionar, repita-o com outro computador antes de condenar a porta.</p>
 
         <h2>2. Leia a configuração sem modificá-la</h2>
         <p>Abra o Terminal ou Prompt de Comando e execute:</p>
         <pre><code>{`ipconfig /all`}</code></pre>
-        <p>Localize o adaptador Ethernet correto e anote o estado da mídia, o endereço IPv4, o gateway padrão e os servidores DNS. Um endereço automático na faixa <code>169.254.x.x</code>, acompanhado da ausência de gateway, indica que o Windows não recebeu uma concessão IPv4 por DHCP. Isso aponta para o caminho entre computador e servidor DHCP; não prova, por si só, defeito do roteador ou do provedor.</p>
+        <p>Localize o adaptador Ethernet correto, não o do Wi-Fi nem o da VPN. Anote o estado da mídia, se DHCP está habilitado, o IPv4, o gateway e os servidores DNS. Se a rede deveria entregar IPv4 por DHCP, um endereço de autoconfiguração na faixa <code>169.254.x.x</code> sem gateway IPv4 sugere que o Windows não obteve uma configuração IPv4 utilizável. Investigue DHCP e o caminho até ele, sem copiar o IP de outro computador. Esse sinal não diz se o IPv6 funciona e não prova falha do provedor.</p>
         <p>Não digite endereço IP, máscara, gateway ou DNS encontrados em tutorial. Em redes empresariais, VLANs, autenticação, IP fixo e políticas podem ser intencionais. Fotografe ou exporte a configuração antes de qualquer alteração e consulte quem administra a rede.</p>
 
         <h2>3. Separe rede local, DNS e internet</h2>
@@ -14914,15 +14205,15 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <p>Resposta consistente reforça que o caminho local alcança o roteador. Falta de resposta é um indício, não uma sentença: firewall ou política do equipamento pode bloquear ICMP. Confirme com o painel do roteador, outro dispositivo ou a equipe responsável pela rede antes de concluir.</p>
         <p>Depois, consulte um nome público:</p>
         <pre><code>{`nslookup example.com`}</code></pre>
-        <p>O <code>nslookup</code> mostra qual servidor DNS foi consultado e se houve resposta. Se a rede local funciona, mas a consulta falha, investigue DNS; se a consulta responde e o navegador não abre páginas, examine proxy, VPN, firewall, data e hora do sistema e o próprio navegador. Não “corrija” uma falha de DNS trocando cabo nem atribua toda falha de navegação ao provedor.</p>
+        <p>O <code>nslookup</code> mostra qual servidor DNS foi consultado e se ele respondeu. Uma resposta não comprova que o navegador usa o mesmo DNS nem que a conexão HTTPS abre. Se o nome resolve, mas só um navegador ou site falha, teste outro site conhecido e anote a mensagem antes de mexer em DNS, proxy ou VPN. Não ignore alertas de certificado nem desative o firewall para fazer a comparação.</p>
 
         <h2>4. Use Wi-Fi e outros dispositivos como comparação</h2>
         <p>Wi-Fi funcionando no mesmo roteador torna mais provável uma falha restrita ao caminho Ethernet, mas não exclui todas as causas externas. As interfaces podem receber DNS, endereço, VLAN, regras ou rotas diferentes; o roteador também pode tratar portas separadamente. Já cabo e Wi-Fi falhando em vários dispositivos ao mesmo tempo deslocam a suspeita para roteador, modem ou serviço externo.</p>
-        <p>Registre horário, dispositivos afetados e resultado de cada camada. Se há navegação, mas o desempenho é ruim, use o protocolo de <Link to="/blog/internet-lenta-provedor-ou-roteador" className="text-accent">internet lenta: provedor ou roteador</Link>. Para rever DHCP, nome e portas do equipamento doméstico, consulte <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">como configurar o roteador</Link>.</p>
+        <p>Para encaminhar o problema, anote horário, adaptador, cabo e porta usados, estado do enlace, se houve IPv4/gateway e quais dispositivos falharam. Envie o relatório completo de rede apenas ao suporte autorizado; evite publicar endereços, nomes internos ou identificadores de adaptador. Se há navegação, mas o desempenho é ruim, use o protocolo de <Link to="/blog/internet-lenta-provedor-ou-roteador" className="text-accent">internet lenta: provedor ou roteador</Link>. Para rever DHCP, nome e portas do equipamento doméstico, consulte <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">como configurar o roteador</Link>.</p>
 
         <h2>5. Driver e redefinição vêm depois</h2>
         <p>Se o adaptador sumiu, está desabilitado ou apresenta erro no Gerenciador de Dispositivos, confirme primeiro o modelo e obtenha o driver no fabricante do computador ou da placa. Em adaptador externo, siga também o diagnóstico de <Link to="/blog/dispositivo-usb-nao-reconhecido-o-que-fazer" className="text-accent">dispositivo USB não reconhecido</Link>.</p>
-        <p>A Redefinição de Rede do Windows deve ficar perto do fim, depois que cabo, porta, endereço, gateway, DNS e driver foram documentados. Ela remove e reinstala adaptadores e restaura configurações padrão; VPNs, adaptadores virtuais e parâmetros empresariais podem precisar de nova configuração. Em ambiente de trabalho, obtenha autorização antes.</p>
+        <p>A Redefinição de Rede do Windows é o último recurso do lado do computador, não um teste para o roteador. Ela remove e reinstala adaptadores e restaura configurações padrão; VPNs, adaptadores virtuais e parâmetros empresariais podem precisar de nova configuração. Só considere depois de documentar o diagnóstico, confirmar que consegue restaurar a configuração e que tem acesso presencial. Em equipamento de trabalho, encaminhe à TI.</p>
 
         <h2>Matriz de decisão</h2>
         <table>
@@ -15021,6 +14312,11 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <h2>Quando parar</h2>
         <p>Pare se houver cheiro de queimado, se a ventoinha parar completamente com a máquina quente, se houver marca de calor na placa ou se a abertura exigir desmontagem completa do equipamento. Ventoinha parada com temperatura alta é motivo para desligar imediatamente, não para continuar usando.</p>
 
+        <h2>Distinga rotação elevada de ruído mecânico</h2>
+        <p>Compare o contexto antes de alterar qualquer ajuste: uma ventoinha pode acelerar durante trabalho pesado e reduzir depois, enquanto uma vibração persistente pode indicar fixação, obstrução ou desgaste. Escute de fora do gabinete e registre se a intensidade acompanha a carga ou aparece já ao ligar. Não toque na hélice em movimento, não bloqueie a passagem de ar e não reduza a rotação apenas para calar o ruído. Quando a refrigeração não responde adequadamente ou a temperatura segue aumentando, desligue o equipamento e investigue a causa.</p>
+
+        <p>Depois de uma limpeza autorizada, compare com a mesma tarefa e condições semelhantes. Um ruído que desaparece não prova por si só que a máquina está refrigerando corretamente.</p>
+
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o ruído persistir depois da limpeza, quando a temperatura continuar alta em repouso ou quando a ventoinha precisar de substituição em notebook, onde a peça costuma ser específica do modelo. A avaliação está em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link> e a execução em <Link to="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</Link>.</p>
       </>
@@ -15087,6 +14383,9 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando parar</h2>
         <p>Pare antes de alterar configurações de provedor, de mexer em equipamento fornecido pela operadora em regime de comodato ou de trocar credenciais de conexão sem tê-las anotadas. Também pare se o roteador estiver quente demais, com luzes apagadas ou reiniciando sozinho: isso é falha de equipamento.</p>
+
+        <h2>Teste com um segundo dispositivo sem reconfigurar a rede</h2>
+        <p>Em um local onde outro aparelho normalmente enxerga o mesmo Wi-Fi, compare as listas no mesmo ponto físico. Se o segundo encontra o nome e o primeiro não, registre quais bandas e modos são suportados pelo adaptador; se nenhum encontra, confira o equipamento que anuncia a rede. Em ambiente administrado por empresa ou provedor, não restaure o roteador para testar uma hipótese: isso pode apagar configuração e interromper outros usuários. Uma rede com nome oculto exige parâmetros conhecidos e autorização, não adivinhação de credenciais. Faça uma mudança por vez e anote o resultado.</p>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a rede sumir para todos os dispositivos, quando houver necessidade de reconfigurar o equipamento do provedor ou quando o ambiente exigir cobertura planejada em mais de um ponto. O serviço correspondente é <Link to="/servicos/redes-e-wifi" className="text-accent">redes e Wi-Fi</Link>; para ambiente com equipe e vários equipamentos, o desdobramento é <Link to="/servicos/suporte-tecnico-empresarial" className="text-accent">suporte técnico empresarial</Link>.</p>

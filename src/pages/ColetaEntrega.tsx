@@ -1,3 +1,4 @@
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
 import { useEffect } from "react";
@@ -56,21 +57,7 @@ const ColetaEntrega = () => {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
   const handleCTA = (label: string) => trackCTAClick("whatsapp", `coleta-${label}`);
 
-  return (
-    <div className="min-h-screen bg-background">
-      <LocalBusinessJsonLd
-        scriptId="ld-localbusiness-coleta"
-        path="/coleta-e-entrega"
-        name="O Técnico de Informática — Coleta e entrega"
-        description="Coleta e entrega de equipamentos em Curitiba e região metropolitana para reparos que exigem bancada, com prazo e condições informados na triagem."
-        services={[
-          { name: "Coleta e entrega de equipamentos", url: "/coleta-e-entrega" },
-          { name: "Manutenção de notebook", url: "/servicos/manutencao-de-notebook" },
-          { name: "Recuperação de dados", url: "/servicos/recuperacao-de-dados" },
-        ]}
-      />
-      <PageSEO title="Coleta e Entrega de Computador e Notebook em Curitiba" description="Coleta e entrega agendada para computadores e notebooks que precisam de diagnóstico, manutenção ou serviço técnico em bancada." path="/coleta-e-entrega" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Serviços", path: "/servicos" }, { name: "Coleta e Entrega", path: "/coleta-e-entrega" }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+  useJsonLdSlot(SCHEMA_SLOTS.service, {
         "@context": "https://schema.org",
         "@type": "Service",
         "@id": `${SITE_BASE_URL}/coleta-e-entrega#service`,
@@ -87,21 +74,38 @@ const ColetaEntrega = () => {
           priceCurrency: "BRL",
           price: "299.99",
           url: `${SITE_BASE_URL}/coleta-e-entrega`,
-          availability: "https://schema.org/InStock",
           priceSpecification: [
             { "@type": "PriceSpecification", name: "Reparo mínimo com coleta", price: "299.99", priceCurrency: "BRL", description: "Taxa mínima pré-aprovada. Acima disso, autorização do cliente." },
             { "@type": "PriceSpecification", name: "Diagnóstico em bancada (se desistir)", price: "99.99", priceCurrency: "BRL" },
           ],
         },
-      })}} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      }, SLOT_PRIORITY.page);
+  useJsonLdSlot(SCHEMA_SLOTS.faq, {
         "@context": "https://schema.org",
         "@type": "FAQPage",
+        "@id": `${SITE_BASE_URL}/coleta-e-entrega#faq`,
         mainEntity: faqItems.map((f) => ({
           "@type": "Question", name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
-      })}} />
+      }, SLOT_PRIORITY.page);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <LocalBusinessJsonLd
+        scriptId="ld-localbusiness-coleta"
+        path="/coleta-e-entrega"
+        name="O Técnico de Informática — Coleta e entrega"
+        description="Coleta e entrega de equipamentos em Curitiba e região metropolitana para reparos que exigem bancada, com prazo e condições informados na triagem."
+        services={[
+          { name: "Coleta e entrega de equipamentos", url: "/coleta-e-entrega" },
+          { name: "Manutenção de notebook", url: "/servicos/manutencao-de-notebook" },
+          { name: "Recuperação de dados", url: "/servicos/recuperacao-de-dados" },
+        ]}
+      />
+      <PageSEO title="Coleta e Entrega de Computador e Notebook em Curitiba" description="Coleta e entrega agendada para computadores e notebooks que precisam de diagnóstico, manutenção ou serviço técnico em bancada." path="/coleta-e-entrega" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Serviços", path: "/servicos" }, { name: "Coleta e Entrega", path: "/coleta-e-entrega" }]} />
+      
+      
       <JsonLdSchema />
       <Header />
       <Breadcrumbs items={[{ label: "Serviços", href: "/servicos" }, { label: "Coleta e Entrega" }]} />
