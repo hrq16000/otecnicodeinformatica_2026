@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -64,26 +64,77 @@ export const OrdensServicoPanel = () => {
   const [now,setNow]=useState(Date.now());
   const metricas=useMemo(()=>summarizeOrders(ordens,dias),[ordens,dias]);
 
+  // Cada leitura tem uma geração. Uma gravação invalida leituras iniciadas
+  // antes do recibo, sem comparar ou normalizar os timestamps do banco.
+  const readGeneration = useRef(0);
+  const writing = useRef(false);
+
   const carregar = useCallback(async () => {
+    if (writing.current) return;
+    const generation = ++readGeneration.current;
     setCarregando(true);
     setErro(null);
-    const all:OrdemRow[]=[];
-    for(let offset=0;;offset+=500) {
-      const {data,error}=await supabase.from("ordens_servico").select(CAMPOS).order("created_at",{ascending:false}).order("id").range(offset,offset+499);
-      if(error){setErro(error.message);break;}
-      all.push(...((data ?? []) as OrdemRow[]));
-      if((data?.length??0)<500)break;
+    const all: OrdemRow[] = [];
+    try {
+      for (let offset = 0; ; offset += 500) {
+        const { data, error, status: httpStatus } = await supabase
+          .from("ordens_servico")
+          .select(CAMPOS)
+          .order("created_at", { ascending: false })
+          .order("id")
+          .range(offset, offset + 499);
+        if (generation !== readGeneration.current) return;
+        if (error) {
+          // Em falhas transitórias, não substituir o snapshot completo por
+          // leitura parcial. Uma negativa explícita de acesso continua fail-closed.
+          if (httpStatus === 401 || httpStatus === 403 || error.code === "42501") {
+            setOrdens([]);
+            setSelected(null);
+            setReply("");
+          }
+          setErro(error.message);
+          return;
+        }
+        all.push(...((data ?? []) as OrdemRow[]));
+        if ((data?.length ?? 0) < 500) break;
+      }
+      if (generation !== readGeneration.current) return;
+      setOrdens(all);
+      setNow(Date.now());
+    } catch (error) {
+      if (generation === readGeneration.current) {
+        setErro(error instanceof Error ? error.message : "Não foi possível carregar as ordens");
+      }
+    } finally {
+      if (generation === readGeneration.current) setCarregando(false);
     }
-    setOrdens(all);
-    setNow(Date.now());
-    setCarregando(false);
   }, []);
 
   useEffect(() => {
     void carregar();
-    const timer=window.setInterval(()=>{if(document.visibilityState==="visible")void carregar();},30000);
-    return()=>window.clearInterval(timer);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void carregar();
+    }, 30000);
+    return () => {
+      window.clearInterval(timer);
+      ++readGeneration.current;
+    };
   }, [carregar]);
+
+  const beginWrite = (id: string) => {
+    // O ref é síncrono, inclusive em eventos consecutivos antes do novo render.
+    if (writing.current) return false;
+    writing.current = true;
+    ++readGeneration.current;
+    setCarregando(false);
+    setSalvando(id);
+    return true;
+  };
+
+  const endWrite = () => {
+    writing.current = false;
+    setSalvando(null);
+  };
 
   const modalidades = useMemo(
     () => Array.from(new Set(ordens.map((o) => o.modalidade).filter(Boolean) as string[])).sort(),
@@ -101,40 +152,53 @@ export const OrdensServicoPanel = () => {
   }, [ordens, codigo, modalidade, status]);
 
   const atualizar = async (id: string, patch: Partial<Pick<OrdemRow, "status" | "previsao_conclusao" | "observacoes_publicas">>) => {
-    const anterior=ordens.find(o=>o.id===id);
-    if(!anterior || salvando) return;
-    const metric=patch.status ? statusMilestone(anterior.status,patch.status) : null;
-    const at=new Date().toISOString();
-    const etapas=Array.isArray(anterior.etapas)?anterior.etapas:[];
-    const updated=patch.status && patch.status!==anterior.status ? {...patch,etapas:[...etapas,{status:patch.status,at,...(metric?{metric}:{})}]}:patch;
-    setSalvando(id);
-    const { error, data } = await supabase
-      .from("ordens_servico")
-      .update({ ...updated, updated_at: at })
-      .eq("id", id).eq("status",anterior.status).eq("updated_at",anterior.updated_at)
-      .select("status,previsao_conclusao,observacoes_publicas,etapas,updated_at").maybeSingle();
-    setSalvando(null);
-    if (error || !data) {
-      toast.error(`Falha ao atualizar: ${error?.message ?? "Ordem alterada por outra pessoa; atualize a lista"}`);
-      return;
+    const anterior = ordens.find((o) => o.id === id);
+    if (!anterior || !beginWrite(id)) return;
+    try {
+      const metric = patch.status ? statusMilestone(anterior.status, patch.status) : null;
+      const at = new Date().toISOString();
+      const etapas = Array.isArray(anterior.etapas) ? anterior.etapas : [];
+      const updated =
+        patch.status && patch.status !== anterior.status
+          ? { ...patch, etapas: [...etapas, { status: patch.status, at, ...(metric ? { metric } : {}) }] }
+          : patch;
+      const { error, data } = await supabase
+        .from("ordens_servico")
+        .update({ ...updated, updated_at: at })
+        .eq("id", id)
+        .eq("status", anterior.status)
+        .eq("updated_at", anterior.updated_at)
+        .select("status,previsao_conclusao,observacoes_publicas,etapas,updated_at")
+        .maybeSingle();
+      if (error || !data) {
+        toast.error(`Falha ao atualizar: ${error?.message ?? "Ordem alterada por outra pessoa; atualize a lista"}`);
+        return;
+      }
+      // Preserve o recibo efetivamente persistido como token da próxima edição.
+      setOrdens((prev) => prev.map((o) => (o.id === id ? { ...o, ...data } : o)));
+      if (metric) window.__lovableEvents?.track?.("project.order_service_progressed", { stage: metric });
+      toast.success("Ordem atualizada.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível atualizar a ordem");
+    } finally {
+      endWrite();
     }
-    // O banco pode normalizar o timestamp ou atribuir outra precisão.
-    // Reutilize o recibo persistido como token da próxima edição.
-    setOrdens((prev) => prev.map((o) => (o.id === id ? { ...o, ...data } : o)));
-    if(metric) window.__lovableEvents?.track?.("project.order_service_progressed",{stage:metric});
-    toast.success("Ordem atualizada.");
   };
 
-  const responder = async (os:OrdemRow) => {
-    if(salvando || !reply.trim()) return;
-    setSalvando(os.id);
+  const responder = async (os: OrdemRow) => {
+    if (!reply.trim() || !beginWrite(os.id)) return;
     try {
-      const saved=await sendReply({data:{id:os.id,expectedUpdatedAt:os.updated_at,text:reply}});
-      setOrdens(prev=>prev.map(row=>row.id===os.id?{...row,...saved}:row));
+      const saved = await sendReply({
+        data: { id: os.id, expectedUpdatedAt: os.updated_at, text: reply },
+      });
+      setOrdens((prev) => prev.map((row) => (row.id === os.id ? { ...row, ...saved } : row)));
       setReply("");
       toast.success("Resposta publicada na consulta da ordem.");
-    } catch(e) { toast.error(e instanceof Error?e.message:"Não foi possível salvar a resposta"); }
-    finally {setSalvando(null);}
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Não foi possível salvar a resposta");
+    } finally {
+      endWrite();
+    }
   };
 
   return (
@@ -199,7 +263,7 @@ export const OrdensServicoPanel = () => {
             </SelectContent>
           </Select>
         </div>
-        <Button variant="outline" onClick={() => void carregar()} disabled={carregando}>
+        <Button variant="outline" onClick={() => void carregar()} disabled={carregando || salvando !== null}>
           {carregando ? (
             <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
@@ -295,7 +359,7 @@ export const OrdensServicoPanel = () => {
             </Card>
           );
         })}
-        {!carregando && filtradas.length === 0 ? (
+        {!carregando && !erro && filtradas.length === 0 ? (
           <p className="rounded-lg border border-border p-4 text-sm text-muted-foreground">
             Nenhuma ordem encontrada com esses filtros.
           </p>

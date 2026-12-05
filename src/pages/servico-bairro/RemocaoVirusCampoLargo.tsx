@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Remoção de Vírus em Campo Largo | Técnico Especializado | O Técnico de Informática",
-  metaDescription: "Remoção de vírus e malware em Campo Largo. Limpeza completa, antivírus profissional. Atendimento domiciliar em todos os bairros. A partir de R$ 89,99.",
+  metaDescription: "Remoção de vírus e malware em Campo Largo. Limpeza completa, antivírus profissional. Atendimento domiciliar em todos os bairros. Consulte valor e disponibilidade.",
   
   servico: "Remoção de Vírus",
   servicoSlug: "remocao-virus",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Remoção de Vírus em Campo Largo",
   subtitulo: "Computador com vírus em Campo Largo? Removemos todas as ameaças com técnico especializado local.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Inclui diagnóstico, remoção completa e antivírus profissional.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Se seu computador em Campo Largo está lento, com pop-ups ou comportamento estranho, pode estar 
     infectado por vírus ou malware. Nossa equipe especializada realiza diagnóstico completo e remoção 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Atendem emergências em Campo Largo?", 
-      resposta: "Sim! Para casos urgentes temos atendimento prioritário conforme a disponibilidade da agenda." 
+      resposta: "Sim! Para casos urgentes temos atendimento prioritário conforme a disponibilidade da agenda."
     },
     { 
       pergunta: "Vocês atendem na Ferraria e região rural?", 
-      resposta: "Sim! Atendemos todos os bairros e distritos de Campo Largo, incluindo Ferraria e região." 
+      resposta: "Sim! Atendemos todos os bairros e distritos de Campo Largo, incluindo Ferraria e região."
     },
     { 
       pergunta: "Quanto tempo leva a remoção?", 
-      resposta: "Em média 2 a 4 horas, dependendo da gravidade. Casos complexos podem levar mais tempo." 
+      resposta: "Em média 2 a 4 horas, dependendo da gravidade. Casos complexos podem levar mais tempo."
     },
     { 
       pergunta: "Meus arquivos estão seguros?", 
-      resposta: "Fazemos backup preventivo antes de qualquer procedimento para garantir seus dados." 
+      resposta: "Fazemos backup preventivo antes de qualquer procedimento para garantir seus dados."
     },
   ],
   

@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Conserto de Notebook no Batel – Curitiba",
   subtitulo: "Reparo profissional para notebooks de todas as marcas. Atendimento premium no Batel com atendimento sem compromisso.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Visita técnica + diagnóstico. atendimento sem compromisso para moradores do Batel.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `O Batel é um dos bairros mais sofisticados de Curitiba, e nosso serviço de conserto 
     de notebook atende às expectativas de qualidade da região. Reparamos notebooks de todas as 
@@ -45,19 +45,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês consertam MacBooks no Batel?", 
-      resposta: "Sim! Atendemos MacBooks e notebooks Apple com peças originais e compatíveis. Diagnóstico com valor informado antes de qualquer execução." 
+      resposta: "Sim! Atendemos MacBooks e notebooks Apple com peças originais e compatíveis. Diagnóstico com valor informado antes de qualquer execução."
     },
     { 
       pergunta: "Quanto tempo leva o conserto?", 
-      resposta: "Reparos simples (tela, teclado, bateria) são feitos em até 24h. Reparos de placa-mãe podem levar 3-5 dias úteis." 
+      resposta: "O prazo depende do diagnóstico, da disponibilidade de peças e da complexidade do reparo."
     },
     { 
       pergunta: "O atendimento é no meu apartamento?", 
-      resposta: "Sim! Vamos até você no Batel. Para reparos mais complexos, retiramos o notebook e entregamos após o conserto." 
+      resposta: "Sim! Vamos até você no Batel. Para reparos mais complexos, retiramos o notebook e entregamos após o conserto."
     },
     { 
       pergunta: "Vocês atendem empresas no Batel?", 
-      resposta: "Sim, atendemos escritórios e empresas com contratos de manutenção e atendimento prioritário." 
+      resposta: "Sim, atendemos escritórios e empresas com contratos de manutenção e atendimento prioritário."
     },
   ],
   

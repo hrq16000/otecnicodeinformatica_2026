@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Montagem de PC Personalizado no CIC",
   subtitulo: "PC gamer, workstation ou escritório montado sob medida. Peças de qualidade com garantia e entrega no CIC.",
   
-  precoBase: "R$ 149,99",
-  precoDescricao: "Serviço de montagem e configuração. Peças com valores à parte.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Quer montar um PC personalizado no CIC? Seja para jogos, trabalho pesado com edição de vídeo, 
     modelagem 3D ou uso corporativo, nossa equipe monta seu computador sob medida. Selecionamos as 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês compram as peças ou eu forneço?", 
-      resposta: "Ambas opções! Podemos adquirir todas as peças com desconto especial ou montar com componentes que você já possui." 
+      resposta: "Ambas opções! Podemos adquirir todas as peças com desconto especial ou montar com componentes que você já possui."
     },
     { 
       pergunta: "Montam PC para edição de vídeo?", 
-      resposta: "Sim! Montamos workstations otimizadas para Premiere, DaVinci Resolve, After Effects e outras aplicações pesadas." 
+      resposta: "Sim! Montamos workstations otimizadas para Premiere, DaVinci Resolve, After Effects e outras aplicações pesadas."
     },
     { 
       pergunta: "Qual o prazo de montagem?", 
-      resposta: "Com as peças em mãos, a montagem é feita em 24-48 horas, incluindo instalação de sistema e testes completos." 
+      resposta: "Com as peças em mãos, a montagem é feita em 24-48 horas, incluindo instalação de sistema e testes completos."
     },
     { 
       pergunta: "Montam PCs para empresas em quantidade?", 
-      resposta: "Sim! Atendemos empresas do CIC com montagem em volume, com preços especiais e configuração padronizada." 
+      resposta: "Sim! Atendemos empresas do CIC com montagem em volume, com preços especiais e configuração padronizada."
     },
   ],
   

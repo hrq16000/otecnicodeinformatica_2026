@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Configuração de Redes Wi-Fi em Santa Felicidade Curitiba | O Técnico de Informática",
-  metaDescription: "Configuração de redes Wi-Fi em Santa Felicidade, Curitiba. Roteadores, mesh e cabeamento. Cobertura total para casas e restaurantes. a partir de R$ 99,99.",
+  metaDescription: "Configuração de redes Wi-Fi em Santa Felicidade, Curitiba. Roteadores, mesh e cabeamento. Cobertura total para casas e restaurantes. Consulte valor e disponibilidade.",
   
   servico: "Configuração de Redes Wi-Fi",
   servicoSlug: "redes-wifi",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Configuração de Redes Wi-Fi em Santa Felicidade",
   subtitulo: "Wi-Fi rápido e estável para residências e restaurantes. Configuração profissional com cobertura total em Santa Felicidade.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Configuração e otimização de rede. Equipamentos à parte.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Internet instável em Santa Felicidade? Região de casas grandes, restaurantes e comércios que 
     precisam de cobertura Wi-Fi ampla e confiável. Nossa equipe é especializada em projetar redes 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Configuram Wi-Fi para restaurantes em Santa Felicidade?", 
-      resposta: "Sim! Temos ampla experiência com restaurantes da região. Criamos redes separadas para clientes e operação, com portal de acesso personalizado." 
+      resposta: "Sim! Temos ampla experiência com restaurantes da região. Criamos redes separadas para clientes e operação, com portal de acesso personalizado."
     },
     { 
       pergunta: "Minha casa é grande, o Wi-Fi não alcança todos os cômodos", 
-      resposta: "O sistema mesh é ideal para esse caso. Instalamos pontos de acesso estratégicos para cobertura total sem perda de velocidade." 
+      resposta: "O sistema mesh é ideal para esse caso. Instalamos pontos de acesso estratégicos para cobertura total sem perda de velocidade."
     },
     { 
       pergunta: "Vocês instalam cabeamento de rede?", 
-      resposta: "Sim! Fazemos cabeamento estruturado Cat5e e Cat6 com acabamento profissional em canaletas." 
+      resposta: "Sim! Fazemos cabeamento estruturado Cat5e e Cat6 com acabamento profissional em canaletas."
     },
     { 
       pergunta: "Qual a diferença entre repetidor e mesh?", 
-      resposta: "O repetidor reduz a velocidade pela metade. O mesh mantém a velocidade total e faz transição automática entre pontos — muito superior para residências grandes." 
+      resposta: "O repetidor reduz a velocidade pela metade. O mesh mantém a velocidade total e faz transição automática entre pontos — muito superior para residências grandes."
     },
   ],
   
@@ -69,7 +69,7 @@ const data: ServicoBairroData = {
     "Rua Via Vêneto",
   ],
   
-  tempoAtendimento: "Agendamento em até 24h",
+  tempoAtendimento: "Agendamento conforme disponibilidade",
   
   servicosRelacionados: [
     { nome: "Upgrade SSD", slug: "upgrade-ssd-memoria" },

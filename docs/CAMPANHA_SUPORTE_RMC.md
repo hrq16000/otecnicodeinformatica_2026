@@ -3,11 +3,11 @@
 **Código:** `OTI-CAMPANHA-SUPORTE-RMC-R1-20261201`  
 **Portal:** O Técnico de Informática — https://otecnicodeinformatica.com.br  
 **Landing R2:** `/oferta-suporte-curitiba` (implementada na PR #479; aguardando gates e publicação).  
-**Estado:** política R1 em homologação; landing criada e incluída no sitemap curado e no rodapé; publicação ainda não realizada.
+**Estado:** contrato R2 aprovado pelo proprietário em 03/12/2026; validação e publicação da nova versão pendentes. O histórico das rodadas anteriores fica preservado abaixo. Ver [política R2](OTI-R2-F2-COMMERCIAL-POLICY-20261203.md).
 
 ## Oferta permanente
 
-### Suporte remoto — R$ 99,99
+### Suporte remoto — a partir de R$ 99,99 no horário normal (10h às 17h)
 - Cobrança somente se o problema compatível for resolvido em até 20 minutos, contados do início da sessão autorizada.
 - Se não houver resolução nesse limite, a sessão é encerrada sem cobrança.
 - Qualquer continuidade exige nova proposta e autorização prévia.
@@ -15,12 +15,17 @@
 - Não inclui reparos físicos, peças ou recuperação de dados em mídia danificada.
 
 ### Visita técnica presencial — a partir de R$ 99,99
-- Atendimento inicial de até 20 minutos no endereço por R$ 99,99.
-- Opção estendida de até 2 horas por R$ 199,99.
+- Atendimento inicial de até 20 minutos no endereço, a partir de R$ 99,99 no horário normal (10h às 17h).
+- O pacote fixo anterior de duas horas foi descontinuado. Qualquer tempo adicional depende de orçamento aprovado.
 - O valor remunera o tempo técnico aplicado; não promete solução universal.
 - Tempo adicional ou mudança de escopo exige nova proposta e autorização.
 - Deslocamento de até 15 km conforme modalidade; excedente de R$ 2,00/km, informado e aprovado antes do agendamento.
 - Peças, componentes, licenças e materiais não inclusos.
+
+### Emergencial e madrugada
+- Atendimento emergencial ou das 17h às 22h: R$ 299 por hora; das 22h às 08h: R$ 499 a R$ 599 por hora (faixa da madrugada prevalece).
+- Das 08h às 10h, sem urgência expressamente confirmada, não há tarifa normal definida. Não presumir valor ou disponibilidade.
+- Montagem convencional simples a partir de R$ 199; montagem gamer a partir de R$ 349. Não confundir montagem com pacote de atendimento.
 
 ### Coleta e entrega
 - Mínimo pré-aprovado de R$ 299,99 preservado.
@@ -31,7 +36,7 @@ Curitiba e cidades metropolitanas já promovidas pelo portal: São José dos Pin
 
 ## Direção da campanha
 - Não usar Black Friday: a oferta é permanente.
-- Mensagem principal: problema de informática? escolha suporte remoto por R$ 99,99 se resolvido em até 20 minutos ou atendimento presencial a partir de R$ 99,99 para até 20 minutos; opção presencial estendida de até 2 horas por R$ 199,99.
+- Mensagem principal: problema de informática? No horário normal (10h às 17h), suporte remoto ou presencial a partir de R$ 99,99 por até 20 minutos, respeitando as condições de cobrança, escopo, deslocamento e autorização. Informar a faixa emergencial ou da madrugada antes do agendamento.
 - CTA principal: consultar compatibilidade, cobertura e disponibilidade pelo WhatsApp.
 - Preservar rastreamento de origem/campanha sem incluir dados pessoais em URLs ou analytics.
 - Não confirmar horário nem disponibilidade automaticamente.
@@ -43,7 +48,11 @@ Curitiba e cidades metropolitanas já promovidas pelo portal: São José dos Pin
 
 Nenhuma PR deve ser integrada nem campanha enviada antes da homologação e aprovação correspondentes.
 
-## Microrrodada R1 — reconciliação residual (01/12/2026)
+## Histórico da política anterior — superado pelo contrato R2 de 03/12/2026
+
+Os registros abaixo são evidência histórica e não constituem oferta vigente.
+
+### Microrrodada R1 — reconciliação residual (01/12/2026)
 - PR oficial #479 e branch existentes preservados; quatro commits anteriores aproveitados, seguidos de três commits de correção/hardening.
 - Corrigidos termos, políticas, FAQs locais, banners (incluindo condição de resolução no mobile), agendamento, chat, fichas de preço, conteúdo editorial diretamente contraditório e fontes SSR/LLMs; corrigido o texto duplicado "até até". As descrições serviço × bairro foram encurtadas, mantendo paridade estática/runtime.
 - Triagem e OS: visita com valor e limite canônicos, deslocamento e autorização de adicionais; mantidos os identificadores e fluxos existentes. A OS atual continua com visita, laboratório e impressora 3D; suporte remoto permanece na triagem, sem introdução de nova modalidade persistida nesta rodada. Mínimos de coleta e 3D mantidos, sem misturar visita no resumo de 3D.

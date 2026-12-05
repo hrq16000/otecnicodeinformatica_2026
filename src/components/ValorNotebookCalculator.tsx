@@ -17,7 +17,7 @@ import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
  * Política de preço:
  * - A faixa é estimativa e não substitui o orçamento após avaliação.
  * - Suporte remoto de R$ 99,99 é cobrado somente se o problema compatível for resolvido em até 20 minutos.
- * - Visita presencial: R$ 199,99 por até 2 horas; peças não inclusas.
+ * - Visita presencial: valor inicial e janela normal definidos em precosConfig; peças não inclusas.
  */
 
 const WHATSAPP_NUMBER = WA_NUMBER;
