@@ -8,7 +8,7 @@
  *   O modo --ssr valida o HTML servido em SSR_BASE_URL.
  *
  * Modo 2 (rotas curadas):  bun scripts/check-seo-basics.ts --curated [dist]
- *   Percorre a lista deduplicada de rotas curadas dentro do dist/ e falha se:
+ *   Percorre TODO o manifesto indexável curado atual dentro do dist/ e falha se:
  *   - a rota não tiver exatamente um H1
  *   - uma rota não-home usar o H1 ou o parágrafo fallback da homepage
  *   - não houver canonical self-referente
@@ -21,17 +21,21 @@
  *   - aparecer o ano institucional 1999
  */
 import { readFileSync, existsSync } from "node:fs";
-import { resolve, join } from "node:path";
-// @ts-expect-error - módulo .mjs sem tipos (fonte curada compartilhada com o prerender)
-import { CURATED_ROUTES } from "./curated-routes-meta.mjs";
+import { resolve } from "node:path";
+// @ts-expect-error - harness SSR compartilhado sem tipos
+import { prepararSsr, abortarSeBloqueado, htmlDaRota } from "./lib/ssr-harness.mjs";
+// @ts-expect-error - módulo .mjs sem tipos (fonte única do sitemap indexável)
+import { CURATED_PATHS } from "./lib/curated-urls.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (fonte única de domínio do remix)
 import { BASE_URL } from "./lib/site-env.mjs";
+// @ts-expect-error - módulo .mjs sem tipos (extração estrutural de HTML)
+import { inspectCuratedContent } from "./lib/curated-context-links.mjs";
+// @ts-expect-error - módulo .mjs sem tipos (entidades e identidade JSON-LD)
+import { jsonLdEntities, jsonLdTypes, sharedHomeLocalBusiness, isSharedLocalBusiness, breadcrumbDestinationPath, invalidKnownSchemaTypes } from "./lib/curated-jsonld.mjs";
 
 // Sem VITE_SITE_DOMAIN o remix é fail-closed: URLs relativas, nunca domínio herdado.
 const SITE: string = BASE_URL;
 const LEGACY_FALLBACK_INTRO = "Conserto de PC e notebook, formatação, remoção de vírus e SSD";
-
-interface CuratedRoute { path: string; title: string; description: string }
 
 function checkSingleFile(target: string) {
   const path = resolve(process.cwd(), target);
@@ -70,35 +74,44 @@ function checkSingleHtml(target: string, html: string) {
   console.log(`✅ [seo-check] ${target} OK — title: "${title.slice(0, 60)}…" | desc: ${desc.length}c | h1: ${h1Count}`);
 }
 
-function textOf(fragment: string) {
-  return fragment.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-}
-
-function checkCurated(distDir: string) {
-  const routes = CURATED_ROUTES as CuratedRoute[];
-  const known = new Set(routes.map((r) => r.path));
+async function checkCurated(distDir: string) {
+  const paths = CURATED_PATHS as string[];
+  const known = new Set(paths);
+  if (!paths.length || known.size !== paths.length || !known.has("/")) {
+    console.error("❌ [seo-check curated] manifesto curado vazio, duplicado ou sem Home");
+    process.exit(1);
+  }
+  await prepararSsr(paths, { dist: resolve(distDir) });
+  abortarSeBloqueado("seo-check curated");
+  const routes = paths.map((path) => ({ path }));
   const seen = new Map<string, string>();
   // H1 real da home no build atual — nenhuma rota interna pode repeti-lo.
-  const homeFile = join(distDir, "index.html");
-  const homeH1 = existsSync(homeFile)
-    ? textOf(readFileSync(homeFile, "utf8").match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "")
-    : "";
+  const homeHtml = htmlDaRota("/") ?? "";
+  const homeH1 = inspectCuratedContent(homeHtml).h1s[0] ?? "";
+  const homeLocalBusiness = sharedHomeLocalBusiness(homeHtml, SITE);
   const failures: string[] = [];
   const fail = (p: string, msg: string) => failures.push(`${p} → ${msg}`);
 
-  for (const route of routes) {
-    const file = route.path === "/"
-      ? join(distDir, "index.html")
-      : join(distDir, ...route.path.split("/").filter(Boolean), "index.html");
-    if (!existsSync(file)) { fail(route.path, `HTML não gerado (${file})`); continue; }
-    const html = readFileSync(file, "utf8");
+  // JSDOM já fecha cada Window; no Bun, coletar os DOMs descartados entre
+  // lotes evita que uma auditoria completa cresça até o limite de memória.
+  // Nenhuma rota é pulada e o modo Node não depende deste recurso.
+  const runtime = globalThis as typeof globalThis & { Bun?: { gc: (sync: boolean) => void } };
+  for (const [index, route] of routes.entries()) {
+    if (index > 0 && index % 16 === 0) runtime.Bun?.gc(true);
+    const html = htmlDaRota(route.path);
+    if (!html) { fail(route.path, "HTML SSR não verificável"); continue; }
 
-    const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => textOf(m[1]));
-    if (h1s.length !== 1) { fail(route.path, `esperado exatamente 1 <h1>, encontrou ${h1s.length}`); continue; }
-    const h1 = h1s[0];
-
-    const ps = [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => textOf(m[1])).filter(Boolean);
-    const intro = ps[0] ?? "";
+    const structure = inspectCuratedContent(html, { pagePath: route.path });
+    if (!structure.hasContent || structure.mainCount !== 1) fail(route.path, "main/conteúdo estrutural ausente ou ambíguo");
+    for (const id of structure.duplicateIds) fail(route.path, `id HTML duplicado: ${id}`);
+    const h1s = structure.h1s;
+    if (structure.visibleH1Count !== 1) fail(route.path, `esperado um H1 visível na página, encontrou ${structure.visibleH1Count}`);
+    if (h1s.length !== 1 || !h1s[0]) {
+      fail(route.path, `esperado exatamente 1 <h1> não vazio no conteúdo, encontrou ${h1s.length}`);
+    }
+    // Mesmo com H1 inválido, continuar a registrar os demais problemas.
+    const h1 = h1s[0] ?? "";
+    const intro = structure.intro;
 
     if (route.path !== "/") {
       if (homeH1 && h1 === homeH1) fail(route.path, `usa o H1 fallback da homepage ("${homeH1}")`);
@@ -116,6 +129,7 @@ function checkCurated(distDir: string) {
 
     const robots = html.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1];
     if (!robots) fail(route.path, "sem meta robots explícito");
+    else if (/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(robots)) fail(route.path, "rota curada marcada noindex");
 
     const scripts = [...html.matchAll(
       /<script([^>]*)type=["']application\/ld\+json["']([^>]*)>([\s\S]*?)<\/script>/gi,
@@ -138,26 +152,38 @@ function checkCurated(distDir: string) {
     for (const b of blocks) {
       let parsed: unknown;
       try { parsed = JSON.parse(b); } catch (e) { fail(route.path, `JSON-LD inválido: ${(e as Error).message}`); continue; }
-      const flat = Array.isArray(parsed) ? parsed : [parsed];
-      for (const node of flat as Array<Record<string, unknown>>) {
-        if (!node["@type"]) fail(route.path, "JSON-LD sem @type");
-        if (JSON.stringify(node).includes("aggregateRating")) fail(route.path, "aggregateRating proibido");
-        const types = Array.isArray(node["@type"]) ? (node["@type"] as string[]) : [String(node["@type"])];
+      for (const type of invalidKnownSchemaTypes(parsed)) fail(route.path, `tipo Schema.org legado: ${type}`);
+      const { nodes, errors } = jsonLdEntities(parsed);
+      for (const error of errors) fail(route.path, error);
+      if (JSON.stringify(parsed).includes("aggregateRating")) fail(route.path, "aggregateRating proibido");
+      for (const node of nodes as Array<Record<string, unknown>>) {
+        const types: string[] = jsonLdTypes(node);
+        if (!types.length) fail(route.path, "JSON-LD sem @type válido");
         const id = typeof node["@id"] === "string" ? (node["@id"] as string) : "";
         if (id) idSeen.set(id, (idSeen.get(id) ?? 0) + 1);
         if (types.some((t) => ID_REQUIRED.has(t))) {
           if (!id) fail(route.path, `entidade ${types[0]} sem @id estável`);
           else if (!id.startsWith(SITE) || !id.includes("#")) fail(route.path, `@id fora do padrão canônico: ${id}`);
-          else if (!/#(organization|website)$/.test(id) && !id.startsWith(`${expected}#`) && !(route.path === "/" && id.startsWith(`${SITE}/#`))) {
+          else if (!/#(organization|website)$/.test(id) && !id.startsWith(`${expected}#`) && !(route.path === "/" && id.startsWith(`${SITE}/#`)) && !isSharedLocalBusiness(node, SITE, homeLocalBusiness)) {
             fail(route.path, `@id "${id}" não é coerente com o canonical "${expected}"`);
           }
         }
         if (types.includes("BreadcrumbList")) {
           hasBreadcrumb = true;
-          for (const item of (node.itemListElement as Array<Record<string, unknown>>) ?? []) {
-            const url = String(item.item ?? "");
-            const p = url.replace(SITE, "") || "/";
-            if (!known.has(p === "" ? "/" : p)) fail(route.path, `breadcrumb aponta para URL inexistente: ${url}`);
+          const items = node.itemListElement;
+          if (!Array.isArray(items) || items.length === 0) {
+            fail(route.path, "BreadcrumbList sem itemListElement válido");
+            continue;
+          }
+          for (const [index, item] of items.entries()) {
+            if (!item || typeof item !== "object") {
+              fail(route.path, "BreadcrumbList contém item inválido");
+              continue;
+            }
+            if (!breadcrumbDestinationPath(item, SITE, known, route.path, index === items.length - 1)) {
+              const url = typeof item.item === "string" ? item.item : JSON.stringify(item.item ?? null);
+              fail(route.path, `breadcrumb aponta para destino não canônico/fora do inventário: ${url}`);
+            }
           }
         }
       }
@@ -168,13 +194,10 @@ function checkCurated(distDir: string) {
     }
 
 
-    // Corpo estático real dentro do #root (promovido do antigo <noscript>).
-    const staticShell =
-      html.match(/<div data-static-shell="1">([\s\S]*?)<\/div>\s*<\/div>/i)?.[1] ??
-      html.match(/<noscript>\s*<div style="min-height:100vh([\s\S]*?)<\/noscript>/i)?.[1] ??
-      "";
-    const internal = [...staticShell.matchAll(/href=["'](\/[^"'#]*)["']/g)].map((m) => m[1]).filter((h) => h !== "/logo.webp");
-    if (new Set(internal).size < 3) fail(route.path, `links internos contextuais insuficientes (${new Set(internal).size})`);
+    // HTML SSR atual, com fallback explícito para o shell histórico.
+    // O mínimo de três destinos distintos permanece inalterado.
+    const internal = (structure.links as string[]).filter((destination) => known.has(destination));
+    if (internal.length < 3) fail(route.path, `links internos contextuais insuficientes (${internal.length})`);
 
     if (/\b1999\b/.test(html)) fail(route.path, "ano institucional 1999 presente no build final");
 
@@ -193,7 +216,7 @@ function checkCurated(distDir: string) {
 }
 
 const args = process.argv.slice(2);
-if (args[0] === "--curated") checkCurated(args[1] ?? "dist");
+if (args[0] === "--curated") await checkCurated(args[1] ?? "dist");
 else if (args[0] === "--ssr") {
   const base = process.env.SSR_BASE_URL;
   if (!base) throw new Error("[seo-check] SSR_BASE_URL ausente");
