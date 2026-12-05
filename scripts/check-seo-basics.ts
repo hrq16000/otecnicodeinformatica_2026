@@ -20,10 +20,10 @@
  *   - existir aggregateRating
  *   - aparecer o ano institucional 1999
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 // @ts-expect-error - harness SSR compartilhado sem tipos
-import { prepararSsr, abortarSeBloqueado, htmlDaRota } from "./lib/ssr-harness.mjs";
+import { prepararSsr, htmlDaRota, statusDaRota } from "./lib/ssr-harness.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (fonte única do sitemap indexável)
 import { CURATED_PATHS } from "./lib/curated-urls.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (fonte única de domínio do remix)
@@ -32,6 +32,9 @@ import { BASE_URL } from "./lib/site-env.mjs";
 import { inspectCuratedContent } from "./lib/curated-context-links.mjs";
 // @ts-expect-error - módulo .mjs sem tipos (entidades e identidade JSON-LD)
 import { jsonLdEntities, jsonLdTypes, sharedHomeLocalBusiness, isSharedLocalBusiness, breadcrumbDestinationPath, invalidKnownSchemaTypes } from "./lib/curated-jsonld.mjs";
+
+// @ts-expect-error - gate FAQ compartilhado sem tipos
+import { inspectFaqParity } from "./lib/faq-parity.mjs";
 
 // Sem VITE_SITE_DOMAIN o remix é fail-closed: URLs relativas, nunca domínio herdado.
 const SITE: string = BASE_URL;
@@ -81,8 +84,7 @@ async function checkCurated(distDir: string) {
     console.error("❌ [seo-check curated] manifesto curado vazio, duplicado ou sem Home");
     process.exit(1);
   }
-  await prepararSsr(paths, { dist: resolve(distDir) });
-  abortarSeBloqueado("seo-check curated");
+  const ssr = await prepararSsr(paths, { dist: resolve(distDir) });
   const routes = paths.map((path) => ({ path }));
   const seen = new Map<string, string>();
   const seenTitles = new Map<string, string>();
@@ -91,8 +93,17 @@ async function checkCurated(distDir: string) {
   const homeHtml = htmlDaRota("/") ?? "";
   const homeH1 = inspectCuratedContent(homeHtml).h1s[0] ?? "";
   const homeLocalBusiness = sharedHomeLocalBusiness(homeHtml, SITE);
+  const categories = ["H1", "Introdução", "Main", "Links contextuais", "Canonical", "Robots", "Breadcrumbs", "IDs", "Slots", "JSON-LD", "FAQ", "Metadados", "Status HTTP"] as const;
+  type Category = typeof categories[number];
   const failures: string[] = [];
-  const fail = (p: string, msg: string) => failures.push(`${p} → ${msg}`);
+  const rows = new Map(paths.map((path) => [path, {
+    path, http: statusDaRota(path) as number | null,
+    verified: false, links: 0, failures: [] as Array<{ category: Category; message: string }>,
+  }]));
+  const fail = (p: string, category: Category, message: string) => {
+    failures.push(`${p} → [${category}] ${message}`);
+    rows.get(p)!.failures.push({ category, message });
+  };
 
   // JSDOM já fecha cada Window; no Bun, coletar os DOMs descartados entre
   // lotes evita que uma auditoria completa cresça até o limite de memória.
@@ -100,124 +111,144 @@ async function checkCurated(distDir: string) {
   const runtime = globalThis as typeof globalThis & { Bun?: { gc: (sync: boolean) => void } };
   for (const [index, route] of routes.entries()) {
     if (index > 0 && index % 16 === 0) runtime.Bun?.gc(true);
+    const row = rows.get(route.path)!;
     const html = htmlDaRota(route.path);
-    if (!html) { fail(route.path, "HTML SSR não verificável"); continue; }
+    if (!html || row.http !== 200) {
+      fail(route.path, "Status HTTP", `HTML SSR não verificável (HTTP ${row.http ?? "desconhecido"})`);
+      continue;
+    }
+    row.verified = true;
 
     const structure = inspectCuratedContent(html, { pagePath: route.path });
-    if (!structure.hasContent || structure.mainCount !== 1) fail(route.path, "main/conteúdo estrutural ausente ou ambíguo");
-    for (const id of structure.duplicateIds) fail(route.path, `id HTML duplicado: ${id}`);
+    if (!structure.hasContent || structure.mainCount !== 1) fail(route.path, "Main", "main/conteúdo estrutural ausente ou ambíguo");
+    for (const id of structure.duplicateIds) fail(route.path, "IDs", `id HTML duplicado: ${id}`);
     const h1s = structure.h1s;
-    if (structure.visibleH1Count !== 1) fail(route.path, `esperado um H1 visível na página, encontrou ${structure.visibleH1Count}`);
+    if (structure.visibleH1Count !== 1) fail(route.path, "H1", `esperado um H1 visível na página, encontrou ${structure.visibleH1Count}`);
     if (h1s.length !== 1 || !h1s[0]) {
-      fail(route.path, `esperado exatamente 1 <h1> não vazio no conteúdo, encontrou ${h1s.length}`);
+      fail(route.path, "H1", `esperado exatamente 1 <h1> não vazio no conteúdo, encontrou ${h1s.length}`);
     }
     // Mesmo com H1 inválido, continuar a registrar os demais problemas.
     const h1 = h1s[0] ?? "";
     const intro = structure.intro;
 
     if (route.path !== "/") {
-      if (homeH1 && h1 === homeH1) fail(route.path, `usa o H1 fallback da homepage ("${homeH1}")`);
-      if (intro.includes(LEGACY_FALLBACK_INTRO)) fail(route.path, "usa o parágrafo fallback da homepage");
+      if (homeH1 && h1 === homeH1) fail(route.path, "H1", `usa o H1 fallback da homepage ("${homeH1}")`);
+      if (intro.includes(LEGACY_FALLBACK_INTRO)) fail(route.path, "Introdução", "usa o parágrafo fallback da homepage");
     }
-    if (!intro) fail(route.path, "sem primeiro parágrafo estático");
+    if (!intro) fail(route.path, "Introdução", "sem primeiro parágrafo estático");
 
     const { meta } = structure;
     const expected = `${SITE}${route.path === "/" ? "/" : route.path}`;
-    if (meta.canonicals.length !== 1) fail(route.path, `esperado exatamente 1 canonical no head, encontrou ${meta.canonicals.length}`);
-    if (meta.canonicals[0] !== expected) fail(route.path, `canonical "${meta.canonicals[0]}" != self "${expected}"`);
-    if (meta.robots.length !== 1 || !meta.robots[0]) fail(route.path, "esperado exatamente 1 meta robots explícito no head");
-    else if (/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(meta.robots[0])) fail(route.path, "rota curada marcada noindex");
+    if (meta.canonicals.length !== 1) fail(route.path, "Canonical", `esperado exatamente 1 canonical no head, encontrou ${meta.canonicals.length}`);
+    if (meta.canonicals[0] !== expected) fail(route.path, "Canonical", `canonical "${meta.canonicals[0]}" != self "${expected}"`);
+    if (meta.robots.length !== 1 || !meta.robots[0]) fail(route.path, "Robots", "esperado exatamente 1 meta robots explícito no head");
+    else if (/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(meta.robots[0])) fail(route.path, "Robots", "rota curada marcada noindex");
     for (const [label, values, limit, previous] of [
       ["title", meta.titles, 70, seenTitles],
       ["description", meta.descriptions, 170, seenDescriptions],
     ] as Array<[string, string[], number, Map<string, string>]>) {
       if (values.length !== 1 || !values[0]) {
-        fail(route.path, `esperado exatamente 1 ${label} não vazio no head`);
+        fail(route.path, "Metadados", `esperado exatamente 1 ${label} não vazio no head`);
         continue;
       }
       const value = values[0].replace(/\s+/g, " ").trim();
-      if (/^(lovable app|lovable generated project)$/i.test(value) || value.length > limit) fail(route.path, `${label} inválido ou longo (${value.length} chars)`);
+      if (/^(lovable app|lovable generated project)$/i.test(value) || value.length > limit) fail(route.path, "Metadados", `${label} inválido ou longo (${value.length} chars)`);
       const key = value.toLocaleLowerCase("pt-BR");
-      if (previous.has(key)) fail(route.path, `${label} duplicado com ${previous.get(key)}`);
+      if (previous.has(key)) fail(route.path, "Metadados", `${label} duplicado com ${previous.get(key)}`);
       else previous.set(key, route.path);
     }
-    if (meta.ogUrls.length !== 1 || meta.ogUrls[0] !== expected) fail(route.path, "og:url ausente, duplicado ou divergente do canonical");
+    if (meta.ogUrls.length !== 1 || meta.ogUrls[0] !== expected) fail(route.path, "Metadados", "og:url ausente, duplicado ou divergente do canonical");
 
     const scripts = [...html.matchAll(
       /<script([^>]*)type=["']application\/ld\+json["']([^>]*)>([\s\S]*?)<\/script>/gi,
     )].map((m) => ({ attrs: `${m[1]} ${m[2]}`, body: m[3].trim() })).filter((s) => s.body);
     const blocks = scripts.map((s) => s.body);
-    if (!blocks.length) fail(route.path, "sem JSON-LD estático");
+    if (!blocks.length) fail(route.path, "JSON-LD", "sem JSON-LD estático");
 
     // Governança de slots: chave estável única por HTML (data-schema-key).
     const slotCount = new Map<string, number>();
     for (const s of scripts) {
       const slot = s.attrs.match(/data-schema-key=["']([^"']+)["']/)?.[1];
-      if (!slot) { fail(route.path, "JSON-LD estático sem data-schema-key (slot)"); continue; }
+      if (!slot) { fail(route.path, "Slots", "JSON-LD estático sem data-schema-key (slot)"); continue; }
       slotCount.set(slot, (slotCount.get(slot) ?? 0) + 1);
     }
-    for (const [slot, n] of slotCount) if (n > 1) fail(route.path, `slot JSON-LD duplicado: ${slot} (${n}x)`);
+    for (const [slot, n] of slotCount) if (n > 1) fail(route.path, "Slots", `slot JSON-LD duplicado: ${slot} (${n}x)`);
 
     let hasBreadcrumb = route.path === "/";
     const idSeen = new Map<string, number>();
     const ID_REQUIRED = new Set(["BreadcrumbList", "Service", "WebPage", "AboutPage", "ContactPage", "LocalBusiness"]);
     for (const b of blocks) {
       let parsed: unknown;
-      try { parsed = JSON.parse(b); } catch (e) { fail(route.path, `JSON-LD inválido: ${(e as Error).message}`); continue; }
-      for (const type of invalidKnownSchemaTypes(parsed)) fail(route.path, `tipo Schema.org legado: ${type}`);
+      try { parsed = JSON.parse(b); } catch (e) { fail(route.path, "JSON-LD", `JSON-LD inválido: ${(e as Error).message}`); continue; }
+      for (const type of invalidKnownSchemaTypes(parsed)) fail(route.path, "JSON-LD", `tipo Schema.org legado: ${type}`);
       const { nodes, errors } = jsonLdEntities(parsed);
-      for (const error of errors) fail(route.path, error);
-      if (JSON.stringify(parsed).includes("aggregateRating")) fail(route.path, "aggregateRating proibido");
+      for (const error of errors) fail(route.path, "JSON-LD", error);
+      if (JSON.stringify(parsed).includes("aggregateRating")) fail(route.path, "JSON-LD", "aggregateRating proibido");
       for (const node of nodes as Array<Record<string, unknown>>) {
         const types: string[] = jsonLdTypes(node);
-        if (!types.length) fail(route.path, "JSON-LD sem @type válido");
+        if (!types.length) fail(route.path, "JSON-LD", "JSON-LD sem @type válido");
         const id = typeof node["@id"] === "string" ? (node["@id"] as string) : "";
         if (id) idSeen.set(id, (idSeen.get(id) ?? 0) + 1);
         if (types.some((t) => ID_REQUIRED.has(t))) {
-          if (!id) fail(route.path, `entidade ${types[0]} sem @id estável`);
-          else if (!id.startsWith(SITE) || !id.includes("#")) fail(route.path, `@id fora do padrão canônico: ${id}`);
+          if (!id) fail(route.path, "IDs", `entidade ${types[0]} sem @id estável`);
+          else if (!id.startsWith(SITE) || !id.includes("#")) fail(route.path, "IDs", `@id fora do padrão canônico: ${id}`);
           else if (!/#(organization|website)$/.test(id) && !id.startsWith(`${expected}#`) && !(route.path === "/" && id.startsWith(`${SITE}/#`)) && !isSharedLocalBusiness(node, SITE, homeLocalBusiness)) {
-            fail(route.path, `@id "${id}" não é coerente com o canonical "${expected}"`);
+            fail(route.path, "IDs", `@id "${id}" não é coerente com o canonical "${expected}"`);
           }
         }
         if (types.includes("BreadcrumbList")) {
           hasBreadcrumb = true;
           const items = node.itemListElement;
           if (!Array.isArray(items) || items.length === 0) {
-            fail(route.path, "BreadcrumbList sem itemListElement válido");
+            fail(route.path, "Breadcrumbs", "BreadcrumbList sem itemListElement válido");
             continue;
           }
           for (const [index, item] of items.entries()) {
             if (!item || typeof item !== "object") {
-              fail(route.path, "BreadcrumbList contém item inválido");
+              fail(route.path, "Breadcrumbs", "BreadcrumbList contém item inválido");
               continue;
             }
             if (!breadcrumbDestinationPath(item, SITE, known, route.path, index === items.length - 1)) {
               const url = typeof item.item === "string" ? item.item : JSON.stringify(item.item ?? null);
-              fail(route.path, `breadcrumb aponta para destino não canônico/fora do inventário: ${url}`);
+              fail(route.path, "Breadcrumbs", `breadcrumb aponta para destino não canônico/fora do inventário: ${url}`);
             }
           }
         }
       }
     }
-    if (!hasBreadcrumb) fail(route.path, "sem BreadcrumbList estático");
+    if (!hasBreadcrumb) fail(route.path, "Breadcrumbs", "sem BreadcrumbList estático");
     for (const [dupId, n] of idSeen) {
-      if (n > 1) fail(route.path, `@id duplicado entre entidades JSON-LD: ${dupId} (${n}x)`);
+      if (n > 1) fail(route.path, "IDs", `@id duplicado entre entidades JSON-LD: ${dupId} (${n}x)`);
     }
 
 
     // HTML SSR atual, com fallback explícito para o shell histórico.
     // O mínimo de três destinos distintos permanece inalterado.
     const internal = (structure.links as string[]).filter((destination) => known.has(destination));
-    if (internal.length < 3) fail(route.path, `links internos contextuais insuficientes (${internal.length})`);
+    row.links = internal.length;
+    for (const detail of inspectFaqParity(route.path, html).errors as string[]) fail(route.path, "FAQ", detail);
+    if (internal.length < 3) fail(route.path, "Links contextuais", `links internos contextuais insuficientes (${internal.length})`);
 
-    if (/\b1999\b/.test(html)) fail(route.path, "ano institucional 1999 presente no build final");
+    if (/\b1999\b/.test(html)) fail(route.path, "Metadados", "ano institucional 1999 presente no build final");
 
     const key = `${h1}||${intro}`;
-    if (seen.has(key)) fail(route.path, `H1 + introdução idênticos a ${seen.get(key)}`);
+    if (seen.has(key)) fail(route.path, "Introdução", `H1 + introdução idênticos a ${seen.get(key)}`);
     else seen.set(key, route.path);
   }
 
+  const matrix = {
+    total: routes.length,
+    verified: [...rows.values()].filter((row) => row.verified).length,
+    approved: [...rows.values()].filter((row) => row.verified && row.failures.length === 0).length,
+    ssr,
+    categories: Object.fromEntries(categories.map((category) => [
+      category, [...rows.values()].filter((row) => row.failures.some((f) => f.category === category)).length,
+    ])),
+    routes: [...rows.values()],
+  };
+  mkdirSync("reports", { recursive: true });
+  writeFileSync("reports/pipeline-seo-curated-matrix.json", `${JSON.stringify(matrix, null, 2)}\n`);
+  console.log(`[seo-check curated] MATRIX ${JSON.stringify({ total: matrix.total, verified: matrix.verified, approved: matrix.approved, categories: matrix.categories })}`);
   if (failures.length) {
     console.error(`\n❌ [seo-check curated] ${failures.length} falha(s) em ${routes.length} rotas curadas:`);
     for (const f of failures) console.error(`   • ${f}`);

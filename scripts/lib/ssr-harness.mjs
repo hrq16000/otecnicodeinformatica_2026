@@ -106,7 +106,7 @@ const ASSINATURA = assinaturaFonte();
 const limparRuidoDev = (html) => html.replace(/\sdata-tsd-source="[^"]*"/g, "");
 
 const fresco = (entrada) =>
-  Boolean(entrada) && entrada.status === 200 && entrada.assinatura === ASSINATURA && Date.now() - (entrada.renderizadoEm ?? 0) < TTL_MS;
+  Boolean(entrada) && entrada.status === 200 && Number.isInteger(entrada.bytes) && entrada.bytes > 0 && entrada.assinatura === ASSINATURA && Date.now() - (entrada.renderizadoEm ?? 0) < TTL_MS;
 
 async function descobrirBase() {
   if (estado.base !== null) return estado.base;
@@ -115,6 +115,7 @@ async function descobrirBase() {
     try {
       const res = await fetch(`${url}/`, {
         method: "GET",
+        redirect: "manual",
         headers: { "user-agent": "ssr-harness/1.0" },
         signal: AbortSignal.timeout(8000),
       });
@@ -132,6 +133,7 @@ async function descobrirBase() {
 
 async function renderizar(base, rota) {
   const res = await fetch(`${base}${rota}`, {
+    redirect: "manual",
     headers: { "user-agent": "ssr-harness/1.0" },
     signal: AbortSignal.timeout(20000),
   });
@@ -229,8 +231,16 @@ export function htmlDaRota(rota, dist = estado.dist) {
   const arquivo = arquivoDaRota(dist, r);
   if (!existsSync(arquivo)) return null;
   // HTML sem proveniência no manifesto é resquício do stack antigo: não confiável.
-  if (!entrada || entrada.status !== 200) return null;
-  return readFileSync(arquivo, "utf8");
+  if (!fresco(entrada)) return null;
+  const html = readFileSync(arquivo, "utf8");
+  return html.length === entrada.bytes && html.includes("</html>") ? html : null;
+}
+
+/** Status original da navegação, sem seguir redirecionamentos. */
+export function statusDaRota(rota) {
+  const entrada = estado.manifesto?.rotas?.[normalizar(rota)];
+  if (!entrada || entrada.assinatura !== ASSINATURA || Date.now() - (entrada.renderizadoEm ?? 0) >= TTL_MS) return null;
+  return entrada.status || null;
 }
 
 export function ssrBloqueado() {
