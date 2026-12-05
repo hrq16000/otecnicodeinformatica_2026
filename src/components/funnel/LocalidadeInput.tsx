@@ -43,6 +43,8 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
       if (manual) searchRef.current?.focus();
     }, [manual]);
 
+    useEffect(() => () => { cepRequest.current++; }, []);
+
     const closeManual = () => {
       setManual(false);
       triggerRef.current?.focus();
@@ -50,6 +52,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
 
     const selectLocalidade = (option: string) => {
       cepRequest.current++;
+      setCepStatus("idle");
       onChange(option);
       const context = catalogLocalidadeContext(LOCALIDADES, option);
       if (context) setGeoFromUser(context);
@@ -76,6 +79,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
       }
       setCepStatus("ok");
       onChange(cepToLocalidade(found));
+      setGeoFromUser({ city: found.city, neighborhood: found.neighborhood, region: found.region, source: "cep" });
     };
 
     return (

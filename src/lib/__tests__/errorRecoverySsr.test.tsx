@@ -1,7 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ErrorRecovery } from "@/components/ErrorRecovery";
-import { createJsonLdCollector, JsonLdCollectorContext, JsonLdSsrSink } from "@/lib/jsonLdSsr";
+import {
+  createJsonLdCollector,
+  JsonLdCollectorContext,
+  JsonLdSsrSink,
+} from "@/lib/jsonLdSsr";
 import { SCHEMA_SLOTS, useJsonLdSlot } from "@/lib/jsonLdSlots";
 
 function GlobalSchema() {
@@ -28,7 +32,9 @@ describe("recuperação de erros SSR", () => {
       expect(html).not.toContain("application/ld+json");
       expect(html).not.toContain('rel="canonical"');
       expect(html).toContain('name="robots" content="noindex, nofollow"');
-      expect(html).toContain('href="/contato"');
+      expect(html).toContain(
+        kind === "notFound" ? 'href="/contato"' : "OTI-ERR-LOAD",
+      );
     }
   });
 

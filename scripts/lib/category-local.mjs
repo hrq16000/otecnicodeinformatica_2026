@@ -1,3 +1,4 @@
+import { commercialConfig } from "./commercial-policy.mjs";
 import { WHATSAPP_NUMBER } from "./site-env.mjs";
 import { clamp, DESC_MAX, TITLE_MAX } from "./seo-meta.mjs";
 
@@ -10,8 +11,9 @@ import { clamp, DESC_MAX, TITLE_MAX } from "./seo-meta.mjs";
  * operação (faixas logísticas, preço mínimo, prazos e sintomas por categoria).
  */
 
-export const PRECO_MINIMO_REPARO = 300;
-export const PRECO_DIAGNOSTICO = 99.99;
+// Alias legado: a referência é o mínimo pré-aprovado da coleta, não o preço fechado do reparo.
+export const PRECO_MINIMO_REPARO = commercialConfig.collection.minimumValue;
+export const PRECO_DIAGNOSTICO = commercialConfig.diagnosis.priceValue;
 export const GARANTIA_DIAS = 90;
 
 export const CATEGORIES = [
@@ -87,34 +89,194 @@ export const CATEGORIES = [
 
 /** Faixas logísticas — espelha src/lib/logisticaColeta.ts. */
 export const FAIXAS = {
-  f1: { nome: "Faixa 1", raio: "até 8 km", taxa: "sem custo adicional de deslocamento", janelas: "segunda a sexta, sob agendamento", prazoColetaDias: 1 },
-  f2: { nome: "Faixa 2", raio: "de 8 a 15 km", taxa: "taxa reduzida informada no aceite", janelas: "terças e quintas", prazoColetaDias: 2 },
-  f3: { nome: "Faixa 3", raio: "de 15 a 30 km", taxa: "taxa por distância informada no aceite", janelas: "quartas, em janela única consolidada", prazoColetaDias: 3 },
+  f1: {
+    nome: "Faixa 1",
+    raio: "até 8 km",
+    taxa: "sem custo adicional de deslocamento",
+    janelas: "segunda a sexta, sob agendamento",
+    prazoColetaDias: 1,
+  },
+  f2: {
+    nome: "Faixa 2",
+    raio: "de 8 a 15 km",
+    taxa: "taxa reduzida informada no aceite",
+    janelas: "terças e quintas",
+    prazoColetaDias: 2,
+  },
+  f3: {
+    nome: "Faixa 3",
+    raio: "de 15 a 30 km",
+    taxa: "taxa por distância informada no aceite",
+    janelas: "quartas, em janela única consolidada",
+    prazoColetaDias: 3,
+  },
 };
 
 export const LOCAIS = [
-  { slug: "curitiba", nome: "Curitiba", kind: "cidade", uf: "PR", faixa: "f1", referencia: "Centro, Batel e Água Verde" },
-  { slug: "sao-jose-dos-pinhais", nome: "São José dos Pinhais", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Afonso Pena e Costeira" },
-  { slug: "araucaria", nome: "Araucária", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Fazenda Velha e Costeira" },
-  { slug: "pinhais", nome: "Pinhais", kind: "cidade", uf: "PR", faixa: "f2", referencia: "Centro, Weissópolis e Emiliano Perneta" },
-  { slug: "colombo", nome: "Colombo", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Guaraituba e Maracanã" },
-  { slug: "campo-largo", nome: "Campo Largo", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Jardim Itália e Ferraria" },
-  { slug: "almirante-tamandare", nome: "Almirante Tamandaré", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Tanguá e Cachoeira" },
-  { slug: "fazenda-rio-grande", nome: "Fazenda Rio Grande", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Eucaliptos e Nações" },
-  { slug: "piraquara", nome: "Piraquara", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Guarituba e Vila Macedo" },
-  { slug: "quatro-barras", nome: "Quatro Barras", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro, Jardim Menino Deus e Borda do Campo" },
-  { slug: "campo-magro", nome: "Campo Magro", kind: "cidade", uf: "PR", faixa: "f3", referencia: "Centro e Jardim Cecília" },
-  { slug: "batel", nome: "Batel", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f1", referencia: "Praça do Japão e Avenida do Batel" },
-  { slug: "centro", nome: "Centro", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f1", referencia: "Praça Osório e Rua XV de Novembro" },
-  { slug: "cic", nome: "CIC", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f2", referencia: "Cidade Industrial e Avenida Juscelino Kubitschek" },
-  { slug: "portao", nome: "Portão", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f1", referencia: "Avenida República Argentina e Parque do Portão" },
-  { slug: "santa-felicidade", nome: "Santa Felicidade", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f2", referencia: "Avenida Manoel Ribas e Bosque do Papa" },
-  { slug: "boqueirao", nome: "Boqueirão", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f2", referencia: "Avenida Marechal Floriano e Terminal do Boqueirão" },
-  { slug: "cajuru", nome: "Cajuru", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f2", referencia: "Avenida Prefeito Maurício Fruet e Terminal do Cajuru" },
-  { slug: "agua-verde", nome: "Água Verde", kind: "bairro", cidadeMae: "Curitiba", uf: "PR", faixa: "f1", referencia: "Avenida República Argentina e Parque da Barigui" },
+  {
+    slug: "curitiba",
+    nome: "Curitiba",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Centro, Batel e Água Verde",
+  },
+  {
+    slug: "sao-jose-dos-pinhais",
+    nome: "São José dos Pinhais",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Afonso Pena e Costeira",
+  },
+  {
+    slug: "araucaria",
+    nome: "Araucária",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Fazenda Velha e Costeira",
+  },
+  {
+    slug: "pinhais",
+    nome: "Pinhais",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Centro, Weissópolis e Emiliano Perneta",
+  },
+  {
+    slug: "colombo",
+    nome: "Colombo",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Guaraituba e Maracanã",
+  },
+  {
+    slug: "campo-largo",
+    nome: "Campo Largo",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Jardim Itália e Ferraria",
+  },
+  {
+    slug: "almirante-tamandare",
+    nome: "Almirante Tamandaré",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Tanguá e Cachoeira",
+  },
+  {
+    slug: "fazenda-rio-grande",
+    nome: "Fazenda Rio Grande",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Eucaliptos e Nações",
+  },
+  {
+    slug: "piraquara",
+    nome: "Piraquara",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Guarituba e Vila Macedo",
+  },
+  {
+    slug: "quatro-barras",
+    nome: "Quatro Barras",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro, Jardim Menino Deus e Borda do Campo",
+  },
+  {
+    slug: "campo-magro",
+    nome: "Campo Magro",
+    kind: "cidade",
+    uf: "PR",
+    faixa: "f3",
+    referencia: "Centro e Jardim Cecília",
+  },
+  {
+    slug: "batel",
+    nome: "Batel",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Praça do Japão e Avenida do Batel",
+  },
+  {
+    slug: "centro",
+    nome: "Centro",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Praça Osório e Rua XV de Novembro",
+  },
+  {
+    slug: "cic",
+    nome: "CIC",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Cidade Industrial e Avenida Juscelino Kubitschek",
+  },
+  {
+    slug: "portao",
+    nome: "Portão",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Avenida República Argentina e Parque do Portão",
+  },
+  {
+    slug: "santa-felicidade",
+    nome: "Santa Felicidade",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Avenida Manoel Ribas e Bosque do Papa",
+  },
+  {
+    slug: "boqueirao",
+    nome: "Boqueirão",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Avenida Marechal Floriano e Terminal do Boqueirão",
+  },
+  {
+    slug: "cajuru",
+    nome: "Cajuru",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f2",
+    referencia: "Avenida Prefeito Maurício Fruet e Terminal do Cajuru",
+  },
+  {
+    slug: "agua-verde",
+    nome: "Água Verde",
+    kind: "bairro",
+    cidadeMae: "Curitiba",
+    uf: "PR",
+    faixa: "f1",
+    referencia: "Avenida República Argentina e Parque da Barigui",
+  },
 ];
 
-export const findCategory = (slug) => CATEGORIES.find((c) => c.slug === slug || c.id === slug);
+export const findCategory = (slug) =>
+  CATEGORIES.find((c) => c.slug === slug || c.id === slug);
 export const findLocal = (slug) => LOCAIS.find((l) => l.slug === slug);
 
 export const cityLabel = (local) =>
@@ -143,15 +305,23 @@ export function categoryLocalMeta(cat, local) {
   const [s1] = sintomasDoLocal(cat, local);
   // Sufixo longo só quando cabe no limite de 70 chars do gate de meta.
   const base = `${cat.tituloCurto} em ${shortLabel(local)}`;
-  const title = `${base} | Coleta e Bancada`.length <= TITLE_MAX
-    ? `${base} | Coleta e Bancada`
-    : `${base} | Coleta`;
+  const title =
+    `${base} | Coleta e Bancada`.length <= TITLE_MAX
+      ? `${base} | Coleta e Bancada`
+      : `${base} | Coleta`;
   const description = clamp(
     `${cat.titlePrefix} em ${cityLabel(local)}/PR: coleta ${faixa.raio}, diagnóstico em bancada de ` +
-      `${s1} e reparo mínimo de R$ ${PRECO_MINIMO_REPARO},00 com ${GARANTIA_DIAS} dias de garantia.`,
+      `${s1} e coleta com mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}.`,
     DESC_MAX,
   );
-  return { path, url: path, title, description, cityLabel: cityLabel(local), faixa };
+  return {
+    path,
+    url: path,
+    title,
+    description,
+    cityLabel: cityLabel(local),
+    faixa,
+  };
 }
 
 export function categoryHubMeta(cat) {
@@ -160,7 +330,7 @@ export function categoryHubMeta(cat) {
     title: `${cat.tituloCurto} em Curitiba e Região | Coleta e Bancada`,
     description: clamp(
       `${cat.titlePrefix} para Curitiba e Região Metropolitana: coleta até 30 km, avaliação de ` +
-        `${cat.bancada} em bancada e reparo mínimo de R$ ${PRECO_MINIMO_REPARO},00 com ${GARANTIA_DIAS} dias de garantia.`,
+        `${cat.bancada} em bancada e coleta com mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}.`,
       DESC_MAX,
     ),
   };
@@ -177,23 +347,23 @@ export function localizedFaqs(cat, local) {
   return [
     {
       q: `Vocês fazem ${cat.titlePrefix.toLowerCase()} em ${label}?`,
-      a: `Sim. ${label} está dentro da nossa área de coleta (${faixa.raio}, ${faixa.nome}). Buscamos o equipamento no endereço, avaliamos em bancada e devolvemos no mesmo endereço após a autorização do serviço.`,
+      a: `A coleta em ${label} depende da confirmação de cobertura, agenda e deslocamento (${faixa.raio}, ${faixa.nome}). Após aceite, o equipamento é avaliado em bancada e a devolução é combinada.`,
     },
     {
       q: `Como funciona a coleta em ${label}?`,
-      a: `A coleta em ${label} é agendada em ${faixa.janelas}, com ${faixa.taxa}. O prazo entre o aceite e a retirada é de ${faixa.prazoColetaDias} dia(s) útil(eis), e a região de referência para o roteiro é ${local.referencia}.`,
+      a: `A coleta em ${label} é agendada conforme cobertura, distância e disponibilidade. A região de referência para o roteiro é ${local.referencia}; o horário e os custos são confirmados antes do aceite.`,
     },
     {
       q: `Quanto custa o ${cat.titlePrefix.toLowerCase()} em ${label}?`,
-      a: `O reparo mínimo é R$ ${PRECO_MINIMO_REPARO},00, já com o diagnóstico incluso. Se você não autorizar o serviço após o laudo, paga apenas R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")} referentes ao diagnóstico. Nenhuma execução acontece sem autorização por escrito.`,
+      a: `${commercialConfig.policies.coleta} ${commercialConfig.collection.cancellationRule} O reparo depende de avaliação e aprovação por escrito.`,
     },
     {
       q: `Qual o prazo do serviço para quem é de ${label}?`,
-      a: `O prazo de bancada para ${cat.nome.toLowerCase()} é de ${cat.prazoEntrega}, contado a partir da autorização. Peças sob encomenda podem alongar esse prazo, e avisamos por WhatsApp antes de qualquer alteração.`,
+      a: `Para ${cat.nome.toLowerCase()}, o prazo é informado após avaliação, conforme a peça e a complexidade. Qualquer mudança é comunicada antes da execução.`,
     },
     {
       q: `Atendem ${s1} e ${s2} em ${label}?`,
-      a: `Sim. ${s1} e ${s2} estão entre os chamados mais frequentes que recebemos de ${label}. A avaliação envolve ${cat.bancada}, e o laudo informa se o reparo compensa antes de qualquer gasto com peça.`,
+      a: `Avaliamos casos de ${s1} e ${s2} em ${label} conforme compatibilidade e disponibilidade. A avaliação envolve ${cat.bancada}, e o laudo informa se o reparo compensa antes de qualquer gasto com peça.`,
     },
   ];
 }
@@ -204,28 +374,19 @@ export function offerFor(cat, local, site) {
   return {
     "@type": "Offer",
     name: `${cat.titlePrefix} em ${cityLabel(local)}`,
+    description: commercialConfig.policies.coleta,
     priceCurrency: "BRL",
-    price: String(PRECO_MINIMO_REPARO),
     url,
-    availability: "https://schema.org/InStock",
-    areaServed: { "@type": local.kind === "bairro" ? "Place" : "City", name: cityLabel(local) },
-    priceSpecification: [
-      {
-        "@type": "PriceSpecification",
-        name: "Reparo mínimo com diagnóstico incluso",
-        priceCurrency: "BRL",
-        minPrice: String(PRECO_MINIMO_REPARO),
-        price: String(PRECO_MINIMO_REPARO),
-        valueAddedTaxIncluded: true,
-      },
-      {
-        "@type": "PriceSpecification",
-        name: "Diagnóstico em bancada (caso o serviço não seja autorizado)",
-        priceCurrency: "BRL",
-        price: PRECO_DIAGNOSTICO.toFixed(2),
-        valueAddedTaxIncluded: true,
-      },
-    ],
+    areaServed: {
+      "@type": local.kind === "bairro" ? "Place" : "City",
+      name: cityLabel(local),
+    },
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      name: "Mínimo pré-aprovado da modalidade de coleta e entrega",
+      priceCurrency: commercialConfig.currency,
+      minPrice: String(commercialConfig.collection.minimumValue),
+    },
   };
 }
 
@@ -270,8 +431,18 @@ export function categoryLocalJsonLd(cat, local, site) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Início", item: `${site}/` },
-          { "@type": "ListItem", position: 2, name: cat.titlePrefix, item: `${site}/${cat.slug}-curitiba` },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Início",
+            item: `${site}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: cat.titlePrefix,
+            item: `${site}/${cat.slug}-curitiba`,
+          },
           { "@type": "ListItem", position: 3, name: label, item: url },
         ],
       },
@@ -304,7 +475,10 @@ export function categoryLocalStaticBody(cat, local) {
   const faqs = localizedFaqs(cat, local);
   const outros = LOCAIS.filter((l) => l.slug !== local.slug)
     .slice(0, 6)
-    .map((l) => `<li style="margin:4px 0"><a href="/${cat.slug}/${l.slug}" style="color:#7fd4ec">${esc(cat.tituloCurto)} em ${esc(cityLabel(l))}</a></li>`)
+    .map(
+      (l) =>
+        `<li style="margin:4px 0"><a href="/${cat.slug}/${l.slug}" style="color:#7fd4ec">${esc(cat.tituloCurto)} em ${esc(cityLabel(l))}</a></li>`,
+    )
     .join("");
   const faqHtml = faqs
     .map(
@@ -324,8 +498,8 @@ export function categoryLocalStaticBody(cat, local) {
           <p style="margin:0 0 14px;font-size:1rem;opacity:.95">${esc(meta.description)}</p>
           ${coberturaStaticHtml(cat, local)}
           <h2 style="font-size:1.1rem;margin:20px 0 6px">Coleta e entrega em ${esc(label)}</h2>
-          <p style="margin:0 0 8px;font-size:.95rem;opacity:.94">${esc(label)} está na ${esc(faixa.nome)} (${esc(faixa.raio)}), com ${esc(faixa.taxa)}. As janelas são ${esc(faixa.janelas)} e a retirada acontece em até ${faixa.prazoColetaDias} dia(s) útil(eis) após o aceite. Referência de roteiro: ${esc(local.referencia)}.</p>
-          <p style="margin:0 0 8px;font-size:.95rem;opacity:.94">Reparo mínimo de R$ ${PRECO_MINIMO_REPARO},00 com diagnóstico incluso. Sem autorização do serviço, o valor cobrado é apenas o diagnóstico de R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")}. Garantia de ${GARANTIA_DIAS} dias sobre o serviço executado.</p>
+          <p style="margin:0 0 8px;font-size:.95rem;opacity:.94">Coleta em ${esc(label)} sujeita a confirmação de cobertura, agenda e deslocamento (${esc(faixa.nome)}, ${esc(faixa.raio)}). Referência de roteiro: ${esc(local.referencia)}.</p>
+          <p style="margin:0 0 8px;font-size:.95rem;opacity:.94">${esc(commercialConfig.policies.coleta)} ${esc(commercialConfig.collection.cancellationRule)} ${esc(commercialConfig.policies.garantia)}</p>
           <p style="margin:0 0 14px"><a href="/contato?origem=${esc(cat.slug)}-${esc(local.slug)}" data-cta-location="${esc(cat.slug)}_${esc(local.slug)}_static" style="color:#7fd4ec;font-weight:600">Agendar coleta em ${esc(label)} (triagem antes do WhatsApp)</a></p>
           <h2 style="font-size:1.1rem;margin:20px 0 6px">Sintomas atendidos</h2>
           <ul style="margin:0 0 8px;padding-left:20px">${sintomas}</ul>
@@ -406,11 +580,19 @@ export function coberturaLista() {
 export function serviceAreaSchema(local) {
   const [lat, lng] = geoDe(local);
   const faixa = faixaDe(local);
-  const raioKm = faixa.raio.includes("30") ? 30000 : faixa.raio.includes("15") ? 15000 : 8000;
+  const raioKm = faixa.raio.includes("30")
+    ? 30000
+    : faixa.raio.includes("15")
+      ? 15000
+      : 8000;
   return {
     "@type": "GeoCircle",
     name: `Área de coleta — ${faixa.nome} (${faixa.raio})`,
-    geoMidpoint: { "@type": "GeoCoordinates", latitude: String(lat), longitude: String(lng) },
+    geoMidpoint: {
+      "@type": "GeoCoordinates",
+      latitude: String(lat),
+      longitude: String(lng),
+    },
     geoRadius: String(raioKm),
   };
 }
@@ -436,25 +618,23 @@ export function localBusinessNode(cat, local, site) {
       addressRegion: "PR",
       addressCountry: "BR",
     },
-    geo: { "@type": "GeoCoordinates", latitude: String(lat), longitude: String(lng) },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: String(lat),
+      longitude: String(lng),
+    },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
     areaServed: [
       ...cidades.map((c) => ({ "@type": "City", name: c.nome })),
-      ...bairros.map((b) => ({ "@type": "Place", name: `${b.nome}, ${b.cidadeMae}` })),
+      ...bairros.map((b) => ({
+        "@type": "Place",
+        name: `${b.nome}, ${b.cidadeMae}`,
+      })),
     ],
     serviceArea: serviceAreaSchema(local),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "18:00",
-      },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "13:00" },
-    ],
     priceRange: `R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")}+`,
     currenciesAccepted: "BRL",
-    paymentAccepted: "PIX, Cartão de Crédito, Cartão de Débito, Dinheiro, Transferência Bancária",
+    paymentAccepted: commercialConfig.paymentMethods.join(", "),
   };
 }
 

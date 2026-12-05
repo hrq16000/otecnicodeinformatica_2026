@@ -1,3 +1,4 @@
+import { commercialConfig } from "@/lib/config/commercial";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { Header } from "@/components/Header";
@@ -33,19 +34,19 @@ const beneficios = [
     icon: Wifi,
     title: "Atendimento 100% online",
     description:
-      "Arrume seu PC de qualquer lugar do Brasil pelo WhatsApp + acesso remoto seguro (AnyDesk/TeamViewer).",
+      "Consulte suporte remoto para PC no Brasil, mediante compatibilidade técnica e disponibilidade.",
   },
   {
     icon: Zap,
-    title: "Diagnóstico em minutos",
+    title: "Diagnóstico conforme o caso",
     description:
-      "Identificamos o problema rapidamente — formatação, vírus, lentidão, drivers, tela azul, Wi-Fi e mais.",
+      "Avaliamos a compatibilidade do sintoma com suporte remoto, sem prometer resolução ou prazo.",
   },
   {
     icon: ShieldCheck,
     title: "Garantia + transparência",
     description:
-      "Valor antes de qualquer cobrança. Pagamento só após o problema ser resolvido. PIX, cartão ou boleto.",
+      "Condições por modalidade e horário, com valor aprovado antes do atendimento.",
   },
   {
     icon: Wrench,
@@ -86,15 +87,15 @@ const comoFunciona = [
   },
   {
     n: "4",
-    titulo: "Resolveu? Só então paga",
-    desc: "PIX, cartão ou boleto. Garantia em todo serviço executado.",
+    titulo: "Conclusão e pagamento",
+    desc: "Pagamento de acordo com as condições aprovadas e garantia conforme o serviço executado.",
   },
 ];
 
 const faqs = [
   {
     q: "Vocês atendem em todo o Brasil?",
-    a: "Sim. O atendimento remoto via WhatsApp + AnyDesk/TeamViewer funciona em qualquer cidade do Brasil — basta ter internet. Para visita presencial atendemos Curitiba e Região Metropolitana.",
+    a: "O suporte remoto pode atender casos compatíveis em todo o Brasil, conforme agenda. A operação presencial própria atende Curitiba e Região Metropolitana; em outras localidades, consulte possíveis parceiros, sem garantia de disponibilidade.",
   },
   {
     q: "É seguro deixar o técnico acessar meu PC?",
@@ -102,15 +103,15 @@ const faqs = [
   },
   {
     q: "Quanto custa arrumar o PC online?",
-    a: "Damos atendimento sem compromisso antes de iniciar. Serviços simples (configuração, instalação de driver, dicas) muitas vezes saem mais baratos que uma visita técnica. Você só paga se aprovar.",
+    a: commercialConfig.remoteSupport.billingRule,
   },
   {
     q: "Como faço o pagamento?",
-    a: "PIX, cartão de crédito ou boleto. Pagamento só após o problema ser resolvido.",
+    a: commercialConfig.policies.pagamentos,
   },
   {
     q: "Tem garantia?",
-    a: "Sim. Todo serviço executado tem garantia. Se o mesmo problema voltar, refazemos sem custo.",
+    a: commercialConfig.policies.garantia,
   },
 ];
 
@@ -131,13 +132,7 @@ const ArrumarPC = () => {
     },
     areaServed: { "@type": "Country", name: "Brasil" },
     description:
-      "Atendimento remoto para arrumar PC e notebook em todo o Brasil: formatação, remoção de vírus, lentidão, tela azul, Wi-Fi, drivers, recuperação de arquivos.",
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "BRL",
-      availability: "https://schema.org/InStock",
-      url: `${SITE_BASE_URL}/arrumar-pc`,
-    },
+      "Suporte remoto para casos compatíveis de PC e notebook no Brasil, sujeito a avaliação técnica e disponibilidade.",
   };
 
   const faqSchema = {
@@ -154,7 +149,7 @@ const ArrumarPC = () => {
     <div className="min-h-screen bg-background">
       <PageSEO
         title="Arrumar PC online | Técnico de informática no Brasil"
-        description="Arrume seu PC ou notebook de qualquer lugar do Brasil via WhatsApp + acesso remoto. Formatação, vírus, lentidão, tela azul, Wi-Fi. atendimento sem compromisso, paga só se resolver."
+        description="Consulte suporte remoto para PC e notebook no Brasil: software, vírus, lentidão, tela azul e Wi-Fi, conforme compatibilidade e agenda."
         path="/arrumar-pc"
         // Cluster nacional (L6): fora da estratégia local Curitiba/RMC desta rodada.
         noindex
@@ -175,14 +170,14 @@ const ArrumarPC = () => {
       <main>
         <PageHero
           title="Arrumar PC online — em qualquer lugar do Brasil"
-          subtitle="Técnico de informática de verdade pelo WhatsApp + acesso remoto seguro. Diagnóstico grátis, paga só se resolver. Sem robô, sem call center."
+          subtitle="Suporte remoto autorizado para casos compatíveis. Condições por horário e modalidade, com aprovação antes de começar."
           ctaText="Chamar Técnico no WhatsApp"
         />
 
         <BenefitsGrid
           benefits={beneficios}
           title="Por que arrumar seu PC com a gente"
-          subtitle="Atendimento direto com o técnico, valor transparente e garantia em todo serviço."
+          subtitle="Atendimento conforme disponibilidade, com valor previamente aprovado e garantia conforme o serviço executado."
         />
 
         {/* PROBLEMAS QUE RESOLVEMOS */}
@@ -261,7 +256,7 @@ const ArrumarPC = () => {
                 <CreditCard className="h-4 w-4 text-accent" /> PIX, cartão e boleto
               </span>
               <span className="inline-flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-accent" /> Brasil inteiro
+                <MapPin className="h-4 w-4 text-accent" /> Remoto no Brasil, sob consulta
               </span>
             </div>
           </div>

@@ -33,6 +33,7 @@ const frozenHomeMetadata = JSON.parse(
 const BASE_ROUTES = [
   frozenHomeMetadata.lp4,
   frozenHomeMetadata.lp5,
+  frozenHomeMetadata.lp6,
   frozenHomeMetadata.lp7,
   {
     path: "/",
@@ -91,7 +92,7 @@ const BASE_ROUTES = [
     path: "/servicos/formatacao",
     title: "Formatação de PC e Notebook em Curitiba | Windows",
     description:
-      "Formatação de PC e notebook em Curitiba com backup, Windows original, drivers e programas essenciais. Diagnóstico a partir de R$ 99,99. Atendimento via WhatsApp.",
+      "Formatação de PC e notebook em Curitiba com backup, Windows original, drivers e programas essenciais. Diagnóstico conforme modalidade aprovada. Atendimento via WhatsApp.",
   },
   {
     path: "/servicos/manutencao-de-notebook",
@@ -454,13 +455,12 @@ const BASE_ROUTES = [
   {
     path: "/precos-e-politicas",
     title: "Preços e Políticas | O Técnico de Informática",
-    description:
-      "Preços e políticas do atendimento de informática em Curitiba: mão de obra a partir de R$ 99,99, valor após avaliação e regras claras sobre peças, prazos e dados.",
+    description: `Preços de informática em Curitiba: atendimento normal a partir de ${commercialConfig.attendanceRates.normal.priceLabel} por até ${commercialConfig.attendanceRates.normal.unitMinutes} min, das ${commercialConfig.attendanceRates.normal.windowLabel}; demais horários sob condições específicas.`,
     blocos: [
       {
         titulo: "Como o valor do atendimento é definido",
         paragrafos: [
-          `O suporte remoto custa ${commercialConfig.remoteSupport.priceLabel} e só é cobrado quando o problema compatível é resolvido em até ${commercialConfig.remoteSupport.maxResolutionMinutes} minutos; se não resolver, a sessão termina sem cobrança. A visita técnica presencial custa ${commercialConfig.presentialVisit.priceLabel} por ${commercialConfig.presentialVisit.timeLabel} no endereço, sem promessa de solução universal. Coleta e entrega seguem mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}. Peças, componentes, licenças, deslocamento excedente e serviços adicionais são informados e aprovados antes da execução.`,
+          `Normal: ${commercialConfig.remoteSupport.billingRule} ${commercialConfig.presentialVisit.billingRule} Coleta e entrega seguem mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}. ${commercialConfig.pricingDisclaimer}`,
           "Quatro fatores pesam no resultado: a causa real confirmada no diagnóstico, o modelo e o estado do equipamento, a necessidade de bancada e ferramenta específica, e a disponibilidade de peça compatível. Um mesmo sintoma — o computador que não liga, por exemplo — pode terminar em uma verificação simples de alimentação ou em um reparo de placa, e cobrar o mesmo pelos dois seria injusto com quem tem o caso mais leve.",
           "Peças, componentes, licenças e materiais são sempre tratados à parte da mão de obra e só são adquiridos após a sua autorização. Nada além do que foi combinado é executado sem aprovação. Se o caminho técnico mudar durante o serviço, você é avisado antes, não depois.",
         ],
@@ -508,10 +508,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/contato",
-    title:
-      "Contato | O Técnico de Informática | Atendimento a partir de R$ 99,99",
+    title: "Contato | O Técnico de Informática | Curitiba e RMC",
     description:
-      "Fale com técnico de informática em Curitiba pelo WhatsApp. Atendimento hoje para PC, notebook, vírus, formatação e SSD a partir de R$ 99,99.",
+      "Fale com técnico de informática em Curitiba pelo WhatsApp. Atendimento para PC, notebook, vírus, formatação e SSD conforme triagem, orçamento e disponibilidade.",
   },
   {
     path: "/tecnico-informatica-curitiba",
@@ -558,20 +557,17 @@ const BASE_ROUTES = [
   {
     path: "/bairros/cic",
     title: "Técnico de Informática no CIC (Curitiba) | Notebook e PC",
-    description:
-      "Técnico de informática no CIC, Curitiba: conserto de notebook, manutenção de computador, formatação e suporte para empresas. Diagnóstico a partir de R$ 99,99.",
+    description: `Técnico de informática no CIC, Curitiba: conserto de notebook, manutenção de computador, formatação e suporte para empresas. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}.`,
   },
   {
     path: "/bairros/batel",
     title: "Técnico de Informática no Batel (Curitiba) | Notebook e PC",
-    description:
-      "Técnico de informática no Batel, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de R$ 99,99. Via WhatsApp.",
+    description: `Técnico de informática no Batel, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}. Via WhatsApp.`,
   },
   {
     path: "/bairros/agua-verde",
     title: "Técnico de Informática no Água Verde | Notebook e PC",
-    description:
-      "Técnico de informática no Água Verde, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de R$ 99,99.",
+    description: `Técnico de informática no Água Verde, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}.`,
   },
   {
     path: "/bairros/centro",
@@ -802,9 +798,9 @@ const BASE_ROUTES = [
       {
         titulo: "Valores, taxa mínima e regra da estimativa",
         paragrafos: [
-          "A coleta e entrega está inclusa no valor do reparo quando o serviço é aprovado. A taxa mínima pré-aprovada dessa modalidade é de R$ 299,99, e ela existe porque envolve deslocamento em duas pontas, transporte com responsabilidade sobre o equipamento e ocupação de bancada.",
+          `A coleta e entrega está inclusa no mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}, que envolve deslocamento em duas pontas, transporte com responsabilidade e ocupação de bancada. Não é preço fechado do reparo.`,
           "Estimativa gratuita somente via WhatsApp: pelo relato do sintoma conseguimos indicar o cenário provável e a faixa de trabalho, mas valor preciso só existe com compromisso, depois que o equipamento é aberto e testado. Preferimos dizer isso antes a inventar um número por telefone e corrigir depois.",
-          "Se você desistir após o diagnóstico, paga apenas o valor do diagnóstico, R$ 99,99, e agendamos a devolução do equipamento no mesmo estado em que foi recebido, com os acessórios registrados na coleta. As regras completas de pagamento e emissão de nota fiscal estão descritas na página de preços e políticas.",
+          `O cancelamento segue a condição da coleta: ${commercialConfig.collection.cancellationRule} Qualquer cobrança e devolução seguem as condições aprovadas; os acessórios são conferidos na entrega.`,
         ],
       },
       {
@@ -836,8 +832,7 @@ const BASE_ROUTES = [
       },
       {
         pergunta: "Como funciona o agendamento?",
-        resposta:
-          "Fazemos uma triagem pelo WhatsApp antes de agendar. Na coleta, identificamos o equipamento e registramos os acessórios recebidos. A taxa mínima pré-aprovada é de R$ 299,99.",
+        resposta: `Fazemos uma triagem pelo WhatsApp antes de agendar. Na coleta, identificamos o equipamento e registramos os acessórios recebidos. A taxa mínima pré-aprovada é de ${commercialConfig.collection.minimumLabel}.`,
       },
       {
         pergunta: "O reparo é executado direto?",
@@ -851,8 +846,7 @@ const BASE_ROUTES = [
       },
       {
         pergunta: "E se eu desistir após o diagnóstico?",
-        resposta:
-          "Você paga apenas o valor do diagnóstico (R$ 99,99) e agendamos a devolução do equipamento.",
+        resposta: `Aplicam-se as condições da coleta: ${commercialConfig.collection.cancellationRule} A cobrança e a devolução seguem o contrato aprovado.`,
       },
     ],
   },
@@ -861,19 +855,19 @@ const BASE_ROUTES = [
     path: "/diagnostico-360",
     title: "OTI Diagnóstico 360° | Laudo técnico para computadores",
     description:
-      "OTI Diagnóstico 360°: crie laudos técnicos, importe evidências do coletor Windows R2, registre achados, orçamento e exporte PDF, HTML ou JSON.",
+      "OTI Diagnóstico 360°: crie laudos técnicos, importe evidências do coletor Windows R2.1, registre achados, orçamento e exporte PDF, HTML ou JSON.",
     h1: "OTI Diagnóstico 360°",
     blocos: [
       {
         titulo: "Da observação à decisão técnica",
         paragrafos: [
-          "Preencha o laudo com achados e conclusão do atendimento ou importe o JSON do coletor R2. O editor no navegador não consulta o hardware automaticamente; permite comparar relatórios, revisar o orçamento e exportar os resultados.",
+          "Preencha o laudo com achados e conclusão do atendimento ou importe o JSON do coletor R2.1. O editor no navegador não consulta o hardware automaticamente; permite comparar relatórios, revisar o orçamento e exportar os resultados.",
         ],
       },
       {
-        titulo: "Kit portátil R2 para homologação profissional",
+        titulo: "Kit portátil R2.1 para homologação profissional",
         paragrafos: [
-          "O coletor destina-se ao Windows 10/11 com PowerShell 5.1. A janela Windows, rotinas C# e hardware físico ainda não foram homologados. Não é um EXE assinado, não substitui avaliação técnica e não está integrado à ordem de serviço.",
+          "O coletor destina-se ao Windows 10/11 com PowerShell 5.1. A validação automatizada ocorre em Windows virtual; máquinas físicas e sensores exigem homologação de bancada. Não é um EXE assinado, não substitui avaliação técnica e não está integrado à ordem de serviço.",
         ],
       },
     ],
@@ -908,7 +902,7 @@ const BASE_ROUTES = [
       {
         titulo: "Região metropolitana",
         paragrafos: [
-          "Fora de Curitiba, o atendimento segue exatamente a mesma regra: triagem primeiro, modalidade definida pelo sintoma, valor aprovado antes da execução e garantia de 90 dias na mão de obra do serviço realizado. O suporte remoto é imediato em qualquer cidade da lista; o presencial depende de confirmação de agenda e deslocamento.",
+          "Fora de Curitiba, o atendimento segue exatamente a mesma regra: triagem primeiro, modalidade definida pelo sintoma, valor aprovado antes da execução e garantia de 90 dias na mão de obra do serviço realizado. O suporte remoto depende de compatibilidade e disponibilidade; o presencial depende de confirmação de agenda e deslocamento.",
           "Para empresas da região metropolitana, a combinação mais eficiente costuma ser suporte remoto no dia a dia com visitas programadas apenas para o que exige presença física, evitando deslocamento desnecessário e parada de operação.",
         ],
       },
@@ -916,7 +910,7 @@ const BASE_ROUTES = [
         titulo: "Como a modalidade é definida",
         paragrafos: [
           "Problemas de sistema, configuração, lentidão por software, e-mail e acesso a programas costumam ser resolvidos remotamente, sem deslocamento. Rede, Wi-Fi, cabeamento e vários equipamentos no mesmo local pedem atendimento presencial. Reparo de placa, tela, conector de energia, TV e monitor exige bancada, e nesse caso o equipamento é coletado, avaliado e devolvido.",
-          "O diagnóstico técnico parte de R$ 99,99 em toda a área atendida. Deslocamentos mais longos na região metropolitana podem alterar a janela de agenda e, em alguns casos, o valor do atendimento presencial — sempre informado e aprovado antes, nunca depois do serviço.",
+          `Quando aplicável, o diagnóstico técnico parte de ${commercialConfig.diagnosis.priceLabel}. Deslocamentos mais longos na região metropolitana podem alterar a janela de agenda e o valor do atendimento presencial, informado e aprovado antes do serviço.`,
         ],
       },
     ],

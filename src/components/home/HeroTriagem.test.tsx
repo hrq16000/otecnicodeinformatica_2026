@@ -21,6 +21,9 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/components/ConversationalEntry/canonicalAdapter", () => ({
   canonicalEntryAdapter: { analyze: mocks.analyze, continue: mocks.continue },
 }));
+vi.mock("./homeConversationAdapter", () => ({
+  analyzeHomeConversation: mocks.analyze,
+}));
 vi.mock("./homeLocality.functions", () => ({
   suggestHomeLocality: mocks.suggest,
 }));
@@ -30,7 +33,12 @@ beforeEach(() => {
     summary: "Classificação preliminar.",
     fields: [],
   });
-  mocks.continue.mockResolvedValue("requested");
+  mocks.continue.mockImplementation(async () => {
+    const funnel = document.createElement("div");
+    funnel.dataset.triage = "1";
+    document.body.appendChild(funnel);
+    return "requested";
+  });
   mocks.suggest.mockResolvedValue(null);
   // jsdom implements neither native method; browser behavior is exercised by the E2E.
   HTMLDialogElement.prototype.showModal = function () {
@@ -42,6 +50,9 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  document
+    .querySelectorAll('[data-triage="1"]')
+    .forEach((element) => element.remove());
   vi.clearAllMocks();
   sessionStorage.clear();
   vi.unstubAllGlobals();
@@ -66,13 +77,13 @@ describe("Home — compact conversational entry", () => {
       target: { value: "Meu notebook precisa de ajuda." },
     });
     fireEvent.click(
-      within(composer).getByRole("button", { name: "Não liga", exact: true }),
+      within(composer).getByRole("button", { name: "Não liga" }),
     );
     fireEvent.click(
-      within(composer).getByRole("button", { name: "Tela preta", exact: true }),
+      within(composer).getByRole("button", { name: "Tela preta" }),
     );
     fireEvent.click(
-      within(composer).getByRole("button", { name: "Não liga", exact: true }),
+      within(composer).getByRole("button", { name: "Não liga" }),
     );
     expect(input).toHaveValue(
       "Meu notebook precisa de ajuda. Meu computador não liga. Meu notebook liga, mas a tela fica preta.",
@@ -90,15 +101,12 @@ describe("Home — compact conversational entry", () => {
     fireEvent.click(
       within(dialog).getByRole("button", { name: "Enviar resposta" }),
     );
-    await within(dialog).findByText("Classificação preliminar.");
+    await waitFor(() => expect(mocks.continue).toHaveBeenCalledOnce());
     expect(mocks.analyze).toHaveBeenCalledTimes(2);
     expect(mocks.analyze.mock.calls[1][0].reply).toBe("Sim, uma luz azul.");
-    fireEvent.click(
-      within(dialog).getByRole("button", {
-        name: "Revisar e continuar atendimento",
-      }),
+    expect(mocks.continue.mock.calls[0][0].previous.summary).toBe(
+      "Classificação preliminar.",
     );
-    await waitFor(() => expect(mocks.continue).toHaveBeenCalledOnce());
     expect(dialog).not.toHaveAttribute("open");
   });
 

@@ -3,7 +3,10 @@ import { useParams } from "@/lib/router-compat";
 import { ServicoBairroTemplate } from "./ServicoBairroTemplate";
 import { buildServicoBairroData } from "@/lib/servicoBairroFactory";
 
-const ServicoCidadePage = lazy(() => import("./ServicoCidadePage"));
+// SSR resolve o módulo antes do sink de slots; cliente preserva code splitting.
+const ServicoCidadePage = import.meta.env.SSR
+  ? (await import("./ServicoCidadePage")).default
+  : lazy(() => import("./ServicoCidadePage"));
 
 /**
  * Rota dinâmica /servicos/:servico/:local.

@@ -125,13 +125,18 @@ const ALIASES: Record<string, OsStatusId> = {
   cancelado: "cancelada",
 };
 
-/** Normaliza qualquer rótulo salvo no banco para um estado conhecido. */
-export function normalizarStatusOs(valor: string | null | undefined): OsStatusInfo {
+/** Resolve only a known state; unknown historical events must not invent a transition. */
+export function knownOsStatus(valor: string | null | undefined): OsStatusInfo | undefined {
   const chave = (valor ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_");
   const direto = OS_STATUS.find((s) => s.id === chave);
   if (direto) return direto;
   const alias = ALIASES[chave] ?? ALIASES[chave.replace(/_/g, "")];
-  return OS_STATUS.find((s) => s.id === alias) ?? OS_STATUS[0]!;
+  return OS_STATUS.find((s) => s.id === alias);
+}
+
+/** Legacy display fallback, retained for callers that require a status object. */
+export function normalizarStatusOs(valor: string | null | undefined): OsStatusInfo {
+  return knownOsStatus(valor) ?? OS_STATUS[0]!;
 }
 
 /** Etapas na ordem do fluxo, marcando concluídas / atual / futuras. */

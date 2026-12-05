@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Star, MessageCircle, ShieldCheck, Truck, BadgeCheck, Clock } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { useAggregateRating } from "@/hooks/useAggregateRating";
 import { Button } from "@/components/ui/button";
 
@@ -147,20 +146,29 @@ export const ReviewsGrid = ({
     let cancelled = false;
     (async () => {
       setLoading(true);
-      let q = supabase
-        .from("reviews_public")
-        .select(
-          "id, author_name, author_photo_url, rating, comment, service_slug, city, neighborhood, review_date",
-        )
-        .order("review_date", { ascending: false })
-        .limit(limit);
-      if (filter.service) q = q.eq("service_slug", filter.service);
-      if (filter.city) q = q.eq("city", filter.city);
-      if (filter.neighborhood) q = q.eq("neighborhood", filter.neighborhood);
-      const { data } = await q;
-      if (!cancelled) {
-        setReviews((data as Review[]) ?? []);
-        setLoading(false);
+      try {
+        // Reviews are read only after hydration. Keep the SDK out of this
+        // component's SSR import graph, including B2B routes.
+        const { supabase } = await import("@/integrations/supabase/client");
+        if (cancelled) return;
+        let q = supabase
+          .from("reviews_public")
+          .select(
+            "id, author_name, author_photo_url, rating, comment, service_slug, city, neighborhood, review_date",
+          )
+          .order("review_date", { ascending: false })
+          .limit(limit);
+        if (filter.service) q = q.eq("service_slug", filter.service);
+        if (filter.city) q = q.eq("city", filter.city);
+        if (filter.neighborhood) q = q.eq("neighborhood", filter.neighborhood);
+
+        const { data, error } = await q;
+        if (error) throw error;
+        if (!cancelled) setReviews((data as Review[]) ?? []);
+      } catch {
+        if (!cancelled) setReviews([]);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
     return () => {

@@ -39,6 +39,8 @@ export function extractEmbeddedFaq(node: ReactNode): EmbeddedFaqItem[] {
   for (const child of children.slice(start + 1)) {
     if (!isValidElement(child)) continue;
     if (child.type === "h2") break;
+    // Créditos editoriais após a FAQ não integram a resposta da última pergunta.
+    if (child.type === "p" && /^Crédito da fotografia de referência:/i.test(textOf(child))) break;
     if (child.type === "h3") {
       flush();
       question = textOf(child);

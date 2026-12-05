@@ -15,6 +15,7 @@ export type MegaGrupo = {
 /** Navegação desktop progressiva: links nativos e painéis sem armadilha de foco. */
 export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
   const [aberto, setAberto] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const fecharTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -24,21 +25,16 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
   };
   const fechar = () => { cancelarFechamento(); setAberto(null); };
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setAberto((atual) => {
-        if (atual) triggerRefs.current[atual]?.focus();
-        return null;
-      });
-    };
+    setReady(true);
     const onPointer = (event: PointerEvent) => {
-      if (!wrapRef.current?.contains(event.target as Node)) setAberto(null);
+      if (!wrapRef.current?.contains(event.target as Node)) {
+        cancelarFechamento();
+        setAberto(null);
+      }
     };
-    document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
     return () => {
       cancelarFechamento();
-      document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
   }, []);
@@ -51,7 +47,17 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
       onMouseEnter={cancelarFechamento}
       onMouseLeave={() => {
         cancelarFechamento();
-        fecharTimer.current = setTimeout(() => setAberto(null), 140);
+        fecharTimer.current = setTimeout(() => {
+          fecharTimer.current = null;
+          if (!wrapRef.current?.contains(document.activeElement)) setAberto(null);
+        }, 140);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && aberto) {
+          event.preventDefault();
+          triggerRefs.current[aberto]?.focus();
+          fechar();
+        }
       }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) fechar();
@@ -74,10 +80,17 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
             <button
               ref={(node) => { triggerRefs.current[g.id] = node; }}
               type="button"
+              disabled={!ready}
               aria-expanded={ativo}
-              aria-controls={`oti-mega-${g.id}`}
+              aria-controls={ativo ? `oti-mega-${g.id}` : undefined}
               onClick={() => { cancelarFechamento(); setAberto(ativo ? null : g.id); }}
-              onMouseEnter={() => { if (aberto) setAberto(g.id); }}
+              onPointerEnter={(event) => {
+                if (!aberto || event.pointerType !== "mouse") return;
+                const panel = document.getElementById(`oti-mega-${aberto}`);
+                if (panel?.contains(document.activeElement)) return;
+                cancelarFechamento();
+                setAberto(g.id);
+              }}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${ativo ? "bg-accent/10 text-accent" : "text-foreground/85 hover:bg-accent/10 hover:text-accent"}`}
             >
               {g.icon && <g.icon className="h-4 w-4 text-accent" aria-hidden="true" />}
@@ -95,7 +108,7 @@ export const MegaMenu = ({ grupos }: { grupos: MegaGrupo[] }) => {
                         {col.links.map((l) => (
                           <li key={l.href}>
                             <a href={l.href} onClick={fechar}
-                              className="block rounded-lg px-2 py-2 text-sm font-medium text-foreground/85 transition-colors duration-150 hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none">
+                              className="flex min-h-11 flex-col justify-center rounded-lg px-2 py-2 text-sm font-medium text-foreground/85 transition-colors duration-150 hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none">
                               {l.label}
                               {l.hint && <span className="block text-xs font-normal text-muted-foreground">{l.hint}</span>}
                             </a>

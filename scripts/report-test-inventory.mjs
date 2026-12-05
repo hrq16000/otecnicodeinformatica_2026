@@ -18,10 +18,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 
 const ROOT = process.cwd();
+const AQUISICAO_MINIMA = {
+  "src/lib/funnelAnalytics.acquisition.test.ts": 4,
+  "src/lib/funnelAnalytics.determinismo.test.ts": 2,
+};
 const rel = (p) => relative(ROOT, p).replaceAll("\\", "/");
 
 function run(cmd, args) {
-  return execFileSync(cmd, args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  return execFileSync(cmd, args, {
+    cwd: ROOT,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
 }
 
 // ── Vitest ────────────────────────────────────────────────────────────────
@@ -29,11 +37,16 @@ function vitestInventory() {
   const out = run("npx", ["vitest", "list", "--json"]);
   const json = JSON.parse(out.slice(out.indexOf("[")));
   const porProjeto = new Map();
+  const aquisicao = Object.fromEntries(
+    Object.keys(AQUISICAO_MINIMA).map((p) => [p, 0]),
+  );
   const arquivos = new Set();
   for (const t of json) {
     const projeto = t.projectName || t.project || "unit";
     const arquivo = rel(resolve(ROOT, t.file ?? t.filepath ?? ""));
     arquivos.add(arquivo);
+    if (projeto === "unit" && Object.hasOwn(aquisicao, arquivo))
+      aquisicao[arquivo] += 1;
     const p = porProjeto.get(projeto) ?? { arquivos: new Set(), testes: 0 };
     p.arquivos.add(arquivo);
     p.testes += 1;
@@ -42,8 +55,12 @@ function vitestInventory() {
   return {
     arquivos: [...arquivos].sort(),
     testes: json.length,
+    aquisicao,
     projetos: Object.fromEntries(
-      [...porProjeto].map(([k, v]) => [k, { arquivos: v.arquivos.size, testes: v.testes }]),
+      [...porProjeto].map(([k, v]) => [
+        k,
+        { arquivos: v.arquivos.size, testes: v.testes },
+      ]),
     ),
   };
 }
@@ -71,8 +88,12 @@ function playwrightInventory() {
 const vitest = vitestInventory();
 const playwright = playwrightInventory();
 
-const vitestVazouE2e = vitest.arquivos.filter((f) => /^(e2e|playwright)\//.test(f));
-const playwrightVazouUnit = playwright.arquivos.filter((f) => !/^e2e\//.test(f));
+const vitestVazouE2e = vitest.arquivos.filter((f) =>
+  /^(e2e|playwright)\//.test(f),
+);
+const playwrightVazouUnit = playwright.arquivos.filter(
+  (f) => !/^e2e\//.test(f),
+);
 
 const relatorio = {
   geradoEm: new Date().toISOString(),
@@ -82,24 +103,52 @@ const relatorio = {
     vitestColetouPlaywright: vitestVazouE2e.length > 0,
     playwrightColetouUnit: playwrightVazouUnit.length > 0,
     suiteVazia: vitest.testes === 0 || playwright.testes === 0,
+    aquisicaoIncompleta: Object.entries(AQUISICAO_MINIMA).some(
+      ([arquivo, minimo]) => vitest.aquisicao[arquivo] < minimo,
+    ),
   },
 };
 
 mkdirSync("reports", { recursive: true });
-writeFileSync("reports/test-inventory.json", JSON.stringify(relatorio, null, 2) + "\n");
+writeFileSync(
+  "reports/test-inventory.json",
+  JSON.stringify(relatorio, null, 2) + "\n",
+);
 
-console.log(`Vitest      : ${vitest.arquivos.length} arquivos / ${vitest.testes} testes`);
+console.log(
+  `Vitest      : ${vitest.arquivos.length} arquivos / ${vitest.testes} testes`,
+);
 for (const [p, v] of Object.entries(vitest.projetos)) {
   console.log(`  [${p}] ${v.arquivos} arquivos / ${v.testes} testes`);
 }
-console.log(`Playwright  : ${playwright.arquivos.length} arquivos / ${playwright.testes} testes`);
+console.log(
+  `Playwright  : ${playwright.arquivos.length} arquivos / ${playwright.testes} testes`,
+);
+
+for (const [arquivo, minimo] of Object.entries(AQUISICAO_MINIMA)) {
+  console.log(
+    `  [unit] ${arquivo}: ${vitest.aquisicao[arquivo]}/${minimo} testes mínimos`,
+  );
+}
 
 const falhas = [];
-if (vitestVazouE2e.length) falhas.push(`Vitest coletou specs Playwright: ${vitestVazouE2e.join(", ")}`);
+for (const [arquivo, minimo] of Object.entries(AQUISICAO_MINIMA)) {
+  if (vitest.aquisicao[arquivo] < minimo) {
+    falhas.push(
+      `Regressão de aquisição/determinismo fora da suíte unit: ${arquivo} (${vitest.aquisicao[arquivo]}/${minimo})`,
+    );
+  }
+}
+if (vitestVazouE2e.length)
+  falhas.push(`Vitest coletou specs Playwright: ${vitestVazouE2e.join(", ")}`);
 if (playwrightVazouUnit.length)
-  falhas.push(`Playwright coletou testes fora de e2e/: ${playwrightVazouUnit.join(", ")}`);
-if (vitest.testes === 0) falhas.push("Vitest coletou ZERO testes (falso verde).");
-if (playwright.testes === 0) falhas.push("Playwright coletou ZERO testes (falso verde).");
+  falhas.push(
+    `Playwright coletou testes fora de e2e/: ${playwrightVazouUnit.join(", ")}`,
+  );
+if (vitest.testes === 0)
+  falhas.push("Vitest coletou ZERO testes (falso verde).");
+if (playwright.testes === 0)
+  falhas.push("Playwright coletou ZERO testes (falso verde).");
 
 if (falhas.length) {
   console.error("\nFAIL — isolamento de runners violado:");

@@ -1,0 +1,802 @@
+{
+  "code": "OTI-FILA-ZERO-F2-R6-20261205",
+  "base": "85a07397bb037228fbd04f8d9235fd226dd0b9b5",
+  "promotionRequiresF4": true,
+  "articles": [
+    {
+      "slug": "como-deixar-computador-mais-rapido",
+      "title": "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
+      "words": 529,
+      "status": "retido",
+      "hold": "A intenção ainda disputa com /blog/computador-lento-causas-solucoes e /blog/windows-11-lento-como-resolver. F4 deve confirmar owner distinto ou consolidar; não promover por volume.",
+      "owner": "Otimização reversível de PC funcional, distinta do diagnóstico de lentidão",
+      "sources": [
+        {
+          "title": "Microsoft — melhorar desempenho do PC",
+          "url": "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": ["melhorar desempenho do PC"]
+        },
+        {
+          "title": "Microsoft — configurar aplicativos de inicialização",
+          "url": "https://support.microsoft.com/pt-br/windows/experience/startup-boot/configure-startup-applications-in-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": ["configurar aplicativos de inicialização"]
+        },
+        {
+          "title": "Microsoft — liberar espaço em disco",
+          "url": "https://support.microsoft.com/pt-br/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": ["liberar espaço em disco"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "memoria-ram-insuficiente-sintomas",
+        "src": "/blog/memoria-ram-insuficiente-sintomas.jpg",
+        "alt": "Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook",
+        "attribution": "Foto: D-Kuru (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DDR_4_SO-DIMM_RAM_slot_PNr%C2%B00837.jpg",
+        "license": "CC BY-SA 4.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/computador-lento-causas-solucoes",
+        "/blog/memoria-ram-insuficiente-sintomas",
+        "/blog/como-fazer-upgrade-ssd-nvme",
+        "/servicos/upgrade-ssd-ram"
+      ],
+      "linksIn": [
+        "/blog/computador-lento-causas-solucoes",
+        "/blog/windows-11-lento-como-resolver"
+      ],
+      "changes": [
+        "Substitui atalhos genéricos e ferramentas de limpeza por experimento reversível, medição e limite de intervenção.",
+        "Separa otimização de sistema estável de falha física ou lentidão súbita."
+      ],
+      "originalDate": "2024-01-10",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 529,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "como-fazer-manutencao-impressora",
+      "title": "Manutenção de impressora jato de tinta e laser: o que pode verificar com segurança",
+      "words": 741,
+      "status": "proposto",
+      "hold": null,
+      "owner": "Manutenção física e qualidade de impressão; separada de instalação, comunicação e fila do Windows",
+      "sources": [
+        {
+          "title": "HP — problemas de qualidade e limpeza do cabeçote (Smart Tank)",
+          "url": "https://support.hp.com/us-en/document/ish_4513541-4038068-16",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "problemas de qualidade e limpeza do cabeçote (Smart Tank)"
+          ]
+        },
+        {
+          "title": "HP — atolamento de papel em impressoras laser",
+          "url": "https://support.hp.com/us-en/document/ish_11863900-11864026-16",
+          "verifiedAt": "2026-12-05",
+          "supports": ["atolamento de papel em impressoras laser"]
+        },
+        {
+          "title": "HP — impressora não imprime e recursos de diagnóstico",
+          "url": "https://support.hp.com/br-pt/document/ish_14746154-14746200-16?fallbackLocale=us-en&validated=true",
+          "verifiedAt": "2026-12-05",
+          "supports": ["impressora não imprime e recursos de diagnóstico"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "como-instalar-impressora-windows-passo-a-passo",
+        "src": "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
+        "alt": "Impressora jato de tinta doméstica sobre mesa, usada para instalação em rede",
+        "attribution": "Foto: Somebody in the WWW (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Epson-inkjet-printer.jpg",
+        "license": "CC BY-SA 3.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "/problemas/impressora-nao-imprime",
+        "/conserto-impressora-curitiba"
+      ],
+      "linksIn": [
+        "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "/problemas/impressora-nao-imprime",
+        "/conserto-impressora-curitiba"
+      ],
+      "changes": [
+        "Separa jato de tinta, laser, alimentação de papel, consumíveis e falha de comunicação; remove limpeza interna genérica.",
+        "Inclui teste interno, interpretação de padrões, risco térmico de fusor e contenção de toner."
+      ],
+      "originalDate": "2026-04-13",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 741,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "como-fazer-manutencao-nobreak",
+      "title": "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
+      "words": 592,
+      "status": "retido",
+      "hold": "Não há capa específica real licenciada comprovada no acervo para nobreak; fonte Schneider requer registro e validação de domínio pela F4. Conteúdo perigoso removido independentemente da aprovação.",
+      "owner": "Inspeção e decisão de encaminhamento de equipamento de alimentação ininterrupta",
+      "sources": [
+        {
+          "title": "APC/Schneider Electric — guia de segurança de UPS e baterias",
+          "url": "https://iportal.se.com/Contents/docs/UPS-ASTE-6Z8LFW_R0_EN.PDF",
+          "verifiedAt": "2026-12-05",
+          "supports": ["guia de segurança de UPS e baterias"]
+        },
+        {
+          "title": "APC/Schneider Electric — manual Smart-UPS, segurança da bateria",
+          "url": "https://download.se.com/files?p_Doc_Ref=SPD_SCON-7NBSEM_EN",
+          "verifiedAt": "2026-12-05",
+          "supports": ["manual Smart-UPS, segurança da bateria"]
+        }
+      ],
+      "cover": null,
+      "linksOut": [
+        "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "/blog/manutencao-preventiva-computador-guia"
+      ],
+      "linksIn": [
+        "/blog/organizacao-de-ti-para-pequenos-escritorios",
+        "/blog/manutencao-preventiva-computador-guia"
+      ],
+      "changes": [
+        "Remove abertura, calibração elétrica, medições em circuito energizado e intervenção em baterias sem qualificação.",
+        "Substitui por inspeção externa, leitura de status, autoteste documentado e encaminhamento."
+      ],
+      "originalDate": "2026-04-13",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 592,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": false,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "como-fazer-overclock-cpu-com-seguranca",
+      "title": "Overclock de CPU: compatibilidade, ganhos possíveis e riscos antes de alterar frequência",
+      "words": 723,
+      "status": "proposto",
+      "hold": null,
+      "owner": "Decisão fundamentada de alterar frequência da CPU; foco em risco e validação, não receita de voltagem",
+      "sources": [
+        {
+          "title": "Intel — requisitos de hardware para overclock",
+          "url": "https://www.intel.com/content/www/us/en/support/articles/000097808/processors/intel-core-processors.html",
+          "verifiedAt": "2026-12-05",
+          "supports": ["requisitos de hardware para overclock"]
+        },
+        {
+          "title": "Intel — princípios e procedimentos de overclock de processador desbloqueado",
+          "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-overclock.html",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "princípios e procedimentos de overclock de processador desbloqueado"
+          ]
+        },
+        {
+          "title": "Intel — efeitos de alteração de frequência ou tensão e garantia",
+          "url": "https://www.intel.com/content/www/us/en/support/articles/000094219/processors.html",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "efeitos de alteração de frequência ou tensão e garantia"
+          ]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "como-monitorar-temperatura-do-computador",
+        "src": "/blog/como-monitorar-temperatura-do-computador.jpg",
+        "alt": "Conjunto de ventoinha e dissipador de calor removido de um notebook",
+        "attribution": "Foto: Siarhei Besarab (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:ThinkPad_X220_CPU_cooling_system_(fan_and_heatsink_assembly).jpg",
+        "license": "CC BY-SA 4.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/como-monitorar-temperatura-do-computador",
+        "/blog/memoria-ram-insuficiente-sintomas",
+        "/blog/como-montar-pc-gamer-2026",
+        "/servicos/upgrade-ssd-ram"
+      ],
+      "linksIn": [
+        "/blog/como-monitorar-temperatura-do-computador",
+        "/blog/como-montar-pc-gamer-2026",
+        "/servicos/upgrade-ssd-ram"
+      ],
+      "changes": [
+        "Elimina parâmetros de tensão, multiplicadores e temperaturas universais, instrução de desativação de proteção e alegações de segurança absoluta.",
+        "Trata riscos de instabilidade, garantia, baseline, reversão e limitação pela carga real."
+      ],
+      "originalDate": "2026-04-20",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 723,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "como-imprimir-pdf-windows",
+      "title": "Como salvar ou imprimir em PDF no Windows sem impressora física",
+      "words": 335,
+      "status": "retido",
+      "hold": "Intenção estreita e não requer extensão artificial; sem capa própria comprovada. A F4 pode manter noindex.",
+      "owner": "Salvar documento em PDF; tarefa curta, diferente de instalação e reparo da impressora",
+      "sources": [
+        {
+          "title": "Microsoft — salvar ou converter em PDF no Office",
+          "url": "https://support.microsoft.com/pt-br/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps",
+          "verifiedAt": "2026-12-05",
+          "supports": ["salvar ou converter em PDF no Office"]
+        },
+        {
+          "title": "Microsoft — impressão no Edge",
+          "url": "https://support.microsoft.com/en-us/edge/print-in-microsoft-edge",
+          "verifiedAt": "2026-12-05",
+          "supports": ["impressão no Edge"]
+        },
+        {
+          "title": "Microsoft — KB5058411 (registro do problema histórico Print to PDF)",
+          "url": "https://support.microsoft.com/pt-br/servicing/os/windows-11/2025/05/may-13-2025-kb5058411-os-build-26100-4061",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "KB5058411 (registro do problema histórico Print to PDF)"
+          ]
+        }
+      ],
+      "cover": null,
+      "linksOut": ["/blog/como-instalar-impressora-windows-passo-a-passo"],
+      "linksIn": [
+        "/blog/como-instalar-impressora-windows-passo-a-passo",
+        "/blog"
+      ],
+      "changes": [
+        "Diferencia PDF por exportação e impressão; não promete combinar arquivos nem preservar acessibilidade no PDF impresso.",
+        "Inclui validação de margens, páginas, arquivos pessoais e recuperação de dispositivo virtual."
+      ],
+      "originalDate": "2026-04-29",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 335,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": false,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "como-instalar-windows-11-pc-antigo",
+      "title": "Windows 11 em PC antigo: como verificar compatibilidade antes de instalar",
+      "words": 741,
+      "status": "proposto",
+      "hold": null,
+      "owner": "Elegibilidade de computador antigo para migração suportada (não instalação do zero)",
+      "sources": [
+        {
+          "title": "Microsoft — requisitos do Windows 11",
+          "url": "https://support.microsoft.com/en-gb/windows/experience/compatibility/windows-11-system-requirements",
+          "verifiedAt": "2026-12-05",
+          "supports": ["requisitos do Windows 11"]
+        },
+        {
+          "title": "Microsoft — formas de instalar o Windows 11",
+          "url": "https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/ways-to-install-windows-11",
+          "verifiedAt": "2026-12-05",
+          "supports": ["formas de instalar o Windows 11"]
+        },
+        {
+          "title": "Microsoft — instalação em equipamentos incompatíveis",
+          "url": "https://support.microsoft.com/pt-br/windows/experience/compatibility/windows-11-on-devices-that-don-t-meet-minimum-system-requirements",
+          "verifiedAt": "2026-12-05",
+          "supports": ["instalação em equipamentos incompatíveis"]
+        },
+        {
+          "title": "Microsoft — fim do suporte ao Windows 10",
+          "url": "https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+          "verifiedAt": "2026-12-05",
+          "supports": ["fim do suporte ao Windows 10"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "como-instalar-windows-11-do-zero",
+        "src": "/blog/como-instalar-windows-11-do-zero.jpg",
+        "alt": "Pendrive com mídia de instalação conectado à lateral de um notebook sobre mesa clara",
+        "attribution": "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723",
+        "license": "CC BY 2.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/como-instalar-windows-11-do-zero",
+        "/blog/memoria-ram-insuficiente-sintomas",
+        "/servicos/formatacao"
+      ],
+      "linksIn": [
+        "/blog/windows-11-vale-a-pena-atualizar",
+        "/blog/como-instalar-windows-11-do-zero",
+        "/servicos/formatacao"
+      ],
+      "changes": [
+        "Remove orientação para contornar TPM/CPU/Secure Boot e instalar por ferramentas não oficiais.",
+        "Distingue configuração ausente de incompatibilidade real; compara atualização, substituição e ESU sem prometer disponibilidade.",
+        "Previne alteração de firmware e perda de dados."
+      ],
+      "originalDate": "2024-01-14",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 741,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "como-montar-pc-do-zero-guia-completo",
+      "title": "Como montar um PC do zero: sequência, compatibilidade e primeiro boot",
+      "words": 701,
+      "status": "proposto",
+      "hold": null,
+      "owner": "Execução física e validação inicial de montagem desktop; não seleção de peças gamer",
+      "sources": [
+        {
+          "title": "Intel — guia de montagem e componentes",
+          "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
+          "verifiedAt": "2026-12-05",
+          "supports": ["guia de montagem e componentes"]
+        },
+        {
+          "title": "Dell — segurança elétrica e descarga eletrostática",
+          "url": "https://www.dell.com/support/kbdoc/en-kz/000137973/safety-precautions-when-working-with-electrical-equipment",
+          "verifiedAt": "2026-12-05",
+          "supports": ["segurança elétrica e descarga eletrostática"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "license": "CC BY-SA 2.5",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/como-fazer-upgrade-ssd-nvme",
+        "/blog/como-diagnosticar-placa-mae-defeituosa",
+        "/servicos/montagem-de-pc"
+      ],
+      "linksIn": [
+        "/blog/como-montar-pc-gamer-2026",
+        "/blog/como-diagnosticar-placa-mae-defeituosa",
+        "/servicos/montagem-de-pc"
+      ],
+      "changes": [
+        "Reorganiza montagem física e primeiro POST por sequência documentada.",
+        "Insere critérios de compatibilidade, risco ESD e proíbe reutilização de cabos modulares incompatíveis; remove diagnóstico definitivo."
+      ],
+      "originalDate": "2026-04-08",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 701,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "como-montar-pc-gamer-2026",
+      "title": "Como planejar um PC gamer em 2026: escolha de componentes sem gargalo presumido",
+      "words": 727,
+      "status": "proposto",
+      "hold": null,
+      "owner": "Escolha e planejamento de configuração gamer por carga de trabalho, não montagem física",
+      "sources": [
+        {
+          "title": "Intel — como escolher processador para jogos",
+          "url": "https://www.intel.com/content/www/us/en/gaming/resources/gaming-cpu.html",
+          "verifiedAt": "2026-12-05",
+          "supports": ["como escolher processador para jogos"]
+        },
+        {
+          "title": "Intel — componentes e compatibilidade na montagem gamer",
+          "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
+          "verifiedAt": "2026-12-05",
+          "supports": ["componentes e compatibilidade na montagem gamer"]
+        },
+        {
+          "title": "Intel — critérios para computador gamer pré-montado",
+          "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-prebuilt-gaming-pc.html",
+          "verifiedAt": "2026-12-05",
+          "supports": ["critérios para computador gamer pré-montado"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "license": "CC BY-SA 2.5",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/como-fazer-upgrade-ssd-nvme",
+        "/blog/como-montar-pc-do-zero-guia-completo",
+        "/blog/como-monitorar-temperatura-do-computador",
+        "/servicos/montagem-de-pc"
+      ],
+      "linksIn": [
+        "/blog/como-montar-pc-do-zero-guia-completo",
+        "/blog/como-fazer-upgrade-ssd-nvme",
+        "/servicos/montagem-de-pc"
+      ],
+      "changes": [
+        "Substitui texto repetitivo por planejamento real baseado em jogo, monitor, fluidez, compatibilidade, energia e custo total.",
+        "Diferencia seleção de peças da execução física; sem benchmark, preço ou configuração universal inventados."
+      ],
+      "originalDate": "2026-04-20",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 727,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "title": "Como mudar papel de parede e tela de bloqueio no Windows 10 e 11",
+      "words": 321,
+      "status": "retido",
+      "hold": "Intenção estreita, sem capa própria comprovada e densidade inferior a 700. Mantido útil e conciso, sem expansão artificial.",
+      "owner": "Personalização visual nativa, tarefa curta",
+      "sources": [
+        {
+          "title": "Microsoft — alterar o plano de fundo",
+          "url": "https://support.microsoft.com/pt-br/windows/experience/personalization/change-the-desktop-background-in-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": ["alterar o plano de fundo"]
+        },
+        {
+          "title": "Microsoft — personalização da tela de bloqueio",
+          "url": "https://support.microsoft.com/pt-br/windows/experience/personalization/customize-the-lock-screen-in-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": ["personalização da tela de bloqueio"]
+        }
+      ],
+      "cover": null,
+      "linksOut": ["/blog/windows-update-nao-funciona-o-que-verificar"],
+      "linksIn": ["/blog"],
+      "changes": [
+        "Distingue área de trabalho, tela de bloqueio e entrada; orienta ajustes nativos sem mexer no registro ou desativar proteção."
+      ],
+      "originalDate": "2026-04-29",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 321,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": false,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "dicas-manter-notebook-funcionando-bem",
+      "title": "Como cuidar do notebook no dia a dia: bateria, transporte e ventilação",
+      "words": 704,
+      "status": "proposto",
+      "hold": null,
+      "owner": "Cuidados cotidianos e transporte do notebook; não limpeza interna nem diagnóstico de superaquecimento",
+      "sources": [
+        {
+          "title": "Dell — boas práticas de cuidado e limpeza de notebooks",
+          "url": "https://www.dell.com/support/kbdoc/en-us/000124304/notebook-best-practices-for-care-and-use",
+          "verifiedAt": "2026-12-05",
+          "supports": ["boas práticas de cuidado e limpeza de notebooks"]
+        },
+        {
+          "title": "Dell — como lidar com baterias de íons de lítio inchadas",
+          "url": "https://dl.dell.com/manuals/common/Swollen_Battery_TechSheet.PDF",
+          "verifiedAt": "2026-12-05",
+          "supports": ["como lidar com baterias de íons de lítio inchadas"]
+        },
+        {
+          "title": "Dell — manutenção geral do computador",
+          "url": "https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer",
+          "verifiedAt": "2026-12-05",
+          "supports": ["manutenção geral do computador"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "bateria-de-notebook-nao-carrega-o-que-verificar",
+        "src": "/blog/bateria-de-notebook-nao-carrega-o-que-verificar.jpg",
+        "alt": "Notebook aberto com a bateria removida ao lado da carcaça",
+        "attribution": "Foto: Intel Free Press (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Laptop_PC_Battery_Removed.jpg",
+        "license": "CC BY-SA 2.0",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/como-monitorar-temperatura-do-computador",
+        "/blog/bateria-de-notebook-nao-carrega-o-que-verificar",
+        "/blog/como-limpar-notebook-por-dentro",
+        "/servicos/manutencao-de-notebook"
+      ],
+      "linksIn": [
+        "/blog/bateria-de-notebook-nao-carrega-o-que-verificar",
+        "/blog/como-limpar-notebook-por-dentro",
+        "/servicos/manutencao-de-notebook"
+      ],
+      "changes": [
+        "Troca conselhos genéricos por hábitos observáveis, limpeza externa compatível com manual, transporte, bateria e critérios de parada.",
+        "Remove promessa de evitar assistência e imposição de ciclos de bateria."
+      ],
+      "originalDate": "2024-02-01",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 704,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "manutencao-preventiva-computador-guia",
+      "title": "Manutenção preventiva de computador: rotina segura para desktop",
+      "words": 746,
+      "status": "proposto",
+      "hold": null,
+      "owner": "Rotina preventiva de desktop, não reparo de sintomas nem manutenção empresarial",
+      "sources": [
+        {
+          "title": "Dell — limpeza e manutenção de computadores",
+          "url": "https://www.dell.com/support/kbdoc/en-ed/000124077/general-maintenance-guidelines-for-a-dell-computer",
+          "verifiedAt": "2026-12-05",
+          "supports": ["limpeza e manutenção de computadores"]
+        },
+        {
+          "title": "Dell — problemas térmicos e desligamentos",
+          "url": "https://www.dell.com/support/kbdoc/en-us/000130867/how-to-troubleshoot-a-overheating-shutdown-or-thermal-issue-on-a-dell-pc",
+          "verifiedAt": "2026-12-05",
+          "supports": ["problemas térmicos e desligamentos"]
+        },
+        {
+          "title": "Microsoft — como melhorar o desempenho do PC",
+          "url": "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows",
+          "verifiedAt": "2026-12-05",
+          "supports": ["como melhorar o desempenho do PC"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "license": "CC BY-SA 2.5",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/como-monitorar-temperatura-do-computador",
+        "/blog/computador-desliga-sozinho-o-que-verificar",
+        "/servicos/manutencao-de-computador"
+      ],
+      "linksIn": [
+        "/blog/como-monitorar-temperatura-do-computador",
+        "/blog/como-montar-pc-do-zero-guia-completo",
+        "/servicos/manutencao-de-computador"
+      ],
+      "changes": [
+        "Remove promessa sem evidência de evitar 80% dos problemas.",
+        "Separa observações, limpeza externa, manutenção de software, registro e limites de intervenção; não estabelece calendário universal."
+      ],
+      "originalDate": "2026-04-06",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 746,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "quando-trocar-computador-ou-reparar",
+      "title": "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+      "words": 490,
+      "status": "retido",
+      "hold": "Sobreposição potencial com /quando-nao-compensa; F4 deve decidir owner editorial ou consolidação, sem política comercial paralela.",
+      "owner": "Planejamento de substituição baseado na carga e custo total; exige distinção do guia comercial de não compensar",
+      "sources": [
+        {
+          "title": "Microsoft — quando considerar um novo computador",
+          "url": "https://support.microsoft.com/en-us/windows/experience/compatibility/how-to-know-it-s-time-for-a-new-pc",
+          "verifiedAt": "2026-12-05",
+          "supports": ["quando considerar um novo computador"]
+        },
+        {
+          "title": "Microsoft — fim de suporte do Windows 10",
+          "url": "https://support.microsoft.com/pt-br/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+          "verifiedAt": "2026-12-05",
+          "supports": ["fim de suporte do Windows 10"]
+        },
+        {
+          "title": "Intel — compatibilidade de componentes de desktop",
+          "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html",
+          "verifiedAt": "2026-12-05",
+          "supports": ["compatibilidade de componentes de desktop"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "como-diagnosticar-placa-mae-defeituosa",
+        "src": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+        "alt": "Placa-mãe de computador de mesa com soquete do processador, slots de memória e capacitores",
+        "attribution": "Foto: Darkone (Wikimedia Commons), CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard.jpg",
+        "license": "CC BY-SA 2.5",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": [
+        "/blog/como-instalar-windows-11-pc-antigo",
+        "/blog/memoria-ram-insuficiente-sintomas",
+        "/quando-nao-compensa"
+      ],
+      "linksIn": [
+        "/quando-nao-compensa",
+        "/blog/memoria-ram-insuficiente-sintomas"
+      ],
+      "changes": [
+        "Remove comparações de idade e valores arbitrários; inclui matriz reparo/upgrade/substituição e riscos de suporte.",
+        "Não modifica política comercial nem recomenda uma proporção universal de custos."
+      ],
+      "originalDate": "2026-04-06",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 490,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    },
+    {
+      "slug": "windows-11-atualizacao-kb5074105-novidades",
+      "title": "Windows 11 KB5074105: histórico da atualização opcional de janeiro de 2026",
+      "words": 430,
+      "status": "retido",
+      "hold": "Notícia histórica de atualização substituída; F4 deve decidir se existe demanda de consulta à KB específica. Não confundir com atualização atual nem forçar densidade.",
+      "owner": "Referência histórica de uma KB específica, não guia de atualização geral",
+      "sources": [
+        {
+          "title": "Microsoft — KB5074105, registro oficial em português",
+          "url": "https://support.microsoft.com/pt-br/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview",
+          "verifiedAt": "2026-12-05",
+          "supports": ["KB5074105, registro oficial em português"]
+        },
+        {
+          "title": "Microsoft — KB5074105, histórico de revisões",
+          "url": "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/01/january-29-2026-kb5074105-os-builds-26200-7705-and-26100-7705-preview",
+          "verifiedAt": "2026-12-05",
+          "supports": ["KB5074105, histórico de revisões"]
+        }
+      ],
+      "cover": {
+        "candidateFrom": "windows-update-nao-funciona-o-que-verificar",
+        "src": "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+        "alt": "Tela do Windows Update exibindo o progresso de uma atualização",
+        "attribution": "Foto: Dion Dresschers (Wikimedia Commons), domínio público — https://commons.wikimedia.org/wiki/File:Cc0-windows-update_dion_dresschers.png",
+        "license": "Public Domain",
+        "width": 1200,
+        "height": 630,
+        "note": "Ativo real licenciado já existente na base; reproduzir atribuição e registrar src/alt com a aprovação. Em slugs Windows, a capa de categoria antiga ainda tem prioridade até o registro da F4."
+      },
+      "linksOut": ["/blog/windows-update-nao-funciona-o-que-verificar"],
+      "linksIn": ["/blog/windows-update-nao-funciona-o-que-verificar"],
+      "changes": [
+        "Corrige natureza opcional e não relacionada à segurança, builds e data; distingue disponibilidade gradual e revisão posterior de documentação.",
+        "Remove lista de novidades afirmada como universal e incentivo a instalar pacote histórico."
+      ],
+      "originalDate": "2026-01-30",
+      "criteria": {
+        "slugPreserved": true,
+        "primarySourcesVisible": true,
+        "faqVisible": true,
+        "safeProceduresAndLimits": true,
+        "bodyWordsExcludingCreditsSourcesCta": 430,
+        "proposedOwnerNotApproved": true,
+        "centralRegistrationPendingF4": true,
+        "coverCandidateLicensed": true,
+        "inboundCandidatesPendingF4": true
+      }
+    }
+  ],
+  "deferred": [
+    {
+      "slug": "diagnostico-tecnico-por-que-e-pago",
+      "reason": "Intenção comercial e sobreposição com /diagnostico-tecnico; política comercial fora do escopo."
+    },
+    {
+      "slug": "como-criar-conta-usuario-windows-criancas",
+      "reason": "Controle parental e segurança digital; fronteira F4."
+    }
+  ],
+  "summary": {
+    "existingStatic": 189,
+    "existingApprovedStatic": 112,
+    "existingNoindexStatic": 77,
+    "existingApprovedProgrammatic": 3,
+    "recovered": 13,
+    "promotionCandidates": 7,
+    "recoveredRetainedNoindex": 6,
+    "unmodifiedScopeDeferred": 2,
+    "currentApprovedUnchanged": 115
+  }
+}

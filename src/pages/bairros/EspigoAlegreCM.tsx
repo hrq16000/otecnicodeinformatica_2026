@@ -5,7 +5,7 @@ const data = {
   slug: "espigao-alegre-cm",
   cidade: "Campo Magro",
   metaTitle: "Técnico de Informática no Espigão Alegre | Campo Magro | O Técnico de Informática",
-  metaDescription: "Técnico de informática no Espigão Alegre, Campo Magro. Atendimento a domicílio com diagnóstico no local. Formatação, conserto de notebook, redes Wi-Fi. a partir de R$ 99,99.",
+  metaDescription: "Técnico de informática no Espigão Alegre, Campo Magro. Atendimento a domicílio com diagnóstico no local. Formatação, conserto de notebook, redes Wi-Fi. Consulte modalidade e agenda.",
   h1: "Técnico de Informática no Espigão Alegre – Campo Magro",
   subtitulo: "Atendimento profissional a domicílio no Espigão Alegre. Diagnóstico, reparo e suporte técnico com garantia.",
   descricaoLonga: `Espigão Alegre é uma região de Campo Magro. Nosso técnico de informática atende a domicílio com visita agendada, oferecendo manutenção completa de computadores e notebooks.`,

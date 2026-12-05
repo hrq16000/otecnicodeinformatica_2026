@@ -30,3 +30,35 @@
 6. PR isolada e gates pertinentes reais; não executar testes longos por documentação. `main`, SQL/RLS, produção, preços e domínio ficam intocados.
 
 **Verificação:** material documental; nenhum software externo, serviço, CI, SQL, pacote ou deploy executado por esta seleção.
+
+
+## Método complementar de seleção de referências — 02/12/2026
+
+Adaptação específica desta marca da proposta #460 (HEAD
+`a57a38a530aeb3bf6de3067c3b102e87a8489092`), sem instalar a skill transversal,
+sem reutilizar instruções de outros projetos e sem executar código externo.
+A lista histórica não foi revalidada como licença ou segurança nesta rodada.
+
+| Necessidade | Critério e decisão |
+| --- | --- |
+| Motion | Reanimate e práticas já documentadas de Emil: adaptar método de trigger, estados, duração e easing com CSS/WAAPI existentes; comparar capturas antes/durante/depois. Sem CLI ou biblioteca automática. |
+| QA responsivo e oclusão | Referências Playwright de debug de visibilidade e roteiro visual: somente método; usar testes locais de 390/768/1440, foco e CTAs. |
+| Acessibilidade | Teclado, tabulação, Escape, foco, semântica e reduced-motion; não presumir suíte pronta nem copiar snippets sem licença. |
+| React/TanStack e SQL | Referências de middleware e catálogos PostgreSQL são apenas material de estudo. Nenhum relaxamento de autorização, RLS ou grants, nem execução de SQL em produção. |
+
+1. Começar por objetivo, stack, riscos, skill local e contrato do portal.
+2. Classificar a referência como USE (padrão local), ADAPT, REFERENCE_ONLY,
+   REJECT ou NOT_APPLICABLE, com motivo e custo.
+3. Antes de incorporar um snippet, conferir origem, licença individual, revisão
+   fixa, dependências, SSR, dados tratados, riscos e rollback. Gist público não
+   comprova licença; proibir instaladores remotos e acesso automático a segredos.
+4. Preservar conteúdo sem animação/JS, acessibilidade, LCP, CLS, SEO, mídia real,
+   política comercial, marca e o funil contextual; preferir ferramentas existentes.
+5. Gates pertinentes e evidência real; falha ou teste ausente não equivale a
+   homologação. PR isolada; merge, publicação e produção são estados distintos.
+
+Nota de segurança: o PostgreSQL com RLS habilitada e sem política aplicável usa
+negação por padrão. Não aplicar checklist que afirme o contrário. Referência
+histórica do #460: https://www.postgresql.org/docs/current/ddl-rowsecurity.html .
+A validação de segurança permanece no protocolo local existente, não neste
+documento de curadoria.

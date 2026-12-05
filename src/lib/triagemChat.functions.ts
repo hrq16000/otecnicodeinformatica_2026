@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { createOpenAI } from "@ai-sdk/openai";
 import { Output, streamText } from "ai";
 import { z } from "zod";
-import { SERVICOS_IA } from "./diagnosticoIa.functions";
+import { powerReply } from "./funnel/entryReplies";
+import { SERVICOS_IA } from "./diagnosticoCatalog";
 import { LOCALIDADES } from "./bairrosSelect";
 import {
   EQUIPMENTS,
@@ -12,9 +13,10 @@ import {
 } from "./funnel/triageConfig";
 import { determineServiceRoute } from "./funnel/triageMachine";
 import { triage } from "./triage-engine.js";
-import { resolveEntry, type FlatExtraction } from "./funnel/entryExtraction";
+import { resolveEntry, NAMED_OTHER_DEVICES, type FlatExtraction } from "./funnel/entryExtraction";
 import { technicalPrompt } from "./funnel/entryPrivacy";
 import { parseExplicitLocality, validateEntryLocality } from "./geoContext";
+import { EntryBusinessSchema } from "./funnel/entryBusinessContract";
 import type { ConversationalEntry, EntryStatus } from "./funnel/entryContract";
 import { BUSINESS_INTENT_OPTIONS, BUSINESS_ENGAGEMENT_OPTIONS, URGENCY_OPTIONS } from "./funnel/triageConfig";
 
@@ -155,7 +157,7 @@ export const TriagemChatInputSchema = z
         }
       }),
     known: Extraction.default({}),
-    preset: z.object({ equipment: fields.equipment.optional(), symptom: fields.symptom.optional(), source: z.string().regex(/^[a-z0-9_-]{1,80}$/) }).strict().optional(),
+    preset: z.object({ equipment: fields.equipment.optional(), symptom: fields.symptom.optional(), namedDevice: z.enum(["monitor", "impressora"]).optional(), businessIntent: z.literal("dados").optional(), businessImpact: z.literal("preventiva").optional(), source: z.string().regex(/^[a-z0-9_-]{1,80}$/) }).strict().optional(),
   })
   .strict();
 
@@ -169,8 +171,8 @@ const EntrySchema = z.object({
     problem: z.enum(values(catalog.flatMap(item => item.symptom.map(o => o.label)))).optional(),
     purpose: z.enum(values([...catalog.flatMap(item => item.symptom.map(o => o.value)), ...BUSINESS_INTENT_OPTIONS.map(o => o.value)])).optional(),
     functioning: fields.liga.optional(),
-    fields: z.object({ liga: fields.liga.optional(), tipo: fields.tipo.optional(), __event: z.string().max(30).optional() }).strict(),
-    business: z.object({ "biz-intent": fields.businessIntent.optional(), "biz-engagement": fields.businessEngagement.optional() }).strict(),
+    fields: z.object({ liga: fields.liga.optional(), tipo: fields.tipo.optional(), __event: z.string().max(30).optional(), "equip-nome": z.enum(NAMED_OTHER_DEVICES).optional() }).strict(),
+    business: EntryBusinessSchema,
     urgency: fields.urgency.optional(),
     estimatedUrgency: fields.urgencia.optional(),
     modality: fields.modalidade.optional(),
@@ -264,11 +266,8 @@ function finish(data: TriagemChatInput, model: FlatExtraction = {}, status: Entr
     const previous = data.mensagens[index - 1], reply = data.mensagens[index];
     if (previous.role !== "assistant" || reply.role !== "user") continue;
     if (previous.content === Questions.liga && !data.known.liga) {
-      const value = technicalPrompt(reply.content);
-      if (["sim", "liga normalmente", "sim liga normalmente"].includes(value)) known.liga = "liga-normal";
-      else if (["nao liga", "nao nao liga"].includes(value)) known.liga = "nao-liga";
-      else if (/\bliga (?:mas |e )?nao inicia\b/.test(value)) known.liga = "liga-nao-inicia";
-      else if (/\bliga (?:mas |e )?desliga\b/.test(value)) known.liga = "liga-desliga";
+      const value = powerReply(reply.content, true);
+      if (value && ["liga-normal", "nao-liga", "liga-nao-inicia", "liga-desliga"].includes(value)) known.liga = value;
     }
   }
   const entry = resolveEntry(description, known, model, status, Math.min(2, asked.length), data.preset as import("./triagePreset").TriagePreset | undefined);
@@ -295,7 +294,7 @@ function finish(data: TriagemChatInput, model: FlatExtraction = {}, status: Entr
   const candidates: string[] = [];
   if (t.customerType !== "business") {
     if (!t.equipment) candidates.push(Questions.equipment);
-    if (!t.symptom || t.symptom === "outro") candidates.push(Questions.symptom);
+    if (!t.symptom || (t.symptom === "outro" && !t.category)) candidates.push(Questions.symptom);
     if (t.equipment === "pc" && !t.fields.liga && !danger && t.symptom &&
         !t.modality) candidates.push(Questions.liga);
     if (!t.estimatedUrgency && t.equipment && t.symptom) candidates.push(Questions.urgency);
@@ -344,7 +343,7 @@ export const triagemChat = createServerFn({ method: "POST" })
         }),
         maxOutputTokens: 1200,
         maxRetries: 0,
-        abortSignal: AbortSignal.timeout(20000),
+        abortSignal: AbortSignal.timeout(1800),
         experimental_telemetry: { isEnabled: false },
         onError: () => {},
         providerOptions: {

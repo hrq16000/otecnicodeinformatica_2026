@@ -39,7 +39,8 @@ import {
   type SymptomMeta,
   type TriageAnswers,
 } from "./triageConfig";
-import { buildTemplateOpening, buildTrackingLine } from "@/lib/whatsappTemplates";
+import { buildTrackingLine } from "@/lib/whatsappTemplates";
+import { parseExplicitLocality } from "@/lib/geoContext";
 
 // ─────────────────────────────────────────────────────────────
 // ETAPAS — a sequência depende do ramo (PF × PJ), mas o motor é o mesmo.
@@ -688,24 +689,13 @@ export function buildWhatsAppMessage(
   const rows = buildTriageSummary(a);
   const business = isBusiness(a);
   const lines: string[] = [];
-  if (business) {
-    const quem = a.fields.nome ? `Olá, aqui é ${a.fields.nome}.` : "Olá!";
-    const empresa = a.business["biz-empresa"] ? ` da ${a.business["biz-empresa"]}` : "";
-    lines.push(`${quem} Preciso de atendimento técnico para uma empresa${empresa}.`);
-  } else {
-    lines.push(
-      buildTemplateOpening({
-        cat: a.equipment ?? "outro",
-        sym: getSymptomLabel(a),
-        bairro: a.fields.bairro,
-        nome: a.fields.nome,
-      }),
-    );
-  }
-  lines.push(`Concluí a triagem obrigatória pelo site ${getTriageBrandName()}.`);
+  lines.push(business
+    ? "Olá! Preciso de atendimento técnico para uma empresa."
+    : "Olá! Preciso de atendimento técnico.");
+  lines.push(`Concluí a triagem pelo site ${getTriageBrandName()}.`);
   lines.push("");
   for (const r of rows) {
-    if (r.label === "Observação adicional") continue; // vai por último
+    if (r.label === "Observação adicional" || !r.value.trim()) continue; // vai por último
     lines.push(`*${r.label}:* ${r.value}`);
   }
   if (originUrl) {
@@ -714,7 +704,7 @@ export function buildWhatsAppMessage(
   lines.push("");
   lines.push("Confirmo que li e aceitei as condições apresentadas no funil.");
   const obs = rows.find((r) => r.label === "Observação adicional");
-  if (obs) {
+  if (obs?.value.trim()) {
     lines.push("");
     lines.push(`*Observação adicional:* ${obs.value}`);
   }
@@ -722,8 +712,9 @@ export function buildWhatsAppMessage(
   lines.push(
     buildTrackingLine({
       cat: business ? "empresa" : (a.equipment ?? "outro"),
-      sym: business ? businessLabel(BUSINESS_INTENT_OPTIONS, a.business["biz-intent"]) : getSymptomLabel(a),
-      bairro: a.fields.bairro,
+      sym: business ? businessLabel(BUSINESS_INTENT_OPTIONS, a.business["biz-intent"]) : getEquipment(a.equipment)?.symptomField.type === "textarea" ? "outro" : getSymptomLabel(a),
+      cidade: parseExplicitLocality(a.fields.bairro || "").locality?.city || "nao-informado",
+      bairro: parseExplicitLocality(a.fields.bairro || "").locality?.neighborhood,
       servico: getPricingRules(a).routeLabel,
     }),
   );

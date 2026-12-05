@@ -1,8 +1,8 @@
 import React from "react";
+import { Copy, FileSearch, TriangleAlert } from "lucide-react";
 import type { BlogPostContent } from "@/data/blogPostsContent";
 import { EditorialReferences } from "@/components/BlogPostFAQ";
-import { MODALIDADES } from "@/lib/precosConfig";
-
+import { MODALIDADES, REGRA_HORARIOS_ATENDIMENTO } from "@/lib/precosConfig";
 /**
  * Conteúdos editoriais suplementares.
  *
@@ -647,6 +647,11 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           sustentam a operação. Quanto menos conhecimento ficar preso na cabeça de uma pessoa, melhor.
         </p>
 
+        <p>Para uma necessidade específica, consulte o guia de <a href="/blog/office-365-guia-completo-empresas" className="text-accent">planejamento de contas, licenças e migração Microsoft 365</a>.</p>
+        <p>Para uma necessidade específica, consulte o guia de <a href="/blog/automatizar-tarefas-com-ia-n8n-make" className="text-accent">piloto de automação com revisão e contingência</a>.</p>
+        <p>Se o inventário inclui IA, defina responsável e teste em <a href="/blog/ia-para-pequenas-empresas-como-comecar" className="text-accent">piloto de IA para pequenas empresas</a>.</p>
+        <p>Antes de renovar ferramentas de escritório, confira <a href="/blog/office-365-vs-office-tradicional" className="text-accent">assinatura versus compra única do Office</a>.</p>
+        <p>Para a configuração de uma caixa postal já autorizada, use <a href="/blog/configurar-email-outlook-office-365" className="text-accent">diagnóstico do Outlook e Microsoft 365</a>.</p>
         <EditorialReferences slug="organizacao-de-ti-para-pequenos-escritorios" />
       </>
     ),
@@ -662,14 +667,15 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
     content: (
       <>
         <p className="lead">
-          Se você suspeita de <strong>vírus ou malware no Windows</strong>, comece reduzindo o risco: desconecte contas sensíveis
-          quando necessário, evite novos logins em sites importantes e preserve seus arquivos antes de partir para limpeza.
+          Se você suspeita de <strong>vírus ou malware no Windows</strong>, evite novos logins em sites importantes
+          e preserve seus arquivos antes de partir para limpeza. Uma notificação de site, uma extensão que voltou
+          e um sistema que envia mensagens sozinho pedem verificações diferentes.
           A remoção deve ser feita em camadas, com uma mudança por vez.
         </p>
 
         <h2>Resposta direta: como remover vírus do Windows</h2>
         <ol>
-          <li>Desconecte o computador de serviços sensíveis se houver sinais de comprometimento ativo.</li>
+          <li>Se houver sinais de comprometimento ativo, isole o computador da rede e use outro aparelho confiável para proteger as contas. Em equipamento gerenciado, acione a TI.</li>
           <li>Atualize o Windows e as definições de segurança quando isso for possível com segurança.</li>
           <li>Execute uma verificação completa pelo Windows Security.</li>
           <li>Revise programas instalados, extensões do navegador e itens de inicialização suspeitos.</li>
@@ -690,12 +696,14 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           Se há comportamento ativo de fraude, ransomware, envio de mensagens sem autorização ou roubo de sessão, reduza a
           exposição antes de investigar. Evite acessar banco, e-mail principal ou painéis administrativos no computador suspeito.
         </p>
+        <p>Se houver criptografia em andamento, movimentação financeira desconhecida ou sinais de sessão roubada, não tente reproduzir o problema voltando a conectar o equipamento. Registre o horário e o sintoma sem compartilhar senhas ou códigos; use os canais oficiais do serviço ou da organização.</p>
 
         <h2>3. Use o Windows Security como primeira camada</h2>
         <p>
           O Windows 10 e o Windows 11 incluem o Microsoft Defender Antivirus dentro do Windows Security. Em um computador
           doméstico comum, essa é a primeira camada coerente antes de instalar múltiplas ferramentas concorrentes.
         </p>
+        <p>Se o Defender for a proteção ativa, confira as atualizações e a opção de verificação completa. A verificação offline é uma alternativa para suspeita persistente: reinicia o PC e roda no ambiente de recuperação. Salve o trabalho, confirme que tem a chave do BitLocker se o disco for protegido e consulte o Histórico de proteção ao voltar. Uma verificação sem detecção não é prova de que o sistema está limpo.</p>
 
         <h2>4. Não execute vários antivírus em tempo real ao mesmo tempo</h2>
         <p>
@@ -712,15 +720,27 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
 
         <h2>6. Revise extensões e permissões do navegador</h2>
         <p>
-          Se o problema aparece apenas no navegador, verifique extensões, mecanismo de busca, página inicial e permissões
-          de notificações. Sincronização de perfil pode reintroduzir uma extensão problemática em outro dispositivo.
+          Se a extensão, o anúncio ou o redirecionamento voltou, anote o momento: ao abrir um site, ao iniciar o navegador,
+          depois de entrar na conta ou após reiniciar o Windows. Essa diferença ajuda a escolher o próximo teste.
         </p>
+        <table>
+          <thead><tr><th>O que você observa</th><th>Verificação segura</th><th>Limite da conclusão</th></tr></thead>
+          <tbody>
+            <tr><td>Alerta com nome de um site</td><td>Revise as permissões de notificações e revogue a do site desconhecido, sem clicar no alerta</td><td>Permissão de site não prova infecção do Windows</td></tr>
+            <tr><td>Redirecionamento só em um perfil</td><td>Se não houver sinais de incidente ativo, compare com um perfil temporário sem login, sem abrir a página suspeita</td><td>Diferença aponta para o perfil, não certifica que o sistema está limpo</td></tr>
+            <tr><td>Extensão volta após entrar na conta</td><td>Confira os dados sincronizados e os dispositivos vinculados antes de reativar a sincronização</td><td>Sincronização é hipótese, não prova de invasão</td></tr>
+            <tr><td>Extensão não pode ser removida ou navegador diz “gerenciado”</td><td>Consulte <code>chrome://policy</code> ou <code>edge://policy</code> apenas para identificar a política; em PC de trabalho, confirme com a TI</td><td>Uma política pode ser legítima; em PC pessoal, investigue a origem em vez de apagar o registro</td></tr>
+            <tr><td>Sintoma aparece também fora do navegador</td><td>Confira programas instalados, inicialização e Histórico de proteção; preserve evidências se houver comprometimento ativo</td><td>Alterar a página inicial não resolve uma causa no sistema</td></tr>
+          </tbody>
+        </table>
+        <p>Faça uma mudança por vez e anote o resultado. Não reinstale extensões em massa para testar e não apague seu perfil sem confirmar que consegue recuperar os dados necessários. Se a conta também apresentar atividade desconhecida, trate a conta antes de voltar a sincronizar.</p>
 
         <h2>7. Senhas devem ser trocadas em dispositivo confiável quando houver risco de roubo</h2>
         <p>
           Se você suspeita de captura de credenciais, não use a própria máquina comprometida para redefinir as contas mais
           importantes. Priorize e-mail principal, banco, redes sociais, armazenamento em nuvem e contas administrativas.
         </p>
+        <p>Em outro aparelho confiável, revise sessões abertas e métodos de recuperação; siga o fluxo oficial para revogar acessos desconhecidos. Trocar a senha não substitui conferir sessões. Veja como <a href="/blog/como-configurar-2fa-em-tudo">preservar ou recuperar o segundo fator</a> antes de remover o único método de acesso funcional.</p>
 
         <h2>8. Backup precisa evitar carregar a ameaça junto</h2>
         <p>
@@ -766,25 +786,6 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           <li>A ameaça retorna após limpeza e reinicialização.</li>
           <li>Há indícios de comprometimento de contas fora do computador.</li>
         </ul>
-
-        <h2>Perguntas frequentes</h2>
-        <h3>O Windows Defender é suficiente?</h3>
-        <p>
-          Ele é a proteção integrada do Windows e serve como primeira camada coerente. A necessidade de outras ferramentas
-          depende do contexto, do risco e do tipo de incidente; instalar vários antivírus ao mesmo tempo não melhora automaticamente a proteção.
-        </p>
-
-        <h3>Formatar o computador remove vírus?</h3>
-        <p>
-          Uma reinstalação limpa pode eliminar malware presente na instalação anterior, mas não corrige credenciais roubadas,
-          arquivos maliciosos restaurados depois ou uma origem externa que continua ativa.
-        </p>
-
-        <h3>Posso continuar usando o computador enquanto removo o vírus?</h3>
-        <p>
-          Se há suspeita de comprometimento ativo, evite tarefas sensíveis até concluir a investigação. O risco principal é
-          continuar fornecendo novas credenciais ou dados para uma ameaça ainda presente.
-        </p>
 
         <h2>Resumo prático</h2>
         <p>
@@ -2799,6 +2800,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           versionamento com outra camada de backup.
         </p>
 
+        <p>Um backup precisa de <a href="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração separado</a>. Antes de manutenção, consulte <a href="/decisoes/backup-antes-da-manutencao" className="text-accent">backup antes da manutenção</a>. Em ambientes com retenção e responsabilidades compartilhadas, compare o escopo de <a href="/servicos/backup-para-empresas" className="text-accent">backup para empresas</a>.</p>
+
         <EditorialReferences slug="historico-de-arquivos-windows-como-configurar" />
       </>
     ),
@@ -3036,6 +3039,9 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           “workstation” sozinho não garante desempenho nem adequação.
         </p>
 
+        <p>Para uma necessidade específica, consulte o guia de <a href="/blog/como-rodar-ia-localmente-no-pc" className="text-accent">teste de execução de IA local antes de dimensionar a estação</a>.</p>
+        <p>Para uma necessidade específica, consulte o guia de <a href="/blog/como-treinar-ia-customizada-fine-tuning" className="text-accent">decisão entre adaptação de modelos e recuperação de documentos</a>.</p>
+        <p>Para cargas de programação, diferencie escolha de hardware da escolha de <a href="/blog/melhores-ias-para-programacao-2026" className="text-accent">assistente de código e seus testes</a>.</p>
         <EditorialReferences slug="como-escolher-uma-workstation" />
       </>
     ),
@@ -3059,7 +3065,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
 
         <h2>Resposta direta: o que fazer quando um arquivo não abre</h2>
         <ol>
-          <li>Faça uma cópia do arquivo em outro local antes de testar qualquer reparo.</li>
+          <li>Se a unidade desconecta, dá erros de leitura ou o HD faz ruídos novos, interrompa os testes. Procure uma versão íntegra fora dessa unidade.</li>
+          <li>Se a unidade está estável, preserve o original e faça uma cópia de trabalho em outro local.</li>
           <li>Confirme extensão, tamanho e aplicativo correto para abrir o formato.</li>
           <li>Tente outra cópia conhecida do mesmo arquivo, quando existir.</li>
           <li>Procure versões anteriores, histórico de arquivos, nuvem ou backup.</li>
@@ -3067,7 +3074,7 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           <li>Se vários arquivos falham no mesmo disco, pare de tratar como problema de um único arquivo e investigue o armazenamento.</li>
         </ol>
 
-        <h2>Arquivo corrompido ou aplicativo incompatível?</h2>
+        <h2 className="flex items-start gap-2"><FileSearch aria-hidden="true" focusable="false" data-editorial-icon="arquivo-verificar" className="mt-0.5 size-5 shrink-0 text-accent" /><span>Arquivo corrompido ou aplicativo incompatível?</span></h2>
         <table>
           <thead>
             <tr><th>Sinal</th><th>Hipótese</th><th>Teste útil</th></tr>
@@ -3075,17 +3082,18 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           <tbody>
             <tr><td>Só um aplicativo não abre</td><td>associação ou compatibilidade</td><td>abrir em outro aplicativo compatível</td></tr>
             <tr><td>Arquivo tem 0 KB ou tamanho anormal</td><td>cópia/download incompleto</td><td>obter novamente da origem</td></tr>
-            <tr><td>Várias cópias do mesmo arquivo falham</td><td>arquivo realmente danificado</td><td>versão anterior/backup</td></tr>
+            <tr><td>Várias cópias feitas a partir do mesmo arquivo falham</td><td>o erro pode ter sido copiado junto</td><td>buscar uma versão independente ou testar o formato no aplicativo oficial</td></tr>
             <tr><td>Vários arquivos do mesmo disco começam a falhar</td><td>armazenamento/sistema de arquivos</td><td>parar escrita e diagnosticar mídia</td></tr>
             <tr><td>Arquivo abre parcialmente</td><td>estrutura interna danificada</td><td>exportar o que ainda é legível para nova cópia</td></tr>
           </tbody>
         </table>
 
-        <h2>1. Preserve a cópia original antes de qualquer tentativa</h2>
+        <h2 className="flex items-start gap-2"><Copy aria-hidden="true" focusable="false" data-editorial-icon="arquivo-preservar" className="mt-0.5 size-5 shrink-0 text-accent" /><span>1. Preserve a cópia original antes de qualquer tentativa</span></h2>
         <p>
           Ferramentas de reparo podem modificar o arquivo. Por isso, crie uma cópia e mantenha o original intacto.
-          Se o arquivo está em um disco com sinais de falha, copie primeiro para outro armazenamento quando isso for
-          possível sem forçar leituras repetidas.
+          Se a unidade está estável, guarde o original sem editar e use uma cópia com outro nome, como
+          <code>relatorio-teste.docx</code>. Salve o resultado em um terceiro arquivo. Se a unidade desconectar
+          ou retornar erro de leitura, não force novas cópias nem rode reparos no volume.
         </p>
 
         <h2>2. Confira extensão, tamanho e origem</h2>
@@ -3099,7 +3107,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
         <p>
           Um documento pode não abrir em um programa específico e ainda estar íntegro. Se houver outro aplicativo
           confiável e compatível com o formato, teste a cópia nele. Isso ajuda a separar corrupção real de problema
-          de associação, versão ou compatibilidade.
+          de associação, versão ou compatibilidade. Se abrir em outro programa, isso não confirma que todas
+          as páginas, fórmulas, anexos ou imagens foram preservados.
         </p>
         <p>
           Evite enviar documentos confidenciais para “reparadores online” desconhecidos. Além do risco de privacidade,
@@ -3118,21 +3127,25 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           Uma versão íntegra é melhor do que uma reconstrução parcial.
         </p>
         <p>
-          Para arquivos protegidos pelo OneDrive, verifique o histórico/estado de sincronização e a lixeira do serviço.
-          Para backup local, confirme a data da versão antes de sobrescrever o arquivo atual.
+          No OneDrive ou SharePoint, confira a data no Histórico de Versões e preserve a versão atual antes
+          de restaurar: a versão selecionada passa a ser a atual e a mudança pode aparecer para outros usuários.
+          Se o serviço permitir, baixe a versão desejada como cópia separada antes de decidir. No Histórico de
+          Arquivos do Windows, use “Restaurar para...” e escolha outra pasta.
         </p>
 
         <h2>6. Se o arquivo abre parcialmente, salve o conteúdo recuperável em outro arquivo</h2>
         <p>
           Alguns formatos permitem abrir parte do conteúdo. Se isso acontecer, não continue salvando sobre o mesmo
-          arquivo. Exporte ou copie o conteúdo legível para um novo documento.
+          arquivo. Exporte ou copie o conteúdo legível para um novo documento. Feche e reabra o resultado:
+          em texto, confira início, meio, fim e anexos; em planilha, verifique abas, fórmulas e totais
+          que você conhece. Um arquivo que abre pode estar apenas parcialmente recuperado.
         </p>
 
         <h2>7. CHKDSK não “conserta o conteúdo” de um documento</h2>
         <p>
           O CHKDSK verifica estruturas do sistema de arquivos e pode corrigir erros do volume. Ele não reconstrói o
-          conteúdo lógico de um DOCX, XLSX, PDF, foto ou banco de dados. Use-o apenas quando há motivo para investigar
-          o sistema de arquivos, e não como reparador universal de documentos.
+          conteúdo lógico de um DOCX, XLSX, PDF, foto ou banco de dados. Não execute modos de correção do CHKDSK
+          sobre uma unidade instável com dados únicos como tentativa inicial de recuperar um documento.
         </p>
 
         <h2>8. Vários arquivos corrompendo mudam o diagnóstico</h2>
@@ -3154,8 +3167,10 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
 
         <h2>10. Reparadores do próprio aplicativo podem ajudar</h2>
         <p>
-          Alguns aplicativos oferecem “Abrir e reparar”, importação parcial ou recuperação automática. Use esses
-          recursos em uma cópia do arquivo e preserve o original. O resultado pode ser parcial.
+          No Word, Excel ou PowerPoint para desktop, quando a opção estiver disponível, vá a Arquivo → Abrir →
+          Procurar, selecione a cópia e use a seta ao lado de Abrir para escolher “Abrir e Reparar”. Salve com
+          outro nome e confira o resultado. Para PDF, priorize uma cópia válida ou uma nova exportação do
+          documento de origem. Não habilite macros nem ignore alertas para abrir anexos de procedência incerta.
         </p>
 
         <h2>11. Quando usar recuperação de arquivos</h2>
@@ -3168,7 +3183,7 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           Quanto mais você escreve na unidade após uma exclusão, maior o risco de sobrescrever dados recuperáveis.
         </p>
 
-        <h2>12. Quando parar de tentar sozinho</h2>
+        <h2 className="flex items-start gap-2"><TriangleAlert aria-hidden="true" focusable="false" data-editorial-icon="arquivo-parar" className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" /><span>12. Quando parar de tentar sozinho</span></h2>
         <ul>
           <li>O disco faz ruídos anormais ou desconecta durante leitura.</li>
           <li>O mesmo armazenamento está corrompendo vários arquivos.</li>
@@ -3177,41 +3192,14 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           <li>As tentativas exigiriam sobrescrever a única cópia existente.</li>
         </ul>
 
-        <h2>Perguntas frequentes</h2>
-        <h3>Arquivo corrompido tem conserto?</h3>
-        <p>
-          Às vezes. Depende do formato, do tipo de dano e de existir conteúdo interno ainda legível. Versão anterior
-          íntegra é sempre preferível a reconstrução.
-        </p>
-
-        <h3>Posso usar CHKDSK para reparar um arquivo?</h3>
-        <p>
-          CHKDSK trabalha no sistema de arquivos do volume. Ele não repara a estrutura interna de um documento
-          específico.
-        </p>
-
-        <h3>Se o arquivo não abre, significa que está corrompido?</h3>
-        <p>
-          Não. Pode ser aplicativo incompatível, extensão incorreta, download incompleto ou falta de suporte ao formato.
-        </p>
-
-        <h3>Renomear a extensão resolve?</h3>
-        <p>
-          Não como regra. Renomear não converte o formato nem recria conteúdo perdido.
-        </p>
-
-        <h3>Devo usar um reparador online?</h3>
-        <p>
-          Só com muita cautela. Arquivos podem conter dados privados, e a taxa de recuperação varia. Prefira primeiro
-          versões anteriores, backup e ferramentas do próprio aplicativo.
-        </p>
-
         <h2>Resumo prático</h2>
         <p>
           <strong>Preserve o original, confirme o formato e procure outra versão antes de reparar.</strong> Se o
           problema envolve vários arquivos no mesmo disco, mude o foco para armazenamento. Recuperação boa começa
           reduzindo escrita e evitando transformar um arquivo parcialmente recuperável em perda definitiva.
         </p>
+
+        <p>Se vários arquivos no disco falharem, consulte os cuidados de <a href="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">recuperação de dados em HD com defeito</a>. Para buscar versão anterior no Windows, veja <a href="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos</a>. Havendo falha física ou dados únicos, avalie o escopo de <a href="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</a>, sem promessa de resultado.</p>
 
         <EditorialReferences slug="arquivo-corrompido-nao-abre-o-que-fazer" />
       </>
@@ -3651,6 +3639,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           conhecido reduzem hipóteses rapidamente. Depois use o Gerenciador de Dispositivos e o código de erro para
           decidir se o próximo passo é driver, controlador ou hardware.
         </p>
+
+        <p>Se a falha surgir em várias portas e dispositivos, a alimentação pode precisar de avaliação. Leia os limites de <a href="/blog/como-testar-fonte-de-alimentacao-pc" className="text-accent">teste seguro da fonte</a>, sem abrir a fonte ou manipular partes energizadas. Quando a comparação não isolar a causa, procure <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a>.</p>
 
         <EditorialReferences slug="dispositivo-usb-nao-reconhecido-o-que-fazer" />
       </>
@@ -4092,6 +4082,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           realmente aplicável; não confunda isso com reparo de hardware.
         </p>
 
+        <p>Se a unidade desaparecer, a investigação muda para <a href="/blog/dispositivo-usb-nao-reconhecido-o-que-fazer" className="text-accent">dispositivo USB não reconhecido</a>. Antes de corrigir atributos ou formatar, confira <a href="/blog/como-testar-restauracao-de-backup" className="text-accent">como testar a restauração do backup</a>. Se houver dados únicos ou erro de leitura, pare e procure <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a>.</p>
+
         <EditorialReferences slug="pendrive-somente-leitura-protegido-contra-gravacao" />
       </>
     ),
@@ -4181,6 +4173,7 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           Se o volume está criptografado e você não tem a chave, não continue com operações destrutivas. O objetivo é
           recuperar a inicialização sem transformar um problema de boot em perda de acesso aos dados.
         </p>
+        <p>Se o WinRE pedir a chave, compare o identificador exibido com o da chave de recuperação guardada. O identificador não é a chave de 48 dígitos, e senha ou PIN do Windows não a substituem. Em equipamento corporativo, procure o administrador. Não limpe o TPM nem desative o Secure Boot para tentar contornar a proteção.</p>
 
         <h2>5. Use o Ambiente de Recuperação do Windows antes do Prompt</h2>
         <p>
@@ -4192,6 +4185,7 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           Se o WinRE não abre pelo próprio disco, use mídia oficial do Windows para acessar as opções de reparo. Isso
           não exige iniciar uma instalação limpa.
         </p>
+        <p>Se a unidade some, apresenta erros de leitura ou contém dados importantes sem cópia, não insista em reparos que escrevam no disco. Consulte primeiro o roteiro de <a href="/blog/disco-com-setores-defeituosos-smart-o-que-fazer">preservação de dados diante de alertas de armazenamento</a>. A opção automática também pode alterar arquivos de inicialização.</p>
 
         <h2>6. BCDBoot: útil quando a estrutura existe, mas o boot precisa ser recriado</h2>
         <p>
@@ -4203,6 +4197,11 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           Antes de usar BCDBoot, identifique corretamente a instalação do Windows, o volume de sistema e o modo de
           firmware. Letras de unidade no WinRE podem ser diferentes das letras vistas no Windows normal.
         </p>
+        <h3>Faça um inventário antes de escolher origem e destino</h3>
+        <p>Em unidade estável, o prompt pode ajudar a listar discos e volumes sem alterá-los:</p>
+        <pre><code>{"diskpart\nlist disk\nlist volume\nexit"}</code></pre>
+        <p>O asterisco na coluna GPT informa o estilo do disco; não identifica o modo em que o pendrive foi iniciado. Um volume pequeno em FAT32 é apenas um indício, não prova de que ele seja a EFI daquela instalação. Com dois discos, clone ou dual boot, não escolha a partição pela letra, pelo tamanho ou por um número copiado de outro tutorial.</p>
+        <p>Copiar arquivos para a partição de sistema e cadastrar uma entrada no firmware são ações diferentes. Em UEFI, usar a opção <code>/s</code> do BCDBoot indica o destino, mas não cria a entrada de boot na NVRAM. Se o objetivo é recuperar a entrada Windows Boot Manager, não copie uma linha com <code>/s</code> como receita universal. Pare se não conseguir confirmar a instalação e a partição de destino.</p>
 
         <h2>7. Por que não recomendamos formatar a partição EFI por tentativa</h2>
         <p>
@@ -4269,43 +4268,14 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           <li>Você não consegue identificar com segurança qual volume contém o Windows e qual é a partição de sistema.</li>
         </ul>
 
-        <h2>Perguntas frequentes</h2>
-        <h3>No bootable device significa HD queimado?</h3>
-        <p>
-          Não. O erro significa que o firmware não encontrou uma opção inicializável válida. O disco pode estar
-          ausente, ou pode estar presente com problema de configuração/boot.
-        </p>
-
-        <h3>Devo mudar de UEFI para Legacy?</h3>
-        <p>
-          Não por tentativa. Use o modo compatível com a instalação existente. Trocar o modo pode esconder a entrada
-          correta e criar um novo problema.
-        </p>
-
-        <h3>Posso formatar a partição EFI e recriar?</h3>
-        <p>
-          Não como primeira reação. Primeiro inventarie a estrutura e tente recuperação suportada. Formatação é
-          destrutiva e pode remover uma estrutura ainda recuperável.
-        </p>
-
-        <h3>BCDBoot resolve sempre?</h3>
-        <p>
-          Não. Ele é apropriado quando existe uma instalação do Windows e a estrutura de boot precisa ser configurada
-          ou reparada. Não corrige disco não detectado nem falha física.
-        </p>
-
-        <h3>Se o disco aparece na BIOS, ele está saudável?</h3>
-        <p>
-          Não. Detecção física é apenas uma evidência. Um disco pode ser detectado e ainda apresentar erros de leitura
-          ou falhas intermitentes.
-        </p>
-
         <h2>Resumo prático</h2>
         <p>
           <strong>Diagnostique em camadas.</strong> Confirme o disco, a entrada de boot, o modo UEFI/Legacy e só depois
           a estrutura do carregador. Preserve BitLocker e dados antes de escrever no disco. “No bootable device” é um
           ponto de partida para diagnóstico — não uma ordem para formatar.
         </p>
+
+        <p>Compare o sintoma com <a href="/blog/computador-entra-direto-na-bios" className="text-accent">computador que entra direto na BIOS</a>. Em disco novo vazio, veja <a href="/blog/como-instalar-windows-11-do-zero" className="text-accent">instalação do Windows 11</a>; para migração de disco saudável, consulte <a href="/blog/como-clonar-hd-para-ssd" className="text-accent">como clonar HD para SSD</a>. Se houver risco aos dados ou causa incerta, priorize <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a> antes de gravar no disco.</p>
 
         <EditorialReferences slug="erro-no-bootable-device-como-resolver" />
       </>
@@ -4519,6 +4489,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           configuração padrão, registre o resultado e isole módulo e slot com uma variável por vez. Erro reproduzível
           é evidência forte; teste limpo é útil, mas não encerra sozinho uma investigação de travamentos.
         </p>
+
+        <p>Se o teste estiver limpo, registre o código de parada e consulte os <a href="/blog/codigos-de-erro-tela-azul-windows" className="text-accent">códigos de erro de tela azul</a> para orientar a próxima hipótese. Havendo evidência de limitação de capacidade ou incompatibilidade, confira o escopo de <a href="/servicos/upgrade-ssd-ram" className="text-accent">upgrade de SSD e RAM</a> antes de comprar peças.</p>
 
         <EditorialReferences slug="testar-memoria-ram-memtest86" />
       </>
@@ -5255,6 +5227,9 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           mas não idênticas.
         </p>
 
+        <p>Para compreender as aplicações de IA em computação, compare <a href="/blog/diferenca-llm-machine-learning-deep-learning" className="text-accent">machine learning, deep learning e LLM</a>.</p>
+        <p>Para transformar conceitos em tarefas concretas, consulte o <a href="/blog" className="text-accent">acervo de guias de informática</a> e escolha temas conforme seu nível de conhecimento.</p>
+
         <EditorialReferences slug="o-que-e-informatica" />
       </>
     ),
@@ -5529,6 +5504,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           documentos e planilhas, entenda nuvem/backup e só então avance para hardware, redes e diagnóstico. Cada
           etapa deve terminar com uma tarefa que você consegue repetir sem tutorial.
         </p>
+
+        <p>Comece por <a href="/blog/o-que-e-informatica" className="text-accent">o que é informática</a> para distinguir os conceitos; depois use o roteiro de <a href="/blog/informatica-basica" className="text-accent">informática básica</a> para praticar. O <a href="/blog" className="text-accent">acervo de guias</a> permite avançar por tema sem pular etapas.</p>
 
         <EditorialReferences slug="como-aprender-informatica" />
       </>
@@ -5996,6 +5973,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           vídeo.
         </p>
 
+        <p>Quando o equipamento abre o setup normalmente, verifique a cadeia descrita em <a href="/blog/computador-entra-direto-na-bios" className="text-accent">computador que entra direto na BIOS</a>. Se houver indícios físicos, consulte os limites de segurança de <a href="/blog/curto-circuito-placa-mae-como-identificar" className="text-accent">identificar curto na placa-mãe</a> e interrompa a energização. Sem hipótese confirmada, o <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a> antecede a regravação.</p>
+
         <EditorialReferences slug="bios-corrompida-reset-cmos-atualizacao" />
       </>
     ),
@@ -6440,6 +6419,8 @@ net start spooler`}</code></pre>
           solução forte quando a limitação é medida e recorrente; é uma aposta fraca quando o gargalo real está em
           software, armazenamento, CPU ou estabilidade de hardware.
         </p>
+
+        <p>Se a lentidão se concentrar no armazenamento, compare o diagnóstico com <a href="/blog/quando-trocar-hd-por-ssd" className="text-accent">quando trocar HD por SSD</a>. Uma avaliação de compatibilidade para <a href="/servicos/upgrade-ssd-ram" className="text-accent">upgrade de SSD ou RAM</a> deve partir do gargalo medido.</p>
 
         <EditorialReferences slug="memoria-ram-insuficiente-sintomas" />
       </>
@@ -7540,6 +7521,8 @@ net start spooler`}</code></pre>
           conhecido é mais importante do que concluir o hardening na mesma sessão.
         </p>
 
+        <p>Revise permissões, ajuda local e navegação nos <a href="/blog/comandos-linux-essenciais-iniciantes" className="text-accent">comandos essenciais do Linux</a> antes de alterar a configuração remota. Sem acesso de contingência ou hipótese confirmada, procure <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a> antes de reiniciar o serviço.</p>
+
         <h2>Fontes oficiais consultadas</h2>
         <ul>
           <li>
@@ -7717,6 +7700,8 @@ net start spooler`}</code></pre>
           <li>Falhas de assinatura não são ignoradas.</li>
           <li>Existe backup/snapshot e método de validação para mudanças críticas.</li>
         </ul>
+
+        <p>Os <a href="/blog/comandos-linux-essenciais-iniciantes" className="text-accent">comandos essenciais do Linux</a> ajudam a interpretar cada transação. Em servidor administrado remotamente, revise <a href="/blog/como-configurar-ssh-seguro-linux" className="text-accent">SSH seguro</a> e mantenha acesso alternativo; para instalação nova, consulte <a href="/blog/como-instalar-ubuntu-do-zero" className="text-accent">como instalar Ubuntu do zero</a> em vez de converter uma instalação incompatível à força.</p>
 
         <h2>Fontes oficiais consultadas</h2>
         <ul>
@@ -7906,6 +7891,8 @@ net start spooler`}</code></pre>
           <li>Não uso <code>rm -rf</code>, <code>kill -9</code> ou <code>chmod 777</code> como solução padrão.</li>
           <li>Leio <code>man</code> ou <code>--help</code> antes de usar opção desconhecida.</li>
         </ul>
+
+        <p>Consolide arquivos, pastas e tarefas em <a href="/blog/informatica-basica" className="text-accent">informática básica</a> antes de automatizar comandos. Para acesso remoto autorizado, avance para <a href="/blog/como-configurar-ssh-seguro-linux" className="text-accent">configurar SSH com segurança</a> e valide a recuperação de acesso antes de alterar permissões.</p>
 
         <h2>Fonte oficial consultada</h2>
         <ul>
@@ -8241,6 +8228,8 @@ net start spooler`}</code></pre>
         <h2>Resumo prático</h2>
         <p>Para “formatar sem perder arquivos”, o ponto central é <strong>não confundir formatação com preservação</strong>. Faça backup verificável, confirme BitLocker e licenças, escolha entre redefinir, reparar ou instalar do zero e só apague partições depois de identificar o disco correto. A instalação limpa é a etapa mais destrutiva — não a primeira tentativa.</p>
 
+        <p>Antes da instalação limpa, compare as modalidades em <a href="/blog/quanto-custa-formatar-um-computador" className="text-accent">quanto custa formatar um computador</a>. Se a origem da falha ainda for desconhecida, o <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a> vem antes da reinstalação. O escopo de <a href="/servicos/formatacao" className="text-accent">formatação e instalação</a> distingue reinstalação de recuperação de dados.</p>
+
         <EditorialReferences slug="como-formatar-pc-sem-perder-arquivos" />
       </>
     ),
@@ -8374,6 +8363,8 @@ net start spooler`}</code></pre>
 
         <h2>Resumo prático</h2>
         <p>Depois de trocar o SSD, não trate a BIOS como defeito. Primeiro confirme que o SSD é detectado, depois identifique se ele está vazio ou contém um clone, procure uma entrada de boot válida e preserve UEFI/Legacy/controlador até entender o cenário. Instale o Windows em SSD novo vazio; repare a inicialização apenas quando existe uma instalação para reparar; e mantenha o disco antigo intacto até o novo sistema estar realmente validado.</p>
+
+        <p>Compare com <a href="/blog/computador-entra-direto-na-bios" className="text-accent">computador que abre direto na BIOS</a>. Se o SSD for novo e vazio, consulte <a href="/blog/como-instalar-windows-11-do-zero" className="text-accent">instalação limpa do Windows 11</a>; para compatibilidade e migração, confira o escopo de <a href="/servicos/upgrade-ssd-ram" className="text-accent">upgrade de SSD e RAM</a> sem apagar o disco antigo.</p>
 
         <EditorialReferences slug="troquei-o-ssd-e-o-pc-so-abre-a-bios" />
       </>
@@ -8588,6 +8579,10 @@ net start spooler`}</code></pre>
 
         <h2>Resumo final</h2>
         <p><strong>Informática básica é autonomia digital.</strong> O núcleo é saber usar sistema, arquivos, internet, e-mail, documentos, planilhas, nuvem e segurança. A melhor forma de aprender é praticar tarefas reais e entender o motivo de cada ação, não decorar cliques.</p>
+
+        <p>Ao usar um assistente de IA para estudar ou revisar um documento, especifique a tarefa e a verificação como explicado em <a href="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">prompts eficazes com critérios de aceitação</a>.</p>
+        <p>Ao escolher um aplicativo de assistência, compare as condições de acesso em <a href="/blog/melhores-ferramentas-ia-gratuitas-2026" className="text-accent">ferramentas de IA gratuitas e seus limites</a>.</p>
+        <p>Continue com exercícios e guias do <a href="/blog" className="text-accent">blog de informática</a>, selecionando tarefas que ainda não consegue executar sozinho.</p>
 
         <EditorialReferences slug="informatica-basica" />
       </>
@@ -8885,9 +8880,18 @@ net start spooler`}</code></pre>
           </tbody>
         </table>
         <p>
-          Esses valores representam tempo técnico e modalidade de atendimento. <strong>Peças, componentes, licenças
-          e materiais não estão automaticamente incluídos.</strong> Reparos acima do escopo pré-aprovado dependem de
-          autorização, conforme a modalidade aplicável.
+          Esses valores representam as condições de entrada de cada modalidade, não um preço fechado de formatação.
+          Na entrada normal, o suporte remoto só é cobrado quando o problema compatível é resolvido dentro do
+          limite contratado; caso contrário, a sessão de entrada termina sem cobrança. Na visita, o valor remunera o tempo técnico aplicado;
+          a coleta depende da região e do tipo de equipamento. <strong>Peças, componentes, licenças e materiais não
+          estão automaticamente incluídos.</strong> Tempo adicional ou mudança de escopo exige nova proposta e
+          autorização prévia; reparos acima do mínimo pré-aprovado na coleta exigem autorização por escrito.
+        </p>
+        <p>{REGRA_HORARIOS_ATENDIMENTO}</p>
+        <p>
+          Confira as condições completas em <a href="/precos-e-politicas">preços e políticas</a>. Se a causa ainda
+          não estiver definida, consulte <a href="/diagnostico-tecnico">diagnóstico técnico</a>; para conhecer o
+          escopo da reinstalação, veja <a href="/servicos/formatacao">formatação e instalação do sistema</a>.
         </p>
 
         <h2>1. “Formatar” pode significar serviços diferentes</h2>
@@ -9021,9 +9025,10 @@ net start spooler`}</code></pre>
         <h2>Perguntas frequentes</h2>
         <h3>Quanto custa formatar um computador no O Técnico de Informática?</h3>
         <p>
-          O valor depende da modalidade vigente mostrada na tabela desta página. A visita avulsa, o pacote de até duas
-          horas e o atendimento com coleta/diagnóstico têm regras diferentes, todas carregadas diretamente da fonte de
-          preços oficial do portal.
+          O valor depende da modalidade vigente mostrada na tabela desta página: suporte remoto com resolução,
+          visita técnica presencial ou diagnóstico com coleta e entrega, quando compatíveis com o caso.
+          Os valores e limites vêm da fonte de preços oficial do portal; tempo adicional ou alteração de escopo
+          requer nova proposta e autorização prévia.
         </p>
 
         <h3>O preço inclui licença do Windows?</h3>
@@ -9853,6 +9858,8 @@ net start spooler`}</code></pre>
         <h2>Resumo prático</h2>
         <p>Quando o computador entra direto na BIOS, siga a cadeia: <strong>disco detectado → entrada de boot → modo UEFI/Legacy → estrutura de inicialização → retenção de configurações</strong>. Faça uma mudança por vez, preserve BitLocker e dados e não transforme opções de firmware em tentativa e erro.</p>
 
+        <p>Se o disco não é detectado de modo consistente, interrompa tentativas de gravar nele e procure <a href="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</a>. Identificada falha de componente, consulte o escopo de <a href="/servicos/manutencao-de-computador" className="text-accent">manutenção de computadores</a>; a substituição depende do diagnóstico.</p>
+
         <EditorialReferences slug="computador-entra-direto-na-bios" />
       </>
     ),
@@ -9971,6 +9978,8 @@ net start spooler`}</code></pre>
 
         <h2>Resumo prático</h2>
         <p>O acionamento direto do PWR_SW serve para <strong>isolar o botão e o cabo frontal</strong>. Identifique o par pelo manual, mude uma variável por vez e interprete a resposta sem extrapolar: ligar pelo header aponta para o circuito do botão; não ligar mantém abertas as hipóteses de alimentação e placa. O teste é diagnóstico, não atalho para concluir que o restante do computador está saudável.</p>
+
+        <p>Se não puder identificar os pinos pelo manual ou houver indício de dano, pare o teste. O escopo de <a href="/servicos/manutencao-de-computador" className="text-accent">manutenção de computador</a> inclui a avaliação da alimentação e montagem antes de decidir por intervenção.</p>
 
         <EditorialReferences slug="botao-power-nao-funciona-jump-start-placa-mae" />
       </>

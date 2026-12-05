@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { act, render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { webcrypto, randomUUID } from "node:crypto";
 import type { ReactNode } from "react";
 
 const mocks = vi.hoisted(() => ({
@@ -27,8 +28,9 @@ vi.mock("@/components/ui/select", () => ({
 }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
+import { toast } from "sonner";
 import { OrdensServicoPanel } from "./OrdensServicoPanel";
-import { respondToOrder } from "@/lib/os/orderAttendance.functions";
+import { respondToOrder, editOrder, readOrdersPage, authorizeOrderSummaryExport } from "@/lib/os/orderAttendance.functions";
 
 const ID = "00000000-0000-4000-8000-000000000001";
 const initial = {
@@ -40,9 +42,22 @@ const initial = {
 };
 let row: Record<string, unknown>;
 let sequence: number;
+let lostWriteAck=false;
+let lostReadback=false;
+let failNextSingle=false;
 const receipts: string[] = [];
 const appliedTokens: unknown[] = [];
 const selectedFields: string[] = [];
+type PageResult = { data: Record<string, unknown>[] | null; error: { message: string; code?: string } | null; status?: number; count?: number|null };
+let nextPage: (() => Promise<PageResult>) | undefined;
+
+function deferPage() {
+  const snapshot = { ...row };
+  let release!: (value: PageResult) => void;
+  const pending = new Promise<PageResult>(resolve => { release = resolve; });
+  nextPage = () => pending;
+  return () => release({ data: [snapshot], error: null });
+}
 
 function fields(columns: string) {
   return Object.fromEntries(columns.split(",").map(key => [key.trim(), row[key.trim()]]));
@@ -52,9 +67,14 @@ function mockTable() {
     select: (columns: string) => {
       const query = {
         order: () => query,
-        range: async () => ({ data: [{ ...row }], error: null }),
+        range: async () => {
+          const page = nextPage;
+          nextPage = undefined;
+          const result = page ? await page() : { data: [{ ...row }], error: null };
+          return { ...result, count: "count" in result ? result.count : result.data?.length ?? 0 };
+        },
         eq: () => query,
-        single: async () => ({ data: fields(columns), error: null }),
+        single: async () => {if(failNextSingle){failNextSingle=false;return {data:null,error:{message:"timeout"}}}return { data: fields(columns), error: null };},
       };
       return query;
     },
@@ -71,6 +91,7 @@ function mockTable() {
             const receipt = "2026-11-30T00:00:00." + String(++sequence).padStart(6, "0") + "+00:00";
             row = { ...row, ...patch, updated_at: receipt };
             receipts.push(receipt);
+            if(lostWriteAck){lostWriteAck=false;failNextSingle=lostReadback;throw new Error("Resposta perdida após commit sintético")}
             return { data: fields(columns), error: null };
           }};
         },
@@ -80,23 +101,26 @@ function mockTable() {
   };
 }
 type TestHandler = (args: {
-  data: { id: string; expectedUpdatedAt: string; text: string };
+  data: { id: string; operationId:string; expectedUpdatedAt: string; text: string };
   context: { userId: string; supabase: typeof mocks };
 }) => Promise<Record<string, unknown>>;
-const invoke = (expectedUpdatedAt: string, text: string) =>
+const invoke = (expectedUpdatedAt: string, text: string, operationId=randomUUID()) =>
   (respondToOrder as unknown as TestHandler)({
-    data: { id: ID, expectedUpdatedAt, text },
+    data: { id: ID, expectedUpdatedAt, text, operationId },
     context: { userId: "synthetic-admin", supabase: mocks },
   });
 
 beforeEach(() => {
+  vi.stubGlobal("crypto",webcrypto);
+  lostWriteAck=false;lostReadback=false;failNextSingle=false;
   row = { ...initial };
   sequence = 0;
+  nextPage = undefined;
   receipts.length = appliedTokens.length = selectedFields.length = 0;
   mocks.from.mockReset().mockImplementation(mockTable);
   mocks.rpc.mockReset().mockResolvedValue({ data: true, error: null });
 });
-afterEach(cleanup);
+afterEach(()=>{cleanup();vi.unstubAllGlobals()});
 
 describe("recibo persistido da ordem administrativa (sem rede)", () => {
   it("usa o recibo após editar o prazo e mantém duas respostas sucessivas sem refresh", async () => {
@@ -105,6 +129,8 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     const deadline = screen.getByLabelText("Previsão de conclusão");
     fireEvent.change(deadline, { target: { value: "2026-12-05" } });
     fireEvent.blur(deadline);
+    expect(receipts).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Salvar previsão de conclusão" }));
     await waitFor(() => expect(receipts).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Atender ordem" }));
     const response = screen.getByLabelText("Resposta ao cliente (pública na consulta da OS)");
@@ -120,7 +146,7 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     expect(receipts).toHaveLength(3);
     expect(appliedTokens).toEqual([initial.updated_at, receipts[0], receipts[1]]);
     expect(selectedFields.every(columns => columns.includes("updated_at"))).toBe(true);
-    expect(row.etapas).toHaveLength(2);
+    expect(row.etapas).toHaveLength(3); // includes the metadata edit receipt
   });
 
   it("recarrega o prazo persistido e mantém a versão canônica após remontagem", async () => {
@@ -129,6 +155,8 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     const deadline = screen.getByLabelText("Previsão de conclusão");
     fireEvent.change(deadline, { target: { value: "2026-12-05" } });
     fireEvent.blur(deadline);
+    expect(receipts).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Salvar previsão de conclusão" }));
     await waitFor(() => expect(receipts).toHaveLength(1));
 
     mounted.unmount();
@@ -143,6 +171,95 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     await waitFor(() => expect(receipts).toHaveLength(2));
     expect(appliedTokens).toEqual([initial.updated_at, receipts[0]]);
     await screen.findByText("Resposta após recarregar", { selector: "p" });
+  });
+
+  it("ignora leitura anterior à resposta e preserva o recibo para a próxima gravação", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    fireEvent.click(screen.getByRole("button", { name: "Atender ordem" }));
+
+    const release = deferPage();
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    await screen.findByText("Carregando ordens…");
+
+    const response = screen.getByLabelText("Resposta ao cliente (pública na consulta da OS)");
+    fireEvent.change(response, { target: { value: "Resposta durante leitura" } });
+    fireEvent.click(screen.getByRole("button", { name: "Publicar resposta" }));
+    await screen.findByText("Resposta durante leitura", { selector: "p" });
+
+    await act(async () => { release(); });
+    await waitFor(() => expect(screen.queryByText("Carregando ordens…")).toBeNull());
+    expect(screen.getByText("Resposta durante leitura", { selector: "p" })).toBeTruthy();
+
+    fireEvent.change(response, { target: { value: "Resposta após leitura antiga" } });
+    fireEvent.click(screen.getByRole("button", { name: "Publicar resposta" }));
+    await screen.findByText("Resposta após leitura antiga", { selector: "p" });
+    expect(appliedTokens).toEqual([initial.updated_at, receipts[0]]);
+    expect(row.etapas).toHaveLength(2);
+  });
+
+  it("mantém a lista confirmada quando a atualização não consegue completar a leitura", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    nextPage = async () => ({ data: null, error: { message: "Leitura sintética indisponível" } });
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    await screen.findByRole("alert");
+    expect(screen.getByText("OS-QA-SINTETICA")).toBeTruthy();
+    expect(screen.queryByText("Nenhuma ordem encontrada com esses filtros.")).toBeNull();
+  });
+
+  it("limpa o snapshot quando o servidor nega acesso explicitamente", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    nextPage = async () => ({
+      data: null,
+      error: { message: "Acesso negado", code: "42501" },
+      status: 403,
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    await screen.findByRole("alert");
+    expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
+    expect(screen.queryByText("Nenhuma ordem encontrada com esses filtros.")).toBeNull();
+  });
+
+  it("não grava novamente um campo intacto após refresh", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    row = { ...row, observacoes_publicas: "Valor confirmado em outra sessão", updated_at: "2026-12-01T00:00:00Z" };
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    const field = screen.getByLabelText("Observação pública") as HTMLTextAreaElement;
+    await waitFor(() => expect(field.value).toBe("Valor confirmado em outra sessão"));
+    fireEvent.blur(field);
+    expect(receipts).toHaveLength(0);
+  });
+
+  it("preserva rascunho e não sobrescreve alteração concorrente do mesmo campo", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    const field = screen.getByLabelText("Observação pública") as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: "Rascunho local" } });
+    row = { ...row, observacoes_publicas: "Valor concorrente", updated_at: "2026-12-01T00:00:00Z" };
+    fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
+    await screen.findByText("O valor foi alterado no servidor.", { exact: false });
+    fireEvent.blur(field);
+    expect(field.value).toBe("Rascunho local");
+    expect(receipts).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Descartar edição de observação pública" }));
+    expect(field.value).toBe("Valor concorrente");
+  });
+
+  it("mantém o rascunho quando o compare-and-swap falha", async () => {
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    const field = screen.getByLabelText("Observação pública") as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: "Preservar este rascunho" } });
+    row = { ...row, updated_at: "2026-12-01T00:00:00Z" };
+    fireEvent.click(screen.getByRole("button", { name: "Salvar observação pública" }));
+    await waitFor(() => expect(mocks.rpc).toHaveBeenCalledTimes(4));
+    await waitFor(() => expect(field.disabled).toBe(false));
+    expect(appliedTokens).toHaveLength(0); // server rejected stale version before constructing a write
+    expect(field.value).toBe("Preservar este rascunho");
+    expect(receipts).toHaveLength(0);
   });
 
   it("devolve versão exata e rejeita versões realmente antigas", async () => {
@@ -162,3 +279,101 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
   });
 });
 
+
+type GenericHandler = (args:{data: unknown;context:{userId:string;supabase:typeof mocks}})=>Promise<Record<string,any>>;
+const call = (handler:unknown,data:unknown) => (handler as GenericHandler)({data:handler===editOrder?{operationId:randomUUID(),...(data as Record<string,unknown>)}:data,context:{userId:"synthetic-admin",supabase:mocks}});
+
+describe("R3 — operação autenticada e rascunhos",()=>{
+  it("recusa edição, leitura e exportação sem papel administrativo",async()=>{
+    mocks.rpc.mockResolvedValue({data:false,error:null});
+    await expect(call(editOrder,{id:ID,expectedUpdatedAt:initial.updated_at,patch:{sintomas:"Sem acesso"}})).rejects.toThrow("Acesso administrativo necessário");
+    expect(await call(readOrdersPage,{offset:0})).toEqual({kind:"denied"});
+    expect(await call(authorizeOrderSummaryExport,{})).toEqual({authorized:false});
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+  it("não transforma seleção em aprovação/execução; somente confirmação persistida produz transição",async()=>{
+    await expect(call(editOrder,{id:ID,expectedUpdatedAt:initial.updated_at,patch:{status:"em_reparo"},confirmed:false})).rejects.toThrow("Confirme");
+    expect(receipts).toHaveLength(0);
+    const received=await call(editOrder,{id:ID,expectedUpdatedAt:initial.updated_at,patch:{status:"em_reparo"},confirmed:true});
+    expect(received.order.status).toBe("em_reparo");
+    expect(row.etapas).toEqual([expect.objectContaining({status:"em_reparo",confirmed_by_operator:true}),expect.objectContaining({operation_kind:"edit",operation_id:expect.any(String),intent_sha256:expect.any(String)})]);
+    await expect(call(editOrder,{id:ID,expectedUpdatedAt:initial.updated_at,patch:{status:"entregue"},confirmed:true})).rejects.toThrow("Ordem alterada");
+    expect(receipts).toHaveLength(1);
+  });
+  it("preserva rascunho ao filtrar e editar equipamento; grava apenas mediante ação explícita",async()=>{
+    render(<OrdensServicoPanel/>);
+    await screen.findByText("OS-QA-SINTETICA");
+    fireEvent.click(screen.getByRole("button",{name:"Atender ordem"}));
+    fireEvent.change(screen.getByLabelText("Marca e modelo"),{target:{value:"Modelo sintético"}});
+    const filter=screen.getByLabelText("Buscar ordem (código, equipamento, cidade ou cliente)");
+    fireEvent.change(filter,{target:{value:"NAO-EXISTE"}});
+    expect(screen.queryByLabelText("Marca e modelo")).toBeNull();
+    fireEvent.change(filter,{target:{value:""}});
+    expect((screen.getByLabelText("Marca e modelo") as HTMLInputElement).value).toBe("Modelo sintético");
+    expect(receipts).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button",{name:"Salvar marca e modelo"}));
+    await waitFor(()=>expect(row.marca_modelo).toBe("Modelo sintético"));
+    expect(appliedTokens).toEqual([initial.updated_at]);
+  });
+  it("refusa snapshot parcial sem apresentar zeros como resultado confirmado",async()=>{
+    nextPage=async()=>({data:[{...row}],error:null,count:2});
+    render(<OrdensServicoPanel/>);
+    await screen.findByRole("alert");
+    expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
+    expect(screen.queryByText("Nenhuma ordem encontrada com esses filtros.")).toBeNull();
+  });
+});
+
+describe("R4 — recibo, resposta perdida e revogação",()=>{
+  it("confirma a escrita após timeout por readback sem duplicar resposta, e rejeita reuso com outro conteúdo",async()=>{
+    const operationId=randomUUID();lostWriteAck=true;
+    const first=await invoke(initial.updated_at,"Resposta sintética",operationId);
+    expect(first.updated_at).toBe(receipts[0]);
+    expect(await invoke(initial.updated_at,"Resposta sintética",operationId)).toMatchObject({updated_at:receipts[0]});
+    expect(receipts).toHaveLength(1);
+    expect(row.etapas).toHaveLength(1);
+    await expect(invoke(initial.updated_at,"Outro conteúdo",operationId)).rejects.toThrow("Identificador de operação incompatível");
+    expect(receipts).toHaveLength(1);
+  });
+  it("preserva rascunho e congela nova escrita quando resposta e leitura de confirmação se perdem",async()=>{
+    render(<OrdensServicoPanel/>);
+    await screen.findByText("OS-QA-SINTETICA");
+    fireEvent.click(screen.getByRole("button",{name:"Atender ordem"}));
+    const response=screen.getByLabelText("Resposta ao cliente (pública na consulta da OS)") as HTMLTextAreaElement;
+    fireEvent.change(response,{target:{value:"Resposta com confirmação perdida"}});
+    lostWriteAck=true;lostReadback=true;
+    fireEvent.click(screen.getByRole("button",{name:"Publicar resposta"}));
+    await screen.findByText("Resultado da operação desconhecido.");
+    expect(response.value).toBe("Resposta com confirmação perdida");
+    expect(response.disabled).toBe(true);
+    expect(receipts).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button",{name:"Conciliar mesma operação"}));
+    await waitFor(()=>expect(response.value).toBe(""));
+    expect(screen.queryByText("Resultado da operação desconhecido.")).toBeNull();
+    expect(receipts).toHaveLength(1);
+    expect(row.etapas).toHaveLength(1);
+  });
+  it("revalida papel depois da leitura e não entrega recibo a administrador revogado",async()=>{
+    mocks.rpc.mockResolvedValueOnce({data:true,error:null}).mockResolvedValueOnce({data:false,error:null});
+    expect(await call(readOrdersPage,{offset:0})).toEqual({kind:"denied"});
+    mocks.rpc.mockResolvedValueOnce({data:true,error:null}).mockResolvedValueOnce({data:false,error:null});
+    await expect(invoke(initial.updated_at,"Sem autorização atual")).rejects.toThrow("Acesso administrativo necessário");
+    expect(receipts).toHaveLength(0);
+  });
+});
+
+it("rejeita validação local antes de criar uma operação pendente ou escrever no servidor",async()=>{
+  render(<OrdensServicoPanel/>);
+  await screen.findByText("OS-QA-SINTETICA");
+  fireEvent.click(screen.getByRole("button",{name:"Atender ordem"}));
+  const field=screen.getByLabelText("Marca e modelo") as HTMLInputElement;
+  fireEvent.change(field,{target:{value:"x".repeat(181)}});
+  fireEvent.click(screen.getByRole("button",{name:"Salvar marca e modelo"}));
+  await waitFor(()=>expect(toast.error).toHaveBeenCalledWith("Dados inválidos. Revise o formato e os limites dos campos antes de salvar."));
+  expect(receipts).toHaveLength(0);
+  expect(field.disabled).toBe(false);
+  expect(screen.queryByText("Resultado da operação desconhecido.")).toBeNull();
+  fireEvent.change(field,{target:{value:"Modelo corrigido"}});
+  fireEvent.click(screen.getByRole("button",{name:"Salvar marca e modelo"}));
+  await waitFor(()=>expect(row.marca_modelo).toBe("Modelo corrigido"));
+});

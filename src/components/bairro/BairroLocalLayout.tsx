@@ -1,5 +1,6 @@
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
+import "@/components/commercial/commercial-layouts.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -159,7 +160,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
         />
 
         {/* Hero local */}
-        <section className="relative overflow-hidden border-b border-border/60 bg-secondary/40">
+        <section className="commercial-hero relative overflow-hidden border-b border-border/60 bg-secondary/40">
           <div className="container mx-auto py-12 md:py-16">
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
@@ -205,7 +206,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
         <section className="py-12 md:py-16">
           <div className="container mx-auto grid gap-10 lg:grid-cols-[1.6fr_1fr]">
             <div>
-              <h2 className="text-2xl font-heading font-bold text-foreground md:text-3xl">
+              <h2 className="commercial-chapter text-2xl font-heading font-bold text-foreground md:text-3xl">
                 Atendimento técnico {data.nomeLocativo}
               </h2>
               <div className="mt-5 space-y-4 text-muted-foreground">
@@ -250,7 +251,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
                 </div>
               ) : null}
             </div>
-            <aside className="rounded-2xl border border-border bg-card p-6">
+            <aside className="commercial-info-panel rounded-2xl border border-border bg-card p-6">
               <h3 className="text-lg font-semibold text-foreground">Como começa a triagem</h3>
               <ul className="mt-4 space-y-3">
                 {data.operacaoLocal.map((item, i) => (
@@ -302,7 +303,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
         {/* Serviços prioritários no bairro */}
         <section className="border-y border-border/60 bg-secondary/40 py-12 md:py-16">
           <div className="container mx-auto">
-            <h2 className="text-2xl font-heading font-bold text-foreground md:text-3xl">
+            <h2 className="commercial-chapter text-2xl font-heading font-bold text-foreground md:text-3xl">
               Serviços mais procurados {data.nomeLocativo}
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -317,7 +318,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
                     <h3 className="font-semibold text-foreground group-hover:text-accent">{s.label}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
                   </div>
-                  <ArrowRight className="mt-1 h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+                  <ArrowRight className="mt-1 h-4 w-4 text-muted-foreground commercial-editorial-arrow group-hover:text-accent" />
                 </Link>
               ))}
             </div>
@@ -417,7 +418,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
               Formas de atendimento
             </h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">
-              A modalidade é definida na triagem, conforme o equipamento e o problema.
+              A modalidade é definida na triagem, conforme o equipamento e o problema. Esta página descreve uma área de cobertura e não indica endereço de estabelecimento. Visita, coleta ou eventual atendimento por parceiro dependem de confirmação de disponibilidade; problemas de software podem ser avaliados remotamente com autorização.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {MODALIDADES_ATENDIMENTO.map((m) => (

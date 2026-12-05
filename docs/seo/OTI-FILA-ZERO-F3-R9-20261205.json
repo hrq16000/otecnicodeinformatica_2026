@@ -1,0 +1,197 @@
+{
+  "task": "OTI-FILA-ZERO-F3-R9",
+  "date": "2026-12-05",
+  "pr": 671,
+  "branch": "fix/fila-zero-r8-editorial-redes-seguranca",
+  "parentR8": "ae5784a1021d78aa706a16e7ee295225b2b6000a",
+  "scope": "checker textual e regressão focal",
+  "validation": {
+    "node": "24.22.3",
+    "regression": {
+      "command": "node --test scripts/lib/content-intent.test.mjs",
+      "before": {
+        "passed": 1,
+        "failed": 4,
+        "exitCode": 1
+      },
+      "after": {
+        "passed": 5,
+        "failed": 0,
+        "exitCode": 0
+      }
+    },
+    "fullChecker": {
+      "command": "node scripts/check-content-intent.mjs",
+      "snapshot": "ae5784a1021d78aa706a16e7ee295225b2b6000a",
+      "nodes": 36,
+      "uniquePairs": 36,
+      "before": {
+        "exitCode": 1,
+        "failures": 6
+      },
+      "after": {
+        "exitCode": 1,
+        "failures": 47,
+        "affectedArticles": 20,
+        "missingArticleFalseNegatives": 0
+      },
+      "f4FinalNodes": 76
+    },
+    "linux": [
+      {
+        "slug": "como-usar-rsync-backup-linux",
+        "origin": "supplemental",
+        "found": true,
+        "declaredBridges": 3,
+        "presentBridges": 3,
+        "missingBridges": [],
+        "status": "PASS"
+      },
+      {
+        "slug": "como-configurar-ssh-seguro-linux",
+        "origin": "supplemental",
+        "found": true,
+        "declaredBridges": 3,
+        "presentBridges": 1,
+        "missingBridges": [
+          "/blog/comandos-linux-essenciais-iniciantes",
+          "/diagnostico-tecnico"
+        ],
+        "status": "FAIL_MISSING_BRIDGES"
+      },
+      {
+        "slug": "como-gerenciar-pacotes-apt-dnf-linux",
+        "origin": "supplemental",
+        "found": true,
+        "declaredBridges": 3,
+        "presentBridges": 0,
+        "missingBridges": [
+          "/blog/comandos-linux-essenciais-iniciantes",
+          "/blog/como-configurar-ssh-seguro-linux",
+          "/blog/como-instalar-ubuntu-do-zero"
+        ],
+        "status": "FAIL_MISSING_BRIDGES"
+      },
+      {
+        "slug": "comandos-linux-essenciais-iniciantes",
+        "origin": "supplemental",
+        "found": true,
+        "declaredBridges": 3,
+        "presentBridges": 1,
+        "missingBridges": [
+          "/blog/informatica-basica",
+          "/blog/como-configurar-ssh-seguro-linux"
+        ],
+        "status": "FAIL_MISSING_BRIDGES"
+      }
+    ],
+    "missingBridges": {
+      "como-formatar-pc-sem-perder-arquivos": [
+        "/blog/quanto-custa-formatar-um-computador",
+        "/diagnostico-tecnico",
+        "/servicos/formatacao"
+      ],
+      "quanto-custa-formatar-um-computador": [
+        "/servicos/formatacao",
+        "/precos-e-politicas",
+        "/diagnostico-tecnico"
+      ],
+      "o-que-e-informatica": [
+        "/blog"
+      ],
+      "informatica-basica": [
+        "/blog"
+      ],
+      "como-aprender-informatica": [
+        "/blog/o-que-e-informatica",
+        "/blog/informatica-basica",
+        "/blog"
+      ],
+      "memoria-ram-insuficiente-sintomas": [
+        "/blog/quando-trocar-hd-por-ssd",
+        "/servicos/upgrade-ssd-ram"
+      ],
+      "testar-memoria-ram-memtest86": [
+        "/blog/codigos-de-erro-tela-azul-windows",
+        "/servicos/upgrade-ssd-ram"
+      ],
+      "computador-entra-direto-na-bios": [
+        "/diagnostico-tecnico",
+        "/servicos/manutencao-de-computador"
+      ],
+      "erro-no-bootable-device-como-resolver": [
+        "/blog/computador-entra-direto-na-bios",
+        "/blog/como-instalar-windows-11-do-zero",
+        "/blog/como-clonar-hd-para-ssd",
+        "/diagnostico-tecnico"
+      ],
+      "troquei-o-ssd-e-o-pc-so-abre-a-bios": [
+        "/blog/computador-entra-direto-na-bios",
+        "/blog/como-instalar-windows-11-do-zero",
+        "/servicos/upgrade-ssd-ram"
+      ],
+      "botao-power-nao-funciona-jump-start-placa-mae": [
+        "/servicos/manutencao-de-computador"
+      ],
+      "curto-circuito-placa-mae-como-identificar": [
+        "/blog/como-testar-fonte-de-alimentacao-pc"
+      ],
+      "bios-corrompida-reset-cmos-atualizacao": [
+        "/blog/computador-entra-direto-na-bios",
+        "/blog/curto-circuito-placa-mae-como-identificar",
+        "/diagnostico-tecnico"
+      ],
+      "dispositivo-usb-nao-reconhecido-o-que-fazer": [
+        "/blog/como-testar-fonte-de-alimentacao-pc",
+        "/diagnostico-tecnico"
+      ],
+      "pendrive-somente-leitura-protegido-contra-gravacao": [
+        "/blog/dispositivo-usb-nao-reconhecido-o-que-fazer",
+        "/blog/como-testar-restauracao-de-backup",
+        "/diagnostico-tecnico"
+      ],
+      "historico-de-arquivos-windows-como-configurar": [
+        "/blog/como-testar-restauracao-de-backup",
+        "/decisoes/backup-antes-da-manutencao",
+        "/servicos/backup-para-empresas"
+      ],
+      "arquivo-corrompido-nao-abre-o-que-fazer": [
+        "/blog/como-recuperar-dados-hd-com-defeito",
+        "/blog/historico-de-arquivos-windows-como-configurar",
+        "/servicos/recuperacao-de-dados"
+      ],
+      "como-configurar-ssh-seguro-linux": [
+        "/blog/comandos-linux-essenciais-iniciantes",
+        "/diagnostico-tecnico"
+      ],
+      "como-gerenciar-pacotes-apt-dnf-linux": [
+        "/blog/comandos-linux-essenciais-iniciantes",
+        "/blog/como-configurar-ssh-seguro-linux",
+        "/blog/como-instalar-ubuntu-do-zero"
+      ],
+      "comandos-linux-essenciais-iniciantes": [
+        "/blog/informatica-basica",
+        "/blog/como-configurar-ssh-seguro-linux"
+      ]
+    },
+    "legacyManualPrice": {
+      "slug": "quanto-custa-formatar-um-computador",
+      "amount": "R$ 299,99",
+      "status": "shadowed_manual_variant_not_rendered",
+      "priceRuleUnchanged": true
+    }
+  },
+  "preserved": {
+    "r8Articles": 14,
+    "contentChanges": 0,
+    "registryChanges": 0,
+    "officialGateConfigurationChanges": 0
+  },
+  "handoff": {
+    "target": "F1/#658",
+    "focus": "PASS",
+    "fullChecker": "FAIL",
+    "fullIntegrationValidation": "not_run",
+    "publishAuthorized": false
+  }
+}

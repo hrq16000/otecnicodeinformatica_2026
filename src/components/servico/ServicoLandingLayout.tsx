@@ -1,5 +1,6 @@
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
+import "@/components/commercial/commercial-layouts.css";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@/lib/router-compat";
 import { CheckCircle, ArrowRight } from "lucide-react";
@@ -241,7 +242,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
 
       <main id="conteudo-principal">
       {/* Hero — identidade "centro técnico local premium", sem partículas/glow */}
-      <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
+      <section className="commercial-hero relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
         <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--hero-bg))] via-[hsl(205_55%_16%)] to-[hsl(var(--hero-bg-end))]" />
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -367,7 +368,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       {/* O que está incluso */}
       <section id="incluso" className="scroll-mt-24 py-14 md:py-16 bg-background">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
+          <h2 className="commercial-chapter text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
             O que está incluso
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -390,7 +391,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       {/* Sinais de que você precisa do serviço */}
       <section id="quando-chamar" className="scroll-mt-24 py-14 md:py-16 bg-secondary">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
+          <h2 className="commercial-chapter text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
             Quando faz sentido chamar o técnico
           </h2>
           <div className="mx-auto grid max-w-3xl gap-3">

@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Instalação de Redes Wi-Fi em Campo Largo | Técnico Especializado | O Técnico de Informática",
-  metaDescription: "Instalação de redes Wi-Fi em Campo Largo. Cobertura total, redes mesh, configuração profissional. Casas e empresas. A partir de R$ 129,99.",
+  metaDescription: "Instalação de redes Wi-Fi em Campo Largo. Cobertura total, redes mesh, configuração profissional. Casas e empresas. Consulte valor e disponibilidade.",
   
   servico: "Redes Wi-Fi",
   servicoSlug: "redes-wifi",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Instalação de Redes Wi-Fi em Campo Largo",
   subtitulo: "Wi-Fi com problemas em Campo Largo? Configuramos redes profissionais para casa e empresa com técnico local.",
   
-  precoBase: "R$ 139,99",
-  precoDescricao: "Inclui configuração completa, otimização de sinal e visita técnica em Campo Largo.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Uma rede Wi-Fi estável é essencial em Campo Largo, seja para trabalho remoto, estudo ou 
     entretenimento. Nossa equipe instala e configura redes profissionais com cobertura total, 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês instalam Wi-Fi em chácaras na região de Campo Largo?", 
-      resposta: "Sim! Temos soluções específicas para áreas rurais e chácaras com repetidores e antenas externas de longo alcance." 
+      resposta: "Sim! Temos soluções específicas para áreas rurais e chácaras com repetidores e antenas externas de longo alcance."
     },
     { 
       pergunta: "Trabalham com qual provedor de internet?", 
-      resposta: "Configuramos redes para qualquer provedor de internet disponível em Campo Largo." 
+      resposta: "Configuramos redes para qualquer provedor de internet disponível em Campo Largo."
     },
     { 
       pergunta: "Quanto custa uma rede mesh?", 
-      resposta: "Depende do tamanho da área. A partir de R$ 399,99 com equipamentos inclusos. Consulte via WhatsApp." 
+      resposta: "Depende do tamanho da área e dos equipamentos necessários. Peças e materiais são orçados à parte e dependem de aprovação."
     },
     { 
       pergunta: "Atendem na Ferraria?", 
-      resposta: "Sim! Atendemos todos os bairros e distritos de Campo Largo, incluindo Ferraria e região." 
+      resposta: "Sim! Atendemos todos os bairros e distritos de Campo Largo, incluindo Ferraria e região."
     },
   ],
   

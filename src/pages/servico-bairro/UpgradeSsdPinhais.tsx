@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Upgrade SSD e Memória em Pinhais | PC Mais Rápido | O Técnico de Informática",
-  metaDescription: "Upgrade de SSD e memória RAM em Pinhais. Computador até 10x mais rápido. SSD incluso, instalação domiciliar. A partir de R$ 199,99.",
+  metaDescription: "Upgrade de SSD e memória RAM em Pinhais. Computador até 10x mais rápido. Instalação domiciliar conforme avaliação. Consulte valor e disponibilidade.",
   
   servico: "Upgrade SSD e Memória",
   servicoSlug: "upgrade-ssd-memoria",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Upgrade SSD e Memória RAM em Pinhais",
   subtitulo: "PC lento em Pinhais? Troque o HD por SSD e aumente a memória RAM. Até 10x mais rápido com técnico local.",
   
-  precoBase: "R$ 209,99",
-  precoDescricao: "Inclui SSD 240GB, migração do sistema e instalação domiciliar em Pinhais.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `O upgrade de SSD é a melhor forma de turbinar seu computador em Pinhais. Substituímos o HD 
     mecânico antigo por um SSD de alta velocidade, fazendo o Windows iniciar em segundos e programas 
@@ -23,7 +23,7 @@ const data: ServicoBairroData = {
     durante o processo de migração.`,
   
   beneficios: [
-    "SSD 240GB incluso no serviço",
+    "SSD conforme compatibilidade e orçamento aprovado",
     "Migração completa sem perda de dados",
     "PC até 10x mais rápido",
     "Upgrade de memória RAM disponível",
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Funciona em qualquer computador?", 
-      resposta: "Sim! Notebooks e desktops de praticamente todas as marcas e modelos aceitam SSD." 
+      resposta: "Sim! Notebooks e desktops de praticamente todas as marcas e modelos aceitam SSD."
     },
     { 
       pergunta: "Perco meus arquivos?", 
-      resposta: "Não! Fazemos clonagem completa do sistema. Tudo fica igual, só muito mais rápido." 
+      resposta: "Não! Fazemos clonagem completa do sistema. Tudo fica igual, só muito mais rápido."
     },
     { 
       pergunta: "Tem SSD maior que 240GB?", 
-      resposta: "Sim! Oferecemos 480GB e 1TB. Consulte preços pelo WhatsApp." 
+      resposta: "Sim! Oferecemos 480GB e 1TB. Consulte preços pelo WhatsApp."
     },
     { 
       pergunta: "Pinhais tem taxa extra?", 
-      resposta: "Não! Pinhais é vizinha de Curitiba, sem taxa adicional de deslocamento." 
+      resposta: "Não! Pinhais é vizinha de Curitiba, sem taxa adicional de deslocamento."
     },
   ],
   

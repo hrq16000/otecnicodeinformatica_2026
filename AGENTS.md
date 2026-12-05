@@ -37,6 +37,7 @@ issue → branch → PR → validação (build + gates) → merge em main
 
 - Nada entra em `main` sem PR validado.
 - Para adotar ferramentas abertas de mídia, voz, pesquisa ou agentes, consultar `docs/integrations/open-source-editorial-workflow-2026-11-18.md` antes de instalar ou integrar; a curadoria não aprova execução automática.
+- Para seleção de referências externas não triviais, consultar o método específico OTI em `docs/agent-tools-selection-2026-11-21.md`. Classificar USE/ADAPT/REFERENCE_ONLY/REJECT/NOT_APPLICABLE com licença, risco e evidência; contratos locais prevalecem, sem instalação ou execução automática.
 - Commit apenas das alterações da rodada em curso.
 - Build verde **não** é deploy público (ver seção 7).
 - Em triagem de segurança, autenticação, RLS, segredos ou achados de PR, aplicar `.agents/skills/security-evidence-triage/SKILL.md` como método complementar, sem substituir `SECURITY.md` nem os gates.
@@ -267,5 +268,9 @@ efetiva em produção. Um gate não executado não é um gate verde.
 - A pedido do proprietário, `/lp4` preserva a Home em `44251b73` e `/lp5` preserva a Home em `52ce6332`. São páginas independentes, públicas, indexáveis e com canonical próprio. Não promover nenhuma delas a Home automaticamente.
 - `src/frozen-home/lp4/**`, `src/frozen-home/lp5/**` e `public/frozen-home/**` são snapshots: não sincronizar layouts, CSS, componentes de apresentação, imagens, fontes, textos históricos ou efeitos com a Home ativa. Não regenerar os estilos congelados no build. Alterações visuais somente com nova autorização explícita do proprietário.
 - Manter apenas integrações funcionais e de segurança/acessibilidade, navegação, contatos, política comercial, revisão obrigatória, analytics e motor/funil canônico em conformidade com as regras atuais. Não criar motor, funil ou precificação paralelos. Consulte `docs/FROZEN-HOME.md` antes de qualquer alteração.
+
+### LP6 — arquivo visual da Home Premium (03/12/2026)
+
+- A pedido do proprietário, `/lp6` preserva a Home publicada no SHA `78526b6e56981f8cfe450ec83e6f6684c0fdaea3`. Aplicar à LP6 as mesmas regras de congelamento visual e integração canônica das LP4/LP5. Não sincronizar `src/frozen-home/lp6/**` ou `public/frozen-home/lp6/**` com a Home ativa.
 
 - LP7 (issue #639) preserva a Home publicada em `2e6c3b8`; `src/frozen-home/lp7/**` e `public/frozen-home/lp7/**` seguem o mesmo contrato de isolamento. LP6, LP7 e versões anteriores são independentes; nunca sincronizar suas apresentações com a Home ativa.

@@ -65,6 +65,8 @@ export async function listPartners(filtros: {
   estado?: string;
   cidade?: string;
   termo?: string;
+  /** Preserve the historical empty fallback unless the caller renders a retry state. */
+  strict?: boolean;
 } = {}): Promise<Partner[]> {
   let query = supabase
     .from("partners_public")
@@ -75,7 +77,10 @@ export async function listPartners(filtros: {
   if (filtros.cidade) query = query.ilike("cidade", filtros.cidade.replace(/-/g, " "));
 
   const { data, error } = await query;
-  if (error || !data) return [];
+  if (error || !data) {
+    if (filtros.strict) throw new Error("Não foi possível consultar os profissionais.");
+    return [];
+  }
 
   const termo = filtros.termo?.trim().toLowerCase();
   const lista = data as unknown as Partner[];
