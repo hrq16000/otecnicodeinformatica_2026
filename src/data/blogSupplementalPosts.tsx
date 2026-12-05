@@ -647,6 +647,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           sustentam a operação. Quanto menos conhecimento ficar preso na cabeça de uma pessoa, melhor.
         </p>
 
+        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/office-365-guia-completo-empresas" className="text-accent">planejamento de contas, licenças e migração Microsoft 365</Link>.</p>
+        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/automatizar-tarefas-com-ia-n8n-make" className="text-accent">piloto de automação com revisão e contingência</Link>.</p>
         <EditorialReferences slug="organizacao-de-ti-para-pequenos-escritorios" />
       </>
     ),
@@ -3032,6 +3034,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           “workstation” sozinho não garante desempenho nem adequação.
         </p>
 
+        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/como-rodar-ia-localmente-no-pc" className="text-accent">teste de execução de IA local antes de dimensionar a estação</Link>.</p>
+        <p>Para uma necessidade específica, consulte o guia de <Link to="/blog/como-treinar-ia-customizada-fine-tuning" className="text-accent">decisão entre adaptação de modelos e recuperação de documentos</Link>.</p>
         <EditorialReferences slug="como-escolher-uma-workstation" />
       </>
     ),
