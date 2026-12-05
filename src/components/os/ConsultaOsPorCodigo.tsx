@@ -49,10 +49,12 @@ export const ConsultaOsPorCodigo = ({ autoFocus = false }: { autoFocus?: boolean
     };
 
     if (!isValidOsNumero(alvo)) {
+      setCarregando(false);
       aplicar({ tipo: "formato" });
       return;
     }
     setCarregando(true);
+    setResultado(null);
     try {
       const r = await consultar({ data: { protocolo: alvo } });
       if (r.encontrada) {
@@ -110,7 +112,12 @@ export const ConsultaOsPorCodigo = ({ autoFocus = false }: { autoFocus?: boolean
             id="os-codigo-consulta"
             value={codigo}
             autoFocus={autoFocus}
-            onChange={(e) => setCodigo(e.target.value)}
+            onChange={(e) => {
+              ++requisicaoRef.current;
+              setCodigo(e.target.value);
+              setCarregando(false);
+              setResultado(null);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter") void buscar();
             }}
@@ -153,28 +160,32 @@ export const ConsultaOsPorCodigo = ({ autoFocus = false }: { autoFocus?: boolean
         <article
           className="rounded-xl border border-border bg-card p-5"
           data-testid="os-status-resultado"
-          data-status={resultado.status.id}
+          data-status={resultado.origem === "local" ? "rascunho-local" : resultado.status.id}
         >
           <header className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-heading text-lg font-semibold text-foreground">
               {resultado.protocolo}
             </h3>
             <span className="rounded-full bg-accent/15 px-3 py-1 text-sm font-medium text-accent">
-              {resultado.status.label}
+              {resultado.origem === "local" ? "Registro local — confirmação pendente" : resultado.status.label}
             </span>
           </header>
 
-          <p className="mt-3 text-sm text-foreground/80">{resultado.status.descricao}</p>
+          <p className="mt-3 text-sm text-foreground/80">
+            {resultado.origem === "local"
+              ? "O código foi preparado neste navegador; ainda não há confirmação de recebimento pela operação."
+              : resultado.status.descricao}
+          </p>
 
           <dl className="mt-4 grid gap-3 sm:grid-cols-2">
             <div>
               <dt className="text-xs uppercase tracking-wide text-muted-foreground">Próximo passo</dt>
-              <dd className="text-sm text-foreground">{resultado.status.proximoPasso}</dd>
+              <dd className="text-sm text-foreground">{resultado.origem === "local" ? "Confirme o recebimento com o atendimento." : resultado.status.proximoPasso}</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-muted-foreground">Prazo estimado</dt>
               <dd className="text-sm text-foreground">
-                {dataBr(resultado.previsao) ?? resultado.status.prazoEstimado}
+                {resultado.origem === "local" ? "A confirmar pelo atendimento" : dataBr(resultado.previsao) ?? resultado.status.prazoEstimado}
               </dd>
             </div>
             {resultado.modalidade ? (
@@ -197,7 +208,7 @@ export const ConsultaOsPorCodigo = ({ autoFocus = false }: { autoFocus?: boolean
             </p>
           ) : null}
 
-          <ol className="mt-5 space-y-2">
+          {resultado.origem === "servidor" && <ol className="mt-5 space-y-2">
             {linhaDoTempoOs(resultado.status).map((etapa) => (
               <li key={etapa.id} className="flex items-start gap-3 text-sm">
                 <span
@@ -219,7 +230,7 @@ export const ConsultaOsPorCodigo = ({ autoFocus = false }: { autoFocus?: boolean
                 </span>
               </li>
             ))}
-          </ol>
+          </ol>}
 
           {resultado.origem === "local" ? (
             <p className="mt-4 text-xs text-muted-foreground">
