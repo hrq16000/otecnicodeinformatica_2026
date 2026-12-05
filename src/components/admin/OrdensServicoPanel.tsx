@@ -22,6 +22,7 @@ import { OrderResponseChart } from "./OrderResponseChart";
 import { orderAgeDays } from "@/lib/os/orderMetrics";
 import { buildOrderSummaryCsv, CONFIRMATION, ORDER_PAGE_SIZE, ORDER_MAX_ROWS, type OrderEdit } from "@/lib/os/orderOperations";
 import { normalizeOsHistory } from "@/lib/os/osHistory";
+import { isDeniedOrderError, isDefinitiveOrderError, UNKNOWN_ORDER_RESULT } from "@/lib/os/orderMutationReceipt";
 
 interface OrdemRow {
   id: string;
@@ -45,6 +46,9 @@ const DISPLAY_PAGE_SIZE = 25;
 const duration=(ms:number|null)=>ms===null?"Sem registro":`${(ms/3600000).toLocaleString("pt-BR",{maximumFractionDigits:1})} h`;
 
 type Draft = { value: string; baseline: string };
+type PendingWrite = { id:string; operationId:string; expectedUpdatedAt:string } &
+  ({kind:"edit";patch:OrderEdit["patch"];confirmed:boolean}|{kind:"reply";text:string});
+const fieldPrefix: Record<keyof OrderEdit["patch"],string> = {status:"status",previsao_conclusao:"prazo",observacoes_publicas:"obs",equipamento:"equip",marca_modelo:"modelo",sintomas:"sintoma"};
 
 /** Keep an unsaved edit separate from the latest confirmed server value. */
 function OrderDraftField({
@@ -141,6 +145,12 @@ export const OrdensServicoPanel = () => {
   const [selected,setSelected] = useState<string|null>(null);
   const [replies,setReplies] = useState<Record<string,string>>({});
   const [drafts,setDrafts] = useState<Record<string,Draft>>({});
+  const [pending,setPending]=useState<Record<string,PendingWrite>>({});
+  const pendingRef=useRef<Record<string,PendingWrite>>({});
+  const updatePending=(id:string,command:PendingWrite|null)=>{
+    const next={...pendingRef.current};if(command)next[id]=command;else delete next[id];
+    pendingRef.current=next;setPending(next);
+  };
   const [page,setPage] = useState(0);
   const [snapshotReady,setSnapshotReady] = useState(false);
   const [exporting,setExporting] = useState(false);
@@ -154,7 +164,7 @@ export const OrdensServicoPanel = () => {
   const reply=selected ? replies[selected] ?? "" : "";
   const setReply=(value:string)=>{if(selected)setReplies(prev=>({...prev,[selected]:value}))};
   const draftProps=(id:string)=>({draft:drafts[id]??null,onDraftChange:(draft:Draft|null)=>setDrafts(prev=>{const next={...prev};if(draft)next[id]=draft;else delete next[id];return next})});
-  const hasDrafts=Object.keys(drafts).length>0 || Object.values(replies).some(v=>v.trim());
+  const hasDrafts=Object.keys(drafts).length>0 || Object.values(replies).some(v=>v.trim()) || Object.keys(pending).length>0;
   useEffect(()=>{if(!hasDrafts)return;const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=""};window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn)},[hasDrafts]);
   const [now,setNow]=useState(Date.now());
   const metricas=useMemo(()=>summarizeOrders(ordens,dias),[ordens,dias]);
@@ -165,7 +175,8 @@ export const OrdensServicoPanel = () => {
   const writing = useRef(false);
 
   const clearDenied = useCallback(() => {
-    setOrdens([]);setSnapshotReady(false);setSelected(null);setReplies({});setDrafts({});
+    ++readGeneration.current;activeRead.current=null;setCarregando(false);
+    pendingRef.current={};setPending({});setOrdens([]);setSnapshotReady(false);setSelected(null);setReplies({});setDrafts({});
     setErro("Acesso administrativo necessário.");
   },[]);
 
@@ -198,7 +209,7 @@ export const OrdensServicoPanel = () => {
     } catch (error) {
       if (generation === readGeneration.current) {
         const message=error instanceof Error ? error.message : "Não foi possível carregar as ordens";
-        if (/Unauthorized|Acesso administrativo necessário/i.test(message)) clearDenied();
+        if (isDeniedOrderError(message)) clearDenied();
         else setErro(message);
       }
     } finally {
@@ -253,24 +264,41 @@ export const OrdensServicoPanel = () => {
   const displayed=filtradas.slice(pageIndex*DISPLAY_PAGE_SIZE,(pageIndex+1)*DISPLAY_PAGE_SIZE);
   useEffect(()=>setPage(0),[codigo,modalidade,status]);
 
-  const atualizar = async (id: string, patch: OrderEdit["patch"], confirmed = false) => {
-    const anterior = ordens.find((o) => o.id === id);
-    if (!anterior || !beginWrite(id)) return false;
+  const runWrite = async (command: PendingWrite) => {
+    if(!beginWrite(command.id))return false;
+    const {id,operationId,expectedUpdatedAt}=command;
     try {
-      const saved=await updateOrder({data:{id,expectedUpdatedAt:anterior.updated_at,patch,confirmed}});
-      if(!saved?.order)throw new Error("Ordem não confirmada pelo servidor.");
-      setOrdens(prev=>prev.map(o=>o.id===id?{...o,...saved.order}:o));
-      if (saved.metric) window.__lovableEvents?.track?.("project.order_service_progressed", { stage: saved.metric });
-      toast.success("Ordem atualizada.");return true;
+      let saved: Partial<OrdemRow>;
+      let metric: string|null=null;
+      if(command.kind==="edit"){
+        const result=await updateOrder({data:{id,operationId,expectedUpdatedAt,patch:command.patch,confirmed:command.confirmed}});
+        saved=result.order;metric=result.metric;
+      } else saved=await sendReply({data:{id,operationId,expectedUpdatedAt,text:command.text}});
+      if(!saved?.updated_at || !Array.isArray(saved.etapas) || !saved.etapas.some(step=>step && typeof step==="object" && !Array.isArray(step) && step.operation_id===operationId))throw new Error(UNKNOWN_ORDER_RESULT);
+      setOrdens(prev=>prev.map(o=>o.id===id?{...o,...saved}:o));
+      updatePending(id,null);
+      if(command.kind==="edit"){
+        setDrafts(prev=>{const next={...prev};for(const field of Object.keys(command.patch) as Array<keyof OrderEdit["patch"]>)delete next[fieldPrefix[field]+"-"+id];return next});
+        if(metric){try{window.__lovableEvents?.track?.("project.order_service_progressed",{stage:metric})}catch{/* telemetry is not a write receipt */}}
+      }else setReplies(prev=>({...prev,[id]:""}));
+      toast.success(command.kind==="edit"?"Ordem atualizada.":"Resposta publicada na consulta da ordem.");return true;
     } catch(error) {
-      const msg=error instanceof Error ? error.message : "Não foi possível atualizar a ordem";
-      if (/Unauthorized|Acesso administrativo necessário/i.test(msg)) clearDenied();
-      toast.error(msg);return false;
+      const msg=error instanceof Error?error.message:"";
+      if(isDeniedOrderError(msg)){clearDenied();toast.error("Acesso administrativo necessário.");}
+      else if(isDefinitiveOrderError(msg)){updatePending(id,null);toast.error(msg);}
+      else{updatePending(id,command);toast.error(UNKNOWN_ORDER_RESULT);}
+      return false;
     } finally {endWrite()}
   };
 
+  const atualizar = async (id: string, patch: OrderEdit["patch"], confirmed = false) => {
+    const anterior=ordens.find(o=>o.id===id);
+    if(!anterior || pendingRef.current[id])return false;
+    return runWrite({kind:"edit",id,expectedUpdatedAt:anterior.updated_at,operationId:crypto.randomUUID(),patch,confirmed});
+  };
+
   const exportSummary = async () => {
-    if (!snapshotReady || erro || carregando || writing.current || exportBusy.current || !filtradas.length) return;
+    if (!snapshotReady || erro || carregando || writing.current || exportBusy.current || Object.keys(pendingRef.current).length || !filtradas.length) return;
     exportBusy.current=true;setExporting(true);
     const version=readGeneration.current;
     try {
@@ -285,20 +313,8 @@ export const OrdensServicoPanel = () => {
   };
 
   const responder = async (os: OrdemRow) => {
-    if (!reply.trim() || !beginWrite(os.id)) return;
-    try {
-      const saved = await sendReply({
-        data: { id: os.id, expectedUpdatedAt: os.updated_at, text: reply },
-      });
-      setOrdens((prev) => prev.map((row) => (row.id === os.id ? { ...row, ...saved } : row)));
-      setReply("");
-      toast.success("Resposta publicada na consulta da ordem.");
-    } catch (e) {
-      const msg=e instanceof Error ? e.message : "Não foi possível salvar a resposta";
-      if(/Unauthorized|Acesso administrativo necessário/i.test(msg))clearDenied();toast.error(msg);
-    } finally {
-      endWrite();
-    }
+    if(!reply.trim() || pendingRef.current[os.id])return;
+    await runWrite({kind:"reply",id:os.id,expectedUpdatedAt:os.updated_at,operationId:crypto.randomUUID(),text:reply.trim()});
   };
 
   return (
@@ -373,12 +389,13 @@ export const OrdensServicoPanel = () => {
         </Button>
       </div>
 
-      {snapshotReady && <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-muted-foreground">{filtradas.length} ordem(ns) no filtro atual · {ordens.length} carregada(s). {erro ? "Última leitura confirmada; dados podem estar desatualizados." : ""}</p><Button type="button" variant="outline" disabled={!!erro || carregando || salvando!==null || exporting || !filtradas.length} onClick={()=>void exportSummary()}>{exporting?"Autorizando…":"Exportar resumo CSV (sem dados pessoais)"}</Button></div>}
+      {snapshotReady && <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-muted-foreground">{filtradas.length} ordem(ns) no filtro atual · {ordens.length} carregada(s). {erro ? "Última leitura confirmada; dados podem estar desatualizados." : ""}</p><Button type="button" variant="outline" disabled={!!erro || carregando || salvando!==null || exporting || Object.keys(pending).length>0 || !filtradas.length} onClick={()=>void exportSummary()}>{exporting?"Autorizando…":"Exportar resumo CSV (sem dados pessoais)"}</Button></div>}
       {hasDrafts && <p role="status" className="text-xs text-muted-foreground">Há edições locais não salvas. Os filtros e páginas preservam os rascunhos; salve ou descarte antes de sair.</p>}
 
       <div className="space-y-3">
         {displayed.map((os) => {
           const atual = knownOsStatus(os.status);
+          const uncertain=pending[os.id];const editDisabled=salvando!==null || !!uncertain;
           return (
             <Card key={os.id} className="p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -393,12 +410,13 @@ export const OrdensServicoPanel = () => {
 
               <p className="mt-3 text-sm">{os.cliente_nome || "Cliente não informado"} · {os.marca_modelo || "Modelo não informado"}</p>
               <p className="text-sm">{os.sintomas || "Sintoma não informado"} · {os.city || "Cidade não informada"} · {os.neighborhood_slug || "Bairro não informado"}</p>
+              {uncertain && <div role="alert" className="mt-3 space-y-2 rounded border border-destructive/40 p-3"><p className="font-medium">Resultado da operação desconhecido.</p><p className="text-sm">A última gravação pode ter sido concluída. Não altere a solicitação; repita somente a mesma operação para obter o recibo ou concluir com a versão original. Nenhuma nova operação será criada.</p><Button type="button" variant="outline" disabled={salvando!==null} onClick={()=>void runWrite(uncertain)}>Conciliar mesma operação</Button></div>}
               <Button variant="outline" className="mt-3" disabled={salvando !== null} onClick={()=>{setSelected(selected===os.id?null:os.id);}}>Atender ordem</Button>
               {selected===os.id && <section className="mt-4 space-y-3 border-t border-border pt-4" aria-label={`Atendimento ${os.protocolo}`}>
                 <h4 className="font-semibold">Dados confirmados do equipamento e relato</h4>
-                <OrderDraftField id={`equip-${os.id}`} label="Equipamento" persisted={os.equipamento??""} textField disabled={salvando!==null} {...draftProps(`equip-${os.id}`)} onSave={value=>atualizar(os.id,{equipamento:value})}/>
-                <OrderDraftField id={`modelo-${os.id}`} label="Marca e modelo" persisted={os.marca_modelo??""} textField disabled={salvando!==null} {...draftProps(`modelo-${os.id}`)} onSave={value=>atualizar(os.id,{marca_modelo:value})}/>
-                <OrderDraftField id={`sintoma-${os.id}`} label="Relato do cliente" persisted={os.sintomas??""} multiline disabled={salvando!==null} {...draftProps(`sintoma-${os.id}`)} onSave={value=>atualizar(os.id,{sintomas:value})}/>
+                <OrderDraftField id={`equip-${os.id}`} label="Equipamento" persisted={os.equipamento??""} textField disabled={editDisabled} {...draftProps(`equip-${os.id}`)} onSave={value=>atualizar(os.id,{equipamento:value})}/>
+                <OrderDraftField id={`modelo-${os.id}`} label="Marca e modelo" persisted={os.marca_modelo??""} textField disabled={editDisabled} {...draftProps(`modelo-${os.id}`)} onSave={value=>atualizar(os.id,{marca_modelo:value})}/>
+                <OrderDraftField id={`sintoma-${os.id}`} label="Relato do cliente" persisted={os.sintomas??""} multiline disabled={editDisabled} {...draftProps(`sintoma-${os.id}`)} onSave={value=>atualizar(os.id,{sintomas:value})}/>
                 <h4 className="font-semibold">Histórico de etapas registradas</h4>
                 <ul className="space-y-1 text-sm">{normalizeOsHistory(os.etapas).filter(step=>step.titulo!=="Resposta do atendimento").map((step,index)=><li key={index}>{step.titulo}{step.em ? <> · <time>{new Date(step.em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})}</time></> : null}</li>)}</ul>
                 <h4 className="font-semibold">Histórico de respostas</h4>
@@ -407,18 +425,18 @@ export const OrdensServicoPanel = () => {
                   return <div key={index} className="border-l-2 border-primary pl-3 text-sm"><time className="text-xs text-muted-foreground">{typeof step.at==="string"?new Date(step.at).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}):""}</time><p className="whitespace-pre-wrap break-words">{step.detalhe}</p></div>;
                 })}</div>
                 <Label htmlFor={`reply-${os.id}`}>Resposta ao cliente (pública na consulta da OS)</Label>
-                <Textarea id={`reply-${os.id}`} value={reply} disabled={salvando !== null} onChange={e=>setReply(e.target.value)} maxLength={4000} rows={4} />
-                <Button disabled={salvando!==null || !reply.trim()} onClick={()=>void responder(os)}>{salvando===os.id?"Salvando…":"Publicar resposta"}</Button>
+                <Textarea id={`reply-${os.id}`} value={reply} disabled={editDisabled} onChange={e=>setReply(e.target.value)} maxLength={4000} rows={4} />
+                <Button disabled={editDisabled || !reply.trim()} onClick={()=>void responder(os)}>{salvando===os.id?"Salvando…":"Publicar resposta"}</Button>
               </section>}
 
               <div className="mt-3 grid gap-3 md:grid-cols-3">
-                <OrderStatusEditor id={`status-${os.id}`} persisted={os.status} disabled={salvando!==null} {...draftProps(`status-${os.id}`)} onSave={v=>atualizar(os.id,{status:v},true)}/>
+                <OrderStatusEditor id={`status-${os.id}`} persisted={os.status} disabled={editDisabled} {...draftProps(`status-${os.id}`)} onSave={v=>atualizar(os.id,{status:v},true)}/>
                 <OrderDraftField
                   id={`prazo-${os.id}`}
                   {...draftProps(`prazo-${os.id}`)}
                   label="Previsão de conclusão"
                   persisted={os.previsao_conclusao?.slice(0, 10) ?? ""}
-                  disabled={salvando !== null}
+                  disabled={editDisabled}
                   onSave={(value) =>
                     atualizar(os.id, {
                       previsao_conclusao: value
@@ -432,7 +450,7 @@ export const OrdensServicoPanel = () => {
                   {...draftProps(`obs-${os.id}`)}
                   label="Observação pública"
                   persisted={os.observacoes_publicas ?? ""}
-                  disabled={salvando !== null}
+                  disabled={editDisabled}
                   multiline
                   onSave={(value) => atualizar(os.id, { observacoes_publicas: value })}
                 />

@@ -50,6 +50,8 @@ export function reviewPartnerImport(
 
 // v2 is an offline review envelope, not an import or an availability assertion.
 export const PARTNER_IMPORT_GEOGRAPHY_VERSION = 2;
+export const PARTNER_REVIEW_PORTAL = "o-tecnico-de-informatica" as const;
+export type PartnerReviewPolicy = Readonly<{portal:typeof PARTNER_REVIEW_PORTAL;revokedKeys:readonly string[]}>;
 export type PartnerMunicipality = Readonly<{ city: string; uf: string }>;
 type GeographicCandidate = PartnerImportCandidate & { city: string; uf: string; provenance: "voluntary" | "authorized-register" };
 const ufs = new Set("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" "));
@@ -67,12 +69,16 @@ export function reviewPartnerImportGeography(
   input: unknown,
   municipalities: readonly PartnerMunicipality[],
   existingKeys: readonly string[] = [],
+  policy: PartnerReviewPolicy = {portal:PARTNER_REVIEW_PORTAL,revokedKeys:[]},
 ) {
   if (!input || typeof input !== "object" || Array.isArray(input)) return { version: 2 as const, status: "invalid" as const };
   if (!Array.isArray(municipalities) || municipalities.length > 10000 ||
       municipalities.some(row => !row || typeof row !== "object" || !municipalityKey(row.city, row.uf)) ||
       !Array.isArray(existingKeys) || existingKeys.length > 50000 || existingKeys.some(key => typeof key !== "string" || !opaque.test(key)) ||
       Object.keys(input).some(key => key !== "version" && key !== "candidates")) return { version: 2 as const, status: "invalid" as const };
+  if(!policy || policy.portal!==PARTNER_REVIEW_PORTAL || !Array.isArray(policy.revokedKeys) || policy.revokedKeys.length>50000 || policy.revokedKeys.some(key=>typeof key!=="string"||!opaque.test(key)))return {version:2 as const,status:"invalid" as const};
+  const revoked=new Set(policy.revokedKeys);
+  let revokedCount=0;
   const envelope = input as { version?: unknown; candidates?: unknown };
   if (envelope.version !== PARTNER_IMPORT_GEOGRAPHY_VERSION || !Array.isArray(envelope.candidates) || envelope.candidates.length > 5000) {
     return { version: 2 as const, status: "invalid" as const };
@@ -102,6 +108,7 @@ export function reviewPartnerImportGeography(
   const geography: Record<string, number> = Object.create(null);
   for (const row of rows) {
     if (!row) { counts.invalid++; continue; }
+    if(revoked.has(row.deduplicationKey)){counts["no-consent"]++;revokedCount++;continue;}
     const single = reviewPartnerImport([row]).counts;
     const decision = (Object.keys(single) as Decision[]).find(key => single[key] > 0)!;
     const finalDecision = decision === "manual-review" && duplicates.has(row.deduplicationKey) ? "duplicate" : decision;
@@ -111,5 +118,5 @@ export function reviewPartnerImportGeography(
       geography[key] = (geography[key] ?? 0) + 1;
     }
   }
-  return { version: PARTNER_IMPORT_GEOGRAPHY_VERSION, status: "review-only" as const, counts, geography };
+  return { version: PARTNER_IMPORT_GEOGRAPHY_VERSION, status: "review-only" as const, counts, geography, revokedCount };
 }

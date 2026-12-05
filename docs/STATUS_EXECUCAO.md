@@ -411,3 +411,6 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 ### OTI-FILA-ZERO-F5-R3-20261204 — #657 (draft, sem publicação)
 - Retoma R2 `fc4b980864bf551d2e862f05c2a8b398aceb13b5`: leitura/escrita OS autenticada, confirmação operacional, integridade de rascunhos e histórico, vínculo de lead, resumo sem PII, robustez de importação de laudos e revisão offline de parceiros. Testes sintéticos, sem ambiente real.
 - [Relatório R3](OTI-FILA-ZERO-F5-R3-20261204.md) — evidências e limitações; gates da candidata no GitHub Actions. Handoff F1 para RLS/concorrência transacional e gates globais. Preservar Windows R2.1, contratos comerciais, LPs e conectores desativados. Não publicar nem integrar à main.
+
+### OTI-FILA-ZERO-F5-R4-20261205 — #657 draft, sem publicação
+- Retoma R3 `36321eead7cee70ada0fa6c6d6577c6382c4e61a` (CI/SSR/performance serviços aprovados). Recibo operacional idempotente CAS com reconciliação, revogação revalidada, vínculo legado com versão, criação com leitura pós-escrita, exportação de laudos reimportáveis e revogação em pré-análise offline. [Relatório R4](OTI-FILA-ZERO-F5-R4-20261205.md). Gates no SHA da candidata. Handoff F1/F2; sem banco, cobrança, mensagem, publicação ou merge na main.

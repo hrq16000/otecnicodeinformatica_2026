@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { act, render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { webcrypto, randomUUID } from "node:crypto";
 import type { ReactNode } from "react";
 
 const mocks = vi.hoisted(() => ({
@@ -40,6 +41,9 @@ const initial = {
 };
 let row: Record<string, unknown>;
 let sequence: number;
+let lostWriteAck=false;
+let lostReadback=false;
+let failNextSingle=false;
 const receipts: string[] = [];
 const appliedTokens: unknown[] = [];
 const selectedFields: string[] = [];
@@ -69,7 +73,7 @@ function mockTable() {
           return { ...result, count: "count" in result ? result.count : result.data?.length ?? 0 };
         },
         eq: () => query,
-        single: async () => ({ data: fields(columns), error: null }),
+        single: async () => {if(failNextSingle){failNextSingle=false;return {data:null,error:{message:"timeout"}}}return { data: fields(columns), error: null };},
       };
       return query;
     },
@@ -86,6 +90,7 @@ function mockTable() {
             const receipt = "2026-11-30T00:00:00." + String(++sequence).padStart(6, "0") + "+00:00";
             row = { ...row, ...patch, updated_at: receipt };
             receipts.push(receipt);
+            if(lostWriteAck){lostWriteAck=false;failNextSingle=lostReadback;throw new Error("Resposta perdida após commit sintético")}
             return { data: fields(columns), error: null };
           }};
         },
@@ -95,16 +100,18 @@ function mockTable() {
   };
 }
 type TestHandler = (args: {
-  data: { id: string; expectedUpdatedAt: string; text: string };
+  data: { id: string; operationId:string; expectedUpdatedAt: string; text: string };
   context: { userId: string; supabase: typeof mocks };
 }) => Promise<Record<string, unknown>>;
-const invoke = (expectedUpdatedAt: string, text: string) =>
+const invoke = (expectedUpdatedAt: string, text: string, operationId=randomUUID()) =>
   (respondToOrder as unknown as TestHandler)({
-    data: { id: ID, expectedUpdatedAt, text },
+    data: { id: ID, expectedUpdatedAt, text, operationId },
     context: { userId: "synthetic-admin", supabase: mocks },
   });
 
 beforeEach(() => {
+  vi.stubGlobal("crypto",webcrypto);
+  lostWriteAck=false;lostReadback=false;failNextSingle=false;
   row = { ...initial };
   sequence = 0;
   nextPage = undefined;
@@ -112,7 +119,7 @@ beforeEach(() => {
   mocks.from.mockReset().mockImplementation(mockTable);
   mocks.rpc.mockReset().mockResolvedValue({ data: true, error: null });
 });
-afterEach(cleanup);
+afterEach(()=>{cleanup();vi.unstubAllGlobals()});
 
 describe("recibo persistido da ordem administrativa (sem rede)", () => {
   it("usa o recibo após editar o prazo e mantém duas respostas sucessivas sem refresh", async () => {
@@ -138,7 +145,7 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     expect(receipts).toHaveLength(3);
     expect(appliedTokens).toEqual([initial.updated_at, receipts[0], receipts[1]]);
     expect(selectedFields.every(columns => columns.includes("updated_at"))).toBe(true);
-    expect(row.etapas).toHaveLength(2);
+    expect(row.etapas).toHaveLength(3); // includes the metadata edit receipt
   });
 
   it("recarrega o prazo persistido e mantém a versão canônica após remontagem", async () => {
@@ -247,7 +254,7 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     fireEvent.change(field, { target: { value: "Preservar este rascunho" } });
     row = { ...row, updated_at: "2026-12-01T00:00:00Z" };
     fireEvent.click(screen.getByRole("button", { name: "Salvar observação pública" }));
-    await waitFor(() => expect(mocks.rpc).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(mocks.rpc).toHaveBeenCalledTimes(4));
     await waitFor(() => expect(field.disabled).toBe(false));
     expect(appliedTokens).toHaveLength(0); // server rejected stale version before constructing a write
     expect(field.value).toBe("Preservar este rascunho");
@@ -273,7 +280,7 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
 
 
 type GenericHandler = (args:{data: unknown;context:{userId:string;supabase:typeof mocks}})=>Promise<Record<string,any>>;
-const call = (handler:unknown,data:unknown) => (handler as GenericHandler)({data,context:{userId:"synthetic-admin",supabase:mocks}});
+const call = (handler:unknown,data:unknown) => (handler as GenericHandler)({data:handler===editOrder?{operationId:randomUUID(),...(data as Record<string,unknown>)}:data,context:{userId:"synthetic-admin",supabase:mocks}});
 
 describe("R3 — operação autenticada e rascunhos",()=>{
   it("recusa edição, leitura e exportação sem papel administrativo",async()=>{
@@ -288,7 +295,7 @@ describe("R3 — operação autenticada e rascunhos",()=>{
     expect(receipts).toHaveLength(0);
     const received=await call(editOrder,{id:ID,expectedUpdatedAt:initial.updated_at,patch:{status:"em_reparo"},confirmed:true});
     expect(received.order.status).toBe("em_reparo");
-    expect(row.etapas).toEqual([expect.objectContaining({status:"em_reparo",confirmed_by_operator:true})]);
+    expect(row.etapas).toEqual([expect.objectContaining({status:"em_reparo",confirmed_by_operator:true}),expect.objectContaining({operation_kind:"edit",operation_id:expect.any(String),intent_sha256:expect.any(String)})]);
     await expect(call(editOrder,{id:ID,expectedUpdatedAt:initial.updated_at,patch:{status:"entregue"},confirmed:true})).rejects.toThrow("Ordem alterada");
     expect(receipts).toHaveLength(1);
   });
@@ -313,5 +320,43 @@ describe("R3 — operação autenticada e rascunhos",()=>{
     await screen.findByRole("alert");
     expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
     expect(screen.queryByText("Nenhuma ordem encontrada com esses filtros.")).toBeNull();
+  });
+});
+
+describe("R4 — recibo, resposta perdida e revogação",()=>{
+  it("confirma a escrita após timeout por readback sem duplicar resposta, e rejeita reuso com outro conteúdo",async()=>{
+    const operationId=randomUUID();lostWriteAck=true;
+    const first=await invoke(initial.updated_at,"Resposta sintética",operationId);
+    expect(first.updated_at).toBe(receipts[0]);
+    expect(await invoke(initial.updated_at,"Resposta sintética",operationId)).toMatchObject({updated_at:receipts[0]});
+    expect(receipts).toHaveLength(1);
+    expect(row.etapas).toHaveLength(1);
+    await expect(invoke(initial.updated_at,"Outro conteúdo",operationId)).rejects.toThrow("Identificador de operação incompatível");
+    expect(receipts).toHaveLength(1);
+  });
+  it("preserva rascunho e congela nova escrita quando resposta e leitura de confirmação se perdem",async()=>{
+    render(<OrdensServicoPanel/>);
+    await screen.findByText("OS-QA-SINTETICA");
+    fireEvent.click(screen.getByRole("button",{name:"Atender ordem"}));
+    const response=screen.getByLabelText("Resposta ao cliente (pública na consulta da OS)") as HTMLTextAreaElement;
+    fireEvent.change(response,{target:{value:"Resposta com confirmação perdida"}});
+    lostWriteAck=true;lostReadback=true;
+    fireEvent.click(screen.getByRole("button",{name:"Publicar resposta"}));
+    await screen.findByText("Resultado da operação desconhecido.");
+    expect(response.value).toBe("Resposta com confirmação perdida");
+    expect(response.disabled).toBe(true);
+    expect(receipts).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button",{name:"Conciliar mesma operação"}));
+    await waitFor(()=>expect(response.value).toBe(""));
+    expect(screen.queryByText("Resultado da operação desconhecido.")).toBeNull();
+    expect(receipts).toHaveLength(1);
+    expect(row.etapas).toHaveLength(1);
+  });
+  it("revalida papel depois da leitura e não entrega recibo a administrador revogado",async()=>{
+    mocks.rpc.mockResolvedValueOnce({data:true,error:null}).mockResolvedValueOnce({data:false,error:null});
+    expect(await call(readOrdersPage,{offset:0})).toEqual({kind:"denied"});
+    mocks.rpc.mockResolvedValueOnce({data:true,error:null}).mockResolvedValueOnce({data:false,error:null});
+    await expect(invoke(initial.updated_at,"Sem autorização atual")).rejects.toThrow("Acesso administrativo necessário");
+    expect(receipts).toHaveLength(0);
   });
 });
