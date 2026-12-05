@@ -153,6 +153,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "font/woff2",
         href: "/fonts/figtree-var.woff2",
         crossOrigin: "anonymous",
+        // Manter a descoberta antecipada também na Home móvel: o relatório
+        // LHCI atribuiu CLS de 0,133 à chegada tardia da fonte neste viewport.
       },
       {
         rel: "preload",

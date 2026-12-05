@@ -50,13 +50,14 @@ test.describe("Home mobile — triagem, WhatsApp e CLS", () => {
     const composer = page.locator('section[data-entry-surface="home"]');
     await expect(composer).toHaveCount(1);
     await expect(composer).toBeVisible();
-    const analyze = composer.getByRole("button", { name: /analisar e preparar atendimento/i });
+    const analyze = composer.getByRole("button", { name: "Analisar", exact: true });
     await expect(analyze).toBeDisabled();
     await composer.getByRole("button", { name: "Não liga", exact: true }).click();
     await expect(composer.getByRole("textbox", { name: "O que está acontecendo?" })).toHaveValue("Meu computador não liga.");
     await expect(analyze).toBeEnabled();
-    await expect(composer.getByRole("button", { name: /continuar sem análise/i })).toBeEnabled();
-    await expect(composer.getByRole("link", { name: /outros canais de atendimento/i })).toHaveAttribute("href", "/contato");
+    // A Home compacta mantém uma ação de análise e o atalho flutuante; não duplica a entrada.
+    await expect(composer.getByRole("button", { name: /continuar sem análise/i })).toHaveCount(0);
+    await expect(composer.getByRole("link", { name: /outros canais de atendimento/i })).toHaveCount(0);
     const floating = page.getByTestId("whatsapp-float");
     // O atalho não deve encobrir a edição do relato. Ao sair do campo,
     // a mesma ação volta a estar disponível e precisa abrir o funil.
@@ -140,7 +141,7 @@ for (const [width, variant, title] of [
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       el.complete && el.naturalWidth > 0)).toBe(true);
-    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact.avif" : width < 1024 ? "640.webp" : "1280.webp"}`;
+    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact-v2.avif" : width < 1024 ? "640.webp" : "1280.webp"}`;
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       new URL(el.currentSrc).pathname)).toBe(expectedPhoto);
     expect(heroRequests).toEqual([expectedPhoto]);

@@ -11,7 +11,7 @@ import {
 import { resolverBusca, sugerir } from "@/lib/buscaInteligente";
 import { readUtms } from "@/lib/utmCapture";
 import { readAttribution } from "@/lib/attribution";
-import { HOME_PHOTOGRAPHY } from "./homePhotography";
+import { HeroPhotoScene } from "./HeroPhotoScene";
 import "./hero-entry.css";
 
 /**
@@ -87,7 +87,6 @@ export interface HeroTriagemProps {
  * A fotografia é ilustrativa e licenciada; o único motor continua canônico. */
 export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
   const visit = commercialConfig.presentialVisit;
-  const photo = HOME_PHOTOGRAPHY.hero;
   const [locality, setLocality] = useState<HomeLocality | null>(null);
   useEffect(() => {
     let active = true;
@@ -152,40 +151,7 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
           >
             {entrySlot ?? <HomeConversation locality={locality} />}
           </div>
-          <figure className="oti-home-premium__scene">
-            <picture>
-              {/* Recorte móvel correspondente à área pintada; tablets e
-                  desktop mantêm o enquadramento de 16:9. */}
-              <source
-                media="(max-width: 719px)"
-                srcSet={photo.mobileAvif}
-                type="image/avif"
-                width={640}
-                height={264}
-              />
-              <source
-                media="(max-width: 719px)"
-                srcSet={photo.mobileCompact}
-                type="image/webp"
-                width={640}
-                height={264}
-              />
-              <source
-                media="(max-width: 1023px)"
-                srcSet={photo.mobile}
-                type="image/webp"
-              />
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="eager"
-                fetchPriority="high"
-                decoding="sync"
-              />
-            </picture>
-          </figure>
+          <HeroPhotoScene />
         </div>
       </div>
     </section>

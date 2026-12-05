@@ -15,7 +15,7 @@ export const HOME_PHOTOGRAPHY = {
   hero: {
     src: `${root}/hero-1280.webp`,
     mobile: `${root}/hero-640.webp`,
-    mobileAvif: `${root}/hero-640-compact.avif`,
+    mobileAvif: `${root}/hero-640-compact-v2.avif`,
     mobileCompact: `${root}/hero-640-compact.webp`,
     width: 1280,
     height: 720,

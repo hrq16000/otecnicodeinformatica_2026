@@ -194,7 +194,7 @@ describe("Home — compact conversational entry", () => {
     expect(html.indexOf('id="diagnostico-ia"')).toBeLessThan(
       html.indexOf('class="oti-home-premium__scene"'),
     );
-    expect(html).toContain("/fotos/home-2026/hero-640-compact.avif");
+    expect(html).toContain("/fotos/home-2026/hero-640-compact-v2.avif");
     expect(html).toContain("/fotos/home-2026/hero-640-compact.webp");
     expect(html).toContain("/fotos/home-2026/hero-1280.webp");
     expect(html).not.toContain("Solicitar atendimento");
