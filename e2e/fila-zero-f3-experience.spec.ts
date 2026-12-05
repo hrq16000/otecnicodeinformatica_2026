@@ -4,19 +4,23 @@ const widths = [390, 768, 1440];
 const routes = ["/", "/servicos", "/empresas", "/blog"];
 
 test.describe("Fila zero F3 — experiência ativa", () => {
+  test.beforeEach(async ({ page, baseURL }) => {
+    await page.route("**/*", (route) =>
+      new URL(route.request().url()).origin === new URL(baseURL!).origin
+        ? route.continue() : route.abort(),
+    );
+  });
+
   for (const width of widths) {
-    test(`conteúdo e navegação em ${width}px`, async ({ page, baseURL }, info) => {
+    test(`conteúdo e navegação em ${width}px`, async ({ page }, info) => {
       test.skip(info.project.name !== "chromium", "Matriz explícita em Chromium");
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.route("**/*", (route) =>
-        new URL(route.request().url()).origin === new URL(baseURL!).origin
-          ? route.continue() : route.abort(),
-      );
 
       for (const path of routes) {
         const response = await page.goto(path, { waitUntil: "domcontentloaded" });
         expect(response?.status()).toBe(200);
+        await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
         await expect(page.getByTestId("site-header").locator("img").first()).toBeVisible();
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth))
@@ -30,6 +34,7 @@ test.describe("Fila zero F3 — experiência ativa", () => {
     test.skip(info.project.name !== "chromium", "Matriz explícita em Chromium");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/servicos", { waitUntil: "load" });
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     const toggle = page.getByRole("button", { name: "Abrir menu", exact: true });
     await toggle.focus();
     await toggle.press("Enter");
@@ -49,11 +54,13 @@ test.describe("Fila zero F3 — experiência ativa", () => {
     test.skip(info.project.name !== "chromium", "Matriz explícita em Chromium");
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "load" });
-    const nav = page.getByRole("navigation", { name: "Navegação principal", exact: true });
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const nav = page.getByTestId("site-header").getByRole("navigation", { name: "Navegação principal", exact: true });
     const trigger = nav.locator('button[aria-expanded]').first();
     await trigger.click();
     const panel = nav.getByRole("region");
     await expect(panel).toBeVisible();
+    await expect(page.getByTestId("whatsapp-float")).toBeHidden();
     const link = panel.getByRole("link").first();
     await link.focus();
     await page.mouse.move(1439, 899);
@@ -69,6 +76,10 @@ test.describe("Fila zero F3 — experiência ativa", () => {
   test("SSR sem JavaScript conserva a entrada e a imagem principal", async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
     try {
+      await context.route("**/*", (route) =>
+        new URL(route.request().url()).origin === new URL(baseURL!).origin
+          ? route.continue() : route.abort(),
+      );
       const page = await context.newPage();
       expect((await page.goto("/"))?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();

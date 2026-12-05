@@ -28,6 +28,7 @@ Issues inspecionadas: #641 (Elite), #623 (LP6), #582 (Serviços/Empresas), #580 
 - MegaMenu: Escape local ao nav, foco não é roubado por hover; painel focado não fecha quando o ponteiro sai; timer cancelado em saída real. Links com 44px.
 - AnimatedSection: nenhum conteúdo ocultado por hidratação, observer ausente/defeituoso ou atraso; movimento opcional de opacidade 0,96→1 por 180ms após interseção, atraso limitado, cancelado no foco/reduced motion. Contrato existente de props mantido.
 - Home HeroPhotoScene: cancela a próxima imagem automática ainda invisível ao pausar, focar, sair do viewport ou ocultar a aba; transição já iniciada termina, sem flash. Próxima manual permanece disponível. Não muda primeira imagem, prioridade, srcset, reserva, intervalos ou licença.
+- ConsentBanner: reconhece o painel desktop aberto para recolher consentimento e CTA flutuante, sem modificar escolha LGPD ou rastreamento.
 - HomeWidgets: volta ao topo com foco no link real do header e fallback estático seguro.
 - Serviços, Empresas, Blog e PageHero: deltas ópticos isolados dos trabalhos anteriores. Sem alterações em textos comerciais, schemas, URLs, componentes de IA/triagem ou destinos de CTA.
 
@@ -38,7 +39,7 @@ LP4, LP5 e LP7: rotas e manifestos independentes na base. A candidata #617 cont�
 ## Evidência e aceite
 
 - Evidência de inspeção: diff das PRs, conteúdo das rotas/manifests, Home atual, carrossel e smoke existente.
-- Novos testes: `AnimatedSection.test.tsx`, casos de pausa/interseção em `HeroPhotoScene.test.tsx` e `e2e/fila-zero-f3-experience.spec.ts` (390/768/1440, teclado, Escape, reduced motion, overflow e Home SSR). Sem envio de lead ou WhatsApp.
+- Novos testes: `AnimatedSection.test.tsx`, `MegaMenu.test.tsx`, casos de pausa/interseção em `HeroPhotoScene.test.tsx` e `e2e/fila-zero-f3-experience.spec.ts` (390/768/1440, teclado, Escape, reduced motion, overflow e Home SSR). Sem envio de lead ou WhatsApp.
 - Evidência de execução e screenshots dependem dos checks oficiais do GitHub; não declarar aprovados sem resultados. Sem execução local nesta frente exclusivamente GitHub.
 - Não há nova promessa de desempenho. Na consolidação, comparar LCP/CLS/INP com a base atual, repetir a11y e smoke de todas as superfícies (incluindo campanha, cidades, bairros, problemas, contato, atendimento remoto, 404 e as quatro LPs). Preservar assets, canonicals, JSON-LD, eventos e captura canônica; verificar sobreposição de cookies/CTA e teclado mobile. Reportar regressões específicas em vez de desabilitar gates.
 - F1: aplicar apenas o commit desta PR na candidata consolidada; conciliar FastHeader/MegaMenu e AnimatedSection com deltas concorrentes; não cherry-pick integral de PRs #642, #579 ou #512. F2 valida revisão do funil; F4 revisa diferenças editoriais/SEO antes da integração. Sem integrar/publicar pela F3.
