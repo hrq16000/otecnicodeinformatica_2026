@@ -1,3 +1,4 @@
+import { Link } from "@/lib/router-compat";
 import { commercialConfig } from "@/lib/config/commercial";
 import { useEffect } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -258,6 +259,10 @@ const FAQ = () => {
         </section>
 
         <CTASection intent="problem" subject="dúvida sobre atendimento, valores ou modalidade" />
+        <section className="container mx-auto max-w-4xl px-4 py-8">
+          <h2 className="text-xl font-semibold text-foreground">Informações relacionadas</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Para entender a modalidade indicada, consulte <Link to="/como-funciona" className="text-accent underline">as etapas de atendimento</Link>, <Link to="/seguranca-dos-dados" className="text-accent underline">os cuidados com seus dados</Link> e <Link to="/precos-e-politicas" className="text-accent underline">as condições antes da execução</Link>.</p>
+        </section>
       </main>
       <RealImageSection imageKey="diagnostico" caption="Diagnóstico técnico profissional com equipamentos especializados" />
       <BlocoInteligencia />

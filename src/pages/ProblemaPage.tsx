@@ -14,6 +14,7 @@ import { getFontesProblema } from "@/lib/fontesProblemas";
 import { ClusterLinks } from "@/components/ClusterLinks";
 import { BlocoInteligencia } from "@/components/BlocoInteligencia";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { Helmet } from "react-helmet";
 import { useCanonical } from "@/lib/canonicalUrl";
 import { canonicalDecidido } from "@/lib/problemDecisions4c";
@@ -26,7 +27,7 @@ import type { ProblemaPageData } from "@/lib/problemaPagesData";
 import ReactMarkdown from "react-markdown";
 import { IMAGES } from "@/lib/images";
 import { RealImageSection } from "@/components/RealImageSection";
-import { siteConfig, absoluteUrl, SITE_BASE_URL } from "@/lib/siteConfig";
+import { SITE_BASE_URL } from "@/lib/siteConfig";
 import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
 import NotFound from "./NotFound";
 import { SkeletonSection } from "@/components/SkeletonSection";
@@ -158,6 +159,7 @@ const ProblemaPage = () => {
   const faqSchema = data ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${SITE_BASE_URL}/problemas/${data.slug}#faq`,
     mainEntity: faqItems.map(item => ({
       "@type": "Question",
       name: item.question,
@@ -168,31 +170,19 @@ const ProblemaPage = () => {
     })),
   } : null;
 
-  const localBusinessSchema = data ? {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness"],
-    name: siteConfig.brandName,
-    url: absoluteUrl(`/problemas/${data.slug}`),
-    telephone: siteConfig.phoneE164,
-    areaServed: siteConfig.serviceArea.map((n) => ({ "@type": "City", name: n })),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: siteConfig.primaryCity,
-      addressRegion: siteConfig.region,
-      addressCountry: siteConfig.country,
-    },
-    priceRange: siteConfig.minPriceLabel,
-  } : null;
-
   const breadcrumbSchema = data ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${SITE_BASE_URL}/problemas/${data.slug}#breadcrumb`,
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_BASE_URL}/` },
       { "@type": "ListItem", position: 2, name: data.categoria, item: `${SITE_BASE_URL}/servicos` },
       { "@type": "ListItem", position: 3, name: data.h1.split("—")[0].trim(), item: `${SITE_BASE_URL}/problemas/${data.slug}` },
     ],
   } : null;
+
+  useJsonLdSlot(SCHEMA_SLOTS.faq, faqSchema, SLOT_PRIORITY.page);
+  useJsonLdSlot(SCHEMA_SLOTS.breadcrumb, breadcrumbSchema, SLOT_PRIORITY.page);
 
   if (loading) {
     // ONDA 5J — esqueleto shimmer no lugar do texto "Carregando…" (sem CLS).
@@ -237,13 +227,11 @@ const ProblemaPage = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <meta name="robots" content="noindex, follow" />
-        {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
-        {breadcrumbSchema && <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>}
-        {localBusinessSchema && <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>}
       </Helmet>
       <Header />
       <Breadcrumbs items={[{ label: data.categoria, href: "/servicos" }, { label: data.h1.split("—")[0].trim() }]} />
 
+      <main>
       {/* Hero */}
       <section className="pt-10 pb-10 hero-gradient">
         <div className="container mx-auto px-4">
@@ -685,6 +673,7 @@ const ProblemaPage = () => {
 
       <BlocoInteligencia />
       <InterlinkingBlock />
+      </main>
       <Footer />
     </div>
   );

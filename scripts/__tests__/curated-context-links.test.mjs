@@ -169,3 +169,14 @@ test("extrai metadados reais do head, inclusive duplicatas", () => {
     ogUrls: ["/guia"],
   });
 });
+
+test("CSS hidden, sr-only e detalhes fechados não inflacionam links", () => {
+  assert.deepEqual(
+    curatedContextLinks(`<main><div class="hidden">${links("/hidden")}</div>
+      <span class="sr-only">${links("/sr-only")}</span>
+      <details><summary>Mais</summary>${links("/closed")}</details>
+      <details open><summary>Leitura</summary>${links("/open")}</details>
+      ${links("/real", "/real")}</main>`),
+    ["/open", "/real"],
+  );
+});

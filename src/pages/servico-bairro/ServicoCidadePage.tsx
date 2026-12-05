@@ -1,3 +1,5 @@
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
+import { serviceBreadcrumbPath } from "@/lib/seo/serviceBreadcrumb";
 import { PageSEO } from "@/components/PageSEO";
 import { useEffect } from "react";
 import { useParams, Link } from "@/lib/router-compat";
@@ -55,10 +57,33 @@ const ServicoCidadePage = () => {
     trackPageView(`/servicos/${servicoSlug}/${cidadeSlug}`, `${servico.nome} - ${cidade.nome}`);
   }, [servico, cidade, servicoSlug, cidadeSlug]);
 
+  const faqs = servico && cidade ? local?.faq ?? getFaqPorServico(servico.slug, cidade.nome) : [];
+  useJsonLdSlot(SCHEMA_SLOTS.service, local && cidade ? {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_BASE_URL}${local.path}#service`,
+    name: `${local.nome} em ${cidade.nome}`,
+    serviceType: local.nome,
+    description: seoDescription,
+    url: `${SITE_BASE_URL}${local.path}`,
+    areaServed: { "@type": "City", name: cidade.nome, containedInPlace: { "@type": "State", name: "Paraná" } },
+    provider: { "@id": `${SITE_BASE_URL}/#localbusiness` },
+  } : null, SLOT_PRIORITY.page);
+  useJsonLdSlot(SCHEMA_SLOTS.faq, faqs.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_BASE_URL}/servicos/${servicoSlug}/${cidadeSlug}#faq`,
+    mainEntity: faqs.map(f => ({
+      "@type": "Question",
+      name: f.pergunta,
+      acceptedAnswer: { "@type": "Answer", text: f.resposta },
+    })),
+  } : null, SLOT_PRIORITY.page);
   if (!servico || !cidade) return <NotFound />;
+  const parentPath = serviceBreadcrumbPath(servico.slug);
+  const finalLabel = parentPath ? cidade.nome : `${servico.nome} — ${cidade.nome}`;
 
   const isSemVisita = servico.slug === "conserto-tv" || servico.slug === "conserto-celular";
-  const faqs = local?.faq ?? getFaqPorServico(servico.slug, cidade.nome);
   const waMessage = encodeURIComponent(`Olá! Preciso de ${servico.nome} em ${cidade.nome}. Podem me atender hoje?`);
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
 
@@ -68,34 +93,6 @@ const ServicoCidadePage = () => {
     window.open(waLink, "_blank");
   };
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      // O LocalBusiness canônico (#localbusiness) já é emitido pelo slot global;
-      // aqui apenas o referenciamos para não duplicar o nó na mesma página.
-      // RODADA 5C: só páginas com intenção local própria declaram Service local.
-      ...(local
-        ? [{
-            "@type": "Service",
-            "name": `${local.nome} em ${cidade.nome}`,
-            "serviceType": local.nome,
-            "description": seoDescription,
-            "url": `${SITE_BASE_URL}${local.path}`,
-            "areaServed": { "@type": "City", name: cidade.nome, addressRegion: "PR", addressCountry: "BR" },
-            "provider": { "@id": `${SITE_BASE_URL}/#localbusiness` },
-            "isRelatedTo": { "@type": "Service", url: `${SITE_BASE_URL}${local.parent}` }
-          }]
-        : []),
-      {
-        "@type": "FAQPage",
-        "mainEntity": faqs.map(f => ({
-          "@type": "Question",
-          "name": f.pergunta,
-          "acceptedAnswer": { "@type": "Answer", "text": f.resposta }
-        }))
-      }
-    ]
-  };
 
 
   const beneficios = isSemVisita ? [
@@ -121,23 +118,17 @@ const ServicoCidadePage = () => {
         breadcrumbs={[
           { name: "Início", path: "/" },
           { name: "Serviços", path: "/servicos" },
-          {
-            name: servico.nome,
-            path: servico.servicoSlugExistente
-              ? `/servicos/${servico.servicoSlugExistente}`
-              : "/servicos",
-          },
-          { name: cidade.nome, path: `/servicos/${servico.slug}/${cidade.slug}` },
+          ...(parentPath ? [{ name: servico.nome, path: parentPath }] : []),
+          { name: finalLabel, path: `/servicos/${servico.slug}/${cidade.slug}` },
         ]}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main id="conteudo-principal">
       <Breadcrumbs
         items={[
           { label: "Serviços", href: "/servicos" },
-          { label: servico.nome, href: servico.servicoSlugExistente ? `/servicos/${servico.servicoSlugExistente}` : "/servicos" },
-          { label: cidade.nome },
+          ...(parentPath ? [{ label: servico.nome, href: parentPath }] : []),
+          { label: finalLabel },
         ]}
       />
 

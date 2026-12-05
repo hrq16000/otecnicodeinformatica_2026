@@ -1,3 +1,5 @@
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
+import { serviceBreadcrumbPath } from "@/lib/seo/serviceBreadcrumb";
 import { commercialConfig } from "@/lib/config/commercial";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
@@ -139,13 +141,10 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
       }
     : null;
 
-  const jsonLdGraph = {
-    "@context": "https://schema.org",
-    // LocalBusiness NÃO entra aqui: a entidade institucional já é emitida
-    // uma única vez pelo slot global (`local-business`). Duplicar o mesmo @id
-    // quebra o grafo. O Service apenas referencia esse @id em `provider`.
-    "@graph": [serviceLd, ...(faqLd ? [faqLd] : [])],
-  };
+  useJsonLdSlot(SCHEMA_SLOTS.service, serviceLd, SLOT_PRIORITY.page);
+  useJsonLdSlot(SCHEMA_SLOTS.faq, faqLd, SLOT_PRIORITY.page);
+  const parentPath = serviceBreadcrumbPath(data.servicoSlug);
+  const finalLabel = parentPath ? data.bairro : `${data.servico} — ${data.bairro}`;
 
 
   // Fonte única de indexabilidade: a política local é soberana.
@@ -159,10 +158,9 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
       <PageSEO noindex={noindexRota} title={data.metaTitle} description={data.metaDescription} path={`/servicos/${data.servicoSlug}/${data.bairroSlug}`} breadcrumbs={[
         { name: "Início", path: "/" },
         { name: "Serviços", path: "/servicos" },
-        { name: data.servico, path: `/servicos/${data.servicoSlug}` },
-        { name: data.bairro, path: `/servicos/${data.servicoSlug}/${data.bairroSlug}` }
+        ...(parentPath ? [{ name: data.servico, path: parentPath }] : []),
+        { name: finalLabel, path: `/servicos/${data.servicoSlug}/${data.bairroSlug}` }
       ]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }} />
 
       
       <Header />
@@ -170,8 +168,8 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
       <Breadcrumbs
         items={[
           { label: "Serviços", href: "/servicos" },
-          { label: data.servico, href: `/servicos/${data.servicoSlug}` },
-          { label: data.bairro },
+          ...(parentPath ? [{ label: data.servico, href: parentPath }] : []),
+          { label: finalLabel },
         ]}
       />
       

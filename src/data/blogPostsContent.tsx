@@ -3095,39 +3095,40 @@ docker run -d --name db --network minha-rede postgres
   },
 
   "phishing-como-identificar-golpes": {
-    title: "Phishing: Como Identificar e Evitar Golpes por Email",
-    excerpt: "Reconheça tentativas de phishing e proteja seus dados.",
+    title: "Phishing: como reconhecer mensagens falsas e proteger contas",
+    excerpt: "Aprenda a verificar links e remetentes sem abrir mensagens suspeitas e saiba o que fazer após clicar, informar senha ou instalar um arquivo.",
     date: "2024-01-06",
-    readTime: "7 min",
+    readTime: "6 min",
     category: "Segurança",
     content: (
       <>
-        <p className="lead">Phishing é a técnica de golpe mais comum na internet. O criminoso se passa por uma empresa ou pessoa confiável para <strong>roubar seus dados</strong>. Veja como identificar.</p>
-
-        <h2>Sinais de Um E-mail de Phishing</h2>
+        <p className="lead">Phishing é uma tentativa de induzir a pessoa a fornecer credenciais, autorizar uma ação ou instalar um arquivo fingindo ser alguém confiável. Uma mensagem bem escrita, logotipo correto ou nome conhecido não comprova que o remetente é legítimo.</p>
+        <h2>Como reconhecer o risco sem abrir links</h2>
         <ul>
-          <li><strong>Urgência exagerada:</strong> "Sua conta será bloqueada em 24 horas!"</li>
-          <li><strong>Erros de português:</strong> Empresas grandes revisam seus textos</li>
-          <li><strong>Remetente suspeito:</strong> banco@seguranca-atualizar.com não é do banco</li>
-          <li><strong>Links estranhos:</strong> Passe o mouse sobre o link (sem clicar) e veja o endereço real</li>
-          <li><strong>Pedido de dados pessoais:</strong> Bancos nunca pedem senha por e-mail</li>
+          <li>Pedido inesperado de senha, código de autenticação, pagamento ou alteração de dados.</li>
+          <li>Urgência artificial, ameaça de bloqueio ou solicitação de ação fora do canal habitual.</li>
+          <li>Remetente ou domínio semelhante ao verdadeiro; o nome exibido pode ser diferente do endereço efetivo.</li>
+          <li>Arquivo inesperado, mesmo enviado por uma conta conhecida. Confirme com a pessoa por outro canal antes de abrir.</li>
         </ul>
-
-        <h2>O Que Fazer Se Receber</h2>
-        <ul>
-          <li>Não clique em nenhum link</li>
-          <li>Não baixe anexos</li>
-          <li>Marque como spam/phishing no seu e-mail</li>
-          <li>Se tiver dúvida, acesse o site oficial digitando o endereço no navegador</li>
-        </ul>
-
-        <h2>Caí No Golpe. E Agora?</h2>
-        <p>Troque imediatamente a senha da conta comprometida. Ative 2FA. Se informou dados bancários, entre em contato com o banco. Se instalou algum programa, procure um técnico para limpar o computador.</p>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Caiu em Um Golpe?</h3>
-          <p className="text-muted-foreground mb-0">Nosso técnico verifica se seu computador foi comprometido, remove ameaças e configura proteção adequada.</p>
-        </div>
+        <p>Se houver dúvida, abra o aplicativo oficial ou digite você mesmo o endereço conhecido. Não dependa do link da mensagem; em celular, não mantenha o dedo pressionado em um link se isso puder abri-lo. Registre e reporte a mensagem pelo mecanismo oficial do serviço.</p>
+        <h2>O que fazer se já interagiu com a mensagem</h2>
+        <ol>
+          <li>Se apenas recebeu a mensagem, não responda nem forneça dados. Use o mecanismo de denúncia disponível.</li>
+          <li>Se informou uma senha, use outro dispositivo confiável e o canal oficial para alterar a credencial comprometida e as reutilizadas. Verifique sessões e dispositivos autorizados.</li>
+          <li>Se aprovou uma solicitação de autenticação inesperada, revise o acesso da conta e procure o suporte oficial. Configure proteção multifator e revise os meios de recuperação.</li>
+          <li>Se instalou um programa suspeito ou percebeu atividade estranha, desconecte o equipamento da rede e evite acessar contas nele até avaliar o incidente. Em empresa, informe a equipe responsável.</li>
+        </ol>
+        <p>Quando houver dados ou transações financeiras envolvidos, contate diretamente a instituição pelos canais conhecidos. Não envie senhas, códigos ou chaves de recuperação a terceiros.</p>
+        <h2>Proteção após o incidente</h2>
+        <p>Revise <Link to="/blog/como-configurar-2fa-em-tudo" className="text-accent">autenticação em dois fatores</Link> e proteja cópias seguindo o <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">guia de backup</Link>. Caso apareçam arquivos criptografados ou pedidos de resgate, consulte o guia de <Link to="/blog/ransomware-como-proteger-empresa" className="text-accent">prevenção e resposta a ransomware</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Uma mensagem com erros de português sempre é phishing?</h3>
+        <p>Não. Erros são apenas um sinal possível. Mensagens falsas também podem ser escritas corretamente.</p>
+        <h3>Trocar a senha resolve todos os efeitos do golpe?</h3>
+        <p>Não. Também pode ser necessário revisar sessões, meios de recuperação, dados expostos e o estado do dispositivo.</p>
+        <h3>Quando buscar apoio técnico?</h3>
+        <p>Se instalou conteúdo suspeito ou surgiram sinais de comprometimento, consulte <Link to="/servicos/remocao-de-virus" className="text-accent">avaliação de segurança do computador</Link>. Nenhuma verificação isolada garante recuperar todos os dados ou acessos.</p>
+        <EditorialReferences slug="phishing-como-identificar-golpes" />
       </>
     ),
   },
@@ -3929,91 +3930,40 @@ docker run -d --name db --network minha-rede postgres
   },
 
   "como-configurar-rede-wifi-empresarial": {
-    title: "Como Configurar Rede Wi-Fi Empresarial: VLANs, QoS e Segurança",
-    excerpt: "Procedimento técnico para montar rede corporativa com segmentação e priorização de tráfego.",
+    title: "Como configurar Wi-Fi empresarial: cobertura, segmentação e validação",
+    excerpt: "Planeje a rede sem fio por uso, cobertura e segurança; separe visitantes e equipamentos internos e valide a comunicação antes da entrega.",
     date: "2026-04-07",
-    readTime: "14 min",
+    readTime: "8 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">Uma rede Wi-Fi empresarial é completamente diferente de uma rede doméstica. Não basta colocar um roteador potente — é preciso <strong>segmentação, segurança, priorização de tráfego e escalabilidade</strong>. Este guia cobre o procedimento técnico que aplicamos em empresas de 5 a 200 funcionários.</p>
-
-        <h2>Planejamento: Antes de Instalar Qualquer Coisa</h2>
-
-        <h3>1. Levantamento de Requisitos</h3>
+        <p className="lead">Uma rede Wi-Fi empresarial precisa atender aos dispositivos de trabalho sem dar aos visitantes acesso aos sistemas internos. O planejamento deve considerar cobertura, capacidade, autenticação, segmentação e o modo como a equipe manterá a rede após a instalação. Não existe um número universal de pontos de acesso por empresa.</p>
+        <h2>1. Levante o que a rede precisa atender</h2>
         <ul>
-          <li><strong>Quantidade de dispositivos simultâneos</strong> (computadores, celulares, impressoras, câmeras)</li>
-          <li><strong>Tipos de uso:</strong> Navegação, VoIP, videoconferência, transferência de arquivos</li>
-          <li><strong>Área de cobertura:</strong> Planta do imóvel, número de andares, paredes</li>
-          <li><strong>Rede de visitantes:</strong> Necessidade de rede separada para clientes</li>
-          <li><strong>Largura de banda contratada</strong> do provedor</li>
+          <li>Mapa do imóvel, obstáculos, pontos com cabo disponível e quantidade de dispositivos em uso simultâneo.</li>
+          <li>Aplicações sensíveis a atraso, como chamadas e videoconferências, e sistemas que precisam permanecer acessíveis mesmo em caso de falha da internet.</li>
+          <li>Equipamentos que não precisam receber acesso de visitantes, como impressoras internas, armazenamento e computadores administrativos.</li>
         </ul>
-
-        <h3>2. Site Survey (Análise do Local)</h3>
-        <p>Antes de posicionar access points, fazemos um site survey para mapear:</p>
-        <ul>
-          <li>Interferências de redes vizinhas (canais congestionados)</li>
-          <li>Obstáculos físicos (paredes de concreto, vidro, metal)</li>
-          <li>Pontos ideais para instalação de APs</li>
-          <li>Necessidade de cabeamento estruturado</li>
-        </ul>
-
-        <h2>Arquitetura Recomendada</h2>
-
-        <h3>Equipamentos</h3>
-        <ul>
-          <li><strong>Firewall/Router:</strong> pfSense, MikroTik ou Ubiquiti EdgeRouter</li>
-          <li><strong>Switch gerenciável:</strong> TP-Link JetStream, Ubiquiti USW ou MikroTik CRS</li>
-          <li><strong>Access Points:</strong> Ubiquiti UniFi, TP-Link Omada ou Aruba Instant On</li>
-          <li><strong>Controlador:</strong> UniFi Controller ou Omada Controller (centraliza configuração)</li>
-        </ul>
-
-        <h3>VLANs (Segmentação de Rede)</h3>
-        <p>VLANs separam o tráfego em redes virtuais independentes:</p>
-        <ul>
-          <li><strong>VLAN 10 — Corporativa:</strong> Computadores e servidores da empresa</li>
-          <li><strong>VLAN 20 — VoIP:</strong> Telefones IP com prioridade de tráfego</li>
-          <li><strong>VLAN 30 — Visitantes:</strong> Acesso limitado à internet (sem acesso à rede interna)</li>
-          <li><strong>VLAN 40 — IoT/Câmeras:</strong> Dispositivos IoT isolados por segurança</li>
-        </ul>
-
-        <h3>QoS (Quality of Service)</h3>
-        <p>Priorização de tráfego para evitar que downloads pesados prejudiquem videoconferências:</p>
-        <ul>
-          <li><strong>Prioridade Alta:</strong> VoIP, videoconferência (Zoom, Teams, Meet)</li>
-          <li><strong>Prioridade Média:</strong> Navegação web, email, ERP</li>
-          <li><strong>Prioridade Baixa:</strong> Downloads, atualizações, streaming</li>
-        </ul>
-
-        <h2>Segurança</h2>
-        <ul>
-          <li><strong>WPA3-Enterprise</strong> com autenticação RADIUS (ou WPA2-Enterprise como mínimo)</li>
-          <li><strong>Portal Captive</strong> para rede de visitantes (aceite de termos de uso)</li>
-          <li><strong>Firewall rules</strong> entre VLANs (visitantes não acessam rede corporativa)</li>
-          <li><strong>DNS filtering</strong> (bloqueio de sites maliciosos via Pi-hole ou OpenDNS)</li>
-          <li><strong>Atualização de firmware</strong> em todos os equipamentos de rede</li>
-        </ul>
-
-        <h2>Monitoramento</h2>
-        <p>Após a instalação, configuramos monitoramento contínuo:</p>
-        <ul>
-          <li>Dashboard centralizado (UniFi Controller / Omada)</li>
-          <li>Alertas de dispositivos offline</li>
-          <li>Gráficos de uso de banda por VLAN</li>
-          <li>Logs de segurança e tentativas de acesso</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Rede Wi-Fi Empresarial em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Projetamos, instalamos e configuramos redes empresariais com VLANs, QoS e segurança. Atendemos empresas de 5 a 200 funcionários em Curitiba e região.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/wifi-lento-como-melhorar" className="text-accent">Wi-Fi lento: como melhorar o sinal</Link></li>
-          <li><Link to="/servicos/redes-e-wifi" className="text-accent">Redes e Wi-Fi</Link></li>
-          <li><Link to="/servicos/suporte-tecnico-empresarial" className="text-accent">Suporte técnico empresarial</Link></li>
-        </ul>
+        <h2>2. Escolha a configuração por segmento</h2>
+        <p>Separe os dispositivos de uso interno e de visitantes com redes e regras de acesso apropriadas. Um nome de Wi-Fi diferente sozinho não comprova isolamento. Quando a infraestrutura tiver suporte a VLAN, confirme o mapeamento do SSID ao segmento, o DHCP e as regras do roteador ou firewall. Teste se visitantes alcançam somente os destinos permitidos.</p>
+        <h2>3. Configure autenticação e administração</h2>
+        <p>Use a versão de segurança compatível e mantida pelos equipamentos, preferindo WPA3 quando possível; avalie a compatibilidade de dispositivos que ainda utilizam WPA2. Proteja a administração com credenciais próprias, limite quem altera configurações e mantenha uma cópia da configuração antes de mudanças. Ocultar SSID não substitui controles de autenticação e acesso.</p>
+        <h2>4. Meça cobertura e capacidade, não apenas velocidade</h2>
+        <ol>
+          <li>Teste a conexão em cada área de trabalho com dispositivos representativos.</li>
+          <li>Compare chamadas e acesso aos sistemas em horários de utilização real, sem presumir que o teste ao lado do roteador representa toda a área.</li>
+          <li>Confira as regras de isolamento com um dispositivo de visitante e valide o acesso autorizado a recursos internos.</li>
+          <li>Documente a configuração aplicada, quem pode alterá-la e como voltar à versão anterior sem interromper toda a operação.</li>
+        </ol>
+        <p>Complementos: <Link to="/blog/como-proteger-rede-wifi-empresa" className="text-accent">proteção de rede Wi-Fi empresarial</Link>, <Link to="/blog/wifi-caindo-toda-hora" className="text-accent">diagnóstico de Wi-Fi instável</Link> e <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">configuração de roteador</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Outra senha de Wi-Fi já separa os visitantes?</h3>
+        <p>Não por si só. O isolamento depende da rede, do roteamento e das regras de acesso. Confirme por teste.</p>
+        <h3>Devo instalar mais pontos de acesso quando a rede fica lenta?</h3>
+        <p>Não automaticamente. Primeiro determine se existe problema de sinal, interferência, capacidade, cabeamento ou conexão de internet.</p>
+        <h3>Quando vale contratar uma avaliação?</h3>
+        <p>Quando a alteração pode interromper sistemas ou exige medição de cobertura e segmentação, consulte <Link to="/servicos/redes-e-wifi" className="text-accent">serviços de redes e Wi-Fi</Link> para definir o escopo antes da execução.</p>
+        <EditorialReferences slug="como-configurar-rede-wifi-empresarial" />
       </>
     ),
   },
@@ -4447,90 +4397,37 @@ docker run -d --name db --network minha-rede postgres
   },
 
   "como-configurar-backup-automatizado": {
-    title: "Como Configurar Backup Automatizado: Local e Nuvem",
-    excerpt: "Procedimento técnico para implementar backup 3-2-1 com agendamento automático.",
+    title: "Como configurar backup automatizado e testar a restauração",
+    excerpt: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",
     date: "2026-04-08",
-    readTime: "9 min",
+    readTime: "7 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">A regra de ouro do backup é a <strong>estratégia 3-2-1</strong>: 3 cópias dos dados, em 2 tipos de mídia diferentes, com 1 cópia off-site (fora do local). Este guia mostra como implementar backup automatizado para residências e empresas.</p>
+        <p className="lead">Automatizar backup significa definir o que será copiado, para onde, com que frequência e como recuperar uma versão anterior. A tarefa agendada só está cumprindo seu objetivo quando os arquivos restaurados abrem e o destino continua acessível após um problema no equipamento original.</p>
 
-        <h2>A Regra 3-2-1 Na Prática</h2>
-        <ul>
-          <li><strong>Cópia 1:</strong> Dados originais no computador (SSD/HD principal)</li>
-          <li><strong>Cópia 2:</strong> Backup local — HD externo, NAS ou outro disco</li>
-          <li><strong>Cópia 3:</strong> Backup na nuvem — Google Drive, OneDrive, Backblaze, etc.</li>
-        </ul>
-
-        <h2>Backup Local Automatizado no Windows</h2>
-
-        <h3>Método 1: Histórico de Arquivos (Windows 10/11)</h3>
+        <h2>1. Separe os dados e os destinos</h2>
+        <p>Liste documentos, fotos, projetos e arquivos de trabalho. Inclua os dados de aplicativos que exigem exportação própria. Mantenha pelo menos uma cópia independente do disco principal e uma cópia fora do equipamento, protegida por acesso separado. A sincronização de uma pasta ajuda contra perda do dispositivo, mas pode propagar alterações ou exclusões; confirme a retenção de versões.</p>
+        <h2>2. Configure a rotina de arquivos pessoais no Windows</h2>
         <ol>
-          <li>Conecte um HD externo</li>
-          <li>Configurações → Atualização e Segurança → Backup</li>
-          <li>Ative "Fazer backup automaticamente dos meus arquivos"</li>
-          <li>Em "Mais opções", configure intervalo (a cada 1 hora é ideal) e quais pastas incluir</li>
+          <li>Conecte um destino de backup com espaço suficiente; não use a própria unidade em que estão os originais.</li>
+          <li>Pesquise por Histórico de Arquivos no Windows. Se disponível, selecione o destino e confira as pastas incluídas. A interface varia conforme a versão.</li>
+          <li>Faça uma primeira cópia e restaure um arquivo de teste para uma pasta diferente. Veja o <Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">guia do Histórico de Arquivos</Link>.</li>
+          <li>Configure a frequência de acordo com quanto trabalho seria aceitável perder entre duas cópias; acompanhe o registro de sucesso e confirme quando o disco estiver desconectado.</li>
         </ol>
-
-        <h3>Método 2: Imagem do Sistema (Backup Completo)</h3>
-        <ol>
-          <li>Painel de Controle → Backup e Restauração (Windows 7)</li>
-          <li>Clique em "Criar uma imagem do sistema"</li>
-          <li>Selecione o disco de destino</li>
-          <li>Inclua todas as partições do sistema</li>
-          <li>Para automatizar, crie uma tarefa no <strong>Agendador de Tarefas</strong> usando <code>wbAdmin</code></li>
-        </ol>
-
-        <h3>Método 3: Robocopy (Para Técnicos)</h3>
-        <p>Script batch automatizado com Robocopy para backup incremental:</p>
-        <p><code>robocopy "C:\Users\Dados" "D:\Backup" /MIR /R:3 /W:10 /LOG:D:\backup.log</code></p>
-        <p>Agende no <strong>Agendador de Tarefas</strong> para rodar diariamente às 2h da manhã.</p>
-
-        <h2>Backup na Nuvem</h2>
-
-        <h3>Opções Gratuitas</h3>
-        <ul>
-          <li><strong>Google Drive:</strong> 15 GB grátis. App Desktop sincroniza pastas automaticamente</li>
-          <li><strong>OneDrive:</strong> 5 GB grátis (15 GB com Microsoft 365). Integrado ao Windows</li>
-          <li><strong>Mega:</strong> 20 GB grátis com criptografia de ponta a ponta</li>
-        </ul>
-
-        <h3>Opções Profissionais (Ilimitado)</h3>
-        <ul>
-          <li><strong>Backblaze:</strong> US$ 7/mês, backup ilimitado, ideal para empresas pequenas</li>
-          <li><strong>Acronis Cyber Protect:</strong> Backup + antivírus + anti-ransomware integrado</li>
-          <li><strong>Veeam:</strong> Solução empresarial, suporta servidores e máquinas virtuais</li>
-        </ul>
-
-        <h2>Backup Para Empresas (NAS)</h2>
-        <p>Para empresas com múltiplos computadores, o ideal é um <strong>NAS (Network Attached Storage)</strong>:</p>
-        <ul>
-          <li><strong>Synology DS220+:</strong> 2 baias, interface web intuitiva, apps de backup automático</li>
-          <li><strong>QNAP TS-251D:</strong> 2 baias, suporte a RAID 1 (espelhamento)</li>
-          <li>Configure <strong>RAID 1</strong> para que se um HD falhar, o outro mantém os dados</li>
-          <li>Sincronize o NAS com nuvem (Synology C2 ou Backblaze B2) para backup off-site</li>
-        </ul>
-
-        <h2>Testando o Backup</h2>
-        <p><strong>Um backup que nunca foi testado não é um backup.</strong> Periodicamente:</p>
-        <ul>
-          <li>Tente restaurar um arquivo aleatório do backup</li>
-          <li>Verifique se o backup mais recente está sendo feito (veja data e hora)</li>
-          <li>Teste a restauração completa do sistema em uma máquina separada</li>
-        </ul>
-
-        <div className="bg-accent/10 rounded-xl p-6 my-8">
-          <h3 className="text-accent font-bold mb-2">Configuração de Backup em Curitiba</h3>
-          <p className="text-muted-foreground mb-0">Implementamos backup automatizado para sua casa ou empresa. Local + nuvem com monitoramento. Nunca mais perca arquivos importantes.</p>
-        </div>
-
-        <p><strong>Leia também:</strong></p>
-        <ul>
-          <li><Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">Backup: como proteger seus arquivos</Link></li>
-          <li><Link to="/blog/backup-nuvem-empresas-qual-escolher" className="text-accent">Backup na nuvem para empresas</Link></li>
-          <li><Link to="/servicos/recuperacao-de-dados" className="text-accent">Recuperação de dados e backup</Link></li>
-        </ul>
+        <h2>3. Combine uma cópia independente com a nuvem</h2>
+        <p>O OneDrive pode proteger as pastas conhecidas Área de Trabalho, Documentos e Imagens. Confira quais pastas estão realmente incluídas e se os itens somente online podem ser baixados. Teste também o histórico de versões, restaurando uma versão de um arquivo sem importância. Não trate o espelhamento como substituto de toda a rotina de backup.</p>
+        <h2>4. Evite exclusões automáticas e valide o resultado</h2>
+        <p>Uma tarefa de espelhamento com exclusão pode apagar no destino um arquivo que foi removido da origem por engano. Evite opções destrutivas como Robocopy com /MIR em um destino que contém a única cópia restante. Registre data, arquivo restaurado, destino e resultado; em caso de falha, investigue o espaço, a conexão e as permissões antes de alterar arquivos.</p>
+        <p>Leia o <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">procedimento de teste de restauração</Link> e compare <Link to="/blog/backup-nuvem-empresas-qual-escolher" className="text-accent">backup em nuvem e sincronização</Link>.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Uma tarefa com status de sucesso garante que a cópia serve?</h3>
+        <p>Não. Restaure uma amostra para outro local e abra os arquivos. Confira se a versão corresponde à data desejada.</p>
+        <h3>O disco de backup deve ficar sempre conectado?</h3>
+        <p>A resposta depende da rotina. Tenha uma cópia independente que não fique exposta continuamente às mesmas falhas e credenciais.</p>
+        <h3>Quando procurar avaliação técnica?</h3>
+        <p>Se os dados já estiverem desaparecendo ou a unidade falhar, interrompa tentativas repetidas de cópia e consulte <Link to="/servicos/recuperacao-de-dados" className="text-accent">opções de recuperação de dados</Link> antes de sobrescrever a origem.</p>
+        <EditorialReferences slug="como-configurar-backup-automatizado" />
       </>
     ),
   },
@@ -5872,116 +5769,40 @@ Ideal: 1000VA / 600W (para crescimento)`}</code></pre>
   },
 
   "como-fazer-backup-completo-windows-11": {
-    title: "Como Fazer Backup Completo do Windows 11: Imagem do Sistema e Arquivos",
-    excerpt: "Procedimento técnico para backup de imagem (Acronis, Macrium) e backup incremental de arquivos críticos.",
+    title: "Backup completo do Windows 11: arquivos, recuperação e chave BitLocker",
+    excerpt: "Entenda o que cada cópia protege, prepare os arquivos e a chave BitLocker e teste a recuperação antes de reinstalar ou trocar o disco.",
     date: "2026-04-20",
-    readTime: "11 min",
+    readTime: "8 min",
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">Realizar <strong>fazer backup completo do windows 11</strong> exige procedimento técnico, ferramentas adequadas e atenção a detalhes que separam o trabalho amador do profissional. Neste guia, você vai aprender o passo a passo real usado em laboratórios de assistência técnica em Curitiba.</p>
-
-        <h2>Por Que o Procedimento Importa</h2>
-        <p>Trabalhar em hardware sem método é a principal causa de dano permanente em equipamentos. Pequenos descuidos — descarga eletrostática, parafuso errado, conector mal encaixado — podem transformar um serviço simples em um problema irreversível. Por isso, todo técnico profissional segue um <strong>checklist documentado</strong> antes, durante e depois de cada intervenção.</p>
-        <p>O custo médio de um erro evitável em manutenção de hardware varia entre R$ 200 e R$ 2.000, dependendo da peça danificada. Já o custo de seguir o procedimento correto é apenas o tempo de leitura deste artigo.</p>
-
-        <h2>Ferramentas e Materiais Necessários</h2>
-        <p>Antes de começar, separe todo o material. Interromper o procedimento no meio para buscar uma chave Phillips é como abrir uma cirurgia sem o instrumental.</p>
+        <p className="lead">Um backup completo para recuperar um computador Windows 11 não é simplesmente copiar a pasta Documentos. Antes de formatar, trocar o SSD ou reinstalar, diferencie os arquivos pessoais, os dados de programas, as configurações e uma eventual imagem do sistema. Cada uma dessas cópias responde a um tipo de perda.</p>
+        <h2>O que preservar antes de alterar o disco</h2>
         <ul>
-          <li><strong>Pulseira antiestática</strong> (ESD) — protege componentes contra descarga eletrostática, principal causa silenciosa de morte de placas</li>
-          <li><strong>Chaves Phillips e Torx</strong> — kit de precisão com bits magnéticos, indispensável para notebooks modernos</li>
-          <li><strong>Pasta térmica de qualidade</strong> — Arctic MX-6, Noctua NT-H2 ou Thermal Grizzly Kryonaut (evite genéricas)</li>
-          <li><strong>Álcool isopropílico 99,9%</strong> — para limpeza de pasta térmica antiga e contatos oxidados</li>
-          <li><strong>Pincel antiestático</strong> e pano de microfibra — limpeza segura de placas e dissipadores</li>
-          <li><strong>Pinça de precisão</strong> — manuseio de conectores flat cable e parafusos pequenos</li>
-          <li><strong>Pendrive com Ventoy</strong> — para boot de utilitários (MemTest86, Hiren's BootCD, Hard Disk Sentinel)</li>
+          <li>Arquivos pessoais e de trabalho, inclusive pastas que não estão sincronizadas e arquivos armazenados fora do perfil padrão.</li>
+          <li>Projetos, bancos de dados locais e outras informações que só o próprio aplicativo consegue exportar de forma consistente.</li>
+          <li>Meios de acesso às contas e licenças, sem colocar senhas em arquivos de backup compartilhados.</li>
+          <li>Quando houver BitLocker, confirme que a chave de recuperação correspondente ao equipamento está guardada em local seguro e acessível independentemente do disco original.</li>
         </ul>
-        <p>Investir R$ 300-500 num kit profissional retorna em economia já no primeiro serviço evitando danos.</p>
-
-        <h2>Preparação do Ambiente</h2>
-        <p>O local de trabalho influencia diretamente a qualidade do serviço. Profissionais sérios trabalham em ambientes controlados — não em cima do sofá da sala.</p>
-        <ul>
-          <li><strong>Bancada plana e iluminada</strong> — preferencialmente com manta antiestática</li>
-          <li><strong>Recipientes para parafusos</strong> — separe por etapa da desmontagem (use bandejas magnéticas ou organizadores)</li>
-          <li><strong>Documentação aberta</strong> — manual de serviço do equipamento, vídeos do iFixit, fórum específico</li>
-          <li><strong>Câmera ou celular</strong> — fotografe cada etapa antes de desconectar (especialmente conectores flat)</li>
-          <li><strong>Sem animais ou crianças</strong> — peças pequenas se perdem em frações de segundo</li>
-          <li><strong>Temperatura ambiente</strong> — entre 18-25°C, sem umidade alta (problemas comuns em Curitiba no inverno)</li>
-        </ul>
-
-        <h2>Diagnóstico Inicial</h2>
-        <p>Nunca comece um procedimento sem entender o estado atual do equipamento. O diagnóstico determina se a intervenção planejada é realmente a correta — ou se você está prestes a substituir uma peça boa enquanto o problema real é outro.</p>
-        <p>Documente:</p>
-        <ul>
-          <li>Modelo exato do equipamento e número de série</li>
-          <li>Sintomas relatados pelo usuário e quando começaram</li>
-          <li>Última intervenção realizada (atualização, queda, contato com líquido)</li>
-          <li>Estado físico aparente — pontos de impacto, sinais de líquido, cheiro de queimado</li>
-          <li>Comportamento ao ligar — LEDs, ventoinhas, beeps, mensagens de POST</li>
-        </ul>
-        <p>Esse registro vale ouro: serve de proteção em caso de discussão sobre danos pré-existentes e ajuda a refinar o diagnóstico se o problema persistir.</p>
-
-        <h2>Procedimento Passo a Passo</h2>
-        <p>Com tudo preparado, execute o procedimento na ordem correta. <strong>Pular etapas é o caminho mais curto para o retrabalho.</strong></p>
+        <h2>Arquivos, imagem do disco e recuperação do Windows</h2>
+        <p>O Histórico de Arquivos restaura versões de arquivos pessoais quando foi configurado antes da perda. O OneDrive protege pastas selecionadas, não todo o disco. Uma imagem do disco pode incluir o sistema e aplicativos, mas precisa de ferramenta compatível e procedimento de restauração validado. Uma unidade de recuperação ou uma reinstalação do Windows não deve ser confundida com cópia dos seus documentos.</p>
+        <p>Para as opções disponíveis no sistema, leia <Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos</Link>. Antes de usar qualquer opção de recuperação, confira o efeito sobre arquivos, aplicativos e configurações; opções diferentes não preservam os mesmos dados.</p>
+        <h2>Checklist de recuperação</h2>
         <ol>
-          <li><strong>Backup completo dos dados</strong> — antes de qualquer intervenção em hardware com armazenamento, copie tudo. HD/SSD podem morrer durante o processo.</li>
-          <li><strong>Desligue completamente</strong> — não basta hibernar. Desconecte da tomada e remova a bateria (se removível). Aguarde 30 segundos para descarga residual.</li>
-          <li><strong>Aterre-se</strong> — toque numa parte metálica aterrada antes de manusear componentes. Use pulseira ESD em peças sensíveis (RAM, GPU, SSD NVMe).</li>
-          <li><strong>Desmontagem documentada</strong> — fotografe cada parafuso retirado e cada conector desconectado. Use bandejas separadas por etapa.</li>
-          <li><strong>Execução técnica</strong> — siga o procedimento específico para o tipo de intervenção. Não force nada. Se está duro, há algo errado.</li>
-          <li><strong>Limpeza durante a montagem</strong> — aproveite o equipamento aberto para limpeza completa de coolers, dissipadores e contatos.</li>
-          <li><strong>Remontagem na ordem inversa</strong> — sem pular conectores. Confira cada flat cable e cada parafuso antes de fechar.</li>
-          <li><strong>Teste antes de fechar definitivamente</strong> — ligue com a tampa solta e verifique se tudo funciona. Só então parafuse tudo.</li>
+          <li>Faça a cópia em outro destino e confira espaço e conclusão.</li>
+          <li>Restaure para uma pasta separada um documento, uma foto e um arquivo de trabalho. Abra-os.</li>
+          <li>Confira se as chaves de recuperação e os meios de acesso pertencem às contas corretas. Não envie chaves por conversa ou formulário.</li>
+          <li>Se utilizar imagem de disco, valide a leitura da imagem e o procedimento em ambiente separado. Não teste sobrescrevendo a única instalação funcional.</li>
         </ol>
-
-        <h2>Erros Comuns Que Devem Ser Evitados</h2>
-        <p>Mesmo técnicos experientes cometem erros recorrentes. Conhecê-los previamente reduz drasticamente as chances de problema.</p>
-        <ul>
-          <li><strong>Excesso de pasta térmica</strong> — uma quantidade do tamanho de um grão de arroz é suficiente. Excesso prejudica a dissipação.</li>
-          <li><strong>Apertar parafusos demais</strong> — especialmente em notebooks, pode quebrar o plástico ou empenar a placa</li>
-          <li><strong>Favaliar o valor conectores</strong> — flat cables têm orientação específica. Se está duro, está errado.</li>
-          <li><strong>Misturar parafusos</strong> — usar parafuso longo onde deveria ser curto pode perfurar componentes internos</li>
-          <li><strong>Trabalhar com o equipamento ligado</strong> — exceto em testes específicos, sempre desligue. Curtos acidentais são fatais.</li>
-          <li><strong>Pular o teste pós-procedimento</strong> — fechar tudo sem testar é receita para retrabalho</li>
-        </ul>
-
-        <h2>Validação e Testes Pós-Procedimento</h2>
-        <p>O serviço só está concluído quando passa nos testes. Profissionais entregam o equipamento com relatório de testes, não com base em "tá funcionando".</p>
-        <ul>
-          <li><strong>Teste de boot completo</strong> — entrar no SO sem erros, sem mensagens de POST anormais</li>
-          <li><strong>Stress test de CPU</strong> — Cinebench R23 ou Prime95 por 30 minutos, monitorando temperatura</li>
-          <li><strong>Stress test de GPU</strong> — FurMark ou 3DMark por 20 minutos (em GPUs dedicadas)</li>
-          <li><strong>Teste de memória RAM</strong> — MemTest86 por pelo menos um ciclo completo</li>
-          <li><strong>Teste de disco</strong> — CrystalDiskInfo (saúde) e CrystalDiskMark (performance)</li>
-          <li><strong>Teste de carga prolongada</strong> — uso real por algumas horas antes de devolver ao cliente</li>
-        </ul>
-
-        <h2>Quando Chamar um Profissional</h2>
-        <p>Há situações em que tentar resolver sozinho não compensa. O custo do erro é maior que o do serviço técnico.</p>
-        <ul>
-          <li>Equipamento ainda em garantia — abrir cancela a cobertura do fabricante</li>
-          <li>Problema envolve solda em placa-mãe (BGA, SMD, microsoldagem)</li>
-          <li>Recuperação de dados de HD com falha mecânica (cabeça travada, motor queimado)</li>
-          <li>Contato com líquido — cada minuto sem limpeza profissional causa mais corrosão</li>
-          <li>Falta de ferramenta específica (estação de retrabalho, microscópio, oscilador)</li>
-          <li>Quando o equipamento tem valor sentimental ou contém dados insubstituíveis</li>
-        </ul>
-
-        <h2>Garantia e Documentação do Serviço</h2>
-        <p>Todo serviço técnico profissional vem com <strong>garantia escrita</strong> e documentação. Se o serviço não tem nota fiscal, ordem de serviço e prazo de garantia, não é serviço profissional.</p>
-        <p>Em Curitiba, a {BRAND_NAME} emite ordem de serviço completa com:</p>
-        <ul>
-          <li>Diagnóstico inicial documentado</li>
-          <li>Lista de peças trocadas (com nota fiscal das peças)</li>
-          <li>Procedimentos realizados</li>
-          <li>Testes executados e resultados</li>
-          <li>Garantia mínima de 90 dias para serviços e peças</li>
-        </ul>
-
-        <h2>Fazendo Fazer Backup Completo do Windows 11 em Curitiba</h2>
-        <p>Se você prefere deixar o serviço com quem faz isso todos os dias, a <strong>{BRAND_NAME}</strong> realiza fazer backup completo do windows 11 em Curitiba e região metropolitana. Atendimento a domicílio, laboratório próprio, garantia escrita e valor transparente antes da execução.</p>
-        <p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico via WhatsApp em até 5 minutos.</p>
-
+        <p>O <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">teste de restauração</Link> ajuda a distinguir cópia feita de recuperação possível. Para futuras trocas de equipamento, veja <Link to="/blog/como-clonar-hd-para-ssd" className="text-accent">clonagem de HD para SSD</Link>; clonagem não substitui uma cópia independente.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso restaurar programas copiando a pasta de instalação?</h3>
+        <p>Nem sempre. Muitos programas dependem de serviços, configurações e licenças. Siga a orientação do fornecedor e preserve os dados que precisam ser reimportados.</p>
+        <h3>O que fazer se o disco apresentar falhas?</h3>
+        <p>Não reinstale nem repita clonagens por tentativa. Priorize a proteção dos dados e, se necessário, avalie <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de arquivos</Link>.</p>
+        <h3>Devo conferir o backup antes da formatação?</h3>
+        <p>Sim. Uma cópia não testada pode estar incompleta. Só prossiga quando conseguir acessar arquivos essenciais e tiver o caminho de recuperação definido.</p>
+        <EditorialReferences slug="como-fazer-backup-completo-windows-11" />
       </>
     ),
   },

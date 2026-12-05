@@ -240,6 +240,10 @@ const QuandoNaoCompensa = () => {
             </div>
           </div>
         </section>
+        <section className="container mx-auto max-w-4xl px-4 py-8">
+          <h2 className="text-xl font-semibold text-foreground">Informações relacionadas</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Se a dúvida for sobre viabilidade, consulte os critérios de <Link to="/diagnostico-tecnico" className="text-accent underline">diagnóstico técnico</Link>, compare <Link to="/decisoes/consertar-ou-substituir" className="text-accent underline">consertar ou substituir</Link> e considere <Link to="/solucoes/backup" className="text-accent underline">preservar os dados</Link> antes de decidir.</p>
+        </section>
       </main>
 
       <InterlinkingBlock />

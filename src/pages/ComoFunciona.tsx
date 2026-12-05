@@ -1,3 +1,4 @@
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
@@ -70,16 +71,10 @@ const ComoFunciona = () => {
     trackCTAClick("whatsapp", `como-funciona-${label}`);
   };
 
-  return (
-    <div className="min-h-screen bg-background">
-      <PageSEO title="Como funciona o atendimento técnico de informática" description="Veja como funcionam triagem, escolha da modalidade, diagnóstico, aprovação do valor e execução, e quando o caso é remoto, visita ou bancada." path="/como-funciona" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Como Funciona", path: "/como-funciona" }]} />
-      {/* JSON-LD FAQPage */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+  useJsonLdSlot(SCHEMA_SLOTS.faq, {
             "@context": "https://schema.org",
             "@type": "FAQPage",
+            "@id": `${SITE_BASE_URL}/como-funciona#faq`,
             mainEntity: faqItems.map((item) => ({
               "@type": "Question",
               name: item.question,
@@ -88,9 +83,13 @@ const ComoFunciona = () => {
                 text: item.answer,
               },
             })),
-          }),
-        }}
-      />
+          }, SLOT_PRIORITY.page);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <PageSEO title="Como funciona o atendimento técnico de informática" description="Veja como funcionam triagem, escolha da modalidade, diagnóstico, aprovação do valor e execução, e quando o caso é remoto, visita ou bancada." path="/como-funciona" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Como Funciona", path: "/como-funciona" }]} />
+      {/* JSON-LD FAQPage */}
+      
       <JsonLdSchema />
       <Header />
       <Breadcrumbs items={[{ label: "Como Funciona" }]} />
