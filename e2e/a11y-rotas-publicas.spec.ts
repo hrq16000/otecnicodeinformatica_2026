@@ -309,8 +309,13 @@ for (const width of [390, 1440]) {
     if (width >= 1024) {
       const navigation = page.getByRole("navigation", { name: "Navegação principal", exact: true });
       const problems = navigation.getByRole("button", { name: "Problemas", exact: true });
-      await problems.focus();
-      await page.keyboard.press("Enter");
+      // A abertura do disclosure já tem prova por teclado no teste integrado.
+      // Aqui, aguardar a prontidão e abrir por clique real antes de exercitar
+      // via teclado o link, o destino e a geometria da entrada SSR.
+      await page.waitForLoadState("networkidle");
+      await expect(problems).toHaveAttribute("aria-expanded", "false");
+      await problems.click();
+      await expect(problems).toHaveAttribute("aria-expanded", "true");
       cta = navigation.getByRole("region", { name: "Problemas", exact: true }).getByRole("link", { name: "Fazer triagem", exact: true });
     } else {
       await page.locator('button[aria-controls="site-menu"]').click();
@@ -320,6 +325,7 @@ for (const width of [390, 1440]) {
     }
     await expect(cta).toHaveAttribute("href", "/#diagnostico-ia");
     await cta.focus();
+    await expect(cta).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/#diagnostico-ia$/);
     await expect(page.locator("#diagnostico-ia")).toBeInViewport();
