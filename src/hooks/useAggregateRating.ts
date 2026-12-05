@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 
 export interface AggregateRatingData {
   enabled: boolean;
@@ -29,6 +28,9 @@ export function useAggregateRating(opts: Options = {}) {
     let cancelled = false;
     (async () => {
       try {
+        // Aggregate rating is optional client data, not an SSR dependency.
+        const { supabase } = await import("@/integrations/supabase/client");
+        if (cancelled) return;
         const params = new URLSearchParams();
         if (opts.service) params.set("service", opts.service);
         if (opts.city) params.set("city", opts.city);
