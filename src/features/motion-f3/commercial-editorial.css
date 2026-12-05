@@ -117,3 +117,15 @@
     grid-column: 1 / -1;
   }
 }
+
+
+/* Preserve the existing no-JS/disabled catalogue contract. In a scripting
+   browser the initial, already-hidden controls reserve their final grid
+   geometry; hydration only makes them interactive, never inserts a row.
+   With scripting disabled the original hidden/display:none fallback remains. */
+@media (scripting: enabled) {
+  .f3-servicos [data-oti-catalog] .oti-catalog__controls[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+}

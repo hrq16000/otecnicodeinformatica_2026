@@ -422,14 +422,50 @@ test.describe("R3 — editorial and catalogue SSR without JavaScript", () => {
     await expect(page.locator(".f5-editorial-masthead svg").last()).toHaveAttribute("height", "60");
   });
 
-  test("Services reserves the real catalogue and FAQ controls before hydration", async ({ page }) => {
+  test("Services keeps its optional controls unavailable without JavaScript", async ({ page }) => {
     await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3");
     const controls = page.locator(".oti-catalog__controls").first();
-    await expect(controls).toBeVisible();
-    await expect(controls).toHaveCSS("display", "grid");
+    await expect(controls).toHaveAttribute("hidden", "");
+    await expect(controls).toHaveCSS("display", "none");
+    await expect(controls.locator("select").first()).toBeHidden();
     await expect(controls.locator("select").first()).toBeDisabled();
-    await expect(page.locator("#servicos-faq-busca")).toBeVisible();
+    await expect(page.locator("#servicos-faq-busca")).toBeHidden();
     await expect(page.locator("#servicos-faq-busca")).toBeDisabled();
     await expect(page.locator("[data-service-id]").first()).toBeVisible();
   });
+});
+
+
+test("Services reserves identical control geometry during delayed hydration", async ({ page }) => {
+  // Hold actual JS responses long enough to inspect the SSR state. Never
+  // replace a response or use this measurement to bypass the CLS gate.
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/src\/pages\/|\/assets\/.*\.js/, async (route) => {
+    await pending;
+    await route.continue();
+  });
+  const controls = page.locator(".oti-catalog__controls").first();
+  const size = () => controls.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return [r.width, r.height];
+  });
+  let before: number[] = [];
+  try {
+    await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3", { waitUntil: "commit" });
+    await expect(controls).toHaveAttribute("hidden", "");
+    await expect(controls).toHaveCSS("display", "grid");
+    await expect(controls).toBeHidden();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    before = await size();
+    expect(before[1]).toBeGreaterThan(0);
+  } finally {
+    release();
+  }
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  await expect(controls).toBeVisible();
+  await expect(controls.locator("select").first()).toBeEnabled();
+  const after = await size();
+  expect(after[0]).toBeCloseTo(before[0], 1);
+  expect(after[1]).toBeCloseTo(before[1], 1);
 });

@@ -131,7 +131,7 @@ function ServiceFaq({ hydrated, query, setQuery, filteredQuery, count, accordion
 }) {
   return (
     <div data-oti-catalog data-accordion={accordion} className="oti-catalog--integrated">
-      <div className="oti-catalog__controls">
+      <div className="oti-catalog__controls" hidden={!hydrated}>
         <label htmlFor="servicos-faq-busca">Buscar nas perguntas frequentes</label>
         <input id="servicos-faq-busca" disabled={!hydrated} type="search" autoComplete="off" maxLength={160}
           placeholder="Ex.: backup, garantia ou Wi-Fi" aria-controls="servicos-faq-lista"
@@ -289,7 +289,7 @@ const Servicos = () => {
             .
           </p>
           <div data-oti-catalog className="oti-catalog--integrated">
-            <div className="oti-catalog__controls">
+            <div className="oti-catalog__controls" hidden={!hydrated}>
               <label htmlFor="servicos-categoria">Filtrar por categoria</label>
               <select id="servicos-categoria" disabled={!hydrated} aria-controls="servicos-lista" value={category} onChange={(event) => setCategory(event.target.value)}>
                 <option value="">Todas as categorias</option>
