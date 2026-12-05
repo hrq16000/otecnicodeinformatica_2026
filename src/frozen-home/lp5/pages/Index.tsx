@@ -60,7 +60,13 @@ const Index = () => {
 
   return (
     <div data-frozen-home="lp5" className="min-h-screen bg-background">
-      <PageSEO {...frozenHomeMeta.lp5} />
+      <PageSEO
+        {...frozenHomeMeta.lp5}
+        breadcrumbs={[
+          { name: "Home atual", path: "/" },
+          { name: "Versão visual preservada (LP5)", path: "/lp5" },
+        ]}
+      />
       <FrozenHomeFaqSchema />
       <JsonLdSchema />
       <FastHeader />
@@ -116,9 +122,14 @@ const Index = () => {
             <HomeSections />
           </Suspense>
         </LazyOnVisible>
-        <nav aria-label="Versões históricas da Home" className="container mx-auto py-4 text-sm text-muted-foreground">
-          Versão visual preservada (LP5) · <a href="/lp4" className="underline">Ver LP4</a> · <a href="/" className="underline">Home atual</a>
-        </nav>
+        <div className="container mx-auto flex flex-wrap items-center gap-3 py-4 text-sm text-muted-foreground">
+          <nav aria-label="breadcrumb">
+            <a href="/" className="underline">Home atual</a> · <span aria-current="page">Versão visual preservada (LP5)</span>
+          </nav>
+          <nav aria-label="Outras versões históricas da Home">
+            <a href="/lp4" className="underline">Ver LP4</a>
+          </nav>
+        </div>
       </main>
 
       <LazyOnVisible
