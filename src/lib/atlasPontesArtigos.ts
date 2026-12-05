@@ -21,6 +21,168 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "como-fazer-manutencao-nobreak": {
+    temaId: "manutencao-preventiva",
+    porQue: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento.",
+    proximoPasso: {
+      rotulo: "Manutenção preventiva de computador: o guia completo",
+      to: "/blog/manutencao-preventiva-de-computador-guia-completo",
+      contexto: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
+    }
+  },
+  "melhores-ferramentas-ia-gratuitas-2026": {
+    temaId: "fundamentos",
+    porQue: "Comparação de ferramentas de IA por gratuidade, limites condicionais, licença e cobrança de API; não tutorial de prompt nem comparação de programação.",
+    proximoPasso: {
+      rotulo: "Fundamentos de informática",
+      to: "/blog/informatica-basica",
+      contexto: "Comparação de ferramentas de IA por gratuidade, limites condicionais, licença e cobrança de API; não tutorial de prompt nem comparação de programação."
+    }
+  },
+  "melhores-ias-para-programacao-2026": {
+    temaId: "fundamentos",
+    porQue: "Comparação de assistência à programação por contexto, permissões, privacidade, custos e validação humana; não é guia de prompts nem instalação local.",
+    proximoPasso: {
+      rotulo: "Escolher uma workstation conforme a carga de trabalho",
+      to: "/blog/como-escolher-uma-workstation",
+      contexto: "Comparação de assistência à programação por contexto, permissões, privacidade, custos e validação humana; não é guia de prompts nem instalação local."
+    }
+  },
+  "sinais-computador-com-virus": {
+    temaId: "seguranca-privacidade",
+    porQue: "Classificação de urgência e primeiros passos de contenção antes de assistência, especialmente quando há contas, ransomware ou dados em risco; o owner aprovado de diagnóstico por sinais e testes permanece distinto.",
+    proximoPasso: {
+      rotulo: "verificações de suspeita de malware",
+      to: "/blog/como-saber-se-pc-tem-virus-malware",
+      contexto: "Classificação de urgência e primeiros passos de contenção antes de assistência, especialmente quando há contas, ransomware ou dados em risco; o owner aprovado de diagnóstico por sinais e testes permanece distinto."
+    }
+  },
+  "seguranca-digital-empresas-guia-2024": {
+    temaId: "informatica-empresas",
+    porQue: "Gestão e priorização de controles de segurança para PME; não configuração técnica de Wi-Fi/VLAN, pentest ou comparação de produtos.",
+    proximoPasso: {
+      rotulo: "segmentação de rede",
+      to: "/blog/como-configurar-vlan-rede-corporativa",
+      contexto: "Gestão e priorização de controles de segurança para PME; não configuração técnica de Wi-Fi/VLAN, pentest ou comparação de produtos."
+    }
+  },
+  "como-detectar-invasao-rede": {
+    temaId: "seguranca-privacidade",
+    porQue: "Detecção defensiva e correlação de eventos já disponíveis; não varredura ofensiva, pentest, bloqueio indiscriminado ou monitoramento de terceiros.",
+    proximoPasso: {
+      rotulo: "triagem de suspeita no computador",
+      to: "/blog/sinais-computador-com-virus",
+      contexto: "Detecção defensiva e correlação de eventos já disponíveis; não varredura ofensiva, pentest, bloqueio indiscriminado ou monitoramento de terceiros."
+    }
+  },
+  "melhores-antivirus-2026-comparativo": {
+    temaId: "seguranca-privacidade",
+    porQue: "Comparação por perfis e recursos verificáveis, sem ranking numérico de eficácia; guia geral de escolha continua complementar.",
+    proximoPasso: {
+      rotulo: "critérios gerais de seleção",
+      to: "/blog/como-escolher-um-bom-antivirus",
+      contexto: "Comparação por perfis e recursos verificáveis, sem ranking numérico de eficácia; guia geral de escolha continua complementar."
+    }
+  },
+  "como-fazer-pentest-basico-rede": {
+    temaId: "seguranca-privacidade",
+    porQue: "Metodologia de avaliação em ambiente de laboratório próprio com escopo e evidência; não exploração de rede real, guia de ataque ou investigação de incidente.",
+    proximoPasso: {
+      rotulo: "detecção defensiva por logs",
+      to: "/blog/como-detectar-invasao-rede",
+      contexto: "Metodologia de avaliação em ambiente de laboratório próprio com escopo e evidência; não exploração de rede real, guia de ataque ou investigação de incidente."
+    }
+  },
+  "como-recuperar-dados-hd-defeituoso": {
+    temaId: "dados-backup",
+    porQue: "Fluxo técnico de preservação, imagem de resgate, mapa, cópia mestre e entrega verificável após triagem; o artigo aprovado mantém diagnóstico geral do HD defeituoso.",
+    proximoPasso: {
+      rotulo: "diagnóstico e recuperação de HD",
+      to: "/blog/como-recuperar-dados-hd-com-defeito",
+      contexto: "Fluxo técnico de preservação, imagem de resgate, mapa, cópia mestre e entrega verificável após triagem; o artigo aprovado mantém diagnóstico geral do HD defeituoso."
+    }
+  },
+  "como-fazer-backup-completo-windows-11": {
+    temaId: "dados-backup",
+    porQue: "Plano combinado para recuperação após perda do Windows ou migração: dados, configurações, mídia e chaves; não tutorial exclusivo de Histórico de Arquivos nem backup de fotos.",
+    proximoPasso: {
+      rotulo: "Histórico de Arquivos",
+      to: "/blog/historico-de-arquivos-windows-como-configurar",
+      contexto: "Plano combinado para recuperação após perda do Windows ou migração: dados, configurações, mídia e chaves; não tutorial exclusivo de Histórico de Arquivos nem backup de fotos."
+    }
+  },
+  "como-criar-prompts-eficazes-chatgpt": {
+    temaId: "fundamentos",
+    porQue: "Especificar instruções, contexto, formato e teste de resposta; não ajustar parâmetros do modelo nem escolher ferramenta de programação.",
+    proximoPasso: {
+      rotulo: "Informática básica: conhecimentos, conteúdos e habilidades essenciais",
+      to: "/blog/informatica-basica",
+      contexto: "Especificar instruções, contexto, formato e teste de resposta; não ajustar parâmetros do modelo nem escolher ferramenta de programação."
+    }
+  },
+  "ia-para-pequenas-empresas-como-comecar": {
+    temaId: "informatica-empresas",
+    porQue: "Governança e aceite de piloto empresarial de IA, com privacidade e responsável; não implantar automações n8n/Make nem promover contratação.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Governança e aceite de piloto empresarial de IA, com privacidade e responsável; não implantar automações n8n/Make nem promover contratação."
+    }
+  },
+  "diferenca-llm-machine-learning-deep-learning": {
+    temaId: "fundamentos",
+    porQue: "Conceitos e taxonomia técnica com exemplos, sem orientar treinamento, instalação de modelos ou uso de ferramentas específicas.",
+    proximoPasso: {
+      rotulo: "O que é informática? Significado, áreas, exemplos e diferença para TI e computação",
+      to: "/blog/o-que-e-informatica",
+      contexto: "Conceitos e taxonomia técnica com exemplos, sem orientar treinamento, instalação de modelos ou uso de ferramentas específicas."
+    }
+  },
+  "office-365-vs-office-tradicional": {
+    temaId: "informatica-empresas",
+    porQue: "Comparação de direito de uso entre assinatura e compra única, incluindo ciclo de suporte; não planejamento de migração empresarial ou configuração de e-mail.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Comparação de direito de uso entre assinatura e compra única, incluindo ciclo de suporte; não planejamento de migração empresarial ou configuração de e-mail."
+    }
+  },
+  "configurar-email-outlook-office-365": {
+    temaId: "informatica-empresas",
+    porQue: "Configurar cliente Outlook em caixa postal existente e verificar conta/conexão; não decidir plano/licença ou executar migração geral de domínio.",
+    proximoPasso: {
+      rotulo: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+      to: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      contexto: "Configurar cliente Outlook em caixa postal existente e verificar conta/conexão; não decidir plano/licença ou executar migração geral de domínio."
+    }
+  },
+  "como-transferir-dados-celular-novo": {
+    temaId: "dados-backup",
+    porQue: "Migração pontual entre dispositivos e aceite antes de apagar o aparelho anterior; backup contínuo e gerenciamento de biblioteca de fotos permanecem separados.",
+    proximoPasso: {
+      rotulo: "Como migrar arquivos para um computador novo sem perder nada",
+      to: "/blog/como-migrar-arquivos-para-um-computador-novo",
+      contexto: "Migração pontual entre dispositivos e aceite antes de apagar o aparelho anterior; backup contínuo e gerenciamento de biblioteca de fotos permanecem separados."
+    }
+  },
+  "como-recuperar-conta-google-bloqueada": {
+    temaId: "seguranca-privacidade",
+    porQue: "Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas.",
+    proximoPasso: {
+      rotulo: "Como Configurar 2FA e MFA sem Perder o Acesso",
+      to: "/blog/como-configurar-2fa-em-tudo",
+      contexto: "Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas."
+    }
+  },
+  "como-usar-google-fotos-iniciantes": {
+    temaId: "dados-backup",
+    porQue: "Gerenciar a biblioteca de fotos/vídeos, exclusão, cópia e espaço local; não fazer backup completo do Android ou migrar telefone.",
+    proximoPasso: {
+      rotulo: "Como fazer backup de fotos no Windows e comprovar que a cópia funciona",
+      to: "/blog/como-fazer-backup-fotos-windows-iniciantes",
+      contexto: "Gerenciar a biblioteca de fotos/vídeos, exclusão, cópia e espaço local; não fazer backup completo do Android ou migrar telefone."
+    }
+  },
   "wifi-lento-como-melhorar": {
     temaId: "redes-wifi",
     porQue: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos.",

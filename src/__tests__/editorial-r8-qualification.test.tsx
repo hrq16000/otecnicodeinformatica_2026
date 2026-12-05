@@ -28,7 +28,25 @@ const qualified = [
   "como-montar-rack-de-rede",
   "como-configurar-vlan-rede-corporativa",
   "como-usar-rede-wifi-para-visitas",
-  "como-mudar-nome-rede-wifi"
+  "como-mudar-nome-rede-wifi",
+  "como-criar-prompts-eficazes-chatgpt",
+  "ia-para-pequenas-empresas-como-comecar",
+  "diferenca-llm-machine-learning-deep-learning",
+  "office-365-vs-office-tradicional",
+  "configurar-email-outlook-office-365",
+  "como-transferir-dados-celular-novo",
+  "como-recuperar-conta-google-bloqueada",
+  "como-usar-google-fotos-iniciantes",
+  "sinais-computador-com-virus",
+  "seguranca-digital-empresas-guia-2024",
+  "como-detectar-invasao-rede",
+  "melhores-antivirus-2026-comparativo",
+  "como-fazer-pentest-basico-rede",
+  "como-recuperar-dados-hd-defeituoso",
+  "como-fazer-backup-completo-windows-11",
+  "como-fazer-manutencao-nobreak",
+  "melhores-ferramentas-ia-gratuitas-2026",
+  "melhores-ias-para-programacao-2026"
 ] as const;
 
 describe("R8 F4 — registro editorial individual e paridade", () => {
@@ -50,12 +68,22 @@ describe("R8 F4 — registro editorial individual e paridade", () => {
     )).toBe(true);
   });
 
-  it("mantém a classificação de fontes independente da aprovação de nobreak", () => {
+  it("preserva a classificação de fontes e as retenções justificadas", () => {
     expect(getTechnicalReviewStatus("como-fazer-manutencao-nobreak")).toBe("reviewed");
     expect(getArticleSources("como-fazer-manutencao-nobreak").length).toBe(4);
     expect(ALLOWED_SOURCE_HOSTS).toContain("www.se.com");
     expect(ALLOWED_SOURCE_HOSTS).not.toContain("github.com");
-    expect(isEditorialApproved("como-fazer-manutencao-nobreak")).toBe(false);
+    expect(isEditorialApproved("como-fazer-manutencao-nobreak")).toBe(true);
+    expect(isEditorialApproved("como-instalar-aplicativos-celular-com-seguranca")).toBe(false);
+    expect(isEditorialApproved("como-economizar-bateria-celular")).toBe(false);
+    expect(ALLOWED_SOURCE_HOSTS).not.toContain("forum.cursor.com");
+    expect(ALLOWED_SOURCE_HOSTS).toContain("www.eset.com");
+    expect(ALLOWED_SOURCE_HOSTS).toContain("grok.com");
+    expect(getArticleSources("melhores-ias-para-programacao-2026").some((s) => s.url === "https://grok.com/news/cursor-is-now-grok-build")).toBe(true);
+    expect(isEditorialApproved("linux-vs-windows-diferencas-qual-escolher")).toBe(false);
+    expect(isEditorialApproved("distribuicoes-linux-qual-melhor-para-voce")).toBe(false);
+    expect(isEditorialApproved("linux-para-pc-antigo-leve-rapido")).toBe(false);
+    expect(isEditorialApproved("como-criar-conta-usuario-windows-criancas")).toBe(false);
   });
 
   it("FAQPage não absorve o crédito editorial posterior à resposta visível", () => {

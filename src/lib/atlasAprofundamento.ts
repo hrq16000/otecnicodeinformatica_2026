@@ -98,6 +98,26 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
+        to: "/blog/melhores-ias-para-programacao-2026",
+        contexto: "Comparação de assistência à programação por contexto, permissões, privacidade, custos e validação humana; não é guia de prompts nem instalação local."
+      },
+      {
+        rotulo: "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
+        to: "/blog/melhores-ferramentas-ia-gratuitas-2026",
+        contexto: "Comparação de ferramentas de IA por gratuidade, limites condicionais, licença e cobrança de API; não tutorial de prompt nem comparação de programação."
+      },
+      {
+        rotulo: "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
+        to: "/blog/como-criar-prompts-eficazes-chatgpt",
+        contexto: "Especificar instruções, contexto, formato e teste de resposta; não ajustar parâmetros do modelo nem escolher ferramenta de programação."
+      },
+      {
+        rotulo: "Machine learning, deep learning e LLM: diferenças com exemplos",
+        to: "/blog/diferenca-llm-machine-learning-deep-learning",
+        contexto: "Conceitos e taxonomia técnica com exemplos, sem orientar treinamento, instalação de modelos ou uso de ferramentas específicas."
+      },
+      {
         rotulo: "Scripts Bash para iniciantes",
         to: "/blog/como-criar-script-bash-iniciantes",
         contexto: "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",
@@ -562,6 +582,31 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Pentest básico de rede: escopo, laboratório autorizado e relatório",
+        to: "/blog/como-fazer-pentest-basico-rede",
+        contexto: "Metodologia de avaliação em ambiente de laboratório próprio com escopo e evidência; não exploração de rede real, guia de ataque ou investigação de incidente."
+      },
+      {
+        rotulo: "Antivírus em 2026: comparativo por recursos, gestão e compatibilidade",
+        to: "/blog/melhores-antivirus-2026-comparativo",
+        contexto: "Comparação por perfis e recursos verificáveis, sem ranking numérico de eficácia; guia geral de escolha continua complementar."
+      },
+      {
+        rotulo: "Como detectar possível invasão na rede: logs, alertas e investigação segura",
+        to: "/blog/como-detectar-invasao-rede",
+        contexto: "Detecção defensiva e correlação de eventos já disponíveis; não varredura ofensiva, pentest, bloqueio indiscriminado ou monitoramento de terceiros."
+      },
+      {
+        rotulo: "Sinais de vírus no computador: o que fazer nos primeiros minutos",
+        to: "/blog/sinais-computador-com-virus",
+        contexto: "Classificação de urgência e primeiros passos de contenção antes de assistência, especialmente quando há contas, ransomware ou dados em risco; o owner aprovado de diagnóstico por sinais e testes permanece distinto."
+      },
+      {
+        rotulo: "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
+        to: "/blog/como-recuperar-conta-google-bloqueada",
+        contexto: "Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas."
+      },
+      {
         rotulo: "Phishing: como reconhecer mensagens falsas e proteger contas",
         to: "/blog/phishing-como-identificar-golpes",
         contexto: "Aprenda a verificar links e remetentes sem abrir mensagens suspeitas e saiba o que fazer após clicar, informar senha ou instalar um arquivo.",
@@ -655,6 +700,26 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Backup completo no Windows 11: plano de arquivos, sistema e recuperação",
+        to: "/blog/como-fazer-backup-completo-windows-11",
+        contexto: "Plano combinado para recuperação após perda do Windows ou migração: dados, configurações, mídia e chaves; não tutorial exclusivo de Histórico de Arquivos nem backup de fotos."
+      },
+      {
+        rotulo: "HD defeituoso: imagem de resgate, cópias e critérios de interrupção",
+        to: "/blog/como-recuperar-dados-hd-defeituoso",
+        contexto: "Fluxo técnico de preservação, imagem de resgate, mapa, cópia mestre e entrega verificável após triagem; o artigo aprovado mantém diagnóstico geral do HD defeituoso."
+      },
+      {
+        rotulo: "Como transferir dados para um celular novo e conferir a migração",
+        to: "/blog/como-transferir-dados-celular-novo",
+        contexto: "Migração pontual entre dispositivos e aceite antes de apagar o aparelho anterior; backup contínuo e gerenciamento de biblioteca de fotos permanecem separados."
+      },
+      {
+        rotulo: "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
+        to: "/blog/como-usar-google-fotos-iniciantes",
+        contexto: "Gerenciar a biblioteca de fotos/vídeos, exclusão, cópia e espaço local; não fazer backup completo do Android ou migrar telefone."
+      },
       {
         rotulo: "Backup Android: copie dados e confira a restauração antes de precisar",
         to: "/blog/como-fazer-backup-celular-android",
@@ -759,6 +824,11 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
+        to: "/blog/como-fazer-manutencao-nobreak",
+        contexto: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
+      },
+      {
         rotulo: "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
         to: "/blog/diagnostico-tecnico-por-que-e-pago",
         contexto: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
@@ -858,6 +928,26 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
       },
     ],
     proximosPassos: [
+      {
+        rotulo: "Segurança digital para pequenas empresas: controles prioritários e resposta",
+        to: "/blog/seguranca-digital-empresas-guia-2024",
+        contexto: "Gestão e priorização de controles de segurança para PME; não configuração técnica de Wi-Fi/VLAN, pentest ou comparação de produtos."
+      },
+      {
+        rotulo: "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
+        to: "/blog/ia-para-pequenas-empresas-como-comecar",
+        contexto: "Governança e aceite de piloto empresarial de IA, com privacidade e responsável; não implantar automações n8n/Make nem promover contratação."
+      },
+      {
+        rotulo: "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
+        to: "/blog/office-365-vs-office-tradicional",
+        contexto: "Comparação de direito de uso entre assinatura e compra única, incluindo ciclo de suporte; não planejamento de migração empresarial ou configuração de e-mail."
+      },
+      {
+        rotulo: "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
+        to: "/blog/configurar-email-outlook-office-365",
+        contexto: "Configurar cliente Outlook em caixa postal existente e verificar conta/conexão; não decidir plano/licença ou executar migração geral de domínio."
+      },
       {
         rotulo: "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
         to: "/blog/office-365-guia-completo-empresas",

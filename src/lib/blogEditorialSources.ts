@@ -58,6 +58,15 @@ export interface ArticleSourceManifest {
 // Domínios permitidos para fontes primárias/oficiais. Qualquer URL fora
 // desta lista é rejeitada pelo gate a menos que reclassificada.
 export const ALLOWED_SOURCE_HOSTS = [
+  "docs.github.com",
+  "stability.ai",
+  "grok.com",
+  "docs.grok.com",
+  "www.eset.com", // ESET: documentação do fornecedor, não benchmark independente.
+  // F5 R8 lote 2 — documentação oficial e pesquisa primária da taxonomia de modelos.
+  "developers.google.com",
+  "arxiv.org",
+  "support.apple.com",
   // F3 R8: fabricante de instrumentos de teste de cabeamento; documentação primária.
   "www.flukenetworks.com",
   // F4 R8 — hosts oficiais das fontes primárias consultadas (R7 F2/F5).
@@ -132,6 +141,765 @@ export const ALLOWED_SOURCE_HOSTS = [
 // FONTES CONSULTADAS (URLs confirmadas em 2026-07-12).
 // ─────────────────────────────────────────────────────────────
 export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
+  "r8-f5-melhores-ferramentas-ia-gratuitas-2026-1": {
+    id: "r8-f5-melhores-ferramentas-ia-gratuitas-2026-1",
+    title: "OpenAI — perguntas frequentes do ChatGPT Free",
+    url: "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+    publisher: "OpenAI",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "perguntas frequentes do ChatGPT Free"
+    ]
+  },
+  "r8-f5-melhores-ferramentas-ia-gratuitas-2026-2": {
+    id: "r8-f5-melhores-ferramentas-ia-gratuitas-2026-2",
+    title: "OpenAI — o que é ChatGPT Plus",
+    url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+    publisher: "OpenAI",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "o que é ChatGPT Plus"
+    ]
+  },
+  "r8-f5-melhores-ferramentas-ia-gratuitas-2026-3": {
+    id: "r8-f5-melhores-ferramentas-ia-gratuitas-2026-3",
+    title: "Google — limites e recursos do Gemini",
+    url: "https://support.google.com/gemini/answer/16275805?gl=US&hl=en",
+    publisher: "Google",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "limites e recursos do Gemini"
+    ]
+  },
+  "r8-f5-melhores-ferramentas-ia-gratuitas-2026-4": {
+    id: "r8-f5-melhores-ferramentas-ia-gratuitas-2026-4",
+    title: "GitHub — planos do Copilot",
+    url: "https://docs.github.com/en/copilot/get-started/plans",
+    publisher: "GitHub",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "planos do Copilot"
+    ]
+  },
+  "r8-f5-melhores-ferramentas-ia-gratuitas-2026-5": {
+    id: "r8-f5-melhores-ferramentas-ia-gratuitas-2026-5",
+    title: "LM Studio — uso offline",
+    url: "https://lmstudio.ai/docs/app/offline",
+    publisher: "LM Studio",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "uso offline"
+    ]
+  },
+  "r8-f5-melhores-ferramentas-ia-gratuitas-2026-6": {
+    id: "r8-f5-melhores-ferramentas-ia-gratuitas-2026-6",
+    title: "Stability AI — termos de licenciamento dos modelos",
+    url: "https://stability.ai/license",
+    publisher: "Stability AI",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "termos de licenciamento dos modelos"
+    ]
+  },
+  "r8-f5-melhores-ferramentas-ia-gratuitas-2026-7": {
+    id: "r8-f5-melhores-ferramentas-ia-gratuitas-2026-7",
+    title: "OpenAI — benefício de créditos API para assinaturas elegíveis",
+    url: "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+    publisher: "OpenAI",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Créditos de API condicionais, separação de cobrança"
+    ]
+  },
+  "r8-f5-melhores-ias-para-programacao-2026-1": {
+    id: "r8-f5-melhores-ias-para-programacao-2026-1",
+    title: "GitHub — planos do Copilot",
+    url: "https://docs.github.com/en/copilot/get-started/plans",
+    publisher: "GitHub",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "planos do Copilot"
+    ]
+  },
+  "r8-f5-melhores-ias-para-programacao-2026-2": {
+    id: "r8-f5-melhores-ias-para-programacao-2026-2",
+    title: "OpenAI — perguntas frequentes do ChatGPT Free",
+    url: "https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq",
+    publisher: "OpenAI",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "perguntas frequentes do ChatGPT Free"
+    ]
+  },
+  "r8-f5-melhores-ias-para-programacao-2026-3": {
+    id: "r8-f5-melhores-ias-para-programacao-2026-3",
+    title: "NIST — perfil de risco para IA generativa (AI 600-1)",
+    url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    publisher: "NIST",
+    accessedAt: "2026-12-05",
+    sourceType: "standard",
+    supports: [
+      "perfil de risco para IA generativa (AI 600-1)"
+    ]
+  },
+  "r8-f5-melhores-ias-para-programacao-2026-4": {
+    id: "r8-f5-melhores-ias-para-programacao-2026-4",
+    title: "Grok — anúncio oficial da unificação Cursor/Grok Build",
+    url: "https://grok.com/news/cursor-is-now-grok-build",
+    publisher: "Grok",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Comunicado oficial de 30/11/2026, confirmado em 05/12/2026."
+    ]
+  },
+  "r8-f5-melhores-ias-para-programacao-2026-5": {
+    id: "r8-f5-melhores-ias-para-programacao-2026-5",
+    title: "Grok Build — modalidades e preços",
+    url: "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+    publisher: "Grok Build",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Planos, uso e modelos"
+    ]
+  },
+  "r8-f5-melhores-ias-para-programacao-2026-6": {
+    id: "r8-f5-melhores-ias-para-programacao-2026-6",
+    title: "OpenAI — benefício de créditos API para assinaturas elegíveis",
+    url: "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+    publisher: "OpenAI",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Créditos de API condicionais, separação de cobrança"
+    ]
+  },
+  "r8-f3-malware": {
+    id: "r8-f3-malware",
+    title: "Proteção contra vírus e ameaças no Segurança do Windows",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Histórico, atualização, verificação completa e offline, proteção em tempo real."
+    ]
+  },
+  "r8-f3-malware2": {
+    id: "r8-f3-malware2",
+    title: "Solucionar problemas de detecção e remoção de malware",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/defender/troubleshoot-problems-with-detecting-and-removing-malware",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Ameaças recorrentes e Defender Offline."
+    ]
+  },
+  "r8-f3-ransom": {
+    id: "r8-f3-ransom",
+    title: "Guia StopRansomware",
+    publisher: "CISA",
+    url: "https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Isolamento, preservação de evidências, segurança de backups e recuperação."
+    ]
+  },
+  "r8-f3-cisa": {
+    id: "r8-f3-cisa",
+    title: "Metas de desempenho de segurança cibernética intersetoriais",
+    publisher: "CISA",
+    url: "https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "MFA, gestão de credenciais, backups, logs e controles fundamentais."
+    ]
+  },
+  "r8-f3-anpd": {
+    id: "r8-f3-anpd",
+    title: "Comunicação de incidente de segurança",
+    publisher: "ANPD",
+    url: "https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Critérios de risco ou dano relevante e comunicação do controlador."
+    ]
+  },
+  "r8-f3-logs": {
+    id: "r8-f3-logs",
+    title: "Identificação e mitigação de técnicas living off the land",
+    publisher: "CISA",
+    url: "https://www.cisa.gov/sites/default/files/2024-02/Joint-Guidance-Identifying-and-Mitigating-LOTL_V3508c.pdf",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Logs de segurança abrangentes, centralização e análise comportamental."
+    ]
+  },
+  "r8-f3-av": {
+    id: "r8-f3-av",
+    title: "Perguntas frequentes sobre antivírus e antimalware",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/defender/antivirus-and-antimalware-software-faq",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Proteção integrada e necessidade de evitar concorrência entre antivírus residentes."
+    ]
+  },
+  "r8-f3-compat": {
+    id: "r8-f3-compat",
+    title: "Compatibilidade do Microsoft Defender Antivirus com outros produtos",
+    publisher: "Microsoft",
+    url: "https://learn.microsoft.com/pt-br/defender-endpoint/microsoft-defender-antivirus-compatibility",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Compatibilidade e modos de proteção dependentes de plataforma e gestão."
+    ]
+  },
+  "r8-f3-eset": {
+    id: "r8-f3-eset",
+    title: "Implantação de proteção empresarial",
+    publisher: "ESET",
+    url: "https://www.eset.com/br/antivirus-corporativo/downloads/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Exemplo de console de gestão e implantação centralizada; não demonstra superioridade."
+    ]
+  },
+  "r8-f3-esethome": {
+    id: "r8-f3-esethome",
+    title: "Planos de proteção doméstica",
+    publisher: "ESET",
+    url: "https://www.eset.com/br/antivirus-domestico/planos-de-protecao/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Exemplo de plano doméstico e compatibilidade declarada pelo fornecedor."
+    ]
+  },
+  "r8-f3-nist": {
+    id: "r8-f3-nist",
+    title: "SP 800-115: avaliação e testes de segurança",
+    publisher: "NIST",
+    url: "https://csrc.nist.gov/pubs/sp/800/115/final",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Planejamento, execução controlada e documentação de avaliação técnica."
+    ]
+  },
+  "r8-f3-roe": {
+    id: "r8-f3-roe",
+    title: "Rules of Engagement",
+    publisher: "NIST",
+    url: "https://csrc.nist.gov/glossary/term/Rules_of_Engagement",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Limites e autoridade expressa antes da execução de testes."
+    ]
+  },
+  "r8-f3-hd": {
+    id: "r8-f3-hd",
+    title: "Identificação de sons de discos rígidos",
+    publisher: "Seagate",
+    url: "https://www.seagate.com/support/kb/identifying-hard-drive-sounds-and-determining-what-they-mean/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Ruído anormal e necessidade de interromper uso diante de suspeita de dano."
+    ]
+  },
+  "r8-f3-hd2": {
+    id: "r8-f3-hd2",
+    title: "Manual do GNU ddrescue",
+    publisher: "GNU",
+    url: "https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Preservação da origem, evitar reparo com erros de I/O, uso de mapa e cópia em destino separado."
+    ]
+  },
+  "r8-f3-file": {
+    id: "r8-f3-file",
+    title: "Windows File Recovery",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/windows-file-recovery",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Recuperação lógica e necessidade de unidade de destino distinta."
+    ]
+  },
+  "r8-f3-wb": {
+    id: "r8-f3-wb",
+    title: "Backup do Windows: backup e restauração",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Escopo de sincronização, configurações e conta pessoal."
+    ]
+  },
+  "r8-f3-fh": {
+    id: "r8-f3-fh",
+    title: "Histórico de Arquivos",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/backup-and-restore-with-file-history",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Versões de arquivos para unidade externa ou rede."
+    ]
+  },
+  "r8-f3-rd": {
+    id: "r8-f3-rd",
+    title: "Unidade de Recuperação",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/recovery-drive",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Mídia de recuperação separada de dados pessoais."
+    ]
+  },
+  "r8-f3-bit": {
+    id: "r8-f3-bit",
+    title: "Backup da chave BitLocker",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/security/encryption/back-up-your-bitlocker-recovery-key",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Preservar a chave de recuperação de unidade criptografada."
+    ]
+  },
+  "r8-f3-rec": {
+    id: "r8-f3-rec",
+    title: "Opções de recuperação do Windows",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/recovery-options-in-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Diferentes opções de recuperação e necessidade de backup e chave."
+    ]
+  },
+  "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-1": {
+    id: "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-1",
+    title: "OpenAI — boas práticas de prompts para ChatGPT",
+    publisher: "OpenAI",
+    url: "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "boas práticas de prompts para ChatGPT"
+    ]
+  },
+  "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-2": {
+    id: "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-2",
+    title: "NIST — perfil de risco para IA generativa (AI 600-1)",
+    publisher: "NIST",
+    url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "perfil de risco para IA generativa (AI 600-1)"
+    ]
+  },
+  "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-3": {
+    id: "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-3",
+    title: "OpenAI — otimização e avaliação de modelos",
+    publisher: "OpenAI",
+    url: "https://developers.openai.com/api/docs/guides/model-optimization",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "otimização e avaliação de modelos"
+    ]
+  },
+  "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-1": {
+    id: "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-1",
+    title: "NIST — perfil de risco para IA generativa (AI 600-1)",
+    publisher: "NIST",
+    url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "perfil de risco para IA generativa (AI 600-1)"
+    ]
+  },
+  "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-2": {
+    id: "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-2",
+    title: "OpenAI — boas práticas de prompts para ChatGPT",
+    publisher: "OpenAI",
+    url: "https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "boas práticas de prompts para ChatGPT"
+    ]
+  },
+  "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-3": {
+    id: "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-3",
+    title: "OpenAI — otimização e avaliação de modelos",
+    publisher: "OpenAI",
+    url: "https://developers.openai.com/api/docs/guides/model-optimization",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "otimização e avaliação de modelos"
+    ]
+  },
+  "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-4": {
+    id: "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-4",
+    title: "OpenAI — benefício de créditos API para assinaturas elegíveis",
+    publisher: "OpenAI",
+    url: "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Créditos de API condicionais, separação de cobrança"
+    ]
+  },
+  "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-1": {
+    id: "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-1",
+    title: "Google — curso de machine learning: grandes modelos de linguagem",
+    publisher: "Google",
+    url: "https://developers.google.com/machine-learning/crash-course/llm",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "curso de machine learning: grandes modelos de linguagem"
+    ]
+  },
+  "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-2": {
+    id: "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-2",
+    title: "Google — curso de machine learning: redes neurais",
+    publisher: "Google",
+    url: "https://developers.google.com/machine-learning/crash-course/neural-networks",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "curso de machine learning: redes neurais"
+    ]
+  },
+  "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-3": {
+    id: "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-3",
+    title: "Vaswani et al. — Attention Is All You Need (2017)",
+    publisher: "Vaswani et al.",
+    url: "https://arxiv.org/abs/1706.03762",
+    accessedAt: "2026-12-05",
+    sourceType: "primary_research",
+    supports: [
+      "Attention Is All You Need (2017)"
+    ]
+  },
+  "r8-f5-l2-office-365-vs-office-tradicional-1": {
+    id: "r8-f5-l2-office-365-vs-office-tradicional-1",
+    title: "Microsoft — diferença entre Microsoft 365 e Office 2024",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "diferença entre Microsoft 365 e Office 2024"
+    ]
+  },
+  "r8-f5-l2-office-365-vs-office-tradicional-2": {
+    id: "r8-f5-l2-office-365-vs-office-tradicional-2",
+    title: "Microsoft — FAQ Office 2024 e Office LTSC 2024",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/office/lifecycle/office-2024-and-office-ltsc-2024-faq",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "FAQ Office 2024 e Office LTSC 2024"
+    ]
+  },
+  "r8-f5-l2-office-365-vs-office-tradicional-3": {
+    id: "r8-f5-l2-office-365-vs-office-tradicional-3",
+    title: "Microsoft — comparação dos planos empresariais Microsoft 365",
+    publisher: "Microsoft",
+    url: "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "comparação dos planos empresariais Microsoft 365"
+    ]
+  },
+  "r8-f5-l2-configurar-email-outlook-office-365-1": {
+    id: "r8-f5-l2-configurar-email-outlook-office-365-1",
+    title: "Microsoft — adicionar conta ao Outlook para Windows",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "adicionar conta ao Outlook para Windows"
+    ]
+  },
+  "r8-f5-l2-configurar-email-outlook-office-365-2": {
+    id: "r8-f5-l2-configurar-email-outlook-office-365-2",
+    title: "Microsoft — adicionar uma conta Outlook.com ou Microsoft 365",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/outlook/training/add-an-outlook-com-or-microsoft-365-account",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "adicionar uma conta Outlook.com ou Microsoft 365"
+    ]
+  },
+  "r8-f5-l2-configurar-email-outlook-office-365-3": {
+    id: "r8-f5-l2-configurar-email-outlook-office-365-3",
+    title: "Microsoft — criar registros DNS em provedor de domínio",
+    publisher: "Microsoft",
+    url: "https://learn.microsoft.com/pt-br/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "criar registros DNS em provedor de domínio"
+    ]
+  },
+  "r8-f5-l2-configurar-email-outlook-office-365-4": {
+    id: "r8-f5-l2-configurar-email-outlook-office-365-4",
+    title: "Microsoft — comparação dos planos empresariais Microsoft 365",
+    publisher: "Microsoft",
+    url: "https://www.microsoft.com/pt-br/microsoft-365/business/compare-all-microsoft-365-business-products-b",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "comparação dos planos empresariais Microsoft 365"
+    ]
+  },
+  "r8-f5-l2-como-transferir-dados-celular-novo-1": {
+    id: "r8-f5-l2-como-transferir-dados-celular-novo-1",
+    title: "Google — copiar apps e dados para novo Android",
+    publisher: "Google",
+    url: "https://support.google.com/android/answer/13761358?hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "copiar apps e dados para novo Android"
+    ]
+  },
+  "r8-f5-l2-como-transferir-dados-celular-novo-2": {
+    id: "r8-f5-l2-como-transferir-dados-celular-novo-2",
+    title: "Apple — transferir dados para novo iPhone com Início Rápido",
+    publisher: "Apple",
+    url: "https://support.apple.com/en-euro/102659",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "transferir dados para novo iPhone com Início Rápido"
+    ]
+  },
+  "r8-f5-l2-como-transferir-dados-celular-novo-3": {
+    id: "r8-f5-l2-como-transferir-dados-celular-novo-3",
+    title: "Google — backup e restauração Android",
+    publisher: "Google",
+    url: "https://support.google.com/android/answer/2819582?hl=pt-br",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "backup e restauração Android"
+    ]
+  },
+  "r8-f5-l2-como-transferir-dados-celular-novo-4": {
+    id: "r8-f5-l2-como-transferir-dados-celular-novo-4",
+    title: "Google — recuperar Conta Google ou Gmail",
+    publisher: "Google",
+    url: "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "recuperar Conta Google ou Gmail"
+    ]
+  },
+  "r8-f5-l2-como-recuperar-conta-google-bloqueada-1": {
+    id: "r8-f5-l2-como-recuperar-conta-google-bloqueada-1",
+    title: "Google — recuperar Conta Google ou Gmail",
+    publisher: "Google",
+    url: "https://support.google.com/accounts/answer/7682439?hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "recuperar Conta Google ou Gmail"
+    ]
+  },
+  "r8-f5-l2-como-recuperar-conta-google-bloqueada-2": {
+    id: "r8-f5-l2-como-recuperar-conta-google-bloqueada-2",
+    title: "Google — dicas para etapas de recuperação",
+    publisher: "Google",
+    url: "https://support.google.com/accounts/answer/7299973?hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "dicas para etapas de recuperação"
+    ]
+  },
+  "r8-f5-l2-como-recuperar-conta-google-bloqueada-3": {
+    id: "r8-f5-l2-como-recuperar-conta-google-bloqueada-3",
+    title: "CERT.br — dicas rápidas de segurança",
+    publisher: "CERT.br",
+    url: "https://cartilha.cert.br/dicas-rapidas/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "dicas rápidas de segurança"
+    ]
+  },
+  "r8-f5-l2-como-usar-google-fotos-iniciantes-1": {
+    id: "r8-f5-l2-como-usar-google-fotos-iniciantes-1",
+    title: "Google — backup no Google Fotos",
+    publisher: "Google",
+    url: "https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "backup no Google Fotos"
+    ]
+  },
+  "r8-f5-l2-como-usar-google-fotos-iniciantes-2": {
+    id: "r8-f5-l2-como-usar-google-fotos-iniciantes-2",
+    title: "Google — excluir ou restaurar fotos e vídeos",
+    publisher: "Google",
+    url: "https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "excluir ou restaurar fotos e vídeos"
+    ]
+  },
+  "r8-f5-l2-como-usar-google-fotos-iniciantes-3": {
+    id: "r8-f5-l2-como-usar-google-fotos-iniciantes-3",
+    title: "Google — backup e restauração Android",
+    publisher: "Google",
+    url: "https://support.google.com/android/answer/2819582?hl=pt-br",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "backup e restauração Android"
+    ]
+  },
+  "r8-f5-l2-como-usar-google-fotos-iniciantes-4": {
+    id: "r8-f5-l2-como-usar-google-fotos-iniciantes-4",
+    title: "Google — liberar espaço no dispositivo",
+    publisher: "Google",
+    url: "https://support.google.com/photos/answer/6128843?hl=pt-BR",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Remoção local de itens já guardados na biblioteca"
+    ]
+  },
+  "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-1": {
+    id: "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-1",
+    title: "Google — Play Protect",
+    publisher: "Google",
+    url: "https://support.google.com/googleplay/answer/2812853?hl=pt-br",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Play Protect"
+    ]
+  },
+  "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-2": {
+    id: "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-2",
+    title: "CERT.br — dicas rápidas de segurança",
+    publisher: "CERT.br",
+    url: "https://cartilha.cert.br/dicas-rapidas/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "dicas rápidas de segurança"
+    ]
+  },
+  "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-3": {
+    id: "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-3",
+    title: "CERT.br — fascículo sobre privacidade",
+    publisher: "CERT.br",
+    url: "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "fascículo sobre privacidade"
+    ]
+  },
+  "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-4": {
+    id: "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-4",
+    title: "Apple — baixar aplicativos no iPhone ou iPad",
+    publisher: "Apple",
+    url: "https://support.apple.com/en-us/102590",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "baixar aplicativos no iPhone ou iPad"
+    ]
+  },
+  "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-5": {
+    id: "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-5",
+    title: "Apple — controlar o compartilhamento de informações no iPhone",
+    publisher: "Apple",
+    url: "https://support.apple.com/en-asia/guide/iphone/iph6e7d349d1/ios",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "controlar o compartilhamento de informações no iPhone"
+    ]
+  },
+  "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-6": {
+    id: "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-6",
+    title: "Apple — distribuição alternativa de apps",
+    publisher: "Apple",
+    url: "https://support.apple.com/pt-br/118110",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Disponibilidade no Brasil, região, notarização, limites de suporte e compras"
+    ]
+  },
+  "r8-f5-l2-como-economizar-bateria-celular-1": {
+    id: "r8-f5-l2-como-economizar-bateria-celular-1",
+    title: "Google — ampliar a duração da bateria Android",
+    publisher: "Google",
+    url: "https://support.google.com/android/answer/7664692?hl=pt-br",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "ampliar a duração da bateria Android"
+    ]
+  },
+  "r8-f5-l2-como-economizar-bateria-celular-2": {
+    id: "r8-f5-l2-como-economizar-bateria-celular-2",
+    title: "Apple — diagnóstico de consumo de bateria",
+    publisher: "Apple",
+    url: "https://support.apple.com/en-euro/120745",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Uso, atualização e modos de energia"
+    ]
+  },
   "r8-f3-wifi": {
     id: "r8-f3-wifi",
     title: "Diagnóstico de conexão Wi-Fi no Windows",
@@ -3045,6 +3813,251 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
 //     (vazio) em blogEditorialRegistry.ts.
 // ─────────────────────────────────────────────────────────────
 export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
+  "melhores-ferramentas-ia-gratuitas-2026": {
+    slug: "melhores-ferramentas-ia-gratuitas-2026",
+    sources: [
+      "r8-f5-melhores-ferramentas-ia-gratuitas-2026-1",
+      "r8-f5-melhores-ferramentas-ia-gratuitas-2026-2",
+      "r8-f5-melhores-ferramentas-ia-gratuitas-2026-3",
+      "r8-f5-melhores-ferramentas-ia-gratuitas-2026-4",
+      "r8-f5-melhores-ferramentas-ia-gratuitas-2026-5",
+      "r8-f5-melhores-ferramentas-ia-gratuitas-2026-6",
+      "r8-f5-melhores-ferramentas-ia-gratuitas-2026-7"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão técnica editorial; não implica aprovação ou teste físico."
+  },
+  "melhores-ias-para-programacao-2026": {
+    slug: "melhores-ias-para-programacao-2026",
+    sources: [
+      "r8-f5-melhores-ias-para-programacao-2026-1",
+      "r8-f5-melhores-ias-para-programacao-2026-2",
+      "r8-f5-melhores-ias-para-programacao-2026-3",
+      "r8-f5-melhores-ias-para-programacao-2026-4",
+      "r8-f5-melhores-ias-para-programacao-2026-5",
+      "r8-f5-melhores-ias-para-programacao-2026-6"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão técnica editorial; não implica aprovação ou teste físico."
+  },
+  "sinais-computador-com-virus": {
+    slug: "sinais-computador-com-virus",
+    sources: [
+      "r8-f3-malware",
+      "r8-f3-malware2",
+      "r8-f3-ransom"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "seguranca-digital-empresas-guia-2024": {
+    slug: "seguranca-digital-empresas-guia-2024",
+    sources: [
+      "r8-f3-cisa",
+      "r8-f3-ransom",
+      "r8-f3-anpd"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-detectar-invasao-rede": {
+    slug: "como-detectar-invasao-rede",
+    sources: [
+      "r8-f3-logs",
+      "r8-f3-cisa",
+      "r8-f3-ransom"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "melhores-antivirus-2026-comparativo": {
+    slug: "melhores-antivirus-2026-comparativo",
+    sources: [
+      "r8-f3-av",
+      "r8-f3-compat",
+      "r8-f3-eset",
+      "r8-f3-esethome",
+      "r8-f3-malware"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-fazer-pentest-basico-rede": {
+    slug: "como-fazer-pentest-basico-rede",
+    sources: [
+      "r8-f3-nist",
+      "r8-f3-roe",
+      "r8-f3-cisa"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-recuperar-dados-hd-defeituoso": {
+    slug: "como-recuperar-dados-hd-defeituoso",
+    sources: [
+      "r8-f3-hd",
+      "r8-f3-hd2",
+      "r8-f3-file"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-fazer-backup-completo-windows-11": {
+    slug: "como-fazer-backup-completo-windows-11",
+    sources: [
+      "r8-f3-wb",
+      "r8-f3-fh",
+      "r8-f3-rd",
+      "r8-f3-bit",
+      "r8-f3-rec"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-criar-prompts-eficazes-chatgpt": {
+    slug: "como-criar-prompts-eficazes-chatgpt",
+    sources: [
+      "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-1",
+      "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-2",
+      "r8-f5-l2-como-criar-prompts-eficazes-chatgpt-3"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material F5 R8 lote 2; Especificar instruções, contexto, formato e teste de resposta; não ajustar parâmetros do modelo nem escolher ferramenta de programação."
+  },
+  "ia-para-pequenas-empresas-como-comecar": {
+    slug: "ia-para-pequenas-empresas-como-comecar",
+    sources: [
+      "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-1",
+      "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-2",
+      "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-3",
+      "r8-f5-l2-ia-para-pequenas-empresas-como-comecar-4"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material F5 R8 lote 2; Governança e aceite de piloto empresarial de IA, com privacidade e responsável; não implantar automações n8n/Make nem promover contratação."
+  },
+  "diferenca-llm-machine-learning-deep-learning": {
+    slug: "diferenca-llm-machine-learning-deep-learning",
+    sources: [
+      "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-1",
+      "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-2",
+      "r8-f5-l2-diferenca-llm-machine-learning-deep-learning-3"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material F5 R8 lote 2; Conceitos e taxonomia técnica com exemplos, sem orientar treinamento, instalação de modelos ou uso de ferramentas específicas."
+  },
+  "office-365-vs-office-tradicional": {
+    slug: "office-365-vs-office-tradicional",
+    sources: [
+      "r8-f5-l2-office-365-vs-office-tradicional-1",
+      "r8-f5-l2-office-365-vs-office-tradicional-2",
+      "r8-f5-l2-office-365-vs-office-tradicional-3"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material F5 R8 lote 2; Comparação de direito de uso entre assinatura e compra única, incluindo ciclo de suporte; não planejamento de migração empresarial ou configuração de e-mail."
+  },
+  "configurar-email-outlook-office-365": {
+    slug: "configurar-email-outlook-office-365",
+    sources: [
+      "r8-f5-l2-configurar-email-outlook-office-365-1",
+      "r8-f5-l2-configurar-email-outlook-office-365-2",
+      "r8-f5-l2-configurar-email-outlook-office-365-3",
+      "r8-f5-l2-configurar-email-outlook-office-365-4"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material F5 R8 lote 2; Configurar cliente Outlook em caixa postal existente e verificar conta/conexão; não decidir plano/licença ou executar migração geral de domínio."
+  },
+  "como-transferir-dados-celular-novo": {
+    slug: "como-transferir-dados-celular-novo",
+    sources: [
+      "r8-f5-l2-como-transferir-dados-celular-novo-1",
+      "r8-f5-l2-como-transferir-dados-celular-novo-2",
+      "r8-f5-l2-como-transferir-dados-celular-novo-3",
+      "r8-f5-l2-como-transferir-dados-celular-novo-4"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material F5 R8 lote 2; Migração pontual entre dispositivos e aceite antes de apagar o aparelho anterior; backup contínuo e gerenciamento de biblioteca de fotos permanecem separados."
+  },
+  "como-recuperar-conta-google-bloqueada": {
+    slug: "como-recuperar-conta-google-bloqueada",
+    sources: [
+      "r8-f5-l2-como-recuperar-conta-google-bloqueada-1",
+      "r8-f5-l2-como-recuperar-conta-google-bloqueada-2",
+      "r8-f5-l2-como-recuperar-conta-google-bloqueada-3"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material F5 R8 lote 2; Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas."
+  },
+  "como-usar-google-fotos-iniciantes": {
+    slug: "como-usar-google-fotos-iniciantes",
+    sources: [
+      "r8-f5-l2-como-usar-google-fotos-iniciantes-1",
+      "r8-f5-l2-como-usar-google-fotos-iniciantes-2",
+      "r8-f5-l2-como-usar-google-fotos-iniciantes-3",
+      "r8-f5-l2-como-usar-google-fotos-iniciantes-4"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material F5 R8 lote 2; Gerenciar a biblioteca de fotos/vídeos, exclusão, cópia e espaço local; não fazer backup completo do Android ou migrar telefone."
+  },
+  "como-instalar-aplicativos-celular-com-seguranca": {
+    slug: "como-instalar-aplicativos-celular-com-seguranca",
+    sources: [
+      "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-1",
+      "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-2",
+      "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-3",
+      "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-4",
+      "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-5",
+      "r8-f5-l2-como-instalar-aplicativos-celular-com-seguranca-6"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Conteúdo recuperado F5 R8; sem aprovação editorial por ausência de capa real licenciada. Manter noindex."
+  },
+  "como-economizar-bateria-celular": {
+    slug: "como-economizar-bateria-celular",
+    sources: [
+      "r8-f5-l2-como-economizar-bateria-celular-1",
+      "r8-f5-l2-como-economizar-bateria-celular-2"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Conteúdo recuperado F5 R8; sem aprovação editorial por ausência de capa real licenciada. Manter noindex."
+  },
   "wifi-lento-como-melhorar": {
     slug: "wifi-lento-como-melhorar",
     sources: [
@@ -3233,7 +4246,8 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
       "r8-f5-automatizar-tarefas-com-ia-n8n-make-3",
       "r8-f5-automatizar-tarefas-com-ia-n8n-make-4",
       "r8-f5-automatizar-tarefas-com-ia-n8n-make-5",
-      "r8-f5-automatizar-tarefas-com-ia-n8n-make-6"
+      "r8-f5-automatizar-tarefas-com-ia-n8n-make-6",
+      "r8-f5-melhores-ferramentas-ia-gratuitas-2026-7"
     ],
     technicalReview: "reviewed",
     factChecked: true,
@@ -3278,7 +4292,7 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
     technicalReview: "reviewed",
     factChecked: true,
     factCheckedAt: "2026-12-05",
-    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada. Fontes oficiais classificadas na R8; conteúdo segue noindex até foto específica de nobreak comprovada."
+    notes: "Revisão material; não equivale à aprovação, teste físico ou demanda de busca comprovada. Fontes oficiais classificadas na R8; foto dedicada confirmada no blob e qualificação editorial registrada, sujeita à integração F2."
   },
   "como-configurar-backup-automatizado": {
     slug: "como-configurar-backup-automatizado",
@@ -3431,20 +4445,6 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
     factChecked: true,
     factCheckedAt: "2026-12-04",
     notes: "Reescrita F4 R3 após consulta aos manuais primários no GitHub; exemplos ilustrativos e limites de operação. Sem teste em hardware/servidor, sem aprovação editorial ou licença de capa confirmada. Mantido noindex.",
-  },
-  "como-configurar-rede-wifi-empresarial": {
-    slug: "como-configurar-rede-wifi-empresarial",
-    sources: ["cisa-secure-wifi-networks","wifi-alliance-security"],
-    technicalReview: "pending",
-    factChecked: false,
-    notes: "R2: revisão material com fontes primárias já registradas no repositório; consulta atual, ownership e capa/proveniência ainda não revalidados. Manter noindex até gate de promoção.",
-  },
-  "como-fazer-backup-completo-windows-11": {
-    slug: "como-fazer-backup-completo-windows-11",
-    sources: ["ms-file-history","ms-onedrive-folder-backup","ms-bitlocker-backup-key","ms-recovery-options-windows","cisa-backup"],
-    technicalReview: "pending",
-    factChecked: false,
-    notes: "R2: revisão material com fontes primárias já registradas no repositório; consulta atual, ownership e capa/proveniência ainda não revalidados. Manter noindex até gate de promoção.",
   },
   "comandos-linux-essenciais-iniciantes": {
     slug: "comandos-linux-essenciais-iniciantes",

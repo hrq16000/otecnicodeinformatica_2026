@@ -1355,6 +1355,317 @@ const WAVE_F4_R6_BATCH: EditorialWaveEntry[] = [
 const WAVE_F4_R8_BATCH: EditorialWaveEntry[] = [
   {
     wave: "11A",
+    batch: "30",
+    url: "/blog/como-fazer-manutencao-nobreak",
+    slug: "como-fazer-manutencao-nobreak",
+    ownerId: "nobreak-carga-autoteste-inspecao-externa",
+    cluster: "manutencao-preventiva",
+    role: "satelite",
+    targetQueries: [
+      "nobreak inspeção externa carga autoteste alarmes"
+    ],
+    doNotDuplicate: [
+      "/blog/manutencao-preventiva-de-computador-guia-completo"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "30",
+    url: "/blog/melhores-ferramentas-ia-gratuitas-2026",
+    slug: "melhores-ferramentas-ia-gratuitas-2026",
+    ownerId: "ia-ferramentas-gratuitas-limites-custos",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "IA grátis limites assinatura consumo API comparar ferramentas"
+    ],
+    doNotDuplicate: [
+      "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+      "/blog/melhores-ias-para-programacao-2026"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "30",
+    url: "/blog/melhores-ias-para-programacao-2026",
+    slug: "melhores-ias-para-programacao-2026",
+    ownerId: "ia-programacao-avaliacao-codigo-privacidade",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "assistentes IA programação comparar código permissões custo"
+    ],
+    doNotDuplicate: [
+      "/blog/como-criar-prompts-eficazes-chatgpt",
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/sinais-computador-com-virus",
+    slug: "sinais-computador-com-virus",
+    ownerId: "malware-primeiros-minutos-contencao-evidencia",
+    cluster: "seguranca-identidade",
+    role: "satelite",
+    targetQueries: [
+      "sinais de vírus no computador"
+    ],
+    doNotDuplicate: [
+      "/blog/como-saber-se-pc-tem-virus-malware",
+      "/blog/como-remover-virus-windows-iniciantes",
+      "/blog/como-escolher-um-bom-antivirus"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/seguranca-digital-empresas-guia-2024",
+    slug: "seguranca-digital-empresas-guia-2024",
+    ownerId: "empresa-seguranca-controles-governanca",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "segurança digital para pequenas empresas"
+    ],
+    doNotDuplicate: [
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-detectar-invasao-rede",
+      "/blog/como-fazer-pentest-basico-rede"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/como-detectar-invasao-rede",
+    slug: "como-detectar-invasao-rede",
+    ownerId: "rede-deteccao-correlacao-triagem-incidente",
+    cluster: "seguranca-infra",
+    role: "satelite",
+    targetQueries: [
+      "como detectar possível invasão na rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-pentest-basico-rede",
+      "/blog/como-saber-quem-esta-usando-meu-wifi",
+      "/blog/seguranca-digital-empresas-guia-2024"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/melhores-antivirus-2026-comparativo",
+    slug: "melhores-antivirus-2026-comparativo",
+    ownerId: "antivirus-comparacao-cenarios-residencial-empresarial",
+    cluster: "seguranca-privacidade",
+    role: "satelite",
+    targetQueries: [
+      "antivírus em 2026"
+    ],
+    doNotDuplicate: [
+      "/blog/como-escolher-um-bom-antivirus",
+      "/blog/como-remover-virus-windows-iniciantes",
+      "/blog/sinais-computador-com-virus"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/como-fazer-pentest-basico-rede",
+    slug: "como-fazer-pentest-basico-rede",
+    ownerId: "pentest-laboratorio-escopo-relatorio",
+    cluster: "seguranca-infra",
+    role: "satelite",
+    targetQueries: [
+      "pentest básico de rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-detectar-invasao-rede",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/seguranca-digital-empresas-guia-2024"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/como-recuperar-dados-hd-defeituoso",
+    slug: "como-recuperar-dados-hd-defeituoso",
+    ownerId: "hd-imagem-resgate-cadeia-copias",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "hd defeituoso"
+    ],
+    doNotDuplicate: [
+      "/blog/como-recuperar-dados-hd-com-defeito",
+      "/blog/disco-com-setores-defeituosos-smart-o-que-fazer",
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "29",
+    url: "/blog/como-fazer-backup-completo-windows-11",
+    slug: "como-fazer-backup-completo-windows-11",
+    ownerId: "windows11-backup-plano-recuperacao-completo",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "backup completo no windows 11"
+    ],
+    doNotDuplicate: [
+      "/blog/historico-de-arquivos-windows-como-configurar",
+      "/blog/como-testar-restauracao-de-backup",
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/como-criar-prompts-eficazes-chatgpt",
+    slug: "como-criar-prompts-eficazes-chatgpt",
+    ownerId: "ia-prompts-especificacao-verificacao",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "ChatGPT especificar prompt contexto formato verificar resposta"
+    ],
+    doNotDuplicate: [
+      "/blog/como-treinar-ia-customizada-fine-tuning"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/ia-para-pequenas-empresas-como-comecar",
+    slug: "ia-para-pequenas-empresas-como-comecar",
+    ownerId: "ia-empresas-piloto-supervisao",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "pequena empresa iniciar piloto IA medir critérios supervisionar"
+    ],
+    doNotDuplicate: [
+      "/blog/automatizar-tarefas-com-ia-n8n-make",
+      "/blog/office-365-guia-completo-empresas"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/diferenca-llm-machine-learning-deep-learning",
+    slug: "diferenca-llm-machine-learning-deep-learning",
+    ownerId: "ia-taxonomia-ml-dl-llm",
+    cluster: "fundamentos",
+    role: "satelite",
+    targetQueries: [
+      "diferenças machine learning deep learning LLM taxonomia"
+    ],
+    doNotDuplicate: [
+      "/blog/como-treinar-ia-customizada-fine-tuning",
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/office-365-vs-office-tradicional",
+    slug: "office-365-vs-office-tradicional",
+    ownerId: "microsoft365-office2024-licenca-comparacao",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "Microsoft 365 Office 2024 compra única assinatura ciclo suporte"
+    ],
+    doNotDuplicate: [
+      "/blog/office-365-guia-completo-empresas",
+      "/blog/configurar-email-outlook-office-365"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/configurar-email-outlook-office-365",
+    slug: "configurar-email-outlook-office-365",
+    ownerId: "outlook365-caixa-postal-configuracao-diagnostico",
+    cluster: "informatica-empresas",
+    role: "satelite",
+    targetQueries: [
+      "Outlook conectar caixa postal Microsoft 365 diagnosticar autenticação"
+    ],
+    doNotDuplicate: [
+      "/blog/office-365-guia-completo-empresas",
+      "/blog/office-365-vs-office-tradicional"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/como-transferir-dados-celular-novo",
+    slug: "como-transferir-dados-celular-novo",
+    ownerId: "celular-troca-migracao-aceitacao",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "celular novo transferência aparelho teste migração aceitação"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-usar-google-fotos-iniciantes"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/como-recuperar-conta-google-bloqueada",
+    slug: "como-recuperar-conta-google-bloqueada",
+    ownerId: "conta-google-recuperacao-legitima-reativa",
+    cluster: "seguranca-privacidade",
+    role: "satelite",
+    targetQueries: [
+      "Google conta bloqueada recuperação titular etapas identificação"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-2fa-em-tudo",
+      "/blog/como-recuperar-conta-hackeada"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "28",
+    url: "/blog/como-usar-google-fotos-iniciantes",
+    slug: "como-usar-google-fotos-iniciantes",
+    ownerId: "google-fotos-biblioteca-exclusao-controle",
+    cluster: "dados-backup",
+    role: "satelite",
+    targetQueries: [
+      "Google Fotos biblioteca mídia exclusão liberar espaço backup"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-transferir-dados-celular-novo"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
     batch: "27",
     url: "/blog/wifi-lento-como-melhorar",
     slug: "wifi-lento-como-melhorar",

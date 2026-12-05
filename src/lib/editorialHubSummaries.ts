@@ -13,6 +13,150 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    title: "Manutenção de nobreak: inspeção externa, alarmes e limites de segurança",
+    excerpt: "Entenda os sinais de bateria fraca, sobrecarga e falha de autonomia em nobreaks e quais verificações externas podem ser realizadas sem abrir o gabinete, mesmo fora da tomada.",
+    date: "2026-04-13",
+    readTime: "6 min",
+    category: "Procedimentos Técnicos",
+    slug: "como-fazer-manutencao-nobreak"
+  },
+  {
+    slug: "melhores-ferramentas-ia-gratuitas-2026",
+    title: "Ferramentas de IA gratuitas em 2026: como escolher e entender os limites",
+    excerpt: "Compare acesso básico ao ChatGPT, Gemini e Copilot e opções locais sem confundir gratuidade, assinatura e consumo de API.",
+    date: "2026-04-13",
+    readTime: "5 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "melhores-ias-para-programacao-2026",
+    title: "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
+    excerpt: "Compare modalidades de assistência e planos de acesso; avalie com testes, revisão e política do repositório.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "sinais-computador-com-virus",
+    title: "Sinais de vírus no computador: o que fazer nos primeiros minutos",
+    excerpt: "Classifique o risco por sinais de urgência, contenha atividade suspeita, proteja contas em outro aparelho e prepare evidências antes de iniciar uma limpeza.",
+    date: "2024-01-08",
+    readTime: "5 min",
+    category: "Segurança"
+  },
+  {
+    slug: "seguranca-digital-empresas-guia-2024",
+    title: "Segurança digital para pequenas empresas: controles prioritários e resposta",
+    excerpt: "Organize identidades, ativos, acesso, atualização, cópias recuperáveis e resposta a incidentes com responsáveis e evidências, sem depender de uma ferramenta única.",
+    date: "2024-01-08",
+    readTime: "5 min",
+    category: "Segurança"
+  },
+  {
+    slug: "como-detectar-invasao-rede",
+    title: "Como detectar possível invasão na rede: logs, alertas e investigação segura",
+    excerpt: "Investigue eventos de firewall, autenticação, DNS e endpoints por contexto e horário; diferencie suspeita de confirmação, preserve evidências e aplique contenção autorizada.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Segurança e Redes"
+  },
+  {
+    slug: "melhores-antivirus-2026-comparativo",
+    title: "Antivírus em 2026: comparativo por recursos, gestão e compatibilidade",
+    excerpt: "Compare o Defender integrado, soluções domésticas e proteção gerenciada de endpoints pelos requisitos reais, sem ranking inventado, promessas de detecção ou desativação de proteções.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Segurança e Redes"
+  },
+  {
+    slug: "como-fazer-pentest-basico-rede",
+    title: "Pentest básico de rede: escopo, laboratório autorizado e relatório",
+    excerpt: "Aprenda a estruturar uma avaliação de segurança em laboratório próprio isolado, definir regras de engajamento, verificar controles e registrar achados sem atingir sistemas reais.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Segurança e Redes"
+  },
+  {
+    slug: "como-recuperar-dados-hd-defeituoso",
+    title: "HD defeituoso: imagem de resgate, cópias e critérios de interrupção",
+    excerpt: "Entenda o fluxo de trabalho de recuperação por imagem, identificação de origem e destino, preservação de mapa e cópia mestre, sem executar comandos destrutivos.",
+    date: "2026-04-07",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-fazer-backup-completo-windows-11",
+    title: "Backup completo no Windows 11: plano de arquivos, sistema e recuperação",
+    excerpt: "Separe backup de arquivos e preferências, mídia de recuperação, imagem quando necessária e chave BitLocker; teste restauração em destino separado antes de manutenção.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-criar-prompts-eficazes-chatgpt",
+    title: "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
+    excerpt: "Aprenda a transformar instruções vagas em pedidos verificáveis, com exemplos para texto, análise de documentos e código.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "ia-para-pequenas-empresas-como-comecar",
+    title: "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
+    excerpt: "Planeje uma adoção pequena: escolha tarefa, limite dados, valide qualidade e controle custo antes de automatizar.",
+    date: "2026-04-13",
+    readTime: "4 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "diferenca-llm-machine-learning-deep-learning",
+    title: "Machine learning, deep learning e LLM: diferenças com exemplos",
+    excerpt: "Entenda a relação entre aprendizado de máquina, redes profundas e modelos de linguagem, sem confundir IA com autonomia.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Inteligência Artificial"
+  },
+  {
+    slug: "office-365-vs-office-tradicional",
+    title: "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
+    excerpt: "Compare modalidades de licença, atualização, colaboração, aplicativo instalado, suporte e custo total para o seu cenário.",
+    date: "2024-01-10",
+    readTime: "5 min",
+    category: "Office 365"
+  },
+  {
+    slug: "configurar-email-outlook-office-365",
+    title: "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
+    excerpt: "Adicione uma conta autorizada, valide autenticação e separe falhas de aplicativo, licença, serviço e DNS.",
+    date: "2024-01-09",
+    readTime: "5 min",
+    category: "Office 365"
+  },
+  {
+    slug: "como-transferir-dados-celular-novo",
+    title: "Como transferir dados para um celular novo e conferir a migração",
+    excerpt: "Planeje a mudança entre aparelhos, escolha o método oficial e valide contas, fotos, mensagens e autenticação antes de apagar o antigo.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
+    slug: "como-recuperar-conta-google-bloqueada",
+    title: "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
+    excerpt: "Identifique o tipo de problema de login, use a recuperação oficial e saiba quando procurar o administrador da conta.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
+    slug: "como-usar-google-fotos-iniciantes",
+    title: "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
+    excerpt: "Aprenda a conferir a conta e o status do backup e entenda a diferença entre liberar espaço local e excluir da biblioteca.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
     slug: "wifi-lento-como-melhorar",
     title: "Wi-Fi lento: como identificar o gargalo antes de melhorar a velocidade",
     excerpt: "Compare cabo, Wi-Fi, dispositivos e horários para separar lentidão do provedor, interferência, saturação e limitações do aparelho, sem comprar equipamento por tentativa.",

@@ -1240,7 +1240,7 @@ export const EDITORIAL_WAVE = [
     pilarLabel: "Assistência de impressoras físicas",
     apoio: "/blog/como-instalar-impressora-windows-passo-a-passo",
     apoioLabel: "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
-    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    cover: "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
     approvedAt: "2026-12-05"
   },
   {
@@ -1258,7 +1258,7 @@ export const EDITORIAL_WAVE = [
     pilarLabel: "Sistema operacional",
     apoio: "/blog/como-atualizar-windows-corretamente",
     apoioLabel: "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
-    cover: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+    cover: "/blog/windows-update-travado-desfazendo-alteracoes.jpg",
     approvedAt: "2026-12-05"
   },
   {
@@ -1376,6 +1376,168 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-configurar-roteador-wifi-iniciantes",
     apoioLabel: "Como configurar um roteador Wi-Fi do zero, sem complicação",
     cover: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-criar-prompts-eficazes-chatgpt",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/informatica-basica",
+    apoioLabel: "Informática básica: conhecimentos, conteúdos e habilidades essenciais",
+    cover: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "ia-para-pequenas-empresas-como-comecar",
+    pilar: "/empresa-de-ti-curitiba",
+    pilarLabel: "TI para empresas",
+    apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+    apoioLabel: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "diferenca-llm-machine-learning-deep-learning",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/o-que-e-informatica",
+    apoioLabel: "O que é informática? Significado, áreas, exemplos e diferença para TI e computação",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "office-365-vs-office-tradicional",
+    pilar: "/empresa-de-ti-curitiba",
+    pilarLabel: "TI para empresas",
+    apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+    apoioLabel: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "configurar-email-outlook-office-365",
+    pilar: "/empresa-de-ti-curitiba",
+    pilarLabel: "TI para empresas",
+    apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
+    apoioLabel: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-transferir-dados-celular-novo",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-migrar-arquivos-para-um-computador-novo",
+    apoioLabel: "Como migrar arquivos para um computador novo sem perder nada",
+    cover: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-recuperar-conta-google-bloqueada",
+    pilar: "/seguranca-dos-dados",
+    pilarLabel: "Segurança dos dados",
+    apoio: "/blog/como-configurar-2fa-em-tudo",
+    apoioLabel: "Como Configurar 2FA e MFA sem Perder o Acesso",
+    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-usar-google-fotos-iniciantes",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-fazer-backup-fotos-windows-iniciantes",
+    apoioLabel: "Como fazer backup de fotos no Windows e comprovar que a cópia funciona",
+    cover: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "sinais-computador-com-virus",
+    pilar: "/servicos/remocao-de-virus",
+    pilarLabel: "Remoção de vírus e malware",
+    apoio: "/blog/como-saber-se-pc-tem-virus-malware",
+    apoioLabel: "verificações de suspeita de malware",
+    cover: "/blog/como-escolher-um-bom-antivirus.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "seguranca-digital-empresas-guia-2024",
+    pilar: "/servicos/suporte-tecnico-empresarial",
+    pilarLabel: "Suporte técnico empresarial",
+    apoio: "/blog/como-configurar-vlan-rede-corporativa",
+    apoioLabel: "segmentação de rede",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-detectar-invasao-rede",
+    pilar: "/servicos/suporte-tecnico-empresarial",
+    pilarLabel: "Suporte técnico empresarial",
+    apoio: "/blog/sinais-computador-com-virus",
+    apoioLabel: "triagem de suspeita no computador",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "melhores-antivirus-2026-comparativo",
+    pilar: "/servicos/remocao-de-virus",
+    pilarLabel: "Remoção de vírus e malware",
+    apoio: "/blog/como-escolher-um-bom-antivirus",
+    apoioLabel: "critérios gerais de seleção",
+    cover: "/blog/como-escolher-um-bom-antivirus.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-fazer-pentest-basico-rede",
+    pilar: "/servicos/suporte-tecnico-empresarial",
+    pilarLabel: "Suporte técnico empresarial",
+    apoio: "/blog/como-detectar-invasao-rede",
+    apoioLabel: "detecção defensiva por logs",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-recuperar-dados-hd-defeituoso",
+    pilar: "/servicos/recuperacao-de-dados",
+    pilarLabel: "Recuperação de dados",
+    apoio: "/blog/como-recuperar-dados-hd-com-defeito",
+    apoioLabel: "diagnóstico e recuperação de HD",
+    cover: "/blog/como-recuperar-dados-hd-com-defeito.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-fazer-backup-completo-windows-11",
+    pilar: "/servicos/recuperacao-de-dados",
+    pilarLabel: "Recuperação de dados",
+    apoio: "/blog/historico-de-arquivos-windows-como-configurar",
+    apoioLabel: "Histórico de Arquivos",
+    cover: "/blog/historico-de-arquivos-windows-como-configurar.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-fazer-manutencao-nobreak",
+    pilar: "/servicos/manutencao-de-computador",
+    pilarLabel: "Manutenção de computadores",
+    apoio: "/blog/manutencao-preventiva-de-computador-guia-completo",
+    apoioLabel: "Manutenção preventiva de computador: o guia completo",
+    cover: "/blog/como-fazer-manutencao-nobreak.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "melhores-ferramentas-ia-gratuitas-2026",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/informatica-basica",
+    apoioLabel: "Fundamentos de informática",
+    cover: "/blog/windows-11-lento-como-resolver.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "melhores-ias-para-programacao-2026",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-escolher-uma-workstation",
+    apoioLabel: "Escolher uma workstation conforme a carga de trabalho",
+    cover: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
     approvedAt: "2026-12-05"
   },
 ];

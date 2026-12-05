@@ -129,7 +129,12 @@ export const ATLAS_TEMAS: AtlasTema[] = [
         linkLabel: "Como funciona o atendimento",
       },
     ],
-    artigos: ["o-que-e-informatica", "informatica-basica", "como-aprender-informatica"],
+    artigos: [
+      "melhores-ias-para-programacao-2026",
+      "melhores-ferramentas-ia-gratuitas-2026","o-que-e-informatica", "informatica-basica", "como-aprender-informatica",
+      "como-criar-prompts-eficazes-chatgpt",
+      "diferenca-llm-machine-learning-deep-learning",
+    ],
     problemas: [{ to: "/problemas/computador-lento", label: "Computador ou notebook lento" }],
     servicos: [
       { to: "/como-funciona", label: "Como funciona o atendimento" },
@@ -382,11 +387,16 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       },
     ],
     artigos: [
+      "como-fazer-pentest-basico-rede",
+      "melhores-antivirus-2026-comparativo",
+      "como-detectar-invasao-rede",
+      "sinais-computador-com-virus",
       "como-saber-se-pc-tem-virus-malware",
       "como-escolher-um-bom-antivirus",
       "como-proteger-computador-golpes-internet",
       "como-remover-virus-windows-iniciantes",
       "ransomware-como-proteger-empresa",
+      "como-recuperar-conta-google-bloqueada",
     ],
     problemas: [],
     servicos: [
@@ -446,12 +456,16 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       },
     ],
     artigos: [
+      "como-fazer-backup-completo-windows-11",
+      "como-recuperar-dados-hd-defeituoso",
       "backup-como-proteger-seus-arquivos",
       "como-recuperar-dados-hd-com-defeito",
       "disco-com-setores-defeituosos-smart-o-que-fazer",
       "hd-nao-e-reconhecido-na-bios-o-que-fazer",
       "ssd-nvme-nao-aparece-no-gerenciador-de-discos",
       "como-fazer-backup-celular-android",
+      "como-transferir-dados-celular-novo",
+      "como-usar-google-fotos-iniciantes",
     ],
     problemas: [
       { to: "/problemas/arquivos-apagados", label: "Arquivos apagados" },
@@ -514,6 +528,7 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       },
     ],
     artigos: [
+      "como-fazer-manutencao-nobreak",
       "notebook-superaquecendo-o-que-fazer",
       "como-limpar-notebook-por-dentro",
       "como-trocar-pasta-termica-notebook",
@@ -570,6 +585,7 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       },
     ],
     artigos: [
+      "seguranca-digital-empresas-guia-2024",
       "organizacao-de-ti-para-pequenos-escritorios",
       "backup-nuvem-empresas-qual-escolher",
       "ransomware-como-proteger-empresa",
@@ -577,6 +593,9 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       "office-365-guia-completo-empresas",
       "automatizar-tarefas-com-ia-n8n-make",
       "como-treinar-ia-customizada-fine-tuning",
+      "ia-para-pequenas-empresas-como-comecar",
+      "office-365-vs-office-tradicional",
+      "configurar-email-outlook-office-365",
     ],
     problemas: [],
     servicos: [

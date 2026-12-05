@@ -10,6 +10,78 @@ type EditorialPillar = { to: string; label: string };
  * explícita antes do CTA e espelha o pilar aprovado na onda de publicação.
  */
 const EDITORIAL_PILLARS: Record<string, EditorialPillar> = {
+  "como-fazer-manutencao-nobreak": {
+    to: "/servicos/manutencao-de-computador",
+    label: "Manutenção de computadores"
+  },
+  "melhores-ferramentas-ia-gratuitas-2026": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
+  "melhores-ias-para-programacao-2026": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
+  "sinais-computador-com-virus": {
+    to: "/servicos/remocao-de-virus",
+    label: "Remoção de vírus e malware"
+  },
+  "seguranca-digital-empresas-guia-2024": {
+    to: "/servicos/suporte-tecnico-empresarial",
+    label: "Suporte técnico empresarial"
+  },
+  "como-detectar-invasao-rede": {
+    to: "/servicos/suporte-tecnico-empresarial",
+    label: "Suporte técnico empresarial"
+  },
+  "melhores-antivirus-2026-comparativo": {
+    to: "/servicos/remocao-de-virus",
+    label: "Remoção de vírus e malware"
+  },
+  "como-fazer-pentest-basico-rede": {
+    to: "/servicos/suporte-tecnico-empresarial",
+    label: "Suporte técnico empresarial"
+  },
+  "como-recuperar-dados-hd-defeituoso": {
+    to: "/servicos/recuperacao-de-dados",
+    label: "Recuperação de dados"
+  },
+  "como-fazer-backup-completo-windows-11": {
+    to: "/servicos/recuperacao-de-dados",
+    label: "Recuperação de dados"
+  },
+  "como-criar-prompts-eficazes-chatgpt": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
+  "ia-para-pequenas-empresas-como-comecar": {
+    to: "/empresa-de-ti-curitiba",
+    label: "TI para empresas"
+  },
+  "diferenca-llm-machine-learning-deep-learning": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
+  "office-365-vs-office-tradicional": {
+    to: "/empresa-de-ti-curitiba",
+    label: "TI para empresas"
+  },
+  "configurar-email-outlook-office-365": {
+    to: "/empresa-de-ti-curitiba",
+    label: "TI para empresas"
+  },
+  "como-transferir-dados-celular-novo": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
+  "como-recuperar-conta-google-bloqueada": {
+    to: "/seguranca-dos-dados",
+    label: "Segurança dos dados"
+  },
+  "como-usar-google-fotos-iniciantes": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática"
+  },
   "wifi-lento-como-melhorar": {
     to: "/servicos/redes-e-wifi",
     label: "Redes e Wi-Fi"

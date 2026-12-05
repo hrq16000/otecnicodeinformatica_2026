@@ -19,6 +19,114 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "como-fazer-manutencao-nobreak": {
+    src: "/blog/como-fazer-manutencao-nobreak.jpg",
+    alt: "Nobreaks industriais de grande porte, com painel externo e gabinetes fechados, instalados em sala técnica.",
+    width: 1200,
+    height: 630
+  },
+  "melhores-ferramentas-ia-gratuitas-2026": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "melhores-ias-para-programacao-2026": {
+    src: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+    alt: "Teclado de notebook visto de cima, com as teclas em detalhe",
+    width: 1200,
+    height: 630
+  },
+  "sinais-computador-com-virus": {
+    src: "/blog/como-escolher-um-bom-antivirus.jpg",
+    alt: "Notebook exibindo sintomas de programa malicioso em execução, fotografia histórica ilustrativa",
+    width: 1200,
+    height: 630
+  },
+  "seguranca-digital-empresas-guia-2024": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-detectar-invasao-rede": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "melhores-antivirus-2026-comparativo": {
+    src: "/blog/como-escolher-um-bom-antivirus.jpg",
+    alt: "Notebook exibindo sintomas de programa malicioso em execução, fotografia histórica ilustrativa",
+    width: 1200,
+    height: 630
+  },
+  "como-fazer-pentest-basico-rede": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-recuperar-dados-hd-defeituoso": {
+    src: "/blog/como-recuperar-dados-hd-com-defeito.jpg",
+    alt: "Disco rígido de notebook de 2,5 polegadas fora do equipamento",
+    width: 1200,
+    height: 630
+  },
+  "como-fazer-backup-completo-windows-11": {
+    src: "/blog/historico-de-arquivos-windows-como-configurar.jpg",
+    alt: "HD externo portátil usado como destino de backup",
+    width: 1200,
+    height: 630
+  },
+  "como-criar-prompts-eficazes-chatgpt": {
+    src: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
+    alt: "Teclado de notebook visto de cima, com as teclas em detalhe",
+    width: 1200,
+    height: 630
+  },
+  "ia-para-pequenas-empresas-como-comecar": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "diferenca-llm-machine-learning-deep-learning": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores usados para armazenamento e backup",
+    width: 1200,
+    height: 630
+  },
+  "office-365-vs-office-tradicional": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "configurar-email-outlook-office-365": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "como-transferir-dados-celular-novo": {
+    src: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    alt: "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+    width: 1200,
+    height: 630
+  },
+  "como-recuperar-conta-google-bloqueada": {
+    src: "/blog/windows-11-lento-como-resolver.jpg",
+    alt: "Pessoa usando um notebook sobre a mesa durante o trabalho diário",
+    width: 1200,
+    height: 630
+  },
+  "como-usar-google-fotos-iniciantes": {
+    src: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+    alt: "HD externo conectado a um notebook por cabo USB durante cópia de arquivos",
+    width: 1200,
+    height: 630
+  },
   "wifi-lento-como-melhorar": {
     src: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
     alt: "Roteador Wi-Fi doméstico com antenas externas sobre uma superfície clara",
@@ -74,20 +182,20 @@ export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
     height: 630
   },
   "como-imprimir-pdf-windows": {
-    src: "/blog/windows-11-lento-como-resolver.jpg",
-    alt: "Pessoa usando notebook sobre uma mesa; fotografia ilustrativa do trabalho com documentos, não captura de uma tela de impressão.",
+    src: "/blog/como-instalar-impressora-windows-passo-a-passo.jpg",
+    alt: "Impressora física Epson Stylus C45; contraponto à impressão virtual que dispensa equipamento físico.",
     width: 1200,
     height: 630
   },
   "como-trocar-papel-de-parede-tela-bloqueio-windows": {
     src: "/blog/windows-11-lento-como-resolver.jpg",
-    alt: "Pessoa usando notebook sobre a mesa; fotografia ilustrativa de uso do computador, não captura de personalização.",
+    alt: "Notebook fotografado sobre mesa, com indicação de destaque do Windows na tela de bloqueio; sem demonstração do menu de configuração.",
     width: 1200,
     height: 630
   },
   "windows-11-atualizacao-kb5074105-novidades": {
-    src: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
-    alt: "Interface do Windows Update no Windows 10, fotografia ilustrativa; não representa a KB5074105.",
+    src: "/blog/windows-update-travado-desfazendo-alteracoes.jpg",
+    alt: "Captura em alemão do Windows Update em Windows 11 24H2 VirtualBox (2025), não corresponde à KB5074105.",
     width: 1200,
     height: 630
   },

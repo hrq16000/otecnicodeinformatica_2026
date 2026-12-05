@@ -59,6 +59,365 @@ export const PILOT_CLUSTER_ID = "formatacao-lentidao-diagnostico";
 
 export const CONTENT_INTENT_MAP: ContentNode[] = [
   {
+    url: "/blog/como-fazer-manutencao-nobreak",
+    intent: "informational",
+    topic: "nobreak-carga-autoteste-inspecao-externa",
+    queries: [
+      "nobreak inspeção externa carga autoteste alarmes"
+    ],
+    serviceParent: "/servicos/manutencao-de-computador",
+    bridgesTo: [
+      "/blog/organizacao-de-ti-para-pequenos-escritorios",
+      "/blog/manutencao-preventiva-computador-guia"
+    ],
+    doNotDuplicate: [
+      "/blog/manutencao-preventiva-de-computador-guia-completo"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Inspeção externa, inventário de carga, luzes, alarmes e autoteste do modelo, sem abrir o equipamento."
+  },
+  {
+    url: "/blog/melhores-ferramentas-ia-gratuitas-2026",
+    intent: "informational",
+    topic: "ia-ferramentas-gratuitas-limites-custos",
+    queries: [
+      "IA grátis limites assinatura consumo API comparar ferramentas"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+      "/blog/melhores-ias-para-programacao-2026"
+    ],
+    doNotDuplicate: [
+      "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+      "/blog/melhores-ias-para-programacao-2026"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Comparação de ferramentas de IA por gratuidade, limites condicionais, licença e cobrança de API; não tutorial de prompt nem comparação de programação."
+  },
+  {
+    url: "/blog/melhores-ias-para-programacao-2026",
+    intent: "informational",
+    topic: "ia-programacao-avaliacao-codigo-privacidade",
+    queries: [
+      "assistentes IA programação comparar código permissões custo"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/como-criar-prompts-eficazes-chatgpt",
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    doNotDuplicate: [
+      "/blog/como-criar-prompts-eficazes-chatgpt",
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Comparação de assistência à programação por contexto, permissões, privacidade, custos e validação humana; não é guia de prompts nem instalação local."
+  },
+  {
+    url: "/blog/sinais-computador-com-virus",
+    intent: "informational",
+    topic: "malware-primeiros-minutos-contencao-evidencia",
+    queries: [
+      "sinais de vírus no computador"
+    ],
+    serviceParent: "/servicos/remocao-de-virus",
+    bridgesTo: [
+      "/blog/como-saber-se-pc-tem-virus-malware",
+      "/blog/como-remover-virus-windows-iniciantes",
+      "/blog/como-detectar-invasao-rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-saber-se-pc-tem-virus-malware",
+      "/blog/como-remover-virus-windows-iniciantes",
+      "/blog/como-escolher-um-bom-antivirus"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Classificação de urgência e primeiros passos de contenção antes de assistência, especialmente quando há contas, ransomware ou dados em risco; o owner aprovado de diagnóstico por sinais e testes permanece distinto."
+  },
+  {
+    url: "/blog/seguranca-digital-empresas-guia-2024",
+    intent: "informational",
+    topic: "empresa-seguranca-controles-governanca",
+    queries: [
+      "segurança digital para pequenas empresas"
+    ],
+    serviceParent: "/servicos/suporte-tecnico-empresarial",
+    bridgesTo: [
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/como-detectar-invasao-rede",
+      "/blog/como-fazer-backup-completo-windows-11",
+      "/blog/melhores-antivirus-2026-comparativo"
+    ],
+    doNotDuplicate: [
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-detectar-invasao-rede",
+      "/blog/como-fazer-pentest-basico-rede"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Gestão e priorização de controles de segurança para PME; não configuração técnica de Wi-Fi/VLAN, pentest ou comparação de produtos."
+  },
+  {
+    url: "/blog/como-detectar-invasao-rede",
+    intent: "informational",
+    topic: "rede-deteccao-correlacao-triagem-incidente",
+    queries: [
+      "como detectar possível invasão na rede"
+    ],
+    serviceParent: "/servicos/suporte-tecnico-empresarial",
+    bridgesTo: [
+      "/blog/sinais-computador-com-virus",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/como-fazer-pentest-basico-rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-pentest-basico-rede",
+      "/blog/como-saber-quem-esta-usando-meu-wifi",
+      "/blog/seguranca-digital-empresas-guia-2024"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Detecção defensiva e correlação de eventos já disponíveis; não varredura ofensiva, pentest, bloqueio indiscriminado ou monitoramento de terceiros."
+  },
+  {
+    url: "/blog/melhores-antivirus-2026-comparativo",
+    intent: "informational",
+    topic: "antivirus-comparacao-cenarios-residencial-empresarial",
+    queries: [
+      "antivírus em 2026"
+    ],
+    serviceParent: "/servicos/remocao-de-virus",
+    bridgesTo: [
+      "/blog/como-escolher-um-bom-antivirus",
+      "/blog/sinais-computador-com-virus",
+      "/blog/seguranca-digital-empresas-guia-2024"
+    ],
+    doNotDuplicate: [
+      "/blog/como-escolher-um-bom-antivirus",
+      "/blog/como-remover-virus-windows-iniciantes",
+      "/blog/sinais-computador-com-virus"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Comparação por perfis e recursos verificáveis, sem ranking numérico de eficácia; guia geral de escolha continua complementar."
+  },
+  {
+    url: "/blog/como-fazer-pentest-basico-rede",
+    intent: "informational",
+    topic: "pentest-laboratorio-escopo-relatorio",
+    queries: [
+      "pentest básico de rede"
+    ],
+    serviceParent: "/servicos/suporte-tecnico-empresarial",
+    bridgesTo: [
+      "/blog/como-detectar-invasao-rede",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/seguranca-digital-empresas-guia-2024"
+    ],
+    doNotDuplicate: [
+      "/blog/como-detectar-invasao-rede",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/seguranca-digital-empresas-guia-2024"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Metodologia de avaliação em ambiente de laboratório próprio com escopo e evidência; não exploração de rede real, guia de ataque ou investigação de incidente."
+  },
+  {
+    url: "/blog/como-recuperar-dados-hd-defeituoso",
+    intent: "informational",
+    topic: "hd-imagem-resgate-cadeia-copias",
+    queries: [
+      "hd defeituoso"
+    ],
+    serviceParent: "/servicos/recuperacao-de-dados",
+    bridgesTo: [
+      "/blog/como-recuperar-dados-hd-com-defeito",
+      "/blog/disco-com-setores-defeituosos-smart-o-que-fazer",
+      "/blog/como-fazer-backup-completo-windows-11"
+    ],
+    doNotDuplicate: [
+      "/blog/como-recuperar-dados-hd-com-defeito",
+      "/blog/disco-com-setores-defeituosos-smart-o-que-fazer",
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Fluxo técnico de preservação, imagem de resgate, mapa, cópia mestre e entrega verificável após triagem; o artigo aprovado mantém diagnóstico geral do HD defeituoso."
+  },
+  {
+    url: "/blog/como-fazer-backup-completo-windows-11",
+    intent: "informational",
+    topic: "windows11-backup-plano-recuperacao-completo",
+    queries: [
+      "backup completo no windows 11"
+    ],
+    serviceParent: "/servicos/recuperacao-de-dados",
+    bridgesTo: [
+      "/blog/historico-de-arquivos-windows-como-configurar",
+      "/blog/como-testar-restauracao-de-backup",
+      "/blog/como-recuperar-dados-hd-defeituoso"
+    ],
+    doNotDuplicate: [
+      "/blog/historico-de-arquivos-windows-como-configurar",
+      "/blog/como-testar-restauracao-de-backup",
+      "/blog/backup-como-proteger-seus-arquivos"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Plano combinado para recuperação após perda do Windows ou migração: dados, configurações, mídia e chaves; não tutorial exclusivo de Histórico de Arquivos nem backup de fotos."
+  },
+  {
+    url: "/blog/como-criar-prompts-eficazes-chatgpt",
+    intent: "informational",
+    topic: "ia-prompts-especificacao-verificacao",
+    queries: [
+      "ChatGPT especificar prompt contexto formato verificar resposta"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/como-usar-ia-no-dia-a-dia-dicas-praticas",
+      "/blog/como-treinar-ia-customizada-fine-tuning",
+      "/blog/ia-para-criacao-conteudo-profissional"
+    ],
+    doNotDuplicate: [
+      "/blog/como-treinar-ia-customizada-fine-tuning"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Especificar instruções, contexto, formato e teste de resposta; não ajustar parâmetros do modelo nem escolher ferramenta de programação."
+  },
+  {
+    url: "/blog/ia-para-pequenas-empresas-como-comecar",
+    intent: "informational",
+    topic: "ia-empresas-piloto-supervisao",
+    queries: [
+      "pequena empresa iniciar piloto IA medir critérios supervisionar"
+    ],
+    serviceParent: "/empresa-de-ti-curitiba",
+    bridgesTo: [
+      "/blog/automatizar-tarefas-com-ia-n8n-make",
+      "/blog/como-treinar-ia-customizada-fine-tuning",
+      "/blog/organizacao-de-ti-para-pequenos-escritorios"
+    ],
+    doNotDuplicate: [
+      "/blog/automatizar-tarefas-com-ia-n8n-make",
+      "/blog/office-365-guia-completo-empresas"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Governança e aceite de piloto empresarial de IA, com privacidade e responsável; não implantar automações n8n/Make nem promover contratação."
+  },
+  {
+    url: "/blog/diferenca-llm-machine-learning-deep-learning",
+    intent: "informational",
+    topic: "ia-taxonomia-ml-dl-llm",
+    queries: [
+      "diferenças machine learning deep learning LLM taxonomia"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/inteligencia-artificial-evolucao-historia",
+      "/blog/como-treinar-ia-customizada-fine-tuning"
+    ],
+    doNotDuplicate: [
+      "/blog/como-treinar-ia-customizada-fine-tuning",
+      "/blog/como-rodar-ia-localmente-no-pc"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Conceitos e taxonomia técnica com exemplos, sem orientar treinamento, instalação de modelos ou uso de ferramentas específicas."
+  },
+  {
+    url: "/blog/office-365-vs-office-tradicional",
+    intent: "informational",
+    topic: "microsoft365-office2024-licenca-comparacao",
+    queries: [
+      "Microsoft 365 Office 2024 compra única assinatura ciclo suporte"
+    ],
+    serviceParent: "/empresa-de-ti-curitiba",
+    bridgesTo: [
+      "/blog/office-365-guia-completo-empresas",
+      "/blog/configurar-email-outlook-office-365"
+    ],
+    doNotDuplicate: [
+      "/blog/office-365-guia-completo-empresas",
+      "/blog/configurar-email-outlook-office-365"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Comparação de direito de uso entre assinatura e compra única, incluindo ciclo de suporte; não planejamento de migração empresarial ou configuração de e-mail."
+  },
+  {
+    url: "/blog/configurar-email-outlook-office-365",
+    intent: "informational",
+    topic: "outlook365-caixa-postal-configuracao-diagnostico",
+    queries: [
+      "Outlook conectar caixa postal Microsoft 365 diagnosticar autenticação"
+    ],
+    serviceParent: "/empresa-de-ti-curitiba",
+    bridgesTo: [
+      "/blog/office-365-guia-completo-empresas",
+      "/blog/office-365-vs-office-tradicional"
+    ],
+    doNotDuplicate: [
+      "/blog/office-365-guia-completo-empresas",
+      "/blog/office-365-vs-office-tradicional"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Configurar cliente Outlook em caixa postal existente e verificar conta/conexão; não decidir plano/licença ou executar migração geral de domínio."
+  },
+  {
+    url: "/blog/como-transferir-dados-celular-novo",
+    intent: "informational",
+    topic: "celular-troca-migracao-aceitacao",
+    queries: [
+      "celular novo transferência aparelho teste migração aceitação"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-usar-google-fotos-iniciantes",
+      "/blog/como-recuperar-conta-google-bloqueada"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-usar-google-fotos-iniciantes"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Migração pontual entre dispositivos e aceite antes de apagar o aparelho anterior; backup contínuo e gerenciamento de biblioteca de fotos permanecem separados."
+  },
+  {
+    url: "/blog/como-recuperar-conta-google-bloqueada",
+    intent: "informational",
+    topic: "conta-google-recuperacao-legitima-reativa",
+    queries: [
+      "Google conta bloqueada recuperação titular etapas identificação"
+    ],
+    serviceParent: "/seguranca-dos-dados",
+    bridgesTo: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-transferir-dados-celular-novo",
+      "/blog/como-configurar-2fa-em-tudo"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-2fa-em-tudo",
+      "/blog/como-recuperar-conta-hackeada"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Recuperação reativa e legítima do titular de Conta Google por meios oficiais; prevenção 2FA, incidente de invasão e desbloqueio de aparelhos são intenções distintas."
+  },
+  {
+    url: "/blog/como-usar-google-fotos-iniciantes",
+    intent: "informational",
+    topic: "google-fotos-biblioteca-exclusao-controle",
+    queries: [
+      "Google Fotos biblioteca mídia exclusão liberar espaço backup"
+    ],
+    serviceParent: "/guia-tecnico-informatica",
+    bridgesTo: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-transferir-dados-celular-novo"
+    ],
+    doNotDuplicate: [
+      "/blog/como-fazer-backup-celular-android",
+      "/blog/como-transferir-dados-celular-novo"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Gerenciar a biblioteca de fotos/vídeos, exclusão, cópia e espaço local; não fazer backup completo do Android ou migrar telefone."
+  },
+  {
     url: "/blog/wifi-lento-como-melhorar",
     intent: "diagnostic",
     topic: "wifi-desempenho-medicao-gargalo",
