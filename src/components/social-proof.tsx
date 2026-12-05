@@ -136,7 +136,7 @@ export function SocialProof({
   }, [requested]);
 
   // No stars, people, recent activity or testimonials without public evidence.
-  // An explicitly illustrative service guide remains useful in the empty state.
+  // A service FAQ remains useful in the empty state.
   if (reviews.length === 0) {
     return (
       <section
@@ -145,18 +145,16 @@ export function SocialProof({
       >
         <header className="mb-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-            Exemplos ilustrativos · não são depoimentos
+            Orientação técnica
           </p>
           <h2
             id={headingId}
             className="mt-1 font-heading text-xl font-bold text-foreground"
           >
-            O atendimento na prática
+            Perguntas sobre atendimento
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Veja como uma conversa de atendimento pode começar e quais pontos
-            seriam avaliados. As mensagens abaixo são simuladas, não relatos de
-            serviços já realizados.
+            Entenda o que pode ser avaliado antes de solicitar um atendimento.
           </p>
         </header>
         <ul className="grid gap-3 sm:grid-cols-3" role="list">
@@ -192,14 +190,14 @@ export function SocialProof({
               </h3>
               <div className="mt-3 rounded-lg border border-border bg-card px-3 py-2.5">
                 <p className="text-xs font-semibold text-muted-foreground">
-                  Mensagem simulada
+                  Dúvida
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-foreground">
-                  “{message}”
+                  {message}
                 </p>
               </div>
               <p className="mt-3 text-xs font-semibold text-foreground">
-                O que seria avaliado
+                O que avaliamos
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {next}

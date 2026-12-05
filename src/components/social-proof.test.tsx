@@ -28,24 +28,25 @@ afterEach(() => {
 
 describe("Home social proof", () => {
   it.each(["empty", "failed"])(
-    "shows explicitly illustrative guidance without customers or stars when %s",
+    "shows service questions without customers or stars when %s",
     async (mode) => {
       if (mode === "failed") mock.limit.mockRejectedValue(new Error("offline"));
       else mock.limit.mockResolvedValue({ data: [], error: null });
       const { container } = render(<SocialProof />);
       expect(
-        await screen.findByText("Exemplos ilustrativos · não são depoimentos"),
+        await screen.findByText("Perguntas sobre atendimento"),
       ).toBeVisible();
       expect(
         screen.getAllByRole("link", { name: "Entender o serviço" }),
       ).toHaveLength(3);
-      expect(screen.getAllByText("Mensagem simulada")).toHaveLength(3);
+      expect(screen.getAllByText("Dúvida")).toHaveLength(3);
+      expect(container.textContent).not.toMatch(/ilustrativ|simulad/i);
       expect(screen.getByText(/Meu notebook apagou do nada/)).toBeVisible();
       expect(screen.getByText(/Meu PC demora para ligar/)).toBeVisible();
       expect(
         screen.getByText(/A internet cai quando vou para o quarto/),
       ).toBeVisible();
-      expect(screen.getAllByText("O que seria avaliado")).toHaveLength(3);
+      expect(screen.getAllByText("O que avaliamos")).toHaveLength(3);
       expect(
         container.querySelectorAll("blockquote, svg.lucide-star"),
       ).toHaveLength(0);
@@ -61,11 +62,9 @@ describe("Home social proof", () => {
     },
   );
 
-  it("renders honest examples before the optional network request", () => {
+  it("renders service questions before the optional network request", () => {
     render(<SocialProof requested={false} />);
-    expect(
-      screen.getByText("Exemplos ilustrativos · não são depoimentos"),
-    ).toBeVisible();
+    expect(screen.getByText("Perguntas sobre atendimento")).toBeVisible();
     expect(mock.from).not.toHaveBeenCalled();
   });
 
@@ -119,9 +118,7 @@ describe("Home social proof", () => {
     expect(screen.getByText("3 de 5")).toBeVisible();
     expect(screen.getByText("4 de 5")).toBeVisible();
     expect(screen.queryByText("Fixture C")).toBeNull();
-    expect(
-      screen.queryByText("Exemplos ilustrativos · não são depoimentos"),
-    ).toBeNull();
+    expect(screen.queryByText("Perguntas sobre atendimento")).toBeNull();
     expect(mock.limit).toHaveBeenCalledWith(3);
   });
 });
