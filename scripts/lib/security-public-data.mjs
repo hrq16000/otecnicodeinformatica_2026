@@ -16,6 +16,20 @@ const envValue = (file, key) =>
     .replace(/^["']|["']$/g, "");
 const EXPECTED = /^([a-z0-9]{20})$/;
 const BLOCKED = new Set([401, 403]);
+const configurationError = (code) => Object.assign(new Error(code), { code });
+
+// Only these fixed labels may leave the credential validator.
+export function publicConfigurationReason(error) {
+  const codes = [
+    "PROJECT_ID_INVALID",
+    "VITE_SUPABASE_URL_MISSING",
+    "VITE_SUPABASE_PUBLISHABLE_KEY_MISSING",
+    "SUPABASE_URL_INVALID",
+    "SUPABASE_PROJECT_MISMATCH",
+    "SUPABASE_PUBLIC_KEY_INVALID",
+  ];
+  return codes.includes(error?.code) ? error.code : "PUBLIC_CONFIGURATION_INVALID";
+}
 
 export function publicCredentials({
   env = process.env,
@@ -46,9 +60,16 @@ export function publicCredentials({
   const raw = viteOnly
     ? value("VITE_SUPABASE_URL")
     : value("VITE_SUPABASE_URL", "SUPABASE_URL");
-  if (!project || !EXPECTED.test(project) || !key || !raw)
-    throw new Error("missing public credentials");
-  const url = new URL(raw);
+  if (!project || !EXPECTED.test(project))
+    throw configurationError("PROJECT_ID_INVALID");
+  if (!raw) throw configurationError("VITE_SUPABASE_URL_MISSING");
+  if (!key) throw configurationError("VITE_SUPABASE_PUBLISHABLE_KEY_MISSING");
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw configurationError("SUPABASE_URL_INVALID");
+  }
   if (
     url.origin !== `https://${project}.supabase.co` ||
     url.username ||
@@ -57,8 +78,8 @@ export function publicCredentials({
     url.search ||
     url.hash
   )
-    throw new Error("unexpected Supabase project");
-  if (!isPublicKey(key, project)) throw new Error("non-public Supabase key");
+    throw configurationError("SUPABASE_PROJECT_MISMATCH");
+  if (!isPublicKey(key, project)) throw configurationError("SUPABASE_PUBLIC_KEY_INVALID");
   return { origin: url.origin, key };
 }
 
@@ -98,11 +119,11 @@ export async function runPublicDataGate({
 } = {}) {
   let auth;
   try {
-    auth = credentials ?? publicCredentials();
-  } catch {
-    log.error(
-      "[FAIL] Public Supabase configuration missing, invalid or not the repository project.",
+    auth = credentials ?? publicCredentials(
+      process.env.GITHUB_ACTIONS === "true" ? { envFile: "", viteOnly: true } : {},
     );
+  } catch (error) {
+    log.error(`[FAIL] Public Supabase configuration: ${publicConfigurationReason(error)}.`);
     return false;
   }
   let ok = true;

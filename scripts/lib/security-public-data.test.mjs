@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   publicCredentials,
+  publicConfigurationReason,
   runPublicDataGate,
 } from "./security-public-data.mjs";
 
@@ -126,4 +127,21 @@ test("fails on a false denial, unexpected status, or network exception; logs nev
     false,
   );
   assert.ok(!logs.join("\n").includes("fixture-sensitive-secret"));
+});
+
+test("reports fixed configuration codes without exposing supplied values", () => {
+  const cases = [
+    [{}, "VITE_SUPABASE_URL_MISSING"],
+    [{ VITE_SUPABASE_URL: credentials.origin }, "VITE_SUPABASE_PUBLISHABLE_KEY_MISSING"],
+    [{ ...env, VITE_SUPABASE_URL: "not-a-url" }, "SUPABASE_URL_INVALID"],
+    [{ ...env, VITE_SUPABASE_URL: "https://other.supabase.co" }, "SUPABASE_PROJECT_MISMATCH"],
+    [{ ...env, VITE_SUPABASE_PUBLISHABLE_KEY: "sb_secret_fixture" }, "SUPABASE_PUBLIC_KEY_INVALID"],
+  ];
+  for (const [variables, reason] of cases) {
+    assert.throws(
+      () => publicCredentials({ env: variables, envFile: "", config, viteOnly: true }),
+      (error) => publicConfigurationReason(error) === reason && !error.message.includes(key),
+    );
+  }
+  assert.equal(publicConfigurationReason(new Error("private fixture")), "PUBLIC_CONFIGURATION_INVALID");
 });

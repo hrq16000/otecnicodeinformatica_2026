@@ -6,6 +6,11 @@
 **HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
 
 
+## 04/12/2026 — OTI FILA ZERO / F1 R3 (candidata isolada)
+
+- **Feito:** diagnóstico exato de configuração Supabase vazia, códigos seguros de validação, contrato de sessão autenticada real no teste de privilégio e transporte Supabase sob demanda na telemetria. Inventário atual de 56 PRs e 40 issues, incluindo as frentes. [Ledger R3](OTI-FILA-ZERO-F1-R3-20261204.md).
+- **Pendente:** homologação do SHA, novos handoffs R3, ambiente sintético Supabase comprovado, LPs congeladas e performance. Sem publicação, merge na main ou migrations.
+
 ## 04/12/2026 — OTI FILA ZERO / F1 R2 (candidata isolada)
 
 - Código `OTI-FILA-ZERO-F1-R2-20261204`. Integração de cinco pais preservando #617; reparos agrupados após unit PASS: Prettier 15 arquivos conforme runner, compatibilidade Nitro tipada, fonte congelada ZIP Windows e scanner Semgrep atualizado sem reduzir regras. Main avançou externamente; somente delta de social proof trazido à candidata; matriz, SHAs-fonte, conflitos e evidências prévias em `docs/OTI-FILA-ZERO-F1-R2-20261204.md`. Gates do novo SHA são obrigatórios; nenhum merge em main ou publicação.
