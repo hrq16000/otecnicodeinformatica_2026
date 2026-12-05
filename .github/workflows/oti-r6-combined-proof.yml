@@ -1,0 +1,33 @@
+name: OTI — conciliação focal R6 (sem publicação)
+on:
+  push:
+    branches: [integration/oti-fila-zero-r6-combined-proof-20261205]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: npm ci --no-audit --no-fund
+      - name: Formatação oficial escopada (sem push)
+        run: |
+          npx --no-install prettier --write scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs scripts/curated-routes-meta.mjs scripts/__tests__/fila-zero-r6-editorial.test.mjs src/styles.css
+          git diff --stat
+          node -e 'const fs=require("node:fs"); const cp=require("node:child_process"); for (const f of cp.execFileSync("git",["diff","--name-only"],{encoding:"utf8"}).trim().split("\n").filter(Boolean)) { const b=fs.readFileSync(f).toString("base64"); for(let i=0;i<b.length;i+=1000) console.log("R6_COMBINED_FORMAT:"+f+":"+i+":"+b.slice(i,i+1000)); }'
+      - name: TypeScript e testes focais
+        run: |
+          npx --no-install tsc --noEmit
+          npx --no-install vitest run --project unit src/components/AnimatedSection.test.tsx src/lib/commercialPresentation.r6.test.ts src/lib/partners-import-review.r6.test.ts
+          npx --no-install vitest run --project scripts scripts/__tests__/fila-zero-r6-editorial.test.mjs scripts/__tests__/editorial-promotion-evidence.test.mjs scripts/__tests__/curated-jsonld.test.mjs scripts/__tests__/curated-context-links.test.mjs
+          npm run check:promocao-index
+          npm run check:editorial-governance
+      - name: Inventário completo sem executar novamente suítes globais
+        run: npm run test:list

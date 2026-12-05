@@ -13,6 +13,38 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    "slug": "como-criar-script-bash-iniciantes",
+    "title": "Scripts Bash para iniciantes: argumentos, testes e automação segura no Linux",
+    "excerpt": "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",
+    "date": "2026-04-20",
+    "readTime": "9 min",
+    "category": "Linux"
+  },
+  {
+    "slug": "como-configurar-servidor-web-apache-nginx-linux",
+    "title": "Apache e Nginx no Linux: configurar sites, testar portas e recarregar com segurança",
+    "excerpt": "Prepare um servidor web em laboratório, identifique a porta, valide hosts virtuais e faça rollback sem expor serviços desnecessários.",
+    "date": "2026-04-13",
+    "readTime": "9 min",
+    "category": "Linux"
+  },
+  {
+    "slug": "como-instalar-lamp-stack-ubuntu",
+    "title": "LAMP no Ubuntu: instalar Apache, MySQL e PHP em laboratório seguro",
+    "excerpt": "Monte a pilha LAMP em ambiente isolado e valide separadamente HTTP, PHP, banco, permissões e restauração.",
+    "date": "2026-04-20",
+    "readTime": "9 min",
+    "category": "Linux"
+  },
+  {
+    "slug": "como-instalar-linux-dual-boot-windows",
+    "title": "Dual boot Ubuntu e Windows: planejar instalação sem arriscar os dados",
+    "excerpt": "Confira backup, criptografia, modo de boot e espaço antes de instalar Ubuntu ao lado do Windows; saiba quando interromper.",
+    "date": "2026-04-08",
+    "readTime": "9 min",
+    "category": "Procedimentos Técnicos"
+  },
+  {
     "slug": "windows-11-vale-a-pena-atualizar",
     "title": "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
     "excerpt": "Decida pela compatibilidade do equipamento, programas essenciais, backup restaurável, chave BitLocker e plano de retorno — não por promessa de velocidade.",

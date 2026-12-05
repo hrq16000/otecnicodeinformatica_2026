@@ -26,7 +26,12 @@ export const AnimatedSection = ({
     if (!el) return;
 
     if (typeof window.matchMedia !== "function" || typeof IntersectionObserver !== "function") return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let mq: MediaQueryList;
+    try {
+      mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    } catch {
+      return; // Optional browser APIs must never break semantic content.
+    }
     const reduced = () => mq.matches || document.documentElement.dataset.reducedMotion === "true";
     if (reduced()) return;
 
@@ -53,11 +58,15 @@ export const AnimatedSection = ({
           // Never use the legacy hidden state. A brief opacity-only transition
           // keeps semantic content readable even if animation APIs are absent.
           if (typeof el.animate === "function") {
-            entrance = el.animate([{ opacity: 0.96 }, { opacity: 1 }], {
-              duration: 180,
-              delay: Math.min(Math.max(delay, 0), 120),
-              easing: "ease-out",
-            });
+            try {
+              entrance = el.animate([{ opacity: 0.96 }, { opacity: 1 }], {
+                duration: 180,
+                delay: Math.min(Math.max(delay, 0), 120),
+                easing: "ease-out",
+              });
+            } catch {
+              restore();
+            }
           }
         },
         { threshold: 0, rootMargin: "0px" },
@@ -70,10 +79,18 @@ export const AnimatedSection = ({
     const onFocus = restore;
     const onMotionChange = () => { if (reduced()) onFocus(); };
     el.addEventListener("focusin", onFocus);
-    mq.addEventListener?.("change", onMotionChange);
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onMotionChange);
+    } else {
+      mq.addListener?.(onMotionChange);
+    }
     return () => {
       el.removeEventListener("focusin", onFocus);
-      mq.removeEventListener?.("change", onMotionChange);
+      if (typeof mq.removeEventListener === "function") {
+        mq.removeEventListener("change", onMotionChange);
+      } else {
+        mq.removeListener?.(onMotionChange);
+      }
       onFocus();
     };
   }, [delay]);

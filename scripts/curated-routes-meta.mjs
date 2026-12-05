@@ -92,7 +92,7 @@ const BASE_ROUTES = [
     path: "/servicos/formatacao",
     title: "Formatação de PC e Notebook em Curitiba | Windows",
     description:
-      "Formatação de PC e notebook em Curitiba com backup, Windows original, drivers e programas essenciais. Diagnóstico a partir de R$ 99,99. Atendimento via WhatsApp.",
+      "Formatação de PC e notebook em Curitiba com backup, Windows original, drivers e programas essenciais. Diagnóstico conforme modalidade aprovada. Atendimento via WhatsApp.",
   },
   {
     path: "/servicos/manutencao-de-notebook",
@@ -558,19 +558,19 @@ const BASE_ROUTES = [
     path: "/bairros/cic",
     title: "Técnico de Informática no CIC (Curitiba) | Notebook e PC",
     description:
-      "Técnico de informática no CIC, Curitiba: conserto de notebook, manutenção de computador, formatação e suporte para empresas. Diagnóstico a partir de R$ 99,99.",
+      `Técnico de informática no CIC, Curitiba: conserto de notebook, manutenção de computador, formatação e suporte para empresas. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}.`,
   },
   {
     path: "/bairros/batel",
     title: "Técnico de Informática no Batel (Curitiba) | Notebook e PC",
     description:
-      "Técnico de informática no Batel, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de R$ 99,99. Via WhatsApp.",
+      `Técnico de informática no Batel, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}. Via WhatsApp.`,
   },
   {
     path: "/bairros/agua-verde",
     title: "Técnico de Informática no Água Verde | Notebook e PC",
     description:
-      "Técnico de informática no Água Verde, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de R$ 99,99.",
+      `Técnico de informática no Água Verde, Curitiba: conserto de notebook, manutenção de computador, formatação e upgrade de SSD. Diagnóstico a partir de ${commercialConfig.diagnosis.priceLabel}.`,
   },
   {
     path: "/bairros/centro",
@@ -801,7 +801,7 @@ const BASE_ROUTES = [
       {
         titulo: "Valores, taxa mínima e regra da estimativa",
         paragrafos: [
-          "A coleta e entrega está inclusa no valor do reparo quando o serviço é aprovado. A taxa mínima pré-aprovada dessa modalidade é de R$ 299,99, e ela existe porque envolve deslocamento em duas pontas, transporte com responsabilidade sobre o equipamento e ocupação de bancada.",
+          `A coleta e entrega está inclusa no mínimo pré-aprovado de ${commercialConfig.collection.minimumLabel}, que envolve deslocamento em duas pontas, transporte com responsabilidade e ocupação de bancada. Não é preço fechado do reparo.`,
           "Estimativa gratuita somente via WhatsApp: pelo relato do sintoma conseguimos indicar o cenário provável e a faixa de trabalho, mas valor preciso só existe com compromisso, depois que o equipamento é aberto e testado. Preferimos dizer isso antes a inventar um número por telefone e corrigir depois.",
           `O cancelamento segue a condição da coleta: ${commercialConfig.collection.cancellationRule} Qualquer cobrança e devolução seguem as condições aprovadas; os acessórios são conferidos na entrega.`,
         ],
@@ -836,7 +836,7 @@ const BASE_ROUTES = [
       {
         pergunta: "Como funciona o agendamento?",
         resposta:
-          "Fazemos uma triagem pelo WhatsApp antes de agendar. Na coleta, identificamos o equipamento e registramos os acessórios recebidos. A taxa mínima pré-aprovada é de R$ 299,99.",
+          `Fazemos uma triagem pelo WhatsApp antes de agendar. Na coleta, identificamos o equipamento e registramos os acessórios recebidos. A taxa mínima pré-aprovada é de ${commercialConfig.collection.minimumLabel}.`,
       },
       {
         pergunta: "O reparo é executado direto?",
@@ -906,7 +906,7 @@ const BASE_ROUTES = [
       {
         titulo: "Região metropolitana",
         paragrafos: [
-          "Fora de Curitiba, o atendimento segue exatamente a mesma regra: triagem primeiro, modalidade definida pelo sintoma, valor aprovado antes da execução e garantia de 90 dias na mão de obra do serviço realizado. O suporte remoto é imediato em qualquer cidade da lista; o presencial depende de confirmação de agenda e deslocamento.",
+          "Fora de Curitiba, o atendimento segue exatamente a mesma regra: triagem primeiro, modalidade definida pelo sintoma, valor aprovado antes da execução e garantia de 90 dias na mão de obra do serviço realizado. O suporte remoto depende de compatibilidade e disponibilidade; o presencial depende de confirmação de agenda e deslocamento.",
           "Para empresas da região metropolitana, a combinação mais eficiente costuma ser suporte remoto no dia a dia com visitas programadas apenas para o que exige presença física, evitando deslocamento desnecessário e parada de operação.",
         ],
       },
@@ -914,7 +914,7 @@ const BASE_ROUTES = [
         titulo: "Como a modalidade é definida",
         paragrafos: [
           "Problemas de sistema, configuração, lentidão por software, e-mail e acesso a programas costumam ser resolvidos remotamente, sem deslocamento. Rede, Wi-Fi, cabeamento e vários equipamentos no mesmo local pedem atendimento presencial. Reparo de placa, tela, conector de energia, TV e monitor exige bancada, e nesse caso o equipamento é coletado, avaliado e devolvido.",
-          "O diagnóstico técnico parte de R$ 99,99 em toda a área atendida. Deslocamentos mais longos na região metropolitana podem alterar a janela de agenda e, em alguns casos, o valor do atendimento presencial — sempre informado e aprovado antes, nunca depois do serviço.",
+          `Quando aplicável, o diagnóstico técnico parte de ${commercialConfig.diagnosis.priceLabel}. Deslocamentos mais longos na região metropolitana podem alterar a janela de agenda e o valor do atendimento presencial, informado e aprovado antes do serviço.`,
         ],
       },
     ],

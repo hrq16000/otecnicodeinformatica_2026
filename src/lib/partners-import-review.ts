@@ -120,3 +120,72 @@ export function reviewPartnerImportGeography(
   }
   return { version: PARTNER_IMPORT_GEOGRAPHY_VERSION, status: "review-only" as const, counts, geography, revokedCount };
 }
+
+
+/**
+ * Source-bound staging contract for the Encontrey study (#421).
+ * v2 remains available for the previously homologated local review. A source
+ * export cannot establish consent for OTI: the operator must supply separately
+ * verified, destination-specific consent pairs. This never imports a record.
+ */
+export const ENCONTREY_REVIEW_VERSION = 3;
+export const ENCONTREY_SOURCE_PORTAL = "encontrey" as const;
+export type EncontreyReviewAuthorization = Readonly<{
+  sourcePortal: typeof ENCONTREY_SOURCE_PORTAL;
+  destinationPortal: typeof PARTNER_REVIEW_PORTAL;
+  sourceAuthorized: boolean;
+  consentPairs: readonly Readonly<{ sourceId: string; deduplicationKey: string }>[];
+  revokedKeys: readonly string[];
+}>;
+
+export function reviewEncontreyPartnerImport(
+  input: unknown,
+  municipalities: readonly PartnerMunicipality[],
+  authorization: EncontreyReviewAuthorization,
+  existingKeys: readonly string[] = [],
+) {
+  const invalid = { version: ENCONTREY_REVIEW_VERSION, status: "invalid" as const };
+  if (
+    !input || typeof input !== "object" || Array.isArray(input) ||
+    !authorization || authorization.sourcePortal !== ENCONTREY_SOURCE_PORTAL ||
+    authorization.destinationPortal !== PARTNER_REVIEW_PORTAL ||
+    authorization.sourceAuthorized !== true ||
+    !Array.isArray(authorization.consentPairs) || authorization.consentPairs.length > 50000
+  ) return invalid;
+  const envelope = input as Record<string, unknown>;
+  const fields = new Set(["version", "sourcePortal", "destinationPortal", "candidates"]);
+  if (
+    Object.keys(envelope).some(key => !fields.has(key)) ||
+    envelope.version !== ENCONTREY_REVIEW_VERSION ||
+    envelope.sourcePortal !== ENCONTREY_SOURCE_PORTAL ||
+    envelope.destinationPortal !== PARTNER_REVIEW_PORTAL ||
+    !Array.isArray(envelope.candidates) || envelope.candidates.length > 5000
+  ) return invalid;
+  const consent = new Set<string>();
+  for (const pair of authorization.consentPairs) {
+    if (
+      !pair || typeof pair !== "object" || Array.isArray(pair) ||
+      Object.keys(pair).some(key => key !== "sourceId" && key !== "deduplicationKey") ||
+      typeof pair.sourceId !== "string" || !opaque.test(pair.sourceId) ||
+      typeof pair.deduplicationKey !== "string" || !opaque.test(pair.deduplicationKey)
+    ) return invalid;
+    consent.add(pair.sourceId + ":" + pair.deduplicationKey);
+  }
+  const candidates = envelope.candidates.map((row: unknown) => {
+    if (!isRow(row)) return row;
+    // Preserve malformed rows for v2 validation, and retain duplicate evidence.
+    if (typeof row.sourceId !== "string" || typeof row.deduplicationKey !== "string" ||
+        typeof row.consentConfirmed !== "boolean") return row;
+    return {
+      ...row,
+      consentConfirmed: row.consentConfirmed && consent.has(row.sourceId + ":" + row.deduplicationKey),
+    };
+  });
+  const reviewed = reviewPartnerImportGeography(
+    { version: PARTNER_IMPORT_GEOGRAPHY_VERSION, candidates },
+    municipalities,
+    existingKeys,
+    { portal: PARTNER_REVIEW_PORTAL, revokedKeys: authorization.revokedKeys },
+  );
+  return { ...reviewed, version: ENCONTREY_REVIEW_VERSION };
+}

@@ -19,6 +19,30 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "como-criar-script-bash-iniciantes": {
+    src: "/blog/como-instalar-ubuntu-do-zero.svg",
+    alt: "Ilustração editorial de ambiente Linux, referência ao estudo do sistema",
+    width: 1200,
+    height: 630,
+  },
+  "como-configurar-servidor-web-apache-nginx-linux": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores, fotografia de referência de infraestrutura",
+    width: 1200,
+    height: 630,
+  },
+  "como-instalar-lamp-stack-ubuntu": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de servidores, fotografia de referência de infraestrutura",
+    width: 1200,
+    height: 630,
+  },
+  "como-instalar-linux-dual-boot-windows": {
+    src: "/blog/como-instalar-ubuntu-do-zero.svg",
+    alt: "Ilustração editorial de ambiente Linux, referência ao estudo do sistema",
+    width: 1200,
+    height: 630,
+  },
   "windows-11-vale-a-pena-atualizar": {
     src: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
     alt: "Tela do Windows Update exibindo o progresso de uma atualização",
