@@ -54,14 +54,29 @@
 }
 
 /* Only decorative arrows move; links keep their original hit targets. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html:not([data-reduced-motion="true"]) .commercial-editorial-arrow {
+@media (hover: hover) and (pointer: fine) {
+  .commercial-editorial-arrow {
     transition: transform 160ms ease-out;
   }
 
-  html:not([data-reduced-motion="true"]) .group:hover .commercial-editorial-arrow {
+  .group:hover .commercial-editorial-arrow {
     transform: translateX(2px);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commercial-editorial-arrow {
+    transition: none;
+  }
+
+  .group:hover .commercial-editorial-arrow {
+    transform: none;
+  }
+}
+
+html[data-reduced-motion="true"] .group .commercial-editorial-arrow {
+  transition: none;
+  transform: none;
 }
 
 .commercial-editorial-arrow {
