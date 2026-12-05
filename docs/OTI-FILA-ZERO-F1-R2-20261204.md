@@ -66,3 +66,12 @@ Todas as PRs ainda abertas permanecem abertas. Não confundir ancestralidade com
 - Security job 145497814975: scanner legado 1.36.0 abortou com invalid rule severity MEDIUM sem falhar seu passo; substituir pelo release oficial 1.187.0 (GitHub semgrep/semgrep tag v1.187.0), mesmos quatro rulesets, diff-aware ci, --no-suppress-errors. Gate público Supabase e Security Recurring 145497852990 permanecem bloqueados por configuração externa ausente; testes de OS 8/8 e mocks de gate 3/3 aprovados. Nenhum ajuste de credencial/migration.
 - Durante a operação, main avançou externamente para 0d8395a20746197a917fbae81b9693d70c44c4ae (duas alterações social-proof, ambos blobs da candidata idênticos à base antiga). Integrar somente de main para a candidata, não para main. Nenhum workflow de publicação por push foi disparado pela branch integradora.
 - A branch de formatação isolada não é parte da candidata e não tem PR/deploy; foi utilizada só para ler o resultado do Prettier.
+
+### Segunda árvore: evidência e último delta
+
+SHA `017c3e094d93fb5dfe1ba641fa2dfd8811072e20`, árvore `9a03f0a43863e31e0394b5db7469c91717741537`:
+- Quality 47464968065 PASS; Windows 47464967930 PASS (ZIP e checksum originais reproduzidos); typecheck 145499472399 PASS; unit/integration/Node 145499471826 PASS.
+- Security 47464967897/job 145499369245: Semgrep 1.187.0 executou 563 regras, 455 alvos, ~99.9% linhas parseadas, 2 findings bloqueantes de tags mutáveis no job typecheck. Fixar checkout e setup-node exatamente aos SHAs que o próprio runner resolveu: 11d5960a326750d5838078e36cf38b85af677262 e 49933ea5288caeca8642d1e84afbd3f7d6820020. Sem exclusões ou supressões.
+- Recurring Security continua bloqueado por ambiente Supabase (sem credenciais no job); resolver apenas com ambiente sintético autorizado e sem alterar produção.
+- #561/#562: evidência R1 preservada: controller 3fba544f, accessibility CSS 6817ea4f, tokens 6b7df712 e instalação idênticos ao HEAD #562. Substituída funcionalmente na candidata, homologação visual/teclado consolidada ainda não concluída.
+- Nenhuma mudança no código runtime em relação à segunda árvore; somente pin das duas ações de typecheck e documentação. Os gates do novo SHA seguem obrigatórios.
