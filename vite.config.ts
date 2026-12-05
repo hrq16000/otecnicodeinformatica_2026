@@ -65,7 +65,6 @@ export default defineConfig({
     cloudflare: {
       nodeCompat: true,
       deployConfig: true,
-      wrangler: { compatibility_date: "2026-12-04" },
     },
   },
   vite: {
