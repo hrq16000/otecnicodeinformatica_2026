@@ -56,7 +56,7 @@ export default defineConfig({
     preset: "cloudflare-module",
     // Não usar a data do relógio: o workerd fixado pelo Wrangler pode
     // suportar somente a última data homologada (CI 47452081196).
-    compatibilityDate: "2026-12-04",
+    ...({ compatibilityDate: "2026-12-04" } as Record<string, unknown>),
     output: {
       dir: "dist",
       serverDir: "dist/server",
