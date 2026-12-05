@@ -12,7 +12,7 @@ export function containsTrackingPII(value: string): boolean {
       decoded = next;
     } catch { return true; }
   }
-  return decoded.includes("@") || /[\x00-\x1f\x7f\\]|\b(?:https?:\/\/|www\.|mailto:|tel:)|\b(?:cpf|cnpj)\b/i.test(decoded)
+  return /[@\x00-\x1f\x7f\\]|\b(?:https?:\/\/|www\.|mailto:|tel:)|\b(?:cpf|cnpj)\b/i.test(decoded)
     || /(?:\d[\s()._-]*){8,}/.test(decoded);
 }
 

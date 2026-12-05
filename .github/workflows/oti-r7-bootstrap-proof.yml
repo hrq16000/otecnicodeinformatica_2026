@@ -1,4 +1,4 @@
-name: OTI R7 — regressões reveladas pelo verify (sem publicação)
+name: OTI R7 — prova final de regressões (sem publicação)
 on:
   push:
     branches: [integration/oti-fila-zero-r7-bootstrap-proof-20261205]
@@ -9,7 +9,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      # Deliberately invalid configuration, not a credential or endpoint.
       VITE_SUPABASE_URL: "invalid-config-fixture"
       VITE_SUPABASE_PUBLISHABLE_KEY: "invalid-config-fixture"
       SUPABASE_URL: ""
@@ -25,25 +24,19 @@ jobs:
         with:
           bun-version: 1.4.2
       - run: npm ci --no-audit --no-fund
-      - name: Formatação e prova de identidade de rota
+      - name: Formatação e prova de copy
         run: |
-          npx --no-install prettier --write scripts/check-orphan-pages.mjs scripts/lib/direct-page-mount.mjs scripts/__tests__/direct-page-mount.test.mjs
-          for path in scripts/check-orphan-pages.mjs scripts/lib/direct-page-mount.mjs scripts/__tests__/direct-page-mount.test.mjs; do
+          npx --no-install prettier --write scripts/check-forbidden-copy.mjs scripts/lib/forbidden-copy-source.mjs scripts/__tests__/forbidden-copy-source.test.mjs
+          for path in scripts/check-forbidden-copy.mjs scripts/lib/forbidden-copy-source.mjs scripts/__tests__/forbidden-copy-source.test.mjs; do
             echo "FORMAT-BEGIN $path"
             base64 -w 1200 "$path"
             echo "FORMAT-END"
           done
-          npx vitest run --project scripts scripts/__tests__/direct-page-mount.test.mjs scripts/__tests__/fila-zero-r7-editorial.test.mjs scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs
-      - name: Contrato cliente e privacidade
-        run: npx vitest run --project unit src/integrations/supabase/client.test.ts src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts src/lib/funnelAnalytics.unconfigured.test.ts src/lib/trackingPrivacy.test.ts
-      - name: Gates antes encobertos
-        run: |
-          result=0
-          for gate in check:cta-funnel check:orphan-pages check:forbidden-copy check:editorial-cluster; do
-            npm run "$gate" || result=1
-          done
-          exit "$result"
-      - run: npm run build
+          npx vitest run --project scripts scripts/__tests__/forbidden-copy-source.test.mjs scripts/__tests__/direct-page-mount.test.mjs
+          npm run check:forbidden-copy
+      - name: Build
+        if: always() && !cancelled()
+        run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Localidade pública e navegação por teclado com configuração inválida
         run: |

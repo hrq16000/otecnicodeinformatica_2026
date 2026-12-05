@@ -14,6 +14,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, posix } from "node:path";
+import { maskRegexPredicates } from "./lib/forbidden-copy-source.mjs";
 
 const ROOTS = ["src", "index.html", "scripts/curated-static-body.mjs", "scripts/curated-routes-meta.mjs"];
 const EXT = new Set([".ts", ".tsx", ".html", ".mjs"]);
@@ -74,10 +75,14 @@ for (const r of ROOTS) { try { walk(r); } catch { /* opcional */ } }
 
 const findings = [];
 for (const file of files) {
-  const lines = readFileSync(file, "utf8").split("\n");
+  const src = readFileSync(file, "utf8");
+  const lines = src.split("\n");
+  const emailLines = /\.tsx?$/.test(file) && /mailto:/i.test(src)
+    ? maskRegexPredicates(src, file).split("\n")
+    : lines;
   lines.forEach((line, i) => {
     for (const rule of RULES) {
-      if (!rule.re.test(line)) continue;
+      if (!rule.re.test(rule.id === "email" ? emailLines[i] : line)) continue;
       if (ALLOW.some((a) => a.file === file && a.id === rule.id)) continue;
       // wa.me e telephone do JSON-LD são permitidos
       if (rule.id === "whatsapp-visivel" && /wa\.me|telephone|whatsappNumber|phoneE164/.test(line)) continue;
