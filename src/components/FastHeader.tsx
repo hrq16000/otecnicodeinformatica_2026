@@ -190,7 +190,7 @@ const megaGrupos: MegaGrupo[] = [
       texto:
         "Descreva com suas palavras. A triagem identifica o cenário antes de qualquer preço.",
       cta: "Fazer triagem",
-      href: "/#triagem",
+      href: "/#diagnostico-ia",
     },
   },
   {
