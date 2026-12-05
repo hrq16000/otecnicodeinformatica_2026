@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
 
-const from = vi.fn(() => { throw new Error("VITE_SUPABASE_URL_MISSING"); });
+const { from } = vi.hoisted(() => ({
+  from: vi.fn(() => {
+    throw new Error("VITE_SUPABASE_URL_MISSING");
+  }),
+}));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from } }));
 import { registrarPageView } from "./funnelAnalytics";
 
