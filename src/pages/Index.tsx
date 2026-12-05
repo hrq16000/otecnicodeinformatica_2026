@@ -3,6 +3,7 @@ import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { HeroTriagem, HomeHeroDiscovery } from "@/components/home/HeroTriagem";
+import { HomeBackToTop } from "@/components/home/HomeBackToTop";
 import { HomeSections } from "@/components/home/HomeSections";
 import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
 import { HomeTrustStrip } from "@/components/home/HomeTrustAndKnowledge";
@@ -72,6 +73,7 @@ const Index = () => {
         </div>
       </main>
       <Footer />
+      <HomeBackToTop />
     </div>
   );
 };

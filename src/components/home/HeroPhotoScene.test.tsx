@@ -79,6 +79,36 @@ describe("Home photographic scene", () => {
     expect(html).not.toContain("diagnostico.webp");
   });
 
+  it("recovers the initial failed picture with the same photo and waits for its paint", () => {
+    environment();
+    const { container } = render(<HeroPhotoScene />);
+    fireEvent.error(screen.getByRole("img"));
+    const fallback = screen.getByRole("img");
+    expect(fallback).toHaveAttribute("src", "/fotos/home-2026/hero-640-compact.webp");
+    expect(fallback).toHaveAttribute("fetchpriority", "high");
+    expect(container.querySelectorAll("source")).toHaveLength(0);
+    advance(HERO_PHOTO_HOLD_MS * 2);
+    expect(layers(container)).toHaveLength(0);
+    expect(screen.queryByRole("button")).toBeNull();
+    fireEvent.load(fallback);
+    advance(50);
+    expect(screen.getByRole("button", { name: "Pausar rotação de fotos" })).toBeVisible();
+    advance(HERO_PHOTO_HOLD_MS);
+    expect(layers(container)).toHaveLength(1);
+  });
+
+  it("does not loop or start motion if the alternate rendition also fails", () => {
+    environment();
+    const { container } = render(<HeroPhotoScene />);
+    fireEvent.error(screen.getByRole("img"));
+    const fallback = screen.getByRole("img");
+    fireEvent.error(fallback);
+    advance(HERO_PHOTO_HOLD_MS * 3);
+    expect(screen.getByRole("img")).toBe(fallback);
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("reduced motion neither mounts secondary images nor starts rotation", () => {
     environment(true);
     const { container } = render(<HeroPhotoScene />);
