@@ -1,4 +1,8 @@
 import { sanitizeUtms, type UtmPayload } from "./utmCapture";
+import { LOCALIDADES } from "./bairrosSelect";
+import { parseExplicitLocality } from "./geoContext";
+import { catalogLocalidadeContext } from "./localidade-filter";
+import { normalizeTrackingLabel } from "./trackingTaxonomy";
 
 export type SubmissionReceipt =
   | { status: "persisted"; leadId: string }
@@ -15,6 +19,8 @@ export type SubmissionPayload = {
   minimumAccepted?: boolean;
   ctaLocation?: string;
   waMessage: string;
+  /** Locality exactly as shown in the explicitly reviewed form. */
+  reviewedLocality?: string;
   /** Captured from a validated public origin when the funnel opens. */
   originPath?: string;
   utms?: UtmPayload;
@@ -65,6 +71,10 @@ export function buildSubmissionRow(
   ctx: { route: string; route_family: string; city?: string | null; neighborhood_slug?: string | null; service_slug?: string | null },
   attribution: { journeyId: string; landingRoute?: string },
 ) {
+  // Lead/OS location is the reviewed service locality, NOT the city of
+  // the acquisition page. Unknown/free text stays only in the dossier.
+  const reviewed = payload.reviewedLocality?.trim() || "";
+  const locality = catalogLocalidadeContext(LOCALIDADES, reviewed) ?? parseExplicitLocality(reviewed).locality;
   return {
       id: payload.submissionId,
       session_id: payload.sessionId,
@@ -76,8 +86,8 @@ export function buildSubmissionRow(
       wa_message: boundedReviewMessage(payload.waMessage, payload.ctaLocation),
       origin_route: ctx.route,
       route_family: ctx.route_family,
-      city: ctx.city ?? null,
-      neighborhood_slug: ctx.neighborhood_slug ?? null,
+      city: locality ? normalizeTrackingLabel(locality.city) : null,
+      neighborhood_slug: locality?.neighborhood ? normalizeTrackingLabel(locality.neighborhood) : null,
       service_slug: ctx.service_slug ?? null,
       journey_id: attribution.journeyId,
       landing_route: attribution.landingRoute ?? null,

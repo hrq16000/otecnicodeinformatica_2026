@@ -991,6 +991,7 @@ export const WhatsAppFunnel = () => {
           minimumAccepted: true,
           ctaLocation: originLocation,
           waMessage: finalMessage,
+          reviewedLocality: answers.fields.bairro,
           originPath: entryPathRef.current,
           utms: entryUtmsRef.current,
         });

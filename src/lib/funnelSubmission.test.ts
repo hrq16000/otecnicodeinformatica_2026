@@ -42,6 +42,22 @@ describe("R4 receipt and authorized lead identity (pure, no providers)", () => {
     expect(insert).toHaveBeenCalledTimes(2);
     expect(data.submissionId).not.toBe(second.submissionId);
   });
+  it("separates reviewed locality from acquisition route and does not infer an unknown city", () => {
+    const data = payload();
+    const context = { route: "/bairros/batel", route_family: "neighborhood", city: "curitiba", neighborhood_slug: "batel" };
+    const attribution = { journeyId: "qa-journey" };
+    expect(buildSubmissionRow({ ...data, reviewedLocality: "Pinhais, PR" }, context, attribution)).toMatchObject({
+      city: "pinhais", neighborhood_slug: null, origin_route: "/bairros/batel",
+    });
+    expect(buildSubmissionRow({ ...data, reviewedLocality: "Água Verde, Curitiba" }, context, attribution)).toMatchObject({
+      city: "curitiba", neighborhood_slug: "agua_verde", origin_route: "/bairros/batel",
+    });
+    for (const reviewedLocality of [undefined, "Batel", "Localidade externa, SP"]) {
+      expect(buildSubmissionRow({ ...data, reviewedLocality }, context, attribution)).toMatchObject({
+        city: null, neighborhood_slug: null, origin_route: "/bairros/batel",
+      });
+    }
+  });
   it("preserves origin, UUID, technical reference, authorized reviewed text and bounded tracking", () => {
     const data = { ...payload(), waMessage: "a".repeat(6000) + "_Triagem T-QA-456_" };
     const row = buildSubmissionRow(data, { route: data.originPath!, route_family: "service", service_slug: "formatacao" }, { journeyId: "qa-journey" });
