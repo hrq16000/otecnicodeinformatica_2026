@@ -2,6 +2,7 @@ import {toast} from "sonner";
 import {useRef,useState} from "react";
 import {useServerFn} from "@tanstack/react-start";
 import {createSeoOrder} from "@/lib/seoJourney.functions";
+import {normalizeOrderPhone} from "@/lib/os/orderOperations";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
@@ -13,9 +14,11 @@ export function CreateOrderFromLead({leadId,onCreated}:{leadId:string;onCreated:
   async function submit(e:React.FormEvent){
     e.preventDefault();
     if(submission.current||!confirmed)return;
+    const normalized=normalizeOrderPhone(phone);
+    if(!normalized||name.trim().length<2||name.trim().length>120){setError("Informe nome válido e celular brasileiro com DDD.");return;}
     submission.current=true;setBusy(true);setError(null);
     try{
-      const order=await create({data:{leadId,name,phone,confirmed:true}});
+      const order=await create({data:{leadId,name:name.trim(),phone:normalized,confirmed:true}});
       if(!order?.id||!order.protocolo)throw new Error("Resposta sem confirmação da OS");
       if(!order.alreadyExists){try{window.__lovableEvents?.track?.("project.order_created",{source:"confirmed_lead"})}catch{/* telemetry does not change persisted receipt */}}
       toast.success(order.alreadyExists?"OS já vinculada; dados existentes preservados.":"Ordem confirmada no servidor.");setUncertain(false);

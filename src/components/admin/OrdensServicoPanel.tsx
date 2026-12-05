@@ -20,7 +20,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { respondToOrder, readOrdersPage, editOrder, authorizeOrderSummaryExport } from "@/lib/os/orderAttendance.functions";
 import { OrderResponseChart } from "./OrderResponseChart";
 import { orderAgeDays } from "@/lib/os/orderMetrics";
-import { buildOrderSummaryCsv, CONFIRMATION, ORDER_PAGE_SIZE, ORDER_MAX_ROWS, type OrderEdit } from "@/lib/os/orderOperations";
+import { buildOrderSummaryCsv, CONFIRMATION, ORDER_PAGE_SIZE, ORDER_MAX_ROWS, editOrderSchema, type OrderEdit } from "@/lib/os/orderOperations";
 import { normalizeOsHistory } from "@/lib/os/osHistory";
 import { isDeniedOrderError, isDefinitiveOrderError, UNKNOWN_ORDER_RESULT } from "@/lib/os/orderMutationReceipt";
 
@@ -294,7 +294,9 @@ export const OrdensServicoPanel = () => {
   const atualizar = async (id: string, patch: OrderEdit["patch"], confirmed = false) => {
     const anterior=ordens.find(o=>o.id===id);
     if(!anterior || pendingRef.current[id])return false;
-    return runWrite({kind:"edit",id,expectedUpdatedAt:anterior.updated_at,operationId:crypto.randomUUID(),patch,confirmed});
+    const validation=editOrderSchema.safeParse({id,expectedUpdatedAt:anterior.updated_at,patch,confirmed});
+    if(!validation.success){toast.error("Dados inválidos. Revise o formato e os limites dos campos antes de salvar.");return false;}
+    return runWrite({kind:"edit",operationId:crypto.randomUUID(),...validation.data,confirmed});
   };
 
   const exportSummary = async () => {
@@ -314,6 +316,7 @@ export const OrdensServicoPanel = () => {
 
   const responder = async (os: OrdemRow) => {
     if(!reply.trim() || pendingRef.current[os.id])return;
+    if(reply.trim().length>4000){toast.error("A resposta deve ter até 4.000 caracteres.");return;}
     await runWrite({kind:"reply",id:os.id,expectedUpdatedAt:os.updated_at,operationId:crypto.randomUUID(),text:reply.trim()});
   };
 

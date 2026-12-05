@@ -28,6 +28,7 @@ vi.mock("@/components/ui/select", () => ({
 }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
+import { toast } from "sonner";
 import { OrdensServicoPanel } from "./OrdensServicoPanel";
 import { respondToOrder, editOrder, readOrdersPage, authorizeOrderSummaryExport } from "@/lib/os/orderAttendance.functions";
 
@@ -359,4 +360,20 @@ describe("R4 — recibo, resposta perdida e revogação",()=>{
     await expect(invoke(initial.updated_at,"Sem autorização atual")).rejects.toThrow("Acesso administrativo necessário");
     expect(receipts).toHaveLength(0);
   });
+});
+
+it("rejeita validação local antes de criar uma operação pendente ou escrever no servidor",async()=>{
+  render(<OrdensServicoPanel/>);
+  await screen.findByText("OS-QA-SINTETICA");
+  fireEvent.click(screen.getByRole("button",{name:"Atender ordem"}));
+  const field=screen.getByLabelText("Marca e modelo") as HTMLInputElement;
+  fireEvent.change(field,{target:{value:"x".repeat(181)}});
+  fireEvent.click(screen.getByRole("button",{name:"Salvar marca e modelo"}));
+  await waitFor(()=>expect(toast.error).toHaveBeenCalledWith("Dados inválidos. Revise o formato e os limites dos campos antes de salvar."));
+  expect(receipts).toHaveLength(0);
+  expect(field.disabled).toBe(false);
+  expect(screen.queryByText("Resultado da operação desconhecido.")).toBeNull();
+  fireEvent.change(field,{target:{value:"Modelo corrigido"}});
+  fireEvent.click(screen.getByRole("button",{name:"Salvar marca e modelo"}));
+  await waitFor(()=>expect(row.marca_modelo).toBe("Modelo corrigido"));
 });
