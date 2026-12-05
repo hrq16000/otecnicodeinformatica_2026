@@ -644,7 +644,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>LM Studio documenta uso offline depois de baixar modelos compatíveis. O modelo ocupa armazenamento e memória, e o computador consome energia. Os termos de cada modelo continuam válidos. Para geração de imagem, consulte a licença do modelo específico da Stability AI: as condições não são uniformes para todos os pesos e usos.</p>
         <h2>Critérios por tarefa em vez de ranking</h2>
         <p>Para estudo, dê o mesmo texto autorizado e peça um resumo com localização dos pontos no original. Para programação, use um exemplo de código descartável e execute os testes. Para escrita, confira nomes, números, fontes e consistência com um briefing. Para dados internos, verifique processamento, controles de retenção, acesso administrativo e condições do contrato antes de usar informação real.</p>
-        <p>Preste atenção à diferença entre limite diário, créditos, tamanho de contexto e assinatura. Uma assinatura de interface não implica acesso gratuito à API. Recursos de pesquisa e arquivos podem ter regras separadas. Preços e limites mudam; este guia não replica tabelas de valores.</p>
+        <p>Preste atenção à diferença entre limite diário, créditos, tamanho de contexto e assinatura. A interface e a API têm cobrança separada. Em dezembro de 2026, assinaturas elegíveis de ChatGPT Pro e Business podem conceder créditos de API após vinculação e ativação; consulte a documentação para os limites e vencimento. Free e Plus não integram esse benefício. Isso não equivale a consumo ilimitado nem a crédito geral em qualquer organização. Recursos de pesquisa e arquivos podem ter regras separadas. Preços e limites mudam; este guia não replica tabelas de valores.</p>
         <h2>Revisão de uso antes de cadastrar cartão</h2>
         <p>Se houver teste temporário, confira quando termina, se há renovação e como cancelar. Não deixe tokens de API em navegador, código ou planilha; configure limites de gasto quando disponíveis. Se um recurso só existe em plano pago, não tente contornar sua restrição.</p>
         <h2>Leituras relacionadas</h2>
@@ -667,6 +667,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li><a href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer">GitHub — planos do Copilot</a></li>
           <li><a href="https://lmstudio.ai/docs/app/offline" target="_blank" rel="noopener noreferrer">LM Studio — uso offline</a></li>
           <li><a href="https://stability.ai/license" target="_blank" rel="noopener noreferrer">Stability AI — termos de licenciamento dos modelos</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">OpenAI — benefício de créditos API para assinaturas elegíveis</a></li>
         </ul>
       </>
     ),
@@ -675,8 +676,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "IA para pequenas empresas: piloto seguro com resultados mensuráveis",
     excerpt: "Planeje uma adoção pequena: escolha tarefa, limite dados, valide qualidade e controle custo antes de automatizar.",
     date: "2026-04-13",
-    readTime: "2 min",
+    readTime: "4 min",
     category: "Inteligência Artificial",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Uma loja que quer reduzir o tempo de preparar respostas não precisa começar conectando todo o CRM a um modelo. Um piloto com mensagens fictícias, revisão de uma pessoa e um indicador de erros permite descobrir se a ferramenta ajuda sem expor clientes nem criar dependência de um projeto caro.</p>
@@ -689,6 +691,15 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>O perfil de riscos de IA generativa do NIST fornece referências para avaliar alucinação, privacidade, integridade e segurança. Use-o como orientação, não como certificado de conformidade. Selecione ações de acordo com risco e capacidade de revisão.</p>
         <h2>Da prova de conceito à operação</h2>
         <p>Defina um orçamento máximo, incluindo assinatura, API, infraestrutura e tempo de revisão. Estabeleça responsável e critério de parada: por exemplo, falha que divulga dado privado interrompe a experiência. Mantenha procedimento manual de contingência. Só amplie o piloto depois de medir qualidade e revisar a política de dados, com autorização de quem responde pelo processo.</p>
+        <h2>Faça uma matriz de responsabilidade</h2>
+        <p>Em uma empresa fictícia que recebe solicitações por e-mail, o atendente monta o rascunho, o supervisor compara com a política vigente e o gerente aprova o uso de uma ferramenta. A saída inicial deve ser somente um texto para revisão, nunca um envio. Escolha exemplos que a equipe já sabe resolver. Crie três campos de resultado: categoria correta, resposta sem fato inventado e necessidade de revisão. Registre quando um exemplo não pode ser resolvido sem informação adicional. A pessoa responsável deve poder interromper o piloto imediatamente.</p>
+        <h2>Defina uma semana de referência e um limite de erro</h2>
+        <p>Antes do piloto, cronometre uma amostra de tarefas sem IA, incluindo revisão e busca de documentos. Repita tarefas equivalentes usando dados sintéticos, com regras idênticas. Compare o tempo total, não apenas a geração de texto. Se a redação leva menos tempo mas a checagem dobra, a melhoria ainda não está demonstrada. Conte erros que seriam caros, como resposta que promete um desconto inexistente ou informa prazo não aprovado. Um erro crítico é motivo de interromper a ampliação até corrigir a causa. Não transforme uma amostra pequena em indicador de produtividade de funcionários.</p>
+        <h2>Escolha o tipo de acesso e registre a despesa</h2>
+        <p>Uma interface de chat pode atender revisão manual; uma API é integração programática que precisa de medição de consumo, chaves protegidas e controle de falhas. Edições gratuitas costumam ter limites e termos próprios; não as trate como conta empresarial compartilhada. Algumas assinaturas elegíveis de ChatGPT Pro ou Business oferecem créditos de API mediante ativação e condições, conforme documentação de dezembro de 2026; a cobrança continua separada e o benefício não é ilimitado. Confira a organização vinculada, vencimento, disponibilidade e limites antes de usar. Não atribua a todos os planos o benefício de um plano específico.</p>
+        <h2>Plano de continuidade sem automação externa</h2>
+        <p>Guarde a política aprovada em local controlado, a versão do procedimento, os exemplos sem identificação e o responsável pela revisão. Se a ferramenta estiver indisponível ou mudar o comportamento, a equipe deve conseguir voltar ao atendimento manual sem perder registros. Para integração posterior, teste em ambiente separado com dados fictícios, saída sem efeito externo e autorização distinta antes de conectar serviços. A avaliação de processo não implica contratação, ativação ou recomendação comercial da OTI.</p>
+        <p>Um exemplo de decisão de orçamento: se a tarefa economiza dois minutos de redação mas exige três minutos extras de conferência, não considere o piloto vantajoso só porque a resposta surgiu depressa. Registre tempo de supervisão, assinaturas, cobranças programáticas e manutenção. Não atribua economia indireta sem medir, e não substitua atendimento humano em situações que ainda apresentam erros críticos.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/automatizar-tarefas-com-ia-n8n-make" className="text-accent">automação com etapas de aprovação</Link></li>
@@ -702,11 +713,13 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Prefira rascunhos e revisão em piloto; ações externas exigem aprovação, controles e contingência.</p>
         <h3>Como medir retorno?</h3>
         <p>Compare custo e duração total incluindo revisão e correções, além de erros críticos.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra uma tarefa de trabalho em notebook, não uma empresa cliente ou resultado de piloto.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST — perfil de risco para IA generativa (AI 600-1)</a></li>
           <li><a href="https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI — boas práticas de prompts para ChatGPT</a></li>
           <li><a href="https://developers.openai.com/api/docs/guides/model-optimization" target="_blank" rel="noopener noreferrer">OpenAI — otimização e avaliação de modelos</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">OpenAI — benefício de créditos API para assinaturas elegíveis</a></li>
         </ul>
       </>
     ),
@@ -2198,6 +2211,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
           <li>Trocar apenas a senha do serviço afetado e manter a mesma combinação nos demais.</li>
         </ul>
 
+        <p>No smartphone, a instalação de aplicativos tem controles próprios: consulte <Link to="/blog/como-instalar-aplicativos-celular-com-seguranca" className="text-accent">instalação segura no celular</Link>.</p>
         <EditorialReferences slug="como-proteger-computador-golpes-internet" />
 
         <h2>Quando pedir ajuda técnica</h2>
@@ -2489,8 +2503,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Microsoft 365 ou Office 2024: diferenças entre assinatura e compra única",
     excerpt: "Compare modalidades de licença, atualização, colaboração, aplicativo instalado, suporte e custo total para o seu cenário.",
     date: "2024-01-10",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Office 365",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Quem já usa Word e Excel pode precisar decidir entre uma assinatura recorrente e uma edição de compra única do Office. A diferença não se limita a instalar programas: serviços em nuvem, direitos de instalação, atualização, suporte e uso empresarial variam pela edição e pelo contrato.</p>
@@ -2505,6 +2520,14 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Faça uma planilha com quantidade de usuários e equipamentos, direito de instalação, custo de renovação, duração de suporte, armazenamento, e-mail, migração, cópia de segurança e suporte técnico. Use preços consultados no mercado e data de consulta, não estimativas antigas de artigos. Inclua a saída: como recuperar documentos e retirar acessos quando trocar de solução.</p>
         <h2>Cuidado com chaves de origem desconhecida</h2>
         <p>Não adquira uma chave só porque permite ativação inicial por preço muito baixo. Verifique procedência, modalidade, documento de compra e direito de uso; ativação técnica não comprova conformidade de licenciamento. Para empresas, mantenha histórico de compras, contas atribuídas e processo de desligamento.</p>
+        <h2>Compare a edição com a necessidade de trabalho</h2>
+        <p>Exemplo: uma pessoa utiliza planilhas simples em um computador e não precisa de caixa postal de domínio próprio. Uma compra única pode atender quando a licença permite a finalidade, o sistema suporta a edição e a atualização de segurança tem prazo compatível com o planejamento. Já uma equipe que precisa de versões instaladas, compartilhamento administrado e e-mail corporativo deve conferir quais serviços o plano de assinatura realmente inclui. Uma licença de aplicativos não cria por si uma caixa postal empresarial. Não confunda versão web disponível em conta com direito a instalar o aplicativo desktop.</p>
+        <h2>O que permanece quando o contrato termina</h2>
+        <p>Na compra única, confira a edição, condições de transferência e ativação antes de trocar o computador. O fim do suporte não significa obrigatoriamente que o programa deixará de abrir no dia seguinte, mas pode significar ausência de correções e incompatibilidade com serviços atuais. Na assinatura, confirme as consequências de expiração e como exportar arquivos, mensagens e configurações antes de cancelar. Uma cópia local autorizada deve abrir em outro programa compatível; compartilhar um link não substitui exportação. Registre quais documentos são da organização, quem tem autorização para exportar e os formatos necessários.</p>
+        <h2>Use horizonte de decisão comparável</h2>
+        <p>Faça duas colunas, uma por modalidade, e anote os gastos para o mesmo período e a mesma quantidade de usuários. Some compra inicial ou mensalidades, licenças adicionais, suporte, migração, eventual atualização de versão e tempo de administração. Compare também os recursos ausentes: colaboração ou e-mail podem exigir contratação separada. Não inclua um recurso de IA como se fosse direito universal; consulte o plano e eventuais créditos ou consumo. A decisão muda quando o número de dispositivos, as necessidades de colaboração ou o ciclo de suporte mudam.</p>
+        <h2>Teste antes de substituir uma instalação funcional</h2>
+        <p>Abra cópias de documentos representativos em ambiente autorizado e confirme macros, suplementos, modelos, fontes, impressão e compatibilidade com formatos usados pela equipe. Anote o que depende de aplicativo instalado, conexão e conta. Separe esse teste da migração de domínio e caixas postais. Se houver arquivo indispensável incompatível, preserve a instalação anterior até definir procedimento de migração.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/office-365-guia-completo-empresas" className="text-accent">planejamento de Microsoft 365 empresarial</Link></li>
@@ -2517,6 +2540,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Não presuma serviço de e-mail incluído; consulte edição e serviços contratados separadamente.</p>
         <h3>Preciso trocar uma licença antes do fim do suporte?</h3>
         <p>Planeje a migração conforme ciclo de suporte, requisitos de segurança e compatibilidade; licença e suporte são distintos.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra uso de aplicativos em notebook, sem representar licença ou interface específica.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/office/lifecycle/lc-account/what-s-the-difference-between-microsoft-365-and-office-2024" target="_blank" rel="noopener noreferrer">Microsoft — diferença entre Microsoft 365 e Office 2024</a></li>
@@ -2531,8 +2555,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
     title: "Como configurar e-mail Microsoft 365 no Outlook e diagnosticar falhas",
     excerpt: "Adicione uma conta autorizada, valide autenticação e separe falhas de aplicativo, licença, serviço e DNS.",
     date: "2024-01-09",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Office 365",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Para configurar o Outlook, primeiro confirme qual conta será usada. Uma conta pessoal Outlook.com não é a mesma coisa que uma conta de trabalho Microsoft 365. Em uma organização, a caixa postal, licença e políticas de autenticação precisam estar prontas antes de tentar configurar o aplicativo.</p>
@@ -2547,6 +2572,14 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Se várias pessoas não recebem mensagens externas após a mudança de domínio, verifique com o responsável pelo DNS e a administração do tenant. Registros MX, autodiscover e autenticação de remetente dependem dos valores e requisitos do domínio. Não configure servidores genéricos POP ou IMAP ou mude DNS às cegas: isso pode quebrar entrega ou reduzir proteção.</p>
         <h2>Acesso negado e recuperação</h2>
         <p>Se você não possui acesso à conta ou ao segundo fator, use o processo de recuperação oficial ou acione o administrador autorizado. Não tente contornar políticas, remover proteção ou usar credenciais de outro usuário. Compartilhe somente mensagens de erro sem informações pessoais nem códigos.</p>
+        <h2>Localize a configuração para a edição instalada</h2>
+        <p>No novo Outlook para Windows, abra Configurações e procure a área de contas de e-mail; selecione adicionar conta e siga a autenticação. No Outlook clássico, use Arquivo e a opção de adicionar conta. Se a tela que você vê não corresponde ao tutorial, confirme a versão em vez de tentar nomes de menu antigos. No navegador, a caixa postal web pode continuar funcionando enquanto o aplicativo local está com problema. Não finalize um login em janelas que não correspondam ao domínio ou fluxo oficial da organização.</p>
+        <h2>Separe falhas por teste independente</h2>
+        <p>Se o endereço não entra nem na web, confirme se está usando a conta correta e se o administrador atribuiu licença e caixa postal; registrar senha no aplicativo não corrige esse caso. Se o acesso web funciona mas o desktop não, teste atualização, rede, edição suportada e política de dispositivo antes de recriar perfil. Se uma mensagem interna chega e uma externa não, documente remetente, horário e mensagem de erro sem divulgar conteúdo sensível e encaminhe ao administrador; não mude MX por tentativa. Se só um anexo falha, teste outro arquivo não sensível e confira a política de tamanho ou tipo.</p>
+        <h2>Validação sem enviar mensagens para clientes</h2>
+        <p>Prepare uma mensagem de teste para uma caixa de laboratório autorizada e verifique entrada, enviados, resposta, remetente e calendário quando disponível. Compare as mesmas pastas no cliente e na web. Aguarde sincronização inicial e verifique se permanecem mensagens em caixa de saída; não reenvie repetidamente em caso de atraso. Para caixa compartilhada, confirme permissão delegada e teste somente os direitos concedidos. Um usuário não precisa saber a senha da caixa de outro titular.</p>
+        <h2>Preserve arquivos locais na troca de perfil</h2>
+        <p>Antes de remover uma conta ou reinstalar, identifique pastas locais, assinaturas, regras e arquivos de dados que não estejam no servidor. Consulte a documentação da edição para exportar ou preservar o que for realmente necessário. Se o problema é autenticação, não apague o perfil como primeiro diagnóstico. Se houver credencial comprometida, trate recuperação e revisão de sessões com o administrador, não faça tentativa de desativar controles. A licença e implantação geral têm outro guia; aqui o objetivo é testar a caixa postal e o cliente.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/office-365-guia-completo-empresas" className="text-accent">licença e configuração da organização</Link></li>
@@ -2559,6 +2592,7 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Confira licença atribuída, distribuição autorizada, requisitos do sistema e controles da organização.</p>
         <h3>Devo apagar meu perfil se aparecer erro?</h3>
         <p>Não antes de testar na web e preservar dados locais, especialmente se houver arquivos não sincronizados.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra uso de cliente de e-mail em notebook, sem representar tela do Outlook.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.microsoft.com/pt-br/outlook/getstarted/add-an-email-account-to-outlook-for-windows" target="_blank" rel="noopener noreferrer">Microsoft — adicionar conta ao Outlook para Windows</a></li>
@@ -5544,8 +5578,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como escrever prompts eficazes no ChatGPT: contexto, formato e verificação",
     excerpt: "Aprenda a transformar instruções vagas em pedidos verificáveis, com exemplos para texto, análise de documentos e código.",
     date: "2026-04-20",
-    readTime: "4 min",
+    readTime: "5 min",
     category: "Inteligência Artificial",
+    image: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
     content: (
       <>
         <p className="lead">Um prompt eficaz não precisa de palavras mágicas. Ele especifica o trabalho, as informações permitidas, os limites da resposta e como você avaliará o resultado. Uma ordem como “melhore este texto” deixa várias decisões indefinidas; um pedido com objetivo, público e restrições permite comparar a saída com o que você realmente precisa.</p>
@@ -5563,6 +5598,10 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>A ferramenta pode ter limites diferentes conforme plano e versão. Se faltar contexto, divida o material em partes e preserve referências. Em tarefas especializadas, peça ajuda de alguém qualificado. Um modelo que responde de modo inconsistente pode precisar de contexto verificado, restrições de saída ou um fluxo de trabalho mais simples, não necessariamente de mais instruções.</p>
         <h2>Dados e permissões são parte do prompt</h2>
         <p>Não inclua senhas, chaves, prontuários, documentos de identidade ou conteúdo confidencial sem autorização e controles apropriados. Para uma aplicação empresarial, use a política e o contrato de dados da organização. Um prompt pode solicitar privacidade, mas não muda a política do serviço. Não peça que a ferramenta envie mensagens ou altere um arquivo real quando quer apenas um rascunho.</p>
+        <h2>Uma ficha de pedido que você consegue repetir</h2>
+        <p>Antes de abrir o chat, escreva cinco campos: objetivo observável, material autorizado, público, formato e critérios de aceitação. Para analisar um orçamento fictício, por exemplo, peça três colunas (item, valor informado e dúvida), sem recalcular ou inventar valores; depois confira os itens linha a linha. Se o material é insuficiente, instrua o modelo a perguntar ou marcar a lacuna, não preencher a partir de suposições.</p>
+        <h2>Verifique cada tipo de resposta</h2>
+        <p>Para um texto, confira fidelidade ao documento e adequação ao leitor; para uma planilha, valide somas com fórmulas; para código, use testes independentes. Se uma resposta cita uma página que você não forneceu, abra a fonte e confirme a afirmação antes de reutilizá-la. Guarde a instrução que produziu o resultado, mas não armazene segredos nem conteúdo pessoal no histórico de testes.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-usar-ia-no-dia-a-dia-dicas-praticas" className="text-accent">aplicações práticas no cotidiano</Link></li>
@@ -5578,6 +5617,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não. O prompt dá contexto sem alterar os parâmetros; fine-tuning modifica um modelo por treinamento adicional.</p>
         <h3>Posso reutilizar prompts de terceiros?</h3>
         <p>Pode avaliar o texto e retirar segredos, comandos externos e instruções incompatíveis; teste no seu contexto.</p>
+        <p>Crédito da fotografia de referência: Foto: Gugalcrom123 (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Fotografia de equipamento de entrada de texto, não captura do ChatGPT.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://help.openai.com/pt-br/articles/10032626-prompt-engineering-best-practices-for-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI — boas práticas de prompts para ChatGPT</a></li>
@@ -5589,16 +5629,17 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
   },
 
   "melhores-ias-para-programacao-2026": {
-    title: "IA para programação em 2026: Copilot, Cursor e assistentes de código",
+    title: "IA para programação em 2026: Copilot, Grok Build (Cursor) e assistentes de código",
     excerpt: "Compare modalidades de assistência e planos de acesso; avalie com testes, revisão e política do repositório.",
     date: "2026-04-20",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Inteligência Artificial",
+    image: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
     content: (
       <>
         <p className="lead">Uma ferramenta que completa um bloco em segundos não é necessariamente a melhor para corrigir um defeito. Para escolher IA de programação, compare o tipo de assistência que você precisa, os acessos exigidos, a política do repositório e a correção dos resultados. Não use um ranking sem metodologia para decidir uma compra.</p>
         <h2>Compare as modalidades de trabalho</h2>
-        <p>O GitHub Copilot oferece modalidades gratuitas e pagas, com limites e recursos descritos na documentação de planos. O Cursor é um editor com funcionalidades de IA, com plano básico e ofertas pagas cujas condições podem variar. Um chatbot generalista, como o ChatGPT, pode ajudar com explicações e trechos isolados quando você fornece contexto. Não suponha que todos os recursos de agentes, revisão ou modelos estejam disponíveis em toda conta.</p>
+        <p>O GitHub Copilot oferece modalidades gratuitas e pagas, com limites e recursos descritos na documentação de planos. O Grok Build (anteriormente Cursor) oferece assistência de programação em modalidades e ofertas cuja disponibilidade deve ser conferida na documentação vigente. Um chatbot generalista, como o ChatGPT, pode ajudar com explicações e trechos isolados quando você fornece contexto. Não suponha que todos os recursos de agentes, revisão ou modelos estejam disponíveis em toda conta.</p>
         <p>Verifique integração com o ambiente, linguagens e fluxo de revisão vigente. O recurso de completar código tem acesso diferente de um que analisa vários arquivos ou executa um comando. Confirme quais permissões o recurso solicita e como limitar o acesso ao projeto. A assinatura de um editor não equivale a créditos ilimitados de API.</p>
         <h2>Faça um teste com problemas concretos</h2>
         <p>Escolha um repositório de exemplo sem dados privados. Crie uma tarefa de correção com teste reproduzível, outra de documentação e uma terceira de refatoração que deve preservar a saída. Forneça as mesmas restrições a cada ferramenta. Registre mudanças não solicitadas, tempo de revisão, sucesso dos testes e erros de segurança. Se a ferramenta sugere uma biblioteca, confirme que existe, está mantida e que a licença é compatível.</p>
@@ -5607,6 +5648,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Verifique condições de tratamento e retenção do código, controles da organização, política de segredos e sugestões que reproduzam código de terceiros. Evite colar tokens, dados de clientes e configuração de produção. Em ferramentas com execução, teste em branch isolada com permissões mínimas e confirmação de operações destrutivas. Defina revisão obrigatória antes de integrar alterações.</p>
         <h2>Decida pelo custo total</h2>
         <p>Além da assinatura e dos limites do plano, considere horas de análise, correção, suporte e treinamento. Compare com sua rotina manual. Se um assistente ajuda só em documentação ou explicação, mantenha-o nesse escopo; não amplie acesso por conveniência.</p>
+        <h2>Entenda a mudança de produto e o que comparar</h2>
+        <p>Em 30 de novembro de 2026, o anúncio oficial informou que Cursor passa a integrar a marca Grok Build, com aplicativo desktop e terminal. Consulte a documentação do produto atual e a página de planos, não um tutorial antigo com nomes e limites anteriores. Copilot Free oferece acesso limitado, e planos individuais ou organizacionais possuem regras distintas de modelos, recursos e créditos. ChatGPT Free tem limites próprios; não significa API livre. Em todos os casos confirme se o plano contratado inclui a função específica e se há cobrança adicional.</p>
+        <h2>Monte uma prova de código que não depende da marca</h2>
+        <p>Crie um pequeno projeto com uma função que aceita valores vazios indevidamente. Congele um teste que falha antes da correção, uma entrada válida que precisa continuar funcionando e uma regra de não alterar a assinatura pública. Entregue o mesmo problema e o mesmo contexto a cada assistente. Registre se a sugestão corrige a causa, se acrescenta dependência desnecessária e se preserva o caso válido. Leia o diff antes de executar. Use entradas sem segredos e não dê acesso a contas de produção.</p>
+        <h2>Compare autocomplete, chat e agente separadamente</h2>
+        <p>Para completar uma função curta, observe se a ferramenta conhece tipos e convenções locais sem sugerir símbolos inexistentes. Para chat, avalie se explica a causa com linhas de código identificáveis. Para um agente, controle acesso aos arquivos, execução de comandos e aprovação de diffs. O resultado pode justificar uma ferramenta diferente para cada modalidade. Em uma equipe, confirme exigências de administração, privacidade e propriedade intelectual antes de ativar extensões.</p>
+        <h2>Evite comparar créditos como se fossem a mesma unidade</h2>
+        <p>Créditos de uma assinatura, limites de mensagens, solicitações/editor, execução de agentes e preços de API são unidades diferentes. Anote o que é incluído, expira, gera cobrança adicional ou exige uma chave externa. A OpenAI documenta créditos de API condicionais para assinaturas Pro e Business elegíveis, com ativação e limites; isso não altera a cobrança separada nem torna Plus ou Free equivalentes a uma API gratuita. Escolha pelo custo de uma tarefa aceita, incluindo revisão e regressões corrigidas, sem ranking universal.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">como especificar e validar tarefas de código</Link></li>
@@ -5619,12 +5668,15 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não; consulte os limites atuais da modalidade oficial.</p>
         <h3>Posso aceitar automaticamente cada sugestão?</h3>
         <p>Não; revise o diff, execute testes e verifique segurança e licenças.</p>
+        <p>Crédito da fotografia de referência: Foto: Gugalcrom123 (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Teclado como equipamento de edição de código; não demonstra interface ou resultado de IA.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer">GitHub — planos do Copilot</a></li>
-          <li><a href="https://prod.cursor.com/help/account-and-billing/pricing" target="_blank" rel="noopener noreferrer">Cursor — planos e preços</a></li>
           <li><a href="https://help.openai.com/pt-br/articles/9275245-chatgpt-free-tier-faq" target="_blank" rel="noopener noreferrer">OpenAI — perguntas frequentes do ChatGPT Free</a></li>
           <li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST — perfil de risco para IA generativa (AI 600-1)</a></li>
+          <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623/1" target="_blank" rel="noopener noreferrer">Grok Build — anúncio oficial de mudança de marca do Cursor</a></li>
+          <li><a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing" target="_blank" rel="noopener noreferrer">Grok Build — modalidades e preços</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">OpenAI — benefício de créditos API para assinaturas elegíveis</a></li>
         </ul>
       </>
     ),
@@ -5736,7 +5788,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p className="lead">Uma automação não começa com a ligação de todas as contas de uma empresa. Começa com um evento permitido, uma transformação verificável e uma saída que não cause dano se estiver errada. Compare n8n e Make pelo modo de operação e teste um fluxo sem destinatários nem dados reais.</p>
         <h2>Diferenças de hospedagem e cobrança</h2>
         <p>O n8n documenta hospedagem própria e serviço em nuvem. A edição comunitária hospedada pela própria organização possui condições de licença e diferenças de recursos; o custo de hospedagem, segurança, atualizações e suporte continua existindo. Consulte a licença antes de oferecer o produto ou hospedar para terceiros. A nuvem tem planos próprios. O Make oferece planos e limites, incluindo modalidade de entrada gratuita, e documenta como créditos são consumidos. Um módulo ou recurso de IA pode ter regra específica de consumo.</p>
-        <p>Uma ferramenta de automação pode cobrar pela execução do fluxo ou pelos créditos necessários; o fornecedor do modelo de IA pode cobrar separadamente. Leia os limites e as condições de cada conta. Não suponha que a assinatura de um chatbot inclua chamadas de API. Não há tabela de preços neste guia: os valores e regras devem ser conferidos diretamente nos fornecedores.</p>
+        <p>Uma ferramenta de automação pode cobrar pela execução do fluxo ou pelos créditos necessários; o fornecedor do modelo de IA pode cobrar separadamente. Leia os limites e as condições de cada conta. A cobrança de API é distinta da assinatura de chat. Algumas assinaturas Pro ou Business elegíveis da OpenAI oferecem créditos de API mediante ativação e condições; isso não equivale a consumo ilimitado nem se aplica automaticamente a todos os planos. Não há tabela de preços neste guia: os valores e regras devem ser conferidos diretamente nos fornecedores.</p>
         <p>No Make, a documentação distingue créditos fixos e dinâmicos: dependendo do módulo e da conexão, tokens e outros fatores também entram no cálculo. Quando é usada uma conexão própria com provedor externo em plano que a permite, o fornecedor pode cobrar tokens diretamente. No n8n, os planos são medidos por execuções de workflow. Avalie essas unidades separadamente em seu cenário.</p>
         <h2>Fluxo de laboratório sem efeitos externos</h2>
         <p>Modele um formulário fictício com código de registro, assunto e descrição curta. O fluxo de laboratório recebe um exemplo manual, valida campos obrigatórios e normaliza o assunto. Um modelo pode sugerir um rótulo a partir de uma lista fechada. Se a saída não for válida ou faltar informação, marque para revisão humana. Em vez de escrever em CRM ou enviar e-mail, registre apenas o resultado numa execução de teste.</p>
@@ -5774,6 +5826,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://www.make.com/en/pricing" target="_blank" rel="noopener noreferrer">Make — planos</a></li>
           <li><a href="https://help.make.com/credits" target="_blank" rel="noopener noreferrer">Make — funcionamento dos créditos</a></li>
           <li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST — perfil de risco para IA generativa (AI 600-1)</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">OpenAI — benefício de créditos API para assinaturas elegíveis</a></li>
         </ul>
       </>
     ),
@@ -5823,8 +5876,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Machine learning, deep learning e LLM: diferenças com exemplos",
     excerpt: "Entenda a relação entre aprendizado de máquina, redes profundas e modelos de linguagem, sem confundir IA com autonomia.",
     date: "2026-04-20",
-    readTime: "2 min",
+    readTime: "5 min",
     category: "Inteligência Artificial",
+    image: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
     content: (
       <>
         <p className="lead">Se alguém chama um filtro de spam e um chatbot de IA, não significa que os dois funcionam da mesma maneira. IA é um campo amplo; machine learning é uma abordagem dentro desse campo, deep learning usa redes neurais de múltiplas camadas, e LLM descreve uma classe de modelos de linguagem em grande escala que geralmente usa aprendizado profundo.</p>
@@ -5838,6 +5892,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Um aplicativo pode acrescentar busca, documentos, filtros, ferramentas e interface por cima do LLM. Isso não transforma automaticamente o modelo em sistema autônomo ou atualizado. As permissões e a qualidade das fontes são propriedades do fluxo completo.</p>
         <h2>Como escolher em um caso prático</h2>
         <p>Para prever um valor numérico em dados tabulares, compare um modelo estatístico simples com alternativas; não comece necessariamente por LLM. Para entender mensagens em linguagem natural, avalie se classificação convencional basta. Se precisa de geração aberta, teste um LLM com exemplos e revisão. Documente precisão, tipos de erro, privacidade e custo.</p>
+        <h2>Treinamento, inferência e contexto não são sinônimos</h2>
+        <p>Imagine uma planilha com valores e um rótulo de resultado. Durante treinamento, um algoritmo ajusta parâmetros para melhorar uma medida de erro; durante inferência, usa esses parâmetros para produzir uma saída diante de novas entradas. O contexto de uma conversa pode mudar a resposta de um LLM sem alterar os parâmetros do modelo. Uma aplicação pode armazenar histórico por outra camada, mas isso não confirma aprendizado automático. Em modelos de linguagem, tokens são unidades de representação; não equivalem necessariamente a palavras inteiras.</p>
+        <h2>Compare três tarefas com critérios diferentes</h2>
+        <p>Para prever se uma entrega fictícia está atrasada, uma classificação supervisionada com dados tabulares pode produzir probabilidade ou rótulo. Para identificar objetos numa imagem, redes profundas podem aprender características relevantes a partir de exemplos. Para escrever uma explicação de uma política, um LLM pode gerar linguagem nova, mas o texto deve ser verificado contra a política. Para cada tarefa, defina um erro aceitável: erro de classificação, falso positivo de imagem ou afirmação sem suporte. O tamanho do modelo sozinho não decide qual abordagem é melhor.</p>
+        <h2>O que significa generalizar</h2>
+        <p>Se o treinamento contém apenas exemplos de dias úteis e o teste tem operações de fim de semana, a distribuição mudou. Um bom resultado nos exemplos de treinamento não prova desempenho nesse cenário. Compare conjuntos independentes e registre as lacunas. Overfitting significa ajustar demais padrões específicos da amostra, prejudicando a capacidade de lidar com novos exemplos. Na prática, combine dados representativos e métricas que expressem o risco real, em vez de depender apenas de acurácia média.</p>
+        <h2>A arquitetura não é o produto final</h2>
+        <p>O trabalho original sobre Transformer descreve uma arquitetura baseada em atenção para lidar com relações entre posições de uma sequência. A geração de texto é apenas uma função; busca de documentos, ferramentas, controle de acesso e revisão fazem parte de sistemas que podem utilizar um LLM. Se a resposta precisa de fato atualizado, teste a fonte e a relevância dos trechos recuperados. Se precisa executar uma ação, valide permissões e regras fora da geração. O guia histórico descreve a cronologia; este guia explica as categorias e como escolher a técnica.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/inteligencia-artificial-evolucao-historia" className="text-accent">contexto histórico</Link></li>
@@ -5850,6 +5912,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não; sistemas baseados em regras podem funcionar sem aprendizado de máquina.</p>
         <h3>LLM é um banco de dados?</h3>
         <p>Não. É um modelo parametrizado; recuperação de documentos é uma camada adicional quando implementada.</p>
+        <p>Crédito da fotografia de referência: Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 3.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra infraestrutura computacional, não arquitetura ou modelo treinado.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener noreferrer">Google — curso de machine learning: grandes modelos de linguagem</a></li>
@@ -6371,6 +6434,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h3>SMS é inútil como segundo fator?</h3>
         <p>Não. Quando é a única opção, acrescenta uma barreira em relação à senha isolada. Porém, depende da segurança da linha e não é resistente a phishing; migre para um método mais forte quando o serviço permitir.</p>
 
+        <p>Se já perdeu acesso à Conta Google, em vez de apenas configurar MFA, siga <Link to="/blog/como-recuperar-conta-google-bloqueada" className="text-accent">recuperação oficial da conta</Link>.</p>
         <EditorialReferences slug="como-configurar-2fa-em-tudo" />
       </>
     ),
@@ -6987,6 +7051,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Como testar se o backup funciona de verdade</h2>
         <p>Backup que nunca foi testado é só uma esperança. Uma vez por mês, escolha três fotos aleatórias de meses diferentes e abra cada uma diretamente no HD externo ou na nuvem, sem passar pela pasta original. Confira se abrem em tamanho cheio e não apenas como miniatura. Verifique também a data da cópia mais recente: se ela tem semanas, a sincronização parou em algum momento e ninguém percebeu.</p>
         <p>Guarde o HD externo desconectado quando não estiver copiando. Assim, um vírus que criptografe o computador não alcança a cópia.</p>
+        <p>Para fotos sincronizadas de smartphone, confira conta, espaço e exclusão em <Link to="/blog/como-usar-google-fotos-iniciantes" className="text-accent">guia do Google Fotos</Link>.</p>
         <EditorialReferences slug="como-fazer-backup-fotos-windows-iniciantes" />
       </>
     ),
@@ -7764,6 +7829,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Evite aplicativos de "limpeza" e "acelerador" baixados fora da Play Store ou que pedem permissões excessivas, como acesso a mensagens ou ao administrador do dispositivo. Eles costumam exibir anúncios, rodar em segundo plano e deixar o celular mais lento, o contrário do prometido. O próprio sistema já tem a ferramenta "Liberar espaço" em Configurações → Armazenamento.</p>
         <h2>Quando a lentidão não é de software</h2>
         <p>Se o aparelho continua lento mesmo depois da restauração de fábrica, o gargalo provavelmente é físico: memória interna quase no fim da vida útil, bateria degradada que faz o sistema reduzir o desempenho ou pouca memória RAM para as versões atuais dos aplicativos. Nesses casos, a decisão passa a ser comparar o custo de um reparo com o de um aparelho novo, e não insistir em mais limpezas.</p>
+        <p>Se a queixa é autonomia e não lentidão, use <Link to="/blog/como-economizar-bateria-celular" className="text-accent">diagnóstico de consumo de bateria</Link>.</p>
         <EditorialReferences slug="como-deixar-celular-android-mais-rapido" />
 
       </>
@@ -7773,7 +7839,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como economizar bateria do celular: descubra o que consome energia",
     excerpt: "Identifique consumo de tela, aplicativos e sinal no Android e iPhone; diferencie ajuste de software de um problema físico de bateria.",
     date: "2026-04-29",
-    readTime: "2 min",
+    readTime: "4 min",
     category: "Tutoriais Domésticos",
     content: (
       <>
@@ -7786,6 +7852,16 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Carregamento e sinais de falha</h2>
         <p>Evite calor intenso e acessórios danificados. Use carregador e cabo compatíveis conforme o fabricante. Se a bateria está inchada, há cheiro incomum, fumaça, vazamento ou aquecimento anormal, interrompa carregamento e uso quando for seguro, não pressione, perfure nem tente abrir o aparelho. Procure assistência qualificada. Uma porcentagem que cai abruptamente ou desligamento inesperado merece investigação, não aplicativos que prometem reparar bateria.</p>
         <p>Faça uma mudança por vez e compare outro período parecido de uso. Se desabilitar um recurso de que precisa para continuar conectado, reverta. Não existe ajuste que garanta duração em horas a todos os modelos.</p>
+        <h2>Compare dois períodos parecidos</h2>
+        <p>Anote o horário de início, porcentagem, principais atividades e qualidade de sinal num dia normal. Em outro período de uso parecido, mude apenas um ajuste, como o tempo de tela acesa. Não compare uma manhã usando navegação e câmera com outra em que o telefone ficou parado. Observe o consumo em relação ao tempo de uso e procure atividade incomum em segundo plano. A porcentagem por aplicativo representa uma parcela do consumo observado, não a duração restante garantida nem um diagnóstico de defeito.</p>
+        <h2>Diferencie sinal, sincronização e tela</h2>
+        <p>Se o consumo cresce em locais com cobertura fraca, teste o Wi-Fi confiável disponível e compare uso de rede. Se subiu depois de atualizar o sistema, pode haver atividades de configuração em segundo plano; confira se terminam. Tela ligada com brilho alto, câmera, jogos e navegação podem exigir energia mesmo em um telefone saudável. Se um programa desconhecido aparece com atividade grande sem uso, revise procedência e permissões. Não desligue uma função de segurança, chamada ou geolocalização essencial só para reduzir consumo.</p>
+        <h2>Android e iPhone: use opções da versão instalada</h2>
+        <p>Nas configurações de bateria do Android, verifique quais apps consomem energia e quais modos de economia ou controle de segundo plano são oferecidos. No iPhone, consulte Ajustes de Bateria e a informação disponível sobre atividade, capacidade e condição física conforme modelo. A Apple explica como a atividade em segundo plano e tarefas após atualização podem afetar a autonomia; modos de economia reduzem funções e podem adiar sincronização. A nomenclatura depende da versão. Teste se mensagens e serviços essenciais continuam funcionando e reverta restrições incompatíveis.</p>
+        <h2>Saiba quando parar de procurar ajuste</h2>
+        <p>Se o aparelho desliga com carga aparente, não consegue carregar com acessórios compatíveis ou aquece anormalmente sem uma tarefa intensa, registre o comportamento sem forçar um teste de descarga. Bateria envelhecida e falhas de carregamento são diferentes de consumo alto por aplicativo. Não tente calibrar por ciclos forçados, aquecer, congelar ou abrir o telefone. Antes de avaliação técnica, preserve dados por meios normais se o uso for seguro; se houver inchaço, fumaça, odor ou calor perigoso, priorize segurança e interrompa o uso.</p>
+        <h2>O que testar se a autonomia cai durante a noite</h2>
+        <p>Compare a atividade em repouso com a atividade em uso. Se houver um aplicativo sincronizando fotos, atualização em curso ou sinal instável, confira se o consumo melhora após a conclusão ou em rede confiável. Se continuar alto mesmo em repouso, registre quais apps permaneceram ativos, sem instalar um medidor desconhecido. Esse registro ajuda a diferenciar consumo anormal de degradação física.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">backup antes de assistência ou substituição</Link></li>
@@ -7801,7 +7877,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/android/answer/7664692?hl=pt-br" target="_blank" rel="noopener noreferrer">Google — ampliar a duração da bateria Android</a></li>
-          <li><a href="https://support.apple.com/en-gb/101604" target="_blank" rel="noopener noreferrer">Apple — modo de pouca energia</a></li>
+          <li><a href="https://support.apple.com/en-euro/120745" target="_blank" rel="noopener noreferrer">Apple — diagnóstico de consumo de bateria</a></li>
         </ul>
       </>
     ),
@@ -7944,8 +8020,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Google Fotos para iniciantes: backup, pastas, espaço e exclusão segura",
     excerpt: "Aprenda a conferir a conta e o status do backup e entenda a diferença entre liberar espaço local e excluir da biblioteca.",
     date: "2026-04-29",
-    readTime: "2 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
     content: (
       <>
         <p className="lead">Google Fotos é uma biblioteca de fotos e vídeos com recursos de backup quando configurados. A tela pode exibir tanto conteúdo que está no aparelho como conteúdo da conta; por isso, ver uma imagem no aplicativo não basta para concluir que foi salva na nuvem. Antes de excluir arquivos, descubra onde eles estão.</p>
@@ -7959,6 +8036,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Caso exclua por engano, consulte a lixeira e o procedimento oficial de restauração; existem condições e prazos, e após exclusão definitiva a recuperação não é garantida. Não esvazie a lixeira para economizar espaço sem conferir o conteúdo.</p>
         <h2>Compartilhamento e dados pessoais</h2>
         <p>Álbuns compartilhados e links podem expor imagens, localização e informações de pessoas. Revise participantes, permissões e finalidade; remova acesso quando não for necessário. Não envie fotos de documento ou comprovante a terceiros apenas para confirmar backup. Mantenha uma cópia adicional de fotos insubstituíveis em destino protegido e teste a leitura.</p>
+        <h2>Entenda os dois tipos de espaço</h2>
+        <p>O armazenamento da Conta Google é partilhado por Google Fotos, Gmail e Drive; o espaço físico do telefone é separado. Uma mensagem de conta cheia pode impedir novos backups, mesmo que o aparelho tenha memória livre. Uma mensagem de aparelho cheio pode ocorrer apesar de a conta ter espaço na nuvem. Consulte a conta correta e a tela de gerenciamento para descobrir qual limite está sendo atingido. Não apague e-mails, arquivos ou imagens como tentativa sem entender o destino da exclusão.</p>
+        <h2>Faça a primeira conferência com itens conhecidos</h2>
+        <p>Abra uma foto recente e outra de uma pasta diferente, veja os detalhes de backup e procure ambas na versão web com a mesma conta. Faça o mesmo para um vídeo; reproduza parte dele, não apenas observe a miniatura. Se o item existir apenas no telefone, confira se a pasta foi selecionada para backup e se há espaço e conexão. Pastas de mensagens e capturas podem precisar ser habilitadas separadamente. Para arquivo que não pertence à biblioteca de mídia, use um método apropriado de backup.</p>
+        <h2>Compare três ações antes de tocar no botão</h2>
+        <p>Arquivar retira itens da visão principal sem significar exclusão. Liberar espaço no dispositivo remove cópias locais que o Google Fotos identifica como armazenadas em backup; antes de usar, confirme você mesmo os itens essenciais e considere o acesso offline. Excluir da biblioteca pode retirar o item dos aparelhos sincronizados e de álbuns compartilhados. Os prazos da lixeira variam conforme o status do item e a política vigente, por isso consulte a ajuda oficial e não esvazie a lixeira. Para recuperar um item, verifique a lixeira na conta correta.</p>
+        <h2>Faça uma cópia independente do que é insubstituível</h2>
+        <p>Escolha um conjunto pequeno de arquivos importantes, exporte para um computador ou unidade de armazenamento autorizada e abra os arquivos copiados. Essa cópia ajuda quando a conta fica inacessível, a exclusão se propaga ou a rede está indisponível. Proteja o acesso ao destino e evite guardar a única cópia no aparelho a ser vendido. Esse procedimento não deve ser usado automaticamente para toda informação de terceiros. O guia Android trata de backup do dispositivo completo; aqui o foco é exclusivamente a biblioteca de fotos e vídeos.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">backup de outras categorias</Link></li>
@@ -7971,11 +8056,13 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Depende do aplicativo e ação. Confira a documentação e teste com uma imagem sem valor.</p>
         <h3>Posso recuperar foto excluída definitivamente?</h3>
         <p>Não conte com isso. Consulte a lixeira e backups autorizados.</p>
+        <p>Crédito da fotografia de referência: Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra destino externo de cópia independente, não a interface do Google Fotos.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&amp;hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — backup no Google Fotos</a></li>
           <li><a href="https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid&amp;hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — excluir ou restaurar fotos e vídeos</a></li>
           <li><a href="https://support.google.com/android/answer/2819582?hl=pt-br" target="_blank" rel="noopener noreferrer">Google — backup e restauração Android</a></li>
+          <li><a href="https://support.google.com/photos/answer/6128843?hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — liberar espaço no dispositivo</a></li>
         </ul>
       </>
     ),
@@ -7984,7 +8071,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como instalar aplicativos no celular com segurança",
     excerpt: "Verifique desenvolvedor, loja, permissões, atualização e sinais de fraude; mantenha as proteções do Android e do iPhone.",
     date: "2026-04-29",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
     content: (
       <>
@@ -7999,6 +8086,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Atualize pela origem oficial. Se aparecerem mensagens para instalar pacote extra, informar senha da conta ou permitir acesso remoto, pare e confirme com fonte oficial independente. Se suspeitar de fraude, preserve evidência sem divulgar dados pessoais, interrompa transações e remova o app suspeito conforme orientação do sistema. Use outro dispositivo confiável para revisar acessos de contas e falar com os provedores pertinentes. Não instale um suposto antivírus por link de alerta.</p>
         <h2>Controle compras e crianças</h2>
         <p>Revise permissões de compra e autenticação das lojas, especialmente em dispositivos usados por menores. Use contas e supervisão autorizadas; não compartilhe senha de adulto com crianças para facilitar instalações. Revise periodicamente apps antigos e revogue acessos que não precisa.</p>
+        <h2>Verifique a página do fornecedor, não apenas o ícone</h2>
+        <p>Exemplo: chega uma mensagem dizendo que o banco mudou o aplicativo. Não instale pelo link. Abra o aplicativo que já conhece ou procure o site oficial do banco por um endereço confiável e compare o publicador indicado na loja. Desconfie de nomes semelhantes, urgência artificial e pedidos para baixar um arquivo adicional. Não confunda quantidade de downloads ou nota alta com licença, procedência ou segurança. Uma instalação legítima não justifica fornecer código de autenticação a quem enviou a mensagem.</p>
+        <h2>O que mudou no iPhone no Brasil</h2>
+        <p>A Apple informa que a distribuição alternativa está disponível no Brasil, Japão e União Europeia, com regras específicas de região e tipo de distribuição. No Brasil, a Conta Apple precisa estar configurada para o país e o usuário estar fisicamente no país para opções elegíveis de lojas alternativas no iPhone. Isso não torna qualquer arquivo ou link de instalação legítimo. A notarização não equivale a todos os controles da App Store. Confira suporte, compras, reembolsos e supervisão: alguns recursos de compra familiar não cobrem transações externas. Se não precisa dessa modalidade, mantenha a App Store como fonte preferencial e as restrições apropriadas.</p>
+        <h2>Teste a permissão antes de conceder acesso permanente</h2>
+        <p>Instale apenas o programa necessário. Ao usar uma função que pede câmera, localização ou microfone, verifique se a função depende daquele dado e escolha acesso limitado quando disponível. Se um app de cupom exige leitura de notificações, acesso de acessibilidade e permissão para instalar outros programas, não conceda automaticamente; procure explicação do fornecedor e outra opção. Depois de um teste, reveja acessos no painel de privacidade do sistema. Não dê autorização de gerenciamento do dispositivo a aplicativos que não pertencem à sua organização.</p>
+        <h2>Se você já instalou um programa suspeito</h2>
+        <p>Interrompa transações, preserve a mensagem e o nome do app sem compartilhar dados pessoais. Use as opções oficiais do sistema para verificar o app e revogar permissões ou remover o programa. Se houver suspeita de conta comprometida, revise a conta em outro dispositivo confiável, pelos canais do fornecedor. Se ocorreu pagamento, procure a instituição financeira por contato conhecido. Não tente solucionar instalando outra ferramenta recebida por mensagem. Atualização, permissões e procedência são verificações distintas; não há app capaz de garantir proteção absoluta.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-bloquear-acesso-internet-criancas" className="text-accent">supervisão familiar e instalação aprovada</Link></li>
@@ -8018,6 +8113,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
           <li><a href="https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf" target="_blank" rel="noopener noreferrer">CERT.br — fascículo sobre privacidade</a></li>
           <li><a href="https://support.apple.com/en-us/102590" target="_blank" rel="noopener noreferrer">Apple — baixar aplicativos no iPhone ou iPad</a></li>
           <li><a href="https://support.apple.com/en-asia/guide/iphone/iph6e7d349d1/ios" target="_blank" rel="noopener noreferrer">Apple — controlar o compartilhamento de informações no iPhone</a></li>
+          <li><a href="https://support.apple.com/pt-br/118110" target="_blank" rel="noopener noreferrer">Apple — distribuição alternativa de apps</a></li>
         </ul>
       </>
     ),
@@ -8026,8 +8122,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Como transferir dados para um celular novo e conferir a migração",
     excerpt: "Planeje a mudança entre aparelhos, escolha o método oficial e valide contas, fotos, mensagens e autenticação antes de apagar o antigo.",
     date: "2026-04-29",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
     content: (
       <>
         <p className="lead">O momento mais importante da troca de celular é depois de a tela do novo mostrar que a configuração terminou. Parte dos arquivos e aplicativos pode exigir restauração separada; uma conta de banco ou autenticador pode precisar de novo vínculo. Não entregue nem redefina o antigo antes de comprovar o acesso aos itens essenciais.</p>
@@ -8035,12 +8132,20 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Carregue os dois aparelhos, confira espaço disponível, conexão confiável e versões do sistema. Faça inventário de fotos, contatos, mensagens, arquivos, aplicativos de trabalho, banco e segundo fator. Confirme conta, senha e recuperação por meios autorizados. Faça um backup antes da transferência, inclusive de arquivos e apps que não entram na cópia padrão. Se o equipamento é da empresa, peça orientação do administrador.</p>
         <h2>Escolha o método conforme a origem e o destino</h2>
         <p>Ao configurar Android novo, siga a opção de copiar apps e dados indicada pelo assistente. Pode haver transferência por cabo ou sem fio conforme modelos e versões. Use o método oficial e confira as categorias selecionadas; não espere que toda informação ou aplicativo seja copiado. Para iPhone novo a partir de outro iPhone, consulte o Início Rápido da Apple e os requisitos de sistema e conexão.</p>
-        <p>Se trocar de plataforma, consulte o procedimento oficial de migração específico da origem e do destino antes de iniciar. Formatos, apps comprados, contas e histórico de alguns serviços podem não ser transferíveis. Uma restauração de Android mais novo em versão anterior pode ter limitações. Não compartilhe senha, código do segundo fator ou token com quem oferece migração por mensagem.</p>
+        <p>Se trocar de plataforma, consulte o procedimento oficial de migração específico da origem e do destino antes de iniciar. Formatos, apps comprados, contas e histórico de alguns serviços podem não ser transferíveis. A Google informa que não é possível restaurar um backup de versão posterior do Android em uma versão anterior. Não compartilhe senha, código do segundo fator ou token com quem oferece migração por mensagem.</p>
         <h2>Verificação de aceitação</h2>
         <p>No novo telefone, confira contatos recentes, fotos e vídeos de datas distintas, documentos que estavam em Downloads e arquivos offline. Abra os apps necessários em redes confiáveis e confirme se mensagens e preferências esperadas estão presentes. Siga instruções oficiais para apps de banco, autenticação e trabalho. Teste acesso normal e recuperação autorizada sem remover o dispositivo antigo precipitadamente.</p>
         <p>Seu número pode depender de cartão SIM ou perfil eSIM e da operadora; dados de conta não movem automaticamente a linha. Confirme chamadas, recepção de códigos legítimos e acesso aos serviços que usam o número. Em caso de falha, registre qual categoria e qual app ficaram faltando; não repita reset como primeira medida.</p>
         <h2>Só então prepare o descarte ou venda</h2>
         <p>Conserve o antigo até resolver pendências. Antes de repassar, siga os passos oficiais de remoção das contas e redefinição para o modelo, assegurando que a cópia e seus métodos de acesso estão válidos. Não contorne bloqueios de ativação ou proteções de fábrica. Remova cartões e trate arquivos privados de forma apropriada.</p>
+        <h2>Escolha um caminho antes de ligar o novo pela primeira vez</h2>
+        <p>Em Android para Android, reserve tempo durante a configuração inicial, porque a opção de copiar pode não estar disponível mais tarde. A documentação Google explica o uso de internet, conexão por cabo ou sem fio; confira compatibilidade e adaptador. Em iPhone para iPhone, o Início Rápido exige dispositivos próximos e condições de rede e sistema indicadas pela Apple. Você pode transferir diretamente ou usar a configuração por iCloud conforme as opções disponíveis. A cópia direta ocupa os dois aparelhos até terminar; downloads em segundo plano precisam ser conferidos.</p>
+        <h2>Prepare a mudança entre sistemas</h2>
+        <p>Se a origem e o destino usam sistemas diferentes, siga o assistente oficial especificamente previsto pelo fabricante, não um aplicativo desconhecido que promete clonar tudo. Compare quais categorias podem ser copiadas, o momento de ativar o assistente e quanto espaço está disponível. Aplicativos adquiridos, dados protegidos por conta, senhas e histórico de serviços não têm portabilidade garantida. Antes de prosseguir, confirme as credenciais e opções de recuperação no aparelho de origem. Não aceite pedido para remover bloqueio de segurança em página de terceiro.</p>
+        <h2>Monte a lista de aceitação</h2>
+        <p>Confira um contato criado recentemente; uma foto antiga e outra recente; um vídeo inteiro; um documento baixado que não estava na nuvem; mensagens e anexos que devem permanecer; acesso à conta de e-mail e aos métodos de autenticação. Confirme que a linha está ativa e que o aparelho recebe ligações; trate SIM ou eSIM pelos canais da operadora. Marque cada teste como confirmado, pendente ou não aplicável. Se a linha ou um app ainda não funciona, não apague o antigo. Se uma foto aparece como miniatura, abra o arquivo para conferir se é acessível.</p>
+        <h2>Se a cópia parou ou ficou incompleta</h2>
+        <p>Anote em que etapa parou e quanto espaço existe. Preserve o aparelho antigo e o backup. Copie documentos locais importantes para computador ou unidade externa autorizada e abra a cópia antes de repetir o assistente. Confira rede, energia e atualizações exigidas no guia do fabricante. Se o destino já está em uso, não o redefina para repetir uma transferência antes de salvar os novos arquivos que surgiram nele. Compare a categoria ausente com a documentação do sistema e do aplicativo. O guia de backup contínuo trata da rotina de proteção; este trata especificamente do evento de troca e da aceitação dos dados.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">prepare backup antes de migrar</Link></li>
@@ -8054,6 +8159,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não presuma; siga o processo específico do serviço e teste.</p>
         <h3>Posso resetar o antigo quando aparecer 100%?</h3>
         <p>Aguarde a conferência de dados, contas e autenticação; 100% de uma etapa não prova migração integral.</p>
+        <p>Crédito da fotografia de referência: Foto: Augkun-ane (Wikimedia Commons), CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra cópia de segurança independente para computador, não o assistente de migração do celular.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/android/answer/13761358?hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — copiar apps e dados para novo Android</a></li>
@@ -8108,8 +8214,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
     title: "Conta Google bloqueada: recuperação oficial e proteção contra golpes",
     excerpt: "Identifique o tipo de problema de login, use a recuperação oficial e saiba quando procurar o administrador da conta.",
     date: "2026-04-29",
-    readTime: "3 min",
+    readTime: "5 min",
     category: "Tutoriais Domésticos",
+    image: "/blog/windows-11-lento-como-resolver.jpg",
     content: (
       <>
         <p className="lead">Perder acesso ao Gmail não autoriza remover proteções de um aparelho. A Conta Google pode estar inacessível por senha esquecida, perda do segundo fator, suspeita de invasão, desativação ou política de uma organização. O procedimento correto depende da mensagem e de quem administra a conta. A recuperação só deve ser feita pelo titular ou responsável autorizado.</p>
@@ -8123,6 +8230,14 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Troque senha comprometida por uma senha única, revise dispositivos, aplicativos de terceiros e opções de recuperação. Configure segundo fator e mantenha métodos alternativos protegidos. Confirme acesso aos serviços dependentes, inclusive backup e fotos. Caso outros perfis reutilizem a mesma senha, proteja-os pelas vias oficiais.</p>
         <h2>Quando o processo não confirma identidade</h2>
         <p>Siga as instruções oficiais e tente novamente de acordo com as opções permitidas. Se não for possível comprovar titularidade, o acesso pode não ser recuperável. Não redefina aparelho, não explore brechas e não pague terceiros por garantia de desbloqueio; isso pode causar perda de dados ou fraude.</p>
+        <h2>Decida pela mensagem, não pelo nome do serviço</h2>
+        <p>Senha esquecida ou endereço desconhecido: comece pelo procedimento oficial de recuperação de Conta Google. Senha aceita mas um segundo fator não chega: observe apenas as alternativas autorizadas que aparecem na tela. Conta de escola ou empresa: procure o administrador, pois o procedimento público pode não se aplicar. Aviso de conta desativada: siga o recurso de contestação mostrado pelo serviço, se houver. O caminho de recuperação de uma Conta Google não remove a proteção de ativação de um aparelho; titularidade e desbloqueio de dispositivo não são equivalentes.</p>
+        <h2>Organize as informações sem expor credenciais</h2>
+        <p>Separe endereço de e-mail, telefone ou e-mail de recuperação pertencente a você, dispositivo e navegador habitualmente usados. A Google aconselha responder às perguntas apresentadas da melhor forma possível, com atenção a maiúsculas e minúsculas e senhas anteriores que você lembre. Acesse somente a página oficial de recuperação; não envie senhas nem códigos a ninguém que diga representar a Google. Se tiver alterado recuperação recentemente, confira a orientação apresentada ao titular, sem presumir prazo fixo. Não contrate intermediário que promete resultado.</p>
+        <h2>Quando ainda existe uma sessão válida</h2>
+        <p>Não faça logout, formatação ou reset só para experimentar. A partir de um dispositivo confiável, verifique as opções de segurança da conta autorizada, sessões desconhecidas e métodos de recuperação. Se alterou a senha por comprometimento, confira a possibilidade de rever acessos de terceiros e de dispositivos. Teste o login por outro meio oficial antes de remover o dispositivo antigo, evitando ficar sem acesso. O objetivo é restabelecer a titularidade; a configuração preventiva de MFA e códigos alternativos tem roteiro próprio no guia de dois fatores.</p>
+        <h2>Depois da recuperação, confira dados e dependências</h2>
+        <p>Teste acesso ao Gmail e serviços de uso habitual sem excluir conteúdo. Se guardava fotos na conta, confira a biblioteca e o backup; se possuía login de outros serviços dependentes daquele endereço, revise as opções de recuperação diretamente nesses serviços. Registre a situação e o que falta verificar, não o segredo de acesso. Se a Google não confirmar titularidade, respeite a decisão do processo e siga opções oficiais de ajuda aplicáveis. Não existe procedimento técnico legítimo que garanta recuperação de qualquer conta.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
           <li><Link to="/blog/como-fazer-backup-celular-android" className="text-accent">confira a conta e o backup</Link></li>
@@ -8136,6 +8251,7 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Somente com autorização adequada e pelos meios oficiais do titular ou administrador.</p>
         <h3>Redefinir o celular remove o bloqueio Google?</h3>
         <p>Não trate reset como recuperação; pode perder dados e exigir verificação de propriedade.</p>
+        <p>Crédito da fotografia de referência: Foto: Laurabatanero (Wikimedia Commons), CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Working_on_my_laptop.jpg" target="_blank" rel="noopener noreferrer">Fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 4.0</a>. Recorte e redimensionamento editorial sob a mesma licença. Ilustra uso de computador familiar para recuperação oficial; não demonstra desbloqueio.</p>
         <h2>Referências oficiais</h2>
         <ul>
           <li><a href="https://support.google.com/accounts/answer/7682439?hl=pt-BR" target="_blank" rel="noopener noreferrer">Google — recuperar Conta Google ou Gmail</a></li>
@@ -12564,6 +12680,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o computador antigo não ligar mais, quando houver erro de leitura em arquivos importantes ou quando a migração envolver sistemas de trabalho, e-mails locais e vários equipamentos. A tentativa em disco com falha está descrita em <Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">recuperação de dados em HD com defeito</Link> e o serviço em <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>. Para ambiente com equipe, o desdobramento é <Link to="/servicos/backup-para-empresas" className="text-accent">backup para empresas</Link>.</p>
+        <p>Para a mudança de smartphone, o procedimento de conferência está em <Link to="/blog/como-transferir-dados-celular-novo" className="text-accent">transferência de dados de celular</Link>.</p>
       </>
     ),
   },
