@@ -20,14 +20,15 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Formatação do gate histórico
         run: |
-          npx --no-install prettier --write scripts/check-editorial-wave-3o.mjs
-          echo "FORMAT-BEGIN scripts/check-editorial-wave-3o.mjs"
-          base64 -w 1200 scripts/check-editorial-wave-3o.mjs
+          npx --no-install prettier --write scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs
+          echo "FORMAT-BEGIN scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs"
+          base64 -w 1200 scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs
           echo "FORMAT-END"
-          npx --no-install prettier --check scripts/check-editorial-wave-3o.mjs scripts/__tests__/fila-zero-r7-editorial.test.mjs
-      - name: Testes de qualificação F2
-        run: npx vitest run --project unit scripts/__tests__/fila-zero-r7-editorial.test.mjs
+          npx --no-install prettier --check scripts/check-editorial-wave-3o.mjs scripts/__tests__/fila-zero-r7-editorial.test.mjs scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs
+      - name: Testes de qualificação F2 e F5
+        run: npx vitest run --project scripts scripts/__tests__/fila-zero-r7-editorial.test.mjs scripts/__tests__/fila-zero-r7-f5-editorial.test.mjs
       - name: Governança, revisão, licenças e canibalização
+        if: always() && !cancelled()
         run: |
           result=0
           for gate in check:editorial-governance check:editorial-technical-review check:editorial-assets check:editorial-cannibalization check:editorial-wave-3o; do
