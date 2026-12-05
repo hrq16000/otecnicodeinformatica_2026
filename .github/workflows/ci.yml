@@ -58,7 +58,7 @@ jobs:
       - name: Testes de nó puro dos utilitários de borda
         run: npm run test:node-scripts
       - name: Testes fail-closed da recuperação do Worker
-        run: node --test scripts/cloudflare-worker-release.test.mjs scripts/run-ci-gates.test.mjs
+        run: node --test scripts/cloudflare-worker-release.test.mjs scripts/run-ci-gates.test.mjs scripts/ssr-bootstrap-r7.test.mjs
       - name: Inventário de testes (artefato)
         if: always()
         uses: actions/upload-artifact@v4
@@ -122,6 +122,7 @@ jobs:
       # A governança editorial dentro de verify exige dist/ e sitemap gerados;
       # construir primeiro mantém os gates editoriais bloqueantes.
       - name: Build
+        id: build_artifact
         run: npm run build
         env:
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN || vars.VITE_SENTRY_DSN }}
@@ -148,6 +149,7 @@ jobs:
           if-no-files-found: error
       # Gates de SEO com resumo anexado ao build (bloqueantes).
       - name: Gates de SEO (auditoria, descoberta, sitemap, robots)
+        if: ${{ !cancelled() && steps.build_artifact.outcome == 'success' }}
         run: |
           set -o pipefail
           {
@@ -167,15 +169,13 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit $status
 
-      # Gates que dependem de servidor local e por isso ficam fora do orquestrador.
-      - name: Interlinking local gate (mãe ⇄ bairros/cidades)
-        run: node scripts/with-ssr-server.mjs npm run check:local-interlinking
-      - name: Gate de saúde de indexação (rotas + aliases)
-        run: |
-          npm run preview -- --port 4321 &
-          npx wait-on http-get://127.0.0.1:4321/ --timeout 90000
-          node scripts/check-index-health.mjs --base=http://127.0.0.1:4321 --strict
+      # Same compiled SSR for both local gates; report every failure without
+      # hiding any result behind the independent remote security gate.
+      - name: Interlinking local e saúde de indexação (SSR compilado)
+        if: ${{ !cancelled() && steps.build_artifact.outcome == 'success' }}
+        run: node scripts/with-ssr-server.mjs --preview bash scripts/run-postbuild-local-gates.sh
       - name: Relatório HTML de auditoria local
+        if: ${{ !cancelled() && steps.build_artifact.outcome == 'success' }}
         run: npm run report:local-audit
 
       - name: Upload relatórios dos comandos oficiais

@@ -488,12 +488,21 @@ function persistClickEvent(eventType: string, location: string, ctx: { modalidad
     if (value === null) safeRow[key] = null;
   }
   // Fire-and-forget; nunca bloqueia o clique.
-  void supabase.from("click_events").insert(safeRow as never).then(({ error }) => {
-    if (error && (window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
+  const onFailure = () => {
+    if ((window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
       // eslint-disable-next-line no-console
       console.debug("[click_events] insert failed");
     }
-  });
+  };
+  try {
+    void supabase.from("click_events").insert(safeRow as never).then(({ error }) => {
+      if (error) onFailure();
+    }, onFailure);
+  } catch {
+    // SDK configuration/initialization may be unavailable. Telemetry remains
+    // best-effort; never interrupt the local funnel or report a false insert.
+    onFailure();
+  }
 }
 
 /**

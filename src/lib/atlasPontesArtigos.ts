@@ -21,6 +21,83 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "como-configurar-backup-automatizado": {
+    temaId: "dados-backup",
+    porQue: "Planeje cópias automáticas separadas, configure o Histórico de Arquivos ou o OneDrive conforme o objetivo e confira se consegue restaurar versões.",
+    proximoPasso: { rotulo: "Teste de restauração de backup", to: "/blog/como-testar-restauracao-de-backup", contexto: "Verifique se as cópias permitem restaurar os arquivos." },
+  },
+  "como-fazer-manutencao-impressora": {
+    "temaId": "manutencao-preventiva",
+    "porQue": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios.",
+    "proximoPasso": {
+      "rotulo": "Instalação da impressora no Windows",
+      "to": "/blog/como-instalar-impressora-windows-passo-a-passo",
+      "contexto": "Qualidade de impressão, papel e manutenção física permitida pelo fabricante; configuração e fila têm owners próprios."
+    }
+  },
+  "como-fazer-overclock-cpu-com-seguranca": {
+    "temaId": "hardware-upgrades",
+    "porQue": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo.",
+    "proximoPasso": {
+      "rotulo": "Temperatura e sinais de limite",
+      "to": "/blog/como-monitorar-temperatura-do-computador",
+      "contexto": "Decisão sobre alteração fora do funcionamento padrão e limites de garantia e estabilidade; temperatura sozinha ou montagem gamer não são o mesmo objetivo."
+    }
+  },
+  "como-instalar-windows-11-pc-antigo": {
+    "temaId": "windows-inicializacao",
+    "porQue": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada.",
+    "proximoPasso": {
+      "rotulo": "Windows 11: avaliar a migração",
+      "to": "/blog/windows-11-vale-a-pena-atualizar",
+      "contexto": "A leitura identifica o requisito que bloqueia um PC específico; o guia de migração decide se vale atualizar, e o de instalação limpa assume compatibilidade já confirmada."
+    }
+  },
+  "como-montar-pc-do-zero-guia-completo": {
+    "temaId": "hardware-upgrades",
+    "porQue": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente.",
+    "proximoPasso": {
+      "rotulo": "Planejamento de configuração",
+      "to": "/blog/como-montar-pc-gamer-2026",
+      "contexto": "Executa montagem de peças já selecionadas e primeiro POST; planejamento gamer escolhe peças antes e diagnóstico de placa trata falha existente."
+    }
+  },
+  "como-montar-pc-gamer-2026": {
+    "temaId": "hardware-upgrades",
+    "porQue": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial.",
+    "proximoPasso": {
+      "rotulo": "Montagem física e primeiro POST",
+      "to": "/blog/como-montar-pc-do-zero-guia-completo",
+      "contexto": "Escolha do conjunto por carga real e orçamento, não sequência física, não promessa de FPS nem oferta comercial."
+    }
+  },
+  "dicas-manter-notebook-funcionando-bem": {
+    "temaId": "manutencao-preventiva",
+    "porQue": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega.",
+    "proximoPasso": {
+      "rotulo": "Limpeza interna do notebook",
+      "to": "/blog/como-limpar-notebook-por-dentro",
+      "contexto": "Conservação diária antes de aparecer defeito; não é tutorial de desmontagem nem diagnóstico de bateria que não carrega."
+    }
+  },
+  "manutencao-preventiva-computador-guia": {
+    "temaId": "manutencao-preventiva",
+    "porQue": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso.",
+    "proximoPasso": {
+      "rotulo": "Monitoramento térmico",
+      "to": "/blog/como-monitorar-temperatura-do-computador",
+      "contexto": "Rotina periódica do desktop funcional, histórico e critérios de mudança; não diagnostica um computador já defeituoso."
+    }
+  },
+  "phishing-como-identificar-golpes": {
+    temaId: "seguranca-privacidade",
+    porQue: "Aprenda a verificar links e remetentes sem abrir mensagens suspeitas e saiba o que fazer após clicar, informar senha ou instalar um arquivo.",
+    proximoPasso: {
+      rotulo: "como configurar 2fa em tudo",
+      to: "/blog/como-configurar-2fa-em-tudo",
+      contexto: "Revise o procedimento relacionado para complementar a decisão.",
+    },
+  },
   "como-criar-script-bash-iniciantes": {
     temaId: "fundamentos",
     porQue: "Escreva e valide um script Bash que recebe argumentos, verifica arquivos e retorna erros sem alterar dados reais.",

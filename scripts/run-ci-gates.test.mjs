@@ -28,7 +28,7 @@ function execute({ verify = 0, deploy = 0, sequential = false } = {}) {
 set -eu
 case "$2" in
   verify)
-    test "$3" = -- && test "$4" = --skip=test
+    test "$3" = -- && test "$4" = --skip=test && test "$5" = --continue
     [[ "$(cat dist/marker)" == build ]]
     mkdir -p reports
     printf '{"gate":"verify"}' > reports/pipeline-verify.json

@@ -52,30 +52,17 @@ const EXPECTED_PILOTS = ALL_PILOT_CANDIDATES.filter(
 // como "reviewed" (com fact-check e fontes ou conhecimento estável justificado)
 // ou "blocked" (com justificativa objetiva em notes).
 
-const ALLOWED_SOURCE_HOSTS = new Set([
-  "www.gnu.org",
-  "httpd.apache.org",
-  "nginx.org",
-  "ubuntu.com",
-  "microsoft.com",
-  "www.microsoft.com",
-  "learn.microsoft.com",
-  "support.microsoft.com",
-  "support.google.com",
-  "cisa.gov",
-  "www.cisa.gov",
-  "cert.br",
-  "cartilha.cert.br",
-  "nist.gov",
-  "www.nist.gov",
-  "csrc.nist.gov",
-  "wi-fi.org",
-  "www.wi-fi.org",
-  "nvmexpress.org",
-  "www.nvmexpress.org",
-  "fcc.gov",
-  "www.fcc.gov",
-]);
+// A lista canônica é a mesma usada pelo manifesto editorial. Não aceitar
+// domínio por sufixo ou origem arbitrária; a ausência do contrato é falha.
+const sourceHostDeclaration = read("src/lib/blogEditorialSources.ts").match(
+  /export const ALLOWED_SOURCE_HOSTS = \[([\s\S]*?)\] as const;/,
+);
+const canonicalSourceHosts = sourceHostDeclaration
+  ? [...sourceHostDeclaration[1].matchAll(/"([^"]+)"/g)].map((m) => m[1])
+  : [];
+if (!canonicalSourceHosts.length)
+  fail("Lista canônica de hosts editoriais ausente.");
+const ALLOWED_SOURCE_HOSTS = new Set(canonicalSourceHosts);
 
 // Extrai blocos "  "slug": {" ... até o próximo top-level slug.
 function extractSlugBlocks(src) {
