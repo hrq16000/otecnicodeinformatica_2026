@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import type { OsSecurityDatabase } from "../_shared/osSecurityDatabase.ts";
+import type { OsCodeIssued, OsCodeRequested, OsCodeRevoked, OsCodeVerified } from "../../../src/lib/os/publicOsContract.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { normalizePhone, sha256, signOsToken, verifyOsTokenClaims } from "../_shared/osToken.ts";
 import { generateOsCode, confirmOsCode } from "../_shared/osVerification.ts";
@@ -80,7 +81,7 @@ Deno.serve(async (req) => {
       .update({ revoked_at: new Date().toISOString() })
       .eq("id", session.sid).is("revoked_at", null);
     if (error) return json({ error: "revoke_failed" }, 503);
-    return json({ ok: true });
+    return json({ ok: true } satisfies OsCodeRevoked);
   }
 
   // Emissão do código: só administradores autenticados, e o valor é devolvido
@@ -122,7 +123,7 @@ Deno.serve(async (req) => {
       telefoneMascarado: data.telefone_masked,
       expiraEm: data.expires_at,
       registradoEm: data.issued_at,
-    });
+    } satisfies OsCodeIssued);
   }
 
 
@@ -154,7 +155,7 @@ Deno.serve(async (req) => {
       expiraEmMinutos: CODE_TTL_MIN,
       telefoneMascarado: mask(telefone),
       entrega: "whatsapp_manual",
-    });
+    } satisfies OsCodeRequested);
   }
 
 
@@ -227,5 +228,5 @@ Deno.serve(async (req) => {
     ok: true,
     sessionToken,
     expiraEmMinutos: 30,
-  });
+  } satisfies OsCodeVerified);
 });

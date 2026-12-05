@@ -21,6 +21,7 @@ import { baixarPdfOs } from "@/lib/osPdf";
 import { useOsLiveUpdates } from "@/hooks/useOsLiveUpdates";
 import { whatsappLink } from "@/lib/siteConfig";
 import { normalizeOsHistory, osHistoryProgress, type OsHistoryStep } from "@/lib/os/osHistory";
+import type { OsLookupRequest, OsLookupResponse, OsCodeRequest, OsCodeRequested, OsCodeVerified, OsCodeRevoked } from "@/lib/os/publicOsContract";
 
 
 export type OsEtapaRemota = OsHistoryStep;
@@ -92,7 +93,7 @@ export const ConsultaOsPorCelular = () => {
 
   // Clear local data immediately; the server revocation is best-effort on disconnect.
   const revokeSession = useCallback((token: string | null) => {
-    if (token) void supabase.functions.invoke("os-codigo", { body: { action: "revoke", sessionToken: token } }).catch(() => undefined);
+    if (token) void supabase.functions.invoke<OsCodeRevoked>("os-codigo", { body: { action: "revoke", sessionToken: token } satisfies OsCodeRequest }).catch(() => undefined);
   }, []);
 
   // Revoke the local context synchronously, before pending promises or SSE callbacks settle.
@@ -141,12 +142,12 @@ export const ConsultaOsPorCelular = () => {
       if (current()) setErro("A consulta está demorando mais que o normal.");
     }, 8000);
     try {
-      const { data, error } = await supabase.functions.invoke("os-consulta", {
+      const { data, error } = await supabase.functions.invoke<OsLookupResponse>("os-consulta", {
         body: {
           telefone: valor.replace(/\D/g, ""),
           sessionToken: sessionToken.current,
           path: typeof window !== "undefined" ? window.location.pathname : null,
-        },
+        } satisfies OsLookupRequest,
       });
       if (!current()) return false;
       if (error) {
@@ -164,7 +165,7 @@ export const ConsultaOsPorCelular = () => {
         return false;
       }
       if (!data || typeof data.verificado !== "boolean" || !Array.isArray(data.ordens)) throw new Error("invalid_lookup");
-      const lista = ((data.verificado ? data.ordens : []) as OrdemRemota[]).map(os => ({ ...os, etapas: normalizeOsHistory(os.etapas), fotos: Array.isArray(os.fotos) ? os.fotos : [] }));
+      const lista = (data.verificado ? data.ordens : []).map(os => ({ ...os, etapas: normalizeOsHistory(os.etapas), fotos: Array.isArray(os.fotos) ? os.fotos : [] }));
       setErro(null);
       setOrdens(lista);
       setVerificado(Boolean(data?.verificado));
@@ -209,8 +210,8 @@ export const ConsultaOsPorCelular = () => {
     setErroCodigo(null);
     setVerificando(true);
     try {
-      const { data, error } = await supabase.functions.invoke("os-codigo", {
-        body: { action: "request", telefone: target.replace(/\D/g, "") },
+      const { data, error } = await supabase.functions.invoke<OsCodeRequested>("os-codigo", {
+        body: { action: "request", telefone: target.replace(/\D/g, "") } satisfies OsCodeRequest,
       });
       if (!current()) return;
       if (error) {
@@ -253,12 +254,12 @@ export const ConsultaOsPorCelular = () => {
     setErroCodigo(null);
     setVerificando(true);
     try {
-      const { data, error } = await supabase.functions.invoke("os-codigo", {
+      const { data, error } = await supabase.functions.invoke<OsCodeVerified>("os-codigo", {
         body: {
           action: "verify",
           telefone: target.replace(/\D/g, ""),
           codigo: codigo.replace(/\D/g, ""),
-        },
+        } satisfies OsCodeRequest,
       });
       if (!current()) {
         if (typeof data?.sessionToken === "string") revokeSession(data.sessionToken);
@@ -274,8 +275,8 @@ export const ConsultaOsPorCelular = () => {
         if (current()) setErroCodigo(msg);
         return;
       }
-      if (data?.sessionToken) {
-        sessionToken.current = data.sessionToken as string;
+      if (data?.ok === true && typeof data.sessionToken === "string" && data.sessionToken.length > 0) {
+        sessionToken.current = data.sessionToken;
         setCodigo("");
         setCodigoPedido(false);
         track("os_codigo_confirmado", { origem: "status_os" });

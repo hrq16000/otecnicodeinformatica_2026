@@ -87,3 +87,20 @@ it("solicita confirmação sem revelar existência, detalhes ou stream antes do 
   await screen.findByLabelText("Código de 6 dígitos");
   expect(mocks.invoke.mock.calls.at(-1)?.[1].body.action).toBe("request");
 });
+
+it("rejeita token de sessão malformado sem iniciar consulta autenticada", async () => {
+  mocks.invoke
+    .mockResolvedValueOnce({ data: { ordens: [], verificado: false, streamToken: null }, error: null })
+    .mockResolvedValueOnce({ data: { ok: true }, error: null })
+    .mockResolvedValueOnce({ data: { ok: true, sessionToken: 12345 }, error: null });
+  render(<ConsultaOsPorCelular />);
+  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.change(phone(), { target: { value: "41990000000" } });
+  submit();
+  fireEvent.click(await screen.findByRole("button", { name: "Solicitar código no WhatsApp" }));
+  fireEvent.change(await screen.findByLabelText("Código de 6 dígitos"), { target: { value: "123456" } });
+  fireEvent.click(screen.getByRole("button", { name: "Confirmar código" }));
+  await screen.findByText("Código não confirmado. Tente novamente.");
+  expect(mocks.invoke).toHaveBeenCalledTimes(3);
+  expect(mocks.live.mock.calls.at(-1)?.[0]).toMatchObject({ ativo: false, streamToken: null });
+});

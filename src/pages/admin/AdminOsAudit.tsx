@@ -1,3 +1,4 @@
+import type { OsCodeIssued, OsCodeRequest } from "@/lib/os/publicOsContract";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet";
@@ -77,11 +78,13 @@ export default function AdminOsAudit() {
   const gerarCodigo = useCallback(async (id: string) => {
     setEmitindo(id);
     try {
-      const { data, error } = await supabase.functions.invoke("os-codigo", {
-        body: { action: "issue", id },
+      const { data, error } = await supabase.functions.invoke<OsCodeIssued>("os-codigo", {
+        body: { action: "issue", id } satisfies OsCodeRequest,
       });
-      if (error || !data?.codigo) throw error ?? new Error("sem_codigo");
-      setRevelados((prev) => ({ ...prev, [id]: data.codigo as string }));
+      if (error || data?.ok !== true || typeof data.codigo !== "string" || !/^\d{6}$/.test(data.codigo)) {
+        throw error ?? new Error("sem_codigo");
+      }
+      setRevelados((prev) => ({ ...prev, [id]: data.codigo }));
       setCodigos((prev) =>
         prev.map((c) => (c.id === id ? { ...c, code_hash: "emitido", attempts: 0 } : c)),
       );

@@ -109,6 +109,8 @@ jobs:
           node scripts/check-security-regressions.mjs
           bun scripts/check-rls-migrations.ts
           bunx vitest run --project unit src/__tests__/security-os-codigo.test.ts
+          bunx tsc --noEmit
+          bunx vitest run --project integration src/components/os/ConsultaOsPorCelular.integration.test.tsx
   edge-contract:
     runs-on: ubuntu-latest
     timeout-minutes: 8

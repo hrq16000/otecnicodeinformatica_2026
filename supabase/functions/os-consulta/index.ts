@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import type { OsSecurityDatabase } from "../_shared/osSecurityDatabase.ts";
+import type { OsLookupResponse, OsPublicOrder } from "../../../src/lib/os/publicOsContract.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { normalizePhone, sha256, signOsToken, verifyOsTokenClaims } from "../_shared/osToken.ts";
 
@@ -96,7 +97,7 @@ Deno.serve(async (req) => {
   if (!verificado) {
     const { error } = await auditar("ok_restrito", false);
     if (error) return json({ error: "lookup_failed" }, 503);
-    return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
+    return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null } satisfies OsLookupResponse);
   }
   const { data, error } = await supabase
     .from("ordens_servico")
@@ -113,7 +114,7 @@ Deno.serve(async (req) => {
     return json({ error: "lookup_failed", message: "Não foi possível consultar agora." }, 500);
   }
 
-  const ordens = await Promise.all(
+  const ordens: OsPublicOrder[] = await Promise.all(
     (data ?? []).map(async (os) => {
       const paths = Array.isArray(os.fotos) ? (os.fotos as unknown[]).filter((p) => typeof p === "string") : [];
       let fotos: string[] = [];
@@ -135,7 +136,7 @@ Deno.serve(async (req) => {
   );
 
   const remainingSeconds = Math.floor(((session?.exp ?? 0) - Date.now()) / 1000);
-  if (!session || remainingSeconds <= 0) return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
+  if (!session || remainingSeconds <= 0) return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null } satisfies OsLookupResponse);
   // Recheck after asynchronous storage work before disclosing any private payload.
   const { data: stillActive, error: recheckError } = await supabase.from("os_public_sessions")
     .select("id").eq("id", session.sid).is("revoked_at", null)
@@ -144,15 +145,15 @@ Deno.serve(async (req) => {
   if (!stillActive) {
     const { error: auditError } = await auditar("ok_restrito", false);
     if (auditError) return json({ error: "lookup_failed" }, 503);
-    return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
+    return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null } satisfies OsLookupResponse);
   }
   const { error: auditError } = await auditar("ok_verificado", (data?.length ?? 0) > 0);
   if (auditError) return json({ error: "lookup_failed" }, 503);
   return json({
     ordens,
-    verificado,
+    verificado: true,
     consultadoEm: new Date().toISOString(),
     // Token curto só para autenticar o stream SSE (EventSource não envia cabeçalhos).
     streamToken: await signOsToken(telefone, "stream", Math.min(15 * 60, remainingSeconds), session.sid),
-  });
+  } satisfies OsLookupResponse);
 });
