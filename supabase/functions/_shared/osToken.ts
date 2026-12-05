@@ -17,6 +17,7 @@ interface Payload {
   tel: string;
   scope: OsTokenScope;
   exp: number;
+  sid: string;
 }
 
 const enc = new TextEncoder();
@@ -47,8 +48,8 @@ async function streamKey() {
   return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
 }
 
-export async function signOsToken(tel: string, scope: OsTokenScope, ttlSeconds: number) {
-  const payload: Payload = { tel, scope, exp: Date.now() + ttlSeconds * 1000 };
+export async function signOsToken(tel: string, scope: OsTokenScope, ttlSeconds: number, sid: string = crypto.randomUUID()) {
+  const payload: Payload = { tel, scope, exp: Date.now() + ttlSeconds * 1000, sid };
   if (scope === "stream") {
     // EventSource carries its credential in a URL. Do not put readable PII in it.
     const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -80,6 +81,8 @@ export async function verifyOsTokenClaims(token: unknown, scope: OsTokenScope): 
     const payload = JSON.parse(new TextDecoder().decode(raw)) as Payload;
     if (!payload || payload.scope !== scope || !Number.isSafeInteger(payload.exp) || payload.exp <= Date.now()) return null;
     if (typeof payload.tel !== "string" || normalizePhone(payload.tel) !== payload.tel) return null;
+    // Old stateless tokens are intentionally rejected: they cannot be revoked.
+    if (typeof payload.sid !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(payload.sid)) return null;
     return payload;
   } catch {
     return null;
