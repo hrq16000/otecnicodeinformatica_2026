@@ -1,4 +1,4 @@
-import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
+import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL, VALOR_COLETA_MINIMO_LABEL } from "@/lib/precosConfig";
 import type { ReactNode } from "react";
 import { Link } from "@/lib/router-compat";
 import { EditorialReferences } from "@/components/BlogPostFAQ";
@@ -8879,11 +8879,11 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         </ul>
 
         <h2>Valores praticados</h2>
-        <p>Os valores abaixo são os do projeto e valem para qualquer serviço, inclusive formatação. A tabela completa, com regras e condições, está em <Link to="/precos-e-politicas">preços e políticas</Link>.</p>
+        <p>Os valores abaixo são referências das modalidades vigentes quando compatíveis com o caso, não uma tarifa fixa de formatação. A tabela completa, com regras e condições, está em <Link to="/precos-e-politicas">preços e políticas</Link>.</p>
         <ul>
           <li><strong>Suporte remoto:</strong> {REGRA_SUPORTE_REMOTO}</li>
           <li><strong>Visita técnica presencial:</strong> {NOTA_VISITA_PRESENCIAL}</li>
-          <li><strong>Diagnóstico com compromisso, com coleta e entrega inclusas:</strong> mínimo pré-aprovado de R$ 299,99.</li>
+          <li><strong>Diagnóstico com compromisso, com coleta e entrega inclusas, quando disponível para a região e o equipamento:</strong> mínimo pré-aprovado de {VALOR_COLETA_MINIMO_LABEL}.</li>
         </ul>
         <p>Peças, componentes, licenças e materiais não estão inclusos em nenhuma modalidade. Reparos acima do mínimo pré-aprovado dependem de autorização por escrito.</p>
 
@@ -10367,7 +10367,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <ul>
           <li><strong>Problema de montagem:</strong> corrija o ponto de contato e valide o equipamento novamente antes de reconectar todos os componentes.</li>
           <li><strong>Ramo periférico suspeito:</strong> confirme cabo, porta e dispositivo separadamente antes de substituir qualquer peça.</li>
-          <li><strong>Fonte suspeita:</strong> compare com unidade compatível e funcional; não conclua pela ventoinha da fonte nem por um teste isolado sem carga.</li>
+          <li><strong>Fonte suspeita:</strong> compare com unidade compatível e funcional; não conclua pela ventoinha da fonte nem por um teste isolado sem carga. O guia de <Link to="/blog/como-testar-fonte-de-alimentacao-pc" className="text-accent">como testar a fonte de alimentação do PC com segurança</Link> explica os limites dessa comparação. Não abra a fonte nem manipule conectores energizados; se houver sinais de dano, não volte a energizar o equipamento.</li>
           <li><strong>Corrosão ou líquido:</strong> interrompa a energização. O dano pode avançar sob componentes e conectores mesmo quando a superfície parece seca.</li>
           <li><strong>Falha em nível de placa:</strong> o reparo depende do componente afetado, disponibilidade de peças, complexidade da placa e valor do equipamento. A decisão econômica vem depois do diagnóstico, não antes.</li>
         </ul>

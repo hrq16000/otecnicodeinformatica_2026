@@ -2,7 +2,7 @@ import React from "react";
 import { Copy, FileSearch, TriangleAlert } from "lucide-react";
 import type { BlogPostContent } from "@/data/blogPostsContent";
 import { EditorialReferences } from "@/components/BlogPostFAQ";
-import { MODALIDADES } from "@/lib/precosConfig";
+import { MODALIDADES, REGRA_HORARIOS_ATENDIMENTO } from "@/lib/precosConfig";
 /**
  * Conteúdos editoriais suplementares.
  *
@@ -8848,9 +8848,18 @@ net start spooler`}</code></pre>
           </tbody>
         </table>
         <p>
-          Esses valores representam tempo técnico e modalidade de atendimento. <strong>Peças, componentes, licenças
-          e materiais não estão automaticamente incluídos.</strong> Reparos acima do escopo pré-aprovado dependem de
-          autorização, conforme a modalidade aplicável.
+          Esses valores representam as condições de entrada de cada modalidade, não um preço fechado de formatação.
+          Na entrada normal, o suporte remoto só é cobrado quando o problema compatível é resolvido dentro do
+          limite contratado; caso contrário, a sessão de entrada termina sem cobrança. Na visita, o valor remunera o tempo técnico aplicado;
+          a coleta depende da região e do tipo de equipamento. <strong>Peças, componentes, licenças e materiais não
+          estão automaticamente incluídos.</strong> Tempo adicional ou mudança de escopo exige nova proposta e
+          autorização prévia; reparos acima do mínimo pré-aprovado na coleta exigem autorização por escrito.
+        </p>
+        <p>{REGRA_HORARIOS_ATENDIMENTO}</p>
+        <p>
+          Confira as condições completas em <a href="/precos-e-politicas">preços e políticas</a>. Se a causa ainda
+          não estiver definida, consulte <a href="/diagnostico-tecnico">diagnóstico técnico</a>; para conhecer o
+          escopo da reinstalação, veja <a href="/servicos/formatacao">formatação e instalação do sistema</a>.
         </p>
 
         <h2>1. “Formatar” pode significar serviços diferentes</h2>
@@ -8984,9 +8993,10 @@ net start spooler`}</code></pre>
         <h2>Perguntas frequentes</h2>
         <h3>Quanto custa formatar um computador no O Técnico de Informática?</h3>
         <p>
-          O valor depende da modalidade vigente mostrada na tabela desta página. A visita avulsa, o pacote de até duas
-          horas e o atendimento com coleta/diagnóstico têm regras diferentes, todas carregadas diretamente da fonte de
-          preços oficial do portal.
+          O valor depende da modalidade vigente mostrada na tabela desta página: suporte remoto com resolução,
+          visita técnica presencial ou diagnóstico com coleta e entrega, quando compatíveis com o caso.
+          Os valores e limites vêm da fonte de preços oficial do portal; tempo adicional ou alteração de escopo
+          requer nova proposta e autorização prévia.
         </p>
 
         <h3>O preço inclui licença do Windows?</h3>
