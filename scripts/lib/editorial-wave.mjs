@@ -961,6 +961,50 @@ export const EDITORIAL_WAVE = [
     cover: "/blog/como-instalar-ubuntu-do-zero.svg",
   },
 
+  // R4 F4: onda de sete guias qualificados.
+  {
+    slug: "windows-11-vale-a-pena-atualizar", approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica", pilarLabel: "Guia técnico de informática",
+    apoio: "/decisoes/atualizar-para-windows-11", apoioLabel: "Matriz de decisão Windows 11",
+    cover: "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+  },
+  {
+    slug: "como-configurar-cron-jobs-linux", approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica", pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-usar-rsync-backup-linux", apoioLabel: "Rsync: cópia e sincronização",
+    cover: "/blog/historico-de-arquivos-windows-como-configurar.jpg",
+  },
+  {
+    slug: "como-configurar-rede-linux-netplan", approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica", pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-configurar-ssh-seguro-linux", apoioLabel: "SSH com acesso controlado",
+    cover: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
+  },
+  {
+    slug: "como-usar-systemd-linux", approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica", pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/comandos-linux-essenciais-iniciantes", apoioLabel: "Comandos Linux essenciais",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+  },
+  {
+    slug: "como-monitorar-servidor-linux", approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica", pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios", apoioLabel: "Organização de TI de escritório",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+  },
+  {
+    slug: "como-instalar-postgresql-linux", approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica", pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-testar-restauracao-de-backup", apoioLabel: "Teste de restauração",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+  },
+  {
+    slug: "como-usar-docker-linux-guia-completo", approvedAt: "2026-12-05",
+    pilar: "/guia-tecnico-informatica", pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-configurar-firewall-ufw-linux", apoioLabel: "Firewall no Linux",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+  },
+
 ];
 
 

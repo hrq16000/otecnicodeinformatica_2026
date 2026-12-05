@@ -113,7 +113,7 @@ const faqs = [
   {
     question: "Existe garantia igual em toda a área atendida?",
     answer:
-      "Sim. A mão de obra do serviço executado tem 90 dias de garantia no mesmo defeito tratado, independentemente do bairro ou da cidade. Peças seguem a garantia do fornecedor ou fabricante.",
+      "A garantia da mão de obra segue o serviço executado e a condição registrada no orçamento aprovado. Peças seguem a garantia do fornecedor ou fabricante.",
   },
 ];
 
@@ -335,7 +335,7 @@ const AreasAtendidas = () => {
               <p className="mt-6 max-w-3xl text-muted-foreground">
                 Também atendemos, mediante confirmação de agenda e deslocamento:{" "}
                 <strong className="text-foreground">{cidadesSemPagina.join(", ")}</strong>. Nessas cidades o
-                suporte remoto é imediato e o atendimento presencial depende da rota do dia.
+                suporte remoto depende da compatibilidade do problema e da agenda; a visita é confirmada conforme deslocamento e rota.
               </p>
             )}
             <p className="mt-4 text-sm text-muted-foreground">
