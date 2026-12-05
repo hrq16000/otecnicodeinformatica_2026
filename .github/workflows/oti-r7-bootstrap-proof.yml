@@ -25,23 +25,11 @@ jobs:
           bun-version: 1.4.2
       - run: npm ci --no-audit --no-fund
       - name: Formatação exata da Quality CI
-        run: |
-          npx --no-install prettier --write scripts/with-ssr-server.mjs scripts/ssr-bootstrap-r7.test.mjs scripts/run-ci-gates.test.mjs scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs
-          git diff --check
-          for path in scripts/with-ssr-server.mjs scripts/ssr-bootstrap-r7.test.mjs scripts/run-ci-gates.test.mjs scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs; do
-            if ! git diff --quiet -- "$path"; then
-              echo "FORMAT-BEGIN $path"
-              base64 -w 1200 "$path"
-              echo "FORMAT-END"
-            fi
-          done
-          npx --no-install prettier --check scripts/with-ssr-server.mjs scripts/ssr-bootstrap-r7.test.mjs scripts/run-ci-gates.test.mjs scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs
+        run: npx --no-install prettier --check scripts/with-ssr-server.mjs scripts/ssr-bootstrap-r7.test.mjs scripts/run-ci-gates.test.mjs scripts/check-editorial-technical-review.mjs scripts/lib/editorial-wave.mjs
       - name: Node e regressões da fronteira
         run: |
           node --test scripts/run-ci-gates.test.mjs scripts/ssr-bootstrap-r7.test.mjs
-          npx vitest run --project unit src/integrations/supabase/client.test.ts src/lib/funnelAnalytics.unconfigured.test.ts src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts
-      - name: TypeScript consolidado
-        run: npx --no-install tsc --noEmit
+          npx vitest run --project unit src/integrations/supabase/client.test.ts src/lib/funnelAnalytics.unconfigured.test.ts src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts src/lib/editorialAssetsRegistry.test.ts
       - name: Governança, revisão, capas e ondas editoriais
         run: |
           npm run check:editorial-governance

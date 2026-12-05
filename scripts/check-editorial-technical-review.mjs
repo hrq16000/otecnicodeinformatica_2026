@@ -60,7 +60,8 @@ const sourceHostDeclaration = read("src/lib/blogEditorialSources.ts").match(
 const canonicalSourceHosts = sourceHostDeclaration
   ? [...sourceHostDeclaration[1].matchAll(/"([^"]+)"/g)].map((m) => m[1])
   : [];
-if (!canonicalSourceHosts.length) fail("Lista canônica de hosts editoriais ausente.");
+if (!canonicalSourceHosts.length)
+  fail("Lista canônica de hosts editoriais ausente.");
 const ALLOWED_SOURCE_HOSTS = new Set(canonicalSourceHosts);
 
 // Extrai blocos "  "slug": {" ... até o próximo top-level slug.

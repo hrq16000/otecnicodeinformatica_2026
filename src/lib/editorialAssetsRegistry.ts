@@ -59,17 +59,20 @@ const LICENSE_URLS: Record<string, string> = {
   "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
   "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
   "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
   "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
   "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
   CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
   "Public Domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "Free Art License 1.3": "https://artlibre.org/licence/lal/en/",
   "Licença Unsplash": "https://unsplash.com/license",
   "Licença Pexels": "https://www.pexels.com/license/",
   "Todos os direitos reservados": "https://otecnicodeinformatica.com.br/termos-e-condicoes",
 };
 
 /** Licenças que exigem crédito visível. */
-const EXIGE_ATRIBUICAO = (licenca: string) => /^CC BY/i.test(licenca);
+const EXIGE_ATRIBUICAO = (licenca: string) =>
+  /^CC BY/i.test(licenca) || licenca === "Free Art License 1.3";
 
 const SOURCE_POR_PLATAFORMA: Array<[RegExp, AssetSourceType]> = [
   [/wikimedia|wikipedia/i, "WIKIMEDIA"],
@@ -78,10 +81,10 @@ const SOURCE_POR_PLATAFORMA: Array<[RegExp, AssetSourceType]> = [
   [/flickr/i, "OTHER_LICENSED"],
 ];
 
-/** Interpreta "Foto: Autor (Plataforma), Licença — URL". */
+/** Interpreta "Foto: Autor" ou "Captura: Autor", com plataforma, licença e URL. */
 function interpretarAtribuicao(texto: string | undefined) {
   if (!texto) return { author: null, platform: null, originalUrl: null };
-  const author = texto.match(/Foto:\s*([^(,—]+)/)?.[1]?.trim() ?? null;
+  const author = texto.match(/^(?:Foto|Captura):\s*([^(,—]+)/i)?.[1]?.trim() ?? null;
   const platform = texto.match(/\(([^)]+)\)/)?.[1]?.trim() ?? null;
   const originalUrl = texto.match(/https?:\/\/\S+/)?.[0] ?? null;
   return { author, platform, originalUrl };
