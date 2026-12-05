@@ -41,6 +41,7 @@ export function HeroPhotoScene() {
   const [paused, setPaused] = useState(false);
   const [current, setCurrent] = useState(0);
   const [pending, setPending] = useState<number | null>(null);
+  const [pendingManual, setPendingManual] = useState(false);
   const [loaded, setLoaded] = useState<number | null>(null);
   const [fading, setFading] = useState(false);
   const [failed, setFailed] = useState<number[]>([]);
@@ -116,13 +117,26 @@ export function HeroPhotoScene() {
 
   useEffect(() => {
     if (!auto || next === null) return;
-    const timer = window.setTimeout(() => setPending(next), HERO_PHOTO_HOLD_MS);
+    const timer = window.setTimeout(() => {
+      setPendingManual(false);
+      setPending(next);
+    }, HERO_PHOTO_HOLD_MS);
     return () => window.clearTimeout(timer);
   }, [auto, next]);
 
+  const mayStartFade = canRotate && (pendingManual || (!paused && !hovered && !focused));
+
+  // A pending automatic image must not start moving after focus, pause or
+  // visibility changes. Finish an already visible crossfade instead of flashing.
+  useEffect(() => {
+    if (pending === null || fading || mayStartFade) return;
+    setPending(null);
+    setLoaded(null);
+  }, [pending, fading, mayStartFade]);
+
   // The browser has painted the hidden incoming picture before changing opacity.
   useEffect(() => {
-    if (!enabled || pending === null || (pending !== 0 && loaded !== pending))
+    if (!mayStartFade || pending === null || (pending !== 0 && loaded !== pending))
       return;
     let second = 0;
     const first = window.requestAnimationFrame(() => {
@@ -132,7 +146,7 @@ export function HeroPhotoScene() {
       window.cancelAnimationFrame(first);
       window.cancelAnimationFrame(second);
     };
-  }, [enabled, pending, loaded]);
+  }, [mayStartFade, pending, loaded]);
 
   useEffect(() => {
     if (!fading || pending === null) return;
@@ -272,7 +286,10 @@ export function HeroPhotoScene() {
             aria-label="Próxima fotografia"
             aria-disabled={pending !== null}
             onClick={() => {
-              if (canRotate && pending === null) setPending(next);
+              if (canRotate && pending === null) {
+                setPendingManual(true);
+                setPending(next);
+              }
             }}
           >
             <ChevronRight size={19} aria-hidden="true" />

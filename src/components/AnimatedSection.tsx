@@ -9,9 +9,9 @@ interface AnimatedSectionProps {
 
 /**
  * Scroll-triggered animation wrapper using IntersectionObserver.
- * Content is always visible by default (no CLS). The observer adds
- * .anim-ready (hidden state) then .anim-visible (animated reveal).
- * Respects prefers-reduced-motion automatically via CSS.
+ * Content is visible during SSR, hydration and unsupported observer states.
+ * Only the decorative entrance animates after a successful intersection.
+ * Focus, reduced motion and cleanup always restore the static presentation.
  */
 export const AnimatedSection = ({
   children,
@@ -25,28 +25,57 @@ export const AnimatedSection = ({
     const el = ref.current;
     if (!el) return;
 
-    // Skip if user prefers reduced motion
+    if (typeof window.matchMedia !== "function" || typeof IntersectionObserver !== "function") return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
+    const reduced = () => mq.matches || document.documentElement.dataset.reducedMotion === "true";
+    if (reduced()) return;
 
-    // Set initial hidden state
-    el.classList.add("anim-ready");
-    if (delay > 0) {
-      el.style.transitionDelay = `${delay}ms`;
+    let observer: IntersectionObserver | undefined;
+    let entrance: Animation | undefined;
+    let stopped = false;
+    const restore = () => {
+      stopped = true;
+      observer?.disconnect();
+      entrance?.cancel();
+      el.classList.remove("anim-ready", "anim-visible");
+      el.style.removeProperty("transition-delay");
+    };
+
+    // Keep content in (or already near) the initial viewport entirely static.
+    if (el.getBoundingClientRect().top <= window.innerHeight) return;
+
+    try {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (stopped || !entry?.isIntersecting) return;
+          observer?.disconnect();
+          if (reduced() || el.contains(document.activeElement)) return;
+          // Never use the legacy hidden state. A brief opacity-only transition
+          // keeps semantic content readable even if animation APIs are absent.
+          if (typeof el.animate === "function") {
+            entrance = el.animate([{ opacity: 0.96 }, { opacity: 1 }], {
+              duration: 180,
+              delay: Math.min(Math.max(delay, 0), 120),
+              easing: "ease-out",
+            });
+          }
+        },
+        { threshold: 0, rootMargin: "0px" },
+      );
+      observer.observe(el);
+    } catch {
+      restore();
+      return;
     }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("anim-visible");
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
+    const onFocus = restore;
+    const onMotionChange = () => { if (reduced()) onFocus(); };
+    el.addEventListener("focusin", onFocus);
+    mq.addEventListener?.("change", onMotionChange);
+    return () => {
+      el.removeEventListener("focusin", onFocus);
+      mq.removeEventListener?.("change", onMotionChange);
+      onFocus();
+    };
   }, [delay]);
 
   const animClass = `anim-${animation}`;

@@ -1,0 +1,76 @@
+/* F4 — composição editorial, exclusivamente por opt-in dos layouts comerciais.
+ * Sem imagens novas, delays de entrada, observadores ou propriedades de layout animadas.
+ * Tokens e contrato de reduced-motion pertencem ao motor F1. */
+.commercial-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Linhas de bancada/diagnóstico: arte estática fora da coluna de leitura. */
+.commercial-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset-block: 14%;
+  inset-inline-end: 3%;
+  width: min(23%, 18rem);
+  border: 1px solid hsl(var(--accent) / 0.14);
+  border-inline-start: 3px solid hsl(var(--accent) / 0.30);
+  border-radius: 0 1.5rem 1.5rem 0;
+  background: repeating-linear-gradient(0deg, transparent 0 23px, hsl(var(--accent) / 0.07) 23px 24px);
+  pointer-events: none;
+}
+
+.commercial-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Nas páginas com fotografia o quadro não compete com o H1 nem com a imagem LCP. */
+.commercial-hero--picture::after { display: none; }
+
+@media (max-width: 1023px) {
+  .commercial-hero::after { display: none; }
+}
+
+/* Marcadores de capítulo discretos, sem alterar alturas/reservas de layout. */
+.commercial-chapter {
+  position: relative;
+  text-wrap: balance;
+}
+.commercial-chapter::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: -0.55rem;
+  width: 2rem;
+  height: 2px;
+  background: hsl(var(--accent) / 0.76);
+  pointer-events: none;
+}
+.commercial-chapter--center::before { inset-inline-start: calc(50% - 1rem); }
+
+/* A imagem conserva proporção, loading, srcset e legenda. A moldura é estática. */
+.commercial-photo-frame {
+  border-color: hsl(var(--border));
+  box-shadow: 0 12px 32px -24px hsl(var(--foreground) / 0.32);
+}
+.commercial-info-panel {
+  border-inline-start-width: 3px;
+  border-inline-start-color: hsl(var(--accent) / 0.42);
+}
+
+/* Somente seta decorativa de links editoriais; nunca o link, CTA ou texto. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) .commercial-editorial-arrow {
+    transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+  }
+  html:not([data-reduced-motion="true"]) .group:hover .commercial-editorial-arrow {
+    transform: translateX(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .commercial-editorial-arrow { transform: none; transition: none; }
+}
+html[data-reduced-motion="true"] .commercial-editorial-arrow { transform: none; transition: none; }

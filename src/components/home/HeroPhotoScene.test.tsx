@@ -88,6 +88,37 @@ describe("Home photographic scene", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("cancels a waiting automatic picture when paused and still allows manual navigation", () => {
+    environment();
+    const { container } = render(<HeroPhotoScene />);
+    fireEvent.load(screen.getByRole("img"));
+    advance(50);
+    advance(HERO_PHOTO_HOLD_MS);
+    expect(layers(container)).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Pausar rotação de fotos" }));
+    expect(layers(container)).toHaveLength(0);
+    advance(HERO_PHOTO_HOLD_MS * 2);
+    expect(layers(container)).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Próxima fotografia" }));
+    expect(layers(container)).toHaveLength(1);
+    fireEvent.load(layers(container)[0].querySelector("img")!);
+    advance(50);
+    expect(layers(container)[0]).toHaveAttribute("data-visible", "true");
+  });
+
+  it("cancels a waiting picture when the scene leaves the viewport", () => {
+    const view = environment();
+    const { container } = render(<HeroPhotoScene />);
+    fireEvent.load(screen.getByRole("img"));
+    advance(50);
+    advance(HERO_PHOTO_HOLD_MS);
+    expect(layers(container)).toHaveLength(1);
+    view.intersection(false);
+    expect(layers(container)).toHaveLength(0);
+    advance(HERO_PHOTO_HOLD_MS * 2);
+    expect(layers(container)).toHaveLength(0);
+  });
+
   it("loads only after the first image and visible dwell, crossfades after load, and pauses on demand", () => {
     const view = environment(false, false);
     const { container } = render(<HeroPhotoScene />);

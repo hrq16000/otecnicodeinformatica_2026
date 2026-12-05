@@ -1,3 +1,4 @@
+import "@/features/motion-f3/commercial-editorial.css";
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { useEffect } from "react";
@@ -79,7 +80,7 @@ const Empresas = () => {
       />
       <Header />
 
-      <main>
+      <main className="f3-empresas">
         <section className="border-b border-border bg-card">
           <div data-ai-entry-slot="business" className="container mx-auto py-12 md:py-16">
             <p className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--categoria)/0.12)] px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-[hsl(var(--categoria))]">
@@ -108,11 +109,11 @@ const Empresas = () => {
           <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">
             Situações que atendemos
           </h2>
-          <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="f3-scenarios mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {CENARIOS.map(({ icon: Icon, titulo, texto }, i) => (
               <li key={titulo}>
-                <AnimatedSection delay={Math.min(i, 5) * 60}>
-                  <div className="h-full rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-0.5">
+                <AnimatedSection className="f3-scenario-reveal h-full" delay={Math.min(i, 5) * 40}>
+                  <div className="f3-scenario h-full rounded-2xl border border-border bg-card p-6">
                     <Icon className="h-6 w-6 text-accent" aria-hidden="true" />
                     <h3 className="mt-4 font-heading text-lg font-bold text-foreground">{titulo}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{texto}</p>
@@ -167,7 +168,7 @@ const Empresas = () => {
               >
                 <CalculadoraDeslocamento />
               </LazyOnVisible>
-              <div className="rounded-2xl border border-border bg-background p-6">
+              <div className="f3-conducao rounded-2xl border border-border bg-background p-6">
                 <h3 className="font-heading text-lg font-bold text-foreground">Como conduzimos</h3>
                 <ol className="mt-3 space-y-2 text-sm text-muted-foreground">
                   <li>1. Entendimento do impacto na operação.</li>
@@ -183,7 +184,7 @@ const Empresas = () => {
 
         <section className="container mx-auto py-12">
           <h2 className="font-heading text-2xl font-bold text-foreground">Continue por aqui</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="f3-business-links mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { label: "Empresa de TI em Curitiba", href: "/empresa-de-ti-curitiba" },
               { label: "Suporte técnico empresarial", href: "/servicos/suporte-tecnico-empresarial" },

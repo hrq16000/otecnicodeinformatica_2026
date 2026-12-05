@@ -428,7 +428,8 @@ export const FastHeader = ({
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && menuRef.current?.contains(document.activeElement)) {
+        e.preventDefault();
         setMenuOpen(false);
         buttonRef.current?.focus();
       }
@@ -443,16 +444,17 @@ export const FastHeader = ({
     };
   }, [menuOpen]);
 
-  // Close the Home disclosure when switching to desktop.
+  // Close the disclosure when switching to desktop, for every public page.
   useEffect(() => {
-    if (!homeNavigation) return;
+    if (typeof window.matchMedia !== "function") return;
     const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setMenuOpen(false);
     };
-    desktop.addEventListener("change", closeOnDesktop);
-    return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, [homeNavigation]);
+    closeOnDesktop();
+    desktop.addEventListener?.("change", closeOnDesktop);
+    return () => desktop.removeEventListener?.("change", closeOnDesktop);
+  }, []);
 
   // Ao abrir por teclado, move o foco para o primeiro item do menu.
   useEffect(() => {
@@ -468,7 +470,7 @@ export const FastHeader = ({
   const itemsEls = () =>
     Array.from(
       listRef.current?.querySelectorAll<HTMLElement>("a[href], summary") ?? [],
-    );
+    ).filter((item) => item.getClientRects().length > 0);
 
   // Navegação por setas / Home / End dentro do menu.
   const onMenuKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -487,9 +489,6 @@ export const FastHeader = ({
     } else if (e.key === "End") {
       e.preventDefault();
       items[items.length - 1]?.focus();
-    } else if (e.key === "Tab") {
-      // Fecha ao sair do menu por Tab, mantendo o fluxo natural de foco.
-      setMenuOpen(false);
     }
   };
 
@@ -583,18 +582,11 @@ export const FastHeader = ({
           <div
             ref={menuRef}
             className="relative lg:hidden"
-            onBlur={
-              homeNavigation
-                ? (event) => {
-                    if (
-                      event.relatedTarget &&
-                      !event.currentTarget.contains(event.relatedTarget as Node)
-                    ) {
-                      setMenuOpen(false);
-                    }
-                  }
-                : undefined
-            }
+            onBlur={(event) => {
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) {
+                setMenuOpen(false);
+              }
+            }}
           >
             <button
               ref={buttonRef}
@@ -603,8 +595,7 @@ export const FastHeader = ({
               onKeyDown={onButtonKeyDown}
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={menuOpen}
-              aria-haspopup={homeNavigation ? undefined : "true"}
-              aria-controls="site-menu"
+              aria-controls={menuOpen ? "site-menu" : undefined}
               className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               {homeNavigation && (
@@ -683,7 +674,7 @@ export const FastHeader = ({
                                       key={link.href}
                                       href={link.href}
                                       onClick={() => setMenuOpen(false)}
-                                      className="block min-h-10 rounded-md px-2 py-2 text-sm text-foreground/85 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                      className="block min-h-11 rounded-md px-2 py-2 text-sm text-foreground/85 hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                                     >
                                       {link.label}
                                     </a>
@@ -694,7 +685,7 @@ export const FastHeader = ({
                                 <a
                                   href={g.destaque.href}
                                   onClick={() => setMenuOpen(false)}
-                                  className="block min-h-10 rounded-md px-2 py-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                  className="block min-h-11 rounded-md px-2 py-2 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                                 >
                                   {g.destaque.cta}
                                 </a>
