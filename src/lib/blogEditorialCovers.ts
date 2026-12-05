@@ -19,6 +19,48 @@ export interface EditorialCover {
 }
 
 export const EDITORIAL_COVERS: Record<string, EditorialCover> = {
+  "wifi-lento-como-melhorar": {
+    src: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    alt: "Roteador Wi-Fi doméstico com antenas externas sobre uma superfície clara",
+    width: 1200,
+    height: 630
+  },
+  "como-configurar-rede-wifi-empresarial": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-crimpar-cabo-de-rede-rj45": {
+    src: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
+    alt: "Porta Ethernet RJ-45 em notebook, referência ao conector de cobre",
+    width: 1200,
+    height: 630
+  },
+  "como-montar-rack-de-rede": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-configurar-vlan-rede-corporativa": {
+    src: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    alt: "Corredor de data center com racks de equipamentos de rede e servidores",
+    width: 1200,
+    height: 630
+  },
+  "como-usar-rede-wifi-para-visitas": {
+    src: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    alt: "Roteador Wi-Fi doméstico com antenas externas sobre uma superfície clara",
+    width: 1200,
+    height: 630
+  },
+  "como-mudar-nome-rede-wifi": {
+    src: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    alt: "Roteador Wi-Fi doméstico com antenas externas sobre uma superfície clara",
+    width: 1200,
+    height: 630
+  },
   "como-deixar-computador-mais-rapido": {
     src: "/blog/memoria-ram-insuficiente-sintomas.jpg",
     alt: "Módulo de memória SO-DIMM DDR4 encaixado no slot da placa de um notebook",

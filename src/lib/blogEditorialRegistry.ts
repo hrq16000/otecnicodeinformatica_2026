@@ -2058,6 +2058,90 @@ const WAVE_F4_R6: EditorialApproval[] = [
 
 const WAVE_F4_R8: EditorialApproval[] = [
   {
+    slug: "wifi-lento-como-melhorar",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "Foto: Hayden Schiff (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg",
+    notes: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos. R8 F3: qualificado pela F4 para a candidata; depende dos hunks de conteúdo aprovados na integração (44c8fe64).",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-configurar-rede-wifi-empresarial",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    notes: "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico. R8 F3: qualificado pela F4 para a candidata; depende dos hunks de conteúdo aprovados na integração (44c8fe64).",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-crimpar-cabo-de-rede-rj45",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 4.0",
+    imageAttribution: "Foto: Pittigrilli / Zinnmann (Wikimedia Commons), CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:RJ-45_Ethernet_socket_on_Lenovo_T410_Laptop.jpg",
+    notes: "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack. R8 F3: qualificado pela F4 para a candidata; depende dos hunks de conteúdo aprovados na integração (44c8fe64).",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-montar-rack-de-rede",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    notes: "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação. R8 F3: qualificado pela F4 para a candidata; depende dos hunks de conteúdo aprovados na integração (44c8fe64).",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-configurar-vlan-rede-corporativa",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY-SA 3.0",
+    imageAttribution: "Foto: BalticServers.com (Wikimedia Commons), CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    notes: "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral. R8 F3: qualificado pela F4 para a candidata; depende dos hunks de conteúdo aprovados na integração (44c8fe64).",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-usar-rede-wifi-para-visitas",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "Foto: Hayden Schiff (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg",
+    notes: "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal. R8 F3: qualificado pela F4 para a candidata; depende dos hunks de conteúdo aprovados na integração (44c8fe64).",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-mudar-nome-rede-wifi",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "Foto: Hayden Schiff (Wikimedia Commons), CC BY 4.0 — https://commons.wikimedia.org/wiki/File:TP-Link_TL-WR740N_router_HS5.jpg",
+    notes: "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador. R8 F3: qualificado pela F4 para a candidata; depende dos hunks de conteúdo aprovados na integração (44c8fe64).",
+    status: "approved",
+    approvedAt: "2026-12-05"
+  },
+  {
     slug: "como-deixar-computador-mais-rapido",
     authorType: "organization",
     authorId: INSTITUTIONAL_AUTHOR.id,

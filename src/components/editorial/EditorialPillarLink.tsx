@@ -10,6 +10,34 @@ type EditorialPillar = { to: string; label: string };
  * explícita antes do CTA e espelha o pilar aprovado na onda de publicação.
  */
 const EDITORIAL_PILLARS: Record<string, EditorialPillar> = {
+  "wifi-lento-como-melhorar": {
+    to: "/servicos/redes-e-wifi",
+    label: "Redes e Wi-Fi"
+  },
+  "como-configurar-rede-wifi-empresarial": {
+    to: "/servicos/redes-e-wifi",
+    label: "Redes e Wi-Fi"
+  },
+  "como-crimpar-cabo-de-rede-rj45": {
+    to: "/servicos/redes-e-wifi",
+    label: "Redes e Wi-Fi"
+  },
+  "como-montar-rack-de-rede": {
+    to: "/servicos/redes-e-wifi",
+    label: "Redes e Wi-Fi"
+  },
+  "como-configurar-vlan-rede-corporativa": {
+    to: "/servicos/redes-e-wifi",
+    label: "Redes e Wi-Fi"
+  },
+  "como-usar-rede-wifi-para-visitas": {
+    to: "/servicos/redes-e-wifi",
+    label: "Redes e Wi-Fi"
+  },
+  "como-mudar-nome-rede-wifi": {
+    to: "/servicos/redes-e-wifi",
+    label: "Redes e Wi-Fi"
+  },
   "como-deixar-computador-mais-rapido": {
     to: "/servicos/upgrade-ssd-ram",
     label: "Avaliação de upgrades"

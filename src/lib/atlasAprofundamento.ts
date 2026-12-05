@@ -435,6 +435,41 @@ export const ATLAS_APROFUNDAMENTO: AtlasAprofundamento[] = [
     ],
     proximosPassos: [
       {
+        rotulo: "Wi-Fi lento: como identificar o gargalo antes de melhorar a velocidade",
+        to: "/blog/wifi-lento-como-melhorar",
+        contexto: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos."
+      },
+      {
+        rotulo: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+        to: "/blog/como-configurar-rede-wifi-empresarial",
+        contexto: "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico."
+      },
+      {
+        rotulo: "Como crimpar cabo de rede RJ45: pinagem T568A, T568B e teste",
+        to: "/blog/como-crimpar-cabo-de-rede-rj45",
+        contexto: "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack."
+      },
+      {
+        rotulo: "Como montar rack de rede: dimensionamento, segurança e documentação",
+        to: "/blog/como-montar-rack-de-rede",
+        contexto: "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação."
+      },
+      {
+        rotulo: "Como configurar VLAN em rede corporativa: portas, DHCP, regras e testes",
+        to: "/blog/como-configurar-vlan-rede-corporativa",
+        contexto: "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral."
+      },
+      {
+        rotulo: "Como criar Wi-Fi de visitantes e confirmar isolamento da rede principal",
+        to: "/blog/como-usar-rede-wifi-para-visitas",
+        contexto: "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal."
+      },
+      {
+        rotulo: "Como mudar o nome da rede Wi-Fi (SSID) sem perder a configuração",
+        to: "/blog/como-mudar-nome-rede-wifi",
+        contexto: "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador."
+      },
+      {
         rotulo: "Configuração de rede com Netplan",
         to: "/blog/como-configurar-rede-linux-netplan",
         contexto: "Mudanças no endereço e na rota exigem validar o gerenciador da rede e planejar recuperação de acesso.",

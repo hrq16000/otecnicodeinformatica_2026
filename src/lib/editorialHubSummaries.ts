@@ -13,6 +13,62 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    slug: "wifi-lento-como-melhorar",
+    title: "Wi-Fi lento: como identificar o gargalo antes de melhorar a velocidade",
+    excerpt: "Compare cabo, Wi-Fi, dispositivos e horários para separar lentidão do provedor, interferência, saturação e limitações do aparelho, sem comprar equipamento por tentativa.",
+    date: "2023-12-25",
+    readTime: "5 min",
+    category: "Redes"
+  },
+  {
+    slug: "como-configurar-rede-wifi-empresarial",
+    title: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+    excerpt: "Planeje pontos de acesso, capacidade por área, autenticação, segmentação e testes de aceitação, com implantação em etapas e plano de retorno.",
+    date: "2026-04-07",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-crimpar-cabo-de-rede-rj45",
+    title: "Como crimpar cabo de rede RJ45: pinagem T568A, T568B e teste",
+    excerpt: "Veja a ordem dos oito pinos, compatibilidade do conector, preparação sem dano e a diferença entre continuidade, qualificação e certificação do cabeamento.",
+    date: "2026-04-08",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-montar-rack-de-rede",
+    title: "Como montar rack de rede: dimensionamento, segurança e documentação",
+    excerpt: "Escolha o rack por peso, profundidade, unidades, ventilação e energia; organize patch panels e switches com identificação e critérios de aceite.",
+    date: "2026-04-13",
+    readTime: "5 min",
+    category: "Procedimentos Técnicos"
+  },
+  {
+    slug: "como-configurar-vlan-rede-corporativa",
+    title: "Como configurar VLAN em rede corporativa: portas, DHCP, regras e testes",
+    excerpt: "Monte uma segmentação verificável com IDs, portas access e trunk, endereçamento, roteamento e matriz de permissões, mantendo acesso administrativo e rollback.",
+    date: "2026-04-20",
+    readTime: "5 min",
+    category: "Segurança e Redes"
+  },
+  {
+    slug: "como-usar-rede-wifi-para-visitas",
+    title: "Como criar Wi-Fi de visitantes e confirmar isolamento da rede principal",
+    excerpt: "Configure um SSID de convidados com senha própria, valide internet e bloqueio de recursos privados, compartilhe com segurança e saiba quando o roteador não suporta a separação.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
+    slug: "como-mudar-nome-rede-wifi",
+    title: "Como mudar o nome da rede Wi-Fi (SSID) sem perder a configuração",
+    excerpt: "Localize o painel oficial, preserve a configuração, renomeie a rede e reconecte dispositivos com um plano de retorno, sem misturar senha, ocultação e segurança.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos"
+  },
+  {
     title: "Como deixar um computador funcional mais rápido: ajustes reversíveis e medição",
     excerpt: "Compare o desempenho antes e depois de ajustes de inicialização, armazenamento e aplicativos no Windows, sem desativar proteções nem usar limpadores de registro.",
     date: "2024-01-10",

@@ -1355,6 +1355,130 @@ const WAVE_F4_R6_BATCH: EditorialWaveEntry[] = [
 const WAVE_F4_R8_BATCH: EditorialWaveEntry[] = [
   {
     wave: "11A",
+    batch: "27",
+    url: "/blog/wifi-lento-como-melhorar",
+    slug: "wifi-lento-como-melhorar",
+    ownerId: "wifi-desempenho-medicao-gargalo",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "wi-fi lento"
+    ],
+    doNotDuplicate: [
+      "/blog/como-melhorar-sinal-wifi-em-casa",
+      "/blog/wifi-caindo-toda-hora",
+      "/blog/como-configurar-roteador-wifi-iniciantes"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-configurar-rede-wifi-empresarial",
+    slug: "como-configurar-rede-wifi-empresarial",
+    ownerId: "wifi-empresa-projeto-capacidade-aceite",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como configurar wi-fi empresarial"
+    ],
+    doNotDuplicate: [
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/como-usar-rede-wifi-para-visitas"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-crimpar-cabo-de-rede-rj45",
+    slug: "como-crimpar-cabo-de-rede-rj45",
+    ownerId: "ethernet-terminacao-rj45-pinagem-teste",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como crimpar cabo de rede rj45"
+    ],
+    doNotDuplicate: [
+      "/blog/computador-nao-conecta-na-internet-por-cabo",
+      "/blog/como-montar-rack-de-rede"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-montar-rack-de-rede",
+    slug: "como-montar-rack-de-rede",
+    ownerId: "rack-rede-dimensionamento-montagem-aceite",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como montar rack de rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-crimpar-cabo-de-rede-rj45",
+      "/blog/como-configurar-vlan-rede-corporativa"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-configurar-vlan-rede-corporativa",
+    slug: "como-configurar-vlan-rede-corporativa",
+    ownerId: "vlan-segmentacao-logica-regras-aceite",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como configurar vlan em rede corporativa"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-rede-wifi-empresarial",
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-configurar-firewall-pfsense"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-usar-rede-wifi-para-visitas",
+    slug: "como-usar-rede-wifi-para-visitas",
+    ownerId: "wifi-convidados-isolamento-residencial",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como criar wi-fi de visitantes e confirmar isolamento da rede principal"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-rede-wifi-empresarial",
+      "/blog/como-trocar-senha-wifi",
+      "/blog/como-configurar-vlan-rede-corporativa"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
+    batch: "27",
+    url: "/blog/como-mudar-nome-rede-wifi",
+    slug: "como-mudar-nome-rede-wifi",
+    ownerId: "wifi-ssid-renomeacao-reconexao",
+    cluster: "redes-wifi",
+    role: "satelite",
+    targetQueries: [
+      "como mudar o nome da rede wi-fi (ssid) sem perder a configuração"
+    ],
+    doNotDuplicate: [
+      "/blog/como-trocar-senha-wifi",
+      "/blog/como-configurar-roteador-wifi-iniciantes",
+      "/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar"
+    ],
+    publishedAt: "2026-12-05"
+  },
+  {
+    wave: "11A",
     batch: "26",
     url: "/blog/como-deixar-computador-mais-rapido",
     slug: "como-deixar-computador-mais-rapido",

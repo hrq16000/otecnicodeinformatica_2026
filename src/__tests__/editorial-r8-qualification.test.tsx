@@ -21,7 +21,14 @@ const qualified = [
   "como-rodar-ia-localmente-no-pc",
   "automatizar-tarefas-com-ia-n8n-make",
   "como-treinar-ia-customizada-fine-tuning",
-  "como-fazer-backup-celular-android"
+  "como-fazer-backup-celular-android",
+  "wifi-lento-como-melhorar",
+  "como-configurar-rede-wifi-empresarial",
+  "como-crimpar-cabo-de-rede-rj45",
+  "como-montar-rack-de-rede",
+  "como-configurar-vlan-rede-corporativa",
+  "como-usar-rede-wifi-para-visitas",
+  "como-mudar-nome-rede-wifi"
 ] as const;
 
 describe("R8 F4 — registro editorial individual e paridade", () => {

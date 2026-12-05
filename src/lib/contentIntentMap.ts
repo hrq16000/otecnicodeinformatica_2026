@@ -59,6 +59,151 @@ export const PILOT_CLUSTER_ID = "formatacao-lentidao-diagnostico";
 
 export const CONTENT_INTENT_MAP: ContentNode[] = [
   {
+    url: "/blog/wifi-lento-como-melhorar",
+    intent: "diagnostic",
+    topic: "wifi-desempenho-medicao-gargalo",
+    queries: [
+      "wi-fi lento"
+    ],
+    serviceParent: "/servicos/redes-e-wifi",
+    bridgesTo: [
+      "/blog/como-melhorar-sinal-wifi-em-casa",
+      "/blog/wifi-caindo-toda-hora",
+      "/blog/como-mudar-nome-rede-wifi"
+    ],
+    doNotDuplicate: [
+      "/blog/como-melhorar-sinal-wifi-em-casa",
+      "/blog/wifi-caindo-toda-hora",
+      "/blog/como-configurar-roteador-wifi-iniciantes"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos."
+  },
+  {
+    url: "/blog/como-configurar-rede-wifi-empresarial",
+    intent: "informational",
+    topic: "wifi-empresa-projeto-capacidade-aceite",
+    queries: [
+      "como configurar wi-fi empresarial"
+    ],
+    serviceParent: "/servicos/redes-e-wifi",
+    bridgesTo: [
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/como-usar-rede-wifi-para-visitas",
+      "/blog/como-montar-rack-de-rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/como-usar-rede-wifi-para-visitas"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico."
+  },
+  {
+    url: "/blog/como-crimpar-cabo-de-rede-rj45",
+    intent: "informational",
+    topic: "ethernet-terminacao-rj45-pinagem-teste",
+    queries: [
+      "como crimpar cabo de rede rj45"
+    ],
+    serviceParent: "/servicos/redes-e-wifi",
+    bridgesTo: [
+      "/blog/como-montar-rack-de-rede",
+      "/blog/computador-nao-conecta-na-internet-por-cabo",
+      "/blog/como-configurar-rede-wifi-empresarial"
+    ],
+    doNotDuplicate: [
+      "/blog/computador-nao-conecta-na-internet-por-cabo",
+      "/blog/como-montar-rack-de-rede"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack."
+  },
+  {
+    url: "/blog/como-montar-rack-de-rede",
+    intent: "informational",
+    topic: "rack-rede-dimensionamento-montagem-aceite",
+    queries: [
+      "como montar rack de rede"
+    ],
+    serviceParent: "/servicos/redes-e-wifi",
+    bridgesTo: [
+      "/blog/como-crimpar-cabo-de-rede-rj45",
+      "/blog/como-configurar-vlan-rede-corporativa",
+      "/blog/como-configurar-rede-wifi-empresarial"
+    ],
+    doNotDuplicate: [
+      "/blog/como-crimpar-cabo-de-rede-rj45",
+      "/blog/como-configurar-vlan-rede-corporativa"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação."
+  },
+  {
+    url: "/blog/como-configurar-vlan-rede-corporativa",
+    intent: "informational",
+    topic: "vlan-segmentacao-logica-regras-aceite",
+    queries: [
+      "como configurar vlan em rede corporativa"
+    ],
+    serviceParent: "/servicos/redes-e-wifi",
+    bridgesTo: [
+      "/blog/como-configurar-rede-wifi-empresarial",
+      "/blog/como-usar-rede-wifi-para-visitas",
+      "/blog/como-detectar-invasao-rede"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-rede-wifi-empresarial",
+      "/blog/como-proteger-rede-wifi-empresa",
+      "/blog/como-configurar-firewall-pfsense"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral."
+  },
+  {
+    url: "/blog/como-usar-rede-wifi-para-visitas",
+    intent: "informational",
+    topic: "wifi-convidados-isolamento-residencial",
+    queries: [
+      "como criar wi-fi de visitantes e confirmar isolamento da rede principal"
+    ],
+    serviceParent: "/servicos/redes-e-wifi",
+    bridgesTo: [
+      "/blog/como-mudar-nome-rede-wifi",
+      "/blog/como-trocar-senha-wifi",
+      "/blog/como-configurar-vlan-rede-corporativa"
+    ],
+    doNotDuplicate: [
+      "/blog/como-configurar-rede-wifi-empresarial",
+      "/blog/como-trocar-senha-wifi",
+      "/blog/como-configurar-vlan-rede-corporativa"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal."
+  },
+  {
+    url: "/blog/como-mudar-nome-rede-wifi",
+    intent: "informational",
+    topic: "wifi-ssid-renomeacao-reconexao",
+    queries: [
+      "como mudar o nome da rede wi-fi (ssid) sem perder a configuração"
+    ],
+    serviceParent: "/servicos/redes-e-wifi",
+    bridgesTo: [
+      "/blog/como-usar-rede-wifi-para-visitas",
+      "/blog/como-trocar-senha-wifi",
+      "/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar"
+    ],
+    doNotDuplicate: [
+      "/blog/como-trocar-senha-wifi",
+      "/blog/como-configurar-roteador-wifi-iniciantes",
+      "/blog/rede-wifi-nao-aparece-na-lista-o-que-verificar"
+    ],
+    novaNestaRodada: false,
+    justificativa: "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador."
+  },
+  {
     url: "/blog/como-deixar-computador-mais-rapido",
     intent: "informational",
     topic: "otimizacao-pc-funcional-medicao-reversivel",

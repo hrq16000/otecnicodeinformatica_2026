@@ -1,0 +1,783 @@
+{
+  "code": "OTI-FILA-ZERO-F4-R8-20261205",
+  "base": "13000aacc29437b1abe08efcff8e357159e8aa39",
+  "branch": "fix/fila-zero-r8-governanca-editorial",
+  "status": "candidata parcial — sem release, integração F1 obrigatória",
+  "handoffs": {
+    "F2": {
+      "ref": "db99a8897fad3deca73ef18d6235a1f076257681",
+      "reports": [
+        "docs/seo/OTI-FILA-ZERO-F2-R8-PRIORIDADE.json",
+        "docs/seo/OTI-FILA-ZERO-F2-R8-PRIORIDADE-2.json"
+      ],
+      "state": "6 prioridades confirmadas; restante ainda em execução"
+    },
+    "F3": {
+      "ref": "44c8fe64de87c7ef910a273304fb3718dc1cc51a",
+      "reports": [
+        "docs/seo/OTI-FILA-ZERO-F3-R8-REDES.json"
+      ],
+      "state": "7 guias de redes verificados; 7 segurança ainda em execução"
+    },
+    "F5": {
+      "ref": "3191a311e2e9f852921ddf366e20107a418a8ac9",
+      "reports": [
+        "docs/seo/OTI-FILA-ZERO-F5-R8-LOTE1.json"
+      ],
+      "state": "5 prioridades verificadas; restante ainda em execução"
+    }
+  },
+  "counts": {
+    "qualificado-aprovado": 18,
+    "recuperavel": 23,
+    "util-noindex": 7,
+    "decisao-comercial": 5,
+    "candidato-consolidacao": 7,
+    "legado-incompativel": 4
+  },
+  "checks": {
+    "originalStatic": 189,
+    "originalApprovedStatic": 125,
+    "originalNoindex": 64,
+    "approvedNew": 18,
+    "finalStaticApproved": 143,
+    "finalProgrammaticApproved": 3,
+    "finalTotalApproved": 146,
+    "finalStaticNoindex": 46,
+    "curatedPathsExpected": 447,
+    "registrySlugs": 146,
+    "buildSlugs": 146,
+    "sitemapArticleSlugs": 146,
+    "sitemapWithHub": 147,
+    "parity": true,
+    "noindexInSitemap": []
+  },
+  "lpPatchReview": [
+    {
+      "path": "src/frozen-home/lp4/pages/Index.tsx",
+      "blob": "4a48b556380b1f23a8b50f8f65cc26408b604bc4",
+      "hunks": 2,
+      "exact": [
+        true,
+        true
+      ],
+      "note": "Somente verificação de contexto; nenhuma aplicação."
+    },
+    {
+      "path": "src/frozen-home/lp7/pages/Index.tsx",
+      "blob": "fb82ef8194850cb02ae6aacec1db63e256cd68fb",
+      "hunks": 2,
+      "exact": [
+        true,
+        true
+      ],
+      "note": "Somente verificação de contexto; nenhuma aplicação."
+    },
+    {
+      "path": "src/frozen-home/lp5/components/home/HeroTriagem.tsx",
+      "blob": "922d661300744e107e4c17fbfe35dd63576f9945",
+      "hunks": 1,
+      "exact": [
+        true
+      ],
+      "note": "Somente verificação de contexto; nenhuma aplicação."
+    },
+    {
+      "path": "src/frozen-home/lp6/pages/Index.tsx",
+      "blob": "e2de751544898bedebc6d2258227b1007d4dfe9f",
+      "hunks": 2,
+      "exact": [
+        true,
+        true
+      ],
+      "note": "Somente verificação de contexto; nenhuma aplicação."
+    },
+    {
+      "path": "src/frozen-home/lp5/pages/Index.tsx",
+      "blob": "dfd847aff9c4e80eefe5c3dbf68549c9c1c28785",
+      "hunks": 2,
+      "exact": [
+        true,
+        true
+      ],
+      "note": "Somente verificação de contexto; nenhuma aplicação."
+    },
+    {
+      "path": "src/frozen-home/lp7/components/home/HeroTriagem.tsx",
+      "blob": "c2184209c7ab3a2c01c72dad138a5f847c8efdba",
+      "hunks": 1,
+      "exact": [
+        true
+      ],
+      "note": "Somente verificação de contexto; nenhuma aplicação."
+    }
+  ],
+  "gate3O": {
+    "initialLimit": 7,
+    "initialCommit": "3324dcb9c3e930b4922e8b3b1e9f05ce537167fc",
+    "limit78Commit": "4946ae240553413fc9bb7c3b0138f053c0527ec0",
+    "limit": 78,
+    "baseline": 128,
+    "candidate": 146,
+    "changed": false,
+    "decision": "Propor substituir teto cumulativo legado por validação do escopo de 2 artigos da onda histórica e um teto declarativo versionado por onda; não executar sem autorização do proprietário."
+  },
+  "articles": [
+    {
+      "slug": "automatizar-tarefas-com-ia-n8n-make",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F5 R7",
+      "words": 788,
+      "ownerId": "ia-automacao-n8n-make-contingencia",
+      "sourceCount": 6,
+      "cover": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+      "coverBlob": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+      "license": "CC BY-SA 3.0",
+      "similarityMax": 0.19119878603945373,
+      "nearest": "como-treinar-ia-customizada-fine-tuning",
+      "reason": "Implantação de fluxo de automação controlado com revisão humana, custos e contingência; não fine-tuning nem uso geral de IA.",
+      "dependency": "Recebido lote F5 R8 3191a311; integrar seus hunks para novos links de entrada e atualização de conteúdo."
+    },
+    {
+      "slug": "como-bloquear-acesso-internet-criancas",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 395,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-bloquear-numero-celular",
+      "status": "util-noindex",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 358,
+      "reason": "Conteúdo educacional útil recuperado na R7. Escopo curto, histórico ou comparativo volátil; não inflar por volume. Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-cadastrar-preciso-de-um",
+      "status": "decisao-comercial",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 196,
+      "reason": "Confirmação de operador, consentimento, termos, elegibilidade e autorização de ativação; não promover."
+    },
+    {
+      "slug": "como-conectar-celular-tv",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 396,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-configurar-rede-wifi-empresarial",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F3 R8 redes",
+      "words": 729,
+      "ownerId": "wifi-empresa-projeto-capacidade-aceite",
+      "sourceCount": 4,
+      "cover": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+      "coverBlob": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+      "license": "CC BY-SA 3.0",
+      "similarityMax": 0.22544283413848631,
+      "nearest": "como-configurar-vlan-rede-corporativa",
+      "reason": "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico.",
+      "dependency": "Integrar os hunks F3 44c8fe64 antes de gates; link de entrada via Atlas/hub."
+    },
+    {
+      "slug": "como-configurar-vlan-rede-corporativa",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F3 R8 redes",
+      "words": 705,
+      "ownerId": "vlan-segmentacao-logica-regras-aceite",
+      "sourceCount": 3,
+      "cover": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+      "coverBlob": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+      "license": "CC BY-SA 3.0",
+      "similarityMax": 0.22544283413848631,
+      "nearest": "como-configurar-rede-wifi-empresarial",
+      "reason": "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral.",
+      "dependency": "Integrar os hunks F3 44c8fe64 antes de gates; link de entrada via Atlas/hub."
+    },
+    {
+      "slug": "como-criar-conta-usuario-windows-criancas",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "F2 R8: conta padrão/família e proteção de privacidade, fontes, capa, FAQ e limite de intenção com controles parentais móveis."
+    },
+    {
+      "slug": "como-criar-imagens-com-stable-diffusion",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 404,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-criar-prompts-eficazes-chatgpt",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 639,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-crimpar-cabo-de-rede-rj45",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F3 R8 redes",
+      "words": 708,
+      "ownerId": "ethernet-terminacao-rj45-pinagem-teste",
+      "sourceCount": 2,
+      "cover": "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
+      "coverBlob": "513de3fd5d934cb215642a8b8216db5d4bf730bf",
+      "license": "CC BY-SA 4.0",
+      "similarityMax": 0.18622848200312989,
+      "nearest": "como-montar-rack-de-rede",
+      "reason": "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack.",
+      "dependency": "Integrar os hunks F3 44c8fe64 antes de gates; link de entrada via Atlas/hub."
+    },
+    {
+      "slug": "como-deixar-computador-mais-rapido",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F2 R7",
+      "words": 789,
+      "ownerId": "otimizacao-pc-funcional-medicao-reversivel",
+      "sourceCount": 3,
+      "cover": "/blog/memoria-ram-insuficiente-sintomas.jpg",
+      "coverBlob": "aae7c2e8c2a6e2e939918bad706ad1a0b525b83b",
+      "license": "CC BY-SA 4.0",
+      "similarityMax": 0.21348314606741572,
+      "nearest": "computador-lento-causas-solucoes",
+      "reason": "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados.",
+      "dependency": "Conteúdo R7 presente na base; confirmação F2 R8."
+    },
+    {
+      "slug": "como-detectar-invasao-rede",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "F3 R8: evidência de contenção defensiva autorizada, sinais/logs e preservação, fontes, foto e gate."
+    },
+    {
+      "slug": "como-economizar-bateria-celular",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 349,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-escolher-melhor-kit-cameras-seguranca",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 372,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-fazer-backup-celular-android",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F5 R7",
+      "words": 759,
+      "ownerId": "android-backup-continuo-restauracao",
+      "sourceCount": 4,
+      "cover": "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
+      "coverBlob": "fe88ae4c91186beb29d6b8158ad6cac8777a0ae6",
+      "license": "CC BY 4.0",
+      "similarityMax": 0.19576719576719576,
+      "nearest": "como-configurar-backup-automatizado",
+      "reason": "Backup contínuo, cobertura de aplicativos e prova de restauração em Android; distinto de migração pontual e backup exclusivo de fotografias.",
+      "dependency": "Recebido lote F5 R8 3191a311; integrar seus hunks para novos links de entrada e atualização de conteúdo."
+    },
+    {
+      "slug": "como-fazer-backup-completo-windows-11",
+      "status": "candidato-consolidacao",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "Conferir intenção com /blog/como-configurar-backup-automatizado e /blog/historico-de-arquivos-windows-como-configurar; F2 R8 deve distinguir imagem do sistema, dados e restauração."
+    },
+    {
+      "slug": "como-fazer-manutencao-nobreak",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "Hosts oficiais classificados, 796 palavras e FAQ verificadas; falta fotografia específica de UPS com licença e blob. Foto de computadores/cargas não foi aceita como capa."
+    },
+    {
+      "slug": "como-fazer-pentest-basico-rede",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "F3 R8: autorização/escopo e laboratório, instruções não invasivas, critérios de parada, capa e fontes."
+    },
+    {
+      "slug": "como-fazer-print-tela-celular",
+      "status": "util-noindex",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 341,
+      "reason": "Conteúdo educacional útil recuperado na R7. Escopo curto, histórico ou comparativo volátil; não inflar por volume. Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-imprimir-pdf-windows",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F2 R7",
+      "words": 707,
+      "ownerId": "windows-impressao-virtual-pdf-exportacao",
+      "sourceCount": 5,
+      "cover": "/blog/windows-11-lento-como-resolver.jpg",
+      "coverBlob": "525f463e365345988ee1f353ecbb9deae484c618",
+      "license": "CC BY-SA 4.0",
+      "similarityMax": 0.2007233273056058,
+      "nearest": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "reason": "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365.",
+      "dependency": "Conteúdo R7 presente na base; confirmação F2 R8."
+    },
+    {
+      "slug": "como-instalar-aplicativos-celular-com-seguranca",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 412,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-montar-rack-de-rede",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F3 R8 redes",
+      "words": 704,
+      "ownerId": "rack-rede-dimensionamento-montagem-aceite",
+      "sourceCount": 3,
+      "cover": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+      "coverBlob": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+      "license": "CC BY-SA 3.0",
+      "similarityMax": 0.19699248120300752,
+      "nearest": "como-configurar-rede-wifi-empresarial",
+      "reason": "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação.",
+      "dependency": "Integrar os hunks F3 44c8fe64 antes de gates; link de entrada via Atlas/hub."
+    },
+    {
+      "slug": "como-mudar-nome-rede-wifi",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F3 R8 redes",
+      "words": 718,
+      "ownerId": "wifi-ssid-renomeacao-reconexao",
+      "sourceCount": 2,
+      "cover": "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+      "coverBlob": "116929db1c87af996c0524b34b74ae96ff62ba39",
+      "license": "CC BY 4.0",
+      "similarityMax": 0.2542955326460481,
+      "nearest": "como-usar-rede-wifi-para-visitas",
+      "reason": "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador.",
+      "dependency": "Integrar os hunks F3 44c8fe64 antes de gates; link de entrada via Atlas/hub."
+    },
+    {
+      "slug": "como-recuperar-conta-google-bloqueada",
+      "status": "candidato-consolidacao",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 410,
+      "reason": "Comparar recuperação reativa específica Google com FAQ de /blog/como-configurar-2fa-em-tudo; F5 R8 deve provar owner autônomo."
+    },
+    {
+      "slug": "como-recuperar-dados-hd-defeituoso",
+      "status": "candidato-consolidacao",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "Comparar/juntar ao owner /blog/como-recuperar-dados-hd-com-defeito; preservar URL até análise de redirects e decisão."
+    },
+    {
+      "slug": "como-rodar-ia-localmente-no-pc",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F5 R7",
+      "words": 773,
+      "ownerId": "ia-local-dimensionamento-inferencia-offline",
+      "sourceCount": 3,
+      "cover": "/blog/memoria-ram-insuficiente-sintomas.jpg",
+      "coverBlob": "aae7c2e8c2a6e2e939918bad706ad1a0b525b83b",
+      "license": "CC BY-SA 4.0",
+      "similarityMax": 0.20478325859491778,
+      "nearest": "como-treinar-ia-customizada-fine-tuning",
+      "reason": "Dimensionamento do hardware, preparação e verificação offline da inferência local; não geração de imagem ou ajuste de parâmetros.",
+      "dependency": "Recebido lote F5 R8 3191a311; integrar seus hunks para novos links de entrada e atualização de conteúdo."
+    },
+    {
+      "slug": "como-transferir-dados-celular-novo",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 423,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-treinar-ia-customizada-fine-tuning",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F5 R7",
+      "words": 767,
+      "ownerId": "ia-ajuste-modelo-avaliacao-dados",
+      "sourceCount": 5,
+      "cover": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+      "coverBlob": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+      "license": "CC BY-SA 3.0",
+      "similarityMax": 0.20478325859491778,
+      "nearest": "como-rodar-ia-localmente-no-pc",
+      "reason": "Decidir, preparar e avaliar ajuste de parâmetros, em contraste com prompts e RAG; não ensinar download de modelos nem prometer disponibilidade. Rever cronograma após a data documentada.",
+      "dependency": "Recebido lote F5 R8 3191a311; integrar seus hunks para novos links de entrada e atualização de conteúdo."
+    },
+    {
+      "slug": "como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F2 R7",
+      "words": 727,
+      "ownerId": "windows-personalizacao-fundo-bloqueio",
+      "sourceCount": 2,
+      "cover": "/blog/windows-11-lento-como-resolver.jpg",
+      "coverBlob": "525f463e365345988ee1f353ecbb9deae484c618",
+      "license": "CC BY-SA 4.0",
+      "similarityMax": 0.2007233273056058,
+      "nearest": "como-imprimir-pdf-windows",
+      "reason": "Personalização visual de fundo e bloqueio, ajuste de imagem, monitores e limites de política organizacional; não abordar configuração de autenticação ou recuperação de conta.",
+      "dependency": "Conteúdo R7 presente na base; confirmação F2 R8."
+    },
+    {
+      "slug": "como-usar-google-fotos-iniciantes",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 399,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-usar-ia-no-dia-a-dia-dicas-praticas",
+      "status": "util-noindex",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 334,
+      "reason": "Conteúdo educacional útil recuperado na R7. Escopo curto, histórico ou comparativo volátil; não inflar por volume. Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "como-usar-rede-wifi-para-visitas",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F3 R8 redes",
+      "words": 705,
+      "ownerId": "wifi-convidados-isolamento-residencial",
+      "sourceCount": 3,
+      "cover": "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+      "coverBlob": "116929db1c87af996c0524b34b74ae96ff62ba39",
+      "license": "CC BY 4.0",
+      "similarityMax": 0.2542955326460481,
+      "nearest": "como-mudar-nome-rede-wifi",
+      "reason": "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal.",
+      "dependency": "Integrar os hunks F3 44c8fe64 antes de gates; link de entrada via Atlas/hub."
+    },
+    {
+      "slug": "configurar-email-outlook-office-365",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 451,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "diagnostico-tecnico-por-que-e-pago",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F2 R7",
+      "words": 753,
+      "ownerId": "diagnostico-tecnico-evidencia-validacao",
+      "sourceCount": 3,
+      "cover": "/blog/quanto-custa-formatar-um-computador.jpg",
+      "coverBlob": "54f05b4eb85e30b4445d2b2880e7264953b8a738",
+      "license": "Public Domain",
+      "similarityMax": 0.20082530949105915,
+      "nearest": "manutencao-preventiva-computador-guia",
+      "reason": "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica.",
+      "dependency": "Conteúdo R7 presente na base; confirmação F2 R8."
+    },
+    {
+      "slug": "diferenca-camera-wifi-dvr-qual-escolher",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 362,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "diferenca-llm-machine-learning-deep-learning",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 389,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "distribuicoes-linux-qual-melhor-para-voce",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "F2 R8: critérios verificáveis por finalidade, suporte e compatibilidade, sem ranking universal; evitar owner de migração."
+    },
+    {
+      "slug": "equipe-especializada-cftv-litoral-parana",
+      "status": "decisao-comercial",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 270,
+      "reason": "Confirmação comercial explícita de identidade, oferta e cobertura; manter noindex. Não anunciar equipe."
+    },
+    {
+      "slug": "ia-para-criacao-conteudo-profissional",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 355,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "ia-para-pequenas-empresas-como-comecar",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 350,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "ia-substituir-empregos-mitos-verdades",
+      "status": "util-noindex",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 322,
+      "reason": "Conteúdo educacional útil recuperado na R7. Escopo curto, histórico ou comparativo volátil; não inflar por volume. Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "inteligencia-artificial-evolucao-historia",
+      "status": "util-noindex",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 470,
+      "reason": "Conteúdo educacional útil recuperado na R7. Escopo curto, histórico ou comparativo volátil; não inflar por volume. Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "linux-para-pc-antigo-leve-rapido",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "F2 R8: requisitos e teste live/compatibilidade real, não prometer performance, diferenciar de escolha geral de distribuição."
+    },
+    {
+      "slug": "linux-vs-windows-diferencas-qual-escolher",
+      "status": "candidato-consolidacao",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "Comparar com /blog/trocar-windows-por-linux-vale-a-pena; F2 R8 pode provar owner comparativo independente."
+    },
+    {
+      "slug": "melhores-antivirus-2026-comparativo",
+      "status": "candidato-consolidacao",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "Comparar com /blog/como-escolher-um-bom-antivirus; sem benchmark verificável não publicar ranking."
+    },
+    {
+      "slug": "melhores-ferramentas-ia-gratuitas-2026",
+      "status": "util-noindex",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 385,
+      "reason": "Conteúdo educacional útil recuperado na R7. Escopo curto, histórico ou comparativo volátil; não inflar por volume. Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "melhores-ias-para-programacao-2026",
+      "status": "util-noindex",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 407,
+      "reason": "Conteúdo educacional útil recuperado na R7. Escopo curto, histórico ou comparativo volátil; não inflar por volume. Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "monitoramento-24-horas-como-funciona",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 319,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "office-365-guia-completo-empresas",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F5 R7",
+      "words": 805,
+      "ownerId": "microsoft365-escolha-licencas-implantacao",
+      "sourceCount": 4,
+      "cover": "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+      "coverBlob": "75d9dada8a26dff47b1c3f6bc2946a40f96f7c75",
+      "license": "CC BY-SA 3.0",
+      "similarityMax": 0.1895734597156398,
+      "nearest": "automatizar-tarefas-com-ia-n8n-make",
+      "reason": "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura.",
+      "dependency": "Recebido lote F5 R8 3191a311; integrar seus hunks para novos links de entrada e atualização de conteúdo."
+    },
+    {
+      "slug": "office-365-vs-office-tradicional",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 444,
+      "reason": "Capa real específica licenciada não comprovada no acervo; Densidade inferior a 700 palavras úteis; não inflar por volume. Validação de owner, links de entrada e critérios de promoção F4 pendente."
+    },
+    {
+      "slug": "por-que-todo-prestador-deve-estar-preciso-de-um",
+      "status": "candidato-consolidacao",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 200,
+      "reason": "Consolidar apenas após confirmação da identidade/proprietário; destino provável /blog/preciso-de-um-plataforma-prestadores, sem redirect agora."
+    },
+    {
+      "slug": "preciso-de-um-para-eletricistas",
+      "status": "legado-incompativel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 124,
+      "reason": "Identidade e escopo incompatíveis com a OTI; manter noindex, F4 decidir arquivo/consolidação sem exclusão unilateral."
+    },
+    {
+      "slug": "preciso-de-um-para-pintores-pedreiros",
+      "status": "legado-incompativel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 147,
+      "reason": "Legado incompatível com identidade atual; F4 decidir consolidação/arquivo sem alterar URL nesta rodada."
+    },
+    {
+      "slug": "preciso-de-um-para-tecnicos-informatica",
+      "status": "decisao-comercial",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 295,
+      "reason": "Intenção útil e alinhada, mas slug histórico referencia projeto não confirmado; F4/F1 avaliar owner e identidade antes de promoção."
+    },
+    {
+      "slug": "preciso-de-um-plataforma-prestadores",
+      "status": "legado-incompativel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 205,
+      "reason": "F4/F1: confirmar identidade, operação, titularidade e estratégia de URL; sem cadastro, link promocional ou intermediação."
+    },
+    {
+      "slug": "preciso-de-um-todos-os-ramos",
+      "status": "legado-incompativel",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 172,
+      "reason": "Obsoleto como catálogo comercial: categorias não verificadas, intenção incompatível; manter URL e noindex até decisão de consolidação/arquivo."
+    },
+    {
+      "slug": "preciso-de-um-vagas-oportunidades",
+      "status": "decisao-comercial",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 203,
+      "reason": "Necessita evidência comercial de oportunidades, termos e operação antes de qualquer anúncio."
+    },
+    {
+      "slug": "quando-trocar-computador-ou-reparar",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F2 R7",
+      "words": 755,
+      "ownerId": "ciclo-vida-computador-reparo-upgrade-troca",
+      "sourceCount": 3,
+      "cover": "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
+      "coverBlob": "93afbec49190ed2b97e26d4ad18aeb918f5fabc0",
+      "license": "CC BY-SA 2.5",
+      "similarityMax": 0.20826446280991737,
+      "nearest": "como-instalar-windows-11-pc-antigo",
+      "reason": "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners.",
+      "dependency": "Conteúdo R7 presente na base; confirmação F2 R8."
+    },
+    {
+      "slug": "seguranca-casas-praia-itapoa-guaratuba",
+      "status": "decisao-comercial",
+      "indexability": "noindex",
+      "origin": "F5 R7",
+      "words": 339,
+      "reason": "F4 deve decidir se intenção geográfica constitui owner distinto sem cobertura local comprovada."
+    },
+    {
+      "slug": "seguranca-digital-empresas-guia-2024",
+      "status": "recuperavel",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "F3 R8: remover obsolescência do ano e provar escopo de governança de pequenas empresas vs ransomware, firewall e MFA."
+    },
+    {
+      "slug": "sinais-computador-com-virus",
+      "status": "candidato-consolidacao",
+      "indexability": "noindex",
+      "origin": "F2/F3/F4",
+      "words": null,
+      "reason": "Comparar com /blog/como-saber-se-pc-tem-virus-malware; F3 R8 deve demonstrar diferenciação ou propor consolidação."
+    },
+    {
+      "slug": "wifi-lento-como-melhorar",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F3 R8 redes",
+      "words": 726,
+      "ownerId": "wifi-desempenho-medicao-gargalo",
+      "sourceCount": 3,
+      "cover": "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+      "coverBlob": "116929db1c87af996c0524b34b74ae96ff62ba39",
+      "license": "CC BY 4.0",
+      "similarityMax": 0.21963394342762063,
+      "nearest": "como-fazer-teste-velocidade-internet",
+      "reason": "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos.",
+      "dependency": "Integrar os hunks F3 44c8fe64 antes de gates; link de entrada via Atlas/hub."
+    },
+    {
+      "slug": "windows-11-atualizacao-kb5074105-novidades",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F2 R7",
+      "words": 743,
+      "ownerId": "windows11-kb5074105-arquivo-historico",
+      "sourceCount": 2,
+      "cover": "/blog/windows-update-nao-funciona-o-que-verificar.jpg",
+      "coverBlob": "c78226895e8e503fa94612191111a92d7cbb0ba4",
+      "license": "Public Domain",
+      "similarityMax": 0.15992970123022848,
+      "nearest": "como-atualizar-windows-corretamente",
+      "reason": "Arquivo técnico da KB5074105 opcional de 29/01/2026 e revisões documentadas, não recomendação de instalar pacote antigo nem guia genérico de Windows Update.",
+      "dependency": "Conteúdo R7 presente na base; confirmação F2 R8."
+    }
+  ]
+}

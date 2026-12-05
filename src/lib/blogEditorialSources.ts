@@ -58,6 +58,8 @@ export interface ArticleSourceManifest {
 // Domínios permitidos para fontes primárias/oficiais. Qualquer URL fora
 // desta lista é rejeitada pelo gate a menos que reclassificada.
 export const ALLOWED_SOURCE_HOSTS = [
+  // F3 R8: fabricante de instrumentos de teste de cabeamento; documentação primária.
+  "www.flukenetworks.com",
   // F4 R8 — hosts oficiais das fontes primárias consultadas (R7 F2/F5).
   "lmstudio.ai",
   "n8n.io",
@@ -130,6 +132,149 @@ export const ALLOWED_SOURCE_HOSTS = [
 // FONTES CONSULTADAS (URLs confirmadas em 2026-07-12).
 // ─────────────────────────────────────────────────────────────
 export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
+  "r8-f3-wifi": {
+    id: "r8-f3-wifi",
+    title: "Diagnóstico de conexão Wi-Fi no Windows",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Comparação de conexão cabeada, outros dispositivos, intensidade de sinal e teste de gateway."
+    ]
+  },
+  "r8-f3-slow": {
+    id: "r8-f3-slow",
+    title: "Por que a conexão de Internet está lenta?",
+    publisher: "Microsoft",
+    url: "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/why-is-my-internet-connection-so-slow",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Distância, obstáculos e causas de lentidão local."
+    ]
+  },
+  "r8-f3-ssid": {
+    id: "r8-f3-ssid",
+    title: "Alteração dos ajustes sem fio em roteadores",
+    publisher: "TP-Link",
+    url: "https://www.tp-link.com/us/support/faq/3085/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Nome, senha, modo de segurança, banda e Smart Connect; interface depende do modelo."
+    ]
+  },
+  "r8-f3-roam": {
+    id: "r8-f3-roam",
+    title: "Diagnóstico de roaming em redes sem fio",
+    publisher: "TP-Link",
+    url: "https://www.tp-link.com/us/document/13229/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Influência dos APs, implantação e comportamento dos clientes."
+    ]
+  },
+  "r8-f3-vlan": {
+    id: "r8-f3-vlan",
+    title: "Configuração de VLAN no pfSense",
+    publisher: "Netgate",
+    url: "https://docs.netgate.com/pfsense/en/latest/vlan/configuration.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Interfaces VLAN, regras e DHCP necessários."
+    ]
+  },
+  "r8-f3-guest": {
+    id: "r8-f3-guest",
+    title: "Rede de convidados em roteadores Wi-Fi",
+    publisher: "TP-Link",
+    url: "https://www.tp-link.com/br/support/faq/1561/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "SSID de convidados, bandas, segurança e controle de acesso."
+    ]
+  },
+  "r8-f3-vsecurity": {
+    id: "r8-f3-vsecurity",
+    title: "VLANs e segurança",
+    publisher: "Netgate",
+    url: "https://docs.netgate.com/pfsense/en/latest/vlan/security.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Segmentação e implicações de segurança de trunk/native VLAN."
+    ]
+  },
+  "r8-f3-cable": {
+    id: "r8-f3-cable",
+    title: "Diferenças entre T568A e T568B",
+    publisher: "Fluke Networks",
+    url: "https://www.flukenetworks.com/knowledge-base/application-or-standards-articles-copper/differences-between-wiring-codes-t568a-vs",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Pinagem e diferença entre pares de cores."
+    ]
+  },
+  "r8-f3-wiremap": {
+    id: "r8-f3-wiremap",
+    title: "Resultados de teste de pares trançados",
+    publisher: "Fluke Networks",
+    url: "https://www.flukenetworks.com/knowledge-base/microscanner2/twisted-pair-test-results-microscanner2",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Pares cruzados e split pair podem ter continuidade aparentemente correta."
+    ]
+  },
+  "r8-f3-rack": {
+    id: "r8-f3-rack",
+    title: "Instalação em rack ou gabinete PowerSwitch",
+    publisher: "Dell",
+    url: "https://www.dell.com/support/manuals/en-us/networking-s5248f-on/s5200-on_install_pub/rack-or-cabinet-hardware-installation?guid=guid-3c5782a9-ef4f-4623-83e3-8b1689f38e88&lang=en-us",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Montagem de baixo para cima e fluxo de ar."
+    ]
+  },
+  "r8-f3-rack2": {
+    id: "r8-f3-rack2",
+    title: "Segurança de sistemas de rack",
+    publisher: "Dell",
+    url: "https://www.dell.com/support/manuals/en-us/dd-os-8.0/dd_p_8.0_spec_guide/rack-system-safety?guid=guid-b1b6d677-c61e-4d81-a505-864338d7c77c&lang=en-us",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Barra antitombamento, peso e ordem de instalação."
+    ]
+  },
+  "r8-f3-switch": {
+    id: "r8-f3-switch",
+    title: "Configuração de switches com VLAN",
+    publisher: "Netgate",
+    url: "https://docs.netgate.com/pfsense/en/latest/recipes/switch-vlan-configuration.html",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Portas trunk/tagged, access/untagged, PVID e riscos de perda da gerência."
+    ]
+  },
+  "r8-f3-guest2": {
+    id: "r8-f3-guest2",
+    title: "Rede de convidados em modem xDSL",
+    publisher: "TP-Link",
+    url: "https://www.tp-link.com/br/support/faq/1213/",
+    accessedAt: "2026-12-05",
+    sourceType: "official",
+    supports: [
+      "Controle explícito de acesso à rede local dependente de modelo."
+    ]
+  },
   "r7-f2-como-deixar-computador-mais-rapido-1": {
     id: "r7-f2-como-deixar-computador-mais-rapido-1",
     title: "Microsoft — melhorar desempenho do PC",
@@ -2900,6 +3045,89 @@ export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
 //     (vazio) em blogEditorialRegistry.ts.
 // ─────────────────────────────────────────────────────────────
 export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
+  "wifi-lento-como-melhorar": {
+    slug: "wifi-lento-como-melhorar",
+    sources: [
+      "r8-f3-wifi",
+      "r8-f3-slow",
+      "r8-f3-ssid"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-configurar-rede-wifi-empresarial": {
+    slug: "como-configurar-rede-wifi-empresarial",
+    sources: [
+      "r8-f3-roam",
+      "r8-f3-vlan",
+      "r8-f3-guest",
+      "r8-f3-vsecurity"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-crimpar-cabo-de-rede-rj45": {
+    slug: "como-crimpar-cabo-de-rede-rj45",
+    sources: [
+      "r8-f3-cable",
+      "r8-f3-wiremap"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-montar-rack-de-rede": {
+    slug: "como-montar-rack-de-rede",
+    sources: [
+      "r8-f3-rack",
+      "r8-f3-rack2",
+      "r8-f3-switch"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-configurar-vlan-rede-corporativa": {
+    slug: "como-configurar-vlan-rede-corporativa",
+    sources: [
+      "r8-f3-vlan",
+      "r8-f3-switch",
+      "r8-f3-vsecurity"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-usar-rede-wifi-para-visitas": {
+    slug: "como-usar-rede-wifi-para-visitas",
+    sources: [
+      "r8-f3-guest",
+      "r8-f3-guest2",
+      "r8-f3-ssid"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
+  "como-mudar-nome-rede-wifi": {
+    slug: "como-mudar-nome-rede-wifi",
+    sources: [
+      "r8-f3-ssid",
+      "r8-f3-wifi"
+    ],
+    technicalReview: "reviewed",
+    factChecked: true,
+    factCheckedAt: "2026-12-05",
+    notes: "Revisão material baseada nas fontes primárias listadas; procedimentos não executados em equipamentos ou redes reais."
+  },
   "como-deixar-computador-mais-rapido": {
     slug: "como-deixar-computador-mais-rapido",
     sources: [

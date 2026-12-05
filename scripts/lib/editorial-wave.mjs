@@ -1315,6 +1315,69 @@ export const EDITORIAL_WAVE = [
     cover: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
     approvedAt: "2026-12-05"
   },
+  {
+    slug: "wifi-lento-como-melhorar",
+    pilar: "/servicos/redes-e-wifi",
+    pilarLabel: "Redes e Wi-Fi",
+    apoio: "/blog/como-configurar-roteador-wifi-iniciantes",
+    apoioLabel: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+    cover: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-configurar-rede-wifi-empresarial",
+    pilar: "/servicos/redes-e-wifi",
+    pilarLabel: "Redes e Wi-Fi",
+    apoio: "/blog/como-proteger-rede-wifi-empresa",
+    apoioLabel: "Como Proteger a Rede Wi-Fi da Sua Empresa: Guia Técnico",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-crimpar-cabo-de-rede-rj45",
+    pilar: "/servicos/redes-e-wifi",
+    pilarLabel: "Redes e Wi-Fi",
+    apoio: "/blog/computador-nao-conecta-na-internet-por-cabo",
+    apoioLabel: "Computador não conecta na internet por cabo: o que verificar",
+    cover: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-montar-rack-de-rede",
+    pilar: "/servicos/redes-e-wifi",
+    pilarLabel: "Redes e Wi-Fi",
+    apoio: "/blog/como-configurar-rede-wifi-empresarial",
+    apoioLabel: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-configurar-vlan-rede-corporativa",
+    pilar: "/servicos/redes-e-wifi",
+    pilarLabel: "Redes e Wi-Fi",
+    apoio: "/blog/como-proteger-rede-wifi-empresa",
+    apoioLabel: "Como Proteger a Rede Wi-Fi da Sua Empresa: Guia Técnico",
+    cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-usar-rede-wifi-para-visitas",
+    pilar: "/servicos/redes-e-wifi",
+    pilarLabel: "Redes e Wi-Fi",
+    apoio: "/blog/como-configurar-roteador-wifi-iniciantes",
+    apoioLabel: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+    cover: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    approvedAt: "2026-12-05"
+  },
+  {
+    slug: "como-mudar-nome-rede-wifi",
+    pilar: "/servicos/redes-e-wifi",
+    pilarLabel: "Redes e Wi-Fi",
+    apoio: "/blog/como-configurar-roteador-wifi-iniciantes",
+    apoioLabel: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+    cover: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
+    approvedAt: "2026-12-05"
+  },
 ];
 
 export const EDITORIAL_WAVE_SLUGS = EDITORIAL_WAVE.map((a) => a.slug);

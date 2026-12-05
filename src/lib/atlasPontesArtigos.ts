@@ -21,6 +21,69 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "wifi-lento-como-melhorar": {
+    temaId: "redes-wifi",
+    porQue: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos.",
+    proximoPasso: {
+      rotulo: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+      to: "/blog/como-configurar-roteador-wifi-iniciantes",
+      contexto: "Diagnóstico de desempenho mensurável de conexão que permanece conectada; cobertura residencial, desconexões e configuração inicial têm owners distintos."
+    }
+  },
+  "como-configurar-rede-wifi-empresarial": {
+    temaId: "redes-wifi",
+    porQue: "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico.",
+    proximoPasso: {
+      rotulo: "Como Proteger a Rede Wi-Fi da Sua Empresa: Guia Técnico",
+      to: "/blog/como-proteger-rede-wifi-empresa",
+      contexto: "Planejamento, implantação e aceite de Wi-Fi empresarial; não substitui guia de regras VLAN ou hardening específico."
+    }
+  },
+  "como-crimpar-cabo-de-rede-rj45": {
+    temaId: "redes-wifi",
+    porQue: "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack.",
+    proximoPasso: {
+      rotulo: "Computador não conecta na internet por cabo: o que verificar",
+      to: "/blog/computador-nao-conecta-na-internet-por-cabo",
+      contexto: "Terminação física de cabo Ethernet de cobre e prova do mapa de fios, não diagnóstico de internet ou projeto de rack."
+    }
+  },
+  "como-montar-rack-de-rede": {
+    temaId: "redes-wifi",
+    porQue: "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação.",
+    proximoPasso: {
+      rotulo: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+      to: "/blog/como-configurar-rede-wifi-empresarial",
+      contexto: "Infraestrutura física, fixação, organização e documentação; não configura lógico VLAN nem promete certificação."
+    }
+  },
+  "como-configurar-vlan-rede-corporativa": {
+    temaId: "redes-wifi",
+    porQue: "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral.",
+    proximoPasso: {
+      rotulo: "Como Proteger a Rede Wi-Fi da Sua Empresa: Guia Técnico",
+      to: "/blog/como-proteger-rede-wifi-empresa",
+      contexto: "Implementação lógica de segmentação 802.1Q e regras inter-VLAN, sem repetir planejamento Wi-Fi ou gestão de segurança geral."
+    }
+  },
+  "como-usar-rede-wifi-para-visitas": {
+    temaId: "redes-wifi",
+    porQue: "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal.",
+    proximoPasso: {
+      rotulo: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+      to: "/blog/como-configurar-roteador-wifi-iniciantes",
+      contexto: "Ativação e teste de isolamento de hóspedes em rede doméstica ou pequena recepção, não gestão corporativa de VLAN nem troca de senha principal."
+    }
+  },
+  "como-mudar-nome-rede-wifi": {
+    temaId: "redes-wifi",
+    porQue: "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador.",
+    proximoPasso: {
+      rotulo: "Como configurar um roteador Wi-Fi do zero, sem complicação",
+      to: "/blog/como-configurar-roteador-wifi-iniciantes",
+      contexto: "Renomeação controlada de SSID e reconexão de clientes; não troca de senha, reparo de sinal ou configuração inicial de roteador."
+    }
+  },
   "como-deixar-computador-mais-rapido": {
     temaId: "hardware-upgrades",
     porQue: "Ensaio de melhoria de computador funcional, uma mudança por vez e medição antes/depois; defeitos e lentidão no Windows 11 têm owners separados.",

@@ -313,6 +313,13 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       "internet-lenta-provedor-ou-roteador",
       "como-saber-quem-esta-usando-meu-wifi",
       "como-conectar-wifi-tv-nao-conecta",
+      "wifi-lento-como-melhorar",
+      "como-configurar-rede-wifi-empresarial",
+      "como-crimpar-cabo-de-rede-rj45",
+      "como-montar-rack-de-rede",
+      "como-configurar-vlan-rede-corporativa",
+      "como-usar-rede-wifi-para-visitas",
+      "como-mudar-nome-rede-wifi",
     ],
     problemas: [
       { to: "/problemas/wifi-instavel", label: "Wi-Fi instável" },
