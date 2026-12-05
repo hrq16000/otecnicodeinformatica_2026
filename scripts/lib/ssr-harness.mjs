@@ -83,7 +83,7 @@ function gravarManifesto(dist, manifesto) {
  * código muda, snapshots anteriores viram inválidos mesmo dentro do TTL —
  * sem isso o gate valida conteúdo velho (falso verde).
  */
-function assinaturaFonte() {
+export function assinaturaFonte() {
   let maior = 0;
   const visitar = (dir) => {
     if (!existsSync(dir)) return;
@@ -226,7 +226,7 @@ export function copiarEstaticos(dist = estado.dist) {
  */
 export function htmlDaRota(rota, dist = estado.dist) {
   const r = normalizar(rota);
-  const manifesto = estado.manifesto ?? lerManifesto(dist);
+  const manifesto = dist === estado.dist && estado.manifesto ? estado.manifesto : lerManifesto(dist);
   const entrada = manifesto.rotas?.[r];
   const arquivo = arquivoDaRota(dist, r);
   if (!existsSync(arquivo)) return null;

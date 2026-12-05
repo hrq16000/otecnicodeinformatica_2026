@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { htmlDaRota, prepararSsr, ssrBloqueado, resumo, REASONS } from "../lib/ssr-harness.mjs";
+import { htmlDaRota, prepararSsr, ssrBloqueado, resumo, REASONS, assinaturaFonte } from "../lib/ssr-harness.mjs";
 
 /**
  * Fixtures do contrato do harness SSR (Micro-Rodada Local 1.1):
@@ -15,7 +15,12 @@ let dist;
 beforeAll(() => {
   dist = mkdtempSync(join(tmpdir(), "ssr-harness-"));
   mkdirSync(join(dist, "bairros/valido"), { recursive: true });
-  writeFileSync(join(dist, "bairros/valido/index.html"), "<html><title>ok</title></html>");
+  const html = "<html><title>ok</title></html>";
+  writeFileSync(join(dist, "bairros/valido/index.html"), html);
+  for (const nome of ["antigo", "incompleto", "redirect"]) {
+    mkdirSync(join(dist, `bairros/${nome}`), { recursive: true });
+    writeFileSync(join(dist, `bairros/${nome}/index.html`), html);
+  }
   mkdirSync(join(dist, "bairros/orfao"), { recursive: true });
   writeFileSync(join(dist, "bairros/orfao/index.html"), "<html><title>legado</title></html>");
   writeFileSync(
@@ -23,7 +28,12 @@ beforeAll(() => {
     JSON.stringify({
       geradoEm: Date.now(),
       base: "http://localhost:8080",
-      rotas: { "/bairros/valido": { status: 200, renderizadoEm: Date.now() } },
+      rotas: {
+        "/bairros/valido": { status: 200, renderizadoEm: Date.now(), assinatura: assinaturaFonte(), bytes: html.length },
+        "/bairros/antigo": { status: 200, renderizadoEm: 0, assinatura: assinaturaFonte(), bytes: html.length },
+        "/bairros/incompleto": { status: 200, renderizadoEm: Date.now(), assinatura: assinaturaFonte() },
+        "/bairros/redirect": { status: 302, renderizadoEm: Date.now(), assinatura: assinaturaFonte(), bytes: html.length },
+      },
     }),
   );
 });
@@ -37,6 +47,10 @@ describe("ssr-harness", () => {
 
   it("FAIL: ignora HTML órfão do stack estático antigo", () => {
     expect(htmlDaRota("/bairros/orfao", dist)).toBeNull();
+  });
+
+  it.each(["antigo", "incompleto", "redirect"])("FAIL: rejeita snapshot %s", (nome) => {
+    expect(htmlDaRota(`/bairros/${nome}`, dist)).toBeNull();
   });
 
   it("FAIL: rota inexistente devolve null (nunca string vazia)", () => {
