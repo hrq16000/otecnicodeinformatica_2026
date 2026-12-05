@@ -2,9 +2,9 @@
 // ─────────────────────────────────────────────────────────────
 // GATE DA ONDA EDITORIAL EMPRESARIAL — RODADA 3O
 //
-// Valida, de forma derivada (nunca hardcodando a lista de aprovados):
+// Valida, por escopo histórico e autorização explícita de cada coorte:
 //   • no máximo 2 conteúdos promovidos nesta onda;
-//   • no máximo 8 artigos indexáveis no total (derivado do registro);
+//   • teto histórico de 78 até 11G; novas ondas só por autorização individual;
 //   • cada conteúdo da onda 3O tem destino comercial (pilar) e apoio reais;
 //   • links de entrada obrigatórios configurados (hub + páginas comerciais);
 //   • capa própria declarada e arquivo presente em public/;
@@ -19,6 +19,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { EDITORIAL_WAVE, EDITORIAL_WAVE_SLUGS } from "./lib/editorial-wave.mjs";
 import { readEditorialRegistrySource } from "./lib/editorial-registry-source.mjs";
+import { validateEditorialWavePolicy } from "./lib/editorial-wave-policy.mjs";
 
 const ROOT = process.cwd();
 const read = (p) => fs.readFile(path.join(ROOT, p), "utf8");
@@ -54,7 +55,6 @@ const WAVE_3O = [
 ];
 
 const MAX_ONDA = 2;
-const MAX_INDEXAVEIS = 78;
 
 // Nomes de software que não podem aparecer em slug/H1/title/excerpt.
 const SOFTWARE =
@@ -94,30 +94,19 @@ async function main() {
   const content = await read("src/data/blogPostsContent.tsx");
   const clusters = await read("src/lib/editorialClusters.ts");
 
-  // 1. Limite total de indexáveis (derivado do registro, não hardcodado no valor).
-  const {
-    registered: registeredSlugs,
-    unused,
-    undeclared,
-    duplicateWaves,
-    mapFound,
-  } = readEditorialRegistrySource(registry);
-  if (!mapFound || unused.length || undeclared.length || duplicateWaves.length)
-    fail("registro editorial contém ondas inválidas, órfãs ou duplicadas");
-  if (
-    registeredSlugs.length !== EDITORIAL_WAVE_SLUGS.length ||
-    new Set(EDITORIAL_WAVE_SLUGS).size !== EDITORIAL_WAVE_SLUGS.length ||
-    registeredSlugs.some((slug) => !EDITORIAL_WAVE_SLUGS.includes(slug))
-  )
-    fail(
-      `paridade quebrada: registro tem ${registeredSlugs.length} slugs, onda de build tem ${EDITORIAL_WAVE_SLUGS.length}`,
-    );
-  if (EDITORIAL_WAVE_SLUGS.length > MAX_INDEXAVEIS)
-    fail(
-      `onda editorial: ${EDITORIAL_WAVE_SLUGS.length} artigos indexáveis (máximo ${MAX_INDEXAVEIS})`,
-    );
+  // 1. Autorização por coorte; o teto de 78 continua limitado ao histórico.
+  const { registered: registeredSlugs } = readEditorialRegistrySource(registry);
+  const policy = JSON.parse(
+    await read("config/editorial-wave-authorizations.json"),
+  );
+  const result = validateEditorialWavePolicy(
+    registry,
+    EDITORIAL_WAVE_SLUGS,
+    policy,
+  );
+  for (const error of result.errors) fail(error);
   note(
-    `artigos indexáveis: ${EDITORIAL_WAVE_SLUGS.length}/${MAX_INDEXAVEIS} (derivado do registro)`,
+    `artigos elegíveis: ${result.unique} autorizados individualmente; histórico até 11G: ${result.historical}/78`,
   );
 
   // 2. Escopo da rodada 3O.
