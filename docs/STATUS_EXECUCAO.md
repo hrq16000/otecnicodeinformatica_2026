@@ -407,3 +407,7 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 ### OTI-FILA-ZERO-F5-R2-20261204 — #657 (candidata, sem publicação)
 - Retomada exata R1 `bff390169e194bc0c78cc90e294b742e199c0728`. Correções de autorização e consumo de código, protocolo/concorrência de criação OS, indicadores administrativos confiáveis, validação de laudo, isolamento/cancelamento do adaptador e revisão geográfica offline de parceiros.
 - Testes focais no código; gates no SHA R2 via checks da #657. Preservada R1, ZIP R2.1, preço canônico e Servicos.tsx; sem produção, merge, dados reais, LPs, integrações ou migrations. Handoff F1/F2/F3/F4 e rollback: [R2](OTI-FILA-ZERO-F5-R2-20261204.md).
+
+### OTI-FILA-ZERO-F5-R3-20261204 — #657 (draft, sem publicação)
+- Retoma R2 `fc4b980864bf551d2e862f05c2a8b398aceb13b5`: leitura/escrita OS autenticada, confirmação operacional, integridade de rascunhos e histórico, vínculo de lead, resumo sem PII, robustez de importação de laudos e revisão offline de parceiros. Testes sintéticos, sem ambiente real.
+- [Relatório R3](OTI-FILA-ZERO-F5-R3-20261204.md) — evidências e limitações; gates da candidata no GitHub Actions. Handoff F1 para RLS/concorrência transacional e gates globais. Preservar Windows R2.1, contratos comerciais, LPs e conectores desativados. Não publicar nem integrar à main.

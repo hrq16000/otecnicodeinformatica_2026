@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,15 +24,22 @@ export function SeoJourneyPanel() {
   const [busy,setBusy] = useState(false);
   const [selections,setSelections] = useState<Record<string,string>>({});
   const [segment,setSegment] = useState("origin");
+  const readRef=useRef(read); readRef.current=read;
+  const generation=useRef(0);
+  const reading=useRef<number|null>(null);
+  const binding=useRef(false);
+  const [bindingUI,setBindingUI]=useState(false);
   const [now,setNow]=useState(Date.now());
   useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),10000);return()=>window.clearInterval(timer);},[]);
-  const load = useCallback(async () => {
+  const load = useCallback(async (force=false) => {
+    if (binding.current || (!force && reading.current!==null)) return;
+    const id=++generation.current; reading.current=id;
     setBusy(true); setError(null);
-    try { setData(await read({data:{days}})); } catch(e) { setError(e instanceof Error ? e.message : "Falha ao carregar"); }
-    finally { setBusy(false); }
-  },[read,days]);
-  useEffect(()=>{ void load(); },[load]);
-  useEffect(()=>{const timer=window.setInterval(()=>{if(document.visibilityState==="visible")void load();},30000);return()=>window.clearInterval(timer);},[load]);
+    try { const response=await readRef.current({data:{days}}); if(id===generation.current)setData(response); }
+    catch(e) { if(id===generation.current){const message=e instanceof Error?e.message:"Falha ao carregar";if(/unauthorized|acesso restrito|sessão/i.test(message)){setData(null);setSelections({});} setError(message);} }
+    finally { if(id===generation.current){reading.current=null;setBusy(false);} }
+  },[days]);
+  useEffect(()=>{setData(null);setSelections({});void load(true);const timer=window.setInterval(()=>{if(document.visibilityState==="visible")void load();},30000);return()=>{++generation.current;reading.current=null;window.clearInterval(timer);};},[load]);
   const result = useMemo(()=> data ? summarizeJourneys(data.events,data.leads,data.orders,exclude) : null,[data,exclude]);
   const active=useMemo(()=>recentVisitGroups(result?.visits??[],now),[result,now]);
   const groups = useMemo(()=> {
@@ -46,23 +53,25 @@ export function SeoJourneyPanel() {
   },[result,segment]);
   async function bind(leadId:string) {
     const orderId = selections[leadId];
-    if(!orderId || !window.confirm("Confirmar que esta OS pertence à solicitação selecionada?")) return;
-    setBusy(true); setError(null);
-    try { await link({data:{leadId,orderId}}); await load(); }
-    catch(e) { setError(e instanceof Error ? e.message : "Falha ao vincular"); setBusy(false); }
+    if(binding.current || !orderId || !window.confirm("Confirmar que esta OS pertence à solicitação selecionada?")) return;
+    binding.current=true;setBindingUI(true);++generation.current;reading.current=null;setBusy(true);setError(null);
+    try { await link({data:{leadId,orderId}});setSelections(prev=>{const next={...prev};delete next[leadId];return next;}); }
+    catch(e) { const message=e instanceof Error?e.message:"Falha ao vincular";if(/unauthorized|acesso restrito|sessão/i.test(message)){setData(null);setSelections({});}setError(message);return; }
+    finally {binding.current=false;setBindingUI(false);setBusy(false);}
+    await load(true);
   }
   return <section className="mt-8 min-w-0 border-t border-border pt-6 [&_th]:pr-4 [&_td]:pr-4 [&_th]:pb-3" aria-labelledby="jornada-os-titulo">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 id="jornada-os-titulo" className="text-xl font-semibold">Visitas → descrição → WhatsApp → OS</h2>
       <div className="flex gap-2">
-        <Select value={String(days)} onValueChange={v=>{setData(null);setDays(Number(v));}}><SelectTrigger aria-label="Período da jornada" className="w-32"><SelectValue /></SelectTrigger><SelectContent>{[7,30,90].map(n=><SelectItem key={n} value={String(n)}>{n} dias</SelectItem>)}</SelectContent></Select>
+        <Select disabled={bindingUI} value={String(days)} onValueChange={v=>{setData(null);setDays(Number(v));}}><SelectTrigger aria-label="Período da jornada" className="w-32"><SelectValue /></SelectTrigger><SelectContent>{[7,30,90].map(n=><SelectItem key={n} value={String(n)}>{n} dias</SelectItem>)}</SelectContent></Select>
         <Button variant="outline" size="icon" aria-label="Atualizar jornada" onClick={()=>void load()} disabled={busy}><RefreshCw className="h-4 w-4" /></Button>
       </div>
     </div>
     <p className="mt-2 text-sm text-muted-foreground">Visitas registradas no site, não pessoas identificadas; origem sem referência não prova acesso direto. Google aparece separado somente quando a origem está registrada.</p>
     <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={exclude} onChange={e=>setExclude(e.target.checked)} />Excluir suspeitas de automação (20 páginas distintas no mesmo minuto); testes sempre excluídos</label>
     <p className="mt-1 text-xs text-muted-foreground">Suspeita não confirma robô; automações discretas podem permanecer. Abertura da página de status não confirma consulta de uma OS.</p>
-    {error && <p role="alert" className="mt-4 text-destructive">{error}</p>}
+    {error && <p role="alert" className="mt-4 text-destructive">{error}{data?" — Dados da última leitura; atualize antes de operar.":""}</p>}
     {busy && <p role="status" className="mt-4 text-muted-foreground">Carregando…</p>}
     {data?.limited && <p role="status" className="mt-4 font-medium text-destructive">Amostra parcial: limite de leitura atingido. Os números abaixo não representam todo o período.</p>}
     {result && data && <>
@@ -82,7 +91,7 @@ export function SeoJourneyPanel() {
         return <tr key={l.id} className="border-t border-border"><td className="py-3">{l.sintoma || "Não informado"}</td><td>{l.city || "Não informada"} / {l.neighborhood_slug || "Não informado"}</td><td>{l.origin_route || "Não registrada"}</td><td>{matching ? <a className="text-primary underline" href={matching.path}>{matching.titulo}</a> : "Sem correspondência comprovada"}</td></tr>;
       })}</tbody></table></div>
       <p className="mt-1 text-xs text-muted-foreground">Datas em São Paulo. Só vínculo confirmado conta como conversão; nenhuma associação por telefone ou texto é presumida.</p>
-      <div className="my-3 flex flex-wrap gap-3">{result.rows.filter(l=>!l.orders.length).map(l=><div key={l.id} className="space-y-2"><p className="text-sm">{date(l.created_at)} · {l.sintoma || "Sem sintoma"}</p><CreateOrderFromLead leadId={l.id} onCreated={()=>void load()}/></div>)}</div>
+      <div className="my-3 flex flex-wrap gap-3">{result.rows.filter(l=>!l.orders.length).map(l=><div key={l.id} className="space-y-2"><p className="text-sm">{date(l.created_at)} · {l.sintoma || "Sem sintoma"}</p><CreateOrderFromLead leadId={l.id} onCreated={()=>void load(true)}/></div>)}</div>
       <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[850px] text-sm"><thead><tr className="text-left"><th className="py-2">Descrição enviada</th><th>Sintoma / cidade</th><th>Status do chamado</th><th>WhatsApp posterior</th><th>Página de status posterior</th><th>OS · data · status</th></tr></thead><tbody>{result.rows.map(l=><tr key={l.id} className="border-t border-border align-top"><td className="py-3">{date(l.created_at)}</td><td className="py-3">{l.sintoma || "Não identificado"}<br />{l.city || "Não identificada"}<br />{l.neighborhood_slug || "Bairro não identificado"}</td><td className="py-3">{l.status_atendimento}</td><td className="py-3">{date(l.whatsappAt)}</td><td className="py-3">{date(l.statusPageAt)}</td><td className="py-3">{l.orders.map(o=><p key={o.id}>{o.protocolo}<br />{date(o.created_at)} · {o.status}</p>)}{!l.orders.length && <div className="space-y-2"><Select value={selections[l.id]} onValueChange={v=>setSelections(p=>({...p,[l.id]:v}))}><SelectTrigger aria-label={`Vincular OS ao chamado de ${date(l.created_at)}`} className="w-52"><SelectValue placeholder="Selecionar OS real" /></SelectTrigger><SelectContent>{data.orders.filter(o=>!o.lead_id && o.created_at>=l.created_at).map(o=><SelectItem key={o.id} value={o.id}>{o.protocolo}</SelectItem>)}</SelectContent></Select><Button size="sm" variant="outline" disabled={busy || !selections[l.id]} onClick={()=>void bind(l.id)}>Confirmar vínculo</Button></div>}</td></tr>)}</tbody></table>{!result.rows.length && <p className="py-4 text-muted-foreground">Nenhuma descrição enviada no período.</p>}</div>
       <p className="mt-4 text-xs text-muted-foreground">Atualizado em {date(data.fetchedAt)}. A conversa no WhatsApp e retornos em outro dispositivo não são rastreados.</p>
     </>}
