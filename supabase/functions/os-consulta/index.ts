@@ -54,9 +54,17 @@ Deno.serve(async (req) => {
 
   // Sessão confirmada por código libera sintomas e fotos.
   const session = await verifyOsTokenClaims(payload.sessionToken, "session");
-  const verificado = session?.tel === telefone;
+  let verificado = false;
 
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+
+  if (session?.tel === telefone) {
+    const { data: active, error: sessionError } = await supabase.from("os_public_sessions")
+      .select("id").eq("id", session.sid).is("revoked_at", null)
+      .gt("expires_at", new Date().toISOString()).maybeSingle();
+    if (sessionError) return json({ error: "lookup_failed" }, 503);
+    verificado = Boolean(active);
+  }
 
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -147,12 +155,12 @@ Deno.serve(async (req) => {
   );
 
   const remainingSeconds = Math.floor(((session?.exp ?? 0) - Date.now()) / 1000);
-  if (remainingSeconds <= 0) return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
+  if (!session || remainingSeconds <= 0) return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
   return json({
     ordens,
     verificado,
     consultadoEm: new Date().toISOString(),
     // Token curto só para autenticar o stream SSE (EventSource não envia cabeçalhos).
-    streamToken: await signOsToken(telefone, "stream", Math.min(15 * 60, remainingSeconds)),
+    streamToken: await signOsToken(telefone, "stream", Math.min(15 * 60, remainingSeconds), session.sid),
   });
 });

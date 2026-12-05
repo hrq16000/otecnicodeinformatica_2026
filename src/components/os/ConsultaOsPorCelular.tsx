@@ -90,11 +90,17 @@ export const ConsultaOsPorCelular = () => {
   const readGeneration = useRef(0);
   const verificationBusy = useRef(false);
 
+  // Clear local data immediately; the server revocation is best-effort on disconnect.
+  const revokeSession = useCallback((token: string | null) => {
+    if (token) void supabase.functions.invoke("os-codigo", { body: { action: "revoke", sessionToken: token } }).catch(() => undefined);
+  }, []);
+
   // Revoke the local context synchronously, before pending promises or SSE callbacks settle.
   const resetLookup = useCallback(() => {
     ++contextGeneration.current;
     ++readGeneration.current;
     ultimoTelefone.current = null;
+    revokeSession(sessionToken.current);
     sessionToken.current = null;
     verificationBusy.current = false;
     setOrdens(null);
@@ -107,15 +113,16 @@ export const ConsultaOsPorCelular = () => {
     setCodigo("");
     setVerificando(false);
     setErroCodigo(null);
-  }, []);
+  }, [revokeSession]);
 
   useEffect(() => () => {
     ++contextGeneration.current;
     ++readGeneration.current;
     ultimoTelefone.current = null;
+    revokeSession(sessionToken.current);
     sessionToken.current = null;
     verificationBusy.current = false;
-  }, []);
+  }, [revokeSession]);
 
   const consultar = useCallback(async (valor: string, silencioso = false) => {
     if (!consentRef.current) return false;
@@ -253,7 +260,10 @@ export const ConsultaOsPorCelular = () => {
           codigo: codigo.replace(/\D/g, ""),
         },
       });
-      if (!current()) return;
+      if (!current()) {
+        if (typeof data?.sessionToken === "string") revokeSession(data.sessionToken);
+        return;
+      }
       if (error) {
         const detalhe = "context" in error ? await (error as any).context?.text?.() : "";
         let msg = "Código inválido ou expirado. Peça um novo.";
@@ -290,7 +300,7 @@ export const ConsultaOsPorCelular = () => {
         setVerificando(false);
       }
     }
-  }, [codigo, consultar]);
+  }, [codigo, consultar, revokeSession]);
 
 
   const waFallback = whatsappLink(

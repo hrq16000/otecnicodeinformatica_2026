@@ -1,5 +1,7 @@
 -- Only for a fresh, disposable PostgreSQL container. Never run in Supabase.
 CREATE ROLE anon NOLOGIN;
+CREATE ROLE authenticated NOLOGIN;
+CREATE ROLE service_role NOLOGIN BYPASSRLS;
 CREATE TABLE public.reviews (
   id uuid PRIMARY KEY, author_name text, author_photo_url text, rating int, comment text,
   service_slug text, city text, neighborhood text, source text, google_review_url text,

@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { normalizePhone, sha256, signOsToken } from "../_shared/osToken.ts";
+import { normalizePhone, sha256, signOsToken, verifyOsTokenClaims } from "../_shared/osToken.ts";
 import { generateOsCode, confirmOsCode } from "../_shared/osVerification.ts";
 
 /**
@@ -70,10 +70,21 @@ Deno.serve(async (req) => {
     return json({ error: "invalid_json" }, 400);
   }
 
-  if (payload.action !== undefined && !["request", "issue", "verify"].includes(String(payload.action))) return json({ error: "invalid_action" }, 400);
+  if (payload.action !== undefined && !["request", "issue", "verify", "revoke"].includes(String(payload.action))) return json({ error: "invalid_action" }, 400);
   const action =
-    payload.action === "verify" ? "verify" : payload.action === "issue" ? "issue" : "request";
+    payload.action === "revoke" ? "revoke" : payload.action === "verify" ? "verify" : payload.action === "issue" ? "issue" : "request";
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+
+  // The bearer session can revoke only its own cryptographically bound registry row.
+  if (action === "revoke") {
+    const session = await verifyOsTokenClaims(payload.sessionToken, "session");
+    if (!session) return json({ error: "invalid_token" }, 401);
+    const { error } = await supabase.from("os_public_sessions")
+      .update({ revoked_at: new Date().toISOString() })
+      .eq("id", session.sid).is("revoked_at", null);
+    if (error) return json({ error: "revoke_failed" }, 503);
+    return json({ ok: true });
+  }
 
   // Emissão do código: só administradores autenticados, e o valor é devolvido
   // apenas nesta resposta (nunca gravado em texto puro).
@@ -281,9 +292,14 @@ Deno.serve(async (req) => {
     400,
   );
 
+  const sid = crypto.randomUUID();
+  const expiresAt = new Date(Date.now() + 30 * 60_000).toISOString();
+  const { error: sessionError } = await supabase.from("os_public_sessions")
+    .insert({ id: sid, expires_at: expiresAt });
+  if (sessionError) return json({ error: "verify_failed" }, 503);
   return json({
     ok: true,
-    sessionToken: await signOsToken(telefone, "session", 30 * 60),
+    sessionToken: await signOsToken(telefone, "session", 30 * 60, sid),
     expiraEmMinutos: 30,
   });
 });

@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { verifyOsToken } from "../_shared/osToken.ts";
+import { verifyOsTokenClaims } from "../_shared/osToken.ts";
 
 /**
  * Stream SSE em tempo quase real do status da OS.
@@ -21,29 +21,43 @@ const MAX_DURATION_MS = 5 * 60_000;
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
-  if (req.method !== "GET") return new Response(null, { status: 405, headers: corsHeaders });
+  if (req.method !== "GET") return new Response(null, { status: 405, headers: { ...corsHeaders, "Cache-Control": "no-store" } });
   const url = new URL(req.url);
   const token = url.searchParams.get("t");
-  const telefone = await verifyOsToken(token, "stream");
-  if (!telefone) {
+  const claims = await verifyOsTokenClaims(token, "stream");
+  if (!claims) {
     return new Response(JSON.stringify({ error: "invalid_token" }), {
       status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
     });
   }
 
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+  const telefone = claims.tel;
   const encoder = new TextEncoder();
+  const sessionActive = async () => {
+    const { data, error } = await supabase.from("os_public_sessions")
+      .select("id").eq("id", claims.sid).is("revoked_at", null)
+      .gt("expires_at", new Date().toISOString()).maybeSingle();
+    if (error) throw new Error("os_session_lookup_failed");
+    return Boolean(data);
+  };
+  try {
+    if (!await sessionActive()) return new Response(null, { status: 401, headers: { ...corsHeaders, "Cache-Control": "no-store" } });
+  } catch {
+    return new Response(null, { status: 503, headers: { ...corsHeaders, "Cache-Control": "no-store" } });
+  }
 
   const assinatura = async () => {
-    if (await verifyOsToken(token, "stream") !== telefone) throw new Error("token_expired");
+    const current = await verifyOsTokenClaims(token, "stream");
+    if (current?.sid !== claims.sid || !await sessionActive()) throw new Error("token_expired_or_revoked");
     const { data, error } = await supabase
       .from("ordens_servico")
       .select("protocolo, status, updated_at")
       .eq("telefone", telefone)
       .order("created_at", { ascending: false })
       .limit(10);
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("os_stream_lookup_failed");
     return (data ?? []).map((o) => `${o.protocolo}:${o.status}:${o.updated_at}`).join("|");
   };
 
@@ -86,8 +100,8 @@ Deno.serve(async (req) => {
       let ultima = "";
       try {
         ultima = await assinatura();
-      } catch (e) {
-        console.error("os-stream leitura inicial:", (e as Error).message);
+      } catch {
+        console.error("os-stream leitura inicial falhou");
         encerrar("erro_consulta");
         return;
       }
@@ -106,8 +120,8 @@ Deno.serve(async (req) => {
             ultima = atual;
             send("update", { t: Date.now() });
           }
-        } catch (e) {
-          console.error("os-stream poll:", (e as Error).message);
+        } catch {
+          console.error("os-stream poll falhou");
           encerrar("erro_consulta");
         } finally { polling = false; }
       }, POLL_MS);
@@ -126,7 +140,7 @@ Deno.serve(async (req) => {
     headers: {
       ...corsHeaders,
       "Content-Type": "text/event-stream; charset=utf-8",
-      "Cache-Control": "no-cache, no-transform",
+      "Cache-Control": "no-store, no-transform",
       Connection: "keep-alive",
       "X-Accel-Buffering": "no",
     },

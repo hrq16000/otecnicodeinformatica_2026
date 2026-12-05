@@ -25,8 +25,8 @@ jobs:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/tests/r4_synthetic_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
-  format-focal:
+          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/migrations/20261205031000_f1_os_revocable_sessions.sql supabase/tests/r4_synthetic_assertions.sql supabase/tests/r4_session_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
+  session-token:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -34,10 +34,5 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-          cache: npm
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Gerar correção exata do Prettier (não escrever no GitHub)
-        run: |
-          npx --no-install prettier --write scripts/__tests__/editorial-promotion-evidence.test.mjs scripts/check-editorial-technical-review.mjs scripts/check-promocao-index.mjs scripts/lib/editorial-promotion-evidence.mjs
-          npx --no-install prettier --check scripts/__tests__/editorial-promotion-evidence.test.mjs scripts/check-editorial-technical-review.mjs scripts/check-promocao-index.mjs scripts/lib/editorial-promotion-evidence.mjs
-          git diff -- scripts/__tests__/editorial-promotion-evidence.test.mjs scripts/check-editorial-technical-review.mjs scripts/check-promocao-index.mjs scripts/lib/editorial-promotion-evidence.mjs
+      - name: Testar contrato de token com segredo exclusivamente sintético
+        run: node --experimental-strip-types --test supabase/tests/r4-session-token.test.mjs
