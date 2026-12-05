@@ -1,0 +1,23 @@
+name: OTI R4 — regressão focal antes da candidata
+on:
+  push:
+    branches: [integration/oti-fila-zero-r4-focal-20261205]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Provar regressões de aquisição e determinismo
+        run: npx --no-install vitest run --project unit src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts
+      - name: Provar fallback de avaliações e contrato de projeção
+        run: npx --no-install vitest run --project integration src/components/ReviewsGrid.integration.test.tsx
+      - name: TypeScript
+        run: npx --no-install tsc --noEmit
