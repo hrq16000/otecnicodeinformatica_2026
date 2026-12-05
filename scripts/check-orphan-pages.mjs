@@ -23,6 +23,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { CURATED_PATHS } from "./lib/curated-urls.mjs";
+import { directPageMountIdentity } from "./lib/direct-page-mount.mjs";
 import { readRouteUniverse, isPrivatePath, normalizePath, REASONS } from "./lib/tanstack-routes.mjs";
 
 const ROOT = process.cwd();
@@ -110,7 +111,23 @@ for (const file of universe.files) {
       });
       continue;
     }
-    registrar(mod, pattern ?? rel, mod);
+    const sourceFile = [".tsx", ".ts", "/index.tsx"]
+      .map((ext) => join(ROOT, `${disco}${ext}`)).find(existsSync);
+    const mount = directPageMountIdentity({
+      source: src,
+      moduleSource: readFileSync(sourceFile, "utf8"),
+      modulePath: mod,
+      route: pattern ?? rel,
+    });
+    if (mount.mismatch) {
+      failures.push({
+        reason: "FAIL_BROKEN_MOUNT",
+        alvo: rel,
+        motivo: `slug literal incompatível com rota: ${mount.mismatch}`,
+        esperado: "slug canônico da rota",
+      });
+    }
+    registrar(mod, pattern ?? rel, mount.identity);
   }
 
   // Indireção pelo mapa legado.
