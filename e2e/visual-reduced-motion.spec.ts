@@ -517,6 +517,7 @@ for (const width of widths) {
     await expect(progress).toHaveAttribute("aria-valuenow", "2");
     await back.click();
     await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(modal.getByRole("radio", { name: /Para mim ou minha residência/i })).toHaveAttribute("aria-checked", "true");
     // A saída com respostas exige confirmação do usuário (contrato F2).
     // O Playwright descarta dialogs nativos por padrão; testar a recusa e o aceite reais.
     const refused = page.waitForEvent("dialog");

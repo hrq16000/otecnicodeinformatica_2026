@@ -21,11 +21,20 @@ describe("paridade da origem do registro editorial", () => {
     });
   });
   it("não aceita onda declarada sem participação no mapa de aprovação", () => {
-    const source = fixture.replace("...WAVE_F4_R6.map((a) => [a.slug, a]),", "");
+    const source = fixture.replace(
+      "...WAVE_F4_R6.map((a) => [a.slug, a]),",
+      "",
+    );
     expect(readEditorialRegistrySource(source).unused).toEqual(["WAVE_F4_R6"]);
   });
   it("detecta referências sem declaração e ausência de mapa", () => {
-    expect(readEditorialRegistrySource(fixture.replace("...WAVE_F4_R6.map", "...WAVE_NOVA.map")).undeclared).toEqual(["WAVE_NOVA"]);
-    expect(readEditorialRegistrySource(fixture.split("export const")[0]).mapFound).toBe(false);
+    expect(
+      readEditorialRegistrySource(
+        fixture.replace("...WAVE_F4_R6.map", "...WAVE_NOVA.map"),
+      ).undeclared,
+    ).toEqual(["WAVE_NOVA"]);
+    expect(
+      readEditorialRegistrySource(fixture.split("export const")[0]).mapFound,
+    ).toBe(false);
   });
 });
