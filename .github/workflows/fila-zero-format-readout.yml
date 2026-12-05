@@ -1,0 +1,23 @@
+name: Fila Zero R2 - format readout (isolated)
+on:
+  push:
+    branches: [integration/oti-fila-zero-format-20261204]
+permissions:
+  contents: read
+jobs:
+  format-readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Read-only Prettier result
+        run: |
+          npx --no-install prettier --write scripts/__tests__/curated-context-links.test.mjs scripts/__tests__/ssr-harness.test.mjs scripts/check-faq-parity.mjs scripts/check-image-integrity.mjs scripts/check-soft-404.mjs scripts/lib/curated-context-links.mjs scripts/lib/faq-parity.mjs scripts/lib/ssr-harness.mjs scripts/monitor-gsc-indexing.mjs scripts/pipelines.config.mjs scripts/report-rank-tracking.mjs scripts/report-redirect-coverage.mjs scripts/report-weekly-3c.mjs scripts/smoke-edge-routes.mjs src/features/service-catalog/js/schema-ldjson.js
+          echo FMT_DIFF_START
+          git diff -- scripts/__tests__/curated-context-links.test.mjs scripts/__tests__/ssr-harness.test.mjs scripts/check-faq-parity.mjs scripts/check-image-integrity.mjs scripts/check-soft-404.mjs scripts/lib/curated-context-links.mjs scripts/lib/faq-parity.mjs scripts/lib/ssr-harness.mjs scripts/monitor-gsc-indexing.mjs scripts/pipelines.config.mjs scripts/report-rank-tracking.mjs scripts/report-redirect-coverage.mjs scripts/report-weekly-3c.mjs scripts/smoke-edge-routes.mjs src/features/service-catalog/js/schema-ldjson.js
+          echo FMT_DIFF_END
