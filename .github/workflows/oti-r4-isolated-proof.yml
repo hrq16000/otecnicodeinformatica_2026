@@ -1,4 +1,4 @@
-name: OTI R4 — validação isolada SQL e formatação focal
+name: OTI — validação isolada SQL R4/R5
 on:
   push:
     branches: [integration/oti-fila-zero-security-r4-20261205]
@@ -25,7 +25,7 @@ jobs:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/migrations/20261205031000_f1_os_revocable_sessions.sql supabase/tests/r4_synthetic_assertions.sql supabase/tests/r4_session_assertions.sql supabase/migrations/20261205032000_f1_os_lookup_atomic_limit.sql supabase/tests/r4_lookup_limit_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
+          cat supabase/tests/r4_synthetic_setup.sql supabase/migrations/20261203013000_f5_anon_private_columns.sql supabase/migrations/20261205030000_f1_unique_os_lead.sql supabase/migrations/20261205031000_f1_os_revocable_sessions.sql supabase/tests/r4_synthetic_assertions.sql supabase/tests/r4_session_assertions.sql supabase/migrations/20261205032000_f1_os_lookup_atomic_limit.sql supabase/tests/r4_lookup_limit_assertions.sql supabase/tests/r5_code_setup.sql supabase/migrations/20261205033000_f1_os_code_atomic.sql supabase/tests/r5_code_assertions.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1
       - name: Provar orçamento sob 16 transações concorrentes
         env:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
@@ -49,6 +49,47 @@ jobs:
           test "$(grep -hxc t "$dir"/ip-* | awk '{s+=$1} END {print s}')" = 12
           test "$(grep -hxc f "$dir"/ip-* | awk '{s+=$1} END {print s}')" = 4
           echo 'PASS: 16 concurrent transactions; phone 8/16, IP 12/16'
+      - name: Provar solicitação e emissão concorrentes e conversão única de lead
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d)"
+          pids=()
+          for i in $(seq 1 16); do
+            docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -Atq -c "SET ROLE service_role; SELECT public.request_os_code_r5(repeat('f',64),repeat('e',64),'(41) *****-1234');" > "$dir/request-$i" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          test "$(grep -hxc t "$dir"/request-* | awk '{s+=$1} END {print s}')" = 3
+          test "$(grep -hxc f "$dir"/request-* | awk '{s+=$1} END {print s}')" = 13
+          test "$(docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -Atq -c "SELECT count(*) FROM public.os_verification_codes WHERE telefone_hash=repeat('e',64);")" = 1
+          pids=()
+          for i in $(seq 1 16); do
+            docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -Atq -c "SET ROLE service_role; SELECT public.request_os_code_r5(repeat('1',64),md5('$i') || md5('$i'),'(41) *****-1234');" > "$dir/ip-$i" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          test "$(grep -hxc t "$dir"/ip-* | awk '{s+=$1} END {print s}')" = 8
+          test "$(grep -hxc f "$dir"/ip-* | awk '{s+=$1} END {print s}')" = 8
+          snapshot="$(docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -Atq -c "SELECT id || '|' || expires_at FROM public.os_verification_codes WHERE telefone_hash=repeat('e',64);")"
+          IFS='|' read -r row expiry <<< "$snapshot"
+          pids=()
+          for i in $(seq 1 16); do
+            docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -Atq -c "SET ROLE service_role; SELECT status FROM public.issue_os_code_r5('$row','50000000-0000-4000-8000-000000000001',NULL,repeat('9',64),md5('$i') || md5('$i'),NULL,0,'$expiry');" > "$dir/issue-$i" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          test "$(grep -hxc issued "$dir"/issue-* | awk '{s+=$1} END {print s}')" = 1
+          test "$(docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -Atq -c "SELECT count(*) FROM public.admin_audit_log WHERE target='$row';")" = 1
+          pids=()
+          for i in $(seq 1 16); do
+            docker exec "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -Atq -c "INSERT INTO public.ordens_servico(id,lead_id) VALUES(gen_random_uuid(),'50000000-0000-4000-8000-000000000006') ON CONFLICT DO NOTHING RETURNING 'inserted';" > "$dir/lead-$i" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          test "$(grep -hxc inserted "$dir"/lead-* | awk '{s+=$1} END {print s}')" = 1
+          echo 'PASS: 16 concurrent requests, one open code; 16 issuances, one audit; 16 lead conversions, one OS'
   session-token:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -59,3 +100,12 @@ jobs:
           node-version: "22"
       - name: Testar contrato de token com segredo exclusivamente sintético
         run: node --experimental-strip-types --test supabase/tests/r4-session-token.test.mjs
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - name: Provar contratos estáticos e testes focais de segurança
+        run: |
+          node scripts/check-security-regressions.mjs
+          bun scripts/check-rls-migrations.ts
+          bunx vitest run --project unit src/__tests__/security-os-codigo.test.ts

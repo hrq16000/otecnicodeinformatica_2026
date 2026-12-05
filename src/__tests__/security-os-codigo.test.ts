@@ -14,8 +14,10 @@ import { describe, expect, it } from "vitest";
 const ler = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 
 const FONTE_EDGE = "supabase/functions/os-codigo/index.ts";
+const SQL_ISSUE = "supabase/migrations/20261205033000_f1_os_code_atomic.sql";
 const ARQUIVOS_VIGIADOS = [
   FONTE_EDGE,
+  SQL_ISSUE,
   "src/pages/admin/AdminOsAudit.tsx",
   "src/integrations/supabase/types.ts",
 ];
@@ -33,8 +35,9 @@ describe("os_verification_codes — código nunca em texto puro", () => {
   it("persiste apenas o hash salgado com o id da linha", () => {
     const src = ler(FONTE_EDGE);
     expect(src).toMatch(/hashCode\s*=\s*\(id: string, codigo: string\)\s*=>\s*sha256\(`code:\$\{id\}:\$\{codigo\}`\)/);
-    // O update de emissão grava code_hash, e nada mais relacionado ao valor.
-    expect(src).toMatch(/code_hash: await hashCode\(id, codigo\)/);
+    // Only the salted digest crosses the SQL boundary.
+    expect(src).toMatch(/p_code_hash: await hashCode\(id, codigo\)/);
+    expect(ler(SQL_ISSUE)).toMatch(/SET code_hash=p_code_hash,attempts=0,expires_at=expiry/);
     expect(src).not.toMatch(/insert\([^)]*codigo[^)]*\)/s);
   });
 
@@ -57,20 +60,37 @@ describe("os_verification_codes — código nunca em texto puro", () => {
   });
 
   it("apaga o hash ao consumir o código", () => {
-    expect(ler(FONTE_EDGE)).toMatch(/consumed_at: new Date\(\)\.toISOString\(\), code_hash: null/);
+    expect(ler(FONTE_EDGE)).toContain('supabase.rpc("consume_os_code_r5"');
+    expect(ler(SQL_ISSUE)).toMatch(/SET consumed_at=clock_timestamp\(\),code_hash=NULL/);
+    expect(ler(SQL_ISSUE)).toContain("INSERT INTO public.os_public_sessions(id,expires_at)");
   });
 
   it("registra auditoria administrativa da emissão sem vazar o código", () => {
-    const src = ler(FONTE_EDGE).replace(/\r\n/g, "\n");
-    const inicio = src.indexOf('from("admin_audit_log")');
-    const fim = src.indexOf("return json({\n      ok: true,", inicio);
+    const src = ler(FONTE_EDGE);
+    const sql = ler(SQL_ISSUE);
+    expect(src).toContain('supabase.rpc("issue_os_code_r5"');
+    expect(src).toContain("p_actor_id: admin.id");
+    expect(src).toContain("p_actor_email: admin.email");
+    expect(src).toContain('data.status !== "issued"');
+    expect(sql).toContain("public.has_role(p_actor_id,'admin'::public.app_role)");
+    const inicio = sql.indexOf("INSERT INTO public.admin_audit_log");
+    const fim = sql.indexOf("RETURN QUERY SELECT 'issued'", inicio);
     expect(inicio).toBeGreaterThanOrEqual(0);
     expect(fim).toBeGreaterThan(inicio);
-    const bloco = src.slice(inicio, fim).replace(/os-codigo/g, "os-fn");
-    expect(bloco).toContain("actor_id: admin.id");
-    expect(bloco).toContain("actor_email: admin.email");
-    expect(bloco).toContain('action: "issue_code"');
-    expect(bloco).toContain("issuedAt: emitidoEm");
-    expect(/\bcodigo\b/.test(bloco), "auditoria não pode conter o código").toBe(false);
+    const bloco = sql.slice(inicio, fim);
+    expect(bloco).toContain("p_actor_id,p_actor_email,'os_verification','issue_code'");
+    expect(bloco).toContain("'issuedAt',issued_time");
+    expect(bloco).not.toMatch(/p_code_hash|\bcodigo\b/);
+    expect(sql).toMatch(/REVOKE ALL ON FUNCTION public\.issue_os_code_r5[^;]*FROM PUBLIC, anon, authenticated/);
+  });
+
+  it("reserva tentativas e não distingue estados de código antes da prova", () => {
+    const src = ler(FONTE_EDGE);
+    expect(src).toContain('supabase.rpc("request_os_code_r5"');
+    expect(src).toContain('p_action: "verify"');
+    expect(src).toContain('result === "conflict" || result === "limited" || result === "mismatch"');
+    expect(src).not.toContain("tentativasRestantes");
+    expect(src).not.toContain('"code_not_issued"');
+    expect(src).not.toContain('"code_expired"');
   });
 });

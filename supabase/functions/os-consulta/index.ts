@@ -54,14 +54,6 @@ Deno.serve(async (req) => {
 
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
 
-  if (session?.tel === telefone) {
-    const { data: active, error: sessionError } = await supabase.from("os_public_sessions")
-      .select("id").eq("id", session.sid).is("revoked_at", null)
-      .gt("expires_at", new Date().toISOString()).maybeSingle();
-    if (sessionError) return json({ error: "lookup_failed" }, 503);
-    verificado = Boolean(active);
-  }
-
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     req.headers.get("cf-connecting-ip") ||
@@ -91,6 +83,14 @@ Deno.serve(async (req) => {
     );
   }
 
+  if (session?.tel === telefone) {
+    const { data: active, error: sessionError } = await supabase.from("os_public_sessions")
+      .select("id").eq("id", session.sid).is("revoked_at", null)
+      .gt("expires_at", new Date().toISOString()).maybeSingle();
+    if (sessionError) return json({ error: "lookup_failed" }, 503);
+    verificado = Boolean(active);
+  }
+
   // Identical response for known and unknown phones until ownership is confirmed.
   if (!verificado) {
     const { error } = await auditar("ok_restrito", false);
@@ -111,9 +111,6 @@ Deno.serve(async (req) => {
     await auditar("lookup_failed", false);
     return json({ error: "lookup_failed", message: "Não foi possível consultar agora." }, 500);
   }
-
-  const { error: auditError } = await auditar("ok_verificado", (data?.length ?? 0) > 0);
-  if (auditError) return json({ error: "lookup_failed" }, 503);
 
   const ordens = await Promise.all(
     (data ?? []).map(async (os) => {
@@ -138,6 +135,18 @@ Deno.serve(async (req) => {
 
   const remainingSeconds = Math.floor(((session?.exp ?? 0) - Date.now()) / 1000);
   if (!session || remainingSeconds <= 0) return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
+  // Recheck after asynchronous storage work before disclosing any private payload.
+  const { data: stillActive, error: recheckError } = await supabase.from("os_public_sessions")
+    .select("id").eq("id", session.sid).is("revoked_at", null)
+    .gt("expires_at", new Date().toISOString()).maybeSingle();
+  if (recheckError) return json({ error: "lookup_failed" }, 503);
+  if (!stillActive) {
+    const { error: auditError } = await auditar("ok_restrito", false);
+    if (auditError) return json({ error: "lookup_failed" }, 503);
+    return json({ ordens: [], verificado: false, consultadoEm: new Date().toISOString(), streamToken: null });
+  }
+  const { error: auditError } = await auditar("ok_verificado", (data?.length ?? 0) > 0);
+  if (auditError) return json({ error: "lookup_failed" }, 503);
   return json({
     ordens,
     verificado,
