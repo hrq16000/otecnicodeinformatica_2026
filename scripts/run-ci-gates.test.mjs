@@ -77,3 +77,18 @@ test("cópia indisponível mantém fallback sequencial e ambos os gates", () => 
   assert.equal(failure.status, 1);
   assert.match(failure.stdout, /verify=7 deploy:check=8/);
 });
+
+test("gate oficial recebe a mesma dupla pública que Security, sem credencial administrativa", () => {
+  const ci = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+  const security = readFileSync(new URL("../.github/workflows/security.yml", import.meta.url), "utf8");
+  const recurring = readFileSync(new URL("../.github/workflows/security-recurring.yml", import.meta.url), "utf8");
+  const gate = ci.split("- name: verify + deploy:check (gates oficiais)")[1]?.split("\n      - name:")[0];
+  assert.ok(gate, "step oficial ausente");
+  for (const name of ["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"]) {
+    const mapping = name + ": $" + "{{ secrets." + name + " }}";
+    assert.ok(gate.includes(mapping), name + " ausente no gate central");
+    assert.ok(security.includes(mapping), name + " divergente de Security");
+    assert.ok(recurring.includes(mapping), name + " divergente de recurring");
+  }
+  assert.doesNotMatch(gate, /SUPABASE_SERVICE_ROLE_KEY|SUPABASE_TEST_USER_ACCESS_TOKEN/);
+});

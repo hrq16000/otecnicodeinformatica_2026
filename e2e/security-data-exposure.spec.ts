@@ -1,4 +1,5 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
+import { publicCredentials, publicConfigurationReason } from "../scripts/lib/security-public-data.mjs";
 
 /**
  * E2E — exposição de dados sensíveis (reviews + og_validation_status).
@@ -23,8 +24,14 @@ const ANON_KEY = process.env.E2E_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_
 // A validação roda na execução, não no carregamento do arquivo: test:list
 // deve conseguir descobrir as specs sem precisar de variáveis de ambiente.
 function requirePublicConfig() {
-  if (!SUPABASE_URL || !ANON_KEY) {
-    throw new Error("E2E de segurança requer URL e chave pública reais do mesmo projeto Supabase via E2E_ ou VITE_.");
+  try {
+    publicCredentials({
+      env: { VITE_SUPABASE_URL: SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY: ANON_KEY },
+      envFile: "",
+      viteOnly: true,
+    });
+  } catch (error) {
+    throw new Error("E2E de segurança: " + publicConfigurationReason(error));
   }
 }
 
@@ -95,6 +102,14 @@ test.describe("Segurança — usuário autenticado NÃO-admin", () => {
     const body = await res.json();
     accessToken = body.access_token;
     expect(accessToken, "deve receber access_token").toBeTruthy();
+    const identity = body.user?.id;
+    expect(typeof identity === "string" && identity.length > 0, "sessão deve identificar a fixture").toBeTruthy();
+    const role = await request.post(`${REST}/rpc/has_role`, {
+      headers: { apikey: ANON_KEY, Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+      data: { _user_id: identity, _role: "admin" },
+    });
+    expect(role.status(), "sessão válida deve consultar o próprio papel").toBe(200);
+    expect(await role.json(), "fixture deve ser não administradora").toBe(false);
   });
 
   const authGet = (request: APIRequestContext, path: string) =>
@@ -104,8 +119,8 @@ test.describe("Segurança — usuário autenticado NÃO-admin", () => {
 
   test("não-admin recebe ZERO reviews e nenhum client_phone", async ({ request }) => {
     const res = await authGet(request, "reviews?select=*");
-    // Aceitável: bloqueado (401/403) OU 200 com array vazio — nunca dados.
-    if (BLOCKED.includes(res.status())) return;
+    // Sessão já validada: somente 403 ou 200 com array vazio; 401 não é prova.
+    if (res.status() === 403) return;
     expect(res.status()).toBe(200);
     const rows = await res.json();
     expect(Array.isArray(rows)).toBeTruthy();
@@ -116,7 +131,7 @@ test.describe("Segurança — usuário autenticado NÃO-admin", () => {
 
   test("não-admin NÃO lê og_validation_status", async ({ request }) => {
     const res = await authGet(request, "og_validation_status?select=*");
-    if (BLOCKED.includes(res.status())) return;
+    if (res.status() === 403) return;
     expect(res.status()).toBe(200);
     const rows = await res.json();
     expect(Array.isArray(rows) && rows.length === 0, "deve retornar zero linhas").toBeTruthy();

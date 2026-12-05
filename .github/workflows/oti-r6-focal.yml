@@ -1,0 +1,31 @@
+name: OTI — focal R6 F1 (sem publicação)
+on:
+  push:
+    branches: [integration/oti-fila-zero-r6-focal-20261205]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: npm ci --no-audit --no-fund
+      - name: Testar contratos da pipeline e configuração pública
+        run: node --test scripts/run-ci-gates.test.mjs scripts/lib/security-public-data.test.mjs
+      - name: Inventário obrigatório e regressões focais de aquisição
+        run: |
+          npm run test:list
+          npx --no-install vitest run --project unit src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts
+          npx --no-install playwright test e2e/security-data-exposure.spec.ts --list
+      - name: Formatação focal para candidata
+        if: always()
+        run: |
+          npx --no-install prettier --write scripts/report-test-inventory.mjs scripts/run-ci-gates.test.mjs e2e/security-data-exposure.spec.ts
+          node -e 'const fs=require("node:fs"); for (const f of ["scripts/report-test-inventory.mjs", "scripts/run-ci-gates.test.mjs", "e2e/security-data-exposure.spec.ts"]) { const b=fs.readFileSync(f).toString("base64"); for(let i=0;i<b.length;i+=1000) console.log("R6_FORMAT_PART:"+f+":"+i+":"+b.slice(i,i+1000)); }'

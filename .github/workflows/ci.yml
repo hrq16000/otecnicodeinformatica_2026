@@ -49,8 +49,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Inventário de testes (isolamento de runners, fail-closed)
         run: npm run test:list
-      - name: Regressão focal de aquisição e determinismo
-        run: npx --no-install vitest run --project unit src/lib/funnelAnalytics.acquisition.test.ts src/lib/funnelAnalytics.determinismo.test.ts
+      # A regressão de aquisição/determinismo está incluída no projeto unit
+      # e o inventário acima exige sua coleta. Não executá-la em duplicidade.
       - name: Testes unitários (Vitest — projetos unit + scripts)
         run: npm run test:unit
       - name: Testes de integração (Vitest — jsdom)
@@ -130,6 +130,10 @@ jobs:
       - name: verify + deploy:check (gates oficiais)
         run: bash scripts/run-ci-gates.sh
         env:
+          # Somente o gate remoto recebe a dupla pública, nunca service_role.
+          # Mantém a mesma fonte autorizada dos workflows Security.
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN || vars.VITE_SENTRY_DSN }}
           VITE_OTLP_ENDPOINT: ${{ secrets.VITE_OTLP_ENDPOINT || vars.VITE_OTLP_ENDPOINT }}
       - name: Snapshot do inventário de afirmações (diagnóstico)
@@ -258,7 +262,7 @@ jobs:
         run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts e2e/security-data-exposure.spec.ts
         env:
           E2E_BASE_URL: http://127.0.0.1:8080
-          # Chaves públicas (anon) — o teste também tem fallback embutido.
+          # Chaves públicas do projeto; sem fallback embutido no teste.
           E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           # Opcional: credenciais de um usuário de teste NÃO-admin (segredos de CI).
