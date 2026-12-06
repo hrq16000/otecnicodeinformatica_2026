@@ -143,8 +143,8 @@ for (const [width, variant, title] of [
       el.complete && el.naturalWidth > 0)).toBe(true);
     // The mobile-device fixture retains its DPR after setViewportSize, even at
     // 1440px. Desktop sizing is now responsive; Firefox's 1x fixture must use
-    // 960px, whereas the Pixel/WebKit high-DPR fixtures retain the 1280px photo.
-    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact-v2.avif" : width < 1024 ? "640.webp" : mobileDevice.deviceScaleFactor === 1 ? "960.webp" : "1280.webp"}`;
+    // 768px, whereas the Pixel/WebKit high-DPR fixtures retain the 1280px photo.
+    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact-v2.avif" : width < 1024 ? "640.webp" : mobileDevice.deviceScaleFactor === 1 ? "768.webp" : "1280.webp"}`;
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       new URL(el.currentSrc).pathname)).toBe(expectedPhoto);
     expect(heroRequests).toEqual([expectedPhoto]);
@@ -157,7 +157,7 @@ for (const [width, variant, title] of [
       const source = page.locator('.oti-home-premium__scene picture source[media="(min-width: 1024px)"]');
       await expect(preload).toHaveCount(1);
       await expect(preload).toHaveAttribute("href", "/fotos/home-2026/hero-960.webp");
-      await expect(preload).toHaveAttribute("imagesrcset", "/fotos/home-2026/hero-960.webp 960w, /fotos/home-2026/hero-1280.webp 1280w");
+      await expect(preload).toHaveAttribute("imagesrcset", "/fotos/home-2026/hero-768.webp 768w, /fotos/home-2026/hero-960.webp 960w, /fotos/home-2026/hero-1280.webp 1280w");
       await expect(source).toHaveCount(1);
       await expect(source).toHaveAttribute("srcset", (await preload.getAttribute("imagesrcset"))!);
       await expect(preload).toHaveAttribute("imagesizes", "(min-width: 1536px) 800px, (min-width: 1280px) 720px, 640px");

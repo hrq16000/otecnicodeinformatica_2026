@@ -73,7 +73,7 @@ export function HeroPhotoScene() {
       if (fallbackSrc) return;
       const requested = image.currentSrc;
       setFallbackSrc(
-        requested.endsWith(photo.desktop) || requested.endsWith(photo.mobile)
+        requested.endsWith(photo.desktopCompact) || requested.endsWith(photo.desktop) || requested.endsWith(photo.mobile)
           ? photo.src
           : requested.endsWith(photo.src) || requested.endsWith(photo.mobileCompact)
             ? photo.mobile

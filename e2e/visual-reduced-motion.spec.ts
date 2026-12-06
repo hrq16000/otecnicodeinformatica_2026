@@ -747,14 +747,15 @@ for (const { width, path, cta } of [
 
 // R16: the responsive preload and picture must agree even without JavaScript.
 // A 1x desktop avoids downloading the larger original; 2x retains its detail.
-for (const { dpr, asset } of [
-  { dpr: 1, asset: "hero-960.webp" },
-  { dpr: 2, asset: "hero-1280.webp" },
+for (const { width, dpr, asset } of [
+  { width: 1440, dpr: 1, asset: "hero-768.webp" },
+  { width: 1600, dpr: 1, asset: "hero-960.webp" },
+  { width: 1440, dpr: 2, asset: "hero-1280.webp" },
 ]) {
-  test(`R16: Home desktop chooses only the matching photograph (DPR ${dpr})`, async ({ browser, baseURL }) => {
+  test(`R16: Home desktop chooses only the matching photograph (${width}px, DPR ${dpr})`, async ({ browser, baseURL }) => {
     const url = new URL("/?utm_source=qa&utm_medium=e2e&utm_campaign=r16_lcp", baseURL);
     const context = await browser.newContext({
-      viewport: { width: 1440, height: 900 },
+      viewport: { width, height: 900 },
       deviceScaleFactor: dpr,
       javaScriptEnabled: false,
       reducedMotion: "reduce",
@@ -771,7 +772,7 @@ for (const { dpr, asset } of [
       const requested = new Set<string>();
       page.on("request", (request) => {
         const path = new URL(request.url()).pathname;
-        if (/^\/fotos\/home-2026\/hero-(?:960|1280)\.webp$/.test(path)) requested.add(path);
+        if (/^\/fotos\/home-2026\/hero-(?:768|960|1280)\.webp$/.test(path)) requested.add(path);
       });
       const response = await page.goto(url.href, { waitUntil: "load" });
       expect(response?.status()).toBe(200);

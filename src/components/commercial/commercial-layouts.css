@@ -113,6 +113,13 @@ html[data-reduced-motion="true"] .group .commercial-editorial-arrow {
     contain-intrinsic-block-size: auto 840px;
   }
 
+  /* Policy links must have their real section geometry/background available
+   * even before scrolling. Keep this one block out of deferred layout. */
+  .commercial-preventiva > #como-funciona ~ #politica-atendimento {
+    content-visibility: visible;
+    contain-intrinsic-block-size: none;
+  }
+
   .commercial-preventiva > #como-funciona ~ section:target,
   .commercial-preventiva > #como-funciona ~ section:focus-within {
     content-visibility: visible;

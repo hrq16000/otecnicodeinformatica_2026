@@ -200,7 +200,7 @@ for (const width of [390, 768, 1440]) {
 
     const primary = width < 720
       ? "hero-640-compact-v2.avif"
-      : width < 1024 ? "hero-640.webp" : "hero-960.webp";
+      : width < 1024 ? "hero-640.webp" : "hero-768.webp";
     let failures = 0;
     await page.route(`**/fotos/home-2026/${primary}`, async (route) => {
       failures++;
