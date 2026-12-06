@@ -1,4 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { commercialConfig } from "../config/commercial-policy.mjs";
 
@@ -15,12 +17,26 @@ type QAWindow = Window & {
   dataLayer?: unknown[];
 };
 
-// The current Home is deterministic and local. Do not reintroduce the obsolete
-// #533 RPC mock. Block every external origin and all writes, even same-origin
-// server functions. Capture attempts, never emit a real lead or message.
+// Resolve the exact compiled handler, not a broad /_serverFn/ exemption or a
+// stale build hash. HeroTriagem requests native, coarse edge locality once
+// after hydration; it is not the historical diagnosis RPC.
+function localityRpcPath() {
+  const dir = "dist/server";
+  const resolver = readdirSync(dir).filter(name => name.includes("tanstack-start-server-fn-resolver") && name.endsWith(".mjs"));
+  expect(resolver, "compiled SSR server-function manifest").toHaveLength(1);
+  const source = readFileSync(join(dir, resolver[0]), "utf8");
+  const ids = [...source.matchAll(/"([a-f0-9]{64})":\s*\{\s*functionName:\s*"suggestHomeLocality_createServerFn_handler"/g)];
+  expect(ids, "unique coarse-locality handler").toHaveLength(1);
+  return "/_serverFn/" + ids[0][1];
+}
+
+// Block every external origin and all writes, including the known optional
+// locality request. Count it separately only if same-origin, bodyless POST.
+// Any other server function, including remote diagnosis, remains a failure.
 async function isolate(context: BrowserContext, page: Page, baseURL: string) {
   const origin = new URL(baseURL).origin;
-  const seen = { rpc: 0, whatsapp: 0, private: 0 };
+  const localityPath = localityRpcPath();
+  const seen = { locality: 0, unexpectedRpc: [] as string[], whatsapp: 0, private: 0 };
   page.on("console", (message) => {
     if (message.text().includes(privateMarker)) seen.private++;
   });
@@ -45,7 +61,14 @@ async function isolate(context: BrowserContext, page: Page, baseURL: string) {
     const request = route.request();
     const url = new URL(request.url());
     if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") seen.whatsapp++;
-    if (url.pathname.startsWith("/_serverFn/")) seen.rpc++;
+    if (url.pathname.startsWith("/_serverFn/")) {
+      if (url.origin === origin && url.pathname === localityPath &&
+          !url.search && request.method() === "POST" && !request.postData()) {
+        seen.locality++;
+      } else {
+        seen.unexpectedRpc.push(request.method() + " " + url.pathname);
+      }
+    }
     if (url.href.includes(privateMarker) || (request.postData() ?? "").includes(privateMarker)) seen.private++;
     if (url.origin !== origin || !["GET", "HEAD"].includes(request.method()) || url.pathname.startsWith("/_serverFn/")) {
       await route.abort();
@@ -73,7 +96,7 @@ async function start(page: Page, relato: string) {
   return { input, analyze };
 }
 
-async function privacy(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
+async function privacy(page: Page, seen: Awaited<ReturnType<typeof isolate>>, expectLocality = true) {
   const observed = await page.evaluate(() => {
     const w = window as QAWindow;
     return {
@@ -84,7 +107,11 @@ async function privacy(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
   expect(observed.gps).toBe(0);
   expect(observed.state).not.toContain(privateMarker);
   expect(page.url()).not.toContain(privateMarker);
-  expect(seen).toEqual({ rpc: 0, whatsapp: 0, private: 0 });
+  expect(seen.unexpectedRpc).toEqual([]);
+  expect(seen.whatsapp).toBe(0);
+  expect(seen.private).toBe(0);
+  if (expectLocality) expect(seen.locality).toBe(1);
+  else expect(seen.locality).toBeLessThanOrEqual(1);
 }
 
 async function finish(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
@@ -255,12 +282,12 @@ for (const width of [390, 768, 1440]) {
         await expect(page.getByRole("textbox", { name: "O que está acontecendo?" })).toBeVisible();
         await expect(page.getByRole("button", { name: "Analisar" })).toBeDisabled();
         expect(await page.locator("html").getAttribute("data-hydrated")).not.toBe("1");
-        expect(seen.rpc).toBe(0);
+        expect(seen).toEqual({ locality: 0, unexpectedRpc: [], whatsapp: 0, private: 0 });
       } finally {
         release();
       }
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
-      await privacy(page, seen);
+      await privacy(page, seen, false);
     });
 
     test("SSR sem JavaScript: alternativa manual", async ({ browser, baseURL }) => {
@@ -271,7 +298,7 @@ for (const width of [390, 768, 1440]) {
         expect((await page.goto(qa))?.status()).toBe(200);
         await expect(page.getByRole("textbox", { name: "O que está acontecendo?" })).toBeDisabled();
         await expect(page.locator('noscript a[href="/atendimento"]').first()).toBeVisible();
-        expect(seen).toEqual({ rpc: 0, whatsapp: 0, private: 0 });
+        expect(seen).toEqual({ locality: 0, unexpectedRpc: [], whatsapp: 0, private: 0 });
       } finally {
         await context.close();
       }
