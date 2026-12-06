@@ -89,7 +89,10 @@ for (const file of files) {
             return { orig, local: alias || orig };
           })
       : [];
-    const def = clause.replace(/\{[\s\S]*?\}/, "").replace(/,/g, " ").trim();
+    const def = clause
+      .replace(/\{[\s\S]*?\}/, "")
+      .replace(/,/g, " ")
+      .trim();
     if (def && !def.startsWith("*")) imported.add(def.split(/\s+/)[0]);
     for (const n of names) imported.add(n.local);
     const nsAlias = clause.match(/\*\s+as\s+([A-Za-z0-9_$]+)/);
