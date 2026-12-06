@@ -45,7 +45,48 @@ interface OrdemRow {
 }
 
 const CAMPOS =
-  "id, protocolo, status, modalidade, equipamento, cliente_nome, previsao_conclusao, observacoes_publicas, created_at, updated_at, sintomas, city, neighborhood_slug, marca_modelo, etapas, valor_cobrado, custo_real";
+  "id, protocolo, status, modalidade, equipamento, cliente_nome, previsao_conclusao, observacoes_publicas, created_at, updated_at, sintomas, city, neighborhood_slug, marca_modelo, etapas";
+const CAMPOS_FINANCEIROS = `${CAMPOS}, valor_cobrado, custo_real` as const;
+const RECIBO = "status,previsao_conclusao,observacoes_publicas,etapas,updated_at";
+const RECIBO_FINANCEIRO = `${RECIBO},valor_cobrado,custo_real` as const;
+type FinancialState = "checking" | "available" | "missing" | "error";
+
+// Só degrada a projeção quando o servidor identifica uma das colunas novas.
+// Erros de autorização, rede, tabela ou outra coluna não são schema compatível.
+function missingFinancialColumn(error: { code?: string; message: string }) {
+  return (
+    (error.code === "42703" || error.code === "PGRST204") &&
+    /\b(?:valor_cobrado|custo_real)\b/.test(error.message)
+  );
+}
+
+async function readOrders(includeFinancial: boolean) {
+  const all: OrdemRow[] = [];
+  let missingFieldsInResponse = false;
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await supabase
+      .from("ordens_servico")
+      .select(includeFinancial ? CAMPOS_FINANCEIROS : CAMPOS)
+      .order("created_at", { ascending: false })
+      .order("id")
+      .range(offset, offset + 499);
+    if (error) return { rows: all, error, missingFieldsInResponse };
+    for (const item of data ?? []) {
+      const row = item as Omit<OrdemRow, "valor_cobrado" | "custo_real"> &
+        Partial<Pick<OrdemRow, "valor_cobrado" | "custo_real">>;
+      if (includeFinancial && (row.valor_cobrado === undefined || row.custo_real === undefined)) {
+        missingFieldsInResponse = true;
+      }
+      all.push({
+        ...row,
+        valor_cobrado: includeFinancial ? row.valor_cobrado ?? null : null,
+        custo_real: includeFinancial ? row.custo_real ?? null : null,
+      });
+    }
+    if ((data?.length ?? 0) < 500) break;
+  }
+  return { rows: all, error: null, missingFieldsInResponse };
+}
 const duration=(ms:number|null)=>ms===null?"Sem registro":`${(ms/3600000).toLocaleString("pt-BR",{maximumFractionDigits:1})} h`;
 
 /**
@@ -62,6 +103,7 @@ export const OrdensServicoPanel = () => {
   const [salvando, setSalvando] = useState<string | null>(null);
   const [dias,setDias] = useState(30);
   const [erro,setErro] = useState<string|null>(null);
+  const [financialState, setFinancialState] = useState<FinancialState>("checking");
   const [selected,setSelected] = useState<string|null>(null);
   const [reply,setReply] = useState("");
   const sendReply=useServerFn(respondToOrder);
@@ -71,16 +113,27 @@ export const OrdensServicoPanel = () => {
   const carregar = useCallback(async () => {
     setCarregando(true);
     setErro(null);
-    const all:OrdemRow[]=[];
-    for(let offset=0;;offset+=500) {
-      const {data,error}=await supabase.from("ordens_servico").select(CAMPOS).order("created_at",{ascending:false}).order("id").range(offset,offset+499);
-      if(error){setErro(error.message);break;}
-      all.push(...((data ?? []) as OrdemRow[]));
-      if((data?.length??0)<500)break;
+    try {
+      let result = await readOrders(true);
+      if (result.error && missingFinancialColumn(result.error)) {
+        // Reinicia a paginação: jamais mistura registros completos e parciais.
+        result = await readOrders(false);
+        setFinancialState("missing");
+      } else if (result.error || result.missingFieldsInResponse) {
+        setFinancialState("error");
+      } else {
+        setFinancialState("available");
+      }
+      if (result.error) setErro(result.error.message);
+      else if (result.missingFieldsInResponse) setErro("Resposta financeira incompleta: campos ausentes.");
+      setOrdens(result.rows);
+      setNow(Date.now());
+    } catch (error) {
+      setFinancialState("error");
+      setErro(error instanceof Error ? error.message : "Falha ao carregar ordens.");
+    } finally {
+      setCarregando(false);
     }
-    setOrdens(all);
-    setNow(Date.now());
-    setCarregando(false);
   }, []);
 
   useEffect(() => {
@@ -107,6 +160,9 @@ export const OrdensServicoPanel = () => {
   const atualizar = async (id: string, patch: Partial<Pick<OrdemRow, "status" | "previsao_conclusao" | "observacoes_publicas" | "valor_cobrado" | "custo_real">>) => {
     const anterior=ordens.find(o=>o.id===id);
     if(!anterior || salvando) return;
+    const financialPatch =
+      "valor_cobrado" in patch || "custo_real" in patch;
+    if (financialPatch && (financialState !== "available" || carregando)) return;
     const metric=patch.status ? statusMilestone(anterior.status,patch.status) : null;
     const at=new Date().toISOString();
     const etapas=Array.isArray(anterior.etapas)?anterior.etapas:[];
@@ -116,9 +172,13 @@ export const OrdensServicoPanel = () => {
       .from("ordens_servico")
       .update({ ...updated, updated_at: at })
       .eq("id", id).eq("status",anterior.status).eq("updated_at",anterior.updated_at)
-      .select("status,previsao_conclusao,observacoes_publicas,etapas,updated_at,valor_cobrado,custo_real").maybeSingle();
+      .select(financialPatch ? RECIBO_FINANCEIRO : RECIBO).maybeSingle();
     setSalvando(null);
     if (error || !data) {
+      if (financialPatch && error && missingFinancialColumn(error)) {
+        setFinancialState("missing");
+      }
+      // Não repetir mutação: o recebimento pode falhar após a gravação.
       toast.error(`Falha ao atualizar: ${error?.message ?? "Ordem alterada por outra pessoa; atualize a lista"}`);
       return;
     }
@@ -156,7 +216,15 @@ export const OrdensServicoPanel = () => {
         <h2 className="mt-5 text-lg font-semibold">Tempo médio por sintoma e bairro</h2>
         <p className="text-sm text-muted-foreground">Primeira resposta publicada na OS, desde sua criação. Conclusão: criação até serviço pronto. Não inclui mensagens externas do WhatsApp.</p>
         <OrderResponseChart rows={metricas.durations} />
-        <OrderProfitPanel rows={ordens} />
+        {financialState === "available" ? (
+          <OrderProfitPanel rows={ordens} />
+        ) : financialState !== "checking" ? (
+          <p role="status" className="mt-5 text-sm text-muted-foreground">
+            {financialState === "missing"
+              ? "Campos financeiros indisponíveis no esquema atual. Consulte e atualize as ordens normalmente; custos, receitas e margens não serão estimados."
+              : "Dados financeiros indisponíveis: leitura incompleta. Custos, receitas e margens não serão estimados."}
+          </p>
+        ) : null}
         <div className="overflow-x-auto"><table className="mt-3 w-full text-sm"><thead><tr className="text-left"><th>Sintoma · bairro</th><th>Primeira resposta</th><th>OS medidas</th><th>Conclusão</th><th>OS medidas</th></tr></thead><tbody>{metricas.durations.map(d=><tr key={d.key}><td className="py-2">{d.key}</td><td>{duration(d.responseMs)}</td><td>{d.responseCount}</td><td>{duration(d.completionMs)}</td><td>{d.completionCount}</td></tr>)}</tbody></table></div>
         {!metricas.durations.length && <p className="py-3 text-muted-foreground">Sem tempos registrados no período.</p>}
       </section>
@@ -235,12 +303,14 @@ export const OrdensServicoPanel = () => {
 
               <p className="mt-3 text-sm">{os.cliente_nome || "Cliente não informado"} · {os.marca_modelo || "Modelo não informado"}</p>
               <p className="text-sm">{os.sintomas || "Sintoma não informado"} · {os.city || "Cidade não informada"} · {os.neighborhood_slug || "Bairro não informado"}</p>
+              {financialState === "available" && (
               <div className="mt-3 flex flex-wrap items-end gap-3">
                 {(["valor_cobrado","custo_real"] as const).map(campo=><label key={campo} className="text-sm">{campo==="valor_cobrado"?"Valor cobrado (R$)":"Custo real (R$) — peças, deslocamento e gastos"}
-                  <input type="number" min="0" step="0.01" inputMode="decimal" className="mt-1 block w-40 rounded-md border border-input bg-background px-2 py-1" defaultValue={os[campo] ?? ""} disabled={salvando===os.id}
-                    onBlur={e=>{const v=e.target.value===""?null:Number(e.target.value); if(v!==os[campo] && (v===null||v>=0)) void atualizar(os.id,{[campo]:v});}} /></label>)}
+                  <input type="number" min="0" step="0.01" inputMode="decimal" className="mt-1 block w-40 rounded-md border border-input bg-background px-2 py-1" defaultValue={os[campo] ?? ""} disabled={carregando || salvando!==null}
+                    onBlur={e=>{const v=e.target.value===""?null:Number(e.target.value); if(v!==os[campo] && (v===null||(Number.isFinite(v)&&v>=0))) void atualizar(os.id,{[campo]:v});}} /></label>)}
                 {(()=>{const m=orderMargin(os.valor_cobrado,os.custo_real);return <p className="text-sm">{m?`Lucro ${m.lucro.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})} · margem ${m.margem===null?"—":`${(m.margem*100).toFixed(1)}%`}`:"Preencha valor e custo para ver o lucro"}</p>;})()}
               </div>
+              )}
               <Button variant="outline" className="mt-3" onClick={()=>{setSelected(selected===os.id?null:os.id);setReply("");}}>Atender ordem</Button>
               {selected===os.id && <section className="mt-4 space-y-3 border-t border-border pt-4" aria-label={`Atendimento ${os.protocolo}`}>
                 <h4 className="font-semibold">Histórico de respostas</h4>

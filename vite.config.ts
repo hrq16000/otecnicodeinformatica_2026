@@ -38,6 +38,24 @@ const resolveAppVersion = () => {
 };
 
 
+// The runtime Nitro options include the pinned compatibility date and the
+// generated Wrangler override. The wrapper declaration only describes a
+// subset of Nitro's options; structural assignment still checks that subset.
+const nitroOptions = {
+  preset: "cloudflare-module",
+  compatibilityDate: "2026-12-04",
+  output: {
+    dir: "dist",
+    serverDir: "dist/server",
+    publicDir: "dist/client",
+  },
+  cloudflare: {
+    nodeCompat: true,
+    deployConfig: true,
+    wrangler: { compatibility_date: "2026-12-04" },
+  },
+};
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -50,23 +68,7 @@ export default defineConfig({
       enabled: false,
     },
   },
-  // Força output do Nitro para dist/ em builds locais e fora do sandbox Lovable.
-  // O preset cloudflare-module mantem compatibilidade com o deploy no Lovable.
-  nitro: {
-    preset: "cloudflare-module",
-    // Não usar a data do relógio: o workerd fixado pelo Wrangler pode
-    // suportar somente a última data homologada (CI 47452081196).
-    ...({ compatibilityDate: "2026-12-04" } as Record<string, unknown>),
-    output: {
-      dir: "dist",
-      serverDir: "dist/server",
-      publicDir: "dist/client",
-    },
-    cloudflare: {
-      nodeCompat: true,
-      deployConfig: true,
-    },
-  },
+  nitro: nitroOptions,
   vite: {
     plugins: [imagetools()],
     define: {
