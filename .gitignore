@@ -32,3 +32,10 @@ dist-jsonld/
 
 # Relatórios Lighthouse são efêmeros; manter somente como artefatos do CI.
 .lighthouseci*/
+
+# Arquivos dotenv locais: não versionar novas configurações ou segredos.
+# Estes padrões não removem arquivos que já estejam rastreados.
+/.env
+/.env.*
+!/.env.example
+!/.env.local.example
