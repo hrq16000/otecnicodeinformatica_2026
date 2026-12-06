@@ -71,3 +71,7 @@ Distribuição: checkout 32, setup-node 30, upload-artifact 31, setup-bun 15, ca
 | #399 | Aberta por definição operacional, jurídica e tarifária separada; sem checkout/rodízio/repasse. |
 
 Handoff F1 #687 registrado (comentário 7450173328); conciliar apenas HEAD exato e validar gates integrais incluindo R11 e Semgrep full. Não publicar e não mergear nesta frente. Rollback da intervenção via revert dos commits R12 em candidata, sem reescrever Git ou alterar produção. 
+
+### Gate visual — correção incremental a partir do artefato oficial
+
+No CI `47599981669`, job `145929232030`, o teste de blog 390px registrou CLS 0,07316059 (>0,02). A repetição passou, mas o gate de flakiness reprovou. Replay offline do HTML SSR, CSS e fontes WOFF2 do artefato CI `15966947965` (sem scripts ou rede): com atraso de 450ms, o título em 390px muda de 102px para 68px; CLS 0,05614. A reserva mínima de linhas, limitada ao masthead do blog, preserva a altura e reduz CLS a 0,00535; em 360px 0,02633→0,00009, em 768px 0,05913→0,00084, em 820px 0,02231→0,00078 e em 900px 0,05786→0,00071. Sem alterações de snapshot, limite, exclusão, fonte ou conteúdo editorial. Novo teste Playwright serve as fontes reais com atraso controlado, verifica a geometria antes/depois e o mesmo orçamento de CLS; incluído no job visual já existente. O teste e a suite completa precisam passar no novo SHA antes de homologação. Nenhum acesso a produção.

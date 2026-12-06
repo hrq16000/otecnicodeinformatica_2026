@@ -335,7 +335,7 @@ jobs:
         env:
           CI: "true"
       - name: Regressão visual com prefers-reduced-motion (sem animação, sem CLS)
-        run: npx playwright test e2e/visual-reduced-motion.spec.ts --project=chromium
+        run: npx playwright test e2e/visual-reduced-motion.spec.ts e2e/blog-font-geometry.spec.ts --project=chromium
         env:
           E2E_BASE_URL: http://127.0.0.1:8080
       - name: Upload evidências de regressão visual (reduced-motion)
