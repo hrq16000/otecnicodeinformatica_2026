@@ -1409,13 +1409,13 @@
       },
       {
         "path": "scripts/__tests__/fila-zero-r14-editorial.test.mjs",
-        "blob": "1285cea1f3a1a25ee8f9e0760cf588fc7ebf8c3c"
+        "blob": "433e423c2591948b089c4225a1a2df5728620175"
       },
       {
         "path": "src/data/blogPostsContent.tsx",
         "blob": "eb48b7ee17292f037822bf190d960733ba0375b3"
       }
     ],
-    "validation": "3/3 verificações estáticas e diff sem whitespace warnings; node --check do teste mjs passou; suíte Vitest/SSR/build/gates via CI ainda não executada neste SHA. Nenhum teste real substituído por uma verificação estática."
+    "validation": "3/3 verificações estáticas e diff sem whitespace warnings; node --check do teste mjs passou; suíte Vitest/SSR/build/gates via CI ainda não executada neste SHA. Nenhum teste real substituído por uma verificação estática. Quality CI do primeiro SHA 228a15d reprovou por Prettier somente no novo teste mjs (job 145968457118), links/sitemap passaram; formatação corrigida sem alterar asserções e revalidação do novo SHA obrigatória."
   }
 }

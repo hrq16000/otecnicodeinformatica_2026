@@ -105,3 +105,7 @@ As linhas de evidência são **presentes literal/total substantivo** do delta hi
 ## Handoff F1
 
 PR única R14, branch `fix/oti-r14-editorial-recovery`, base main pós-#687. Validar os gates oficiais no SHA exato. Sem issue integralmente resolvida: não fechar #32/#518/#399/#421/#409, tampouco duplicar #688. Rollback: manter main intacta, rejeitar o delta da PR ou reverter por PR específica depois de eventual integração. Branches recuperadas ficam retidas até prova de integração. A duplicata continua pendente tão somente pelo controle OAuth do GitHub.
+
+## Revisão do gate Quality
+
+O [Quality CI do SHA inicial](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47613553427/job/145968457118) encontrou divergência Prettier no novo teste mjs; links internos e sitemap passaram. Reformatação focal com listas e mesmas 11 asserções efetivas, `node --check` OK. Nenhum gate, critério, conteúdo ou snapshot alterado. Validação remota do novo commit obrigatória.
