@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import {
+  createPublicSupabaseFetch,
+  resolvePublicSupabaseConfig,
+} from "@/integrations/supabase/publicConfig";
 import { absoluteUrl } from "@/lib/siteConfig";
 
 /**
@@ -11,27 +15,25 @@ export const Route = createFileRoute("/api/public/sitemap-paginas")({
   server: {
     handlers: {
       GET: async () => {
-        const url = process.env["SUPABASE_URL"];
-        const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-        if (!url || !key) {
+        let config: ReturnType<typeof resolvePublicSupabaseConfig>;
+        try {
+          config = resolvePublicSupabaseConfig(
+            process.env["SUPABASE_URL"],
+            process.env["SUPABASE_PUBLISHABLE_KEY"],
+          );
+        } catch {
+          config = undefined;
+        }
+        if (!config) {
           return new Response(
             `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>`,
             { headers: { "content-type": "application/xml; charset=utf-8" } },
           );
         }
 
-        const supabase = createClient<Database>(url, key, {
+        const supabase = createClient<Database>(config.url, config.key, {
           auth: { persistSession: false, autoRefreshToken: false },
-          global: {
-            fetch: (input, init) => {
-              const h = new Headers(init?.headers);
-              if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) {
-                h.delete("Authorization");
-              }
-              h.set("apikey", key);
-              return fetch(input, { ...init, headers: h });
-            },
-          },
+          global: { fetch: createPublicSupabaseFetch(config) },
         });
 
         const { data } = await supabase

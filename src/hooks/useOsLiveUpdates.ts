@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { resolvePublicSupabaseConfig } from "@/integrations/supabase/publicConfig";
+import { readOsStream } from "./osStreamTransport";
 
 /**
  * Atualização em tempo quase real do status da OS via SSE, com fallback
@@ -29,11 +31,19 @@ export function useOsLiveUpdates({ streamToken, ativo, onUpdate }: Options) {
   useEffect(() => {
     if (!ativo) return;
 
-    const baseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+    let config: ReturnType<typeof resolvePublicSupabaseConfig>;
+    try {
+      config = resolvePublicSupabaseConfig(
+        import.meta.env.VITE_SUPABASE_URL,
+        import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+      );
+    } catch {
+      config = undefined;
+    }
     let fallbackTimer: number | undefined;
     let watchdog: number | undefined;
     let pollTimer: number | undefined;
-    let source: EventSource | null = null;
+    let controller: AbortController | undefined;
     let encerrado = false;
 
     const dispararSeVisivel = () => {
@@ -47,8 +57,9 @@ export function useOsLiveUpdates({ streamToken, ativo, onUpdate }: Options) {
     };
 
     const derrubarStream = () => {
-      source?.close();
-      source = null;
+      controller?.abort();
+      controller = undefined;
+      window.clearTimeout(fallbackTimer);
       window.clearTimeout(watchdog);
       iniciarPolling();
     };
@@ -61,45 +72,32 @@ export function useOsLiveUpdates({ streamToken, ativo, onUpdate }: Options) {
       }, HEARTBEAT_TIMEOUT_MS);
     };
 
-    if (!streamToken || !baseUrl || typeof EventSource === "undefined") {
+    if (!streamToken || !config) {
       iniciarPolling();
     } else {
-      try {
-        source = new EventSource(
-          `${baseUrl}/functions/v1/os-stream?t=${encodeURIComponent(streamToken)}`,
-        );
-        // Se o stream não abrir em 8s, não deixa o cliente sem atualização.
-        fallbackTimer = window.setTimeout(() => {
-          if (source && source.readyState !== EventSource.OPEN) derrubarStream();
-        }, 8000);
-
-        source.addEventListener("ready", () => {
+      controller = new AbortController();
+      // Sem evento ready em 8s, o polling assume sem perder atendimento.
+      fallbackTimer = window.setTimeout(derrubarStream, 8000);
+      void readOsStream(config.url, streamToken, controller.signal, (event) => {
+        if (encerrado || !controller) return;
+        if (event === "ready") {
           window.clearTimeout(fallbackTimer);
           setModo("sse");
           armarWatchdog();
-        });
-        source.addEventListener("ping", armarWatchdog);
-        source.addEventListener("update", () => {
+        } else if (event === "ping") {
+          armarWatchdog();
+        } else if (event === "update") {
           armarWatchdog();
           dispararSeVisivel();
-        });
-        source.addEventListener("bye", () => {
-          console.info("[os-stream] stream encerrado pelo servidor");
+        } else {
           derrubarStream();
-        });
-        source.onerror = () => {
-          console.warn("[os-stream] erro de conexão, alternando para polling");
-          window.clearTimeout(fallbackTimer);
-          derrubarStream();
-        };
-      } catch {
-        iniciarPolling();
-      }
+        }
+      }).then(derrubarStream, derrubarStream);
     }
 
     return () => {
       encerrado = true;
-      source?.close();
+      controller?.abort();
       window.clearTimeout(fallbackTimer);
       window.clearTimeout(watchdog);
       window.clearInterval(pollTimer);
