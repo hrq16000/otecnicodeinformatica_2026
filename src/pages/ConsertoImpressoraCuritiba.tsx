@@ -109,11 +109,11 @@ const ConsertoImpressoraCuritiba = () => {
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {[
-              { t: "Impressora não puxa papel", d: "Troca do rolo de tração e limpeza do mecanismo." },
-              { t: "Imprime borrado ou com falhas", d: "Limpeza profunda da cabeça de impressão ou troca quando necessário." },
+              { t: "Impressora não puxa papel", d: "Verificação de tração, caminho do papel, sensores e obstruções antes de indicar peça." },
+              { t: "Imprime borrado ou com falhas", d: "Separação entre suprimento, cabeça de impressão, alinhamento, fusor ou mecanismo conforme a tecnologia." },
               { t: "Erro de driver / não conecta no Wi-Fi", d: "Verificação de driver, porta, endereço de rede e comunicação antes de alterar o roteador ou fixar IP." },
               { t: "Cartucho ou toner não reconhecido", d: "Verificação de encaixe, suprimento, chip e compatibilidade antes de indicar substituição." },
-              { t: "Atolamento constante de papel", d: "Limpeza dos sensores e troca de roletes desgastados." },
+              { t: "Atolamento constante de papel", d: "Inspeção do caminho do papel, roletes, sensores e resíduos para localizar o ponto do atolamento." },
               { t: "Sistema de tinta / tanque", d: "Diagnóstico de alimentação, ar no circuito, reconhecimento e fluxo antes de alterar o sistema." },
             ].map((p) => (
               <div key={p.t} className="p-5 rounded-xl border bg-card hover:shadow-md transition">

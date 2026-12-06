@@ -149,6 +149,12 @@ export function useOverlayObstructed(
   return enabled && obstructed;
 }
 
+// O SSR pode ser entregue em vários chunks. O retângulo fixo cresce para cima
+// se o navegador pintar o shell antes de receber suas escolhas; só o markup
+// completo deve ser pintado. A regra é independente dos estilos tardios.
+const CONSENT_COMPLETE_STYLE =
+  "[data-consent-banner-shell]:not(:has(> [data-consent-banner-complete])) { visibility: hidden !important; }";
+
 export const ConsentBanner = () => {
   const isHome = useRouterState({
     select: (state) => state.location.pathname === "/",
@@ -236,124 +242,129 @@ export const ConsentBanner = () => {
   return (
     // O aviso continua não modal. Pausar a exibição não é uma decisão LGPD;
     // as opções retornam assim que a interação/obstrução termina.
-    <div
-      ref={ref}
-      role="dialog"
-      aria-label="Aviso de privacidade e cookies"
-      aria-hidden={obstructed || undefined}
-      style={{
-        // Geometria SSR explícita: independe da chegada do reset global de CSS.
-        // Evita a troca de largura/linhas do diálogo durante o primeiro paint.
-        boxSizing: "border-box",
-        position: "fixed",
-        zIndex: 9999,
-        visibility: obstructed ? "hidden" : "visible",
-        pointerEvents: obstructed ? "none" : "auto",
-        left: "12px",
-        right: "auto",
-        bottom: "calc(12px + env(safe-area-inset-bottom, 0px))",
-        width: isHome
-          ? "min(340px, calc(100vw - 84px))"
-          : "min(340px, calc(100vw - 108px))",
-        background: "rgba(15,23,42,0.96)",
-        color: "#fff",
-        borderRadius: "12px",
-        padding: isHome ? "8px 10px" : "10px 12px",
-        boxShadow: isHome
-          ? "0 8px 22px rgba(0,0,0,.24)"
-          : "0 14px 30px rgba(0,0,0,.35)",
-        border: "1px solid rgba(255,255,255,.12)",
-        fontFamily: "system-ui, sans-serif",
-        fontSize: "12.5px",
-        fontWeight: 400,
-        fontStyle: "normal",
-        fontVariant: "normal",
-        letterSpacing: "normal",
-        wordSpacing: "normal",
-        textTransform: "none",
-        overflowWrap: "break-word",
-        WebkitTextSizeAdjust: "100%",
-        lineHeight: 1.4,
-      }}
-    >
-      <p style={{ margin: 0 }}>
-        Usamos <strong style={{ fontWeight: 700 }}>cookies opcionais</strong> de
-        análise e anúncios.
-      </p>
-      <p style={{ margin: isHome ? "3px 0 6px" : "4px 0 8px" }}>
-        Mesmo sem aceitá-los, o site registra diretamente dados técnicos mínimos
-        das interações no funil de atendimento para medir etapas e conversões,
-        sem armazenar IP, nome, telefone ou texto livre.{" "}
-        <a
-          href="/politica-de-privacidade#telemetria-funil"
-          style={{ color: "#7dd3fc", textDecoration: "underline" }}
-        >
-          Saiba mais
-        </a>{" "}
-        ·{" "}
-        <a
-          href="/politica-de-cookies-e-anuncios"
-          style={{ color: "#7dd3fc", textDecoration: "underline" }}
-        >
-          Cookies e anúncios
-        </a>
-        .
-      </p>
+    <>
+      <style data-consent-banner-critical>{CONSENT_COMPLETE_STYLE}</style>
       <div
-        style={
-          isHome
-            ? {
-                display: "grid",
-                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-                gap: 4,
-              }
-            : { display: "flex", gap: 8, flexWrap: "wrap" }
-        }
+        data-consent-banner-shell=""
+        ref={ref}
+        role="dialog"
+        aria-label="Aviso de privacidade e cookies"
+        aria-hidden={obstructed || undefined}
+        style={{
+          // Geometria SSR explícita: independe da chegada do reset global de CSS.
+          // Evita a troca de largura/linhas do diálogo durante o primeiro paint.
+          boxSizing: "border-box",
+          position: "fixed",
+          zIndex: 9999,
+          visibility: obstructed ? "hidden" : "visible",
+          pointerEvents: obstructed ? "none" : "auto",
+          left: "12px",
+          right: "auto",
+          bottom: "calc(12px + env(safe-area-inset-bottom, 0px))",
+          width: isHome
+            ? "min(340px, calc(100vw - 84px))"
+            : "min(340px, calc(100vw - 108px))",
+          background: "rgba(15,23,42,0.96)",
+          color: "#fff",
+          borderRadius: "12px",
+          padding: isHome ? "8px 10px" : "10px 12px",
+          boxShadow: isHome
+            ? "0 8px 22px rgba(0,0,0,.24)"
+            : "0 14px 30px rgba(0,0,0,.35)",
+          border: "1px solid rgba(255,255,255,.12)",
+          fontFamily: "system-ui, sans-serif",
+          fontSize: "12.5px",
+          fontWeight: 400,
+          fontStyle: "normal",
+          fontVariant: "normal",
+          letterSpacing: "normal",
+          wordSpacing: "normal",
+          textTransform: "none",
+          overflowWrap: "break-word",
+          WebkitTextSizeAdjust: "100%",
+          lineHeight: 1.4,
+        }}
       >
-        <button
-          type="button"
-          onClick={() => decide(false, false)}
-          style={secondaryBtn}
+        <p style={{ margin: 0 }}>
+          Usamos <strong style={{ fontWeight: 700 }}>cookies opcionais</strong> de
+          análise e anúncios.
+        </p>
+        <p style={{ margin: isHome ? "3px 0 6px" : "4px 0 8px" }}>
+          Mesmo sem aceitá-los, o site registra diretamente dados técnicos mínimos
+          das interações no funil de atendimento para medir etapas e conversões,
+          sem armazenar IP, nome, telefone ou texto livre.{" "}
+          <a
+            href="/politica-de-privacidade#telemetria-funil"
+            style={{ color: "#7dd3fc", textDecoration: "underline" }}
+          >
+            Saiba mais
+          </a>{" "}
+          ·{" "}
+          <a
+            href="/politica-de-cookies-e-anuncios"
+            style={{ color: "#7dd3fc", textDecoration: "underline" }}
+          >
+            Cookies e anúncios
+          </a>
+          .
+        </p>
+        <div
+          style={
+            isHome
+              ? {
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                  gap: 4,
+                }
+              : { display: "flex", gap: 8, flexWrap: "wrap" }
+          }
         >
-          Recusar
-        </button>
-        <button
-          type="button"
-          onClick={() => decide(true, false)}
-          style={secondaryBtn}
-        >
-          Só análise
-        </button>
-        <button
-          type="button"
-          onClick={() => decide(true, true)}
-          style={{
-            boxSizing: "border-box",
-            margin: 0,
-            fontFamily: "inherit",
-            fontStyle: "normal",
-            fontVariant: "normal",
-            letterSpacing: "normal",
-            textAlign: "center",
-            textTransform: "none",
-            appearance: "none",
-            whiteSpace: isHome ? "normal" : "nowrap",
-            lineHeight: "1.4",
-            minHeight: 44,
-            padding: isHome ? "4px 6px" : "0 16px",
-            borderRadius: 10,
-            border: "none",
-            background: "hsl(145,65%,28%)",
-            color: "#fff",
-            fontWeight: 700,
-            cursor: "pointer",
-            fontSize: isHome ? 12 : 14,
-          }}
-        >
-          Aceitar tudo
-        </button>
+          <button
+            type="button"
+            onClick={() => decide(false, false)}
+            style={secondaryBtn}
+          >
+            Recusar
+          </button>
+          <button
+            type="button"
+            onClick={() => decide(true, false)}
+            style={secondaryBtn}
+          >
+            Só análise
+          </button>
+          <button
+            type="button"
+            onClick={() => decide(true, true)}
+            style={{
+              boxSizing: "border-box",
+              margin: 0,
+              fontFamily: "inherit",
+              fontStyle: "normal",
+              fontVariant: "normal",
+              letterSpacing: "normal",
+              textAlign: "center",
+              textTransform: "none",
+              appearance: "none",
+              whiteSpace: isHome ? "normal" : "nowrap",
+              lineHeight: "1.4",
+              minHeight: 44,
+              padding: isHome ? "4px 6px" : "0 16px",
+              borderRadius: 10,
+              border: "none",
+              background: "hsl(145,65%,28%)",
+              color: "#fff",
+              fontWeight: 700,
+              cursor: "pointer",
+              fontSize: isHome ? 12 : 14,
+            }}
+          >
+            Aceitar tudo
+          </button>
+        </div>
+        <span hidden data-consent-banner-complete="" />
       </div>
-    </div>
+    </>
   );
 };
 

@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import IndexPage from "@/pages/Index";
 import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
-import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
+import {
+  HOME_HERO_DESKTOP_SIZES,
+  HOME_HERO_DESKTOP_SRCSET,
+  HOME_PHOTOGRAPHY,
+} from "@/components/home/homePhotography";
 
 // Componentes específicos da Home ficam na fronteira de code splitting da
 // rota, não na entrada compartilhada. O sink continua dentro do segmento
@@ -40,7 +44,10 @@ export const Route = createFileRoute("/")({
       {
         rel: "preload",
         as: "image",
-        href: HOME_PHOTOGRAPHY.hero.src,
+        href: HOME_PHOTOGRAPHY.hero.desktop,
+        imageSrcSet: HOME_HERO_DESKTOP_SRCSET,
+        imageSizes: HOME_HERO_DESKTOP_SIZES,
+        type: "image/webp",
         media: "(min-width: 1024px)",
         fetchPriority: "high",
       },

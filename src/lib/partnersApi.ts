@@ -101,7 +101,8 @@ export async function getPartnerBySlug(slug: string): Promise<Partner | null> {
     .select(PARTNER_FIELDS)
     .eq("slug", slug)
     .maybeSingle();
-  if (error || !data) return null;
+  if (error) throw new Error("Não foi possível consultar o profissional.");
+  if (!data) return null;
   return data as unknown as Partner;
 }
 

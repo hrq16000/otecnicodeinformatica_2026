@@ -25,7 +25,7 @@ import {
   type EmpresarialHeroCopy,
 } from "@/lib/visualEmpresarial3s";
 import { siteConfig } from "@/lib/siteConfig";
-import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
+import { createPortalEntry, portalCta, type PortalEntryContext } from "@/components/commercial/portalEntryContext";
 import { RealImageSection, type ImageKey } from "@/components/RealImageSection";
 import { imagensParaServico } from "@/lib/servicoImagens";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
@@ -121,6 +121,47 @@ export interface ServicoLandingData {
 const CTA_BASE =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[hsl(var(--accent))] px-7 text-base font-bold text-accent-foreground shadow-[0_14px_34px_-10px_hsl(var(--accent)/0.6)] motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]";
 
+/**
+ * The experiment's session assignment is a post-hydration state update.
+ * Keep that update in the sticky CTA so the full service document (including
+ * its hero and editorial sections) does not have to render a second time.
+ */
+const SessionMobileServicoCta = ({ entry, trackingKey, etapas, ctaLabel, onTrack }: {
+  entry: PortalEntryContext;
+  trackingKey: string;
+  etapas: string[];
+  ctaLabel?: string;
+  onTrack: (variant: string) => void;
+}) => {
+  // SSR and the first hydration render use the same control copy.
+  const [sessionId, setSessionId] = useState("");
+  useEffect(() => {
+    setSessionId(getSessionId());
+  }, []);
+  const copy = copyCtaMobile(entry.route, sessionId, entry.title);
+  const href = whatsappLinkComContexto(entry.message, {
+    medium: "cta_mobile",
+    servico: trackingKey,
+    posicao: "mobile_sticky",
+    variante: copy.id,
+    etapa: "triagem",
+  });
+
+  return (
+    <MobileServicoFunnelBar
+      href={href}
+      entry={entry}
+      servicoLabel={entry.title}
+      etapas={etapas}
+      apoio={copy.apoio}
+      variante={copy.id}
+      ctaLabel={ctaLabel ?? copy.ctaLabel}
+      location={entry.ctaLocation}
+      onClick={() => onTrack(copy.id)}
+    />
+  );
+};
+
 export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => {
   const isEmpresarial = data.variante === "empresarial";
   const heroEntry = createPortalEntry({
@@ -135,21 +176,6 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
   });
   const entryAt = (position: string) => ({ ...heroEntry, ctaLocation: `${data.trackingKey}_${position}` });
   const waHref = portalCta(heroEntry).href;
-  // A primeira renderização precisa ser idêntica no SSR e na hidratação.
-  // Atribuir a variação real somente após o mount evita mismatch de texto
-  // (e a recuperação custosa da árvore React) nas páginas de serviço.
-  const [sessionId, setSessionId] = useState("");
-  useEffect(() => {
-    setSessionId(getSessionId());
-  }, []);
-  const ctaMobile = copyCtaMobile(`/servicos/${data.path}`, sessionId, data.serviceName);
-  const waHrefMobile = whatsappLinkComContexto(heroEntry.message, {
-    medium: "cta_mobile",
-    servico: data.trackingKey,
-    posicao: "mobile_sticky",
-    variante: ctaMobile.id,
-    etapa: "triagem",
-  });
   /** Enriquecimento 2 — blocos técnicos opcionais desta página de serviço. */
   const enriquecimento = mesclarEnriquecimento(
     ENRIQUECIMENTO_SERVICOS[data.path],
@@ -169,7 +195,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
    * serviço, cidade detectada e atribuição de campanha) para leitura de
    * conversão por rota no dashboard.
    */
-  const handleCtaAt = (position: string) => () => {
+  const handleCtaAt = (position: string, variant?: string) => () => {
     trackCTAClick("whatsapp", data.trackingKey);
     const attr = readAttribution();
     const geo = getGeoContext();
@@ -177,7 +203,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       servico: data.trackingKey,
       route: `/servicos/${data.path}`,
       cta_position: position,
-      variant: position === "mobile_sticky" ? ctaMobile.id : undefined,
+      variant: position === "mobile_sticky" ? variant : undefined,
       cidade: geo?.city ?? null,
       attribution_channel: attr.channel,
       utm_source: attr.source,
@@ -240,9 +266,9 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
         items={[{ label: "Serviços", href: "/servicos" }, { label: data.serviceName }]}
       />
 
-      <main id="conteudo-principal">
+      <main id="conteudo-principal" className={data.path === "manutencao-preventiva-empresas" ? "commercial-preventiva" : undefined}>
       {/* Hero — identidade "centro técnico local premium", sem partículas/glow */}
-      <section className="commercial-hero relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
+      <section className={`commercial-hero ${data.path === "redes-e-wifi" ? "commercial-hero--redes " : ""}relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white`}>
         <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--hero-bg))] via-[hsl(205_55%_16%)] to-[hsl(var(--hero-bg-end))]" />
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -649,16 +675,12 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       </main>
       <Footer />
       {/* Conversão mobile: CTA fixo com a mensagem de funil do próprio serviço */}
-      <MobileServicoFunnelBar
-        href={waHrefMobile}
+      <SessionMobileServicoCta
         entry={entryAt("mobile_sticky")}
-        servicoLabel={data.serviceName}
+        trackingKey={data.trackingKey}
         etapas={etapasFunil}
-        apoio={ctaMobile.apoio}
-        variante={ctaMobile.id}
-        ctaLabel={isEmpresarial ? heroB2B.ctaPrimario : ctaMobile.ctaLabel}
-        location={`${data.trackingKey}_mobile_sticky`}
-        onClick={handleCtaAt("mobile_sticky")}
+        ctaLabel={isEmpresarial ? heroB2B.ctaPrimario : undefined}
+        onTrack={(variant) => handleCtaAt("mobile_sticky", variant)()}
       />
     </div>
   );

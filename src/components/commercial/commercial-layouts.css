@@ -23,6 +23,16 @@
   z-index: 1;
 }
 
+/* The Wi-Fi hero is taller than a normal desktop viewport. Reserve its
+ * first screen before the HTML parser delivers the remaining description and
+ * composer. The complete content still determines the final height; mobile
+ * and other services keep their existing geometry. */
+@media (min-width: 1024px) {
+  .commercial-hero--redes > .container {
+    min-block-size: min(100svh, 1024px);
+  }
+}
+
 .commercial-hero--picture::after {
   display: none;
 }
@@ -81,4 +91,37 @@ html[data-reduced-motion="true"] .group .commercial-editorial-arrow {
 
 .commercial-editorial-arrow {
   flex-shrink: 0;
+}
+
+/* The long preventive-maintenance document has many independent technical
+ * sections after the process. On mobile, keep the hero and initial content
+ * eager, but let the browser skip offscreen layout/paint of the deep sections
+ * until they approach the viewport. Reserve an estimated content block and
+ * remember its measured size. SSR, links, focus and the content remain intact;
+ * a directly targeted/focused section is always laid out normally. */
+@media (max-width: 767px) {
+  .commercial-preventiva > #como-funciona ~ section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 480px;
+  }
+
+  .commercial-preventiva > #como-funciona ~ #fluxo-preventiva {
+    contain-intrinsic-block-size: auto 760px;
+  }
+
+  .commercial-preventiva > #como-funciona ~ #faq {
+    contain-intrinsic-block-size: auto 840px;
+  }
+
+  /* Policy links must have their real section geometry/background available
+   * even before scrolling. Keep this one block out of deferred layout. */
+  .commercial-preventiva > #como-funciona ~ #politica-atendimento {
+    content-visibility: visible;
+    contain-intrinsic-block-size: none;
+  }
+
+  .commercial-preventiva > #como-funciona ~ section:target,
+  .commercial-preventiva > #como-funciona ~ section:focus-within {
+    content-visibility: visible;
+  }
 }
