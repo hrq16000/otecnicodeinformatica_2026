@@ -12,6 +12,7 @@ import { InlineTriageCTA } from "@/components/servico/InlineTriageCTA";
 import { PageHero } from "@/components/PageHero";
 import { ServicoLandingLayout } from "@/components/servico/ServicoLandingLayout";
 import { SERVICOS_CORE } from "@/lib/servicosCore";
+import { MODALIDADES } from "@/lib/precosConfig";
 import { MobileServicoFunnelBar } from "@/components/servico/MobileServicoFunnelBar";
 import { CIDADES } from "@/lib/cidadesData";
 import { BAIRROS } from "@/lib/bairrosData";
@@ -142,6 +143,27 @@ describe("F3: template markup and the existing fallback CTA", () => {
       expect(root.querySelector("h1")?.textContent).toContain("Seu computador precisa de ajuda?");
       expect(root.innerHTML).not.toContain("untrusted-personal-value");
     } finally { route.search = ""; }
+  });
+
+  it("renders the three canonical modality indications as distinct internal links before triage", () => {
+    const root = markup(<Servicos />);
+    const sections = root.querySelectorAll('section[aria-labelledby="modalidades-servicos"]');
+    expect(sections).toHaveLength(1);
+    const section = sections[0];
+    expect(section.querySelector("h2#modalidades-servicos")?.textContent).toContain("visita técnica");
+    const cards = [...section.querySelectorAll("article")];
+    expect(cards).toHaveLength(3);
+    expect(cards.map(card => card.querySelector("h3")?.textContent)).toEqual(MODALIDADES.map(m => m.titulo));
+    expect(cards.map(card => card.querySelector("a")?.getAttribute("href"))).toEqual([
+      "/atendimento-remoto", "/atendimento-domicilio", "/coleta-e-entrega",
+    ]);
+    for (const [index, card] of cards.entries()) {
+      expect(card.textContent).toContain(MODALIDADES[index].indicadoQuando);
+      expect(card.textContent).toContain("Condição técnica:");
+      expect(card.textContent).not.toMatch(/R\$|wa\.me/);
+    }
+    expect(section.querySelector("form, button, [data-wa-funnel]")).toBeNull();
+    checkComposer(root, "servicos_hub_composer", "/servicos");
   });
 
   it("preserves service hub actions and removes the redundant business form", () => {
