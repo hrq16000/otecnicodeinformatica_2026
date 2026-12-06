@@ -55,7 +55,7 @@ async function observarLayoutShift(page: Page) {
               time: entrada.startTime,
               sources: (entrada.sources ?? []).map(({ node, previousRect, currentRect }) => ({
                 element: node instanceof Element
-                  ? [node.tagName, node.id, node.getAttribute("class")?.slice(0, 160), node.getAttribute("data-testid")]
+                  ? [node.tagName, node.id, node.getAttribute("class")?.slice(0, 160), node.getAttribute("data-testid"), node.getAttribute("role"), node.hasAttribute("data-consent-banner-shell")]
                   : null,
                 previous: rect(previousRect),
                 current: rect(currentRect),
@@ -334,6 +334,52 @@ test("SSR consent dialog geometry survives late CSS preflight", async ({ page })
     expect(after, `dialog and control geometry at ${width}px`).toEqual(before);
     for (const css of stylesheets) await page.addStyleTag({ content: css });
     expect(await rects(), `dialog geometry with actual SSR CSS at ${width}px`).toEqual(before);
+  }
+});
+
+// SSR streaming may paint a bottom-anchored empty shell before its controls
+// arrive. The critical rule hides only that incomplete markup, never the
+// completed consent options, without relying on JS or late stylesheets.
+test("SSR consent stays stable when streamed controls arrive after first paint", async ({ page }) => {
+  const response = await page.request.get("/empresas");
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  const parts = await page.evaluate((source) => {
+    const document = new DOMParser().parseFromString(source, "text/html");
+    const banner = document.querySelector("[data-consent-banner-shell]");
+    const style = document.querySelector("[data-consent-banner-critical]");
+    if (!banner || !style) throw new Error("SSR consent markup incomplete");
+    const shell = banner.cloneNode(false) as HTMLElement;
+    return { shell: shell.outerHTML, children: banner.innerHTML, css: style.textContent };
+  }, html);
+  expect(parts.children).toContain("data-consent-banner-complete");
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.setContent("<!doctype html><html><head><style>" + parts.css + "</style></head><body>" + parts.shell + "</body></html>");
+    const shell = page.locator("[data-consent-banner-shell]");
+    await expect(shell).toBeHidden();
+    await page.evaluate(() => {
+      const qa = window as unknown as { __SSR_CONSENT_CLS__: number };
+      qa.__SSR_CONSENT_CLS__ = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
+          if (!entry.hadRecentInput) qa.__SSR_CONSENT_CLS__ += entry.value;
+        }
+      }).observe({ type: "layout-shift" });
+    });
+    await page.waitForTimeout(120);
+    await shell.evaluate((node, children) => {
+      const fragment = new DOMParser().parseFromString(children, "text/html");
+      node.replaceChildren(...Array.from(fragment.body.childNodes).map((child) => document.importNode(child, true)));
+    }, parts.children);
+    await expect(shell).toBeVisible();
+    for (const name of ["Recusar", "Só análise", "Aceitar tudo"]) {
+      await expect(shell.getByRole("button", { name })).toBeVisible();
+    }
+    await page.waitForTimeout(400);
+    const cls = await page.evaluate(() => (window as unknown as { __SSR_CONSENT_CLS__: number }).__SSR_CONSENT_CLS__);
+    console.log(`[consent-stream] ${width}px CLS=${cls}`);
+    expect(cls).toBeLessThanOrEqual(CLS_MAX);
   }
 });
 
