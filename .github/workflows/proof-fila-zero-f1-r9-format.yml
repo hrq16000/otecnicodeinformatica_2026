@@ -13,19 +13,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - name: Lock and changed-source formatting
-        run: |
-          npm ci --no-audit --no-fund
-          npx prettier --write scripts/__tests__/lockfile-parity-r11.test.mjs config/public-backend.mjs scripts/lib/security-public-data.mjs scripts/lib/security-public-data.test.mjs config/contact-policy.mjs scripts/__tests__/brand-isolation.test.mjs scripts/audit-kept-urls.mjs scripts/check-brand-isolation.mjs scripts/check-canonical-contact.mjs scripts/check-live-production.mjs scripts/lib/migration-critical.mjs scripts/lib/site-env.mjs tests/security/r11-os-token.test.mjs tests/security/run-isolated.mjs
-          echo BEGIN_FORMAT_PATCH
-          git diff --no-ext-diff -- scripts/__tests__/lockfile-parity-r11.test.mjs config/public-backend.mjs scripts/lib/security-public-data.mjs scripts/lib/security-public-data.test.mjs config/contact-policy.mjs scripts/__tests__/brand-isolation.test.mjs scripts/audit-kept-urls.mjs scripts/check-brand-isolation.mjs scripts/check-canonical-contact.mjs scripts/check-live-production.mjs scripts/lib/migration-critical.mjs scripts/lib/site-env.mjs tests/security/r11-os-token.test.mjs tests/security/run-isolated.mjs
-          echo END_FORMAT_PATCH
-          git hash-object scripts/__tests__/lockfile-parity-r11.test.mjs config/public-backend.mjs scripts/lib/security-public-data.mjs scripts/lib/security-public-data.test.mjs config/contact-policy.mjs scripts/__tests__/brand-isolation.test.mjs scripts/audit-kept-urls.mjs scripts/check-brand-isolation.mjs scripts/check-canonical-contact.mjs scripts/check-live-production.mjs scripts/lib/migration-critical.mjs scripts/lib/site-env.mjs tests/security/r11-os-token.test.mjs tests/security/run-isolated.mjs
+      - name: Install synchronized lock
+        run: npm ci --no-audit --no-fund
       - name: TypeScript
         run: npx tsc --noEmit
       - name: Reconciliation tests (only changed domains)
         if: always()
         run: |
-          npx vitest run --project unit --project scripts src/lib/os/orderOperations.test.ts src/lib/os/orderProfit.test.ts scripts/__tests__/lockfile-parity-r11.test.mjs src/lib/config/contact.test.ts src/integrations/supabase/client.test.ts src/integrations/supabase/auth-middleware.test.ts
+          npx vitest run --project unit --project scripts src/lib/os/orderOperations.test.ts src/lib/os/orderProfit.test.ts scripts/__tests__/lockfile-parity-r11.test.mjs src/lib/config/contact.test.ts src/integrations/supabase/client.test.ts src/integrations/supabase/auth-middleware.test.ts scripts/__tests__/brand-isolation.test.mjs
           npx vitest run --project integration src/components/admin/OrdensServicoPanel.integration.test.tsx src/components/WhatsAppFunnel.integration.test.tsx
-          node --test scripts/lib/security-public-data.test.mjs scripts/__tests__/brand-isolation.test.mjs
+          node --test scripts/lib/security-public-data.test.mjs

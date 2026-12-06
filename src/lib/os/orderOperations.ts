@@ -5,8 +5,8 @@ import type { Json } from "@/integrations/supabase/types";
 
 export const ORDER_COLUMNS = "id,protocolo,status,modalidade,equipamento,cliente_nome,previsao_conclusao,observacoes_publicas,created_at,updated_at,sintomas,city,neighborhood_slug,marca_modelo,etapas" as const;
 export const ORDER_RECEIPT_COLUMNS = "status,previsao_conclusao,observacoes_publicas,etapas,updated_at,equipamento,marca_modelo,sintomas" as const;
-export const ORDER_FINANCIAL_COLUMNS = `${ORDER_COLUMNS},valor_cobrado,custo_real` as const;
-export const ORDER_FINANCIAL_RECEIPT_COLUMNS = `${ORDER_RECEIPT_COLUMNS},valor_cobrado,custo_real` as const;
+export const ORDER_FINANCIAL_COLUMNS = "id,protocolo,status,modalidade,equipamento,cliente_nome,previsao_conclusao,observacoes_publicas,created_at,updated_at,sintomas,city,neighborhood_slug,marca_modelo,etapas,valor_cobrado,custo_real" as const;
+export const ORDER_FINANCIAL_RECEIPT_COLUMNS = "status,previsao_conclusao,observacoes_publicas,etapas,updated_at,equipamento,marca_modelo,sintomas,valor_cobrado,custo_real" as const;
 export const FINANCIAL_UNAVAILABLE = "Campos financeiros indisponíveis; alteração não gravada. Atualize a lista.";
 export function missingFinancialColumn(error: { code?: string; message: string }) {
   return (error.code === "42703" || error.code === "PGRST204") && /\b(?:valor_cobrado|custo_real)\b/.test(error.message);

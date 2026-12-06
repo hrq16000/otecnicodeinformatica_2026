@@ -18,7 +18,10 @@ function denied(result: {status?:number;error?:{code?:string}|null}) {
   return result.status===401 || result.status===403 || result.error?.code==="42501";
 }
 async function readReceipt(context: AdminContext, id: string, financial=false, financialPreflight=false) {
-  const result=await context.supabase.from("ordens_servico").select(financial?ORDER_FINANCIAL_RECEIPT_COLUMNS:ORDER_RECEIPT_COLUMNS).eq("id",id).single();
+  const lookup=context.supabase.from("ordens_servico");
+  const result=financial
+    ? await lookup.select(ORDER_FINANCIAL_RECEIPT_COLUMNS).eq("id",id).single()
+    : await lookup.select(ORDER_RECEIPT_COLUMNS).eq("id",id).single();
   if(denied(result))throw new Error("Acesso administrativo necessário");
   if(financialPreflight && financial && result.error && missingFinancialColumn(result.error))throw new Error(FINANCIAL_UNAVAILABLE);
   if(result.error || !result.data)throw new Error(UNKNOWN_ORDER_RESULT);
@@ -67,8 +70,9 @@ export const readOrdersPage = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     if(!await checkAdmin(context))return {kind:"denied" as const};
     const financial=data.includeFinancial!==false;
-    const result=await context.supabase.from("ordens_servico").select(financial?ORDER_FINANCIAL_COLUMNS:ORDER_COLUMNS,{count:"exact"})
-      .order("created_at",{ascending:false}).order("id").range(data.offset,data.offset+ORDER_PAGE_SIZE-1);
+    const table=context.supabase.from("ordens_servico");
+    const query=financial ? table.select(ORDER_FINANCIAL_COLUMNS,{count:"exact"}) : table.select(ORDER_COLUMNS,{count:"exact"});
+    const result=await query.order("created_at",{ascending:false}).order("id").range(data.offset,data.offset+ORDER_PAGE_SIZE-1);
     if(denied(result) || !await checkAdmin(context))return {kind:"denied" as const};
     if(financial && result.error && missingFinancialColumn(result.error))return {kind:"financial-missing" as const};
     if(result.error || !Array.isArray(result.data) || result.count===null)return {kind:"unavailable" as const};
@@ -94,9 +98,13 @@ export const editOrder = createServerFn({method:"POST"})
     if(!Array.isArray(update.etapas))throw new Error("Histórico incompatível; preserve os registros e revise a ordem.");
     // Preserve existing milestones. Add a non-public, title-less receipt for every edit.
     const etapas=[...update.etapas,marker];
-    const write=async()=>context.supabase.from("ordens_servico").update({...update,etapas})
-      .eq("id",data.id).eq("status",before.status).eq("updated_at",before.updated_at)
-      .select(financial?ORDER_FINANCIAL_RECEIPT_COLUMNS:ORDER_RECEIPT_COLUMNS).maybeSingle();
+    const write=async()=>{
+      const mutation=context.supabase.from("ordens_servico").update({...update,etapas})
+        .eq("id",data.id).eq("status",before.status).eq("updated_at",before.updated_at);
+      return financial
+        ? mutation.select(ORDER_FINANCIAL_RECEIPT_COLUMNS).maybeSingle()
+        : mutation.select(ORDER_RECEIPT_COLUMNS).maybeSingle();
+    };
     let result: Awaited<ReturnType<typeof write>>;
     try{result=await write()}catch{return {order:await reconcile(context,data.id,marker,before.updated_at,financial),metric:null}}
     if(denied(result))throw new Error("Acesso administrativo necessário");
