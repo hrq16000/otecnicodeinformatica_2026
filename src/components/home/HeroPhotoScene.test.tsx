@@ -73,7 +73,10 @@ describe("Home photographic scene", () => {
     const html = renderToStaticMarkup(<HeroPhotoScene />);
     expect(html.match(/<img\b/g)).toHaveLength(1);
     expect(html).toContain("/fotos/home-2026/hero-640-compact-v2.avif");
-    expect(html).toContain("/fotos/home-2026/hero-1280.webp");
+    expect(html).toContain(
+      "/fotos/home-2026/hero-960.webp 960w, /fotos/home-2026/hero-1280.webp 1280w",
+    );
+    expect(html).toContain('media="(min-width: 1024px)"');
     expect(html).toContain('fetchPriority="high"');
     expect(html).not.toContain("oti-home-photo-controls");
     expect(html).not.toContain("diagnostico.webp");

@@ -744,3 +744,101 @@ for (const { width, path, cta } of [
     expect(external).toBe(0);
   });
 }
+
+// R16: the responsive preload and picture must agree even without JavaScript.
+// A 1x desktop avoids downloading the larger original; 2x retains its detail.
+for (const { dpr, asset } of [
+  { dpr: 1, asset: "hero-960.webp" },
+  { dpr: 2, asset: "hero-1280.webp" },
+]) {
+  test(`R16: Home desktop chooses only the matching photograph (DPR ${dpr})`, async ({ browser, baseURL }) => {
+    const url = new URL("/?utm_source=qa&utm_medium=e2e&utm_campaign=r16_lcp", baseURL);
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      deviceScaleFactor: dpr,
+      javaScriptEnabled: false,
+      reducedMotion: "reduce",
+    });
+    try {
+      await context.route("**/*", async (route) => {
+        const request = route.request();
+        if (new URL(request.url()).origin !== url.origin || !["GET", "HEAD"].includes(request.method())) {
+          return route.abort();
+        }
+        return route.continue();
+      });
+      const page = await context.newPage();
+      const requested = new Set<string>();
+      page.on("request", (request) => {
+        const path = new URL(request.url()).pathname;
+        if (/^\/fotos\/home-2026\/hero-(?:960|1280)\.webp$/.test(path)) requested.add(path);
+      });
+      const response = await page.goto(url.href, { waitUntil: "load" });
+      expect(response?.status()).toBe(200);
+      const image = page.locator("[data-hero-photo-rotation] > picture > img");
+      await expect(image).toBeVisible();
+      await expect.poll(() => image.evaluate((element) => {
+        const img = element as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : "";
+      })).toBe("/fotos/home-2026/" + asset);
+      await expect(image).toHaveAttribute("fetchpriority", "high");
+      expect([...requested]).toEqual(["/fotos/home-2026/" + asset]);
+
+      const responsive = page.locator('link[rel="preload"][as="image"][media="(min-width: 1024px)"]');
+      const source = page.locator('[data-hero-photo-rotation] source[media="(min-width: 1024px)"]');
+      await expect(responsive).toHaveCount(1);
+      expect(await responsive.getAttribute("imagesrcset")).toBe(await source.getAttribute("srcset"));
+      expect(await responsive.getAttribute("imagesizes")).toBe(await source.getAttribute("sizes"));
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+test("R16: Água Verde retains its hero and JSON-LD before and after hydration on mobile", async ({ page, browser, baseURL }) => {
+  const url = new URL("/bairros/agua-verde?utm_source=qa&utm_medium=e2e&utm_campaign=r16_lcp", baseURL);
+  const blockExternal = async (context: import("@playwright/test").BrowserContext) => {
+    await context.route("**/*", async (route) => {
+      const request = route.request();
+      if (new URL(request.url()).origin !== url.origin || !["GET", "HEAD"].includes(request.method())) {
+        return route.abort();
+      }
+      return route.continue();
+    });
+  };
+  const selector = "section.commercial-hero > div.container > div.max-w-3xl > p.mt-4";
+  const ssr = await browser.newContext({
+    viewport: { width: 390, height: 900 },
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+  });
+  let originalText: string;
+  try {
+    await blockExternal(ssr);
+    const staticPage = await ssr.newPage();
+    expect((await staticPage.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+    await expect(staticPage.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(staticPage.getByRole("heading", { level: 1 })).toContainText("Água Verde");
+    await expect(staticPage.locator(selector)).toBeVisible();
+    originalText = (await staticPage.locator(selector).innerText()).trim();
+    expect(originalText.length).toBeGreaterThan(0);
+    const schema = await staticPage.locator('script[type="application/ld+json"]').allTextContents();
+    expect(schema.join("\n")).toContain('"FAQPage"');
+    expect(schema.join("\n")).toContain('"BreadcrumbList"');
+    await expect(staticPage.locator('link[rel="canonical"]')).toHaveCount(1);
+  } finally {
+    await ssr.close();
+  }
+
+  await page.setViewportSize({ width: 390, height: 900 });
+  await blockExternal(page.context());
+  await observarLayoutShift(page);
+  expect((await page.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.locator(selector)).toHaveText(originalText);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  await page.evaluate(() => document.fonts.ready);
+  const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
+  expect(cls).toBeLessThanOrEqual(CLS_MAX);
+});

@@ -1,8 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { legacyRouteElements } from "@/legacyRouteElements";
+import AguaVerde from "@/pages/bairros/AguaVerde";
+import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 
-const RouteComponent = legacyRouteElements["/bairros/agua-verde"];
+// Keep the content and its JSON-LD sink within the route-owned chunk, just
+// like Home. The former legacy React.lazy boundary fetched the page and
+// BairroLocalLayout only after the shared client entry had already started.
+function AguaVerdeRoute() {
+  return (
+    <>
+      <AguaVerde />
+      <JsonLdSsrSink />
+    </>
+  );
+}
 
 export const Route = createFileRoute("/bairros_/agua-verde")({
-  component: RouteComponent,
+  component: AguaVerdeRoute,
 });

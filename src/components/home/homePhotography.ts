@@ -14,6 +14,7 @@ const pexels = {
 export const HOME_PHOTOGRAPHY = {
   hero: {
     src: `${root}/hero-1280.webp`,
+    desktop: `${root}/hero-960.webp`,
     mobile: `${root}/hero-640.webp`,
     mobileAvif: `${root}/hero-640-compact-v2.avif`,
     mobileCompact: `${root}/hero-640-compact.webp`,
@@ -96,3 +97,12 @@ export const HOME_PHOTOGRAPHY = {
     ...pexels,
   },
 } as const;
+
+// The desktop photo occupies approximately half the capped container width.
+// Account for the cover crop; 960 px retains detail at 1x and the original
+// 1280 px remains available at higher device pixel ratios. Share the exact
+// responsive contract between the SSR preload and picture to avoid duplicates.
+export const HOME_HERO_DESKTOP_SRCSET =
+  `${HOME_PHOTOGRAPHY.hero.desktop} 960w, ${HOME_PHOTOGRAPHY.hero.src} 1280w`;
+export const HOME_HERO_DESKTOP_SIZES =
+  "(min-width: 1536px) 800px, (min-width: 1280px) 720px, 640px";
