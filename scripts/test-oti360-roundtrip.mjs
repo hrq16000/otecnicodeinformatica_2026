@@ -89,6 +89,23 @@ try {
   );
   assert.ok((await web.locator("#metrics").innerText()).includes("núcleo(s)"));
   assert.equal(await web.locator("#evidence .evidence").count(), 17);
+  await web.locator("#browser-run").click();
+  assert.ok(
+    (await web.locator("#browser-results").innerText()).includes(
+      "Realizadas nesta sessão",
+    ),
+  );
+  assert.ok(
+    (await web.locator("#browser-results").innerText()).includes(
+      "Memória de trabalho (64 KiB)",
+    ),
+  );
+  await web.locator("#browser-portal").click();
+  await web.waitForFunction(() =>
+    document
+      .getElementById("browser-results")
+      .textContent.includes("Medição indisponível"),
+  );
   await web
     .locator("#manual-conclusion")
     .fill("QA — ciclo local, sem atendimento real.");
@@ -116,6 +133,9 @@ try {
     "Native evidence changed during edit",
   );
   assert.deepEqual(edited.sourceFileFingerprint, fingerprint);
+  assert.equal(edited.browserDiagnostics.local.memory, "passed");
+  assert.equal(edited.browserDiagnostics.portal.status, "unavailable");
+  assert.equal(edited.browserDiagnostics.portal.ms, null);
   assert.equal(
     edited.manualConclusion,
     "QA — ciclo local, sem atendimento real.",
@@ -132,6 +152,16 @@ try {
     edited.manualConclusion,
   );
   assert.ok((await reopened.locator("#total").innerText()).includes("123,45"));
+  assert.ok(
+    (await reopened.locator("#browser-results").innerText()).includes(
+      "Resultados importados; não reexecutados",
+    ),
+  );
+  assert.ok(
+    (await reopened.locator("#browser-results").innerText()).includes(
+      "Medição indisponível",
+    ),
+  );
   const storedText = await reopened.locator("#import-evidence").innerText();
   assert.ok(
     storedText.includes(fingerprint.sha256) &&
@@ -148,6 +178,7 @@ try {
       fingerprint.sha256,
     ),
   );
+  assert.equal(await reopened.locator("#browser-results").isVisible(), true);
   const pdf = await reopened.pdf({ printBackground: true });
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
   assert.ok(pdf.length > 1000, "Empty PDF");
@@ -192,7 +223,7 @@ try {
   assert.equal(pageErrors.length, 0, "Browser runtime error");
   await context.close();
   console.log(
-    "PASS: native HTML, native JSON import, edited pair, reopening offline, PDF, source SHA-256, invalid reference rejection; zero network requests.",
+    "PASS: native HTML, native JSON import, edited pair, reopening offline, PDF, source SHA-256, invalid reference rejection, browser checks retained and offline portal unavailable; zero network requests.",
   );
 } finally {
   await browser.close();

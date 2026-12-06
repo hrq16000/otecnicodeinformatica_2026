@@ -4,7 +4,26 @@ import { runInNewContext } from "node:vm";
 
 type Fingerprint = { sha256: string | null; bytes: number };
 
+type BrowserStatus = "passed" | "failed" | "unavailable";
+type BrowserLocal = {
+  at: string;
+  memory: BrowserStatus;
+  canvas: BrowserStatus;
+  webgl: BrowserStatus;
+  storage: BrowserStatus;
+  threads: number | null;
+  ramGiB: number | null;
+  online: boolean | null;
+};
+type BrowserPortal = { at: string; status: BrowserStatus; ms: number | null };
 interface EditorApi {
+  collectBrowserDiagnostics: (env: unknown) => BrowserLocal;
+  normalizeBrowserDiagnostics: (value: unknown) => {
+    version: 1;
+    local: BrowserLocal | null;
+    portal: BrowserPortal | null;
+  } | null;
+  measurePortalResponse: (env: unknown) => Promise<BrowserPortal>;
   validateReport: (input: unknown) => unknown;
   readReportFile: (
     file: Blob,
@@ -40,7 +59,14 @@ export function loadDiagnostico360Editor(): EditorApi {
   return runInNewContext(
     utilities +
       rules +
-      "\n;({validateReport,readReportFile,serializeReport,completeRecordList,validCounter,valid,resolveSourceEvidence})",
-    { crypto: webcrypto, TextDecoder, TextEncoder },
+      "\n;({validateReport,readReportFile,serializeReport,completeRecordList,validCounter,valid,resolveSourceEvidence,collectBrowserDiagnostics,normalizeBrowserDiagnostics,measurePortalResponse})",
+    {
+      crypto: webcrypto,
+      TextDecoder,
+      TextEncoder,
+      AbortController,
+      setTimeout,
+      clearTimeout,
+    },
   ) as EditorApi;
 }
