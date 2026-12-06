@@ -88,3 +88,28 @@
   outline: 2px solid hsl(var(--ring));
   outline-offset: 3px;
 }
+
+/* Blog only: reserve the fallback line geometry before local fonts arrive.
+ * The title and lead remain fully readable; no fixed height or clipping. */
+@media (max-width: 480px) {
+  .f5-blog-masthead .f5-editorial-title {
+    min-block-size: 3lh;
+  }
+}
+
+/* On the CI Linux fallback stack, the lead at 390px takes five lines
+ * until Figtree is available. Keep the following cards in place. */
+@media (max-width: 412px) {
+  .f5-blog-masthead .f5-editorial-lead {
+    min-block-size: 5lh;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 1023px) {
+  .f5-blog-masthead .f5-editorial-title {
+    min-block-size: 2lh;
+  }
+  .f5-blog-masthead .f5-editorial-lead {
+    min-block-size: 3lh;
+  }
+}

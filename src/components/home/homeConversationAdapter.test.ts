@@ -178,3 +178,46 @@ it("R3 understands a short affirmative answer followed by an exception", async (
   const second = await analyzeHomeConversation(request(description, first, "sim mas não dá imagem"));
   expect(entry(second).technical.fields.liga).toBe("liga-nao-inicia");
 });
+
+describe("R12 — perceived conversational continuity", () => {
+  it("acknowledges the actual symptom and gives safe orientation before asking", async () => {
+    const result = await analyzeHomeConversation(
+      request("Meu notebook não liga."),
+    );
+    expect(result.summary).toMatch(/PC \/ Notebook/);
+    expect(result.summary).toMatch(/Não abra a fonte/);
+    expect(result.summary).toMatch(/não confirma defeito/);
+    expect(result.question).toMatch(/casa ou empresa/);
+    const corrected = await analyzeHomeConversation(
+      request(
+        "Meu notebook não liga.",
+        result,
+        "Corrigindo: TV sem som em casa",
+      ),
+    );
+    expect(corrected.summary).toMatch(/TV/);
+    expect(corrected.summary).not.toMatch(/Não abra a fonte/);
+  });
+
+  it("reuses a natural temporal reply rather than asking the same event in the funnel", async () => {
+    const description =
+      "Meu notebook liga normalmente. Preciso instalar um programa. É para mim em casa. Preciso esta semana.";
+    const first = await analyzeHomeConversation(request(description));
+    expect(first.question).toMatch(/Quando começou/);
+    const next = await analyzeHomeConversation(
+      request(description, first, "Começou ontem"),
+    );
+    expect(next.question).toBeUndefined();
+    expect(entry(next).technical.fields.__event).toBe("poucos-dias");
+    expect(entry(next).technical.urgency).toBe("semana");
+    expect(entry(next).provenance["fields.__event"]).toEqual({
+      source: "confirmed",
+      confirmed: true,
+    });
+    const applied = applyChatExtraction(EMPTY_ANSWERS, {
+      entrada: entry(next),
+      description: texts(next),
+    }).answers;
+    expect(applied.fields.__event).toBe("poucos-dias");
+  });
+});

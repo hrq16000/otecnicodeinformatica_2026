@@ -16,6 +16,7 @@ import { MobileServicoFunnelBar } from "@/components/servico/MobileServicoFunnel
 import { CIDADES } from "@/lib/cidadesData";
 import { BAIRROS } from "@/lib/bairrosData";
 import { BAIRROS_MALHA } from "@/lib/bairrosMalha";
+import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
 import { curitibaEntry } from "./portalEntryContext";
 
 const route = vi.hoisted(() => ({ pathname: "/servicos", search: "" }));
@@ -83,6 +84,48 @@ describe("F3: template markup and the existing fallback CTA", () => {
     });
     expect(new Set(messages).size).toBe(5);
     expect(root.querySelectorAll("main h1")).toHaveLength(1);
+  });
+
+  it("publishes the modern campaign photo, responsive intrinsic sizes and original credit in SSR", () => {
+    const root = markup(<OfertaSuporteCuritiba />);
+    const picture = root.querySelector(".oti-campaign-hero aside picture")!;
+    const image = picture.querySelector("img")!;
+    const source = picture.querySelector("source")!;
+    expect(image.getAttribute("src")).toBe(HOME_PHOTOGRAPHY.hero.src);
+    expect([image.width, image.height]).toEqual([1280, 720]);
+    expect(source.getAttribute("srcset")).toBe(HOME_PHOTOGRAPHY.hero.mobile);
+    expect([source.getAttribute("width"), source.getAttribute("height")]).toEqual(["640", "360"]);
+    expect(image.alt).toBe(HOME_PHOTOGRAPHY.hero.alt);
+    expect(image.getAttribute("loading")).toBe("lazy");
+    expect(image.getAttribute("fetchpriority")).toBe("low");
+    const credit = root.querySelector("figure > figcaption")!;
+    const links = [...credit.querySelectorAll<HTMLAnchorElement>("a")].map(a => a.getAttribute("href"));
+    expect(links).toEqual([HOME_PHOTOGRAPHY.hero.source, HOME_PHOTOGRAPHY.hero.licenseUrl]);
+    expect(credit.textContent).toContain(HOME_PHOTOGRAPHY.hero.author);
+  });
+
+  it("uses properly attributed local photographs for the reviewed service cards", () => {
+    const root = markup(<Servicos />);
+    for (const [slug, photo] of [
+      ["formatacao", HOME_PHOTOGRAPHY.sistemas],
+      ["manutencao-de-notebook", HOME_PHOTOGRAPHY.diagnostico],
+      ["montagem-de-pc", HOME_PHOTOGRAPHY.montagem],
+      ["upgrade-ssd-ram", HOME_PHOTOGRAPHY.upgrade],
+      ["recuperacao-de-dados", HOME_PHOTOGRAPHY.dados],
+      ["suporte-tecnico-empresarial", HOME_PHOTOGRAPHY.redes],
+    ] as const) {
+      const card = root.querySelector(`[data-service-id="${slug}"]`)!.closest("article")!;
+      const img = card.querySelector<HTMLImageElement>("figure img")!;
+      expect(img.getAttribute("src")).toBe(photo.src);
+      expect([img.width, img.height]).toEqual([photo.width, photo.height]);
+      expect(img.alt).toBe(photo.alt);
+      expect(card.querySelector("figcaption")?.textContent).toContain(photo.author);
+      expect([...card.querySelectorAll("figcaption a")].map(a => a.getAttribute("href")))
+        .toEqual([photo.source, photo.licenseUrl]);
+    }
+    const monitor = root.querySelector('[data-service-id="conserto-monitor"]')!.closest("article")!;
+    expect(monitor.querySelector("img")?.getAttribute("src")).toBe("/blog/monitor-sem-sinal-o-que-verificar-768.webp");
+    expect(monitor.querySelector("figcaption")?.textContent).toContain("CC BY-SA 4.0");
   });
 
   it("personalizes allowed campaign URLs in SSR without reflecting arbitrary search data", () => {

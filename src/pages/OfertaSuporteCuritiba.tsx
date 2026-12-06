@@ -23,6 +23,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PageSEO } from "@/components/PageSEO";
+import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
 import { TrustStrip } from "@/components/TrustStrip";
 import { commercialConfig } from "@/lib/config/commercial";
 import { trackPageView } from "@/lib/analytics";
@@ -296,13 +297,12 @@ function OfertaSuporteCuritiba() {
                 {/* Foto editorial preservada, sem ocupar toda a altura do hero
                     ou concorrer pela prioridade de LCP da triagem. */}
                 <picture className="mt-5 block aspect-[16/9] overflow-hidden rounded-xl border border-white/15">
-                  <source media="(max-width: 1023px)" srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
+                  <source media="(max-width: 1023px)" srcSet={HOME_PHOTOGRAPHY.hero.mobile} type="image/webp" width={640} height={360} />
                   <img
-                    src="/fotos/bancada-tecnica.jpg"
-                    alt=""
-                    aria-hidden="true"
-                    width={960}
-                    height={720}
+                    src={HOME_PHOTOGRAPHY.hero.src}
+                    alt={HOME_PHOTOGRAPHY.hero.alt}
+                    width={HOME_PHOTOGRAPHY.hero.width}
+                    height={HOME_PHOTOGRAPHY.hero.height}
                     loading="lazy"
                     decoding="async"
                     fetchPriority="low"
@@ -312,24 +312,24 @@ function OfertaSuporteCuritiba() {
               </aside>
             </div>
           </section>
-          <figcaption className="bg-[#071521] px-4 pb-3 text-right text-[10px] text-slate-400">
-            Foto:{" "}
+          <figcaption className="bg-[#071521] px-4 pb-3 text-right text-xs leading-relaxed text-slate-300">
+            Foto ilustrativa:{" "}
             <a
-              href="https://www.flickr.com/photos/10154402@N03/5325490543"
+              href={HOME_PHOTOGRAPHY.hero.source}
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-white"
             >
-              Bruce Guenter
+              {HOME_PHOTOGRAPHY.hero.author}
             </a>
             {" · "}
             <a
-              href="https://creativecommons.org/licenses/by/2.0/"
+              href={HOME_PHOTOGRAPHY.hero.licenseUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-white"
             >
-              CC BY 2.0
+              {HOME_PHOTOGRAPHY.hero.license}
             </a>
           </figcaption>
         </figure>

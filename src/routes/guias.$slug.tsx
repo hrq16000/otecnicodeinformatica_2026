@@ -39,6 +39,8 @@ export const Route = createFileRoute("/guias/$slug")({
           ? [{ name: "keywords", content: pagina.palavras_chave.join(", ") }]
           : []),
         { property: "og:type", content: "article" },
+        { property: "og:site_name", content: BRAND_NAME },
+        { property: "og:locale", content: "pt_BR" },
         { property: "og:title", content: pagina.titulo },
         { property: "og:description", content: pagina.meta_description },
         { property: "og:url", content: url },

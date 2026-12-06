@@ -1,0 +1,776 @@
+[
+ {
+  "branch": "seo/independencia-sjp-conteudo-corrigido-20260928",
+  "head": "1242874ef7012541742e1a2b3aa67b97ab42a5fb",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 901,
+   "mergeBase": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 236,
+    "relation": "head",
+    "head": "1242874ef7012541742e1a2b3aa67b97ab42a5fb",
+    "merged": false,
+    "mergeSHA": "f8d693f4f914c3d3a3840b02b60051f429bda5ff"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...1242874ef7012541742e1a2b3aa67b97ab42a5fb",
+  "removed": false
+ },
+ {
+  "branch": "seo/linux-qualification-wave1-20260926",
+  "head": "0360155c145139717988f073230eaefba56369ef",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 6,
+   "behind": 974,
+   "mergeBase": "06b5fc4574f7c236ed77e67b5d0a7cffae5ab5dd",
+   "files": 3,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 84,
+    "relation": "head",
+    "head": "0360155c145139717988f073230eaefba56369ef",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...0360155c145139717988f073230eaefba56369ef",
+  "removed": false
+ },
+ {
+  "branch": "seo/pinhais-cidade-gsc-factual-20260928",
+  "head": "83fecf8405a62fab125fcded8d83e1d505b204ea",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 905,
+   "mergeBase": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 227,
+    "relation": "head",
+    "head": "83fecf8405a62fab125fcded8d83e1d505b204ea",
+    "merged": false,
+    "mergeSHA": "43ddc9d5b504947436cdfc99d43c599de2aa352b"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...83fecf8405a62fab125fcded8d83e1d505b204ea",
+  "removed": false
+ },
+ {
+  "branch": "seo/pinhais-city-gsc-rich-20260928",
+  "head": "f4204e45b7461ecc88e6829fa579ffd0f2a06f35",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 906,
+   "mergeBase": "d4b45a20b7f69ba4a66771f6f46440fd3bc82abd",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 213,
+    "relation": "head",
+    "head": "f4204e45b7461ecc88e6829fa579ffd0f2a06f35",
+    "merged": false,
+    "mergeSHA": "716ef38df8c3de28ca9f75888061efe16d72cfbb"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...f4204e45b7461ecc88e6829fa579ffd0f2a06f35",
+  "removed": false
+ },
+ {
+  "branch": "seo/pinhais-malha-bairros-indexaveis-20260928",
+  "head": "b4c7954639f5292c4940aef78d770a8214a8c8fd",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 5,
+   "behind": 901,
+   "mergeBase": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+   "files": 2,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 240,
+    "relation": "head",
+    "head": "b4c7954639f5292c4940aef78d770a8214a8c8fd",
+    "merged": false,
+    "mergeSHA": "12e91f8766deaa9e7c37adc5180f36e71bfa4877"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...b4c7954639f5292c4940aef78d770a8214a8c8fd",
+  "removed": false
+ },
+ {
+  "branch": "seo/problemas-video-boot-gsc-20260928",
+  "head": "693989a92174655cda3b71acff5a273246b00ca9",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 3,
+   "behind": 907,
+   "mergeBase": "8da91977c1db613d69685e37eeca5753017beb04",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 208,
+    "relation": "head",
+    "head": "693989a92174655cda3b71acff5a273246b00ca9",
+    "merged": false,
+    "mergeSHA": "487a840632ef81102e69a639bd94b1abd4c72565"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...693989a92174655cda3b71acff5a273246b00ca9",
+  "removed": false
+ },
+ {
+  "branch": "seo/problemas-wifi-desliga-main-20260928",
+  "head": "ad1c7042880a0f23c05f102ab3442ee65e3bc1c1",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 904,
+   "mergeBase": "b8a6639312bf56c122152c57e128707440d36d90",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 229,
+    "relation": "head",
+    "head": "ad1c7042880a0f23c05f102ab3442ee65e3bc1c1",
+    "merged": false,
+    "mergeSHA": "d598fbdedba16fbe8ce1ce4eb491b1551992eb02"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...ad1c7042880a0f23c05f102ab3442ee65e3bc1c1",
+  "removed": false
+ },
+ {
+  "branch": "seo/promocao-linux-onda2-20260925",
+  "head": "3db5072161ed9d15ff357e4f9c86f35fc1f6a506",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 7,
+   "behind": 1045,
+   "mergeBase": "273a9fb7d382c1b42644e4876005be431f040cc0",
+   "files": 7,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...3db5072161ed9d15ff357e4f9c86f35fc1f6a506",
+  "removed": false
+ },
+ {
+  "branch": "seo/promover-14-bairros-autorais-index-20260927",
+  "head": "5ea2e70c53c0a7cfe1e3ec3fcd4c533c97f2d55b",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 931,
+   "mergeBase": "93bc28898416d8c684b14d8f57f08569a2031902",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 149,
+    "relation": "head",
+    "head": "5ea2e70c53c0a7cfe1e3ec3fcd4c533c97f2d55b",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...5ea2e70c53c0a7cfe1e3ec3fcd4c533c97f2d55b",
+  "removed": false
+ },
+ {
+  "branch": "seo/promover-campo-largo-roseira-lote11-index-20260927",
+  "head": "2b44681e7975679b8934dcb8cb8aa6628d8aa50e",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 3,
+   "behind": 937,
+   "mergeBase": "351d3f46cbb481ea132dc369051613d058ab1a13",
+   "files": 3,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...2b44681e7975679b8934dcb8cb8aa6628d8aa50e",
+  "removed": false
+ },
+ {
+  "branch": "seo/promover-independencia-sjp-index-20260928",
+  "head": "6e3f8243c8555d197e66b143d0fe5aa0540e82c7",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 927,
+   "mergeBase": "b99e6d1523be4ec81ab233ef963e02b3cef9cb38",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 168,
+    "relation": "head",
+    "head": "6e3f8243c8555d197e66b143d0fe5aa0540e82c7",
+    "merged": false,
+    "mergeSHA": "ddbd1feee95665b777472743877dc0a314713e55"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...6e3f8243c8555d197e66b143d0fe5aa0540e82c7",
+  "removed": false
+ },
+ {
+  "branch": "seo/promover-independencia-sjp-lote13-20260928",
+  "head": "079ae6b47c3e162326ecf65569cae1ec69dd2f98",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 927,
+   "mergeBase": "b99e6d1523be4ec81ab233ef963e02b3cef9cb38",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 158,
+    "relation": "head",
+    "head": "079ae6b47c3e162326ecf65569cae1ec69dd2f98",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...079ae6b47c3e162326ecf65569cae1ec69dd2f98",
+  "removed": false
+ },
+ {
+  "branch": "seo/promover-jardim-independencia-main-20260928",
+  "head": "9252eabb11c581c44f1aa19a7bb414f2be823ecd",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 901,
+   "mergeBase": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 235,
+    "relation": "head",
+    "head": "9252eabb11c581c44f1aa19a7bb414f2be823ecd",
+    "merged": false,
+    "mergeSHA": "6633c058980c40ffd92b34a52ed5e6396376d297"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...9252eabb11c581c44f1aa19a7bb414f2be823ecd",
+  "removed": false
+ },
+ {
+  "branch": "seo/promover-lote12-autoral-index-20260927",
+  "head": "1f14813c19108f01b597d717fa545c76bb8da457",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 931,
+   "mergeBase": "93bc28898416d8c684b14d8f57f08569a2031902",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 151,
+    "relation": "head",
+    "head": "1f14813c19108f01b597d717fa545c76bb8da457",
+    "merged": false,
+    "mergeSHA": "93ca2e0b788be628ff4ba99f06da64e2a050fe09"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...1f14813c19108f01b597d717fa545c76bb8da457",
+  "removed": false
+ },
+ {
+  "branch": "seo/promover-lote13-index-20260928",
+  "head": "862e53cc66673d4b870eecfc0ecb4bba0d8afc84",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 926,
+   "mergeBase": "f7003b91f12df132c310ecddf6517000e300d550",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 170,
+    "relation": "head",
+    "head": "862e53cc66673d4b870eecfc0ecb4bba0d8afc84",
+    "merged": false,
+    "mergeSHA": "ee77709cff695e406f4bc56b009558ade1dc6292"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...862e53cc66673d4b870eecfc0ecb4bba0d8afc84",
+  "removed": false
+ },
+ {
+  "branch": "seo/reaplicar-ssr-antidoorway-main-20260928",
+  "head": "016505aa59e5ba02e9658aa3ea2506031718546a",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 924,
+   "mergeBase": "7f8d5df39c420f7e18c195a641384b74ca4076ee",
+   "files": 9,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 166,
+    "relation": "head",
+    "head": "016505aa59e5ba02e9658aa3ea2506031718546a",
+    "merged": false,
+    "mergeSHA": "3cbb18a890727cb45075ab6997a3b2afd2b555e3"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...016505aa59e5ba02e9658aa3ea2506031718546a",
+  "removed": false
+ },
+ {
+  "branch": "seo/servicos-hub-gsc-governanca-20260928",
+  "head": "f209218b59729f9138ffcd415429e6417c734b54",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 905,
+   "mergeBase": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 220,
+    "relation": "head",
+    "head": "f209218b59729f9138ffcd415429e6417c734b54",
+    "merged": false,
+    "mergeSHA": "717a97887b8fa5afa52f5963e318e9b2236f0e0d"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...f209218b59729f9138ffcd415429e6417c734b54",
+  "removed": false
+ },
+ {
+  "branch": "seo/sjp-braga-sao-francisco-20260927",
+  "head": "bd218e262fa221ee097ccccf2f1b5eaa1544f024",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 937,
+   "mergeBase": "351d3f46cbb481ea132dc369051613d058ab1a13",
+   "files": 2,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 136,
+    "relation": "head",
+    "head": "bd218e262fa221ee097ccccf2f1b5eaa1544f024",
+    "merged": false,
+    "mergeSHA": "074fed9d5cd5e4e2cf31beff9ea59cdd448157ff"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...bd218e262fa221ee097ccccf2f1b5eaa1544f024",
+  "removed": false
+ },
+ {
+  "branch": "seo/sjp-servicos-gsc-notebook-pc-20260928",
+  "head": "70369a974c54a8e5abb797cb6ac3770e89f0a3bd",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 912,
+   "mergeBase": "1db265f1d2783e2d62ab994821598e37e09dd14b",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 195,
+    "relation": "head",
+    "head": "70369a974c54a8e5abb797cb6ac3770e89f0a3bd",
+    "merged": false,
+    "mergeSHA": "264c946cb6afef45090e6459ad206688d2c62a4d"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...70369a974c54a8e5abb797cb6ac3770e89f0a3bd",
+  "removed": false
+ },
+ {
+  "branch": "seo/ssh-linux-qualificacao-20260927",
+  "head": "2814d3cce919e5ba07e5a99a3db3fe36f3a0d8f8",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 13,
+   "behind": 971,
+   "mergeBase": "84631368f4cb4e706353caaf6ef56de8c6d26237",
+   "files": 6,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 91,
+    "relation": "base",
+    "head": "49cd8efc6b37f0bb94320a89a1afac6a683854ad",
+    "merged": false,
+    "mergeSHA": "9dae898a84cb2b8359a058ea8f0de38be4ed9965"
+   },
+   {
+    "number": 90,
+    "relation": "head",
+    "head": "2814d3cce919e5ba07e5a99a3db3fe36f3a0d8f8",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...2814d3cce919e5ba07e5a99a3db3fe36f3a0d8f8",
+  "removed": false
+ },
+ {
+  "branch": "seo/wifi-desliga-main-atual-20260928",
+  "head": "c9be61759a68a5a74f020d989a768b1af57b04c3",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 753,
+   "mergeBase": "49800619633371de61806dcc84bd6748248390b6",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 232,
+    "relation": "head",
+    "head": "c9be61759a68a5a74f020d989a768b1af57b04c3",
+    "merged": false,
+    "mergeSHA": "aea673c4478e80c582b7638d86c8c8421d33fa2c"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...c9be61759a68a5a74f020d989a768b1af57b04c3",
+  "removed": false
+ },
+ {
+  "branch": "seo/windows11-instalacao-limpa-gsc-20261001",
+  "head": "459fb7c838d4c2114747d30c6e75af94077a8eff",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 3,
+   "behind": 838,
+   "mergeBase": "5ba53920afdf6cc6ab9caa908c4f1e1a8450a63e",
+   "files": 3,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 317,
+    "relation": "head",
+    "head": "459fb7c838d4c2114747d30c6e75af94077a8eff",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...459fb7c838d4c2114747d30c6e75af94077a8eff",
+  "removed": false
+ },
+ {
+  "branch": "test/agent-browser-043-smoke-20261116",
+  "head": "6af50638a4d1176ebeea8b38eaae1a9a01f0045e",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 3,
+   "behind": 648,
+   "mergeBase": "af0ce31bc2c5473233d61f145664eac14d16eedc",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 434,
+    "relation": "head",
+    "head": "6af50638a4d1176ebeea8b38eaae1a9a01f0045e",
+    "merged": false,
+    "mergeSHA": "a3d3e737c379667dabeed27b030751863d8afcfb"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...6af50638a4d1176ebeea8b38eaae1a9a01f0045e",
+  "removed": false
+ },
+ {
+  "branch": "test/chat-bridge-contract-549",
+  "head": "b4917725f1a2faf55b7039efde3b5e0f580cd5d4",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 322,
+   "mergeBase": "384affb3d31fe139b33b19b32c0bbeb7ed5c13ba",
+   "files": 3,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#554: Recuperada seletivamente — F2 R1 testes unit da ponte e E2E handoff (12 focais R3).; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 554,
+    "relation": "head",
+    "head": "b4917725f1a2faf55b7039efde3b5e0f580cd5d4",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...b4917725f1a2faf55b7039efde3b5e0f580cd5d4",
+  "removed": false
+ },
+ {
+  "branch": "test/f3-home-chat-527",
+  "head": "e8232decb63a06b2d46cbb596367c203a237639b",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 9,
+   "behind": 331,
+   "mergeBase": "9e9f4bb243100453cf8c1cab11af4f225ae785a5",
+   "files": 59,
+   "error": null
+  },
+  "category": "ativa",
+  "reason": "PR aberta como head ou base, dependência mantida; avaliar entrega no responsável",
+  "openPRs": [
+   {
+    "number": 533,
+    "relation": "head",
+    "head": "e8232decb63a06b2d46cbb596367c203a237639b",
+    "base": "feat/f2-home-chat-handoff-527"
+   }
+  ],
+  "historicalPRs": [
+   {
+    "number": 534,
+    "relation": "base",
+    "head": "776a82cb668d6664b8ea29063b6164ddb9be6f59",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...e8232decb63a06b2d46cbb596367c203a237639b",
+  "removed": false
+ },
+ {
+  "branch": "test/triagem-chat-contract-20261202",
+  "head": "3b632ae2fe60548abc75bbb3f86db4532fdec82a",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 322,
+   "mergeBase": "384affb3d31fe139b33b19b32c0bbeb7ed5c13ba",
+   "files": 2,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#552: Recuperada seletivamente — F2 R1/R3 triagemChat, contingência e extração contextual, testes 178 focais.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 552,
+    "relation": "head",
+    "head": "3b632ae2fe60548abc75bbb3f86db4532fdec82a",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...3b632ae2fe60548abc75bbb3f86db4532fdec82a",
+  "removed": false
+ },
+ {
+  "branch": "tmp/rebase-lcp-443-20261116",
+  "head": "d059029ed0dda29ca75bc57f6f1c0cc3465bd2af",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 550,
+   "mergeBase": "38f28a627817348bf804158894c3f5c5cc009818",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...d059029ed0dda29ca75bc57f6f1c0cc3465bd2af",
+  "removed": false
+ },
+ {
+  "branch": "ui/rodada2-feedback-motion-20261116",
+  "head": "463da586d1b2d6a9523bfbeea37ac15957f22971",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 547,
+   "mergeBase": "463da586d1b2d6a9523bfbeea37ac15957f22971",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 450,
+    "relation": "head",
+    "head": "463da586d1b2d6a9523bfbeea37ac15957f22971",
+    "merged": true,
+    "mergeSHA": "fee140c27a14d5c3cfb654cb30957e09773722b8"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...463da586d1b2d6a9523bfbeea37ac15957f22971",
+  "removed": false
+ }
+]

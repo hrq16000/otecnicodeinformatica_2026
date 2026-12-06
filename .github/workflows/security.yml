@@ -38,21 +38,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: 1.4.2
       - name: Cache Bun package store
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: |
             bun-${{ runner.os }}-
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
 
@@ -118,6 +118,29 @@ jobs:
           "$RUNNER_TEMP/oti-semgrep/bin/semgrep" --version
           "$RUNNER_TEMP/oti-semgrep/bin/semgrep" ci --no-suppress-errors --metrics=off
 
+      # Keep the diff-aware gate above. For the additional full gate, use the
+      # same CI command/rules as the main push, with generic Git metadata.
+      # Semgrep v1.187.0 GithubMeta automatically derives a PR merge base;
+      # GitMeta uses no baseline when neither baseline option is supplied.
+      - name: Semgrep integral antes do merge
+        if: github.event_name == 'pull_request'
+        env:
+          SEMGREP_RULES: >-
+            p/owasp-top-ten
+            p/javascript
+            p/typescript
+            p/react
+          SEMGREP_SEND_METRICS: "off"
+        run: |
+          set -euo pipefail
+          env -u GITHUB_ACTIONS -u SEMGREP_BASELINE_COMMIT -u SEMGREP_BASELINE_REF \
+            "$RUNNER_TEMP/oti-semgrep/bin/semgrep" ci --no-suppress-errors --metrics=off \
+            2>&1 | tee "$RUNNER_TEMP/oti-semgrep-full.log"
+          if grep -Fq 'Scan was limited to files changed since baseline commit' "$RUNNER_TEMP/oti-semgrep-full.log"; then
+            echo "::error::A varredura integral não pode usar baseline de PR."
+            exit 1
+          fi
+
       # 4) Guard against regressions in security HTTP headers.
       - name: Verify security headers in public/_headers
         run: bun scripts/check-security-headers.ts
@@ -149,7 +172,7 @@ jobs:
       # 5e) Histórico versionado por commit: um artefato por execução.
       - name: Upload security report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: security-scan-report-${{ github.sha }}-${{ github.run_number }}
           path: |

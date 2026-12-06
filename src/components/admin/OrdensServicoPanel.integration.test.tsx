@@ -30,7 +30,7 @@ vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { toast } from "sonner";
 import { OrdensServicoPanel } from "./OrdensServicoPanel";
-import { respondToOrder, editOrder, readOrdersPage, authorizeOrderSummaryExport } from "@/lib/os/orderAttendance.functions";
+import { respondToOrder, editOrder, readOrdersPage, readOrderMetricsPage, authorizeOrderSummaryExport } from "@/lib/os/orderAttendance.functions";
 
 const ID = "00000000-0000-4000-8000-000000000001";
 const initial = {
@@ -473,4 +473,27 @@ it("rejeita validação local antes de criar uma operação pendente ou escrever
   fireEvent.change(field,{target:{value:"Modelo corrigido"}});
   fireEvent.click(screen.getByRole("button",{name:"Salvar marca e modelo"}));
   await waitFor(()=>expect(row.marca_modelo).toBe("Modelo corrigido"));
+});
+
+describe("weekly metrics authorization and minimization", () => {
+  const invokeMetrics = () => (readOrderMetricsPage as unknown as (args: {
+    data: { offset: number }; context: { userId: string; supabase: typeof mocks };
+  }) => Promise<Record<string, unknown>>)({data:{offset:0},context:{userId:"synthetic-admin",supabase:mocks}});
+
+  it("reads only metric columns and returns only timestamps and kinds", async () => {
+    row = {...row, cliente_nome:"private-name", etapas:[{at:"2026-11-30T00:00:00Z",metric:"started",detalhe:"private-note"}]};
+    const result = await invokeMetrics();
+    expect(readProjections).toEqual(["id,created_at,status,etapas"]);
+    expect(result).toMatchObject({kind:"ok",count:1,rows:[{id:ID,etapas:[{at:"2026-11-30T00:00:00Z",metric:"started"}]}]});
+    expect(JSON.stringify(result)).not.toContain("private");
+    expect(JSON.stringify(result)).not.toContain("valor_cobrado");
+  });
+
+  it("checks admin before and after each page, including revocation", async () => {
+    mocks.rpc.mockResolvedValueOnce({data:false,error:null});
+    expect(await invokeMetrics()).toEqual({kind:"denied"});
+    expect(mocks.from).not.toHaveBeenCalled();
+    mocks.rpc.mockResolvedValueOnce({data:true,error:null}).mockResolvedValueOnce({data:false,error:null});
+    expect(await invokeMetrics()).toEqual({kind:"denied"});
+  });
 });

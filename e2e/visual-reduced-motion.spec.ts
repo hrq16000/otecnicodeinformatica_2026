@@ -337,6 +337,59 @@ test("SSR consent dialog geometry survives late CSS preflight", async ({ page })
   }
 });
 
+const campaignPath = "/oferta-suporte-curitiba?campanha=notebook&utm_source=qa&utm_medium=ci&utm_campaign=campaign_ssr_geometry";
+const campaignPhoto = "**/fotos/home-2026/hero-*.webp";
+
+function campaignPhotoBarrier(page: Page) {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  const requested: string[] = [];
+  const ready = page.route(campaignPhoto, async (route) => {
+    requested.push(new URL(route.request().url()).pathname);
+    await gate;
+    await route.continue();
+  });
+  return { ready, requested, release };
+}
+
+async function campaignGeometry(page: Page) {
+  const frame = page.locator(".oti-campaign-hero aside picture");
+  const rect = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: r.width, height: r.height };
+  };
+  return {
+    frame: await frame.evaluate(rect),
+    image: await frame.locator("img").evaluate(rect),
+    next: await page.locator("#modalidades").evaluate(rect),
+  };
+}
+
+async function verifyCampaignPhoto(page: Page, width: number, barrier: ReturnType<typeof campaignPhotoBarrier>) {
+  const image = page.locator(".oti-campaign-hero aside picture img");
+  const expected = width < 1024 ? [640, 360] : [1280, 720];
+  const path = `/fotos/home-2026/hero-${expected[0]}.webp`;
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => barrier.requested).toContain(path);
+  expect(await image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(0);
+  const before = await campaignGeometry(page);
+  expect(Math.abs(before.frame.height - before.frame.width * 9 / 16)).toBeLessThanOrEqual(1);
+  barrier.release();
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) => [
+    el.naturalWidth, el.naturalHeight,
+  ])).toEqual(expected);
+  expect(await image.evaluate((el: HTMLImageElement) => new URL(el.currentSrc).pathname)).toBe(path);
+  await image.evaluate((el: HTMLImageElement) => el.decode());
+  const after = await campaignGeometry(page);
+  for (const key of ["frame", "image", "next"] as const) {
+    for (const dimension of ["x", "y", "width", "height"] as const) {
+      expect(Math.abs(after[key][dimension] - before[key][dimension]),
+        `photo load changes ${key}.${dimension} at ${width}px`).toBeLessThanOrEqual(0.5);
+    }
+  }
+  console.log(`[campaign-photo] ${width}px ${path} decoded ${expected.join("x")} frame=${JSON.stringify(after.frame)} stable`);
+}
+
 // The campaign stylesheet must arrive in the document, not after JS hydration.
 // The licensed photo is editorial and reserves its own geometry below the form.
 test.describe("Campaign SSR without JavaScript", () => {
@@ -344,7 +397,10 @@ test.describe("Campaign SSR without JavaScript", () => {
   for (const width of [390, 768, 1440]) {
     test(`campaign triage and photo preserve SSR geometry at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
-      const response = await page.goto("/oferta-suporte-curitiba?campanha=notebook&utm_source=qa&utm_medium=ci&utm_campaign=campaign_ssr_geometry");
+      const barrier = campaignPhotoBarrier(page);
+      await barrier.ready;
+      try {
+      const response = await page.goto(campaignPath, { waitUntil: "domcontentloaded" });
       expect(response?.status()).toBe(200);
       const quick = page.locator(".oti-quick");
       await expect(quick).toBeVisible();
@@ -363,17 +419,44 @@ test.describe("Campaign SSR without JavaScript", () => {
       await expect(image).toHaveCount(1);
       await expect(image).toHaveAttribute("loading", "lazy");
       await expect(image).toHaveAttribute("fetchpriority", "low");
-      await expect(image).toHaveAttribute("width", "960");
+      await expect(image).toHaveAttribute("width", "1280");
       await expect(image).toHaveAttribute("height", "720");
+      await expect(image).toHaveAttribute("alt", /notebook moderno/);
+      await expect(image.locator("..").locator("source")).toHaveAttribute("width", "640");
+      await expect(image.locator("..").locator("source")).toHaveAttribute("height", "360");
       const frame = await image.locator("..").boundingBox();
       expect(frame).not.toBeNull();
       expect(frame!.height).toBeLessThan(frame!.width);
       if (width < 1024) expect(frame!.y).toBeGreaterThan(844);
       await expect(page.locator("figure > figcaption a").first()).toHaveAttribute("href", /^https?:\/\//);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+      await verifyCampaignPhoto(page, width, barrier);
+      } finally { barrier.release(); }
     });
   }
 });
+
+for (const width of [390, 768, 1440]) {
+  test(`R12: campaign photo loads without layout shift at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await observarLayoutShift(page);
+    const barrier = campaignPhotoBarrier(page);
+    await barrier.ready;
+    try {
+      await page.goto(campaignPath, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      await verifyCampaignPhoto(page, width, barrier);
+      // Allow buffered layout-shift entries to be delivered after decode/paint.
+      await page.waitForTimeout(400);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      console.log(`[campaign-cls] ${width}px: ${cls}`);
+      expect(cls, JSON.stringify(sources)).toBe(0);
+    } finally { barrier.release(); }
+  });
+}
 
 
 /**

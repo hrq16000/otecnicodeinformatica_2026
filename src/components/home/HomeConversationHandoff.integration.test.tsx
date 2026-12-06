@@ -103,6 +103,13 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
       );
       const scoped = within(funnel);
       expect(funnel.textContent).toMatch(/principal objetivo/i);
+      expect(
+        scoped.getByRole("complementary", { name: "Continuidade da conversa" })
+          .textContent,
+      ).toMatch(
+        /Suas respostas foram reaproveitadas.*Separe o nome e a versão do programa/s,
+      );
+      expect(recording.calls).not.toHaveBeenCalled();
       expect(document.querySelector("dialog[open]")).toBeNull();
       expect(openSpy).not.toHaveBeenCalled();
       const name = funnel.querySelector<HTMLInputElement>(

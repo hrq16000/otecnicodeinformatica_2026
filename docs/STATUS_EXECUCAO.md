@@ -6,6 +6,11 @@
 **HEADs de referência R11:** candidata `17accf4f82bec2eff664986a97d437b32cff0f89` · main `29531fa7139449363c78d816612e47e4450ddc82`.
 
 
+## 06/12/2026 — OTI-FILA-ZERO-F1-R12 (saneamento, HOLD)
+
+Main R11 confirmada `1190e9428da2769c7216ffdc85da513099540493`. F1 fechou 37 PRs e 15 issues mediante evidência. Captura concorrente após saneamento: 10 PRs abertas, 18 issues abertas, 328 branches; 0 branches apagadas. [Registro central R12](OTI-FILA-ZERO-F1-R12-20261206.md) · [inventário por SHA, paginação e comentários](oti-fila-zero-r12-inventory/manifest.json). R11 CI/Lighthouse/recurring passam; Security integral falhou com 125 achados (F5 #683). Handoffs F2 #685, F3 #684 e F5 #683 em draft/gates pendentes, F4 #686 também recebida; 63 paths disjuntos nos quatro deltas, consolidação candidata na PR #687 em HOLD. Fotografia posterior: 7 PRs, 9 issues, 330 branches, sem exclusões; [suplemento](oti-fila-zero-r12-inventory/supplement.json). Sem merge R12 na main ou publicação; branch integradora mantém registro até homologação. #668 reconciliada, #483 permanece aberta por prova de publicação. Preservar trabalho exclusivo, backups e refs Lovable; nenhum descarte automático.
+
+
 ## 06/12/2026 — OTI-FILA-ZERO-F1-R11 (integração definitiva)
 
 **Decisão vinculante do proprietário, substitui orientações antigas de acesso externo ao banco:** OTI está no Lovable Cloud e o backend é gerenciado internamente pela plataforma. Não existe Supabase dedicado administrável pelo proprietário. Não solicitar tokens, credenciais ou acesso ao banco, não contratar infraestrutura externa. Engenharia exclusivamente pelo GitHub; a main pode receber a candidata após os gates aplicáveis. WhatsApp oficial confirmado: `5541997452053` (variável canônica, sem literal em componentes).
@@ -578,3 +583,29 @@ Base main `29531fa7139449363c78d816612e47e4450ddc82`; branch `fix/fila-zero-r11-
 ### R11 F5 — contato oficial (06/12/2026)
 
 Decisão `29531fa7139449363c78d816612e47e4450ddc82`: WhatsApp oficial `5541997452053`, anterior revogado. Branch `fix/fila-zero-r11-contact-release` sobre `17accf4f82bec2eff664986a97d437b32cff0f89`. Configuração, gates, E2E, fallback e consumidores compatibilizados; sem alteração do motor, LPs ou backend. [Handoff de contato e publicação](OTI-FILA-ZERO-F5-R11-CONTACT-20261206.md). O SHA efetivo integrado e os workflows oficiais são condições do GO; nenhuma publicação nesta branch.
+
+
+
+### R12 F5 — segurança integral, OS e fila operacional (06/12/2026)
+
+Base main `1190e9428da2769c7216ffdc85da513099540493`; draft #683, commits de código `869559bb757a8e6b293085ea74a09e2701efbea0` e `05909035629b290259952562ddc26d4cc259adab`. 125 achados de Security 47597184554 tratados sem reduzir regras; scan integral intermediário zero em 3.403 alvos, prova R11 isolada e 1.817 unit/scripts + 65 integrações verdes. Ajuste final usa mesma modalidade Semgrep CI integral da main, sem baseline de PR; homologação pelo log do HEAD efetivo. OS: custo/valor/lucro/margem e agrupamentos reais, leitura administrativa minimizada, compatibilidade de campos antigos. #590 substituída; #611/#614/#610 encerradas tecnicamente, #657/#615/#616/#559/#599 já encerradas; #421/#399 externas abertas. [Relatório e evidências](OTI-FILA-ZERO-F5-R12-SECURITY-OPERATIONAL-20261206.md). Handoff F1 #687, sem merge, operação comercial, publicação ou banco real.
+
+### R12 — atualização F1 pós-consolidação
+
+6 PRs, 8 issues, 329 branches na captura. Remoção individual comprovada de fix/npm-lock-sync-20261203, #597 integrada, REST 404; sem lote. F3/F5 HEADs seguintes conciliados depois de regressão real de formatação e ajuste do gate integral. [Registro e provas](OTI-FILA-ZERO-F1-R12-20261206.md). HOLD até gates do novo SHA. Main permanece R11.
+
+
+- **F5-R12 — regressão visual encontrada no CI do SHA 474bcd8:** job 145929232030, CLS /blog 390px 0,07316 > 0,02; retry verde não equivale a homologação. Replay do artefato real reproduziu troca tipográfica; correção restrita ao masthead blog, novo teste de fontes atrasadas no gate existente, sem relaxar orçamento/snapshot. Novo SHA exige validação oficial antes de integração.
+
+- **F5-R12 — CI 47601974122 / 145932011249:** race em teste de foco HomeChatTriagem após atualização assíncrona; F2 e F5 têm blobs idênticos. Teste agora aguarda a mesma asserção de foco via waitFor, sem alterar motor, timeout nem desabilitar gate. Novo HEAD requer CI integral.
+
+### R12 — nova entrega F5 antes do merge
+
+Candidato anterior f1799ab33dd0da1cb1f73c6b956148eb530ac3d9 7/7 verde; não promovido por delta F5 recebido depois, f9622fe0759783b9ffb9656d5f27dcfb39741eda. 3 branches individualmente removidas, 327 restantes; 6 PRs, 8 issues abertas na captura. [Registro](OTI-FILA-ZERO-F1-R12-20261206.md). Aguardar gates do SHA final; nenhum deploy.
+
+
+- **F5-R12 — CI 47602249064 / 145935782941:** 38/39 visual; novo teste determinístico 390px identificou lead cinco→quatro linhas (28,046875px; trace 15968495645). Complemento CSS apenas blog mobile <=412px; mantém regressão, asserções e limite intactos. Novo HEAD requer revalidação.
+
+## 06/12/2026 — F1 R13: consolidação definitiva da #687
+
+Main R11 `1190e9428da2769c7216ffdc85da513099540493`; integradora anterior `5a8cf4cb30edc062e17139618ea822a1370823b5`, 6/7 workflows, CI 47603538535/job 145939790919 falhou em 390px com deslocamento 28,046875px (41 passaram, 1 falhou). F5 #683 HEAD final `79a0866d7959b3c02701f8ad1111d25c91ec9f6c` 7/7 workflows aprovados; CI 47603595486/job 145939606910, visual 39/39. Delta incremental de um commit: `src/components/editorial/f5-editorial.css` reserva cinco linhas do lead do blog até 412px, relatório F5 e STATUS_EXECUCAO. Preservado teste `e2e/blog-font-geometry.spec.ts` e limites byte a byte; não modificar workflows, F2 #685, F3 #684 ou F4 #686. Conciliação por merge multi-pai na mesma #687, sem reescrita. Validar exclusivamente o novo SHA integrado antes do merge; não transferir aprovação do SHA F5 isolado. Registro de gate/merge e fechamento na conversa da #687, evitando commit só para selo pós-validação. Sem Lovable, banco, infraestrutura externa ou publicação afirmada.

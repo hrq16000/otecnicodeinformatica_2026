@@ -184,7 +184,7 @@ const Blog = () => {
 
       <main>
         {/* ═══════════ HERO ═══════════ */}
-        <section className="f5-editorial-masthead relative overflow-hidden">
+        <section className="f5-editorial-masthead f5-blog-masthead relative overflow-hidden">
           <div className="absolute inset-0 premium-gradient" />
 
           <div className="absolute inset-0 pointer-events-none">

@@ -55,6 +55,8 @@ issue → branch → PR → validação (build + gates) → merge em main
 
 ## 4. Regras editoriais
 
+- Para SEO editorial e descoberta por mecanismos de busca e IA, seguir a missão permanente em `docs/missao-descoberta-google-ia.md` e o contrato `docs/CONTRATO_SEO_CONHECIMENTO_IA.md`. Distinguir elegibilidade técnica, indexação observada, ranking e citação; não inferir resultado externo do build, de schema ou do sitemap.
+
 - **Autoria e revisão**: responsabilidade técnica declarada em `src/lib/gestorResponsavel.ts`. Autoria/revisão só aparecem quando o conteúdo realmente as sustenta.
 - **Fontes primárias**: Microsoft Learn/Support, CISA, CERT.br, NIST, documentação de fabricante. Referenciar, nunca copiar.
 - **Provas**: só entram em `src/lib/eeatProofs.ts` com origem verificável (ver `docs/eeat-governance.md`). Sem prova, o bloco não renderiza — placeholder é proibido.
