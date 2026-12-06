@@ -57,3 +57,15 @@ it("rejeita versão desconhecida sem tentar interoperabilidade", async () => {
   const request = vi.fn(async () => new Response(JSON.stringify({ ...payload, schemaVersion: 99 }), { headers: { "content-type": "application/json" } }));
   expect(await readSharedServiceCatalog(config, request)).toEqual({ status: "local", reason: "invalid" });
 });
+
+describe("contrato de catálogo operacional", () => {
+  it("não usa uma resposta sintética ou sem versão na jornada real", async () => {
+    const live = { ...config, expectedMode: "catalog-live" as const };
+    const expected = { status: "local", reason: "invalid" };
+    expect(await readSharedServiceCatalog(live, async () => reply(payload))).toEqual(expected);
+    expect(await readSharedServiceCatalog(live, async () => reply({ ...payload, mode: "catalog-live" }))).toEqual(expected);
+    expect(await readSharedServiceCatalog(live, async () => reply({ ...payload, mode: "catalog-live", schemaVersion: 1 }))).toEqual({
+      status: "shared", services: payload.services,
+    });
+  });
+});

@@ -1,9 +1,10 @@
-// STAGED: no runtime import or browser exposure. Synthetic catalog only.
+// Server only. Callers must opt in to the operational catalog contract.
 export type SharedCatalogConfig = Readonly<{
   enabled?: string;
   origin?: string;
   credential?: string;
   protectionBypass?: string;
+  expectedMode?: "synthetic-pilot" | "catalog-live";
 }>;
 type Service = { slug: string; title: string; version: number };
 type Result = { status: "shared"; services: Service[] } | { status: "local"; reason: "disabled" | "configuration" | "unavailable" | "invalid" };
@@ -91,8 +92,8 @@ export async function readSharedServiceCatalog(
   const outcome = await Promise.race([request(), timeout]).finally(() => clearTimeout(timer));
   if ("failure" in outcome) return { status: "local", reason: outcome.failure };
   const data = outcome.data;
-  if (!record(data) || (data.schemaVersion !== undefined && data.schemaVersion !== SHARED_CATALOG_SCHEMA_VERSION) || data.mode !== "synthetic-pilot" || !record(data.portal) ||
-      data.portal.slug !== PORTAL || !Array.isArray(data.services) || data.services.length === 0 || data.services.length > 100) {
+  if (!record(data) || (data.schemaVersion !== undefined && data.schemaVersion !== SHARED_CATALOG_SCHEMA_VERSION) || data.mode !== (config.expectedMode ?? "synthetic-pilot") || !record(data.portal) ||
+      (config.expectedMode === "catalog-live" && data.schemaVersion !== SHARED_CATALOG_SCHEMA_VERSION) || data.portal.slug !== PORTAL || !Array.isArray(data.services) || data.services.length === 0 || data.services.length > 100) {
     return { status: "local", reason: "invalid" };
   }
   const services: Service[] = [];
