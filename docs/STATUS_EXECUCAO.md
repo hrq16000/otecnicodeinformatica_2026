@@ -578,3 +578,8 @@ Base main `29531fa7139449363c78d816612e47e4450ddc82`; branch `fix/fila-zero-r11-
 ### R11 F5 — contato oficial (06/12/2026)
 
 Decisão `29531fa7139449363c78d816612e47e4450ddc82`: WhatsApp oficial `5541997452053`, anterior revogado. Branch `fix/fila-zero-r11-contact-release` sobre `17accf4f82bec2eff664986a97d437b32cff0f89`. Configuração, gates, E2E, fallback e consumidores compatibilizados; sem alteração do motor, LPs ou backend. [Handoff de contato e publicação](OTI-FILA-ZERO-F5-R11-CONTACT-20261206.md). O SHA efetivo integrado e os workflows oficiais são condições do GO; nenhuma publicação nesta branch.
+
+
+### R12 F5 — segurança integral, OS e fila operacional (06/12/2026)
+
+Base main `1190e9428da2769c7216ffdc85da513099540493`; draft #683, commits de código `869559bb757a8e6b293085ea74a09e2701efbea0` e `05909035629b290259952562ddc26d4cc259adab`. 125 achados de Security 47597184554 tratados sem reduzir regras; scan integral intermediário zero em 3.403 alvos, prova R11 isolada e 1.817 unit/scripts + 65 integrações verdes. Ajuste final usa mesma modalidade Semgrep CI integral da main, sem baseline de PR; homologação pelo log do HEAD efetivo. OS: custo/valor/lucro/margem e agrupamentos reais, leitura administrativa minimizada, compatibilidade de campos antigos. #590 substituída; #611/#614/#610 encerradas tecnicamente, #657/#615/#616/#559/#599 já encerradas; #421/#399 externas abertas. [Relatório e evidências](OTI-FILA-ZERO-F5-R12-SECURITY-OPERATIONAL-20261206.md). Handoff F1 #687, sem merge, operação comercial, publicação ou banco real.

@@ -118,15 +118,28 @@ jobs:
           "$RUNNER_TEMP/oti-semgrep/bin/semgrep" --version
           "$RUNNER_TEMP/oti-semgrep/bin/semgrep" ci --no-suppress-errors --metrics=off
 
-      # PR CI is diff-aware; the post-merge gate scans all tracked code. Require
-      # the same complete rule sets before integration, without a baseline.
+      # Keep the diff-aware gate above. For the additional full gate, use the
+      # same CI command/rules as the main push, with generic Git metadata.
+      # Semgrep v1.187.0 GithubMeta automatically derives a PR merge base;
+      # GitMeta uses no baseline when neither baseline option is supplied.
       - name: Semgrep integral antes do merge
         if: github.event_name == 'pull_request'
+        env:
+          SEMGREP_RULES: >-
+            p/owasp-top-ten
+            p/javascript
+            p/typescript
+            p/react
+          SEMGREP_SEND_METRICS: "off"
         run: |
-          "$RUNNER_TEMP/oti-semgrep/bin/semgrep" scan \
-            --config p/owasp-top-ten --config p/javascript \
-            --config p/typescript --config p/react \
-            --error --metrics=off
+          set -euo pipefail
+          env -u GITHUB_ACTIONS -u SEMGREP_BASELINE_COMMIT -u SEMGREP_BASELINE_REF \
+            "$RUNNER_TEMP/oti-semgrep/bin/semgrep" ci --no-suppress-errors --metrics=off \
+            2>&1 | tee "$RUNNER_TEMP/oti-semgrep-full.log"
+          if grep -Fq 'Scan was limited to files changed since baseline commit' "$RUNNER_TEMP/oti-semgrep-full.log"; then
+            echo "::error::A varredura integral não pode usar baseline de PR."
+            exit 1
+          fi
 
       # 4) Guard against regressions in security HTTP headers.
       - name: Verify security headers in public/_headers
