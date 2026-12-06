@@ -910,3 +910,71 @@ test("R16: redes e Wi-Fi desktop reserves the hero during partial SSR parsing", 
     release();
   }
 });
+
+// Keep the preventive maintenance content (including deep technical blocks)
+// fully SSR-rendered while the mobile browser can defer their offscreen layout.
+// A known session also verifies the isolated post-hydration CTA update.
+test("R16: preventiva mobile preserves SSR content, anchors and sticky CTA", async ({ page, browser, baseURL }) => {
+  const url = new URL("/servicos/manutencao-preventiva-empresas?utm_source=qa&utm_medium=e2e&utm_campaign=r16_lcp", baseURL);
+  const localOnly = async (context: import("@playwright/test").BrowserContext) => {
+    await context.route("**/*", route => new URL(route.request().url()).origin === url.origin
+      && ["GET", "HEAD"].includes(route.request().method()) ? route.continue() : route.abort());
+  };
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+  });
+  const heading = "Manutenção preventiva de computadores para empresas menos paradas, decisões planejadas";
+  const sticky = '[data-testid="mobile-servico-funnel-bar"] a';
+  let faqText: string[];
+  let message: string | null;
+  try {
+    await localOnly(context);
+    const ssr = await context.newPage();
+    expect((await ssr.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+    await expect(ssr.getByRole("heading", { level: 1 })).toHaveText(heading);
+    await expect(ssr.locator("#fluxo-preventiva li")).toHaveCount(8);
+    await expect(ssr.locator("#prioridades tbody tr")).toHaveCount(4);
+    faqText = await ssr.locator("#faq h3").allTextContents();
+    expect(faqText.length).toBeGreaterThan(0);
+    await expect(ssr.locator(sticky)).toHaveAttribute("data-cta-variant", "controle");
+    message = await ssr.locator(sticky).getAttribute("data-wa-message");
+    expect(message).toContain("/servicos/manutencao-preventiva-empresas");
+    expect(await ssr.locator('script[type="application/ld+json"]').allTextContents()).toEqual(
+      expect.arrayContaining([expect.stringContaining('"FAQPage"')]),
+    );
+  } finally {
+    await context.close();
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await localOnly(page.context());
+  await observarLayoutShift(page);
+  // This deterministic, synthetic session selects the existing "clareza" copy.
+  await page.addInitScript(() => sessionStorage.setItem("funnel_session_id", "r16-qa-3"));
+  expect((await page.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+  await expect(page.locator(sticky)).toHaveAttribute("data-cta-variant", "clareza");
+  await expect(page.locator(sticky)).toHaveAttribute("data-wa-message", message!);
+  await expect(page.locator(sticky)).toHaveAttribute("data-wa-funnel", "required");
+  await expect(page.locator(sticky)).toContainText(/rotina preventiva/i);
+  expect(await page.locator("#faq h3").allTextContents()).toEqual(faqText!);
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  expect(await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__)).toBeLessThanOrEqual(CLS_MAX);
+
+  // The optimization must not apply to the LCP element or hide deep content.
+  await expect(page.locator("section.commercial-hero")).toHaveCSS("content-visibility", "visible");
+  await expect(page.locator("#fluxo-preventiva")).toHaveCSS("content-visibility", "auto");
+  await page.locator('nav[aria-label="Nesta página"] a[href="#fluxo-preventiva"]').click();
+  await expect(page.locator("#fluxo-preventiva h2")).toBeInViewport();
+  await expect(page.locator("#fluxo-preventiva")).toHaveCSS("content-visibility", "visible");
+  await expect(page.locator("#fluxo-preventiva li")).toHaveCount(8);
+  await page.locator("#prioridades").scrollIntoViewIfNeeded();
+  await expect(page.locator("#prioridades tbody tr")).toHaveCount(4);
+  await page.locator("#faq h2").scrollIntoViewIfNeeded();
+  await expect(page.locator("#faq h2")).toBeInViewport();
+  await expect(page.locator(sticky)).toBeVisible();
+});
