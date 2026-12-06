@@ -6,7 +6,8 @@ const CABLING = "cabeamento-rede";
 export const getCablingCatalogEntry = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ title: string } | null> => {
     if (process.env["OTI_SHARED_CABLING_ENABLED"] !== "true") return null;
-    const { readSharedServiceCatalog } = await import("./shared-service-catalog.server");
+    const { readSharedServiceCatalog } =
+      await import("./shared-service-catalog.server");
     const result = await readSharedServiceCatalog({
       enabled: "true",
       expectedMode: "catalog-live",

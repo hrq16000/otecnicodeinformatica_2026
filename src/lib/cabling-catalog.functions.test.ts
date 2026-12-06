@@ -4,7 +4,9 @@ const { read } = vi.hoisted(() => ({ read: vi.fn() }));
 vi.mock("@tanstack/react-start", () => ({
   createServerFn: () => ({ handler: (handler: () => unknown) => handler }),
 }));
-vi.mock("./shared-service-catalog.server", () => ({ readSharedServiceCatalog: read }));
+vi.mock("./shared-service-catalog.server", () => ({
+  readSharedServiceCatalog: read,
+}));
 
 import { getCablingCatalogEntry } from "./cabling-catalog.functions";
 
@@ -22,18 +24,26 @@ describe("entrada operacional de cabeamento", () => {
 
   it("só devolve o título de cabeamento, sem versão nem valores de configuração", async () => {
     vi.stubEnv("OTI_SHARED_CABLING_ENABLED", "true");
-    read.mockResolvedValue({ status: "shared", services: [
-      { slug: "computador-lento", title: "Computador", version: 2 },
-      { slug: "cabeamento-rede", title: "Cabeamento", version: 3 },
-    ] });
+    read.mockResolvedValue({
+      status: "shared",
+      services: [
+        { slug: "computador-lento", title: "Computador", version: 2 },
+        { slug: "cabeamento-rede", title: "Cabeamento", version: 3 },
+      ],
+    });
     expect(await getCablingCatalogEntry()).toEqual({ title: "Cabeamento" });
-    expect(read).toHaveBeenCalledWith(expect.objectContaining({ expectedMode: "catalog-live" }));
+    expect(read).toHaveBeenCalledWith(
+      expect.objectContaining({ expectedMode: "catalog-live" }),
+    );
   });
 
   it("conserva a entrada local quando o motor falha ou não tem o serviço", async () => {
     vi.stubEnv("OTI_SHARED_CABLING_ENABLED", "true");
     read.mockResolvedValueOnce({ status: "local", reason: "unavailable" });
-    read.mockResolvedValueOnce({ status: "shared", services: [{ slug: "computador-lento" }] });
+    read.mockResolvedValueOnce({
+      status: "shared",
+      services: [{ slug: "computador-lento" }],
+    });
     expect(await getCablingCatalogEntry()).toBeNull();
     expect(await getCablingCatalogEntry()).toBeNull();
   });

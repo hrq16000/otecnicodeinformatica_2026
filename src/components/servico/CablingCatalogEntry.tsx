@@ -10,16 +10,27 @@ export function CablingCatalogEntry() {
 
   useEffect(() => {
     let current = true;
-    void getCablingCatalogEntry().then((entry) => {
-      if (current && entry) setTitle(entry.title);
-    }).catch(() => { /* Local entry remains available; never delay triage. */ });
-    return () => { current = false; };
+    void getCablingCatalogEntry()
+      .then((entry) => {
+        if (current && entry) setTitle(entry.title);
+      })
+      .catch(() => {
+        /* Local entry remains available; never delay triage. */
+      });
+    return () => {
+      current = false;
+    };
   }, []);
 
   const message = `Olá! Preciso de atendimento para: ${title}.`;
   return (
-    <section aria-labelledby="cabling-service-title" className="rounded-xl border border-border p-5">
-      <h2 id="cabling-service-title" className="font-semibold">{title}</h2>
+    <section
+      aria-labelledby="cabling-service-title"
+      className="rounded-xl border border-border p-5"
+    >
+      <h2 id="cabling-service-title" className="font-semibold">
+        {title}
+      </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Informe os detalhes do local e revise o pedido antes de enviar.
       </p>

@@ -52,7 +52,13 @@ const SuporteEmpresarialBlocos = suporteSsr?.SuporteEmpresarialBlocos
  * SERVICOS_LOCAL adiciona conteúdo local, FAQ de intenção local e
  * links internos contextuais para reforço de SEO local em Curitiba.
  */
-const ServicoCore = ({ slug, serviceEntry }: { slug: keyof typeof SERVICOS_CORE; serviceEntry?: ReactNode }) => {
+const ServicoCore = ({
+  slug,
+  serviceEntry,
+}: {
+  slug: keyof typeof SERVICOS_CORE;
+  serviceEntry?: ReactNode;
+}) => {
   const base = SERVICOS_CORE[slug];
   if (!base) return null;
 
@@ -253,7 +259,14 @@ const ServicoCore = ({ slug, serviceEntry }: { slug: keyof typeof SERVICOS_CORE;
         ...blocos3t,
         ...blocos3u,
         ...blocos4a,
-        extra: serviceEntry ? <>{serviceEntry}{extraFinal}</> : extraFinal,
+        extra: serviceEntry ? (
+          <>
+            {serviceEntry}
+            {extraFinal}
+          </>
+        ) : (
+          extraFinal
+        ),
       }}
     />
   );
