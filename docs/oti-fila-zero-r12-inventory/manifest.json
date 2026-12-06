@@ -1,0 +1,519 @@
+{
+ "record": "OTI-FILA-ZERO-F1-R12",
+ "captured_at_utc": "2026-12-06T02:42:31.079Z",
+ "main": "1190e9428da2769c7216ffdc85da513099540493",
+ "baseline": {
+  "open_prs": 46,
+  "open_issues": 37,
+  "branches": 325
+ },
+ "snapshot": {
+  "open_prs": 10,
+  "open_issues": 18,
+  "branches": 328,
+  "branches_removed": 0,
+  "classification_counts": {
+   "backup ou referência operacional": 27,
+   "contém trabalho exclusivo recuperável": 134,
+   "substituída com evidência": 47,
+   "integrada e descartável": 108,
+   "ativa": 10,
+   "bloqueada por dependência real": 2
+  },
+  "notes": "captura antes da criação da branch integradora F1 R12 e de sua PR; alterações concorrentes posteriores não fazem parte desta fotografia."
+ },
+ "pagination": {
+  "branches_pages": [
+   100,
+   100,
+   100,
+   28,
+   0
+  ],
+  "open_prs_pages": [
+   10,
+   0
+  ],
+  "open_issues_endpoint_pages": [
+   28,
+   0
+  ],
+  "closed_prs_historical_initial_pages": [
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   33
+  ],
+  "closed_prs_note": "histórico mais os encerramentos R12 e sincronização dos itens alterados desde a captura; não interpretar título como prova de integração",
+  "comparison": "SHA fixado da main...HEAD exato; categorias de descarte são candidatas, não autorização de exclusão"
+ },
+ "actions": {
+  "f1_prs": [
+   {
+    "n": 659,
+    "closed": true,
+    "merged": false,
+    "head": "56e0ab08d6e2f46986b7d67ac5692befc8b73f80",
+    "comment": 7450019085,
+    "reason": "HEAD 56e0ab08d6e2f46986b7d67ac5692befc8b73f80 ancestral da main, compare ahead=0/behind=127; PR #658 integra a árvore validada."
+   },
+   {
+    "n": 657,
+    "closed": true,
+    "merged": false,
+    "head": "12a5eab26d108b22c23f262590e5870fc654892e",
+    "comment": 7450019554,
+    "reason": "HEAD 12a5eab26d108b22c23f262590e5870fc654892e ancestral da main, compare ahead=0/behind=121; PR #658 integra a árvore validada."
+   },
+   {
+    "n": 655,
+    "closed": true,
+    "merged": false,
+    "head": "4a825307b94f5be2cab11ce98a0cb7300e37f8be",
+    "comment": 7450020072,
+    "reason": "HEAD 4a825307b94f5be2cab11ce98a0cb7300e37f8be ancestral da main, compare ahead=0/behind=120; PR #658 integra a árvore validada."
+   },
+   {
+    "n": 616,
+    "closed": true,
+    "merged": false,
+    "head": "a245de0eb0cc63a15957329e1256297d1a806076",
+    "comment": 7450020710,
+    "reason": "HEAD a245de0eb0cc63a15957329e1256297d1a806076 ancestral da main, compare ahead=0/behind=238; PR #658 integra a árvore validada."
+   },
+   {
+    "n": 615,
+    "closed": true,
+    "merged": false,
+    "head": "bc79bef7cd025a053e6c143a9efbf581d1244e5c",
+    "comment": 7450021335,
+    "reason": "HEAD bc79bef7cd025a053e6c143a9efbf581d1244e5c ancestral da main, compare ahead=0/behind=238; PR #658 integra a árvore validada."
+   },
+   {
+    "n": 668,
+    "closed": true,
+    "merged": false,
+    "head": "101b9737a61fe7f9770793785f5acd2b38eff708",
+    "comment": 7450021898,
+    "reason": "Delta documental/teste de 2 arquivos, 1 ahead/65 behind; main preserva aria-expanded false/true nos dois menus, prontidão local, foco explícito, Enter, destino /#diagnostico-ia e viewport. Não reintroduzir networkidle ou trocar teclado por mouse. docs/FILA_ZERO_F3_R7.md, seção Reconciliação seletiva R8, prova 47488730647 (30/30) e CI R11 funcional aprovado."
+   },
+   {
+    "n": 568,
+    "closed": true,
+    "merged": false,
+    "head": "c10639dbd0173f617651b328ba17a1a4eb599029",
+    "comment": 7450022483,
+    "reason": "Baseline NO-GO histórica substituída por Lighthouse desktop/mobile e score gate R11 aprovados. Documentação histórica permanece preservada, não se afirma INP de campo."
+   },
+   {
+    "n": 578,
+    "closed": true,
+    "merged": false,
+    "head": "f9a6a53d3ad16122f20760d3120f2bcc05e82592",
+    "comment": 7450023010,
+    "reason": "Composição ornamental concorrente obsoleta conforme matriz R7/R8; Home vencedora preservada, faixa/contexto e fallback acessível homologados. Não equivale a adoção pixel a pixel; eventual nova direção de arte é outra decisão."
+   },
+   {
+    "n": 512,
+    "closed": true,
+    "merged": false,
+    "head": "23b05f73146f9edba215e22b849c8546820367c0",
+    "comment": 7450023577,
+    "reason": "Composição ornamental concorrente obsoleta conforme matriz R7; preservados CTA, foto, responsividade, reduced-motion. Parallax/tilt/timeline específicos não serão reaplicados; branch preservada para referência."
+   },
+   {
+    "n": 577,
+    "closed": true,
+    "merged": false,
+    "head": "0c3eba88e7ca20c9166faa54a9fa0f496b147fee",
+    "comment": 7450024221,
+    "reason": "Objetivo de performance equivalente pelo isolamento SSR e orçamento de serviços/Lighthouse R11 aprovados, sem alegar INP de campo; harness histórico permanece na branch."
+   },
+   {
+    "n": 548,
+    "closed": true,
+    "merged": false,
+    "head": "65486601ef9b5c530dfe1f40b85cc51d99019872",
+    "comment": 7450024725,
+    "reason": "Substituída funcionalmente — F2 R1/R3 triagemChat.functions, chatBridge e fallback canônico single-shot; não repetir endpoint."
+   },
+   {
+    "n": 544,
+    "closed": true,
+    "merged": false,
+    "head": "56907892a4bd004603ebf2f638a7aea422343be5",
+    "comment": 7450025297,
+    "reason": "Substituída funcionalmente — F2 R1/R3 revisão/contexto e CTA único, testes E2E."
+   },
+   {
+    "n": 541,
+    "closed": true,
+    "merged": false,
+    "head": "cda726549b624d5936c9a8bf5dc0c9225658cb3d",
+    "comment": 7450025959,
+    "reason": "Substituída funcionalmente — F2 R1/R3 contrato triagemChat + chatBridge, precedência e testes."
+   },
+   {
+    "n": 540,
+    "closed": true,
+    "merged": false,
+    "head": "004131b1fb169f41867b1472fb1fa1af9fdc2150",
+    "comment": 7450026557,
+    "reason": "Substituída funcionalmente — F2 R1/R3 endpoint híbrido canônico e composição Local First; sem segundo motor."
+   },
+   {
+    "n": 539,
+    "closed": true,
+    "merged": false,
+    "head": "b25fb63a214a97a2c98613fb8ae51d58c6f581ef",
+    "comment": 7450027107,
+    "reason": "Substituída funcionalmente — F2 R1/R3 timeout 1,8 s provedor/2,5 s RPC, contingência local."
+   },
+   {
+    "n": 537,
+    "closed": true,
+    "merged": false,
+    "head": "e80391d9716e56524e45aa0b2dd577606d8f24c4",
+    "comment": 7450027721,
+    "reason": "Substituída funcionalmente — F2 R1/R3 extração/contexto/continuidade no funil único."
+   },
+   {
+    "n": 534,
+    "closed": true,
+    "merged": false,
+    "head": "776a82cb668d6664b8ea29063b6164ddb9be6f59",
+    "comment": 7450028719,
+    "reason": "Substituída funcionalmente — F2 R1/R3 fallback sem env e erro redigido, sem segundo endpoint."
+   },
+   {
+    "n": 460,
+    "closed": true,
+    "merged": false,
+    "head": "a57a38a530aeb3bf6de3067c3b102e87a8489092",
+    "comment": 7450029329,
+    "reason": "Substituída funcionalmente — curadoria OTI/AGENTS e skill de segurança R1/R2, sem software externo instalado."
+   },
+   {
+    "n": 523,
+    "closed": true,
+    "merged": false,
+    "head": "ca2a1cd93acc6c0e0098c82d93a94fc94a06807d",
+    "comment": 7450029838,
+    "reason": "Adaptação SSR incorporada seletivamente no F4; gate R11 check:seo:curated 471/471, zero achados, sem reduzir critérios; questão #509 resolvida no GitHub."
+   },
+   {
+    "n": 508,
+    "closed": true,
+    "merged": false,
+    "head": "ff7cbc81bc2a00da2464de93b254c52c7b9df491",
+    "comment": 7450030384,
+    "reason": "Resíduo registrado na matriz (seis ocorrências LP4–LP7) solucionado no R10/R11: matriz curada 471/471, todas as categorias com zero achados; verify 39/39 e deploy:check 36/36. Não restaurar metadados concorrentes."
+   },
+   {
+    "n": 571,
+    "closed": true,
+    "merged": false,
+    "head": "953f09d85823321ee69bb508db53b802504bbbeb",
+    "comment": 7450031071,
+    "reason": "Recuperada seletivamente — F2 R1 chatBridge DTO/precedência e confirmação; testes de integração R4."
+   },
+   {
+    "n": 569,
+    "closed": true,
+    "merged": false,
+    "head": "78d2c914dbb4fd9d5ab6d687c5c693670e36efbd",
+    "comment": 7450031639,
+    "reason": "Recuperada seletivamente — F2 R1 chatBridge, origem canônica e sanitização; testes F2 R3/R4."
+   },
+   {
+    "n": 556,
+    "closed": true,
+    "merged": false,
+    "head": "778d214dc703c31ab607ba26ff8d3a9bbddcce71",
+    "comment": 7450032195,
+    "reason": "Recuperada seletivamente — F2 R1 chatBridge versão/precedência/PII e testes, sem ponte duplicada."
+   },
+   {
+    "n": 554,
+    "closed": true,
+    "merged": false,
+    "head": "b4917725f1a2faf55b7039efde3b5e0f580cd5d4",
+    "comment": 7450032804,
+    "reason": "Recuperada seletivamente — F2 R1 testes unit da ponte e E2E handoff (12 focais R3)."
+   },
+   {
+    "n": 552,
+    "closed": true,
+    "merged": false,
+    "head": "3b632ae2fe60548abc75bbb3f86db4532fdec82a",
+    "comment": 7450033307,
+    "reason": "Recuperada seletivamente — F2 R1/R3 triagemChat, contingência e extração contextual, testes 178 focais."
+   },
+   {
+    "n": 547,
+    "closed": true,
+    "merged": false,
+    "head": "aec91dbd9309b7a5087aa339775343ef60eb60b2",
+    "comment": 7450033932,
+    "reason": "Recuperada seletivamente — F2 R1/F1 R4 trackingPrivacy, UTMs e origem canônica; 6/6 aquisição/dedup no R4."
+   },
+   {
+    "n": 535,
+    "closed": true,
+    "merged": false,
+    "head": "790a0d11b90d629250061dee23d2bdd8087b685f",
+    "comment": 7450034449,
+    "reason": "Recuperada seletivamente — ledger F2 R1 e matriz R3/R4/R5, evidências CI preservadas."
+   },
+   {
+    "n": 531,
+    "closed": true,
+    "merged": false,
+    "head": "1fe9e7578eaecfbb76106c9882bdf5093bd23503",
+    "comment": 7450035014,
+    "reason": "Recuperada seletivamente — F2 R1 handoff contextual, caminho neutro e diálogo único, preservado no candidato."
+   },
+   {
+    "n": 522,
+    "closed": true,
+    "merged": false,
+    "head": "8f743a3c037dc7bdf7f31a21469c68689bf5edef",
+    "comment": 7450035486,
+    "reason": "Recuperada seletivamente — delta R6 #661 (progresso sem pulso, duração 220 ms, diálogo 160/100 ms, preferências e sem LP congelada), com provas unitárias/browser do contrato; gate integrado obrigatório."
+   },
+   {
+    "n": 497,
+    "closed": true,
+    "merged": false,
+    "head": "3c9c1459957efa21713e399484cd45b32f4f2866",
+    "comment": 7450035988,
+    "reason": "Recuperada seletivamente — R1 64b91008, três arquivos auditoria 10C e gate fail-closed."
+   },
+   {
+    "n": 493,
+    "closed": true,
+    "merged": false,
+    "head": "382e7cd10ffeddb81ad966db0270d4634fadb964",
+    "comment": 7450036525,
+    "reason": "Recuperada seletivamente — F2 R1 revisão WhatsApp/context/handoff, recibo R5 em validação."
+   },
+   {
+    "n": 489,
+    "closed": true,
+    "merged": false,
+    "head": "0397412317361a2b7b2ca151826787b612061bcf",
+    "comment": 7450037129,
+    "reason": "Recuperada seletivamente — F2 R1 + F1 trackingPrivacy/safe origin; F4 SEO SSR 405/409, sem gate relaxado."
+   },
+   {
+    "n": 484,
+    "closed": true,
+    "merged": false,
+    "head": "12c57b847a6a586aa944090b9ea3a4e79c85700d",
+    "comment": 7450037618,
+    "reason": "Recuperada seletivamente — F2 R1 mecanismo reservado de CTA/campanha, origem autorizada; nenhuma proposta concorrente."
+   },
+   {
+    "n": 501,
+    "closed": true,
+    "merged": false,
+    "head": "0f1cc599dbcab24ea0e75023a95e7ed850e9e8f3",
+    "comment": 7450038086,
+    "reason": "Recuperada seletivamente — F2 R1 CTA origem/revisão/privacidade e campanha Curitiba preservada, E2E R4."
+   },
+   {
+    "n": 514,
+    "closed": true,
+    "merged": false,
+    "head": "fa52afdd27aacebdf35bca3007bddd31dd422307",
+    "comment": 7450038597,
+    "reason": "Recuperada seletivamente — curadoria AGENTS/ledger R1/R2 F1, governança editorial F4, sem sobrescrever histórico."
+   },
+   {
+    "n": 447,
+    "closed": true,
+    "merged": false,
+    "head": "896381c644658cbf1edcee598cb9c3b3f02774a5",
+    "comment": 7450039172,
+    "reason": "Recuperada seletivamente — F2 R1 conteúdo editorial de problemas preservado na Home, sem cherry-pick de FAQ/layout concorrente."
+   },
+   {
+    "n": 429,
+    "closed": true,
+    "merged": false,
+    "head": "48e7b1742d0364533c6cdd69b8a62fdd58966672",
+    "comment": 7450039683,
+    "reason": "Cinco guias recuperados seletivamente pela F4, revisão editorial e política de qualificação R8/R9. R11: 170/170 elegíveis SSR e 22 noindex justificados; nenhuma promessa de indexação externa."
+   }
+  ],
+  "f1_issues": [
+   {
+    "n": 97,
+    "closed": true,
+    "comment": 7450051106,
+    "reason": "Onda Linux 2 recuperada artigo a artigo conforme matriz R6/R9, com registro/espelho e SSR de 170 elegíveis aprovados R11; sem mass-flip.",
+    "res": "closed"
+   },
+   {
+    "n": 104,
+    "closed": true,
+    "comment": 7450051905,
+    "reason": "Revisão 2FA/MFA, recuperação, cinco FAQs e referências CISA/NIST conforme matriz; governança editorial e SSR R11 aprovados.",
+    "res": "closed"
+   },
+   {
+    "n": 209,
+    "closed": true,
+    "comment": 7450052413,
+    "reason": "Arquivo docs/missao-descoberta-google-ia.md está na main (blob ee3d1793), e contrato SEO/IA complementar. Escopo documental cumprido, sem alegar ranking.",
+    "res": "closed"
+   },
+   {
+    "n": 383,
+    "closed": true,
+    "comment": 7450052980,
+    "reason": "Budget regressão de LCP/TBT aprovado no CI R11 em desktop/mobile e 24 medições de serviços; push main CI/Lighthouse-prod success. Sem alegar métricas de campo.",
+    "res": "closed"
+   },
+   {
+    "n": 397,
+    "closed": true,
+    "comment": 7450053483,
+    "reason": "Guia revisado qualificado no registro e SSR conforme matriz; 170/170 artigos elegíveis e gates de revisão técnica/editorial R11.",
+    "res": "closed"
+   },
+   {
+    "n": 509,
+    "closed": true,
+    "comment": 7450054015,
+    "reason": "O auxiliar SSR tornou-se gate oficial e verificou 471/471 curadas, zero ocorrências em H1/introdução/main/links/IDs/canonical/robots/breadcrumbs/JSON-LD/FAQ/metadados/status; verify 39/39, deploy:check 36/36. Não houve relaxamento dos critérios.",
+    "res": "closed"
+   },
+   {
+    "n": 516,
+    "closed": true,
+    "comment": 7450054594,
+    "reason": "Fonte efetiva src/lib/siteConfig.ts (blob 59bcd9e8) contém businessType: [\"LocalBusiness\"]. Gate de SEO/schema e 471/471 curadas no R11.",
+    "res": "closed"
+   },
+   {
+    "n": 536,
+    "closed": true,
+    "comment": 7450055148,
+    "reason": "Convergência #529/#530/#532 mais F2/F1 incorporada; extração e continuidade no funil único, validação determinística e revisão sem PII em tracking, evidência R11.",
+    "res": "closed"
+   },
+   {
+    "n": 538,
+    "closed": true,
+    "comment": 7450055791,
+    "reason": "ServerFn canônica triagemChat.functions.ts com POST e contingência 1,8 s/2,5 s, privacidade e erros sanitizados; preserva implementação única em vez do endpoint legado. E2E e unit homologados.",
+    "res": "closed"
+   },
+   {
+    "n": 543,
+    "closed": true,
+    "comment": 7450056358,
+    "reason": "Ponte canônica substitui o protótipo js/funnel-bridge.js, usa configuração oficial, escolhas confirmadas, revisão e CTA único; CI R11 unit+E2E. Não criar uma ponte concorrente.",
+    "res": "closed"
+   },
+   {
+    "n": 559,
+    "closed": true,
+    "comment": 7450056950,
+    "reason": "PWA R1 #560 ancestral, manifesto/registro, cache allowlist, offline sem dados privados, tests 4/4 no histórico e R11 gates. Sem afirmar instalação remota.",
+    "res": "closed"
+   },
+   {
+    "n": 561,
+    "closed": true,
+    "comment": 7450057535,
+    "reason": "Tokens/controlador já recuperados byte a byte em #562 conforme matriz R1/R2; a integração clientInit, teclado/disclosure/modal e visual homologados. Não alegamos WCAG universal.",
+    "res": "closed"
+   },
+   {
+    "n": 591,
+    "closed": true,
+    "comment": 7450058103,
+    "reason": "Contrato universal presente em AGENTS e docs/CONTRATO_CTA_FUNIL_POR_PAGINA.md; entrada contextual, recuperação e handoff verificados no R11. Não afirma homologação pública.",
+    "res": "closed"
+   },
+   {
+    "n": 599,
+    "closed": true,
+    "comment": 7450058693,
+    "reason": "Aceite explícito limitado à preparação offline: conector server-side desativado, fallback/local, catálogo sintético, 7/7 testes R6; #600 ancestral. Ativação real permanece fora do pedido original.",
+    "res": "closed"
+   },
+   {
+    "n": 654,
+    "closed": true,
+    "comment": 7450059182,
+    "reason": "A frente R1 #656 (HEAD 94cda5e4) é ancestral da main; deltas F3 R6–R9 e #666 conciliados. Visual, a11y, SSR, 390/768/1440 e budgets do R11 aprovados. Escopo de recuperação/coordenação concluído; opções estéticas não adotadas permanecem no inventário.",
+    "res": "closed"
+   }
+  ],
+  "parallel_closures": [
+   {
+    "number": 590,
+    "state": "closed",
+    "closed_at": "2026-12-06T02:41:11Z",
+    "head": "3aebb3a6c4e18e614586012cada28c5e2719ffa9",
+    "url": "https://github.com/hrq16000/otecnicodeinformatica_2026/pull/590"
+   },
+   {
+    "number": 573,
+    "state": "closed",
+    "closed_at": "2026-12-06T02:39:15Z",
+    "head": "071d051c1b0b756622e7e9245f760a89c1383dd2",
+    "url": "https://github.com/hrq16000/otecnicodeinformatica_2026/pull/573"
+   },
+   {
+    "number": 572,
+    "state": "closed",
+    "closed_at": "2026-12-06T02:39:37Z",
+    "url": "https://github.com/hrq16000/otecnicodeinformatica_2026/issues/572"
+   },
+   {
+    "number": 555,
+    "state": "closed",
+    "closed_at": "2026-12-06T02:39:38Z",
+    "url": "https://github.com/hrq16000/otecnicodeinformatica_2026/issues/555"
+   },
+   {
+    "number": 549,
+    "state": "closed",
+    "closed_at": "2026-12-06T02:39:35Z",
+    "url": "https://github.com/hrq16000/otecnicodeinformatica_2026/issues/549"
+   },
+   {
+    "number": 511,
+    "state": "closed",
+    "closed_at": "2026-12-06T02:39:42Z",
+    "url": "https://github.com/hrq16000/otecnicodeinformatica_2026/issues/511"
+   }
+  ]
+ },
+ "inventory_files": [
+  "docs/oti-fila-zero-r12-inventory/branches-01.json",
+  "docs/oti-fila-zero-r12-inventory/branches-02.json",
+  "docs/oti-fila-zero-r12-inventory/branches-03.json",
+  "docs/oti-fila-zero-r12-inventory/branches-04.json",
+  "docs/oti-fila-zero-r12-inventory/branches-05.json",
+  "docs/oti-fila-zero-r12-inventory/branches-06.json",
+  "docs/oti-fila-zero-r12-inventory/pull_requests-01.json",
+  "docs/oti-fila-zero-r12-inventory/pull_requests-02.json",
+  "docs/oti-fila-zero-r12-inventory/pull_requests-03.json",
+  "docs/oti-fila-zero-r12-inventory/pull_requests-04.json",
+  "docs/oti-fila-zero-r12-inventory/pull_requests-05.json",
+  "docs/oti-fila-zero-r12-inventory/pull_requests-06.json",
+  "docs/oti-fila-zero-r12-inventory/issues-01.json"
+ ]
+}

@@ -6,6 +6,11 @@
 **HEADs de referência R11:** candidata `17accf4f82bec2eff664986a97d437b32cff0f89` · main `29531fa7139449363c78d816612e47e4450ddc82`.
 
 
+## 06/12/2026 — OTI-FILA-ZERO-F1-R12 (saneamento, HOLD)
+
+Main R11 confirmada `1190e9428da2769c7216ffdc85da513099540493`. F1 fechou 37 PRs e 15 issues mediante evidência. Captura concorrente após saneamento: 10 PRs abertas, 18 issues abertas, 328 branches; 0 branches apagadas. [Registro central R12](OTI-FILA-ZERO-F1-R12-20261206.md) · [inventário por SHA, paginação e comentários](oti-fila-zero-r12-inventory/manifest.json). R11 CI/Lighthouse/recurring passam; Security integral falhou com 125 achados (F5 #683). Handoffs F2 #685, F3 #684 e F5 #683 em draft/gates pendentes, F4 aguardada. Sem merge R12 ou publicação; branch integradora mantém registro até homologação. #668 reconciliada, #483 permanece aberta por prova de publicação. Preservar trabalho exclusivo, backups e refs Lovable; nenhum descarte automático.
+
+
 ## 06/12/2026 — OTI-FILA-ZERO-F1-R11 (integração definitiva)
 
 **Decisão vinculante do proprietário, substitui orientações antigas de acesso externo ao banco:** OTI está no Lovable Cloud e o backend é gerenciado internamente pela plataforma. Não existe Supabase dedicado administrável pelo proprietário. Não solicitar tokens, credenciais ou acesso ao banco, não contratar infraestrutura externa. Engenharia exclusivamente pelo GitHub; a main pode receber a candidata após os gates aplicáveis. WhatsApp oficial confirmado: `5541997452053` (variável canônica, sem literal em componentes).

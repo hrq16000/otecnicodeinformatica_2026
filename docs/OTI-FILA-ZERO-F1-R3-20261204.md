@@ -311,3 +311,8 @@ Quality CI 47555435618 do SHA `b6346853453093e273e61ac90e3fbe2ba1055e56`: único
 ### Encerramento editorial focal — 05/12/2026
 
 Por autorização expressa, qualificados somente `como-economizar-bateria-celular` e `como-instalar-aplicativos-celular-com-seguranca` após evidência F5 R9 (12/12 variantes, licença Pexels e créditos confirmados por blob, fontes 2/6, FAQ 3/3 por artigo, links de entrada efetivos, profundidade >700 e similaridade <0,60). Registro, espelhos, hub, Atlas, mapa de intenção e sitemap conciliados; **170 elegíveis (167 estáticos + 3 programáticos), 22 estáticos noindex (11 úteis, 5 decisão comercial, 4 legados incompatíveis, 2 candidatos a consolidação), 171 entradas no sitemap com /blog**. 40 aprovações R8 preservadas, +2 R9; zero recuperáveis pendentes. [Matriz editorial F4](seo/OTI-FILA-ZERO-F4-R9-20261205.md). Matriz histórica 45/51 PRs e 30/39 issues, sem fechar #49 por equivalência integral (retenções justificadas, não defeitos). Teto 3O e LPs congeladas intactos; sem homologação remota Supabase ou publicação. CI do SHA efetivo é autoridade.
+
+
+## Continuidade R12
+
+[Registro incremental de saneamento F1 R12](OTI-FILA-ZERO-F1-R12-20261206.md) com [inventário integral e provas](oti-fila-zero-r12-inventory/manifest.json). Histórico original preservado; não usar a matriz antiga como autorização automática para apagar branches ou reabrir auditorias homologadas.
