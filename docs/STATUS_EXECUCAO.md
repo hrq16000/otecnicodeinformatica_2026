@@ -1,10 +1,19 @@
 # O Técnico de Informática — status de execução
 
-**Atualizado:** 30/11/2026  
+**Atualizado:** 06/12/2026  
 **Repositório:** `hrq16000/otecnicodeinformatica_2026`  
 **Branch oficial:** `main`  
-**HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
+**HEADs de referência R11:** candidata `17accf4f82bec2eff664986a97d437b32cff0f89` · main `29531fa7139449363c78d816612e47e4450ddc82`.
 
+
+## 06/12/2026 — OTI-FILA-ZERO-F1-R11 (integração definitiva)
+
+**Decisão vinculante do proprietário, substitui orientações antigas de acesso externo ao banco:** OTI está no Lovable Cloud e o backend é gerenciado internamente pela plataforma. Não existe Supabase dedicado administrável pelo proprietário. Não solicitar tokens, credenciais ou acesso ao banco, não contratar infraestrutura externa. Engenharia exclusivamente pelo GitHub; a main pode receber a candidata após os gates aplicáveis. WhatsApp oficial confirmado: `5541997452053` (variável canônica, sem literal em componentes).
+
+- **Baseline:** integradora #658 `17accf4f82bec2eff664986a97d437b32cff0f89`, main observada `29531fa7139449363c78d816612e47e4450ddc82`; ancestral comum `72af5fbbfb0288cc62b33ba3b989388ce6252247`. Preservar 150 commits da integradora e cinco posteriores da main (contato, compilação e custos/margem de OS). R10 aprovou 7/8 workflows, 1.761 unitários, 57 integrações + 2 skips, Node 23, 212 funcionais + 10 skips, 36 visuais, SSR/Windows/TypeScript/Lighthouse/SEO 471/471, 170 elegíveis e 22 estáticos noindex. O recurring falhou na prova autenticada não disponível; não confundir essa falta de evidência com aprovação da segurança remota.
+- A prova de ambiente gerenciado não deve virar exigência de acesso externo ou motivo de ciclos indefinidos. Preservar controles reais de segurança no CI, sem acesso administrativo ao ambiente de produção, e registrar separadamente a evidência que o repositório pode efetivamente produzir e as limitações da homologação do serviço gerenciado.
+- Conciliação F1 pelos SHAs das contribuições R11, uma bateria oficial após integração. Não reabrir auditorias anteriores nem executar migrations. Entregar SHA oficial à F5 somente após merge verificado; confirmação de versão pública continua separada.
+- Entradas históricas que exigiam administração externa, sessões manuais, ambiente dedicado ou credenciais não são instruções atuais; são registro de evidências das rodadas anteriores e foram substituídas por esta seção e AGENTS.md.
 
 ## 05/12/2026 — OTI FILA ZERO / F1 R4 (candidata isolada)
 
@@ -393,6 +402,11 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 - Substituição exclusiva da fotografia do Hero, dos seis cards da vitrine, da faixa fotográfica opcional e do bloco de diagnóstico editorial da Home. O catálogo `src/components/home/homePhotography.ts` registra autoria, fonte, licença, texto alternativo e dimensões; fotografias reais de Unsplash/Pexels, arquivos WebP locais, sem geração por IA. Equipamentos atuais e enquadramentos horizontais coerentes. Os ativos compartilhados por outras páginas permanecem intactos.
 - Hero: imagem de manutenção de notebook, 1280×720 (61 KB) e 640×360 (22 KB), seleção por media query e preload correspondente para evitar baixar o desktop em telas móveis com DPR alto. Imagens dos cards com 768×432, lazy loading e baixa prioridade; nenhum novo script ou dependência. Mantidos preços, triagem, localização, motores, LPs e rotas.
 - Validação local: verify 37/37, build SSR OK, deploy:check 38/38. Revisão visual do build em 390, 768 e 1440 px, sem overflow horizontal. Gate Lighthouse oficial precisa ser reexecutado sobre o novo HEAD; publicação somente após aprovação e confirmação do manifesto público.
+
+## WhatsApp oficial — confirmação de 06/12/2026
+
+- Base local: `271abef4`. Proprietário confirmou explicitamente a substituição do WhatsApp oficial; a variável canônica já contém o contato confirmado. Escopo restrito à coerência dos gates, auditoria de migração e exemplo local; nenhum funil, preço, layout ou dado comercial alterado.
+- Validado: 10 testes focais passaram; gates de isolamento e contato canônico aprovados. Home da prévia respondeu HTTP 200, links WhatsApp apontaram ao contato confirmado e CTA abriu o modal de triagem sem erros de navegador. Navegação marcada com UTMs QA, sem envio real. Compilação automática OK; publicação desta alteração não realizada nesta confirmação.
 
 ## Desbloqueio da publicação #643 — 04/12/2026 (BRT)
 

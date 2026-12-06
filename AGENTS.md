@@ -22,7 +22,7 @@ trabalhe neste repositório. Vale para todas as rodadas.
 | Domínio principal | **https://otecnicodeinformatica.com.br** |
 | Branch principal | **main** |
 | Fonte única de marca/domínio | `src/lib/siteConfig.ts` + `src/lib/config/*` + `scripts/lib/site-env.mjs` |
-| Contato | Somente WhatsApp (número canônico via `VITE_WHATSAPP_NUMBER`, nunca em texto visível) |
+| Contato | WhatsApp oficial `5541997452053`, confirmado pelo proprietário em 06/12/2026; configuração canônica via `VITE_WHATSAPP_NUMBER`, nunca em texto visível |
 
 Domínios de outras marcas do ecossistema (`tecnico.curitiba.br`,
 `tecnicocuritiba.com.br`, `precisodeumtecnico.com`, `mestredosservicos.com.br`)
@@ -110,9 +110,10 @@ diagnóstico pontual.
 
 ## 7. Publicação
 
-- O código é mantido no **GitHub**; `main` é a referência.
-- O Lovable **pode refletir** alterações do repositório, mas isso não é deploy.
-- A publicação pública exige confirmação no ambiente de deploy (Publish/Cloudflare).
+- O portal é hospedado no **Lovable Cloud**, que também gerencia internamente o backend. Não existe Supabase dedicado administrável pelo proprietário neste projeto; as APIs/variáveis públicas existentes não conferem acesso administrativo.
+- **Toda intervenção de engenharia ocorre exclusivamente pelo GitHub** (issues, branches, PRs, código, testes e Actions). Não solicitar acesso ao banco, tokens, credenciais ou chaves administrativas, não contratar ou substituir infraestrutura, não usar Lovable para desenvolvimento/prompts/Max Mode e não executar migrations/deploy de backend por conta própria.
+- A fonte de verdade de código é `main`; integrar por PR após aprovação dos gates aplicáveis, preservando história e sem contornar regras de segurança. Validar localmente/no runner com fixtures sintéticas e controles reais de autorização; qualquer prova específica do ambiente gerenciado que não possa ser executada deve ser registrada como não verificada, nunca simulada como aprovada.
+- A confirmação de publicação deve identificar o SHA disponibilizado e a versão efetivamente servida no domínio; sincronização automática ou CI não certificam publicação. Handoff de release à frente responsável, sem intervir em serviços externos.
 - **Build verde ≠ site publicado.**
 - Indexação pelo Google **não pode ser garantida**: IndexNow e submissão ao Search Console são pedidos, não promessas.
 
