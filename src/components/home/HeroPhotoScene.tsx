@@ -30,9 +30,11 @@ function nextPhoto(current: number, failed: readonly number[]) {
  * loaded. The old picture is retained underneath during the crossfade.
  */
 export function HeroPhotoScene() {
+  const photo = PHOTOS[0];
   const scene = useRef<HTMLElement>(null);
   const initial = useRef<HTMLImageElement>(null);
   const [firstReady, setFirstReady] = useState(false);
+  const [fallbackSrc, setFallbackSrc] = useState<string | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(false);
@@ -41,6 +43,7 @@ export function HeroPhotoScene() {
   const [paused, setPaused] = useState(false);
   const [current, setCurrent] = useState(0);
   const [pending, setPending] = useState<number | null>(null);
+  const [pendingManual, setPendingManual] = useState(false);
   const [loaded, setLoaded] = useState<number | null>(null);
   const [fading, setFading] = useState(false);
   const [failed, setFailed] = useState<number[]>([]);
@@ -49,22 +52,45 @@ export function HeroPhotoScene() {
   // controls or state updates compete with the initial rendering work.
   useEffect(() => {
     const image = initial.current;
-    if (!image || typeof window.requestAnimationFrame !== "function") return;
+    if (!image) return;
     let first = 0;
     let second = 0;
     const afterPaint = () => {
+      image.removeEventListener("error", recover);
+      if (typeof window.requestAnimationFrame !== "function") return;
       first = window.requestAnimationFrame(() => {
         second = window.requestAnimationFrame(() => setFirstReady(true));
       });
     };
+    // A picture does not retry its alternate sources after a network error.
+    // Attempt one existing rendition of the very same photograph, only on error.
+    // Leave the original SSR/preload path unchanged and never retry in a loop.
+    const recover = () => {
+      if (fallbackSrc) return;
+      const requested = image.currentSrc;
+      setFallbackSrc(
+        requested.endsWith(photo.mobile)
+          ? photo.src
+          : requested.endsWith(photo.src) || requested.endsWith(photo.mobileCompact)
+            ? photo.mobile
+            : photo.mobileCompact,
+      );
+    };
     if (image.complete && image.naturalWidth > 0) afterPaint();
-    else image.addEventListener("load", afterPaint, { once: true });
+    else if (image.complete) recover();
+    else {
+      image.addEventListener("load", afterPaint, { once: true });
+      image.addEventListener("error", recover, { once: true });
+    }
     return () => {
       image.removeEventListener("load", afterPaint);
-      window.cancelAnimationFrame(first);
-      window.cancelAnimationFrame(second);
+      image.removeEventListener("error", recover);
+      if (typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(first);
+        window.cancelAnimationFrame(second);
+      }
     };
-  }, []);
+  }, [fallbackSrc, photo]);
 
   useEffect(() => {
     if (!firstReady) return;
@@ -116,13 +142,26 @@ export function HeroPhotoScene() {
 
   useEffect(() => {
     if (!auto || next === null) return;
-    const timer = window.setTimeout(() => setPending(next), HERO_PHOTO_HOLD_MS);
+    const timer = window.setTimeout(() => {
+      setPendingManual(false);
+      setPending(next);
+    }, HERO_PHOTO_HOLD_MS);
     return () => window.clearTimeout(timer);
   }, [auto, next]);
 
+  const mayStartFade = canRotate && (pendingManual || (!paused && !hovered && !focused));
+
+  // A pending automatic image must not start moving after focus, pause or
+  // visibility changes. Finish an already visible crossfade instead of flashing.
+  useEffect(() => {
+    if (pending === null || fading || mayStartFade) return;
+    setPending(null);
+    setLoaded(null);
+  }, [pending, fading, mayStartFade]);
+
   // The browser has painted the hidden incoming picture before changing opacity.
   useEffect(() => {
-    if (!enabled || pending === null || (pending !== 0 && loaded !== pending))
+    if (!mayStartFade || pending === null || (pending !== 0 && loaded !== pending))
       return;
     let second = 0;
     const first = window.requestAnimationFrame(() => {
@@ -132,7 +171,7 @@ export function HeroPhotoScene() {
       window.cancelAnimationFrame(first);
       window.cancelAnimationFrame(second);
     };
-  }, [enabled, pending, loaded]);
+  }, [mayStartFade, pending, loaded]);
 
   useEffect(() => {
     if (!fading || pending === null) return;
@@ -156,7 +195,6 @@ export function HeroPhotoScene() {
     return () => window.clearTimeout(timer);
   }, [pending, loaded]);
 
-  const photo = PHOTOS[0];
   const overlays = enabled
     ? [
         ...(current !== 0 ? [current] : []),
@@ -180,31 +218,42 @@ export function HeroPhotoScene() {
       }}
     >
       <picture>
-        <source
-          media="(max-width: 719px)"
-          srcSet={photo.mobileAvif}
-          type="image/avif"
-          width={640}
-          height={264}
-        />
-        <source
-          media="(max-width: 719px)"
-          srcSet={photo.mobileCompact}
-          type="image/webp"
-          width={640}
-          height={264}
-        />
-        <source
-          media="(max-width: 1023px)"
-          srcSet={photo.mobile}
-          type="image/webp"
-        />
+        {!fallbackSrc && (
+          <>
+            <source
+              media="(max-width: 719px)"
+              srcSet={photo.mobileAvif}
+              type="image/avif"
+              width={640}
+              height={264}
+            />
+            <source
+              media="(max-width: 719px)"
+              srcSet={photo.mobileCompact}
+              type="image/webp"
+              width={640}
+              height={264}
+            />
+            <source
+              media="(max-width: 1023px)"
+              srcSet={photo.mobile}
+              type="image/webp"
+            />
+          </>
+        )}
         <img
+          key={fallbackSrc ?? "responsive"}
           ref={initial}
-          src={photo.src}
+          src={fallbackSrc ?? photo.src}
           alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
+          width={fallbackSrc && fallbackSrc !== photo.src ? 640 : photo.width}
+          height={
+            fallbackSrc === photo.mobileCompact
+              ? 264
+              : fallbackSrc === photo.mobile
+                ? 360
+                : photo.height
+          }
           loading="eager"
           fetchPriority="high"
           decoding="sync"
@@ -272,7 +321,10 @@ export function HeroPhotoScene() {
             aria-label="Próxima fotografia"
             aria-disabled={pending !== null}
             onClick={() => {
-              if (canRotate && pending === null) setPending(next);
+              if (canRotate && pending === null) {
+                setPendingManual(true);
+                setPending(next);
+              }
             }}
           >
             <ChevronRight size={19} aria-hidden="true" />

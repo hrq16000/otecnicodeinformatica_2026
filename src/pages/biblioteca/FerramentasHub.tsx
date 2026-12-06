@@ -72,6 +72,7 @@ const FerramentasHub = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Ferramentas e checklists" }]} />
 
+      <main>
       <section className="bg-[hsl(var(--hero-bg))] text-white">
         <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark sm:mb-3 sm:text-sm">
@@ -101,7 +102,7 @@ const FerramentasHub = () => {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
+      <div className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
         <section aria-labelledby="lista-ferramentas" className="mb-12">
           <h2 id="lista-ferramentas" className="mb-4 font-heading text-2xl font-bold text-foreground">
             Escolha o roteiro pelo seu momento
@@ -194,6 +195,7 @@ const FerramentasHub = () => {
             </a>
           </Button>
         </section>
+      </div>
       </main>
 
       <Footer />

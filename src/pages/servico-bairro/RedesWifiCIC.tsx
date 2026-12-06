@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Configuração de Redes Wi-Fi no CIC Curitiba | Internet Estável | O Técnico de Informática",
-  metaDescription: "Configuração e instalação de redes Wi-Fi no CIC, Curitiba. Roteadores, repetidores, mesh e cabeamento. Cobertura total para empresas e residências. a partir de R$ 99,99.",
+  metaDescription: "Configuração e instalação de redes Wi-Fi no CIC, Curitiba. Roteadores, repetidores, mesh e cabeamento. Cobertura total para empresas e residências. Consulte valor e disponibilidade.",
   
   servico: "Configuração de Redes Wi-Fi",
   servicoSlug: "redes-wifi",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Configuração de Redes Wi-Fi no CIC",
   subtitulo: "Internet sem travamentos em todo o ambiente. Configuração profissional de roteadores, mesh e cabeamento estruturado no CIC.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Configuração e otimização da rede. Equipamentos com valores à parte.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Problemas com Wi-Fi no CIC? Sinal fraco, quedas constantes ou velocidade abaixo do contratado? 
     Nossa equipe especializada em redes atende toda a Cidade Industrial de Curitiba com soluções 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês atendem empresas industriais no CIC?", 
-      resposta: "Sim! Temos experiência com galpões, fábricas e escritórios industriais. Utilizamos equipamentos profissionais para cobertura de grandes áreas." 
+      resposta: "Sim! Temos experiência com galpões, fábricas e escritórios industriais. Utilizamos equipamentos profissionais para cobertura de grandes áreas."
     },
     { 
       pergunta: "Qual a melhor solução para Wi-Fi em galpão?", 
-      resposta: "Para galpões recomendamos access points industriais com cabeamento estruturado. Fazemos o projeto completo considerando interferências do ambiente." 
+      resposta: "Para galpões recomendamos access points industriais com cabeamento estruturado. Fazemos o projeto completo considerando interferências do ambiente."
     },
     { 
       pergunta: "Configuram rede para câmeras CFTV?", 
-      resposta: "Sim! Configuramos redes dedicadas para sistemas de câmeras com QoS priorizado para vídeo sem quedas." 
+      resposta: "Sim! Configuramos redes dedicadas para sistemas de câmeras com QoS priorizado para vídeo sem quedas."
     },
     { 
       pergunta: "Quanto custa um sistema mesh?", 
-      resposta: "O valor varia conforme a área. Fazemos valor personalizado considerando o tamanho do espaço e número de dispositivos." 
+      resposta: "O valor varia conforme a área. Fazemos valor personalizado considerando o tamanho do espaço e número de dispositivos."
     },
   ],
   
@@ -70,7 +70,7 @@ const data: ServicoBairroData = {
     "Rua Desembargador Westphalen",
   ],
   
-  tempoAtendimento: "Agendamento em até 24h",
+  tempoAtendimento: "Agendamento conforme disponibilidade",
   
   servicosRelacionados: [
     { nome: "Conserto de Notebook", slug: "conserto-pc-notebook" },

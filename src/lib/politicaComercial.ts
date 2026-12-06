@@ -160,6 +160,13 @@ export const AREA_ATENDIMENTO = {
     "Atendemos a partir de Curitiba. Não mantemos filial, loja ou laboratório em outras cidades ou bairros.",
 } as const;
 
+/** Contrato de referência para orçamento; não autoriza execução ou cobrança. */
+export const POLITICA_TARIFARIA = {
+  faixas: commercialConfig.attendanceRates,
+  montagem: commercialConfig.assembly,
+  condicoes: commercialConfig.pricingDisclaimer,
+} as const;
+
 export default {
   GARANTIA,
   NOTA_FISCAL,
@@ -168,4 +175,5 @@ export default {
   PROCESSO_ATENDIMENTO,
   PROCESSO_POR_MODALIDADE,
   AREA_ATENDIMENTO,
+  POLITICA_TARIFARIA,
 };

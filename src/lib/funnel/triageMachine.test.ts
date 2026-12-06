@@ -184,14 +184,19 @@ describe("triageMachine — preços e limites comerciais", () => {
     expect(terms).toMatch(/sem cobrança/i);
   });
 
-  it("apresenta visita presencial por até 2 horas e elimina cobrança por bloco antigo", () => {
+  it("apresenta entrada presencial normal e não promete pacote estendido", () => {
     const a = base({ equipment: "pc", fields: { liga: "liga-normal" }, symptom: "impressora-periferico" });
     const pricing = getPricingRules(a);
     const terms = getTermsForRoute("visita").map((item) => item.text).join(" ");
-    expect(pricing.explanation).toContain("R$ 199,99");
-    expect(pricing.explanation).toContain("2 horas");
-    expect(terms).toContain("R$ 199,99");
-    expect(terms).toContain("2 horas");
+    for (const text of [pricing.explanation, terms]) {
+      expect(text).toContain("R$ 99,99");
+      expect(text).toContain("20 minutos");
+      expect(text).toContain("10h às 17h");
+      expect(text).toContain("R$ 299 por hora");
+      expect(text).toContain("R$ 499 a R$ 599 por hora");
+      expect(text).toMatch(/nova proposta e autorização/i);
+      expect(text).not.toContain("R$ 199,99");
+    }
     expect(terms).not.toContain("30 minutos");
   });
 });

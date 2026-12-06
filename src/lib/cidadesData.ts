@@ -113,12 +113,12 @@ export const CIDADES: Record<string, CidadeData> = {
       "Atendimento técnico em informática na capital paranaense, com triagem por WhatsApp, valor transparente e garantia sobre o serviço realizado.",
     whatsappMessage: "Olá! Preciso de um técnico de informática em Curitiba. Pode me orientar?",
     proposta: [
-      "Curitiba concentra muita gente que depende do computador todos os dias: home office, faculdade, profissionais liberais e empresas de todos os portes. Quando o notebook trava, o PC fica lento ou o Wi-Fi cai no meio de uma reunião, a rotina para. Nosso foco é resolver isso com clareza, sem termos técnicos confusos e sem cobrança surpresa.",
+      "Em Curitiba, informe se o problema afeta o computador de uso pessoal, home office ou a rede de uma empresa. O impacto muda a triagem: um notebook que trava em reunião exige entender se a falha é do equipamento, do aplicativo ou da conexão. O escopo e o orçamento são apresentados antes da intervenção.",
       "Atendemos residências e empresas em Curitiba com atendimento a domicílio ou por coleta e entrega, conforme o tipo de problema. Casos simples costumam ser resolvidos na primeira visita; reparos de bancada (placa, tela de notebook, recuperação de dados) seguem para a oficina com o seu acompanhamento.",
       "Trabalhamos com diagnóstico primeiro, valor do atendimento depois. Você entende o que está acontecendo com o equipamento antes de aprovar qualquer coisa — e decide com calma.",
     ],
     contextoLocal: [
-      "Curitiba tem um parque de equipamentos muito diverso: bairros de perfil corporativo com frota de notebooks e docks, regiões residenciais com desktops antigos ainda em uso diário e áreas industriais onde o computador é parte da linha de produção. Por isso a triagem começa sempre pelo uso real do equipamento, e não pela marca ou pela idade dele — a mesma lentidão significa coisas diferentes em uma estação de trabalho de edição e em um PC doméstico usado para navegação e boletos.",
+      "O diagnóstico considera o uso real do equipamento. Uma estação de trabalho para edição, um computador doméstico e uma máquina ligada a um processo empresarial têm critérios diferentes de acesso, continuidade e autorização. Informe a função afetada, o bairro e se é possível interromper o uso; a modalidade e a agenda são confirmadas conforme o caso.",
       "O inverno curitibano, mais úmido e frio, também aparece nos chamados: máquinas guardadas em ambientes sem ventilação, condensação em equipamentos trazidos de fora e fontes antigas que passam a falhar quando a carga aumenta. Nada disso é diagnosticado por telefone. A avaliação técnica identifica a causa antes de qualquer reparo, e o valor só é informado depois dela.",
     ],
     logisticaLocal: [
@@ -162,27 +162,27 @@ export const CIDADES: Record<string, CidadeData> = {
     h1: "Técnico em São José dos Pinhais para notebook, PC e informática",
     h1Accent: "para casa e empresa",
     subtitulo:
-      "Suporte técnico em informática em São José dos Pinhais, com triagem por WhatsApp, valor do atendimento claro e garantia sobre o serviço.",
+      "Suporte técnico em São José dos Pinhais: descreva o problema para confirmar atendimento próprio, modalidade, agenda e condições do serviço.",
     whatsappMessage: "Olá! Preciso de um técnico de informática em São José dos Pinhais. Pode me orientar?",
     proposta: [
-      "São José dos Pinhais tem um perfil que mistura forte presença industrial e comercial com bairros residenciais em crescimento. Isso significa demanda tanto de famílias que precisam do computador de casa funcionando quanto de empresas que dependem de estações e rede estáveis para trabalhar.",
-      "Atendemos a cidade com atendimento a domicílio ou por coleta e entrega. Para o dia a dia residencial, resolvemos lentidão, vírus, formatação e Wi-Fi; para o lado empresarial, damos suporte a estações, backup e rede, de forma pontual ou recorrente sob consulta.",
-      "Nossa postura é sempre a mesma: primeiro entender o problema, depois avaliar o valor. Você aprova antes de qualquer execução e sabe exatamente o que será feito.",
+      "Em São José dos Pinhais, a triagem começa pela situação concreta: uso residencial, home office ou estação de trabalho de uma empresa. Informe o equipamento, o sintoma e o bairro para identificar a modalidade sem deslocamento desnecessário.",
+      "A cidade integra a área de atendimento próprio na Região Metropolitana, conforme agenda e deslocamento. Uma configuração de sistema pode ser avaliada remotamente; falhas físicas ou de infraestrutura podem exigir visita ao endereço ou coleta para bancada, conforme diagnóstico.",
+      "Antes da execução, confirme o escopo e o orçamento. Em empresa, informe se a falha atinge uma estação ou vários dispositivos, quais funções ficaram indisponíveis e se existe uma cópia dos dados.",
     ],
     contextoLocal: [
-      "São José dos Pinhais tem forte presença industrial e logística ao lado de bairros residenciais em expansão, e isso se reflete nos chamados: de um lado, computadores de escritório e estações ligadas a operações que não podem parar; de outro, famílias com notebook único para trabalho e estudo. A distância entre distritos da cidade é relevante, então a triagem define antes se o caso é remoto, de visita ou de coleta, evitando deslocamento sem necessidade.",
-      "Também é comum na região o atendimento a pequenos comércios e prestadores que dependem de impressora, leitor e rede funcionando juntos. Nesses casos, o diagnóstico não olha só o computador: verifica cabeamento, alimentação elétrica do ponto e configuração da rede, porque tratar apenas o sintoma visível costuma fazer o problema voltar em poucos dias.",
+      "Para notebook de estudo ou trabalho, registre se ele liga, apresenta imagem ou carrega. Para rede em uma residência, informe se a queda ocorre em todos os aparelhos ou apenas em um cômodo; essa distinção ajuda a decidir se a análise remota basta.",
+      "Em comércio e escritório, falhas de impressão, leitor e rede podem estar relacionadas. Descreva quais dispositivos continuam funcionando, se existe conexão por cabo e em que momento o problema começou. Evite alterar roteadores ou reinstalar o sistema antes de preservar dados importantes.",
     ],
     logisticaLocal: [
-      "São José dos Pinhais tem uma geografia de atendimento particular: um núcleo urbano denso, distritos afastados e uma faixa industrial forte ligada à cadeia automotiva. O tempo de deslocamento varia muito conforme o ponto, então o endereço completo é confirmado ainda na triagem e a janela de horário é combinada considerando o trânsito das rodovias de acesso, especialmente no fim da tarde.",
-      "O perfil de chamado também é misto. Nas empresas predominam estação de trabalho parada, rede instável entre setores e necessidade de rotina de backup que ninguém revisa há meses. Nas residências, notebook de estudo e trabalho remoto, disco cheio e Wi-Fi que não cobre a casa inteira. Para os dois casos, a modalidade é definida pelo sintoma: coleta com devolução quando exige bancada, visita quando o problema é de infraestrutura no ambiente.",
-      "Para empresas de São José dos Pinhais, chamados repetidos no mesmo equipamento são tratados como um caso só: se o sintoma retorna dentro da garantia de 90 dias da mão de obra e se refere ao mesmo defeito, o retorno não é cobrado novamente. Essa regra é dita antes, não descoberta depois.",
+      "Na triagem, indique a localidade em São José dos Pinhais, como Afonso Pena, Costeira ou Guatupê. A necessidade de endereço completo é definida pela modalidade de atendimento; não é necessário compartilhar localização precisa para iniciar uma consulta remota.",
+      "Para diversos equipamentos no mesmo endereço, descreva as falhas em conjunto. Quando o problema é físico e precisa de bancada, a retirada e a devolução dependem da agenda confirmada. Para software compatível, o acesso remoto exige autorização.",
+      "Quando um sintoma retorna depois do serviço, informe o que foi executado e o protocolo, se disponível. A avaliação distingue o mesmo defeito de uma nova falha; as condições de garantia são as da política comercial e do serviço aprovado.",
     ],
     perfilLocal: [
-      "Bairros residenciais em expansão com muitos home offices",
-      "Comércios e empresas que precisam de rede e estações confiáveis",
-      "Equipamentos que pedem upgrade de SSD e memória",
-      "Necessidade frequente de backup e organização de dados",
+      "Residência ou home office: funcionamento, arquivos e continuidade de uso",
+      "Pequena empresa: estações afetadas, acesso e rede compartilhada",
+      "Hardware: sintomas e avaliação de visita ou bancada",
+      "Dados em risco: existência de backup e limites de recuperação",
     ],
     bairrosIndexaveis: [
       { label: "Afonso Pena", to: "/bairros/afonso-pena", desc: "atendimento de informática no Afonso Pena, SJP, com foco em PC, notebook, rede e diagnóstico por sintoma" },
@@ -221,8 +221,8 @@ export const CIDADES: Record<string, CidadeData> = {
       { title: "Sistema corrompido", desc: "Windows travado, com erros ou que não inicializa." },
     ],
     faqs: [
-      { question: "O atendimento em São José dos Pinhais é a domicílio?", answer: "Sim, atendemos a domicílio ou por coleta e entrega, com horário combinado pelo WhatsApp. A escolha depende do tipo de serviço — casos de bancada seguem para a oficina." },
-      { question: "Vocês dão suporte para empresas na cidade?", answer: "Sim. Fazemos suporte a estações de trabalho, servidores locais e rede, de forma pontual ou recorrente sob consulta, pensando em reduzir paradas." },
+      { question: "O atendimento em São José dos Pinhais é a domicílio?", answer: "A cidade integra a cobertura própria conforme agenda. A triagem indica visita, remoto ou coleta para bancada conforme o problema; horário e condições são confirmados antes da execução." },
+      { question: "Vocês dão suporte para empresas na cidade?", answer: "Há suporte a estações, rede e sistemas locais dentro do escopo técnico confirmado. Informe a quantidade de aparelhos afetados, necessidade e janela de atendimento para avaliar a modalidade." },
       { question: "Qual o valor do diagnóstico?", answer: `Diagnóstico de bancada: ${VALOR_DIAGNOSTICO_LABEL}, conforme condições da coleta e entrega. ${NOTA_VISITA_PRESENCIAL}` },
       { question: "Atendem tanto notebook quanto desktop?", answer: "Sim, atendemos notebooks e desktops: formatação, remoção de vírus, upgrade de SSD/RAM, reparo de hardware, redes e recuperação de dados." },
       { question: "Recuperação de dados tem garantia?", answer: "Não. Recuperação de dados é sempre uma tentativa, pois depende do estado da mídia. Somos transparentes sobre as chances antes de iniciar." },
@@ -319,7 +319,7 @@ export const CIDADES: Record<string, CidadeData> = {
     ],
     contextoLocal: [
       "Colombo tem grande extensão territorial e bairros com perfil bem distinto entre si, do comércio mais adensado próximo à divisa com Curitiba às regiões residenciais mais afastadas. Isso torna a definição da modalidade de atendimento parte do diagnóstico: casos de software e configuração costumam ser resolvidos remotamente, enquanto defeitos de hardware pedem avaliação presencial ou coleta para bancada.",
-      "Entre os equipamentos, aparecem com frequência desktops de uso familiar prolongado e notebooks que passaram por reparos anteriores mal executados — parafusos faltando, pasta térmica ressecada, dobradiça forçada. Nesses casos, o diagnóstico documenta o estado encontrado antes de propor qualquer serviço, para que a garantia de 90 dias cubra exatamente o defeito tratado.",
+      "Se houver reparos anteriores, informe quais peças ou procedimentos foram realizados. Em caso de parafuso ausente, dobradiça forçada ou aquecimento após manutenção, a avaliação registra o estado observado antes de propor uma intervenção. A garantia segue o serviço executado e a condição registrada no orçamento aprovado.",
     ],
     logisticaLocal: [
       "Colombo se estende por uma área grande e com relevo irregular, e a diferença de tempo entre atender perto da divisa com Curitiba e atender em um bairro mais afastado é considerável. O endereço e o ponto de referência são confirmados na triagem justamente para dimensionar deslocamento com honestidade, em vez de prometer uma janela curta que não se sustenta.",
@@ -443,12 +443,12 @@ export const CIDADES: Record<string, CidadeData> = {
       "Como em toda a região, o método é o mesmo: entender o problema primeiro, avaliar o valor depois e executar apenas com a sua aprovação.",
     ],
     contextoLocal: [
-      "Campo Largo tem centro urbano definido e áreas afastadas de perfil rural, o que torna o planejamento do atendimento parte do serviço. Muitos chamados chegam de casas e pequenos negócios com internet via rádio ou fibra recente, onde a instabilidade percebida como 'computador ruim' na verdade vem do enlace ou da instalação interna da rede.",
+      "Para atendimento em Campo Largo, confirme a localidade e a possibilidade de deslocamento antes do agendamento. Em queixas de internet, teste se a interrupção afeta apenas o computador ou também outros aparelhos. Essa informação ajuda a distinguir falha do dispositivo, rede interna e conexão externa, sem presumir a tecnologia de acesso do imóvel.",
       "Entre os equipamentos atendidos, predominam desktops e notebooks de uso doméstico com vários anos de serviço, além de impressoras multifuncionais. Para esses casos, o roteiro é o mesmo aplicado no restante da região: cópia dos arquivos importantes antes de qualquer intervenção, diagnóstico para identificar a causa e valor informado só depois — com coleta sem custo quando o reparo exige bancada.",
     ],
     logisticaLocal: [
       "Campo Largo é a mais distante entre as cidades atendidas, e isso muda a forma de trabalhar. O deslocamento é informado separadamente e aprovado antes, e sempre que o caso permite priorizamos resolver por acesso remoto, sem custo de viagem para o cliente. Quando a visita é necessária, o agendamento tende a ser em bloco, para que uma única ida cubra tudo o que puder ser resolvido no endereço.",
-      "O perfil predominante é de residências e pequenos negócios com equipamentos que precisam durar: computador de escritório com anos de uso, notebook compartilhado pela família e rede simples com um roteador só. Para esse cenário, a recomendação técnica costuma ir na direção da manutenção preventiva — limpeza periódica, controle de temperatura, backup automatizado e substituição planejada de disco antes da falha, que é sempre mais barata que a recuperação depois dela.",
+      "Para residências e pequenos negócios, organize a manutenção considerando os equipamentos essenciais, o estado da refrigeração, as cópias de dados e o tempo em que cada máquina pode ficar indisponível. Uma substituição planejada deve considerar diagnóstico, compatibilidade e possibilidade de restauração, antes de aprovar qualquer compra. A visita ou o remoto depende da triagem e da agenda.",
       "Como a distância encarece o retorno, em Campo Largo a avaliação procura resolver o conjunto de pendências em uma única ida: além do defeito relatado, verificamos temperatura, armazenamento, estado da fonte e situação do backup, e informamos o que ainda pode falhar em curto prazo para que a decisão seja tomada de uma vez.",
     ],
     perfilLocal: [

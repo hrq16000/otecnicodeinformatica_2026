@@ -7,7 +7,8 @@ import { ConversationalEntry, type EntryAdapter, type EntryRequest } from "./Con
 const context = { surface: "home", route: "/", ctaLocation: "home_conversational_entry", message: "Triagem da Home" } as const;
 const suggestions = [{ label: "Tela preta", text: "Meu notebook está com a tela preta." }];
 const props = { context, suggestions, fallbackHref: "/contato" } as const;
-afterEach(cleanup);
+afterEach(() => { cleanup(); document.querySelectorAll('[data-triage="1"]').forEach(el => el.remove()); });
+const mountFunnel = () => { const el = document.createElement("div"); el.dataset.triage = "1"; document.body.appendChild(el); };
 
 describe("ConversationalEntry / F2", () => {
   it("SSR mantém rótulo, exemplos, fallback HTML e formulário sem serializar o relato", () => {
@@ -23,10 +24,11 @@ describe("ConversationalEntry / F2", () => {
   it("insere sugestão editável, mostra dossiê, preserva correção e delega o handoff", async () => {
     const analyze = vi.fn(async (_request: EntryRequest) => ({
       summary: "Classificação preliminar.",
+      question: "Confirme o equipamento.",
       fields: [{ id: "equipment", label: "Equipamento", value: "pc", source: "suggested" as const,
         options: [{ value: "pc", label: "Computador" }, { value: "tv", label: "TV" }] }],
     }));
-    const continueFn = vi.fn(async (_request: EntryRequest) => "requested" as const);
+    const continueFn = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
     const adapter: EntryAdapter = { analyze, continue: continueFn };
     render(<ConversationalEntry {...props} adapter={adapter} />);
     fireEvent.click(screen.getByRole("button", { name: "Tela preta" }));
@@ -59,8 +61,19 @@ describe("ConversationalEntry / F2", () => {
     expect(screen.getByRole("alert").textContent).not.toContain("segredo");
     expect((screen.getByLabelText("O que está acontecendo?") as HTMLTextAreaElement).value).toBe(suggestions[0].text);
     expect(screen.getByRole("link", { name: "Acessar o atendimento" }).getAttribute("href")).toBe("/contato");
-    fireEvent.click(screen.getByRole("button", { name: "Continuar sem análise" }));
     await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Não foi possível abrir"));
+  });
+
+  it("opens the canonical funnel automatically when no question remains", async () => {
+    const analyze = vi.fn(async () => ({ summary: "Pronto para revisar.", fields: [] }));
+    const handoff = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze, continue: handoff }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Tela preta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await waitFor(() => expect(handoff).toHaveBeenCalledOnce());
+    expect(handoff.mock.calls[0][0].description).toBe(suggestions[0].text);
+    expect(handoff.mock.calls[0][0].reply).toBeUndefined();
+    expect(document.querySelector('[data-triage="1"]')).toBeTruthy();
   });
 
   it("exibe pergunta singular, resposta editável e não repete análise sem resposta", async () => {

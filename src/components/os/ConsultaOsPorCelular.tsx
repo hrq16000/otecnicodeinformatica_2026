@@ -20,15 +20,10 @@ import { track, trackWaClick } from "@/lib/funnelAnalytics";
 import { baixarPdfOs } from "@/lib/osPdf";
 import { useOsLiveUpdates } from "@/hooks/useOsLiveUpdates";
 import { whatsappLink } from "@/lib/siteConfig";
+import { normalizeOsHistory, osHistoryProgress, type OsHistoryStep } from "@/lib/os/osHistory";
 
 
-export interface OsEtapaRemota {
-  titulo: string;
-  status?: "concluida" | "andamento" | "pendente";
-  em?: string;
-  prazo?: string;
-  nota?: string;
-}
+export type OsEtapaRemota = OsHistoryStep;
 
 export interface OrdemRemota {
   protocolo: string;
@@ -64,20 +59,12 @@ const isValidPhone = (raw: string) => {
 const fmtDate = (iso?: string | null) =>
   iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
 
-/** Progresso 0–100 a partir das etapas concluídas. */
-const progresso = (etapas: OsEtapaRemota[]) => {
-  if (!etapas.length) return 0;
-  const done = etapas.filter((e) => e.status === "concluida").length;
-  const running = etapas.some((e) => e.status === "andamento") ? 0.5 : 0;
-  return Math.round(((done + running) / etapas.length) * 100);
-};
-
 /** SLA: dias corridos até a previsão (negativo = atrasado). */
 const slaInfo = (previsao?: string | null) => {
   if (!previsao) return null;
   const diff = new Date(previsao).getTime() - Date.now();
   const dias = Math.ceil(diff / 86_400_000);
-  if (diff < 0) return { tone: "atrasado" as const, label: "Prazo estimado excedido — atendimento já notificado" };
+  if (diff < 0) return { tone: "atrasado" as const, label: "Prazo estimado excedido — confirme com o atendimento" };
   if (dias <= 1) return { tone: "atencao" as const, label: "Perto do prazo — conclusão prevista em até 1 dia" };
   return { tone: "ok" as const, label: `Dentro do prazo — previsão em ${dias} dias` };
 };
@@ -98,16 +85,54 @@ export const ConsultaOsPorCelular = () => {
   const [erroCodigo, setErroCodigo] = useState<string | null>(null);
   const ultimoTelefone = useRef<string | null>(null);
   const sessionToken = useRef<string | null>(null);
+  const consentRef = useRef(false);
+  const contextGeneration = useRef(0);
+  const readGeneration = useRef(0);
+  const verificationBusy = useRef(false);
+
+  // Revoke the local context synchronously, before pending promises or SSE callbacks settle.
+  const resetLookup = useCallback(() => {
+    ++contextGeneration.current;
+    ++readGeneration.current;
+    ultimoTelefone.current = null;
+    sessionToken.current = null;
+    verificationBusy.current = false;
+    setOrdens(null);
+    setCarregando(false);
+    setErro(null);
+    setAtualizadoEm(null);
+    setStreamToken(null);
+    setVerificado(false);
+    setCodigoPedido(false);
+    setCodigo("");
+    setVerificando(false);
+    setErroCodigo(null);
+  }, []);
+
+  useEffect(() => () => {
+    ++contextGeneration.current;
+    ++readGeneration.current;
+    ultimoTelefone.current = null;
+    sessionToken.current = null;
+    verificationBusy.current = false;
+  }, []);
 
   const consultar = useCallback(async (valor: string, silencioso = false) => {
+    if (!consentRef.current) return false;
+    const generation = contextGeneration.current;
+    const read = ++readGeneration.current;
+    const current = () => consentRef.current && contextGeneration.current === generation && readGeneration.current === read;
     if (!isValidPhone(valor)) {
       setErro("Informe o celular com DDD no formato (41) 99999-9999.");
       setOrdens(null);
-      return;
+      setCarregando(false);
+      return false;
     }
     if (!silencioso) setCarregando(true);
     setErro(null);
-    const timeout = setTimeout(() => setErro("A consulta está demorando mais que o normal."), 8000);
+    const timeout = setTimeout(() => {
+      if (current()) setErro("A consulta está demorando mais que o normal.");
+    }, 8000);
     try {
       const { data, error } = await supabase.functions.invoke("os-consulta", {
         body: {
@@ -116,7 +141,7 @@ export const ConsultaOsPorCelular = () => {
           path: typeof window !== "undefined" ? window.location.pathname : null,
         },
       });
-      clearTimeout(timeout);
+      if (!current()) return false;
       if (error) {
         const detalhe = "context" in error ? await (error as any).context?.text?.() : "";
         let msg = "Não conseguimos consultar agora. Fale com o atendimento pelo WhatsApp.";
@@ -124,47 +149,63 @@ export const ConsultaOsPorCelular = () => {
           const parsed = JSON.parse(detalhe || "{}");
           if (parsed?.message) msg = parsed.message;
         } catch { /* mantém mensagem padrão */ }
+        if (!current()) return false;
         setErro(msg);
         setOrdens(null);
-        return;
+        setStreamToken(null);
+        setVerificado(false);
+        return false;
       }
-      const lista = (data?.ordens ?? []) as OrdemRemota[];
+      if (!data || typeof data.verificado !== "boolean" || !Array.isArray(data.ordens)) throw new Error("invalid_lookup");
+      const lista = ((data.verificado ? data.ordens : []) as OrdemRemota[]).map(os => ({ ...os, etapas: normalizeOsHistory(os.etapas), fotos: Array.isArray(os.fotos) ? os.fotos : [] }));
+      setErro(null);
       setOrdens(lista);
       setVerificado(Boolean(data?.verificado));
-      setStreamToken((data?.streamToken as string) ?? null);
+      setStreamToken(data.verificado && typeof data.streamToken === "string" ? data.streamToken : null);
       setAtualizadoEm(new Date().toISOString());
       ultimoTelefone.current = valor;
       if (!silencioso) {
         track("os_lookup_phone", { encontrou: lista.length > 0, quantidade: lista.length });
         if (lista.length > 0) window.__lovableEvents?.track?.("project.order_status_consulted", { method: "remote" });
       }
+      return Boolean(data?.verificado);
     } catch {
-      clearTimeout(timeout);
-      setErro("Serviço temporariamente indisponível. Continue pelo WhatsApp que confirmamos sua etapa.");
-      setOrdens(null);
+      if (current()) {
+        setErro("Serviço temporariamente indisponível. Continue pelo WhatsApp que confirmamos sua etapa.");
+        setOrdens(null);
+        setStreamToken(null);
+        setVerificado(false);
+      }
+      return false;
     } finally {
-      setCarregando(false);
+      clearTimeout(timeout);
+      if (current()) setCarregando(false);
     }
   }, []);
 
   /** Atualização em tempo quase real (SSE) com fallback automático para polling. */
   const modoAtualizacao = useOsLiveUpdates({
     streamToken,
-    ativo: Boolean(ordens?.length),
+    ativo: consentimento && verificado && Boolean(ordens?.length),
     onUpdate: () => {
-      if (ultimoTelefone.current) consultar(ultimoTelefone.current, true);
+      if (consentRef.current && ultimoTelefone.current && !verificationBusy.current) void consultar(ultimoTelefone.current, true);
     },
   });
 
   /** Passo 1 da confirmação: pedir o código enviado pelo WhatsApp do atendimento. */
   const pedirCodigo = useCallback(async () => {
-    if (!ultimoTelefone.current) return;
+    if (!consentRef.current || !ultimoTelefone.current || verificationBusy.current) return;
+    const generation = contextGeneration.current;
+    const target = ultimoTelefone.current;
+    const current = () => consentRef.current && contextGeneration.current === generation && ultimoTelefone.current === target;
+    verificationBusy.current = true;
     setErroCodigo(null);
     setVerificando(true);
     try {
       const { data, error } = await supabase.functions.invoke("os-codigo", {
-        body: { action: "request", telefone: ultimoTelefone.current.replace(/\D/g, "") },
+        body: { action: "request", telefone: target.replace(/\D/g, "") },
       });
+      if (!current()) return;
       if (error) {
         const detalhe = "context" in error ? await (error as any).context?.text?.() : "";
         let msg = "Não foi possível gerar o código agora. Peça pelo WhatsApp.";
@@ -172,36 +213,47 @@ export const ConsultaOsPorCelular = () => {
           const parsed = JSON.parse(detalhe || "{}");
           if (parsed?.message) msg = parsed.message;
         } catch { /* mantém mensagem padrão */ }
-        setErroCodigo(msg);
+        if (current()) setErroCodigo(msg);
         return;
       }
       if (data?.ok) {
         setCodigoPedido(true);
         track("os_codigo_solicitado", { origem: "status_os" });
+      } else {
+        setErroCodigo("Não foi possível gerar o código agora. Peça pelo WhatsApp.");
       }
     } catch {
-      setErroCodigo("Serviço indisponível. Solicite o código pelo WhatsApp.");
+      if (current()) setErroCodigo("Serviço indisponível. Solicite o código pelo WhatsApp.");
     } finally {
-      setVerificando(false);
+      if (current()) {
+        verificationBusy.current = false;
+        setVerificando(false);
+      }
     }
   }, []);
 
   /** Passo 2: validar o código e liberar fotos e sintomas por 30 minutos. */
   const confirmarCodigo = useCallback(async () => {
+    if (!consentRef.current || verificationBusy.current) return;
     if (!ultimoTelefone.current || codigo.replace(/\D/g, "").length !== 6) {
       setErroCodigo("Digite os 6 dígitos do código recebido.");
       return;
     }
+    const generation = contextGeneration.current;
+    const target = ultimoTelefone.current;
+    const current = () => consentRef.current && contextGeneration.current === generation && ultimoTelefone.current === target;
+    verificationBusy.current = true;
     setErroCodigo(null);
     setVerificando(true);
     try {
       const { data, error } = await supabase.functions.invoke("os-codigo", {
         body: {
           action: "verify",
-          telefone: ultimoTelefone.current.replace(/\D/g, ""),
+          telefone: target.replace(/\D/g, ""),
           codigo: codigo.replace(/\D/g, ""),
         },
       });
+      if (!current()) return;
       if (error) {
         const detalhe = "context" in error ? await (error as any).context?.text?.() : "";
         let msg = "Código inválido ou expirado. Peça um novo.";
@@ -209,7 +261,7 @@ export const ConsultaOsPorCelular = () => {
           const parsed = JSON.parse(detalhe || "{}");
           if (parsed?.message) msg = parsed.message;
         } catch { /* mantém mensagem padrão */ }
-        setErroCodigo(msg);
+        if (current()) setErroCodigo(msg);
         return;
       }
       if (data?.sessionToken) {
@@ -217,16 +269,26 @@ export const ConsultaOsPorCelular = () => {
         setCodigo("");
         setCodigoPedido(false);
         track("os_codigo_confirmado", { origem: "status_os" });
-        await consultar(ultimoTelefone.current, true);
-        toast({
-          title: "Consulta confirmada",
-          description: "Fotos e sintomas liberados por 30 minutos.",
-        });
+        const confirmed = await consultar(target, true);
+        if (!current()) return;
+        if (confirmed) {
+          toast({
+            title: "Consulta confirmada",
+            description: "Fotos e sintomas liberados por 30 minutos.",
+          });
+        } else {
+          setErroCodigo("Não foi possível confirmar a leitura dos dados. Tente novamente.");
+        }
+      } else {
+        setErroCodigo("Código não confirmado. Tente novamente.");
       }
     } catch {
-      setErroCodigo("Não conseguimos validar agora. Tente novamente em instantes.");
+      if (current()) setErroCodigo("Não conseguimos validar agora. Tente novamente em instantes.");
     } finally {
-      setVerificando(false);
+      if (current()) {
+        verificationBusy.current = false;
+        setVerificando(false);
+      }
     }
   }, [codigo, consultar]);
 
@@ -248,7 +310,7 @@ export const ConsultaOsPorCelular = () => {
             Consultar pelo meu celular
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Digite o celular cadastrado no atendimento. Mostramos as ordens vinculadas com sintomas
+            Digite o celular cadastrado no atendimento e confirme o código. Mostramos as ordens vinculadas com sintomas
             informados, fotos enviadas pelo portal, etapas concluídas e previsão de conclusão.
           </p>
         </div>
@@ -266,7 +328,7 @@ export const ConsultaOsPorCelular = () => {
             de segurança da consulta (data/hora e tentativa), nunca para envio de publicidade.
           </li>
           <li>
-            Ao continuar, são exibidos dados do atendimento: sintomas descritos, etapas com data/hora
+            Após a confirmação por código, são exibidos dados do atendimento: sintomas descritos, etapas com data/hora
             e fotos enviadas no portal, por meio de links temporários que expiram sozinhos.
           </li>
           <li>
@@ -287,9 +349,10 @@ export const ConsultaOsPorCelular = () => {
             checked={consentimento}
             onCheckedChange={(v) => {
               const ok = v === true;
+              consentRef.current = ok;
               setConsentimento(ok);
               if (ok) track("os_lookup_consent", { origem: "status_os" });
-              if (!ok) setOrdens(null);
+              else resetLookup();
             }}
             className="mt-0.5"
           />
@@ -308,7 +371,7 @@ export const ConsultaOsPorCelular = () => {
             setErro("Marque o consentimento de privacidade para consultar a sua ordem de serviço.");
             return;
           }
-          consultar(telefone);
+          if (!verificationBusy.current) void consultar(telefone);
         }}
       >
         <div className="flex-1">
@@ -319,11 +382,15 @@ export const ConsultaOsPorCelular = () => {
             autoComplete="tel-national"
             placeholder="(41) 99999-9999"
             value={telefone}
-            onChange={(e) => setTelefone(maskPhone(e.target.value))}
+            onChange={(e) => {
+              const next = maskPhone(e.target.value);
+              if (next !== telefone) resetLookup();
+              setTelefone(next);
+            }}
             className="mt-1"
           />
         </div>
-        <Button type="submit" disabled={carregando || !consentimento} className="sm:w-auto">
+        <Button type="submit" disabled={carregando || verificando || !consentimento} className="sm:w-auto">
           {carregando ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
           {carregando ? "Consultando..." : "Consultar minhas OS"}
         </Button>
@@ -354,32 +421,32 @@ export const ConsultaOsPorCelular = () => {
         </div>
       ) : null}
 
-      {ordens && ordens.length === 0 && !erro ? (
+      {ordens && verificado && ordens.length === 0 && !erro ? (
         <div className="mt-4 rounded-xl border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
           Nenhuma ordem localizada para esse celular. Confira se digitou o mesmo número usado no
           atendimento — se estiver correto, envie o número da OS pelo WhatsApp que confirmamos a etapa.
         </div>
       ) : null}
 
-      {ordens?.length ? (
+      {ordens !== null && (ordens.length > 0 || !verificado) ? (
         <div className="mt-5 space-y-5">
-          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+          {verificado && <p className="flex items-center gap-2 text-xs text-muted-foreground">
             <RefreshCw className="h-3.5 w-3.5" aria-hidden />
             {modoAtualizacao === "sse"
               ? "Atualização em tempo real ativa"
               : "Atualização automática a cada 45s"}{" "}
             · última leitura {fmtDate(atualizadoEm)}
-          </p>
+          </p>}
 
           {/* Confirmação por código: libera fotos da triagem e sintomas. */}
           {!verificado ? (
             <div className="rounded-xl border border-border bg-muted/40 p-4">
               <p className="flex items-start gap-2 text-sm font-semibold text-foreground">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                Confirme para ver fotos e sintomas
+                Confirme para consultar suas ordens
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Por segurança, a descrição dos sintomas e as fotos da triagem só aparecem depois da
+                Por segurança, as ordens e os dados do atendimento só aparecem depois da
                 confirmação de um código de 6 dígitos enviado no WhatsApp do atendimento. O código
                 expira em 10 minutos.
               </p>
@@ -441,7 +508,7 @@ export const ConsultaOsPorCelular = () => {
           ) : null}
 
           {ordens.map((os) => {
-            const pct = progresso(os.etapas);
+            const pct = osHistoryProgress(os.etapas);
             const sla = slaInfo(os.previsao_conclusao);
             return (
               <article key={os.protocolo} className="rounded-xl border border-border bg-background p-4 sm:p-5">
@@ -452,7 +519,7 @@ export const ConsultaOsPorCelular = () => {
                   </span>
                 </header>
 
-                <div className="mt-3">
+                {pct === null ? <p className="mt-3 text-xs text-muted-foreground">Progresso percentual não registrado. Confira a etapa atual e o histórico.</p> : <div className="mt-3">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>Progresso do atendimento</span>
                     <span>{pct}%</span>
@@ -467,7 +534,7 @@ export const ConsultaOsPorCelular = () => {
                   >
                     <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
                   </div>
-                </div>
+                </div>}
 
                 {sla ? (
                   <p
@@ -557,7 +624,7 @@ export const ConsultaOsPorCelular = () => {
                         />
                         <p className="font-medium text-foreground">{etapa.titulo}</p>
                         <p className="text-xs text-muted-foreground">
-                          {etapa.em ? fmtDate(etapa.em) : etapa.prazo ? `Prazo: ${etapa.prazo}` : "Aguardando"}
+                          {etapa.em ? fmtDate(etapa.em) : etapa.prazo ? `Prazo: ${etapa.prazo}` : etapa.status === "registrada" ? "Data não informada" : "Aguardando"}
                           {etapa.nota ? ` · ${etapa.nota}` : ""}
                         </p>
                       </li>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { profitBy, type ProfitRow } from "@/lib/os/orderProfit";
+import { orderMargin, profitBy, type ProfitRow } from "@/lib/os/orderProfit";
 
 const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const pct = (n: number | null) => (n === null ? "—" : `${(n * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`);
@@ -8,11 +8,11 @@ const pct = (n: number | null) => (n === null ? "—" : `${(n * 100).toLocaleStr
 export function OrderProfitPanel({ rows }: { rows: ProfitRow[] }) {
   const [dim, setDim] = useState<"sintoma" | "bairro">("sintoma");
   const groups = useMemo(() => profitBy(rows, dim), [rows, dim]);
-  const semCusto = rows.filter(r => r.valor_cobrado === null || r.custo_real === null).length;
+  const semCusto = rows.filter(r => orderMargin(r.valor_cobrado, r.custo_real) === null).length;
   return (
     <section className="mt-5" aria-label="Custo e lucro">
       <h2 className="text-lg font-semibold">Custo médio e lucro real</h2>
-      <p className="text-sm text-muted-foreground">Só entram ordens com valor cobrado e custo real preenchidos. {semCusto} ordem(ns) do período ainda sem esses valores.</p>
+      <p className="text-sm text-muted-foreground">Só entram ordens com valor cobrado e custo real preenchidos. {semCusto} ordem(ns) da lista carregada ainda sem valores financeiros válidos.</p>
       <div className="mt-2 flex gap-2">
         <Button size="sm" variant={dim === "sintoma" ? "default" : "outline"} onClick={() => setDim("sintoma")}>Por sintoma</Button>
         <Button size="sm" variant={dim === "bairro" ? "default" : "outline"} onClick={() => setDim("bairro")}>Por bairro</Button>

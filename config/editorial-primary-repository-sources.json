@@ -1,0 +1,131 @@
+{
+  "description": "Arquivos de documentação primária consultados no repositório oficial, com origem e hash de blob. Não é autorização geral para URLs GitHub.",
+  "sources": [
+    {
+      "id": "r3-cronie-crontab",
+      "url": "https://github.com/cronie-crond/cronie/blob/cronie-1.7.2/man/crontab.5",
+      "blobSha": "341c119b0de7409680bb984f6c1fb80f70f2cf2d",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-netplan-yaml",
+      "url": "https://github.com/canonical/netplan/blob/0.107/doc/netplan-yaml.md",
+      "blobSha": "11e7c41424dd678d5403448f9a45d8546345fdfa",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-netplan-try",
+      "url": "https://github.com/canonical/netplan/blob/0.107/doc/netplan-try.md",
+      "blobSha": "08755e9daaca364dc398c173c388a88b2ebf9092",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-systemctl",
+      "url": "https://github.com/systemd/systemd/blob/v257/man/systemctl.xml",
+      "blobSha": "fe15bd372276644404f40592bc85e9eac86279bd",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-systemd-service",
+      "url": "https://github.com/systemd/systemd/blob/v257/man/systemd.service.xml",
+      "blobSha": "2bb7d05189ae233d34e9a38b717d54ca2c266f07",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-journalctl",
+      "url": "https://github.com/systemd/systemd/blob/v257/man/journalctl.xml",
+      "blobSha": "0cc2b72acc5149a5f7b9034ffb47565936df8715",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-prometheus-config",
+      "url": "https://github.com/prometheus/prometheus/blob/v3.2.1/docs/configuration/configuration.md",
+      "blobSha": "10fb8f92699c45a8879681fe678ba6c10e650a54",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-postgres-start",
+      "url": "https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/start.sgml",
+      "blobSha": "f4ae1d0fcf781df6c68816b9f19565432f69fce7",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-postgres-runtime",
+      "url": "https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/runtime.sgml",
+      "blobSha": "0af7c816852b35f7386c925964532e105a2823f9",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-postgres-auth",
+      "url": "https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/client-auth.sgml",
+      "blobSha": "3e5514fd436ad54c041c344a26f84de1627f4248",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-postgres-roles",
+      "url": "https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/user-manag.sgml",
+      "blobSha": "07a16247d76f15c2c11a4024365098b3343a6999",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-postgres-backup",
+      "url": "https://github.com/postgres/postgres/blob/REL_17_STABLE/doc/src/sgml/backup.sgml",
+      "blobSha": "daedbef18d80267a619763d08cf989db001b72f6",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-docker-ubuntu",
+      "url": "https://github.com/docker/docs/blob/main/content/manuals/engine/install/ubuntu.md",
+      "blobSha": "bbc0cd5573f75427344b9ac01fdb06b7578cd43a",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-docker-volumes",
+      "url": "https://github.com/docker/docs/blob/main/content/manuals/engine/storage/volumes.md",
+      "blobSha": "6d492edf3572c4af93d8a7558056f0fec367e613",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-docker-firewall",
+      "url": "https://github.com/docker/docs/blob/main/content/manuals/engine/network/packet-filtering-firewalls.md",
+      "blobSha": "dc2aabb9e98281b6c32f660476dc014b8df36f01",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r3-docker-compose-env",
+      "url": "https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/environment-variables/set-environment-variables.md",
+      "blobSha": "5adf50484e033173b496e9c120d2595042307229",
+      "consultedAt": "2026-12-04"
+    },
+    {
+      "id": "r4-ms-disk-init",
+      "url": "https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/storage/disk-management/initialize-new-disks.md",
+      "blobSha": "d938d03581765b02152df7dcbb14c3e9876dede0",
+      "consultedAt": "2026-12-05"
+    },
+    {
+      "id": "r4-ms-drive-letter",
+      "url": "https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/storage/disk-management/change-a-drive-letter.md",
+      "blobSha": "4ae0297c8b2c15a5d30fa8207436c14cf38d79fe",
+      "consultedAt": "2026-12-05"
+    },
+    {
+      "id": "r4-linux-hwmon",
+      "url": "https://github.com/torvalds/linux/blob/master/Documentation/hwmon/sysfs-interface.rst",
+      "blobSha": "c5ac4d3665dc434eca66f72c37de7802ecff9c42",
+      "consultedAt": "2026-12-05"
+    },
+    {
+      "id": "r4-linux-thermal",
+      "url": "https://github.com/torvalds/linux/blob/master/Documentation/driver-api/thermal/sysfs-api.rst",
+      "blobSha": "f73de211bdced452b578fb77fb8707b8e59c9180",
+      "consultedAt": "2026-12-05"
+    },
+    {
+      "id": "r8-f5-automatizar-tarefas-com-ia-n8n-make-1",
+      "url": "https://github.com/n8n-io/n8n-docs/blob/main/docs/get-started/choose-how-to-use-n8n.md",
+      "blobSha": "4257881744a96f4e0cf7d7040dc33d5ff370b2f8",
+      "consultedAt": "2026-12-05"
+    }
+  ]
+}

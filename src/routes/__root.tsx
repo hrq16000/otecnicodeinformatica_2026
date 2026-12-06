@@ -14,6 +14,13 @@ import appCss from "../styles.css?url";
 // A query CSS ?url&no-inline é reprocessada como CSS pelo Tailwind no preview.
 // ?url mantém o asset CSS emitido e o link SSR, sem o transform inválido.
 import cinematicCss from "../components/cinematic/cinematic.css?url";
+// Route-owned presentation must be in the initial SSR stylesheet manifest.
+// These opt-in selectors are also imported by lazy consumers; Vite shares them
+// with the root chunk so hydration cannot introduce a second geometry.
+import "@/components/editorial/f5-editorial.css";
+import "@/components/commercial/commercial-layouts.css";
+import "@/features/motion-f3/commercial-editorial.css";
+import "@/features/service-catalog/css/catalog-faq.css";
 import { OS_PREHYDRATION_SCRIPT } from "@/lib/os/osPrehydration";
 
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
@@ -56,9 +63,26 @@ import { runClientInit } from "@/lib/clientInit";
 const WA_PREHYDRATION_SCRIPT = `
 window.__waFunnelQueue = window.__waFunnelQueue || [];
 document.addEventListener('click', function (e) {
-  if (document.documentElement.dataset.hydrated === '1') return;
   var t = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
   if (!t) return;
+  var hydrated = document.documentElement.dataset.hydrated === '1';
+  var editorialWaiting = t.hasAttribute('data-wa-editorial-ready') &&
+    (!hydrated || t.getAttribute('data-wa-editorial-ready') !== '1' || !window.__waFunnelIntentReady);
+  if (hydrated && !editorialWaiting) return;
+  // O shell pode estar hidratado enquanto a rota editorial ainda não está.
+  // Captura a intenção uma única vez; se a ponte já montou, use o mesmo evento
+  // canônico. Senão, o buffer será drenado pela própria ponte.
+  if (editorialWaiting) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (window.__waFunnelIntentReady) {
+      window.dispatchEvent(new CustomEvent('wa-funnel:open', { detail: {
+        location: t.getAttribute('data-cta-location') || 'cta',
+        message: t.getAttribute('data-wa-message') || undefined
+      } }));
+      return;
+    }
+  }
   // O float tem link HTML independente para /contato. Com JS a intenção
   // pré-hidratação é consumida pelo mesmo modal, sem navegar.
   if (t.getAttribute('data-testid') === 'whatsapp-float') {
@@ -265,7 +289,11 @@ function RootComponent() {
           {!privateSurface && !runtimeFailed && (
             <>
               <WhatsAppFunnelOnDemand />
-              <WhatsAppFloat publicPath={publicPath} recovering={recovering} />
+              {/* O funil inline já tem conversão própria; o float cobre o botão
+                  Continuar em telas intermediárias. Preserve-o na recuperação. */}
+              {(publicPath !== "/atendimento" || recovering) && (
+                <WhatsAppFloat publicPath={publicPath} recovering={recovering} />
+              )}
               <a hidden data-f4-runtime-fallback href="/contato"
                 className="wa-float-offset fixed right-4 z-[95] rounded-lg bg-background p-4 text-foreground shadow-lg">
                 Triagem indisponível. Acessar a página de atendimento.

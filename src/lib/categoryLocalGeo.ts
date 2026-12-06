@@ -1,3 +1,4 @@
+import { commercialConfig } from "@/lib/config/commercial";
 /**
  * Espelho TS de scripts/lib/category-local.mjs (bloco de cobertura geográfica,
  * capa fotográfica real e schema local). Mantém o React 1:1 com o HTML
@@ -106,18 +107,9 @@ export function localBusinessNode(cat: CategoryData, local: LocalData, site = SI
       ...bairros.map((b) => ({ "@type": "Place", name: `${b.nome}, ${b.cidadeMae}` })),
     ],
     serviceArea: serviceAreaSchema(local),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "18:00",
-      },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "13:00" },
-    ],
     priceRange: `R$ ${PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")}+`,
     currenciesAccepted: "BRL",
-    paymentAccepted: "PIX, Cartão de Crédito, Cartão de Débito, Dinheiro, Transferência Bancária",
+    paymentAccepted: commercialConfig.paymentMethods.join(", "),
   };
 }
 

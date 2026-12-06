@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Remoção de Vírus em Pinhais | Técnico Especializado | O Técnico de Informática",
-  metaDescription: "Remoção de vírus e malware em Pinhais. Limpeza completa, antivírus profissional. Atendimento domiciliar. A partir de R$ 89,99.",
+  metaDescription: "Remoção de vírus e malware em Pinhais. Limpeza completa, antivírus profissional. Atendimento domiciliar. Consulte valor e disponibilidade.",
   
   servico: "Remoção de Vírus",
   servicoSlug: "remocao-virus",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Remoção de Vírus em Pinhais",
   subtitulo: "Computador infectado em Pinhais? Removemos vírus, malware e spyware com técnico especializado local.",
   
-  precoBase: "R$ 89,99",
-  precoDescricao: "Inclui diagnóstico, remoção completa e antivírus profissional.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Se seu computador em Pinhais está com vírus, lento ou apresentando comportamento estranho, 
     nossa equipe especializada resolve. Realizamos remoção completa de vírus, malware, trojans e 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Em quanto tempo conseguem atender em Pinhais?", 
-      resposta: "Sim! Para casos urgentes temos disponibilidade conforme a disponibilidade da agenda. Consulte via WhatsApp." 
+      resposta: "Sim! Para casos urgentes temos disponibilidade conforme a disponibilidade da agenda. Consulte via WhatsApp."
     },
     { 
       pergunta: "Pinhais tem taxa extra?", 
-      resposta: "Não! Pinhais é vizinha de Curitiba e não cobramos taxa adicional de deslocamento." 
+      resposta: "Não! Pinhais é vizinha de Curitiba e não cobramos taxa adicional de deslocamento."
     },
     { 
       pergunta: "Removem vírus de celular também?", 
-      resposta: "Nosso foco é computadores e notebooks, mas podemos orientar sobre segurança em dispositivos móveis." 
+      resposta: "Nosso foco é computadores e notebooks, mas podemos orientar sobre segurança em dispositivos móveis."
     },
     { 
       pergunta: "Quanto tempo leva a remoção?", 
-      resposta: "Em média 2 a 3 horas. Casos mais complexos podem levar mais tempo." 
+      resposta: "Em média 2 a 3 horas. Casos mais complexos podem levar mais tempo."
     },
   ],
   

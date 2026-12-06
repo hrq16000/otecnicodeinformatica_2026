@@ -3,7 +3,6 @@
  * no funil. Regra do projeto: se não houver confiança, não exibe nada.
  * Nunca bloqueia o envio; é conveniência, não obrigação.
  */
-import { setGeoFromUser } from "@/lib/geoContext";
 
 export interface CepResult {
   cep: string;
@@ -43,26 +42,23 @@ export async function lookupCep(input: string): Promise<CepResult | null> {
       uf?: string;
       logradouro?: string;
     };
-    if (data?.erro || !data?.localidade) {
+    if (data?.erro === true || data?.erro === "true") {
       cache.set(cep, null);
       return null;
     }
+    // Reject malformed provider payloads instead of populating invalid locality.
+    if (typeof data?.localidade !== "string" || !data.localidade.trim() ||
+      typeof data.uf !== "string" || !/^[A-Z]{2}$/.test(data.uf)) return null;
+    const optionalText = (value: unknown) => typeof value === "string" && value.trim() ? value.trim().slice(0, 120) : undefined;
     const out: CepResult = {
       cep: formatCep(cep),
-      city: data.localidade,
-      neighborhood: data.bairro || undefined,
+      city: data.localidade.trim().slice(0, 120),
+      neighborhood: optionalText(data.bairro),
       region: data.uf || undefined,
-      street: data.logradouro || undefined,
+      street: optionalText(data.logradouro),
     };
     cache.set(cep, out);
-    // Persiste no contexto geográfico: a mensagem do WhatsApp passa a sair
-    // com o local correto mesmo se o visitante navegar para outra página.
-    setGeoFromUser({
-      city: out.city,
-      neighborhood: out.neighborhood,
-      region: out.region,
-      source: "cep",
-    });
+    // Lookup is side-effect-free. The caller commits only the latest request.
     return out;
   } catch {
     return null;

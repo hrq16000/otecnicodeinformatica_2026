@@ -6,77 +6,33 @@
  * - Só aplica valores que EXISTEM na configuração da triagem (validação real).
  * - Nunca sobrescreve resposta já dada pelo usuário.
  */
-import { EQUIPMENTS, type EquipmentId } from "@/lib/funnel/triageConfig";
-import { siteConfig } from "@/lib/siteConfig";
+import { EQUIPMENTS } from "@/lib/funnel/triageConfig";
+import { safeFunnelOrigin } from "./funnelOrigin";
+export { safeFunnelOrigin } from "./funnelOrigin";
 
-export type TriagePreset = {
-  equipment?: EquipmentId;
-  symptom?: string;
-  /** Rótulo curto da regra que casou — usado só em telemetria. */
-  source: string;
-};
+import { resolveTriagePresetHint, type TriagePreset } from "./funnel/routePresetHint";
+import { BUSINESS_FIELDS } from "@/lib/funnel/triageConfig";
+export type { TriagePreset } from "./funnel/routePresetHint";
 
-type Rule = { test: RegExp; equipment?: EquipmentId; symptom?: string; source: string };
-
-/** Da rota mais específica para a mais genérica. */
-const RULES: Rule[] = [
-  { test: /^\/servicos\/conserto-tv/, equipment: "tv", source: "servico_tv" },
-  { test: /^\/servicos\/conserto-monitor/, equipment: "pc", symptom: "tela-teclado-bateria", source: "servico_monitor" },
-  { test: /^\/servicos\/conserto-placa/, equipment: "pc", symptom: "nao-liga-placa", source: "servico_placa" },
-  { test: /^\/servicos\/pc-gamer/, equipment: "pc", symptom: "trocar-componente", source: "servico_pc_gamer" },
-  { test: /^\/servicos\/montagem-de-pc/, equipment: "pc", symptom: "trocar-componente", source: "servico_montagem" },
-  { test: /^\/servicos\/(suporte-tecnico-empresarial|manutencao-preventiva-empresas|backup-para-empresas|suporte-home-office)/, equipment: "pc", source: "servico_pj" },
-  { test: /^\/problemas\/notebook-nao-liga/, equipment: "pc", symptom: "nao-liga-placa", source: "problema_nao_liga" },
-  { test: /^\/problemas\/computador-lento/, equipment: "pc", symptom: "virus-lentidao", source: "problema_lento" },
-  { test: /formatacao|formatar/, equipment: "pc", symptom: "windows-sistema", source: "formatacao" },
-  { test: /recuperacao-de-dados|recuperar-arquivos/, equipment: "pc", symptom: "recuperar-arquivos", source: "recuperacao" },
-  { test: /remocao-de-virus|virus/, equipment: "pc", symptom: "virus-lentidao", source: "virus" },
-  { test: /impressora/, equipment: "pc", symptom: "impressora-periferico", source: "impressora" },
-  { test: /celular|smartphone|tablet/, equipment: "celular", source: "celular" },
-  { test: /videogame|playstation|xbox/, equipment: "videogame", source: "videogame" },
-  { test: /surface/, equipment: "surface", source: "surface" },
-  { test: /(^|\/)(conserto-de-tv|tv-smart|smart-tv)/, equipment: "tv", source: "tv" },
-  { test: /^\/(informatica|tecnico-informatica|arrumar-pc|empresa-de-ti)/, equipment: "pc", source: "cluster_informatica" },
-];
-
-/** Confere se o par equipamento/sintoma realmente existe na configuração. */
-function validate(preset: Rule): TriagePreset | null {
-  if (!preset.equipment) return null;
-  const eq = EQUIPMENTS.find((e) => e.id === preset.equipment);
-  if (!eq) return null;
-  const symptomOk =
-    !preset.symptom || (eq.symptomField.options ?? []).some((o) => o.value === preset.symptom);
-  return { equipment: eq.id as EquipmentId, symptom: symptomOk ? preset.symptom : undefined, source: preset.source };
-}
-
+/** Validate the public hint against the actual catalogue at interaction time. */
 export function resolveTriagePreset(pathname: string): TriagePreset | null {
-  const path = (pathname || "/").split(/[?#]/)[0].toLowerCase();
-  for (const rule of RULES) {
-    if (rule.test.test(path)) {
-      const ok = validate(rule);
-      if (ok) return ok;
-    }
-  }
-  return null;
+  const hint = resolveTriagePresetHint(pathname);
+  if (!hint) return null;
+  const eq = EQUIPMENTS.find(e => e.id === hint.equipment);
+  if (hint.equipment && !eq) return null;
+  const symptomOk = !hint.symptom || eq?.symptomField.options?.some(o => o.value === hint.symptom);
+  return {
+    ...hint,
+    ...(hint.symptom && !symptomOk ? { symptom: undefined } : {}),
+    ...(hint.namedDevice && (eq?.id !== "outro" || !eq.identityFields.some(f => f.id === "equip-nome")) ? { namedDevice: undefined } : {}),
+    ...(hint.businessIntent && !BUSINESS_FIELDS.intent.options?.some(o => o.value === hint.businessIntent) ? { businessIntent: undefined } : {}),
+    ...(hint.businessImpact && !BUSINESS_FIELDS.impact.options?.some(o => o.value === hint.businessImpact) ? { businessImpact: undefined } : {}),
+  };
 }
 
 /* ------------------------------------------------------------------ */
 /* Contexto do deep link — sobrevive a um reload da página             */
 /* ------------------------------------------------------------------ */
-
-/** Origin may contain private values on unknown/error routes. Only a canonical,
- * same-origin public pathname is propagated; never queries, hash or arbitrary slugs. */
-export function safeFunnelOrigin(): string | undefined {
-  if (typeof window === "undefined" || typeof document === "undefined") return;
-  if (window.location.pathname === "/") return "/";
-  const href = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
-  if (!href) return;
-  try {
-    const url = new URL(href, window.location.origin);
-    if ((url.origin === window.location.origin || url.origin === new URL(siteConfig.baseUrl).origin) && url.pathname === window.location.pathname &&
-        /^\/[a-z0-9/-]{1,180}$/.test(url.pathname) && !/\d{6,}/.test(url.pathname)) return url.pathname;
-  } catch { /* no canonical origin */ }
-}
 
 const CTX_KEY = "wa-funnel:deeplink-ctx";
 const CTX_TTL_MS = 30 * 60 * 1000;

@@ -22,7 +22,7 @@ Endereço, CEP e CNPJ **não** entram em nenhum campo público.
 | Áreas atendidas | Curitiba · São José dos Pinhais · Pinhais · Colombo · Araucária · Campo Largo · Almirante Tamandaré · Fazenda Rio Grande · Piraquara · Quatro Barras |
 | Categoria principal | Serviço de reparo de computadores |
 | Categorias secundárias | Serviço de reparo de eletrônicos · Serviço de reparo de televisores · Serviço de TI |
-| Telefone | +55 41 99708-6380 (WhatsApp) |
+| Telefone | +55 41 99745-2053 (WhatsApp) |
 | Site | https://[LEGACY_DOMAIN_REMOVED] |
 | Horário | Seg–Sex 08:00–18:00 · Sáb 09:00–13:00 · Dom fechado |
 | Atributos | Atendimento no local · Atendimento remoto · Retirada e entrega · Orçamento online |

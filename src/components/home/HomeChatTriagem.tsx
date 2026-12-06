@@ -7,7 +7,7 @@ import {
 } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { SERVICOS_IA } from "@/lib/diagnosticoIa.functions";
+import { SERVICOS_IA } from "@/lib/diagnosticoCatalog";
 import type {
   TriagemChatInput,
   TriagemChatOutput,

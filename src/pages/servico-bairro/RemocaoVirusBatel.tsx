@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Remoção de Vírus no Batel Curitiba | Limpeza Profissional | O Técnico de Informática",
-  metaDescription: "Remoção de vírus e malware no Batel, Curitiba. Limpeza completa, proteção avançada e antivírus profissional. Atendimento conforme a agenda. A partir de R$ 79,99.",
+  metaDescription: "Remoção de vírus e malware no Batel, Curitiba. Limpeza completa, proteção avançada e antivírus profissional. Atendimento conforme a agenda. Consulte valor e disponibilidade.",
   
   servico: "Remoção de Vírus",
   servicoSlug: "remocao-virus",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Remoção de Vírus no Batel",
   subtitulo: "Limpeza profissional de vírus, malware e ransomware. Proteção avançada para seu computador no Batel.",
   
-  precoBase: "R$ 79,99",
-  precoDescricao: "Inclui remoção completa e instalação de antivírus profissional.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Computador infectado no Batel? Propagandas aparecendo, lentidão extrema ou arquivos 
     criptografados? Nossa equipe de segurança digital atende o Batel com rapidez e eficiência. 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Meu computador foi atacado por ransomware, tem solução?", 
-      resposta: "Em muitos casos conseguimos descriptografar ou recuperar os arquivos. Fazemos avaliação gratuita da situação antes de qualquer procedimento." 
+      resposta: "Em muitos casos conseguimos descriptografar ou recuperar os arquivos. As condições de avaliação são informadas antes de qualquer procedimento autorizado."
     },
     { 
       pergunta: "Vocês atendem escritórios no Batel?", 
-      resposta: "Sim! Atendemos escritórios, clínicas e empresas com prioridade. Oferecemos também contratos de suporte com monitoramento contínuo." 
+      resposta: "Sim! Atendemos escritórios, clínicas e empresas com prioridade. Oferecemos também contratos de suporte com monitoramento contínuo."
     },
     { 
       pergunta: "Quanto tempo leva o serviço?", 
-      resposta: "Em média 1 a 3 horas dependendo da gravidade. Infecções simples são resolvidas em 1 hora." 
+      resposta: "Em média 1 a 3 horas dependendo da gravidade. Infecções simples são resolvidas em 1 hora."
     },
     { 
       pergunta: "O serviço pode ser feito remotamente?", 
-      resposta: "Para muitos casos de vírus e malware, sim! Fazemos remoção remota com acesso seguro ao seu computador." 
+      resposta: "Para muitos casos de vírus e malware, sim! Fazemos remoção remota com acesso seguro ao seu computador."
     },
   ],
   

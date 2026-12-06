@@ -1,0 +1,3 @@
+# Keep collector source bytes stable for reproducible portable artifacts.
+tools/oti-diagnostico360/* -text whitespace=cr-at-eol
+public/diagnostico360/v2/*.zip.sha256 text eol=lf

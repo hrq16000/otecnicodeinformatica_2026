@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { sanitizeTelemetry, BLOCKED_TELEMETRY_KEYS, track, trackFunnelBusinessProfile } from "./funnelAnalytics";
+import { sanitizeTelemetry, BLOCKED_TELEMETRY_KEYS, track, trackFunnelBusinessProfile, trackTriageFallbackTab } from "./funnelAnalytics";
 
 describe("telemetria da triagem — bloqueio de PII", () => {
   beforeEach(() => {
@@ -84,4 +84,19 @@ describe("telemetria da triagem — bloqueio de PII", () => {
       expect(BLOCKED_TELEMETRY_KEYS).toContain(k);
     }
   });
+});
+
+
+it("não transmite o caminho privado nem a query do fallback de recuperação", () => {
+  const previous = window.location.pathname;
+  try {
+    window.history.replaceState(null, "", "/privado/cliente-teste?email=teste%40example.invalid");
+    globalThis.gtag = vi.fn();
+    trackTriageFallbackTab({ motivo: "dialog_nao_montou", url: window.location.href });
+    const serialized = JSON.stringify(vi.mocked(globalThis.gtag).mock.calls);
+    expect(serialized).not.toMatch(/cliente-teste|example.invalid|email=/);
+    expect(serialized).toContain("/unknown");
+  } finally {
+    window.history.replaceState(null, "", previous);
+  }
 });

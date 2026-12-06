@@ -1,4 +1,5 @@
 import React from "react";
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import {
   Accordion,
   AccordionContent,
@@ -34,13 +35,10 @@ export const LocalFAQSection = ({ title, faqs }: LocalFAQSectionProps) => {
     })),
   };
 
+  useJsonLdSlot(SCHEMA_SLOTS.faq, faqSchema, SLOT_PRIORITY.component);
+
   return (
     <section className="py-12 md:py-16 bg-background relative overflow-hidden">
-      {/* Schema FAQPage (local) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <div className="absolute bottom-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl translate-y-1/2 translate-x-1/3 pointer-events-none" />
 
       <div className="container mx-auto relative z-10">

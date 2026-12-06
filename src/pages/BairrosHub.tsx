@@ -51,7 +51,7 @@ const BairrosHub = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageSEO
-        title={`${TITULO} — ${siteConfig.brandName}`}
+        title={TITULO}
         description={DESCRICAO}
         path={PATH}
         breadcrumbs={[

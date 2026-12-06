@@ -170,6 +170,7 @@ const SegurancaDosDados = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Segurança dos dados" }]} />
 
+      <main>
       <section className="bg-[hsl(var(--hero-bg))] text-white">
         <div className="container mx-auto max-w-4xl px-4 py-8 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark md:mb-3 md:text-sm">
@@ -194,7 +195,7 @@ const SegurancaDosDados = () => {
 
       <TrustStrip variant="compact" />
 
-      <main className="container mx-auto max-w-4xl px-4 py-12">
+      <div className="container mx-auto max-w-4xl px-4 py-12">
         <PageTableOfContents
           className="mb-10"
           items={[
@@ -472,6 +473,7 @@ const SegurancaDosDados = () => {
             </a>
           </Button>
         </section>
+      </div>
       </main>
 
       <InterlinkingBlock />

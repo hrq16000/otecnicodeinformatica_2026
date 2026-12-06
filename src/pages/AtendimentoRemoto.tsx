@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { PortalEntry } from "@/components/commercial/PortalEntry";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
@@ -179,7 +180,7 @@ const AtendimentoRemoto = () => {
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark md:text-sm">
               {cfg3u?.eyebrow ?? "Modalidade de atendimento"} · Curitiba e região
             </p>
-            <h1 className="mb-3 text-[1.6rem] font-bold leading-tight md:mb-4 md:text-4xl">
+            <h1 className="mb-3 text-[1.6rem] font-bold leading-tight [overflow-wrap:anywhere] md:mb-4 md:text-4xl">
               Atendimento remoto de informática em Curitiba
             </h1>
             <p className="mb-3 text-sm font-semibold opacity-95 md:text-base">
@@ -209,7 +210,7 @@ const AtendimentoRemoto = () => {
         <section className="bg-background py-8">
           <div className="container mx-auto max-w-4xl px-4">
             <div className="grid gap-5 lg:grid-cols-2">
-              <div className="rounded-xl border border-border bg-card p-5">
+              <div className="f5-editorial-card rounded-xl border border-border bg-card p-5">
                 <p className="mb-3 text-sm font-bold uppercase tracking-wide text-muted-foreground">
                   Resumo da modalidade
                 </p>
@@ -283,7 +284,7 @@ const AtendimentoRemoto = () => {
           <div className="container mx-auto">
             <div className="max-w-3xl mx-auto">
               <h2 className="mb-4 flex items-center gap-2 text-2xl md:text-3xl font-bold text-foreground">
-                <Lock className="h-6 w-6 text-accent" /> Sistemas de terceiros e limites da sessão
+                <Lock className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" /> Sistemas de terceiros e limites da sessão
               </h2>
               <p className="mb-3 text-muted-foreground leading-relaxed">
                 Durante a sessão podemos verificar o computador, o acesso local, a configuração, as permissões
@@ -305,14 +306,14 @@ const AtendimentoRemoto = () => {
         <section className="py-8 md:py-10 bg-background">
           <div className="container mx-auto">
             <div className="max-w-4xl mx-auto grid gap-5 md:grid-cols-3">
-              <div className="rounded-xl border border-border bg-card p-5">
+              <div className="f5-editorial-card rounded-xl border border-border bg-card p-5">
                 <h2 className="mb-2 text-lg font-bold text-foreground">Atendimento residencial</h2>
                 <p className="text-sm text-muted-foreground">
                   Computador da família com sistema travando, programas para instalar, e-mail desconfigurado ou dúvida
                   de uso: resolvido em sessão acompanhada, sem ninguém precisar sair de casa.
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-card p-5">
+              <div className="f5-editorial-card rounded-xl border border-border bg-card p-5">
                 <h2 className="mb-2 text-lg font-bold text-foreground">Atendimento empresarial</h2>
                 <p className="text-sm text-muted-foreground">
                   Usuários com problema pontual de sistema, e-mail ou programa. Demandas de estrutura, servidores e
@@ -323,7 +324,7 @@ const AtendimentoRemoto = () => {
                   .
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-card p-5">
+              <div className="f5-editorial-card rounded-xl border border-border bg-card p-5">
                 <h2 className="mb-2 text-lg font-bold text-foreground">Home office</h2>
                 <p className="text-sm text-muted-foreground">
                   Câmera, microfone, reuniões, e-mail e arquivos de trabalho. O contexto completo está em{" "}

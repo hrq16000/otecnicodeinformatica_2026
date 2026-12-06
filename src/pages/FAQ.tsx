@@ -1,3 +1,6 @@
+import { Link } from "@/lib/router-compat";
+import "@/components/editorial/f5-editorial.css";
+import { commercialConfig } from "@/lib/config/commercial";
 import { useEffect } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { PageSEO } from "@/components/PageSEO";
@@ -9,8 +12,6 @@ import { BlocoInteligencia } from "@/components/BlocoInteligencia";
 import { RealImageSection } from "@/components/RealImageSection";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
-import { FloatingParticles } from "@/components/FloatingParticles";
-import { AnimatedSection } from "@/components/AnimatedSection";
 import { trackPageView, trackFaqToggle } from "@/lib/analytics";
 import { HelpCircle } from "lucide-react";
 import {
@@ -34,11 +35,11 @@ const faqCategories = [
       },
       {
         question: "O atendimento começa pelo WhatsApp?",
-        answer: "Sim. Todo atendimento começa por uma triagem no WhatsApp, que organiza o caso antes do diagnóstico e da execução. Não há formulário longo nem cadastro."
+        answer: "A solicitação começa pela triagem contextual no site. Você revisa o resumo antes de continuar para o canal oficial; a modalidade e o valor são confirmados antes da execução."
       },
       {
         question: "O número de WhatsApp fica visível no site?",
-        answer: "Não. O contato acontece pelos botões de atendimento, que abrem a conversa diretamente e já identificam de qual página você veio."
+        answer: "Não. Os botões iniciam a triagem contextual, preservam a página de origem e permitem revisar as informações antes do WhatsApp."
       },
     ]
   },
@@ -47,7 +48,7 @@ const faqCategories = [
     questions: [
       {
         question: "Quando o atendimento é remoto?",
-        answer: "Quando o problema é de software: sistema, configuração, programas, e-mail, lentidão por configuração indevida. Problema físico não se resolve remotamente, e dizemos isso na triagem em vez de tentar."
+        answer: "Quando o problema de software é compatível com suporte remoto e o equipamento liga, inicia o sistema e mantém conexão estável. Problemas físicos exigem avaliação por outra modalidade."
       },
       {
         question: "Quando vale a visita técnica?",
@@ -55,11 +56,11 @@ const faqCategories = [
       },
       {
         question: "Quando o equipamento vai para bancada?",
-        answer: "Quando o reparo exige ferramenta, teste ou tempo que não cabem em uma visita — falha de placa, energia, tela, dobradiça ou diagnóstico mais profundo. Nesse caso existe a modalidade com coleta e entrega inclusas."
+        answer: "Quando o reparo exige ferramenta, teste ou tempo que não cabem em uma visita — falha de placa, energia, tela, dobradiça ou diagnóstico mais profundo. Nesse caso, consulte a modalidade de coleta e entrega, com condições e valor confirmados antes da autorização."
       },
       {
         question: "Quais regiões são atendidas?",
-        answer: "Curitiba e São José dos Pinhais como área principal, e os demais municípios da Região Metropolitana conforme a modalidade e a agenda. Casos de software podem ser atendidos remotamente."
+        answer: "A operação própria atende Curitiba e Região Metropolitana conforme modalidade, agenda e deslocamento. Em outras localidades do Brasil, o suporte remoto depende da compatibilidade e o presencial pode ser encaminhado a parceiros, mediante confirmação. O encaminhamento não implica presença física própria ou disponibilidade garantida em cada cidade."
       },
     ]
   },
@@ -93,7 +94,19 @@ const faqCategories = [
     questions: [
       {
         question: "Quanto custa o atendimento?",
-        answer: "A partir de R$ 99,99. Esse é um ponto de partida, não um preço fechado: modalidade, equipamento e complexidade mudam o total. Peças, componentes e licenças nunca estão inclusas."
+        answer: "Os valores iniciais, os limites de tempo e as condições por horário e modalidade estão na página de preços e políticas. Urgência, deslocamento, complexidade, peças, componentes e licenças podem alterar a proposta, sempre com aprovação prévia."
+      },
+      {
+        question: "Quais são as condições de suporte remoto?",
+        answer: commercialConfig.remoteSupport.billingRule,
+      },
+      {
+        question: "Quais são as condições de atendimento presencial?",
+        answer: commercialConfig.policies.visita,
+      },
+      {
+        question: "Como são definidos o preço de montagem de PC e a coleta?",
+        answer: `Montagem convencional simples a partir de ${commercialConfig.assembly.conventional.priceLabel}; montagem gamer a partir de ${commercialConfig.assembly.gamer.priceLabel}. ${commercialConfig.policies.coleta} ${commercialConfig.pricingDisclaimer}`,
       },
       {
         question: "O valor é informado antes da execução?",
@@ -154,30 +167,30 @@ const FAQ = () => {
       <Breadcrumbs items={[{ label: "FAQ" }]} />
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden">
+        <section className="f5-editorial-masthead relative overflow-hidden">
           <div className="absolute inset-0 premium-gradient" />
-          <FloatingParticles count={20} />
+
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px] animate-breathe" />
-            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px] animate-breathe" style={{ animationDelay: "2.5s" }} />
+            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px]" />
+            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px]" />
           </div>
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: '32px 32px' }} />
-          <div className="container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
-            <AnimatedSection animation="fade-up">
+          <div className="f5-editorial-masthead-inner container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24">
+            <div>
               <div className="max-w-3xl mx-auto text-center">
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm font-medium text-white/90 mb-6 border border-white/15 shimmer">
                   <HelpCircle className="h-4 w-4 text-accent" />
                   <span>Tire suas dúvidas</span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-5">
+                <h1 className="f5-editorial-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-5">
                   Perguntas frequentes: <span className="gradient-text-animated">o que perguntam antes de chamar</span>
                 </h1>
-                <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
+                <p className="f5-editorial-lead text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
                   Triagem, modalidades, valores, garantias e limites técnicos — sem rodeio
                 </p>
                 <div className="glow-separator max-w-[200px] mx-auto mt-6" />
               </div>
-            </AnimatedSection>
+            </div>
           </div>
           <div className="absolute bottom-0 left-0 right-0">
             <svg viewBox="0 0 1440 60" fill="none" className="w-full" preserveAspectRatio="none">
@@ -245,6 +258,10 @@ const FAQ = () => {
         </section>
 
         <CTASection intent="problem" subject="dúvida sobre atendimento, valores ou modalidade" />
+        <section className="container mx-auto max-w-4xl px-4 py-8">
+          <h2 className="text-xl font-semibold text-foreground">Informações relacionadas</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Para entender a modalidade indicada, consulte <Link to="/como-funciona" className="text-accent underline">as etapas de atendimento</Link>, <Link to="/seguranca-dos-dados" className="text-accent underline">os cuidados com seus dados</Link> e <Link to="/precos-e-politicas" className="text-accent underline">as condições antes da execução</Link>.</p>
+        </section>
       </main>
       <RealImageSection imageKey="diagnostico" caption="Diagnóstico técnico profissional com equipamentos especializados" />
       <BlocoInteligencia />

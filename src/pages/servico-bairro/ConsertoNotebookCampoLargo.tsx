@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Conserto de Notebook em Campo Largo",
   subtitulo: "Notebook com defeito? Consertamos todas as marcas com atendimento sem compromisso e busca em Campo Largo.",
   
-  precoBase: "R$ 149,99",
-  precoDescricao: "atendimento sem compromisso. Valor conforme o reparo necessário.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Precisa de conserto de notebook em Campo Largo? Nossa equipe técnica atende toda a cidade com 
     diagnóstico preciso e reparo de qualidade. Trabalhamos com Dell, HP, Lenovo, Acer, Asus, Samsung e 
@@ -29,7 +29,7 @@ const data: ServicoBairroData = {
     "Busca e entrega domiciliar",
     "Peças de qualidade",
     "Garantia de 90 dias",
-    "Diagnóstico em 24 horas",
+    "Prazo informado após avaliação",
   ],
   
   processoPasso: [
@@ -42,19 +42,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês buscam o notebook em Campo Largo?", 
-      resposta: "Sim! Buscamos e entregamos em todos os bairros de Campo Largo sem custo adicional." 
+      resposta: "Sim! Buscamos e entregamos em todos os bairros de Campo Largo sem custo adicional."
     },
     { 
       pergunta: "Consertam notebook gamer?", 
-      resposta: "Sim! Trabalhamos com notebooks gamers de todas as marcas, incluindo limpeza térmica e repaste." 
+      resposta: "Sim! Trabalhamos com notebooks gamers de todas as marcas, incluindo limpeza térmica e repaste."
     },
     { 
       pergunta: "Quanto tempo leva o conserto?", 
-      resposta: "Reparos simples conforme a disponibilidade da agenda. Placa-mãe: 3 a 5 dias úteis." 
+      resposta: "Reparos simples conforme a disponibilidade da agenda. Placa-mãe: 3 a 5 dias úteis."
     },
     { 
       pergunta: "Atendem no sábado?", 
-      resposta: "Sim! Atendemos de segunda a sábado. Agende pelo WhatsApp." 
+      resposta: "Sim! Atendemos de segunda a sábado. Agende pelo WhatsApp."
     },
   ],
   
@@ -67,7 +67,7 @@ const data: ServicoBairroData = {
     "Rua XV de Novembro",
   ],
   
-  tempoAtendimento: "Diagnóstico em até 24 horas",
+  tempoAtendimento: "Prazo informado após avaliação",
   
   servicosRelacionados: [
     { nome: "Formatação de Computador", slug: "formatacao-computador" },

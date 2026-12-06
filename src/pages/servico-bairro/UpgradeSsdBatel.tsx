@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Upgrade SSD e Memória no Batel Curitiba | Melhore seu PC | O Técnico de Informática",
-  metaDescription: "Upgrade de SSD e memória RAM no Batel, Curitiba. Seu computador até 10x mais rápido. Instalação profissional com garantia. A partir de R$ 149,99.",
+  metaDescription: "Upgrade de SSD e memória RAM no Batel, Curitiba. Seu computador até 10x mais rápido. Instalação profissional com garantia. Consulte valor e disponibilidade.",
   
   servico: "Upgrade SSD e Memória",
   servicoSlug: "upgrade-ssd-memoria",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Upgrade de SSD e Memória RAM no Batel",
   subtitulo: "Transforme seu computador com SSD e mais memória RAM. Até 10x mais velocidade com instalação profissional no Batel.",
   
-  precoBase: "R$ 149,99",
-  precoDescricao: "Serviço de instalação + clonagem do sistema. Peças com valores à parte.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Seu notebook ou desktop está lento no Batel? O upgrade para SSD é a solução mais eficaz para 
     transformar o desempenho do seu equipamento. Nossa equipe realiza a troca com clonagem completa 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Preciso reinstalar o Windows após o upgrade?", 
-      resposta: "Não! Fazemos a clonagem completa do seu sistema para o SSD. Tudo fica exatamente como estava, só que muito mais rápido." 
+      resposta: "Não! Fazemos a clonagem completa do seu sistema para o SSD. Tudo fica exatamente como estava, só que muito mais rápido."
     },
     { 
       pergunta: "Qual SSD vocês recomendam?", 
-      resposta: "Trabalhamos com marcas confiáveis como Kingston, Samsung e WD. Recomendamos o melhor custo-benefício para cada caso." 
+      resposta: "Trabalhamos com marcas confiáveis como Kingston, Samsung e WD. Recomendamos o melhor custo-benefício para cada caso."
     },
     { 
       pergunta: "Quanto de RAM meu notebook suporta?", 
-      resposta: "Verificamos o modelo exato do seu equipamento e informamos a capacidade máxima suportada antes de qualquer serviço." 
+      resposta: "Verificamos o modelo exato do seu equipamento e informamos a capacidade máxima suportada antes de qualquer serviço."
     },
     { 
       pergunta: "Vocês vendem as peças também?", 
-      resposta: "Sim! Fornecemos SSD e memória RAM com preços competitivos e garantia de fábrica inclusa." 
+      resposta: "Sim! Fornecemos SSD e memória RAM com preços competitivos e garantia de fábrica inclusa."
     },
   ],
   

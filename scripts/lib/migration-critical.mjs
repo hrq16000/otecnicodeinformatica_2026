@@ -7,11 +7,11 @@
 // categorias são preenchidas em ordem alfabética a partir da própria matriz,
 // então o conjunto só muda se a matriz mudar.
 import { readFileSync } from "node:fs";
-import { WHATSAPP_NUMBER } from "./site-env.mjs";
+import { WHATSAPP_NUMBER, RETIRED_WHATSAPP_NUMBER } from "./site-env.mjs";
 
 export const MAP_PATH = "redirects/tecnicocuritiba.map.json";
 export const OFFICIAL_WA = WHATSAPP_NUMBER;
-export const LEGACY_WA = OFFICIAL_WA === "5541997452053" ? "5541997086380" : "5541997452053";
+export const LEGACY_WA = RETIRED_WHATSAPP_NUMBER;
 
 export function loadMap(path = MAP_PATH) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -77,23 +77,36 @@ export function categoryOf(path) {
 
 // Detecta um número em qualquer formatação dentro de um texto arbitrário.
 export function containsNumber(text, number) {
-  const flat = String(text).replace(/&#\d+;/g, "").replace(/\D/g, "");
+  if (!number) return false;
+  const flat = String(text)
+    .replace(/&#\d+;/g, "")
+    .replace(/\D/g, "");
   return flat.includes(number) || flat.includes(number.slice(2));
 }
 
 // Superfícies onde o número legado pode aparecer.
 export function scanLegacySurfaces(html, number = LEGACY_WA) {
   const hits = [];
-  const push = (surface, sample) => hits.push({ surface, sample: sample.slice(0, 160) });
-  for (const m of html.matchAll(/(?:wa\.me|api\.whatsapp\.com\/send\?phone=)\/?(\d{10,15})/g))
+  const push = (surface, sample) =>
+    hits.push({ surface, sample: sample.slice(0, 160) });
+  for (const m of html.matchAll(
+    /(?:wa\.me|api\.whatsapp\.com\/send\?phone=)\/?(\d{10,15})/g,
+  ))
     if (containsNumber(m[1], number)) push("wa.me", m[0]);
   for (const m of html.matchAll(/tel:\+?([\d\s().-]{8,})/g))
     if (containsNumber(m[1], number)) push("tel:", m[0]);
-  for (const m of html.matchAll(/"(?:telephone|sameAs|contactPoint|identifier)"\s*:\s*("[^"]*"|\[[^\]]*\])/g))
+  for (const m of html.matchAll(
+    /"(?:telephone|sameAs|contactPoint|identifier)"\s*:\s*("[^"]*"|\[[^\]]*\])/g,
+  ))
     if (containsNumber(m[1], number)) push("json-ld", m[0]);
-  for (const m of html.matchAll(/(?:src|href|content|alt|aria-label|data-[\w-]+)="([^"]*)"/gi))
+  for (const m of html.matchAll(
+    /(?:src|href|content|alt|aria-label|data-[\w-]+)="([^"]*)"/gi,
+  ))
     if (containsNumber(m[1], number)) push("atributo/asset", m[0]);
-  const text = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ");
-  if (containsNumber(text, number)) push("texto visível", "ocorrência no texto renderizado");
+  const text = html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<[^>]+>/g, " ");
+  if (containsNumber(text, number))
+    push("texto visível", "ocorrência no texto renderizado");
   return hits;
 }

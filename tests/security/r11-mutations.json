@@ -1,0 +1,27 @@
+[
+  {
+    "sql": "GRANT SELECT (client_phone) ON public.reviews TO anon;",
+    "assertion": "r11-public.sql",
+    "expected": "R11_PRIVATE_REVIEW_ACL"
+  },
+  {
+    "sql": "ALTER TABLE public.reviews DISABLE ROW LEVEL SECURITY;",
+    "assertion": "r11-public.sql",
+    "expected": "R11_ANON_REVIEW_ROWS"
+  },
+  {
+    "sql": "GRANT EXECUTE ON FUNCTION public.admin_link_os_lead(text,uuid) TO authenticated;",
+    "assertion": "r11-privileges.sql",
+    "expected": "R11_RPC_ACL"
+  },
+  {
+    "sql": "GRANT SELECT ON public.og_validation_status TO anon;",
+    "assertion": "r11-public.sql",
+    "expected": "R11_OG_READ"
+  },
+  {
+    "sql": "ALTER TABLE public.os_messages DISABLE ROW LEVEL SECURITY;",
+    "assertion": "r11-public.sql",
+    "expected": "R11_NONADMIN_OS_PRIVATE"
+  }
+]

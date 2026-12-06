@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { EXPECTED_WHATSAPP_NUMBER } from "./site-env";
 
 /**
  * RODADA 8F — PRESERVAÇÃO DO FIRST TOUCH NO CLUSTER EDITORIAL
@@ -74,7 +75,7 @@ test.describe("First touch do cluster de formatação", () => {
 
     expect(hrefs.length, "a página de serviço precisa ter CTA de WhatsApp").toBeGreaterThan(0);
     for (const h of hrefs) {
-      expect(h).toContain("5541997086380");
+      expect(new URL(h).pathname).toBe(`/${EXPECTED_WHATSAPP_NUMBER}`);
       expect(h).toContain("text=");
     }
   });

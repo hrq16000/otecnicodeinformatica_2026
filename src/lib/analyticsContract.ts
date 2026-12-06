@@ -1,3 +1,5 @@
+import { funnelTelemetryPath } from "./funnelOrigin";
+import { safeTrackingPath } from "./trackingPrivacy";
 /**
  * ============================================================================
  * RODADA 6 — CONTRATO CENTRAL DE ANALYTICS (SEO → FUNIL → LEAD → RESULTADO)
@@ -274,8 +276,8 @@ const semSentinela = (v: string | undefined) =>
  */
 export function buildRouteContext(pathname?: string): RouteContext {
   const raw =
-    pathname ?? (typeof window !== "undefined" ? window.location.pathname : "/");
-  const route = (raw || "/").replace(/\/+$/, "") || "/";
+    pathname ?? funnelTelemetryPath();
+  const route = safeTrackingPath(raw).replace(/\/+$/, "") || "/";
   const segments = route.split("/").filter(Boolean);
   return {
     route,
@@ -351,7 +353,7 @@ export function recordTouchpoint(ctx = buildRouteContext()): {
   const atual = toTouchpoint(ctx);
   if (typeof window === "undefined") return { last_touch: atual };
   try {
-    if (!sessionStorage.getItem(FIRST_KEY)) {
+    if (!readTouchpoint("first")) {
       sessionStorage.setItem(FIRST_KEY, JSON.stringify(atual));
     }
     sessionStorage.setItem(LAST_KEY, JSON.stringify(atual));
@@ -365,7 +367,13 @@ export function readTouchpoint(qual: "first" | "last"): Touchpoint | undefined {
   if (typeof window === "undefined") return undefined;
   try {
     const raw = sessionStorage.getItem(qual === "first" ? FIRST_KEY : LAST_KEY);
-    return raw ? (JSON.parse(raw) as Touchpoint) : undefined;
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as Partial<Touchpoint>;
+    if (typeof parsed?.landing_route !== "string" || !/^\/[a-z0-9/-]{0,180}$/.test(parsed.landing_route) || /\d{6,}/.test(parsed.landing_route) || safeTrackingPath(parsed.landing_route) !== parsed.landing_route) {
+      sessionStorage.removeItem(qual === "first" ? FIRST_KEY : LAST_KEY);
+      return undefined;
+    }
+    return toTouchpoint(buildRouteContext(parsed.landing_route));
   } catch {
     return undefined;
   }

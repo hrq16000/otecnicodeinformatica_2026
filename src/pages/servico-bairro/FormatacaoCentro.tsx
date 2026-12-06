@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Formatação de Computador no Centro de Curitiba | Atendimento Rápido | O Técnico de Informática",
-  metaDescription: "Formatação de computador e notebook no Centro de Curitiba. Windows 10/11, backup completo, drivers e programas. Atendimento conforme a agenda. a partir de R$ 99,99.",
+  metaDescription: "Formatação de computador e notebook no Centro de Curitiba. Windows 10/11, backup completo, drivers e programas. Atendimento conforme a agenda. Consulte valor e disponibilidade.",
   
   servico: "Formatação de Computador",
   servicoSlug: "formatacao-computador",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Formatação de Computador no Centro de Curitiba",
   subtitulo: "Reinstalação completa do Windows com backup de dados. Técnico especializado no Centro com Atendimento conforme a agenda.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Inclui Windows, drivers e programas essenciais. Atendimento a domicílio ou no local.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Precisa formatar seu computador ou notebook no Centro de Curitiba? Nossa equipe técnica 
     atende toda a região central com agilidade e profissionalismo. Realizamos a formatação completa 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Qual o tempo de atendimento no Centro?", 
-      resposta: "Por ser região central, conseguimos Atendimento conforme a agenda na maioria dos casos. Tempo de chegada estimado: 30-60 minutos após confirmação." 
+      resposta: "Por ser região central, conseguimos Atendimento conforme a agenda na maioria dos casos. Tempo de chegada estimado: 30-60 minutos após confirmação."
     },
     { 
       pergunta: "Vocês atendem empresas no Centro?", 
-      resposta: "Sim! Atendemos escritórios, lojas e empresas em toda região central. Oferecemos atendimento prioritário para empresas com contrato de suporte." 
+      resposta: "Sim! Atendemos escritórios, lojas e empresas em toda região central. Oferecemos atendimento prioritário para empresas com contrato de suporte."
     },
     { 
       pergunta: "Fazem backup antes de formatar?", 
-      resposta: "Sim, sempre! Salvamos todos os documentos, fotos, vídeos e arquivos importantes antes de iniciar a formatação." 
+      resposta: "Sim, sempre! Salvamos todos os documentos, fotos, vídeos e arquivos importantes antes de iniciar a formatação."
     },
     { 
       pergunta: "Quanto tempo demora a formatação?", 
-      resposta: "Em média 1 a 2 horas, dependendo da quantidade de dados para backup e do hardware do equipamento." 
+      resposta: "Em média 1 a 2 horas, dependendo da quantidade de dados para backup e do hardware do equipamento."
     },
   ],
   

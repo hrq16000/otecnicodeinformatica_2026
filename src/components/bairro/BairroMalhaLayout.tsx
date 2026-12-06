@@ -1,5 +1,6 @@
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
+import "@/components/commercial/commercial-layouts.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { MapPin, MessageCircle, ArrowRight, ShieldCheck, Truck, Home } from "lucide-react";
@@ -28,13 +29,13 @@ const MODALIDADES = [
     icon: Home,
     titulo: "Atendimento no local",
     texto:
-      "Vamos até a sua casa ou escritório quando o problema pode ser resolvido no ambiente do equipamento — configuração, rede, instalação e diagnósticos rápidos.",
+      "A visita pode ser indicada quando o problema depende do ambiente do equipamento, como configuração de rede ou instalação; a disponibilidade é confirmada na triagem.",
   },
   {
     icon: Truck,
     titulo: "Coleta e entrega",
     texto:
-      "Quando o serviço exige bancada (reparo de placa, recuperação de dados, limpeza interna profunda), combinamos a retirada e devolvemos o equipamento pronto.",
+      "Quando o serviço exige bancada, a coleta pode ser indicada após confirmar a logística e o serviço solicitado.",
   },
   {
     icon: ShieldCheck,
@@ -71,31 +72,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
   const irmaos = bairrosIrmaos(bairro);
   const vizinhas = regioesVizinhas(bairro);
 
-  useJsonLdSlot(
-    SCHEMA_SLOTS.localBusiness,
-    {
-      "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "ComputerRepairService"],
-      "@id": `${absoluteUrl(path)}#localbusiness`,
-      name: `${siteConfig.brandName} — ${bairro.nome}`,
-      description: descricao,
-      url: absoluteUrl(path),
-      telephone: siteConfig.phoneE164,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: bairro.cidade,
-        addressRegion: siteConfig.region,
-        addressCountry: siteConfig.country,
-      },
-      areaServed: {
-        "@type": "Place",
-        name: `${bairro.nome}, ${bairro.cidade}`,
-        containedInPlace: { "@type": "State", name: "Paraná" },
-      },
-      priceRange: "$$",
-    },
-    SLOT_PRIORITY.page,
-  );
+  // O Footer emite a entidade institucional; bairro é área atendida, não filial.
 
   useJsonLdSlot(
     SCHEMA_SLOTS.webPage,
@@ -125,7 +102,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
       serviceType: "Assistência técnica de informática",
       description: descricao,
       url: absoluteUrl(path),
-      provider: { "@id": `${absoluteUrl(path)}#localbusiness` },
+      provider: { "@id": `${siteConfig.baseUrl}/#localbusiness` },
       areaServed: {
         "@type": "Place",
         name: `${bairro.nome}, ${bairro.cidade} - ${siteConfig.region}`,
@@ -152,7 +129,6 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
         breadcrumbs={[
           { name: "Início", path: "/" },
           { name: "Bairros atendidos", path: "/bairros" },
-          { name: bairro.regiaoNome, path: `/bairros#${bairro.regiao}` },
           { name: bairro.nome, path },
         ]}
       />
@@ -162,13 +138,12 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
         <Breadcrumbs
           items={[
             { label: "Bairros atendidos", href: "/bairros" },
-            { label: bairro.regiaoNome, href: `/bairros#${bairro.regiao}` },
             { label: bairro.nome },
           ]}
         />
 
 
-        <section className="border-b border-border/60 bg-secondary/40">
+        <section className="commercial-hero border-b border-border/60 bg-secondary/40">
           <div className="container mx-auto py-12 md:py-16">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
               <MapPin className="h-4 w-4" />
@@ -178,10 +153,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
               Assistência técnica de informática no {bairro.nome}
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-              Computador lento, notebook que não liga, tela azul, Wi-Fi caindo ou arquivo
-              importante que sumiu: descreva o sintoma pelo WhatsApp que a gente identifica o
-              caminho mais provável, a modalidade de atendimento e o custo antes de qualquer
-              serviço.
+              Está em {bairro.nome}, {bairro.cidade}, com computador lento, notebook que não liga, tela azul ou Wi-Fi instável? Descreva o sintoma para orientar a triagem. A modalidade e a disponibilidade são confirmadas antes do atendimento.
             </p>
             <div className="mt-5 min-w-0 max-w-3xl text-left">
               <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
@@ -216,7 +188,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
         </section>
 
         <section className="container mx-auto py-12 md:py-16">
-          <h2 className="text-2xl font-heading font-bold text-foreground md:text-3xl">
+          <h2 className="commercial-chapter text-2xl font-heading font-bold text-foreground md:text-3xl">
             Serviços que atendemos no {bairro.nome}
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -227,7 +199,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
               >
                 <Link to={servico.to} className="block">
                   <span className="text-base font-semibold text-foreground">{servico.label}</span>
-                  <ArrowRight className="mt-3 h-4 w-4 text-accent transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="mt-3 h-4 w-4 text-accent commercial-editorial-arrow" />
                 </Link>
                 {/* Deep link com serviço + bairro já no texto da mensagem. */}
                 <a
@@ -254,7 +226,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
 
         <section className="border-y border-border/60 bg-secondary/30">
           <div className="container mx-auto py-12 md:py-16">
-            <h2 className="text-2xl font-heading font-bold text-foreground md:text-3xl">
+            <h2 className="commercial-chapter text-2xl font-heading font-bold text-foreground md:text-3xl">
               Como o atendimento funciona nesta região
             </h2>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
@@ -267,9 +239,7 @@ export const BairroMalhaLayout = ({ bairro }: { bairro: BairroMalha }) => {
               ))}
             </div>
             <p className="mt-6 max-w-3xl text-sm text-muted-foreground">
-              A modalidade depende do problema, não do seu conhecimento técnico. Você descreve o
-              que está acontecendo e nós indicamos se o caso se resolve remotamente, no local ou
-              em bancada — sempre com o custo informado antes da confirmação.
+              A modalidade depende do problema. Consulte o <Link to="/atendimento-remoto" className="text-accent underline">suporte remoto</Link>, o <Link to="/atendimento-domicilio" className="text-accent underline">atendimento no endereço</Link> e a <Link to="/coleta-e-entrega" className="text-accent underline">coleta para bancada</Link>. A página indica cobertura, não uma unidade física no bairro; a equipe confirma disponibilidade e se o atendimento será direto ou por parceiro antes da contratação.
             </p>
           </div>
         </section>

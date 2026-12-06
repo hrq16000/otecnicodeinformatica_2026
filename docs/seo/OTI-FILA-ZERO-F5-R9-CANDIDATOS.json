@@ -1,0 +1,687 @@
+{
+  "code": "OTI-FILA-ZERO-F5-R9-20261205",
+  "base": "8cfdc56178ff7ee061f7079da366dc33364f1a36",
+  "phase": "handoff-incremental-F4",
+  "priorInventory": "docs/seo/OTI-FILA-ZERO-F5-R8-20261205.json",
+  "priorCandidates": "docs/seo/OTI-FILA-ZERO-F5-R8-CANDIDATOS.json",
+  "photoEvidence": "docs/seo/OTI-FILA-ZERO-F5-R9-CAPAS.json",
+  "promotionRequiresF4": true,
+  "actuallyIndexable": 0,
+  "counts": {
+    "newCandidates": 2,
+    "previousCandidates": 15,
+    "candidatesTotal": 17,
+    "previousRemainingPhotoHolds": 2,
+    "remainingPhotoHolds": 0,
+    "preservedOtherArticles": 37,
+    "total": 39,
+    "archiveRecommended": 7,
+    "consolidationRecommended": 3,
+    "maintainNoindex": 12
+  },
+  "sources": [
+    {
+      "id": "r9-f5-como-economizar-bateria-celular-1",
+      "title": "Google — ampliar a duração da bateria Android",
+      "url": "https://support.google.com/android/answer/7664692?hl=pt-br",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "ampliar a duração da bateria Android"
+      ]
+    },
+    {
+      "id": "r9-f5-como-economizar-bateria-celular-2",
+      "title": "Apple — diagnóstico de consumo de bateria",
+      "url": "https://support.apple.com/en-euro/120745",
+      "publisher": "Apple",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Uso, atualização e modos de energia"
+      ]
+    },
+    {
+      "id": "r9-f5-como-instalar-aplicativos-celular-com-seguranca-1",
+      "title": "Google — Play Protect",
+      "url": "https://support.google.com/googleplay/answer/2812853?hl=pt-br",
+      "publisher": "Google",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Play Protect"
+      ]
+    },
+    {
+      "id": "r9-f5-como-instalar-aplicativos-celular-com-seguranca-2",
+      "title": "CERT.br — dicas rápidas de segurança",
+      "url": "https://cartilha.cert.br/dicas-rapidas/",
+      "publisher": "CERT.br",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "dicas rápidas de segurança"
+      ]
+    },
+    {
+      "id": "r9-f5-como-instalar-aplicativos-celular-com-seguranca-3",
+      "title": "CERT.br — fascículo sobre privacidade",
+      "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+      "publisher": "CERT.br",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "fascículo sobre privacidade"
+      ]
+    },
+    {
+      "id": "r9-f5-como-instalar-aplicativos-celular-com-seguranca-4",
+      "title": "Apple — baixar aplicativos no iPhone ou iPad",
+      "url": "https://support.apple.com/en-us/102590",
+      "publisher": "Apple",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "baixar aplicativos no iPhone ou iPad"
+      ]
+    },
+    {
+      "id": "r9-f5-como-instalar-aplicativos-celular-com-seguranca-5",
+      "title": "Apple — controlar o compartilhamento de informações no iPhone",
+      "url": "https://support.apple.com/en-asia/guide/iphone/iph6e7d349d1/ios",
+      "publisher": "Apple",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "controlar o compartilhamento de informações no iPhone"
+      ]
+    },
+    {
+      "id": "r9-f5-como-instalar-aplicativos-celular-com-seguranca-6",
+      "title": "Apple — distribuição alternativa de apps",
+      "url": "https://support.apple.com/pt-br/118110",
+      "publisher": "Apple",
+      "accessedAt": "2026-12-05",
+      "sourceType": "official",
+      "supports": [
+        "Disponibilidade no Brasil, região, notarização, limites de suporte e compras"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "como-economizar-bateria-celular",
+      "title": "Como economizar bateria do celular: descubra o que consome energia",
+      "originalDate": "2026-04-29",
+      "words": 743,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Diagnóstico de consumo e ajustes reversíveis",
+      "ownerId": "r8-f5-como-economizar-bateria-celular",
+      "intentBoundary": "Diagnóstico de consumo e ajustes reversíveis",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "src": "/blog/como-economizar-bateria-celular.jpg",
+        "path": "/blog/como-economizar-bateria-celular.jpg",
+        "alt": "Celular com indicador de carga de 11% conectado a uma bateria portátil por cabo laranja sobre mesa de madeira",
+        "width": 1200,
+        "height": 630,
+        "byteLength": 167221,
+        "sha256": "838b563deed4714e15f232cbd281b8c5a1c66bfe1a702b9ae0d132e94ed18486",
+        "blobSha": "af645a9cf93bb29df24ecdb3f7fabd32dd07b662",
+        "jpeg": true,
+        "sourceUrl": "https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/",
+        "downloadUrl": "https://images.pexels.com/photos/37475677/pexels-photo-37475677.jpeg?cs=srgb&dl=pexels-eleonora-vokueva-2161345723-37475677.jpg&fm=jpg",
+        "author": "Eleonora Vokueva",
+        "platform": "Pexels",
+        "license": "Licença Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "attribution": "Foto: Eleonora Vokueva (Pexels), Licença Pexels — https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/",
+        "attributionRequired": false,
+        "note": "Foto de referência de carregamento e indicador de bateria; não é aparelho de cliente, teste de autonomia nem recomendação de acessório.",
+        "verifiedAt": "2026-12-05",
+        "transform": "Orientação EXIF aplicada, recorte retangular de pixels originais, redimensionamento Lanczos, compressão JPEG/WebP/AVIF e remoção de metadados; sem preenchimento generativo ou alteração de interface. Originais preservados na origem; somente derivados são versionados.",
+        "sourceOriginal": {
+          "width": 5776,
+          "height": 3248,
+          "byteLength": 1923649,
+          "sha256": "2d706349f489578052dfc50292e4c3d60f29145229ec6fbcc9e27cb60e6b7c79"
+        },
+        "variants": [
+          {
+            "path": "/blog/como-economizar-bateria-celular.jpg",
+            "format": "jpeg",
+            "width": 1200,
+            "height": 630,
+            "byteLength": 167221,
+            "sha256": "838b563deed4714e15f232cbd281b8c5a1c66bfe1a702b9ae0d132e94ed18486",
+            "gitBlobSha": "af645a9cf93bb29df24ecdb3f7fabd32dd07b662",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-economizar-bateria-celular.webp",
+            "format": "webp",
+            "width": 1200,
+            "height": 630,
+            "byteLength": 103786,
+            "sha256": "1ff5685f4829f3118d05ec886f50694eb4adaf3606606ea72f8a25da056e45e7",
+            "gitBlobSha": "25f4d0f75c5cec3ab4815f53a624f6fbf889eb11",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-economizar-bateria-celular.avif",
+            "format": "avif",
+            "width": 1200,
+            "height": 630,
+            "byteLength": 65659,
+            "sha256": "85e453a9c89f8e861756059b9f94cc508d12f737c51c0acf7a1a7a324517d798",
+            "gitBlobSha": "08830c3df79a16eef4eecd86064229197b2b3b5c",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-economizar-bateria-celular-768.jpg",
+            "format": "jpeg",
+            "width": 768,
+            "height": 403,
+            "byteLength": 65323,
+            "sha256": "fa1f1430968fd9615ea053988ee36d24734a865c3e44ff57a542fcd0b308b6a5",
+            "gitBlobSha": "5f865a0a8427cd280eaa5d94b727b501bbfac580",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-economizar-bateria-celular-768.webp",
+            "format": "webp",
+            "width": 768,
+            "height": 403,
+            "byteLength": 38870,
+            "sha256": "6e4c3a7fd8cd1bf8ef34efdfb999284810391a2d313f0c24b219228712d09d54",
+            "gitBlobSha": "725337b20b3e05f87d9e8c0d8a36e9d89d55b724",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-economizar-bateria-celular-768.avif",
+            "format": "avif",
+            "width": 768,
+            "height": 403,
+            "byteLength": 27356,
+            "sha256": "f56921306924eeb94ded16e4a09a72231558d692519eb9e3b6191e9bdf08fc28",
+            "gitBlobSha": "88dac6b45150b510c2c1f8e5e5a5ffb96cdbb263",
+            "metadataStripped": true
+          }
+        ],
+        "cropBox": [
+          0,
+          108,
+          5776,
+          3140
+        ]
+      },
+      "inboundActual": {
+        "from": "/blog/como-deixar-celular-android-mais-rapido",
+        "to": "/blog/como-economizar-bateria-celular",
+        "origin": "manual",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-instalar-aplicativos-celular-com-seguranca"
+      ],
+      "sources": [
+        {
+          "title": "Google — ampliar a duração da bateria Android",
+          "url": "https://support.google.com/android/answer/7664692?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "ampliar a duração da bateria Android"
+          ]
+        },
+        {
+          "title": "Apple — diagnóstico de consumo de bateria",
+          "url": "https://support.apple.com/en-euro/120745",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Uso, atualização e modos de energia"
+          ]
+        }
+      ],
+      "hostsPendingF4": [
+        "support.apple.com"
+      ],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "decisão de promoção"
+      ],
+      "category": "Tutoriais Domésticos",
+      "wordsR7": 349,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "Pendência de fotografia resolvida. F4 valida registro/owner, allowlist, paridade de hub/SSR/JSON-LD e decisão de promoção.",
+      "linksInActual": [
+        {
+          "from": "/blog/como-deixar-celular-android-mais-rapido",
+          "approved": true,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "similarity": {
+        "value": 0.16124260355029585,
+        "against": "notebook-superaquecendo-o-que-fazer"
+      },
+      "modifiedInR9": "Apenas caminho de imagem e crédito visível antes do FAQ; texto editorial, título, data, referências, FAQ e links preservados.",
+      "approvalFields": {
+        "slug": "como-economizar-bateria-celular",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "Licença Pexels",
+        "imageAttribution": "Foto: Eleonora Vokueva (Pexels), Licença Pexels — https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/",
+        "notes": "Foto de referência de carregamento e indicador de bateria; não é aparelho de cliente, teste de autonomia nem recomendação de acessório."
+      },
+      "hubSummary": {
+        "slug": "como-economizar-bateria-celular",
+        "title": "Como economizar bateria do celular: descubra o que consome energia",
+        "excerpt": "Identifique consumo de tela, aplicativos e sinal no Android e iPhone; diferencie ajuste de software de um problema físico de bateria.",
+        "date": "2026-04-29",
+        "readTime": "4 min",
+        "category": "Tutoriais Domésticos"
+      },
+      "doNotDuplicate": [
+        "/blog/como-deixar-celular-android-mais-rapido",
+        "/blog/como-fazer-backup-celular-android",
+        "/blog/como-transferir-dados-celular-novo"
+      ],
+      "sourceVerification": "Referências técnicas e revisão R8 preservadas integralmente; R9 exclusivamente fotográfica.",
+      "manifest": {
+        "slug": "como-economizar-bateria-celular",
+        "sources": [
+          "r9-f5-como-economizar-bateria-celular-1",
+          "r9-f5-como-economizar-bateria-celular-2"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica R8 preservada; imagens reais licenciadas R9, sem teste físico ou aprovação automática."
+      }
+    },
+    {
+      "slug": "como-instalar-aplicativos-celular-com-seguranca",
+      "title": "Como instalar aplicativos no celular com segurança",
+      "originalDate": "2026-04-29",
+      "words": 760,
+      "status": "qualificado-para-decisao-f4",
+      "owner": "Verificação de procedência e controle de permissões",
+      "ownerId": "r8-f5-como-instalar-aplicativos-celular-com-seguranca",
+      "intentBoundary": "Verificação de procedência e controle de permissões",
+      "authorType": "organization",
+      "authorId": "org:tecnico-em-curitiba",
+      "cover": {
+        "src": "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+        "path": "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+        "alt": "Mão segurando celular com tela de uma loja de aplicativos e fundo amarelo",
+        "width": 1200,
+        "height": 630,
+        "byteLength": 79435,
+        "sha256": "02592d32d541c998031401053bbf41d363c8920ae4cb15fb3dbd7afaf6a396cf",
+        "blobSha": "ebe0b8691a588101f91c214f05de2ddee194d2c4",
+        "jpeg": true,
+        "sourceUrl": "https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/",
+        "downloadUrl": "https://images.pexels.com/photos/40898194/pexels-photo-40898194.jpeg?cs=srgb&dl=pexels-zeleboba-40898194.jpg&fm=jpg",
+        "author": "Andrey Matveev",
+        "platform": "Pexels",
+        "license": "Licença Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "attribution": "Foto: Andrey Matveev (Pexels), Licença Pexels — https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/",
+        "attributionRequired": false,
+        "note": "Foto de referência de uma loja de aplicativos de fabricante, em outro idioma; não mostra Play Store ou App Store da Apple, não é passo do tutorial nem endosso da loja.",
+        "verifiedAt": "2026-12-05",
+        "transform": "Orientação EXIF aplicada, recorte retangular de pixels originais, redimensionamento Lanczos, compressão JPEG/WebP/AVIF e remoção de metadados; sem preenchimento generativo ou alteração de interface. Originais preservados na origem; somente derivados são versionados.",
+        "sourceOriginal": {
+          "width": 5760,
+          "height": 4320,
+          "byteLength": 1648455,
+          "sha256": "7b5917ae4e41782b939c5b88506135a005af5998372c53d828ad2f90cf0f68e4"
+        },
+        "variants": [
+          {
+            "path": "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+            "format": "jpeg",
+            "width": 1200,
+            "height": 630,
+            "byteLength": 79435,
+            "sha256": "02592d32d541c998031401053bbf41d363c8920ae4cb15fb3dbd7afaf6a396cf",
+            "gitBlobSha": "ebe0b8691a588101f91c214f05de2ddee194d2c4",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-instalar-aplicativos-celular-com-seguranca.webp",
+            "format": "webp",
+            "width": 1200,
+            "height": 630,
+            "byteLength": 40166,
+            "sha256": "312bd2c451e56291bcb241c7bb6a0f19340934dfb8dd8b5aa53b5c2600df68ae",
+            "gitBlobSha": "b40e01ff910977d1847f86967095ae123985a2ca",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-instalar-aplicativos-celular-com-seguranca.avif",
+            "format": "avif",
+            "width": 1200,
+            "height": 630,
+            "byteLength": 26796,
+            "sha256": "cf6d92446f878c17fd007c488613ad65b1451f5c7e421da7c66aa57dbd06ec64",
+            "gitBlobSha": "08de37d45cd5c869ef5184a788fe02788fbc099a",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-instalar-aplicativos-celular-com-seguranca-768.jpg",
+            "format": "jpeg",
+            "width": 768,
+            "height": 403,
+            "byteLength": 30924,
+            "sha256": "deeddac04848619531b559479a2902849571517a952da7a5388cc9387d5204de",
+            "gitBlobSha": "1f03a1aac2bf0de5f84e2a0a4928b99af63a406c",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-instalar-aplicativos-celular-com-seguranca-768.webp",
+            "format": "webp",
+            "width": 768,
+            "height": 403,
+            "byteLength": 15664,
+            "sha256": "efb74801b03fb46ec3e365e09760f4ca62fd2b3c7115d0313d60b7ed73c26274",
+            "gitBlobSha": "08153bbe15c84c37572e9c3e22376b6d5a42d3f9",
+            "metadataStripped": true
+          },
+          {
+            "path": "/blog/como-instalar-aplicativos-celular-com-seguranca-768.avif",
+            "format": "avif",
+            "width": 768,
+            "height": 403,
+            "byteLength": 11298,
+            "sha256": "7f81038225f5e3c38b9279e31861159b461067f4ec88440fdfe71412b5a829bd",
+            "gitBlobSha": "176a3abf565dd78b6194e1642665e908719d685b",
+            "metadataStripped": true
+          }
+        ],
+        "cropBox": [
+          0,
+          207,
+          5760,
+          3231
+        ]
+      },
+      "inboundActual": {
+        "from": "/blog/como-proteger-computador-golpes-internet",
+        "to": "/blog/como-instalar-aplicativos-celular-com-seguranca",
+        "origin": "manual",
+        "sourceApproved": true
+      },
+      "linksOut": [
+        "/blog/como-bloquear-acesso-internet-criancas",
+        "/blog/como-proteger-computador-golpes-internet"
+      ],
+      "sources": [
+        {
+          "title": "Google — Play Protect",
+          "url": "https://support.google.com/googleplay/answer/2812853?hl=pt-br",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Play Protect"
+          ]
+        },
+        {
+          "title": "CERT.br — dicas rápidas de segurança",
+          "url": "https://cartilha.cert.br/dicas-rapidas/",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "dicas rápidas de segurança"
+          ]
+        },
+        {
+          "title": "CERT.br — fascículo sobre privacidade",
+          "url": "https://cartilha.cert.br/fasciculos/privacidade/fasciculo-privacidade-grafica.pdf",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "fascículo sobre privacidade"
+          ]
+        },
+        {
+          "title": "Apple — baixar aplicativos no iPhone ou iPad",
+          "url": "https://support.apple.com/en-us/102590",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "baixar aplicativos no iPhone ou iPad"
+          ]
+        },
+        {
+          "title": "Apple — controlar o compartilhamento de informações no iPhone",
+          "url": "https://support.apple.com/en-asia/guide/iphone/iph6e7d349d1/ios",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "controlar o compartilhamento de informações no iPhone"
+          ]
+        },
+        {
+          "title": "Apple — distribuição alternativa de apps",
+          "url": "https://support.apple.com/pt-br/118110",
+          "verifiedAt": "2026-12-05",
+          "supports": [
+            "Disponibilidade no Brasil, região, notarização, limites de suporte e compras"
+          ]
+        }
+      ],
+      "hostsPendingF4": [
+        "support.apple.com"
+      ],
+      "pendingF4": [
+        "registro/owner, allowlist e SSR/JSON-LD",
+        "decisão de promoção"
+      ],
+      "category": "Tutoriais Domésticos",
+      "wordsR7": 412,
+      "modifiedInR8": true,
+      "recommendation": "propor-F4",
+      "hold": "Pendência de fotografia resolvida. F4 valida registro/owner, allowlist, paridade de hub/SSR/JSON-LD e decisão de promoção.",
+      "linksInActual": [
+        {
+          "from": "/blog/como-proteger-computador-golpes-internet",
+          "approved": true,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-economizar-bateria-celular",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-bloquear-numero-celular",
+          "approved": false,
+          "origin": "manual"
+        },
+        {
+          "from": "/blog/como-bloquear-acesso-internet-criancas",
+          "approved": false,
+          "origin": "manual"
+        }
+      ],
+      "indexable": false,
+      "proposedIndexability": "F4 decide",
+      "similarity": {
+        "value": 0.17142857142857143,
+        "against": "phishing-como-identificar-golpes"
+      },
+      "modifiedInR9": "Apenas caminho de imagem e crédito visível antes do FAQ; texto editorial, título, data, referências, FAQ e links preservados.",
+      "approvalFields": {
+        "slug": "como-instalar-aplicativos-celular-com-seguranca",
+        "authorType": "organization",
+        "authorId": "INSTITUTIONAL_AUTHOR.id",
+        "reviewedAt": "2026-12-05",
+        "imageOrigin": "licensed",
+        "imageLicense": "Licença Pexels",
+        "imageAttribution": "Foto: Andrey Matveev (Pexels), Licença Pexels — https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/",
+        "notes": "Foto de referência de uma loja de aplicativos de fabricante, em outro idioma; não mostra Play Store ou App Store da Apple, não é passo do tutorial nem endosso da loja."
+      },
+      "hubSummary": {
+        "slug": "como-instalar-aplicativos-celular-com-seguranca",
+        "title": "Como instalar aplicativos no celular com segurança",
+        "excerpt": "Verifique desenvolvedor, loja, permissões, atualização e sinais de fraude; mantenha as proteções do Android e do iPhone.",
+        "date": "2026-04-29",
+        "readTime": "5 min",
+        "category": "Tutoriais Domésticos"
+      },
+      "doNotDuplicate": [
+        "/blog/como-bloquear-acesso-internet-criancas",
+        "/blog/como-proteger-computador-golpes-internet",
+        "/blog/como-recuperar-conta-google-bloqueada"
+      ],
+      "sourceVerification": "Referências técnicas e revisão R8 preservadas integralmente; R9 exclusivamente fotográfica.",
+      "manifest": {
+        "slug": "como-instalar-aplicativos-celular-com-seguranca",
+        "sources": [
+          "r9-f5-como-instalar-aplicativos-celular-com-seguranca-1",
+          "r9-f5-como-instalar-aplicativos-celular-com-seguranca-2",
+          "r9-f5-como-instalar-aplicativos-celular-com-seguranca-3",
+          "r9-f5-como-instalar-aplicativos-celular-com-seguranca-4",
+          "r9-f5-como-instalar-aplicativos-celular-com-seguranca-5",
+          "r9-f5-como-instalar-aplicativos-celular-com-seguranca-6"
+        ],
+        "technicalReview": "reviewed",
+        "factChecked": true,
+        "factCheckedAt": "2026-12-05",
+        "notes": "Revisão técnica R8 preservada; imagens reais licenciadas R9, sem teste físico ou aprovação automática."
+      }
+    }
+  ],
+  "scopeEvidence": {
+    "changedArticleSlugs": [
+      "como-economizar-bateria-celular",
+      "como-instalar-aplicativos-celular-com-seguranca"
+    ],
+    "unchangedArticleSlugs": [
+      "inteligencia-artificial-evolucao-historia",
+      "como-usar-ia-no-dia-a-dia-dicas-praticas",
+      "melhores-ferramentas-ia-gratuitas-2026",
+      "ia-para-pequenas-empresas-como-comecar",
+      "ia-substituir-empregos-mitos-verdades",
+      "diferenca-camera-wifi-dvr-qual-escolher",
+      "seguranca-casas-praia-itapoa-guaratuba",
+      "como-escolher-melhor-kit-cameras-seguranca",
+      "monitoramento-24-horas-como-funciona",
+      "equipe-especializada-cftv-litoral-parana",
+      "office-365-guia-completo-empresas",
+      "office-365-vs-office-tradicional",
+      "configurar-email-outlook-office-365",
+      "preciso-de-um-plataforma-prestadores",
+      "como-cadastrar-preciso-de-um",
+      "preciso-de-um-todos-os-ramos",
+      "preciso-de-um-vagas-oportunidades",
+      "por-que-todo-prestador-deve-estar-preciso-de-um",
+      "preciso-de-um-para-eletricistas",
+      "preciso-de-um-para-pintores-pedreiros",
+      "preciso-de-um-para-tecnicos-informatica",
+      "como-criar-prompts-eficazes-chatgpt",
+      "melhores-ias-para-programacao-2026",
+      "como-rodar-ia-localmente-no-pc",
+      "como-criar-imagens-com-stable-diffusion",
+      "automatizar-tarefas-com-ia-n8n-make",
+      "ia-para-criacao-conteudo-profissional",
+      "diferenca-llm-machine-learning-deep-learning",
+      "como-treinar-ia-customizada-fine-tuning",
+      "como-fazer-backup-celular-android",
+      "como-conectar-celular-tv",
+      "como-bloquear-numero-celular",
+      "como-usar-google-fotos-iniciantes",
+      "como-transferir-dados-celular-novo",
+      "como-fazer-print-tela-celular",
+      "como-recuperar-conta-google-bloqueada",
+      "como-bloquear-acesso-internet-criancas"
+    ],
+    "unchangedR8ArticlesCount": 37,
+    "baselineArticleHashes": {
+      "inteligencia-artificial-evolucao-historia": "36b80408c5171f739c3e2ff7bcdcf4acf1c6c2dfce1b63ff5815d426eed28a0e",
+      "como-usar-ia-no-dia-a-dia-dicas-praticas": "820b98e7eb0a4af10cd7d78fc02f2f548753d7acadfaed174cc642c3e5623462",
+      "melhores-ferramentas-ia-gratuitas-2026": "85952a0fccdeae726c48b2fa6ad40fae3bd3323e97f14e3759167db006194e94",
+      "ia-para-pequenas-empresas-como-comecar": "91d9a25fd637b6546f898aca2ed85a139ffb0996fee348918b3b1cc0fb018592",
+      "ia-substituir-empregos-mitos-verdades": "5b29e3fd1b5e3047a3159bb7e1c6a56efbfd06fca3ba55e389e4f013f0bbea34",
+      "diferenca-camera-wifi-dvr-qual-escolher": "ea45b8cd382bca0001d418fdc9b035d50627d50e18e81553b1ddbd9d2049dd49",
+      "seguranca-casas-praia-itapoa-guaratuba": "903139e74b978aef19cb6b309413f51545ac28f054061be6dc73e3a407ffab43",
+      "como-escolher-melhor-kit-cameras-seguranca": "baf0e657f81cf5dcd90dd5d18b47c6f0d5f7b0b0c975bb106ec5537522b36c03",
+      "monitoramento-24-horas-como-funciona": "274e1aa848c1dd21caf84dae062d8b1e92dfec748c2f1a57f91caddec3c1f1da",
+      "equipe-especializada-cftv-litoral-parana": "eea5f18b027365d8b0e3b89030f92e25e7ae720912290872f68279483e52243d",
+      "office-365-guia-completo-empresas": "1bd2042750b4dbc2c56a9f36ebc6c66ae5c00e26e46e4862a9bf4f6c16eb9076",
+      "office-365-vs-office-tradicional": "20ce8bfb79258fb333f3d7cd4b332a56f5f731b59ba030dceb9a69725381516b",
+      "configurar-email-outlook-office-365": "80a4839366a3d89d4569504062fed98f81e7dd088e82da54ec0184618455f93a",
+      "preciso-de-um-plataforma-prestadores": "13194ad25327d11fe1525db4f509be8f916728a05b3bb7142563b15b3365886f",
+      "como-cadastrar-preciso-de-um": "20aedf6ce2a38821f7549f1a096620c595109911629d028d6a7f216e7bc34141",
+      "preciso-de-um-todos-os-ramos": "45bf154086bc110c14a3fb2ee0eafde1f19e86f44e67965e05faa9409487a79d",
+      "preciso-de-um-vagas-oportunidades": "f879976663dcadab4a3e45173031bd3c7c432120795f072e21118d5f6ec70a2a",
+      "por-que-todo-prestador-deve-estar-preciso-de-um": "a5df3c2de509935e92838b8679500235ab63813aef4af85767153fac12c927e7",
+      "preciso-de-um-para-eletricistas": "a59d7af0c711e4c633ce346233d32256b5e22f2297a0ca772ddb761aa2e92147",
+      "preciso-de-um-para-pintores-pedreiros": "c24c2a7af4ae62e2bc2fd03eee9645561709a2ae81e29c42c93dbb8860e9c9c5",
+      "preciso-de-um-para-tecnicos-informatica": "ed1db8400909cf3fee643ea2aee74885c355d7f7967592483e5e8dd7036aa76f",
+      "como-criar-prompts-eficazes-chatgpt": "3aa31db5e25c6a901059577143562b06e9610721c2ef820865acb7d4710168e7",
+      "melhores-ias-para-programacao-2026": "dfee8fc2de484dde9e152731c0f3ca0e70a547d1e3f309833233beeb6c3a187c",
+      "como-rodar-ia-localmente-no-pc": "04eb4ea69006e3647c6e31149dfcc7f7252fb664023f73c4729fecdaa6c181ff",
+      "como-criar-imagens-com-stable-diffusion": "80b233d89eb6efdd8a45ad70c497c069604f20ac5e2645ff44e0fc754c36551c",
+      "automatizar-tarefas-com-ia-n8n-make": "2fa019edd28cc2eac1aa8430cfeda195653c04e9018cf1d06909796283616740",
+      "ia-para-criacao-conteudo-profissional": "7f390066f601518a6e38f6273d108b4c650992d72b3f9e8631a2dbf647f5f42d",
+      "diferenca-llm-machine-learning-deep-learning": "8988c6fba0b6e42673d681793d9e9f4725578d51b4b960feceb990d01aec5d57",
+      "como-treinar-ia-customizada-fine-tuning": "449b8c8bd06dcf0b0a87ee00aa8999fb557f7dc8067f11201b99a1084439452a",
+      "como-economizar-bateria-celular": "74f7af46ae0f7d734b0cc5f6529ea748917760efdc1cf481641dcf871b09eaa5",
+      "como-fazer-backup-celular-android": "ffac20cf4fe16be0c076471ace7e5ad89c3d20337ed2836bc05e907282b1568e",
+      "como-conectar-celular-tv": "f836b52be1d397616d76f9a662d1c7fa35f1139ecf8b85b95638742896b79915",
+      "como-bloquear-numero-celular": "f8655e41bfe5a666a5797a365222b481737f4ade2067755eba02818b0caf18c9",
+      "como-usar-google-fotos-iniciantes": "07bea6199841117cd51ec1144409f636db55a7d7cfe53be11820900c5d758ea6",
+      "como-instalar-aplicativos-celular-com-seguranca": "7b387f746d3ad69dd16c48270781fe7064b9f104e92e5906905d301f27020d37",
+      "como-transferir-dados-celular-novo": "a5b28edd86ea23a9ce40c1b5081a7689af032a363c6cdc0273c4cdcee2bf3926",
+      "como-fazer-print-tela-celular": "51978ad3db216936cd84f492830f5dac63d231966ba4a0a4fb2446859cc205e0",
+      "como-recuperar-conta-google-bloqueada": "e59d1c8224ecb0c7d713eda02112e020f3649373d70164c14d987a1dfcbf07df",
+      "como-bloquear-acesso-internet-criancas": "9c10b141c5b0e4815bbbcd540f84623bd6326743cfecd7b9d70c4acfaf21dcb1"
+    },
+    "historicalInventoryBlobSha": "43a6f4390cb3cbd69b13530a74b3a79c70cfa3d6",
+    "historicalCandidatesBlobSha": "7f4b52e84bc1ef5fcc206b31004d82bd42deca5a",
+    "deltas": {
+      "como-economizar-bateria-celular": {
+        "imageLine": "    image: \"/blog/como-economizar-bateria-celular.jpg\",\n",
+        "credit": "        <p>Crédito da fotografia de referência: Foto: Eleonora Vokueva (Pexels), Licença Pexels. <a href=\"https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/\" target=\"_blank\" rel=\"noopener noreferrer\">Fotografia original</a> · <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener noreferrer\">Licença Pexels</a>. Recorte e redimensionamento editorial, sem alteração da interface. Foto de referência de carregamento e indicador de bateria; não é aparelho de cliente, teste de autonomia nem recomendação de acessório.</p>\n",
+        "baselineSha256": "74f7af46ae0f7d734b0cc5f6529ea748917760efdc1cf481641dcf871b09eaa5"
+      },
+      "como-instalar-aplicativos-celular-com-seguranca": {
+        "imageLine": "    image: \"/blog/como-instalar-aplicativos-celular-com-seguranca.jpg\",\n",
+        "credit": "        <p>Crédito da fotografia de referência: Foto: Andrey Matveev (Pexels), Licença Pexels. <a href=\"https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/\" target=\"_blank\" rel=\"noopener noreferrer\">Fotografia original</a> · <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener noreferrer\">Licença Pexels</a>. Recorte e redimensionamento editorial, sem alteração da interface. Foto de referência de uma loja de aplicativos de fabricante, em outro idioma; não mostra Play Store ou App Store da Apple, não é passo do tutorial nem endosso da loja.</p>\n",
+        "baselineSha256": "7b387f746d3ad69dd16c48270781fe7064b9f104e92e5906905d301f27020d37"
+      }
+    },
+    "integrationCompatibility": {
+      "integrationRef": "8374818633d5ca5f72981ee8f92a2852d5559726",
+      "reason": "Reconciliação F4/F1 de uma referência oficial Grok Build, previamente registrada na PR #672; F5/R9 não altera os inventários R8.",
+      "from": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623/1",
+      "to": "https://grok.com/news/cursor-is-now-grok-build",
+      "occurrences": {
+        "inventory": 1,
+        "candidates": 2
+      },
+      "originalBlobShas": {
+        "inventory": "43a6f4390cb3cbd69b13530a74b3a79c70cfa3d6",
+        "candidates": "7f4b52e84bc1ef5fcc206b31004d82bd42deca5a"
+      },
+      "observedIntegrationBlobShas": {
+        "inventory": "89536a250838a3fde09b83409387648f6c4956e4",
+        "candidates": "09eea99f37efb9689405f3e1295be95052a41562"
+      }
+    },
+    "githubIntermediateCI": {
+      "run": 47554927085,
+      "sha": "a8258ea910988b4023b95d1c32fc051b1fb48e6b",
+      "r9TestsPassed": 15,
+      "r9TestsFailed": 1,
+      "typecheck": "success",
+      "failure": "Hash histórico do inventário não igual após integração F1 da troca de URL Grok; comparação estrutural confirmou somente a substituição documentada."
+    }
+  },
+  "notice": "A lista de 15 R8 continua válida e é preservada como inventário histórico. Este JSON contém apenas 2 candidatos incrementais. Zero alteração de registro central e operação comercial; F4 decide aprovação e F1 integra os commits."
+}

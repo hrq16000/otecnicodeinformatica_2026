@@ -135,11 +135,7 @@ export const SITE_CONFIG = {
   primaryCity: "Curitiba",
   region: "PR",
   country: "BR",
-  businessType: [
-    "LocalBusiness",
-    "ProfessionalService",
-    "ComputerRepairService",
-  ],
+  businessType: ["LocalBusiness"],
   serviceArea: [
     "Curitiba",
     "São José dos Pinhais",

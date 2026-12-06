@@ -22,7 +22,7 @@ trabalhe neste repositório. Vale para todas as rodadas.
 | Domínio principal | **https://otecnicodeinformatica.com.br** |
 | Branch principal | **main** |
 | Fonte única de marca/domínio | `src/lib/siteConfig.ts` + `src/lib/config/*` + `scripts/lib/site-env.mjs` |
-| Contato | Somente WhatsApp (número canônico via `VITE_WHATSAPP_NUMBER`, nunca em texto visível) |
+| Contato | WhatsApp oficial `5541997452053`, confirmado pelo proprietário em 06/12/2026; configuração canônica via `VITE_WHATSAPP_NUMBER`, nunca em texto visível |
 
 Domínios de outras marcas do ecossistema (`tecnico.curitiba.br`,
 `tecnicocuritiba.com.br`, `precisodeumtecnico.com`, `mestredosservicos.com.br`)
@@ -37,6 +37,7 @@ issue → branch → PR → validação (build + gates) → merge em main
 
 - Nada entra em `main` sem PR validado.
 - Para adotar ferramentas abertas de mídia, voz, pesquisa ou agentes, consultar `docs/integrations/open-source-editorial-workflow-2026-11-18.md` antes de instalar ou integrar; a curadoria não aprova execução automática.
+- Para seleção de referências externas não triviais, consultar o método específico OTI em `docs/agent-tools-selection-2026-11-21.md`. Classificar USE/ADAPT/REFERENCE_ONLY/REJECT/NOT_APPLICABLE com licença, risco e evidência; contratos locais prevalecem, sem instalação ou execução automática.
 - Commit apenas das alterações da rodada em curso.
 - Build verde **não** é deploy público (ver seção 7).
 - Em triagem de segurança, autenticação, RLS, segredos ou achados de PR, aplicar `.agents/skills/security-evidence-triage/SKILL.md` como método complementar, sem substituir `SECURITY.md` nem os gates.
@@ -109,9 +110,10 @@ diagnóstico pontual.
 
 ## 7. Publicação
 
-- O código é mantido no **GitHub**; `main` é a referência.
-- O Lovable **pode refletir** alterações do repositório, mas isso não é deploy.
-- A publicação pública exige confirmação no ambiente de deploy (Publish/Cloudflare).
+- O portal é hospedado no **Lovable Cloud**, que também gerencia internamente o backend. Não existe Supabase dedicado administrável pelo proprietário neste projeto; as APIs/variáveis públicas existentes não conferem acesso administrativo.
+- **Toda intervenção de engenharia ocorre exclusivamente pelo GitHub** (issues, branches, PRs, código, testes e Actions). Não solicitar acesso ao banco, tokens, credenciais ou chaves administrativas, não contratar ou substituir infraestrutura, não usar Lovable para desenvolvimento/prompts/Max Mode e não executar migrations/deploy de backend por conta própria.
+- A fonte de verdade de código é `main`; integrar por PR após aprovação dos gates aplicáveis, preservando história e sem contornar regras de segurança. Validar localmente/no runner com fixtures sintéticas e controles reais de autorização; qualquer prova específica do ambiente gerenciado que não possa ser executada deve ser registrada como não verificada, nunca simulada como aprovada.
+- A confirmação de publicação deve identificar o SHA disponibilizado e a versão efetivamente servida no domínio; sincronização automática ou CI não certificam publicação. Handoff de release à frente responsável, sem intervir em serviços externos.
 - **Build verde ≠ site publicado.**
 - Indexação pelo Google **não pode ser garantida**: IndexNow e submissão ao Search Console são pedidos, não promessas.
 
@@ -267,5 +269,9 @@ efetiva em produção. Um gate não executado não é um gate verde.
 - A pedido do proprietário, `/lp4` preserva a Home em `44251b73` e `/lp5` preserva a Home em `52ce6332`. São páginas independentes, públicas, indexáveis e com canonical próprio. Não promover nenhuma delas a Home automaticamente.
 - `src/frozen-home/lp4/**`, `src/frozen-home/lp5/**` e `public/frozen-home/**` são snapshots: não sincronizar layouts, CSS, componentes de apresentação, imagens, fontes, textos históricos ou efeitos com a Home ativa. Não regenerar os estilos congelados no build. Alterações visuais somente com nova autorização explícita do proprietário.
 - Manter apenas integrações funcionais e de segurança/acessibilidade, navegação, contatos, política comercial, revisão obrigatória, analytics e motor/funil canônico em conformidade com as regras atuais. Não criar motor, funil ou precificação paralelos. Consulte `docs/FROZEN-HOME.md` antes de qualquer alteração.
+
+### LP6 — arquivo visual da Home Premium (03/12/2026)
+
+- A pedido do proprietário, `/lp6` preserva a Home publicada no SHA `78526b6e56981f8cfe450ec83e6f6684c0fdaea3`. Aplicar à LP6 as mesmas regras de congelamento visual e integração canônica das LP4/LP5. Não sincronizar `src/frozen-home/lp6/**` ou `public/frozen-home/lp6/**` com a Home ativa.
 
 - LP7 (issue #639) preserva a Home publicada em `2e6c3b8`; `src/frozen-home/lp7/**` e `public/frozen-home/lp7/**` seguem o mesmo contrato de isolamento. LP6, LP7 e versões anteriores são independentes; nunca sincronizar suas apresentações com a Home ativa.

@@ -82,8 +82,6 @@ export function runClientInit() {
   void import("@/lib/ctaRuntimeGuard").then(({ installCtaRuntimeGuard }) => installCtaRuntimeGuard());
   // Medição de leads por rota: WhatsApp e (se existir) toque em telefone.
   void import("@/lib/leadTapTracking").then(({ installLeadTapTracking }) => installLeadTapTracking());
-  // Observabilidade (Sentry/OTLP) — só ativa quando as envs estão configuradas.
-  void import("@/lib/observability").then(({ iniciarObservabilidade }) => iniciarObservabilidade());
   // RODADA 1 — trava de indexação + analytics só da propriedade própria.
   void import("@/lib/indexingPolicy").then(({ applyIndexingPolicy }) => applyIndexingPolicy());
 
@@ -144,6 +142,16 @@ export function runClientInit() {
     void import("@/lib/whatsappUtm").then(({ initWhatsAppUtm }) => initWhatsAppUtm());
     void import("@/lib/webVitals").then(({ initWebVitals }) => initWebVitals());
   });
+
+  // O coletor local de erros já foi instalado acima. O transporte opcional
+  // de observabilidade não deve disputar CPU/rede com a hidratação e o LCP.
+  window.setTimeout(() => {
+    runWhenIdle(() => {
+      void import("@/lib/observability")
+        .then(({ iniciarObservabilidade }) => iniciarObservabilidade())
+        .catch(() => { /* transporte opcional; o coletor local permanece */ });
+    });
+  }, 4000);
 
   // GA4/Ads não participa da primeira pintura. O Consent Mode e o stub
   // window.gtag já existem no HTML SSR, então eventos disparados antes do

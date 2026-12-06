@@ -468,6 +468,10 @@ const Anuncie = () => {
             </div>
           </div>
         </section>
+        <section className="container mx-auto max-w-4xl px-4 py-8">
+          <h2 className="text-xl font-semibold text-foreground">Informações relacionadas</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Para avaliar a adequação editorial de uma campanha, conheça o <Link to="/blog" className="text-accent underline">conteúdo técnico do portal</Link>, as <Link to="/areas-atendidas" className="text-accent underline">áreas de cobertura</Link> e a seção de <Link to="/autoridade-tecnica" className="text-accent underline">autoridade e responsabilidade técnica</Link>. O conteúdo editorial não depende da contratação publicitária.</p>
+        </section>
       </main>
       <Footer />
     </div>

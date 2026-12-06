@@ -617,7 +617,7 @@ const TecnicoInformaticaCuritiba = () => {
             <p className="mt-4 text-muted-foreground">
               Esta página responde pela busca geral por técnico de informática em Curitiba. Quando a
               dúvida é sobre um bairro específico ou sobre uma cidade da região metropolitana, as
-              páginas abaixo trazem a logística e os serviços mais pedidos em cada lugar.
+              páginas abaixo detalham a logística e os problemas técnicos que ajudam a escolher a modalidade.
             </p>
 
             <div className="mt-7 grid gap-7 md:grid-cols-2">
@@ -662,8 +662,9 @@ const TecnicoInformaticaCuritiba = () => {
                   ))}
                 </ul>
                 <p className="mt-3 text-xs text-muted-foreground">
-                  A cobertura fora de Curitiba depende da agenda e do tipo de reparo; a confirmação
-                  vem na triagem, sem promessa de prazo antes do diagnóstico.
+                  A operação própria atende Curitiba e a Região Metropolitana conforme agenda,
+                  modalidade e deslocamento. Para outras localidades, a triagem pode indicar atendimento
+                  remoto compatível ou a possibilidade de encaminhamento a parceiros, sem presumir disponibilidade.
                 </p>
               </div>
             </div>
@@ -673,7 +674,7 @@ const TecnicoInformaticaCuritiba = () => {
                 "computador lento Curitiba" e sem link artificial. */}
             <div className="mt-10 rounded-2xl border border-border bg-card p-6">
               <h3 className="font-heading text-base font-bold text-foreground">
-                Sintomas que mais chegam à bancada em Curitiba
+                Sintomas que ajudam a orientar o atendimento em Curitiba
               </h3>
               <p className="mt-3 text-sm text-muted-foreground">
                 Antes de agendar, vale ler o que costuma estar por trás do sintoma. Cada página

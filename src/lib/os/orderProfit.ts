@@ -1,10 +1,14 @@
 /** Lucro real por OS: só entra quem tem valor cobrado E custo real registrados. */
-export interface ProfitRow { sintomas: string | null; neighborhood_slug: string | null; valor_cobrado: number | string | null; custo_real: number | string | null }
+type FinancialValue = number | string | null | undefined;
+export interface ProfitRow { sintomas: string | null; neighborhood_slug: string | null; valor_cobrado: FinancialValue; custo_real: FinancialValue }
 export interface ProfitGroup { key: string; ordens: number; receita: number; custo: number; lucro: number; custoMedio: number; lucroMedio: number; margem: number | null }
 
-const num = (v: number | string | null) => (v === null || v === "" ? null : Number.isFinite(Number(v)) ? Number(v) : null);
+const num = (v: FinancialValue) => {
+  if (v == null || (typeof v === "string" && v.trim() === "")) return null;
+  return Number.isFinite(Number(v)) ? Number(v) : null;
+};
 
-export function orderMargin(valor: number | string | null, custo: number | string | null) {
+export function orderMargin(valor: FinancialValue, custo: FinancialValue) {
   const r = num(valor), c = num(custo);
   if (r === null || c === null) return null;
   return { lucro: r - c, margem: r > 0 ? (r - c) / r : null };

@@ -196,45 +196,27 @@ const EmpresaDeTiCuritiba = () => {
     []
   );
 
-  const hubSchema = useMemo(
-    () => ({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Service",
-          "name": "Soluções de TI para empresas em Curitiba",
-          "serviceType": "Soluções e infraestrutura de informática para empresas",
-          "description":
-            "Suporte, manutenção preventiva, redes e infraestrutura de informática para empresas em Curitiba, com escopo e prazos definidos após avaliação técnica.",
-          "provider": {
-            "@type": "LocalBusiness",
-            "name": siteConfig.brandName,
-            "telephone": siteConfig.phoneE164,
-            "areaServed": siteConfig.serviceArea.map((name) => ({ "@type": "Place", name })),
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Curitiba",
-              "addressRegion": "PR",
-              "addressCountry": "BR",
-            },
-          },
-          "areaServed": { "@type": "City", "name": "Curitiba" },
-          "url": `${siteConfig.baseUrl}${PATH}`,
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": faqs.map((f) => ({
-            "@type": "Question",
-            "name": f.question,
-            "acceptedAnswer": { "@type": "Answer", "text": f.answer },
-          })),
-        },
-      ],
-    }),
-    [faqs]
-  );
-
-  useJsonLdSlot(SCHEMA_SLOTS.service, hubSchema, SLOT_PRIORITY.page);
+  useJsonLdSlot(SCHEMA_SLOTS.service, {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteConfig.baseUrl}${PATH}#service`,
+    name: "Soluções de TI para empresas em Curitiba",
+    serviceType: "Soluções e infraestrutura de informática para empresas",
+    description: "Suporte, manutenção preventiva, redes e infraestrutura de informática para empresas em Curitiba, com escopo e prazos definidos após avaliação técnica.",
+    provider: { "@id": `${siteConfig.baseUrl}${PATH}#localbusiness` },
+    areaServed: { "@type": "City", name: "Curitiba" },
+    url: `${siteConfig.baseUrl}${PATH}`,
+  }, SLOT_PRIORITY.page);
+  useJsonLdSlot(SCHEMA_SLOTS.faq, {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${siteConfig.baseUrl}${PATH}#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  }, SLOT_PRIORITY.page);
 
   useEffect(() => {
     trackPageView(PATH, "Empresa de TI em Curitiba");

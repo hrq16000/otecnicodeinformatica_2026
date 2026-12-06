@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CircuitBoard, Send } from "lucide-react";
 import "./conversational-entry.css";
+import { waitForFunnel } from "./waitForFunnel";
 
 /** Context is public, supplied by the surface, never an arbitrary error URL. */
 export interface EntryContext {
@@ -24,6 +25,8 @@ export interface EntryAssessment {
   status?: "local" | "ai" | "unavailable" | "rate-limited" | "quota" | "invalid-response";
   fields: readonly EntryField[];
   question?: string;
+  /** Optional catalog choices for a conversational reply. */
+  questionOptions?: readonly { value: string; label: string }[];
   /** Opaque state owned by the canonical adapter; never persisted by this view. */
   state?: unknown;
 }
@@ -104,6 +107,8 @@ export function ConversationalEntry({
     request.current = controller;
     setBusy("analysis");
     setNotice("");
+    let handoff: EntryAssessment | undefined;
+    let failed = false;
     try {
       if (adapter) {
         const next = await adapter.analyze({
@@ -113,6 +118,7 @@ export function ConversationalEntry({
         if (controller.signal.aborted) return;
         setAssessment(next);
         setReply("");
+        if (!next.question) handoff = next;
       } else {
         // Existing on-device catalogue only. No model request, no storage and no
         // second triage engine. The final F1 adapter replaces this fallback.
@@ -127,6 +133,7 @@ export function ConversationalEntry({
       setAnalyzedText(text);
     } catch {
       if (!controller.signal.aborted) {
+        failed = true;
         setNotice("Não foi possível concluir a análise agora. Seu relato continua aqui; o atendimento manual permanece disponível.");
       }
     } finally {
@@ -135,23 +142,30 @@ export function ConversationalEntry({
         setBusy(null);
       }
     }
+    // The canonical dialog owns the final, editable review. Not a second click.
+    // Runtime error recovery intentionally keeps its independent link.
+    if (adapter && !controller.signal.aborted &&
+        (context.surface !== "error" || context.ctaLocation === "recovery_not_found_entry") &&
+        (handoff || failed)) {
+      void continueToFunnel(handoff ?? assessment, handoff ? "" : reply.trim() || undefined, failed);
+    }
   }
 
-  async function continueToFunnel() {
+  async function continueToFunnel(previous = assessment, pendingReply = reply.trim() || undefined, preserveNotice = false) {
     if (!adapter || request.current) return;
     const controller = new AbortController();
     request.current = controller;
     setBusy("handoff");
-    setNotice("");
+    if (!preserveNotice) setNotice("");
     try {
       const outcome = await adapter.continue({
-        context, description: description.trim(), previous: assessment, edits,
-        reply: reply.trim() || undefined, signal: controller.signal,
+        context, description: description.trim(), previous, edits,
+        reply: pendingReply || undefined, signal: controller.signal,
       });
       if (!controller.signal.aborted && outcome !== "requested") {
         setNotice("Não foi possível abrir a triagem nesta página. Use o atendimento manual abaixo.");
       } else if (!controller.signal.aborted) {
-        setNotice("Solicitação de abertura da triagem realizada. Se o diálogo não abrir, use o canal oficial.");
+        await waitForFunnel(controller.signal);
       }
     } catch {
       if (!controller.signal.aborted) setNotice("A triagem está temporariamente indisponível. Use o atendimento manual abaixo.");

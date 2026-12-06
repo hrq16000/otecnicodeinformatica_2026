@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Formatação de Computador em Pinhais | Técnico Local | O Técnico de Informática",
-  metaDescription: "Formatação de computador e notebook em Pinhais. Windows 10/11, backup, drivers. Atendimento domiciliar em todos os bairros. A partir de R$ 109,99.",
+  metaDescription: "Formatação de computador e notebook em Pinhais. Windows 10/11, backup, drivers. Atendimento domiciliar em todos os bairros. Consulte valor e disponibilidade.",
   
   servico: "Formatação de Computador",
   servicoSlug: "formatacao-computador",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Formatação de Computador em Pinhais",
   subtitulo: "Formatação profissional com Windows original e técnico local. Atendemos Centro, Weissópolis, Pineville e toda Pinhais.",
   
-  precoBase: "R$ 109,99",
-  precoDescricao: "Inclui Windows, drivers, programas e atendimento a domicílio em Pinhais.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Pinhais é uma das cidades mais próximas de Curitiba e possui forte atividade comercial e 
     residencial. Nossa equipe atende toda a cidade com formatação completa de computadores e notebooks. 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Atendem todos os bairros de Pinhais?", 
-      resposta: "Sim! Centro, Weissópolis, Pineville, Emiliano Perneta, Palmital, Maria Antonieta e todos os demais bairros." 
+      resposta: "Sim! Centro, Weissópolis, Pineville, Emiliano Perneta, Palmital, Maria Antonieta e todos os demais bairros."
     },
     { 
       pergunta: "Tem taxa extra por ser Pinhais?", 
-      resposta: "Não! O valor informado já inclui o deslocamento. Pinhais é bem próxima de Curitiba." 
+      resposta: "Não! O valor informado já inclui o deslocamento. Pinhais é bem próxima de Curitiba."
     },
     { 
       pergunta: "Atendem no fim de semana?", 
-      resposta: "Sim! Atendemos de segunda a sábado. Domingos sob consulta para casos urgentes." 
+      resposta: "Sim! Atendemos de segunda a sábado. Domingos sob consulta para casos urgentes."
     },
     { 
       pergunta: "Formatam notebook também?", 
-      resposta: "Sim! Formatamos computadores desktop e notebooks de todas as marcas." 
+      resposta: "Sim! Formatamos computadores desktop e notebooks de todas as marcas."
     },
   ],
   

@@ -77,12 +77,12 @@ export const HeroTriagem = () => {
             </p>
 
             <h1 className="mt-4 max-w-[19ch] font-heading text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-[clamp(2.8rem,4.1vw,3.75rem)]">
-              Qual problema de tecnologia precisamos resolver hoje?
+              Encontre orientação pelo problema de informática
             </h1>
 
             <p className="mt-3 max-w-2xl text-base md:mt-5 leading-relaxed text-muted-foreground md:text-lg">
-              Computadores, notebooks, redes, Wi-Fi, sistemas, dados e suporte para pessoas e
-              empresas. Conte o que aconteceu com suas palavras — a parte técnica fica com a gente.
+              Nesta versão histórica da Home, a busca por sintoma ajuda a localizar orientações
+              e o diagnóstico guiado antes de escolher a modalidade de atendimento.
             </p>
 
             {/* Campo principal: "O que está acontecendo?" */}

@@ -6,18 +6,31 @@
 //
 // Uso: node scripts/check-canonical-contact.mjs
 // Saída: reports/contact-number-inventory.md
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
+import {
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  readdirSync,
+  statSync,
+} from "node:fs";
 import path from "node:path";
-import { WHATSAPP_NUMBER, WHATSAPP_CONFIGURED } from "./lib/site-env.mjs";
+import {
+  WHATSAPP_NUMBER,
+  WHATSAPP_CONFIGURED,
+  RETIRED_WHATSAPP_NUMBER,
+} from "./lib/site-env.mjs";
 
 if (!WHATSAPP_CONFIGURED) {
-  console.error("BLOQUEADO: VITE_WHATSAPP_NUMBER não configurado.");
+  console.error(
+    "BLOQUEADO: VITE_WHATSAPP_NUMBER ausente ou diferente do contato autorizado.",
+  );
   process.exit(1);
 }
 const OFICIAL = WHATSAPP_NUMBER;
 
-const RAIZES = ["src", "public", "index.html"];
-const IGNORAR = /(node_modules|\.git|dist|coverage|\.lighthouseci|__tests__|\.test\.|\.spec\.)/;
+const RAIZES = ["src", "public", "assets", "index.html", "dist"];
+const IGNORAR =
+  /(node_modules|\.git|coverage|\.lighthouseci|__tests__|\.test\.|\.spec\.)/;
 const EXT = /\.(ts|tsx|js|jsx|mjs|json|html|txt|xml|md)$/;
 
 function arquivos(alvo, acc = []) {
@@ -45,6 +58,9 @@ const PADROES = [
 for (const raiz of RAIZES) {
   for (const file of arquivos(raiz)) {
     const conteudo = readFileSync(file, "utf8");
+    // Detecta também valor obsoleto embutido em configurações ou chunks compilados.
+    if (conteudo.includes(RETIRED_WHATSAPP_NUMBER))
+      registrar(RETIRED_WHATSAPP_NUMBER, file);
     for (const re of PADROES) {
       for (const m of conteudo.matchAll(re)) {
         const digitos = m[1].replace(/\D/g, "");
@@ -56,7 +72,7 @@ for (const raiz of RAIZES) {
 
 const violacoes = [];
 for (const [num, files] of encontrados) {
-  if (num.slice(-11) !== OFICIAL.slice(-11)) {
+  if (num !== OFICIAL) {
     violacoes.push({ num, files: [...files] });
   }
 }
@@ -71,15 +87,19 @@ const linhas = [
   "| --- | --- | --- |",
 ];
 for (const [num, files] of encontrados) {
-  const ok = num.slice(-11) === OFICIAL.slice(-11);
-  linhas.push(`| ${num} | ${[...files].join("<br>")} | ${ok ? "manter (canônico)" : "REMOVER"} |`);
+  const ok = num === OFICIAL;
+  linhas.push(
+    `| ${num} | ${[...files].join("<br>")} | ${ok ? "manter (canônico)" : "REMOVER"} |`,
+  );
 }
-if (encontrados.size === 0) linhas.push("| — | — | nenhum número literal em código-fonte |");
+if (encontrados.size === 0)
+  linhas.push("| — | — | nenhum número literal em código-fonte |");
 writeFileSync("reports/contact-number-inventory.md", `${linhas.join("\n")}\n`);
 
 console.log(
   `contato canônico: ${OFICIAL} · ${encontrados.size} número(s) distinto(s) nas superfícies · ${violacoes.length} violação(ões)`,
 );
-for (const v of violacoes) console.log(`  FAIL ${v.num} em ${v.files.join(", ")}`);
+for (const v of violacoes)
+  console.log(`  FAIL ${v.num} em ${v.files.join(", ")}`);
 console.log("relatório: reports/contact-number-inventory.md");
 if (violacoes.length) process.exit(1);

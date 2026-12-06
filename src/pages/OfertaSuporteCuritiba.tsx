@@ -55,13 +55,11 @@ const faqs = [
   },
   {
     question: "Peças e componentes estão incluídos?",
-    answer:
-      "Não. Peças, componentes, licenças e materiais não estão incluídos nos valores anunciados. Qualquer item adicional ou mudança de escopo depende de orçamento e aprovação prévios.",
+    answer: policy.pricingDisclaimer,
   },
   {
     question: "O atendimento garante que qualquer problema será resolvido?",
-    answer:
-      "Não. O suporte remoto tem cobrança condicionada à resolução do problema compatível dentro do limite anunciado. A visita presencial remunera o tempo de atendimento técnico contratado e não representa promessa de solução universal.",
+    answer: `Não. ${remote.billingRule} ${visit.billingRule}`,
   },
 ];
 
@@ -102,7 +100,7 @@ const steps = [
   {
     number: "01",
     title: "Conte o que aconteceu",
-    description: "Explique o problema, o equipamento e sua cidade ou bairro pelo WhatsApp.",
+    description: "Explique o problema e o equipamento na triagem. Revise o contexto antes de continuar pelo WhatsApp.",
   },
   {
     number: "02",
@@ -163,14 +161,14 @@ function OfertaSuporteCuritiba() {
         path={PATH}
         breadcrumbs={[
           { name: "Início", path: "/" },
-          { name: "Atendimento", path: "/atendimento" },
+          { name: "Serviços", path: "/servicos" },
           { name: "Suporte Curitiba e RMC", path: PATH },
         ]}
       />
       <Header editorialContext="Oferta de suporte Curitiba e RMC" />
       <Breadcrumbs
         items={[
-          { label: "Atendimento", href: "/atendimento" },
+          { label: "Serviços", href: "/servicos" },
           { label: "Suporte Curitiba e RMC" },
         ]}
       />
@@ -261,14 +259,14 @@ function OfertaSuporteCuritiba() {
                         Suporte remoto
                       </span>
                       <span className="rounded-full bg-cyan-300/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-cyan-200">
-                        Até 20 min
+                        Até {remote.maxResolutionMinutes} min · {policy.attendanceRates.normal.windowLabel}
                       </span>
                     </div>
                     <p className="mt-3 text-3xl font-extrabold tracking-tight text-white">
-                      {remote.priceLabel}
+                      A partir de {remote.priceLabel}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                      Cobrança somente se o problema compatível for resolvido dentro do limite.
+                      Condições conforme horário e compatibilidade; confira a regra abaixo.
                     </p>
                   </div>
 
@@ -286,8 +284,7 @@ function OfertaSuporteCuritiba() {
                       A partir de {visit.startingPriceLabel}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                      Até {visit.startingTimeLabel}; opção estendida de {visit.timeLabel} por{" "}
-                      <strong className="text-white">{visit.priceLabel}</strong>.
+                      Até {visit.startingTimeLabel} no horário normal ({policy.attendanceRates.normal.windowLabel}), conforme cobertura e disponibilidade.
                     </p>
                   </div>
                 </div>
@@ -368,13 +365,13 @@ function OfertaSuporteCuritiba() {
                     </div>
                   </div>
                   <span className="rounded-full bg-sky-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-sky-700">
-                    Até 20 min
+                    Até {remote.maxResolutionMinutes} min · {policy.attendanceRates.normal.windowLabel}
                   </span>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-end gap-x-3 gap-y-1">
                   <p className="text-5xl font-black tracking-tight text-slate-950 sm:text-6xl">
-                    {remote.priceLabel}
+                    A partir de {remote.priceLabel}
                   </p>
                   <p className="pb-2 text-sm font-medium text-slate-500">por sessão elegível</p>
                 </div>
@@ -430,16 +427,9 @@ function OfertaSuporteCuritiba() {
                   </p>
                 </div>
                 <p className="mt-2 text-sm font-semibold text-emerald-200">
-                  Até {visit.startingTimeLabel} no endereço
+                  Até {visit.startingTimeLabel} no endereço · {policy.attendanceRates.normal.windowLabel}
                 </p>
-                <div className="mt-4 rounded-xl border border-emerald-200/15 bg-white/[0.06] px-4 py-3">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-200">
-                    Opção estendida
-                  </p>
-                  <p className="mt-1 text-2xl font-extrabold">
-                    {visit.priceLabel} <span className="text-sm font-medium text-slate-300">/ {visit.timeLabel}</span>
-                  </p>
-                </div>
+
                 <p className="mt-4 text-sm leading-relaxed text-slate-300">{visit.billingRule}</p>
 
                 <ul className="mt-6 flex-1 space-y-3 text-sm leading-relaxed text-slate-200">
@@ -652,6 +642,15 @@ function OfertaSuporteCuritiba() {
         </section>
 
         <section className="bg-white px-4 py-8 sm:px-6">
+          <p className="mx-auto mb-6 max-w-4xl text-center text-sm leading-relaxed text-slate-600">
+            Para entender qual modalidade é adequada ao seu caso, compare o{" "}
+            <a className="font-semibold text-primary underline" href="/atendimento-remoto">suporte remoto</a>{" "}
+            com o{" "}
+            <a className="font-semibold text-primary underline" href="/atendimento-domicilio">atendimento a domicílio</a>.
+            Consulte também{" "}
+            <a className="font-semibold text-primary underline" href="/como-funciona">como funciona o atendimento</a>{" "}
+            antes de solicitar uma avaliação técnica.
+          </p>
           <nav
             aria-label="Links relacionados"
             className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm"

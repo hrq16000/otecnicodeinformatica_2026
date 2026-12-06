@@ -14,19 +14,40 @@
  */
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import {
+  readEdgeMonitorInventory,
+  isPermanentRedirect,
+} from "./lib/edge-monitor-inventory.mjs";
 
 const args = process.argv.slice(2);
-const flag = (n, d) => args.find((a) => a.startsWith(`--${n}=`))?.split("=")[1] ?? d;
+const flag = (n, d) =>
+  args.find((a) => a.startsWith(`--${n}=`))?.split("=")[1] ?? d;
 const STRICT = args.includes("--strict");
 const DIST = path.resolve(flag("dist", "dist"));
 
-const manifest = JSON.parse(readFileSync(path.join(DIST, "route-manifest.json"), "utf8"));
 const smokeFile = flag("smoke", "reports/edge-smoke.json");
 if (!existsSync(smokeFile)) {
-  console.error(`[cobertura] ${smokeFile} ausente — rode antes: npm run smoke:edge`);
+  console.error(
+    `[cobertura] ${smokeFile} ausente — rode antes: npm run smoke:edge`,
+  );
   process.exit(1);
 }
 const smoke = JSON.parse(readFileSync(smokeFile, "utf8"));
+if (!["canonical-ssr", "legacy-local"].includes(smoke.inventorySource)) {
+  throw new Error("Relatório sem proveniência da matriz — refaça o smoke HTTP");
+}
+const manifest = await readEdgeMonitorInventory({
+  dist: DIST,
+  remote: smoke.inventorySource === "canonical-ssr",
+});
+if (
+  !smoke.results?.valid?.length ||
+  (smoke.results?.notFound?.length ?? 0) < 50
+) {
+  throw new Error(
+    "Amostra HTTP incompleta — relatórios antigos não comprovam cobertura",
+  );
+}
 
 const observedAlias = new Map(smoke.results.aliases.map((a) => [a.from, a]));
 const observedValid = new Map(smoke.results.valid.map((v) => [v.path, v]));
@@ -39,12 +60,26 @@ for (const red of manifest.redirects ?? []) {
   const obs = observedAlias.get(from);
   let verdict;
   if (!obs) verdict = "nao-observado";
-  else if (obs.status === 301 && obs.location === to && obs.hopStatus === 200) verdict = "301-correto";
-  else if (obs.status === 301) verdict = "301-divergente";
+  else if (
+    isPermanentRedirect(obs.status) &&
+    obs.location === to &&
+    obs.hopStatus === 200
+  )
+    verdict = "permanente-correto";
+  else if (isPermanentRedirect(obs.status)) verdict = "permanente-divergente";
   else if (obs.status === 404) verdict = "404-indevido";
   else if (obs.status === 200) verdict = "200-sem-redirect";
   else verdict = `status-${obs.status}`;
-  rows.push({ tipo: "alias", from, esperado: `301 → ${to}`, observado: obs ? `${obs.status} → ${obs.location ?? "-"} (${obs.hopStatus ?? "-"})` : "-", verdict, motivo: red.motivo ?? null });
+  rows.push({
+    tipo: "alias",
+    from,
+    esperado: `301/308 → ${to}`,
+    observado: obs
+      ? `${obs.status} → ${obs.location ?? "-"} (${obs.hopStatus ?? "-"})`
+      : "-",
+    verdict,
+    motivo: red.motivo ?? null,
+  });
 }
 
 for (const [p, obs] of observedValid) {
@@ -57,7 +92,10 @@ for (const [p, obs] of observedValid) {
   });
 }
 
-const nf = { total: observed404.length, ok: observed404.filter((r) => r.ok).length };
+const nf = {
+  total: observed404.length,
+  ok: observed404.filter((r) => r.ok).length,
+};
 rows.push({
   tipo: "404",
   from: `${nf.total} URLs inexistentes`,
@@ -66,17 +104,26 @@ rows.push({
   verdict: nf.ok === nf.total ? "404-correto" : "404-divergente",
 });
 
-const byVerdict = rows.reduce((acc, r) => ({ ...acc, [r.verdict]: (acc[r.verdict] ?? 0) + 1 }), {});
+const byVerdict = rows.reduce(
+  (acc, r) => ({ ...acc, [r.verdict]: (acc[r.verdict] ?? 0) + 1 }),
+  {},
+);
 const divergences = rows.filter((r) => !r.verdict.endsWith("correto"));
 
 const coverageAlias = rows.filter((r) => r.tipo === "alias");
 const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
 const cobertura = {
   base: smoke.base,
+  inventorySource: smoke.inventorySource,
   geradoEm: new Date().toISOString(),
   aliasesDeclarados: coverageAlias.length,
-  aliasesCorretos: coverageAlias.filter((r) => r.verdict === "301-correto").length,
-  coberturaAliasPct: pct(coverageAlias.filter((r) => r.verdict === "301-correto").length, coverageAlias.length),
+  aliasesCorretos: coverageAlias.filter(
+    (r) => r.verdict === "permanente-correto",
+  ).length,
+  coberturaAliasPct: pct(
+    coverageAlias.filter((r) => r.verdict === "permanente-correto").length,
+    coverageAlias.length,
+  ),
   rotasObservadas: observedValid.size,
   urls404: nf,
   byVerdict,
@@ -85,7 +132,10 @@ const cobertura = {
 };
 
 mkdirSync("reports", { recursive: true });
-writeFileSync("reports/redirect-coverage.json", JSON.stringify(cobertura, null, 2));
+writeFileSync(
+  "reports/redirect-coverage.json",
+  JSON.stringify(cobertura, null, 2),
+);
 
 const md = [
   "# Cobertura de redirects — declarado × observado",
@@ -102,8 +152,16 @@ const md = [
   ...Object.entries(byVerdict).map(([k, v]) => `| ${k} | ${v} |`),
   "",
   divergences.length
-    ? ["## Divergências", "", "| Tipo | Origem | Esperado | Observado | Veredicto |", "| --- | --- | --- | --- | --- |",
-       ...divergences.map((d) => `| ${d.tipo} | \`${d.from}\` | ${d.esperado} | ${d.observado} | ${d.verdict} |`)].join("\n")
+    ? [
+        "## Divergências",
+        "",
+        "| Tipo | Origem | Esperado | Observado | Veredicto |",
+        "| --- | --- | --- | --- | --- |",
+        ...divergences.map(
+          (d) =>
+            `| ${d.tipo} | \`${d.from}\` | ${d.esperado} | ${d.observado} | ${d.verdict} |`,
+        ),
+      ].join("\n")
     : "Sem divergências entre a matriz declarada e o comportamento observado.",
   "",
   "Artefatos: `reports/redirect-coverage.json`, `reports/edge-smoke.json`, `docs/relatorio-smoke-edge.md`.",
@@ -111,6 +169,8 @@ const md = [
 writeFileSync("docs/relatorio-cobertura-redirects.md", `${md}\n`);
 
 console.log("── Cobertura de redirects ──");
-console.log(`  aliases corretos: ${cobertura.aliasesCorretos}/${cobertura.aliasesDeclarados} (${cobertura.coberturaAliasPct}%)`);
+console.log(
+  `  aliases corretos: ${cobertura.aliasesCorretos}/${cobertura.aliasesDeclarados} (${cobertura.coberturaAliasPct}%)`,
+);
 console.log(`  divergências: ${divergences.length}`);
 if (divergences.length && STRICT) process.exitCode = 1;

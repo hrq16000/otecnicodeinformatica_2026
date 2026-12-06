@@ -1,5 +1,6 @@
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
+import "@/components/commercial/commercial-layouts.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -48,28 +49,6 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
 
   const handleCta = (location: string) => trackCTAClick("whatsapp", location);
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ComputerRepairService"],
-    "@id": `${absoluteUrl(path)}#localbusiness`,
-    name: `${siteConfig.brandName} — ${data.cidade}`,
-    description: data.metaDescription,
-    url: absoluteUrl(path),
-    telephone: siteConfig.phoneE164,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: data.cidade,
-      addressRegion: siteConfig.region,
-      addressCountry: siteConfig.country,
-    },
-    areaServed: {
-      "@type": "City",
-      name: data.areaName,
-      containedInPlace: { "@type": "State", name: "Paraná" },
-    },
-    priceRange: "$$",
-  };
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -81,7 +60,17 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
     })),
   };
 
-  useJsonLdSlot(SCHEMA_SLOTS.localBusiness, localBusinessSchema, SLOT_PRIORITY.page);
+  // A cidade é área atendida do serviço; não uma nova unidade física.
+  useJsonLdSlot(SCHEMA_SLOTS.service, {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absoluteUrl(path)}#service`,
+    name: `Atendimento técnico em ${data.cidade}`,
+    description: data.metaDescription,
+    url: absoluteUrl(path),
+    provider: { "@id": `${siteConfig.baseUrl}/#localbusiness` },
+    areaServed: { "@type": "City", name: data.cidade, containedInPlace: { "@type": "State", name: "Paraná" } },
+  }, SLOT_PRIORITY.page);
   useJsonLdSlot(SCHEMA_SLOTS.faq, faqSchema, SLOT_PRIORITY.page);
 
   return (
@@ -103,7 +92,7 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
         <Breadcrumbs items={[{ label: "Serviços", href: "/servicos" }, { label: data.cidade }]} />
 
         {/* Hero local */}
-        <section className="relative overflow-hidden border-b border-border/60 bg-secondary/40">
+        <section className="commercial-hero relative overflow-hidden border-b border-border/60 bg-secondary/40">
           <div className="container mx-auto py-12 md:py-16">
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
@@ -137,13 +126,16 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
         <section className="py-12 md:py-16">
           <div className="container mx-auto grid gap-10 lg:grid-cols-[1.6fr_1fr]">
             <div>
-              <h2 className="text-2xl font-heading font-bold text-foreground md:text-3xl">
+              <h2 className="commercial-chapter text-2xl font-heading font-bold text-foreground md:text-3xl">
                 Atendimento técnico em {data.cidade}
               </h2>
               <div className="mt-5 space-y-4 text-muted-foreground">
                 {data.proposta.map((par, i) => (
                   <p key={i}>{par}</p>
                 ))}
+                <p>
+                  A página descreve a cobertura de {data.cidade}, sem indicar endereço de estabelecimento. Para software e configuração, consulte o <Link to="/atendimento-remoto" className="text-accent underline">atendimento remoto</Link>; para problemas físicos, a triagem confirma visita, coleta ou a possibilidade de atendimento por parceiro, conforme a agenda. Veja também <Link to="/areas-atendidas" className="text-accent underline">áreas atendidas</Link> e modalidades antes de contratar.
+                </p>
               </div>
               {/* A proposta local antecede o controle compartilhado: conteúdo regional
                   continua em primeiro plano no HTML e o composer permanece acessível. */}
@@ -175,7 +167,7 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                 </div>
               ) : null}
             </div>
-            <aside className="rounded-2xl border border-border bg-card p-6">
+            <aside className="commercial-info-panel rounded-2xl border border-border bg-card p-6">
               <h3 className="text-lg font-semibold text-foreground">Perfil local</h3>
               <ul className="mt-4 space-y-3">
                 {data.perfilLocal.map((item, i) => (
@@ -226,7 +218,7 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
         {/* Serviços atendidos na cidade */}
         <section className="border-y border-border/60 bg-secondary/40 py-12 md:py-16">
           <div className="container mx-auto">
-            <h2 className="text-2xl font-heading font-bold text-foreground md:text-3xl">
+            <h2 className="commercial-chapter text-2xl font-heading font-bold text-foreground md:text-3xl">
               Serviços atendidos em {data.cidade}
             </h2>
             <p className="mt-2 text-muted-foreground">
@@ -244,7 +236,7 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                     <h3 className="font-semibold text-foreground group-hover:text-accent">{s.label}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
                   </div>
-                  <ArrowRight className="mt-1 h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+                  <ArrowRight className="mt-1 h-4 w-4 text-muted-foreground commercial-editorial-arrow group-hover:text-accent" />
                 </Link>
               ))}
             </div>
@@ -334,7 +326,7 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                       <h3 className="font-semibold text-foreground group-hover:text-accent">{b.label}</h3>
                       <p className="mt-1 text-sm text-muted-foreground">{b.desc}</p>
                     </div>
-                    <ArrowRight className="mt-1 h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+                    <ArrowRight className="mt-1 h-4 w-4 text-muted-foreground commercial-editorial-arrow group-hover:text-accent" />
                   </Link>
                 ))}
               </div>
