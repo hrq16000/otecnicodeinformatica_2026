@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Formatação de Computador no Portão Curitiba | Rápido e Seguro | O Técnico de Informática",
-  metaDescription: "Formatação de computador e notebook no Portão, Curitiba. Windows 10/11, backup completo e drivers. Atendimento a domicílio conforme a disponibilidade da agenda. a partir de R$ 99,99.",
+  metaDescription: "Formatação de computador e notebook no Portão, Curitiba. Windows 10/11, backup completo e drivers. Atendimento a domicílio conforme a disponibilidade da agenda. Consulte valor e disponibilidade.",
   
   servico: "Formatação de Computador",
   servicoSlug: "formatacao-computador",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Formatação de Computador no Portão",
   subtitulo: "Reinstalação completa do Windows com backup seguro. Técnico no Portão com atendimento conforme disponibilidade a domicílio.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Inclui Windows, drivers e programas essenciais. Atendimento a domicílio.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Precisa formatar seu computador no Portão? Nossa equipe atende toda a região com rapidez e 
     profissionalismo. Realizamos backup completo dos seus arquivos, instalação do Windows 10 ou 11 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Quanto tempo leva para formatar no Portão?", 
-      resposta: "Em média 1 a 2 horas. Por ser uma região próxima da nossa base, o tempo de chegada é de 20-40 minutos." 
+      resposta: "Em média 1 a 2 horas. Por ser uma região próxima da nossa base, o tempo de chegada é de 20-40 minutos."
     },
     { 
       pergunta: "Atendem perto do Shopping Palladium?", 
-      resposta: "Sim! Atendemos toda região do Portão, incluindo proximidades do Palladium, Av. República Argentina e arredores." 
+      resposta: "Sim! Atendemos toda região do Portão, incluindo proximidades do Palladium, Av. República Argentina e arredores."
     },
     { 
       pergunta: "Podem formatar notebook também?", 
-      resposta: "Sim, formatamos tanto desktops quanto notebooks de todas as marcas e modelos." 
+      resposta: "Sim, formatamos tanto desktops quanto notebooks de todas as marcas e modelos."
     },
     { 
       pergunta: "Instalam programas específicos?", 
-      resposta: "Sim! Além dos programas padrão, instalamos softwares específicos que você precisar, como AutoCAD, Photoshop, etc." 
+      resposta: "Sim! Além dos programas padrão, instalamos softwares específicos que você precisar, como AutoCAD, Photoshop, etc."
     },
   ],
   

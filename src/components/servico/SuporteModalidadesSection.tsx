@@ -40,17 +40,17 @@ const RECORRENTE_DEPENDE = [
   "Modalidades usadas (remoto, presencial, bancada)",
   "Escopo do que entra e do que fica de fora",
   "Horários de atendimento combinados",
-  "Disponibilidade para cada chamado",
+  "Regra de prioridade entre chamados",
   "Responsabilidades de cada lado",
 ];
 
 const COMPARATIVO = [
   { criterio: "Uso", avulso: "Demanda pontual", recorrente: "Necessidades frequentes" },
-  { criterio: "Escopo", avulso: "Definido por chamado", recorrente: "A avaliar, por necessidade" },
-  { criterio: "Histórico", avulso: "Por atendimento", recorrente: "Avaliação das demandas repetidas" },
-  { criterio: "Preventiva", avulso: "Contratada separadamente", recorrente: "Solicitações sob avaliação" },
-  { criterio: "Prioridade", avulso: "Conforme agenda", recorrente: "Conforme agenda disponível" },
-  { criterio: "Valor", avulso: "Conforme serviço", recorrente: "Apenas após avaliação e aprovação" },
+  { criterio: "Escopo", avulso: "Definido por chamado", recorrente: "Definido por acordo" },
+  { criterio: "Histórico", avulso: "Por atendimento", recorrente: "Acompanhamento organizado" },
+  { criterio: "Preventiva", avulso: "Contratada separadamente", recorrente: "Pode fazer parte do escopo" },
+  { criterio: "Prioridade", avulso: "Conforme agenda", recorrente: "Conforme regra contratada" },
+  { criterio: "Valor", avulso: "Conforme serviço", recorrente: "Conforme levantamento" },
 ];
 
 const PODE = [
@@ -95,12 +95,12 @@ export const SuporteModalidadesSection = () => (
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-3 text-2xl font-heading font-bold text-foreground md:text-3xl">
-            Atendimento avulso e avaliação de necessidades frequentes
+            Atendimento avulso ou recorrente
           </h2>
           <p className="mb-8 text-muted-foreground leading-relaxed">
-            O atendimento avulso trata cada solicitação. Quando as demandas se repetem, podemos avaliar
-            o ambiente e as necessidades da empresa. Isso não é adesão a um plano de suporte nem
-            reserva de disponibilidade; os serviços dependem de escopo, agenda e autorização.
+            Os dois formatos existem e nenhum é automaticamente melhor. O avulso resolve o incidente
+            de agora; o recorrente organiza o que se repete. A escolha depende da quantidade de
+            equipamentos, da frequência das demandas e de quanto a parada custa para a operação.
           </p>
 
           <div className="grid gap-5 md:grid-cols-2">
@@ -126,7 +126,7 @@ export const SuporteModalidadesSection = () => (
 
             <div className="rounded-xl border border-border bg-card p-6">
               <Repeat className="mb-3 h-6 w-6 text-accent" />
-              <h3 className="mb-2 text-lg font-bold text-foreground">Avaliação de demandas frequentes</h3>
+              <h3 className="mb-2 text-lg font-bold text-foreground">Atendimento recorrente</h3>
               <p className="mb-3 text-sm text-muted-foreground">Faz sentido quando existem:</p>
               <ul className="mb-4 space-y-2">
                 {RECORRENTE.map((i) => (
@@ -136,7 +136,7 @@ export const SuporteModalidadesSection = () => (
                   </li>
                 ))}
               </ul>
-              <p className="mb-2 text-sm font-semibold text-foreground">A avaliação considera:</p>
+              <p className="mb-2 text-sm font-semibold text-foreground">O formato depende de:</p>
               <ul className="space-y-1.5 text-sm text-muted-foreground">
                 {RECORRENTE_DEPENDE.map((i) => (
                   <li key={i}>• {i}</li>
@@ -148,13 +148,13 @@ export const SuporteModalidadesSection = () => (
           <div className="mt-8 overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse text-left text-sm">
               <caption className="sr-only">
-                Comparativo entre atendimento avulso e avaliação de demandas frequentes
+                Comparativo entre atendimento avulso e atendimento recorrente
               </caption>
               <thead>
                 <tr className="border-b border-border">
                   <th scope="col" className="py-3 pr-4 font-bold text-foreground">Critério</th>
                   <th scope="col" className="py-3 pr-4 font-bold text-foreground">Avulso</th>
-                  <th scope="col" className="py-3 font-bold text-foreground">Avaliação de demandas frequentes</th>
+                  <th scope="col" className="py-3 font-bold text-foreground">Recorrente</th>
                 </tr>
               </thead>
               <tbody>

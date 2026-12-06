@@ -1,14 +1,14 @@
 {
-  "geradoEm": "2026-12-02T04:20:05.822Z",
+  "geradoEm": "2026-12-05T16:19:12.456Z",
   "base": "",
   "janela": {
     "atual": {
-      "inicio": "2026-11-02",
-      "fim": "2026-11-29"
+      "inicio": "2026-11-05",
+      "fim": "2026-12-02"
     },
     "anterior": {
-      "inicio": "2026-10-05",
-      "fim": "2026-11-01"
+      "inicio": "2026-10-08",
+      "fim": "2026-11-04"
     }
   },
   "fontes": {
@@ -25,7 +25,7 @@
     }
   },
   "cobertura": {
-    "urlsCuradas": 404,
+    "urlsCuradas": 408,
     "inspecionadas": 0,
     "indexadas": 0,
     "percentualInspecionado": 0,
@@ -42,7 +42,7 @@
   "segmentos": [
     {
       "nome": "pilar",
-      "urls": 19,
+      "urls": 23,
       "impressoes": 0,
       "cliques": 0,
       "deltaImpressoes": 0,
@@ -167,6 +167,78 @@
   "urls": [
     {
       "path": "/",
+      "sitemap": "sitemap-main.xml",
+      "segmento": "pilar",
+      "google": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null,
+        "ctr": null,
+        "posicao": null,
+        "deltaImpressoes": null,
+        "deltaCliques": null,
+        "cobertura": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "ultimoRastreio": null,
+        "canonicalGoogle": null
+      },
+      "bing": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null
+      },
+      "consultas": []
+    },
+    {
+      "path": "/lp4",
+      "sitemap": "sitemap-main.xml",
+      "segmento": "pilar",
+      "google": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null,
+        "ctr": null,
+        "posicao": null,
+        "deltaImpressoes": null,
+        "deltaCliques": null,
+        "cobertura": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "ultimoRastreio": null,
+        "canonicalGoogle": null
+      },
+      "bing": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null
+      },
+      "consultas": []
+    },
+    {
+      "path": "/lp5",
+      "sitemap": "sitemap-main.xml",
+      "segmento": "pilar",
+      "google": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null,
+        "ctr": null,
+        "posicao": null,
+        "deltaImpressoes": null,
+        "deltaCliques": null,
+        "cobertura": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "ultimoRastreio": null,
+        "canonicalGoogle": null
+      },
+      "bing": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null
+      },
+      "consultas": []
+    },
+    {
+      "path": "/lp7",
       "sitemap": "sitemap-main.xml",
       "segmento": "pilar",
       "google": {
@@ -479,6 +551,30 @@
     },
     {
       "path": "/diagnostico-tecnico",
+      "sitemap": "sitemap-main.xml",
+      "segmento": "pilar",
+      "google": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null,
+        "ctr": null,
+        "posicao": null,
+        "deltaImpressoes": null,
+        "deltaCliques": null,
+        "cobertura": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "ultimoRastreio": null,
+        "canonicalGoogle": null
+      },
+      "bing": {
+        "disponivel": false,
+        "impressoes": null,
+        "cliques": null
+      },
+      "consultas": []
+    },
+    {
+      "path": "/diagnostico-360",
       "sitemap": "sitemap-main.xml",
       "segmento": "pilar",
       "google": {

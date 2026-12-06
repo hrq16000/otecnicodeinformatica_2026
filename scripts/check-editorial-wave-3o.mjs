@@ -2,9 +2,9 @@
 // ─────────────────────────────────────────────────────────────
 // GATE DA ONDA EDITORIAL EMPRESARIAL — RODADA 3O
 //
-// Valida, de forma derivada (nunca hardcodando a lista de aprovados):
+// Valida, por escopo histórico e autorização explícita de cada coorte:
 //   • no máximo 2 conteúdos promovidos nesta onda;
-//   • no máximo 8 artigos indexáveis no total (derivado do registro);
+//   • teto histórico de 78 até 11G; novas ondas só por autorização individual;
 //   • cada conteúdo da onda 3O tem destino comercial (pilar) e apoio reais;
 //   • links de entrada obrigatórios configurados (hub + páginas comerciais);
 //   • capa própria declarada e arquivo presente em public/;
@@ -18,11 +18,18 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { EDITORIAL_WAVE, EDITORIAL_WAVE_SLUGS } from "./lib/editorial-wave.mjs";
+import { readEditorialRegistrySource } from "./lib/editorial-registry-source.mjs";
+import { validateEditorialWavePolicy } from "./lib/editorial-wave-policy.mjs";
 
 const ROOT = process.cwd();
 const read = (p) => fs.readFile(path.join(ROOT, p), "utf8");
 const exists = async (p) => {
-  try { await fs.access(path.join(ROOT, p)); return true; } catch { return false; }
+  try {
+    await fs.access(path.join(ROOT, p));
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 const errors = [];
@@ -35,7 +42,10 @@ const WAVE_3O = [
   {
     slug: "organizacao-de-ti-para-pequenos-escritorios",
     pilar: "/empresa-de-ti-curitiba",
-    entradas: ["/empresa-de-ti-curitiba", "/servicos/suporte-tecnico-empresarial"],
+    entradas: [
+      "/empresa-de-ti-curitiba",
+      "/servicos/suporte-tecnico-empresarial",
+    ],
   },
   {
     slug: "como-escolher-uma-workstation",
@@ -45,10 +55,10 @@ const WAVE_3O = [
 ];
 
 const MAX_ONDA = 2;
-const MAX_INDEXAVEIS = 78;
 
 // Nomes de software que não podem aparecer em slug/H1/title/excerpt.
-const SOFTWARE = /autocad|revit|lumion|solidworks|photoshop|premiere|sketchup|archicad|blender|3ds\s?max|after\s?effects/i;
+const SOFTWARE =
+  /autocad|revit|lumion|solidworks|photoshop|premiere|sketchup|archicad|blender|3ds\s?max|after\s?effects/i;
 
 // Promessas de desempenho proibidas no corpo editorial.
 const PROMESSAS = [
@@ -84,41 +94,54 @@ async function main() {
   const content = await read("src/data/blogPostsContent.tsx");
   const clusters = await read("src/lib/editorialClusters.ts");
 
-  // 1. Limite total de indexáveis (derivado do registro, não hardcodado no valor).
-  // Parser genérico: FIRST_WAVE_SLUGS + qualquer bloco WAVE_XX do registro.
-  // Não editar a cada nova onda — basta declarar o bloco em blogEditorialRegistry.ts.
-  const registered = (registry.match(/FIRST_WAVE_SLUGS\s*=\s*\[([\s\S]*?)\]/) || [])[1] ?? "";
-  const waveBlocks = [...registry.matchAll(/WAVE_[0-9A-Z]+:\s*EditorialApproval\[\]\s*=\s*\[([\s\S]*?)\n\];/g)].map((m) => m[1]);
-  const registeredSlugs = [
-    ...[...registered.matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]),
-    ...waveBlocks.flatMap((b) => [...b.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1])),
-  ];
-  if (registeredSlugs.length !== EDITORIAL_WAVE_SLUGS.length)
-    fail(`paridade quebrada: registro tem ${registeredSlugs.length} slugs, onda de build tem ${EDITORIAL_WAVE_SLUGS.length}`);
-  if (EDITORIAL_WAVE_SLUGS.length > MAX_INDEXAVEIS)
-    fail(`onda editorial: ${EDITORIAL_WAVE_SLUGS.length} artigos indexáveis (máximo ${MAX_INDEXAVEIS})`);
-  note(`artigos indexáveis: ${EDITORIAL_WAVE_SLUGS.length}/${MAX_INDEXAVEIS} (derivado do registro)`);
+  // 1. Autorização por coorte; o teto de 78 continua limitado ao histórico.
+  const { registered: registeredSlugs } = readEditorialRegistrySource(registry);
+  const policy = JSON.parse(
+    await read("config/editorial-wave-authorizations.json"),
+  );
+  const result = validateEditorialWavePolicy(
+    registry,
+    EDITORIAL_WAVE_SLUGS,
+    policy,
+  );
+  for (const error of result.errors) fail(error);
+  note(
+    `artigos elegíveis: ${result.unique} autorizados individualmente; histórico até 11G: ${result.historical}/78`,
+  );
 
   // 2. Escopo da rodada 3O.
-  if (WAVE_3O.length > MAX_ONDA) fail(`rodada 3O: ${WAVE_3O.length} conteúdos (máximo ${MAX_ONDA})`);
+  if (WAVE_3O.length > MAX_ONDA)
+    fail(`rodada 3O: ${WAVE_3O.length} conteúdos (máximo ${MAX_ONDA})`);
 
   for (const item of WAVE_3O) {
     const wave = EDITORIAL_WAVE.find((a) => a.slug === item.slug);
-    if (!wave) { fail(`${item.slug}: ausente da onda editorial de build`); continue; }
-    if (!registeredSlugs.includes(item.slug)) fail(`${item.slug}: ausente do registro editorial`);
+    if (!wave) {
+      fail(`${item.slug}: ausente da onda editorial de build`);
+      continue;
+    }
+    if (!registeredSlugs.includes(item.slug))
+      fail(`${item.slug}: ausente do registro editorial`);
 
     // Destino comercial.
-    if (wave.pilar !== item.pilar) fail(`${item.slug}: destino comercial esperado ${item.pilar}, encontrado ${wave.pilar}`);
-    if (!wave.apoio || !wave.apoio.startsWith("/")) fail(`${item.slug}: destino secundário ausente`);
+    if (wave.pilar !== item.pilar)
+      fail(
+        `${item.slug}: destino comercial esperado ${item.pilar}, encontrado ${wave.pilar}`,
+      );
+    if (!wave.apoio || !wave.apoio.startsWith("/"))
+      fail(`${item.slug}: destino secundário ausente`);
 
     // Data de aprovação válida e não futura.
     const ts = new Date(wave.approvedAt).getTime();
-    if (Number.isNaN(ts)) fail(`${item.slug}: approvedAt inválido (${wave.approvedAt})`);
-    else if (ts > Date.now()) fail(`${item.slug}: approvedAt no futuro (${wave.approvedAt})`);
+    if (Number.isNaN(ts))
+      fail(`${item.slug}: approvedAt inválido (${wave.approvedAt})`);
+    else if (ts > Date.now())
+      fail(`${item.slug}: approvedAt no futuro (${wave.approvedAt})`);
 
     // Capa própria declarada + arquivo real.
-    if (!covers.includes(`"${item.slug}"`)) fail(`${item.slug}: capa ausente em blogEditorialCovers.ts`);
-    if (!(await exists(path.join("public", wave.cover)))) fail(`${item.slug}: arquivo de capa ausente (public${wave.cover})`);
+    if (!covers.includes(`"${item.slug}"`))
+      fail(`${item.slug}: capa ausente em blogEditorialCovers.ts`);
+    if (!(await exists(path.join("public", wave.cover))))
+      fail(`${item.slug}: arquivo de capa ausente (public${wave.cover})`);
 
     // Links de entrada obrigatórios.
     for (const origem of item.entradas) {
@@ -129,20 +152,29 @@ async function main() {
     }
 
     // Revisão técnica concluída.
-    const manifesto = sources.split(`"${item.slug}": {`)[1]?.split("},")[0] ?? "";
+    const manifesto =
+      sources.split(`"${item.slug}": {`)[1]?.split("},")[0] ?? "";
     if (!/technicalReview:\s*"reviewed"/.test(manifesto))
-      fail(`${item.slug}: revisão técnica não concluída no manifesto de fontes`);
+      fail(
+        `${item.slug}: revisão técnica não concluída no manifesto de fontes`,
+      );
     if (!/factChecked:\s*true/.test(manifesto))
       fail(`${item.slug}: fact-check não registrado`);
 
     // Conteúdo: slug/title/excerpt sem nome de software; corpo sem promessa.
-    if (SOFTWARE.test(item.slug)) fail(`${item.slug}: nome de software no slug`);
+    if (SOFTWARE.test(item.slug))
+      fail(`${item.slug}: nome de software no slug`);
     const block = blockFor(content, item.slug);
-    if (!block) { fail(`${item.slug}: artigo ausente do acervo`); continue; }
+    if (!block) {
+      fail(`${item.slug}: artigo ausente do acervo`);
+      continue;
+    }
     const title = (block.match(/title:\s*"([^"]+)"/) || [])[1] ?? "";
     const excerpt = (block.match(/excerpt:\s*"([^"]+)"/) || [])[1] ?? "";
-    if (SOFTWARE.test(title)) fail(`${item.slug}: nome de software no title/H1`);
-    if (SOFTWARE.test(excerpt)) fail(`${item.slug}: nome de software na description`);
+    if (SOFTWARE.test(title))
+      fail(`${item.slug}: nome de software no title/H1`);
+    if (SOFTWARE.test(excerpt))
+      fail(`${item.slug}: nome de software na description`);
     for (const re of PROMESSAS) {
       const m = block.match(re);
       if (m) fail(`${item.slug}: promessa proibida no conteúdo ("${m[0]}")`);
@@ -150,9 +182,11 @@ async function main() {
   }
 
   // 3. Nenhuma landing por profissão nesta onda.
-  const PROFISSAO = /(advocacia|advogado|cl[íi]nica|consult[óo]rio|contabilidade|arquitetura|engenharia-civil)/i;
+  const PROFISSAO =
+    /(advocacia|advogado|cl[íi]nica|consult[óo]rio|contabilidade|arquitetura|engenharia-civil)/i;
   for (const slug of EDITORIAL_WAVE_SLUGS) {
-    if (PROFISSAO.test(slug)) fail(`onda editorial: slug segmentado por profissão (${slug})`);
+    if (PROFISSAO.test(slug))
+      fail(`onda editorial: slug segmentado por profissão (${slug})`);
   }
 
   note(`rodada 3O: ${WAVE_3O.length} conteúdos promovidos, 0 rotas novas`);
@@ -167,4 +201,7 @@ async function main() {
   console.log("\n✓ onda editorial empresarial (3O) íntegra");
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

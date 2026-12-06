@@ -1,4 +1,3 @@
-import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, MessageSquare } from "lucide-react";
 import {
@@ -69,12 +68,11 @@ export function EditorialCta({
       ? "Verificar a modalidade adequada"
       : "Solicitar avaliação técnica";
 
-  const contexto =
-    branch === "pj"
-      ? `Olá! Li o conteúdo "${titulo}" e preciso de suporte de TI para a minha empresa.`
-      : `Olá! Li o conteúdo "${titulo}" e quero explicar o problema do meu equipamento.`;
-
   const abrirTriagem = () => {
+    const contexto =
+      branch === "pj"
+        ? `Olá! Li o conteúdo "${titulo}" e preciso de suporte de TI para a minha empresa.`
+        : `Olá! Li o conteúdo "${titulo}" e quero explicar o problema do meu equipamento.`;
     window.dispatchEvent(
       new CustomEvent("wa-funnel:open", {
         detail: { location: `blog/${slug}`, message: contexto },
@@ -97,19 +95,16 @@ export function EditorialCta({
         só é informado depois da avaliação técnica — nada é executado sem sua aprovação.
       </p>
       <div className="flex flex-col sm:flex-row gap-3">
-        <EditorialFunnelButton
-          onClick={(event) => {
-            event.preventDefault();
-            abrirTriagem();
-          }}
+        <button
+          type="button"
+          onClick={abrirTriagem}
           data-editorial-cta={branch}
-          location={`blog/${slug}`}
-          message={contexto}
+          data-cta-location={`blog/${slug}`}
           className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6 py-3 rounded-xl transition-colors"
         >
           <MessageSquare className="h-4 w-4" />
           {rotulo}
-        </EditorialFunnelButton>
+        </button>
         <Link
           to={cluster.pilar}
           data-editorial-pilar={cluster.pilar}

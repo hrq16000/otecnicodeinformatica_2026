@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Formatação de Computador em Campo Largo | Técnico Local | O Técnico de Informática",
-  metaDescription: "Formatação de computador em Campo Largo. Windows 10/11, backup, drivers e programas. Atendimento domiciliar. A partir de R$ 109,99.",
+  metaDescription: "Formatação de computador em Campo Largo. Windows 10/11, backup, drivers e programas. Atendimento domiciliar. Consulte valor e disponibilidade.",
   
   servico: "Formatação de Computador",
   servicoSlug: "formatacao-computador",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Formatação de Computador em Campo Largo",
   subtitulo: "Formatação completa com Windows original e técnico local. Atendemos Centro, Ferraria, Jardim Guilhermina e toda Campo Largo.",
   
-  precoBase: "R$ 119,99",
-  precoDescricao: "Inclui Windows, drivers, programas e atendimento a domicílio em Campo Largo.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Campo Largo, conhecida como Capital da Louça, também é uma cidade com crescente demanda 
     por serviços de informática. Nossa equipe atende toda a cidade com formatação profissional de 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês atendem todos os bairros de Campo Largo?", 
-      resposta: "Sim! Centro, Ferraria, Jardim Guilhermina, Vila Pompeia, São Marcos, Rondinha e todos os demais bairros." 
+      resposta: "Sim! Centro, Ferraria, Jardim Guilhermina, Vila Pompeia, São Marcos, Rondinha e todos os demais bairros."
     },
     { 
       pergunta: "Tem taxa de deslocamento para Campo Largo?", 
-      resposta: "O valor já inclui o deslocamento. Sem custos extras ou surpresas." 
+      resposta: "O valor já inclui o deslocamento. Sem custos extras ou surpresas."
     },
     { 
       pergunta: "Atendem empresas e comércios?", 
-      resposta: "Sim! Atendemos desde lojas no Centro até empresas na região industrial com contratos de manutenção." 
+      resposta: "Sim! Atendemos desde lojas no Centro até empresas na região industrial com contratos de manutenção."
     },
     { 
       pergunta: "Qual o prazo para atendimento?", 
-      resposta: "Agendamos para o Conforme agenda ou próximo dia útil, dependendo da demanda." 
+      resposta: "Agendamos para o Conforme agenda ou próximo dia útil, dependendo da demanda."
     },
   ],
   

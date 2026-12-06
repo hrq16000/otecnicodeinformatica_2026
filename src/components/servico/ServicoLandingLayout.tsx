@@ -1,3 +1,6 @@
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
+import "@/components/commercial/commercial-layouts.css";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@/lib/router-compat";
 import { CheckCircle, ArrowRight } from "lucide-react";
@@ -21,7 +24,8 @@ import {
   EMPRESARIAL_CONTEXTO_CARDS,
   type EmpresarialHeroCopy,
 } from "@/lib/visualEmpresarial3s";
-import { siteConfig, whatsappLink } from "@/lib/siteConfig";
+import { siteConfig } from "@/lib/siteConfig";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { RealImageSection, type ImageKey } from "@/components/RealImageSection";
 import { imagensParaServico } from "@/lib/servicoImagens";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
@@ -118,7 +122,19 @@ const CTA_BASE =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[hsl(var(--accent))] px-7 text-base font-bold text-accent-foreground shadow-[0_14px_34px_-10px_hsl(var(--accent)/0.6)] motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]";
 
 export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => {
-  const waHref = whatsappLink(data.whatsappMessage);
+  const isEmpresarial = data.variante === "empresarial";
+  const heroEntry = createPortalEntry({
+    surface: "service",
+    route: `/servicos/${data.path}`,
+    ctaLocation: `${data.trackingKey}_hero`,
+    title: data.serviceName,
+    serviceSlug: data.path,
+    intent: isEmpresarial ? "business" : "triage",
+    audienceHint: isEmpresarial ? "business" : undefined,
+    examples: [`Preciso de orientação sobre ${data.serviceName.toLocaleLowerCase("pt-BR")}`, "Quero explicar os sintomas do equipamento"],
+  });
+  const entryAt = (position: string) => ({ ...heroEntry, ctaLocation: `${data.trackingKey}_${position}` });
+  const waHref = portalCta(heroEntry).href;
   // A primeira renderização precisa ser idêntica no SSR e na hidratação.
   // Atribuir a variação real somente após o mount evita mismatch de texto
   // (e a recuperação custosa da árvore React) nas páginas de serviço.
@@ -127,14 +143,13 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
     setSessionId(getSessionId());
   }, []);
   const ctaMobile = copyCtaMobile(`/servicos/${data.path}`, sessionId, data.serviceName);
-  const waHrefMobile = whatsappLinkComContexto(data.whatsappMessage, {
+  const waHrefMobile = whatsappLinkComContexto(heroEntry.message, {
     medium: "cta_mobile",
     servico: data.trackingKey,
     posicao: "mobile_sticky",
     variante: ctaMobile.id,
     etapa: "triagem",
   });
-  const isEmpresarial = data.variante === "empresarial";
   /** Enriquecimento 2 — blocos técnicos opcionais desta página de serviço. */
   const enriquecimento = mesclarEnriquecimento(
     ENRIQUECIMENTO_SERVICOS[data.path],
@@ -227,7 +242,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
 
       <main id="conteudo-principal">
       {/* Hero — identidade "centro técnico local premium", sem partículas/glow */}
-      <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
+      <section className="commercial-hero relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
         <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--hero-bg))] via-[hsl(205_55%_16%)] to-[hsl(var(--hero-bg-end))]" />
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -239,7 +254,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
           aria-hidden="true"
         />
         <div className={`container relative z-10 mx-auto py-8 sm:py-12 ${isEmpresarial ? "md:py-9" : "md:py-20"}`}>
-          <div className="max-w-3xl">
+          <div data-ai-entry-slot="service" className="min-w-0 max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-[hsl(var(--accent))] sm:px-4 sm:py-1.5 sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--accent))]" aria-hidden="true" />
               {isEmpresarial ? heroB2B.contexto : data.eyebrow}
@@ -256,13 +271,15 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
               {data.intro}
             </p>
             {data.clarezaHero}
+            <div className="mt-5 min-w-0 max-w-3xl text-left">
+              <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
+            </div>
             <div className="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center">
               <a
-                href={waHref}
+                {...portalCta(entryAt("hero"))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleCtaAt("hero")}
-                data-cta-location={`${data.trackingKey}_hero`}
                 className={CTA_BASE}
               >
                 {isEmpresarial ? heroB2B.ctaPrimario : "Iniciar atendimento"}
@@ -351,7 +368,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       {/* O que está incluso */}
       <section id="incluso" className="scroll-mt-24 py-14 md:py-16 bg-background">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
+          <h2 className="commercial-chapter text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
             O que está incluso
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -374,7 +391,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       {/* Sinais de que você precisa do serviço */}
       <section id="quando-chamar" className="scroll-mt-24 py-14 md:py-16 bg-secondary">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
+          <h2 className="commercial-chapter text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
             Quando faz sentido chamar o técnico
           </h2>
           <div className="mx-auto grid max-w-3xl gap-3">
@@ -419,6 +436,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       {data.ctaIntermediario && (
         <InlineTriageCTA
           href={waHref}
+          entry={entryAt("meio")}
           titulo={data.ctaIntermediario.titulo}
           texto={data.ctaIntermediario.texto}
           label={data.ctaIntermediario.label}
@@ -566,11 +584,10 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
             qualquer serviço.
           </p>
           <a
-            href={waHref}
+            {...portalCta(entryAt("final"))}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleCtaAt("final")}
-            data-cta-location={`${data.trackingKey}_final`}
             className={`${CTA_BASE} mt-7`}
           >
             {isEmpresarial ? heroB2B.ctaPrimario : "Iniciar atendimento"}
@@ -634,6 +651,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       {/* Conversão mobile: CTA fixo com a mensagem de funil do próprio serviço */}
       <MobileServicoFunnelBar
         href={waHrefMobile}
+        entry={entryAt("mobile_sticky")}
         servicoLabel={data.serviceName}
         etapas={etapasFunil}
         apoio={ctaMobile.apoio}

@@ -1,3 +1,6 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
+import "@/components/editorial/f5-editorial.css";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
@@ -12,6 +15,11 @@ const PATH = "/solucoes";
 const TITLE = "Soluções de informática: diagnóstico, SSD, backup e recuperação";
 const DESCRIPTION =
   "Veja quando faz sentido diagnosticar, formatar, trocar por SSD, fazer backup ou recuperar dados, com etapas, riscos e modalidade de atendimento indicada.";
+
+const entry = createPortalEntry({
+  surface: "hub", route: PATH, ctaLocation: "solucoes_hub_hero",
+  title: "Soluções de informática", intent: "triage", examples: ["Quero recuperar arquivos", "Preciso instalar um SSD", "Quero configurar o Wi-Fi"],
+});
 
 /** Hub do cluster SOLUÇÕES: entrada pelo procedimento técnico. */
 const SolucoesHub = () => {
@@ -31,25 +39,27 @@ const SolucoesHub = () => {
         ]}
       />
       <Header />
-      <main className="container mx-auto max-w-5xl px-4 py-10">
+      <main className="container mx-auto max-w-5xl px-4 py-10 f5-editorial-main">
         <Breadcrumbs items={[{ label: "Soluções" }]} />
 
-        <h1 className="mt-6 font-heading text-3xl font-bold leading-tight text-foreground md:text-4xl">
+        <h1 className="f5-editorial-title mt-6 font-heading text-3xl font-bold leading-tight text-foreground md:text-4xl">
           Escolha o procedimento e veja como ele é executado
         </h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+        <p className="f5-editorial-lead mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
           Sintoma parecido nem sempre pede o mesmo serviço. Estas páginas descrevem cada
           procedimento técnico pela ordem real de execução: quando ele é indicado, o que é feito em
           cada etapa, o que evitar antes do atendimento e se o caso resolve em acesso remoto, visita
           técnica ou coleta com entrega.
         </p>
 
+        <PortalEntry entry={entry} />
+
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {CLUSTER_SOLUCOES.map((s) => (
             <Link
               key={s.path}
               to={s.path}
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-accent"
+              className="f5-editorial-card group flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
             >
               <div>
                 <h2 className="font-heading text-xl font-bold text-foreground">{s.titulo}</h2>
@@ -57,7 +67,7 @@ const SolucoesHub = () => {
               </div>
               <span className="mt-5 inline-flex items-center gap-2 font-heading text-sm font-bold text-accent">
                 Ver etapas e modalidade indicada
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
           ))}

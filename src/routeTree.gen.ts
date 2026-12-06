@@ -18,7 +18,6 @@ import { Route as AssistenciaTecnicaCuritibaRouteImport } from './routes/assiste
 import { Route as AtendimentoRouteImport } from './routes/atendimento'
 import { Route as AtendimentoDomicilioRouteImport } from './routes/atendimento-domicilio'
 import { Route as AtendimentoRemotoRouteImport } from './routes/atendimento-remoto'
-import { Route as OfertaSuporteCuritibaRouteImport } from './routes/oferta-suporte-curitiba'
 import { Route as AutoridadeTecnicaRouteImport } from './routes/autoridade-tecnica'
 import { Route as AvaliarRouteImport } from './routes/avaliar'
 import { Route as BairrosRouteImport } from './routes/bairros'
@@ -37,6 +36,7 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as CreditosDeImagensRouteImport } from './routes/creditos-de-imagens'
 import { Route as DecisoesRouteImport } from './routes/decisoes'
 import { Route as DepoimentosRouteImport } from './routes/depoimentos'
+import { Route as Diagnostico360RouteImport } from './routes/diagnostico-360'
 import { Route as Diagnostico60sRouteImport } from './routes/diagnostico-60s'
 import { Route as DiagnosticoTecnicoRouteImport } from './routes/diagnostico-tecnico'
 import { Route as EmpresaDeTiCuritibaRouteImport } from './routes/empresa-de-ti-curitiba'
@@ -51,8 +51,13 @@ import { Route as FunilIndisponivelRouteImport } from './routes/funil-indisponiv
 import { Route as GestorResponsavelRouteImport } from './routes/gestor-responsavel'
 import { Route as GlossarioRouteImport } from './routes/glossario'
 import { Route as GuiaTecnicoInformaticaRouteImport } from './routes/guia-tecnico-informatica'
+import { Route as Lp4RouteImport } from './routes/lp4'
+import { Route as Lp5RouteImport } from './routes/lp5'
+import { Route as Lp6RouteImport } from './routes/lp6'
+import { Route as Lp7RouteImport } from './routes/lp7'
 import { Route as MarcasRouteImport } from './routes/marcas'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as OfertaSuporteCuritibaRouteImport } from './routes/oferta-suporte-curitiba'
 import { Route as OrdemDeServicoRouteImport } from './routes/ordem-de-servico'
 import { Route as ParceiroRouteImport } from './routes/parceiro'
 import { Route as PedidoRouteImport } from './routes/pedido'
@@ -545,11 +550,6 @@ const AtendimentoRemotoRoute = AtendimentoRemotoRouteImport.update({
   path: '/atendimento-remoto',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OfertaSuporteCuritibaRoute = OfertaSuporteCuritibaRouteImport.update({
-  id: '/oferta-suporte-curitiba',
-  path: '/oferta-suporte-curitiba',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AutoridadeTecnicaRoute = AutoridadeTecnicaRouteImport.update({
   id: '/autoridade-tecnica',
   path: '/autoridade-tecnica',
@@ -642,6 +642,11 @@ const DepoimentosRoute = DepoimentosRouteImport.update({
   path: '/depoimentos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Diagnostico360Route = Diagnostico360RouteImport.update({
+  id: '/diagnostico-360',
+  path: '/diagnostico-360',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Diagnostico60sRoute = Diagnostico60sRouteImport.update({
   id: '/diagnostico-60s',
   path: '/diagnostico-60s',
@@ -712,6 +717,26 @@ const GuiaTecnicoInformaticaRoute = GuiaTecnicoInformaticaRouteImport.update({
   path: '/guia-tecnico-informatica',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Lp4Route = Lp4RouteImport.update({
+  id: '/lp4',
+  path: '/lp4',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Lp5Route = Lp5RouteImport.update({
+  id: '/lp5',
+  path: '/lp5',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Lp6Route = Lp6RouteImport.update({
+  id: '/lp6',
+  path: '/lp6',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Lp7Route = Lp7RouteImport.update({
+  id: '/lp7',
+  path: '/lp7',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarcasRoute = MarcasRouteImport.update({
   id: '/marcas',
   path: '/marcas',
@@ -720,6 +745,11 @@ const MarcasRoute = MarcasRouteImport.update({
 const ObrigadoRoute = ObrigadoRouteImport.update({
   id: '/obrigado',
   path: '/obrigado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaSuporteCuritibaRoute = OfertaSuporteCuritibaRouteImport.update({
+  id: '/oferta-suporte-curitiba',
+  path: '/oferta-suporte-curitiba',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdemDeServicoRoute = OrdemDeServicoRouteImport.update({
@@ -3115,7 +3145,6 @@ export interface FileRoutesByFullPath {
   '/atendimento': typeof AtendimentoRoute
   '/atendimento-domicilio': typeof AtendimentoDomicilioRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
-  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/autoridade-tecnica': typeof AutoridadeTecnicaRoute
   '/avaliar': typeof AvaliarRoute
   '/bairros': typeof BairrosRoute
@@ -3134,6 +3163,7 @@ export interface FileRoutesByFullPath {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -3148,8 +3178,13 @@ export interface FileRoutesByFullPath {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
+  '/lp6': typeof Lp6Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -3605,7 +3640,6 @@ export interface FileRoutesByTo {
   '/atendimento': typeof AtendimentoRoute
   '/atendimento-domicilio': typeof AtendimentoDomicilioRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
-  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/autoridade-tecnica': typeof AutoridadeTecnicaRoute
   '/avaliar': typeof AvaliarRoute
   '/bairros': typeof BairrosRoute
@@ -3624,6 +3658,7 @@ export interface FileRoutesByTo {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -3638,8 +3673,13 @@ export interface FileRoutesByTo {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
+  '/lp6': typeof Lp6Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -4096,7 +4136,6 @@ export interface FileRoutesById {
   '/atendimento': typeof AtendimentoRoute
   '/atendimento-domicilio': typeof AtendimentoDomicilioRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
-  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/autoridade-tecnica': typeof AutoridadeTecnicaRoute
   '/avaliar': typeof AvaliarRoute
   '/bairros': typeof BairrosRoute
@@ -4115,6 +4154,7 @@ export interface FileRoutesById {
   '/creditos-de-imagens': typeof CreditosDeImagensRoute
   '/decisoes': typeof DecisoesRoute
   '/depoimentos': typeof DepoimentosRoute
+  '/diagnostico-360': typeof Diagnostico360Route
   '/diagnostico-60s': typeof Diagnostico60sRoute
   '/diagnostico-tecnico': typeof DiagnosticoTecnicoRoute
   '/empresa-de-ti-curitiba': typeof EmpresaDeTiCuritibaRoute
@@ -4129,8 +4169,13 @@ export interface FileRoutesById {
   '/gestor-responsavel': typeof GestorResponsavelRoute
   '/glossario': typeof GlossarioRoute
   '/guia-tecnico-informatica': typeof GuiaTecnicoInformaticaRoute
+  '/lp4': typeof Lp4Route
+  '/lp5': typeof Lp5Route
+  '/lp6': typeof Lp6Route
+  '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
   '/pedido': typeof PedidoRoute
@@ -4588,7 +4633,6 @@ export interface FileRouteTypes {
     | '/atendimento'
     | '/atendimento-domicilio'
     | '/atendimento-remoto'
-    | '/oferta-suporte-curitiba'
     | '/autoridade-tecnica'
     | '/avaliar'
     | '/bairros'
@@ -4607,6 +4651,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -4621,8 +4666,13 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
+    | '/lp6'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -5078,7 +5128,6 @@ export interface FileRouteTypes {
     | '/atendimento'
     | '/atendimento-domicilio'
     | '/atendimento-remoto'
-    | '/oferta-suporte-curitiba'
     | '/autoridade-tecnica'
     | '/avaliar'
     | '/bairros'
@@ -5097,6 +5146,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -5111,8 +5161,13 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
+    | '/lp6'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -5568,7 +5623,6 @@ export interface FileRouteTypes {
     | '/atendimento'
     | '/atendimento-domicilio'
     | '/atendimento-remoto'
-    | '/oferta-suporte-curitiba'
     | '/autoridade-tecnica'
     | '/avaliar'
     | '/bairros'
@@ -5587,6 +5641,7 @@ export interface FileRouteTypes {
     | '/creditos-de-imagens'
     | '/decisoes'
     | '/depoimentos'
+    | '/diagnostico-360'
     | '/diagnostico-60s'
     | '/diagnostico-tecnico'
     | '/empresa-de-ti-curitiba'
@@ -5601,8 +5656,13 @@ export interface FileRouteTypes {
     | '/gestor-responsavel'
     | '/glossario'
     | '/guia-tecnico-informatica'
+    | '/lp4'
+    | '/lp5'
+    | '/lp6'
+    | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
     | '/pedido'
@@ -6059,7 +6119,6 @@ export interface RootRouteChildren {
   AtendimentoRoute: typeof AtendimentoRoute
   AtendimentoDomicilioRoute: typeof AtendimentoDomicilioRoute
   AtendimentoRemotoRoute: typeof AtendimentoRemotoRoute
-  OfertaSuporteCuritibaRoute: typeof OfertaSuporteCuritibaRoute
   AutoridadeTecnicaRoute: typeof AutoridadeTecnicaRoute
   AvaliarRoute: typeof AvaliarRoute
   BairrosRoute: typeof BairrosRoute
@@ -6078,6 +6137,7 @@ export interface RootRouteChildren {
   CreditosDeImagensRoute: typeof CreditosDeImagensRoute
   DecisoesRoute: typeof DecisoesRoute
   DepoimentosRoute: typeof DepoimentosRoute
+  Diagnostico360Route: typeof Diagnostico360Route
   Diagnostico60sRoute: typeof Diagnostico60sRoute
   DiagnosticoTecnicoRoute: typeof DiagnosticoTecnicoRoute
   EmpresaDeTiCuritibaRoute: typeof EmpresaDeTiCuritibaRoute
@@ -6092,8 +6152,13 @@ export interface RootRouteChildren {
   GestorResponsavelRoute: typeof GestorResponsavelRoute
   GlossarioRoute: typeof GlossarioRoute
   GuiaTecnicoInformaticaRoute: typeof GuiaTecnicoInformaticaRoute
+  Lp4Route: typeof Lp4Route
+  Lp5Route: typeof Lp5Route
+  Lp6Route: typeof Lp6Route
+  Lp7Route: typeof Lp7Route
   MarcasRoute: typeof MarcasRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  OfertaSuporteCuritibaRoute: typeof OfertaSuporteCuritibaRoute
   OrdemDeServicoRoute: typeof OrdemDeServicoRoute
   ParceiroRoute: typeof ParceiroRoute
   PedidoRoute: typeof PedidoRoute
@@ -6605,13 +6670,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AtendimentoRemotoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/oferta-suporte-curitiba': {
-      id: '/oferta-suporte-curitiba'
-      path: '/oferta-suporte-curitiba'
-      fullPath: '/oferta-suporte-curitiba'
-      preLoaderRoute: typeof OfertaSuporteCuritibaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/autoridade-tecnica': {
       id: '/autoridade-tecnica'
       path: '/autoridade-tecnica'
@@ -6738,6 +6796,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DepoimentosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diagnostico-360': {
+      id: '/diagnostico-360'
+      path: '/diagnostico-360'
+      fullPath: '/diagnostico-360'
+      preLoaderRoute: typeof Diagnostico360RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/diagnostico-60s': {
       id: '/diagnostico-60s'
       path: '/diagnostico-60s'
@@ -6836,6 +6901,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuiaTecnicoInformaticaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lp4': {
+      id: '/lp4'
+      path: '/lp4'
+      fullPath: '/lp4'
+      preLoaderRoute: typeof Lp4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp5': {
+      id: '/lp5'
+      path: '/lp5'
+      fullPath: '/lp5'
+      preLoaderRoute: typeof Lp5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp6': {
+      id: '/lp6'
+      path: '/lp6'
+      fullPath: '/lp6'
+      preLoaderRoute: typeof Lp6RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp7': {
+      id: '/lp7'
+      path: '/lp7'
+      fullPath: '/lp7'
+      preLoaderRoute: typeof Lp7RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marcas': {
       id: '/marcas'
       path: '/marcas'
@@ -6848,6 +6941,13 @@ declare module '@tanstack/react-router' {
       path: '/obrigado'
       fullPath: '/obrigado'
       preLoaderRoute: typeof ObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-suporte-curitiba': {
+      id: '/oferta-suporte-curitiba'
+      path: '/oferta-suporte-curitiba'
+      fullPath: '/oferta-suporte-curitiba'
+      preLoaderRoute: typeof OfertaSuporteCuritibaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ordem-de-servico': {
@@ -9972,7 +10072,6 @@ const rootRouteChildren: RootRouteChildren = {
   AtendimentoRoute: AtendimentoRoute,
   AtendimentoDomicilioRoute: AtendimentoDomicilioRoute,
   AtendimentoRemotoRoute: AtendimentoRemotoRoute,
-  OfertaSuporteCuritibaRoute: OfertaSuporteCuritibaRoute,
   AutoridadeTecnicaRoute: AutoridadeTecnicaRoute,
   AvaliarRoute: AvaliarRoute,
   BairrosRoute: BairrosRoute,
@@ -9991,6 +10090,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreditosDeImagensRoute: CreditosDeImagensRoute,
   DecisoesRoute: DecisoesRoute,
   DepoimentosRoute: DepoimentosRoute,
+  Diagnostico360Route: Diagnostico360Route,
   Diagnostico60sRoute: Diagnostico60sRoute,
   DiagnosticoTecnicoRoute: DiagnosticoTecnicoRoute,
   EmpresaDeTiCuritibaRoute: EmpresaDeTiCuritibaRoute,
@@ -10005,8 +10105,13 @@ const rootRouteChildren: RootRouteChildren = {
   GestorResponsavelRoute: GestorResponsavelRoute,
   GlossarioRoute: GlossarioRoute,
   GuiaTecnicoInformaticaRoute: GuiaTecnicoInformaticaRoute,
+  Lp4Route: Lp4Route,
+  Lp5Route: Lp5Route,
+  Lp6Route: Lp6Route,
+  Lp7Route: Lp7Route,
   MarcasRoute: MarcasRoute,
   ObrigadoRoute: ObrigadoRoute,
+  OfertaSuporteCuritibaRoute: OfertaSuporteCuritibaRoute,
   OrdemDeServicoRoute: OrdemDeServicoRoute,
   ParceiroRoute: ParceiroRoute,
   PedidoRoute: PedidoRoute,

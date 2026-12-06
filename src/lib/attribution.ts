@@ -13,7 +13,9 @@
  *   direto    — sem referrer e sem UTM
  *   campanha  — UTM presente que não é pago nem social (e-mail, parceiro, QR)
  */
-import { readUtms } from "./utmCapture";
+import { captureUtmsFromUrl } from "./utmCapture";
+import { funnelTelemetryPath } from "./funnelOrigin";
+import { safeTrackingLabel, safeTrackingPath } from "./trackingPrivacy";
 
 export const ATTRIBUTION_CHANNELS = ["ads", "seo", "social", "referral", "direto", "campanha"] as const;
 export type AttributionChannel = (typeof ATTRIBUTION_CHANNELS)[number];
@@ -33,7 +35,7 @@ export type Attribution = {
 
 function detect(): Attribution {
   const search = new URLSearchParams(window.location.search);
-  const utms = readUtms();
+  const utms = captureUtmsFromUrl();
   const referrer = document.referrer || "";
   let refHost = "";
   try {
@@ -44,8 +46,8 @@ function detect(): Attribution {
   const sameHost = refHost && refHost === window.location.hostname;
 
   const paidClick = PAID_PARAMS.some((p) => search.get(p)) || !!utms.gclid;
-  const utmMedium = (search.get("utm_medium") || utms.utm_medium || "").trim();
-  const utmSource = (search.get("utm_source") || utms.utm_source || "").trim();
+  const utmMedium = utms.utm_medium || "";
+  const utmSource = utms.utm_source || "";
 
   let channel: AttributionChannel;
   if (paidClick || PAID_MEDIUMS.test(utmMedium)) channel = "ads";
@@ -59,18 +61,32 @@ function detect(): Attribution {
 
   return {
     channel,
-    source: (utmSource || refHost || "direto").slice(0, 80),
-    landing_page: window.location.pathname,
+    source: utmSource || (safeTrackingLabel(refHost.replace(/^www\./i, ""), 80) ? refHost : "direto"),
+    landing_page: funnelTelemetryPath(),
   };
 }
 
 /** First-touch: grava no primeiro hit da sessão e nunca sobrescreve. */
+function sanitizeAttribution(raw: unknown): Attribution | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const { channel, source, landing_page } = raw as Partial<Attribution>;
+  if (!channel || !ATTRIBUTION_CHANNELS.includes(channel)) return undefined;
+  return { channel, source: typeof source === "string" && safeTrackingLabel(source.replace(/^www\./i, ""), 80) ? source : "direto", landing_page: safeTrackingPath(landing_page) };
+}
+
 export function captureAttribution(): Attribution {
   const fallback: Attribution = { channel: "direto", source: "direto", landing_page: "/" };
   if (typeof window === "undefined") return fallback;
   try {
     const raw = sessionStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as Attribution;
+    if (raw) {
+      const safe = sanitizeAttribution(JSON.parse(raw));
+      if (safe) {
+        sessionStorage.setItem(KEY, JSON.stringify(safe));
+        return safe;
+      }
+      sessionStorage.removeItem(KEY);
+    }
     const found = detect();
     sessionStorage.setItem(KEY, JSON.stringify(found));
     return found;
@@ -82,8 +98,7 @@ export function captureAttribution(): Attribution {
 export function readAttribution(): Attribution {
   if (typeof window === "undefined") return { channel: "direto", source: "direto", landing_page: "/" };
   try {
-    const raw = sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Attribution) : captureAttribution();
+    return captureAttribution();
   } catch {
     return { channel: "direto", source: "direto", landing_page: "/" };
   }

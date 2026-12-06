@@ -1,82 +1,52 @@
-import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { toCrossJSONAsync } from "seroval";
-import { commercialConfig } from "../config/commercial-policy.mjs";
 
-const symptom = "Notebook lento ao abrir programas QA-TRANSCRIPT-527";
-const marker = "QA-TRANSCRIPT-527";
-const query = "?utm_source=qa&utm_campaign=home-chat-triagem";
-const result = {
-  servico: "computador-lento",
-  nome: "Computador lento",
-  href: "/servicos/computador-lento",
-  motivo: "O sintoma pode estar associado ao sistema.",
-  verificacaoSegura: "Observe quais programas estão abertos.",
-  modalidade: "domicilio",
-  urgencia: "media",
+const qa = "/?utm_source=qa-fila-zero&utm_medium=test&utm_campaign=home-r15";
+const privateMarker = "qa-r15-private@example.invalid";
+const complete = "Meu notebook liga normalmente. Preciso instalar um programa há poucos dias. É para mim em casa. Estou em Curitiba, PR. Preciso esta semana.";
+const partial = "Meu notebook liga normalmente. Preciso instalar um programa. Estou em Curitiba, PR. Preciso esta semana. " + privateMarker;
+const funnelSelector = '[role="dialog"][data-triage="1"]';
+
+type QAWindow = Window & {
+  __qaWhatsApp: string[];
+  __qaGPS: number;
+  __waFunnelEvents?: { name: string; payload: unknown }[];
+  dataLayer?: unknown[];
 };
-const viewports = [
-  { width: 390, height: 844 },
-  { width: 768, height: 1024 },
-  { width: 1440, height: 900 },
-];
 
-// Fronteira RPC real do TanStack, substituindo apenas a resposta do serviço
-// de IA. O gateway nunca recebe tráfego; o restante do app é o build real.
-async function isolate(
-  context: BrowserContext,
-  page: Page,
-  baseURL: string,
-  failure?: string,
-) {
+// The current Home is deterministic and local. Do not reintroduce the obsolete
+// #533 RPC mock. Block every external origin and all writes, even same-origin
+// server functions. Capture attempts, never emit a real lead or message.
+async function isolate(context: BrowserContext, page: Page, baseURL: string) {
   const origin = new URL(baseURL).origin;
-  const seen = { requests: 0, whatsapp: 0, leaks: 0, writes: 0 };
+  const seen = { rpc: 0, whatsapp: 0, private: 0 };
   page.on("console", (message) => {
-    if (message.text().includes(marker)) seen.leaks++;
+    if (message.text().includes(privateMarker)) seen.private++;
   });
   await page.addInitScript(() => {
-    const w = window as Window & { __qaEvents?: unknown[] };
-    w.__qaEvents = [];
-    window.gtag = (...args: unknown[]) => {
-      w.__qaEvents?.push(args);
-    };
+    const w = window as QAWindow;
+    w.__qaWhatsApp = [];
+    w.__qaGPS = 0;
+    window.open = ((url?: string | URL) => {
+      w.__qaWhatsApp.push(String(url));
+      return null; // popup blocked path; never actually navigate
+    }) as typeof window.open;
+    if (navigator.geolocation) {
+      Object.defineProperty(navigator.geolocation, "getCurrentPosition", {
+        value: () => { w.__qaGPS++; }, configurable: true,
+      });
+      Object.defineProperty(navigator.geolocation, "watchPosition", {
+        value: () => { w.__qaGPS++; return -1; }, configurable: true,
+      });
+    }
   });
-  await context.route("**/*", async (route) => {
+  await context.route("**/*", async route => {
     const request = route.request();
     const url = new URL(request.url());
-    const payload = request.postData() ?? "";
-    if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com")
-      seen.whatsapp++;
-    if (url.href.includes(marker)) seen.leaks++;
-    if (
-      url.origin === origin &&
-      url.pathname.startsWith("/_serverFn/") &&
-      request.method() === "POST" &&
-      payload.includes(marker)
-    ) {
-      seen.requests++;
-      const serialized = await toCrossJSONAsync(
-        failure ? { error: new Error(failure) } : { result },
-        { refs: new Map() },
-      );
-      await route.fulfill({
-        status: failure ? 500 : 200,
-        headers: {
-          "content-type": "application/json",
-          "x-tss-serialized": "true",
-        },
-        body: JSON.stringify(serialized),
-      });
-      return;
-    }
-    if (payload.includes(marker)) seen.leaks++;
-    if (!["GET", "HEAD"].includes(request.method())) {
-      // Bloqueia todo POST/PUT/PATCH/DELETE fora da fixture de IA.
-      seen.writes++;
-      await route.abort();
-      return;
-    }
-    if (url.origin !== origin) {
+    if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") seen.whatsapp++;
+    if (url.pathname.startsWith("/_serverFn/")) seen.rpc++;
+    if (url.href.includes(privateMarker) || (request.postData() ?? "").includes(privateMarker)) seen.private++;
+    if (url.origin !== origin || !["GET", "HEAD"].includes(request.method()) || url.pathname.startsWith("/_serverFn/")) {
       await route.abort();
       return;
     }
@@ -86,242 +56,219 @@ async function isolate(
 }
 
 async function openHome(page: Page) {
-  await page.goto("/" + query);
+  expect((await page.goto(qa, { waitUntil: "domcontentloaded" }))?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
   const reject = page.getByRole("button", { name: /^Recusar$/i });
   if (await reject.isVisible().catch(() => false)) await reject.click();
-  return page.getByRole("region", {
-    name: "Conte o que o computador está fazendo",
-  });
+  return page.getByRole("textbox", { name: "O que está acontecendo?" });
 }
 
-async function send(page: Page) {
-  const section = await openHome(page);
-  const description = section.getByRole("textbox", {
-    name: "Descreva o problema",
-  });
-  await description.fill(symptom);
-  const submit = section.getByRole("button", { name: "Indicar serviço" });
-  await submit.focus();
-  await expect(submit).toBeFocused();
+async function start(page: Page, relato: string) {
+  const input = await openHome(page);
+  await input.fill(relato);
+  const analyze = page.getByRole("button", { name: "Analisar" });
+  await analyze.focus();
   await page.keyboard.press("Enter");
-  return section;
+  return { input, analyze };
 }
 
-for (const viewport of viewports) {
-  test.describe(`home-chat-triagem — ${viewport.width}px`, () => {
-    test.use({ viewport, reducedMotion: "reduce", serviceWorkers: "block" });
+async function privacy(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
+  const observed = await page.evaluate(() => {
+    const w = window as QAWindow;
+    return {
+      gps: w.__qaGPS,
+      state: JSON.stringify({ session: Object.entries(sessionStorage), local: Object.entries(localStorage), events: w.__waFunnelEvents, dataLayer: w.dataLayer }),
+    };
+  });
+  expect(observed.gps).toBe(0);
+  expect(observed.state).not.toContain(privateMarker);
+  expect(page.url()).not.toContain(privateMarker);
+  expect(seen).toEqual({ rpc: 0, whatsapp: 0, private: 0 });
+}
 
-    test("resposta mockada → funil confirmado → revisão, sem WhatsApp real", async ({
-      context,
-      page,
-      baseURL,
-    }) => {
-      const seen = await isolate(context, page, baseURL!);
-      const section = await send(page);
-      await expect(section.getByText("Diagnóstico preliminar")).toBeVisible();
-      await expect(section.getByRole("log")).toHaveAttribute(
-        "aria-live",
-        "polite",
-      );
-      await expect(
-        section.getByText("Computador lento", { exact: true }),
-      ).toBeVisible();
-      const axe = await new AxeBuilder({ page })
-        .include("section[aria-labelledby='diag-ia-titulo']")
-        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-        .analyze();
-      expect(
-        axe.violations
-          .filter((v) => v.impact === "serious" || v.impact === "critical")
-          .map((v) => v.id),
-      ).toEqual([]);
+async function finish(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
+  const funnel = page.locator(funnelSelector);
+  await expect(funnel).toBeVisible();
+  await expect(funnel).toHaveCount(1);
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() =>
+    document.activeElement?.closest('[data-triage="1"]') !== null,
+  )).toBe(true);
+  await expect(funnel.getByPlaceholder("Como podemos te chamar?")).toBeVisible();
+  await expect(funnel.getByText(/Qual o equipamento/i)).toHaveCount(0);
+  await funnel.getByPlaceholder("Como podemos te chamar?").fill("Cliente QA");
+  await funnel.getByRole("button", { name: "Continuar" }).click();
+  await expect(funnel.getByText(/ciência e aceite/i).first()).toBeVisible();
+  await expect(funnel.getByRole("button", { name: "Agendar agora" })).toHaveCount(0);
+  for (const checkbox of await funnel.getByRole("checkbox").all()) await checkbox.click();
+  await funnel.getByRole("button", { name: "Continuar" }).click();
+  await expect(funnel.getByText(/Triagem completa/i)).toBeVisible();
+  const preview = funnel.getByRole("button", { name: /Prévia da mensagem do WhatsApp/i });
+  if (await preview.getAttribute("aria-expanded") !== "true") await preview.click();
+  const messagePreview = funnel.locator("pre");
+  await expect(messagePreview).toContainText("Cliente QA");
+  await expect(messagePreview).toContainText(/Curitiba/i);
+  await expect(messagePreview).toContainText(/programa/i);
+  await expect(messagePreview).not.toContainText(privateMarker);
+  expect(await page.evaluate(() => (window as QAWindow).__qaWhatsApp)).toEqual([]);
+  const bounds = await funnel.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(-1);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
+  // The only approved handoff is captured in memory after explicit review.
+  await funnel.getByRole("button", { name: "Agendar agora" }).click();
+  await expect.poll(() => page.evaluate(() => (window as QAWindow).__qaWhatsApp.length)).toBe(1);
+  const result = await page.evaluate(() => {
+    const w = window as QAWindow;
+    return { urls: w.__qaWhatsApp, events: (w.__waFunnelEvents ?? []).map(e => e.name) };
+  });
+  const url = new URL(result.urls[0]);
+  expect(url.origin).toBe("https://wa.me");
+  expect(url.pathname).toBe("/5541997452053");
+  expect(url.searchParams.get("utm_source")).toBe("qa-fila-zero");
+  expect(url.searchParams.get("utm_medium")).toBe("test");
+  expect(url.searchParams.get("utm_campaign")).toBe("home-r15");
+  const message = url.searchParams.get("text") ?? "";
+  expect(message).toContain("Cliente QA");
+  expect(message).toMatch(/Curitiba/i);
+  expect(message).toMatch(/programa/i);
+  expect(message).not.toContain(privateMarker);
+  for (const name of ["wa_funnel_open", "triage_start", "wa_funnel_submit"]) {
+    expect(result.events.filter(event => event === name), name).toHaveLength(1);
+  }
+  expect(new URL(page.url()).search).toBe(qa.slice(1));
+  await privacy(page, seen);
+}
 
-      await section
-        .getByLabel("Confirme o equipamento (opcional)")
-        .selectOption("notebook");
-      const cta = section.getByRole("button", {
-        name: "Continuar com este diagnóstico",
-      });
-      await cta.focus();
-      await page.keyboard.press("Enter");
-      const dialog = page.getByRole("dialog");
-      await expect(dialog).toBeVisible();
-      await dialog
-        .getByRole("radio", { name: /Para mim ou minha residência/i })
-        .click();
-      await expect(
-        dialog.getByRole("radio", { name: /^Notebook$/i }),
-      ).toHaveAttribute("aria-checked", "true");
-      await expect(
-        dialog.getByRole("radio", { name: /Remover vírus ou lentidão/i }),
-      ).toHaveAttribute("aria-checked", "true");
-      await dialog
-        .getByRole("radio", { name: /Liga e inicia normalmente/i })
-        .click();
-      await dialog.getByLabel(/Seu nome/i).fill("Cliente QA");
-      await dialog.locator("#bairro").fill("Batel");
-      await dialog
-        .getByRole("button", { name: "Continuar", exact: true })
-        .click();
-      await expect(dialog.getByText(/Qual a urgência/i)).toBeVisible();
-      await dialog.getByRole("radio", { name: "Há poucos dias" }).click();
-      await dialog
-        .getByRole("radio", { name: /Próximas 72 horas úteis/i })
-        .click();
-      await expect(dialog).toContainText(
-        commercialConfig.presentialVisit.startingPriceLabel,
-      );
-      await expect(dialog).toContainText(/Visita técnica/i);
-      await dialog
-        .getByRole("button", { name: "Continuar", exact: true })
-        .click();
-      const checks = dialog.getByRole("checkbox");
-      await expect(checks.first()).toBeVisible();
-      for (const checkbox of await checks.all()) await checkbox.check();
-      await dialog
-        .getByRole("button", { name: "Continuar", exact: true })
-        .click();
-      await expect(dialog.getByText("Triagem completa")).toBeVisible();
-      await expect(
-        dialog.getByText(/tentamos registrar os dados da solicitação/i),
-      ).toBeVisible();
-      const preview = dialog.getByRole("button", {
-        name: /Prévia da mensagem do WhatsApp/i,
-      });
-      if ((await preview.getAttribute("aria-expanded")) !== "true")
-        await preview.click();
-      await expect(dialog).toContainText(
-        commercialConfig.presentialVisit.startingPriceLabel,
-      );
-      await expect(dialog).toContainText(/Visita técnica/i);
-      await expect(dialog).not.toContainText(marker);
-      await expect(
-        dialog.getByRole("button", { name: "Confirmar e abrir WhatsApp" }),
-      ).toBeDisabled();
-      expect(new URL(page.url()).search).toBe(query);
-      const bounds = await dialog.boundingBox();
-      expect(bounds).not.toBeNull();
-      expect(bounds!.x).toBeGreaterThanOrEqual(0);
-      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width + 1);
-      page.once("dialog", (prompt) => prompt.accept());
-      await page.keyboard.press("Escape");
-      await expect(dialog).toHaveCount(0);
-      await expect(cta).toBeFocused();
-      await expect(
-        section.getByRole("textbox", { name: "Descreva o problema" }),
-      ).toHaveValue(symptom);
-      const privateData = await page.evaluate(() =>
-        JSON.stringify({
-          session: Object.entries(sessionStorage),
-          local: Object.entries(localStorage),
-          analytics: (window as Window & { __qaEvents?: unknown[] }).__qaEvents,
-          dataLayer: (window as Window & { dataLayer?: unknown[] }).dataLayer,
-        }),
-      );
-      expect(privateData).not.toContain(marker);
-      expect(seen.requests).toBe(1);
-      expect(seen.leaks).toBe(0);
-      expect(seen.whatsapp).toBe(0);
-      // Ações opcionais de telemetria são bloqueadas no interceptor; nenhuma
-      // escrita ou envio sai do navegador, inclusive se código legado tentar.
-    });
+for (const width of [390, 768, 1440]) {
+  test.describe(`Home #527 — ${width}px`, () => {
+    test.use({ viewport: { width, height: 900 }, reducedMotion: "reduce", serviceWorkers: "block" });
 
-    for (const failure of [
-      "Muitas consultas agora. Tente novamente em instantes.",
-      "Serviço de IA não configurado.",
+    for (const [name, relato] of [
+      ["relato completo", complete],
+      ["relato informal com erro de digitação", complete.replace("notebook", "notbook").replace("É para mim", "É pra mim")],
     ]) {
-      test(`falha controlada: ${failure}`, async ({
-        context,
-        page,
-        baseURL,
-      }) => {
-        const seen = await isolate(context, page, baseURL!, failure);
-        const section = await send(page);
-        await expect(section.getByRole("alert")).toHaveText(failure);
-        await expect(
-          section.getByRole("textbox", { name: "Descreva o problema" }),
-        ).toHaveValue(symptom);
-        await expect(
-          section.getByRole("button", {
-            name: "Continuar com a triagem manual",
-          }),
-        ).toBeEnabled();
-        expect(seen.requests).toBe(1);
-        expect(seen.leaks).toBe(0);
-        expect(seen.whatsapp).toBe(0);
+      test(`${name} → revisão → WhatsApp oficial`, async ({ page, context, baseURL }) => {
+        const seen = await isolate(context, page, baseURL!);
+        await start(page, relato);
+        await finish(page, seen);
       });
     }
 
-    test("pré-hidratação mantém o textarea SSR e não dispara análise", async ({
-      context,
-      page,
-      baseURL,
-    }) => {
+    test("dois turnos naturais, pausa e retomada, dados reaproveitados", async ({ page, context, baseURL }) => {
       const seen = await isolate(context, page, baseURL!);
+      const { input, analyze } = await start(page, partial);
+      const chat = page.getByRole("dialog", { name: "Triagem técnica", exact: true });
+      const log = chat.getByRole("log");
+      const answer = chat.getByRole("textbox", { name: "Sua resposta" });
+      await expect(log.getByText(/O atendimento é para sua casa ou empresa/)).toHaveCount(1);
+      await expect(log).toHaveAttribute("aria-live", "polite");
+      await expect(answer).toBeFocused();
+      const axe = await new AxeBuilder({ page }).include("dialog.oti-home-chat").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      expect(axe.violations.filter(v => v.impact === "critical" || v.impact === "serious").map(v => v.id)).toEqual([]);
+      await answer.fill("em casa!");
+      await answer.press("Enter");
+      await expect(log.getByText(/Quando começou/)).toHaveCount(1);
+      await expect(answer).toBeFocused();
+      await answer.fill("Começou ontem");
+      await page.keyboard.press("Escape");
+      await expect(chat).toBeHidden();
+      await expect(input).toHaveValue(partial);
+      await analyze.focus();
+      await page.keyboard.press("Enter");
+      await expect(chat).toBeVisible();
+      await expect(answer).toHaveValue("Começou ontem");
+      await expect(log.getByText(/O atendimento é para sua casa ou empresa/)).toHaveCount(1);
+      await expect(log.getByText(/Quando começou/)).toHaveCount(1);
+      await answer.press("Enter");
+      await finish(page, seen);
+    });
+
+    test("resposta ambígua não inventa equipamento nem perfil", async ({ page, context, baseURL }) => {
+      const seen = await isolate(context, page, baseURL!);
+      await start(page, "Preciso de ajuda em Curitiba, PR.");
+      const chat = page.getByRole("dialog", { name: "Triagem técnica", exact: true });
+      const answer = chat.getByRole("textbox", { name: "Sua resposta" });
+      const log = chat.getByRole("log");
+      await expect(log.getByText(/O atendimento é para sua casa ou empresa/)).toBeVisible();
+      await answer.fill("Não sei");
+      await answer.press("Enter");
+      await expect(log.getByText(/Qual equipamento precisa de atendimento/)).toBeVisible();
+      await expect(log.getByText(/O atendimento é para sua casa ou empresa/)).toHaveCount(1);
+      await answer.fill("Não sei");
+      await answer.press("Enter");
+      const funnel = page.locator(funnelSelector);
+      await expect(funnel).toBeVisible();
+      await expect(funnel.getByRole("radio", { name: /Para mim ou minha residência/i })).toHaveAttribute("aria-checked", "false");
+      await expect(funnel.getByRole("button", { name: "Agendar agora" })).toHaveCount(0);
+      expect(await page.evaluate(() => (window as QAWindow).__qaWhatsApp)).toEqual([]);
+      await privacy(page, seen);
+    });
+
+    test("análise local lenta: cancelar e retomar sem handoff atrasado", async ({ page, context, baseURL }) => {
+      const seen = await isolate(context, page, baseURL!);
+      // Delay only the actual built lazy adapter; never fake its response.
       let release!: () => void;
-      const hold = new Promise<void>((resolve) => {
-        release = resolve;
-      });
-      await page.route("**/assets/*.js", async (route) => {
+      let requests = 0;
+      const hold = new Promise<void>(resolve => { release = resolve; });
+      await page.route(/\/assets\/homeConversationAdapter-[^/]+\.js$/, async route => {
+        requests++;
         await hold;
         await route.continue();
       });
       try {
-        await page.goto("/" + query, { waitUntil: "commit" });
-        const textarea = page
-          .getByRole("region", {
-            name: "Conte o que o computador está fazendo",
-          })
-          .getByRole("textbox", { name: "Descreva o problema" });
-        await expect(textarea).toBeVisible();
-        expect(
-          await page.locator("html").getAttribute("data-hydrated"),
-        ).not.toBe("1");
-        expect(seen.requests).toBe(0);
+        const { analyze } = await start(page, complete);
+        const chat = page.getByRole("dialog", { name: "Triagem técnica", exact: true });
+        await expect(chat).toBeVisible();
+        await expect.poll(() => requests).toBe(1);
+        await expect(chat.getByRole("log").getByText("Analisando…")).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(chat).toBeHidden();
+        release();
+        await expect(page.locator(funnelSelector)).toHaveCount(0);
+        await expect(analyze).toBeEnabled();
+        await analyze.focus();
+        await page.keyboard.press("Enter");
+        await finish(page, seen);
+        expect(requests).toBe(1);
+      } finally {
+        release();
+      }
+    });
+
+    test("pré-hidratação: não analisa nem perde o acesso manual", async ({ page, context, baseURL }) => {
+      const seen = await isolate(context, page, baseURL!);
+      let release!: () => void;
+      const hold = new Promise<void>(resolve => { release = resolve; });
+      await page.route("**/assets/*.js", async route => {
+        await hold;
+        await route.continue();
+      });
+      try {
+        await page.goto(qa, { waitUntil: "commit" });
+        await expect(page.getByRole("textbox", { name: "O que está acontecendo?" })).toBeVisible();
+        await expect(page.getByRole("button", { name: "Analisar" })).toBeDisabled();
+        expect(await page.locator("html").getAttribute("data-hydrated")).not.toBe("1");
+        expect(seen.rpc).toBe(0);
       } finally {
         release();
       }
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
-      await expect(
-        page
-          .getByRole("region", {
-            name: "Conte o que o computador está fazendo",
-          })
-          .getByRole("textbox", { name: "Descreva o problema" }),
-      ).toBeVisible();
-      expect(seen.requests).toBe(0);
-      expect(seen.whatsapp).toBe(0);
+      await privacy(page, seen);
     });
 
-    test.describe("SSR sem JavaScript", () => {
-      test.use({ javaScriptEnabled: false });
-      test("textarea e alternativa guiada continuam visíveis, sem enviar texto por URL", async ({
-        context,
-        page,
-        baseURL,
-      }) => {
+    test("SSR sem JavaScript: alternativa manual", async ({ browser, baseURL }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width, height: 900 }, serviceWorkers: "block" });
+      try {
+        const page = await context.newPage();
         const seen = await isolate(context, page, baseURL!);
-        const response = await page.goto("/" + query);
-        expect(response?.status()).toBe(200);
-        const section = page.getByRole("region", {
-          name: "Conte o que o computador está fazendo",
-        });
-        const description = section.getByRole("textbox", {
-          name: "Descreva o problema",
-        });
-        await expect(description).toBeVisible();
-        await description.fill(symptom);
-        await expect(
-          section.getByRole("button", { name: "Indicar serviço" }),
-        ).toBeDisabled();
-        await expect(
-          section.getByRole("link", { name: "Veja a triagem guiada" }),
-        ).toHaveAttribute("href", "/diagnostico-60s");
-        expect(seen.requests).toBe(0);
-        expect(seen.whatsapp).toBe(0);
-        expect(new URL(page.url()).search).toBe(query);
-      });
+        expect((await page.goto(qa))?.status()).toBe(200);
+        await expect(page.getByRole("textbox", { name: "O que está acontecendo?" })).toBeDisabled();
+        await expect(page.locator('noscript a[href="/atendimento"]').first()).toBeVisible();
+        expect(seen).toEqual({ rpc: 0, whatsapp: 0, private: 0 });
+      } finally {
+        await context.close();
+      }
     });
   });
 }

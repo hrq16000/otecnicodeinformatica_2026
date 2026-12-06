@@ -2,22 +2,42 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { act, render, screen, cleanup, waitFor, within, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "@/lib/router-compat";
-import { TransparencyNote, WhatsAppFunnel } from "./WhatsAppFunnel";
-import { commercialConfig } from "@/lib/config/commercial";
-import { WhatsAppFunnelOnDemand } from "./WhatsAppFunnelOnDemand";
-import { EMPTY_ANSWERS, STORAGE_KEY } from "@/lib/funnel/triageConfig";
-import { persist } from "@/lib/funnel/triageMachine";
+import { WhatsAppFunnel } from "./WhatsAppFunnel";
+import { makeSubmissionId, recordSubmission } from "@/lib/funnelSubmission";
 
-// Mock Supabase para o funil não bater na rede.
-vi.mock("@/integrations/supabase/client", () => ({
-  supabase: {
-    from: () => ({ insert: vi.fn().mockResolvedValue({ data: null, error: null }) }),
-    auth: {
-      getSession: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
-      onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
-    },
-  },
+// Use the installed SDK's real PostgREST builder (thenable + abortSignal).
+// Only its transport is simulated: no requests can reach a real backend.
+const transport = vi.hoisted(() => ({
+  insert: vi.fn(),
+  external: vi.fn().mockRejectedValue(new Error("Network disabled in synthetic integration tests")),
+  leadResponse: 201,
 }));
+vi.mock("@/integrations/supabase/client", async () => {
+  const { createClient } = await import("@supabase/supabase-js");
+  return {
+    supabase: createClient("https://synthetic-funnel.invalid", "synthetic-test-key", {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      global: {
+        fetch: async (input, init) => {
+          const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
+          if (url.origin !== "https://synthetic-funnel.invalid" || init?.method !== "POST" ||
+              !["/rest/v1/click_events", "/rest/v1/funnel_submissions"].includes(url.pathname)) {
+            throw new Error("Unexpected synthetic Supabase request");
+          }
+          const table = url.pathname.split("/").at(-1);
+          transport.insert(table, JSON.parse(String(init.body)), init);
+          if (table === "funnel_submissions" && transport.leadResponse !== 201) {
+            return new Response(JSON.stringify({ code: "23505", message: "Synthetic conflict" }), {
+              status: transport.leadResponse,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+          return new Response(null, { status: 201 });
+        },
+      },
+    }),
+  };
+});
 
 // window.open retorna uma janela "válida" para o fluxo feliz (sem fallback).
 const openSpy = vi.fn<(url?: string | URL, target?: string, features?: string) => Window | null>(
@@ -26,6 +46,11 @@ const openSpy = vi.fn<(url?: string | URL, target?: string, features?: string) =
 
 beforeEach(() => {
   openSpy.mockClear();
+  transport.insert.mockClear();
+  transport.external.mockClear();
+  transport.leadResponse = 201;
+  vi.stubGlobal("fetch", transport.external);
+  window.history.replaceState(null, "", "/?utm_source=qa-f2-r5&utm_medium=test");
   vi.stubGlobal("open", openSpy);
   (window as unknown as { gtag: (...a: unknown[]) => void }).gtag = vi.fn();
 });
@@ -72,7 +97,7 @@ async function clickText(label: string | RegExp) {
 async function fillQualification() {
   const d = dialog();
   const inputs = Array.from(d.querySelectorAll<HTMLInputElement>("input[type='text'], input:not([type])"));
-  const values = ["Cliente Teste", "Batel"];
+  const values = ["Cliente Teste", "Batel, Curitiba"];
   for (let i = 0; i < inputs.length && i < values.length; i += 1) {
     await act(async () => {
       fireEvent.change(inputs[i], { target: { value: values[i] } });
@@ -87,6 +112,34 @@ function getWaUrl(): URL | null {
     if (href && href.includes("wa.me")) return new URL(href);
   }
   return null;
+}
+
+function leadInserts() {
+  return transport.insert.mock.calls.filter(([table]) => table === "funnel_submissions");
+}
+
+async function expectRecordedReview(message: string, equipment: string, symptom: string, coleta: boolean) {
+  await waitFor(() => expect(leadInserts()).toHaveLength(1));
+  const [, row, request] = leadInserts()[0];
+  expect(row.id).toMatch(/^[0-9a-f-]{36}$/i);
+  expect(row).toMatchObject({
+    equipamento: equipment,
+    sintoma: symptom,
+    requires_coleta: coleta,
+    city: "curitiba",
+    neighborhood_slug: "batel",
+    origin_route: "/",
+    utm_source: "qa-f2-r5",
+  });
+  expect(row.wa_message).toContain(message);
+  expect(row.wa_message).toContain("*Bairro/cidade:* Batel, Curitiba");
+  expect(row.wa_message).toContain("*Modalidade indicada:*");
+  expect(row.wa_message).toMatch(/_Triagem T-/);
+  expect(row.wa_message).toContain("minimum_accepted=true");
+  expect(request.signal).toBeDefined();
+  expect(new Headers(request.headers).get("prefer") || "").not.toContain("return=representation");
+  expect(JSON.parse(sessionStorage.getItem("wa-funnel:last-triage")!).persistence).toBe("persisted");
+  expect(transport.insert.mock.calls.some(([table]) => table === "click_events")).toBe(true);
 }
 
 async function checkAllTerms() {
@@ -126,15 +179,15 @@ describe("Triagem V5 — PC funcionando + instalação → REMOTO", () => {
 
     // revisão
     await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i), { timeout: 3000 });
-    await within(dialog()).getByRole("checkbox", { name: /Li e revisei a prévia acima/i }).click();
-    await clickText("Confirmar e abrir WhatsApp");
+    await clickText("Agendar agora");
 
     await waitFor(() => expect(getWaUrl()).not.toBeNull(), { timeout: 3000 });
+    expect(getWaUrl()!.pathname).toBe("/5541997452053");
     const text = getWaUrl()!.searchParams.get("text") || "";
     expect(text).toMatch(/PC \/ Notebook/);
     expect(text).toMatch(/Atendimento remoto/i);
     expect(text).toMatch(/72 horas úteis/i);
-    expect(text).toContain("*CTA de origem:* test");
+    await expectRecordedReview(text, "PC / Notebook", "instalar-configurar", false);
   });
 });
 
@@ -177,13 +230,14 @@ describe("Triagem V5 — TV não liga → COLETA", () => {
 
 
     await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i), { timeout: 3000 });
-    await within(dialog()).getByRole("checkbox", { name: /Li e revisei a prévia acima/i }).click();
-    await clickText("Confirmar e abrir WhatsApp");
+    await clickText("Agendar agora");
 
     await waitFor(() => expect(getWaUrl()).not.toBeNull(), { timeout: 3000 });
+    expect(getWaUrl()!.pathname).toBe("/5541997452053");
     const text = getWaUrl()!.searchParams.get("text") || "";
     expect(text).toMatch(/Coleta e entrega/i);
     expect(text).toMatch(/R\$ 299,99/);
+    await expectRecordedReview(text, "TV", "nao-liga", true);
   });
 });
 
@@ -192,6 +246,7 @@ describe("Triagem V5 — guard de submit", () => {
     renderFunnel();
     await openFunnel();
     expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
   });
 
   it("não existe mais a categoria 'Outro / Só o valor' e sim 'Outro'", async () => {
@@ -199,95 +254,52 @@ describe("Triagem V5 — guard de submit", () => {
     await openFunnel();
     expect(dialog().textContent).not.toMatch(/Só o valor/i);
     expect(within(dialog()).getByText("Outro")).toBeInTheDocument();
+    expect(leadInserts()).toHaveLength(0);
   });
 });
 
-describe("CTA contextual — rota e intenção", () => {
-  it("exibe prazo e valor de visita alinhados à política comercial", () => {
-    render(<TransparencyNote />);
-    const note = screen.getByText(/Visita técnica inicial para PC\/Notebook/);
-    expect(note).toHaveTextContent(commercialConfig.presentialVisit.startingPriceLabel);
-    expect(note).toHaveTextContent(commercialConfig.presentialVisit.startingTimeLabel);
-    expect(note).toHaveTextContent(commercialConfig.collection.minimumLabel);
-    expect(note).not.toHaveTextContent("30 min");
-  });
 
-  it.each([false, true])("intercepta clique do meio do CTA antes do WhatsApp (carregado=%s)", async (loaded) => {
-    const preset = "Quero avaliar o conserto da minha TV.";
-    render(
-      <MemoryRouter>
-        <a href="https://wa.me/5500000000000" data-cta-location="tv_hero" data-wa-message={preset}>Avaliar TV</a>
-        {loaded ? <WhatsAppFunnel /> : <WhatsAppFunnelOnDemand />}
-      </MemoryRouter>,
-    );
-    const event = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
-    await act(async () => { screen.getByRole("link", { name: "Avaliar TV" }).dispatchEvent(event); });
-    expect(event.defaultPrevented).toBe(true);
-    await screen.findByRole("dialog");
-    expect(within(dialog()).getByText(preset)).toBeInTheDocument();
-    expect(getWaUrl()).toBeNull();
+describe("CTA contextual de serviço", () => {
+  it("preserva o equipamento da rota após a primeira escolha PF", async () => {
+    const previous = window.location.pathname;
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    try {
+      window.history.replaceState(null, "", "/servicos/conserto-tv");
+      canonical.href = window.location.href;
+      document.head.append(canonical);
+      renderFunnel();
+      await act(async () => {
+        window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "service_cta" } }));
+      });
+      await screen.findByRole("dialog");
+      await clickText(/Para mim ou minha residência/i);
+      await waitFor(() => expect(dialog().textContent).not.toMatch(/Qual o equipamento/i));
+      expect(dialog().textContent).toMatch(/TV|televisor/i);
+      expect(openSpy).not.toHaveBeenCalled();
+      expect(leadInserts()).toHaveLength(0);
+    } finally {
+      canonical.remove();
+      window.history.replaceState(null, "", previous);
+    }
   });
+});
 
-  it("preserva o CTA e aproveita o equipamento inequívoco da rota sem repetir a pergunta", async () => {
-    window.history.replaceState(null, "", "/servicos/conserto-tv?utm_source=qa");
-    renderFunnel();
-    await act(async () => {
-      window.dispatchEvent(new CustomEvent("wa-funnel:open", {
-        detail: { location: "tv_hero", message: "Quero avaliar o conserto da minha TV." },
-      }));
-    });
-    await screen.findByRole("dialog");
-    expect(within(dialog()).getByText("Quero avaliar o conserto da minha TV.")).toBeInTheDocument();
-    await clickText(/Para mim ou minha residência/i);
-    await waitFor(() => expect(dialog().textContent).toMatch(/O que aconteceu/i));
-    expect(dialog().textContent).not.toMatch(/Qual o equipamento\?/i);
-    expect(getWaUrl()).toBeNull();
-  });
-
-  it("mantém o equipamento e a identificação já escolhidos mesmo em outra rota", async () => {
-    window.history.replaceState(null, "", "/servicos/conserto-tv");
-    persist(STORAGE_KEY, { ...EMPTY_ANSWERS, customerType: "residential", equipment: "pc", fields: { nome: "QA Cliente", bairro: "Batel" } });
-    renderFunnel();
-    await act(async () => {
-      window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "header" } }));
-    });
-    await screen.findByRole("dialog");
-    expect(dialog().textContent).toMatch(/principal objetivo/i);
-    expect(within(dialog()).getByDisplayValue("QA Cliente")).toBeInTheDocument();
-    expect(within(dialog()).getByText(/Contexto: serviço de informática: conserto tv/i)).toBeInTheDocument();
-    expect(getWaUrl()).toBeNull();
-  });
-
-  it("não presume atendimento residencial nem equipamento para o ramo empresarial", async () => {
-    window.history.replaceState(null, "", "/servicos/conserto-tv");
-    renderFunnel();
-    await act(async () => {
-      window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "tv_empresa" } }));
-    });
-    await screen.findByRole("dialog");
-    await clickText(/Para uma empresa ou organização/i);
-    await waitFor(() => expect(dialog().textContent).toMatch(/Atendimento para empresa/i));
-    expect(dialog().textContent).not.toMatch(/O que aconteceu\?/i);
-    expect(getWaUrl()).toBeNull();
-  });
-
-  it("reaproveita tipo e sintoma explícitos do assistente mesmo na primeira montagem, sem dados de outro equipamento", async () => {
-    persist(STORAGE_KEY, {
-      ...EMPTY_ANSWERS, customerType: "residential", equipment: "tv", symptom: "nao-liga",
-      fields: { nome: "QA Cliente", bairro: "Batel", tipo: "led", modelo: "TV antiga" },
-    });
-    const appWindow = window as unknown as { __waFunnelQueue?: unknown[] };
-    appWindow.__waFunnelQueue = [{
-      location: "chatbot_whatsapp_tela",
-      message: "Escolhi Notebook e tela quebrada.",
-      confirmedPc: { kind: "notebook", symptom: "tela-teclado-bateria" },
-    }];
-    renderFunnel();
-    await screen.findByRole("dialog");
-    expect(within(dialog()).getByRole("radio", { name: /^Notebook$/ })).toHaveAttribute("aria-checked", "true");
-    expect(within(dialog()).getByRole("radio", { name: /Problema de tela, teclado ou bateria/i })).toHaveAttribute("aria-checked", "true");
-    expect(within(dialog()).getByDisplayValue("QA Cliente")).toBeInTheDocument();
-    expect(within(dialog()).queryByDisplayValue("TV antiga")).not.toBeInTheDocument();
-    expect(getWaUrl()).toBeNull();
+describe("Recibo real do builder, transporte sintético", () => {
+  it("não confirma conflito e repete somente o UUID da mesma revisão", async () => {
+    const id = makeSubmissionId()!;
+    const payload = {
+      submissionId: id, sessionId: "qa-f2-r5", equipamento: "PC / Notebook",
+      minimumAccepted: true, waMessage: "Relato sintético revisado", originPath: "/",
+      reviewedLocality: "Pinhais, PR", utms: { utm_source: "qa-f2-r5" },
+    };
+    transport.leadResponse = 409;
+    expect(await recordSubmission(payload)).toEqual({ status: "unconfirmed" });
+    transport.leadResponse = 201;
+    expect(await recordSubmission(payload)).toEqual({ status: "persisted", leadId: id });
+    expect(await recordSubmission(payload)).toEqual({ status: "persisted", leadId: id });
+    expect(leadInserts().map(([, row]) => row.id)).toEqual([id, id]);
+    expect(leadInserts()[1][1]).toMatchObject({ city: "pinhais", neighborhood_slug: null });
+    expect(openSpy).not.toHaveBeenCalled();
   });
 });

@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { MapPin, MessageCircle, ArrowRight, Wrench } from "lucide-react";
@@ -12,6 +14,13 @@ import { REGIOES_MALHA, RESUMO_MALHA } from "@/lib/bairrosMalha";
 import { CIDADES, SERVICOS_CANONICOS } from "@/lib/cidadesData";
 
 const PATH = "/bairros";
+const entry = createPortalEntry({
+  surface: "hub", route: PATH, ctaLocation: "bairros_hub_hero",
+  title: "Cobertura de assistência técnica por bairro", intent: "coverage",
+  coverage: "Curitiba e Região Metropolitana",
+  examples: ["Quero verificar disponibilidade no meu bairro", "O computador precisa de uma visita técnica"],
+});
+
 const TITULO = "Bairros atendidos em Curitiba e Região Metropolitana";
 const DESCRICAO =
   "Cobertura de assistência técnica de informática por bairro em Curitiba e cidades da região metropolitana: escolha a sua região e fale com um técnico pelo WhatsApp.";
@@ -42,7 +51,7 @@ const BairrosHub = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageSEO
-        title={`${TITULO} — ${siteConfig.brandName}`}
+        title={TITULO}
         description={DESCRICAO}
         path={PATH}
         breadcrumbs={[
@@ -68,12 +77,12 @@ const BairrosHub = () => {
               bairro não estiver na lista, mande mensagem mesmo assim: a maior parte dos casos é
               resolvida por suporte remoto ou por coleta e entrega.
             </p>
+            <PortalEntry entry={entry} />
             <div className="mt-8">
               <a
-                href={waHref}
+                {...portalCta(entry, waHref)}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cta-location="bairros_hub_hero"
                 data-wa-source="whatsapp_cta"
                 className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-accent px-7 text-base font-bold text-accent-foreground shadow-[0_14px_34px_-10px_hsl(var(--accent)/0.6)] motion-surface"
                 onClick={() => trackCTAClick("whatsapp", "bairros_hub_hero")}

@@ -1,5 +1,9 @@
-import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import { useEffect } from "react";
+import { useLocation } from "@/lib/router-compat";
+import { CampaignQuickEntry } from "@/components/cinematic/CampaignQuickEntry";
+import { CAMPAIGNS, campaignId } from "@/components/cinematic/campaignModel";
 import {
   ArrowRight,
   BadgeCheck,
@@ -19,10 +23,12 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PageSEO } from "@/components/PageSEO";
+import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
 import { TrustStrip } from "@/components/TrustStrip";
 import { commercialConfig } from "@/lib/config/commercial";
 import { trackPageView } from "@/lib/analytics";
 import { absoluteUrl } from "@/lib/siteConfig";
+import { curitibaEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 
 const PATH = "/oferta-suporte-curitiba";
@@ -50,13 +56,11 @@ const faqs = [
   },
   {
     question: "Peças e componentes estão incluídos?",
-    answer:
-      "Não. Peças, componentes, licenças e materiais não estão incluídos nos valores anunciados. Qualquer item adicional ou mudança de escopo depende de orçamento e aprovação prévios.",
+    answer: policy.pricingDisclaimer,
   },
   {
     question: "O atendimento garante que qualquer problema será resolvido?",
-    answer:
-      "Não. O suporte remoto tem cobrança condicionada à resolução do problema compatível dentro do limite anunciado. A visita presencial remunera o tempo de atendimento técnico contratado e não representa promessa de solução universal.",
+    answer: `Não. ${remote.billingRule} ${visit.billingRule}`,
   },
 ];
 
@@ -97,7 +101,7 @@ const steps = [
   {
     number: "01",
     title: "Conte o que aconteceu",
-    description: "Explique o problema, o equipamento e sua cidade ou bairro pelo WhatsApp.",
+    description: "Explique o problema e o equipamento na triagem. Revise o contexto antes de continuar pelo WhatsApp.",
   },
   {
     number: "02",
@@ -121,9 +125,15 @@ const cities = [
 ];
 
 function OfertaSuporteCuritiba() {
-  const whatsappMessage = (intent: string) =>
-    `Contexto: Oferta de suporte de informática em Curitiba e Região Metropolitana (/oferta-suporte-curitiba).\nIntenção inicial: ${intent}. A triagem confirma compatibilidade, modalidade, cobertura e disponibilidade; esta intenção não substitui suas respostas.`;
-
+  const { search } = useLocation();
+  const campaign = campaignId(new URLSearchParams(search.replace(/^\?+/, "")).get("campanha"));
+  const variant = CAMPAIGNS[campaign];
+  const baseEntry = curitibaEntry("hero");
+  const heroEntry = campaign === "geral" ? baseEntry : {
+    ...baseEntry,
+    examples: [variant.suggestion, ...baseEntry.examples.slice(0, 2)],
+    message: `${baseEntry.message}\nTema do anúncio: ${variant.headline} (contexto sugerido, não confirmado).`,
+  };
 
   useEffect(() => {
     trackPageView(PATH, "Oferta de suporte Curitiba e RMC");
@@ -152,67 +162,57 @@ function OfertaSuporteCuritiba() {
         path={PATH}
         breadcrumbs={[
           { name: "Início", path: "/" },
-          { name: "Atendimento", path: "/atendimento" },
+          { name: "Serviços", path: "/servicos" },
           { name: "Suporte Curitiba e RMC", path: PATH },
         ]}
       />
       <Header editorialContext="Oferta de suporte Curitiba e RMC" />
       <Breadcrumbs
         items={[
-          { label: "Atendimento", href: "/atendimento" },
+          { label: "Serviços", href: "/servicos" },
           { label: "Suporte Curitiba e RMC" },
         ]}
       />
 
       <main>
         <figure className="m-0">
-          <section className="relative isolate overflow-hidden bg-[#071521] text-white">
-            <picture className="absolute inset-0 -z-20 block h-full w-full">
-              <source
-                media="(max-width: 640px)"
-                srcSet="/fotos/bancada-tecnica-mobile.webp"
-                type="image/webp"
-              />
-              <img
-                src="/fotos/bancada-tecnica.jpg"
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55"
-              />
-            </picture>
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06111c] via-[#071521]/90 to-[#071521]/65" />
+          <section className="oti-campaign-hero relative isolate overflow-hidden text-white" data-accent={variant.accent} data-campaign={campaign}>
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06111c] via-[#071521] to-[#12353d]" />
             <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.22),transparent_48%)]" />
 
+            <div className="oti-campaign-radar" aria-hidden="true" />
             <div className="container relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-24">
-              <div className="max-w-3xl">
+              <div data-ai-entry-slot="campaign" className="min-w-0 max-w-3xl">
                 <p className="inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-cyan-100/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200 sm:text-sm">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
                   Suporte técnico · Curitiba e RMC
                 </p>
                 <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
-                  Seu computador precisa de ajuda?
-                  <span className="mt-2 block text-cyan-300">
-                    Encontre o suporte certo para o seu problema.
-                  </span>
+                  {variant.headline}
+                  <span className="oti-campaign-accent mt-2 block">{variant.subtitle}</span>
                 </h1>
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
                   Conte o que está acontecendo. Avaliamos se o caso combina com suporte remoto ou
                   atendimento presencial, com condições explicadas antes de começar.
                 </p>
 
+                <div className="mt-5 min-w-0 max-w-3xl text-left">
+                  <CampaignQuickEntry key={campaign} campaign={campaign} />
+                </div>
+                <div className="mt-5 min-w-0 max-w-3xl text-left">
+                  <ConversationalEntry key={`${heroEntry.route}:${campaign}`} {...portalComposerProps(heroEntry)} />
+                </div>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <EditorialFunnelButton
-                    location="oferta_suporte_curitiba_hero"
-                    message={whatsappMessage("entender o problema e avaliar a modalidade adequada")}
+                  <a
+                    {...portalCta(heroEntry)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-[0_14px_35px_rgba(13,148,136,0.24)] transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
                   >
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                     Falar com um técnico
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </EditorialFunnelButton>
+                  </a>
                   <a
                     href="#modalidades"
                     className="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/30 bg-white/5 px-7 py-4 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
@@ -237,7 +237,7 @@ function OfertaSuporteCuritiba() {
                 </div>
               </div>
 
-              <aside className="relative mx-auto w-full max-w-xl rounded-[1.75rem] border border-white/20 bg-[#071521]/75 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-7">
+              <aside className="relative mx-auto w-full max-w-xl rounded-[1.75rem] border border-white/20 bg-[#071521] p-5 shadow-2xl shadow-black/30 sm:p-7">
                 <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-5">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">
@@ -260,14 +260,14 @@ function OfertaSuporteCuritiba() {
                         Suporte remoto
                       </span>
                       <span className="rounded-full bg-cyan-300/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-cyan-200">
-                        Até 20 min
+                        Até {remote.maxResolutionMinutes} min · {policy.attendanceRates.normal.windowLabel}
                       </span>
                     </div>
                     <p className="mt-3 text-3xl font-extrabold tracking-tight text-white">
-                      {remote.priceLabel}
+                      A partir de {remote.priceLabel}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                      Você só paga {remote.priceLabel} se o problema compatível for resolvido em até {remote.maxResolutionMinutes} minutos, contados do início da sessão autorizada. Se não houver resolução nesse prazo, a sessão é encerrada sem cobrança.
+                      Condições conforme horário e compatibilidade; confira a regra abaixo.
                     </p>
                   </div>
 
@@ -285,8 +285,7 @@ function OfertaSuporteCuritiba() {
                       A partir de {visit.startingPriceLabel}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                      Até {visit.startingTimeLabel}; opção estendida de {visit.timeLabel} por{" "}
-                      <strong className="text-white">{visit.priceLabel}</strong>.
+                      Até {visit.startingTimeLabel} no horário normal ({policy.attendanceRates.normal.windowLabel}), conforme cobertura e disponibilidade.
                     </p>
                   </div>
                 </div>
@@ -295,27 +294,42 @@ function OfertaSuporteCuritiba() {
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                   Nenhum serviço começa sem confirmação do escopo e sua aprovação do valor.
                 </p>
+                {/* Foto editorial preservada, sem ocupar toda a altura do hero
+                    ou concorrer pela prioridade de LCP da triagem. */}
+                <picture className="mt-5 block aspect-[16/9] overflow-hidden rounded-xl border border-white/15">
+                  <source media="(max-width: 1023px)" srcSet={HOME_PHOTOGRAPHY.hero.mobile} type="image/webp" width={640} height={360} />
+                  <img
+                    src={HOME_PHOTOGRAPHY.hero.src}
+                    alt={HOME_PHOTOGRAPHY.hero.alt}
+                    width={HOME_PHOTOGRAPHY.hero.width}
+                    height={HOME_PHOTOGRAPHY.hero.height}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                    className="block h-full w-full object-cover object-center"
+                  />
+                </picture>
               </aside>
             </div>
           </section>
-          <figcaption className="bg-[#071521] px-4 pb-3 text-right text-[10px] text-slate-400">
-            Foto:{" "}
+          <figcaption className="bg-[#071521] px-4 pb-3 text-right text-xs leading-relaxed text-slate-300">
+            Foto ilustrativa:{" "}
             <a
-              href="https://www.flickr.com/photos/10154402@N03/5325490543"
+              href={HOME_PHOTOGRAPHY.hero.source}
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-white"
             >
-              Bruce Guenter
+              {HOME_PHOTOGRAPHY.hero.author}
             </a>
             {" · "}
             <a
-              href="https://creativecommons.org/licenses/by/2.0/"
+              href={HOME_PHOTOGRAPHY.hero.licenseUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-white"
             >
-              CC BY 2.0
+              {HOME_PHOTOGRAPHY.hero.license}
             </a>
           </figcaption>
         </figure>
@@ -351,13 +365,13 @@ function OfertaSuporteCuritiba() {
                     </div>
                   </div>
                   <span className="rounded-full bg-sky-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-sky-700">
-                    Até 20 min
+                    Até {remote.maxResolutionMinutes} min · {policy.attendanceRates.normal.windowLabel}
                   </span>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-end gap-x-3 gap-y-1">
                   <p className="text-5xl font-black tracking-tight text-slate-950 sm:text-6xl">
-                    {remote.priceLabel}
+                    A partir de {remote.priceLabel}
                   </p>
                   <p className="pb-2 text-sm font-medium text-slate-500">por sessão elegível</p>
                 </div>
@@ -379,14 +393,15 @@ function OfertaSuporteCuritiba() {
                   ))}
                 </ul>
 
-                <EditorialFunnelButton
-                  location="oferta_suporte_curitiba_remoto"
-                  message={whatsappMessage("consultar suporte remoto")}
+                <a
+                  {...portalCta(curitibaEntry("remoto"))}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-sky-700 px-5 py-3.5 font-bold text-sky-800 transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
                 >
                   Consultar suporte remoto
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </EditorialFunnelButton>
+                </a>
               </article>
 
               <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-800 bg-[#0b1c2b] p-6 text-white shadow-[0_18px_55px_rgba(15,23,42,0.16)] transition-transform motion-safe:hover:-translate-y-1 sm:p-8">
@@ -412,16 +427,9 @@ function OfertaSuporteCuritiba() {
                   </p>
                 </div>
                 <p className="mt-2 text-sm font-semibold text-emerald-200">
-                  Até {visit.startingTimeLabel} no endereço
+                  Até {visit.startingTimeLabel} no endereço · {policy.attendanceRates.normal.windowLabel}
                 </p>
-                <div className="mt-4 rounded-xl border border-emerald-200/15 bg-white/[0.06] px-4 py-3">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-200">
-                    Opção estendida
-                  </p>
-                  <p className="mt-1 text-2xl font-extrabold">
-                    {visit.priceLabel} <span className="text-sm font-medium text-slate-300">/ {visit.timeLabel}</span>
-                  </p>
-                </div>
+
                 <p className="mt-4 text-sm leading-relaxed text-slate-300">{visit.billingRule}</p>
 
                 <ul className="mt-6 flex-1 space-y-3 text-sm leading-relaxed text-slate-200">
@@ -438,18 +446,19 @@ function OfertaSuporteCuritiba() {
                   ))}
                 </ul>
 
-                <EditorialFunnelButton
-                  location="oferta_suporte_curitiba_presencial"
-                  message={whatsappMessage("consultar visita técnica presencial no endereço")}
+                <a
+                  {...portalCta(curitibaEntry("presencial"))}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3.5 font-bold text-slate-950 transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1c2b]"
                 >
                   Consultar visita técnica
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </EditorialFunnelButton>
+                </a>
               </article>
             </div>
 
-            <p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-slate-600">
+            <p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-slate-500">
               {policy.pricingDisclaimer}
             </p>
           </div>
@@ -535,14 +544,15 @@ function OfertaSuporteCuritiba() {
                 deslocamento. Não há promessa de chegada imediata ou disponibilidade garantida em
                 todos os locais.
               </p>
-              <EditorialFunnelButton
-                location="oferta_suporte_curitiba_cobertura"
-                message={whatsappMessage("consultar cobertura e deslocamento para minha cidade ou bairro")}
+              <a
+                {...portalCta(curitibaEntry("cobertura"))}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Consultar minha região
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </EditorialFunnelButton>
+              </a>
             </div>
 
             <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.07)] sm:p-8">
@@ -618,19 +628,29 @@ function OfertaSuporteCuritiba() {
               Fale com a equipe para consultar compatibilidade, cobertura e disponibilidade. Você
               recebe as condições antes de decidir.
             </p>
-            <EditorialFunnelButton
-              location="oferta_suporte_curitiba_final"
-              message={whatsappMessage("iniciar a triagem e confirmar a modalidade adequada")}
+            <a
+              {...portalCta(curitibaEntry("final"))}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[hsl(var(--accent))] px-7 py-4 font-bold text-accent-foreground shadow-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071521]"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               Consultar pelo WhatsApp
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </EditorialFunnelButton>
+            </a>
           </div>
         </section>
 
         <section className="bg-white px-4 py-8 sm:px-6">
+          <p className="mx-auto mb-6 max-w-4xl text-center text-sm leading-relaxed text-slate-600">
+            Para entender qual modalidade é adequada ao seu caso, compare o{" "}
+            <a className="font-semibold text-primary underline" href="/atendimento-remoto">suporte remoto</a>{" "}
+            com o{" "}
+            <a className="font-semibold text-primary underline" href="/atendimento-domicilio">atendimento a domicílio</a>.
+            Consulte também{" "}
+            <a className="font-semibold text-primary underline" href="/como-funciona">como funciona o atendimento</a>{" "}
+            antes de solicitar uma avaliação técnica.
+          </p>
           <nav
             aria-label="Links relacionados"
             className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm"

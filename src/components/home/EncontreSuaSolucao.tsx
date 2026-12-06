@@ -1,4 +1,3 @@
-import { readConsent } from "@/lib/consentStore";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import {
@@ -9,7 +8,7 @@ import {
 } from "@/lib/encontreSolucao";
 
 const track = (loc: string, extra?: Record<string, string>) => {
-  if (typeof window === "undefined" || !window.gtag || readConsent()?.analytics !== true) return;
+  if (typeof window === "undefined" || !window.gtag) return;
   window.gtag("event", "home_exploracao", {
     event_category: "engagement",
     click_location: loc,
@@ -45,6 +44,7 @@ const opcaoClasses = (ativo: boolean) =>
 export const EncontreSuaSolucao = () => {
   const [problema, setProblema] = useState<ProblemaOpcao | null>(null);
   const [equipamento, setEquipamento] = useState<EquipamentoOpcao | null>(null);
+  const [expandido, setExpandido] = useState(false);
 
   const solucao = equipamento?.solucao ?? null;
   const modalidade = solucao ? MODALIDADES[solucao.modalidade] : null;
@@ -75,12 +75,18 @@ export const EncontreSuaSolucao = () => {
             Encontre sua solução
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Quatro passos, na mesma ordem em que o atendimento acontece: o que está acontecendo, em
-            qual equipamento, o que costuma resolver e como o atendimento é feito.
+            A conversa da Home é o caminho principal. Se preferir, explore as opções abaixo.
+            As escolhas confirmadas seguem para a mesma triagem, sem outro formulário.
           </p>
         </header>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-4">
+        <button type="button" aria-expanded={expandido} aria-controls="home-exploracao-opcoes"
+          onClick={() => setExpandido((v) => !v)}
+          className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-5 py-3 font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          {expandido ? "Recolher opções" : "Prefiro escolher por opções"}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+        <div id="home-exploracao-opcoes" hidden={!expandido} className="mt-6 grid gap-4 lg:grid-cols-4 [&[hidden]]:hidden">
           {/* 1 — problema */}
           <div className="rounded-2xl border border-border bg-secondary/40 p-4">
             {passoLabel(1, "O que aconteceu")}
@@ -173,10 +179,48 @@ export const EncontreSuaSolucao = () => {
                   <a
                     href="/atendimento"
                     data-cta-location="exploracao_atendimento"
-                    onClick={() => track("exploracao_atendimento", { modalidade: modalidade.id })}
+                    data-wa-funnel="required"
+                    data-wa-message={"Home: escolha de " + problema?.label + " em " + equipamento?.label + ". Continuar triagem antes de qualquer contato."}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      if (!problema || !equipamento) return;
+                      track("exploracao_atendimento", { modalidade: modalidade.id });
+                      const key = problema.id + ":" + equipamento.id;
+                      // O catálogo da exploração contém intenções e grupos que não são
+                      // IDs de equipamento do funil. Só confirmar equivalências exatas.
+                      const escolhas: Record<string, import("@/lib/funnel/entryExtraction").FlatExtraction> = {
+                        "lentidao:notebook": { equipment: "pc", tipo: "notebook", symptom: "virus-lentidao" },
+                        "lentidao:desktop": { equipment: "pc", tipo: "desktop", symptom: "virus-lentidao" },
+                        "lentidao:sistema": { equipment: "pc", symptom: "virus-lentidao" },
+                        "nao-liga:notebook": { equipment: "pc", tipo: "notebook", symptom: "nao-liga-placa" },
+                        "nao-liga:desktop": { equipment: "pc", tipo: "desktop", symptom: "nao-liga-placa" },
+                        "erro-sistema:tela-azul": { equipment: "pc", symptom: "windows-sistema" },
+                        "erro-sistema:formatacao": { equipment: "pc", symptom: "windows-sistema" },
+                        "rede:casa": { customerType: "residential" },
+                        "rede:empresa": { customerType: "business", businessIntent: "rede" },
+                        "desempenho:upgrade": { equipment: "pc", symptom: "trocar-componente" },
+                        "desempenho:gamer": { equipment: "pc" },
+                        "desempenho:montagem": { equipment: "pc" },
+                        "empresa:suporte": { customerType: "business", businessIntent: "recorrente", businessEngagement: "recurring_evaluation" },
+                        "empresa:ambiente": { customerType: "business" },
+                      };
+                      // As duas escolhas reais chegam inclusive quando o grupo é ambíguo
+                      // (monitor ou TV, mídia de dados, vírus). Sem inventar aparelho,
+                      // estado de funcionamento, modalidade, urgência ou localidade.
+                      const relato = problema.label + " — " + equipamento.label + ".";
+                      void Promise.all([
+                        import("@/lib/funnel/chatBridge"),
+                        import("@/lib/funnel/entryExtraction"),
+                      ])
+                        .then(([{ openFunilComChat }, { resolveEntry }]) => {
+                          const entrada = resolveEntry("", escolhas[key] ?? {});
+                          openFunilComChat({ entrada, description: relato }, relato, "exploracao_atendimento");
+                        })
+                        .catch(() => { window.location.assign("/atendimento"); });
+                    }}
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 font-heading text-sm font-bold text-accent-foreground motion-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    Solicitar atendimento
+                    Continuar na triagem oficial
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a

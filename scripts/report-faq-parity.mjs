@@ -11,20 +11,37 @@
  *
  * Uso: node scripts/report-faq-parity.mjs [dist]
  */
-import { existsSync, readFileSync, readdirSync, mkdirSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  mkdirSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
-import { CATEGORIES, LOCAIS, localizedFaqs, cityLabel } from "./lib/category-local.mjs";
+import {
+  CATEGORIES,
+  LOCAIS,
+  localizedFaqs,
+  cityLabel,
+} from "./lib/category-local.mjs";
 
 const DIST = path.resolve(process.argv[2] || "dist");
 const OUT = path.resolve("public/reports");
 if (!existsSync(DIST)) {
-  console.error(`Relatório FAQ: ${DIST} não existe — rode "npm run build" antes.`);
+  console.error(
+    `Relatório FAQ: ${DIST} não existe — rode "npm run build" antes.`,
+  );
   process.exit(1);
 }
 mkdirSync(OUT, { recursive: true });
 
 const norm = (s) =>
   String(s ?? "")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) =>
+      String.fromCodePoint(parseInt(h, 16)),
+    )
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
@@ -36,13 +53,20 @@ const norm = (s) =>
     .trim();
 
 const visibleText = (html) =>
-  norm(html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " "));
+  norm(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " "),
+  );
 
 const flatten = (n) =>
   Array.isArray(n)
     ? n.flatMap(flatten)
     : n && typeof n === "object"
-      ? Array.isArray(n["@graph"]) ? n["@graph"].flatMap(flatten) : [n]
+      ? Array.isArray(n["@graph"])
+        ? n["@graph"].flatMap(flatten)
+        : [n]
       : [];
 
 const rows = [];
@@ -51,28 +75,57 @@ for (const cat of CATEGORIES) {
     const route = `/${cat.slug}/${local.slug}`;
     const file = path.join(DIST, route, "index.html");
     if (!existsSync(file)) {
-      rows.push({ route, categoria: cat.titlePrefix, local: cityLabel(local), jsonld: 0, visiveis: 0, divergencias: ["página ausente no build"], status: "pendente" });
+      rows.push({
+        route,
+        categoria: cat.titlePrefix,
+        local: cityLabel(local),
+        jsonld: 0,
+        visiveis: 0,
+        divergencias: ["página ausente no build"],
+        status: "pendente",
+      });
       continue;
     }
     const html = readFileSync(file, "utf8");
     const text = visibleText(html);
-    const nodes = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
-      .map((m) => { try { return JSON.parse(m[1]); } catch { return null; } })
+    const nodes = [
+      ...html.matchAll(
+        /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi,
+      ),
+    ]
+      .map((m) => {
+        try {
+          return JSON.parse(m[1]);
+        } catch {
+          return null;
+        }
+      })
       .filter(Boolean)
       .flatMap(flatten)
-      .filter((n) => (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]).includes("FAQPage"));
+      .filter((n) =>
+        (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]).includes(
+          "FAQPage",
+        ),
+      );
 
-    const perguntas = nodes.flatMap((n) => (n.mainEntity || []).map((q) => q.name));
+    const perguntas = nodes.flatMap((n) =>
+      (n.mainEntity || []).map((q) => q.name),
+    );
     const esperadas = localizedFaqs(cat, local);
     const divergencias = [];
 
-    for (const q of perguntas) if (!text.includes(norm(q))) divergencias.push(`pergunta só no JSON-LD: "${q}"`);
+    for (const q of perguntas)
+      if (!text.includes(norm(q)))
+        divergencias.push(`pergunta só no JSON-LD: "${q}"`);
     for (const f of esperadas) {
-      if (!perguntas.some((q) => norm(q) === norm(f.q))) divergencias.push(`pergunta visível fora do JSON-LD: "${f.q}"`);
+      if (!perguntas.some((q) => norm(q) === norm(f.q)))
+        divergencias.push(`pergunta visível fora do JSON-LD: "${f.q}"`);
       const trecho = norm(f.a).split(" ").slice(0, 8).join(" ");
-      if (trecho && !text.includes(trecho)) divergencias.push(`resposta divergente: "${f.q}"`);
+      if (trecho && !text.includes(trecho))
+        divergencias.push(`resposta divergente: "${f.q}"`);
     }
-    if (nodes.length > 1) divergencias.push(`${nodes.length} nós FAQPage na mesma página`);
+    if (nodes.length > 1)
+      divergencias.push(`${nodes.length} nós FAQPage na mesma página`);
 
     rows.push({
       route,
@@ -90,7 +143,16 @@ const csvEsc = (v) => `"${String(v).replace(/"/g, '""')}"`;
 const csv = [
   "rota,categoria,localidade,perguntas_jsonld,perguntas_visiveis,divergencias,detalhe,status",
   ...rows.map((r) =>
-    [r.route, r.categoria, r.local, r.jsonld, r.visiveis, r.divergencias.length, r.divergencias.join(" | "), r.status]
+    [
+      r.route,
+      r.categoria,
+      r.local,
+      r.jsonld,
+      r.visiveis,
+      r.divergencias.length,
+      r.divergencias.join(" | "),
+      r.status,
+    ]
       .map(csvEsc)
       .join(","),
   ),
@@ -109,8 +171,13 @@ const md = [
   "",
   "## Localidades com inconsistência",
   "",
-  ruins.length ? "| Rota | Localidade | Divergências | Status |\n| --- | --- | --- | --- |" : "Nenhuma inconsistência encontrada — paridade 1:1 em todas as localidades.",
-  ...ruins.map((r) => `| \`${r.route}\` | ${r.local} | ${r.divergencias.join("; ")} | ${r.status} |`),
+  ruins.length
+    ? "| Rota | Localidade | Divergências | Status |\n| --- | --- | --- | --- |"
+    : "Nenhuma inconsistência encontrada — paridade 1:1 em todas as localidades.",
+  ...ruins.map(
+    (r) =>
+      `| \`${r.route}\` | ${r.local} | ${r.divergencias.join("; ")} | ${r.status} |`,
+  ),
   "",
   "## Status de correção",
   "",
@@ -123,4 +190,6 @@ const md = [
 ].join("\n");
 writeFileSync(path.join(OUT, "faq-parity.md"), md);
 
-console.log(`Relatório FAQ gerado: ${rows.length} localidades, ${ruins.length} com divergência → public/reports/faq-parity.{csv,md}`);
+console.log(
+  `Relatório FAQ gerado: ${rows.length} localidades, ${ruins.length} com divergência → public/reports/faq-parity.{csv,md}`,
+);

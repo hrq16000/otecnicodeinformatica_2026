@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { test, expect, type Page } from "@playwright/test";
 
 /**
@@ -32,14 +34,34 @@ test.beforeEach(async ({ page }) => {
 
 async function observarLayoutShift(page: Page) {
   await page.addInitScript(() => {
-    (window as unknown as { __CLS__: number }).__CLS__ = 0;
+    type ShiftSource = { node?: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly };
+    const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: Array<{ value: number; time: number; sources: unknown[] }> };
+    qa.__CLS__ = 0;
+    qa.__CLS_SOURCES__ = [];
+    const rect = (r: DOMRectReadOnly) => [r.x, r.y, r.width, r.height].map(Math.round);
     new PerformanceObserver((lista) => {
       for (const entrada of lista.getEntries() as (PerformanceEntry & {
         value: number;
         hadRecentInput: boolean;
+        sources?: ShiftSource[];
       })[]) {
         if (!entrada.hadRecentInput) {
-          (window as unknown as { __CLS__: number }).__CLS__ += entrada.value;
+          qa.__CLS__ += entrada.value;
+          // Diagnóstico local de layout: somente seletores estruturais, geometria
+          // e instante; nunca texto, dados do cliente ou eventos externos.
+          if (qa.__CLS_SOURCES__.length < 30) {
+            qa.__CLS_SOURCES__.push({
+              value: entrada.value,
+              time: entrada.startTime,
+              sources: (entrada.sources ?? []).map(({ node, previousRect, currentRect }) => ({
+                element: node instanceof Element
+                  ? [node.tagName, node.id, node.getAttribute("class")?.slice(0, 160), node.getAttribute("data-testid")]
+                  : null,
+                previous: rect(previousRect),
+                current: rect(currentRect),
+              })),
+            });
+          }
         }
       }
     }).observe({ type: "layout-shift", buffered: true });
@@ -85,8 +107,11 @@ for (const rota of rotas) {
       });
       expect(emMovimento, `elementos animando sob reduced-motion em ${rota.path}`).toEqual([]);
 
-      const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
-      expect(cls, `CLS em ${rota.path}`).toBeLessThanOrEqual(CLS_MAX);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      expect(cls, `CLS em ${rota.path}: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
 
       // Regiões voláteis por natureza (consentimento, botão flutuante e
       // imagens remotas) são mascaradas: o contrato aqui é layout, não pixel.
@@ -96,7 +121,7 @@ for (const rota of rotas) {
         animations: "disabled",
         mask: [
           page.locator("[data-cookie-banner], [class*='cookie']"),
-          page.locator("button.wa-float-offset"),
+          page.getByTestId("whatsapp-float"),
           page.locator("img"),
         ],
       });
@@ -158,8 +183,12 @@ for (const rota of rotasComLoading) {
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(400);
 
-      const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
-      expect(cls, `CLS na troca esqueleto → conteúdo em ${rota.path}`).toBeLessThanOrEqual(CLS_MAX);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      console.log(`[visual-cls] ${rota.path} 1280px loading: ${cls}`);
+      expect(cls, `CLS na troca esqueleto → conteúdo em ${rota.path}: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
     });
   });
 }
@@ -169,15 +198,17 @@ for (const width of [390, 768, 1440]) {
   test(`Water cooler reutiliza a foto responsiva da Home a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/?utm_source=qa&utm_medium=ci&utm_campaign=water_cooler_image");
+    const disclosure = page.locator("summary").filter({ hasText: "Pequenos sinais que mudam o diagnóstico" });
+    await expect(disclosure).toBeVisible();
+    await disclosure.focus();
+    await disclosure.press("Enter");
     const image = page.locator('section[aria-labelledby="water-cooler-home"] img');
     await expect(image).toHaveCount(1);
     await expect(image).toHaveAttribute("loading", "lazy");
     await expect(image).toHaveAttribute("fetchpriority", "low");
     await image.scrollIntoViewIfNeeded();
     await expect(image).toBeVisible();
-    const expected = width < 1024
-      ? "/fotos/bancada-tecnica-mobile.webp"
-      : "/fotos/bancada-tecnica.jpg";
+    const expected = "/fotos/home-2026/diagnostico.webp";
     await expect.poll(() => image.evaluate((el) => {
       const img = el as HTMLImageElement;
       return img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : "";
@@ -193,7 +224,11 @@ for (const width of widths) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
-    const section = page.getByRole("region", { name: "Como o trabalho técnico acontece" });
+    const disclosure = page.locator("summary").filter({ hasText: "Como o trabalho técnico acontece — fotografias licenciadas" });
+    await expect(disclosure).toBeVisible();
+    await disclosure.focus();
+    await disclosure.press("Enter");
+    const section = page.getByRole("region", { name: "Como o trabalho técnico acontece", exact: true });
     await section.scrollIntoViewIfNeeded();
     const frame = section.locator("figure.home-cinematic-frame").first();
     await frame.scrollIntoViewIfNeeded();
@@ -255,5 +290,411 @@ for (const width of widths) {
     await expect(caption.getByRole("link").first()).toHaveAttribute("href", /^https?:\/\//);
     expect(await frame.evaluate((el) => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }))).toEqual(sizeBefore);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+  });
+}
+
+// Geometria de consentimento: conciliação focal do teste de Motion #586.
+const preflight = readFileSync(createRequire(import.meta.url).resolve("tailwindcss/preflight.css"), "utf8");
+
+// Reproduce the initial CSS race from Lighthouse F0 without changing consent,
+// opening WhatsApp or performing six full navigations.
+test("SSR consent dialog geometry survives late CSS preflight", async ({ page }) => {
+  const response = await page.request.get("/bairros/agua-verde");
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  const stylesheetHrefs = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return [...doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map((link) => link.getAttribute("href") ?? "");
+  }, html);
+  const origin = new URL(response.url()).origin;
+  const stylesheets = await Promise.all(stylesheetHrefs.filter(href => href && new URL(href, origin).origin === origin).map(async href => {
+    const css = await page.request.get(new URL(href, origin).href);
+    expect(css.ok()).toBe(true);
+    return css.text();
+  }));
+  expect(stylesheets.length).toBeGreaterThan(0);
+  const markup = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return doc.querySelector('[role="dialog"][aria-label="Aviso de privacidade e cookies"]')?.outerHTML;
+  }, html);
+  expect(markup).toBeTruthy();
+  const rects = () => page.getByRole("dialog").evaluate((banner) =>
+    [banner, ...banner.querySelectorAll("p, button")].map((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return [x, y, width, height];
+    })
+  );
+  for (const width of [320, 360, 390, 412, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.setContent("<!doctype html><html><body>" + markup + "</body></html>");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    const before = await rects();
+    await page.addStyleTag({ content: preflight });
+    const after = await rects();
+    expect(after, `dialog and control geometry at ${width}px`).toEqual(before);
+    for (const css of stylesheets) await page.addStyleTag({ content: css });
+    expect(await rects(), `dialog geometry with actual SSR CSS at ${width}px`).toEqual(before);
+  }
+});
+
+const campaignPath = "/oferta-suporte-curitiba?campanha=notebook&utm_source=qa&utm_medium=ci&utm_campaign=campaign_ssr_geometry";
+const campaignPhoto = "**/fotos/home-2026/hero-*.webp";
+
+function campaignPhotoBarrier(page: Page) {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  const requested: string[] = [];
+  const ready = page.route(campaignPhoto, async (route) => {
+    requested.push(new URL(route.request().url()).pathname);
+    await gate;
+    await route.continue();
+  });
+  return { ready, requested, release };
+}
+
+async function campaignGeometry(page: Page) {
+  const frame = page.locator(".oti-campaign-hero aside picture");
+  const rect = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: r.width, height: r.height };
+  };
+  return {
+    frame: await frame.evaluate(rect),
+    image: await frame.locator("img").evaluate(rect),
+    next: await page.locator("#modalidades").evaluate(rect),
+  };
+}
+
+async function verifyCampaignPhoto(page: Page, width: number, barrier: ReturnType<typeof campaignPhotoBarrier>) {
+  const image = page.locator(".oti-campaign-hero aside picture img");
+  const expected = width < 1024 ? [640, 360] : [1280, 720];
+  const path = `/fotos/home-2026/hero-${expected[0]}.webp`;
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => barrier.requested).toContain(path);
+  expect(await image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(0);
+  const before = await campaignGeometry(page);
+  expect(Math.abs(before.frame.height - before.frame.width * 9 / 16)).toBeLessThanOrEqual(1);
+  barrier.release();
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) => [
+    el.naturalWidth, el.naturalHeight,
+  ])).toEqual(expected);
+  expect(await image.evaluate((el: HTMLImageElement) => new URL(el.currentSrc).pathname)).toBe(path);
+  await image.evaluate((el: HTMLImageElement) => el.decode());
+  const after = await campaignGeometry(page);
+  for (const key of ["frame", "image", "next"] as const) {
+    for (const dimension of ["x", "y", "width", "height"] as const) {
+      expect(Math.abs(after[key][dimension] - before[key][dimension]),
+        `photo load changes ${key}.${dimension} at ${width}px`).toBeLessThanOrEqual(0.5);
+    }
+  }
+  console.log(`[campaign-photo] ${width}px ${path} decoded ${expected.join("x")} frame=${JSON.stringify(after.frame)} stable`);
+}
+
+// The campaign stylesheet must arrive in the document, not after JS hydration.
+// The licensed photo is editorial and reserves its own geometry below the form.
+test.describe("Campaign SSR without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  for (const width of [390, 768, 1440]) {
+    test(`campaign triage and photo preserve SSR geometry at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      const barrier = campaignPhotoBarrier(page);
+      await barrier.ready;
+      try {
+      const response = await page.goto(campaignPath, { waitUntil: "domcontentloaded" });
+      expect(response?.status()).toBe(200);
+      const quick = page.locator(".oti-quick");
+      await expect(quick).toBeVisible();
+      await expect(quick).toHaveCSS("background-color", "rgb(12, 38, 48)");
+      await expect(quick.locator(".oti-quick__options").first()).toHaveCSS("display", "grid");
+      const fieldset = quick.locator("fieldset").first();
+      // Native fieldset disables its descendant controls; verify the HTML contract
+      // and the actual disabled state of every radio, rather than an ARIA matcher
+      // which does not consistently classify a fieldset itself as a control.
+      await expect(fieldset).toHaveAttribute("disabled", "");
+      const radios = fieldset.locator('input[type="radio"]');
+      expect(await radios.count()).toBeGreaterThan(0);
+      for (const radio of await radios.all()) await expect(radio).toBeDisabled();
+      await expect(quick.getByTestId("campaign-quick-continue")).toBeDisabled();
+      const image = page.locator(".oti-campaign-hero aside picture img");
+      await expect(image).toHaveCount(1);
+      await expect(image).toHaveAttribute("loading", "lazy");
+      await expect(image).toHaveAttribute("fetchpriority", "low");
+      await expect(image).toHaveAttribute("width", "1280");
+      await expect(image).toHaveAttribute("height", "720");
+      await expect(image).toHaveAttribute("alt", /notebook moderno/);
+      await expect(image.locator("..").locator("source")).toHaveAttribute("width", "640");
+      await expect(image.locator("..").locator("source")).toHaveAttribute("height", "360");
+      const frame = await image.locator("..").boundingBox();
+      expect(frame).not.toBeNull();
+      expect(frame!.height).toBeLessThan(frame!.width);
+      if (width < 1024) expect(frame!.y).toBeGreaterThan(844);
+      await expect(page.locator("figure > figcaption a").first()).toHaveAttribute("href", /^https?:\/\//);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+      await verifyCampaignPhoto(page, width, barrier);
+      } finally { barrier.release(); }
+    });
+  }
+});
+
+for (const width of [390, 768, 1440]) {
+  test(`R12: campaign photo loads without layout shift at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await observarLayoutShift(page);
+    const barrier = campaignPhotoBarrier(page);
+    await barrier.ready;
+    try {
+      await page.goto(campaignPath, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      await verifyCampaignPhoto(page, width, barrier);
+      // Allow buffered layout-shift entries to be delivered after decode/paint.
+      await page.waitForTimeout(400);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      console.log(`[campaign-cls] ${width}px: ${cls}`);
+      expect(cls, JSON.stringify(sources)).toBe(0);
+    } finally { barrier.release(); }
+  });
+}
+
+
+/**
+ * R3 — real SSR/slow hydration geometry at the three target viewports.
+ * Delay the same real page modules as the original gate, without stubbing
+ * responses, hiding elements, adjusting CLS_MAX or waiting away shifts.
+ */
+for (const width of widths) {
+  for (const path of ["/blog", "/servicos"]) {
+    test(`R3: ${path} preserves initial geometry at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await observarLayoutShift(page);
+      await page.route(/\/src\/pages\/|\/assets\/.*\.js|\/rest\/v1\//, async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        await route.continue();
+      });
+      const response = await page.goto(`${path}?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3`, { waitUntil: "commit" });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("h1").first()).toBeVisible({ timeout: 20000 });
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth))
+        .toBeLessThanOrEqual(width + 1);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      console.log(`[visual-cls] ${path} ${width}px loading: ${cls}`);
+      expect(cls, `CLS ${path} at ${width}px: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
+    });
+  }
+}
+
+test.describe("R3 — editorial and catalogue SSR without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("Blog includes its final masthead geometry in the document CSS", async ({ page }) => {
+    await page.goto("/blog?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3");
+    await expect(page.locator(".f5-editorial-masthead-inner")).toBeVisible();
+    const headingStyle = await page.locator(".f5-editorial-masthead h1").evaluate((el) => {
+      const style = getComputedStyle(el);
+      return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+    });
+    expect(headingStyle).toBeCloseTo(1.13, 2);
+    await expect(page.locator(".f5-editorial-masthead svg").last()).toHaveAttribute("height", "60");
+  });
+
+  test("Services keeps its optional controls unavailable without JavaScript", async ({ page }) => {
+    await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3");
+    const controls = page.locator(".oti-catalog__controls").first();
+    await expect(controls).toHaveAttribute("data-catalog-pending", "");
+    await expect(controls).toHaveCSS("display", "none");
+    await expect(controls.locator("select").first()).toBeHidden();
+    await expect(controls.locator("select").first()).toBeDisabled();
+    await expect(page.locator("#servicos-faq-busca")).toBeHidden();
+    await expect(page.locator("#servicos-faq-busca")).toBeDisabled();
+    await expect(page.locator("[data-service-id]").first()).toBeVisible();
+  });
+});
+
+
+test("Services reserves identical control geometry during delayed hydration", async ({ page }) => {
+  // Hold actual JS responses long enough to inspect the SSR state. Never
+  // replace a response or use this measurement to bypass the CLS gate.
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/src\/pages\/|\/assets\/.*\.js/, async (route) => {
+    await pending;
+    await route.continue();
+  });
+  const controls = page.locator(".oti-catalog__controls").first();
+  const size = () => controls.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return [r.width, r.height];
+  });
+  let before: number[] = [];
+  try {
+    await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3", { waitUntil: "commit" });
+    await expect(controls).toHaveAttribute("data-catalog-pending", "");
+    await expect(controls).toHaveCSS("display", "grid");
+    await expect(controls).toBeHidden();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    before = await size();
+    expect(before[1]).toBeGreaterThan(0);
+  } finally {
+    release();
+  }
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  await expect(controls).not.toHaveAttribute("data-catalog-pending");
+  await expect(controls).toBeVisible();
+  await expect(controls.locator("select").first()).toBeEnabled();
+  const after = await size();
+  expect(after[0]).toBeCloseTo(before[0], 1);
+  expect(after[1]).toBeCloseTo(before[1], 1);
+});
+
+/** R6 — regressão recuperada de #522/#521, sem mudar a lógica do funil. */
+for (const width of widths) {
+  test(`R6: progresso contextual estável e preferências em ${width}px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    let external = 0;
+    await context.route(/^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//, (route) => {
+      external += 1;
+      return route.fulfill({ status: 204 });
+    });
+    await page.goto("/oferta-suporte-curitiba?utm_source=qa&utm_medium=e2e&utm_campaign=motion_r6");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible()) await reject.click();
+    const origin = page.url();
+    await page.locator('[data-cta-location="oferta_suporte_curitiba_hero"]').click();
+    const modal = page.locator('[role="dialog"][data-triage="1"]');
+    const progress = modal.getByRole("progressbar");
+    const segment = progress.locator(":scope > div > div").first();
+    await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(modal).toHaveCSS("animation-duration", "0.16s");
+    await expect(segment).toHaveCSS("transition-duration", "0.22s");
+    await modal.getByRole("radio", { name: /Para mim ou minha residência/i }).click();
+    await expect(progress).toHaveAttribute("aria-valuenow", "2");
+    await expect(progress).toHaveCSS("scale", "none");
+    await expect(progress).toHaveCSS("transform", "none");
+    await expect(modal.getByText(/Qual o equipamento/i)).toBeVisible();
+    const back = modal.getByRole("button", { name: "Voltar", exact: true });
+    await expect(back).toBeVisible();
+    await back.scrollIntoViewIfNeeded();
+    const before = await back.boundingBox();
+    await back.focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    await expect(back).toBeFocused();
+    const arrow = back.locator(".lucide-arrow-left");
+    await expect.poll(() => arrow.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+    expect(await back.boundingBox()).toEqual(before);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(modal).toHaveCSS("animation-name", "none");
+    await expect(segment).toHaveCSS("transition-duration", "0s");
+    await expect(arrow).toHaveCSS("transform", "none");
+    await expect(progress).toHaveAttribute("aria-valuenow", "2");
+    await back.click();
+    await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(modal.getByRole("radio", { name: /Para mim ou minha residência/i })).toHaveAttribute("aria-checked", "true");
+    // A saída com respostas exige confirmação do usuário (contrato F2).
+    // O Playwright descarta dialogs nativos por padrão; testar a recusa e o aceite reais.
+    const refused = page.waitForEvent("dialog");
+    const firstEscape = page.keyboard.press("Escape");
+    const refusal = await refused;
+    expect(refusal.type()).toBe("confirm");
+    expect(refusal.message()).toContain("Fechar a triagem?");
+    await refusal.dismiss();
+    await firstEscape;
+    await expect(modal).toBeVisible();
+
+    const accepted = page.waitForEvent("dialog");
+    const secondEscape = page.keyboard.press("Escape");
+    const confirmation = await accepted;
+    expect(confirmation.type()).toBe("confirm");
+    expect(confirmation.message()).toContain("Fechar a triagem?");
+    await confirmation.accept();
+    await secondEscape;
+    await expect(modal).toBeHidden();
+    expect(page.url()).toBe(origin);
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/atendimento?utm_source=qa&utm_medium=e2e&utm_campaign=motion_r6");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.locator("html")).toHaveAttribute("data-reduced-motion", "false");
+    const funnel = page.getByRole("region", { name: "Funil de atendimento em quatro etapas" });
+    const step = funnel.locator('[aria-current="step"]');
+    await expect(step).toHaveText("1");
+    await expect(step).toHaveCSS("transition-duration", "0.16s, 0.16s");
+    await expect(funnel).toHaveAttribute("aria-busy", "false");
+    await expect(page.getByTestId("whatsapp-float")).toHaveCount(0);
+    await expect(page.getByRole("banner").getByRole("button", { name: "Iniciar atendimento técnico" })).toBeVisible();
+    const description = funnel.getByLabel(/Conte com suas palavras/i);
+    await expect(description).toBeEnabled();
+    await description.pressSequentially("Computador lento");
+    await expect(description).toHaveValue("Computador lento");
+    const next = funnel.getByRole("button", { name: "Continuar", exact: true });
+    await expect(next).toBeEnabled();
+    await next.click();
+    await expect(step).toHaveText("2");
+    await page.locator("html").evaluate((el) => el.setAttribute("data-reduced-motion", "true"));
+    await expect.poll(() => step.evaluate((el) => parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(0.01);
+    await funnel.getByRole("button", { name: "Voltar", exact: true }).click();
+    await expect(step).toHaveText("1");
+    await expect(description).toHaveValue("Computador lento");
+    expect(external).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+/** #511 — a antiga saída não deve interromper nem competir com o CTA atual.
+ * Mantém o fluxo real; os eventos exercitam os gatilhos históricos. */
+for (const { width, path, cta } of [
+  { width: 390, path: "/", cta: "cta_final" },
+  { width: 768, path: "/oferta-suporte-curitiba", cta: "oferta_suporte_curitiba_hero" },
+  { width: 1440, path: "/", cta: "cta_final" },
+  { width: 1440, path: "/oferta-suporte-curitiba", cta: "oferta_suporte_curitiba_hero" },
+]) {
+  test(`R6: saída sem interrupção ${path} em ${width}px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    let external = 0;
+    await context.route(/^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//, (route) => {
+      external++;
+      return route.fulfill({ status: 204 });
+    });
+    await page.goto(path + "?utm_source=qa&utm_medium=e2e&utm_campaign=exit_r6");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible()) await reject.click();
+    const origin = page.url();
+    // Prazo mínimo real do gatilho legado (15 s); sem fast-forward nem skip.
+    await page.waitForTimeout(16000);
+    await page.evaluate(() => {
+      document.dispatchEvent(new MouseEvent("mouseleave", { clientY: 0, bubbles: true }));
+      document.dispatchEvent(new Event("visibilitychange"));
+      window.scrollTo(0, 1500);
+    });
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await page.waitForTimeout(150);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(150);
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    const entry = page.locator(`[data-cta-location="${cta}"]`);
+    await expect(entry).toHaveAttribute("data-wa-funnel", "required");
+    await entry.click();
+    const modal = page.locator('[role="dialog"][data-triage="1"]');
+    await expect(modal).toBeVisible();
+    await expect(page.locator('[role="dialog"]')).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(modal).toBeHidden();
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    expect(page.url()).toBe(origin);
+    expect(external).toBe(0);
   });
 }

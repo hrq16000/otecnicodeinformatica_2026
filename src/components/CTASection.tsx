@@ -2,7 +2,9 @@ import { Building2, LifeBuoy, MapPin, MessageCircle, Search, UserSearch } from "
 import { Button } from "@/components/ui/button";
 import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { trackCTAClick } from "@/lib/analytics";
+import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
 
+const WHATSAPP_NUMBER = WA_NUMBER;
 
 type CtaIntent = "problem" | "guide" | "service" | "business" | "location" | "professional";
 
@@ -85,7 +87,7 @@ export const CTASection = ({
   const Icon = content.icon;
   const message = subject ? `${content.message} Contexto: ${subject}.` : content.message;
   const location = `final_cta_${intent}`;
-
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   
   const openChatbot = () => {
     trackCTAClick("chatbot", `${location}_secondary`);
@@ -126,29 +128,22 @@ export const CTASection = ({
               </Button>
             ) : (
               <Button variant="heroWhatsapp" size="lg" className="w-full" asChild>
-                <EditorialFunnelButton
-                  location={location}
-                  message={message}
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-location={location}
+                  data-wa-source="whatsapp_cta"
                   onClick={() => trackCTAClick("whatsapp", location)}
                 >
                   <MessageCircle className="h-5 w-5" />
                   {content.primaryLabel}
-                </EditorialFunnelButton>
+                </a>
               </Button>
             )}
 
-            <Button variant="outline" size="lg" className="w-full" asChild>
-              <EditorialFunnelButton
-                location={`${location}_secondary`}
-                message={message}
-                onClick={(event) => {
-                  event.preventDefault();
-                  openChatbot();
-                }}
-              >
-                <MessageCircle className="h-5 w-5" />
-                {content.secondaryLabel}
-              </EditorialFunnelButton>
+            <Button variant="outline" size="lg" className="w-full" onClick={openChatbot}>
+              {content.secondaryLabel}
             </Button>
           </div>
         </div>

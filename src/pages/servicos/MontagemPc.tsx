@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL, VALOR_MONTAGEM_PC_GAMER_LABEL } from "@/lib/precosConfig";
 import { PageSEO } from "@/components/PageSEO";
 import { Link } from "@/lib/router-compat";
 import { Monitor, CheckCircle, Cpu, Gamepad2, Briefcase, MessageCircle } from "lucide-react";
@@ -79,9 +80,9 @@ const MontagemPc = () => {
           </h2>
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {[
-              { Icon: Gamepad2, title: "PC Gamer", desc: "Para jogos em alta performance, streaming e realidade virtual.", items: ["Placa de vídeo dedicada", "SSD NVMe rápido", "Memória RAM alta", "Gabinete com RGB", "Refrigeração eficiente"], price: "A partir de R$3.500", highlight: false },
-              { Icon: Monitor, title: "Workstation", desc: "Para edição de vídeo, 3D, design e aplicações profissionais.", items: ["Processador multi-core", "32GB+ de RAM", "GPU profissional", "Armazenamento amplo", "Estabilidade total"], price: "A partir de R$5.000", highlight: true },
-              { Icon: Briefcase, title: "PC Trabalho", desc: "Para escritório, home office, navegação e tarefas do dia a dia.", items: ["Processador eficiente", "8-16GB RAM", "SSD rápido", "Silencioso", "Consumo baixo"], price: "A partir de R$1.800", highlight: false },
+              { Icon: Gamepad2, title: "PC Gamer", desc: "Para jogos em alta performance, streaming e realidade virtual.", items: ["Placa de vídeo dedicada", "SSD NVMe rápido", "Memória RAM alta", "Gabinete com RGB", "Refrigeração eficiente"], price: `Montagem a partir de ${VALOR_MONTAGEM_PC_GAMER_LABEL}`, highlight: false },
+              { Icon: Monitor, title: "Workstation", desc: "Para edição de vídeo, 3D, design e aplicações profissionais.", items: ["Processador multi-core", "32GB+ de RAM", "GPU profissional", "Armazenamento amplo", "Estabilidade total"], price: "Montagem sob orçamento", highlight: true },
+              { Icon: Briefcase, title: "PC Trabalho", desc: "Para escritório, home office, navegação e tarefas do dia a dia.", items: ["Processador eficiente", "8-16GB RAM", "SSD rápido", "Silencioso", "Consumo baixo"], price: `Montagem convencional simples a partir de ${VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL}`, highlight: false },
             ].map((card, idx) => (
               <div key={idx} className={`bg-secondary p-8 rounded-xl text-center group hover:-translate-y-2 hover:shadow-xl transition-all duration-300 stagger-item ${card.highlight ? "border-2 border-accent shadow-[0_0_20px_rgba(var(--accent)/0.15)]" : ""}`} style={{ animationDelay: `${idx * 120}ms` }}>
                 <card.Icon className="h-16 w-16 text-accent mx-auto mb-4 transition-transform duration-300" />
@@ -96,6 +97,7 @@ const MontagemPc = () => {
                   ))}
                 </ul>
                 <p className="text-xl font-bold text-accent">{card.price}</p>
+                  <p className="text-xs text-muted-foreground">Peças e componentes orçados à parte, com aprovação prévia.</p>
               </div>
             ))}
           </div>

@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Conserto de Notebook na CIC – Curitiba",
   subtitulo: "Reparo profissional para notebooks e computadores na Cidade Industrial. Atendimento para empresas e residências.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Visita técnica + diagnóstico. Atendimento para empresas com nota fiscal.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `A Cidade Industrial de Curitiba (CIC) é uma das maiores áreas industriais da 
     América Latina, com milhares de empresas que dependem de equipamentos de informática 
@@ -45,19 +45,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Vocês atendem empresas na CIC?", 
-      resposta: "Sim. Atendemos indústrias, escritórios e comércios em toda a CIC, com nota fiscal. A manutenção recorrente é combinada sob consulta, com escopo e valor definidos após avaliação." 
+      resposta: "Sim. Atendemos indústrias, escritórios e comércios em toda a CIC, com nota fiscal. A manutenção recorrente é combinada sob consulta, com escopo e valor definidos após avaliação."
     },
     { 
       pergunta: "Qual o prazo de conserto para empresas?", 
-      resposta: "Priorizamos atendimentos empresariais. Reparos simples são feitos conforme a disponibilidade da agenda. Casos complexos em até 48h úteis." 
+      resposta: "Priorizamos atendimentos empresariais. Reparos simples são feitos conforme a disponibilidade da agenda. Casos complexos em até 48h úteis."
     },
     { 
       pergunta: "Fazem manutenção preventiva?", 
-      resposta: "Sim! Oferecemos contratos de manutenção preventiva com visitas regulares para evitar problemas e aumentar a vida útil dos equipamentos." 
+      resposta: "Sim! Oferecemos contratos de manutenção preventiva com visitas regulares para evitar problemas e aumentar a vida útil dos equipamentos."
     },
     { 
       pergunta: "Atendem fora do horário comercial?", 
-      resposta: "Para contratos empresariais, oferecemos flexibilidade de horário. Consulte disponibilidade para atendimentos fora do expediente." 
+      resposta: "Para contratos empresariais, oferecemos flexibilidade de horário. Consulte disponibilidade para atendimentos fora do expediente."
     },
   ],
   

@@ -1,3 +1,41 @@
+import pwaRegisterUrl from "../../assets/js/pwa-register.js?url&no-inline";
+import tokensUrl from "../a11y/design-tokens.css?url";
+import accessibilityUrl from "../a11y/accessibility.css?url";
+import controllerUrl from "../a11y/a11y-controller.js?url&no-inline";
+
+// Carregar o pacote isolado após hidratação; não alterar a árvore SSR nem
+// interceptar os diálogos React. Aguarda ambos os estilos para evitar flash
+// do skip link sem CSS. Os URLs gerados pelo Vite têm hash de conteúdo.
+function installAccessibility() {
+  document.documentElement.dataset.otiTheme = "light";
+  const loadStylesheet = (href: string) => new Promise<void>((resolve, reject) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.dataset.otiA11y = "";
+    link.addEventListener("load", () => resolve(), { once: true });
+    link.addEventListener("error", () => {
+      link.remove();
+      reject(new Error("Accessibility stylesheet unavailable"));
+    }, { once: true });
+    document.head.append(link);
+  });
+  void Promise.all([loadStylesheet(tokensUrl), loadStylesheet(accessibilityUrl)])
+    .then(() => {
+      const script = document.createElement("script");
+      script.src = controllerUrl;
+      script.async = true;
+      script.dataset.otiA11y = "";
+      script.addEventListener("error", () => script.remove(), { once: true });
+      document.head.append(script);
+    })
+    .catch(() => {
+      // A aplicação conserva seus próprios mecanismos de foco e menus;
+      // uma falha de carregamento não interrompe a hidratação nem o funil.
+      document.querySelectorAll("link[data-oti-a11y]").forEach((link) => link.remove());
+    });
+}
+
 // ported from src/main.tsx (pré-migração TanStack Start).
 // Roda uma única vez no cliente, após a hidratação — nunca no SSR.
 
@@ -44,8 +82,6 @@ export function runClientInit() {
   void import("@/lib/ctaRuntimeGuard").then(({ installCtaRuntimeGuard }) => installCtaRuntimeGuard());
   // Medição de leads por rota: WhatsApp e (se existir) toque em telefone.
   void import("@/lib/leadTapTracking").then(({ installLeadTapTracking }) => installLeadTapTracking());
-  // Observabilidade (Sentry/OTLP) — só ativa quando as envs estão configuradas.
-  void import("@/lib/observability").then(({ iniciarObservabilidade }) => iniciarObservabilidade());
   // RODADA 1 — trava de indexação + analytics só da propriedade própria.
   void import("@/lib/indexingPolicy").then(({ applyIndexingPolicy }) => applyIndexingPolicy());
 
@@ -55,6 +91,8 @@ export function runClientInit() {
     document.documentElement.style.colorScheme = "light";
     localStorage.removeItem("theme");
   } catch { /* noop */ }
+
+  installAccessibility();
 
   // Recarrega 1x quando um chunk antigo (deploy novo) falha em ser baixado.
   const RELOAD_KEY = "__chunk_reloaded__";
@@ -92,10 +130,28 @@ export function runClientInit() {
     }
   };
 
+  // PWA opcional: módulo estático local, após hidratação, sem acionar
+  // o recovery global de chunks se o navegador não conseguir carregá-lo.
+  if (import.meta.env.PROD && window.isSecureContext && "serviceWorker" in navigator) {
+    runWhenIdle(() => {
+      void import(/* @vite-ignore */ pwaRegisterUrl).catch(() => { /* noop */ });
+    });
+  }
+
   runWhenIdle(() => {
     void import("@/lib/whatsappUtm").then(({ initWhatsAppUtm }) => initWhatsAppUtm());
     void import("@/lib/webVitals").then(({ initWebVitals }) => initWebVitals());
   });
+
+  // O coletor local de erros já foi instalado acima. O transporte opcional
+  // de observabilidade não deve disputar CPU/rede com a hidratação e o LCP.
+  window.setTimeout(() => {
+    runWhenIdle(() => {
+      void import("@/lib/observability")
+        .then(({ iniciarObservabilidade }) => iniciarObservabilidade())
+        .catch(() => { /* transporte opcional; o coletor local permanece */ });
+    });
+  }, 4000);
 
   // GA4/Ads não participa da primeira pintura. O Consent Mode e o stub
   // window.gtag já existem no HTML SSR, então eventos disparados antes do

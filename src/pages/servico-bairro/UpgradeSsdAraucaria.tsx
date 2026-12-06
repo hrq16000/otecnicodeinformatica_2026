@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Upgrade SSD e Memória em Araucária | PC Mais Rápido | O Técnico de Informática",
-  metaDescription: "Upgrade de SSD e memória RAM em Araucária. Computador até 10x mais rápido. SSD incluso, instalação domiciliar. A partir de R$ 199,99.",
+  metaDescription: "Upgrade de SSD e memória RAM em Araucária. Computador até 10x mais rápido. Instalação domiciliar conforme avaliação. Consulte valor e disponibilidade.",
   
   servico: "Upgrade SSD e Memória",
   servicoSlug: "upgrade-ssd-memoria",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Upgrade SSD e Memória RAM em Araucária",
   subtitulo: "Computador lento em Araucária? Troque o HD por SSD e turbine a memória RAM com técnico local.",
   
-  precoBase: "R$ 219,99",
-  precoDescricao: "Inclui SSD 240GB, migração do sistema e instalação domiciliar em Araucária.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `O upgrade de SSD é a solução mais eficiente para computadores lentos em Araucária. 
     Substituímos o HD mecânico por um SSD de alta velocidade, fazendo seu computador ligar em segundos. 
@@ -23,7 +23,7 @@ const data: ServicoBairroData = {
     Thomaz Coelho e toda Araucária com técnico local.`,
   
   beneficios: [
-    "SSD 240GB de alta velocidade incluso",
+    "SSD conforme compatibilidade e orçamento aprovado",
     "Migração completa sem perda de dados",
     "Computador até 10x mais rápido",
     "Upgrade de memória RAM disponível",
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "O SSD funciona no meu computador antigo?", 
-      resposta: "Na grande maioria dos casos, sim! Verificamos a compatibilidade antes de iniciar. Computadores a partir de 2010 geralmente aceitam SSD." 
+      resposta: "Na grande maioria dos casos, sim! Verificamos a compatibilidade antes de iniciar. Computadores a partir de 2010 geralmente aceitam SSD."
     },
     { 
       pergunta: "Quanto mais rápido fica com SSD?", 
-      resposta: "Em média 5 a 10 vezes mais rápido. O Windows liga em 15-20 segundos e programas abrem quase instantaneamente." 
+      resposta: "Em média 5 a 10 vezes mais rápido. O Windows liga em 15-20 segundos e programas abrem quase instantaneamente."
     },
     { 
       pergunta: "Perco meus programas e arquivos?", 
-      resposta: "Não! Fazemos clonagem completa. Tudo permanece igual, só muito mais rápido." 
+      resposta: "Não! Fazemos clonagem completa. Tudo permanece igual, só muito mais rápido."
     },
     { 
       pergunta: "Tem SSD maior que 240GB?", 
-      resposta: "Sim! Oferecemos SSD de 480GB e 1TB. Consulte valores via WhatsApp." 
+      resposta: "Sim! Oferecemos SSD de 480GB e 1TB. Consulte valores via WhatsApp."
     },
   ],
   

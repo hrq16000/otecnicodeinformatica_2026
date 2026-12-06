@@ -72,6 +72,7 @@ const FerramentasHub = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Ferramentas e checklists" }]} />
 
+      <main>
       <section className="bg-[hsl(var(--hero-bg))] text-white">
         <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-on-dark sm:mb-3 sm:text-sm">
@@ -101,7 +102,7 @@ const FerramentasHub = () => {
         </div>
       </section>
 
-      <main className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
+      <div className="container mx-auto max-w-4xl px-4 py-10 sm:py-12">
         <section aria-labelledby="lista-ferramentas" className="mb-12">
           <h2 id="lista-ferramentas" className="mb-4 font-heading text-2xl font-bold text-foreground">
             Escolha o roteiro pelo seu momento
@@ -134,6 +135,13 @@ const FerramentasHub = () => {
               </article>
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="diagnostico-360" className="mb-12 rounded-xl border border-border bg-card p-6">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Editor de laudos técnicos</p>
+          <h2 id="diagnostico-360" className="font-heading text-xl font-bold text-foreground">OTI Diagnóstico 360°</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Crie um laudo técnico, registre evidências, importe dados de uma coleta, edite o orçamento e exporte o relatório. O coletor nativo Windows ainda está em homologação; o editor web não coleta o hardware diretamente.</p>
+          <Link to="/diagnostico-360" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">Conhecer o Diagnóstico 360° <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </section>
 
         <section aria-labelledby="contrato" className="mb-12 rounded-xl border border-accent/40 bg-accent/5 p-6">
@@ -187,6 +195,7 @@ const FerramentasHub = () => {
             </a>
           </Button>
         </section>
+      </div>
       </main>
 
       <Footer />

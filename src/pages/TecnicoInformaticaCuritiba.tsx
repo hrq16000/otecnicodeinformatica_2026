@@ -1,4 +1,5 @@
-import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -23,7 +24,7 @@ import { ServicosCorrelatos } from "@/components/informatica/ServicosCorrelatos"
 import { EeatProofsSection } from "@/components/EeatProofsSection";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
-import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { siteConfig, whatsappLink, absoluteUrl } from "@/lib/siteConfig";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 
@@ -222,7 +223,7 @@ const FAQS = [
   {
     question: "O atendimento cobre empresas?",
     answer:
-      "Atendimentos pontuais de pequenos negócios são feitos por esta página. Necessidades mais amplas — vários usuários, rede estruturada ou avaliação técnica do ambiente empresarial — são tratadas na página empresarial.",
+      "Atendimentos pontuais de pequenos negócios são feitos por esta página. Necessidades mais amplas — vários usuários, rede estruturada ou avaliação de suporte recorrente — são tratadas na página empresarial.",
   },
   // ── Formatação em Curitiba (cluster piloto, Rodada 8F) ──────────
   // Perguntas ancoradas na decisão local, sem repetir as do guia
@@ -246,6 +247,13 @@ const FAQS = [
 
 
 const TecnicoInformaticaCuritiba = () => {
+  const waHref = whatsappLink(WA_MESSAGE);
+  const entry = createPortalEntry({
+    surface: "city", route: "/tecnico-informatica-curitiba",
+    ctaLocation: "tecnico_curitiba_hero", title: "Técnico de informática em Curitiba",
+    intent: "triage", suggestedArea: { city: "Curitiba", uf: "PR" },
+  });
+
 
   useEffect(() => {
     trackPageView(PATH, "Técnico de Informática em Curitiba");
@@ -314,15 +322,17 @@ const TecnicoInformaticaCuritiba = () => {
                 que o problema realmente exige.
               </p>
               <div className="mt-8">
-                <EditorialFunnelButton
-                  location="tecnico_curitiba_hero"
-                  message={`${WA_MESSAGE} Intenção: descrever o problema do computador ou notebook em Curitiba.`}
+                <a
+                  {...portalCta({ ...entry, ctaLocation: "tecnico_curitiba_hero" }, waHref)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-source="whatsapp_cta"
                   onClick={() => handleCta("tecnico_curitiba_hero")}
                   className={CTA_CLASS}
                 >
                   <MessageCircle className="h-5 w-5" />
                   Descrever meu problema
-                </EditorialFunnelButton>
+                </a>
               </div>
             </div>
           </div>
@@ -345,6 +355,10 @@ const TecnicoInformaticaCuritiba = () => {
             </p>
           </div>
         </section>
+
+        <div className="container mx-auto max-w-3xl">
+          <PortalEntry entry={entry} />
+        </div>
 
         {/* 3. Problemas mais atendidos */}
         <section className="border-t border-border/60 bg-secondary/20 py-12 md:py-16">
@@ -603,7 +617,7 @@ const TecnicoInformaticaCuritiba = () => {
             <p className="mt-4 text-muted-foreground">
               Esta página responde pela busca geral por técnico de informática em Curitiba. Quando a
               dúvida é sobre um bairro específico ou sobre uma cidade da região metropolitana, as
-              páginas abaixo trazem a logística e os serviços mais pedidos em cada lugar.
+              páginas abaixo detalham a logística e os problemas técnicos que ajudam a escolher a modalidade.
             </p>
 
             <div className="mt-7 grid gap-7 md:grid-cols-2">
@@ -648,8 +662,9 @@ const TecnicoInformaticaCuritiba = () => {
                   ))}
                 </ul>
                 <p className="mt-3 text-xs text-muted-foreground">
-                  A cobertura fora de Curitiba depende da agenda e do tipo de reparo; a confirmação
-                  vem na triagem, sem promessa de prazo antes do diagnóstico.
+                  A operação própria atende Curitiba e a Região Metropolitana conforme agenda,
+                  modalidade e deslocamento. Para outras localidades, a triagem pode indicar atendimento
+                  remoto compatível ou a possibilidade de encaminhamento a parceiros, sem presumir disponibilidade.
                 </p>
               </div>
             </div>
@@ -659,7 +674,7 @@ const TecnicoInformaticaCuritiba = () => {
                 "computador lento Curitiba" e sem link artificial. */}
             <div className="mt-10 rounded-2xl border border-border bg-card p-6">
               <h3 className="font-heading text-base font-bold text-foreground">
-                Sintomas que mais chegam à bancada em Curitiba
+                Sintomas que ajudam a orientar o atendimento em Curitiba
               </h3>
               <p className="mt-3 text-sm text-muted-foreground">
                 Antes de agendar, vale ler o que costuma estar por trás do sintoma. Cada página
@@ -773,15 +788,17 @@ const TecnicoInformaticaCuritiba = () => {
               agendamento. Peças e serviços adicionais dependem de diagnóstico e aprovação.
             </p>
             <div className="mt-8">
-              <EditorialFunnelButton
-                  location="tecnico_curitiba_final"
-                  message={`${WA_MESSAGE} Intenção: iniciar a triagem do equipamento e avaliar a modalidade de atendimento em Curitiba.`}
+              <a
+                {...portalCta({ ...entry, ctaLocation: "tecnico_curitiba_final" }, waHref)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-source="whatsapp_cta"
                 onClick={() => handleCta("tecnico_curitiba_final")}
                 className={CTA_CLASS}
               >
                 <MessageCircle className="h-5 w-5" />
                 Iniciar triagem
-              </EditorialFunnelButton>
+              </a>
             </div>
             <nav className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
               <Link to="/servicos" className="text-accent hover:underline">

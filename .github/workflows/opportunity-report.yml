@@ -14,8 +14,8 @@ jobs:
   oportunidade:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
       - name: Gerar relatório
@@ -23,8 +23,14 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-        run: node scripts/report-opportunity.mjs --dias "${{ github.event.inputs.dias || '30' }}"
-      - uses: actions/upload-artifact@v4
+          REPORT_DAYS: ${{ github.event.inputs.dias || '30' }}
+        run: |
+          if ! [[ "$REPORT_DAYS" =~ ^[1-9][0-9]*$ ]]; then
+            echo 'Janela em dias deve ser um inteiro positivo.' >&2
+            exit 1
+          fi
+          node scripts/report-opportunity.mjs --dias "$REPORT_DAYS"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: relatorio-oportunidade
           path: docs/relatorio-oportunidade.md

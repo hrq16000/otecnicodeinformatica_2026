@@ -23,14 +23,15 @@ import {
 } from "@/components/ui/select";
 
 const WHATSAPP = WA_NUMBER;
+const cadastroButtonClassName = "w-full gap-3 bg-[hsl(var(--whatsapp))] hover:bg-[hsl(var(--whatsapp-hover))] text-white rounded-xl px-8 py-6 text-base shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 btn-feedback";
 
 const beneficios = [
-  { icon: TrendingUp, title: "Demanda constante", desc: "Receba chamados técnicos de clientes qualificados na sua região, sem precisar investir em marketing." },
+  { icon: TrendingUp, title: "Visibilidade profissional", desc: "Após aprovação, seu perfil poderá ser apresentado no portal, sem garantia de solicitações ou de contratação." },
   { icon: Shield, title: "Suporte e retaguarda", desc: "Conte com apoio técnico, documentação e processos padronizados para atendimentos mais complexos." },
   { icon: Clock, title: "Flexibilidade de horários", desc: "Você define sua disponibilidade — atenda quando e onde quiser, sem compromisso de horário fixo." },
   { icon: Star, title: "Avaliações e reputação", desc: "Construa sua reputação com avaliações dos clientes e ganhe destaque na rede de parceiros." },
-  { icon: MapPin, title: "Cobertura regional", desc: "Cubra bairros e cidades da sua região — quanto mais disponível, mais chamados recebe." },
-  { icon: Award, title: "Selo de parceiro", desc: "Após a aprovação no processo interno, você passa a constar como técnico parceiro da rede." },
+  { icon: MapPin, title: "Cobertura regional", desc: "Informe os bairros e cidades em que você atua para que a região de cobertura conste no seu cadastro." },
+  { icon: Award, title: "Perfil de parceiro", desc: "A exibição do perfil no portal depende da aprovação no processo interno." },
 ];
 
 const requisitos = [
@@ -97,7 +98,7 @@ const SejaParceiro = () => {
     <div className="min-h-screen bg-background">
       <PageSEO
         title="Seja Técnico Parceiro | Trabalhe Conosco | O Técnico de Informática"
-        description="Quer ser técnico parceiro? Cadastre-se e receba chamados técnicos na sua região. Flexibilidade, demanda constante e suporte profissional."
+        description="Cadastre seu interesse na rede de profissionais independentes de Curitiba e região. A participação depende de avaliação, sem garantia de chamados ou contratação."
         path="/seja-parceiro"
         breadcrumbs={[{ name: "Início", path: "/" }, { name: "Seja Parceiro", path: "/seja-parceiro" }]}
       />
@@ -126,14 +127,12 @@ const SejaParceiro = () => {
                   <span className="block gradient-text-animated text-4xl md:text-6xl lg:text-7xl">Técnico Parceiro?</span>
                 </h1>
                 <p className="text-lg md:text-xl text-white/65 max-w-2xl mx-auto leading-relaxed mb-8">
-                  Faça parte da maior rede de assistência técnica de Curitiba e região metropolitana. 
-                  Receba chamados, cresça profissionalmente e atenda clientes qualificados.
+                  Cadastre seu interesse na rede de profissionais técnicos independentes de Curitiba e região metropolitana.
+                  A participação depende de avaliação, sem garantia de chamados ou contratação.
                 </p>
-                <a href="#formulario">
-                  <Button className="gap-2 bg-accent text-accent-foreground rounded-full px-8 py-6 text-base shadow-lg motion-surface hover:shadow-lg">
-                    Quero me cadastrar <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </a>
+                <Button asChild className="gap-2 bg-accent text-accent-foreground rounded-full px-8 py-6 text-base shadow-lg motion-surface hover:shadow-lg">
+                  <a href="#formulario">Quero me cadastrar <ArrowRight className="h-4 w-4" /></a>
+                </Button>
               </div>
             </AnimatedSection>
           </div>
@@ -153,7 +152,7 @@ const SejaParceiro = () => {
                 Por Que Ser <span className="gradient-text">Parceiro</span>?
               </h2>
               <p className="text-center text-muted-foreground mb-10 max-w-xl mx-auto">
-                Vantagens exclusivas para técnicos que fazem parte da nossa rede
+                Conheça as condições de participação na rede de profissionais independentes
               </p>
             </AnimatedSection>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
@@ -184,8 +183,8 @@ const SejaParceiro = () => {
               {[
                 { step: "1", title: "Cadastro", desc: "Preencha o formulário abaixo com seus dados e especialidades", icon: Briefcase },
                 { step: "2", title: "Avaliação", desc: "Nossa equipe analisa seu perfil e entra em contato pelo WhatsApp", icon: Shield },
-                { step: "3", title: "Integração", desc: "Você recebe orientações, acesso aos processos e inicia como parceiro", icon: Zap },
-                { step: "4", title: "Chamados", desc: "Receba chamados técnicos na sua região e atenda com autonomia", icon: TrendingUp },
+                { step: "3", title: "Integração", desc: "Se aprovado, você recebe orientações sobre a participação na rede", icon: Zap },
+                { step: "4", title: "Atuação independente", desc: "A atuação é independente; a participação não garante solicitações ou contratação.", icon: TrendingUp },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={120 * i}>
                   <div className="glass-card gradient-border rounded-xl p-6 text-center hover:-translate-y-2 transition-all duration-300 group">
@@ -265,9 +264,9 @@ const SejaParceiro = () => {
 
                   {/* Especialidade */}
                   <div className="space-y-2">
-                    <Label className="text-foreground font-medium">Principal especialidade *</Label>
+                    <Label htmlFor="especialidade" className="text-foreground font-medium">Principal especialidade *</Label>
                     <Select value={form.especialidade} onValueChange={(v) => handleChange("especialidade", v)}>
-                      <SelectTrigger className="bg-background">
+                      <SelectTrigger id="especialidade" className="bg-background">
                         <SelectValue placeholder="Selecione sua especialidade" />
                       </SelectTrigger>
                       <SelectContent>
@@ -280,9 +279,9 @@ const SejaParceiro = () => {
 
                   {/* Experiência */}
                   <div className="space-y-2">
-                    <Label className="text-foreground font-medium">Tempo de experiência</Label>
+                    <Label htmlFor="experiencia" className="text-foreground font-medium">Tempo de experiência</Label>
                     <Select value={form.experiencia} onValueChange={(v) => handleChange("experiencia", v)}>
-                      <SelectTrigger className="bg-background">
+                      <SelectTrigger id="experiencia" className="bg-background">
                         <SelectValue placeholder="Quanto tempo de experiência?" />
                       </SelectTrigger>
                       <SelectContent>
@@ -297,9 +296,9 @@ const SejaParceiro = () => {
 
                   {/* Ferramentas */}
                   <div className="space-y-2">
-                    <Label className="text-foreground font-medium">Possui ferramentas próprias?</Label>
+                    <Label htmlFor="temFerramentas" className="text-foreground font-medium">Possui ferramentas próprias?</Label>
                     <Select value={form.temFerramentas} onValueChange={(v) => handleChange("temFerramentas", v)}>
-                      <SelectTrigger className="bg-background">
+                      <SelectTrigger id="temFerramentas" className="bg-background">
                         <SelectValue placeholder="Selecione" />
                       </SelectTrigger>
                       <SelectContent>
@@ -323,20 +322,19 @@ const SejaParceiro = () => {
                   </div>
 
                   {/* Enviar pelo WhatsApp */}
-                  <a
-                    href={isFormValid ? `https://wa.me/${WHATSAPP}?text=${buildWhatsAppMessage()}` : undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => { if (!isFormValid) e.preventDefault(); }}
-                  >
-                    <Button
-                      disabled={!isFormValid}
-                      className="w-full gap-3 bg-[hsl(var(--whatsapp))] hover:bg-[hsl(var(--whatsapp-hover))] text-white rounded-xl px-8 py-6 text-base shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 btn-feedback"
-                    >
+                  {isFormValid ? (
+                    <Button asChild className={cadastroButtonClassName}>
+                      <a href={`https://wa.me/${WHATSAPP}?text=${buildWhatsAppMessage()}`} target="_blank" rel="noopener noreferrer" onClick={(event) => { if (!isFormValid) event.preventDefault(); }}>
+                        <MessageCircle className="h-5 w-5" />
+                        Enviar Cadastro pelo WhatsApp
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button type="button" disabled className={cadastroButtonClassName}>
                       <MessageCircle className="h-5 w-5" />
                       Enviar Cadastro pelo WhatsApp
                     </Button>
-                  </a>
+                  )}
 
                   <p className="text-xs text-muted-foreground text-center">
                     * Campos obrigatórios. Ao enviar, você será redirecionado ao WhatsApp com os dados preenchidos.
@@ -349,18 +347,12 @@ const SejaParceiro = () => {
                     <p className="text-sm text-muted-foreground">
                       Ou cadastre-se diretamente na nossa plataforma de prestadores:
                     </p>
-                    <a
-                      href="https://precisodeum.com.br"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Button
-                        className="w-full gap-3 bg-accent text-accent-foreground rounded-xl px-8 py-6 text-base shadow-lg transition-all duration-300 font-semibold btn-feedback"
-                      >
+                    <Button asChild className="w-full gap-3 bg-accent text-accent-foreground rounded-xl px-8 py-6 text-base shadow-lg transition-all duration-300 font-semibold btn-feedback">
+                      <a href="https://precisodeum.com.br" target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="h-5 w-5" />
                         Faça o seu cadastro
-                      </Button>
-                    </a>
+                      </a>
+                    </Button>
                     <p className="text-[11px] text-muted-foreground">
                       Plataforma Preciso de Um — conectando prestadores a clientes em todo o Brasil
                     </p>
@@ -386,11 +378,9 @@ const SejaParceiro = () => {
                 <p className="text-white/85 mb-8 text-lg">
                   Rede de profissionais técnicos independentes. Perfil público no portal, sem promessa de volume de clientes.
                 </p>
-                <a href="#formulario">
-                  <Button className="gap-2 bg-accent text-accent-foreground rounded-full px-10 py-6 text-lg shadow-lg motion-surface hover:shadow-lg">
-                    Cadastrar agora <ArrowRight className="h-5 w-5" />
-                  </Button>
-                </a>
+                <Button asChild className="gap-2 bg-accent text-accent-foreground rounded-full px-10 py-6 text-lg shadow-lg motion-surface hover:shadow-lg">
+                  <a href="#formulario">Cadastrar agora <ArrowRight className="h-5 w-5" /></a>
+                </Button>
               </div>
             </div>
           </section>

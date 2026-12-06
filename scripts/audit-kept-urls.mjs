@@ -1,21 +1,38 @@
 // RODADA 4B.2 — Auditoria das 10 URLs mantidas no domínio antigo.
-// Prova que o número legado 5541997452053 não aparece em HTML, JSON-LD,
+// Prova que o contato substituído não aparece em HTML, JSON-LD,
 // links wa.me, links tel: ou assets, e registra canonical/robots/title de cada
 // URL mantida.
 //
 // Uso:
 //   node scripts/audit-kept-urls.mjs
-//   node scripts/audit-kept-urls.mjs --confirm=5541997452053   # exige nº oficial presente
+//   node scripts/audit-kept-urls.mjs --confirm   # exige nº oficial configurado presente
 //
 // Saídas: reports/kept-urls-audit.json · reports/kept-urls-audit.md
 import { writeFileSync, mkdirSync } from "node:fs";
-import { loadMap, scanLegacySurfaces, containsNumber, LEGACY_WA, OFFICIAL_WA } from "./lib/migration-critical.mjs";
+import {
+  loadMap,
+  scanLegacySurfaces,
+  containsNumber,
+  LEGACY_WA,
+  OFFICIAL_WA,
+} from "./lib/migration-critical.mjs";
 
 const map = loadMap();
 const args = process.argv.slice(2);
-const confirm = args.find((a) => a.startsWith("--confirm="))?.split("=")[1] ?? null;
+const confirm = args.includes("--confirm")
+  ? OFFICIAL_WA
+  : (args.find((a) => a.startsWith("--confirm="))?.split("=")[1] ?? null);
+if (
+  args.some((arg) => arg === "--confirm" || arg.startsWith("--confirm=")) &&
+  !OFFICIAL_WA
+) {
+  console.error("BLOQUEADO: WhatsApp oficial não configurado.");
+  process.exit(1);
+}
 if (confirm && confirm !== OFFICIAL_WA) {
-  console.error(`BLOQUEADO: número confirmado (${confirm}) difere do oficial (${OFFICIAL_WA}).`);
+  console.error(
+    `BLOQUEADO: número confirmado (${confirm}) difere do oficial (${OFFICIAL_WA}).`,
+  );
   process.exit(1);
 }
 
@@ -43,8 +60,10 @@ for (const path of kept) {
     row.status = res.status;
     row.finalUrl = res.url;
     const html = await res.text();
-    row.canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1] ?? "";
-    row.robots = html.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i)?.[1] ?? "";
+    row.canonical =
+      html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1] ?? "";
+    row.robots =
+      html.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i)?.[1] ?? "";
     row.title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.trim() ?? "";
     row.legacyHits = scanLegacySurfaces(html, LEGACY_WA);
     row.officialPresent = containsNumber(html, OFFICIAL_WA);
@@ -52,7 +71,8 @@ for (const path of kept) {
     row.violations.push(`erro de rede: ${err.message}`);
   }
 
-  if (row.inRedirectMatrix) row.violations.push("URL mantida também aparece na matriz de redirects");
+  if (row.inRedirectMatrix)
+    row.violations.push("URL mantida também aparece na matriz de redirects");
   if (row.legacyHits.length)
     row.violations.push(
       `número legado presente em: ${[...new Set(row.legacyHits.map((h) => h.surface))].join(", ")}`,
@@ -87,7 +107,9 @@ for (const row of rows) {
 }
 const redirectedStillInSitemap = sitemapPaths.filter((p) => ruleFrom.has(p));
 
-const violations = rows.flatMap((r) => r.violations.map((v) => `${r.url}: ${v}`));
+const violations = rows.flatMap((r) =>
+  r.violations.map((v) => `${r.url}: ${v}`),
+);
 const summary = {
   generated_at: new Date().toISOString(),
   source_domain: map.source_domain,
@@ -101,7 +123,10 @@ const summary = {
   results: rows,
 };
 mkdirSync("reports", { recursive: true });
-writeFileSync("reports/kept-urls-audit.json", JSON.stringify(summary, null, 2) + "\n");
+writeFileSync(
+  "reports/kept-urls-audit.json",
+  JSON.stringify(summary, null, 2) + "\n",
+);
 
 const md = [
   "# Auditoria das URLs mantidas no domínio antigo",
@@ -134,7 +159,11 @@ const md = [
 ].join("\n");
 writeFileSync("reports/kept-urls-audit.md", md);
 
-console.log(`URLs mantidas: ${kept.length} · limpas ${summary.clean} · violações ${violations.length}`);
+console.log(
+  `URLs mantidas: ${kept.length} · limpas ${summary.clean} · violações ${violations.length}`,
+);
 for (const v of violations) console.log(`  FAIL ${v}`);
-console.log("relatórios: reports/kept-urls-audit.json · reports/kept-urls-audit.md");
+console.log(
+  "relatórios: reports/kept-urls-audit.json · reports/kept-urls-audit.md",
+);
 if (violations.length) process.exit(1);

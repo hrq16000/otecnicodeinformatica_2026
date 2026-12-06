@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { MessageCircle, Send } from "lucide-react";
-import { ContextualWhatsAppReview } from "@/components/ContextualWhatsAppReview";
 import { whatsappLink } from "@/lib/siteConfig";
+import { trackCTAClick } from "@/lib/analytics";
 
 /**
  * Formulário rápido de solicitação de proposta comercial (/anuncie).
- * Não persiste dados: monta a mensagem contextual, exibe a prévia e só abre
- * o WhatsApp comercial após confirmação explícita do visitante.
+ * Não persiste dados: monta a mensagem e continua no WhatsApp comercial,
+ * mantendo o contato exclusivo por WhatsApp e sem coletar dados sensíveis.
  */
 
 const SEGMENTOS = [
@@ -39,23 +39,20 @@ const clean = (value: string, max: number) => value.replace(/\s+/g, " ").trim().
 
 export const PropostaMidiaForm = () => {
   const [empresa, setEmpresa] = useState("");
-  const [segmento, setSegmento] = useState("");
+  const [segmento, setSegmento] = useState(SEGMENTOS[0]);
   const [regiao, setRegiao] = useState("");
-  const [formato, setFormato] = useState("");
-  const [periodo, setPeriodo] = useState("A definir");
+  const [formato, setFormato] = useState(FORMATOS[0]);
+  const [periodo, setPeriodo] = useState(PERIODOS[1]);
   const [observacao, setObservacao] = useState("");
   const [erro, setErro] = useState<string | null>(null);
-  const [revisaoAberta, setRevisaoAberta] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
 
   const mensagem = useMemo(() => {
     const linhas = [
-      "Solicitação de proposta de mídia — O Técnico de Informática (/anuncie; anuncie_form_proposta)",
+      "Solicitação de proposta de mídia — O Técnico de Informática",
       `Empresa/marca: ${clean(empresa, 80) || "(não informado)"}`,
-      `Segmento: ${segmento || "(a definir)"}`,
+      `Segmento: ${segmento}`,
       `Cidade/bairro de interesse: ${clean(regiao, 80) || "(a definir)"}`,
-      `Formato: ${formato || "(a definir)"}`,
+      `Formato: ${formato}`,
       `Período: ${periodo}`,
     ];
     const obs = clean(observacao, 400);
@@ -64,27 +61,20 @@ export const PropostaMidiaForm = () => {
     return linhas.join("\n");
   }, [empresa, segmento, regiao, formato, periodo, observacao]);
 
-  const handleSubmit = () => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     if (clean(empresa, 80).length < 2) {
-      setErro("Informe o nome da empresa ou marca.");
+      setErro("Informe o nome da empresa ou marca para montarmos a proposta.");
       return;
     }
     setErro(null);
-    setRevisaoAberta(true);
+    trackCTAClick("whatsapp", "anuncie_form_proposta");
+    window.open(whatsappLink(mensagem), "_blank", "noopener,noreferrer");
   };
 
   return (
-    <>
-      <form
-      onChange={(event) => {
-        if (!(event.target instanceof HTMLInputElement && event.target.type === "checkbox")) {
-          setRevisaoAberta(false);
-        }
-      }}
-      onSubmit={(event) => {
-        event.preventDefault();
-        handleSubmit();
-      }}
+    <form
+      onSubmit={handleSubmit}
       className="rounded-2xl border border-border bg-card p-6 md:p-8"
       aria-labelledby="proposta-midia-titulo"
     >
@@ -92,8 +82,8 @@ export const PropostaMidiaForm = () => {
         Solicitar proposta de mídia
       </h3>
       <p className="mt-2 text-sm text-muted-foreground">
-        Preencha em menos de um minuto. Revise a mensagem completa antes de abrir o WhatsApp comercial.
-        Os dados não são salvos neste formulário.
+        Preencha em menos de um minuto. A mensagem é montada automaticamente e a conversa continua no
+        WhatsApp comercial — nada é salvo neste formulário.
       </p>
 
       <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -123,7 +113,6 @@ export const PropostaMidiaForm = () => {
             value={segmento}
             onChange={(e) => setSegmento(e.target.value)}
           >
-            <option value="">A definir</option>
             {SEGMENTOS.map((s) => (
               <option key={s} value={s}>
                 {s}
@@ -160,7 +149,6 @@ export const PropostaMidiaForm = () => {
             value={formato}
             onChange={(e) => setFormato(e.target.value)}
           >
-            <option value="">A definir</option>
             {FORMATOS.map((f) => (
               <option key={f} value={f}>
                 {f}
@@ -214,42 +202,18 @@ export const PropostaMidiaForm = () => {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          disabled={!hydrated}
-          data-cta-location="anuncie_revisar_proposta"
+          data-cta-location="anuncie_form_proposta"
           className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-accent px-7 text-base font-bold text-accent-foreground motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]"
         >
           <MessageCircle className="h-5 w-5" />
-          Revisar proposta de mídia
+          Enviar solicitação pelo WhatsApp
         </button>
         <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
           <Send className="h-4 w-4" aria-hidden="true" />
           Resposta com formatos livres, posições e período disponível.
         </span>
       </div>
-      {revisaoAberta && (
-        <ContextualWhatsAppReview
-          message={mensagem}
-          location="anuncie_form_proposta"
-          title="Revise a proposta de mídia"
-          description="Confira empresa, segmento, região, formato, período e observações. O WhatsApp só será aberto depois da sua confirmação."
-        />
-      )}
     </form>
-    <noscript>
-      <a
-        href={whatsappLink("Olá! Quero solicitar uma proposta de mídia no portal O Técnico de Informática. Preciso informar empresa, segmento, região, formato e período.")}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-cta-location="anuncie_nojs_fallback"
-        data-wa-funnel="fallback"
-        data-wa-message="Olá! Quero solicitar uma proposta de mídia no portal O Técnico de Informática. Preciso informar empresa, segmento, região, formato e período."
-        data-funnel-skip="1"
-        className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary"
-      >
-        Sem JavaScript? Continuar pelo WhatsApp comercial
-      </a>
-    </noscript>
-    </>
   );
 };
 

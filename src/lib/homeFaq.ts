@@ -2,6 +2,9 @@ import {
   REGRA_SUPORTE_REMOTO,
   NOTA_VISITA_PRESENCIAL,
   VALOR_VISITA_LABEL,
+  VALOR_SUPORTE_REMOTO_LABEL,
+  TEMPO_SUPORTE_REMOTO_LABEL,
+  HORARIO_NORMAL_LABEL,
   TEMPO_VISITA_LABEL,
   VALOR_COLETA_MINIMO_LABEL,
   REGRA_CANCELAMENTO,
@@ -64,7 +67,7 @@ export const HOME_FAQ: HomeFaqItem[] = [
   },
   {
     q: "O diagnóstico tem custo?",
-    a: `O diagnóstico segue a modalidade aprovada: suporte remoto por R$ 99,99 somente se o problema compatível for resolvido em até 20 minutos; visita por ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}; coleta e entrega com mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}. Nenhuma execução começa sem sua aprovação.`,
+    a: `O diagnóstico segue a modalidade aprovada: suporte remoto a partir de ${VALOR_SUPORTE_REMOTO_LABEL} somente se o problema compatível for resolvido em até ${TEMPO_SUPORTE_REMOTO_LABEL} (${HORARIO_NORMAL_LABEL}); visita a partir de ${VALOR_VISITA_LABEL} para ${TEMPO_VISITA_LABEL}; coleta e entrega com mínimo pré-aprovado de ${VALOR_COLETA_MINIMO_LABEL}. Nenhuma execução começa sem sua aprovação.`,
   },
   {
     q: "Peças estão incluídas?",

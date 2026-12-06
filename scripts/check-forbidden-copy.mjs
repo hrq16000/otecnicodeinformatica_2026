@@ -14,18 +14,36 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, posix } from "node:path";
+import { maskRegexPredicates } from "./lib/forbidden-copy-source.mjs";
 
-const ROOTS = ["src", "index.html", "scripts/curated-static-body.mjs", "scripts/curated-routes-meta.mjs"];
+const ROOTS = [
+  "src",
+  "index.html",
+  "scripts/curated-static-body.mjs",
+  "scripts/curated-routes-meta.mjs",
+];
 const EXT = new Set([".ts", ".tsx", ".html", ".mjs"]);
 const SKIP = /(^|\/)(node_modules|dist|\.git)(\/|$)|\.test\.[tj]sx?$/;
 
 const RULES = [
-  { id: "cnpj", re: /\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/, msg: "CNPJ exposto" },
+  {
+    id: "cnpj",
+    re: /\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/,
+    msg: "CNPJ exposto",
+  },
   { id: "cnpj-palavra", re: /\bCNPJ\b(?!\s*nem)/, msg: "menção a CNPJ" },
   { id: "razao-social", re: /raz[ãa]o social/i, msg: "menção a razão social" },
   { id: "entidade", re: /Ping\s+Solu[çc][õo]es/i, msg: "razão social exposta" },
-  { id: "email", re: /mailto:|contato@[a-z0-9.-]+/i, msg: "e-mail de contato exposto" },
-  { id: "whatsapp-visivel", re: /\(?41\)?[\s.-]?9{1,2}\s?9?7\d{3}[-\s.]?\d{4}/, msg: "número de WhatsApp visível" },
+  {
+    id: "email",
+    re: /mailto:|contato@[a-z0-9.-]+/i,
+    msg: "e-mail de contato exposto",
+  },
+  {
+    id: "whatsapp-visivel",
+    re: /\(?41\)?[\s.-]?9{1,2}\s?9?7\d{3}[-\s.]?\d{4}/,
+    msg: "número de WhatsApp visível",
+  },
   // RODADA 3 — FASE 18: rótulos de CTA fora das famílias oficiais.
   // A palavra "orçamento" segue permitida no texto editorial; o que é
   // bloqueado é usá-la (ou variações soltas) como rótulo de botão.
@@ -35,7 +53,6 @@ const RULES = [
     msg: 'rótulo de CTA fora da família oficial (src/lib/ctaLabels.ts): "Solicitar diagnóstico" · "Iniciar atendimento" · "Continuar no WhatsApp"',
   },
 ];
-
 
 /** Exceções conscientes (código, não copy visível). */
 const ALLOW = [
@@ -70,26 +87,54 @@ const walk = (p) => {
   }
   if (EXT.has(extname(p)) && !SKIP.test(p)) files.push(p);
 };
-for (const r of ROOTS) { try { walk(r); } catch { /* opcional */ } }
+for (const r of ROOTS) {
+  try {
+    walk(r);
+  } catch {
+    /* opcional */
+  }
+}
 
 const findings = [];
 for (const file of files) {
-  const lines = readFileSync(file, "utf8").split("\n");
+  const src = readFileSync(file, "utf8");
+  const lines = src.split("\n");
+  const emailLines =
+    /\.tsx?$/.test(file) && /mailto:/i.test(src)
+      ? maskRegexPredicates(src, file).split("\n")
+      : lines;
   lines.forEach((line, i) => {
     for (const rule of RULES) {
-      if (!rule.re.test(line)) continue;
+      if (!rule.re.test(rule.id === "email" ? emailLines[i] : line)) continue;
       if (ALLOW.some((a) => a.file === file && a.id === rule.id)) continue;
       // wa.me e telephone do JSON-LD são permitidos
-      if (rule.id === "whatsapp-visivel" && /wa\.me|telephone|whatsappNumber|phoneE164/.test(line)) continue;
-      findings.push({ file, line: i + 1, rule: rule.id, msg: rule.msg, text: line.trim().slice(0, 120) });
+      if (
+        rule.id === "whatsapp-visivel" &&
+        /wa\.me|telephone|whatsappNumber|phoneE164/.test(line)
+      )
+        continue;
+      findings.push({
+        file,
+        line: i + 1,
+        rule: rule.id,
+        msg: rule.msg,
+        text: line.trim().slice(0, 120),
+      });
     }
   });
 }
 
 if (findings.length) {
   console.error(`\n❌ Copy proibido: ${findings.length} ocorrência(s)\n`);
-  for (const f of findings) console.error(`  ${f.file}:${f.line}  [${f.rule}] ${f.msg}\n      ${f.text}`);
-  console.error("\nCTAs oficiais: Solicitar diagnóstico · Iniciar atendimento · Continuar no WhatsApp. Sem CNPJ, razão social, e-mail ou telefone visível.");
+  for (const f of findings)
+    console.error(
+      `  ${f.file}:${f.line}  [${f.rule}] ${f.msg}\n      ${f.text}`,
+    );
+  console.error(
+    "\nCTAs oficiais: Solicitar diagnóstico · Iniciar atendimento · Continuar no WhatsApp. Sem CNPJ, razão social, e-mail ou telefone visível.",
+  );
   process.exit(1);
 }
-console.log("✅ Copy proibido: nenhuma ocorrência (CNPJ, razão social, e-mail, telefone visível, rótulo de CTA).");
+console.log(
+  "✅ Copy proibido: nenhuma ocorrência (CNPJ, razão social, e-mail, telefone visível, rótulo de CTA).",
+);

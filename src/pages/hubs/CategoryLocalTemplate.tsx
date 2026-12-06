@@ -1,8 +1,11 @@
+import { commercialConfig } from "@/lib/config/commercial";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
+import { SafeJsonLd } from "@/components/SafeJsonLd";
 import { PageSEO } from "@/components/PageSEO";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { BenefitsGrid } from "@/components/BenefitsGrid";
@@ -18,9 +21,6 @@ import {
   offerFor,
   faixaDe,
   referenciaDe,
-  PRECO_MINIMO_REPARO,
-  PRECO_DIAGNOSTICO,
-  GARANTIA_DIAS,
 } from "@/lib/categoryLocalContent";
 import {
   coverDe,
@@ -36,8 +36,8 @@ import {
 const WHATSAPP_NUMBER = WA_NUMBER;
 
 const beneficios = [
-  { icon: Package, title: "Coleta e Entrega", description: "Buscamos seu equipamento em casa e devolvemos consertado. Sem precisar deslocar até a loja." },
-  { icon: ShieldCheck, title: "Garantia em todo serviço", description: "90 dias de garantia escrita sobre a peça e a mão-de-obra." },
+  { icon: Package, title: "Coleta e Entrega", description: "Coleta e devolução após confirmação de cobertura e autorização." },
+  { icon: ShieldCheck, title: "Garantia em todo serviço", description: "Garantia registrada sobre a mão de obra; peças seguem fornecedor." },
   { icon: Wrench, title: "Diagnóstico transparente", description: "Valor do atendimento exato antes de qualquer execução. Você autoriza tudo por escrito." },
   { icon: Clock, title: "Prazo combinado", description: "Atualizações de andamento por WhatsApp. Sem surpresa." },
 ];
@@ -120,9 +120,9 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
         ]}
       />
       
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <SafeJsonLd schema={serviceSchema} />
+      <SafeJsonLd schema={imageSchema} />
+      <SafeJsonLd schema={faqSchema} />
 
       <Header />
 
@@ -136,8 +136,16 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
           />
         </div>
         <PageHero
+          portalEntry={createPortalEntry({
+            surface: "hub", route: path, ctaLocation: "page_hero",
+            title: `${category.titlePrefix} em ${cityLabel}`, intent: "triage",
+            serviceSlug: category.slug,
+            suggestedArea: local.kind === "cidade"
+              ? { city: local.nome, uf: local.uf }
+              : local.cidadeMae ? { city: local.cidadeMae, uf: local.uf, neighborhood: local.nome } : undefined,
+          })}
           title={`${category.titlePrefix} em ${cityLabel}`}
-          subtitle={`${category.emoji} Coleta e entrega no seu endereço · diagnóstico incluso · garantia de 90 dias. Atendimento por WhatsApp em até 30 min.`}
+          subtitle={`${category.emoji} Coleta e entrega conforme cobertura, avaliação técnica e garantia registrada.`}
           ctaText="Solicitar Coleta no WhatsApp"
         />
 
@@ -200,15 +208,10 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
                 <MapPin className="h-5 w-5 text-accent" /> Coleta e entrega em {cityLabel}
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                {cityLabel} está na {faixa.nome} ({faixa.raio}), com {faixa.taxa}. As janelas de coleta são{" "}
-                {faixa.janelas} e a retirada acontece em até {faixa.prazoColetaDias} dia(s) útil(eis) após o
-                aceite. Referência de roteiro: {referenciaDe(local)}.
+                Coleta em {cityLabel} sujeita a confirmação de cobertura, agenda e deslocamento ({faixa.nome}, {faixa.raio}). Referência de roteiro: {referenciaDe(local)}.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-3">
-                Reparo mínimo de R$ {PRECO_MINIMO_REPARO},00 com diagnóstico incluso. Sem autorização do serviço,
-                o valor cobrado é apenas o diagnóstico de R${" "}
-                {PRECO_DIAGNOSTICO.toFixed(2).replace(".", ",")}. Garantia de {GARANTIA_DIAS} dias sobre o
-                serviço executado.
+                {commercialConfig.policies.coleta} {commercialConfig.collection.cancellationRule} {commercialConfig.policies.garantia}
               </p>
             </div>
           </section>
@@ -255,8 +258,8 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
               {[
                 { n: "1", t: "Triagem no WhatsApp", d: "Você envia fotos/vídeo e responde 5 perguntas no funil." },
                 { n: "2", t: "Coleta agendada", d: "Buscamos no seu endereço com proteção e nota de retirada." },
-                { n: "3", t: "Diagnóstico + valor do atendimento", d: `Avaliação em bancada. ${category.precoVisita}.` },
-                { n: "4", t: "Reparo + entrega", d: `${category.prazoEntrega} · garantia de 90 dias.` },
+                { n: "3", t: "Diagnóstico + valor do atendimento", d: `Avaliação em bancada. ${commercialConfig.policies.coleta}` },
+                { n: "4", t: "Reparo + entrega", d: `Prazo conforme diagnóstico e disponibilidade de peças.` },
               ].map((s) => (
                 <div key={s.n} className="rounded-xl border border-border bg-card p-4 text-center">
                   <div className="mx-auto mb-2 w-9 h-9 rounded-full bg-accent text-accent-foreground font-bold flex items-center justify-center">{s.n}</div>
@@ -344,7 +347,7 @@ export const CategoryHub = ({ categoryId }: { categoryId: CategoryId }) => {
   const category = CATEGORIES[categoryId];
   const path = `/${category.slug}-curitiba`;
   const title = `${category.titlePrefix} em Curitiba e Região Metropolitana | Coleta e Entrega`;
-  const description = `${category.titlePrefix} para Curitiba, São José dos Pinhais, Araucária, Pinhais, Colombo, Campo Largo e mais. Coleta e entrega, reparo mínimo R$ 300 com diagnóstico incluso. WhatsApp em 30 min.`;
+  const description = `${category.titlePrefix} para Curitiba, São José dos Pinhais, Araucária, Pinhais, Colombo, Campo Largo e mais. Coleta e entrega conforme cobertura, valor previamente aprovado.`;
 
   useEffect(() => { trackPageView(path, title); }, [path, title]);
 
@@ -370,12 +373,16 @@ export const CategoryHub = ({ categoryId }: { categoryId: CategoryId }) => {
         ]}
       />
       
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hubSchema) }} />
+      <SafeJsonLd schema={hubSchema} />
       <Header />
       <main>
         <PageHero
+          portalEntry={createPortalEntry({
+            surface: "hub", route: path, ctaLocation: "page_hero", title: category.titlePrefix,
+            intent: "triage", serviceSlug: category.slug, coverage: "Curitiba e Região Metropolitana",
+          })}
           title={`${category.emoji} ${category.titlePrefix} em Curitiba e RMC`}
-          subtitle={`Cobertura completa para ${category.nome.toLowerCase()}: coleta e entrega em toda a Região Metropolitana, diagnóstico incluso e garantia escrita.`}
+          subtitle={`${category.nome}: coleta e entrega em Curitiba e Região Metropolitana, conforme cobertura, agenda e avaliação técnica.`}
           ctaText="Iniciar triagem no WhatsApp"
         />
         <section className="container mx-auto px-4 py-12">
@@ -404,7 +411,7 @@ export const CategoryHub = ({ categoryId }: { categoryId: CategoryId }) => {
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <h3 className="text-xl font-bold mb-3">Como funciona</h3>
             <p className="text-muted-foreground">
-              Triagem rápida pelo WhatsApp (com fotos/vídeo) → coleta agendada → diagnóstico em bancada → valor por escrito → reparo + entrega com garantia de 90 dias.
+              Triagem contextual → coleta agendada → diagnóstico em bancada → valor por escrito → execução autorizada e entrega conforme condições aprovadas.
             </p>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Quero valor do atendimento de ${category.titlePrefix}.`)}`}

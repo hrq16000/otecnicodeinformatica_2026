@@ -6,8 +6,11 @@
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 import { LEGACY_TOKENS } from "./lib/site-env.mjs";
+import { OWNER_APPROVED_WHATSAPP_NUMBER } from "../config/contact-policy.mjs";
 
-const ROOTS = ["index.html", "src", "public", "dist", "docs"].filter((p) => existsSync(p));
+const ROOTS = ["index.html", "src", "public", "dist", "docs"].filter((p) =>
+  existsSync(p),
+);
 const ROOT_MARKDOWN = readdirSync(".")
   .filter((entry) => extname(entry).toLowerCase() === ".md")
   .filter((entry) => statSync(entry).isFile());
@@ -22,17 +25,22 @@ const ALLOWLIST = [
 ];
 
 // Exceção operacional restrita à triagem Encontre um Técnico autorizada pelo
-// proprietário. O telefone não se torna o contato canônico da marca OTI.
+// proprietário. A restrição histórica permanece quando o contato não está
+// configurado; quando aprovado, o canal é auditado pelo gate de contato canônico.
 // Exige literal único na configuração de ponte e, no build, no bundle dessa
-// mesma ponte. Qualquer ocorrência adicional ou noutra superfície segue falhando.
+// mesma ponte. Apenas o chunk dedicado, carregado na confirmação explícita,
+// é permitido; nem o bundle da home, nem index/legacyRouteElements.
 const TRIAGE_BRIDGE_FILE = "src/lib/config/eutBridge.ts";
-const TRIAGE_NUMBER = "5541997452053";
+const TRIAGE_NUMBER = OWNER_APPROVED_WHATSAPP_NUMBER;
 const TRIAGE_BUILD_FILES = [
-  /^dist\/client\/assets\/index-[\w-]+\.js$/,
-  /^dist\/server\/_ssr\/legacyRouteElements-[\w-]+\.mjs$/,
+  /^dist\/client\/assets\/eutBridge-[\w-]+\.js$/,
+  /^dist\/server\/_ssr\/eutBridge-[\w-]+\.mjs$/,
 ];
-const approvedBridgeSource = existsSync(TRIAGE_BRIDGE_FILE) &&
-  readFileSync(TRIAGE_BRIDGE_FILE, "utf8").includes(`triagemWhatsApp: "${TRIAGE_NUMBER}"`);
+const approvedBridgeSource =
+  existsSync(TRIAGE_BRIDGE_FILE) &&
+  readFileSync(TRIAGE_BRIDGE_FILE, "utf8").includes(
+    `triagemWhatsApp: "${TRIAGE_NUMBER}"`,
+  );
 
 const isApprovedTriageOccurrence = (rel, lineText, token) => {
   if (!approvedBridgeSource || token !== TRIAGE_NUMBER) return false;
@@ -43,7 +51,20 @@ const isApprovedTriageOccurrence = (rel, lineText, token) => {
   return TRIAGE_BUILD_FILES.some((re) => re.test(rel));
 };
 
-const SKIP_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif", ".ico", ".woff", ".woff2", ".mp4", ".pdf", ".gz", ".br"]);
+const SKIP_EXT = new Set([
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".avif",
+  ".ico",
+  ".woff",
+  ".woff2",
+  ".mp4",
+  ".pdf",
+  ".gz",
+  ".br",
+]);
 
 const files = [];
 const walk = (p) => {
@@ -59,6 +80,7 @@ for (const r of ROOTS) walk(r);
 for (const md of ROOT_MARKDOWN) files.push(md);
 
 const violations = [];
+const triageOccurrences = new Map();
 for (const file of files) {
   const rel = file.replace(/\\/g, "/");
   if (ALLOWLIST.some((re) => re.test(rel))) continue;
@@ -71,15 +93,31 @@ for (const file of files) {
   const lines = content.split("\n");
   lines.forEach((lineText, index) => {
     for (const token of LEGACY_TOKENS) {
-      if (lineText.includes(token) && !isApprovedTriageOccurrence(rel, lineText, token)) {
+      if (!lineText.includes(token)) continue;
+      if (!isApprovedTriageOccurrence(rel, lineText, token)) {
         violations.push(`${rel}:${index + 1} → ${token}`);
+        continue;
       }
+      const scope =
+        rel === TRIAGE_BRIDGE_FILE
+          ? "source"
+          : rel.startsWith("dist/client/")
+            ? "client"
+            : "server";
+      const count = (triageOccurrences.get(scope) ?? 0) + 1;
+      triageOccurrences.set(scope, count);
+      if (count > 1)
+        violations.push(
+          `${rel}:${index + 1} → duplicação de contato da ponte (${scope})`,
+        );
     }
   });
 }
 
 if (violations.length) {
-  console.error("[check:brand-isolation] Identificadores da marca de origem encontrados:\n");
+  console.error(
+    "[check:brand-isolation] Identificadores da marca de origem encontrados:\n",
+  );
   for (const v of violations) console.error("  ✗ " + v);
   console.error(
     `\n${violations.length} ocorrência(s). Nada da marca de origem pode permanecer fora da allowlist de governança.`,
@@ -87,4 +125,6 @@ if (violations.length) {
   process.exit(1);
 }
 
-console.log(`[check:brand-isolation] OK — ${files.length} arquivos, nenhum identificador herdado.`);
+console.log(
+  `[check:brand-isolation] OK — ${files.length} arquivos, nenhum identificador herdado.`,
+);

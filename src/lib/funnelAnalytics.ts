@@ -1,3 +1,5 @@
+import { funnelTelemetryPath as telemetryPath } from "./funnelOrigin";
+import { containsTrackingPII, safeTrackingPath, sanitizeUtms, UTM_KEYS } from "./trackingPrivacy";
 /**
  * Helpers de tracking de eventos do funil para GA4 (window.gtag).
  * Falha silenciosa quando gtag não está carregado (dev / adblock).
@@ -5,7 +7,6 @@
  * (Supabase) para alimentar o dashboard admin por bairro/serviço.
  */
 import { readUtms } from "./utmCapture";
-import { readConsent } from "./consentStore";
 import { readAttribution } from "./attribution";
 import { getSessionId } from "./funnelSubmission";
 import {
@@ -47,14 +48,14 @@ function getDeviceContext() {
 }
 
 function gtag(): GtagFn | null {
-  if (typeof window === "undefined" || readConsent()?.analytics !== true) return null;
+  if (typeof window === "undefined") return null;
   const g = (window as unknown as { gtag?: GtagFn }).gtag;
   return typeof g === "function" ? g : null;
 }
 
 function baseParams(extra: Record<string, unknown> = {}) {
   const location = extra.click_location || extra.cta_location || "unknown";
-  const path = typeof window !== "undefined" ? window.location.pathname : "/";
+  const path = telemetryPath();
   const utms = readUtms();
   return {
     event_category: "wa_funnel",
@@ -131,7 +132,7 @@ export function resolveCustomerType(): "residential" | "business" | "unknown" {
   } catch {
     /* sessão indisponível — segue para a dica de rota */
   }
-  const path = window.location.pathname;
+  const path = telemetryPath();
   if (BUSINESS_PATH_HINTS.some((p) => path === p || path.startsWith(`${p}/`))) return "business";
   return "unknown";
 }
@@ -146,9 +147,8 @@ export const BLOCKED_TELEMETRY_KEYS = [
   "empresa", "company", "business_name", "biz-empresa", "razao_social", "cnpj",
   "descricao", "description", "biz-descricao", "detalhes", "observacao", "final_notes",
   "mensagem", "message", "wa_message", "text",
-  "telefone", "phone", "whatsapp", "email",
-  "endereco", "address", "rua", "numero", "complemento", "cep", "bairro", "neighborhood",
-  "origin_url", "originurl", "triage_id", "triageid",
+  "telefone", "phone", "whatsapp", "email", "client_phone", "cpf", "document", "documento", "free_text",
+  "endereco", "address", "rua", "numero", "complemento", "cep",
   "lat", "lng", "latitude", "longitude", "ip",
   "marca", "modelo", "serial", "patrimonio",
   "foto", "fotos", "photo", "photos",
@@ -163,16 +163,26 @@ const MAX_VALUE_LEN = 80;
 export function sanitizeTelemetry(input: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(input)) {
-    if (BLOCKED_SET.has(k.toLowerCase())) continue;
-    if (v === undefined || v === null) continue;
-    if (typeof v === "string") {
-      if (/@|https?:\/\/|(?:\d[ .()+-]*){10,}|[?&](?:email|telefone|phone|nome)=/i.test(v)) continue;
-      out[k] = v.length > MAX_VALUE_LEN ? v.slice(0, MAX_VALUE_LEN) : v;
+    if (BLOCKED_SET.has(k.toLowerCase()) || !/^[a-zA-Z][a-zA-Z0-9_-]{0,79}$/.test(k) ||
+        containsTrackingPII(k) || /(?:^|[_-])(?:phone|telefone|email|cpf|cnpj|password|token|secret)(?:$|[_-])/i.test(k)) continue;
+    if ((UTM_KEYS as readonly string[]).includes(k)) {
+      Object.assign(out, sanitizeUtms({ [k]: v }));
       continue;
     }
-    if (typeof v === "number" || typeof v === "boolean") { out[k] = v; continue; }
+    if (v === undefined || v === null) continue;
+    if (typeof v === "string") {
+      const value = /^(?:page_path|path|route|landing_route|origin_url)$/.test(k) && v.startsWith("/")
+        ? safeTrackingPath(v) : v;
+      if (containsTrackingPII(value)) continue;
+      out[k] = value.slice(0, MAX_VALUE_LEN);
+      continue;
+    }
+    if (typeof v === "number" || typeof v === "boolean") {
+      if (typeof v === "number" && (!Number.isFinite(v) || containsTrackingPII(String(v)))) continue;
+      out[k] = v; continue;
+    }
     if (Array.isArray(v)) {
-      out[k] = v.filter((i) => typeof i === "string").slice(0, 6).join("|").slice(0, MAX_VALUE_LEN);
+      out[k] = v.filter((i) => typeof i === "string" && !containsTrackingPII(i)).slice(0, 6).join("|").slice(0, MAX_VALUE_LEN);
       continue;
     }
     // Objetos completos (estado da triagem) nunca são enviados.
@@ -185,18 +195,17 @@ export function track(name: string, params: Record<string, unknown> = {}) {
   const payload = sanitizeTelemetry(baseParams({ ...branchContext, ...params }));
   // eslint-disable-next-line no-console
   if (typeof window !== "undefined" && (window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
-    console.debug(`[funnel:ga4] ${name}`, payload);
+    console.debug("[funnel:ga4] event prepared");
   }
   if (typeof window !== "undefined") {
     window.__waFunnelEvents = window.__waFunnelEvents || [];
     window.__waFunnelEvents.push({ name, payload });
-    if (window.__waFunnelEvents.length > 200) window.__waFunnelEvents.shift();
   }
   g?.("event", name, payload);
   // Espelho no sink de observabilidade (fail-closed: só sai se houver env).
-  if (readConsent()?.analytics === true && (name === "wa_click" || name === "call_click" || name === "funnel_open")) {
+  if (name === "wa_click" || name === "call_click" || name === "funnel_open") {
     void import("@/lib/observability").then(({ registrarEtapaFunil }) =>
-      readConsent()?.analytics === true && registrarEtapaFunil(name, {
+      registrarEtapaFunil(name, {
         "funnel.path": String(payload.path ?? ""),
         "funnel.cta_position": String(payload.cta_position ?? ""),
         "funnel.variant": String(payload.variant ?? ""),
@@ -419,7 +428,7 @@ const STAGE_BY_EVENT: Record<string, FunnelStage> = {
 
 function persistClickEvent(eventType: string, location: string, ctx: { modalidade: string; problema: string; equipamento: string }, extra: Record<string, unknown>) {
   if (typeof window === "undefined") return;
-  const path = window.location.pathname;
+  const path = telemetryPath();
   const utms = readUtms();
   const contrato = buildRouteContext(path);
   const acquisition = readAttribution();
@@ -473,13 +482,27 @@ function persistClickEvent(eventType: string, location: string, ctx: { modalidad
     ...row
   } = payload as Record<string, unknown> & { device?: string; viewport_width?: number };
 
+  // Preserve explicit null dimensions while excluding unsafe values.
+  const safeRow = { ...sanitizeTelemetry(row) };
+  for (const [key, value] of Object.entries(row)) {
+    if (value === null) safeRow[key] = null;
+  }
   // Fire-and-forget; nunca bloqueia o clique.
-  void supabase.from("click_events").insert(row as never).then(({ error }) => {
-    if (error && (window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
+  const onFailure = () => {
+    if ((window as unknown as { __funnelDebug?: boolean }).__funnelDebug) {
       // eslint-disable-next-line no-console
-      console.debug("[click_events] insert failed", error.message);
+      console.debug("[click_events] insert failed");
     }
-  });
+  };
+  try {
+    void supabase.from("click_events").insert(safeRow as never).then(({ error }) => {
+      if (error) onFailure();
+    }, onFailure);
+  } catch {
+    // SDK configuration/initialization may be unavailable. Telemetry remains
+    // best-effort; never interrupt the local funnel or report a false insert.
+    onFailure();
+  }
 }
 
 /**
@@ -504,7 +527,7 @@ function registrarConversaoClique(
     return;
   }
   persistClickEvent(eventType, location, ctx, extra);
-  if (eventType === "wa_click" && readConsent()?.analytics === true) {
+  if (eventType === "wa_click") {
     window.__lovableEvents?.track?.("project.whatsapp_opened", {
       route_family: buildRouteContext().route_family,
     });
@@ -606,8 +629,8 @@ export const trackProblemaLinkBroken = (params: {
   });
 
 /** Marcos de scroll depth (25/50/75/100). Uma emissão por marco por sessão+página. */
-export const trackScrollDepth = (percent: number, path: string, extra: Record<string, unknown> = {}) =>
-  track("scroll_depth", { percent, page_path: path, ...extra });
+export const trackScrollDepth = (percent: number, _path: string, extra: Record<string, unknown> = {}) =>
+  track("scroll_depth", { percent, ...extra, page_path: telemetryPath() });
 
 /** Visibilidade de CTA (>=50% visível por 400ms). */
 export const trackCtaVisible = (params: {
@@ -623,11 +646,10 @@ export const trackCtaVisible = (params: {
 
 
 /**
- * Qualificação curta enviada antes de abrir o WhatsApp.
- * GA4, Sentry e eventos globais recebem somente indicadores de preenchimento
- * e dimensões categóricas. Nome, bairro, ID da triagem e URL completa de origem
- * permanecem fora da telemetria; os dados necessários seguem apenas no registro
- * privado da solicitação e na mensagem revisada pelo visitante.
+ * Qualificação curta (nome, bairro, urgência e sintoma) enviada imediatamente
+ * antes de abrir o WhatsApp. Envia ao GA4 e ao buffer global de observabilidade
+ * (`window.__APP_ERRORS__` / evento `app:error` — consumido pelo Sentry quando
+ * habilitado). Não inclui telefone nem qualquer contato direto.
  */
 export const trackFunnelQualification = (params: {
   nome?: string;
@@ -636,17 +658,21 @@ export const trackFunnelQualification = (params: {
   sintoma?: string | null;
   categoria?: string | null;
   modalidade?: string | null;
+  triageId?: string;
+  originUrl?: string;
 }) => {
-  const payload = sanitizeTelemetry({
+  const payload = {
+    // nome não é enviado em claro ao analytics: só o indicador de preenchimento.
     has_nome: Boolean(params.nome?.trim()),
-    has_bairro: Boolean(params.bairro?.trim()),
+    bairro: "unknown",
     urgencia: params.urgencia || "unknown",
     sintoma: params.sintoma || "unknown",
     categoria: params.categoria || "unknown",
     modalidade: params.modalidade || "unknown",
-  });
+    triage_id: params.triageId || "unknown",
+    origin_url: telemetryPath(),
+  };
   track("wa_funnel_qualification", payload);
-  if (readConsent()?.analytics !== true) return;
   try {
     const w = window as unknown as {
       Sentry?: { addBreadcrumb?: (b: Record<string, unknown>) => void };
@@ -656,12 +682,12 @@ export const trackFunnelQualification = (params: {
       category: "funnel",
       level: "info",
       message: "wa_funnel_qualification",
-      data: payload,
+      data: sanitizeTelemetry(payload),
     });
     w.__APP_ERRORS__ = w.__APP_ERRORS__ || [];
-    w.__APP_ERRORS__.push({ kind: "funnel_qualification", ...payload, ts: Date.now() });
+    w.__APP_ERRORS__.push({ kind: "funnel_qualification", ...sanitizeTelemetry(payload), ts: Date.now() });
     window.dispatchEvent(
-      new CustomEvent("app:funnel-qualification", { detail: payload }),
+      new CustomEvent("app:funnel-qualification", { detail: sanitizeTelemetry(payload) }),
     );
   } catch {
     /* noop */
@@ -707,7 +733,7 @@ export const trackReviewSubmit = (params: {
     rating: params.rating,
     authorized_publication: params.authorized,
     servico: params.servico || "unknown",
-    regiao: params.bairro || "unknown",
+    regiao: "unknown",
   });
 
 /** Exibição/uso de QR code de contato. */
@@ -761,7 +787,7 @@ export const trackAgendamentoDeepLinkClick = (params: {
   preset?: string | null;
 }) =>
   track("agendamento_deeplink_click", {
-    href: params.href?.slice(0, 120),
+    href: "#agendamento",
     cta_location: params.origem || "deep_link_agendamento",
     preset_source: params.preset || "none",
   });
@@ -797,7 +823,7 @@ export const trackTriagePreview = (action: "open" | "confirm", extra: Record<str
 
 /** Fallback: triagem aberta em nova aba porque o popup falhou/foi bloqueado. */
 export const trackTriageFallbackTab = (params: { motivo: string; url: string }) =>
-  track("wa_funnel_fallback_tab", { motivo: params.motivo, url: params.url.slice(0, 160) });
+  track("wa_funnel_fallback_tab", { motivo: params.motivo, url: telemetryPath() });
 
 /**
  * Cópia manual da mensagem pronta antes de abrir o WhatsApp.
@@ -813,7 +839,7 @@ export const trackTriageMessageCopy = (params: {
     cta_location: params.ctaLocation,
     equipamento: params.equipamento || undefined,
     sintoma: params.sintoma || undefined,
-    page_path: typeof window !== "undefined" ? window.location.pathname.slice(0, 120) : undefined,
+    page_path: telemetryPath(),
     copy_status: params.ok ? "ok" : "blocked",
   });
 

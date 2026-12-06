@@ -1,4 +1,7 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import "@/features/motion-f3/commercial-editorial.css";
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
+import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
@@ -10,8 +13,7 @@ import { CalculadoraDeslocamento } from "@/components/CalculadoraDeslocamento";
 import { BlocosB2b4d } from "@/components/b2b/BlocosB2b4d";
 import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { Button } from "@/components/ui/button";
-import { ContextualWhatsAppReview } from "@/components/ContextualWhatsAppReview";
-import { whatsappLink } from "@/lib/siteConfig";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { trackPageView } from "@/lib/analytics";
 import { AlertTriangle, Building2, Network, Printer, ShieldCheck } from "lucide-react";
 
@@ -54,74 +56,19 @@ const CENARIOS = [
   },
 ];
 
-const PRIORIDADES = [
-  { id: "parado", label: "Tem gente parada agora" },
-  { id: "hoje", label: "Precisa ser resolvido hoje" },
-  { id: "semana", label: "Pode ser nesta semana" },
-  { id: "planejado", label: "É planejamento / preventiva" },
-];
+const businessEntry = createPortalEntry({
+  surface: "business",
+  route: "/empresas",
+  ctaLocation: "empresas_hero",
+  title: "Atendimento técnico empresarial",
+  intent: "business",
+  audienceHint: "business",
+});
 
 const Empresas = () => {
-  const [form, setForm] = useState({
-    empresa: "",
-    responsavel: "",
-    contato: "",
-    equipamentos: "",
-    regiao: "",
-    problema: "",
-  });
-  const [prioridade, setPrioridade] = useState("");
-  const [revisaoAberta, setRevisaoAberta] = useState(false);
-  const [erro, setErro] = useState("");
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
-
   useEffect(() => {
     trackPageView("/empresas", "Empresas");
   }, []);
-
-  const campo = (k: keyof typeof form) => ({
-    value: form[k],
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setRevisaoAberta(false);
-      setErro("");
-      setForm((f) => ({ ...f, [k]: e.target.value.slice(0, 1200) }));
-    },
-  });
-
-  const mensagem = useMemo(() => {
-    const prio = PRIORIDADES.find((p) => p.id === prioridade)?.label ?? "";
-    return [
-      "Atendimento empresarial — /empresas (empresas_solicitar_atendimento)",
-      `Empresa: ${form.empresa}`,
-      `Responsável: ${form.responsavel}`,
-      `Contato: ${form.contato}`,
-      form.equipamentos.trim() && `Equipamentos (aprox.): ${form.equipamentos.trim()}`,
-      `Região: ${form.regiao}`,
-      `Prioridade: ${prio}`,
-      `Situação: ${form.problema}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-  }, [form, prioridade]);
-
-  const abrirRevisao = () => {
-    if (![form.empresa, form.responsavel, form.contato, form.regiao, form.problema].every((value) => value.trim()) || !prioridade) {
-      setErro("Preencha os campos obrigatórios e escolha a prioridade real da operação.");
-      setRevisaoAberta(false);
-      return;
-    }
-    setErro("");
-    setRevisaoAberta(true);
-  };
-
-  const enviar = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    abrirRevisao();
-  };
-
-  const inputClass =
-    "mt-1 min-h-12 w-full rounded-xl border border-border bg-background px-4 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
     <div className="min-h-screen bg-background">
@@ -133,9 +80,9 @@ const Empresas = () => {
       />
       <Header />
 
-      <main>
-        <section className="border-b border-border bg-card">
-          <div className="container mx-auto py-12 md:py-16">
+      <main className="f3-empresas">
+        <section className="f3-business-hero border-b border-border bg-card">
+          <div data-ai-entry-slot="business" className="container mx-auto py-12 md:py-16">
             <p className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--categoria)/0.12)] px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-[hsl(var(--categoria))]">
               <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
               Operação empresarial
@@ -145,10 +92,15 @@ const Empresas = () => {
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
               A triagem empresarial é diferente da residencial: primeiro medimos o impacto na
-              operação, depois o equipamento. Informe a prioridade real para avaliarmos a disponibilidade.
+              operação, depois o equipamento. Quem está parado entra na frente.
             </p>
+            <div className="mt-5 min-w-0 max-w-3xl text-left">
+              <ConversationalEntry key={businessEntry.route} {...portalComposerProps(businessEntry)} />
+            </div>
             <Button asChild size="lg" className="mt-8">
-              <a href="#solicitar">Organizar atendimento empresarial</a>
+              <a {...portalCta(businessEntry)} target="_blank" rel="noopener noreferrer">
+                Organizar atendimento empresarial
+              </a>
             </Button>
           </div>
         </section>
@@ -157,11 +109,11 @@ const Empresas = () => {
           <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">
             Situações que atendemos
           </h2>
-          <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="f3-scenarios mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {CENARIOS.map(({ icon: Icon, titulo, texto }, i) => (
               <li key={titulo}>
-                <AnimatedSection delay={Math.min(i, 5) * 60}>
-                  <div className="h-full rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-0.5">
+                <AnimatedSection className="f3-scenario-reveal h-full" delay={Math.min(i, 5) * 40}>
+                  <div className="f3-scenario h-full rounded-2xl border border-border bg-card p-6">
                     <Icon className="h-6 w-6 text-accent" aria-hidden="true" />
                     <h3 className="mt-4 font-heading text-lg font-bold text-foreground">{titulo}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{texto}</p>
@@ -181,93 +133,31 @@ const Empresas = () => {
                 Solicitar atendimento empresarial
               </h2>
               <p className="mt-3 max-w-2xl text-muted-foreground">
-                Poucos campos: o suficiente para dimensionar a urgência e responder com um cenário
-                real. O restante é conversado direto com o técnico.
+                Descreva a situação da operação no atendimento contextual. Você poderá revisar
+                as informações antes de encaminhar a solicitação ao técnico.
               </p>
-
-              <form onSubmit={enviar} className="mt-8 space-y-5">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="block text-sm font-semibold text-foreground">
-                    Empresa
-                    <input required maxLength={120} className={inputClass} {...campo("empresa")} />
-                  </label>
-                  <label className="block text-sm font-semibold text-foreground">
-                    Responsável
-                    <input required maxLength={120} className={inputClass} {...campo("responsavel")} />
-                  </label>
-                  <label className="block text-sm font-semibold text-foreground">
-                    WhatsApp para contato
-                    <input required inputMode="tel" maxLength={20} className={inputClass} {...campo("contato")} />
-                  </label>
-                  <label className="block text-sm font-semibold text-foreground">
-                    Equipamentos (aproximado)
-                    <input inputMode="numeric" maxLength={10} className={inputClass} {...campo("equipamentos")} />
-                  </label>
-                  <label className="block text-sm font-semibold text-foreground sm:col-span-2">
-                    Região / bairro do atendimento
-                    <input required maxLength={120} className={inputClass} {...campo("regiao")} />
-                  </label>
-                </div>
-
-                <fieldset>
-                  <legend className="text-sm font-semibold text-foreground">Prioridade</legend>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {PRIORIDADES.map((p) => (
-                      <li key={p.id}>
-                        <button
-                          type="button"
-                          onClick={() => { setPrioridade(p.id); setRevisaoAberta(false); setErro(""); }}
-                          aria-pressed={prioridade === p.id}
-                          className={`min-h-11 rounded-full border px-4 text-sm ${
-                            prioridade === p.id
-                              ? "border-accent bg-accent text-accent-foreground"
-                              : "border-border bg-background text-foreground"
-                          }`}
-                        >
-                          {p.label}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </fieldset>
-
-                <label className="block text-sm font-semibold text-foreground">
-                  O que está acontecendo
-                  <textarea required rows={5} maxLength={1200} className={`${inputClass} py-3`} {...campo("problema")} />
-                </label>
-
-                {erro && <p role="alert" className="text-sm text-destructive">{erro}</p>}
-                <Button
-                  type="submit"
-                  disabled={!hydrated}
-                  size="lg"
-                  data-cta-location="empresas_revisar_solicitacao"
-                >
-                  Revisar solicitação
+              <div className="mt-8 rounded-2xl border border-border bg-background p-5 sm:p-7">
+                <p className="font-heading text-lg font-semibold text-foreground">
+                  Comece pelo que precisa de atenção
+                </p>
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                  <li>• Qual atividade ou equipamento está afetado?</li>
+                  <li>• Há pessoas impedidas de trabalhar?</li>
+                  <li>• O problema é pontual ou faz parte de um planejamento?</li>
+                </ul>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  O mesmo funil reúne os dados necessários. Não é preciso preencher um formulário separado.
+                </p>
+                <Button asChild size="lg" className="mt-6 w-full sm:w-auto">
+                  <a
+                    {...portalCta({ ...businessEntry, ctaLocation: "empresas_solicitar_atendimento" })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Iniciar triagem empresarial
+                  </a>
                 </Button>
-              </form>
-              {revisaoAberta && (
-                <ContextualWhatsAppReview
-                  message={mensagem}
-                  location="empresas_solicitar_atendimento"
-                  title="Revise a solicitação empresarial"
-                  description="Confira empresa, responsável, contato, equipamentos, região, prioridade e situação antes de abrir o WhatsApp."
-                />
-              )}
-              <noscript>
-                <a
-                  href={whatsappLink("Olá! Quero solicitar atendimento empresarial. Preciso informar empresa, responsável, equipamentos, região e prioridade.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta-location="empresas_nojs_fallback"
-                  data-wa-funnel="fallback"
-                  data-wa-message="Olá! Quero solicitar atendimento empresarial. Preciso informar empresa, responsável, equipamentos, região e prioridade."
-                  data-funnel-skip="1"
-                  className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-accent px-4 py-2 text-sm font-semibold text-accent"
-                >
-                  Sem JavaScript? Continuar pelo WhatsApp
-                </a>
-              </noscript>
+              </div>
             </div>
 
             <div className="space-y-6">
@@ -278,7 +168,7 @@ const Empresas = () => {
               >
                 <CalculadoraDeslocamento />
               </LazyOnVisible>
-              <div className="rounded-2xl border border-border bg-background p-6">
+              <div className="f3-conducao rounded-2xl border border-border bg-background p-6">
                 <h3 className="font-heading text-lg font-bold text-foreground">Como conduzimos</h3>
                 <ol className="mt-3 space-y-2 text-sm text-muted-foreground">
                   <li>1. Entendimento do impacto na operação.</li>
@@ -294,7 +184,7 @@ const Empresas = () => {
 
         <section className="container mx-auto py-12">
           <h2 className="font-heading text-2xl font-bold text-foreground">Continue por aqui</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="f3-business-links mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { label: "Empresa de TI em Curitiba", href: "/empresa-de-ti-curitiba" },
               { label: "Suporte técnico empresarial", href: "/servicos/suporte-tecnico-empresarial" },

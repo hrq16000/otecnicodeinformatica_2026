@@ -1,3 +1,5 @@
+import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, ArrowRight, CheckCircle2, MessageCircle, Search, ShieldCheck } from "lucide-react";
@@ -28,6 +30,10 @@ import { whatsappLink, absoluteUrl } from "@/lib/siteConfig";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 
 const PATH = "/problemas/notebook-nao-liga";
+const entry = createPortalEntry({
+  surface: "problem", route: PATH, ctaLocation: "problema_hero",
+  title: "Notebook não liga", intent: "triage", examples: ["Meu notebook não acende nenhuma luz", "Liga, mas a tela fica apagada"],
+});
 const TITLE = "Notebook não liga? O que testar com segurança | O Técnico";
 const DESCRIPTION =
   "Notebook não liga, acende a luz sem imagem ou liga e desliga? Veja testes externos seguros, causas possíveis e quando interromper as tentativas.";
@@ -169,11 +175,12 @@ const NotebookNaoLiga = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO title={TITLE} description={DESCRIPTION} path={PATH} />
+      <PageSEO title={TITLE} description={DESCRIPTION} path={PATH} breadcrumbs={[{ name: "Início", path: "/" }, { name: "Problemas", path: "/problemas" }, { name: "Notebook não liga", path: PATH }]} />
       <Header />
       {/* "Problemas" é nível taxonômico, não rota: fica sem link no visual e sem URL no BreadcrumbList. */}
       <Breadcrumbs items={[{ label: "Problemas", href: "/problemas" }, { label: "Notebook não liga" }]} />
 
+      <main>
       <section className="bg-[hsl(var(--hero-bg))] text-white">
         <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12 md:py-14">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent sm:mb-3 sm:text-sm">
@@ -188,8 +195,9 @@ const NotebookNaoLiga = () => {
             cenários, mostra o que dá para verificar por fora com segurança e como é feita a avaliação antes de
             qualquer valor.
           </p>
+          <PortalEntry entry={entry} />
           <Button asChild size="lg" className="min-h-14">
-            <a href={waHref} onClick={cta("hero")} data-cta-location="problema_hero">
+            <a {...portalCta({ ...entry, ctaLocation: "problema_hero" }, waHref)} onClick={cta("hero")}>
               <MessageCircle className="mr-2 h-5 w-5" /> Iniciar diagnóstico
             </a>
           </Button>
@@ -207,7 +215,7 @@ const NotebookNaoLiga = () => {
         secondaryCaption="Medição em placa para separar falha de energia de falha de imagem"
       />
 
-      <main className="container mx-auto max-w-4xl px-4 py-12">
+      <div className="container mx-auto max-w-4xl px-4 py-12">
         <PageTableOfContents
           className="mb-12"
           items={[
@@ -368,7 +376,7 @@ const NotebookNaoLiga = () => {
             próximo passo do diagnóstico.
           </p>
           <Button asChild size="lg" className="min-h-14">
-            <a href={waHref} onClick={cta("meio")} data-cta-location="problema_meio">
+            <a {...portalCta({ ...entry, ctaLocation: "problema_meio" }, waHref)} onClick={cta("meio")}>
               <MessageCircle className="mr-2 h-5 w-5" /> Iniciar diagnóstico
             </a>
           </Button>
@@ -498,11 +506,12 @@ const NotebookNaoLiga = () => {
             oscilação de energia. Com essas informações a triagem indica a modalidade e o próximo passo do diagnóstico.
           </p>
           <Button asChild size="lg" className="min-h-14">
-            <a href={waHref} onClick={cta("final")} data-cta-location="problema_final">
+            <a {...portalCta({ ...entry, ctaLocation: "problema_final" }, waHref)} onClick={cta("final")}>
               <MessageCircle className="mr-2 h-5 w-5" /> Iniciar diagnóstico
             </a>
           </Button>
         </section>
+      </div>
       </main>
 
       <PoliticaAtendimentoBloco />

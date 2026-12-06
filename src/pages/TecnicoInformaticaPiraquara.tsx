@@ -60,13 +60,13 @@ const TecnicoInformaticaPiraquara = () => {
   useEffect(() => {
     document.title = "Técnico de Informática em Piraquara PR | Atendimento Domicílio | O Técnico de Informática";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Técnico de informática em Piraquara PR. Formatação, conserto de notebook, remoção de vírus, upgrade SSD. Atendimento a domicílio. a partir de R$ 99,99.");
+    if (meta) meta.setAttribute("content", "Técnico de informática em Piraquara PR. Formatação, conserto de notebook, remoção de vírus, upgrade SSD. Atendimento a domicílio. Consulte modalidade e agenda.");
     trackPageView("/tecnico-informatica-piraquara", "Técnico Piraquara");
   }, []);
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO noindex title="Técnico de Informática em Piraquara PR | Atendimento Domicílio | O Técnico de Informática" description="Técnico de informática em Piraquara PR. Formatação, conserto de notebook, remoção de vírus, upgrade SSD. Atendimento a domicílio. a partir de R$ 99,99." path="/tecnico-informatica-piraquara" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Técnico de Informática", path: "/servicos" }, { name: "Piraquara", path: "/tecnico-informatica-piraquara" }]} />
+      <PageSEO noindex title="Técnico de Informática em Piraquara PR | Atendimento Domicílio | O Técnico de Informática" description="Técnico de informática em Piraquara PR. Formatação, conserto de notebook, remoção de vírus, upgrade SSD. Atendimento a domicílio. Consulte modalidade e agenda." path="/tecnico-informatica-piraquara" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Técnico de Informática", path: "/servicos" }, { name: "Piraquara", path: "/tecnico-informatica-piraquara" }]} />
       <CityServiceSchema city={"Piraquara"} citySameAs={"https://pt.wikipedia.org/wiki/Piraquara"} path={"/tecnico-informatica-piraquara"} />
       <JsonLdSchema />
       <Header />

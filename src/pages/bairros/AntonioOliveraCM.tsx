@@ -5,7 +5,7 @@ const data = {
   slug: "antonio-olivero-cm",
   cidade: "Campo Magro",
   metaTitle: "Técnico de Informática no Antônio Olívero | Campo Magro | O Técnico de Informática",
-  metaDescription: "Técnico de informática no Antônio Olívero, Campo Magro. Atendimento a domicílio com diagnóstico no local. Formatação, conserto de notebook, redes Wi-Fi. a partir de R$ 99,99.",
+  metaDescription: "Técnico de informática no Antônio Olívero, Campo Magro. Atendimento a domicílio com diagnóstico no local. Formatação, conserto de notebook, redes Wi-Fi. Consulte modalidade e agenda.",
   h1: "Técnico de Informática no Antônio Olívero – Campo Magro",
   subtitulo: "Atendimento profissional a domicílio no Antônio Olívero. Diagnóstico, reparo e suporte técnico com garantia.",
   descricaoLonga: `Antônio Olívero é uma região de Campo Magro. Nosso técnico atende a domicílio com diagnóstico profissional, formatação, conserto de notebooks e configuração de redes Wi-Fi.`,

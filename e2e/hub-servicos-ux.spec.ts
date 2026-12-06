@@ -110,3 +110,21 @@ test("mega menu: cue contextual não altera abertura, Escape e destino", async (
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(panel).toHaveCount(0);
 });
+
+test("hub: busca local combina filtros e restaura catálogo sem navegação", async ({ page }) => {
+  await page.goto(HUB);
+  const search = page.getByRole("searchbox", { name: "Buscar serviços" });
+  await expect(search).toBeVisible();
+  const cards = page.locator("#servicos-lista [data-service-id]");
+  const original = await cards.count();
+  expect(original).toBeGreaterThan(1);
+  await search.fill("zzzz-filtro-sem-resultado");
+  await expect(cards).toHaveCount(0);
+  await expect(page.getByText("Nenhum serviço nesta combinação.", { exact: false })).toBeVisible();
+  await search.fill("SSD");
+  await expect(page.locator('[data-service-id="upgrade-ssd-ram"]')).toBeVisible();
+  await page.getByLabel("Filtrar por equipamento").selectOption("rede");
+  await expect(page.locator('[data-service-id="upgrade-ssd-ram"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  await expect(cards).toHaveCount(original);
+});

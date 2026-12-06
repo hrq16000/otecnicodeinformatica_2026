@@ -1,3 +1,4 @@
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { REGRA_SUPORTE_REMOTO, NOTA_VISITA_PRESENCIAL } from "@/lib/precosConfig";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
@@ -70,16 +71,10 @@ const ComoFunciona = () => {
     trackCTAClick("whatsapp", `como-funciona-${label}`);
   };
 
-  return (
-    <div className="min-h-screen bg-background">
-      <PageSEO title="Como funciona o atendimento técnico de informática" description="Veja como funcionam triagem, escolha da modalidade, diagnóstico, aprovação do valor e execução, e quando o caso é remoto, visita ou bancada." path="/como-funciona" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Como Funciona", path: "/como-funciona" }]} />
-      {/* JSON-LD FAQPage */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+  useJsonLdSlot(SCHEMA_SLOTS.faq, {
             "@context": "https://schema.org",
             "@type": "FAQPage",
+            "@id": `${SITE_BASE_URL}/como-funciona#faq`,
             mainEntity: faqItems.map((item) => ({
               "@type": "Question",
               name: item.question,
@@ -88,9 +83,13 @@ const ComoFunciona = () => {
                 text: item.answer,
               },
             })),
-          }),
-        }}
-      />
+          }, SLOT_PRIORITY.page);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <PageSEO title="Como funciona o atendimento técnico de informática" description="Veja como funcionam triagem, escolha da modalidade, diagnóstico, aprovação do valor e execução, e quando o caso é remoto, visita ou bancada." path="/como-funciona" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Como Funciona", path: "/como-funciona" }]} />
+      {/* JSON-LD FAQPage */}
+      
       <JsonLdSchema />
       <Header />
       <Breadcrumbs items={[{ label: "Como Funciona" }]} />
@@ -124,7 +123,7 @@ const ComoFunciona = () => {
               </div>
               <p className="mt-5 text-sm text-white/80">
                 Quer saber quando se paga e como sai a nota fiscal?{" "}
-                <Link to="/precos-e-politicas#pagamento-e-nota-fiscal" className="font-semibold text-accent underline underline-offset-4">
+                <Link to="/precos-e-politicas#pagamento-e-nota-fiscal" className="font-semibold text-accent-on-dark underline underline-offset-4">
                   Veja pagamento e nota fiscal
                 </Link>
                 .
@@ -356,20 +355,20 @@ const ComoFunciona = () => {
                 Oferecemos uma gama completa de serviços técnicos para computadores, notebooks e redes. Cada serviço segue o mesmo processo transparente descrito acima.
               </p>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {servicos.map((s, i) => {
+                {servicos.map((s) => {
                   const Icon = s.icon;
+                  // Links interativos permanecem opacos e estáveis desde a primeira pintura.
                   return (
                     <Link
-                      key={i}
+                      key={s.link}
                       to={s.link}
-                      className="bg-background rounded-xl p-5 flex items-start gap-3 hover:shadow-md hover:border-accent/20 border border-transparent hover:-translate-y-1 transition-all group stagger-item"
-                      style={{ animationDelay: `${i * 80}ms` }}
+                      className="bg-background rounded-xl p-5 flex items-start gap-3 hover:shadow-md hover:border-accent/20 border border-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary group"
                     >
                       <div className="bg-primary rounded-lg p-2 flex-shrink-0 group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.3)] transition-shadow">
                         <Icon className="h-5 w-5 text-primary-foreground" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-primary text-sm group-hover:text-accent transition-colors">{s.title}</h3>
+                        <h3 className="font-semibold text-primary text-sm group-hover:underline group-focus-visible:underline">{s.title}</h3>
                         <p className="text-xs text-muted-foreground mt-1">{s.desc}</p>
                       </div>
                     </Link>
@@ -484,27 +483,27 @@ const ComoFunciona = () => {
                     cor: "text-accent",
                     bgCor: "bg-accent/10",
                     exemplo: "Computador lento → SSD cheio + muitos programas na inicialização",
-                    tempo: "30-60 minutos",
+                    tempo: "Conforme avaliação",
                     solucao: "Limpeza de disco, otimização de inicialização, upgrade de SSD se necessário",
-                    custo: "a partir de R$ 99,99",
+                    custo: "Conforme modalidade e horário",
                   },
                   {
                     nivel: "Médio",
                     cor: "text-yellow-800 dark:text-yellow-300",
                     bgCor: "bg-yellow-500/10",
                     exemplo: "Notebook não liga → Fonte defeituosa + bateria viciada",
-                    tempo: "1-3 horas ou coleta para bancada",
+                    tempo: "Após avaliação ou coleta para bancada",
                     solucao: "Diagnóstico detalhado, troca de fonte/carregador, avaliação de bateria",
-                    custo: "R$ 168,99 a R$ 400",
+                    custo: "Valor aprovado antes da execução",
                   },
                   {
                     nivel: "Complexo",
                     cor: "text-destructive",
                     bgCor: "bg-destructive/5",
                     exemplo: "PC com artefatos visuais → GPU com desgaste por superaquecimento crônico",
-                    tempo: "3-15 dias em bancada",
+                    tempo: "Conforme peça e complexidade",
                     solucao: "Diagnóstico de placa, teste de GPU, possível reballing ou substituição",
-                    custo: "R$ 300 a R$ 800+",
+                    custo: "Proposta após diagnóstico",
                   },
                 ].map((c, i) => (
                   <div key={i} className={`${c.bgCor} rounded-xl p-5 border-l-4 ${c.cor === "text-accent" ? "border-accent" : c.cor === "text-yellow-600" ? "border-yellow-500" : "border-destructive"}`}>
@@ -707,7 +706,7 @@ const ComoFunciona = () => {
                 Precisa de Atendimento Agora?
               </h2>
               <p className="text-primary-foreground/80 mb-8 text-lg">
-                Nossa equipe está pronta para atender você. Entre em contato pelo WhatsApp e receba suporte técnico profissional hoje mesmo.
+                Inicie a triagem para consultar a modalidade, o horário e a disponibilidade de atendimento.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="heroWhatsapp" size="lg" className="text-base px-8" asChild onClick={() => handleCTA("cta-final")}>
@@ -902,7 +901,7 @@ const faqItems = [
   { question: "Faz atendimento remoto?", answer: "Sim. Para problemas de software, configurações e muitos outros casos, realizamos atendimento remoto seguro. O técnico acessa seu computador de forma controlada e resolve o problema enquanto você acompanha em tempo real. É rápido, prático e mais econômico." },
   { question: "Atende empresas?", answer: "Sim. Temos planos específicos para empresas de todos os portes. Oferecemos suporte contínuo, manutenção preventiva, gestão de TI e atendimento prioritário. Emitimos nota fiscal de serviço e de produto." },
   { question: "Quais formas de pagamento são aceitas?", answer: "Aceitamos PIX (forma preferencial), dinheiro, cartão de crédito e débito. Para empresas com contrato mensal, oferecemos pagamento faturado com boleto ou transferência." },
-  { question: "Precisa agendar ou atende por ordem de chegada?", answer: "É necessário agendar via WhatsApp. O agendamento garante que o técnico estará disponível no horário combinado, com todos os materiais necessários. Atendemos de segunda a sábado, com horários flexíveis." },
+  { question: "Precisa agendar ou atende por ordem de chegada?", answer: "Inicie a triagem para combinar o agendamento. Horários, materiais, deslocamento e disponibilidade são confirmados antes da autorização; consulte as condições por faixa de horário na página de preços e políticas." },
   { question: "O técnico leva peças para o atendimento?", answer: "Sim, quando possível. Se na pré-avaliação identificarmos a necessidade de peças específicas (como SSD, memória RAM, cabos), o técnico já leva os componentes para o atendimento. Peças especiais ou sob encomenda podem necessitar de agendamento adicional." },
   { question: "Qual a área de cobertura do atendimento?", answer: "Atendemos Curitiba e toda a região metropolitana, incluindo São José dos Pinhais, Pinhais, Araucária e Campo Largo. Para bairros mais distantes, pode haver uma taxa adicional de deslocamento, sempre informada previamente." },
   { question: "Como funciona o atendimento a domicílio?", answer: "O técnico vai até sua casa ou escritório com todas as ferramentas necessárias. Realiza o diagnóstico e o reparo no local, sem que você precise levar o equipamento a uma loja. Atendimento prático, rápido e profissional." },

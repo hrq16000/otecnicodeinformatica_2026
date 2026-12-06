@@ -13,12 +13,12 @@ const TecnicoInformaticaCuritibaAds = () => {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
   useEffect(() => {
-    document.title = "Técnico de Informática em Curitiba | Atendimento Hoje | R$ 99,99";
+    document.title = "Técnico de Informática em Curitiba | Consulte atendimento";
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "Técnico de informática em Curitiba com atendimento hoje. Serviços a partir de R$ 99,99. Formatação, remoção de vírus, conserto. Chame no WhatsApp!"
+        "Técnico de informática em Curitiba: formatação, remoção de vírus e avaliação de reparos. Consulte modalidade, horário e disponibilidade na triagem."
       );
     }
     trackPageView("/ads/tecnico-informatica-curitiba", "Landing Ads Curitiba");
@@ -30,7 +30,7 @@ const TecnicoInformaticaCuritibaAds = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO title="Técnico de Informática em Curitiba | Atendimento Hoje | R$ 99,99" description="Técnico de informática em Curitiba com atendimento hoje. Serviços a partir de R$ 99,99. Formatação, remoção de vírus, conserto. Chame no WhatsApp!" path="/tecnico-informatica-curitiba-ads" />
+      <PageSEO title="Técnico de Informática em Curitiba | Consulte atendimento" description="Técnico de informática em Curitiba: formatação, remoção de vírus e avaliação de reparos. Consulte modalidade, horário e disponibilidade na triagem." path="/tecnico-informatica-curitiba-ads" />
       {/* Minimal Header - No Navigation */}
       <header className="bg-primary py-4">
         <div className="container mx-auto text-center">
@@ -58,7 +58,7 @@ const TecnicoInformaticaCuritibaAds = () => {
               </h1>
               
               <p className="text-xl md:text-2xl text-white/90 mb-8">
-                Atendimento <strong>Hoje Mesmo</strong> • A Partir de <strong className="text-accent">R$ 99,99</strong>
+                Atendimento conforme agenda • Consulte condições por modalidade e horário
               </p>
 
               <Button
@@ -75,7 +75,7 @@ const TecnicoInformaticaCuritibaAds = () => {
               </Button>
 
               <p className="text-white/70 text-sm mt-4">
-                Resposta em menos de 5 minutos
+                Disponibilidade confirmada na triagem
               </p>
             </div>
           </div>
@@ -92,7 +92,7 @@ const TecnicoInformaticaCuritibaAds = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-foreground">Atendimento Rápido</h3>
-                    <p className="text-sm text-muted-foreground">Visita agendada para hoje ou amanhã</p>
+                    <p className="text-sm text-muted-foreground">Visita conforme agenda e deslocamento</p>
                   </div>
                 </div>
 
@@ -102,7 +102,7 @@ const TecnicoInformaticaCuritibaAds = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-foreground">Garantia por Escrito</h3>
-                    <p className="text-sm text-muted-foreground">Todos os serviços com garantia</p>
+                    <p className="text-sm text-muted-foreground">Garantia conforme o serviço executado</p>
                   </div>
                 </div>
 
@@ -184,7 +184,7 @@ const TecnicoInformaticaCuritibaAds = () => {
                 Não Espere Seu Computador Piorar
               </h2>
               <p className="text-white/90 mb-8">
-                Chame agora e resolva seu problema hoje mesmo
+                Inicie a triagem e consulte o atendimento adequado
               </p>
 
               <Button

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { EXPECTED_WHATSAPP_NUMBER } from "./site-env";
 
 const HOME = "/";
 const UTM_QS = "?utm_source=ci&utm_medium=cpc&utm_campaign=triage_v5_e2e&gclid=CI_GCLID_777";
@@ -15,10 +16,11 @@ async function installGtagSpy(page: Page) {
 }
 
 async function openFunnel(page: Page) {
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
   await page.evaluate(() => {
     window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "test" } }));
   });
-  const dialog = page.getByRole("dialog");
+  const dialog = page.locator('[role="dialog"][data-triage="1"]');
   await expect(dialog).toBeVisible({ timeout: 5000 });
   return dialog;
 }
@@ -37,6 +39,20 @@ async function chooseResidential(dialog: ReturnType<Page["getByRole"]>) {
 
 test.describe("Entrada editorial da triagem", () => {
   const article = "/blog/como-trocar-senha-wifi";
+
+  // O Firefox pode continuar o scroll automático de um elemento distante
+  // entre pointerdown e pointerup. Posiciona a rolagem antes da ação real,
+  // sem desativar o smooth-scroll do site nem forçar/forjar o clique.
+  async function positionEditorialFooter(entry: ReturnType<Page["locator"]>) {
+    await entry.evaluate(async (button) => {
+      await document.fonts.ready;
+      button.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      });
+    });
+    await expect(entry).toBeInViewport();
+  }
 
   for (const { width, location } of [
     { width: 390, location: "header_agendar" },
@@ -58,6 +74,7 @@ test.describe("Entrada editorial da triagem", () => {
       const entry = page.locator(`button[data-cta-location="${location}"]`);
       await expect(entry).toHaveAttribute("data-wa-message", /Contexto:/);
       const origin = page.url();
+      if (location === "footer_primary") await positionEditorialFooter(entry);
       await entry.click();
       await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
       await expect.poll(() => page.evaluate((loc) => {
@@ -68,6 +85,70 @@ test.describe("Entrada editorial da triagem", () => {
       expect(external).toBe(0);
     });
   }
+
+  test("rodapé preserva clique quando marcador raiz antecede hidratação local", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await installGtagSpy(page);
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+    let release!: () => void;
+    const hold = new Promise<void>((resolve) => { release = resolve; });
+    await page.route("**/assets/*.js", async (route) => { await hold; await route.continue(); });
+    try {
+      await page.goto(article + UTM_QS, { waitUntil: "commit" });
+      const entry = page.locator('button[data-cta-location="footer_primary"]');
+      await expect(entry).toBeVisible();
+      await expect(entry).toHaveAttribute("data-wa-editorial-ready", "0");
+      const preset = await entry.getAttribute("data-wa-message");
+      expect(preset).toContain("Contexto:");
+      // Reproduz deterministicamente o marcador global adiantado enquanto
+      // os handlers da rota ainda não foram instalados pelos bundles.
+      await page.evaluate(() => { document.documentElement.dataset.hydrated = "1"; });
+      // Isola o evento nativo do marcador artificial, sem depender da
+      // geometria da página SSR com todos os scripts retidos. Os três casos
+      // reais acima continuam usando o clique físico Playwright.
+      await entry.evaluate((button: HTMLButtonElement) => button.click());
+      expect(await page.evaluate(() => (window as unknown as {
+        __waFunnelQueue?: { location: string; message?: string }[];
+      }).__waFunnelQueue)).toEqual([{ location: "footer_primary", message: preset }]);
+    } finally {
+      release();
+    }
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => {
+      const log = (window as unknown as { __waFunnelOpenLog?: { fase: string; cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
+      return log.filter((item) => item.cta_location === "footer_primary" && item.has_preset).map((item) => item.fase);
+    })).toEqual(["enfileirado", "enviado"]);
+    const events = await page.evaluate(() => (window as unknown as { __waFunnelEvents?: { name: string }[] }).__waFunnelEvents ?? []);
+    expect(events.filter((item) => item.name === "wa_funnel_open")).toHaveLength(1);
+    expect(events.filter((item) => item.name === "triage_start")).toHaveLength(1);
+    expect(new URL(page.url()).pathname).toBe(article);
+    expect(new URL(page.url()).search).toBe(UTM_QS);
+  });
+
+  test("rodapé usa ponte já instalada quando CTA local ainda não está pronto", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await installGtagSpy(page);
+    await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+    await page.goto(article + UTM_QS);
+    const entry = page.locator('button[data-cta-location="footer_primary"]');
+    await expect(entry).toHaveAttribute("data-wa-editorial-ready", "1");
+    await page.waitForFunction(() => (window as unknown as { __waFunnelIntentReady?: boolean }).__waFunnelIntentReady === true);
+    // Simula o intervalo local no DOM já hidratado: a captura precisa
+    // consumir o clique sem também chamar o handler React (replay duplo).
+    await entry.evaluate((button) => button.setAttribute("data-wa-editorial-ready", "0"));
+    await positionEditorialFooter(entry);
+    await entry.click();
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => {
+      const log = (window as unknown as { __waFunnelOpenLog?: { fase: string; cta_location: string; has_preset: boolean }[] }).__waFunnelOpenLog ?? [];
+      return log.filter((item) => item.cta_location === "footer_primary" && item.has_preset).map((item) => item.fase);
+    })).toEqual(["enfileirado", "enviado"]);
+    const events = await page.evaluate(() => (window as unknown as { __waFunnelEvents?: { name: string }[] }).__waFunnelEvents ?? []);
+    expect(events.filter((item) => item.name === "wa_funnel_open")).toHaveLength(1);
+    expect(events.filter((item) => item.name === "triage_start")).toHaveLength(1);
+    expect(new URL(page.url()).pathname).toBe(article);
+    expect(new URL(page.url()).search).toBe(UTM_QS);
+  });
 
   test("toque antes da hidratação conserva mensagem e origem do artigo", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -188,10 +269,32 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
       await expect(field).toHaveValue("Pinhais, PR");
       await expect(trigger).toBeFocused();
       await expect(search).toHaveCount(0);
-      await expect.poll(() => page.evaluate(() => {
-        const item = sessionStorage.getItem("__geo_ctx__");
-        return item ? JSON.parse(item).city : null;
-      })).toBe("Pinhais");
+      // IA First: localidade explícita permanece no estado canônico do
+      // formulário, não no contexto GPS global nem em armazenamento de PII.
+      const persisted = await page.evaluate(() => [sessionStorage, localStorage].map(storage => ({
+        geo: storage.getItem("__geo_ctx__"),
+        triage: Object.keys(storage).filter(key => key.startsWith("triage_state_"))
+          .map(key => storage.getItem(key)).join("\n"),
+      })));
+      for (const storage of persisted) {
+        expect(storage.geo).toBeNull();
+        expect(storage.triage).not.toContain("Pinhais");
+        expect(storage.triage).not.toContain('"bairro"');
+        expect(storage.triage).not.toContain('"private-address"');
+      }
+      // Fechar com confirmação e reabrir sem reload conserva a escolha
+      // voluntária no mesmo motor. O nome ainda está pendente na etapa.
+      const confirmation = page.waitForEvent("dialog").then(async prompt => {
+        try {
+          expect(prompt.type()).toBe("confirm");
+          expect(prompt.message()).toContain("Fechar a triagem?");
+        } finally { await prompt.accept(); }
+      });
+      await Promise.all([confirmation, dialog.getByRole("button", { name: /fechar|close/i }).click()]);
+      await expect(dialog).toBeHidden();
+      await openFunnel(page);
+      await expect(dialog).toHaveCount(1);
+      await expect(field).toHaveValue("Pinhais, PR");
 
       await trigger.click();
       await search.fill("agua verde");
@@ -269,7 +372,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await page.waitForLoadState("domcontentloaded");
     await page.getByTestId("whatsapp-float").click();
 
-    const dialog = page.getByRole("dialog");
+    const dialog = page.locator('[role="dialog"][data-triage="1"]');
     await expect(dialog).toBeVisible({ timeout: 5000 });
     await expect(dialog.getByText(/Triagem antes do atendimento/i)).toBeVisible();
 
@@ -282,6 +385,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test("GA4: wa_funnel_open + triage_start com contrato completo, UTMs, sem PII e sem duplicação", async ({ page }) => {
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("networkidle");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     await page.getByTestId("whatsapp-float").click();
     // O banner LGPD também tem role=dialog; aguardar a triagem carregada sob demanda.
     await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 5000 });
@@ -343,7 +447,11 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
         expect(Object.keys(p).map((k) => k.toLowerCase())).not.toContain(proibido);
       }
     }
-    expect(legado[0].payload.has_preset).toBe(false);
+    // IA First F4: o CTA flutuante da Home agora traz mensagem contextual
+    // pública. Exigir o preset, mantendo toda a validação de privacidade,
+    // origem, eventos únicos e UTMs acima.
+    await expect(page.getByTestId("whatsapp-float")).toHaveAttribute("data-wa-message", /página inicial/i);
+    expect(legado[0].payload.has_preset).toBe(true);
   });
 
   test("toque pré-hidratação é enfileirado e gera UMA única abertura lógica (float)", async ({ page }) => {
@@ -402,8 +510,12 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test("rota de fallback /funil-indisponivel carrega e mostra CTA WhatsApp", async ({ page }) => {
     await page.goto("/funil-indisponivel");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const wa = page.locator('a[href*="wa.me/5541997086380"][data-funnel-skip="1"]');
+    const wa = page.locator('a[data-funnel-skip="1"][href*="wa.me/"]');
     await expect(wa).toBeVisible();
+    const href = new URL((await wa.getAttribute("href"))!);
+    expect(href.hostname).toBe("wa.me");
+    expect(href.pathname).toBe(`/${EXPECTED_WHATSAPP_NUMBER}`);
+    expect(href.searchParams.get("text")).toMatch(/problema técnico no formulário/i);
   });
 });
 
@@ -420,3 +532,146 @@ test.describe("Triagem V5 — mobile", () => {
     await expect(dialog.getByText(/Qual o equipamento/i)).toBeVisible();
   });
 });
+
+test("gatilho legado converge no modal canônico e não monta segundo chatbot após idle", async ({ page, context }) => {
+  await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
+  await context.route(/^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/, (route) => route.abort());
+  await page.goto("/servicos" + UTM_QS);
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  const float = page.getByTestId("whatsapp-float");
+  const triage = page.locator('[role="dialog"][data-triage="1"]');
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("openChatbot")));
+  await expect(triage).toHaveCount(1);
+  await expect(float).toBeHidden();
+  // O widget legado montava após 6s de idle; exit intent armava 15s depois.
+  await page.waitForTimeout(24_000);
+  await page.evaluate(() => document.dispatchEvent(new MouseEvent("mouseleave", { clientY: 0 })));
+  await expect(triage).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Abrir assistente virtual" })).toHaveCount(0);
+  await expect(page.getByTestId("exit-intent-dialog")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(triage).toHaveCount(0);
+  await expect(float).toBeVisible();
+  await expect(float).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Abrir assistente virtual" })).toHaveCount(0);
+});
+
+// R12: runs in the existing mandatory functional job, without touching workflows.
+for (const width of [390, 768, 1440]) {
+  test(`R12: continuidade conversacional, revisão, teclado e canal oficial em ${width}px`, async ({
+    page,
+    context,
+  }) => {
+    await context.route(
+      /^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/,
+      (route) => route.abort(),
+    );
+    await page.addInitScript(() => {
+      const qa = window as Window & {
+        __r12Opened?: string[];
+        __r12GPS?: number;
+      };
+      qa.__r12Opened = [];
+      qa.__r12GPS = 0;
+      window.open = ((url?: string | URL) => {
+        qa.__r12Opened!.push(String(url));
+        return null;
+      }) as typeof window.open;
+      Object.defineProperty(navigator.geolocation, "getCurrentPosition", {
+        value: () => {
+          qa.__r12GPS!++;
+        },
+      });
+    });
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(
+      "/?utm_source=qa-fila-zero-r12&utm_medium=test&utm_campaign=continuity",
+    );
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible().catch(() => false)) await reject.click();
+    const text = page.getByRole("textbox", { name: "O que está acontecendo?" });
+    await text.fill(
+      "Meu notebook liga normalmente. Preciso instalar um programa. É para mim em casa. Estou em Curitiba, PR. Preciso esta semana.",
+    );
+    const analyze = page.getByRole("button", { name: "Analisar", exact: true });
+    await analyze.focus();
+    await page.keyboard.press("Enter");
+    const chat = page.getByRole("dialog", { name: "Triagem técnica" });
+    await expect(chat.getByRole("log")).toContainText(
+      "Separe o nome e a versão do programa",
+    );
+    await expect(chat.getByRole("log")).toContainText("Quando começou?");
+    await chat
+      .getByRole("textbox", { name: "Sua resposta" })
+      .fill("Começou ontem");
+    await chat.getByRole("button", { name: "Enviar resposta" }).press("Enter");
+    const funnel = page.locator('[role="dialog"][data-triage="1"]');
+    await expect(funnel).toBeVisible();
+    await expect(
+      funnel.getByRole("complementary", { name: "Continuidade da conversa" }),
+    ).toContainText("Suas respostas foram reaproveitadas");
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    const name = funnel.getByPlaceholder("Como podemos te chamar?");
+    await expect(name).toBeVisible();
+    await name.fill("Cliente QA");
+    await expect(
+      funnel.getByText("Quando começou?", { exact: true }),
+    ).toHaveCount(0);
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBeLessThanOrEqual(width + 1);
+    const { default: AxeBuilder } = await import("@axe-core/playwright");
+    const results = await new AxeBuilder({ page })
+      .include('[data-triage="1"]')
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    expect(
+      results.violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => v.id),
+    ).toEqual([]);
+    await funnel.getByRole("button", { name: "Continuar" }).click();
+    await expect(funnel.getByText(/ciência e aceite/i).first()).toBeVisible();
+    for (const checkbox of await funnel.getByRole("checkbox").all())
+      await checkbox.click();
+    await funnel.getByRole("button", { name: "Continuar" }).click();
+    await expect(funnel.getByText("Triagem completa")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => (window as Window & { __r12Opened?: string[] }).__r12Opened,
+      ),
+    ).toEqual([]);
+    await funnel.getByRole("button", { name: "Agendar agora" }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (window as Window & { __r12Opened?: string[] }).__r12Opened?.length,
+        ),
+      )
+      .toBe(1);
+    const opened = await page.evaluate(
+      () =>
+        (window as Window & { __r12Opened?: string[]; __r12GPS?: number })
+          .__r12Opened!,
+    );
+    const url = new URL(opened[0]);
+    expect(url.origin + url.pathname).toBe(
+      `https://wa.me/${EXPECTED_WHATSAPP_NUMBER}`,
+    );
+    expect(url.searchParams.get("text")).toMatch(
+      /Cliente QA[\s\S]*Curitiba[\s\S]*programa/i,
+    );
+    expect(url.searchParams.get("utm_source")).toBe("qa-fila-zero-r12");
+    expect(url.searchParams.get("utm_medium")).toBe("test");
+    expect(url.searchParams.get("utm_campaign")).toBe("continuity");
+    expect(
+      await page.evaluate(
+        () => (window as Window & { __r12GPS?: number }).__r12GPS,
+      ),
+    ).toBe(0);
+    await expect(page.getByTestId("exit-intent-dialog")).toHaveCount(0);
+  });
+}

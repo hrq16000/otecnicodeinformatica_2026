@@ -1,0 +1,1754 @@
+[
+ {
+  "branch": "feat/chat-bridge-tests",
+  "head": "953f09d85823321ee69bb508db53b802504bbbeb",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 4,
+   "behind": 315,
+   "mergeBase": "e71e559a144173420ddcff4292184fc98513bcae",
+   "files": 13,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#571: Recuperada seletivamente — F2 R1 chatBridge DTO/precedência e confirmação; testes de integração R4.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 571,
+    "relation": "head",
+    "head": "953f09d85823321ee69bb508db53b802504bbbeb",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...953f09d85823321ee69bb508db53b802504bbbeb",
+  "removed": false
+ },
+ {
+  "branch": "feat/comunidade-ddd-map-20261103",
+  "head": "5320399ed133a1b35732f0e179ccd3a3ac06bf55",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 37,
+   "behind": 753,
+   "mergeBase": "49800619633371de61806dcc84bd6748248390b6",
+   "files": 22,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 404,
+    "relation": "head",
+    "head": "5320399ed133a1b35732f0e179ccd3a3ac06bf55",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...5320399ed133a1b35732f0e179ccd3a3ac06bf55",
+  "removed": false
+ },
+ {
+  "branch": "feat/comunidade-tecnicos-cta-20261110",
+  "head": "b8ecfedafcb6513c0d9b0c23483d9b429ee1a8f0",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 7,
+   "behind": 753,
+   "mergeBase": "49800619633371de61806dcc84bd6748248390b6",
+   "files": 3,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 408,
+    "relation": "head",
+    "head": "b8ecfedafcb6513c0d9b0c23483d9b429ee1a8f0",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...b8ecfedafcb6513c0d9b0c23483d9b429ee1a8f0",
+  "removed": false
+ },
+ {
+  "branch": "feat/diagnostico-360-portal-618",
+  "head": "792234e483ded9e08e1ca74c1533a8a35105399d",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 225,
+   "mergeBase": "792234e483ded9e08e1ca74c1533a8a35105399d",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 619,
+    "relation": "head",
+    "head": "792234e483ded9e08e1ca74c1533a8a35105399d",
+    "merged": true,
+    "mergeSHA": "b37cb1894d18edf0929750fcfb8547496ce122e8"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...792234e483ded9e08e1ca74c1533a8a35105399d",
+  "removed": false
+ },
+ {
+  "branch": "feat/f1-build-infra-core",
+  "head": "4bfd860105e036aaa3431c9a65f71dfd2d8e7163",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 346,
+   "mergeBase": "4bfd860105e036aaa3431c9a65f71dfd2d8e7163",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 499,
+    "relation": "head",
+    "head": "4bfd860105e036aaa3431c9a65f71dfd2d8e7163",
+    "merged": true,
+    "mergeSHA": "b214b89daaa4bdb3adddeb62e40b3a70bf35b76f"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...4bfd860105e036aaa3431c9a65f71dfd2d8e7163",
+  "removed": false
+ },
+ {
+  "branch": "feat/f1-hybrid-diagnosis-538",
+  "head": "b25fb63a214a97a2c98613fb8ae51d58c6f581ef",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 16,
+   "behind": 331,
+   "mergeBase": "9e9f4bb243100453cf8c1cab11af4f225ae785a5",
+   "files": 77,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#539: Substituída funcionalmente — F2 R1/R3 timeout 1,8 s provedor/2,5 s RPC, contingência local.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 539,
+    "relation": "head",
+    "head": "b25fb63a214a97a2c98613fb8ae51d58c6f581ef",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...b25fb63a214a97a2c98613fb8ae51d58c6f581ef",
+  "removed": false
+ },
+ {
+  "branch": "feat/f2-f3-triagem-chat-contrato-20261202",
+  "head": "cda726549b624d5936c9a8bf5dc0c9225658cb3d",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 331,
+   "mergeBase": "9e9f4bb243100453cf8c1cab11af4f225ae785a5",
+   "files": 4,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#541: Substituída funcionalmente — F2 R1/R3 contrato triagemChat + chatBridge, precedência e testes.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 541,
+    "relation": "head",
+    "head": "cda726549b624d5936c9a8bf5dc0c9225658cb3d",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...cda726549b624d5936c9a8bf5dc0c9225658cb3d",
+  "removed": false
+ },
+ {
+  "branch": "feat/f2-home-chat-handoff-527",
+  "head": "1fe9e7578eaecfbb76106c9882bdf5093bd23503",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 8,
+   "behind": 331,
+   "mergeBase": "9e9f4bb243100453cf8c1cab11af4f225ae785a5",
+   "files": 57,
+   "error": null
+  },
+  "category": "ativa",
+  "reason": "PR aberta como head ou base, dependência mantida; avaliar entrega no responsável",
+  "openPRs": [
+   {
+    "number": 533,
+    "relation": "base",
+    "head": "e8232decb63a06b2d46cbb596367c203a237639b",
+    "base": "feat/f2-home-chat-handoff-527"
+   }
+  ],
+  "historicalPRs": [
+   {
+    "number": 531,
+    "relation": "head",
+    "head": "1fe9e7578eaecfbb76106c9882bdf5093bd23503",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...1fe9e7578eaecfbb76106c9882bdf5093bd23503",
+  "removed": false
+ },
+ {
+  "branch": "feat/f2-motion-home-curitiba",
+  "head": "23b05f73146f9edba215e22b849c8546820367c0",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 8,
+   "behind": 331,
+   "mergeBase": "9e9f4bb243100453cf8c1cab11af4f225ae785a5",
+   "files": 56,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#512: Composição ornamental concorrente obsoleta conforme matriz R7; preservados CTA, foto, responsividade, reduced-motion. Parallax/tilt/timeline específicos não serão reaplicados; branch preservada para referência.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 512,
+    "relation": "head",
+    "head": "23b05f73146f9edba215e22b849c8546820367c0",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...23b05f73146f9edba215e22b849c8546820367c0",
+  "removed": false
+ },
+ {
+  "branch": "feat/f2-produto-ux-funil",
+  "head": "0f1cc599dbcab24ea0e75023a95e7ed850e9e8f3",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 6,
+   "behind": 331,
+   "mergeBase": "9e9f4bb243100453cf8c1cab11af4f225ae785a5",
+   "files": 55,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#501: Recuperada seletivamente — F2 R1 CTA origem/revisão/privacidade e campanha Curitiba preservada, E2E R4.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 512,
+    "relation": "base",
+    "head": "23b05f73146f9edba215e22b849c8546820367c0",
+    "merged": false,
+    "mergeSHA": null
+   },
+   {
+    "number": 531,
+    "relation": "base",
+    "head": "1fe9e7578eaecfbb76106c9882bdf5093bd23503",
+    "merged": false,
+    "mergeSHA": null
+   },
+   {
+    "number": 501,
+    "relation": "head",
+    "head": "0f1cc599dbcab24ea0e75023a95e7ed850e9e8f3",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...0f1cc599dbcab24ea0e75023a95e7ed850e9e8f3",
+  "removed": false
+ },
+ {
+  "branch": "feat/f3-perf-cicd-pipeline",
+  "head": "b2a4a812c9e86100bda04deba479febfd1887343",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 351,
+   "mergeBase": "b2a4a812c9e86100bda04deba479febfd1887343",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 507,
+    "relation": "head",
+    "head": "b2a4a812c9e86100bda04deba479febfd1887343",
+    "merged": true,
+    "mergeSHA": "280b288c8b13447cc094e4f055901b128fc7554b"
+   },
+   {
+    "number": 498,
+    "relation": "head",
+    "head": "d7701fbc44daf307c80c851c367f14f5384c7570",
+    "merged": true,
+    "mergeSHA": "5c3d92e72261a125879ee19c71a88fb93674c8ae"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...b2a4a812c9e86100bda04deba479febfd1887343",
+  "removed": false
+ },
+ {
+  "branch": "feat/f4-gov-seo-saneamento",
+  "head": "ff7cbc81bc2a00da2464de93b254c52c7b9df491",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 345,
+   "mergeBase": "f0fedcefd6b6f2643bdf6cab422d4028970c2586",
+   "files": 5,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#508: Resíduo registrado na matriz (seis ocorrências LP4–LP7) solucionado no R10/R11: matriz curada 471/471, todas as categorias com zero achados; verify 39/39 e deploy:check 36/36. Não restaurar metadados concorrentes.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 500,
+    "relation": "head",
+    "head": "bfb3645d2ac7eb4fee6ce74777acac7159110687",
+    "merged": true,
+    "mergeSHA": "6179163dcd985630091bda70d25db041cc18df84"
+   },
+   {
+    "number": 508,
+    "relation": "head",
+    "head": "ff7cbc81bc2a00da2464de93b254c52c7b9df491",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...ff7cbc81bc2a00da2464de93b254c52c7b9df491",
+  "removed": false
+ },
+ {
+  "branch": "feat/frozen-home-lp4-lp5",
+  "head": "21b567c3eeb2e804bc599c8325caca0357e5fefa",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 243,
+   "mergeBase": "21b567c3eeb2e804bc599c8325caca0357e5fefa",
+   "files": 0,
+   "error": null
+  },
+  "category": "backup ou referência operacional",
+  "reason": "referência congelada, sincronização, prova, rollback ou histórico operacional; preservar inclusive se ancestral",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 602,
+    "relation": "head",
+    "head": "21b567c3eeb2e804bc599c8325caca0357e5fefa",
+    "merged": true,
+    "mergeSHA": "4f4f521d3019fc3d727c7a148d78bb477e99dfd7"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...21b567c3eeb2e804bc599c8325caca0357e5fefa",
+  "removed": false
+ },
+ {
+  "branch": "feat/frozen-home-lp6-20261203",
+  "head": "9d66c5cd66f24cbd1ede9f3e8c9bc64bb9eeba24",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 172,
+   "mergeBase": "9d66c5cd66f24cbd1ede9f3e8c9bc64bb9eeba24",
+   "files": 0,
+   "error": null
+  },
+  "category": "backup ou referência operacional",
+  "reason": "referência congelada, sincronização, prova, rollback ou histórico operacional; preservar inclusive se ancestral",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 624,
+    "relation": "head",
+    "head": "9d66c5cd66f24cbd1ede9f3e8c9bc64bb9eeba24",
+    "merged": true,
+    "mergeSHA": "2e5b40d1325ef918f71c2bc4201bac3293cb4475"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...9d66c5cd66f24cbd1ede9f3e8c9bc64bb9eeba24",
+  "removed": false
+ },
+ {
+  "branch": "feat/frozen-home-lp7-20261203",
+  "head": "638a34ac1312cee95b85864e522b92176756dbb1",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 210,
+   "mergeBase": "638a34ac1312cee95b85864e522b92176756dbb1",
+   "files": 0,
+   "error": null
+  },
+  "category": "backup ou referência operacional",
+  "reason": "referência congelada, sincronização, prova, rollback ou histórico operacional; preservar inclusive se ancestral",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 640,
+    "relation": "head",
+    "head": "638a34ac1312cee95b85864e522b92176756dbb1",
+    "merged": true,
+    "mergeSHA": "2be644ec98b30c7eef571dfdcbe6e578ff256d7f"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...638a34ac1312cee95b85864e522b92176756dbb1",
+  "removed": false
+ },
+ {
+  "branch": "feat/funnel-bridge-543",
+  "head": "56907892a4bd004603ebf2f638a7aea422343be5",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 21,
+   "behind": 331,
+   "mergeBase": "9e9f4bb243100453cf8c1cab11af4f225ae785a5",
+   "files": 82,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#544: Substituída funcionalmente — F2 R1/R3 revisão/contexto e CTA único, testes E2E.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 544,
+    "relation": "head",
+    "head": "56907892a4bd004603ebf2f638a7aea422343be5",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...56907892a4bd004603ebf2f638a7aea422343be5",
+  "removed": false
+ },
+ {
+  "branch": "feat/guia-modalidades-competitivo-20261105",
+  "head": "7c6318854275deb3137b1ab22ad53498880c05fb",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 8,
+   "behind": 753,
+   "mergeBase": "49800619633371de61806dcc84bd6748248390b6",
+   "files": 8,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 405,
+    "relation": "head",
+    "head": "7c6318854275deb3137b1ab22ad53498880c05fb",
+    "merged": false,
+    "mergeSHA": "02350e2c3bc0d143f953a85e80e170542bf3c5e5"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...7c6318854275deb3137b1ab22ad53498880c05fb",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-chat-contrato-visual-20261203",
+  "head": "ffe5a5aec42d2e5967dcdfc72a6e3d322ff76eb1",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 316,
+   "mergeBase": "ffe5a5aec42d2e5967dcdfc72a6e3d322ff76eb1",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 546,
+    "relation": "head",
+    "head": "ffe5a5aec42d2e5967dcdfc72a6e3d322ff76eb1",
+    "merged": true,
+    "mergeSHA": "e71e559a144173420ddcff4292184fc98513bcae"
+   },
+   {
+    "number": 547,
+    "relation": "base",
+    "head": "aec91dbd9309b7a5087aa339775343ef60eb60b2",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...ffe5a5aec42d2e5967dcdfc72a6e3d322ff76eb1",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-chat-release-20261202",
+  "head": "d7ac5191cfd751b656e60b306d9a46635112d4ae",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 323,
+   "mergeBase": "d7ac5191cfd751b656e60b306d9a46635112d4ae",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 542,
+    "relation": "head",
+    "head": "d7ac5191cfd751b656e60b306d9a46635112d4ae",
+    "merged": true,
+    "mergeSHA": "384affb3d31fe139b33b19b32c0bbeb7ed5c13ba"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...d7ac5191cfd751b656e60b306d9a46635112d4ae",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-chat-triagem-20261202",
+  "head": "7ad84d76005dea411c8762abd2e17fe980a22de6",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 329,
+   "mergeBase": "7ad84d76005dea411c8762abd2e17fe980a22de6",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 530,
+    "relation": "head",
+    "head": "7ad84d76005dea411c8762abd2e17fe980a22de6",
+    "merged": true,
+    "mergeSHA": "33de9cb3cdaf9ee508d78b21d701ab0f64dbdb28"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...7ad84d76005dea411c8762abd2e17fe980a22de6",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-cinematic-motion-20261202",
+  "head": "ca59622ee8c13c3e3d02f68dbfc4362cd75f0434",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 348,
+   "mergeBase": "ca59622ee8c13c3e3d02f68dbfc4362cd75f0434",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 510,
+    "relation": "head",
+    "head": "ca59622ee8c13c3e3d02f68dbfc4362cd75f0434",
+    "merged": true,
+    "mergeSHA": "710bc6fb909897d69605c648ba3db576b97b0ab3"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...ca59622ee8c13c3e3d02f68dbfc4362cd75f0434",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-duvidas-reais-gsc-20261116",
+  "head": "896381c644658cbf1edcee598cb9c3b3f02774a5",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 558,
+   "mergeBase": "0b79ab0a10193c58664dba66d024cccca87d0a03",
+   "files": 1,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#447: Recuperada seletivamente — F2 R1 conteúdo editorial de problemas preservado na Home, sem cherry-pick de FAQ/layout concorrente.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 447,
+    "relation": "head",
+    "head": "896381c644658cbf1edcee598cb9c3b3f02774a5",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...896381c644658cbf1edcee598cb9c3b3f02774a5",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-elite-2026",
+  "head": "9d52b6e3e46fb96a88fab6a28950789d9db124a6",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 209,
+   "mergeBase": "2be644ec98b30c7eef571dfdcbe6e578ff256d7f",
+   "files": 11,
+   "error": null
+  },
+  "category": "bloqueada por dependência real",
+  "reason": "#642: composição alternativa requer decisão",
+  "openPRs": [
+   {
+    "number": 642,
+    "relation": "head",
+    "head": "9d52b6e3e46fb96a88fab6a28950789d9db124a6",
+    "base": "main"
+   }
+  ],
+  "historicalPRs": [],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...9d52b6e3e46fb96a88fab6a28950789d9db124a6",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-eut-triagem-curitiba-20261116",
+  "head": "a8a2f0c58017faf0371a48cc61fd2f7255b25849",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 516,
+   "mergeBase": "a8a2f0c58017faf0371a48cc61fd2f7255b25849",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 449,
+    "relation": "head",
+    "head": "a8a2f0c58017faf0371a48cc61fd2f7255b25849",
+    "merged": true,
+    "mergeSHA": "4dc8adb1b39f1647d565b4644936c09257b0080f"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...a8a2f0c58017faf0371a48cc61fd2f7255b25849",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-hero-photo-crossfade",
+  "head": "da0642c884766fdefd0535e8bc07697fe015515d",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 171,
+   "mergeBase": "da0642c884766fdefd0535e8bc07697fe015515d",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 649,
+    "relation": "head",
+    "head": "da0642c884766fdefd0535e8bc07697fe015515d",
+    "merged": true,
+    "mergeSHA": "9aaa2cf8ee7fc1325ba5d7664771ad93beab614e"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...da0642c884766fdefd0535e8bc07697fe015515d",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-local-first-f1-hero",
+  "head": "2911aa7965c3cda65280ec2ebe3a970b0dbb6c9f",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 205,
+   "mergeBase": "2911aa7965c3cda65280ec2ebe3a970b0dbb6c9f",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 630,
+    "relation": "head",
+    "head": "2911aa7965c3cda65280ec2ebe3a970b0dbb6c9f",
+    "merged": true,
+    "mergeSHA": "57f7e2da9bde7b491869c71ac899471ec3a2a329"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...2911aa7965c3cda65280ec2ebe3a970b0dbb6c9f",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-local-first-f2-services",
+  "head": "d5ff47919dbe29168511a65db2c0a9e710803281",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 209,
+   "mergeBase": "d5ff47919dbe29168511a65db2c0a9e710803281",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 632,
+    "relation": "head",
+    "head": "d5ff47919dbe29168511a65db2c0a9e710803281",
+    "merged": true,
+    "mergeSHA": "57f7e2da9bde7b491869c71ac899471ec3a2a329"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...d5ff47919dbe29168511a65db2c0a9e710803281",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-local-first-f3-conversion",
+  "head": "8ce7a3b88968c31b155144d640c400715c065208",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 209,
+   "mergeBase": "8ce7a3b88968c31b155144d640c400715c065208",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 633,
+    "relation": "head",
+    "head": "8ce7a3b88968c31b155144d640c400715c065208",
+    "merged": true,
+    "mergeSHA": "57f7e2da9bde7b491869c71ac899471ec3a2a329"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...8ce7a3b88968c31b155144d640c400715c065208",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-local-first-f4-authority",
+  "head": "fd8f997aaa98bc462f2903176a167f0ec4fe1627",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 208,
+   "mergeBase": "fd8f997aaa98bc462f2903176a167f0ec4fe1627",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 629,
+    "relation": "head",
+    "head": "fd8f997aaa98bc462f2903176a167f0ec4fe1627",
+    "merged": true,
+    "mergeSHA": "57f7e2da9bde7b491869c71ac899471ec3a2a329"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...fd8f997aaa98bc462f2903176a167f0ec4fe1627",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-local-first-f5-release",
+  "head": "dad539c3f9eaf0198961ca435acc6126eeb82e89",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 192,
+   "mergeBase": "dad539c3f9eaf0198961ca435acc6126eeb82e89",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 635,
+    "relation": "head",
+    "head": "dad539c3f9eaf0198961ca435acc6126eeb82e89",
+    "merged": true,
+    "mergeSHA": "03a98010b98eab5969f4d7c75f2f3052da5fda62"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...dad539c3f9eaf0198961ca435acc6126eeb82e89",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-premium-r2-release",
+  "head": "bee35ec22d93ccc9a91aff4e2b0e4f5a48b1e287",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 230,
+   "mergeBase": "bee35ec22d93ccc9a91aff4e2b0e4f5a48b1e287",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 613,
+    "relation": "head",
+    "head": "bee35ec22d93ccc9a91aff4e2b0e4f5a48b1e287",
+    "merged": true,
+    "mergeSHA": "78526b6e56981f8cfe450ec83e6f6684c0fdaea3"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...bee35ec22d93ccc9a91aff4e2b0e4f5a48b1e287",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-r1-clean-experience",
+  "head": "97d3b8aec4000019a9f2b68364542f6ba3ed2210",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 241,
+   "mergeBase": "97d3b8aec4000019a9f2b68364542f6ba3ed2210",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 609,
+    "relation": "head",
+    "head": "97d3b8aec4000019a9f2b68364542f6ba3ed2210",
+    "merged": true,
+    "mergeSHA": "5ab4a0eba9e800f14d03c860d5e9c292109173c0"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...97d3b8aec4000019a9f2b68364542f6ba3ed2210",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-r1-composition",
+  "head": "6e02d1eedc93776edaf0d9214536194e6c0a024a",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 241,
+   "mergeBase": "6e02d1eedc93776edaf0d9214536194e6c0a024a",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 607,
+    "relation": "head",
+    "head": "6e02d1eedc93776edaf0d9214536194e6c0a024a",
+    "merged": true,
+    "mergeSHA": "5ab4a0eba9e800f14d03c860d5e9c292109173c0"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...6e02d1eedc93776edaf0d9214536194e6c0a024a",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-r1-conversion",
+  "head": "787a03b7584ac3c544d0485b929e9e86b56156fc",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 175,
+   "mergeBase": "787a03b7584ac3c544d0485b929e9e86b56156fc",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 605,
+    "relation": "head",
+    "head": "787a03b7584ac3c544d0485b929e9e86b56156fc",
+    "merged": true,
+    "mergeSHA": "2e5b40d1325ef918f71c2bc4201bac3293cb4475"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...787a03b7584ac3c544d0485b929e9e86b56156fc",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-r1-hero-premium",
+  "head": "eb460ace8d83ef22a8e28aff814d889983e3cfea",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 241,
+   "mergeBase": "eb460ace8d83ef22a8e28aff814d889983e3cfea",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 606,
+    "relation": "head",
+    "head": "eb460ace8d83ef22a8e28aff814d889983e3cfea",
+    "merged": true,
+    "mergeSHA": "5ab4a0eba9e800f14d03c860d5e9c292109173c0"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...eb460ace8d83ef22a8e28aff814d889983e3cfea",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-r1-navigation",
+  "head": "8266c709b90a95e56b95f05c391d82a529c2dd4f",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 241,
+   "mergeBase": "8266c709b90a95e56b95f05c391d82a529c2dd4f",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 604,
+    "relation": "head",
+    "head": "8266c709b90a95e56b95f05c391d82a529c2dd4f",
+    "merged": true,
+    "mergeSHA": "5ab4a0eba9e800f14d03c860d5e9c292109173c0"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...8266c709b90a95e56b95f05c391d82a529c2dd4f",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-social-messages-20261204",
+  "head": "648ed2d0686c70c3576f971a1abe850f78c67d3d",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 168,
+   "mergeBase": "648ed2d0686c70c3576f971a1abe850f78c67d3d",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 653,
+    "relation": "head",
+    "head": "648ed2d0686c70c3576f971a1abe850f78c67d3d",
+    "merged": true,
+    "mergeSHA": "0d8395a20746197a917fbae81b9693d70c44c4ae"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...648ed2d0686c70c3576f971a1abe850f78c67d3d",
+  "removed": false
+ },
+ {
+  "branch": "feat/home-social-proof-verified-20261204",
+  "head": "d41928b00dbe44ca06bc073bdf1c8ca281443cbf",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 176,
+   "mergeBase": "d41928b00dbe44ca06bc073bdf1c8ca281443cbf",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 651,
+    "relation": "head",
+    "head": "d41928b00dbe44ca06bc073bdf1c8ca281443cbf",
+    "merged": true,
+    "mergeSHA": "5cb59f96967c78779131b6643b48c1b884db8f9f"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...d41928b00dbe44ca06bc073bdf1c8ca281443cbf",
+  "removed": false
+ },
+ {
+  "branch": "feat/motion-f1-engine",
+  "head": "559507ff11ba9420868d5d7cee48749d7dc771c9",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 303,
+   "mergeBase": "f0a1225780df0a121f50f69a1bfc5013d087b4d6",
+   "files": 14,
+   "error": null
+  },
+  "category": "ativa",
+  "reason": "PR aberta como head ou base, dependência mantida; avaliar entrega no responsável",
+  "openPRs": [
+   {
+    "number": 579,
+    "relation": "head",
+    "head": "559507ff11ba9420868d5d7cee48749d7dc771c9",
+    "base": "main"
+   }
+  ],
+  "historicalPRs": [],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...559507ff11ba9420868d5d7cee48749d7dc771c9",
+  "removed": false
+ },
+ {
+  "branch": "feat/motion-f2-home",
+  "head": "f9a6a53d3ad16122f20760d3120f2bcc05e82592",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 300,
+   "mergeBase": "e9da63d7ca1a66c7d8f225b1c0b7c762fbf63c5c",
+   "files": 6,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#578: Composição ornamental concorrente obsoleta conforme matriz R7/R8; Home vencedora preservada, faixa/contexto e fallback acessível homologados. Não equivale a adoção pixel a pixel; eventual nova direção de arte é outra decisão.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 578,
+    "relation": "head",
+    "head": "f9a6a53d3ad16122f20760d3120f2bcc05e82592",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...f9a6a53d3ad16122f20760d3120f2bcc05e82592",
+  "removed": false
+ },
+ {
+  "branch": "feat/motion-f3-services-business",
+  "head": "0eeb4363ce5b6955494a2976c16ee51882ab34ed",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 298,
+   "mergeBase": "d51aac6378194acbb218182f9c77828c08f6f0eb",
+   "files": 5,
+   "error": null
+  },
+  "category": "ativa",
+  "reason": "PR aberta como head ou base, dependência mantida; avaliar entrega no responsável",
+  "openPRs": [
+   {
+    "number": 585,
+    "relation": "head",
+    "head": "0eeb4363ce5b6955494a2976c16ee51882ab34ed",
+    "base": "main"
+   }
+  ],
+  "historicalPRs": [],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...0eeb4363ce5b6955494a2976c16ee51882ab34ed",
+  "removed": false
+ },
+ {
+  "branch": "feat/motion-f4-commercial-layouts",
+  "head": "846c4186c85700bc74bb0f07eecb80a1d3c6aedb",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 298,
+   "mergeBase": "d51aac6378194acbb218182f9c77828c08f6f0eb",
+   "files": 19,
+   "error": null
+  },
+  "category": "ativa",
+  "reason": "PR aberta como head ou base, dependência mantida; avaliar entrega no responsável",
+  "openPRs": [
+   {
+    "number": 583,
+    "relation": "head",
+    "head": "846c4186c85700bc74bb0f07eecb80a1d3c6aedb",
+    "base": "main"
+   }
+  ],
+  "historicalPRs": [],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...846c4186c85700bc74bb0f07eecb80a1d3c6aedb",
+  "removed": false
+ },
+ {
+  "branch": "feat/motion-f5-editorial",
+  "head": "01c4bf5d2f5dfd68d49fcb3fd244fd190425f36a",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 298,
+   "mergeBase": "d51aac6378194acbb218182f9c77828c08f6f0eb",
+   "files": 28,
+   "error": null
+  },
+  "category": "ativa",
+  "reason": "PR aberta como head ou base, dependência mantida; avaliar entrega no responsável",
+  "openPRs": [
+   {
+    "number": 584,
+    "relation": "head",
+    "head": "01c4bf5d2f5dfd68d49fcb3fd244fd190425f36a",
+    "base": "main"
+   }
+  ],
+  "historicalPRs": [],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...01c4bf5d2f5dfd68d49fcb3fd244fd190425f36a",
+  "removed": false
+ },
+ {
+  "branch": "feat/motion-f6-final-release",
+  "head": "d2c4e887d45b056afb6f5ab41ed9a56884f503ec",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 6,
+   "behind": 298,
+   "mergeBase": "d51aac6378194acbb218182f9c77828c08f6f0eb",
+   "files": 92,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 586,
+    "relation": "head",
+    "head": "d2c4e887d45b056afb6f5ab41ed9a56884f503ec",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...d2c4e887d45b056afb6f5ab41ed9a56884f503ec",
+  "removed": false
+ },
+ {
+  "branch": "feat/oti-campanha-suporte-rmc-r1-politica-20261201",
+  "head": "10b78391ab9a89724b5452ac99a05e653fefd77c",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 395,
+   "mergeBase": "10b78391ab9a89724b5452ac99a05e653fefd77c",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 479,
+    "relation": "head",
+    "head": "10b78391ab9a89724b5452ac99a05e653fefd77c",
+    "merged": true,
+    "mergeSHA": "91bc37e8b7cd9a77233a88f85f82fda6c96d3509"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...10b78391ab9a89724b5452ac99a05e653fefd77c",
+  "removed": false
+ },
+ {
+  "branch": "feat/oti-chat-funnel-bridge-20261202",
+  "head": "2f8199b691101e4bfba537819707a102d26ef651",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 328,
+   "mergeBase": "2f8199b691101e4bfba537819707a102d26ef651",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 532,
+    "relation": "head",
+    "head": "2f8199b691101e4bfba537819707a102d26ef651",
+    "merged": true,
+    "mergeSHA": "33de9cb3cdaf9ee508d78b21d701ab0f64dbdb28"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...2f8199b691101e4bfba537819707a102d26ef651",
+  "removed": false
+ },
+ {
+  "branch": "feat/oti-diagnostico-360-native-r5",
+  "head": "0c19520ad887e18e4bedfda9cba84bd443d1f2c3",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 175,
+   "mergeBase": "0c19520ad887e18e4bedfda9cba84bd443d1f2c3",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 626,
+    "relation": "head",
+    "head": "0c19520ad887e18e4bedfda9cba84bd443d1f2c3",
+    "merged": true,
+    "mergeSHA": "2e5b40d1325ef918f71c2bc4201bac3293cb4475"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...0c19520ad887e18e4bedfda9cba84bd443d1f2c3",
+  "removed": false
+ },
+ {
+  "branch": "feat/oti-landing-visual-restore-r1-20261201",
+  "head": "f46f95c59242e3057a5a444d33ca204f6e309fc4",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 3,
+   "behind": 394,
+   "mergeBase": "91bc37e8b7cd9a77233a88f85f82fda6c96d3509",
+   "files": 157,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 482,
+    "relation": "head",
+    "head": "3b6d9e2d69a6a0290d89f389f8e768a10d3073f5",
+    "merged": true,
+    "mergeSHA": "f24df67cee00b737935fdb7e64ba86a6f0257da5"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...f46f95c59242e3057a5a444d33ca204f6e309fc4",
+  "removed": false
+ },
+ {
+  "branch": "feat/oti-motion-r4-conversion-20261202",
+  "head": "8f743a3c037dc7bdf7f31a21469c68689bf5edef",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 1,
+   "behind": 331,
+   "mergeBase": "9e9f4bb243100453cf8c1cab11af4f225ae785a5",
+   "files": 2,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#522: Recuperada seletivamente — delta R6 #661 (progresso sem pulso, duração 220 ms, diálogo 160/100 ms, preferências e sem LP congelada), com provas unitárias/browser do contrato; gate integrado obrigatório.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 522,
+    "relation": "head",
+    "head": "8f743a3c037dc7bdf7f31a21469c68689bf5edef",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...8f743a3c037dc7bdf7f31a21469c68689bf5edef",
+  "removed": false
+ },
+ {
+  "branch": "feat/oti-triagem-convergencia",
+  "head": "e80391d9716e56524e45aa0b2dd577606d8f24c4",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 15,
+   "behind": 327,
+   "mergeBase": "7c21125e90f7dcaa11830f73a15eee56386ea8ca",
+   "files": 74,
+   "error": null
+  },
+  "category": "substituída com evidência",
+  "reason": "#537: Substituída funcionalmente — F2 R1/R3 extração/contexto/continuidade no funil único.; commits não ancestrais ficam preservados.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 537,
+    "relation": "head",
+    "head": "e80391d9716e56524e45aa0b2dd577606d8f24c4",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...e80391d9716e56524e45aa0b2dd577606d8f24c4",
+  "removed": false
+ },
+ {
+  "branch": "feat/ponte-encontreumtecnico-20261111",
+  "head": "a1cf68f2658dcd7b2de44ba451796d7679f6bbb8",
+  "protected": false,
+  "compare": {
+   "status": "diverged",
+   "ahead": 2,
+   "behind": 753,
+   "mergeBase": "49800619633371de61806dcc84bd6748248390b6",
+   "files": 1,
+   "error": null
+  },
+  "category": "contém trabalho exclusivo recuperável",
+  "reason": "commits não ancestrais e delta registrado; potencial de recuperação individual, não afirma equivalência, viabilidade ou aprovação do código; preservar.",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 423,
+    "relation": "head",
+    "head": "a1cf68f2658dcd7b2de44ba451796d7679f6bbb8",
+    "merged": false,
+    "mergeSHA": "2be34fc4a2cdda453cba41fad272848ee14b7adf"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...a1cf68f2658dcd7b2de44ba451796d7679f6bbb8",
+  "removed": false
+ },
+ {
+  "branch": "feat/r2-commercial-consistency",
+  "head": "bc79bef7cd025a053e6c143a9efbf581d1244e5c",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 238,
+   "mergeBase": "bc79bef7cd025a053e6c143a9efbf581d1244e5c",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 615,
+    "relation": "head",
+    "head": "bc79bef7cd025a053e6c143a9efbf581d1244e5c",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...bc79bef7cd025a053e6c143a9efbf581d1244e5c",
+  "removed": false
+ },
+ {
+  "branch": "feat/r2-commercial-integration",
+  "head": "4e00078a42b9914fff0713b84acf82ccabd46f52",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 132,
+   "mergeBase": "4e00078a42b9914fff0713b84acf82ccabd46f52",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 617,
+    "relation": "head",
+    "head": "4e00078a42b9914fff0713b84acf82ccabd46f52",
+    "merged": true,
+    "mergeSHA": "375800c1808540d9a8ffb05793fb5a3df4f8981f"
+   },
+   {
+    "number": 659,
+    "relation": "base",
+    "head": "56e0ab08d6e2f46986b7d67ac5692befc8b73f80",
+    "merged": false,
+    "mergeSHA": null
+   },
+   {
+    "number": 657,
+    "relation": "base",
+    "head": "12a5eab26d108b22c23f262590e5870fc654892e",
+    "merged": false,
+    "mergeSHA": null
+   },
+   {
+    "number": 655,
+    "relation": "base",
+    "head": "4a825307b94f5be2cab11ce98a0cb7300e37f8be",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...4e00078a42b9914fff0713b84acf82ccabd46f52",
+  "removed": false
+ },
+ {
+  "branch": "feat/r2-commercial-policy",
+  "head": "2f1a11df8906d8820f397569e2747f1830d5afe7",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 239,
+   "mergeBase": "2f1a11df8906d8820f397569e2747f1830d5afe7",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 612,
+    "relation": "head",
+    "head": "2f1a11df8906d8820f397569e2747f1830d5afe7",
+    "merged": true,
+    "mergeSHA": "2f1a11df8906d8820f397569e2747f1830d5afe7"
+   },
+   {
+    "number": 616,
+    "relation": "base",
+    "head": "a245de0eb0cc63a15957329e1256297d1a806076",
+    "merged": false,
+    "mergeSHA": null
+   },
+   {
+    "number": 615,
+    "relation": "base",
+    "head": "bc79bef7cd025a053e6c143a9efbf581d1244e5c",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...2f1a11df8906d8820f397569e2747f1830d5afe7",
+  "removed": false
+ },
+ {
+  "branch": "feat/r2-service-catalog",
+  "head": "a245de0eb0cc63a15957329e1256297d1a806076",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 238,
+   "mergeBase": "a245de0eb0cc63a15957329e1256297d1a806076",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 616,
+    "relation": "head",
+    "head": "a245de0eb0cc63a15957329e1256297d1a806076",
+    "merged": false,
+    "mergeSHA": null
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...a245de0eb0cc63a15957329e1256297d1a806076",
+  "removed": false
+ },
+ {
+  "branch": "feat/services-contextual-motion-20261202",
+  "head": "65a6f8403e4ed37cd98171c9ffc04d127a7a489f",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 344,
+   "mergeBase": "65a6f8403e4ed37cd98171c9ffc04d127a7a489f",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 513,
+    "relation": "head",
+    "head": "65a6f8403e4ed37cd98171c9ffc04d127a7a489f",
+    "merged": true,
+    "mergeSHA": "20c04d447dab944d7aab6cbe8b2887392547554e"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...65a6f8403e4ed37cd98171c9ffc04d127a7a489f",
+  "removed": false
+ },
+ {
+  "branch": "feat/shared-services-core-pilot-20261203",
+  "head": "4c2f76d2aa6437ec5ad7e3b9e083c0196e4b2045",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 284,
+   "mergeBase": "4c2f76d2aa6437ec5ad7e3b9e083c0196e4b2045",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 600,
+    "relation": "head",
+    "head": "4c2f76d2aa6437ec5ad7e3b9e083c0196e4b2045",
+    "merged": true,
+    "mergeSHA": "375800c1808540d9a8ffb05793fb5a3df4f8981f"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...4c2f76d2aa6437ec5ad7e3b9e083c0196e4b2045",
+  "removed": false
+ },
+ {
+  "branch": "feat/social-proof-google-reviews",
+  "head": "d5e03854af2568043cbfbfe4d0d86429991b0c78",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 221,
+   "mergeBase": "d5e03854af2568043cbfbfe4d0d86429991b0c78",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 622,
+    "relation": "head",
+    "head": "d5e03854af2568043cbfbfe4d0d86429991b0c78",
+    "merged": true,
+    "mergeSHA": "9c9de0f9ba736ca74aeed34fec097a0a2fc7b3c7"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...d5e03854af2568043cbfbfe4d0d86429991b0c78",
+  "removed": false
+ },
+ {
+  "branch": "feat/triagem-chat-local",
+  "head": "df7b5e76cb83d89307cb68f9b7c68e6a1d80051a",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 330,
+   "mergeBase": "df7b5e76cb83d89307cb68f9b7c68e6a1d80051a",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 529,
+    "relation": "head",
+    "head": "df7b5e76cb83d89307cb68f9b7c68e6a1d80051a",
+    "merged": true,
+    "mergeSHA": "33de9cb3cdaf9ee508d78b21d701ab0f64dbdb28"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...df7b5e76cb83d89307cb68f9b7c68e6a1d80051a",
+  "removed": false
+ },
+ {
+  "branch": "feat/triagem-chat-tests",
+  "head": "efa7c9ac887d90d95fe8324401047498a4c8ca87",
+  "protected": false,
+  "compare": {
+   "status": "behind",
+   "ahead": 0,
+   "behind": 304,
+   "mergeBase": "efa7c9ac887d90d95fe8324401047498a4c8ca87",
+   "files": 0,
+   "error": null
+  },
+  "category": "integrada e descartável",
+  "reason": "HEAD ancestral e sem PR aberta; candidata apenas, exclusão depende de nova verificação individual de proteção, workflows, dependências e autorização de ação",
+  "openPRs": [],
+  "historicalPRs": [
+   {
+    "number": 570,
+    "relation": "head",
+    "head": "efa7c9ac887d90d95fe8324401047498a4c8ca87",
+    "merged": true,
+    "mergeSHA": "f0a1225780df0a121f50f69a1bfc5013d087b4d6"
+   }
+  ],
+  "substitutionMergeEvidence": [],
+  "evidence": "https://github.com/hrq16000/otecnicodeinformatica_2026/compare/1190e9428da2769c7216ffdc85da513099540493...efa7c9ac887d90d95fe8324401047498a4c8ca87",
+  "removed": false
+ }
+]

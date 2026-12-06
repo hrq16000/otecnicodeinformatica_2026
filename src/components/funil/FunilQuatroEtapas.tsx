@@ -1,6 +1,5 @@
-import { readConsent } from "@/lib/consentStore";
-import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
 import {
   ESTADO_FUNIL4_INICIAL,
   EQUIPAMENTOS_FUNIL,
@@ -19,8 +18,7 @@ import {
   formatarBRL,
 } from "@/lib/deslocamentoConfig";
 import { whatsappLinkComContexto } from "@/lib/waContextLink";
-import { ContextualWhatsAppReview } from "@/components/ContextualWhatsAppReview";
-import { captureUtmsFromUrl } from "@/lib/utmCapture";
+import { trackCTAClick } from "@/lib/analytics";
 
 /**
  * ETAPA 4 — funil inteligente em 4 etapas.
@@ -31,7 +29,7 @@ import { captureUtmsFromUrl } from "@/lib/utmCapture";
  */
 
 const track = (evento: string, extra: Record<string, string> = {}) => {
-  if (typeof window === "undefined" || !window.gtag || readConsent()?.analytics !== true) return;
+  if (typeof window === "undefined" || !window.gtag) return;
   window.gtag("event", "funil4_etapa", {
     event_category: "engagement",
     click_location: evento,
@@ -47,6 +45,10 @@ type Props = {
 };
 
 export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) => {
+  // A rota é lazy: o marcador global pode anteceder a hidratação deste formulário.
+  // Não permitir entradas no HTML estático que ainda não tem handlers React.
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
   const [passo, setPasso] = useState(0);
   const [estado, setEstado] = useState<EstadoFunil4>(ESTADO_FUNIL4_INICIAL);
 
@@ -78,13 +80,11 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
 
   const avancar = () => {
     if (!podeAvancar) return;
-    captureUtmsFromUrl();
     track(`avancar_${PASSOS_FUNIL4[passo].id}`);
     setPasso((p) => Math.min(p + 1, PASSOS_FUNIL4.length - 1));
   };
 
-  const mensagem = `${montarMensagemFunil4(estado, custoTexto)}\nOrigem: /atendimento · CTA: funil4_conversao · Entrada: ${origem}`;
-  const href = whatsappLinkComContexto(mensagem, {
+  const href = whatsappLinkComContexto(montarMensagemFunil4(estado, custoTexto), {
     medium: "funil4",
     servico: estado.sintomaId || "triagem",
     posicao: origem,
@@ -98,6 +98,7 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
     <section
       className={`rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lg)] md:p-8 ${className}`}
       aria-label="Funil de atendimento em quatro etapas"
+      aria-busy={!interactive}
     >
       {/* Progresso */}
       <ol className="flex flex-wrap items-center gap-2" aria-label="Etapas do atendimento">
@@ -140,6 +141,7 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
           <textarea
             id="funil4-descricao"
             rows={3}
+            disabled={!interactive}
             value={estado.descricaoLivre}
             onChange={(e) => set({ descricaoLivre: e.target.value })}
             placeholder="Ex.: liga, mas trava depois de alguns minutos e esquenta muito"
@@ -150,6 +152,7 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
               <li key={s.id}>
                 <button
                   type="button"
+                  disabled={!interactive}
                   onClick={() => set({ sintomaId: s.id, modalidadeId: s.modalidadeSugerida })}
                   aria-pressed={estado.sintomaId === s.id}
                   className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[13px] font-medium transition-colors ${
@@ -281,17 +284,28 @@ export const FunilQuatroEtapas = ({ origem = "funil4", className = "" }: Props) 
             </div>
           )}
 
-          {podeAvancar && (
-            <ContextualWhatsAppReview
-              message={mensagem}
-              location="funil4_conversao"
-              title="Confira sua solicitação"
-              description="Revise a modalidade, os dados e os custos apresentados antes de abrir o WhatsApp."
-              buildHref={() => href}
-              focusOnMount={false}
-              onConfirmed={() => track("conversao", { modalidade: estado.modalidadeId || "indefinida" })}
-            />
-          )}
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-funnel-skip="1"
+            data-cta-location="funil4_conversao"
+            aria-disabled={!podeAvancar}
+            onClick={(e) => {
+              if (!podeAvancar) {
+                e.preventDefault();
+                return;
+              }
+              trackCTAClick("whatsapp", "funil4_conversao");
+              track("conversao", { modalidade: estado.modalidadeId || "indefinida" });
+            }}
+            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 font-heading text-base font-bold text-accent-foreground transition-transform ${
+              podeAvancar ? "" : "pointer-events-none opacity-50"
+            }`}
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            Enviar meu atendimento
+          </a>
         </div>
       )}
 

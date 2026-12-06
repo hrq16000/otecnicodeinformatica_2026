@@ -1,11 +1,16 @@
-import { useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import type {
-  ConfirmedPcContext,
-  FunnelIntent,
-} from "@/components/WhatsAppFunnelOnDemand";
-import type { DiagnosticoIa as Resultado } from "@/lib/diagnosticoIa.functions";
+import {
+  sugerirServico,
+  type DiagnosticoIa as Resultado,
+} from "@/lib/diagnosticoIa.functions";
+
+import { envStr } from "@/lib/config/env";
+import type { HomeChatTriagem } from "./HomeChatTriagem";
+import type { TriagemChatInput } from "@/lib/triagemChat.functions";
 
 const MODALIDADE: Record<Resultado["modalidade"], string> = {
   remoto: "Atendimento remoto",
@@ -13,76 +18,181 @@ const MODALIDADE: Record<Resultado["modalidade"], string> = {
   coleta: "Coleta para bancada",
 };
 
-// Somente equivalências exatas do catálogo. A seleção explícita do visitante
-// confirma o equipamento; modalidade, preço e urgência seguem o motor canônico.
-const SINTOMAS: Partial<Record<Resultado["servico"], string>> = {
-  "computador-lento": "virus-lentidao",
-  "computador-nao-liga": "nao-liga-placa",
-  "remocao-de-virus": "virus-lentidao",
-  formatacao: "windows-sistema",
-  "recuperacao-de-dados": "recuperar-arquivos",
-  "upgrade-ssd-ram": "trocar-componente",
-  "conserto-placa": "nao-liga-placa",
-};
-const LOCAL = "home_diagnostico_ia";
-const CONTEXTO =
-  "Contexto: atendimento solicitado após a triagem inicial da Home.";
-
 export function DiagnosticoIa() {
+  const sugerir = useServerFn(sugerirServico);
   const [descricao, setDescricao] = useState("");
-  const [relato, setRelato] = useState("");
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [res, setRes] = useState<Resultado | null>(null);
-  const [tipo, setTipo] = useState<ConfirmedPcContext["kind"] | "">("");
-  const inFlight = useRef(false);
+  const [descricaoAnalisada, setDescricaoAnalisada] = useState("");
 
-  async function enviar(e: FormEvent) {
+  const interacted = useRef(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const fallbackInput = useRef<HTMLTextAreaElement>(null);
+  const [Chat, setChat] = useState<ComponentType<
+    React.ComponentProps<typeof HomeChatTriagem>
+  > | null>(null);
+  const [fallbackOnly, setFallbackOnly] = useState(false);
+  const [analisar, setAnalisar] = useState<
+    React.ComponentProps<typeof HomeChatTriagem>["analisar"] | null
+  >(null);
+  const restoreFocus = useRef(false);
+
+  useEffect(() => {
+    if (
+      fallbackOnly ||
+      envStr("VITE_HOME_CHAT_ENABLED")?.toLowerCase() === "false"
+    )
+      return;
+    const node = sectionRef.current;
+    if (!node) return;
+    let active = true;
+    let requested = false;
+    async function load() {
+      if (requested) return;
+      requested = true;
+      try {
+        const server = await import("@/lib/triagemChat.functions");
+        if (
+          (await server.triagemChatDisponivel({ data: {} })) !== true ||
+          !active ||
+          interacted.current
+        )
+          return;
+        const { HomeChatTriagem } = await import("./HomeChatTriagem");
+        if (active && !interacted.current) {
+          setAnalisar(
+            () => (data: TriagemChatInput) => server.triagemChat({ data }),
+          );
+          setChat(() => HomeChatTriagem);
+        }
+      } catch {
+        /* offline/capability/chunk failure: retain single-shot */
+      }
+    }
+    if (typeof IntersectionObserver === "undefined") void load();
+    else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            void load();
+          }
+        },
+        { rootMargin: "120px 0px" },
+      );
+      observer.observe(node);
+      return () => {
+        active = false;
+        observer.disconnect();
+      };
+    }
+    return () => {
+      active = false;
+    };
+  }, [fallbackOnly]);
+
+  useEffect(() => {
+    if (fallbackOnly && restoreFocus.current) {
+      restoreFocus.current = false;
+      fallbackInput.current?.focus({ preventScroll: true });
+    }
+  }, [fallbackOnly]);
+
+  function voltarFormulario(text: string) {
+    interacted.current = true;
+    restoreFocus.current = true;
+    setDescricao(text);
+    setFallbackOnly(true);
+    setChat(null);
+    setRes(null);
+  }
+
+  useEffect(() => {
+    let disposed = false;
+    let loading = false;
+    let initialEvent: Event | undefined;
+    let cleanup: (() => void) | undefined;
+    // Do not fetch the triage catalog on the first paint of a new visit.
+    // Bootstrap only for a saved session or an actual completed-chat event.
+    const loadBridge = (event?: Event) => {
+      if (event) initialEvent = event;
+      if (loading) return;
+      loading = true;
+      void import("@/lib/funnel/ai-funnel-bridge.js")
+        .then(({ installAiFunnelBridge }) => {
+          if (disposed) return;
+          window.removeEventListener("chat:triage-completed", loadBridge);
+          cleanup = installAiFunnelBridge((saved, restored) => {
+            if ((restored && interacted.current) || !saved.diagnostic) return;
+            if (restored) {
+              interacted.current = true;
+              setFallbackOnly(true);
+            }
+            setDescricao(saved.description);
+            setDescricaoAnalisada(saved.description);
+            setRes(saved.diagnostic);
+          }, initialEvent);
+          initialEvent = undefined;
+        })
+        .catch(() => {
+          loading = false;
+        });
+    };
+    window.addEventListener("chat:triage-completed", loadBridge);
+    try {
+      if (window.sessionStorage.getItem("triage_data")) loadBridge();
+    } catch {
+      /* current chat remains usable if storage is blocked */
+    }
+    return () => {
+      disposed = true;
+      window.removeEventListener("chat:triage-completed", loadBridge);
+      cleanup?.();
+    };
+  }, []);
+
+  async function enviar(e: React.FormEvent) {
     e.preventDefault();
-    const texto = descricao.trim();
-    if (texto.length < 10 || inFlight.current) return;
-    inFlight.current = true;
-    setRelato(texto);
+    if (descricao.trim().length < 10 || carregando) return;
+    interacted.current = true;
+    setFallbackOnly(true);
     setCarregando(true);
     setErro(null);
     setRes(null);
     try {
-      // A descrição é transmitida somente ao servidor de análise por POST.
-      // Não registrar lead, transcript ou resposta automática neste estágio.
-      const { sugerirServico } = await import("@/lib/diagnosticoIa.functions");
-      setRes(await sugerirServico({ data: { descricao: texto } }));
+      const textoAnalisado = descricao.trim();
+      const r = await sugerir({ data: { descricao: textoAnalisado } });
+      // Persist before displaying Continue; this does not open the modal.
+      await Promise.all([
+        import("@/lib/funnel/chatBridge"),
+        import("@/lib/funnel/ai-funnel-bridge.js"),
+      ])
+        .then(([{ extractDiagnosticChat }, { publishCompletedTriage }]) => {
+          publishCompletedTriage(
+            extractDiagnosticChat(r, textoAnalisado),
+            textoAnalisado,
+            r,
+          );
+        })
+        .catch(() => {});
+      setDescricaoAnalisada(textoAnalisado);
+      setRes(r);
     } catch (err) {
-      const message = err instanceof Error ? err.message : "";
-      // Mensagens conhecidas e estáticas: nunca mostrar payload/stack do gateway.
       setErro(
-        message === "Muitas consultas agora. Tente novamente em instantes." ||
-          message === "A análise automática está indisponível no momento." ||
-          message === "Serviço de IA não configurado."
-          ? message
-          : "Não foi possível analisar agora.",
+        err instanceof Error ? err.message : "Não foi possível analisar agora.",
       );
     } finally {
-      inFlight.current = false;
       setCarregando(false);
     }
   }
 
-  function continuar(e: MouseEvent<HTMLButtonElement>) {
-    const confirmedPc: ConfirmedPcContext | undefined =
-      res && tipo ? { kind: tipo, symptom: SINTOMAS[res.servico] } : undefined;
-    // Nenhum texto livre, transcript, motivo ou extração da IA no evento:
-    // apenas contexto estático e IDs do catálogo explicitamente confirmados.
-    const detail: FunnelIntent = {
-      location: LOCAL,
-      message: CONTEXTO,
-      trigger: e.currentTarget,
-      ...(confirmedPc ? { confirmedPc } : {}),
-    };
-    window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail }));
-  }
-
   return (
-    <section aria-labelledby="diag-ia-titulo" className="py-16">
+    <section
+      ref={sectionRef}
+      aria-labelledby="diag-ia-titulo"
+      className="py-16"
+    >
       <div className="container mx-auto max-w-3xl px-4">
         <h2
           id="diag-ia-titulo"
@@ -91,47 +201,62 @@ export function DiagnosticoIa() {
           Conte o que o computador está fazendo
         </h2>
         <p className="mt-2 text-muted-foreground">
-          A análise automática sugere um serviço. A confirmação vem no
-          diagnóstico técnico.
+          Descreva o sintoma com suas palavras. A análise automática indica o
+          serviço mais provável — a confirmação vem no diagnóstico.
         </p>
-        <div className="mt-6 space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5">
-          <div
-            role="log"
-            aria-label="Conversa de triagem"
-            aria-live="polite"
-            aria-relevant="additions text"
-            className="space-y-3"
-          >
-            <p className="max-w-[95%] rounded-lg bg-muted p-3 text-sm leading-relaxed text-foreground">
-              Olá! Descreva o que está acontecendo com seu computador ou
-              notebook.
-            </p>
-            {relato && (
-              <p className="ml-auto max-w-[90%] whitespace-pre-wrap break-words rounded-lg border border-border bg-background p-3 text-sm text-foreground">
-                <span className="sr-only">Você: </span>
-                {relato}
-              </p>
-            )}
-            {carregando && (
-              <p role="status" className="text-sm text-muted-foreground">
-                Analisando…
-              </p>
-            )}
+        {Chat && analisar && !fallbackOnly ? (
+          <Chat analisar={analisar} onFallback={voltarFormulario} />
+        ) : (
+          <>
+            <form onSubmit={enviar} className="mt-6 space-y-3">
+              <Textarea
+                ref={fallbackInput}
+                onFocus={() => {
+                  interacted.current = true;
+                  setFallbackOnly(true);
+                }}
+                value={descricao}
+                onChange={(e) => {
+                  interacted.current = true;
+                  setDescricao(e.target.value);
+                  if (res) {
+                    setRes(null);
+                    void import("@/lib/funnel/chatBridge")
+                      .then(({ clearChatResult }) => clearChatResult())
+                      .catch(() => {});
+                  }
+                }}
+                disabled={carregando}
+                maxLength={1200}
+                rows={4}
+                placeholder="Ex.: meu notebook liga, mas a tela fica preta e a ventoinha faz barulho alto."
+                aria-label="Descreva o problema"
+              />
+              <Button
+                type="submit"
+                disabled={carregando || descricao.trim().length < 10}
+              >
+                {carregando ? "Analisando…" : "Indicar serviço"}
+              </Button>
+            </form>
             {erro && (
-              <p role="alert" className="text-sm text-destructive">
+              <p role="alert" className="mt-4 text-destructive">
                 {erro}
               </p>
             )}
             {res && (
-              <div className="rounded-lg border border-border bg-background p-4">
+              <div
+                className="mt-6 rounded-lg border border-border bg-card p-5"
+                aria-live="polite"
+              >
                 <p className="text-sm text-muted-foreground">
-                  Diagnóstico preliminar
+                  Serviço mais adequado
                 </p>
                 <p className="text-xl font-semibold text-foreground">
                   {res.nome}
                 </p>
-                <p className="mt-2 break-words text-foreground">{res.motivo}</p>
-                <p className="mt-3 break-words text-sm text-muted-foreground">
+                <p className="mt-2 text-foreground">{res.motivo}</p>
+                <p className="mt-3 text-sm text-muted-foreground">
                   <strong className="text-foreground">
                     Antes de tudo, verifique:
                   </strong>{" "}
@@ -150,103 +275,47 @@ export function DiagnosticoIa() {
                     }[res.urgencia]
                   }
                 </p>
-                <Button asChild variant="outline" className="mt-4">
-                  <a href={res.href}>Ver o serviço</a>
-                </Button>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    data-cta-location="home_diagnostico_ia"
+                    data-wa-funnel="required"
+                    data-wa-source="whatsapp_cta"
+                    data-wa-message="Continuar com o diagnóstico preliminar da Home."
+                    onClick={async () => {
+                      try {
+                        const [{ extractDiagnosticChat }, { continueTriage }] =
+                          await Promise.all([
+                            import("@/lib/funnel/chatBridge"),
+                            import("@/lib/funnel/ai-funnel-bridge.js"),
+                          ]);
+                        if (
+                          !continueTriage(
+                            extractDiagnosticChat(res, descricaoAnalisada),
+                            descricaoAnalisada,
+                          )
+                        ) {
+                          setErro(
+                            "Não foi possível recuperar a triagem. Tente novamente.",
+                          );
+                        }
+                      } catch {
+                        setErro(
+                          "Não foi possível abrir a triagem. Tente continuar novamente.",
+                        );
+                      }
+                    }}
+                  >
+                    Continuar para agendamento
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link to={res.href as "/"}>Ver o serviço</Link>
+                  </Button>
+                </div>
               </div>
             )}
-          </div>
-          {res && (
-            <div className="space-y-2">
-              <label
-                htmlFor="diag-ia-equipamento"
-                className="block text-sm font-medium text-foreground"
-              >
-                Confirme o equipamento (opcional)
-              </label>
-              <select
-                id="diag-ia-equipamento"
-                value={tipo}
-                onChange={(e) =>
-                  setTipo(
-                    e.target.value === "desktop" ||
-                      e.target.value === "notebook"
-                      ? e.target.value
-                      : "",
-                  )
-                }
-                className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <option value="">Confirmar no atendimento</option>
-                <option value="desktop">Computador desktop</option>
-                <option value="notebook">Notebook</option>
-              </select>
-              <p className="text-sm text-muted-foreground">
-                Modalidade e valor serão confirmados pelo funil de atendimento,
-                conforme suas respostas.
-              </p>
-            </div>
-          )}
-          {(res || erro) && (
-            <Button
-              type="button"
-              onClick={continuar}
-              data-wa-funnel="required"
-              data-wa-message={CONTEXTO}
-              data-cta-location={LOCAL}
-              className="min-h-11 w-full whitespace-normal sm:w-auto"
-            >
-              {res
-                ? "Continuar com este diagnóstico"
-                : "Continuar com a triagem manual"}
-            </Button>
-          )}
-          <form onSubmit={enviar} className="space-y-3">
-            <label
-              htmlFor="diag-ia-descricao"
-              className="block text-sm font-medium text-foreground"
-            >
-              Descreva o problema
-            </label>
-            <Textarea
-              id="diag-ia-descricao"
-              value={descricao}
-              onChange={(e) => setDescricao(e.target.value)}
-              maxLength={1200}
-              rows={4}
-              placeholder="Ex.: meu notebook liga, mas a tela fica preta e a ventoinha faz barulho alto."
-              aria-describedby="diag-ia-privacidade"
-            />
-            <p
-              id="diag-ia-privacidade"
-              className="text-sm text-muted-foreground"
-            >
-              A descrição é enviada para análise automática. Não informe senhas
-              nem dados pessoais. Nesta etapa, não é registrada uma solicitação
-              de atendimento.{" "}
-              <a href="/politica-de-privacidade" className="underline">
-                Política de privacidade
-              </a>
-              .
-            </p>
-            <Button
-              type="submit"
-              disabled={carregando || descricao.trim().length < 10}
-              className="min-h-11"
-            >
-              {carregando ? "Analisando…" : "Indicar serviço"}
-            </Button>
-          </form>
-          <noscript>
-            <p className="text-sm text-foreground">
-              A análise automática requer JavaScript.{" "}
-              <a className="underline" href="/diagnostico-60s">
-                Veja a triagem guiada
-              </a>
-              .
-            </p>
-          </noscript>
-        </div>
+          </>
+        )}
       </div>
     </section>
   );

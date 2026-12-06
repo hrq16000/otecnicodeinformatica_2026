@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { LOCALIDADES } from "@/lib/bairrosSelect";
 import { catalogLocalidadeContext, rankLocalidades } from "@/lib/localidade-filter";
 import { cepToLocalidade, formatCep, isValidCep, lookupCep } from "@/lib/cepLookup";
-import { setGeoFromUser } from "@/lib/geoContext";
+import { parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
 
 interface Props {
   id: string;
@@ -35,6 +35,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
     const searchRef = useRef<HTMLInputElement>(null);
     const resultsRef = useRef<HTMLUListElement>(null);
     const suggestions = manual ? rankLocalidades(LOCALIDADES, manualQuery) : [];
+    const cepRequest = useRef(0);
     const [cep, setCep] = useState("");
     const [cepStatus, setCepStatus] = useState<"idle" | "loading" | "ok" | "erro">("idle");
 
@@ -42,12 +43,16 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
       if (manual) searchRef.current?.focus();
     }, [manual]);
 
+    useEffect(() => () => { cepRequest.current++; }, []);
+
     const closeManual = () => {
       setManual(false);
       triggerRef.current?.focus();
     };
 
     const selectLocalidade = (option: string) => {
+      cepRequest.current++;
+      setCepStatus("idle");
       onChange(option);
       const context = catalogLocalidadeContext(LOCALIDADES, option);
       if (context) setGeoFromUser(context);
@@ -58,6 +63,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
       Array.from(resultsRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
 
     const handleCep = async (raw: string) => {
+      const request = ++cepRequest.current;
       const next = formatCep(raw);
       setCep(next);
       if (!isValidCep(next)) {
@@ -66,12 +72,14 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
       }
       setCepStatus("loading");
       const found = await lookupCep(next);
+      if (request !== cepRequest.current) return;
       if (!found) {
         setCepStatus("erro");
         return;
       }
       setCepStatus("ok");
       onChange(cepToLocalidade(found));
+      setGeoFromUser({ city: found.city, neighborhood: found.neighborhood, region: found.region, source: "cep" });
     };
 
     return (
@@ -84,7 +92,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
           inputMode="text"
           autoComplete="address-level3"
           enterKeyHint="next"
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => { cepRequest.current++; setCepStatus("idle"); onChange(e.target.value); }}
           onBlur={(e) => {
             const v = e.target.value.trim();
             if (!v) return;
@@ -93,14 +101,10 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
               setGeoFromUser(context);
               return;
             }
-            const [primeiro, segundo] = v.split(",").map((p) => p.trim());
-            // Persiste a escolha do visitante: vale mais do que qualquer
-            // inferência automática e alimenta a mensagem do WhatsApp.
-            setGeoFromUser(
-              segundo
-                ? { city: segundo, neighborhood: primeiro }
-                : { city: primeiro },
-            );
+            const parsed = parseExplicitLocality(v).locality;
+            if (parsed) setGeoFromUser({ city: parsed.city, region: parsed.uf, neighborhood: parsed.neighborhood });
+            // Arbitrary manual text is preserved for review, never promoted to geocontext.
+
           }}
           placeholder={placeholder ?? "Ex.: Batel, Curitiba"}
           aria-describedby={ariaDescribedBy}

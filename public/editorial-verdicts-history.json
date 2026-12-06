@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-02T04:20:05.939Z",
+  "geradoEm": "2026-12-05T16:19:12.620Z",
   "historico": [
     {
       "geradoEm": "2026-08-31T17:57:03.969Z",
@@ -397,6 +397,22 @@
     },
     {
       "geradoEm": "2026-12-02T04:20:05.939Z",
+      "contagem": {
+        "UNKNOWN": 71
+      },
+      "total": 71,
+      "consolidada": false
+    },
+    {
+      "geradoEm": "2026-12-04T15:52:38.716Z",
+      "contagem": {
+        "UNKNOWN": 71
+      },
+      "total": 71,
+      "consolidada": false
+    },
+    {
+      "geradoEm": "2026-12-05T16:19:12.620Z",
       "contagem": {
         "UNKNOWN": 71
       },

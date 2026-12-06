@@ -32,7 +32,8 @@ import { servicoCuritibaPorPath } from "./lib/servico-curitiba.mjs";
 // aprovada (fail-closed: artigo noindex nunca aparece aqui).
 const EDITORIAL_LABELS = {
   "quando-trocar-hd-por-ssd": "Quando vale trocar o HD por SSD",
-  "como-saber-se-pc-tem-virus-malware": "Como saber se o PC tem vírus ou malware",
+  "como-saber-se-pc-tem-virus-malware":
+    "Como saber se o PC tem vírus ou malware",
   "backup-como-proteger-seus-arquivos": "Backup: como proteger seus arquivos",
   "como-melhorar-sinal-wifi-em-casa": "Como melhorar o sinal de Wi-Fi em casa",
   "notebook-superaquecendo-o-que-fazer": "Notebook superaquecendo: o que fazer",
@@ -60,7 +61,10 @@ function editorialInboundHtml(path) {
   const itens = EDITORIAL_INBOUND[path] ?? [];
   if (itens.length === 0) return "";
   const li = itens
-    .map((i) => `<li><a href="/blog/${i.slug}" style="color:#7fd4ec">${esc(i.label)}</a></li>`)
+    .map(
+      (i) =>
+        `<li><a href="/blog/${i.slug}" style="color:#7fd4ec">${esc(i.label)}</a></li>`,
+    )
     .join("");
   return `<h2 style="font-size:1.1rem;margin:24px 0 8px">Conteúdo relacionado</h2><ul style="line-height:1.9;padding-left:20px">${li}</ul>`;
 }
@@ -71,16 +75,34 @@ function editorialInboundHtml(path) {
 // semanticamente ligadas. Nada de link em todo o site.
 const CLUSTER_8F_INBOUND = {
   "/": [
-    { href: "/blog/quanto-custa-formatar-um-computador", label: "Quanto custa formatar um computador" },
-    { href: "/blog/como-formatar-pc-sem-perder-arquivos", label: "Como formatar o PC sem perder arquivos" },
+    {
+      href: "/blog/quanto-custa-formatar-um-computador",
+      label: "Quanto custa formatar um computador",
+    },
+    {
+      href: "/blog/como-formatar-pc-sem-perder-arquivos",
+      label: "Como formatar o PC sem perder arquivos",
+    },
   ],
   "/servicos/formatacao": [
-    { href: "/blog/quanto-custa-formatar-um-computador", label: "O que entra no valor de uma formatação" },
-    { href: "/blog/como-formatar-pc-sem-perder-arquivos", label: "Veja quando a formatação realmente faz sentido" },
+    {
+      href: "/blog/quanto-custa-formatar-um-computador",
+      label: "O que entra no valor de uma formatação",
+    },
+    {
+      href: "/blog/como-formatar-pc-sem-perder-arquivos",
+      label: "Veja quando a formatação realmente faz sentido",
+    },
   ],
   "/problemas/computador-lento": [
-    { href: "/blog/como-formatar-pc-sem-perder-arquivos", label: "Como formatar o PC sem perder arquivos" },
-    { href: "/blog/quanto-custa-formatar-um-computador", label: "Quanto custa formatar um computador" },
+    {
+      href: "/blog/como-formatar-pc-sem-perder-arquivos",
+      label: "Como formatar o PC sem perder arquivos",
+    },
+    {
+      href: "/blog/quanto-custa-formatar-um-computador",
+      label: "Quanto custa formatar um computador",
+    },
   ],
 };
 
@@ -88,7 +110,10 @@ function cluster8fInboundHtml(path) {
   const itens = CLUSTER_8F_INBOUND[path] ?? [];
   if (itens.length === 0) return "";
   const li = itens
-    .map((i) => `<li><a href="${i.href}" style="color:#7fd4ec">${esc(i.label)}</a></li>`)
+    .map(
+      (i) =>
+        `<li><a href="${i.href}" style="color:#7fd4ec">${esc(i.label)}</a></li>`,
+    )
     .join("");
   return `<h2 style="font-size:1.1rem;margin:24px 0 8px">Formatação: entenda antes de decidir</h2><ul style="line-height:1.9;padding-left:20px">${li}</ul>`;
 }
@@ -110,7 +135,7 @@ export const SITE_CONFIG = {
   primaryCity: "Curitiba",
   region: "PR",
   country: "BR",
-  businessType: ["LocalBusiness", "ProfessionalService", "ComputerRepairService"],
+  businessType: ["LocalBusiness"],
   serviceArea: [
     "Curitiba",
     "São José dos Pinhais",
@@ -124,7 +149,6 @@ export const SITE_CONFIG = {
 
 // Horários vêm de site-env.mjs (VITE_BUSINESS_HOURS) — fonte única
 // compartilhada com src/lib/config/contact.ts.
-
 
 const NAP = {
   name: SITE_CONFIG.brandName,
@@ -179,6 +203,8 @@ const SHORT_LABEL = {
   "/atendimento-remoto": "Atendimento remoto",
   "/coleta-e-entrega": "Coleta e entrega",
   "/diagnostico-tecnico": "Diagnóstico técnico",
+  "/diagnostico-360": "OTI Diagnóstico 360°",
+  "/ferramentas": "Ferramentas e checklists",
   "/equipamentos-atendidos": "Equipamentos atendidos",
   "/areas-atendidas": "Áreas atendidas",
   "/quando-nao-compensa": "Quando não compensa reparar",
@@ -208,19 +234,31 @@ export function familyOf(path) {
   if (path === "/empresa-de-ti-curitiba") return "empresa";
   if (path === "/sobre") return "sobre";
   if (path === "/contato") return "contato";
-  if (["/atendimento-domicilio", "/atendimento-remoto", "/coleta-e-entrega", "/diagnostico-tecnico"].includes(path))
+  if (
+    [
+      "/atendimento-domicilio",
+      "/atendimento-remoto",
+      "/coleta-e-entrega",
+      "/diagnostico-tecnico",
+    ].includes(path)
+  )
     return "modalidade";
   return "institucional";
 }
 
-
-const SERVICOS = CURATED_ROUTES.filter((r) => r.path.startsWith("/servicos/")).map((r) => r.path);
+const SERVICOS = CURATED_ROUTES.filter((r) =>
+  r.path.startsWith("/servicos/"),
+).map((r) => r.path);
 const SERVICO_BAIRRO_PATHS = CURATED_ROUTES.filter((r) =>
   /^\/servicos\/[^/]+\/[^/]+$/.test(r.path),
 ).map((r) => r.path);
-const BAIRROS = CURATED_ROUTES.filter((r) => r.path.startsWith("/bairros/")).map((r) => r.path);
+const BAIRROS = CURATED_ROUTES.filter((r) =>
+  r.path.startsWith("/bairros/"),
+).map((r) => r.path);
 const CIDADES = CURATED_ROUTES.filter(
-  (r) => r.path.startsWith("/tecnico-informatica-") && r.path !== "/tecnico-informatica-curitiba",
+  (r) =>
+    r.path.startsWith("/tecnico-informatica-") &&
+    r.path !== "/tecnico-informatica-curitiba",
 ).map((r) => r.path);
 
 /** Rotação determinística de irmãos (evita blocos de links idênticos). */
@@ -248,7 +286,9 @@ const PROBLEMA_CRUMB_LABEL = {
 
 /** Cidade-pai do bairro (política local). Sem fallback herdado. */
 export function cidadePaiDoBairro(path) {
-  const slug = path.startsWith("/bairros/") ? path.replace("/bairros/", "") : "";
+  const slug = path.startsWith("/bairros/")
+    ? path.replace("/bairros/", "")
+    : "";
   const b = BAIRROS_ANCORA_META.find((x) => x.slug === slug);
   return b ? { path: b.parent, nome: b.cidade } : null;
 }
@@ -257,13 +297,16 @@ export function breadcrumbFor(path) {
   const fam = familyOf(path);
   const crumbs = [{ path: "/", name: "Início" }];
   if (fam === "home") return crumbs;
-  if (fam === "servico" || fam === "servico-bairro") crumbs.push({ path: "/servicos", name: "Serviços" });
+  if (fam === "servico" || fam === "servico-bairro")
+    crumbs.push({ path: "/servicos", name: "Serviços" });
   if (fam === "servico-bairro") {
     const parent = `/servicos/${path.split("/")[2]}`;
-    if (BY_PATH.has(parent)) crumbs.push({ path: parent, name: labelFor(parent) });
+    if (BY_PATH.has(parent))
+      crumbs.push({ path: parent, name: labelFor(parent) });
   }
   // "Problemas" é o hub do cluster de sintomas (/problemas) — nível navegável com URL própria.
-  if (fam === "problema") crumbs.push({ path: "/problemas", name: "Problemas" });
+  if (fam === "problema")
+    crumbs.push({ path: "/problemas", name: "Problemas" });
   if (fam === "bairro" || fam === "cidade") {
     // RODADA 5E: a trilha do bairro passa por Áreas atendidas e pela CIDADE-PAI
     // declarada na política — nunca por Curitiba fixa.
@@ -272,9 +315,14 @@ export function breadcrumbFor(path) {
     crumbs.push(
       pai
         ? { path: pai.path, name: `Técnico de Informática em ${pai.nome}` }
-        : { path: "/tecnico-informatica-curitiba", name: "Técnico de Informática em Curitiba" },
+        : {
+            path: "/tecnico-informatica-curitiba",
+            name: "Técnico de Informática em Curitiba",
+          },
     );
   }
+  if (path === "/diagnostico-360")
+    crumbs.push({ path: "/ferramentas", name: "Ferramentas e checklists" });
   crumbs.push({ path, name: PROBLEMA_CRUMB_LABEL[path] ?? labelFor(path) });
   return crumbs;
 }
@@ -439,6 +487,27 @@ const SERVICO_LINKS = {
 
 /** Saídas obrigatórias das modalidades e hubs institucionais (onda 3E). */
 const PAGE_LINKS = {
+  "/diagnostico-360": [
+    "/ferramentas",
+    "/diagnostico-tecnico",
+    "/problemas/computador-lento",
+    "/glossario/smart",
+    "/seguranca-dos-dados",
+    "/servicos/upgrade-ssd-ram",
+  ],
+  "/diagnostico-tecnico": [
+    "/servicos",
+    "/como-funciona",
+    "/precos-e-politicas",
+    "/tecnico-informatica-curitiba",
+    "/diagnostico-360",
+  ],
+  "/ferramentas": [
+    "/guia-tecnico-informatica",
+    "/problemas",
+    "/glossario",
+    "/diagnostico-360",
+  ],
   "/atendimento-remoto": [
     "/servicos/suporte-home-office",
     "/servicos/suporte-tecnico-empresarial",
@@ -493,13 +562,21 @@ const PAGE_LINKS = {
 
 export function linksFor(path) {
   if (PAGE_LINKS[path]) {
-    return [...new Set(PAGE_LINKS[path].filter((p) => p !== path && BY_PATH.has(p)))];
+    return [
+      ...new Set(PAGE_LINKS[path].filter((p) => p !== path && BY_PATH.has(p))),
+    ];
   }
   const fam = familyOf(path);
   let out = [];
   switch (fam) {
     case "home":
-      out = ["/servicos", "/tecnico-informatica-curitiba", "/como-funciona", "/precos-e-politicas", "/contato"];
+      out = [
+        "/servicos",
+        "/tecnico-informatica-curitiba",
+        "/como-funciona",
+        "/precos-e-politicas",
+        "/contato",
+      ];
       break;
     case "hub-servicos":
       out = [
@@ -533,7 +610,12 @@ export function linksFor(path) {
       ];
       break;
     case "servico":
-      out = SERVICO_LINKS[path] ?? ["/servicos", ...siblings(SERVICOS, path, 3), "/precos-e-politicas", "/contato"];
+      out = SERVICO_LINKS[path] ?? [
+        "/servicos",
+        ...siblings(SERVICOS, path, 3),
+        "/precos-e-politicas",
+        "/contato",
+      ];
       break;
     case "bairro": {
       const pai = cidadePaiDoBairro(path);
@@ -547,7 +629,12 @@ export function linksFor(path) {
       break;
     }
     case "cidade":
-      out = ["/tecnico-informatica-curitiba", ...siblings(CIDADES, path, 2), "/servicos", "/coleta-e-entrega"];
+      out = [
+        "/tecnico-informatica-curitiba",
+        ...siblings(CIDADES, path, 2),
+        "/servicos",
+        "/coleta-e-entrega",
+      ];
       break;
     case "cidade-mae":
       // A página-mãe distribui autoridade para bairros-âncora E cidades da RMC.
@@ -573,19 +660,34 @@ export function linksFor(path) {
       out = ["/como-funciona", "/precos-e-politicas", "/servicos", "/contato"];
       break;
     case "contato":
-      out = ["/servicos", "/como-funciona", "/precos-e-politicas", "/atendimento-domicilio"];
+      out = [
+        "/servicos",
+        "/como-funciona",
+        "/precos-e-politicas",
+        "/atendimento-domicilio",
+      ];
       break;
     case "modalidade":
-      out = ["/servicos", "/como-funciona", "/precos-e-politicas", "/tecnico-informatica-curitiba"];
+      out = [
+        "/servicos",
+        "/como-funciona",
+        "/precos-e-politicas",
+        "/tecnico-informatica-curitiba",
+      ];
       break;
     default:
       out = ["/servicos", "/como-funciona", "/faq", "/contato"];
   }
-  return [...new Set(out.filter((p) => p !== path && BY_PATH.has(p)))].slice(0, PROBLEMA_LINKS[path]?.length ?? SERVICO_LINKS[path]?.length ?? 6);
+  return [...new Set(out.filter((p) => p !== path && BY_PATH.has(p)))].slice(
+    0,
+    PROBLEMA_LINKS[path]?.length ?? SERVICO_LINKS[path]?.length ?? 6,
+  );
 }
 
 // Sem número configurado o CTA estático aponta para a rota de indisponibilidade.
-const WA_BASE = SITE_CONFIG.whatsappNumber ? `https://wa.me/${SITE_CONFIG.whatsappNumber}` : "/funil-indisponivel";
+const WA_BASE = SITE_CONFIG.whatsappNumber
+  ? `https://wa.me/${SITE_CONFIG.whatsappNumber}`
+  : "/funil-indisponivel";
 
 function waLink(route) {
   const msg = `Olá! Vim da página ${route.path} do site O Técnico de Informática e preciso de atendimento.`;
@@ -605,7 +707,10 @@ function visual3qHtml(path) {
     .map((r) => `<li><strong>${esc(r.label)}:</strong> ${esc(r.value)}</li>`)
     .join("");
   const toc = v.toc
-    .map((t) => `<li><a href="#${t.id}" style="color:#7fd4ec">${esc(t.label)}</a></li>`)
+    .map(
+      (t) =>
+        `<li><a href="#${t.id}" style="color:#7fd4ec">${esc(t.label)}</a></li>`,
+    )
     .join("");
   const caixas = v.caixas
     .slice(0, 3)
@@ -615,7 +720,9 @@ function visual3qHtml(path) {
         `<ul style="line-height:1.7;padding-left:20px;font-size:.93rem;opacity:.94">` +
         c.itens.map((i) => `<li>${esc(i)}</li>`).join("") +
         `</ul>` +
-        (c.nota ? `<p style="margin:0 0 10px;font-size:.93rem">${esc(c.nota)}</p>` : ""),
+        (c.nota
+          ? `<p style="margin:0 0 10px;font-size:.93rem">${esc(c.nota)}</p>`
+          : ""),
     )
     .join("");
   return (
@@ -627,7 +734,6 @@ function visual3qHtml(path) {
     caixas
   );
 }
-
 
 /**
  * RODADA 3S — blocos empresariais servidos já no HTML inicial das duas
@@ -645,30 +751,46 @@ const VISUAL_3S_STATIC = {
       ["faq", "Perguntas frequentes"],
     ],
     secoes: [
-      ["pilares", "Pilares do atendimento empresarial", [
-        "Computadores e usuários — lentidão, falhas, configurações e suporte ao usuário.",
-        "Redes e conectividade — Wi-Fi, cabeamento, impressoras em rede e compartilhamento.",
-        "Prevenção e continuidade — manutenção preventiva, backup e organização do ambiente.",
-        "Atendimento remoto e presencial — modalidade definida na triagem, conforme a demanda.",
-      ]],
-      ["contextos", "Contextos atendidos", [
-        "Escritórios com prazos e arquivos sensíveis.",
-        "Recepções e postos de atendimento.",
-        "Operações com períodos de maior demanda.",
-        "Profissionais que usam arquivos e programas exigentes.",
-        "Avaliamos o contexto operacional, não uma especialização setorial.",
-      ]],
-      ["registrar", "O que registrar antes de pedir suporte", [
-        "Equipamento, usuário afetado e horário do início do problema.",
-        "Mensagem de erro, programa envolvido e alteração recente.",
-        "Impacto na operação e quantas pessoas estão paradas.",
-        "Se existe backup recente e quem autoriza alterações.",
-        "Senhas e códigos de autenticação não devem ser enviados por mensagem.",
-      ]],
-      ["mapa-servicos", "Mapa dos serviços empresariais", [
-        "Suporte técnico empresarial, manutenção preventiva e backup para empresas.",
-        "Redes e Wi-Fi, atendimento remoto, montagem de workstation e segurança dos dados.",
-      ]],
+      [
+        "pilares",
+        "Pilares do atendimento empresarial",
+        [
+          "Computadores e usuários — lentidão, falhas, configurações e suporte ao usuário.",
+          "Redes e conectividade — Wi-Fi, cabeamento, impressoras em rede e compartilhamento.",
+          "Prevenção e continuidade — manutenção preventiva, backup e organização do ambiente.",
+          "Atendimento remoto e presencial — modalidade definida na triagem, conforme a demanda.",
+        ],
+      ],
+      [
+        "contextos",
+        "Contextos atendidos",
+        [
+          "Escritórios com prazos e arquivos sensíveis.",
+          "Recepções e postos de atendimento.",
+          "Operações com períodos de maior demanda.",
+          "Profissionais que usam arquivos e programas exigentes.",
+          "Avaliamos o contexto operacional, não uma especialização setorial.",
+        ],
+      ],
+      [
+        "registrar",
+        "O que registrar antes de pedir suporte",
+        [
+          "Equipamento, usuário afetado e horário do início do problema.",
+          "Mensagem de erro, programa envolvido e alteração recente.",
+          "Impacto na operação e quantas pessoas estão paradas.",
+          "Se existe backup recente e quem autoriza alterações.",
+          "Senhas e códigos de autenticação não devem ser enviados por mensagem.",
+        ],
+      ],
+      [
+        "mapa-servicos",
+        "Mapa dos serviços empresariais",
+        [
+          "Suporte técnico empresarial, manutenção preventiva e backup para empresas.",
+          "Redes e Wi-Fi, atendimento remoto, montagem de workstation e segurança dos dados.",
+        ],
+      ],
     ],
   },
   "/servicos/suporte-tecnico-empresarial": {
@@ -681,32 +803,52 @@ const VISUAL_3S_STATIC = {
       ["faq", "Perguntas frequentes"],
     ],
     secoes: [
-      ["escopo-empresarial", "Escopo do suporte empresarial", [
-        "Computadores e usuários.",
-        "Remoto e presencial.",
-        "Avulso ou recorrente.",
-        "Escopo autorizado antes da execução.",
-      ]],
-      ["fluxo-empresarial", "Como corre um chamado empresarial", [
-        "Solicitação, triagem e levantamento do impacto e dos equipamentos afetados.",
-        "Definição da modalidade, diagnóstico e autorização do escopo e do valor.",
-        "Execução, registro do que foi feito e orientação sobre o próximo passo.",
-        "As etapas não acontecem necessariamente em uma única visita.",
-      ]],
-      ["modalidades", "Atendimento avulso ou recorrente", [
-        "Avulso: demanda pontual, escopo por chamado, prioridade conforme agenda.",
-        "Recorrente: necessidades frequentes, levantamento inicial, histórico e preventiva no escopo.",
-        "O atendimento recorrente não significa suporte ilimitado: frequência, prioridade, modalidades e responsabilidades precisam ser definidas no escopo contratado.",
-      ]],
-      ["impacto", "Impacto e prioridade", [
-        "Descreva se o problema afeta um usuário, vários usuários, a rede, a impressão ou o acesso a sistema externo.",
-        "O impacto informado ajuda na triagem, mas prazo e prioridade dependem de disponibilidade, escopo e eventual contratação específica.",
-      ]],
-      ["terceiros", "Limites e sistemas de terceiros", [
-        "Podemos verificar: computador, rede, acesso local, configuração, mensagem de erro e permissões disponíveis.",
-        "Pode depender do fornecedor: erro interno do sistema, licença, servidor externo, conta, autenticação e integração.",
-        "Não realizamos sem autorização: alteração de política, redefinição de credencial ou acesso administrativo indevido.",
-      ]],
+      [
+        "escopo-empresarial",
+        "Escopo do suporte empresarial",
+        [
+          "Computadores e usuários.",
+          "Remoto e presencial.",
+          "Avulso ou recorrente.",
+          "Escopo autorizado antes da execução.",
+        ],
+      ],
+      [
+        "fluxo-empresarial",
+        "Como corre um chamado empresarial",
+        [
+          "Solicitação, triagem e levantamento do impacto e dos equipamentos afetados.",
+          "Definição da modalidade, diagnóstico e autorização do escopo e do valor.",
+          "Execução, registro do que foi feito e orientação sobre o próximo passo.",
+          "As etapas não acontecem necessariamente em uma única visita.",
+        ],
+      ],
+      [
+        "modalidades",
+        "Atendimento avulso ou recorrente",
+        [
+          "Avulso: demanda pontual, escopo por chamado, prioridade conforme agenda.",
+          "Recorrente: necessidades frequentes, levantamento inicial, histórico e preventiva no escopo.",
+          "O atendimento recorrente não significa suporte ilimitado: frequência, prioridade, modalidades e responsabilidades precisam ser definidas no escopo contratado.",
+        ],
+      ],
+      [
+        "impacto",
+        "Impacto e prioridade",
+        [
+          "Descreva se o problema afeta um usuário, vários usuários, a rede, a impressão ou o acesso a sistema externo.",
+          "O impacto informado ajuda na triagem, mas prazo e prioridade dependem de disponibilidade, escopo e eventual contratação específica.",
+        ],
+      ],
+      [
+        "terceiros",
+        "Limites e sistemas de terceiros",
+        [
+          "Podemos verificar: computador, rede, acesso local, configuração, mensagem de erro e permissões disponíveis.",
+          "Pode depender do fornecedor: erro interno do sistema, licença, servidor externo, conta, autenticação e integração.",
+          "Não realizamos sem autorização: alteração de política, redefinição de credencial ou acesso administrativo indevido.",
+        ],
+      ],
     ],
   },
 };
@@ -717,18 +859,26 @@ const VISUAL_3S_STATIC = {
  */
 const VISUAL_3T_STATIC = {
   "/servicos/manutencao-preventiva-empresas": [
-    ["contexto-empresarial", "Contexto do atendimento empresarial", [
-      "O que a rotina cobre: revisão periódica de estações, limpeza interna, checagem de armazenamento, atualizações e verificação das rotinas de backup já existentes.",
-      "Como o escopo é fechado: levantamos os equipamentos em uso e definimos com a empresa o que entra na rotina e com que periodicidade. Nada é executado sem aprovação.",
-      "O que fica fora: preventiva não substitui reparo de falha em curso nem manutenção de sistemas de terceiros (ERP, contábil, e-mail corporativo), que seguem com o fornecedor.",
-    ]],
+    [
+      "contexto-empresarial",
+      "Contexto do atendimento empresarial",
+      [
+        "O que a rotina cobre: revisão periódica de estações, limpeza interna, checagem de armazenamento, atualizações e verificação das rotinas de backup já existentes.",
+        "Como o escopo é fechado: levantamos os equipamentos em uso e definimos com a empresa o que entra na rotina e com que periodicidade. Nada é executado sem aprovação.",
+        "O que fica fora: preventiva não substitui reparo de falha em curso nem manutenção de sistemas de terceiros (ERP, contábil, e-mail corporativo), que seguem com o fornecedor.",
+      ],
+    ],
   ],
   "/servicos/backup-para-empresas": [
-    ["contexto-empresarial", "Contexto do atendimento empresarial", [
-      "O que entra no escopo: mapeamento do que precisa ser copiado, definição de destino das cópias, agendamento das rotinas e teste de restauração dos arquivos combinados.",
-      "Acessos e credenciais: trabalhamos com o acesso mínimo necessário, autorizado por quem responde pela empresa. Credenciais permanecem sob controle do cliente.",
-      "Limites de sistemas de terceiros: backup interno de plataformas mantidas por fornecedores (ERP, CRM, e-mail em nuvem) depende do recurso do próprio fornecedor. Registramos por escrito o que não é possível copiar.",
-    ]],
+    [
+      "contexto-empresarial",
+      "Contexto do atendimento empresarial",
+      [
+        "O que entra no escopo: mapeamento do que precisa ser copiado, definição de destino das cópias, agendamento das rotinas e teste de restauração dos arquivos combinados.",
+        "Acessos e credenciais: trabalhamos com o acesso mínimo necessário, autorizado por quem responde pela empresa. Credenciais permanecem sob controle do cliente.",
+        "Limites de sistemas de terceiros: backup interno de plataformas mantidas por fornecedores (ERP, CRM, e-mail em nuvem) depende do recurso do próprio fornecedor. Registramos por escrito o que não é possível copiar.",
+      ],
+    ],
   ],
 };
 
@@ -759,26 +909,56 @@ function blocos3tHtml(path) {
     `<p style="margin:18px 0 6px"><strong>Nesta página</strong></p>` +
     `<ul style="line-height:1.8;padding-left:20px;font-size:.95rem">` +
     cfg.tocExtra
-      .map((t) => `<li><a href="#${t.id}" style="color:#7fd4ec">${esc(t.label)}</a></li>`)
+      .map(
+        (t) =>
+          `<li><a href="#${t.id}" style="color:#7fd4ec">${esc(t.label)}</a></li>`,
+      )
       .join("") +
     `</ul>`;
   const secoes = cfg.secoes
     .map((sec) => {
       const head = `<h2 id="${sec.id}" style="font-size:1.1rem;margin:24px 0 8px">${esc(sec.titulo)}</h2>`;
       let corpo = "";
-      if (sec.intro) corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.intro)}</p>`;
-      if (sec.destaque) corpo += `<p style="margin:0 0 10px;font-size:.95rem"><strong>${esc(sec.destaque)}</strong></p>`;
-      if (sec.cards) corpo += ul(sec.cards.map((c) => `${c.titulo}: ${c.texto ?? (c.itens || []).join("; ")}`));
+      if (sec.intro)
+        corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.intro)}</p>`;
+      if (sec.destaque)
+        corpo += `<p style="margin:0 0 10px;font-size:.95rem"><strong>${esc(sec.destaque)}</strong></p>`;
+      if (sec.cards)
+        corpo += ul(
+          sec.cards.map(
+            (c) => `${c.titulo}: ${c.texto ?? (c.itens || []).join("; ")}`,
+          ),
+        );
       if (sec.passos) corpo += ul(sec.passos);
       if (sec.linhas) corpo += ul(sec.linhas.map((l) => l.join(" — ")));
-      if (sec.listas) corpo += sec.listas.map((l) => `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(l.titulo)}</h3>` + ul(l.itens)).join("");
-      if (sec.kind === "duas-colunas") corpo += sec.colunas.map((c) => `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(c.titulo)}</h3>` + ul(c.itens)).join("");
-      if (sec.nota) corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.nota)}</p>`;
+      if (sec.listas)
+        corpo += sec.listas
+          .map(
+            (l) =>
+              `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(l.titulo)}</h3>` +
+              ul(l.itens),
+          )
+          .join("");
+      if (sec.kind === "duas-colunas")
+        corpo += sec.colunas
+          .map(
+            (c) =>
+              `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(c.titulo)}</h3>` +
+              ul(c.itens),
+          )
+          .join("");
+      if (sec.nota)
+        corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.nota)}</p>`;
       const links = (sec.cards || []).filter((c) => c.link);
       if (links.length)
         corpo +=
           `<ul style="line-height:1.8;padding-left:20px;font-size:.95rem">` +
-          links.map((c) => `<li><a href="${c.link.to}" style="color:#7fd4ec">${esc(c.link.label)}</a></li>`).join("") +
+          links
+            .map(
+              (c) =>
+                `<li><a href="${c.link.to}" style="color:#7fd4ec">${esc(c.link.label)}</a></li>`,
+            )
+            .join("") +
           `</ul>`;
       return head + corpo;
     })
@@ -804,19 +984,44 @@ function blocos3uHtml(path) {
   const toc =
     `<p style="margin:18px 0 6px"><strong>Nesta página</strong></p>` +
     `<ul style="line-height:1.8;padding-left:20px;font-size:.95rem">` +
-    cfg.tocExtra.map((t) => `<li><a href="#${t.id}" style="color:#7fd4ec">${esc(t.label)}</a></li>`).join("") +
+    cfg.tocExtra
+      .map(
+        (t) =>
+          `<li><a href="#${t.id}" style="color:#7fd4ec">${esc(t.label)}</a></li>`,
+      )
+      .join("") +
     `</ul>`;
   const secoes = cfg.secoes
     .map((sec) => {
       let corpo = `<h2 id="${sec.id}" style="font-size:1.1rem;margin:24px 0 8px">${esc(sec.titulo)}</h2>`;
-      if (sec.intro) corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.intro)}</p>`;
-      if (sec.cards) corpo += ul(sec.cards.map((c) => `${c.titulo}: ${c.texto ?? (c.itens || []).join("; ")}`));
+      if (sec.intro)
+        corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.intro)}</p>`;
+      if (sec.cards)
+        corpo += ul(
+          sec.cards.map(
+            (c) => `${c.titulo}: ${c.texto ?? (c.itens || []).join("; ")}`,
+          ),
+        );
       if (sec.passos) corpo += ul(sec.passos);
       if (sec.colunas && typeof sec.colunas[0] === "object")
-        corpo += sec.colunas.map((c) => `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(c.titulo)}</h3>` + ul(c.itens)).join("");
+        corpo += sec.colunas
+          .map(
+            (c) =>
+              `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(c.titulo)}</h3>` +
+              ul(c.itens),
+          )
+          .join("");
       if (sec.linhas) corpo += ul(sec.linhas.map((l) => l.join(" — ")));
-      if (sec.listas) corpo += sec.listas.map((l) => `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(l.titulo)}</h3>` + ul(l.itens)).join("");
-      if (sec.nota) corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.nota)}</p>`;
+      if (sec.listas)
+        corpo += sec.listas
+          .map(
+            (l) =>
+              `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(l.titulo)}</h3>` +
+              ul(l.itens),
+          )
+          .join("");
+      if (sec.nota)
+        corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.nota)}</p>`;
       return corpo;
     })
     .join("");
@@ -835,29 +1040,51 @@ function blocos4aHtml(path) {
     `<ul style="line-height:1.8;padding-left:20px;font-size:.95rem;opacity:.94">` +
     itens.map((i) => `<li>${esc(i)}</li>`).join("") +
     `</ul>`;
-  const resumo = cfg.resumo?.length ? ul(cfg.resumo.map((r) => `${r.label}: ${r.value}`)) : "";
+  const resumo = cfg.resumo?.length
+    ? ul(cfg.resumo.map((r) => `${r.label}: ${r.value}`))
+    : "";
   const toc =
     `<p style="margin:18px 0 6px"><strong>Nesta página</strong></p>` +
     `<ul style="line-height:1.8;padding-left:20px;font-size:.95rem">` +
-    cfg.tocExtra.map((t) => `<li><a href="#${t.id}" style="color:#7fd4ec">${esc(t.label)}</a></li>`).join("") +
+    cfg.tocExtra
+      .map(
+        (t) =>
+          `<li><a href="#${t.id}" style="color:#7fd4ec">${esc(t.label)}</a></li>`,
+      )
+      .join("") +
     `</ul>`;
   const secoes = cfg.secoes
     .map((sec) => {
       let corpo = `<h2 id="${sec.id}" style="font-size:1.1rem;margin:24px 0 8px">${esc(sec.titulo)}</h2>`;
-      if (sec.intro) corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.intro)}</p>`;
-      if (sec.destaque) corpo += `<p style="margin:0 0 10px;font-size:.95rem"><strong>${esc(sec.destaque)}</strong></p>`;
+      if (sec.intro)
+        corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.intro)}</p>`;
+      if (sec.destaque)
+        corpo += `<p style="margin:0 0 10px;font-size:.95rem"><strong>${esc(sec.destaque)}</strong></p>`;
       if (sec.cards)
-        corpo += ul(sec.cards.map((c) => `${c.titulo}: ${c.texto ?? (c.itens || []).join("; ")}`));
+        corpo += ul(
+          sec.cards.map(
+            (c) => `${c.titulo}: ${c.texto ?? (c.itens || []).join("; ")}`,
+          ),
+        );
       if (sec.passos) corpo += ul(sec.passos);
       if (sec.colunas)
         corpo += sec.colunas
-          .map((c) => `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(c.titulo)}</h3>` + ul(c.itens))
+          .map(
+            (c) =>
+              `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(c.titulo)}</h3>` +
+              ul(c.itens),
+          )
           .join("");
       if (sec.listas)
         corpo += sec.listas
-          .map((l) => `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(l.titulo)}</h3>` + ul(l.itens))
+          .map(
+            (l) =>
+              `<h3 style="font-size:1rem;margin:12px 0 4px">${esc(l.titulo)}</h3>` +
+              ul(l.itens),
+          )
           .join("");
-      if (sec.nota) corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.nota)}</p>`;
+      if (sec.nota)
+        corpo += `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(sec.nota)}</p>`;
       return corpo;
     })
     .join("");
@@ -872,7 +1099,10 @@ function visual3sHtml(path) {
   const v = VISUAL_3S_STATIC[path];
   if (!v) return "";
   const toc = v.toc
-    .map(([id, label]) => `<li><a href="#${id}" style="color:#7fd4ec">${esc(label)}</a></li>`)
+    .map(
+      ([id, label]) =>
+        `<li><a href="#${id}" style="color:#7fd4ec">${esc(label)}</a></li>`,
+    )
     .join("");
   const secoes = v.secoes
     .map(
@@ -929,7 +1159,12 @@ export function staticBodyFor(route) {
         .map(
           (b) =>
             `<h2 style="font-size:1.1rem;margin:24px 0 8px">${esc(b.titulo)}</h2>` +
-            b.paragrafos.map((t) => `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(t)}</p>`).join(""),
+            b.paragrafos
+              .map(
+                (t) =>
+                  `<p style="margin:0 0 10px;font-size:.95rem;opacity:.94">${esc(t)}</p>`,
+              )
+              .join(""),
         )
         .join("")
     : "";
@@ -937,7 +1172,10 @@ export function staticBodyFor(route) {
     ? `<p style="margin:0 0 16px;font-size:.98rem;opacity:.92">${esc(route.subtitulo)}</p>`
     : "";
   const linksHtml = links
-    .map((p) => `<li><a href="${p}" style="color:#7fd4ec">${esc(labelFor(p))}</a></li>`)
+    .map(
+      (p) =>
+        `<li><a href="${p}" style="color:#7fd4ec">${esc(labelFor(p))}</a></li>`,
+    )
     .join("");
 
   return `
@@ -947,7 +1185,7 @@ export function staticBodyFor(route) {
           <h1 style="font-size:1.6rem;line-height:1.25;margin:8px 0 12px">${esc(h1)}</h1>
           <p style="margin:0 0 16px;font-size:1rem;opacity:.94">${esc(route.description)}</p>
           ${subHtml}
-          <p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>
+          ${route.path === "/diagnostico-360" ? `<p><a href="/diagnostico360/v2/laudo.html" style="color:#7fd4ec">Criar laudo técnico</a></p>` : `<p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>`}
           ${visual3qHtml(route.path)}
           ${visual3sHtml(route.path)}
           ${visual3tHtml(route.path)}
@@ -981,12 +1219,17 @@ function localBusiness(path, { name, description, areaServed } = {}) {
     parentOrganization: { "@id": `${SITE}/#organization` },
     name: name ?? NAP.name,
     legalName: NAP.legalName,
-    ...(SITE_CONFIG.foundedYear ? { foundingDate: SITE_CONFIG.foundedYear } : {}),
+    ...(SITE_CONFIG.foundedYear
+      ? { foundingDate: SITE_CONFIG.foundedYear }
+      : {}),
     url,
     address: NAP.address,
     ...(NAP.telephone ? { telephone: NAP.telephone } : {}),
     email: NAP.email,
-    areaServed: (areaServed ?? SITE_CONFIG.serviceArea).map((n) => ({ "@type": "City", name: n })),
+    areaServed: (areaServed ?? SITE_CONFIG.serviceArea).map((n) => ({
+      "@type": "City",
+      name: n,
+    })),
     openingHoursSpecification: OPENING_HOURS,
     ...(description ? { description } : {}),
   };
@@ -1009,17 +1252,29 @@ function organization() {
     logo: `${SITE}/logo.png`,
     email: SITE_CONFIG.email,
     ...(SITE_CONFIG.phoneE164 ? { telephone: SITE_CONFIG.phoneE164 } : {}),
-    ...(SITE_CONFIG.foundedYear ? { foundingDate: SITE_CONFIG.foundedYear } : {}),
-    areaServed: SITE_CONFIG.serviceArea.map((name) => ({ "@type": "City", name })),
-    ...(OPENING_HOURS.length ? { openingHoursSpecification: OPENING_HOURS } : {}),
+    ...(SITE_CONFIG.foundedYear
+      ? { foundingDate: SITE_CONFIG.foundedYear }
+      : {}),
+    areaServed: SITE_CONFIG.serviceArea.map((name) => ({
+      "@type": "City",
+      name,
+    })),
+    ...(OPENING_HOURS.length
+      ? { openingHoursSpecification: OPENING_HOURS }
+      : {}),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
       availableLanguage: "Portuguese",
-      areaServed: SITE_CONFIG.serviceArea.map((name) => ({ "@type": "City", name })),
+      areaServed: SITE_CONFIG.serviceArea.map((name) => ({
+        "@type": "City",
+        name,
+      })),
       ...(OPENING_HOURS.length ? { hoursAvailable: OPENING_HOURS } : {}),
     },
-    ...(SITE_CONFIG.whatsappNumber ? { sameAs: [`https://wa.me/${SITE_CONFIG.whatsappNumber}`] } : {}),
+    ...(SITE_CONFIG.whatsappNumber
+      ? { sameAs: [`https://wa.me/${SITE_CONFIG.whatsappNumber}`] }
+      : {}),
   };
 }
 
@@ -1069,7 +1324,14 @@ function serviceNode(route, { name } = {}) {
       const local = servicoCuritibaPorPath(route.path);
       const cidade = local?.cidadeNome ?? (local ? "Curitiba" : null);
       return cidade
-        ? [{ "@type": "City", name: cidade, addressRegion: "PR", addressCountry: "BR" }]
+        ? [
+            {
+              "@type": "City",
+              name: cidade,
+              addressRegion: "PR",
+              addressCountry: "BR",
+            },
+          ]
         : SITE_CONFIG.serviceArea.map((n) => ({ "@type": "City", name: n }));
     })(),
     provider: { "@id": `${SITE}/#organization` },
@@ -1137,7 +1399,9 @@ export function jsonLdFor(route) {
   if (fam === "home") {
     out.push(localBusiness("/", { description: route.description }));
     out.push(
-      serviceNode(route, { name: "Assistência técnica de informática em Curitiba e região" }),
+      serviceNode(route, {
+        name: "Assistência técnica de informática em Curitiba e região",
+      }),
     );
     if (route.faq?.length) {
       out.push({
@@ -1212,24 +1476,44 @@ export function jsonLdFor(route) {
     });
     if (!hasService) {
       const svc = serviceNode(route);
-      svc.areaServed = [{ "@type": "City", name: cidadePaiDoBairro(path)?.nome ?? areaBairro }];
+      svc.areaServed = [
+        { "@type": "City", name: cidadePaiDoBairro(path)?.nome ?? areaBairro },
+      ];
       out.push(svc);
     }
   } else if (fam === "cidade" || fam === "cidade-mae" || fam === "modalidade") {
     const local =
       fam === "cidade"
-        ? [h1For(route).replace(/^Técnico (de Informática )?(em|no|na) /i, "").split("(")[0].split("|")[0].trim()]
+        ? [
+            h1For(route)
+              .replace(/^Técnico (de Informática )?(em|no|na) /i, "")
+              .split("(")[0]
+              .split("|")[0]
+              .trim(),
+          ]
         : undefined;
-    out.push(localBusiness(path, { name: h1For(route), description: route.description, areaServed: local }));
+    out.push(
+      localBusiness(path, {
+        name: h1For(route),
+        description: route.description,
+        areaServed: local,
+      }),
+    );
     // Rotas locais também declaram o serviço prestado, com a área restrita à
     // localidade da página (reforça elegibilidade em busca local).
     if (!hasService && fam === "cidade") {
       const svc = serviceNode(route);
-      if (local?.length) svc.areaServed = local.map((n) => ({ "@type": "City", name: n }));
+      if (local?.length)
+        svc.areaServed = local.map((n) => ({ "@type": "City", name: n }));
       out.push(svc);
     }
   } else if (!hasService) {
-    const type = fam === "sobre" ? "AboutPage" : fam === "contato" ? "ContactPage" : "WebPage";
+    const type =
+      fam === "sobre"
+        ? "AboutPage"
+        : fam === "contato"
+          ? "ContactPage"
+          : "WebPage";
     out.push({
       "@context": "https://schema.org",
       "@type": type,
@@ -1245,7 +1529,9 @@ export function jsonLdFor(route) {
             about: route.article.about,
             mentions: route.article.mentions,
             mainEntity: { "@id": `${url}#article` },
-            ...(articleImage ? { primaryImageOfPage: { "@id": `${url}#evidence-image` } } : {}),
+            ...(articleImage
+              ? { primaryImageOfPage: { "@id": `${url}#evidence-image` } }
+              : {}),
           }
         : {}),
     });
@@ -1267,9 +1553,11 @@ export function jsonLdFor(route) {
     });
   }
 
-
   // Institucionais: NAP/área/horários explícitos para busca local.
-  if (EXTRA_LOCAL_BUSINESS_PATHS.has(path) && !out.some((n) => slotFor(n) === "local-business")) {
+  if (
+    EXTRA_LOCAL_BUSINESS_PATHS.has(path) &&
+    !out.some((n) => slotFor(n) === "local-business")
+  ) {
     out.push(localBusiness(path, { description: route.description }));
   }
 
@@ -1301,14 +1589,26 @@ export function jsonLdFor(route) {
  * pela chave, nunca por coincidência de @type.
  */
 export function slotFor(schema) {
-  const types = Array.isArray(schema["@type"]) ? schema["@type"] : [schema["@type"]];
+  const types = Array.isArray(schema["@type"])
+    ? schema["@type"]
+    : [schema["@type"]];
   if (types.includes("BreadcrumbList")) return "breadcrumb";
   if (types.includes("WebSite")) return "website";
-  if (types.includes("Organization") && !types.some((t) => /Business|Service/.test(t))) return "organization";
-  if (types.some((t) => /LocalBusiness|ComputerRepairService|ProfessionalService/.test(t))) return "local-business";
+  if (
+    types.includes("Organization") &&
+    !types.some((t) => /Business|Service/.test(t))
+  )
+    return "organization";
+  if (
+    types.some((t) =>
+      /LocalBusiness|ComputerRepairService|ProfessionalService/.test(t),
+    )
+  )
+    return "local-business";
   if (types.includes("Service")) return "service";
   if (types.includes("FAQPage")) return "faq";
-  if (types.some((t) => ["Article", "TechArticle", "BlogPosting"].includes(t))) return "article";
+  if (types.some((t) => ["Article", "TechArticle", "BlogPosting"].includes(t)))
+    return "article";
   if (types.includes("AboutPage")) return "about-page";
   if (types.includes("ContactPage")) return "contact-page";
   if (types.includes("ImageObject")) return "image";
@@ -1325,7 +1625,9 @@ export function primaryType(schema) {
 export function jsonLdScriptsFor(route) {
   return jsonLdFor(route)
     .map((schema, i) => {
-      const types = (Array.isArray(schema["@type"]) ? schema["@type"] : [schema["@type"]]).join(" ");
+      const types = (
+        Array.isArray(schema["@type"]) ? schema["@type"] : [schema["@type"]]
+      ).join(" ");
       return `<script type="application/ld+json" id="ld-static-${i}" data-static-jsonld="1" data-schema-key="${slotFor(schema)}" data-jsonld-type="${esc(types)}">${JSON.stringify(schema)}</script>`;
     })
     .join("\n    ");

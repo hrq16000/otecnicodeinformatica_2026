@@ -1,10 +1,10 @@
 {
-  "geradoEm": "2026-11-16T17:06:53.230Z",
+  "geradoEm": "2026-12-04T03:42:41.356Z",
   "host": "otecnicodeinformatica.com.br",
   "modo": "generate",
   "sitemap": {
     "url": "https://otecnicodeinformatica.com.br/sitemap.xml",
-    "totalUrls": 403,
+    "totalUrls": 409,
     "googleSearchConsole": "NOT_REQUESTED",
     "indexNow": "NOT_REQUESTED"
   },
@@ -662,7 +662,9 @@
     ]
   },
   "diff": {
-    "adicionadas": [],
+    "adicionadas": [
+      "/lp6"
+    ],
     "removidas": [],
     "regressoes": []
   },
@@ -2901,6 +2903,160 @@
         "adicionadas": [],
         "removidas": [],
         "total": 403
+      },
+      "error": null
+    },
+    {
+      "id": "eec81f5a-6f41-4c97-959c-41af097ca84f",
+      "action": "sync_approved",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T18:20:45.177Z",
+      "details": {
+        "modo": "write",
+        "saida": "sitemap editorial: em dia (108 artigos indexáveis)"
+      },
+      "error": null
+    },
+    {
+      "id": "19f624e8-3405-4c2b-b37b-06aa2f1b78ae",
+      "action": "generate_sitemaps",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T18:20:45.239Z",
+      "details": {
+        "saida": "sitemap curado: index + 8 sub-sitemaps (406 urls)"
+      },
+      "error": null
+    },
+    {
+      "id": "7f7b983a-faa7-4581-b395-7bfe096b6148",
+      "action": "diff_no_regression",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T18:20:45.245Z",
+      "details": {
+        "adicionadas": [
+          "/lp4",
+          "/lp5",
+          "/oferta-suporte-curitiba"
+        ],
+        "removidas": [],
+        "total": 406
+      },
+      "error": null
+    },
+    {
+      "id": "09daab68-41c9-4af1-b59e-61d612bc6cfe",
+      "action": "sync_approved",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T20:47:39.788Z",
+      "details": {
+        "modo": "write",
+        "saida": "sitemap editorial: em dia (108 artigos indexáveis)"
+      },
+      "error": null
+    },
+    {
+      "id": "5c8240be-f908-47d5-b3b9-fd7ca5fc841b",
+      "action": "generate_sitemaps",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T20:47:39.836Z",
+      "details": {
+        "saida": "sitemap curado: index + 8 sub-sitemaps (407 urls)"
+      },
+      "error": null
+    },
+    {
+      "id": "90ea441a-a066-43f5-ac26-30c864368b77",
+      "action": "diff_no_regression",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-03T20:47:39.841Z",
+      "details": {
+        "adicionadas": [
+          "/diagnostico-360"
+        ],
+        "removidas": [],
+        "total": 407
+      },
+      "error": null
+    },
+    {
+      "id": "02b8b2dc-f174-427c-83dc-8be14f608c5c",
+      "action": "sync_approved",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T02:12:22.481Z",
+      "details": {
+        "modo": "write",
+        "saida": "sitemap editorial: em dia (108 artigos indexáveis)"
+      },
+      "error": null
+    },
+    {
+      "id": "b1b4e399-ba63-4e9e-8b67-5b62fb71392e",
+      "action": "generate_sitemaps",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T02:12:22.526Z",
+      "details": {
+        "saida": "sitemap curado: index + 8 sub-sitemaps (408 urls)"
+      },
+      "error": null
+    },
+    {
+      "id": "49a7a9a7-fc8c-430c-97e4-89dbe329346f",
+      "action": "diff_no_regression",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T02:12:22.531Z",
+      "details": {
+        "adicionadas": [
+          "/lp7"
+        ],
+        "removidas": [],
+        "total": 408
+      },
+      "error": null
+    },
+    {
+      "id": "922d268a-5c19-4331-a9c1-4ade84047294",
+      "action": "sync_approved",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T03:42:41.410Z",
+      "details": {
+        "modo": "write",
+        "saida": "sitemap editorial: em dia (108 artigos indexáveis)"
+      },
+      "error": null
+    },
+    {
+      "id": "9b4ceed1-3a5e-4436-a3fb-6172364aab03",
+      "action": "generate_sitemaps",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T03:42:41.463Z",
+      "details": {
+        "saida": "sitemap curado: index + 8 sub-sitemaps (409 urls)"
+      },
+      "error": null
+    },
+    {
+      "id": "40616ac8-d838-4d0a-9da8-11960ed71d40",
+      "action": "diff_no_regression",
+      "status": "OK",
+      "source": "cli",
+      "timestamp": "2026-12-04T03:42:41.468Z",
+      "details": {
+        "adicionadas": [
+          "/lp6"
+        ],
+        "removidas": [],
+        "total": 409
       },
       "error": null
     }

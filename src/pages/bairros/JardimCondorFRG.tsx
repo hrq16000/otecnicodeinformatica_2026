@@ -5,7 +5,7 @@ const data = {
   slug: "jardim-condor-frg",
   cidade: "Fazenda Rio Grande",
   metaTitle: "Técnico de Informática no Jardim Condor | Fazenda Rio Grande | O Técnico de Informática",
-  metaDescription: "Técnico de informática no Jardim Condor, Fazenda Rio Grande. Atendimento a domicílio com diagnóstico no local. Formatação, conserto de notebook, redes Wi-Fi. a partir de R$ 99,99.",
+  metaDescription: "Técnico de informática no Jardim Condor, Fazenda Rio Grande. Atendimento a domicílio com diagnóstico no local. Formatação, conserto de notebook, redes Wi-Fi. Consulte modalidade e agenda.",
   h1: "Técnico de Informática no Jardim Condor – Fazenda Rio Grande",
   subtitulo: "Atendimento profissional a domicílio no Jardim Condor. Diagnóstico, reparo e suporte técnico com garantia.",
   descricaoLonga: `Jardim Condor é um bairro residencial de Fazenda Rio Grande. Nosso técnico atende a domicílio com diagnóstico profissional no local, formatação, conserto e configuração de redes com preços acessíveis.`,

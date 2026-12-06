@@ -11,6 +11,16 @@ import {
 } from "@tanstack/react-router";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import appCss from "../styles.css?url";
+// A query CSS ?url&no-inline é reprocessada como CSS pelo Tailwind no preview.
+// ?url mantém o asset CSS emitido e o link SSR, sem o transform inválido.
+import cinematicCss from "../components/cinematic/cinematic.css?url";
+// Route-owned presentation must be in the initial SSR stylesheet manifest.
+// These opt-in selectors are also imported by lazy consumers; Vite shares them
+// with the root chunk so hydration cannot introduce a second geometry.
+import "@/components/editorial/f5-editorial.css";
+import "@/components/commercial/commercial-layouts.css";
+import "@/features/motion-f3/commercial-editorial.css";
+import "@/features/service-catalog/css/catalog-faq.css";
 import { OS_PREHYDRATION_SCRIPT } from "@/lib/os/osPrehydration";
 
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
@@ -35,6 +45,7 @@ import ConsentBanner from "@/components/ConsentBanner";
 import {
   IdleEnhancements,
   LegacyNotFound,
+  legacyRouteElements,
   legacyNavigateRedirects,
 } from "@/legacyRouteElements";
 import { REDIRECT_MATRIX } from "@/lib/redirectMatrix";
@@ -52,31 +63,39 @@ import { runClientInit } from "@/lib/clientInit";
 const WA_PREHYDRATION_SCRIPT = `
 window.__waFunnelQueue = window.__waFunnelQueue || [];
 document.addEventListener('click', function (e) {
-  if (window.__waFunnelBootstrapReady === true) return;
-  var target = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
-  var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-  if (anchor && anchor.getAttribute('data-funnel-skip') === '1') return;
-  var href = anchor ? anchor.getAttribute('href') : '';
-  var waUrl = null;
-  try { if (href) waUrl = new URL(href, window.location.href); } catch (_) {}
-  var isWhatsApp = !!waUrl && (waUrl.hostname === 'wa.me' || waUrl.hostname.endsWith('.wa.me') || waUrl.hostname === 'api.whatsapp.com');
-  if (!target && !isWhatsApp) return;
-  if (isWhatsApp && anchor) {
+  var t = e.target && e.target.closest ? e.target.closest('[data-wa-funnel="required"]') : null;
+  if (!t) return;
+  var hydrated = document.documentElement.dataset.hydrated === '1';
+  var editorialWaiting = t.hasAttribute('data-wa-editorial-ready') &&
+    (!hydrated || t.getAttribute('data-wa-editorial-ready') !== '1' || !window.__waFunnelIntentReady);
+  if (hydrated && !editorialWaiting) return;
+  // O shell pode estar hidratado enquanto a rota editorial ainda não está.
+  // Captura a intenção uma única vez; se a ponte já montou, use o mesmo evento
+  // canônico. Senão, o buffer será drenado pela própria ponte.
+  if (editorialWaiting) {
     e.preventDefault();
-    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (window.__waFunnelIntentReady) {
+      window.dispatchEvent(new CustomEvent('wa-funnel:open', { detail: {
+        location: t.getAttribute('data-cta-location') || 'cta',
+        message: t.getAttribute('data-wa-message') || undefined
+      } }));
+      return;
+    }
   }
-  var source = target || anchor;
-  var locationNode = source && source.closest ? source.closest('[data-cta-location]') : null;
-  var location = locationNode ? locationNode.getAttribute('data-cta-location') : null;
-  if (!location && source && source.closest) {
-    if (source.closest('header')) location = 'header';
-    else if (source.closest('footer')) location = 'footer';
+  // O float tem link HTML independente para /contato. Com JS a intenção
+  // pré-hidratação é consumida pelo mesmo modal, sem navegar.
+  if (t.getAttribute('data-testid') === 'whatsapp-float') {
+    e.preventDefault();
+    setTimeout(function () {
+      if (document.documentElement.dataset.hydrated !== '1') {
+        var fallback = document.querySelector('[data-f4-runtime-fallback]');
+        if (fallback) fallback.hidden = false;
+      }
+    }, 8000);
   }
-  var message = source ? source.getAttribute('data-wa-message') : null;
-  if (!message && isWhatsApp && waUrl) message = waUrl.searchParams.get('text');
-  var intent = { location: location || 'cta', message: message || undefined };
-  Object.defineProperty(intent, 'trigger', { value: source });
-  window.__waFunnelQueue.push(intent);
+  if (window.__waFunnelQueue.length) return;
+  window.__waFunnelQueue.push({ location: t.getAttribute('data-cta-location') || 'float', message: t.getAttribute('data-wa-message') || undefined });
 }, true);
 `;
 
@@ -86,18 +105,7 @@ window.dataLayer = window.dataLayer || [];
 // tag manager carregado antes). Sem declaração \`function gtag\` — uma
 // declaração global de mesmo nome clobbaria o gtag existente na hoist.
 if (typeof window.gtag !== 'function') {
-  window.gtag = function () {
-    if (arguments[0] === 'event') {
-      try {
-        var raw = localStorage.getItem('lgpd_consent_v2');
-        var consent = raw ? JSON.parse(raw) : null;
-        var analytics = raw ? consent && consent.analytics === true && typeof consent.ads === 'boolean' : localStorage.getItem('lgpd_consent_v1') === 'granted';
-        var ads = raw ? consent && consent.ads === true && typeof consent.analytics === 'boolean' : localStorage.getItem('lgpd_consent_v1') === 'granted';
-        if (arguments[1] === 'conversion' ? !ads : !analytics) return;
-      } catch (_) { return; }
-    }
-    window.dataLayer.push(arguments);
-  };
+  window.gtag = function () { window.dataLayer.push(arguments); };
 }
 window.gtag('consent', 'default', {
   ad_storage: 'denied',
@@ -109,16 +117,8 @@ window.gtag('consent', 'default', {
   wait_for_update: 500
 });
 try {
-  var raw = localStorage.getItem('lgpd_consent_v2');
-  var saved = raw ? JSON.parse(raw) : null;
-  if (saved && typeof saved.analytics === 'boolean' && typeof saved.ads === 'boolean') {
-    window.gtag('consent', 'update', {
-      ad_storage: saved.ads ? 'granted' : 'denied',
-      ad_user_data: saved.ads ? 'granted' : 'denied',
-      ad_personalization: saved.ads ? 'granted' : 'denied',
-      analytics_storage: saved.analytics ? 'granted' : 'denied'
-    });
-  } else if (!raw && localStorage.getItem('lgpd_consent_v1') === 'granted') {
+  var saved = localStorage.getItem('lgpd_consent_v1');
+  if (saved === 'granted') {
     window.gtag('consent', 'update', {
       ad_storage: 'granted',
       ad_user_data: 'granted',
@@ -164,6 +164,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      // CSS editorial pequeno e escopado: a triagem da campanha precisa da
+      // mesma geometria no SSR, antes de baixar/hidratar os chunks de rota.
+      { rel: "stylesheet", href: cinematicCss },
       // O cabeçalho usa logo-dark.webp e já o solicita no HTML SSR.
       // Não pré-carregar logo.webp: duplicava 37 KB antes do LCP da Home.
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
@@ -174,6 +177,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "font/woff2",
         href: "/fonts/figtree-var.woff2",
         crossOrigin: "anonymous",
+        // Manter a descoberta antecipada também na Home móvel: o relatório
+        // LHCI atribuiu CLS de 0,133 à chegada tardia da fonte neste viewport.
       },
       {
         rel: "preload",
@@ -184,7 +189,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", sizes: "192x192", href: "/apple-touch-icon.png" },
-      { rel: "manifest", href: "/manifest.json", crossOrigin: "use-credentials" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
     scripts: [
       // Versão do build no HTML servido: permite ao smoke pós-deploy e ao
@@ -222,11 +227,22 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const routeFailed = useRouterState({ select: (s) => s.statusCode >= 400 });
+  // O status HTTP pode ficar defasado durante navegação SPA; observar os
+  // matches também preserva a distinção 404 recuperável × runtime 5xx.
+  const routeFailed = useRouterState({
+    select: (s) => s.matches.some(
+      (match) => match.status === "error" || match.status === "notFound" || match._notFound === true,
+    ),
+  });
+  const runtimeFailed = useRouterState({
+    select: (s) => s.matches.some((match) => match.status === "error"),
+  });
   const [recoveryActive, setRecoveryActive] = useState(false);
   // A rota raiz conhece o status HTTP; o contexto cobre também fallbacks
   // de slugs legados que renderizam NotFound dentro de um componente.
   const recovering = routeFailed || recoveryActive;
+  const privateSurface = /^\/(?:admin(?:[/-]|$)|auth(?:[/-]|$)|login(?:[/-]|$)|checkout(?:[/-]|$)|pagamento(?:[/-]|$)|ordem-de-servico(?:[/-]|$)|status(?:[/-]|$)|painel(?:[/-]|$)|minha-conta(?:[/-]|$)|cadastro(?:[/-]|$)|reset-password(?:[/-]|$))/i.test(pathname);
+  const publicPath = Object.hasOwn(legacyRouteElements, pathname) ? pathname : undefined;
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.
   const jsonLdCollector = useMemo(() => createJsonLdCollector(), [pathname]);
 
@@ -268,16 +284,29 @@ function RootComponent() {
           </JsonLdCollectorContext.Provider>
 
 
-          {!recovering && (
+          {/* Instância estável: a 404 é recuperável, não uma falha do motor.
+              O shell de erro real mantém links HTML independentes. */}
+          {!privateSurface && !runtimeFailed && (
             <>
               <WhatsAppFunnelOnDemand />
-              <GlobalSmartSearch />
-              <WhatsAppFloat />
+              {/* O funil inline já tem conversão própria; o float cobre o botão
+                  Continuar em telas intermediárias. Preserve-o na recuperação. */}
+              {(publicPath !== "/atendimento" || recovering) && (
+                <WhatsAppFloat publicPath={publicPath} recovering={recovering} />
+              )}
+              <a hidden data-f4-runtime-fallback href="/contato"
+                className="wa-float-offset fixed right-4 z-[95] rounded-lg bg-background p-4 text-foreground shadow-lg">
+                Triagem indisponível. Acessar a página de atendimento.
+              </a>
+            </>
+          )}
+          {!recovering && !privateSurface && (
+            <>
+              <div data-f4-search className="contents"><GlobalSmartSearch /></div>
               <IdleEnhancements />
             </>
           )}
-          {/* Consentimento continua acessível; recuperação não deve ter
-              chat, popup promocional ou botão flutuante competindo com links. */}
+          {/* Consentimento continua acessível, inclusive na recuperação. */}
           <ConsentBanner />
         </MotionProvider>
       </AppErrorBoundary>

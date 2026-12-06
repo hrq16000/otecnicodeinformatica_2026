@@ -1,4 +1,5 @@
 import { Link } from "@/lib/router-compat";
+import { commercialConfig } from "@/lib/config/commercial";
 import { Monitor, Home, Truck } from "lucide-react";
 import {
   MODALIDADES,
@@ -23,7 +24,7 @@ export const PrecoModalidades = ({ className = "" }: { className?: string }) => 
       Modalidades de atendimento e valores
     </h2>
     <p className="mt-2 text-sm text-muted-foreground">
-      Três formatos, sem margem de erro sobre o que está incluso. Peças, componentes e licenças nunca estão inclusas.
+      Compare os três formatos. O valor de entrada normal tem limite de tempo; escolha e escopo serão confirmados na triagem. Peças, componentes e licenças são orçados separadamente.
     </p>
 
     <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -54,9 +55,10 @@ export const PrecoModalidades = ({ className = "" }: { className?: string }) => 
 
     <div className="mt-5 space-y-3 rounded-xl border border-accent/25 bg-accent/[0.05] p-5 text-sm text-muted-foreground">
       <p>
-        <strong className="text-foreground">Coleta e entrega é o caminho da maioria dos casos.</strong>{" "}
+        <strong className="text-foreground">Quando escolher visita ou coleta?</strong>{" "}
         {QUANDO_VISITA_COMPATIVEL}
       </p>
+      <p>{commercialConfig.pricingDisclaimer}</p>
       <p>
         <strong className="text-foreground">Cancelamento:</strong> {REGRA_CANCELAMENTO}
       </p>

@@ -1,7 +1,5 @@
-import { EditorialFunnelButton } from "@/components/EditorialFunnelButton";
 import { useEffect, useState } from "react";
 import { Star, MessageCircle, ShieldCheck, Truck, BadgeCheck, Clock } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { useAggregateRating } from "@/hooks/useAggregateRating";
 import { Button } from "@/components/ui/button";
 
@@ -109,21 +107,17 @@ const TrustProofFallback = ({
 
         {whatsappCta && (
           <div className="text-center mt-8">
-            <Button size="lg" className="gap-2" asChild>
-              <EditorialFunnelButton
-                location={city ? `reviews_fallback_${city}` : "reviews_fallback"}
-                message={city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento."}
-                onClick={(event) => {
-                  event.preventDefault();
-                  openFunnel(
-                    city ? `reviews_fallback_${city}` : "reviews_fallback",
-                    city ? `Olá! Quero orientação técnica em ${city}.` : "Olá! Quero orientação técnica para meu equipamento.",
-                  );
-                }}
-              >
-                <MessageCircle className="w-5 h-5" />
-                falar com o técnico pelo WhatsApp
-              </EditorialFunnelButton>
+            <Button
+              size="lg"
+              className="gap-2"
+              onClick={() =>
+                openFunnel(
+                  city ? `reviews_fallback_${city}` : "reviews_fallback",
+                )
+              }
+            >
+              <MessageCircle className="w-5 h-5" />
+              falar com o técnico pelo WhatsApp
             </Button>
           </div>
         )}
@@ -152,20 +146,29 @@ export const ReviewsGrid = ({
     let cancelled = false;
     (async () => {
       setLoading(true);
-      let q = supabase
-        .from("reviews_public")
-        .select(
-          "id, author_name, author_photo_url, rating, comment, service_slug, city, neighborhood, review_date",
-        )
-        .order("review_date", { ascending: false })
-        .limit(limit);
-      if (filter.service) q = q.eq("service_slug", filter.service);
-      if (filter.city) q = q.eq("city", filter.city);
-      if (filter.neighborhood) q = q.eq("neighborhood", filter.neighborhood);
-      const { data } = await q;
-      if (!cancelled) {
-        setReviews((data as Review[]) ?? []);
-        setLoading(false);
+      try {
+        // Reviews are read only after hydration. Keep the SDK out of this
+        // component's SSR import graph, including B2B routes.
+        const { supabase } = await import("@/integrations/supabase/client");
+        if (cancelled) return;
+        let q = supabase
+          .from("reviews_public")
+          .select(
+            "id, author_name, author_photo_url, rating, comment, service_slug, city, neighborhood, review_date",
+          )
+          .order("review_date", { ascending: false })
+          .limit(limit);
+        if (filter.service) q = q.eq("service_slug", filter.service);
+        if (filter.city) q = q.eq("city", filter.city);
+        if (filter.neighborhood) q = q.eq("neighborhood", filter.neighborhood);
+
+        const { data, error } = await q;
+        if (error) throw error;
+        if (!cancelled) setReviews((data as Review[]) ?? []);
+      } catch {
+        if (!cancelled) setReviews([]);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
     return () => {
@@ -288,21 +291,17 @@ export const ReviewsGrid = ({
 
         {whatsappCta && (
           <div className="text-center mt-8">
-            <Button size="lg" className="gap-2" asChild>
-              <EditorialFunnelButton
-                location={filter.city ? `reviews_grid_${filter.city}` : "reviews_grid"}
-                message={filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento."}
-                onClick={(event) => {
-                  event.preventDefault();
-                  openFunnel(
-                    filter.city ? `reviews_grid_${filter.city}` : "reviews_grid",
-                    filter.city ? `Olá! Quero orientação técnica em ${filter.city}.` : "Olá! Quero orientação técnica para meu equipamento.",
-                  );
-                }}
-              >
-                <MessageCircle className="w-5 h-5" />
-                Quero o mesmo atendimento pelo WhatsApp
-              </EditorialFunnelButton>
+            <Button
+              size="lg"
+              className="gap-2"
+              onClick={() =>
+                openFunnel(
+                  filter.city ? `reviews_grid_${filter.city}` : "reviews_grid",
+                )
+              }
+            >
+              <MessageCircle className="w-5 h-5" />
+              Quero o mesmo atendimento pelo WhatsApp
             </Button>
           </div>
         )}

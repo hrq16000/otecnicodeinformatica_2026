@@ -39,7 +39,6 @@ export function readConsent(): ConsentRecord | null {
           version: parsed.version ?? "",
         };
       }
-      return null;
     }
     // Migração do formato antigo (tudo ou nada).
     const legacy = localStorage.getItem(CONSENT_KEY_LEGACY);

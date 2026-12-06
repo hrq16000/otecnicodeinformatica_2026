@@ -83,7 +83,8 @@ describe("migração de sessões anteriores", () => {
     const a = loadPersisted(STORAGE_KEY)!;
     expect(a.customerType).toBe("residential");
     expect(a.equipment).toBe("tv");
-    expect(a.fields.bairro).toBe("Batel, Curitiba");
+    expect(a.fields.bairro).toBeUndefined();
+    expect(a.fields.tipo).toBe("led");
     // Aceites antigos não valem para os termos atuais.
     expect(a.termsAccepted).toEqual({});
     // Chave legada é limpa e o estado é regravado na chave atual.
@@ -91,11 +92,13 @@ describe("migração de sessões anteriores", () => {
     expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!).version).toBe(TRIAGE_VERSION);
   });
 
-  it("migração é idempotente — abrir duas vezes não altera o estado", () => {
+  it("migra respostas canônicas e elimina dados pessoais do storage", () => {
     legacySession({ equipment: "pc", fields: { nome: "Ana", bairro: "Batel" } });
     const first = loadPersisted(STORAGE_KEY);
     const second = loadPersisted(STORAGE_KEY);
-    expect(second).toEqual(first);
+    expect(first?.fields.nome).toBeUndefined();
+    expect(second).toMatchObject({ equipment: "pc", customerType: "residential", fields: {} });
+    expect(sessionStorage.getItem(STORAGE_KEY)).not.toContain("Ana");
   });
 
   it("sessão corrompida faz fallback seguro (sem exceção)", () => {
@@ -206,7 +209,7 @@ describe("PJ recorrente — verdade comercial", () => {
     expect(msg).not.toMatch(/or[çc]amento fechado/i);
   });
 
-  it("PJ avulso com visita informa R$ 199,99 por até 2 horas", () => {
+  it("PJ avulso com visita informa a entrada normal e a janela", () => {
     const avulso: TriageAnswers = {
       ...recorrente,
       business: {
@@ -218,7 +221,9 @@ describe("PJ recorrente — verdade comercial", () => {
       },
     };
     const msg = buildWhatsAppMessage(avulso, "T-TESTE");
-    expect(msg).toMatch(/R\$ 199,99 por até 2 horas/);
+    expect(msg).toContain("A partir de R$ 99,99 por até 20 minutos (10h–17h)");
+    expect(msg).not.toContain("R$ 199,99");
+    expect(msg).not.toContain("2 horas");
     expect(msg).not.toMatch(/or[çc]amento fechado/i);
   });
 
@@ -248,4 +253,27 @@ describe("nova triagem após conclusão", () => {
     clearPersisted(STORAGE_KEY);
     expect(loadPersisted(STORAGE_KEY)).toBeNull();
   });
+});
+
+it("F1 mantém apenas IDs canônicos em storage, sem dados privados ou aceites", () => {
+  persist(STORAGE_KEY, {
+    ...EMPTY_ANSWERS,
+    customerType: "residential", equipment: "pc", symptom: "nao-liga-placa", urgency: "semana",
+    fields: { tipo: "notebook", liga: "nao-liga", nome: "Pessoa Privada", bairro: "Batel, Curitiba", "private-address": "Rua Exemplo, 123" },
+    finalNotes: "texto privado", termsAccepted: { consent: true },
+  });
+  const raw = sessionStorage.getItem(STORAGE_KEY)!;
+  for (const word of ["Pessoa", "Rua", "Batel", "texto privado", "consent"]) expect(raw).not.toContain(word);
+  expect(loadPersisted(STORAGE_KEY)).toMatchObject({ equipment: "pc", symptom: "nao-liga-placa", urgency: "semana", fields: { tipo: "notebook", liga: "nao-liga" }, termsAccepted: {} });
+});
+
+it("sessão atual legada não reintroduz PII ou aceites nem na primeira leitura", () => {
+  sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ version: TRIAGE_VERSION, answers: {
+    ...EMPTY_ANSWERS, customerType: "residential", equipment: "pc", symptom: "nao-liga-placa",
+    fields: { tipo: "notebook", nome: "Pessoa Privada", bairro: "Batel", "private-address": "Rua Exemplo, 123" },
+    finalNotes: "relato privado", termsAccepted: { coleta: true },
+  } }));
+  expect(loadPersisted(STORAGE_KEY)).toMatchObject({ fields: { tipo: "notebook" }, termsAccepted: {}, finalNotes: "" });
+  expect(loadPersisted(STORAGE_KEY)?.fields).not.toHaveProperty("nome");
+  expect(sessionStorage.getItem(STORAGE_KEY)).not.toContain("Pessoa Privada");
 });

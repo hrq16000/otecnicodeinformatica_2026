@@ -8,7 +8,7 @@ const data = {
   slug: "sao-francisco",
   cidade: "São José dos Pinhais",
   metaTitle: "Técnico de Informática em São Francisco, SJP | Diagnóstico",
-  metaDescription: "Assistência de informática em São Francisco, São José dos Pinhais. Migração de arquivos, backup, configuração de computador novo e transferência de dados com diagnóstico prévio.",
+  metaDescription: "Assistência de informática em São Francisco, São José dos Pinhais: migração de arquivos, backup e configuração de computador com diagnóstico prévio.",
   h1: "Técnico de Informática em São Francisco – São José dos Pinhais",
   subtitulo: "Migração e organização de dados com conferência de backup antes de trocar computador, SSD ou reinstalar o sistema.",
   descricaoLonga: `São Francisco aparece de forma explícita nas estruturas municipais de São José dos Pinhais. A Prefeitura inclui a região na abrangência da UBS CAIC, e a Secretaria de Cultura utiliza a Escola Municipal Emílio de Menezes como polo descentralizado de atividades. Essas referências dão base local à página sem depender de descrições genéricas.

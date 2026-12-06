@@ -1,11 +1,10 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
-import IndexPage from "./pages/Index";
 
 // Importações eager apenas no bundle SSR: evitam que os textos LCP destas
 // rotas medidas dependam da revelação de uma fronteira React.lazy em isolate frio.
 // No cliente, os mesmos módulos continuam divididos por rota.
-const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, aguaVerdeSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr] = import.meta.env.SSR
+const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, aguaVerdeSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr, empresasSsr, ofertaSuporteCuritibaSsr] = import.meta.env.SSR
   ? await Promise.all([
       import("./pages/TermosCondicoes"),
       import("./pages/problemas/ClusterProblemaPage"),
@@ -15,8 +14,10 @@ const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJo
       import("./pages/bairros/AguaVerde"),
       import("./pages/servicos/ServicoCore"),
       import("./pages/AssistenciaTecnicaCuritiba"),
+      import("./pages/Empresas"),
+      import("./pages/OfertaSuporteCuritiba"),
     ])
-  : [null, null, null, null, null, null, null, null];
+  : [null, null, null, null, null, null, null, null, null, null];
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -52,14 +53,22 @@ const lazyPagina = (
   carregar: () => Promise<{ default: React.ComponentType<any> }>,
 ) => lazy(() => carregar().then((m) => ({ default: comSinkDeJsonLd(m.default) })));
 
-/** Home é import estático (não suspende), mas usa o mesmo sink único. */
-const Index = comSinkDeJsonLd(IndexPage);
+/** A rota raiz carrega a Home pelo próprio chunk do TanStack. O registro
+ * legado preserva a entrada / sem importar toda a Home no bundle global. */
+const Index = lazyPagina(() => import("./pages/Index"));
+// Registro das rotas nativas arquivadas também no inventário de compatibilidade.
+const FrozenHomeLp4 = lazyPagina(() => import("./frozen-home/lp4/pages/Index"));
+const FrozenHomeLp5 = lazyPagina(() => import("./frozen-home/lp5/pages/Index"));
+const FrozenHomeLp6 = lazyPagina(() => import("./frozen-home/lp6/pages/Index"));
+const FrozenHomeLp7 = lazyPagina(() => import("./frozen-home/lp7/pages/Index"));
 
 // Lazy-loaded pages for code splitting & faster initial load
 const Servicos = lazyPagina(() => import("./pages/Servicos"));
 const AtendimentoDomicilio = lazyPagina(() => import("./pages/AtendimentoDomicilio"));
 const AtendimentoRemoto = lazyPagina(() => import("./pages/AtendimentoRemoto"));
-const OfertaSuporteCuritiba = lazyPagina(() => import("./pages/OfertaSuporteCuritiba"));
+const OfertaSuporteCuritiba = ofertaSuporteCuritibaSsr
+  ? comSinkDeJsonLd(ofertaSuporteCuritibaSsr.default)
+  : lazyPagina(() => import("./pages/OfertaSuporteCuritiba"));
 
 const PrecosEPoliticas = lazyPagina(() => import("./pages/PrecosEPoliticas"));
 const TecnicoInformaticaCuritiba = lazyPagina(() => import("./pages/TecnicoInformaticaCuritiba"));
@@ -76,6 +85,7 @@ const Blog = lazyPagina(() => import("./pages/Blog"));
 const BlogPost = lazyPagina(() => import("./pages/BlogPost"));
 const FAQ = lazyPagina(() => import("./pages/FAQ"));
 const ComoFunciona = lazyPagina(() => import("./pages/ComoFunciona"));
+const Diagnostico360 = lazyPagina(() => import("./pages/Diagnostico360"));
 const DiagnosticoTecnico = lazyPagina(() => import("./pages/DiagnosticoTecnico"));
 const Diagnostico60s = lazyPagina(() => import("./pages/Diagnostico60s"));
 const EquipamentosAtendidos = lazyPagina(() => import("./pages/EquipamentosAtendidos"));
@@ -92,7 +102,9 @@ const PerfilProfissional = lazyPagina(() => import("./pages/profissionais/Perfil
 const CadastroParceiro = lazyPagina(() => import("./pages/profissionais/CadastroParceiro"));
 const AreaParceiro = lazyPagina(() => import("./pages/profissionais/AreaParceiro"));
 const ProfissionaisLocal = lazyPagina(() => import("./pages/profissionais/ProfissionaisLocal"));
-const Empresas = lazyPagina(() => import("./pages/Empresas"));
+const Empresas = empresasSsr
+  ? comSinkDeJsonLd(empresasSsr.default)
+  : lazyPagina(() => import("./pages/Empresas"));
 const Atendimento = lazyPagina(() => import("./pages/Atendimento"));
 const ValorizacaoTrabalhoTecnico = lazyPagina(() => import("./pages/ValorizacaoTrabalhoTecnico"));
 const NotFound = lazyPagina(() => import("./pages/NotFound"));
@@ -590,7 +602,6 @@ const CFTVAraucaria = lazyPagina(() => import("./pages/cftv/CFTVAraucaria"));
 const CFTVCampoLargo = lazyPagina(() => import("./pages/cftv/CFTVCampoLargo"));
 const CFTVPinhais = lazyPagina(() => import("./pages/cftv/CFTVPinhais"));
 
-const WhatsAppChatbot = lazy(() => import("@/components/WhatsAppChatbot").then((m) => ({ default: m.WhatsAppChatbot })));
 const SocialProofProvider = lazy(() => import("@/components/social-proof").then((m) => ({ default: m.SocialProofProvider })));
 const GA4ChecklistPanel = lazy(() => import("@/components/GA4ChecklistPanel").then((m) => ({ default: m.GA4ChecklistPanel })));
 const Toaster = lazy(() => import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })));
@@ -599,6 +610,7 @@ const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ defaul
 
 export const IdleEnhancements = () => {
   const [enabled, setEnabled] = useState(false);
+  const [triageActive, setTriageActive] = useState(false);
 
   useEffect(() => {
     const activate = () => setEnabled(true);
@@ -620,14 +632,30 @@ export const IdleEnhancements = () => {
     };
   }, []);
 
+  // Promoções legadas não podem roubar o foco ou sobrepor a triagem.
+  // Os toasts e o diagnóstico GA4 permanecem montados.
+  useEffect(() => {
+    if (!enabled) return;
+    const update = () => setTriageActive(
+      document.body.hasAttribute("data-f4-funnel-pending") ||
+      document.body.hasAttribute("data-triage-open")
+    );
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-f4-funnel-pending", "data-triage-open"],
+    });
+    return () => observer.disconnect();
+  }, [enabled]);
+
   if (!enabled) return null;
 
   return (
     <Suspense fallback={null}>
       <Toaster />
       <Sonner />
-      <WhatsAppChatbot />
-      <SocialProofProvider />
+      {!triageActive && <SocialProofProvider />}
       <GA4ChecklistPanel />
     </Suspense>
   );
@@ -642,6 +670,10 @@ export const IdleEnhancements = () => {
 
 export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/": () => <Index />,
+  "/lp4": () => <FrozenHomeLp4 />,
+  "/lp5": () => <FrozenHomeLp5 />,
+  "/lp6": () => <FrozenHomeLp6 />,
+  "/lp7": () => <FrozenHomeLp7 />,
   "/servicos": () => <Servicos />,
   "/atendimento-domicilio": () => <AtendimentoDomicilio />,
   "/atendimento-remoto": () => <AtendimentoRemoto />,
@@ -673,6 +705,7 @@ export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/faq": () => <FAQ />,
   "/como-funciona": () => <ComoFunciona />,
   "/diagnostico-tecnico": () => <DiagnosticoTecnico />,
+  "/diagnostico-360": () => <Diagnostico360 />,
   "/diagnostico-60s": () => <Diagnostico60s />,
   "/equipamentos-atendidos": () => <EquipamentosAtendidos />,
   "/areas-atendidas": () => <AreasAtendidas />,
