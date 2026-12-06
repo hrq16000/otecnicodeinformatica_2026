@@ -152,7 +152,8 @@ describe("Home: conversa curta, SSR e handoff", () => {
       const input = screen.getByRole("textbox", {
         name: "Descreva o problema",
       });
-      expect(input).toHaveFocus();
+      // A mensagem pode ficar visível antes do efeito passivo que restaura o foco.
+      await waitFor(() => expect(input).toHaveFocus());
       fireEvent.change(input, {
         target: { value: "Desde ontem, a luz do carregador não acende." },
       });
@@ -202,7 +203,7 @@ describe("Home: conversa curta, SSR e handoff", () => {
       expect(screen.getByText("Computador não liga")).toBeVisible();
       expect(screen.getByText("Atenção", { exact: true })).toBeVisible();
       expect(cta).toHaveAttribute("id", "btn-continuar-funil");
-      expect(cta).toHaveFocus();
+      await waitFor(() => expect(cta).toHaveFocus());
       expect(cta).toHaveAttribute("data-wa-funnel", "required");
       fireEvent.click(cta);
       expect(abrir).toHaveBeenCalledTimes(1);

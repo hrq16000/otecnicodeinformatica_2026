@@ -593,3 +593,12 @@ Base main `1190e9428da2769c7216ffdc85da513099540493`; draft #683, commits de có
 ### R12 — atualização F1 pós-consolidação
 
 6 PRs, 8 issues, 329 branches na captura. Remoção individual comprovada de fix/npm-lock-sync-20261203, #597 integrada, REST 404; sem lote. F3/F5 HEADs seguintes conciliados depois de regressão real de formatação e ajuste do gate integral. [Registro e provas](OTI-FILA-ZERO-F1-R12-20261206.md). HOLD até gates do novo SHA. Main permanece R11.
+
+
+- **F5-R12 — regressão visual encontrada no CI do SHA 474bcd8:** job 145929232030, CLS /blog 390px 0,07316 > 0,02; retry verde não equivale a homologação. Replay do artefato real reproduziu troca tipográfica; correção restrita ao masthead blog, novo teste de fontes atrasadas no gate existente, sem relaxar orçamento/snapshot. Novo SHA exige validação oficial antes de integração.
+
+- **F5-R12 — CI 47601974122 / 145932011249:** race em teste de foco HomeChatTriagem após atualização assíncrona; F2 e F5 têm blobs idênticos. Teste agora aguarda a mesma asserção de foco via waitFor, sem alterar motor, timeout nem desabilitar gate. Novo HEAD requer CI integral.
+
+### R12 — nova entrega F5 antes do merge
+
+Candidato anterior f1799ab33dd0da1cb1f73c6b956148eb530ac3d9 7/7 verde; não promovido por delta F5 recebido depois, f9622fe0759783b9ffb9656d5f27dcfb39741eda. 3 branches individualmente removidas, 327 restantes; 6 PRs, 8 issues abertas na captura. [Registro](OTI-FILA-ZERO-F1-R12-20261206.md). Aguardar gates do SHA final; nenhum deploy.
