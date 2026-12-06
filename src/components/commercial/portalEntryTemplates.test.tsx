@@ -85,6 +85,26 @@ describe("F3: template markup and the existing fallback CTA", () => {
     expect(root.querySelectorAll("main h1")).toHaveLength(1);
   });
 
+  it("uses a current licensed technical photograph with local responsive sources in Curitiba", () => {
+    const root = markup(<OfertaSuporteCuritiba />);
+    const picture = root.querySelector("main .oti-campaign-hero aside picture");
+    const photo = picture?.querySelector("img");
+    expect(photo?.getAttribute("src")).toBe("/fotos/home-2026/hero-1280.webp");
+    expect(photo?.getAttribute("alt")).toContain("notebook moderno");
+    expect(photo?.getAttribute("width")).toBe("1280");
+    expect(photo?.getAttribute("height")).toBe("720");
+    expect(photo?.getAttribute("loading")).toBe("lazy");
+    expect(photo?.getAttribute("fetchpriority")).toBe("low");
+    expect(picture?.querySelector("source")?.getAttribute("srcset")).toBe(
+      "/fotos/home-2026/hero-640.webp",
+    );
+    const credit = root.querySelector("main figure > figcaption");
+    expect(credit?.textContent).toContain("Samsung Memory / Unsplash");
+    expect(credit?.querySelector('a[href="https://unsplash.com/license"]')).not.toBeNull();
+    expect(root.innerHTML).not.toContain("/fotos/bancada-tecnica");
+    expect(root.innerHTML).not.toContain("5325490543");
+  });
+
   it("personalizes allowed campaign URLs in SSR without reflecting arbitrary search data", () => {
     try {
       for (const [id, title] of [["gamer", "Seu PC gamer perdeu desempenho?"], ["notebook", "Seu notebook está falhando?"], ["lento", "Seu computador ficou muito lento?"], ["urgente", "Precisa de orientação técnica com urgência?"]]) {

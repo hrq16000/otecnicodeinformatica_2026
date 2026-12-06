@@ -5,6 +5,12 @@
 **Branch oficial:** `main`  
 **HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
 
+## 05/12/2026 — Renovação fotográfica da oferta Curitiba/RMC (issue #681)
+- **Base:** main `29531fa7139449363c78d816612e47e4450ddc82`; branch `fix/curitiba-oferta-fotografia-moderna`. A foto antiga também foi confirmada no candidato #658 (`17accf4f`).
+- **Feito:** substituição exclusiva em `/oferta-suporte-curitiba` (desktop e mobile) pela fotografia real licenciada de Samsung Memory/Unsplash, com manutenção em notebook moderno, reutilizando o acervo local WebP 640×360 (22.352 bytes) e 1280×720 (61.406 bytes). Crédito vinculado à origem e licença; dimensões 16:9, lazy/decoding e baixa prioridade mantidas; triagem, CTAs, copy, SEO, preços, Home e snapshots congelados preservados.
+- **Validação:** leitura visual das variantes existentes e revisão do delta; teste SSR de fotografia, crédito, dimensões e carregamento adicionado ao template Curitiba. Gates integrais e QA responsivo pendentes de execução no SHA da PR. CI da base `47588925723` já falhou antes deste delta; correção de infraestrutura pertence à Fila Zero.
+- **Pendente:** conciliar o delta fotográfico isolado com o candidato #658; integrar somente após aprovação dos gates. Sem Lovable, banco ou publicação. Rollback: reverter exclusivamente este delta.
+
 ## 04/12/2026 — Hero fotográfico premium (#649)
 - **Checkpoint:** `OTI-HOME-HERO-PHOTO-CROSSFADE-20261204`. Branch `feat/home-hero-photo-crossfade`, base `7849d4a`, candidato inicial `54ec73f`.
 - **Feito:** cinco fotos licenciadas no Hero ativo, crossfade de 1,25 s e permanência de 9 s, pausa/avanço, alternativa estática reduced-motion e carregamento progressivo; LPs congeladas intocadas. Build, verify 37/37 e deploy:check 38/38 aprovados no candidato inicial; quatro workflows oficiais verdes.

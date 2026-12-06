@@ -296,15 +296,14 @@ function OfertaSuporteCuritiba() {
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                   Nenhum serviço começa sem confirmação do escopo e sua aprovação do valor.
                 </p>
-                {/* Foto editorial preservada, sem ocupar toda a altura do hero
-                    ou concorrer pela prioridade de LCP da triagem. */}
+                {/* Fotografia real licenciada, com variantes responsivas locais.
+                    Mantém a área reservada e a prioridade baixa da triagem. */}
                 <picture className="mt-5 block aspect-[16/9] overflow-hidden rounded-xl border border-white/15">
-                  <source media="(max-width: 1023px)" srcSet="/fotos/bancada-tecnica-mobile.webp" type="image/webp" />
+                  <source media="(max-width: 1023px)" srcSet="/fotos/home-2026/hero-640.webp" type="image/webp" />
                   <img
-                    src="/fotos/bancada-tecnica.jpg"
-                    alt=""
-                    aria-hidden="true"
-                    width={960}
+                    src="/fotos/home-2026/hero-1280.webp"
+                    alt="Mãos trabalhando nos componentes internos de um notebook moderno"
+                    width={1280}
                     height={720}
                     loading="lazy"
                     decoding="async"
@@ -318,21 +317,21 @@ function OfertaSuporteCuritiba() {
           <figcaption className="bg-[#071521] px-4 pb-3 text-right text-[10px] text-slate-400">
             Foto:{" "}
             <a
-              href="https://www.flickr.com/photos/10154402@N03/5325490543"
+              href="https://unsplash.com/photos/a-man-is-working-on-a-laptop-with-a-screwdriver-BaYXhLMxkBI"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-white"
             >
-              Bruce Guenter
+              Samsung Memory / Unsplash
             </a>
             {" · "}
             <a
-              href="https://creativecommons.org/licenses/by/2.0/"
+              href="https://unsplash.com/license"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-white"
             >
-              CC BY 2.0
+              Licença Unsplash
             </a>
           </figcaption>
         </figure>
