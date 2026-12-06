@@ -842,3 +842,71 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
   expect(cls).toBeLessThanOrEqual(CLS_MAX);
 });
+
+// Reproduce the partial first paint seen in Lighthouse's 0.076 CLS filmstrip:
+// the parser has delivered the service H1 but not the rest of the hero. A
+// blocking, local synthetic script separates the two HTML segments without
+// changing the real service markup, stylesheet or client bundles.
+test("R16: redes e Wi-Fi desktop reserves the hero during partial SSR parsing", async ({ page, baseURL }) => {
+  const url = new URL("/servicos/redes-e-wifi?utm_source=qa&utm_medium=e2e&utm_campaign=r16_cls", baseURL);
+  await page.setViewportSize({ width: 1340, height: 930 });
+  await observarLayoutShift(page);
+  let release!: () => void;
+  let parsingPaused!: () => void;
+  const hold = new Promise<void>(resolve => { release = resolve; });
+  const paused = new Promise<void>(resolve => { parsingPaused = resolve; });
+
+  await page.route("**/*", route => new URL(route.request().url()).origin === url.origin
+    && ["GET", "HEAD"].includes(route.request().method()) ? route.continue() : route.abort());
+  await page.route("**/__r16-hero-hold.js", async route => {
+    parsingPaused();
+    await hold;
+    // Remove the synthetic script before React hydrates the real tree.
+    await route.fulfill({ status: 200, contentType: "application/javascript", body: "document.currentScript?.remove();" });
+  });
+  await page.route(url.href, async route => {
+    const response = await route.fetch();
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain("commercial-hero--redes");
+    const h1 = /<h1\b[^>]*>[\s\S]*?<\/h1>/i;
+    expect(html.match(h1)?.[0]).toContain("Wi-Fi e redes em Curitiba");
+    const headers = response.headers();
+    delete headers["content-length"];
+    delete headers["content-encoding"];
+    delete headers["transfer-encoding"];
+    await route.fulfill({ status: 200, headers, body: html.replace(h1, "$&<script src=\"/__r16-hero-hold.js\"></script>") });
+  });
+
+  const hero = page.locator("section.commercial-hero--redes > div.container");
+  try {
+    expect((await page.goto(url.href, { waitUntil: "commit" }))?.status()).toBe(200);
+    await paused;
+    const heading = hero.getByRole("heading", { level: 1 });
+    await expect(heading).toBeVisible();
+    await expect(hero.locator("p.tldr")).toHaveCount(0);
+    // The lower edge must already extend beyond the visible viewport, not
+    // expose the white area that appeared before the later content arrived.
+    await expect.poll(() => hero.evaluate(el => el.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(930);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const before = await heading.boundingBox();
+    expect(before).not.toBeNull();
+
+    release();
+    await expect(hero.locator("p.tldr")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await page.waitForLoadState("networkidle");
+    await expect(hero.locator('section[data-entry-surface="commercial"]')).toHaveCount(1);
+    const after = await heading.boundingBox();
+    expect(after).not.toBeNull();
+    expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
+    const { cls, sources } = await page.evaluate(() => {
+      const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+      return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+    });
+    expect(cls, `CLS after partial hero SSR: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
+  } finally {
+    release();
+  }
+});

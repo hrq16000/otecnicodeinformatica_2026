@@ -23,6 +23,16 @@
   z-index: 1;
 }
 
+/* The Wi-Fi hero is taller than a normal desktop viewport. Reserve its
+ * first screen before the HTML parser delivers the remaining description and
+ * composer. The complete content still determines the final height; mobile
+ * and other services keep their existing geometry. */
+@media (min-width: 1024px) {
+  .commercial-hero--redes > .container {
+    min-block-size: min(100svh, 1024px);
+  }
+}
+
 .commercial-hero--picture::after {
   display: none;
 }
