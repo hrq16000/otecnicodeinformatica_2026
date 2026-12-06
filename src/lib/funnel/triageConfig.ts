@@ -93,7 +93,8 @@ export type EquipmentId =
   | "surface"
   | "som"
   | "videogame"
-  | "outro";
+  | "outro"
+  | "cabeamento";
 
 export type FieldType = "single" | "chips" | "text" | "textarea" | "multi";
 
@@ -921,6 +922,25 @@ export const EQUIPMENTS: EquipmentConfig[] = [
       "erro-sistema": { route: "coleta", event: "quando_comecou", category: "sistema" },
       "outro": { route: "coleta", event: "quando_comecou" },
     },
+    contextFields: [],
+  },
+
+  // Disponível somente na entrada contextual do serviço de cabeamento.
+  {
+    id: "cabeamento",
+    label: "Cabeamento de rede",
+    icon: "Network",
+    forcedRoute: "visita",
+    identityFields: [],
+    symptomField: {
+      id: "symptom",
+      label: "Onde você precisa instalar os pontos de rede?",
+      type: "textarea",
+      required: true,
+      minLength: 6,
+      placeholder: "Ex.: escritório e sala; dois pontos.",
+    },
+    symptomMeta: {},
     contextFields: [],
   },
 
