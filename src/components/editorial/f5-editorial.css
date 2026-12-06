@@ -97,6 +97,14 @@
   }
 }
 
+/* On the CI Linux fallback stack, the lead at 390px takes five lines
+ * until Figtree is available. Keep the following cards in place. */
+@media (max-width: 412px) {
+  .f5-blog-masthead .f5-editorial-lead {
+    min-block-size: 5lh;
+  }
+}
+
 @media (min-width: 481px) and (max-width: 1023px) {
   .f5-blog-masthead .f5-editorial-title {
     min-block-size: 2lh;

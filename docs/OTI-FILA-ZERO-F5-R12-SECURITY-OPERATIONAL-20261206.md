@@ -79,3 +79,7 @@ No CI `47599981669`, job `145929232030`, o teste de blog 390px registrou CLS 0,0
 ### Sincronização de foco — CI 47601974122
 
 [Job 145932011249](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47601974122/job/145932011249) passou unitários, mas 64/65 integrações: mensagem do 2º relato visível antes do efeito passivo que devolve foco ao textarea (document.activeElement ainda body). Os arquivos do teste e componente no HEAD F2 2cb89c1 e F5 3a4eb3a são idênticos. Aguardar a mesma condição de foco por waitFor já utilizado no arquivo, no input e no CTA; nenhuma alteração em implementação, conteúdo, timeout, fluxo ou asserção. Prova exige novo CI e visual; avisar F1 antes de homologar.
+
+### Teste visual determinístico — CI 47602249064 / 145935782941
+
+O gate anterior (incluindo /blog 390 original) passou 38/39. O novo teste de fontes atrasadas falhou apenas em 390px, de forma determinística nas três tentativas: título estável, mas masthead variou 28,046875px. Artefato real 15968495645, SHA256 6cd7289f8024d622a8e453612b35913880668ffa793ce551a0447f67935d998a, trace retry1: screencast 6739ms mostra lead em cinco linhas no fallback Linux do runner; 6930ms mostra quatro com Figtree. A reserva mínima de cinco linhas para o lead até 412px preserva os cards subsequentes sem alterar texto, fonte, clipping, snapshot, teste ou limite. Novo SHA precisa passar os 39 testes, inclusive mesma asserção de geometria.

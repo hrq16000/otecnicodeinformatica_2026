@@ -602,3 +602,10 @@ Base main `1190e9428da2769c7216ffdc85da513099540493`; draft #683, commits de có
 ### R12 — nova entrega F5 antes do merge
 
 Candidato anterior f1799ab33dd0da1cb1f73c6b956148eb530ac3d9 7/7 verde; não promovido por delta F5 recebido depois, f9622fe0759783b9ffb9656d5f27dcfb39741eda. 3 branches individualmente removidas, 327 restantes; 6 PRs, 8 issues abertas na captura. [Registro](OTI-FILA-ZERO-F1-R12-20261206.md). Aguardar gates do SHA final; nenhum deploy.
+
+
+- **F5-R12 — CI 47602249064 / 145935782941:** 38/39 visual; novo teste determinístico 390px identificou lead cinco→quatro linhas (28,046875px; trace 15968495645). Complemento CSS apenas blog mobile <=412px; mantém regressão, asserções e limite intactos. Novo HEAD requer revalidação.
+
+## 06/12/2026 — F1 R13: consolidação definitiva da #687
+
+Main R11 `1190e9428da2769c7216ffdc85da513099540493`; integradora anterior `5a8cf4cb30edc062e17139618ea822a1370823b5`, 6/7 workflows, CI 47603538535/job 145939790919 falhou em 390px com deslocamento 28,046875px (41 passaram, 1 falhou). F5 #683 HEAD final `79a0866d7959b3c02701f8ad1111d25c91ec9f6c` 7/7 workflows aprovados; CI 47603595486/job 145939606910, visual 39/39. Delta incremental de um commit: `src/components/editorial/f5-editorial.css` reserva cinco linhas do lead do blog até 412px, relatório F5 e STATUS_EXECUCAO. Preservado teste `e2e/blog-font-geometry.spec.ts` e limites byte a byte; não modificar workflows, F2 #685, F3 #684 ou F4 #686. Conciliação por merge multi-pai na mesma #687, sem reescrita. Validar exclusivamente o novo SHA integrado antes do merge; não transferir aprovação do SHA F5 isolado. Registro de gate/merge e fechamento na conversa da #687, evitando commit só para selo pós-validação. Sem Lovable, banco, infraestrutura externa ou publicação afirmada.
