@@ -1234,14 +1234,14 @@ const WAVE_11H: EditorialApproval[] = [
     status: "approved",
     authorType: "organization",
     authorId: INSTITUTIONAL_AUTHOR.id,
-    reviewedAt: "2026-11-15",
+    reviewedAt: "2026-12-06",
     approvedAt: "2026-09-25",
     imageOrigin: "owned",
     imageLicense: "Todos os direitos reservados",
     imageAttribution:
       "Arte editorial original: O Técnico de Informática — https://otecnicodeinformatica.com.br/blog/como-configurar-2fa-em-tudo",
     notes:
-      "Reescrita completa com CISA e NIST: diferencia MFA/2FA, resistência a phishing, recuperação e critérios de parada. Capa vetorial própria, sem IA e sem terceiros. Revisões recuperadas #352 e #432; preserva as orientações oficiais de recuperação Google.",
+      "Reescrita completa com CISA e NIST: diferencia MFA/2FA, resistência a phishing, recuperação e critérios de parada. Capa vetorial própria, sem IA e sem terceiros. Revisões recuperadas #352 e #432; preserva as orientações oficiais de recuperação Google. R14 recupera as perguntas sobre TOTP e passkey/chave física da revisão histórica, mantendo a FAQ visível e seu schema em paridade.",
   },
   {
     slug: "como-proteger-rede-wifi-empresa",

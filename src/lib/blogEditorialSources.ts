@@ -5844,7 +5844,7 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
     factChecked: true,
     factCheckedAt: "2026-11-15",
     notes:
-      "Base CISA/NIST revisada na #352 em 2026-10-03 (recuperada nesta rodada). A seção de recuperação da Conta Google e suas quatro perguntas originais foram verificadas em 2026-11-15 nas fontes oficiais do Google (#432); preservadas com uma pergunta adicional sobre SMS da #352.",
+      "Base CISA/NIST revisada na #352 em 2026-10-03 (recuperada nesta rodada). A seção de recuperação da Conta Google e suas quatro perguntas originais foram verificadas em 2026-11-15 nas fontes oficiais do Google (#432); preservadas com uma pergunta adicional sobre SMS da #352. R14 recuperou as perguntas de TOTP e passkey/chave física dessa revisão, sem alegar nova consulta externa nem alterar a data da verificação documental original.",
   },
   "como-proteger-rede-wifi-empresa": {
     slug: "como-proteger-rede-wifi-empresa",

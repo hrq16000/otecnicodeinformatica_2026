@@ -1,0 +1,1421 @@
+{
+  "record": "OTI-FILA-ZERO-F3-R14",
+  "base": "20a5f9d3a315eb7e3a93744aa3726688b4882091",
+  "pr_687_merged": true,
+  "pr_688_head": "26ef075a11a6b5a6d5a6a3b10d40bcda50ae06e6",
+  "before_editorial_branches": 67,
+  "after_attempt_editorial_branches": 67,
+  "deletions": 0,
+  "total_repo_refs_at_start": 328,
+  "deletion_block": "GitHub org OAuth App access restrictions HTTP 403; verified both refs afterward",
+  "branches": [
+    {
+      "branch": "content/cobertura-nacional-informativa-20261110",
+      "head": "8fd4988ad1a19ea6d07037d9beb91b40c0b7dd32",
+      "merge_base": "49800619633371de61806dcc84bd6748248390b6",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/components/local/CoberturaNacionalSection.tsx",
+        "src/pages/AreasAtendidas.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 90,
+      "linhas_substantivas_nao_encontradas_literalmente": 90,
+      "decision": "HOLD EXTERNO",
+      "reason": "Cobertura/consentimento/privacidade e canais dependem de decisão ou dados verificáveis (#399/#421); não inventar localidades, parceiros, cobertura, preço ou alteração legal.",
+      "historical_prs": [
+        413
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "content/como-funciona-rede-parceiros",
+      "head": "00044089d5b1f1665093bb89d520142efc4dd22a",
+      "merge_base": "49800619633371de61806dcc84bd6748248390b6",
+      "commits_exclusivos_por_sha": 6,
+      "paths_alterados": [
+        ".github/workflows/ci.yml",
+        "src/pages/ComoFunciona.tsx",
+        "src/pages/PoliticaPrivacidade.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 53,
+      "linhas_substantivas_nao_encontradas_literalmente": 48,
+      "decision": "HOLD EXTERNO",
+      "reason": "Cobertura/consentimento/privacidade e canais dependem de decisão ou dados verificáveis (#399/#421); não inventar localidades, parceiros, cobertura, preço ou alteração legal.",
+      "historical_prs": [
+        367
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "editorial/104-2fa-mfa-base-atual",
+      "head": "2ceb8efdfc45ecc0aaea4849c038a2b1239291ff",
+      "merge_base": "49800619633371de61806dcc84bd6748248390b6",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "docs/rodada-seguranca-2fa-mfa-recuperacao-2026-10-03.md",
+        "src/components/BlogPostFAQ.tsx",
+        "src/data/blogPostsContent.tsx",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 90,
+      "linhas_substantivas_nao_encontradas_literalmente": 42,
+      "decision": "RECUPERADA PARCIAL",
+      "reason": "Duas perguntas técnicas recuperadas no artigo canônico; as cinco FAQs atuais, origem e aprovação preservadas. Não restaurar override/BlogPost legado.",
+      "historical_prs": [
+        352
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "editorial/104-2fa-mfa-recuperacao-faq",
+      "head": "017d3a25a3cb53a1612bfe6b05f6bf599cc68757",
+      "merge_base": "9093283f0863d704bdb83dd541e98d1a633638e5",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/components/BlogPostFAQ.tsx",
+        "src/data/blogEditorialOverrides.tsx",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts",
+        "src/pages/BlogPost.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 76,
+      "linhas_substantivas_nao_encontradas_literalmente": 76,
+      "decision": "RECUPERADA PARCIAL",
+      "reason": "Duas perguntas técnicas recuperadas no artigo canônico; as cinco FAQs atuais, origem e aprovação preservadas. Não restaurar override/BlogPost legado.",
+      "historical_prs": [
+        105
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "editorial/guias-dinamicos-bateria-32",
+      "head": "59f66644c04b0d85ae31e66448e6f1851d932110",
+      "merge_base": "49800619633371de61806dcc84bd6748248390b6",
+      "commits_exclusivos_por_sha": 40,
+      "paths_alterados": [
+        "docs/rodada-guias-dinamicos-bateria-2026-09-19.md",
+        "src/lib/jsonLdSsr.tsx",
+        "src/routes/guias.$slug.tsx",
+        "supabase/migrations/20260919123000_refina_guia_bateria.sql"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 155,
+      "linhas_substantivas_nao_encontradas_literalmente": 131,
+      "decision": "RESERVADA #688",
+      "reason": "A proposta contém migration e rota de guia dinâmico. #688 trata validação de guia/payload; não duplicar nem executar migrations. Preservar para revisão F5.",
+      "historical_prs": [
+        33
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "editorial/retomada-arquivo-corrompido-20261114",
+      "head": "48e7b1742d0364533c6cdd69b8a62fdd58966672",
+      "merge_base": "af0ce31bc2c5473233d61f145664eac14d16eedc",
+      "commits_exclusivos_por_sha": 15,
+      "paths_alterados": [
+        ".github/workflows/ci.yml",
+        "docs/editorial/guia-usb-c-carrega-mas-nao-da-video.md",
+        "e2e/blog-editorial-governance.spec.ts",
+        "scripts/check-image-integrity.mjs",
+        "src/components/BlogPostFAQ.tsx",
+        "src/data/blogPostsContent.tsx",
+        "src/data/blogSupplementalPosts.tsx",
+        "src/data/trustClaimsAudit.json",
+        "src/lib/__tests__/adwareRecurrenceEditorial.test.tsx",
+        "src/lib/__tests__/bootRecoveryEditorial.test.tsx",
+        "src/lib/__tests__/corruptedFileEditorial.test.tsx",
+        "src/lib/__tests__/ethernetEditorial.test.tsx",
+        "src/lib/__tests__/notebookKeyboardEditorial.test.tsx",
+        "src/lib/atlasPontesArtigos.ts",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts",
+        "src/lib/contentIntentMap.ts",
+        "src/lib/editorialHubSummaries.ts"
+      ],
+      "blobs_iguais_na_main": 6,
+      "linhas_substantivas_adicionadas": 510,
+      "linhas_substantivas_nao_encontradas_literalmente": 63,
+      "decision": "SUBSTITUÍDA COM EVIDÊNCIA",
+      "reason": "Inventário #429 já registra cinco guias recuperados. 447/510 linhas substantivas da proposta presentes; restantes incluem teste E2E e CI históricos. Histórico preservado; não reintroduzir workflows nem excluir.",
+      "historical_prs": [
+        429
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "editorial/ssd-installer-main-20260926",
+      "head": "89c11c5fffcc8e45816cdc44463a9acbbb55e47a",
+      "merge_base": "66c2a56e565386df153159682a63ea2e6e2522ae",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "docs/rodada-windows-ssd-instalador-2026-09-26.md",
+        "public/blog/ssd-nao-aparece-no-instalador-do-windows.avif",
+        "public/blog/ssd-nao-aparece-no-instalador-do-windows.jpg",
+        "public/blog/ssd-nao-aparece-no-instalador-do-windows.webp",
+        "public/build-version.json",
+        "public/editorial-assets-status.json",
+        "public/editorial-lotes.json",
+        "public/editorial/lotes/2026-09-26T12-47-58-219Z.json",
+        "public/llms-full.txt",
+        "public/llms.txt",
+        "public/seo-audit.json",
+        "public/seo-inventory.json",
+        "public/sitemap-bairros.xml",
+        "public/sitemap-editorial.xml",
+        "public/sitemap-incremental.json",
+        "public/sitemap-ledger.json",
+        "public/sitemap-main.xml",
+        "scripts/check-editorial-technical-review.mjs",
+        "scripts/lib/editorial-wave.mjs",
+        "src/components/BlogPostFAQ.tsx",
+        "src/data/blogPostsContent.tsx",
+        "src/data/trustClaimsAudit.json",
+        "src/lib/blogEditorialCovers.ts",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts",
+        "src/lib/editorialAssetsRegistry.ts",
+        "src/lib/editorialInboundLinks.ts",
+        "src/lib/editorialWavesRegistry.ts",
+        "src/lib/entidades.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 137,
+      "linhas_substantivas_nao_encontradas_literalmente": 94,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Artigo canônico já existe com diagnóstico, limites e referências em versão posterior; proposta modifica módulo/registro histórico. Não restaurar conteúdo inteiro, datas, capas ou SEO por comparação textual.",
+      "historical_prs": [
+        69
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "editorial/tela-notebook-gsc-20260926",
+      "head": "5874befeee94e622167823b9ba06715a8928a8e3",
+      "merge_base": "06b5fc4574f7c236ed77e67b5d0a7cffae5ab5dd",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/data/blogPostsContent.tsx",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 78,
+      "linhas_substantivas_nao_encontradas_literalmente": 76,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Artigo canônico já existe com diagnóstico, limites e referências em versão posterior; proposta modifica módulo/registro histórico. Não restaurar conteúdo inteiro, datas, capas ou SEO por comparação textual.",
+      "historical_prs": [
+        82
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/apt-dnf-linux-qualificacao-20260927",
+      "head": "49cd8efc6b37f0bb94320a89a1afac6a683854ad",
+      "merge_base": "84631368f4cb4e706353caaf6ef56de8c6d26237",
+      "commits_exclusivos_por_sha": 19,
+      "paths_alterados": [
+        "src/data/blogSupplementalPosts.tsx",
+        "src/lib/__tests__/blogSupplementalPosts.test.ts",
+        "src/lib/__tests__/linuxQualificationWave1.test.ts",
+        "src/lib/blogEditorialSources.ts",
+        "src/lib/contentIntentMap.ts",
+        "src/lib/editorialHubSummaries.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 400,
+      "linhas_substantivas_nao_encontradas_literalmente": 17,
+      "decision": "SUBSTITUIÇÃO TÉCNICA",
+      "reason": "Textos técnicos recuperados em ondas posteriores; sobram principalmente testes/notas de noindex e capa anteriores à aprovação. Preservar HEAD e não restaurar gates ultrapassados.",
+      "historical_prs": [
+        92,
+        91
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/blog-4-oportunidades-gsc-main-20260928",
+      "head": "686e1cd06c8fe7326c5925cb9817966248cf9685",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/data/blogPostsContent.tsx",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 5,
+      "linhas_substantivas_nao_encontradas_literalmente": 5,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Guias de TV/Wi-Fi, formatação e SSD/BIOS na main têm procedimentos e critérios mais completos; comparar por intenção, não sobrescrever com versão de setembro. Preservar histórico.",
+      "historical_prs": [
+        234
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/blog-borda-primeira-pagina-rebase-20260928",
+      "head": "7a8ef83fb8a74c56b2db035a012f860e0a7ca7db",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 4,
+      "paths_alterados": [
+        "src/data/blogPostsContent.tsx",
+        "src/lib/blogEditorialRegistry.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 38,
+      "linhas_substantivas_nao_encontradas_literalmente": 12,
+      "decision": "DUPLICADA — DELETE BLOQUEADO",
+      "reason": "Mesmo HEAD 7a8ef83fb8a74c56b2db035a012f860e0a7ca7db da branch seo/blog-tv-wifi-formatacao-gsc-20260928; PR #250 fechada, sem proteção/ruleset/runs/dependências; tentativa DELETE retornou 403 OAuth, ref permanece.",
+      "historical_prs": [
+        250
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/blog-top-opportunities-gsc-20260928",
+      "head": "31db7fa3307cb84fb96939f9f74c6e7e3c66a5aa",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/data/blogPostsContent.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 9,
+      "linhas_substantivas_nao_encontradas_literalmente": 9,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Guias de TV/Wi-Fi, formatação e SSD/BIOS na main têm procedimentos e critérios mais completos; comparar por intenção, não sobrescrever com versão de setembro. Preservar histórico.",
+      "historical_prs": [
+        215
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/blog-top-opportunities-gsc-main2-20260928",
+      "head": "e49b1e01fc897e35ddeb18963ca27a1af25d5895",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 6,
+      "paths_alterados": [
+        "src/data/blogPostsContent.tsx",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 51,
+      "linhas_substantivas_nao_encontradas_literalmente": 51,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Guias de TV/Wi-Fi, formatação e SSD/BIOS na main têm procedimentos e critérios mais completos; comparar por intenção, não sobrescrever com versão de setembro. Preservar histórico.",
+      "historical_prs": [
+        226
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/blog-top2-gsc-20260928",
+      "head": "cb98739c72e85f6529ab67a97b6c942f6a66c862",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/data/blogSupplementalPosts.tsx",
+        "src/lib/blogEditorialRegistry.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 124,
+      "linhas_substantivas_nao_encontradas_literalmente": 123,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Guias de TV/Wi-Fi, formatação e SSD/BIOS na main têm procedimentos e critérios mais completos; comparar por intenção, não sobrescrever com versão de setembro. Preservar histórico.",
+      "historical_prs": [
+        223
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/blog-top3-gsc-snippets-20260928",
+      "head": "a16008c0416a3cefca2f494f70684d762d106de9",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 4,
+      "paths_alterados": [
+        "src/data/blogPostsContent.tsx",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 30,
+      "linhas_substantivas_nao_encontradas_literalmente": 30,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Guias de TV/Wi-Fi, formatação e SSD/BIOS na main têm procedimentos e critérios mais completos; comparar por intenção, não sobrescrever com versão de setembro. Preservar histórico.",
+      "historical_prs": [
+        218
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/blog-tv-wifi-formatacao-gsc-20260928",
+      "head": "7a8ef83fb8a74c56b2db035a012f860e0a7ca7db",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 4,
+      "paths_alterados": [
+        "src/data/blogPostsContent.tsx",
+        "src/lib/blogEditorialRegistry.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 38,
+      "linhas_substantivas_nao_encontradas_literalmente": 12,
+      "decision": "REFERÊNCIA RETIDA",
+      "reason": "Mesmo HEAD da duplicata; preservar esta ref original ligada à #241. Guias de TV, Wi-Fi, formatação e SSD já possuem conteúdo ampliado na main.",
+      "historical_prs": [
+        241
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/campo-largo-sao-marcos-timbotuva-unicas-20260927",
+      "head": "40bd5717a0f4a33bef229b6a5b7421a5ef273ee8",
+      "merge_base": "351d3f46cbb481ea132dc369051613d058ab1a13",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/pages/bairros/SaoMarcosCampoLargo.tsx",
+        "src/pages/bairros/TimbotuvaCL.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 42,
+      "linhas_substantivas_nao_encontradas_literalmente": 7,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        139
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/cidades-bairros-ancora-rebase-20260928",
+      "head": "3c2593905755d94e547de43957d33f220d55544a",
+      "merge_base": "ee41de80047964855013bfe0ce0f7bd223d16f44",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/components/cidade/CidadeLandingLayout.tsx",
+        "src/lib/cidadesData.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 110,
+      "linhas_substantivas_nao_encontradas_literalmente": 1,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Quase todas as linhas novas já aparecem na main; restante é detalhe de navegação/classe, metadata ou Home alteradas posteriormente. Sem regressão demonstrada; preservar histórico.",
+      "historical_prs": [
+        249
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/cobertura-nacional-parceiros-20261110",
+      "head": "164f521905d7ed41d224d6fc07adcec96306f4e0",
+      "merge_base": "49800619633371de61806dcc84bd6748248390b6",
+      "commits_exclusivos_por_sha": 5,
+      "paths_alterados": [
+        "src/components/local/CoberturaNacionalParceiros.tsx",
+        "src/lib/coberturaNacionalData.test.ts",
+        "src/lib/coberturaNacionalData.ts",
+        "src/lib/discoveryPillars.ts",
+        "src/pages/AreasAtendidas.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 140,
+      "linhas_substantivas_nao_encontradas_literalmente": 140,
+      "decision": "HOLD EXTERNO",
+      "reason": "Cobertura/consentimento/privacidade e canais dependem de decisão ou dados verificáveis (#399/#421); não inventar localidades, parceiros, cobertura, preço ou alteração legal.",
+      "historical_prs": [
+        412
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/colombo-campo-largo-cidades-gsc-20260928",
+      "head": "87b262b20d4f9604d6b1a0783fe16dc491d98deb",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/cidadesData.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 62,
+      "linhas_substantivas_nao_encontradas_literalmente": 61,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        233
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/colombo-paginas-unicas-lote1-20260928",
+      "head": "9faff50cd2ea2140c26c51c6860a801fe24e7a84",
+      "merge_base": "b99e6d1523be4ec81ab233ef963e02b3cef9cb38",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/pages/bairros/AltoMaracanaColombo.tsx",
+        "src/pages/bairros/GuaraitubaColombo.tsx",
+        "src/pages/bairros/JardimOsascoColombo.tsx"
+      ],
+      "blobs_iguais_na_main": 1,
+      "linhas_substantivas_adicionadas": 64,
+      "linhas_substantivas_nao_encontradas_literalmente": 39,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        159
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/colombo-paginas-unicas-lote2-20260928",
+      "head": "5d3e5fe9a604ad0035c8fc169157a8b877d6d599",
+      "merge_base": "b99e6d1523be4ec81ab233ef963e02b3cef9cb38",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/pages/bairros/AtubaColombo.tsx",
+        "src/pages/bairros/CampoPequenoColombo.tsx",
+        "src/pages/bairros/SaoGabrielColombo.tsx"
+      ],
+      "blobs_iguais_na_main": 1,
+      "linhas_substantivas_adicionadas": 63,
+      "linhas_substantivas_nao_encontradas_literalmente": 34,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        160
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/colombo-paginas-unicas-lote3-20260928",
+      "head": "336c1b7d1cf4b442793b4650804cd281182c31d3",
+      "merge_base": "b99e6d1523be4ec81ab233ef963e02b3cef9cb38",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/pages/bairros/FatimaColombo.tsx",
+        "src/pages/bairros/MonzaColombo.tsx",
+        "src/pages/bairros/RocaGrandeColombo.tsx"
+      ],
+      "blobs_iguais_na_main": 1,
+      "linhas_substantivas_adicionadas": 65,
+      "linhas_substantivas_nao_encontradas_literalmente": 38,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        161
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/colombo-paginas-unicas-lote5-20260928",
+      "head": "33ef1c1bdddae7adf41c2c18b058b5e7f35c4754",
+      "merge_base": "b99e6d1523be4ec81ab233ef963e02b3cef9cb38",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/pages/bairros/CentroColombo.tsx",
+        "src/pages/bairros/MaracanaColombo.tsx",
+        "src/pages/bairros/PalmitalColombo.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 73,
+      "linhas_substantivas_nao_encontradas_literalmente": 57,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        163
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/comandos-linux-qualificacao-20260927",
+      "head": "443b09c65d6248b57a2cdbff7f7fc048a7ac852d",
+      "merge_base": "84631368f4cb4e706353caaf6ef56de8c6d26237",
+      "commits_exclusivos_por_sha": 25,
+      "paths_alterados": [
+        "src/data/blogSupplementalPosts.tsx",
+        "src/lib/__tests__/blogSupplementalPosts.test.ts",
+        "src/lib/__tests__/linuxQualificationWave1.test.ts",
+        "src/lib/blogEditorialSources.ts",
+        "src/lib/contentIntentMap.ts",
+        "src/lib/editorialHubSummaries.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 522,
+      "linhas_substantivas_nao_encontradas_literalmente": 19,
+      "decision": "SUBSTITUIÇÃO TÉCNICA",
+      "reason": "Textos técnicos recuperados em ondas posteriores; sobram principalmente testes/notas de noindex e capa anteriores à aprovação. Preservar HEAD e não restaurar gates ultrapassados.",
+      "historical_prs": [
+        92
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/conserto-impressora-curitiba-gsc-20260928",
+      "head": "f58b6ace4864c8d6f46d4b48bb41f9c47c7455ca",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/pages/ConsertoImpressoraCuritiba.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 28,
+      "linhas_substantivas_nao_encontradas_literalmente": 26,
+      "decision": "RECUPERADA PARCIAL",
+      "reason": "Três cartões de diagnóstico aproveitados; versão atual já preserva preço, independência, FAQ e links. Não reintroduzir tabela comercial antiga.",
+      "historical_prs": [
+        228
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/consolidar-bairros-gsc-main-20260928",
+      "head": "ad713f1e47a9e627b4055feb71aec49beb8e1630",
+      "merge_base": "042249eceed843d1b754c1a47b83d036c75c64d7",
+      "commits_exclusivos_por_sha": 9,
+      "paths_alterados": [
+        "src/lib/bairrosData.ts",
+        "src/lib/bairrosLote2.ts",
+        "src/lib/bairrosLote3.ts",
+        "src/lib/bairrosLote4.ts"
+      ],
+      "blobs_iguais_na_main": 1,
+      "linhas_substantivas_adicionadas": 690,
+      "linhas_substantivas_nao_encontradas_literalmente": 4,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "686/690 linhas substantivas incorporadas; quatro divergências incluem endereços/referências e copy local. Não reintroduzir informações locais sem prova atual.",
+      "historical_prs": [
+        192
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/consolidar-pendencias-gsc-main-20260928",
+      "head": "4199cf22a0aba52dee1ad137856fb8bf1a7b8a95",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/lib/clusterProblemas.ts",
+        "src/lib/servicoCuritibaBlocos.json",
+        "src/lib/servicosCore.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 102,
+      "linhas_substantivas_nao_encontradas_literalmente": 7,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Deltas de serviços/cluster em grande parte presentes ou reformulados; main já usa diagnóstico de POST e segurança, metadata atual preservada. Manter diferenças restantes para revisão focal.",
+      "historical_prs": [
+        221
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/consolidar-pendencias-gsc-main2-20260928",
+      "head": "1c425a0f7bf67e845899886909e0ddaec290bd2f",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 5,
+      "paths_alterados": [
+        "src/lib/clusterProblemas.ts",
+        "src/lib/servicoCuritibaBlocos.json",
+        "src/lib/servicosCore.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 115,
+      "linhas_substantivas_nao_encontradas_literalmente": 20,
+      "decision": "RECUPERADA PARCIAL",
+      "reason": "Causa de fonte e compatibilidade recuperadas; critério de parada e FAQ corrigidos. Não restaurar títulos e metadados históricos nem outros deltas sem prova.",
+      "historical_prs": [
+        224
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/core-notebook-pc-empresarial-gsc-20260928",
+      "head": "d67a67d492d0a7fb35ce60a60eccb80fbdcdda18",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/lib/servicosCore.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 21,
+      "linhas_substantivas_nao_encontradas_literalmente": 3,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Deltas de serviços/cluster em grande parte presentes ou reformulados; main já usa diagnóstico de POST e segurança, metadata atual preservada. Manter diferenças restantes para revisão focal.",
+      "historical_prs": [
+        237
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/core-servicos-gsc-serial2-20260929",
+      "head": "e097bc6ae2460390778a682873d01b620d4ddb83",
+      "merge_base": "0f3599864f0a46918c901473534caa8dfcc503f9",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/lib/servicosCore.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 21,
+      "linhas_substantivas_nao_encontradas_literalmente": 3,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Deltas de serviços/cluster em grande parte presentes ou reformulados; main já usa diagnóstico de POST e segurança, metadata atual preservada. Manter diferenças restantes para revisão focal.",
+      "historical_prs": [],
+      "excluded": false
+    },
+    {
+      "branch": "seo/corrigir-gates-index-schema-20260927",
+      "head": "f9383f507429e74b292eef8f0085a344724c8e76",
+      "merge_base": "351d3f46cbb481ea132dc369051613d058ab1a13",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "scripts/check-bairro-index-readiness.mjs",
+        "src/components/PageSEO.tsx",
+        "src/pages/bairros/BairroTemplate.tsx"
+      ],
+      "blobs_iguais_na_main": 1,
+      "linhas_substantivas_adicionadas": 21,
+      "linhas_substantivas_nao_encontradas_literalmente": 9,
+      "decision": "HOLD GATES",
+      "reason": "Proposta anterior de template/readiness; não modificar critérios, JSON-LD ou indexabilidade sem regressão atual reproduzível.",
+      "historical_prs": [
+        145
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/curitiba-qualificacao-regional-1-20261003",
+      "head": "febc539c8039e3e2f70f103cec497e066f055a87",
+      "merge_base": "b15dcf49d7ba5117cd84241f213236c297da30bb",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "reports/qualificacao-regional-curitiba-1-2026-10-03.md",
+        "src/pages/TecnicoInformaticaCuritiba.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 30,
+      "linhas_substantivas_nao_encontradas_literalmente": 27,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        359
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/curitiba-qualificacao-regional-1b-20261003",
+      "head": "a1c16ae2a0dce2e4bd2217afbc6cf6989c770fd0",
+      "merge_base": "f48d3d66aa9733c8ebe03093a1a9071f9a26ee05",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "reports/qualificacao-regional-curitiba-1-2026-10-03.md",
+        "src/pages/TecnicoInformaticaCuritiba.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 30,
+      "linhas_substantivas_nao_encontradas_literalmente": 27,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        360
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/diferenciar-ssr-bairros-doorway-20260927",
+      "head": "db2696dd2886afaf49a99cd8f2cb756acf3b3e69",
+      "merge_base": "93bc28898416d8c684b14d8f57f08569a2031902",
+      "commits_exclusivos_por_sha": 9,
+      "paths_alterados": [
+        "src/pages/bairros/BairroTemplate.tsx",
+        "src/pages/bairros/Braga.tsx",
+        "src/pages/bairros/DelRey.tsx",
+        "src/pages/bairros/FerrariaCampoLargo.tsx",
+        "src/pages/bairros/SaoCristovao.tsx",
+        "src/pages/bairros/SaoFrancisco.tsx",
+        "src/pages/bairros/SaoMarcos.tsx",
+        "src/pages/bairros/SaoMarcosCampoLargo.tsx",
+        "src/pages/bairros/TimbotuvaCL.tsx"
+      ],
+      "blobs_iguais_na_main": 6,
+      "linhas_substantivas_adicionadas": 79,
+      "linhas_substantivas_nao_encontradas_literalmente": 16,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        152
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/enriquecer-pinhais-onda1-20260927",
+      "head": "b29163256f9e5ccf6a4234498a28d49ffab7520f",
+      "merge_base": "dd64dd4437f85106ca7ac4368799eac12b3a2996",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/pages/bairros/EmilianoPerneta.tsx",
+        "src/pages/bairros/MariaAntonieta.tsx",
+        "src/pages/bairros/VargemGrande.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 88,
+      "linhas_substantivas_nao_encontradas_literalmente": 78,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        107
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/enriquecer-pinhais-onda2-20260927",
+      "head": "df6d5595f4f9e1ad9db3fdc45615b3496a19dd2d",
+      "merge_base": "dd64dd4437f85106ca7ac4368799eac12b3a2996",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/pages/bairros/AltoTaruma.tsx",
+        "src/pages/bairros/EstanciaPinhais.tsx",
+        "src/pages/bairros/JardimClaudia.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 87,
+      "linhas_substantivas_nao_encontradas_literalmente": 79,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        108
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/entidade-tecnico-informatica-20260924",
+      "head": "a5a7d516025e43baff0979ce0650f07ce082b37a",
+      "merge_base": "274f92f3741a8fda3406c5983ce712e91e3a1ad6",
+      "commits_exclusivos_por_sha": 6,
+      "paths_alterados": [
+        "src/components/home/HomeSections.tsx",
+        "src/lib/atlasPontesArtigos.ts",
+        "src/pages/AutoridadeTecnica.tsx",
+        "src/pages/GuiaTecnicoInformatica.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 106,
+      "linhas_substantivas_nao_encontradas_literalmente": 1,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Quase todas as linhas novas já aparecem na main; restante é detalhe de navegação/classe, metadata ou Home alteradas posteriormente. Sem regressão demonstrada; preservar histórico.",
+      "historical_prs": [
+        35
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/gsc-cluster-informatica-20260926",
+      "head": "ced574824ccfa1ed9e02922b776356ca47e65759",
+      "merge_base": "06b5fc4574f7c236ed77e67b5d0a7cffae5ab5dd",
+      "commits_exclusivos_por_sha": 4,
+      "paths_alterados": [
+        "src/lib/__tests__/blogSearchIntentOverrides.test.ts",
+        "src/lib/blogSearchIntentOverrides.ts",
+        "src/pages/BlogPost.tsx",
+        "src/routes/blog_.$slug.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 49,
+      "linhas_substantivas_nao_encontradas_literalmente": 49,
+      "decision": "HOLD ARQUITETURA",
+      "reason": "Override de intenção histórico altera conteúdo, BlogPost e rota SSR; arquitetura e contratos atuais de owner/canonical substituem a abordagem. Não restaurar camada paralela sem regressão comprovada.",
+      "historical_prs": [
+        83
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/gsc-cluster-informatica-v2-20260926",
+      "head": "b20c2c50c8984c2b40237af494838a5f505398ed",
+      "merge_base": "398d0d9bfb4fbc56d507cd26c0364d5e1a6cbb9e",
+      "commits_exclusivos_por_sha": 4,
+      "paths_alterados": [
+        "src/lib/__tests__/blogSearchIntentOverrides.test.ts",
+        "src/lib/blogSearchIntentOverrides.ts",
+        "src/pages/BlogPost.tsx",
+        "src/routes/blog_.$slug.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 49,
+      "linhas_substantivas_nao_encontradas_literalmente": 49,
+      "decision": "HOLD ARQUITETURA",
+      "reason": "Override de intenção histórico altera conteúdo, BlogPost e rota SSR; arquitetura e contratos atuais de owner/canonical substituem a abordagem. Não restaurar camada paralela sem regressão comprovada.",
+      "historical_prs": [
+        86
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/gsc-cluster-informatica-v3-20260926",
+      "head": "1c9e0c52fadbdb2850d9c01c1526bd44783b247e",
+      "merge_base": "818d633eb8e685a38f75b33360e1e287db994841",
+      "commits_exclusivos_por_sha": 4,
+      "paths_alterados": [
+        "src/lib/__tests__/blogSearchIntentOverrides.test.ts",
+        "src/lib/blogSearchIntentOverrides.ts",
+        "src/pages/BlogPost.tsx",
+        "src/routes/blog_.$slug.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 49,
+      "linhas_substantivas_nao_encontradas_literalmente": 49,
+      "decision": "HOLD ARQUITETURA",
+      "reason": "Override de intenção histórico altera conteúdo, BlogPost e rota SSR; arquitetura e contratos atuais de owner/canonical substituem a abordagem. Não restaurar camada paralela sem regressão comprovada.",
+      "historical_prs": [
+        87
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/gsc-systematic-wave-main-20260928",
+      "head": "41f2580cd80d4940b9b4f7e7ab7b623e0e6fbe7d",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 4,
+      "paths_alterados": [
+        "src/lib/cidadesData.ts",
+        "src/lib/clusterProblemas.ts",
+        "src/lib/servicoCuritibaBlocos.json",
+        "src/lib/servicosCore.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 132,
+      "linhas_substantivas_nao_encontradas_literalmente": 35,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Deltas de serviços/cluster em grande parte presentes ou reformulados; main já usa diagnóstico de POST e segurança, metadata atual preservada. Manter diferenças restantes para revisão focal.",
+      "historical_prs": [
+        214
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/hub-servicos-main-atual-20260928",
+      "head": "77a8d8d61841e6fd3fac616146252afdb5862861",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/pages/Servicos.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 7,
+      "linhas_substantivas_nao_encontradas_literalmente": 7,
+      "decision": "HOLD HUB",
+      "reason": "Mudanças de copy do hub anteriores à arquitetura/experiência vigente; sem lacuna concreta identificada. Preservar função, funil e SEO contemporâneos.",
+      "historical_prs": [
+        230
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/impressora-curitiba-main-atual-20260928",
+      "head": "850070256ca8e675fecfa35c0c0e2e98c2ef252e",
+      "merge_base": "49800619633371de61806dcc84bd6748248390b6",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/pages/ConsertoImpressoraCuritiba.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 3,
+      "linhas_substantivas_nao_encontradas_literalmente": 3,
+      "decision": "RECUPERADA PARCIAL",
+      "reason": "Três cartões de diagnóstico aproveitados; versão atual já preserva preço, independência, FAQ e links. Não reintroduzir tabela comercial antiga.",
+      "historical_prs": [
+        231
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/impressora-offline-gsc-20260930",
+      "head": "4c89e4d20dc93e66ea33897071d2bba46914730d",
+      "merge_base": "fcad1c1137bbf3d178ed88b985206c7216c6287f",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/data/blogSupplementalPosts.tsx",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 105,
+      "linhas_substantivas_nao_encontradas_literalmente": 96,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Artigo canônico já existe com diagnóstico, limites e referências em versão posterior; proposta modifica módulo/registro histórico. Não restaurar conteúdo inteiro, datas, capas ou SEO por comparação textual.",
+      "historical_prs": [
+        307
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/independencia-sjp-conteudo-corrigido-20260928",
+      "head": "1242874ef7012541742e1a2b3aa67b97ab42a5fb",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/pages/bairros/IndependenciaSJP.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 5,
+      "linhas_substantivas_nao_encontradas_literalmente": 5,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        236
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/linux-qualification-wave1-20260926",
+      "head": "0360155c145139717988f073230eaefba56369ef",
+      "merge_base": "06b5fc4574f7c236ed77e67b5d0a7cffae5ab5dd",
+      "commits_exclusivos_por_sha": 6,
+      "paths_alterados": [
+        "src/lib/__tests__/linuxQualificationWave1.test.ts",
+        "src/lib/atlasPontesArtigos.ts",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 63,
+      "linhas_substantivas_nao_encontradas_literalmente": 14,
+      "decision": "HOLD LINUX",
+      "reason": "Fontes/testes/capas históricos comparados; coorte atual recebeu revisão e promoção posteriores. Reutilizar somente se faltar prova atual; não restaurar SVG/registro antigo.",
+      "historical_prs": [
+        84
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/pinhais-cidade-gsc-factual-20260928",
+      "head": "83fecf8405a62fab125fcded8d83e1d505b204ea",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/cidadesData.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 30,
+      "linhas_substantivas_nao_encontradas_literalmente": 28,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        227
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/pinhais-city-gsc-rich-20260928",
+      "head": "f4204e45b7461ecc88e6829fa579ffd0f2a06f35",
+      "merge_base": "d4b45a20b7f69ba4a66771f6f46440fd3bc82abd",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/cidadesData.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 30,
+      "linhas_substantivas_nao_encontradas_literalmente": 28,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        213
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/pinhais-malha-bairros-indexaveis-20260928",
+      "head": "b4c7954639f5292c4940aef78d770a8214a8c8fd",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 5,
+      "paths_alterados": [
+        "src/components/cidade/CidadeLandingLayout.tsx",
+        "src/lib/cidadesData.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 110,
+      "linhas_substantivas_nao_encontradas_literalmente": 2,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Quase todas as linhas novas já aparecem na main; restante é detalhe de navegação/classe, metadata ou Home alteradas posteriormente. Sem regressão demonstrada; preservar histórico.",
+      "historical_prs": [
+        240
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/problemas-video-boot-gsc-20260928",
+      "head": "693989a92174655cda3b71acff5a273246b00ca9",
+      "merge_base": "8da91977c1db613d69685e37eeca5753017beb04",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/lib/clusterProblemas.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 8,
+      "linhas_substantivas_nao_encontradas_literalmente": 5,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Deltas de serviços/cluster em grande parte presentes ou reformulados; main já usa diagnóstico de POST e segurança, metadata atual preservada. Manter diferenças restantes para revisão focal.",
+      "historical_prs": [
+        208
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/problemas-wifi-desliga-main-20260928",
+      "head": "ad1c7042880a0f23c05f102ab3442ee65e3bc1c1",
+      "merge_base": "b8a6639312bf56c122152c57e128707440d36d90",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/clusterProblemas.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 13,
+      "linhas_substantivas_nao_encontradas_literalmente": 13,
+      "decision": "RECUPERADA PARCIAL",
+      "reason": "Causa de fonte e compatibilidade recuperadas; critério de parada e FAQ corrigidos. Não restaurar títulos e metadados históricos nem outros deltas sem prova.",
+      "historical_prs": [
+        229
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/promocao-linux-onda2-20260925",
+      "head": "3db5072161ed9d15ff357e4f9c86f35fc1f6a506",
+      "merge_base": "273a9fb7d382c1b42644e4876005be431f040cc0",
+      "commits_exclusivos_por_sha": 7,
+      "paths_alterados": [
+        "public/blog/comandos-linux-essenciais-iniciantes.svg",
+        "public/blog/como-configurar-ssh-seguro-linux.svg",
+        "public/blog/como-gerenciar-pacotes-apt-dnf-linux.svg",
+        "public/blog/como-instalar-ubuntu-do-zero.svg",
+        "public/blog/como-usar-rsync-backup-linux.svg",
+        "src/data/blogPostsContent.tsx",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 232,
+      "linhas_substantivas_nao_encontradas_literalmente": 220,
+      "decision": "HOLD LINUX",
+      "reason": "Fontes/testes/capas históricos comparados; coorte atual recebeu revisão e promoção posteriores. Reutilizar somente se faltar prova atual; não restaurar SVG/registro antigo.",
+      "historical_prs": [],
+      "excluded": false
+    },
+    {
+      "branch": "seo/promover-14-bairros-autorais-index-20260927",
+      "head": "5ea2e70c53c0a7cfe1e3ec3fcd4c533c97f2d55b",
+      "merge_base": "93bc28898416d8c684b14d8f57f08569a2031902",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/lib/localIndexPolicy.json"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 17,
+      "linhas_substantivas_nao_encontradas_literalmente": 5,
+      "decision": "HOLD INDEXAÇÃO",
+      "reason": "Proposta de promoção de URLs locais antiga; não alterar noindex sem prova atual de intenção, conteúdo, SSR e autorização de indexabilidade. Preservar.",
+      "historical_prs": [
+        149
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/promover-campo-largo-roseira-lote11-index-20260927",
+      "head": "2b44681e7975679b8934dcb8cb8aa6628d8aa50e",
+      "merge_base": "351d3f46cbb481ea132dc369051613d058ab1a13",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "scripts/lib/local-index-policy.mjs",
+        "src/lib/localIndexPolicy.json",
+        "src/lib/localIndexPolicy.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 6,
+      "linhas_substantivas_nao_encontradas_literalmente": 4,
+      "decision": "HOLD INDEXAÇÃO",
+      "reason": "Proposta de promoção de URLs locais antiga; não alterar noindex sem prova atual de intenção, conteúdo, SSR e autorização de indexabilidade. Preservar.",
+      "historical_prs": [],
+      "excluded": false
+    },
+    {
+      "branch": "seo/promover-independencia-sjp-index-20260928",
+      "head": "6e3f8243c8555d197e66b143d0fe5aa0540e82c7",
+      "merge_base": "b99e6d1523be4ec81ab233ef963e02b3cef9cb38",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/localIndexPolicy.json"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 3,
+      "linhas_substantivas_nao_encontradas_literalmente": 1,
+      "decision": "HOLD INDEXAÇÃO",
+      "reason": "Proposta de promoção de URLs locais antiga; não alterar noindex sem prova atual de intenção, conteúdo, SSR e autorização de indexabilidade. Preservar.",
+      "historical_prs": [
+        168
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/promover-independencia-sjp-lote13-20260928",
+      "head": "079ae6b47c3e162326ecf65569cae1ec69dd2f98",
+      "merge_base": "b99e6d1523be4ec81ab233ef963e02b3cef9cb38",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/localIndexPolicy.json"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 3,
+      "linhas_substantivas_nao_encontradas_literalmente": 1,
+      "decision": "HOLD INDEXAÇÃO",
+      "reason": "Proposta de promoção de URLs locais antiga; não alterar noindex sem prova atual de intenção, conteúdo, SSR e autorização de indexabilidade. Preservar.",
+      "historical_prs": [
+        158
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/promover-jardim-independencia-main-20260928",
+      "head": "9252eabb11c581c44f1aa19a7bb414f2be823ecd",
+      "merge_base": "9eee33d2ef5f4fdd63f748e180c9018abb667010",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/localIndexPolicy.json"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 3,
+      "linhas_substantivas_nao_encontradas_literalmente": 1,
+      "decision": "HOLD INDEXAÇÃO",
+      "reason": "Proposta de promoção de URLs locais antiga; não alterar noindex sem prova atual de intenção, conteúdo, SSR e autorização de indexabilidade. Preservar.",
+      "historical_prs": [
+        235
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/promover-lote12-autoral-index-20260927",
+      "head": "1f14813c19108f01b597d717fa545c76bb8da457",
+      "merge_base": "93bc28898416d8c684b14d8f57f08569a2031902",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/localIndexPolicy.json"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 31,
+      "linhas_substantivas_nao_encontradas_literalmente": 8,
+      "decision": "HOLD INDEXAÇÃO",
+      "reason": "Proposta de promoção de URLs locais antiga; não alterar noindex sem prova atual de intenção, conteúdo, SSR e autorização de indexabilidade. Preservar.",
+      "historical_prs": [
+        151
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/promover-lote13-index-20260928",
+      "head": "862e53cc66673d4b870eecfc0ecb4bba0d8afc84",
+      "merge_base": "f7003b91f12df132c310ecddf6517000e300d550",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/lib/localIndexPolicy.json"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 7,
+      "linhas_substantivas_nao_encontradas_literalmente": 3,
+      "decision": "HOLD INDEXAÇÃO",
+      "reason": "Proposta de promoção de URLs locais antiga; não alterar noindex sem prova atual de intenção, conteúdo, SSR e autorização de indexabilidade. Preservar.",
+      "historical_prs": [
+        170
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/reaplicar-ssr-antidoorway-main-20260928",
+      "head": "016505aa59e5ba02e9658aa3ea2506031718546a",
+      "merge_base": "7f8d5df39c420f7e18c195a641384b74ca4076ee",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/pages/bairros/BairroTemplate.tsx",
+        "src/pages/bairros/Braga.tsx",
+        "src/pages/bairros/DelRey.tsx",
+        "src/pages/bairros/FerrariaCampoLargo.tsx",
+        "src/pages/bairros/SaoCristovao.tsx",
+        "src/pages/bairros/SaoFrancisco.tsx",
+        "src/pages/bairros/SaoMarcos.tsx",
+        "src/pages/bairros/SaoMarcosCampoLargo.tsx",
+        "src/pages/bairros/TimbotuvaCL.tsx"
+      ],
+      "blobs_iguais_na_main": 7,
+      "linhas_substantivas_adicionadas": 115,
+      "linhas_substantivas_nao_encontradas_literalmente": 1,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Quase todas as linhas novas já aparecem na main; restante é detalhe de navegação/classe, metadata ou Home alteradas posteriormente. Sem regressão demonstrada; preservar histórico.",
+      "historical_prs": [
+        166
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/servicos-hub-gsc-governanca-20260928",
+      "head": "f209218b59729f9138ffcd415429e6417c734b54",
+      "merge_base": "c44fd9ddc4fc18f1e878a5c8d6b5ac5ce1da1b7d",
+      "commits_exclusivos_por_sha": 1,
+      "paths_alterados": [
+        "src/pages/Servicos.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 7,
+      "linhas_substantivas_nao_encontradas_literalmente": 7,
+      "decision": "HOLD HUB",
+      "reason": "Mudanças de copy do hub anteriores à arquitetura/experiência vigente; sem lacuna concreta identificada. Preservar função, funil e SEO contemporâneos.",
+      "historical_prs": [
+        220
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/sjp-braga-sao-francisco-20260927",
+      "head": "bd218e262fa221ee097ccccf2f1b5eaa1544f024",
+      "merge_base": "351d3f46cbb481ea132dc369051613d058ab1a13",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/pages/bairros/Braga.tsx",
+        "src/pages/bairros/SaoFrancisco.tsx"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 49,
+      "linhas_substantivas_nao_encontradas_literalmente": 29,
+      "decision": "HOLD LOCAL",
+      "reason": "Conteúdo regional e referências de setembro/outubro divergem. Exige validação de fonte e intenção atual do bairro/cidade, sem liberar indexação nem restaurar textos por volume.",
+      "historical_prs": [
+        136
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/sjp-servicos-gsc-notebook-pc-20260928",
+      "head": "70369a974c54a8e5abb797cb6ac3770e89f0a3bd",
+      "merge_base": "1db265f1d2783e2d62ab994821598e37e09dd14b",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/lib/servicoSjpBlocos.json"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 70,
+      "linhas_substantivas_nao_encontradas_literalmente": 2,
+      "decision": "MAIORIA ABSORVIDA",
+      "reason": "Deltas de serviços/cluster em grande parte presentes ou reformulados; main já usa diagnóstico de POST e segurança, metadata atual preservada. Manter diferenças restantes para revisão focal.",
+      "historical_prs": [
+        195
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/ssh-linux-qualificacao-20260927",
+      "head": "2814d3cce919e5ba07e5a99a3db3fe36f3a0d8f8",
+      "merge_base": "84631368f4cb4e706353caaf6ef56de8c6d26237",
+      "commits_exclusivos_por_sha": 13,
+      "paths_alterados": [
+        "src/data/blogSupplementalPosts.tsx",
+        "src/lib/__tests__/blogSupplementalPosts.test.ts",
+        "src/lib/__tests__/linuxQualificationWave1.test.ts",
+        "src/lib/blogEditorialSources.ts",
+        "src/lib/contentIntentMap.ts",
+        "src/lib/editorialHubSummaries.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 273,
+      "linhas_substantivas_nao_encontradas_literalmente": 12,
+      "decision": "SUBSTITUIÇÃO TÉCNICA",
+      "reason": "Textos técnicos recuperados em ondas posteriores; sobram principalmente testes/notas de noindex e capa anteriores à aprovação. Preservar HEAD e não restaurar gates ultrapassados.",
+      "historical_prs": [
+        91,
+        90
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/wifi-desliga-main-atual-20260928",
+      "head": "c9be61759a68a5a74f020d989a768b1af57b04c3",
+      "merge_base": "49800619633371de61806dcc84bd6748248390b6",
+      "commits_exclusivos_por_sha": 2,
+      "paths_alterados": [
+        "src/lib/clusterProblemas.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 5,
+      "linhas_substantivas_nao_encontradas_literalmente": 5,
+      "decision": "RECUPERADA PARCIAL",
+      "reason": "Causa de fonte e compatibilidade recuperadas; critério de parada e FAQ corrigidos. Não restaurar títulos e metadados históricos nem outros deltas sem prova.",
+      "historical_prs": [
+        232
+      ],
+      "excluded": false
+    },
+    {
+      "branch": "seo/windows11-instalacao-limpa-gsc-20261001",
+      "head": "459fb7c838d4c2114747d30c6e75af94077a8eff",
+      "merge_base": "5ba53920afdf6cc6ab9caa908c4f1e1a8450a63e",
+      "commits_exclusivos_por_sha": 3,
+      "paths_alterados": [
+        "src/data/blogSupplementalPosts.tsx",
+        "src/lib/blogEditorialRegistry.ts",
+        "src/lib/blogEditorialSources.ts"
+      ],
+      "blobs_iguais_na_main": 0,
+      "linhas_substantivas_adicionadas": 117,
+      "linhas_substantivas_nao_encontradas_literalmente": 113,
+      "decision": "OWNER ATUAL PRESERVADO",
+      "reason": "Artigo canônico já existe com diagnóstico, limites e referências em versão posterior; proposta modifica módulo/registro histórico. Não restaurar conteúdo inteiro, datas, capas ou SEO por comparação textual.",
+      "historical_prs": [
+        317
+      ],
+      "excluded": false
+    }
+  ],
+  "total_repo_refs_pre_own_branch": 332,
+  "scope": "seo/, editorial/, content/",
+  "recovery": {
+    "topics": [
+      "FAQ 2FA/MFA: dois esclarecimentos adicionais com paridade visível/schema",
+      "Impressora Curitiba: três cartões de diagnóstico antes de indicar peças",
+      "Desligamento inesperado: incerteza diagnóstica e parada elétrica"
+    ],
+    "branch": "fix/oti-r14-editorial-recovery",
+    "files": [
+      {
+        "path": "src/pages/ConsertoImpressoraCuritiba.tsx",
+        "blob": "ccfd37a01d8a85c936c5e8884a55c1534d8d1624"
+      },
+      {
+        "path": "src/lib/clusterProblemas.ts",
+        "blob": "6f8588903e4982439c25d8d1b251cf79bdc574c4"
+      },
+      {
+        "path": "src/lib/blogEditorialRegistry.ts",
+        "blob": "6a874ee79860bdd93bffbe8a62fce01af4d776ee"
+      },
+      {
+        "path": "src/lib/blogEditorialSources.ts",
+        "blob": "2e7df2e54344de02b17935d1075c6b059f8e0d19"
+      },
+      {
+        "path": "src/lib/__tests__/googleAccountRecoveryEditorial.test.tsx",
+        "blob": "083172b32e4c27379d02805d6d79b067db074d72"
+      },
+      {
+        "path": "src/lib/__tests__/problemLot1.test.ts",
+        "blob": "745c644d46bd0a9c818bac2c42852fdc79544876"
+      },
+      {
+        "path": "scripts/__tests__/fila-zero-r14-editorial.test.mjs",
+        "blob": "1285cea1f3a1a25ee8f9e0760cf588fc7ebf8c3c"
+      },
+      {
+        "path": "src/data/blogPostsContent.tsx",
+        "blob": "eb48b7ee17292f037822bf190d960733ba0375b3"
+      }
+    ],
+    "validation": "3/3 verificações estáticas e diff sem whitespace warnings; node --check do teste mjs passou; suíte Vitest/SSR/build/gates via CI ainda não executada neste SHA. Nenhum teste real substituído por uma verificação estática."
+  }
+}
