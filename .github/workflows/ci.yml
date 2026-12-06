@@ -224,19 +224,19 @@ jobs:
           echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
       - name: Install deps
         run: npm ci --no-audit --no-fund
-      # A imagem fornece Chromium e Firefox; WebKit é exclusivo da matriz agendada.
+      # Os três engines são pré-instalados; a matriz focal Home usa o mesmo preview.
       # Não baixar via apt/CDN silenciosamente: versão ou executável divergente
       # é erro explícito de infraestrutura e bloqueia o mesmo gate E2E.
-      - name: Validar browsers pré-instalados (Chromium + Firefox)
+      - name: Validar browsers pré-instalados (Chromium + Firefox + WebKit)
         run: |
           node <<'NODE'
           const assert = require('node:assert/strict');
           const fs = require('node:fs');
-          const { chromium, firefox } = require('@playwright/test');
+          const { chromium, firefox, webkit } = require('@playwright/test');
           assert.equal(require('@playwright/test/package.json').version, '1.56.1',
             'Atualize a imagem Playwright junto com a versão fixada no lockfile.');
           (async () => {
-            for (const [name, engine] of Object.entries({ chromium, firefox })) {
+            for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
               const executable = engine.executablePath();
               fs.accessSync(executable, fs.constants.X_OK);
               const browser = await engine.launch({ headless: true });
@@ -254,6 +254,27 @@ jobs:
         run: bash scripts/start-ci-preview.sh
         env:
           CI: "true"
+      - name: Home #527 — matriz focal Chromium, Firefox e WebKit (390/768/1440)
+        id: home_chat_matrix
+        env:
+          PW_SHARD_TAG: r15-home
+        run: |
+          result=0
+          for browser in chromium firefox webkit; do
+            echo "::group::Home #527 — $browser"
+            PW_BROWSER="$browser" npx --no-install playwright test --config=playwright.ci.config.ts e2e/home-chat-triagem.spec.ts || result=1
+            echo "::endgroup::"
+          done
+          exit "$result"
+      - name: Evidências focal Home #527 por navegador
+        if: always() && steps.home_chat_matrix.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: home-chat-527-matrix
+          path: |
+            playwright-report/*-r15-home/results.json
+            test-results/*-r15-home/
+          if-no-files-found: error
       - name: Run targeted E2E (whatsapp + termos + sitemap + como-funciona)
         run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts
         env:
