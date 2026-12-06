@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const manifest = JSON.parse(read("../../package.json"));
 const npm = JSON.parse(read("../../package-lock.json"));
-const bun = JSON.parse(read("../../bun.lock").replace(/,\s*([}\]])/g, "$1"));
+const bunSource = read("../../bun.lock");
+const bun = JSON.parse(bunSource.replace(/,\s*([}\]])/g, "$1"));
 const root = npm.packages[""];
 const bunRoot = bun.workspaces[""];
 
@@ -15,7 +16,9 @@ function resolveLocked(owner, dependency) {
       ? `${cursor}/node_modules/${dependency}`
       : `node_modules/${dependency}`;
     if (npm.packages[candidate]) return candidate;
-    if (!cursor) throw new Error(`Dependência sem lock: ${dependency} (${owner})`);
+    if (!cursor) {
+      throw new Error(`Dependência sem lock: ${dependency} (${owner})`);
+    }
     const parent = cursor.lastIndexOf("/node_modules/");
     cursor = parent === -1 ? "" : cursor.slice(0, parent);
   }
@@ -30,10 +33,9 @@ describe("paridade lockfiles R11", () => {
     expect(bun.overrides).toEqual(manifest.overrides);
   });
 
-  it("fixa a árvore Drizzle/Postgres, inclusive binários opcionais, nas versões e integridades Bun", () => {
-    const queue = ["drizzle-kit", "drizzle-orm", "postgres"].map(
-      (name) => `node_modules/${name}`,
-    );
+  it("preserva versões e integridades Drizzle/Postgres e binários", () => {
+    const names = ["drizzle-kit", "drizzle-orm", "postgres"];
+    const queue = names.map((name) => `node_modules/${name}`);
     const visited = new Set();
     const bunPackages = Object.values(bun.packages);
     while (queue.length) {
@@ -43,18 +45,15 @@ describe("paridade lockfiles R11", () => {
       const entry = npm.packages[path];
       expect(entry, path).toBeDefined();
       const name = path.split(/(?:^|\/)node_modules\//).at(-1);
-      expect(
-        bunPackages.some(
-          ([spec, , , integrity]) =>
-            spec === `${name}@${entry.version}` &&
-            integrity === entry.integrity,
-        ),
-        path,
-      ).toBe(true);
-      for (const dependency of Object.keys({
+      const expected = `${name}@${entry.version}`;
+      const matches = ([spec, , , integrity]) =>
+        spec === expected && integrity === entry.integrity;
+      expect(bunPackages.some(matches), path).toBe(true);
+      const dependencies = {
         ...entry.dependencies,
         ...entry.optionalDependencies,
-      })) {
+      };
+      for (const dependency of Object.keys(dependencies)) {
         queue.push(resolveLocked(path, dependency));
       }
     }
