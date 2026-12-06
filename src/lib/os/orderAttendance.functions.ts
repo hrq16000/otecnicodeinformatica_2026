@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { buildOrderUpdate, editOrderSchema, ORDER_COLUMNS, ORDER_RECEIPT_COLUMNS, ORDER_FINANCIAL_COLUMNS, ORDER_FINANCIAL_RECEIPT_COLUMNS, missingFinancialColumn, FINANCIAL_UNAVAILABLE, ORDER_PAGE_SIZE, ORDER_MAX_ROWS } from "./orderOperations";
+import { publicOrderMetricMilestones } from "./orderMetrics";
 import { makeOperationMarker, matchOperation, operationIdSchema, UNKNOWN_ORDER_RESULT, type OperationMarker } from "./orderMutationReceipt";
 
 type AdminContext={supabase: SupabaseClient<Database>; userId: string};
@@ -118,3 +119,21 @@ export const authorizeOrderSummaryExport = createServerFn({method:"POST"})
   .middleware([requireSupabaseAuth])
   .validator((input:unknown)=>z.object({}).strict().parse(input))
   .handler(async({context})=>({authorized:await checkAdmin(context)}));
+
+/** Bounded admin-only weekly indicators, without customer or financial fields. */
+export const readOrderMetricsPage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((value:unknown) => z.object({ offset: z.number().int().min(0).max(ORDER_MAX_ROWS - ORDER_PAGE_SIZE).multipleOf(ORDER_PAGE_SIZE) }).strict().parse(value))
+  .handler(async ({ data, context }) => {
+    if (!await checkAdmin(context)) return { kind: "denied" as const };
+    const result = await context.supabase.from("ordens_servico")
+      .select("id,created_at,status,etapas", { count: "exact" }).order("id")
+      .range(data.offset, data.offset + ORDER_PAGE_SIZE - 1);
+    if (denied(result) || !await checkAdmin(context)) return { kind: "denied" as const };
+    if (result.error || !Array.isArray(result.data) || result.count === null) return { kind: "unavailable" as const };
+    return { kind: "ok" as const, count: result.count, rows: result.data.map(row => ({
+      id: row.id, created_at: row.created_at, status: row.status,
+      sintomas: null, city: null, neighborhood_slug: null,
+      etapas: publicOrderMetricMilestones(row.etapas),
+    })) };
+  });

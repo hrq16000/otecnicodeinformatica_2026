@@ -5,6 +5,7 @@ import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
+import { SafeJsonLd } from "@/components/SafeJsonLd";
 import { PageSEO } from "@/components/PageSEO";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { BenefitsGrid } from "@/components/BenefitsGrid";
@@ -119,9 +120,9 @@ export const CategoryLocalTemplate = ({ categoryId, localSlug }: Props) => {
         ]}
       />
       
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <SafeJsonLd schema={serviceSchema} />
+      <SafeJsonLd schema={imageSchema} />
+      <SafeJsonLd schema={faqSchema} />
 
       <Header />
 
@@ -372,7 +373,7 @@ export const CategoryHub = ({ categoryId }: { categoryId: CategoryId }) => {
         ]}
       />
       
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hubSchema) }} />
+      <SafeJsonLd schema={hubSchema} />
       <Header />
       <main>
         <PageHero

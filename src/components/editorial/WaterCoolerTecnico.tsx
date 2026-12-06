@@ -33,6 +33,7 @@ type VariantData = {
   intro: string;
   photo: string;
   photoMobile?: string;
+  photoCredit?: { author: string; source: string; license: string; licenseUrl: string };
   photoAlt: string;
   photoTitle: string;
   photoText: string;
@@ -90,8 +91,9 @@ const DATA: Record<Variant, VariantData> = {
     title: "Antes de escolher o serviço, faça este corte rápido",
     intro:
       "O nome do serviço vem depois do sintoma. Estes atalhos evitam comprar peça cedo demais, formatar sem necessidade ou tratar uma falha compartilhada como se fosse isolada.",
-    photo: "/fotos/bancada-tecnica-mobile.webp",
-    photoAlt: "Notebook e ferramentas sobre bancada técnica",
+    photo: HOME_PHOTOGRAPHY.upgrade.src,
+    photoAlt: HOME_PHOTOGRAPHY.upgrade.alt,
+    photoCredit: HOME_PHOTOGRAPHY.upgrade,
     photoTitle: "Diagnóstico bom começa eliminando hipóteses baratas",
     photoText:
       "Energia, cabo, rede, temperatura, espaço livre e momento da falha são verificações simples. Elas ajudam a decidir se o caso tende a software, hardware, rede ou armazenamento.",
@@ -135,8 +137,9 @@ const DATA: Record<Variant, VariantData> = {
     title: "Perguntas que encurtam a triagem empresarial",
     intro:
       "Em ambiente de trabalho, o impacto e a simultaneidade importam tanto quanto o equipamento. Um minuto de contexto ajuda a priorizar sem transformar todo incidente em emergência.",
-    photo: "/fotos/estacao-trabalho-desktop.webp",
-    photoAlt: "Estação de trabalho preparada para atendimento empresarial",
+    photo: HOME_PHOTOGRAPHY.computadores.src,
+    photoAlt: HOME_PHOTOGRAPHY.computadores.alt,
+    photoCredit: HOME_PHOTOGRAPHY.computadores,
     photoTitle: "Primeiro delimite o alcance do incidente",
     photoText:
       "Uma estação, um setor ou a empresa inteira? Saber quantas pessoas foram afetadas e o que mudou pouco antes do problema é a forma mais rápida de organizar a investigação.",
@@ -209,8 +212,8 @@ export const WaterCoolerTecnico = ({ variant }: { variant: Variant }) => {
           </header>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-[0.9fr_1.5fr]">
-            <FadeIn className="h-full">
-              <div className="relative h-full min-h-[320px] overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-lg)]">
+            <FadeIn className={variant === "home" ? "h-full" : "flex h-full flex-col"}>
+              <div className={`relative ${variant === "home" ? "h-full" : "flex-1"} min-h-[320px] overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-lg)]`}>
                 <picture className="absolute inset-0">
                   {data.photoMobile && (
                     <source
@@ -222,18 +225,10 @@ export const WaterCoolerTecnico = ({ variant }: { variant: Variant }) => {
                   <img
                     src={data.photo}
                     alt={data.photoAlt}
-                    width={
-                      variant === "home"
-                        ? HOME_PHOTOGRAPHY.diagnostico.width
-                        : 960
-                    }
-                    height={
-                      variant === "home"
-                        ? HOME_PHOTOGRAPHY.diagnostico.height
-                        : 720
-                    }
+                    width={768}
+                    height={432}
                     loading="lazy"
-                    fetchPriority={variant === "home" ? "low" : undefined}
+                    fetchPriority="low"
                     decoding="async"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
@@ -251,6 +246,14 @@ export const WaterCoolerTecnico = ({ variant }: { variant: Variant }) => {
                   </p>
                 </div>
               </div>
+              {data.photoCredit && (
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  Foto ilustrativa (enquadramento adaptado):{" "}
+                  <a href={data.photoCredit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{data.photoCredit.author}</a>
+                  {" · "}
+                  <a href={data.photoCredit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{data.photoCredit.license}</a>
+                </p>
+              )}
             </FadeIn>
 
             <div className="grid gap-4 sm:grid-cols-2">

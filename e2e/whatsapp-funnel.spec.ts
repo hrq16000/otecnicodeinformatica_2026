@@ -555,3 +555,123 @@ test("gatilho legado converge no modal canônico e não monta segundo chatbot ap
   await expect(float).toHaveCount(1);
   await expect(page.getByRole("button", { name: "Abrir assistente virtual" })).toHaveCount(0);
 });
+
+// R12: runs in the existing mandatory functional job, without touching workflows.
+for (const width of [390, 768, 1440]) {
+  test(`R12: continuidade conversacional, revisão, teclado e canal oficial em ${width}px`, async ({
+    page,
+    context,
+  }) => {
+    await context.route(
+      /^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/,
+      (route) => route.abort(),
+    );
+    await page.addInitScript(() => {
+      const qa = window as Window & {
+        __r12Opened?: string[];
+        __r12GPS?: number;
+      };
+      qa.__r12Opened = [];
+      qa.__r12GPS = 0;
+      window.open = ((url?: string | URL) => {
+        qa.__r12Opened!.push(String(url));
+        return null;
+      }) as typeof window.open;
+      Object.defineProperty(navigator.geolocation, "getCurrentPosition", {
+        value: () => {
+          qa.__r12GPS!++;
+        },
+      });
+    });
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(
+      "/?utm_source=qa-fila-zero-r12&utm_medium=test&utm_campaign=continuity",
+    );
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible().catch(() => false)) await reject.click();
+    const text = page.getByRole("textbox", { name: "O que está acontecendo?" });
+    await text.fill(
+      "Meu notebook liga normalmente. Preciso instalar um programa. É para mim em casa. Estou em Curitiba, PR. Preciso esta semana.",
+    );
+    const analyze = page.getByRole("button", { name: "Analisar", exact: true });
+    await analyze.focus();
+    await page.keyboard.press("Enter");
+    const chat = page.getByRole("dialog", { name: "Triagem técnica" });
+    await expect(chat.getByRole("log")).toContainText(
+      "Separe o nome e a versão do programa",
+    );
+    await expect(chat.getByRole("log")).toContainText("Quando começou?");
+    await chat
+      .getByRole("textbox", { name: "Sua resposta" })
+      .fill("Começou ontem");
+    await chat.getByRole("button", { name: "Enviar resposta" }).press("Enter");
+    const funnel = page.locator('[role="dialog"][data-triage="1"]');
+    await expect(funnel).toBeVisible();
+    await expect(
+      funnel.getByRole("complementary", { name: "Continuidade da conversa" }),
+    ).toContainText("Suas respostas foram reaproveitadas");
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    const name = funnel.getByPlaceholder("Como podemos te chamar?");
+    await expect(name).toBeVisible();
+    await name.fill("Cliente QA");
+    await expect(
+      funnel.getByText("Quando começou?", { exact: true }),
+    ).toHaveCount(0);
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBeLessThanOrEqual(width + 1);
+    const { default: AxeBuilder } = await import("@axe-core/playwright");
+    const results = await new AxeBuilder({ page })
+      .include('[data-triage="1"]')
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    expect(
+      results.violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => v.id),
+    ).toEqual([]);
+    await funnel.getByRole("button", { name: "Continuar" }).click();
+    await expect(funnel.getByText(/ciência e aceite/i).first()).toBeVisible();
+    for (const checkbox of await funnel.getByRole("checkbox").all())
+      await checkbox.click();
+    await funnel.getByRole("button", { name: "Continuar" }).click();
+    await expect(funnel.getByText("Triagem completa")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => (window as Window & { __r12Opened?: string[] }).__r12Opened,
+      ),
+    ).toEqual([]);
+    await funnel.getByRole("button", { name: "Agendar agora" }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (window as Window & { __r12Opened?: string[] }).__r12Opened?.length,
+        ),
+      )
+      .toBe(1);
+    const opened = await page.evaluate(
+      () =>
+        (window as Window & { __r12Opened?: string[]; __r12GPS?: number })
+          .__r12Opened!,
+    );
+    const url = new URL(opened[0]);
+    expect(url.origin + url.pathname).toBe(
+      `https://wa.me/${EXPECTED_WHATSAPP_NUMBER}`,
+    );
+    expect(url.searchParams.get("text")).toMatch(
+      /Cliente QA[\s\S]*Curitiba[\s\S]*programa/i,
+    );
+    expect(url.searchParams.get("utm_source")).toBe("qa-fila-zero-r12");
+    expect(url.searchParams.get("utm_medium")).toBe("test");
+    expect(url.searchParams.get("utm_campaign")).toBe("continuity");
+    expect(
+      await page.evaluate(
+        () => (window as Window & { __r12GPS?: number }).__r12GPS,
+      ),
+    ).toBe(0);
+    await expect(page.getByTestId("exit-intent-dialog")).toHaveCount(0);
+  });
+}

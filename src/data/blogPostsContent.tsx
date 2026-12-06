@@ -505,9 +505,9 @@ export const blogPostsContentBase: Record<string, BlogPostContent> = {
         <p>Antes: delimite a tarefa e retire dados pessoais, senhas, tokens, histórico de atendimento e registros privados. Durante: não conceda acesso a e-mail, agenda ou arquivos sem analisar permissões. Depois: confira fatos, cálculo, datas, citações e tom; mantenha controle sobre o documento final. Para decisões que afetam outras pessoas, use procedimento humano qualificado.</p>
         <h2>Faça um teste comparável</h2>
         <p>Escolha cinco tarefas repetidas, cronometre a execução manual e a versão assistida incluindo o tempo de revisão. Registre erros em vez de somente velocidade. Se a tarefa assistida é mais rápida mas aumenta risco ou erros, reduza seu escopo.</p>
+        <p>Este roteiro trata da escolha de tarefas cotidianas e de quando manter revisão humana. Para definir a entrada, o formato e um resultado esperado antes de consultar o modelo, use o <Link to="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">guia de prompts verificáveis com exemplo de aceite</Link>.</p>
         <h2>Leituras relacionadas</h2>
         <ul>
-          <li><Link to="/blog/como-criar-prompts-eficazes-chatgpt" className="text-accent">como escrever pedidos verificáveis</Link></li>
           <li><Link to="/blog/melhores-ferramentas-ia-gratuitas-2026" className="text-accent">como comparar planos gratuitos</Link></li>
         </ul>
         <h2>Perguntas frequentes</h2>
@@ -5500,6 +5500,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Não inclua senhas, chaves, prontuários, documentos de identidade ou conteúdo confidencial sem autorização e controles apropriados. Para uma aplicação empresarial, use a política e o contrato de dados da organização. Um prompt pode solicitar privacidade, mas não muda a política do serviço. Não peça que a ferramenta envie mensagens ou altere um arquivo real quando quer apenas um rascunho.</p>
         <h2>Uma ficha de pedido que você consegue repetir</h2>
         <p>Antes de abrir o chat, escreva cinco campos: objetivo observável, material autorizado, público, formato e critérios de aceitação. Para analisar um orçamento fictício, por exemplo, peça três colunas (item, valor informado e dúvida), sem recalcular ou inventar valores; depois confira os itens linha a linha. Se o material é insuficiente, instrua o modelo a perguntar ou marcar a lacuna, não preencher a partir de suposições.</p>
+        <h2>Exemplo de aceite: uma resposta que pode reprovar</h2>
+        <p>Use três células fictícias: 10, 0 e uma célula vazia. Peça uma fórmula para somar os valores e outra para contar somente células numéricas, sem substituir o vazio por zero. O resultado esperado é soma 10 e contagem 2. Se a resposta contar três números, rejeite a fórmula, mesmo que a explicação pareça convincente. Repita com uma linha ausente e um valor negativo, calculando o resultado antes de consultar o modelo.</p>
+        <p>Registre a entrada, a instrução, o resultado esperado, a saída e o motivo da aprovação ou reprovação. Em uma tarefa real, compare também o tempo de elaboração mais revisão com a execução manual. Se a conferência não for possível, mantenha a resposta como rascunho e não autorize a ferramenta a executar a decisão. O exemplo é sintético, não um teste realizado em cliente nem uma promessa de produtividade.</p>
         <h2>Verifique cada tipo de resposta</h2>
         <p>Para um texto, confira fidelidade ao documento e adequação ao leitor; para uma planilha, valide somas com fórmulas; para código, use testes independentes. Se uma resposta cita uma página que você não forneceu, abra a fonte e confirme a afirmação antes de reutilizá-la. Guarde a instrução que produziu o resultado, mas não armazene segredos nem conteúdo pessoal no histórico de testes.</p>
         <h2>Leituras relacionadas</h2>

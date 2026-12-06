@@ -36,6 +36,7 @@ import { createCatalogModel, matchesCatalogFaq } from "@/features/service-catalo
 import { buildCatalogFaqSchema } from "@/features/service-catalog/js/schema-ldjson.js";
 import { commercialConfig } from "@/lib/config/commercial";
 import { matchesCatalogServiceSearch } from "@/features/service-catalog/service-search";
+import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
 import { foto } from "@/lib/fotosLicenciadas";
 import { imagensParaServico } from "@/lib/servicoImagens";
 import { IMAGES } from "@/lib/images";
@@ -106,16 +107,32 @@ const OTHER_CATEGORIES: Record<string, string> = {
 };
 const categoryFor = (slug: string) => SERVICE_DETAILS.get("/servicos/" + slug)?.category ?? OTHER_CATEGORIES[slug];
 
-// Local licensed photographs take precedence; existing service image registry
-// provides the remaining illustrative photographs, with the original credit.
-const LOCAL_PHOTOS: Record<string, { slug: string; optimized?: string }> = {
-  formatacao: { slug: "estacao-trabalho", optimized: "/fotos/estacao-trabalho-desktop.webp" },
-  "manutencao-de-computador": { slug: "bancada-tecnica", optimized: "/fotos/bancada-tecnica-mobile.webp" },
-  "montagem-de-pc": { slug: "bancada-tecnica", optimized: "/fotos/bancada-tecnica-mobile.webp" },
-  "redes-e-wifi": { slug: "roteador-wifi" },
-  "suporte-tecnico-empresarial": { slug: "infra-empresa" },
-  "conserto-placa": { slug: "placa-eletronica" },
-  "conserto-monitor": { slug: "estacao-trabalho", optimized: "/fotos/estacao-trabalho-desktop.webp" },
+// Prefer verified local photography. Keep the existing registry only for
+// specialties without a suitable approved local photograph.
+type CatalogPhotoAsset = {
+  src: string; alt: string; width: number; height: number;
+  author: string; source: string; license: string; licenseUrl: string;
+};
+const CURATED_PHOTOS: Record<string, CatalogPhotoAsset> = {
+  formatacao: HOME_PHOTOGRAPHY.sistemas,
+  "manutencao-de-notebook": HOME_PHOTOGRAPHY.diagnostico,
+  "montagem-de-pc": HOME_PHOTOGRAPHY.montagem,
+  "upgrade-ssd-ram": HOME_PHOTOGRAPHY.upgrade,
+  "recuperacao-de-dados": HOME_PHOTOGRAPHY.dados,
+  "suporte-tecnico-empresarial": HOME_PHOTOGRAPHY.redes,
+  "conserto-monitor": {
+    src: "/blog/monitor-sem-sinal-o-que-verificar-768.webp",
+    alt: "Conector HDMI de um cabo de vídeo em primeiro plano",
+    width: 768, height: 403,
+    author: "Kannan shanmugam, shanmugam studio, Kollam",
+    source: "https://commons.wikimedia.org/wiki/File:HDMI_Cable.JPG",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+};
+const LOCAL_PHOTOS: Record<string, { slug: string; width: number; height: number }> = {
+  "redes-e-wifi": { slug: "roteador-wifi", width: 1024, height: 683 },
+  "conserto-placa": { slug: "placa-eletronica", width: 1024, height: 413 },
 };
 
 const EQUIPMENTS: Record<string, readonly string[]> = {
@@ -142,22 +159,29 @@ const EQUIPMENT_FILTERS = [
 ] as const;
 
 function CatalogPhoto({ slug }: { slug: string }) {
+  const curated = CURATED_PHOTOS[slug];
   const local = LOCAL_PHOTOS[slug];
   const licensed = local ? foto(local.slug) : undefined;
   const remoteKey = imagensParaServico(slug)?.primary;
-  const src = licensed ? local?.optimized ?? licensed.src : remoteKey ? IMAGES[remoteKey] : undefined;
+  const src = curated?.src ?? licensed?.src ?? (remoteKey ? IMAGES[remoteKey] : undefined);
   if (!src) return null;
-  const credit = licensed
-    ? { creditText: "Foto: " + licensed.autor, license: licensed.licenca, licenseUrl: licensed.licencaUrl, sourceUrl: licensed.origem }
-    : { ...creditFor(src), sourceUrl: src };
+  const credit = curated
+    ? { creditText: "Foto: " + curated.author, license: curated.license, licenseUrl: curated.licenseUrl, sourceUrl: curated.source }
+    : licensed
+      ? { creditText: "Foto: " + licensed.autor, license: licensed.licenca, licenseUrl: licensed.licencaUrl, sourceUrl: licensed.origem }
+      : { ...creditFor(src), sourceUrl: src };
+  const alt = curated?.alt ?? licensed?.alt ?? "";
   return (
-    <figure className="m-0 min-w-0 border-b border-border">
-      <img src={src} alt={licensed?.alt ?? ""} role={licensed?.alt ? undefined : "presentation"} width={600} height={400}
-        loading="lazy" decoding="async" fetchPriority="low"
-        className="aspect-[3/2] w-full bg-secondary object-cover" />
-      <figcaption className="px-4 py-2 text-xs leading-relaxed text-muted-foreground">
-        Imagem ilustrativa (enquadramento adaptado) · <a href={credit.sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline">{credit.creditText}</a>
-        {" · "}<a href={credit.licenseUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline">{credit.license}</a>
+    <figure className="f3-catalog-photo m-0 min-w-0 border-b border-border">
+      <div className="aspect-video overflow-hidden bg-secondary">
+        <img src={src} alt={alt} role={alt ? undefined : "presentation"}
+          width={curated?.width ?? local?.width ?? 600} height={curated?.height ?? local?.height ?? 400}
+          loading="lazy" decoding="async" fetchPriority="low"
+          className="block h-full w-full object-cover" />
+      </div>
+      <figcaption className="px-4 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        Imagem ilustrativa (enquadramento adaptado) · <a href={credit.sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">{credit.creditText}</a>
+        {" · "}<a href={credit.licenseUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">{credit.license}</a>
       </figcaption>
     </figure>
   );
@@ -408,13 +432,13 @@ const Servicos = () => {
                       const data = SERVICOS_CORE[slug];
                       const detail = SERVICE_DETAILS.get("/servicos/" + slug);
                       return (
-                        <article key={slug} className="f3-catalog-card flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
+                        <article key={slug} className="f3-catalog-card flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card">
                           <CatalogPhoto slug={slug} />
                           <Link
                           to={`/servicos/${slug}`}
                           data-service-id={slug}
                           data-category={categoryFor(slug)}
-                          className="context-motion-card motion-surface group flex flex-1 flex-col rounded-b-xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                          className="context-motion-card motion-surface group flex flex-1 flex-col rounded-b-2xl p-5 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                         >
                           <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[hsl(var(--accent))]/10 text-[hsl(var(--accent))]">
                             <Icon className="context-motion-symbol h-6 w-6" aria-hidden="true" />

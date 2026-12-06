@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { SafeJsonLd } from "@/components/SafeJsonLd";
 import { PageSEO } from "@/components/PageSEO";
 import { Link } from "@/lib/router-compat";
 import { Header } from "@/components/Header";
@@ -41,14 +42,14 @@ const CFTVCityTemplate = ({ city, slug, metaTitle, metaDescription, neighborhood
   return (
     <div className="min-h-screen bg-background">
       <PageSEO title={metaTitle} description={metaDescription} path={`/cftv/${slug}`} noindex breadcrumbs={[{ name: "Início", path: "/" }, { name: "CFTV", path: "/cftv" }, { name: city, path: `/cftv/${slug}` }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <SafeJsonLd schema={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": `Instalação de Câmeras de Segurança em ${city}`,
         "provider": { "@type": "Organization", "name": "O Técnico de Informática" },
         "areaServed": { "@type": "City", "name": city },
         "offers": { "@type": "Offer", "price": "1350.00", "priceCurrency": "BRL" }
-      })}} />
+      }} />
 
       <Header />
       <main>
