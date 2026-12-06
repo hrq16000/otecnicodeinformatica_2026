@@ -52,3 +52,13 @@ export function summarizeOrders(rows:OrderMetricRow[], days:number, now=Date.now
   const mean=(values:number[])=>values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
   return {groups:[...groups].sort((a,b)=>b[1]-a[1]),weeks:[...weeks].sort((a,b)=>b[0].localeCompare(a[0])),daily:[...daily].sort((a,b)=>b[0].localeCompare(a[0])),durations:[...durations].map(([key,d])=>({key,responseMs:mean(d.response),completionMs:mean(d.completion),responseCount:d.response.length,completionCount:d.completion.length}))};
 }
+/** Only recorded milestone kinds/timestamps may leave the server for the weekly chart. */
+export function publicOrderMetricMilestones(value: unknown): { at: string; metric: "started" | "completed" | "responded" }[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap(step => {
+    if (!step || typeof step !== "object" || typeof step.at !== "string" || !Number.isFinite(Date.parse(step.at))) return [];
+    const metric = step.metric;
+    if (metric !== "started" && metric !== "completed" && metric !== "responded") return [];
+    return [{ at: step.at, metric }];
+  });
+}

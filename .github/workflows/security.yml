@@ -118,6 +118,16 @@ jobs:
           "$RUNNER_TEMP/oti-semgrep/bin/semgrep" --version
           "$RUNNER_TEMP/oti-semgrep/bin/semgrep" ci --no-suppress-errors --metrics=off
 
+      # PR CI is diff-aware; the post-merge gate scans all tracked code. Require
+      # the same complete rule sets before integration, without a baseline.
+      - name: Semgrep integral antes do merge
+        if: github.event_name == 'pull_request'
+        run: |
+          "$RUNNER_TEMP/oti-semgrep/bin/semgrep" scan \
+            --config p/owasp-top-ten --config p/javascript \
+            --config p/typescript --config p/react \
+            --error --metrics=off
+
       # 4) Guard against regressions in security HTTP headers.
       - name: Verify security headers in public/_headers
         run: bun scripts/check-security-headers.ts

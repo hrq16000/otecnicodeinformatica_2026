@@ -356,7 +356,7 @@ export const OrdensServicoPanel = () => {
         <h2 className="mt-5 text-lg font-semibold">Tempo médio por sintoma e bairro</h2>
         <p className="text-sm text-muted-foreground">Primeira resposta publicada na OS, desde sua criação. Conclusão: criação até serviço pronto. Não inclui mensagens externas do WhatsApp.</p>
         <OrderResponseChart rows={metricas.durations} />
-        {financialAvailable ? <OrderProfitPanel rows={profitRows} /> : <p role="status" className="text-sm text-muted-foreground">Campos financeiros indisponíveis no ambiente gerenciado; os demais dados e operações da OS permanecem disponíveis.</p>}
+        {financialAvailable ? <OrderProfitPanel rows={profitRows} stale={!!erro} /> : <p role="status" className="text-sm text-muted-foreground">Campos financeiros indisponíveis no ambiente gerenciado; os demais dados e operações da OS permanecem disponíveis.</p>}
         <div className="overflow-x-auto"><table className="mt-3 w-full text-sm"><thead><tr className="text-left"><th>Sintoma · bairro</th><th>Primeira resposta</th><th>OS medidas</th><th>Conclusão</th><th>OS medidas</th></tr></thead><tbody>{metricas.durations.map(d=><tr key={d.key}><td className="py-2">{d.key}</td><td>{duration(d.responseMs)}</td><td>{d.responseCount}</td><td>{duration(d.completionMs)}</td><td>{d.completionCount}</td></tr>)}</tbody></table></div>
         {!metricas.durations.length && <p className="py-3 text-muted-foreground">Sem tempos registrados no período.</p>}
       </section>}
