@@ -22,8 +22,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { readRouteUniverse } from "./lib/tanstack-routes.mjs";
-import { prepararSsr, htmlDaRota, abortarSeBloqueado } from "./lib/ssr-harness.mjs";
-
+import {
+  prepararSsr,
+  htmlDaRota,
+  abortarSeBloqueado,
+} from "./lib/ssr-harness.mjs";
 
 const ROOT = process.cwd();
 const DIST = path.resolve(process.argv[2] || "dist");
@@ -40,40 +43,57 @@ if (!existsSync(moduloPath)) {
 }
 const modulo = readFileSync(moduloPath, "utf8");
 
-const temas = [...modulo.matchAll(/id:\s*"([a-z0-9-]+)",\s*\n\s*titulo:\s*"([^"]+)"/g)].map(
-  (m) => ({ id: m[1], titulo: m[2] }),
-);
+const temas = [
+  ...modulo.matchAll(/id:\s*"([a-z0-9-]+)",\s*\n\s*titulo:\s*"([^"]+)"/g),
+].map((m) => ({ id: m[1], titulo: m[2] }));
 if (temas.length !== 9) {
-  erros.push(`Esperados 9 temas no módulo do Atlas; encontrados ${temas.length}.`);
+  erros.push(
+    `Esperados 9 temas no módulo do Atlas; encontrados ${temas.length}.`,
+  );
 }
 
-const links = new Set([...modulo.matchAll(/to:\s*"(\/[^"]*)"/g)].map((m) => m[1]));
+const links = new Set(
+  [...modulo.matchAll(/to:\s*"(\/[^"]*)"/g)].map((m) => m[1]),
+);
 for (const bloco of modulo.matchAll(/artigos:\s*\[([\s\S]*?)\]/g)) {
-  for (const slug of bloco[1].matchAll(/"([a-z0-9-]+)"/g)) links.add(`/blog/${slug[1]}`);
+  for (const slug of bloco[1].matchAll(/"([a-z0-9-]+)"/g))
+    links.add(`/blog/${slug[1]}`);
 }
 if (links.size < 40) {
-  erros.push(`Malha do Atlas suspeita de vazia: apenas ${links.size} links declarados.`);
+  erros.push(
+    `Malha do Atlas suspeita de vazia: apenas ${links.size} links declarados.`,
+  );
 }
 
 // ── 1b. Fase 2: vereditos, guias de decisão, fontes e riscos ─
-const vereditos = [...modulo.matchAll(/veredito:\s*\n\s*"([^"]+)"/g)].map((m) => m[1]);
+const vereditos = [...modulo.matchAll(/veredito:\s*\n\s*"([^"]+)"/g)].map(
+  (m) => m[1],
+);
 if (vereditos.length !== 9) {
-  erros.push(`Esperados 9 vereditos de tema (Fase 2); encontrados ${vereditos.length}.`);
+  erros.push(
+    `Esperados 9 vereditos de tema (Fase 2); encontrados ${vereditos.length}.`,
+  );
 }
 if (new Set(vereditos).size !== vereditos.length) {
   erros.push("Veredito de tema repetido — cada tema exige posição própria.");
 }
 
-const guias = [...modulo.matchAll(/id:\s*"([a-z0-9-]+)",\s*\n\s*pergunta:\s*"([^"]+)"/g)].map(
-  (m) => ({ id: m[1], pergunta: m[2] }),
-);
+const guias = [
+  ...modulo.matchAll(/id:\s*"([a-z0-9-]+)",\s*\n\s*pergunta:\s*"([^"]+)"/g),
+].map((m) => ({ id: m[1], pergunta: m[2] }));
 if (guias.length < 6) {
-  erros.push(`Esperados pelo menos 6 guias de decisão; encontrados ${guias.length}.`);
+  erros.push(
+    `Esperados pelo menos 6 guias de decisão; encontrados ${guias.length}.`,
+  );
 }
 
-const fontesUrls = new Set([...modulo.matchAll(/url:\s*"(https:\/\/[^"]+)"/g)].map((m) => m[1]));
+const fontesUrls = new Set(
+  [...modulo.matchAll(/url:\s*"(https:\/\/[^"]+)"/g)].map((m) => m[1]),
+);
 if (fontesUrls.size < 5) {
-  erros.push(`Fontes primárias suspeitas de vazias: apenas ${fontesUrls.size} URLs https.`);
+  erros.push(
+    `Fontes primárias suspeitas de vazias: apenas ${fontesUrls.size} URLs https.`,
+  );
 }
 
 const RISCOS_CANONICOS = new Set([
@@ -99,11 +119,14 @@ if (!html) {
   process.exit(1);
 }
 
-
 // ── 3. H1 e temas no SSR ─────────────────────────────────────
 // A revisão editorial F5 da R12 preservou URL/Atlas, mas definiu o
 // título pela intenção real de busca. Exigir esse H1 visível, não o título antigo.
-if (!/<h1[^>]*>\s*Técnico de informática: o que faz, o que resolve e quando chamar\s*<\/h1>/i.test(html)) {
+if (
+  !/<h1[^>]*>\s*Técnico de informática: o que faz, o que resolve e quando chamar\s*<\/h1>/i.test(
+    html,
+  )
+) {
   erros.push("H1 do Atlas ausente do HTML servido (SSR sem JavaScript).");
 }
 for (const tema of temas) {
@@ -118,7 +141,9 @@ for (const tema of temas) {
 // ── 3b. Fase 2 no SSR: vereditos, âncoras de guia, fontes e riscos ──
 for (const v of vereditos) {
   if (!html.includes(v)) {
-    erros.push(`Veredito de tema ausente do HTML servido: "${v.slice(0, 60)}…"`);
+    erros.push(
+      `Veredito de tema ausente do HTML servido: "${v.slice(0, 60)}…"`,
+    );
   }
 }
 for (const g of guias) {
@@ -156,9 +181,11 @@ if (!universo.ok) {
 }
 
 // ── 5. JSON-LD coerente com o HTML ───────────────────────────
-const schemas = [...html.matchAll(
-  /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
-)]
+const schemas = [
+  ...html.matchAll(
+    /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+  ),
+]
   .map((m) => {
     try {
       return JSON.parse(m[1]);
@@ -170,7 +197,9 @@ const schemas = [...html.matchAll(
   .filter(Boolean);
 
 const tipos = new Set(
-  schemas.flatMap((s) => (Array.isArray(s["@type"]) ? s["@type"] : [s["@type"]])),
+  schemas.flatMap((s) =>
+    Array.isArray(s["@type"]) ? s["@type"] : [s["@type"]],
+  ),
 );
 
 const collection = schemas.find((s) => {
@@ -182,7 +211,9 @@ if (!collection) {
 } else {
   const itens = collection.mainEntity?.itemListElement ?? [];
   if (itens.length !== temas.length) {
-    erros.push(`ItemList com ${itens.length} itens; esperados ${temas.length} temas.`);
+    erros.push(
+      `ItemList com ${itens.length} itens; esperados ${temas.length} temas.`,
+    );
   }
   const nomesSchema = new Set(itens.map((i) => i.name));
   for (const tema of temas) {
@@ -197,7 +228,9 @@ if (!collection) {
   }
 }
 if (!tipos.has("FAQPage")) {
-  erros.push("FAQPage ausente do JSON-LD servido (o FAQ visível continua na página).");
+  erros.push(
+    "FAQPage ausente do JSON-LD servido (o FAQ visível continua na página).",
+  );
 }
 if (tipos.has("AggregateRating")) {
   erros.push("AggregateRating não pode aparecer no hub do Atlas.");
@@ -215,4 +248,6 @@ if (erros.length) {
   for (const e of erros) console.error(`  • ${e}`);
   process.exit(1);
 }
-console.log("  OK: SSR íntegro, malha sem órfãos e JSON-LD coerente com o HTML.");
+console.log(
+  "  OK: SSR íntegro, malha sem órfãos e JSON-LD coerente com o HTML.",
+);

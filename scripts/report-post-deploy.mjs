@@ -22,7 +22,10 @@ import { PRIORITY_FAQ_PATHS } from "./lib/priority-faq.mjs";
 /** Só exigimos FAQPage onde a página realmente exibe perguntas frequentes. */
 const FAQ_EXPECTED = new Set(PRIORITY_FAQ_PATHS);
 
-const DIST = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "dist";
+const DIST =
+  process.argv[2] && !process.argv[2].startsWith("--")
+    ? process.argv[2]
+    : "dist";
 const ORG_ID = `${BASE_URL}/#organization`;
 const ROUTES = [...P0_PATHS, PRECOS_PATH];
 const errors = [];
@@ -30,7 +33,9 @@ const warnings = [];
 const rows = [];
 
 if (!existsSync(DIST)) {
-  console.error(`✖ ${DIST}/ ausente — rode "npm run build" antes do relatório.`);
+  console.error(
+    `✖ ${DIST}/ ausente — rode "npm run build" antes do relatório.`,
+  );
   process.exit(1);
 }
 
@@ -38,8 +43,10 @@ const flatten = (node, acc = []) => {
   if (Array.isArray(node)) node.forEach((n) => flatten(n, acc));
   else if (node && typeof node === "object") {
     acc.push(node);
-    if (Array.isArray(node["@graph"])) node["@graph"].forEach((n) => flatten(n, acc));
-    for (const v of Object.values(node)) if (v && typeof v === "object") flatten(v, acc);
+    if (Array.isArray(node["@graph"]))
+      node["@graph"].forEach((n) => flatten(n, acc));
+    for (const v of Object.values(node))
+      if (v && typeof v === "object") flatten(v, acc);
   }
   return acc;
 };
@@ -47,7 +54,11 @@ const flatten = (node, acc = []) => {
 const napSignatures = new Map();
 
 for (const path of ROUTES) {
-  const file = join(DIST, path === "/" ? "" : path.replace(/^\//, ""), "index.html");
+  const file = join(
+    DIST,
+    path === "/" ? "" : path.replace(/^\//, ""),
+    "index.html",
+  );
   if (!existsSync(file)) {
     errors.push(`${path}: HTML estático ausente em ${DIST}`);
     rows.push({ path, faq: "—", service: "—", nap: "ausente" });
@@ -64,30 +75,36 @@ for (const path of ROUTES) {
       errors.push(`${path}: JSON-LD inválido (${e.message})`);
     }
   }
-  const typed = (t) => nodes.filter((n) => [].concat(n["@type"] ?? []).includes(t));
+  const typed = (t) =>
+    nodes.filter((n) => [].concat(n["@type"] ?? []).includes(t));
 
   // FAQPage
   const faqs = typed("FAQPage");
   const faqQuestions = faqs.flatMap((f) => [].concat(f.mainEntity ?? []));
   const faqExpected = FAQ_EXPECTED.has(path);
   if (!faqs.length && faqExpected) errors.push(`${path}: FAQPage ausente`);
-  else if (!faqs.length) warnings.push(`${path}: sem bloco de FAQ visível — FAQPage não aplicável`);
+  else if (!faqs.length)
+    warnings.push(`${path}: sem bloco de FAQ visível — FAQPage não aplicável`);
   else if (!faqQuestions.length) errors.push(`${path}: FAQPage sem mainEntity`);
   else {
     const empty = faqQuestions.filter(
       (q) => !q?.name || !(q?.acceptedAnswer?.text || "").toString().trim(),
     );
-    if (empty.length) errors.push(`${path}: ${empty.length} pergunta(s) de FAQ sem resposta`);
+    if (empty.length)
+      errors.push(`${path}: ${empty.length} pergunta(s) de FAQ sem resposta`);
   }
 
   // Organization / LocalBusiness (NAP)
   const orgs = nodes.filter((n) =>
-    [].concat(n["@type"] ?? []).some((t) => ["Organization", "LocalBusiness"].includes(t)),
+    []
+      .concat(n["@type"] ?? [])
+      .some((t) => ["Organization", "LocalBusiness"].includes(t)),
   );
   const org = orgs.find((o) => o["@id"] === ORG_ID) ?? orgs[0] ?? null;
   if (!org) errors.push(`${path}: Organization/LocalBusiness ausente`);
   else {
-    if (org["@id"] !== ORG_ID) errors.push(`${path}: Organization @id "${org["@id"]}" ≠ ${ORG_ID}`);
+    if (org["@id"] !== ORG_ID)
+      errors.push(`${path}: Organization @id "${org["@id"]}" ≠ ${ORG_ID}`);
     const signature = JSON.stringify({
       name: org.name ?? null,
       url: org.url ?? null,
@@ -104,22 +121,43 @@ for (const path of ROUTES) {
   const services = typed("Service");
   const localId = `${BASE_URL}${path === "/" ? "/" : path}#localbusiness`;
   const local = typed("LocalBusiness").find((n) => n["@id"] === localId);
-  const localMatches = Boolean(local && org && org["@id"] === ORG_ID &&
+  const localMatches = Boolean(
+    local &&
+    org &&
+    org["@id"] === ORG_ID &&
     local.parentOrganization?.["@id"] === ORG_ID &&
-    typeof org.name === "string" && org.name.trim() &&
-    typeof org.telephone === "string" && org.telephone.trim() &&
-    local.name === org.name && local.telephone === org.telephone);
+    typeof org.name === "string" &&
+    org.name.trim() &&
+    typeof org.telephone === "string" &&
+    org.telephone.trim() &&
+    local.name === org.name &&
+    local.telephone === org.telephone,
+  );
   let serviceSummary = services.length ? String(services.length) : "ausente";
   if (path === "/") {
-    const catalog = typed("ItemList").find((n) => n["@id"] === `${BASE_URL}/#services-list`);
+    const catalog = typed("ItemList").find(
+      (n) => n["@id"] === `${BASE_URL}/#services-list`,
+    );
     const entries = catalog?.itemListElement;
-    if (!localMatches) errors.push(`${path}: LocalBusiness da Home ausente ou divergente da Organization`);
-    if (!Array.isArray(entries) || !entries.length ||
-        catalog.numberOfItems !== entries.length ||
-        new Set(entries.map((item) => item?.url)).size !== entries.length ||
-        entries.some((item, index) => item?.["@type"] !== "ListItem" ||
-          item.position !== index + 1 || typeof item.name !== "string" || !item.name.trim() ||
-          typeof item.url !== "string" || !item.url.startsWith(`${BASE_URL}/`))) {
+    if (!localMatches)
+      errors.push(
+        `${path}: LocalBusiness da Home ausente ou divergente da Organization`,
+      );
+    if (
+      !Array.isArray(entries) ||
+      !entries.length ||
+      catalog.numberOfItems !== entries.length ||
+      new Set(entries.map((item) => item?.url)).size !== entries.length ||
+      entries.some(
+        (item, index) =>
+          item?.["@type"] !== "ListItem" ||
+          item.position !== index + 1 ||
+          typeof item.name !== "string" ||
+          !item.name.trim() ||
+          typeof item.url !== "string" ||
+          !item.url.startsWith(`${BASE_URL}/`),
+      )
+    ) {
       errors.push(`${path}: ItemList de serviços ausente ou inválido`);
     } else {
       serviceSummary = `catálogo (${entries.length} serviços)`;
@@ -130,12 +168,16 @@ for (const path of ROUTES) {
   for (const s of services) {
     const provider = s.provider?.["@id"] ?? s.provider?.url ?? null;
     if (provider !== ORG_ID && !(provider === localId && localMatches))
-      errors.push(`${path}: Service.provider "${provider}" não resolve para a Organization oficial nem LocalBusiness vinculado`);
+      errors.push(
+        `${path}: Service.provider "${provider}" não resolve para a Organization oficial nem LocalBusiness vinculado`,
+      );
   }
 
   // Ratings inventados
   if (nodes.some((n) => n.aggregateRating || n.review || n.reviews))
-    errors.push(`${path}: contém aggregateRating/review — proibido sem prova verificável`);
+    errors.push(
+      `${path}: contém aggregateRating/review — proibido sem prova verificável`,
+    );
 
   rows.push({
     path,
@@ -168,16 +210,27 @@ writeFileSync(
     ``,
     `NAP consistente entre páginas: **${uniqueNap.size <= 1 ? "sim" : "não"}**`,
     ``,
-    warnings.length ? `## Observações\n\n${warnings.map((w) => `- ${w}`).join("\n")}\n` : "",
-    errors.length ? `## Falhas\n\n${errors.map((e) => `- ${e}`).join("\n")}` : `Sem falhas.`,
+    warnings.length
+      ? `## Observações\n\n${warnings.map((w) => `- ${w}`).join("\n")}\n`
+      : "",
+    errors.length
+      ? `## Falhas\n\n${errors.map((e) => `- ${e}`).join("\n")}`
+      : `Sem falhas.`,
   ].join("\n"),
 );
 
 console.log("── Relatório pós-deploy (rich results + NAP) ──");
-for (const r of rows) console.log(`  ${r.path}: FAQ ${r.faq} · Service ${r.service} · Org ${r.nap}`);
+for (const r of rows)
+  console.log(
+    `  ${r.path}: FAQ ${r.faq} · Service ${r.service} · Org ${r.nap}`,
+  );
 for (const w of warnings) console.log(`  ⚠ ${w}`);
 if (errors.length) {
-  console.error(`\n✖ ${errors.length} problema(s):\n${errors.map((e) => `  · ${e}`).join("\n")}`);
+  console.error(
+    `\n✖ ${errors.length} problema(s):\n${errors.map((e) => `  · ${e}`).join("\n")}`,
+  );
   process.exit(1);
 }
-console.log("\n✔ FAQPage, catálogo/Service e NAP/Organization consistentes nas P0 e em /precos-e-politicas.");
+console.log(
+  "\n✔ FAQPage, catálogo/Service e NAP/Organization consistentes nas P0 e em /precos-e-politicas.",
+);

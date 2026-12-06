@@ -11,27 +11,84 @@
  * o job semanal continua quebrando nos gates individuais)
  */
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 
 const OUT_DIR = path.join(process.cwd(), "docs", "relatorios");
 
 const GATES = [
-  { id: "cannibalization", label: "Canibalização de intenção", cmd: "npm run check:cannibalization" },
-  { id: "internal-links", label: "Links internos (strict)", cmd: "npm run check:internal-links:strict" },
-  { id: "local-interlinking", label: "Interlinking local mãe ⇄ filhas", cmd: "npm run check:local-interlinking" },
-  { id: "editorial-cluster", label: "Interlinking artigo ⇄ pilar", cmd: "npm run check:editorial-cluster" },
-  { id: "jsonld", label: "JSON-LD (validação geral)", cmd: "npm run validate:jsonld:require" },
-  { id: "jsonld-parity", label: "Paridade JSON-LD × conteúdo visível", cmd: "npm run check:jsonld-parity" },
-  { id: "rich-results", label: "Rich results (strict)", cmd: "npm run check:rich-results:strict" },
-  { id: "trust-claims", label: "Claims de confiança e copy proibida", cmd: "npm run check:copy" },
-  { id: "nap", label: "NAP / WhatsApp oficial", cmd: "npm run check:nap -- --confirm-owner-policy --require-all-pages" },
-  { id: "sitemap-source", label: "Manifesto × sitemap", cmd: "npm run check:sitemap-source" },
-  { id: "cro-experiment", label: "Integridade dos experimentos de CRO", cmd: "npm run check:cro-experiment" },
-  { id: "experiment-readiness", label: "Política de prontidão de experimento", cmd: "npm run check:experiment-readiness" },
-  { id: "experiment-activation", label: "Ativação auditável de experimento", cmd: "npm run check:experiment-activation" },
+  {
+    id: "cannibalization",
+    label: "Canibalização de intenção",
+    cmd: "npm run check:cannibalization",
+  },
+  {
+    id: "internal-links",
+    label: "Links internos (strict)",
+    cmd: "npm run check:internal-links:strict",
+  },
+  {
+    id: "local-interlinking",
+    label: "Interlinking local mãe ⇄ filhas",
+    cmd: "npm run check:local-interlinking",
+  },
+  {
+    id: "editorial-cluster",
+    label: "Interlinking artigo ⇄ pilar",
+    cmd: "npm run check:editorial-cluster",
+  },
+  {
+    id: "jsonld",
+    label: "JSON-LD (validação geral)",
+    cmd: "npm run validate:jsonld:require",
+  },
+  {
+    id: "jsonld-parity",
+    label: "Paridade JSON-LD × conteúdo visível",
+    cmd: "npm run check:jsonld-parity",
+  },
+  {
+    id: "rich-results",
+    label: "Rich results (strict)",
+    cmd: "npm run check:rich-results:strict",
+  },
+  {
+    id: "trust-claims",
+    label: "Claims de confiança e copy proibida",
+    cmd: "npm run check:copy",
+  },
+  {
+    id: "nap",
+    label: "NAP / WhatsApp oficial",
+    cmd: "npm run check:nap -- --confirm-owner-policy --require-all-pages",
+  },
+  {
+    id: "sitemap-source",
+    label: "Manifesto × sitemap",
+    cmd: "npm run check:sitemap-source",
+  },
+  {
+    id: "cro-experiment",
+    label: "Integridade dos experimentos de CRO",
+    cmd: "npm run check:cro-experiment",
+  },
+  {
+    id: "experiment-readiness",
+    label: "Política de prontidão de experimento",
+    cmd: "npm run check:experiment-readiness",
+  },
+  {
+    id: "experiment-activation",
+    label: "Ativação auditável de experimento",
+    cmd: "npm run check:experiment-activation",
+  },
 ];
-
 
 /**
  * Taxonomia de conversão acompanhada no painel /admin/conversao.
@@ -41,7 +98,13 @@ const GATES = [
  */
 const EVENTOS_CONVERSAO = ["wa_click", "call_click", "funnel_open"];
 const UTMS_CONVERSAO = ["utm_source", "utm_medium", "utm_campaign"];
-const RECORTES_CONVERSAO = ["path", "cta_position", "viewport_bucket", "funnel_stage", "variant"];
+const RECORTES_CONVERSAO = [
+  "path",
+  "cta_position",
+  "viewport_bucket",
+  "funnel_stage",
+  "variant",
+];
 
 function rodar(gate) {
   const inicio = Date.now();
@@ -49,8 +112,17 @@ function rodar(gate) {
     execSync(gate.cmd, { stdio: "pipe", encoding: "utf8" });
     return { ...gate, status: "ok", ms: Date.now() - inicio, detalhe: "" };
   } catch (err) {
-    const saida = `${err.stdout || ""}${err.stderr || ""}`.trim().split("\n").slice(-6).join(" | ");
-    return { ...gate, status: "falha", ms: Date.now() - inicio, detalhe: saida.slice(0, 500) };
+    const saida = `${err.stdout || ""}${err.stderr || ""}`
+      .trim()
+      .split("\n")
+      .slice(-6)
+      .join(" | ");
+    return {
+      ...gate,
+      status: "falha",
+      ms: Date.now() - inicio,
+      detalhe: saida.slice(0, 500),
+    };
   }
 }
 
@@ -61,7 +133,9 @@ function relatorioAnterior() {
     .sort();
   if (arquivos.length === 0) return null;
   try {
-    return JSON.parse(readFileSync(path.join(OUT_DIR, arquivos[arquivos.length - 1]), "utf8"));
+    return JSON.parse(
+      readFileSync(path.join(OUT_DIR, arquivos[arquivos.length - 1]), "utf8"),
+    );
   } catch {
     return null;
   }
@@ -72,9 +146,15 @@ const resultados = GATES.map(rodar);
 const data = new Date().toISOString().slice(0, 10);
 mkdirSync(OUT_DIR, { recursive: true });
 
-const statusAnterior = new Map((anterior?.resultados ?? []).map((r) => [r.id, r.status]));
-const regressoes = resultados.filter((r) => r.status === "falha" && statusAnterior.get(r.id) === "ok");
-const recuperados = resultados.filter((r) => r.status === "ok" && statusAnterior.get(r.id) === "falha");
+const statusAnterior = new Map(
+  (anterior?.resultados ?? []).map((r) => [r.id, r.status]),
+);
+const regressoes = resultados.filter(
+  (r) => r.status === "falha" && statusAnterior.get(r.id) === "ok",
+);
+const recuperados = resultados.filter(
+  (r) => r.status === "ok" && statusAnterior.get(r.id) === "falha",
+);
 const falhas = resultados.filter((r) => r.status === "falha");
 
 const md = [
@@ -100,7 +180,9 @@ const md = [
   ...(() => {
     const ler = (f) => {
       try {
-        return JSON.parse(readFileSync(path.join(process.cwd(), "reports", f), "utf8"));
+        return JSON.parse(
+          readFileSync(path.join(process.cwd(), "reports", f), "utf8"),
+        );
       } catch {
         return null;
       }
@@ -125,15 +207,19 @@ const md = [
   "| Gate | Status | Tempo | Observação |",
   "| --- | --- | --- | --- |",
   ...resultados.map(
-    (r) => `| ${r.label} | ${r.status === "ok" ? "OK" : "FALHA"} | ${(r.ms / 1000).toFixed(1)}s | ${r.detalhe ? r.detalhe.replace(/\|/g, "/") : "—"} |`,
+    (r) =>
+      `| ${r.label} | ${r.status === "ok" ? "OK" : "FALHA"} | ${(r.ms / 1000).toFixed(1)}s | ${r.detalhe ? r.detalhe.replace(/\|/g, "/") : "—"} |`,
   ),
   "",
-].filter(Boolean).join("\n");
+]
+  .filter(Boolean)
+  .join("\n");
 
 const csv = [
   "gate,label,status,duracao_s,observacao",
   ...resultados.map(
-    (r) => `${r.id},"${r.label}",${r.status},${(r.ms / 1000).toFixed(1)},"${(r.detalhe || "").replace(/"/g, "'")}"`,
+    (r) =>
+      `${r.id},"${r.label}",${r.status},${(r.ms / 1000).toFixed(1)},"${(r.detalhe || "").replace(/"/g, "'")}"`,
   ),
 ].join("\n");
 
@@ -146,4 +232,5 @@ writeFileSync(
 
 console.log(md);
 console.log(`\nArquivos: docs/relatorios/semanal-${data}.{md,csv,json}`);
-if (falhas.length) console.log(`\n${falhas.length} gate(s) com falha — ver detalhes acima.`);
+if (falhas.length)
+  console.log(`\n${falhas.length} gate(s) com falha — ver detalhes acima.`);
