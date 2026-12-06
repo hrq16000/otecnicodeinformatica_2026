@@ -587,3 +587,5 @@ Base main `1190e9428da2769c7216ffdc85da513099540493`; draft #683, commits de có
 - **F5-R12 — regressão visual encontrada no CI do SHA 474bcd8:** job 145929232030, CLS /blog 390px 0,07316 > 0,02; retry verde não equivale a homologação. Replay do artefato real reproduziu troca tipográfica; correção restrita ao masthead blog, novo teste de fontes atrasadas no gate existente, sem relaxar orçamento/snapshot. Novo SHA exige validação oficial antes de integração.
 
 - **F5-R12 — CI 47601974122 / 145932011249:** race em teste de foco HomeChatTriagem após atualização assíncrona; F2 e F5 têm blobs idênticos. Teste agora aguarda a mesma asserção de foco via waitFor, sem alterar motor, timeout nem desabilitar gate. Novo HEAD requer CI integral.
+
+- **F5-R12 — CI 47602249064 / 145935782941:** 38/39 visual; novo teste determinístico 390px identificou lead cinco→quatro linhas (28,046875px; trace 15968495645). Complemento CSS apenas blog mobile <=412px; mantém regressão, asserções e limite intactos. Novo HEAD requer revalidação.
