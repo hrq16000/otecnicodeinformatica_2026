@@ -98,3 +98,36 @@ Com base na matriz F1 `docs/OTI-FILA-ZERO-F1-R3-20261204.md`, R1–R7
 
 Sem alterações na main, nas LPs congeladas, nos preços, funil, homepage,
 sitemap/registro central, lockfiles, banco, políticas ou deploy.
+
+## Evidência executada (checkpoint d23773ea8c4d14a5c149d38adb99847744585fa9)
+
+[Run 47599488547](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47599488547):
+job 145924158380 **success**, 6/6 testes de fotografia em Chromium (5,4 s,
+sem retry), medição focal de CLS exatamente 0 em 390, 768 e 1440; moldura
+estável antes/depois do carregamento real em SSR e após hidratação.
+[Artefato 15966083357](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47599488547/artifacts/15966083357),
+18.981.795 bytes, PNGs e JSON da base e do candidato, SHA do workflow verificado.
+
+| Rota / viewport | CLS agregado durante capturas antes → depois | Overflow |
+| --- | --- | --- |
+| Oferta 390 | 0 → 0 | 0 |
+| Oferta 768 | 0 → 0 | 0 |
+| Oferta 1440 | 0 → 0,001865738 | 0 |
+| Serviços 390 | 0 → 0 | 0 |
+| Serviços 768 | 0 → 0 | 0 |
+| Serviços 1440 | 0 → 0,017608368 | 0 |
+| Empresas 390/768/1440 | 0 → 0 em cada largura | 0 |
+
+Todas as capturas ficaram dentro do orçamento oficial 0,02. Não confundir
+o CLS agregado da navegação/captura completa com a prova focal de zero
+CLS da foto retardada. Próximo run registra fontes estruturais de eventuais
+layout shifts para diagnosticar variação entre execuções, sem excluir entradas.
+Quality CI do checkpoint detectou formatação Prettier de CSS e script;
+corrigida com formatter versionado e checagem local, sem alterar gates.
+
+Conciliação administrativa efetuada no GitHub: 10 PRs fechadas sem merge
+(#642 #585 #583 #584 #578 #579 #577 #568 #522 #512) e 8 issues fechadas
+(#654 #582 #580 #576 #567 #561 #521 como concluídas; #641 como não planejada,
+alternativa Elite, não equivalência pixel a pixel/publicação). Comentários
+individuais apontam para a matriz F1 e CI main aprovada. #681/#682 e #383:
+aceite de integração/medição ainda separado.

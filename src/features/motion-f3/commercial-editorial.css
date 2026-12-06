@@ -154,7 +154,11 @@
 }
 
 .f3-empresas .f3-business-hero {
-  background: linear-gradient(145deg, hsl(var(--secondary) / 0.55), hsl(var(--card)) 68%);
+  background: linear-gradient(
+    145deg,
+    hsl(var(--secondary) / 0.55),
+    hsl(var(--card)) 68%
+  );
 }
 
 .f3-empresas .f3-scenario {
