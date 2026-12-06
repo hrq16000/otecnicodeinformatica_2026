@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
+import { guideIsComplete } from "@/lib/editorialGuide";
 import {
   adminAtualizarPagina,
   adminCriarPagina,
@@ -109,6 +110,10 @@ export default function AdminPaginasIntencao() {
         .filter(Boolean),
       publicado: publicarAgora ?? form.publicado,
     };
+    if (dados.publicado && !guideIsComplete(dados)) {
+      toast.error("Preencha título, meta description e conteúdo antes de publicar");
+      return;
+    }
     setSalvando(true);
     try {
       if (editandoId) {
@@ -131,6 +136,10 @@ export default function AdminPaginasIntencao() {
   };
 
   const alternarPublicacao = async (p: PaginaEditorial) => {
+    if (!p.publicado && !guideIsComplete(p)) {
+      toast.error("Preencha título, meta description e conteúdo antes de publicar");
+      return;
+    }
     try {
       await adminAtualizarPagina(p.id, { publicado: !p.publicado });
       await carregar();

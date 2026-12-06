@@ -19,14 +19,17 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Build (HTML estático)
+      - name: Build SSR
         run: npm run build
+
+      - name: Materializar snapshots do SSR compilado para os gates existentes
+        run: node scripts/with-ssr-server.mjs --preview npm run snapshot:dist
 
       - name: Guard de URLs prioritárias (sitemap + noindex + canonical)
         run: npm run check:priority-urls:dist
 
       - name: Atlas de Informática (SSR, malha e JSON-LD do hub)
-        run: npm run check:atlas-hub
+        run: node scripts/with-ssr-server.mjs --preview npm run check:atlas-hub
 
       - name: Relatório pós-deploy (rich results + NAP)
         run: npm run report:post-deploy
@@ -58,13 +61,7 @@ jobs:
 
       - name: Relatório semanal de busca
         if: always()
-        env:
-          LOVABLE_API_KEY: ${{ secrets.LOVABLE_API_KEY }}
-          GOOGLE_SEARCH_CONSOLE_API_KEY: ${{ secrets.GOOGLE_SEARCH_CONSOLE_API_KEY }}
-          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-        run: npm run report:weekly-seo
+        run: node scripts/with-ssr-server.mjs --preview npm run report:weekly-seo
 
       - name: Relatório semanal da Rodada 3C (5 páginas)
         if: always()
@@ -125,11 +122,16 @@ jobs:
         with:
           name: seo-weekly-reports
           path: |
-            reports/weekly-seo.md
-            reports/weekly-seo.json
+            docs/relatorios/semanal-*.md
+            docs/relatorios/semanal-*.csv
+            docs/relatorios/semanal-*.json
+            reports/weekly-3c.md
+            reports/weekly-3c.json
+            reports/soft-404.json
             reports/gsc-indexing.md
             reports/gsc-indexing.json
             reports/post-deploy-rich-results.md
+            reports/nap-whatsapp.json
             reports/web-vitals.md
             reports/web-vitals.json
             reports/rank-tracking.md

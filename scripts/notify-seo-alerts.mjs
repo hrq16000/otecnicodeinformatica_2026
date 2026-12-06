@@ -19,11 +19,13 @@
  * Uso: node scripts/notify-seo-alerts.mjs [--always] [--rank-drop=3]
  */
 import { readFileSync, existsSync } from "node:fs";
-import { BASE_URL, SITE_DOMAIN } from "./lib/site-env.mjs";
+import { SITE_DOMAIN } from "./lib/site-env.mjs";
 
 const args = process.argv.slice(2);
 const ALWAYS = args.includes("--always");
-const RANK_DROP = Number(args.find((a) => a.startsWith("--rank-drop="))?.split("=")[1] ?? 3);
+const RANK_DROP = Number(
+  args.find((a) => a.startsWith("--rank-drop="))?.split("=")[1] ?? 3,
+);
 
 const read = (file) => {
   if (!existsSync(file)) return null;
@@ -39,24 +41,62 @@ const rank = read("reports/rank-tracking.json");
 const indexing = read("reports/gsc-indexing.json");
 
 const alerts = [];
+const unknown = [];
+const rows = (value) => (Array.isArray(value) ? value : []);
+const finite = (value) => typeof value === "number" && Number.isFinite(value);
 
-for (const a of vitals?.alerts ?? []) alerts.push({ kind: "Core Web Vitals", detail: a });
+const vitalResults = rows(vitals?.results);
+if (
+  !vitalResults.length ||
+  vitalResults.some(
+    (r) =>
+      r?.error ||
+      !finite(r?.field?.INP) ||
+      !finite(r?.field?.LCP ?? r?.lab?.LCP) ||
+      !finite(r?.field?.CLS ?? r?.lab?.CLS),
+  )
+) {
+  unknown.push("Core Web Vitals (métricas ausentes ou incompletas)");
+}
+for (const a of rows(vitals?.alerts)) {
+  if (typeof a === "string")
+    alerts.push({ kind: "Core Web Vitals", detail: a });
+}
 
-const rankRows = rank?.queries ?? rank?.rows ?? [];
+const rankRows = rows(rank?.rows);
+if (
+  rank?.status !== "OBSERVED" ||
+  !rankRows.length ||
+  rows(rank?.missingTargets).length ||
+  rankRows.some((r) => !finite(r?.positionWow))
+) {
+  unknown.push("Rank WoW (comparação ou consultas indisponíveis)");
+}
 for (const r of rankRows) {
+  if (rank?.status !== "OBSERVED" || !finite(r?.positionWow)) continue;
   // positionWow positivo = ganho; negativo = queda de posição.
-  const wow = r.positionWow ?? r.deltaPosition ?? null;
-  if (wow != null && wow <= -RANK_DROP) {
+  if (r.positionWow <= -RANK_DROP) {
     alerts.push({
       kind: "Rank WoW",
-      detail: `"${r.query}"${r.path ? ` (${r.path})` : ""} caiu ${Math.abs(wow)} posições (agora ${r.position ?? "—"})`,
+      detail: `"${r.query}"${r.url ? ` (${r.url})` : ""} caiu ${Math.abs(r.positionWow)} posições (agora ${r.position ?? "—"})`,
     });
   }
 }
 
-for (const u of indexing?.urls ?? []) {
-  if (u.indexed === false || u.verdict === "NOT_INDEXED") {
-    alerts.push({ kind: "Indexação", detail: `${u.path ?? u.url} não indexada no Search Console` });
+const indexResults = rows(indexing?.results);
+if (
+  indexing?.gscStatus !== "OBSERVED" ||
+  !indexResults.length ||
+  indexResults.some((r) => typeof r?.indexed !== "boolean")
+) {
+  unknown.push("Indexação (inspeções GSC ausentes ou incompletas)");
+}
+for (const u of indexResults) {
+  if (u?.indexed === false) {
+    alerts.push({
+      kind: "Indexação",
+      detail: `${u.path ?? u.url} não indexada no Search Console`,
+    });
   }
 }
 
@@ -68,25 +108,44 @@ const runUrl =
 const runbookUrl = process.env.GITHUB_SERVER_URL
   ? `${process.env.GITHUB_SERVER_URL}/${repo}/blob/main/docs/runbook-deploy.md`
   : "docs/runbook-deploy.md";
-const artifactsLine = (runUrl
-  ? `Artefatos do relatório: ${runUrl}#artifacts (web-vitals.md, rank-tracking.md, weekly-seo.md)`
-  : "Artefatos locais em reports/ (web-vitals.md, rank-tracking.md, weekly-seo.md).") +
+const artifactsLine =
+  (runUrl
+    ? `Artefatos do relatório: ${runUrl}#artifacts (web-vitals.md, rank-tracking.md, gsc-indexing.md, semanal-*.md)`
+    : "Artefatos locais em reports/ e docs/relatorios/semanal-*.md.") +
   `\nRunbook de deploy/rollback: ${runbookUrl}`;
 
-if (!alerts.length && !ALWAYS) {
-  console.log("[alertas] nenhuma regressão de Web Vitals, rank ou indexação — nada a notificar.");
+if (!alerts.length && !ALWAYS && !unknown.length) {
+  console.log(
+    "[alertas] nenhuma regressão observada de Web Vitals, rank ou indexação — nada a notificar.",
+  );
   process.exit(0);
 }
 
 const title = alerts.length
   ? `🚨 ${alerts.length} alerta(s) de SEO/performance — ${repo}`
-  : `✅ Sem regressões de SEO/performance — ${repo}`;
-const body = alerts.length
-  ? alerts.map((a) => `• [${a.kind}] ${a.detail}`).join("\n")
-  : "Web Vitals, rank WoW e indexação dentro do esperado.";
+  : unknown.length
+    ? `⚠️ Observação SEO/performance incompleta — ${repo}`
+    : `✅ Sem regressões observadas de SEO/performance — ${repo}`;
+const body = [
+  alerts.length
+    ? alerts.map((a) => `• [${a.kind}] ${a.detail}`).join("\n")
+    : "Nenhuma regressão nas métricas efetivamente observadas.",
+  ...(unknown.length
+    ? [
+        `UNKNOWN/PARTIAL — ${unknown.join("; ")}. Ausência de dados não comprova saúde.`,
+      ]
+    : []),
+].join("\n");
 
 console.log(title);
 console.log(body);
+
+// Indisponibilidade é registrada, mas não habilita um novo tipo de envio
+// externo: preservar a política de entrega (regressões ou --always manual).
+if (!alerts.length && !ALWAYS) {
+  console.log("[alertas] observação incompleta registrada; sem envio externo.");
+  process.exit(0);
+}
 
 let delivered = 0;
 
@@ -99,13 +158,25 @@ if (webhook) {
       body: JSON.stringify({
         text: title,
         blocks: [
-          { type: "header", text: { type: "plain_text", text: title.slice(0, 150) } },
-          { type: "section", text: { type: "mrkdwn", text: body.slice(0, 2800) } },
-          { type: "context", elements: [{ type: "mrkdwn", text: artifactsLine }] },
+          {
+            type: "header",
+            text: { type: "plain_text", text: title.slice(0, 150) },
+          },
+          {
+            type: "section",
+            text: { type: "mrkdwn", text: body.slice(0, 2800) },
+          },
+          {
+            type: "context",
+            elements: [{ type: "mrkdwn", text: artifactsLine }],
+          },
         ],
       }),
     });
-    if (!res.ok) console.error(`[slack] falhou [${res.status}]: ${(await res.text()).slice(0, 300)}`);
+    if (!res.ok)
+      console.error(
+        `[slack] falhou [${res.status}]: ${(await res.text()).slice(0, 300)}`,
+      );
     else delivered += 1;
   } catch (e) {
     console.error(`[slack] erro de rede: ${e.message}`);
@@ -120,7 +191,10 @@ if (to && resendKey) {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({
         from: process.env.ALERT_EMAIL_FROM ?? `alertas@${SITE_DOMAIN}`,
         to: to.split(",").map((s) => s.trim()),
@@ -128,7 +202,10 @@ if (to && resendKey) {
         text: `${body}\n\n${artifactsLine}`,
       }),
     });
-    if (!res.ok) console.error(`[email] falhou [${res.status}]: ${(await res.text()).slice(0, 300)}`);
+    if (!res.ok)
+      console.error(
+        `[email] falhou [${res.status}]: ${(await res.text()).slice(0, 300)}`,
+      );
     else delivered += 1;
   } catch (e) {
     console.error(`[email] erro de rede: ${e.message}`);
