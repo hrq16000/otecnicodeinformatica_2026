@@ -1,6 +1,7 @@
 // Exercise the actual native pair in the same isolated runner. Never upload reports.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { createServer } from "node:http";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -225,6 +226,113 @@ try {
   console.log(
     "PASS: native HTML, native JSON import, edited pair, reopening offline, PDF, source SHA-256, invalid reference rejection, browser checks retained and offline portal unavailable; zero network requests.",
   );
+  // Test a real HTTP response in Chromium without contacting production or
+  // submitting any native report data. The offline context above is separate.
+  const editorPath = "/diagnostico360/v2/laudo.html";
+  const checksumPath =
+    "/diagnostico360/v2/OTI-Diagnostico360-R2.1-portatil.zip.sha256";
+  const editorBytes = await readFile(resolve("public" + editorPath));
+  const checksumBytes = await readFile(resolve("public" + checksumPath));
+  const probeRequests = [];
+  const server = createServer((request, response) => {
+    if (request.url === editorPath && request.method === "GET") {
+      response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      response.end(editorBytes);
+    } else if (request.url === checksumPath) {
+      probeRequests.push({
+        method: request.method,
+        cookie: request.headers.cookie,
+        referer: request.headers.referer,
+      });
+      response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+      response.end(checksumBytes);
+    } else {
+      response.writeHead(404);
+      response.end();
+    }
+  });
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const online = await browser.newContext({ acceptDownloads: true });
+  try {
+    let outsideRequests = 0;
+    await online.route("**/*", async (route) => {
+      if (
+        !route
+          .request()
+          .url()
+          .startsWith(base + "/")
+      ) {
+        outsideRequests++;
+        await route.abort();
+      } else await route.continue();
+    });
+    await online.addCookies([
+      { name: "qa_synthetic", value: "never-send", url: base },
+    ]);
+    const portal = await online.newPage();
+    portal.on("pageerror", () => pageErrors.push("pageerror"));
+    await portal.goto(base + editorPath);
+    const priorKeys = await portal.evaluate(() => Object.keys(sessionStorage));
+    await portal.locator("#client").fill("QA sintético");
+    await portal.locator("#browser-run").click();
+    for (const name of [
+      "Memória de trabalho",
+      "Canvas 2D",
+      "Armazenamento de sessão",
+    ]) {
+      const row = portal
+        .locator("#browser-results")
+        .getByRole("row")
+        .filter({ hasText: name });
+      assert.ok((await row.innerText()).includes("Resposta esperada"));
+    }
+    assert.deepEqual(
+      await portal.evaluate(() => Object.keys(sessionStorage)),
+      priorKeys,
+    );
+    assert.equal(probeRequests.length, 0);
+    await portal.locator("#browser-portal").click();
+    await portal.waitForFunction(() =>
+      document
+        .getElementById("browser-results")
+        .textContent.includes("Recurso validado em"),
+    );
+    assert.deepEqual(probeRequests, [
+      { method: "GET", cookie: undefined, referer: undefined },
+    ]);
+    const onlineJson = await exportFile(portal, "#export-json", "online.json");
+    const onlineData = JSON.parse(await readFile(onlineJson, "utf8"));
+    assert.equal(onlineData.browserDiagnostics.portal.status, "passed");
+    assert.equal(typeof onlineData.browserDiagnostics.portal.ms, "number");
+    await importJson(portal, onlineJson);
+    assert.ok(
+      (await portal.locator("#browser-results").innerText()).includes(
+        "Resultado importado; não reexecutado",
+      ),
+    );
+    assert.equal(probeRequests.length, 1);
+    await portal.locator("#browser-clear").click();
+    assert.ok(
+      (await portal.locator("#browser-results").innerText()).includes(
+        "Nenhuma verificação",
+      ),
+    );
+    assert.equal(await portal.locator("#client").inputValue(), "QA sintético");
+    assert.equal(outsideRequests, 0);
+    assert.equal(pageErrors.length, 0);
+    console.log(
+      "PASS: Chromium HTTP, real checksum response, Canvas 2D, memory and session storage, explicit request without cookies/referrer, import and clear; no external network.",
+    );
+  } finally {
+    await online.close();
+    await new Promise((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
+  }
 } finally {
   await browser.close();
   await rm(tmp, { recursive: true, force: true });
