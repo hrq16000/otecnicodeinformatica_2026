@@ -2,7 +2,7 @@ name: Security
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'integration/oti-fila-zero-*']
   push:
     branches: [main]
   schedule:
@@ -19,7 +19,21 @@ permissions:
   security-events: write
 
 jobs:
+  isolated:
+    name: Isolated PostgreSQL + REST security proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Effective privileges, HTTP, OS token and mutation controls
+        run: node tests/security/run-isolated.mjs all
+
   audit:
+    needs: isolated
+    if: always()
     name: Dependency audit + secret scan
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -156,23 +170,13 @@ jobs:
       - name: Verify SEO basics on the SSR homepage
         run: node scripts/with-ssr-server.mjs bun scripts/check-seo-basics.ts --ssr
 
-      # 7) Runtime data-exposure gate — proves anon cannot read private surfaces.
-      #    Runs on every PR/push and BLOCKS the merge on any regression.
-      #    Uses only the public URL + publishable/anon key (safe to expose).
-      - name: Public data exposure gate (anon key only)
+      # 7–8) Mandatory runtime proof is an independent job, so scanner
+      # failures cannot suppress evidence of effective database privileges.
+      - name: Require isolated data exposure and findings evidence
+        if: always()
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-        run: node scripts/check-public-data-exposure.mjs
-
-      # 8) Security-findings regression gate — fails if new findings appear for
-      #    reviews or og_validation_status vs the committed baseline.
-      - name: Security findings baseline (reviews + og_validation_status)
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-        run: node scripts/check-security-findings-baseline.mjs
-
+          ISOLATED_RESULT: ${{ needs.isolated.result }}
+        run: test "$ISOLATED_RESULT" = success
 
       # 9) Notificação (Slack/e-mail) em qualquer falha do job de segurança.
       - name: Notificar falha do pipeline de segurança

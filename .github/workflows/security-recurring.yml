@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, 'integration/oti-fila-zero-*']
   schedule:
     - cron: "40 5 * * *"
   workflow_dispatch:
@@ -109,32 +109,16 @@ jobs:
       - name: Testes isolados de configuração e exposição pública (mock)
         run: node --test scripts/lib/security-public-data.test.mjs
 
-      - name: Verificar projeto e credencial pública antes da prova remota
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-        run: |
-          node --input-type=module <<'NODE'
-          import { publicCredentials, publicConfigurationReason } from './scripts/lib/security-public-data.mjs';
-          try { publicCredentials({ envFile: "", viteOnly: true }); }
-          catch (error) { console.error("Security gate: " + publicConfigurationReason(error)); process.exit(1); }
-          NODE
-
-      # 3) Teste de integração: função definer administrativa inacessível ao usuário.
-      - name: Teste de privilégio (integração)
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          SUPABASE_TEST_USER_ACCESS_TOKEN: ${{ secrets.SUPABASE_TEST_USER_ACCESS_TOKEN }}
-          SUPABASE_REQUIRE_AUTHENTICATED_PROOF: "true"
+      # 3) Mandatory effective PostgreSQL proof (no managed backend/credentials).
+      - name: Teste de privilégio (integração isolada)
         run: bunx vitest run --project integration src/__tests__/security-definer-privileges.integration.test.ts
 
-      # 4) Baseline de findings persistidos (reviews, og_validation_status etc.).
-      - name: Baseline de findings
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-        run: node scripts/check-security-findings-baseline.mjs
+      # 4) HTTP authorization via disposable PostgREST + versioned OS token code.
+      - name: E2E isolado de exposição e autenticação
+        run: bunx playwright test --config=playwright.security.config.ts
+
+      - name: Regressões criptográficas do token de O.S.
+        run: node --experimental-strip-types --test tests/security/r11-os-token.test.mjs
 
       # 5) Segredos/credenciais vazados no diff.
       # PR checkout usa merge commit; seu primeiro pai é a base atual real,
