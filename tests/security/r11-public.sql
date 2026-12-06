@@ -34,7 +34,7 @@ BEGIN
   PERFORM * FROM public.os_messages;
   RAISE EXCEPTION 'R11_ANON_OS_MESSAGES';
  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
-END $;
+END $$;
 RESET ROLE;
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','10000000-0000-0000-0000-000000000001',false);
