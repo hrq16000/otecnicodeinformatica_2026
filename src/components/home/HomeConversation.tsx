@@ -138,13 +138,12 @@ export function HomeConversation({
       setReply("");
       setMessages((old) => [
         ...old,
-        {
-          role: "assistant",
-          text:
-            next.question ||
-            next.summary ||
-            "Seu relato está pronto para revisão.",
-        },
+        ...(next.summary && next.summary !== previous?.summary
+          ? [{ role: "assistant" as const, text: next.summary }]
+          : []),
+        ...(next.question
+          ? [{ role: "assistant" as const, text: next.question }]
+          : []),
       ]);
     } catch {
       if (!controller.signal.aborted) {

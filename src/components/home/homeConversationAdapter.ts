@@ -22,7 +22,7 @@ import {
   getEquipment,
   type FieldOption,
 } from "@/lib/funnel/triageConfig";
-import { powerReply } from "@/lib/funnel/entryReplies";
+import { powerReply, technicalOrientation } from "@/lib/funnel/entryReplies";
 import { getEventField } from "@/lib/funnel/triageMachine";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -57,8 +57,23 @@ function answerFor(
       normalizeEntryText(option.label) === text || option.value === text,
   );
   if (exact) return exact.value;
-  if (/^(?:nao sei(?: informar)?|n sei|nn sei|nao lembro|desconheco|sei la)$/.test(text))
-    return question.options.find(o => o.value === "nao-sei")?.value;
+  if (
+    /^(?:nao sei(?: informar)?|n sei|nn sei|nao lembro|desconheco|sei la)$/.test(
+      text,
+    )
+  )
+    return question.options.find((o) => o.value === "nao-sei")?.value;
+  // Interpret time expressions only when answering the actual event question.
+  if (question.key === "__event") {
+    const possible = /^(?:comecou |aconteceu |foi )?ontem$/.test(text)
+      ? ["poucos-dias"]
+      : /^(?:comecou |aconteceu |foi )?ha (?:dois|tres|2|3) dias$/.test(text)
+        ? ["poucos-dias"]
+        : [];
+    return possible.find((value) =>
+      question.options.some((option) => option.value === value),
+    );
+  }
   if (question.key === "equipment") {
     if (deviceName(reply)) return "outro";
     return resolveEntry(reply, {}).technical.equipment;
@@ -231,9 +246,28 @@ export async function analyzeHomeConversation(
   if (!t.urgency)
     add("urgency", "Quando você precisa de atendimento?", URGENCY_OPTIONS);
   const question = asked.length < MAX_QUESTIONS ? candidates[0] : undefined;
+  const symptomLabel = eq?.symptomField.options?.find(
+    (option) => option.value === t.symptom,
+  )?.label;
+  const customerLabel = CUSTOMER_TYPE_OPTIONS.find(
+    (option) => option.value === t.customerType,
+  )?.label;
+  const recognized = [eq?.label, symptomLabel, customerLabel]
+    .filter(Boolean)
+    .join(" · ");
+  const guidance = technicalOrientation(t.equipment, t.symptom, t.fields.liga);
   return {
-    summary:
-      "Entendi. Vou abrir o atendimento com suas respostas já preenchidas.",
+    summary: [
+      recognized
+        ? `Entendi: ${recognized}.`
+        : "Vamos entender o que está acontecendo.",
+      guidance,
+      !question
+        ? "Vou abrir o atendimento com suas respostas já preenchidas."
+        : undefined,
+    ]
+      .filter(Boolean)
+      .join(" "),
     fields: [],
     status: "local",
     question: question?.text,

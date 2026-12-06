@@ -58,6 +58,7 @@ import { TriageField } from "@/components/funnel/TriageField";
 import { CriteriosAceiteCard } from "@/components/funnel/CriteriosAceiteCard";
 import { ColetaGateCard, type ColetaGateState } from "@/components/funnel/ColetaGateCard";
 import { categoriaPorEquipamento } from "@/lib/operacaoCategorias";
+import { technicalOrientation } from "@/lib/funnel/entryReplies";
 
 import {
   EQUIPMENTS,
@@ -306,6 +307,14 @@ export const WhatsAppFunnel = () => {
   const steps = useMemo(() => getSteps(answers), [answers]);
   const totalSteps = steps.length;
   const business = isBusiness(answers);
+  const recognizedSymptom = equipment?.symptomField.options?.find(
+    (option) => option.value === answers.symptom,
+  )?.label;
+  const conversationOrientation = technicalOrientation(
+    answers.equipment,
+    answers.symptom,
+    answers.fields.liga,
+  );
 
   // Mantém o contexto de analytics/erros alinhado ao ramo (inclui estado restaurado).
   useEffect(() => {
@@ -1175,6 +1184,32 @@ export const WhatsAppFunnel = () => {
               />
             ) : (
               <>
+                {chatSessionRef.current && (
+                  <aside
+                    aria-label="Continuidade da conversa"
+                    className="mb-3 space-y-1 rounded-lg border border-border bg-card/50 p-3 text-xs leading-relaxed"
+                  >
+                    <p className="font-semibold text-foreground">
+                      Suas respostas foram reaproveitadas
+                    </p>
+                    {!business && equipment && (
+                      <p className="text-foreground">
+                        {[equipment.label, recognizedSymptom]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    )}
+                    <p className="text-muted-foreground">
+                      Complete apenas o que falta. Você pode corrigir os dados
+                      antes de confirmar.
+                    </p>
+                    {conversationOrientation && (
+                      <p className="text-foreground">
+                        {conversationOrientation}
+                      </p>
+                    )}
+                  </aside>
+                )}
                 {/* ETAPA 0 — PF × PJ */}
                 {stepName === "customer" && (
                   <div className="space-y-3">
