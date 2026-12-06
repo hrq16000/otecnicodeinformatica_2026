@@ -2058,6 +2058,30 @@ const WAVE_F4_R6: EditorialApproval[] = [
 
 const WAVE_F4_R8: EditorialApproval[] = [
   {
+    slug: "como-economizar-bateria-celular",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "Licença Pexels",
+    imageAttribution: "Foto: Eleonora Vokueva (Pexels), Licença Pexels — https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/",
+    notes: "Diagnóstico de autonomia e consumo de bateria no Android/iPhone, ajustes reversíveis e separação de defeito físico; não repete otimização de desempenho, backup ou instalação de aplicativos. Revisão R8 preservada; fotografia Pexels R9, origem, licença e seis variantes conferidas por blob. Aprovação editorial no candidato, sem publicação.",
+    status: "approved",
+    approvedAt: "2026-12-05",
+  },
+  {
+    slug: "como-instalar-aplicativos-celular-com-seguranca",
+    authorType: "organization",
+    authorId: INSTITUTIONAL_AUTHOR.id,
+    reviewedAt: "2026-12-05",
+    imageOrigin: "licensed",
+    imageLicense: "Licença Pexels",
+    imageAttribution: "Foto: Andrey Matveev (Pexels), Licença Pexels — https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/",
+    notes: "Instalação segura de aplicativos em Android/iPhone, procedência, loja, permissões e sinais de fraude; não equivale a diagnóstico de malware já instalado, backup, recuperação de conta ou supervisão parental. Revisão R8 preservada; fotografia Pexels R9, origem, licença e seis variantes conferidas por blob. Aprovação editorial no candidato, sem publicação.",
+    status: "approved",
+    approvedAt: "2026-12-05",
+  },
+  {
     slug: "linux-vs-windows-diferencas-qual-escolher",
     authorType: "organization",
     authorId: INSTITUTIONAL_AUTHOR.id,

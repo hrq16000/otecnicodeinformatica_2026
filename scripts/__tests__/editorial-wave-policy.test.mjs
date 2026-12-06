@@ -67,9 +67,8 @@ describe("3O: autorização editorial por onda", () => {
 
   it("rejeita onda autorizada mas órfã, e espelho incompleto", () => {
     expect(
-      check(
-        registry.replace("...WAVE_F4_R8.map(", "...WAVE_INEXISTENTE.map("),
-      ).errors,
+      check(registry.replace("...WAVE_F4_R8.map(", "...WAVE_INEXISTENTE.map("))
+        .errors,
     ).not.toHaveLength(0);
     const result = check(registry, EDITORIAL_WAVE_SLUGS.slice(1));
     expect(result.errors).not.toHaveLength(0);

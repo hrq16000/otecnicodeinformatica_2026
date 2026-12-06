@@ -4399,7 +4399,7 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
     technicalReview: "reviewed",
     factChecked: true,
     factCheckedAt: "2026-12-05",
-    notes: "Conteúdo recuperado F5 R8; sem aprovação editorial por ausência de capa real licenciada. Manter noindex."
+    notes: "Revisão técnica e fontes oficiais F5 R8 preservadas; capa licenciada R9 e qualificação editorial final comprovadas na candidata, sem teste físico ou publicação."
   },
   "como-economizar-bateria-celular": {
     slug: "como-economizar-bateria-celular",
@@ -4410,7 +4410,7 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
     technicalReview: "reviewed",
     factChecked: true,
     factCheckedAt: "2026-12-05",
-    notes: "Conteúdo recuperado F5 R8; sem aprovação editorial por ausência de capa real licenciada. Manter noindex."
+    notes: "Revisão técnica e fontes oficiais F5 R8 preservadas; capa licenciada R9 e qualificação editorial final comprovadas na candidata, sem teste físico ou publicação."
   },
   "wifi-lento-como-melhorar": {
     slug: "wifi-lento-como-melhorar",

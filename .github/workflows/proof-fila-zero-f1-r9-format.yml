@@ -1,23 +1,29 @@
-name: F1 focal formatting R10
+name: F1 R11 focal lock reconciliation
 on:
   push:
     branches: [proof/fila-zero-f1-r9-format-20261205]
 permissions:
   contents: read
 jobs:
-  focal:
+  npm-lock:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - name: Emit exact Prettier diff for editorial policy test
+          node-version: "22"
+      - name: Generate synchronized npm lock without changing package manifest
         run: |
-          bunx prettier --write scripts/__tests__/editorial-wave-policy.test.mjs
-          bunx prettier --check scripts/__tests__/editorial-wave-policy.test.mjs
-          echo 'R10-FORMATTED-BEGIN'
-          cat scripts/__tests__/editorial-wave-policy.test.mjs
-          echo 'R10-FORMATTED-END'
-          git -c color.ui=false diff -- scripts/__tests__/editorial-wave-policy.test.mjs
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          git diff --exit-code -- package.json
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package-lock.json","utf8")); for(const k of ["drizzle-kit","drizzle-orm","postgres"]) console.log(k,p.packages["node_modules/"+k]?.version)'
+          npm ci --ignore-scripts --no-audit --no-fund
+          git hash-object package-lock.json
+          echo BEGIN_NPM_LOCK_PATCH
+          git diff --no-ext-diff -- package-lock.json
+          echo END_NPM_LOCK_PATCH
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock-r11
+          path: package-lock.json

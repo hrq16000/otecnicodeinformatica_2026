@@ -6,12 +6,13 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const gate = fileURLToPath(new URL("../check-brand-isolation.mjs", import.meta.url));
+const contactGate = fileURLToPath(new URL("../check-canonical-contact.mjs", import.meta.url));
 const number = "5541997452053";
 const source = "src/lib/config/eutBridge.ts";
 const sourceText = `export const config = { triagemWhatsApp: "${number}" };\n`;
 const chunk = `const config = {triagemWhatsApp:"${number}"};\n`;
 
-function run(files) {
+function run(files, officialNumber = "5541997086380", gatePath = gate) {
   const root = mkdtempSync(join(tmpdir(), "oti-brand-gate-"));
   try {
     for (const [path, content] of Object.entries({ [source]: sourceText, ...files })) {
@@ -19,10 +20,20 @@ function run(files) {
       mkdirSync(dirname(output), { recursive: true });
       writeFileSync(output, content);
     }
-    return spawnSync(process.execPath, [gate], { cwd: root, encoding: "utf8" });
+    return spawnSync(process.execPath, [gatePath], {
+      cwd: root,
+      encoding: "utf8",
+      env: { ...process.env, VITE_WHATSAPP_NUMBER: officialNumber },
+    });
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
 describe("brand isolation: explicit network bridge", () => {
+  it("accepts the owner-confirmed official WhatsApp 5541997452053", () => {
+    expect(run({ "src/contact.ts": `export const url = "https://wa.me/${number}";` }, number).status).toBe(0);
+  });
+  it("blocks the replaced official contact after the confirmed switch", () => {
+    expect(run({ "src/contact.ts": 'export const url = "https://wa.me/5541997086380";' }, number, contactGate).status).toBe(1);
+  });
   it("accepts only the dedicated bridge once per target", () => {
     expect(run({"dist/client/assets/eutBridge-abc123.js": chunk, "dist/server/_ssr/eutBridge-def456.mjs": chunk}).status).toBe(0);
   });

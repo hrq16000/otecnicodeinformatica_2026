@@ -78,12 +78,33 @@ describe("R8 F4 — registro editorial individual e paridade", () => {
     expect(ALLOWED_SOURCE_HOSTS).toContain("www.se.com");
     expect(ALLOWED_SOURCE_HOSTS).not.toContain("github.com");
     expect(isEditorialApproved("como-fazer-manutencao-nobreak")).toBe(true);
-    expect(isEditorialApproved("como-instalar-aplicativos-celular-com-seguranca")).toBe(false);
-    expect(isEditorialApproved("como-economizar-bateria-celular")).toBe(false);
     expect(ALLOWED_SOURCE_HOSTS).not.toContain("forum.cursor.com");
     expect(ALLOWED_SOURCE_HOSTS).toContain("www.eset.com");
     expect(ALLOWED_SOURCE_HOSTS).toContain("grok.com");
     expect(getArticleSources("melhores-ias-para-programacao-2026").some((s) => s.url === "https://grok.com/news/cursor-is-now-grok-build")).toBe(true);
+  });
+
+  it.each([
+    { slug: "como-economizar-bateria-celular", owner: "mobile-bateria-consumo-diagnostico", sources: 2, attribution: "Foto: Eleonora Vokueva (Pexels), Licença Pexels — https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/", cover: "/blog/como-economizar-bateria-celular.jpg", alt: "Celular com indicador de carga de 11% conectado a uma bateria portátil por cabo laranja sobre mesa de madeira" },
+    { slug: "como-instalar-aplicativos-celular-com-seguranca", owner: "mobile-aplicativos-procedencia-permissoes", sources: 6, attribution: "Foto: Andrey Matveev (Pexels), Licença Pexels — https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/", cover: "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg", alt: "Mão segurando celular com tela de uma loja de aplicativos e fundo amarelo" },
+  ])("R9: $slug tem qualificação licenciada, owner e paridade", ({ slug, owner, sources, attribution, cover, alt }) => {
+    expect(isEditorialApproved(slug)).toBe(true);
+    const approval = getEditorialApproval(slug);
+    expect(approval?.authorType).toBe("organization");
+    expect(approval?.imageOrigin).toBe("licensed");
+    expect(approval?.imageLicense).toBe("Licença Pexels");
+    expect(approval?.imageAttribution).toBe(attribution);
+    expect(EDITORIAL_COVERS[slug]).toMatchObject({ src: cover, alt, width: 1200, height: 630 });
+    expect(getTechnicalReviewStatus(slug)).toBe("reviewed");
+    expect(getArticleSources(slug)).toHaveLength(sources);
+    expect(findEditorialEntry(`/blog/${slug}`)?.ownerId).toBe(owner);
+    expect(contentNode(`/blog/${slug}`)?.topic).toBe(owner);
+    expect(EDITORIAL_HUB_SUMMARIES[slug]?.excerpt).toBeTruthy();
+    const ponte = atlasPonteDoArtigo(slug);
+    expect(ponte?.tema.artigos).toContain(slug);
+    expect(aprofundamentoDoTema(ponte!.temaId)?.proximosPassos.some(
+      (p) => p.to === `/blog/${slug}`,
+    )).toBe(true);
   });
 
   it("FAQPage não absorve o crédito editorial posterior à resposta visível", () => {

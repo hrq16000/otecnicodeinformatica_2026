@@ -21,6 +21,24 @@ export interface AtlasPonteArtigo {
 }
 
 export const ATLAS_PONTES_ARTIGOS: Record<string, AtlasPonteArtigo> = {
+  "como-economizar-bateria-celular": {
+    temaId: "fundamentos",
+    porQue: "Diagnóstico de autonomia e consumo de bateria no Android/iPhone, ajustes reversíveis e separação de defeito físico; não repete otimização de desempenho, backup ou instalação de aplicativos.",
+    proximoPasso: {
+      rotulo: "Backup antes de assistência",
+      to: "/blog/como-fazer-backup-celular-android",
+      contexto: "Diagnóstico de autonomia e consumo de bateria no Android/iPhone, ajustes reversíveis e separação de defeito físico; não repete otimização de desempenho, backup ou instalação de aplicativos.",
+    },
+  },
+  "como-instalar-aplicativos-celular-com-seguranca": {
+    temaId: "seguranca-privacidade",
+    porQue: "Instalação segura de aplicativos em Android/iPhone, procedência, loja, permissões e sinais de fraude; não equivale a diagnóstico de malware já instalado, backup, recuperação de conta ou supervisão parental.",
+    proximoPasso: {
+      rotulo: "Proteção contra golpes na internet",
+      to: "/blog/como-proteger-computador-golpes-internet",
+      contexto: "Instalação segura de aplicativos em Android/iPhone, procedência, loja, permissões e sinais de fraude; não equivale a diagnóstico de malware já instalado, backup, recuperação de conta ou supervisão parental.",
+    },
+  },
   "linux-vs-windows-diferencas-qual-escolher": {
     temaId: "fundamentos",
     porQue: "Comparação operacional de organização, pacotes, permissões e manutenção; não decisão de migração.",

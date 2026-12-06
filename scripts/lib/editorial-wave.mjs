@@ -1223,7 +1223,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-deixar-windows-11-mais-rapido-iniciantes",
     apoioLabel: "Windows 11 lento: como deixar o PC mais rápido sem truques",
     cover: "/blog/memoria-ram-insuficiente-sintomas.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "quando-trocar-computador-ou-reparar",
@@ -1232,16 +1232,17 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/windows-11-vale-a-pena-atualizar",
     apoioLabel: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
     cover: "/blog/como-diagnosticar-placa-mae-defeituosa.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-imprimir-pdf-windows",
     pilar: "/conserto-impressora-curitiba",
     pilarLabel: "Assistência de impressoras físicas",
     apoio: "/blog/como-instalar-impressora-windows-passo-a-passo",
-    apoioLabel: "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
+    apoioLabel:
+      "Instalar impressora no Windows: por que ela some da rede e como deixar a instalação estável",
     cover: "/blog/como-imprimir-pdf-windows.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-trocar-papel-de-parede-tela-bloqueio-windows",
@@ -1250,25 +1251,27 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/windows-11-vale-a-pena-atualizar",
     apoioLabel: "Windows 11 vale a pena em 2026? Como decidir antes de migrar",
     cover: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "windows-11-atualizacao-kb5074105-novidades",
     pilar: "/servicos/formatacao",
     pilarLabel: "Sistema operacional",
     apoio: "/blog/como-atualizar-windows-corretamente",
-    apoioLabel: "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
+    apoioLabel:
+      "Como atualizar o Windows 11 com segurança e o que fazer quando falha",
     cover: "/blog/windows-11-atualizacao-kb5074105-novidades.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "diagnostico-tecnico-por-que-e-pago",
     pilar: "/diagnostico-tecnico",
     pilarLabel: "Diagnóstico técnico: escopo comercial",
     apoio: "/blog/como-monitorar-temperatura-do-computador",
-    apoioLabel: "Como monitorar a temperatura do computador (e quando ela é problema)",
+    apoioLabel:
+      "Como monitorar a temperatura do computador (e quando ela é problema)",
     cover: "/blog/quanto-custa-formatar-um-computador.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "office-365-guia-completo-empresas",
@@ -1277,7 +1280,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
     apoioLabel: "Organização de TI para pequenos escritórios",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-rodar-ia-localmente-no-pc",
@@ -1286,7 +1289,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-escolher-uma-workstation",
     apoioLabel: "Dimensionamento de workstation",
     cover: "/blog/memoria-ram-insuficiente-sintomas.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "automatizar-tarefas-com-ia-n8n-make",
@@ -1295,7 +1298,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
     apoioLabel: "Organização de TI para pequenos escritórios",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-treinar-ia-customizada-fine-tuning",
@@ -1304,7 +1307,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-rodar-ia-localmente-no-pc",
     apoioLabel: "Inferência local e limites",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-fazer-backup-celular-android",
@@ -1313,7 +1316,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/backup-como-proteger-seus-arquivos",
     apoioLabel: "Princípios de backup",
     cover: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "wifi-lento-como-melhorar",
@@ -1322,7 +1325,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-configurar-roteador-wifi-iniciantes",
     apoioLabel: "Como configurar um roteador Wi-Fi do zero, sem complicação",
     cover: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-configurar-rede-wifi-empresarial",
@@ -1331,7 +1334,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-proteger-rede-wifi-empresa",
     apoioLabel: "Como Proteger a Rede Wi-Fi da Sua Empresa: Guia Técnico",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-crimpar-cabo-de-rede-rj45",
@@ -1340,16 +1343,17 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/computador-nao-conecta-na-internet-por-cabo",
     apoioLabel: "Computador não conecta na internet por cabo: o que verificar",
     cover: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-montar-rack-de-rede",
     pilar: "/servicos/redes-e-wifi",
     pilarLabel: "Redes e Wi-Fi",
     apoio: "/blog/como-configurar-rede-wifi-empresarial",
-    apoioLabel: "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
+    apoioLabel:
+      "Como configurar Wi-Fi empresarial: projeto, capacidade e aceite",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-configurar-vlan-rede-corporativa",
@@ -1358,7 +1362,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-proteger-rede-wifi-empresa",
     apoioLabel: "Como Proteger a Rede Wi-Fi da Sua Empresa: Guia Técnico",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-usar-rede-wifi-para-visitas",
@@ -1367,7 +1371,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-configurar-roteador-wifi-iniciantes",
     apoioLabel: "Como configurar um roteador Wi-Fi do zero, sem complicação",
     cover: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-mudar-nome-rede-wifi",
@@ -1376,52 +1380,57 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-configurar-roteador-wifi-iniciantes",
     apoioLabel: "Como configurar um roteador Wi-Fi do zero, sem complicação",
     cover: "/blog/como-configurar-roteador-wifi-iniciantes.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-criar-prompts-eficazes-chatgpt",
     pilar: "/guia-tecnico-informatica",
     pilarLabel: "Guia técnico de informática",
     apoio: "/blog/informatica-basica",
-    apoioLabel: "Informática básica: conhecimentos, conteúdos e habilidades essenciais",
+    apoioLabel:
+      "Informática básica: conhecimentos, conteúdos e habilidades essenciais",
     cover: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "ia-para-pequenas-empresas-como-comecar",
     pilar: "/empresa-de-ti-curitiba",
     pilarLabel: "TI para empresas",
     apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
-    apoioLabel: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+    apoioLabel:
+      "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
     cover: "/blog/windows-11-lento-como-resolver.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "diferenca-llm-machine-learning-deep-learning",
     pilar: "/guia-tecnico-informatica",
     pilarLabel: "Guia técnico de informática",
     apoio: "/blog/o-que-e-informatica",
-    apoioLabel: "O que é informática? Significado, áreas, exemplos e diferença para TI e computação",
+    apoioLabel:
+      "O que é informática? Significado, áreas, exemplos e diferença para TI e computação",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "office-365-vs-office-tradicional",
     pilar: "/empresa-de-ti-curitiba",
     pilarLabel: "TI para empresas",
     apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
-    apoioLabel: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+    apoioLabel:
+      "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
     cover: "/blog/windows-11-lento-como-resolver.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "configurar-email-outlook-office-365",
     pilar: "/empresa-de-ti-curitiba",
     pilarLabel: "TI para empresas",
     apoio: "/blog/organizacao-de-ti-para-pequenos-escritorios",
-    apoioLabel: "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
+    apoioLabel:
+      "Organização de TI para pequenos escritórios: inventário, contas, backup e rotina sem burocracia",
     cover: "/blog/windows-11-lento-como-resolver.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-transferir-dados-celular-novo",
@@ -1430,7 +1439,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-migrar-arquivos-para-um-computador-novo",
     apoioLabel: "Como migrar arquivos para um computador novo sem perder nada",
     cover: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-recuperar-conta-google-bloqueada",
@@ -1439,16 +1448,17 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-configurar-2fa-em-tudo",
     apoioLabel: "Como Configurar 2FA e MFA sem Perder o Acesso",
     cover: "/blog/windows-11-lento-como-resolver.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-usar-google-fotos-iniciantes",
     pilar: "/guia-tecnico-informatica",
     pilarLabel: "Guia técnico de informática",
     apoio: "/blog/como-fazer-backup-fotos-windows-iniciantes",
-    apoioLabel: "Como fazer backup de fotos no Windows e comprovar que a cópia funciona",
+    apoioLabel:
+      "Como fazer backup de fotos no Windows e comprovar que a cópia funciona",
     cover: "/blog/como-migrar-arquivos-para-um-computador-novo.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "sinais-computador-com-virus",
@@ -1457,7 +1467,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-saber-se-pc-tem-virus-malware",
     apoioLabel: "verificações de suspeita de malware",
     cover: "/blog/como-escolher-um-bom-antivirus.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "seguranca-digital-empresas-guia-2024",
@@ -1466,7 +1476,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-configurar-vlan-rede-corporativa",
     apoioLabel: "segmentação de rede",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-detectar-invasao-rede",
@@ -1475,7 +1485,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/sinais-computador-com-virus",
     apoioLabel: "triagem de suspeita no computador",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "melhores-antivirus-2026-comparativo",
@@ -1484,7 +1494,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-escolher-um-bom-antivirus",
     apoioLabel: "critérios gerais de seleção",
     cover: "/blog/como-escolher-um-bom-antivirus.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-fazer-pentest-basico-rede",
@@ -1493,7 +1503,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-detectar-invasao-rede",
     apoioLabel: "detecção defensiva por logs",
     cover: "/blog/backup-nuvem-empresas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-recuperar-dados-hd-defeituoso",
@@ -1502,7 +1512,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-recuperar-dados-hd-com-defeito",
     apoioLabel: "diagnóstico e recuperação de HD",
     cover: "/blog/como-recuperar-dados-hd-com-defeito.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-fazer-backup-completo-windows-11",
@@ -1511,7 +1521,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/historico-de-arquivos-windows-como-configurar",
     apoioLabel: "Histórico de Arquivos",
     cover: "/blog/historico-de-arquivos-windows-como-configurar.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-fazer-manutencao-nobreak",
@@ -1520,7 +1530,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/manutencao-preventiva-de-computador-guia-completo",
     apoioLabel: "Manutenção preventiva de computador: o guia completo",
     cover: "/blog/como-fazer-manutencao-nobreak-apc-es525.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "melhores-ferramentas-ia-gratuitas-2026",
@@ -1529,7 +1539,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/informatica-basica",
     apoioLabel: "Fundamentos de informática",
     cover: "/blog/windows-11-lento-como-resolver.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "melhores-ias-para-programacao-2026",
@@ -1538,7 +1548,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-escolher-uma-workstation",
     apoioLabel: "Escolher uma workstation conforme a carga de trabalho",
     cover: "/blog/teclado-de-notebook-nao-funciona-o-que-verificar.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "linux-vs-windows-diferencas-qual-escolher",
@@ -1547,7 +1557,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/trocar-windows-por-linux-vale-a-pena",
     apoioLabel: "Decisão de migração Windows para Linux",
     cover: "/blog/linux-vs-windows-diferencas-qual-escolher.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "distribuicoes-linux-qual-melhor-para-voce",
@@ -1556,7 +1566,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/linux-vs-windows-diferencas-qual-escolher",
     apoioLabel: "Comparação operacional Linux e Windows",
     cover: "/blog/distribuicoes-linux-qual-melhor-para-voce.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "linux-para-pc-antigo-leve-rapido",
@@ -1565,7 +1575,7 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/distribuicoes-linux-qual-melhor-para-voce",
     apoioLabel: "Escolha de distribuição",
     cover: "/blog/linux-para-pc-antigo-leve-rapido.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
   },
   {
     slug: "como-criar-conta-usuario-windows-criancas",
@@ -1574,7 +1584,25 @@ export const EDITORIAL_WAVE = [
     apoio: "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
     apoioLabel: "Personalização individual do Windows",
     cover: "/blog/como-criar-conta-usuario-windows-criancas.jpg",
-    approvedAt: "2026-12-05"
+    approvedAt: "2026-12-05",
+  },
+  {
+    slug: "como-economizar-bateria-celular",
+    pilar: "/guia-tecnico-informatica",
+    pilarLabel: "Guia técnico de informática",
+    apoio: "/blog/como-fazer-backup-celular-android",
+    apoioLabel: "Backup antes de assistência",
+    cover: "/blog/como-economizar-bateria-celular.jpg",
+    approvedAt: "2026-12-05",
+  },
+  {
+    slug: "como-instalar-aplicativos-celular-com-seguranca",
+    pilar: "/seguranca-dos-dados",
+    pilarLabel: "Segurança dos dados",
+    apoio: "/blog/como-proteger-computador-golpes-internet",
+    apoioLabel: "Proteção contra golpes na internet",
+    cover: "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+    approvedAt: "2026-12-05",
   },
 ];
 

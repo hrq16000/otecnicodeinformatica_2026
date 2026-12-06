@@ -10,6 +10,14 @@ type EditorialPillar = { to: string; label: string };
  * explícita antes do CTA e espelha o pilar aprovado na onda de publicação.
  */
 const EDITORIAL_PILLARS: Record<string, EditorialPillar> = {
+  "como-economizar-bateria-celular": {
+    to: "/guia-tecnico-informatica",
+    label: "Guia técnico de informática",
+  },
+  "como-instalar-aplicativos-celular-com-seguranca": {
+    to: "/seguranca-dos-dados",
+    label: "Segurança dos dados",
+  },
   "linux-vs-windows-diferencas-qual-escolher": {
     to: "/servicos/formatacao",
     label: "Formatação e instalação de sistemas"

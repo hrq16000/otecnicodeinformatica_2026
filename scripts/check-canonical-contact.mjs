@@ -65,7 +65,7 @@ mkdirSync("reports", { recursive: true });
 const linhas = [
   "# Inventário de telefones — superfícies de produção",
   "",
-  `Número canônico: **${OFICIAL}** (formato humano: (41) 99708-6380)`,
+  `Número canônico: **${OFICIAL}**`,
   "",
   "| Número | Arquivos | Ação |",
   "| --- | --- | --- |",

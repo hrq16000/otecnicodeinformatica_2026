@@ -13,6 +13,22 @@ export type EditorialHubSummary = {
 
 const rows: Array<EditorialHubSummary & { slug: string }> = [
   {
+    slug: "como-economizar-bateria-celular",
+    title: "Como economizar bateria do celular: descubra o que consome energia",
+    excerpt: "Identifique consumo de tela, aplicativos e sinal no Android e iPhone; diferencie ajuste de software de um problema físico de bateria.",
+    date: "2026-04-29",
+    readTime: "4 min",
+    category: "Tutoriais Domésticos",
+  },
+  {
+    slug: "como-instalar-aplicativos-celular-com-seguranca",
+    title: "Como instalar aplicativos no celular com segurança",
+    excerpt: "Verifique desenvolvedor, loja, permissões, atualização e sinais de fraude; mantenha as proteções do Android e do iPhone.",
+    date: "2026-04-29",
+    readTime: "5 min",
+    category: "Tutoriais Domésticos",
+  },
+  {
     slug: "linux-vs-windows-diferencas-qual-escolher",
     title: "Linux vs Windows: diferenças de funcionamento, programas e manutenção",
     excerpt: "Compare distribuições Linux e Windows pela organização do sistema, instalação de programas, permissões, atualizações, suporte e compatibilidade; entenda quando WSL é suficiente.",

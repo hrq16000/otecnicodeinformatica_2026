@@ -3,8 +3,8 @@
   "baseR8": "f13854fe46a4eb210d5b505e85aa9d780e59ad6e",
   "originalBaseR7": "13000aacc29437b1abe08efcff8e357159e8aa39",
   "branch": "fix/fila-zero-r8-governanca-editorial",
-  "status": "aguardando-materiais-f5",
-  "scope": "Somente encerramento das classificações R8 e evidência de capa dos dois slugs recuperáveis; nenhuma auditoria geral ou promoção por volume.",
+  "status": "qualificacao-editorial-final-concluida-no-candidato",
+  "scope": "Qualificação final focal dos dois candidatos mobile F5 R9; 40 aprovações R8 e 22 retenções preservadas sem nova auditoria. Sem publicação.",
   "handoffs": {
     "F2": {
       "ref": "387b795534e3c605dae8560b2413ab8c5a132d13",
@@ -31,14 +31,20 @@
         "docs/seo/OTI-FILA-ZERO-F5-R8-20261205.json",
         "docs/seo/OTI-FILA-ZERO-F5-R8-CANDIDATOS.json"
       ],
-      "state": "15 aprovados (5 prioridades + 10 restantes); 2 retidos por capa específica, demais noindex/consolidação/comercial/legado; substituir URL pontual de referência Grok na integração. Último complemento de linguagem sobre fine-tuning incorporado como dependência F1."
+      "state": "15 aprovados R8 preservados + 2 candidatos mobile qualificados definitivamente na integradora; 12 variantes e fontes preexistentes verificadas. Sem mudança nos inventários históricos F5.",
+      "r9Ref": "3082d7dc302ebe4ee54d702dcef51a95f32b17ec",
+      "r9Reports": [
+        "docs/seo/OTI-FILA-ZERO-F5-R9-CAPAS.json",
+        "docs/seo/OTI-FILA-ZERO-F5-R9-CANDIDATOS.json",
+        "docs/seo/OTI-FILA-ZERO-F5-R9-20261205.md"
+      ]
     }
   },
   "counts": {
-    "qualificado-aprovado": 40,
+    "qualificado-aprovado": 42,
     "util-noindex": 11,
     "decisao-comercial": 5,
-    "recuperavel": 2,
+    "recuperavel": 0,
     "candidato-consolidacao": 2,
     "legado-incompativel": 4
   },
@@ -46,25 +52,25 @@
     "originalStatic": 189,
     "originalApprovedStatic": 125,
     "originalNoindex": 64,
-    "approvedNew": 40,
-    "finalStaticApproved": 165,
+    "approvedNew": 42,
+    "finalStaticApproved": 167,
     "finalProgrammaticApproved": 3,
-    "finalTotalApproved": 168,
-    "finalStaticNoindex": 24,
-    "curatedPathsExpected": 469,
-    "registrySlugs": 168,
-    "buildSlugs": 168,
-    "sitemapArticleSlugs": 168,
-    "sitemapWithHub": 169,
+    "finalTotalApproved": 170,
+    "finalStaticNoindex": 22,
+    "curatedPathsExpected": 471,
+    "registrySlugs": 170,
+    "buildSlugs": 170,
+    "sitemapArticleSlugs": 170,
+    "sitemapWithHub": 171,
     "parity": true,
     "noindexInSitemap": [],
     "similarityMax": 0.3258003766478343,
     "minGateWords": 800,
     "registryUnique": true,
     "sourceKeysUnique": true,
-    "scope": "Validação estática dos blobs e registros; SSR e CI integral não executados na candidata combinada.",
-    "curatedApprovedExpected": 465,
-    "approvedNewR9": 0,
+    "scope": "Qualificação focal das duas imagens, fontes, conteúdo, owners e espelhos no HEAD de referência; CI no SHA efetivo é autoridade para SSR e gates.",
+    "curatedApprovedExpected": 467,
+    "approvedNewR9": 2,
     "approvedR8Preserved": 40,
     "eligibleProjectionIfBothQualify": 170,
     "staticNoindexProjectionIfBothQualify": 22
@@ -100,12 +106,12 @@
   "targetValidation": [
     {
       "slug": "como-economizar-bateria-celular",
-      "origin": "F5 R8",
-      "f5Head": "8cfdc56178ff7ee061f7079da366dc33364f1a36",
+      "origin": "F5 R8 + R9",
+      "f5Head": "3082d7dc302ebe4ee54d702dcef51a95f32b17ec",
       "wordCountUseful": 743,
-      "gateWords": 797,
+      "gateWords": 840,
       "nearestStatic": "notebook-superaquecendo-o-que-fazer",
-      "similarity": 0.1588502269288956,
+      "similarity": 0.16124260355029585,
       "faq": 3,
       "sourceCount": 2,
       "inboundConfirmed": {
@@ -116,17 +122,25 @@
       },
       "ownerProposed": "mobile-bateria-consumo-diagnostico",
       "intentBoundary": "Diagnóstico de autonomia e consumo de bateria no Android/iPhone, ajustes reversíveis e separação de defeito físico; não repete otimização de desempenho, backup ou instalação de aplicativos.",
-      "cover": "pending-f5",
-      "decision": "noindex: ausência de fotografia licenciada dedicada e versionada"
+      "cover": {
+        "src": "/blog/como-economizar-bateria-celular.jpg",
+        "blobSha": "af645a9cf93bb29df24ecdb3f7fabd32dd07b662",
+        "license": "Licença Pexels",
+        "author": "Eleonora Vokueva",
+        "sourceUrl": "https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/",
+        "variantCount": 6,
+        "allGitBlobsMatch": true
+      },
+      "decision": "Aprovado na candidata após validação focal; publicação e homologação externa não autorizadas."
     },
     {
       "slug": "como-instalar-aplicativos-celular-com-seguranca",
-      "origin": "F5 R8",
-      "f5Head": "8cfdc56178ff7ee061f7079da366dc33364f1a36",
+      "origin": "F5 R8 + R9",
+      "f5Head": "3082d7dc302ebe4ee54d702dcef51a95f32b17ec",
       "wordCountUseful": 760,
-      "gateWords": 827,
+      "gateWords": 881,
       "nearestStatic": "phishing-como-identificar-golpes",
-      "similarity": 0.17124394184168013,
+      "similarity": 0.17142857142857143,
       "faq": 3,
       "sourceCount": 6,
       "inboundConfirmed": {
@@ -137,8 +151,16 @@
       },
       "ownerProposed": "mobile-aplicativos-procedencia-permissoes",
       "intentBoundary": "Instalação segura de aplicativos em Android/iPhone, procedência, loja, permissões e sinais de fraude; não equivale a diagnóstico de malware já instalado, backup, recuperação de conta ou supervisão parental.",
-      "cover": "pending-f5",
-      "decision": "noindex: ausência de fotografia licenciada dedicada e versionada"
+      "cover": {
+        "src": "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+        "blobSha": "ebe0b8691a588101f91c214f05de2ddee194d2c4",
+        "license": "Licença Pexels",
+        "author": "Andrey Matveev",
+        "sourceUrl": "https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/",
+        "variantCount": 6,
+        "allGitBlobsMatch": true
+      },
+      "decision": "Aprovado na candidata após validação focal; publicação e homologação externa não autorizadas."
     }
   ],
   "gate3O": {
@@ -147,7 +169,7 @@
     "limit78Commit": "4946ae240553413fc9bb7c3b0138f053c0527ec0",
     "limit": 78,
     "baseline": 128,
-    "candidate": 168,
+    "candidate": 170,
     "changed": false,
     "decision": "Propor substituir teto cumulativo legado por validação do escopo de 2 artigos da onda histórica e um teto declarativo versionado por onda; não executar sem autorização do proprietário."
   },
@@ -439,11 +461,20 @@
     },
     {
       "slug": "como-economizar-bateria-celular",
-      "status": "recuperavel",
-      "indexability": "noindex",
-      "origin": "F5 R8",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F5 R8 + R9",
       "words": 743,
-      "reason": "Conteúdo aprofundado e entrada real; falta fotografia móvel real licenciada específica no acervo confirmado. Não promover. R9: última evidência ausente; não promover antes da entrega F5 (licença, autoria, URL original, blob e dimensões/variantes)."
+      "reason": "Diagnóstico de autonomia e consumo de bateria no Android/iPhone, ajustes reversíveis e separação de defeito físico; não repete otimização de desempenho, backup ou instalação de aplicativos. Fotografia dedicada licenciada e seis variantes confirmadas pelo SHA Git; aprovação editorial final.",
+      "gateWords": 840,
+      "ownerId": "mobile-bateria-consumo-diagnostico",
+      "sourceCount": 2,
+      "cover": "/blog/como-economizar-bateria-celular.jpg",
+      "coverBlob": "af645a9cf93bb29df24ecdb3f7fabd32dd07b662",
+      "license": "Licença Pexels",
+      "similarityMax": 0.16124260355029585,
+      "nearest": "notebook-superaquecendo-o-que-fazer",
+      "dependency": "Somente checks do SHA integrado; sem publicação."
     },
     {
       "slug": "como-escolher-melhor-kit-cameras-seguranca",
@@ -647,11 +678,20 @@
     },
     {
       "slug": "como-instalar-aplicativos-celular-com-seguranca",
-      "status": "recuperavel",
-      "indexability": "noindex",
-      "origin": "F5 R8",
+      "status": "qualificado-aprovado",
+      "indexability": "approved-candidate",
+      "origin": "F5 R8 + R9",
       "words": 760,
-      "reason": "Conteúdo aprofundado e entrada real; falta fotografia móvel real licenciada específica no acervo confirmado. Não promover. R9: última evidência ausente; não promover antes da entrega F5 (licença, autoria, URL original, blob e dimensões/variantes)."
+      "reason": "Instalação segura de aplicativos em Android/iPhone, procedência, loja, permissões e sinais de fraude; não equivale a diagnóstico de malware já instalado, backup, recuperação de conta ou supervisão parental. Fotografia dedicada licenciada e seis variantes confirmadas pelo SHA Git; aprovação editorial final.",
+      "gateWords": 881,
+      "ownerId": "mobile-aplicativos-procedencia-permissoes",
+      "sourceCount": 6,
+      "cover": "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+      "coverBlob": "ebe0b8691a588101f91c214f05de2ddee194d2c4",
+      "license": "Licença Pexels",
+      "similarityMax": 0.17142857142857143,
+      "nearest": "phishing-como-identificar-golpes",
+      "dependency": "Somente checks do SHA integrado; sem publicação."
     },
     {
       "slug": "como-montar-rack-de-rede",
@@ -1493,6 +1533,12 @@
       "bdad33f55c736aea1998f2c87dc7e266fdeb3a21",
       "f13854fe46a4eb210d5b505e85aa9d780e59ad6e"
     ],
-    "instruction": "O HEAD de integração F1 deve combinar o conteúdo F2/F3/F5, assets e central F4; executar gates no SHA combinado. Sem release nem indexação externa."
+    "instruction": "O HEAD de integração F1 deve combinar o conteúdo F2/F3/F5, assets e central F4; executar gates no SHA combinado. Sem release nem indexação externa.",
+    "finalQualification": {
+      "base": "8bee0030bfa57d3c6a140a224e89c3ff1e097a92",
+      "focalEvidence": "47555000055 (74 testes, inclusive conteúdo e 12 variantes F5); conferência de blobs e critérios no HEAD; CI subsequente deve confirmar paridade 170 e SSR.",
+      "retained22": true,
+      "changedCriteria": false
+    }
   }
 }

@@ -1,10 +1,19 @@
 # O Técnico de Informática — status de execução
 
-**Atualizado:** 30/11/2026  
+**Atualizado:** 06/12/2026  
 **Repositório:** `hrq16000/otecnicodeinformatica_2026`  
 **Branch oficial:** `main`  
-**HEAD consultado:** `067e4cc55ff5fc5d527a4391bbe6a94c994d0cc6`
+**HEADs de referência R11:** candidata `17accf4f82bec2eff664986a97d437b32cff0f89` · main `29531fa7139449363c78d816612e47e4450ddc82`.
 
+
+## 06/12/2026 — OTI-FILA-ZERO-F1-R11 (integração definitiva)
+
+**Decisão vinculante do proprietário, substitui orientações antigas de acesso externo ao banco:** OTI está no Lovable Cloud e o backend é gerenciado internamente pela plataforma. Não existe Supabase dedicado administrável pelo proprietário. Não solicitar tokens, credenciais ou acesso ao banco, não contratar infraestrutura externa. Engenharia exclusivamente pelo GitHub; a main pode receber a candidata após os gates aplicáveis. WhatsApp oficial confirmado: `5541997452053` (variável canônica, sem literal em componentes).
+
+- **Baseline:** integradora #658 `17accf4f82bec2eff664986a97d437b32cff0f89`, main observada `29531fa7139449363c78d816612e47e4450ddc82`; ancestral comum `72af5fbbfb0288cc62b33ba3b989388ce6252247`. Preservar 150 commits da integradora e cinco posteriores da main (contato, compilação e custos/margem de OS). R10 aprovou 7/8 workflows, 1.761 unitários, 57 integrações + 2 skips, Node 23, 212 funcionais + 10 skips, 36 visuais, SSR/Windows/TypeScript/Lighthouse/SEO 471/471, 170 elegíveis e 22 estáticos noindex. O recurring falhou na prova autenticada não disponível; não confundir essa falta de evidência com aprovação da segurança remota.
+- A prova de ambiente gerenciado não deve virar exigência de acesso externo ou motivo de ciclos indefinidos. Preservar controles reais de segurança no CI, sem acesso administrativo ao ambiente de produção, e registrar separadamente a evidência que o repositório pode efetivamente produzir e as limitações da homologação do serviço gerenciado.
+- Conciliação F1 pelos SHAs das contribuições R11, uma bateria oficial após integração. Não reabrir auditorias anteriores nem executar migrations. Entregar SHA oficial à F5 somente após merge verificado; confirmação de versão pública continua separada.
+- Entradas históricas que exigiam administração externa, sessões manuais, ambiente dedicado ou credenciais não são instruções atuais; são registro de evidências das rodadas anteriores e foram substituídas por esta seção e AGENTS.md.
 
 ## 05/12/2026 — OTI FILA ZERO / F1 R4 (candidata isolada)
 
@@ -394,6 +403,11 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 - Hero: imagem de manutenção de notebook, 1280×720 (61 KB) e 640×360 (22 KB), seleção por media query e preload correspondente para evitar baixar o desktop em telas móveis com DPR alto. Imagens dos cards com 768×432, lazy loading e baixa prioridade; nenhum novo script ou dependência. Mantidos preços, triagem, localização, motores, LPs e rotas.
 - Validação local: verify 37/37, build SSR OK, deploy:check 38/38. Revisão visual do build em 390, 768 e 1440 px, sem overflow horizontal. Gate Lighthouse oficial precisa ser reexecutado sobre o novo HEAD; publicação somente após aprovação e confirmação do manifesto público.
 
+## WhatsApp oficial — confirmação de 06/12/2026
+
+- Base local: `271abef4`. Proprietário confirmou explicitamente a substituição do WhatsApp oficial; a variável canônica já contém o contato confirmado. Escopo restrito à coerência dos gates, auditoria de migração e exemplo local; nenhum funil, preço, layout ou dado comercial alterado.
+- Validado: 10 testes focais passaram; gates de isolamento e contato canônico aprovados. Home da prévia respondeu HTTP 200, links WhatsApp apontaram ao contato confirmado e CTA abriu o modal de triagem sem erros de navegador. Navegação marcada com UTMs QA, sem envio real. Compilação automática OK; publicação desta alteração não realizada nesta confirmação.
+
 ## Desbloqueio da publicação #643 — 04/12/2026 (BRT)
 
 - CI oficial do HEAD `4f2763c1a42a93c29d8741b8a1f90bb93dee4c32`: Home mobile LCP mediano 3611,374 ms (limite 3500 ms; job 144848454567). Relatório mostra 194,474 ms de atraso de renderização do elemento LCP. Demais verificações funcionais, visuais, SSR e segurança aprovadas. A atualização editorial de `main` (`381ee313c84e1eaa06926ad6ad64bc93bfa3a5db`) foi conciliada sem conflito de conteúdo.
@@ -533,3 +547,22 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 
 - F3 `e6416051eb905cc7b859369e2f42423b7cb9d3dd`: checker de intenção usa a precedência real dos módulos estáticos e links literais Link/to e a/href; 5/5 regressões focais na frente. Na árvore consolidada F1 o parser revelou 43 pontes efetivamente ausentes em 18 artigos suplementares (F2 já recuperou quatro das 47 ocorrências iniciais). Todos os 43 destinos foram recuperados em parágrafos contextuais, fora de FAQs/referências, sem remover declarações do mapa nem alterar critérios. Conciliação estática reproduz a lógica do checker: 76 URLs, 76 pares únicos, zero falhas; execução oficial ainda necessária.
 - F5 `a8258ea910988b4023b95d1c32fc051b1fb48e6b`: duas fotografias Pexels licenciadas com 12 variantes e evidência de origem, hash, alt e crédito. Apenas duas inserções por artigo conforme handoff. Os três JSON históricos R8, inicialmente alinhados na integração à fonte Grok, retornaram aos blobs originais a fim de preservar a prova nova de integridade; a fonte oficial continua no corpo e no registro F4, com resolução exata documentada no teste R8, sem aceitar fonte não aprovada ou desativar as asserções. Dois candidatos mantêm noindex até a decisão F4. Não alegar 170 antes da aprovação real.
+
+
+Prova focal [47555000055](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47555000055): formatador do lockfile (7 MJS, hashes de saída conferidos), Node checker 5/5, checker de intenção 76/76 sem falhas e Vitest F5 R8/R9 74/74. A correção responde ao Quality CI do SHA intermediário, não reduz critérios. O workflow de prova não integra a candidata. A bateria seguinte é necessária por mudanças materiais (conteúdo, parser, fotos e testes), sem rerun artificial.
+
+
+Handoff F5 definitivo `3082d7dc302ebe4ee54d702dcef51a95f32b17ec` (PR de transporte #674): documentação e evidência de compatibilidade incorporadas; a alternativa de teste que admite a substituição histórica não foi necessária, pois o candidato restaura os blobs originais e exige os hashes exatos. [CI intermediário 47554465500](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47554465500) no SHA remoto `8374818633d5ca5f72981ee8f92a2852d5559726`: 1735 unit/scripts, 57 integração + 2 skips, 23 Node, TypeScript e build aprovados; 168/168 registro/espelho/corpo renderizável, 0 promoção fora da política (33 violações F4 isolada eliminadas), 469 curadas/465 aprovadas, seis ocorrências LP4–LP7. Sem reproduzir auditoria sintética, segurança falha no ambiente Supabase ausente (VITE_SUPABASE_URL_MISSING); SSR local, Windows e performance serviços verdes. Quality detectou formatação já corrigida por prova focal. A candidata alterada ainda requer CI própria.
+
+
+Quality CI 47555435618 do SHA `b6346853453093e273e61ac90e3fbe2ba1055e56`: único achado JavaScript `no-regex-spaces` em checker novo. Quantificador literal `{2}` equivale aos dois espaços; prova focal [47555589909](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47555589909) aprovada pelo mesmo ESLint/regras do Quality, Prettier, Node 5/5 e checker 76 URLs. Nenhum gate modificado; workflow de prova não está na candidata.
+
+
+### Encerramento editorial focal — 05/12/2026
+
+Por autorização expressa, qualificados somente `como-economizar-bateria-celular` e `como-instalar-aplicativos-celular-com-seguranca` após evidência F5 R9 (12/12 variantes, licença Pexels e créditos confirmados por blob, fontes 2/6, FAQ 3/3 por artigo, links de entrada efetivos, profundidade >700 e similaridade <0,60). Registro, espelhos, hub, Atlas, mapa de intenção e sitemap conciliados; **170 elegíveis (167 estáticos + 3 programáticos), 22 estáticos noindex (11 úteis, 5 decisão comercial, 4 legados incompatíveis, 2 candidatos a consolidação), 171 entradas no sitemap com /blog**. 40 aprovações R8 preservadas, +2 R9; zero recuperáveis pendentes. [Matriz editorial F4](seo/OTI-FILA-ZERO-F4-R9-20261205.md). Matriz histórica 45/51 PRs e 30/39 issues, sem fechar #49 por equivalência integral (retenções justificadas, não defeitos). Teto 3O e LPs congeladas intactos; sem homologação remota Supabase ou publicação. CI do SHA efetivo é autoridade.
+
+
+### R10 F4 — atualização autorizada da política por onda (05/12/2026)
+
+Base `10204f953b25b6dcb97ad27e3e169e6ecea3704c` (#658). Teto histórico 78 até 11G e escopo 3O de dois artigos preservados; 170 elegíveis únicos em 57 coortes individualmente autorizadas (12 revisões não somam URLs). 22 estáticos noindex, sitemap e LPs congeladas intactos. Gate 3O, gate de governança e testes focais versionados. [Handoff R10](seo/OTI-FILA-ZERO-F4-R10-20261205.md). Segurança: checkpoint `dc7836ff6e681851078627b24d648a122f32e364` recuperável isoladamente; acesso ao catálogo correto negado, sem prova real de roles ou aplicação de migrations; F1/F3 devem validar antes de qualquer publicação. Sem merge/deploy independente.

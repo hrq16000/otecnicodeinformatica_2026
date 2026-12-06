@@ -130,6 +130,7 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       },
     ],
     artigos: [
+      "como-economizar-bateria-celular",
       "como-criar-conta-usuario-windows-criancas",
       "distribuicoes-linux-qual-melhor-para-voce",
       "linux-vs-windows-diferencas-qual-escolher",
@@ -391,6 +392,7 @@ export const ATLAS_TEMAS: AtlasTema[] = [
       },
     ],
     artigos: [
+      "como-instalar-aplicativos-celular-com-seguranca",
       "como-fazer-pentest-basico-rede",
       "melhores-antivirus-2026-comparativo",
       "como-detectar-invasao-rede",
