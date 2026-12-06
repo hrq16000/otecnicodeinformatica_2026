@@ -120,11 +120,11 @@ for (const file of files) {
     const usedAsJsx = new RegExp(`<${sym}[\\s/>]`).test(code);
     // Chamada livre exige import; Route.useParams() e namespaces são métodos.
     const calls = code.matchAll(new RegExp(`\\b${sym}\\s*\\(`, "g"));
-    const usedAsCall = [...calls].some(
-      ({ index }) =>
-        code[index - 1] !== "$" &&
-        !code.slice(0, index).trimEnd().endsWith("."),
-    );
+    const usedAsCall = [...calls].some(({ index }) => {
+      const prefix = code.slice(0, index).trimEnd();
+      const memberAccess = prefix.endsWith(".") && !prefix.endsWith("...");
+      return code[index - 1] !== "$" && !memberAccess;
+    });
     if (usedAsJsx || usedAsCall) {
       errors.push(`${rel}: usa "${sym}" sem importar de react-router-dom`);
     }
