@@ -4,6 +4,10 @@
 // configurada, o remix fica "fail-closed" (sem domínio, sem indexação).
 
 import { readFileSync, existsSync } from "node:fs";
+import {
+  approvedWhatsAppNumber,
+  OWNER_APPROVED_WHATSAPP_NUMBER,
+} from "../../config/contact-policy.mjs";
 
 // Fonte única: process.env + .env do projeto (node não carrega .env sozinho,
 // diferente do bun/vite — sem isso os gates e o prerender divergiam).
@@ -29,25 +33,38 @@ export const BASE_URL = SITE_CONFIGURED ? `https://${SITE_DOMAIN}` : "";
 
 /** Indexação só é liberada com domínio próprio E flag explícita. */
 export const INDEXING_ENABLED =
-  SITE_CONFIGURED && clean(env.VITE_SITE_INDEXING_ENABLED).toLowerCase() === "true";
+  SITE_CONFIGURED &&
+  clean(env.VITE_SITE_INDEXING_ENABLED).toLowerCase() === "true";
 
-export const BRAND_NAME = clean(env.VITE_BRAND_NAME) || "O Técnico de Informática";
+export const BRAND_NAME =
+  clean(env.VITE_BRAND_NAME) || "O Técnico de Informática";
 
 /** WhatsApp da nova operação. Vazio = funil não pode apontar para lugar nenhum. */
-const wa = clean(env.VITE_WHATSAPP_NUMBER);
-export const WHATSAPP_NUMBER = /^\d{12,15}$/.test(wa) ? wa : "";
+export const RETIRED_WHATSAPP_NUMBER = "5541997086380";
+export const WHATSAPP_NUMBER = approvedWhatsAppNumber(env.VITE_WHATSAPP_NUMBER);
 export const WHATSAPP_CONFIGURED = Boolean(WHATSAPP_NUMBER);
 
 /** Horários de atendimento (mesmo formato de src/lib/config/contact.ts). */
-const DAY_NAMES = { Mo: "Monday", Tu: "Tuesday", We: "Wednesday", Th: "Thursday", Fr: "Friday", Sa: "Saturday", Su: "Sunday" };
+const DAY_NAMES = {
+  Mo: "Monday",
+  Tu: "Tuesday",
+  We: "Wednesday",
+  Th: "Thursday",
+  Fr: "Friday",
+  Sa: "Saturday",
+  Su: "Sunday",
+};
 const DAY_ORDER = Object.keys(DAY_NAMES);
 // Fail-closed comercial: sem VITE_BUSINESS_HOURS confirmada não há horário.
 export const DEFAULT_BUSINESS_HOURS = "";
-export const BUSINESS_HOURS_SPEC = clean(env.VITE_BUSINESS_HOURS) || DEFAULT_BUSINESS_HOURS;
+export const BUSINESS_HOURS_SPEC =
+  clean(env.VITE_BUSINESS_HOURS) || DEFAULT_BUSINESS_HOURS;
 export function parseBusinessHours(spec) {
   const out = [];
   for (const part of String(spec).split(";")) {
-    const m = part.trim().match(/^([A-Za-z,\-]+)\s+(\d{2}:\d{2})-(\d{2}:\d{2})$/);
+    const m = part
+      .trim()
+      .match(/^([A-Za-z,\-]+)\s+(\d{2}:\d{2})-(\d{2}:\d{2})$/);
     if (!m) continue;
     const days = [];
     for (const token of m[1].split(",")) {
@@ -59,7 +76,13 @@ export function parseBusinessHours(spec) {
         for (let i = from; i <= to; i += 1) days.push(DAY_NAMES[DAY_ORDER[i]]);
       } else if (DAY_NAMES[token]) days.push(DAY_NAMES[token]);
     }
-    if (days.length) out.push({ "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: m[2], closes: m[3] });
+    if (days.length)
+      out.push({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: days,
+        opens: m[2],
+        closes: m[3],
+      });
   }
   return out;
 }
@@ -68,7 +91,9 @@ export const OPENING_HOURS = parseBusinessHours(BUSINESS_HOURS_SPEC);
 /** GA4 / Google Ads da nova operação (vazio = telemetria externa desligada). */
 export const GA4_ID = clean(env.VITE_GA4_ID);
 export const GOOGLE_ADS_ID = clean(env.VITE_GOOGLE_ADS_ID);
-export const GOOGLE_ADS_CONVERSION_LABEL = clean(env.VITE_GOOGLE_ADS_CONVERSION_LABEL);
+export const GOOGLE_ADS_CONVERSION_LABEL = clean(
+  env.VITE_GOOGLE_ADS_CONVERSION_LABEL,
+);
 
 /** Publisher AdSense da operação atual (vazio = anúncios desligados). */
 export const ADSENSE_PUBLISHER_ID = clean(env.ADSENSE_PUBLISHER_ID);
@@ -79,14 +104,15 @@ export const LEGACY_TOKENS = [
   "tecnicocuritiba.com.br",
   "precisodeumtecnico.com",
   "mestredosservicos.com.br",
-  // Contatos históricos: o contato explicitamente configurado pela operação
-  // é excluído do bloqueio, mas continua sujeito a check:canonical-contact.
-  "5541997452053",
+  // Apenas o contato explicitamente aprovado deixa de ser identificador herdado.
+  // Domínios, analytics e identificadores de outros projetos continuam bloqueados.
+  ...(WHATSAPP_NUMBER === OWNER_APPROVED_WHATSAPP_NUMBER
+    ? []
+    : [OWNER_APPROVED_WHATSAPP_NUMBER]),
   "G-B9VPHCZC10",
   "AW-17892118207",
   "hisepaayuwxjrnumbqeq",
-].filter((token) => token !== WHATSAPP_NUMBER);
-
+];
 
 export function requireSite(scriptName) {
   if (!SITE_CONFIGURED) {

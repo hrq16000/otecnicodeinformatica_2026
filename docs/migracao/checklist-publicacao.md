@@ -7,7 +7,7 @@ evidência (arquivo de relatório) antes de publicar `published: true`.
 
 - [ ] Controle da hospedagem/edge do domínio antigo confirmado (quem aplica as 612 regras).
 - [ ] Acesso ao Search Console das duas propriedades (para "Alteração de endereço").
-- [ ] Número oficial de WhatsApp confirmado: `5541997086380` (legado `[LEGACY_CONTACT_REMOVED]` deve sumir).
+- [ ] Número oficial de WhatsApp confirmado: `5541997452053` (contato anterior substituído e proibido em destinos ativos).
 
 ## 1. Build e SEO estático
 
@@ -46,7 +46,7 @@ robots, `og:image` e todas as tags `twitter:*`, com detecção de duplicidade.
 
 | # | Verificação | Comando | Artefato |
 | --- | --- | --- | --- |
-| 4.1 | Número oficial e ausência do legado nas 10 URLs mantidas + domínio novo | `npm run check:nap -- --confirm=5541997086380` | `reports/nap-whatsapp.json` |
+| 4.1 | Número oficial e ausência do legado nas 10 URLs mantidas + domínio novo | `npm run check:nap -- --confirm=5541997452053` | `reports/nap-whatsapp.json` |
 
 O verificador captura o número em: links `wa.me`/`api.whatsapp.com`,
 `telephone`/`sameAs` de JSON-LD, links `tel:`, atributos e assets
@@ -61,7 +61,7 @@ formatação. Qualquer ocorrência do legado **falha** o gate.
 | 5.2 | Cobertura total das 612 regras (cadeia, hops, status final, canonical/robots) | `npm run check:redirects:all` | `reports/redirect-gate.json` |
 | 5.3 | Coverage 100% e 0 falhas | leitura do cabeçalho do relatório | — |
 | 5.4 | 41 URLs críticas em produção (status inicial/final, Location, saltos, canonical, robots, título, nº legado) | `npm run check:redirects:critical -- --enforce` | `reports/critical-redirects.md` |
-| 5.5 | Auditoria das 10 URLs mantidas (nº legado em HTML/JSON-LD/wa.me/tel:/assets) | `npm run audit:kept-urls -- --confirm=5541997086380` | `reports/kept-urls-audit.md` |
+| 5.5 | Auditoria das 10 URLs mantidas (nº legado em HTML/JSON-LD/wa.me/tel:/assets) | `npm run audit:kept-urls -- --confirm` | `reports/kept-urls-audit.md` |
 
 ## 5B. Exportação e publicação na camada de edge
 

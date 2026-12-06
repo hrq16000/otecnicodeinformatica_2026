@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { EXPECTED_WHATSAPP_NUMBER } from "./site-env";
 
 /**
  * GATE E2E — âncoras de triagem, restauração após reload e mensagem final.
@@ -213,7 +214,8 @@ test.describe("Triagem — deep link, restauração e mensagem", () => {
     await preencherTriagem(page, "Batel");
 
     const url = await avancarAteWhatsApp(page);
-    expect(url).toContain("wa.me");
+    expect(new URL(url).hostname).toBe("wa.me");
+    expect(new URL(url).pathname).toBe(`/${EXPECTED_WHATSAPP_NUMBER}`);
     const texto = textoDoLink(url);
     expect(texto).toMatch(/Equipamento/i);
     expect(texto).toMatch(/Notebook/i);
@@ -231,7 +233,8 @@ test.describe("Triagem — deep link, restauração e mensagem", () => {
     await preencherTriagem(page, "Cajuru");
 
     const url = await avancarAteWhatsApp(page);
-    expect(url).toContain("wa.me");
+    expect(new URL(url).hostname).toBe("wa.me");
+    expect(new URL(url).pathname).toBe(`/${EXPECTED_WHATSAPP_NUMBER}`);
     const texto = textoDoLink(url);
     expect(texto).toMatch(/Cajuru/i);
     expect(texto).toMatch(/Notebook/i);

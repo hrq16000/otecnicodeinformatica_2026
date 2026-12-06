@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { EXPECTED_WHATSAPP_NUMBER } from "./site-env";
 
 const HOME = "/";
 const UTM_QS = "?utm_source=ci&utm_medium=cpc&utm_campaign=triage_v5_e2e&gclid=CI_GCLID_777";
@@ -509,8 +510,12 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test("rota de fallback /funil-indisponivel carrega e mostra CTA WhatsApp", async ({ page }) => {
     await page.goto("/funil-indisponivel");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const wa = page.locator('a[href*="wa.me/5541997086380"][data-funnel-skip="1"]');
+    const wa = page.locator('a[data-funnel-skip="1"][href*="wa.me/"]');
     await expect(wa).toBeVisible();
+    const href = new URL((await wa.getAttribute("href"))!);
+    expect(href.hostname).toBe("wa.me");
+    expect(href.pathname).toBe(`/${EXPECTED_WHATSAPP_NUMBER}`);
+    expect(href.searchParams.get("text")).toMatch(/problema técnico no formulário/i);
   });
 });
 

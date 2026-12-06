@@ -12,7 +12,7 @@
 
 - **Baseline:** integradora #658 `17accf4f82bec2eff664986a97d437b32cff0f89`, main observada `29531fa7139449363c78d816612e47e4450ddc82`; ancestral comum `72af5fbbfb0288cc62b33ba3b989388ce6252247`. Preservar 150 commits da integradora e cinco posteriores da main (contato, compilação e custos/margem de OS). R10 aprovou 7/8 workflows, 1.761 unitários, 57 integrações + 2 skips, Node 23, 212 funcionais + 10 skips, 36 visuais, SSR/Windows/TypeScript/Lighthouse/SEO 471/471, 170 elegíveis e 22 estáticos noindex. O recurring falhou na prova autenticada não disponível; não confundir essa falta de evidência com aprovação da segurança remota.
 - A prova de ambiente gerenciado não deve virar exigência de acesso externo ou motivo de ciclos indefinidos. Preservar controles reais de segurança no CI, sem acesso administrativo ao ambiente de produção, e registrar separadamente a evidência que o repositório pode efetivamente produzir e as limitações da homologação do serviço gerenciado.
-- Conciliação F1 pelos SHAs das contribuições R11, uma bateria oficial após integração. Não reabrir auditorias anteriores nem executar migrations. Entregar SHA oficial à F5 somente após merge verificado; confirmação de versão pública continua separada.
+- Contribuições conciliadas: #677 `d28853a01eed28b621c92e424f396f05a2a47fa4` · #678 `357ae3c9472b61f391761dbdd9fb9f43a99e72e4` · #679 `005f1628e40662dfcfcedc34175f39487cc53e7e` · #680 `50f41358590da815d7f0f9a79d9a8ebf6cdcafcd`. F2: origem canônica do backend gerenciado e validação fail-closed; F3: prova efetiva SQL/REST e privilégios em PostgreSQL/PostgREST descartáveis, com análise estática e dependências preservadas, sem alegar catálogo de produção; F4: lock npm/Bun e custos/margem de OS adaptados ao transporte autenticado servidor, CAS e recibo idempotente; F5: contato oficial, gates e consumidores. Uma bateria oficial após integração. Não reabrir auditorias anteriores nem executar migrations. Entregar SHA oficial à F5 somente após merge verificado; confirmação de versão pública continua separada.
 - Entradas históricas que exigiam administração externa, sessões manuais, ambiente dedicado ou credenciais não são instruções atuais; são registro de evidências das rodadas anteriores e foram substituídas por esta seção e AGENTS.md.
 
 ## 05/12/2026 — OTI FILA ZERO / F1 R4 (candidata isolada)
@@ -566,3 +566,14 @@ Por autorização expressa, qualificados somente `como-economizar-bateria-celula
 ### R10 F4 — atualização autorizada da política por onda (05/12/2026)
 
 Base `10204f953b25b6dcb97ad27e3e169e6ecea3704c` (#658). Teto histórico 78 até 11G e escopo 3O de dois artigos preservados; 170 elegíveis únicos em 57 coortes individualmente autorizadas (12 revisões não somam URLs). 22 estáticos noindex, sitemap e LPs congeladas intactos. Gate 3O, gate de governança e testes focais versionados. [Handoff R10](seo/OTI-FILA-ZERO-F4-R10-20261205.md). Segurança: checkpoint `dc7836ff6e681851078627b24d648a122f32e364` recuperável isoladamente; acesso ao catálogo correto negado, sem prova real de roles ou aplicação de migrations; F1/F3 devem validar antes de qualquer publicação. Sem merge/deploy independente.
+
+
+
+### OTI Fila Zero — F4 R11: recuperação de dependências e compatibilidade financeira (05/12/2026)
+
+Base main `29531fa7139449363c78d816612e47e4450ddc82`; branch `fix/fila-zero-r11-build-lockfiles`. Recuperadas 90 resoluções omitidas do npm lock, preservando manifesto, Bun, funcionalidades financeiras e versões existentes; fallback restrito na leitura de OS, operação antiga independente das novas colunas. Testes focais e handoff de conciliação com o painel server-side vencedor em [OTI-FILA-ZERO-F4-R11-20261206](OTI-FILA-ZERO-F4-R11-20261206.md). Aguardando checks do SHA versionado; sem execução de SQL, acesso ao banco, merge ou publicação independente.
+
+
+### R11 F5 — contato oficial (06/12/2026)
+
+Decisão `29531fa7139449363c78d816612e47e4450ddc82`: WhatsApp oficial `5541997452053`, anterior revogado. Branch `fix/fila-zero-r11-contact-release` sobre `17accf4f82bec2eff664986a97d437b32cff0f89`. Configuração, gates, E2E, fallback e consumidores compatibilizados; sem alteração do motor, LPs ou backend. [Handoff de contato e publicação](OTI-FILA-ZERO-F5-R11-CONTACT-20261206.md). O SHA efetivo integrado e os workflows oficiais são condições do GO; nenhuma publicação nesta branch.

@@ -75,8 +75,6 @@ jobs:
 
       - name: Build (SSR + sitemaps)
         run: npm run build
-        env:
-          VITE_WHATSAPP_NUMBER: ${{ secrets.VITE_WHATSAPP_NUMBER }}
 
       - name: Auditoria de metadados
         run: npm run audit:seo

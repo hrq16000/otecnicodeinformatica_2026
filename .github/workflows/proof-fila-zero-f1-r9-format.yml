@@ -1,29 +1,31 @@
-name: F1 R11 focal lock reconciliation
+name: F1 R11 focal merge proof
 on:
   push:
     branches: [proof/fila-zero-f1-r9-format-20261205]
 permissions:
   contents: read
 jobs:
-  npm-lock:
+  focal:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - name: Generate synchronized npm lock without changing package manifest
+      - name: Lock and changed-source formatting
         run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          git diff --exit-code -- package.json
-          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package-lock.json","utf8")); for(const k of ["drizzle-kit","drizzle-orm","postgres"]) console.log(k,p.packages["node_modules/"+k]?.version)'
-          npm ci --ignore-scripts --no-audit --no-fund
-          git hash-object package-lock.json
-          echo BEGIN_NPM_LOCK_PATCH
-          git diff --no-ext-diff -- package-lock.json
-          echo END_NPM_LOCK_PATCH
-      - uses: actions/upload-artifact@v4
-        with:
-          name: package-lock-r11
-          path: package-lock.json
+          npm ci --no-audit --no-fund
+          npx prettier --write scripts/__tests__/lockfile-parity-r11.test.mjs config/public-backend.mjs scripts/lib/security-public-data.mjs scripts/lib/security-public-data.test.mjs config/contact-policy.mjs scripts/__tests__/brand-isolation.test.mjs scripts/audit-kept-urls.mjs scripts/check-brand-isolation.mjs scripts/check-canonical-contact.mjs scripts/check-live-production.mjs scripts/lib/migration-critical.mjs scripts/lib/site-env.mjs tests/security/r11-os-token.test.mjs tests/security/run-isolated.mjs
+          echo BEGIN_FORMAT_PATCH
+          git diff --no-ext-diff -- scripts/__tests__/lockfile-parity-r11.test.mjs config/public-backend.mjs scripts/lib/security-public-data.mjs scripts/lib/security-public-data.test.mjs config/contact-policy.mjs scripts/__tests__/brand-isolation.test.mjs scripts/audit-kept-urls.mjs scripts/check-brand-isolation.mjs scripts/check-canonical-contact.mjs scripts/check-live-production.mjs scripts/lib/migration-critical.mjs scripts/lib/site-env.mjs tests/security/r11-os-token.test.mjs tests/security/run-isolated.mjs
+          echo END_FORMAT_PATCH
+          git hash-object scripts/__tests__/lockfile-parity-r11.test.mjs config/public-backend.mjs scripts/lib/security-public-data.mjs scripts/lib/security-public-data.test.mjs config/contact-policy.mjs scripts/__tests__/brand-isolation.test.mjs scripts/audit-kept-urls.mjs scripts/check-brand-isolation.mjs scripts/check-canonical-contact.mjs scripts/check-live-production.mjs scripts/lib/migration-critical.mjs scripts/lib/site-env.mjs tests/security/r11-os-token.test.mjs tests/security/run-isolated.mjs
+      - name: TypeScript
+        run: npx tsc --noEmit
+      - name: Reconciliation tests (only changed domains)
+        if: always()
+        run: |
+          npx vitest run --project unit --project scripts src/lib/os/orderOperations.test.ts src/lib/os/orderProfit.test.ts scripts/__tests__/lockfile-parity-r11.test.mjs src/lib/config/contact.test.ts src/integrations/supabase/client.test.ts src/integrations/supabase/auth-middleware.test.ts
+          npx vitest run --project integration src/components/admin/OrdensServicoPanel.integration.test.tsx src/components/WhatsAppFunnel.integration.test.tsx
+          node --test scripts/lib/security-public-data.test.mjs scripts/__tests__/brand-isolation.test.mjs

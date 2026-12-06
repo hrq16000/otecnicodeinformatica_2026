@@ -18,12 +18,20 @@ vi.mock("@tanstack/react-start", () => ({
   }),
 }));
 
-import { listarPaginasEditoriais, obterPaginaEditorial } from "./paginasEditoriais.functions";
+import {
+  listarPaginasEditoriais,
+  obterPaginaEditorial,
+} from "./paginasEditoriais.functions";
 
-const origin = "https://bwyskhzxvgyvyzshxkbf.supabase.co";
+const origin =
+  "https://c--1388dd8a-c086-43a7-9919-08573f7c1e1b-prod.lovable.cloud";
 const fixtureKey = "sb_publishable_fixture_only";
 const legacyFixtureKey = (role: string, ref: string) =>
-  ["fixture", Buffer.from(JSON.stringify({ role, ref })).toString("base64url"), "fixture"].join(".");
+  [
+    "fixture",
+    Buffer.from(JSON.stringify({ role, ref })).toString("base64url"),
+    "fixture",
+  ].join(".");
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -40,35 +48,57 @@ describe("published guide remote boundary", () => {
     ["", fixtureKey],
     [origin, ""],
     ["https://other.supabase.co", fixtureKey],
+    ["https://c--another-prod.lovable.cloud", fixtureKey],
+    ["https://bwyskhzxvgyvyzshxkbf.supabase.co", fixtureKey],
     [origin + "/rest/v1", fixtureKey],
     [origin, "sb_secret_fixture"],
     [origin, legacyFixtureKey("service_role", "bwyskhzxvgyvyzshxkbf")],
     [origin, legacyFixtureKey("anon", "other")],
-  ])("does not initialize SDK for missing, mismatched or privileged config", async (url, key) => {
-    vi.stubEnv("SUPABASE_URL", url);
-    vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", key);
-    await expect(obterPaginaEditorial({ data: { slug: "bateria-do-notebook-dura-pouco" } }))
-      .rejects.toThrow("Conteúdo editorial indisponível");
-    await expect(listarPaginasEditoriais()).rejects.toThrow("Conteúdo editorial indisponível");
-    expect(mocks.createClient).not.toHaveBeenCalled();
-    expect(mocks.from).not.toHaveBeenCalled();
-  });
+  ])(
+    "does not initialize SDK for missing, mismatched or privileged config",
+    async (url, key) => {
+      vi.stubEnv("SUPABASE_URL", url);
+      vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", key);
+      await expect(
+        obterPaginaEditorial({
+          data: { slug: "bateria-do-notebook-dura-pouco" },
+        }),
+      ).rejects.toThrow("Conteúdo editorial indisponível");
+      await expect(listarPaginasEditoriais()).rejects.toThrow(
+        "Conteúdo editorial indisponível",
+      );
+      expect(mocks.createClient).not.toHaveBeenCalled();
+      expect(mocks.from).not.toHaveBeenCalled();
+    },
+  );
 
   it("retains public-only reads of published rows using the expected project", async () => {
-    await expect(obterPaginaEditorial({ data: { slug: "bateria-do-notebook-dura-pouco" } }))
-      .resolves.toBeNull();
+    await expect(
+      obterPaginaEditorial({
+        data: { slug: "bateria-do-notebook-dura-pouco" },
+      }),
+    ).resolves.toBeNull();
     await expect(listarPaginasEditoriais()).resolves.toEqual([]);
     expect(mocks.createClient).toHaveBeenCalledTimes(2);
-    expect(mocks.createClient).toHaveBeenCalledWith(origin, fixtureKey, expect.objectContaining({
-      auth: { persistSession: false, autoRefreshToken: false },
-    }));
+    expect(mocks.createClient).toHaveBeenCalledWith(
+      origin,
+      fixtureKey,
+      expect.objectContaining({
+        auth: { persistSession: false, autoRefreshToken: false },
+      }),
+    );
     expect(mocks.from).toHaveBeenCalledWith("paginas_editoriais");
-    expect(mocks.query.eq).toHaveBeenCalledWith("slug", "bateria-do-notebook-dura-pouco");
+    expect(mocks.query.eq).toHaveBeenCalledWith(
+      "slug",
+      "bateria-do-notebook-dura-pouco",
+    );
     expect(mocks.query.eq).toHaveBeenCalledWith("publicado", true);
   });
 
   it("rejects an invalid slug without creating a remote client", async () => {
-    await expect(obterPaginaEditorial({ data: { slug: "../invalid" } })).resolves.toBeNull();
+    await expect(
+      obterPaginaEditorial({ data: { slug: "../invalid" } }),
+    ).resolves.toBeNull();
     expect(mocks.createClient).not.toHaveBeenCalled();
   });
 });

@@ -18,6 +18,17 @@ describe("contrato operacional R3",()=>{
     expect(input({telefone:"41990000000"}).success).toBe(false);
     expect(input({previsao_conclusao:"amanhã"}).success).toBe(false);
   });
+  it("valida apenas valores financeiros da OS, em centavos e no limite do schema",()=>{
+    const input=(patch:unknown)=>editOrderSchema.safeParse({id,expectedUpdatedAt:date,patch});
+    expect(input({valor_cobrado:99.99,custo_real:0}).success).toBe(true);
+    expect(input({valor_cobrado:null}).success).toBe(true);
+    expect(input({custo_real:-1}).success).toBe(false);
+    expect(input({valor_cobrado:1.001}).success).toBe(false);
+    expect(input({valor_cobrado:100000000}).success).toBe(false);
+    expect(input({custo_real:Infinity}).success).toBe(false);
+    expect(input({custo_real:"25"}).success).toBe(false);
+    expect(input({valor:99.99}).success).toBe(false);
+  });
   it("não inventa histórico nem aceite; preserva eventos existentes e exige confirmação explícita",()=>{
     const before={status:"em_laboratorio",etapas:[{status:"em_laboratorio",at:date}]};
     const data=editOrderSchema.parse({id,expectedUpdatedAt:date,patch:{status:"aguardando_aprovacao"},confirmed:false});
