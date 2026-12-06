@@ -609,3 +609,11 @@ Candidato anterior f1799ab33dd0da1cb1f73c6b956148eb530ac3d9 7/7 verde; não prom
 ## 06/12/2026 — F1 R13: consolidação definitiva da #687
 
 Main R11 `1190e9428da2769c7216ffdc85da513099540493`; integradora anterior `5a8cf4cb30edc062e17139618ea822a1370823b5`, 6/7 workflows, CI 47603538535/job 145939790919 falhou em 390px com deslocamento 28,046875px (41 passaram, 1 falhou). F5 #683 HEAD final `79a0866d7959b3c02701f8ad1111d25c91ec9f6c` 7/7 workflows aprovados; CI 47603595486/job 145939606910, visual 39/39. Delta incremental de um commit: `src/components/editorial/f5-editorial.css` reserva cinco linhas do lead do blog até 412px, relatório F5 e STATUS_EXECUCAO. Preservado teste `e2e/blog-font-geometry.spec.ts` e limites byte a byte; não modificar workflows, F2 #685, F3 #684 ou F4 #686. Conciliação por merge multi-pai na mesma #687, sem reescrita. Validar exclusivamente o novo SHA integrado antes do merge; não transferir aprovação do SHA F5 isolado. Registro de gate/merge e fechamento na conversa da #687, evitando commit só para selo pós-validação. Sem Lovable, banco, infraestrutura externa ou publicação afirmada.
+
+## 06/12/2026 — OTI-FILA-ZERO-F4-R14 (saneamento técnico)
+
+- **Base oficial:** #687 integrada, `20a5f9d3a315eb7e3a93744aa3726688b4882091`. Frente F4 isolada em `fix/oti-r14-saneamento-tecnico`.
+- **Feito:** 44/44 HEADs reconferidos; recuperação seletiva do gate de imports de #381, com cinco controles focais (anterior 4/5, corrigido 5/5 via adaptador Node); CI antiga reconciliada com os gates atuais, sem alterar workflows. Matriz, SHAs, histórico e decisão individual em [OTI-FILA-ZERO-F4-R14-20261206.md](OTI-FILA-ZERO-F4-R14-20261206.md).
+- **Em andamento:** submissão única à F1 e validação real da PR; arquivos runtime, snapshots e baseline R13 intactos.
+- **Preservado:** #533 ativa (head `e8232decb63a06b2d46cbb596367c203a237639b`); 42 referências não candidatas, inclusive provas e backups.
+- **Bloqueado na etapa de ação:** duas referências ancestrais verificadas, `perf/defer-whatsapp-funnel-intent-20261116` e `f3-ci`, aguardam confirmação final de remoção e última reconferência; nenhuma exclusão efetuada neste registro. Commits recuperáveis pelo SHA registrado, sem afetar a main. Sem publicar, merge independente ou acesso a banco.
