@@ -7,10 +7,11 @@
 // categorias são preenchidas em ordem alfabética a partir da própria matriz,
 // então o conjunto só muda se a matriz mudar.
 import { readFileSync } from "node:fs";
+import { WHATSAPP_NUMBER } from "./site-env.mjs";
 
 export const MAP_PATH = "redirects/tecnicocuritiba.map.json";
-export const OFFICIAL_WA = "5541997086380";
-export const LEGACY_WA = "5541997452053";
+export const OFFICIAL_WA = WHATSAPP_NUMBER;
+export const LEGACY_WA = OFFICIAL_WA === "5541997452053" ? "5541997086380" : "5541997452053";
 
 export function loadMap(path = MAP_PATH) {
   return JSON.parse(readFileSync(path, "utf8"));

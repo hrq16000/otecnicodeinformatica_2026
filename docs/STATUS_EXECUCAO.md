@@ -355,6 +355,11 @@ Header e Footer canônicos com escopo exclusivo Home; Hero fotográfico com `ent
 - Hero: imagem de manutenção de notebook, 1280×720 (61 KB) e 640×360 (22 KB), seleção por media query e preload correspondente para evitar baixar o desktop em telas móveis com DPR alto. Imagens dos cards com 768×432, lazy loading e baixa prioridade; nenhum novo script ou dependência. Mantidos preços, triagem, localização, motores, LPs e rotas.
 - Validação local: verify 37/37, build SSR OK, deploy:check 38/38. Revisão visual do build em 390, 768 e 1440 px, sem overflow horizontal. Gate Lighthouse oficial precisa ser reexecutado sobre o novo HEAD; publicação somente após aprovação e confirmação do manifesto público.
 
+## WhatsApp oficial — confirmação de 06/12/2026
+
+- Base local: `271abef4`. Proprietário confirmou explicitamente a substituição do WhatsApp oficial; a variável canônica já contém o contato confirmado. Escopo restrito à coerência dos gates, auditoria de migração e exemplo local; nenhum funil, preço, layout ou dado comercial alterado.
+- Validado: 10 testes focais passaram; gates de isolamento e contato canônico aprovados. Home da prévia respondeu HTTP 200, links WhatsApp apontaram ao contato confirmado e CTA abriu o modal de triagem sem erros de navegador. Navegação marcada com UTMs QA, sem envio real. Compilação automática OK; publicação desta alteração não realizada nesta confirmação.
+
 ## Desbloqueio da publicação #643 — 04/12/2026 (BRT)
 
 - CI oficial do HEAD `4f2763c1a42a93c29d8741b8a1f90bb93dee4c32`: Home mobile LCP mediano 3611,374 ms (limite 3500 ms; job 144848454567). Relatório mostra 194,474 ms de atraso de renderização do elemento LCP. Demais verificações funcionais, visuais, SSR e segurança aprovadas. A atualização editorial de `main` (`381ee313c84e1eaa06926ad6ad64bc93bfa3a5db`) foi conciliada sem conflito de conteúdo.

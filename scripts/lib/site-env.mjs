@@ -79,14 +79,13 @@ export const LEGACY_TOKENS = [
   "tecnicocuritiba.com.br",
   "precisodeumtecnico.com",
   "mestredosservicos.com.br",
-  // Número da marca de ORIGEM. O número canônico atual (definido em
-  // VITE_WHATSAPP_NUMBER e cobrado por check:canonical-contact) não entra
-  // nesta lista — ele precisa aparecer em wa.me e no telephone do JSON-LD.
+  // Contatos históricos: o contato explicitamente configurado pela operação
+  // é excluído do bloqueio, mas continua sujeito a check:canonical-contact.
   "5541997452053",
   "G-B9VPHCZC10",
   "AW-17892118207",
   "hisepaayuwxjrnumbqeq",
-];
+].filter((token) => token !== WHATSAPP_NUMBER);
 
 
 export function requireSite(scriptName) {

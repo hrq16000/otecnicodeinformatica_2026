@@ -1,11 +1,11 @@
 // RODADA 4B.2 — Auditoria das 10 URLs mantidas no domínio antigo.
-// Prova que o número legado 5541997452053 não aparece em HTML, JSON-LD,
+// Prova que o contato substituído não aparece em HTML, JSON-LD,
 // links wa.me, links tel: ou assets, e registra canonical/robots/title de cada
 // URL mantida.
 //
 // Uso:
 //   node scripts/audit-kept-urls.mjs
-//   node scripts/audit-kept-urls.mjs --confirm=5541997452053   # exige nº oficial presente
+//   node scripts/audit-kept-urls.mjs --confirm   # exige nº oficial configurado presente
 //
 // Saídas: reports/kept-urls-audit.json · reports/kept-urls-audit.md
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -13,7 +13,13 @@ import { loadMap, scanLegacySurfaces, containsNumber, LEGACY_WA, OFFICIAL_WA } f
 
 const map = loadMap();
 const args = process.argv.slice(2);
-const confirm = args.find((a) => a.startsWith("--confirm="))?.split("=")[1] ?? null;
+const confirm = args.includes("--confirm")
+  ? OFFICIAL_WA
+  : args.find((a) => a.startsWith("--confirm="))?.split("=")[1] ?? null;
+if (args.some((arg) => arg === "--confirm" || arg.startsWith("--confirm=")) && !OFFICIAL_WA) {
+  console.error("BLOQUEADO: WhatsApp oficial não configurado.");
+  process.exit(1);
+}
 if (confirm && confirm !== OFFICIAL_WA) {
   console.error(`BLOQUEADO: número confirmado (${confirm}) difere do oficial (${OFFICIAL_WA}).`);
   process.exit(1);
