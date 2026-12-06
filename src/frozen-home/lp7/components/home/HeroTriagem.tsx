@@ -120,12 +120,12 @@ export const HeroTriagem = () => {
               {siteConfig.primaryCity} e Região Metropolitana
             </p>
             <h1 className="font-heading font-bold tracking-tight">
-              Qual problema de tecnologia{" "}
-              <span className="oti-metal">precisamos resolver hoje?</span>
+              Home Premium preservada:{" "}
+              <span className="oti-metal">triagem e atendimento técnico</span>
             </h1>
             <p className="oti-home-premium__lead">
-              Computadores, notebooks, redes e Wi-Fi. Triagem com IA para
-              pessoas e empresas.
+              Esta versão registra a composição anterior à Local First, com triagem conversacional,
+              catálogo de serviços e avaliações verificadas quando disponíveis.
             </p>
             <div className="oti-home-premium__offer">
               <p className="oti-home-premium__price">

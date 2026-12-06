@@ -23,12 +23,20 @@ import { existsSync, readFileSync } from "node:fs";
 import { readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { CURATED_PATHS } from "./lib/curated-urls.mjs";
-import { readRouteUniverse, isPrivatePath, normalizePath, REASONS } from "./lib/tanstack-routes.mjs";
+import { directPageMountIdentity } from "./lib/direct-page-mount.mjs";
+import {
+  readRouteUniverse,
+  isPrivatePath,
+  normalizePath,
+  REASONS,
+} from "./lib/tanstack-routes.mjs";
 
 const ROOT = process.cwd();
 const universe = readRouteUniverse(ROOT);
 if (!universe.ok) {
-  console.error(`✖ [${universe.reason}] src/routes ausente — gate não pode concluir.`);
+  console.error(
+    `✖ [${universe.reason}] src/routes ausente — gate não pode concluir.`,
+  );
   process.exit(1);
 }
 
@@ -54,7 +62,8 @@ for (const p of CURATED_PATHS) {
     failures.push({
       reason: "FAIL_MISSING_ROUTE",
       alvo: path,
-      motivo: "URL indexável no sitemap curado sem arquivo de rota em src/routes",
+      motivo:
+        "URL indexável no sitemap curado sem arquivo de rota em src/routes",
       esperado: `src/routes${path.replace(/\//g, ".").replace(/^\./, "/")}.tsx`,
     });
   }
@@ -66,18 +75,26 @@ for (const p of CURATED_PATHS) {
 //   b) indireção pelo mapa `src/legacyRouteElements.tsx` (`legacyRouteElements["/x"]`),
 //      que associa cada path a um elemento (às vezes template data-driven com props).
 const LEGACY_MAP_FILE = "src/legacyRouteElements.tsx";
-const legacySrc = existsSync(join(ROOT, LEGACY_MAP_FILE)) ? readFileSync(join(ROOT, LEGACY_MAP_FILE), "utf8") : "";
+const legacySrc = existsSync(join(ROOT, LEGACY_MAP_FILE))
+  ? readFileSync(join(ROOT, LEGACY_MAP_FILE), "utf8")
+  : "";
 
 /** símbolo → módulo (`const X = lazy(() => import("./pages/X"))` ou import estático). */
 const simboloParaModulo = new Map();
-for (const m of legacySrc.matchAll(/const\s+(\w+)\s*=\s*lazy\(\s*\(\)\s*=>\s*import\(["']\.\/(pages\/[^"']+)["']\)/g))
+for (const m of legacySrc.matchAll(
+  /const\s+(\w+)\s*=\s*lazy\(\s*\(\)\s*=>\s*import\(["']\.\/(pages\/[^"']+)["']\)/g,
+))
   simboloParaModulo.set(m[1], `@/${m[2]}`);
-for (const m of legacySrc.matchAll(/import\s+(\w+)\s+from\s+["']\.\/(pages\/[^"']+)["']/g))
+for (const m of legacySrc.matchAll(
+  /import\s+(\w+)\s+from\s+["']\.\/(pages\/[^"']+)["']/g,
+))
   simboloParaModulo.set(m[1], `@/${m[2]}`);
 
 /** path → { elemento (identidade textual), símbolo } */
 const legacyPorPath = new Map();
-for (const m of legacySrc.matchAll(/"(\/[^"]*)":\s*\(\)\s*=>\s*(<[^\n]+?),?\s*$/gm)) {
+for (const m of legacySrc.matchAll(
+  /"(\/[^"]*)":\s*\(\)\s*=>\s*(<[^\n]+?),?\s*$/gm,
+)) {
   const elemento = m[2].replace(/,$/, "").trim();
   const simbolo = elemento.match(/^<(\w+)/)?.[1];
   legacyPorPath.set(normalizePath(m[1]), { elemento, simbolo });
@@ -95,12 +112,16 @@ for (const file of universe.files) {
   const pattern = filePattern(rel);
 
   const modulos = new Set();
-  for (const m of src.matchAll(/from\s+["'](@\/pages\/[^"']+)["']/g)) modulos.add(m[1]);
-  for (const m of src.matchAll(/import\(\s*["'](@\/pages\/[^"']+)["']\s*\)/g)) modulos.add(m[1]);
+  for (const m of src.matchAll(/from\s+["'](@\/pages\/[^"']+)["']/g))
+    modulos.add(m[1]);
+  for (const m of src.matchAll(/import\(\s*["'](@\/pages\/[^"']+)["']\s*\)/g))
+    modulos.add(m[1]);
 
   for (const mod of modulos) {
     const disco = mod.replace(/^@\//, "src/");
-    const existe = [".tsx", ".ts", "/index.tsx"].some((ext) => existsSync(join(ROOT, `${disco}${ext}`)));
+    const existe = [".tsx", ".ts", "/index.tsx"].some((ext) =>
+      existsSync(join(ROOT, `${disco}${ext}`)),
+    );
     if (!existe) {
       failures.push({
         reason: "FAIL_BROKEN_MOUNT",
@@ -110,7 +131,24 @@ for (const file of universe.files) {
       });
       continue;
     }
-    registrar(mod, pattern ?? rel, mod);
+    const sourceFile = [".tsx", ".ts", "/index.tsx"]
+      .map((ext) => join(ROOT, `${disco}${ext}`))
+      .find(existsSync);
+    const mount = directPageMountIdentity({
+      source: src,
+      moduleSource: readFileSync(sourceFile, "utf8"),
+      modulePath: mod,
+      route: pattern ?? rel,
+    });
+    if (mount.mismatch) {
+      failures.push({
+        reason: "FAIL_BROKEN_MOUNT",
+        alvo: rel,
+        motivo: `slug literal incompatível com rota: ${mount.mismatch}`,
+        esperado: "slug canônico da rota",
+      });
+    }
+    registrar(mod, pattern ?? rel, mount.identity);
   }
 
   // Indireção pelo mapa legado.
@@ -140,16 +178,21 @@ const curado = new Set(CURATED_PATHS.map(normalizePath));
  */
 const ehTemplateDeRota = (mod) => {
   const disco = mod.replace(/^@\//, "src/");
-  const arquivo = [".tsx", ".ts", "/index.tsx"].map((ext) => join(ROOT, `${disco}${ext}`)).find(existsSync);
+  const arquivo = [".tsx", ".ts", "/index.tsx"]
+    .map((ext) => join(ROOT, `${disco}${ext}`))
+    .find(existsSync);
   if (!arquivo) return false;
-  return /useParams|useRouterState|useLocation|location\.pathname/.test(readFileSync(arquivo, "utf8"));
+  return /useParams|useRouterState|useLocation|location\.pathname/.test(
+    readFileSync(arquivo, "utf8"),
+  );
 };
 
 for (const [mod, usos] of mounts) {
   if (ehTemplateDeRota(mod)) continue;
   const porIdentidade = new Map();
   for (const uso of usos) {
-    if (!uso.rota?.startsWith("/") || !curado.has(normalizePath(uso.rota))) continue;
+    if (!uso.rota?.startsWith("/") || !curado.has(normalizePath(uso.rota)))
+      continue;
     // Templates data-driven (mesmo módulo, props diferentes) NÃO são duplicata:
     // a identidade inclui as props do elemento.
     const chave = uso.identidade;
@@ -162,12 +205,12 @@ for (const [mod, usos] of mounts) {
         reason: "FAIL_DUPLICATE_MOUNT",
         alvo: `${mod} → ${identidade}`,
         motivo: `mesma implementação montada em ${[...rotas].join(" e ")}`,
-        esperado: "uma implementação por slug canônico (ou canonical/301 entre eles)",
+        esperado:
+          "uma implementação por slug canônico (ou canonical/301 entre eles)",
       });
     }
   }
 }
-
 
 // ── 4. Componentes de página não montados por rota (informativo) ─────────────
 function listarPaginas(dir) {
@@ -180,17 +223,22 @@ function listarPaginas(dir) {
   }
   return out;
 }
-const montados = new Set([...mounts.keys()].map((m) => m.replace(/^@\//, "src/")));
+const montados = new Set(
+  [...mounts.keys()].map((m) => m.replace(/^@\//, "src/")),
+);
 for (const file of listarPaginas(join(ROOT, "src/pages"))) {
   const rel = relative(ROOT, file).split(sep).join("/");
   const semExt = rel.replace(/\.tsx$/, "");
-  if (montados.has(semExt) || montados.has(semExt.replace(/\/index$/, ""))) continue;
+  if (montados.has(semExt) || montados.has(semExt.replace(/\/index$/, "")))
+    continue;
   info.naoRota.push(rel);
 }
 
 // ── 5. Saída ─────────────────────────────────────────────────────────────────
 console.log("── Páginas órfãs (universo TanStack) ──");
-console.log(`Rotas por arquivo: ${universe.patterns.length} | URLs curadas: ${CURATED_PATHS.length}`);
+console.log(
+  `Rotas por arquivo: ${universe.patterns.length} | URLs curadas: ${CURATED_PATHS.length}`,
+);
 console.log(
   `SKIPPED_NON_ROUTE_COMPONENT: ${info.naoRota.length} componente(s) | SKIPPED_PRIVATE: ${info.privadas}`,
 );
@@ -198,8 +246,12 @@ console.log(
 if (failures.length) {
   console.error(`\n✖ ${failures.length} defeito(s) real(is):`);
   for (const f of failures) {
-    console.error(`  ✗ [${f.reason}] ${f.alvo}\n      motivo: ${f.motivo}\n      esperado: ${f.esperado}`);
+    console.error(
+      `  ✗ [${f.reason}] ${f.alvo}\n      motivo: ${f.motivo}\n      esperado: ${f.esperado}`,
+    );
   }
   process.exit(1);
 }
-console.log("✔ Nenhuma URL indexável sem rota, montagem quebrada ou slug duplicado.");
+console.log(
+  "✔ Nenhuma URL indexável sem rota, montagem quebrada ou slug duplicado.",
+);

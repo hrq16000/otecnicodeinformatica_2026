@@ -6,9 +6,7 @@ import { Button } from "@/components/ui/button";
 import { MessageCircle, AlertTriangle } from "lucide-react";
 import { appendUtmsToUrl } from "@/lib/utmCapture";
 import { withVideoWarning } from "@/lib/funnelWarning";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
-
-const WHATSAPP_NUMBER = WA_NUMBER;
+import { WHATSAPP_CONFIGURED, whatsappLink } from "@/lib/config/contact";
 
 const FALLBACK_TEXT = withVideoWarning(
   "Olá! Tive um problema técnico no formulário do site e gostaria de falar com um atendente.",
@@ -22,12 +20,12 @@ const FALLBACK_TEXT = withVideoWarning(
 
 const FunilIndisponivel = () => {
   const url = (() => {
+    if (!WHATSAPP_CONFIGURED) return null;
+    const link = whatsappLink(FALLBACK_TEXT);
     try {
-      const u = new URL(`https://wa.me/${WHATSAPP_NUMBER}`);
-      u.searchParams.set("text", FALLBACK_TEXT);
-      return appendUtmsToUrl(u).toString();
+      return appendUtmsToUrl(new URL(link)).toString();
     } catch {
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(FALLBACK_TEXT)}`;
+      return link;
     }
   })();
 
@@ -43,19 +41,22 @@ const FunilIndisponivel = () => {
           <AlertTriangle className="h-10 w-10 text-amber-600 mx-auto mb-3" />
           <h1 className="text-2xl font-bold mb-2">Não conseguimos abrir o formulário agora</h1>
           <p className="text-sm text-muted-foreground mb-6">
-            Tivemos uma instabilidade no envio das suas mídias ou no nosso sistema. Para não te deixar esperando,
-            você pode falar direto no WhatsApp — sem triagem prévia.
-            Apenas tente já enviar fotos do equipamento na primeira mensagem.
+            Tivemos uma instabilidade no envio das suas mídias ou no nosso sistema.{" "}
+            {url
+              ? "Para não te deixar esperando, você pode falar direto no WhatsApp — sem triagem prévia. Apenas tente já enviar fotos do equipamento na primeira mensagem."
+              : "O canal de atendimento também está temporariamente indisponível. Tente novamente mais tarde."}
           </p>
-          <Button
-            asChild
-            className="bg-[hsl(var(--whatsapp))] hover:bg-[hsl(var(--whatsapp-hover))] text-white gap-2"
-            size="lg"
-          >
-            <a href={url} target="_blank" rel="noopener noreferrer" data-funnel-skip="1">
-              <MessageCircle className="h-5 w-5" /> Falar no WhatsApp agora
-            </a>
-          </Button>
+          {url && (
+            <Button
+              asChild
+              className="bg-[hsl(var(--whatsapp))] hover:bg-[hsl(var(--whatsapp-hover))] text-white gap-2"
+              size="lg"
+            >
+              <a href={url} target="_blank" rel="noopener noreferrer" data-funnel-skip="1">
+                <MessageCircle className="h-5 w-5" /> Falar no WhatsApp agora
+              </a>
+            </Button>
+          )}
           <p className="mt-6 text-xs text-muted-foreground">
             Prefere tentar de novo?{" "}
             <Link to="/" className="underline hover:text-foreground">Voltar ao início</Link>

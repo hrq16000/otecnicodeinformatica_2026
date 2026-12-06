@@ -26,7 +26,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExperienciaBadge } from "@/components/social-proof/ExperienciaBadge";
 import { GarantiaNotaFiscalPagamento } from "@/components/comercial/GarantiaNotaFiscalPagamento";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
-import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { absoluteUrl } from "@/lib/siteConfig";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { SERVICOS_CORE } from "@/lib/servicosCore";
@@ -35,7 +35,13 @@ import "@/components/contextual-navigation-motion.css";
 import { createCatalogModel, matchesCatalogFaq } from "@/features/service-catalog/js/catalog-renderer.js";
 import { buildCatalogFaqSchema } from "@/features/service-catalog/js/schema-ldjson.js";
 import { commercialConfig } from "@/lib/config/commercial";
+import { matchesCatalogServiceSearch } from "@/features/service-catalog/service-search";
+import { foto } from "@/lib/fotosLicenciadas";
+import { imagensParaServico } from "@/lib/servicoImagens";
+import { IMAGES } from "@/lib/images";
+import { creditFor } from "@/lib/imageCredits";
 import "@/features/service-catalog/css/catalog-faq.css";
+import "@/features/motion-f3/commercial-editorial.css";
 
 const EXISTING_FAQS = [
   {
@@ -66,7 +72,7 @@ const EXISTING_FAQS = [
   {
     question: "Existe garantia do serviço executado?",
     answer:
-      "Sim. A mão de obra do serviço executado tem 90 dias de garantia no mesmo defeito tratado, e peças seguem a garantia do fornecedor ou fabricante. Nota fiscal de serviço é emitida mediante solicitação.",
+      "Sim. A garantia é registrada no orçamento aprovado, para a mão de obra do serviço executado. Peças seguem a garantia do fornecedor ou fabricante. Nota fiscal de serviço é emitida mediante solicitação.",
   },
 ];
 
@@ -100,6 +106,63 @@ const OTHER_CATEGORIES: Record<string, string> = {
 };
 const categoryFor = (slug: string) => SERVICE_DETAILS.get("/servicos/" + slug)?.category ?? OTHER_CATEGORIES[slug];
 
+// Local licensed photographs take precedence; existing service image registry
+// provides the remaining illustrative photographs, with the original credit.
+const LOCAL_PHOTOS: Record<string, { slug: string; optimized?: string }> = {
+  formatacao: { slug: "estacao-trabalho", optimized: "/fotos/estacao-trabalho-desktop.webp" },
+  "manutencao-de-computador": { slug: "bancada-tecnica", optimized: "/fotos/bancada-tecnica-mobile.webp" },
+  "montagem-de-pc": { slug: "bancada-tecnica", optimized: "/fotos/bancada-tecnica-mobile.webp" },
+  "redes-e-wifi": { slug: "roteador-wifi" },
+  "suporte-tecnico-empresarial": { slug: "infra-empresa" },
+  "conserto-placa": { slug: "placa-eletronica" },
+  "conserto-monitor": { slug: "estacao-trabalho", optimized: "/fotos/estacao-trabalho-desktop.webp" },
+};
+
+const EQUIPMENTS: Record<string, readonly string[]> = {
+  formatacao: ["computador", "notebook"],
+  "manutencao-de-notebook": ["notebook"],
+  "manutencao-de-computador": ["computador"],
+  "montagem-de-pc": ["computador", "gamer"],
+  "pc-gamer": ["computador", "gamer"],
+  "upgrade-ssd-ram": ["computador", "notebook", "gamer"],
+  "remocao-de-virus": ["computador", "notebook"],
+  "recuperacao-de-dados": ["computador", "notebook", "armazenamento"],
+  "redes-e-wifi": ["rede"],
+  "suporte-tecnico-empresarial": ["empresa", "computador", "notebook", "rede"],
+  "conserto-tv": ["tv-monitor"],
+  "conserto-placa": ["computador", "notebook", "tv-monitor", "eletronicos"],
+  "conserto-monitor": ["tv-monitor"],
+  "conserto-impressora-3d": ["3d", "eletronicos"],
+};
+const EQUIPMENT_FILTERS = [
+  ["computador", "Computador / desktop"], ["notebook", "Notebook"],
+  ["gamer", "PC gamer"], ["armazenamento", "HD, SSD e dados"],
+  ["rede", "Roteador e rede"], ["empresa", "Infraestrutura empresarial"],
+  ["tv-monitor", "TV e monitor"], ["3d", "Impressora 3D"], ["eletronicos", "Eletrônicos"],
+] as const;
+
+function CatalogPhoto({ slug }: { slug: string }) {
+  const local = LOCAL_PHOTOS[slug];
+  const licensed = local ? foto(local.slug) : undefined;
+  const remoteKey = imagensParaServico(slug)?.primary;
+  const src = licensed ? local?.optimized ?? licensed.src : remoteKey ? IMAGES[remoteKey] : undefined;
+  if (!src) return null;
+  const credit = licensed
+    ? { creditText: "Foto: " + licensed.autor, license: licensed.licenca, licenseUrl: licensed.licencaUrl, sourceUrl: licensed.origem }
+    : { ...creditFor(src), sourceUrl: src };
+  return (
+    <figure className="m-0 min-w-0 border-b border-border">
+      <img src={src} alt={licensed?.alt ?? ""} role={licensed?.alt ? undefined : "presentation"} width={600} height={400}
+        loading="lazy" decoding="async" fetchPriority="low"
+        className="aspect-[3/2] w-full bg-secondary object-cover" />
+      <figcaption className="px-4 py-2 text-xs leading-relaxed text-muted-foreground">
+        Imagem ilustrativa (enquadramento adaptado) · <a href={credit.sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline">{credit.creditText}</a>
+        {" · "}<a href={credit.licenseUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline">{credit.license}</a>
+      </figcaption>
+    </figure>
+  );
+}
+
 const CTA_BASE =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[hsl(var(--accent))] px-7 text-base font-bold text-accent-foreground shadow-[0_14px_34px_-10px_hsl(var(--accent)/0.6)] motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]";
 
@@ -131,9 +194,9 @@ function ServiceFaq({ hydrated, query, setQuery, filteredQuery, count, accordion
 }) {
   return (
     <div data-oti-catalog data-accordion={accordion} className="oti-catalog--integrated">
-      <div className="oti-catalog__controls" hidden={!hydrated}>
+      <div className="oti-catalog__controls" data-catalog-pending={!hydrated ? "" : undefined} aria-hidden={!hydrated || undefined}>
         <label htmlFor="servicos-faq-busca">Buscar nas perguntas frequentes</label>
-        <input id="servicos-faq-busca" type="search" autoComplete="off" maxLength={160}
+        <input id="servicos-faq-busca" disabled={!hydrated} type="search" autoComplete="off" maxLength={160}
           placeholder="Ex.: backup, garantia ou Wi-Fi" aria-controls="servicos-faq-lista"
           value={query} onChange={(event) => setQuery(event.target.value)} />
         <p role="status" className="oti-catalog__results">{count ? count + (count === 1 ? " pergunta encontrada." : " perguntas encontradas.") : "Nenhuma pergunta encontrada. Tente outro termo."}</p>
@@ -158,6 +221,8 @@ const Servicos = () => {
 
   const [hydrated, setHydrated] = useState(false);
   const [category, setCategory] = useState("");
+  const [equipment, setEquipment] = useState("");
+  const [serviceQuery, setServiceQuery] = useState("");
   const [faqInput, setFaqInput] = useState("");
   const [faqQuery, setFaqQuery] = useState("");
   useEffect(() => setHydrated(true), []);
@@ -165,7 +230,17 @@ const Servicos = () => {
     const timer = setTimeout(() => setFaqQuery(faqInput), 180);
     return () => clearTimeout(timer);
   }, [faqInput]);
-  const matchesService = (slug: string) => !category || categoryFor(slug) === category;
+  const matchesService = (slug: string) => {
+    if (category && categoryFor(slug) !== category) return false;
+    if (equipment && !EQUIPMENTS[slug]?.includes(equipment)) return false;
+    const card = CARDS.find((item) => item.slug === slug);
+    const detail = SERVICE_DETAILS.get("/servicos/" + slug);
+    const equipmentLabels = EQUIPMENT_FILTERS.filter(([id]) => EQUIPMENTS[slug]?.includes(id)).map(([, label]) => label);
+    return matchesCatalogServiceSearch(serviceQuery, [
+      slug, SERVICOS_CORE[slug]?.serviceName ?? "", card?.blurb ?? "",
+      detail?.name ?? "", detail?.description ?? "", ...(detail?.tags ?? []), ...equipmentLabels,
+    ]);
+  };
   const serviceCount = CARDS.filter((card) => matchesService(card.slug)).length;
   const faqCount = FAQS.filter((item) => matchesCatalogFaq(item, faqQuery)).length;
   const heroEntry = createPortalEntry({
@@ -201,7 +276,7 @@ const Servicos = () => {
       />
       <Header />
       <Breadcrumbs items={[{ label: "Serviços" }]} />
-      <main id="conteudo">
+      <main id="conteudo" className="f3-servicos">
 
       {/* Hero — identidade "centro técnico local premium" */}
       <section className="relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white">
@@ -224,7 +299,7 @@ const Servicos = () => {
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
               Assistência técnica focada em computadores, notebooks, redes e empresas. O atendimento
-              começa por uma triagem no WhatsApp: você descreve o problema, recebe orientação e o
+              começa pela triagem: você descreve o problema, recebe orientação e o
               valor é aprovado antes de qualquer serviço.
             </p>
             <div className="mt-5 min-w-0 max-w-3xl text-left">
@@ -238,18 +313,20 @@ const Servicos = () => {
                 onClick={handleCta}
                 className={CTA_BASE}
               >
-                Iniciar atendimento no WhatsApp
+                Iniciar triagem de atendimento
               </a>
             </div>
             <p className="mt-5 text-sm text-white/70">
-              Curitiba e região • A partir de {siteConfig.minPriceLabel} • Diagnóstico honesto, sem
-              promessa falsa
+              Atendimento remoto e presencial a partir de {commercialConfig.attendanceRates.normal.priceLabel} por até {commercialConfig.attendanceRates.normal.unitMinutes} minutos, no horário normal ({commercialConfig.attendanceRates.normal.windowLabel}).
+            </p>
+            <p className="mt-2 text-sm text-white/85">
+              Remoto: cobrança de entrada somente se o problema compatível for resolvido no limite. Presencial: remunera o tempo técnico. <Link to="/precos-e-politicas" className="font-semibold underline underline-offset-2">Condições, deslocamento e horários excepcionais</Link>.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Grid dos 8 serviços essenciais */}
+      {/* Catálogo: famílias, equipamento e categoria, com conteúdo SSR. */}
       <section className="py-14 md:py-16 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-3">
@@ -289,17 +366,27 @@ const Servicos = () => {
             .
           </p>
           <div data-oti-catalog className="oti-catalog--integrated">
-            <div className="oti-catalog__controls" hidden={!hydrated}>
+            <div className="oti-catalog__controls" data-catalog-pending={!hydrated ? "" : undefined} aria-hidden={!hydrated || undefined}>
+              <label htmlFor="servicos-busca">Buscar serviços</label>
+              <input id="servicos-busca" disabled={!hydrated} type="search" aria-controls="servicos-lista" autoComplete="off" maxLength={160}
+                value={serviceQuery} onChange={(event) => setServiceQuery(event.target.value)} />
               <label htmlFor="servicos-categoria">Filtrar por categoria</label>
-              <select id="servicos-categoria" aria-controls="servicos-lista" value={category} onChange={(event) => setCategory(event.target.value)}>
+              <select id="servicos-categoria" disabled={!hydrated} aria-controls="servicos-lista" value={category} onChange={(event) => setCategory(event.target.value)}>
                 <option value="">Todas as categorias</option>
                 {CATEGORIES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
               </select>
+              <label htmlFor="servicos-equipamento">Filtrar por equipamento</label>
+              <select id="servicos-equipamento" disabled={!hydrated} aria-controls="servicos-lista" value={equipment} onChange={(event) => setEquipment(event.target.value)}>
+                <option value="">Todos os equipamentos</option>
+                {EQUIPMENT_FILTERS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </select>
               <p role="status" className="oti-catalog__results">{serviceCount} {serviceCount === 1 ? "serviço" : "serviços"}.</p>
+              {(category || equipment || serviceQuery) && <button type="button" className="min-h-11 self-start rounded-md border border-border px-4 text-sm font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-accent" onClick={() => { setCategory(""); setEquipment(""); setServiceQuery(""); }}>Limpar filtros</button>}
             </div>
           </div>
           {/* Ecossistemas: informática domina; correlatos fecham em peso secundário. */}
           <div className="space-y-12" id="servicos-lista">
+            {serviceCount === 0 && <p className="rounded-lg border border-border p-5 text-muted-foreground">Nenhum serviço nesta combinação. Limpe os filtros ou inicie a triagem acima.</p>}
             {ECOSSISTEMAS.map((eco) => {
               const cards = eco.slugs
                 .map((slug) => CARDS.find((c) => c.slug === slug))
@@ -307,24 +394,27 @@ const Servicos = () => {
                 .filter((c) => matchesService(c.slug));
               if (cards.length === 0) return null;
               return (
-                <div key={eco.id}>
+                <div key={eco.id} className="f3-catalog-group">
+                  <div className="f3-catalog-heading">
                   <h3 className="font-heading text-xl font-bold tracking-tight text-foreground md:text-2xl">
                     {eco.titulo}
                   </h3>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {eco.descricao}
                   </p>
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  </div>
+                  <div className="f3-catalog-grid mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {cards.map(({ slug, icon: Icon, blurb }) => {
                       const data = SERVICOS_CORE[slug];
                       const detail = SERVICE_DETAILS.get("/servicos/" + slug);
                       return (
-                        <Link
-                          key={slug}
+                        <article key={slug} className="f3-catalog-card flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
+                          <CatalogPhoto slug={slug} />
+                          <Link
                           to={`/servicos/${slug}`}
                           data-service-id={slug}
                           data-category={categoryFor(slug)}
-                          className="context-motion-card motion-surface group flex flex-col rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          className="context-motion-card motion-surface group flex flex-1 flex-col rounded-b-xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                         >
                           <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[hsl(var(--accent))]/10 text-[hsl(var(--accent))]">
                             <Icon className="context-motion-symbol h-6 w-6" aria-hidden="true" />
@@ -333,20 +423,28 @@ const Servicos = () => {
                             {data.serviceName}
                           </h4>
                           <p className="mt-2 text-sm text-muted-foreground">{blurb}</p>
+                          {slug === "montagem-de-pc" ? (
+                            <dl className="mt-4 space-y-2 rounded-lg bg-secondary p-3 text-sm">
+                              <div><dt className="text-muted-foreground">Montagem convencional</dt><dd className="font-semibold text-foreground">A partir de {commercialConfig.assembly.conventional.priceLabel}</dd></div>
+                              <div><dt className="text-muted-foreground">Montagem gamer</dt><dd className="font-semibold text-foreground">A partir de {commercialConfig.assembly.gamer.priceLabel}</dd></div>
+                              <div><dt className="text-xs text-muted-foreground">Escopo</dt><dd className="text-xs text-muted-foreground">Mão de obra; peças e adicionais sob orçamento aprovado.</dd></div>
+                            </dl>
+                          ) : <p className="mt-4 font-semibold text-foreground">Sob orçamento</p>}
                           {detail && (
-                            <div className="mt-3 space-y-2 text-sm text-muted-foreground">
+                            <div className="f3-catalog-detail mt-3 space-y-2 text-sm text-muted-foreground">
                               <p>{detail.description}</p>
                               <p><strong>Prazo:</strong> {detail.duration}</p>
                               <p><strong>Garantia:</strong> {detail.warranty}</p>
                               <p><strong>Assuntos:</strong> {detail.tags.join(" · ")}</p>
-                              <span className="inline-block rounded-md border border-border px-2 py-1 text-xs font-medium text-foreground">{detail.statusLabel}</span>
+
                             </div>
                           )}
-                          <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
+                          <span className="f3-catalog-action mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--accent))]">
                             Ver serviço
                             <ArrowRight className="context-motion-arrow h-4 w-4" aria-hidden="true" />
                           </span>
-                        </Link>
+                          </Link>
+                        </article>
                       );
                     })}
                   </div>
@@ -358,17 +456,14 @@ const Servicos = () => {
       </section>
 
       {/* Como o atendimento começa */}
-      <section className="py-14 md:py-16 bg-secondary">
+      <section className="f3-triagem-band py-14 md:py-16 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
               O atendimento começa pela triagem
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Não trabalhamos com preço fechado universal. Você fala com o técnico pelo WhatsApp,
-              explicamos os próximos passos e o diagnóstico começa a partir de {siteConfig.minPriceLabel}.
-              O valor final depende do equipamento, da complexidade, de eventuais peças e da condição
-              real do problema.
+              Não trabalhamos com preço fechado universal. A triagem orienta a modalidade e o valor antes da execução. {commercialConfig.pricingDisclaimer}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
@@ -414,7 +509,7 @@ const Servicos = () => {
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               <Link
                 to="/empresa-de-ti-curitiba"
-                className="context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="f3-context-card context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                   Empresa de TI em Curitiba
@@ -428,7 +523,7 @@ const Servicos = () => {
               </Link>
               <Link
                 to="/atendimento-remoto"
-                className="context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="f3-context-card context-motion-card motion-surface group rounded-xl border border-border bg-card p-6 hover:border-[hsl(var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-[hsl(var(--accent))]">
                   Suporte técnico remoto
@@ -481,8 +576,7 @@ const Servicos = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-2xl md:text-3xl font-heading font-bold">Vamos resolver isso hoje?</h2>
           <p className="mx-auto mt-3 max-w-2xl text-white/80">
-            Fale direto com o técnico pelo WhatsApp. Diagnóstico honesto e valor aprovado antes de
-            qualquer serviço.
+            Descreva o problema, revise o pedido e só então prossiga ao WhatsApp. O valor é aprovado antes de qualquer serviço.
           </p>
           <a
             {...portalCta({ ...heroEntry, ctaLocation: "servicos_hub_final" })}
@@ -491,7 +585,7 @@ const Servicos = () => {
             onClick={handleCta}
             className={`${CTA_BASE} mt-7`}
           >
-            Iniciar atendimento no WhatsApp
+            Iniciar triagem de atendimento
           </a>
         </div>
       </section>

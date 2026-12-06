@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
+import { createPublicSupabaseFetch, resolvePublicSupabaseConfig } from "@/integrations/supabase/publicConfig";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { lerAuditoria, registrarAuditoria, type AuditRow } from "@/lib/adminAudit";
 import {
@@ -45,13 +46,15 @@ type Sonda = {
   quando: string;
 };
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
-
 /** Cliente sem sessão: reproduz exatamente o que um visitante anônimo enxerga. */
 async function requisicaoAnonima(recurso: string): Promise<{ status: number; corpo: string }> {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${recurso}`, {
-    headers: { apikey: SUPABASE_KEY, Accept: "application/json" },
+  const config = resolvePublicSupabaseConfig(
+    import.meta.env.VITE_SUPABASE_URL,
+    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+  );
+  if (!config) throw new Error("Public backend configuration unavailable");
+  const res = await createPublicSupabaseFetch(config)(`${config.url}/rest/v1/${recurso}`, {
+    headers: { Accept: "application/json" },
   });
   const texto = await res.text();
   return { status: res.status, corpo: texto.slice(0, 240) };

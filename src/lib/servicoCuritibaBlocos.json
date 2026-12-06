@@ -8,7 +8,7 @@
       "intentGlobal": "entender o serviço de manutenção de notebook: sintomas, causas, peças e procedimentos",
       "intentLocal": "contratar conserto de notebook em Curitiba: coleta, visita, prazo e como solicitar",
       "title": "Conserto de Notebook em Curitiba | Coleta ou Visita",
-      "description": "Conserto de notebook em Curitiba com triagem por WhatsApp: coleta combinada, atendimento no endereço ou bancada. Visita de inspeção a partir de R$ 99,99.",
+      "description": "Conserto de notebook em Curitiba com triagem por WhatsApp: coleta combinada, atendimento no endereço ou bancada. Visita conforme modalidade, horário e agenda.",
       "h1": "Conserto de notebook em Curitiba",
       "subtitulo": "Como funciona contratar o conserto do seu notebook em Curitiba: modalidades disponíveis, logística de coleta, prazos reais e o que informar na triagem.",
       "intro": [
@@ -33,7 +33,7 @@
         {
           "titulo": "Quando vale pedir atendimento no seu endereço",
           "paragrafos": [
-            "Atendimento no endereço faz sentido quando o problema é de configuração, sistema, rede, backup ou quando o notebook não pode sair do local por questão de dados sensíveis. Nesses casos o técnico leva as ferramentas e resolve com você acompanhando. A visita técnica de inspeção parte de R$ 99,99 por até 30 minutos, e a mesma referência vale para cada 30 minutos adicionais; peças nunca estão inclusas nesse valor.",
+            "Atendimento no endereço faz sentido quando o problema é de configuração, sistema, rede, backup ou quando o notebook não pode sair do local por questão de dados sensíveis. Nesses casos o técnico leva as ferramentas e resolve com você acompanhando. A visita técnica inicial segue as condições publicadas de horário e modalidade; tempo adicional exige nova proposta e autorização, e peças são orçadas à parte.",
             "Se durante a visita ficar claro que o reparo é de bancada, o próprio técnico organiza a coleta na hora, sem cobrar um novo deslocamento pelo mesmo chamado."
           ]
         },
@@ -70,7 +70,7 @@
         },
         {
           "pergunta": "Quanto custa o atendimento no meu endereço?",
-          "resposta": "A visita técnica de inspeção parte de R$ 99,99 por até 30 minutos, com a mesma referência a cada 30 minutos adicionais. Peças não estão inclusas e qualquer valor extra é informado antes da execução."
+          "resposta": "A visita inicial segue as condições de horário e modalidade publicadas em preços e políticas; qualquer continuidade exige nova proposta e autorização. Peças não estão inclusas e qualquer valor extra é informado antes da execução."
         },
         {
           "pergunta": "Em quanto tempo o notebook fica pronto?",
@@ -128,7 +128,7 @@
         {
           "titulo": "Custo, orçamento e aprovação",
           "paragrafos": [
-            "A visita técnica de inspeção parte de R$ 99,99 por até 30 minutos, com a mesma referência a cada 30 minutos adicionais. Esse valor cobre o deslocamento e o diagnóstico, não as peças. Qualquer componente necessário é orçado à parte e só é comprado depois da sua aprovação.",
+            "A visita inicial segue as condições de horário e modalidade publicadas em preços e políticas; qualquer continuidade exige nova proposta e autorização. Deslocamento, diagnóstico e escopo são confirmados antes da visita; peças são orçadas à parte. Qualquer componente necessário é orçado à parte e só é comprado depois da sua aprovação.",
             "Quando existe mais de um caminho — trocar a peça, migrar para um componente melhor ou não reparar — apresentamos os dois cenários com valor e expectativa de vida útil, para você escolher com informação e não no impulso."
           ]
         },
@@ -216,7 +216,7 @@
         {
           "titulo": "O que a visita cobre",
           "paragrafos": [
-            "A visita técnica de inspeção parte de R$ 99,99 por até 30 minutos, e a mesma referência vale a cada 30 minutos adicionais. Ela cobre a medição, o diagnóstico e os ajustes possíveis no tempo contratado.",
+            "A visita inicial segue as condições de horário e modalidade; qualquer continuidade exige nova proposta e autorização. Ela cobre a medição, o diagnóstico e os ajustes possíveis no tempo contratado.",
             "Materiais — cabo, conectores, canaletas, roteador, switch ou access point — nunca estão incluídos e são orçados à parte. Se você já tiver os equipamentos, trabalhamos com eles; a política de peças fornecidas pelo cliente está publicada no site."
           ]
         },
@@ -385,7 +385,7 @@
         {
           "titulo": "Custo e o que está incluso",
           "paragrafos": [
-            "A referência de valor é a mesma da tabela geral: R$ 99,99 por até 30 minutos de atendimento, com a mesma referência a cada 30 minutos adicionais, seja remoto ou presencial. Licença de sistema, mídia de backup e peças não estão inclusas e são orçadas à parte, sempre antes da execução.",
+            "As referências de valor e os limites de atendimento remoto ou presencial seguem a faixa de horário e a modalidade da política comercial. Tempo adicional depende de nova proposta e autorização. Licença de sistema, mídia de backup e peças não estão inclusas e são orçadas à parte, sempre antes da execução.",
             "Se durante o serviço aparecer sinal de disco defeituoso — o motivo real de muita 'lentidão que só formatando resolve' — paramos e apresentamos o cenário: formatar em um disco em falha é dinheiro jogado fora."
           ]
         },
@@ -480,7 +480,7 @@
         {
           "titulo": "Custo, prazo e reincidência",
           "paragrafos": [
-            "O atendimento parte de R$ 99,99 por até 30 minutos, remoto ou presencial, com a mesma referência a cada 30 minutos adicionais. Licenças de proteção e material são orçados à parte, quando aplicável.",
+            "A referência inicial de atendimento remoto ou presencial depende da faixa de horário e do escopo; qualquer continuidade exige nova proposta e autorização. Licenças de proteção e material são orçados à parte, quando aplicável.",
             "Ao final, entregamos por escrito o que foi encontrado e o que precisa mudar na rotina — senha, atualização, origem dos instaladores. Sem esse ajuste, a mesma máquina volta a infectar em semanas, e isso é dito com clareza em vez de vendermos limpeza recorrente."
           ]
         },
@@ -1170,16 +1170,16 @@
           ]
         },
         {
-          "titulo": "Janela de 2 a 72 horas úteis: o que ela significa para TV",
+          "titulo": "Agenda de atendimento e prazo de reparo da TV",
           "paragrafos": [
-            "A operação trabalha com uma janela variável de atendimento entre 2 e 72 horas úteis, conforme urgência e disponibilidade de agendamento. Em TV, esse intervalo se refere à organização do atendimento e da triagem técnica, não a uma promessa de reparo concluído nesse mesmo período. Um aparelho que apenas precisa de avaliação inicial pode entrar mais rápido na agenda; um equipamento grande, com logística de retirada ou necessidade de profissional adequado ao tipo de defeito, pode exigir encaixe posterior.",
+            "A operação trabalha com uma janela variável confirmada na triagem, conforme urgência e disponibilidade de agendamento. Em TV, esse intervalo se refere à organização do atendimento e da triagem técnica, não a uma promessa de reparo concluído nesse mesmo período. Um aparelho que apenas precisa de avaliação inicial pode entrar mais rápido na agenda; um equipamento grande, com logística de retirada ou necessidade de profissional adequado ao tipo de defeito, pode exigir encaixe posterior.",
             "A prioridade também leva em conta a agenda do prestador mais próximo disponível e a natureza do caso. Depois que a TV é avaliada, o prazo de reparo passa a depender de diagnóstico, viabilidade e eventual disponibilidade de peça. Separar essas duas etapas evita prometer um tempo que a eletrônica ou o fornecedor não conseguem cumprir."
           ]
         },
         {
           "titulo": "Rede nacional sem apagar a realidade local",
           "paragrafos": [
-            "A operação que deu origem à rede começou em Curitiba em 2006 e hoje se conecta a uma rede nacional com mais de 6 mil prestadores credenciados. Na prática, a rede amplia a capacidade de localizar profissionais disponíveis sem transformar esse número em uma contagem artificial por cidade: não há promessa de quantidade fixa de técnicos em Curitiba nem de cobertura instantânea em qualquer bairro.",
+            "A operação própria atende Curitiba e Região Metropolitana, conforme modalidade e agenda. Em outras localidades, a possibilidade de encaminhar a parceiros nacionais depende de confirmação. Na prática, a rede amplia a capacidade de localizar profissionais disponíveis sem presumir disponibilidade em cada cidade: não há promessa de quantidade fixa de técnicos em Curitiba nem de cobertura instantânea em qualquer bairro.",
             "O modelo também adota como compromisso a valorização do prestador, com referência de tarifa mínima justa ao técnico em contraste com a prática histórica de remuneração muito baixa no setor. A lógica é simples: atendimento técnico exige deslocamento, ferramenta, responsabilidade sobre o equipamento e tempo de diagnóstico; pressionar o profissional a trabalhar por valor inviável tende a piorar disponibilidade e cuidado."
           ]
         },
@@ -1204,7 +1204,7 @@
           "resposta": "O atendimento parte de Curitiba e é organizado conforme bairro, agenda, tamanho da TV e modalidade necessária. A confirmação de disponibilidade acontece na triagem; não há promessa de cobertura instantânea em todos os bairros."
         },
         {
-          "pergunta": "A janela de 2 a 72 horas úteis é o prazo para a TV ficar pronta?",
+          "pergunta": "A janela de atendimento é o prazo para a TV ficar pronta?",
           "resposta": "Não. É a janela variável para organizar o atendimento conforme urgência e disponibilidade do prestador mais próximo. O prazo de reparo só pode ser informado depois do diagnóstico e, quando houver troca, da disponibilidade de peça."
         },
         {
@@ -1217,7 +1217,7 @@
         },
         {
           "pergunta": "A rede tem quantos técnicos em Curitiba?",
-          "resposta": "Não publicamos uma contagem por cidade sem base confirmada. A operação integra uma rede nacional com mais de 6 mil prestadores credenciados, e a disponibilidade local é consultada caso a caso na triagem."
+          "resposta": "Não publicamos uma contagem por cidade sem base confirmada. Possíveis parceiros nacionais não representam filiais próprias; a disponibilidade local é consultada caso a caso na triagem."
         }
       ],
       "interlinks": [
@@ -1258,9 +1258,9 @@
           ]
         },
         {
-          "titulo": "Por que o atendimento pode variar de 2 a 72 horas úteis",
+          "titulo": "Por que a agenda do reparo de celular pode variar",
           "paragrafos": [
-            "A janela operacional informada para atendimento varia de 2 a 72 horas úteis. Casos urgentes e simples de classificar podem encontrar encaixe mais cedo; chamados sem urgência, em horário de maior carga ou que exigem um profissional com experiência específica naquele tipo de reparo podem ficar para uma janela posterior. A agenda do prestador mais próximo disponível entra nessa decisão.",
+            "A janela de atendimento é confirmada conforme urgência e agenda. Casos urgentes e simples de classificar podem encontrar encaixe mais cedo; chamados sem urgência, em horário de maior carga ou que exigem um profissional com experiência específica naquele tipo de reparo podem ficar para uma janela posterior. A agenda do prestador mais próximo disponível entra nessa decisão.",
             "Essa janela não transforma peça em estoque nem garante conserto final dentro do mesmo intervalo. Depois que o aparelho é inspecionado, a conclusão depende do defeito real e, quando necessário, de componente compatível. A distinção entre 'ser atendido' e 'ficar pronto' é essencial para não criar expectativa falsa."
           ]
         },
@@ -1274,7 +1274,7 @@
         {
           "titulo": "A rede nacional começou com operação local",
           "paragrafos": [
-            "Curitiba é o ponto de origem da operação iniciada em 2006; a estrutura evoluiu para uma rede nacional com mais de 6 mil prestadores credenciados. Esse dado é nacional e não deve ser convertido em número de técnicos na cidade. Para cada solicitação, a disponibilidade é verificada pela urgência, região e agenda real.",
+            "Curitiba e Região Metropolitana são a área própria de atendimento. Para outras localidades, o encaminhamento a parceiros depende de cobertura e disponibilidade confirmadas. Para cada solicitação, a disponibilidade é verificada pela urgência, região e agenda real.",
             "O compromisso de valorização do prestador usa a referência de uma tarifa mínima justa ao técnico, evitando a lógica de remunerar diagnóstico e deslocamento por valores que inviabilizam o trabalho. Em reparo de celular isso importa porque desmontagem cuidadosa, teste e responsabilidade sobre dados exigem tempo técnico real."
           ]
         },
@@ -1293,7 +1293,7 @@
         },
         {
           "pergunta": "Quanto demora para ser atendido?",
-          "resposta": "A janela de atendimento varia de 2 a 72 horas úteis conforme urgência e disponibilidade do prestador mais próximo. Isso não é prazo garantido de reparo concluído; peça e diagnóstico podem exigir tempo adicional."
+          "resposta": "A janela de atendimento varia conforme urgência e disponibilidade do prestador mais próximo. Isso não é prazo garantido de reparo concluído; peça e diagnóstico podem exigir tempo adicional."
         },
         {
           "pergunta": "Preciso passar minha senha ao técnico?",
@@ -1304,8 +1304,8 @@
           "resposta": "Não é uma solução técnica confiável. O mais seguro é desligar, evitar novas tentativas de carga e buscar avaliação, porque energia aplicada sobre uma placa úmida pode ampliar a corrosão e o dano."
         },
         {
-          "pergunta": "Vocês têm mais de 6 mil técnicos em Curitiba?",
-          "resposta": "Não. O dado confirmado é de uma rede nacional com mais de 6 mil prestadores credenciados. Não publicamos quantidade por cidade sem fonte específica."
+          "pergunta": "Há técnicos próprios em todas as localidades?",
+          "resposta": "Não presumimos isso. A área própria é Curitiba e Região Metropolitana; em outras localidades, parcerias e disponibilidade precisam ser confirmadas."
         }
       ],
       "interlinks": [
@@ -1346,9 +1346,9 @@
           ]
         },
         {
-          "titulo": "Como funciona a janela de 2 a 72 horas úteis para empresas",
+          "titulo": "Como funciona a agenda de atendimento empresarial",
           "paragrafos": [
-            "O atendimento pode variar entre 2 e 72 horas úteis porque a fila é classificada por urgência e impacto. Uma empresa totalmente parada tem prioridade diferente de uma solicitação de instalação que pode ser programada. Além disso, o sistema procura encaixar o prestador mais próximo disponível com perfil compatível com o problema, em vez de prometer um horário que não existe na agenda.",
+            "A agenda considera urgência e impacto. Uma empresa totalmente parada tem prioridade diferente de uma solicitação de instalação que pode ser programada. Além disso, o sistema procura encaixar o prestador mais próximo disponível com perfil compatível com o problema, em vez de prometer um horário que não existe na agenda.",
             "O intervalo é uma janela operacional, não um contrato de disponibilidade contínua nem prazo fechado para resolver qualquer incidente. Depois da avaliação, serviços que dependem de peça, cabeamento, reinstalação extensa ou decisão do responsável podem levar mais tempo, e essa nova expectativa precisa ser informada antes da execução."
           ]
         },
@@ -1362,7 +1362,7 @@
         {
           "titulo": "Rede nacional com valorização de quem executa o serviço",
           "paragrafos": [
-            "A empresa nasceu em Curitiba em 2006 e a operação se expandiu para uma rede nacional com mais de 6 mil prestadores credenciados. Esse alcance ajuda a organizar disponibilidade, mas não autoriza dizer quantos profissionais existem em Curitiba ou prometer técnico imediato em toda a cidade; cada chamado continua dependente de agenda.",
+            "A operação própria atende Curitiba e Região Metropolitana. Fora dessa área, o atendimento por parceiros depende de confirmação. Esse alcance ajuda a organizar disponibilidade, mas não autoriza dizer quantos profissionais existem em Curitiba ou prometer técnico imediato em toda a cidade; cada chamado continua dependente de agenda.",
             "A política declarada de valorização do prestador inclui a defesa de tarifa mínima justa ao técnico. Para empresas, isso protege um ponto essencial: diagnóstico empresarial exige responsabilidade sobre dados, continuidade e ambiente de trabalho. Remuneração inviável tende a incentivar atendimento apressado, enquanto uma relação sustentável permite cobrar registro, teste e encerramento adequado."
           ]
         },
@@ -1381,7 +1381,7 @@
         },
         {
           "pergunta": "Qual é o prazo de atendimento para empresa?",
-          "resposta": "A janela varia de 2 a 72 horas úteis conforme urgência, impacto e disponibilidade do prestador mais próximo. Não é uma promessa de solução completa no mesmo intervalo."
+          "resposta": "A janela varia conforme urgência, impacto e disponibilidade do prestador mais próximo. Não é uma promessa de solução completa no mesmo intervalo."
         },
         {
           "pergunta": "Vocês oferecem suporte mensal?",
@@ -1393,7 +1393,7 @@
         },
         {
           "pergunta": "Quantos prestadores atendem empresas em Curitiba?",
-          "resposta": "Não publicamos número por cidade sem fonte confirmada. O dado institucional é de uma rede nacional com mais de 6 mil prestadores credenciados; a disponibilidade em Curitiba é consultada no chamado."
+          "resposta": "Não publicamos número por cidade sem fonte confirmada. A disponibilidade da operação própria em Curitiba é consultada no chamado; encaminhamentos a parceiros são avaliados separadamente."
         }
       ],
       "interlinks": [
@@ -1434,10 +1434,10 @@
           ]
         },
         {
-          "titulo": "De 2 a 72 horas úteis: por que uma sessão remota também entra em fila",
+          "titulo": "Por que uma sessão remota também depende de agenda",
           "paragrafos": [
-            "Mesmo sem deslocamento, o atendimento remoto depende de triagem e agenda. A janela operacional varia entre 2 e 72 horas úteis: casos urgentes com máquina funcional e profissional disponível podem entrar cedo; solicitações programáveis ou períodos de maior demanda podem ser encaixados depois. A prioridade é definida pelo impacto e pela disponibilidade do prestador mais próximo em capacidade, não por promessa automática.",
-            "Uma vez iniciada a sessão, alguns problemas podem ser resolvidos rapidamente e outros exigem download, atualização, reinicialização ou análise adicional. O intervalo de 2 a 72 horas não é garantia de conclusão: ele explica quando o atendimento pode ser organizado e por que urgência e agenda mudam a posição do chamado."
+            "Mesmo sem deslocamento, o atendimento remoto depende de triagem e agenda. A janela operacional depende da disponibilidade: casos urgentes com máquina funcional e profissional disponível podem entrar cedo; solicitações programáveis ou períodos de maior demanda podem ser encaixados depois. A prioridade é definida pelo impacto e pela disponibilidade do prestador mais próximo em capacidade, não por promessa automática.",
+            "Uma vez iniciada a sessão, alguns problemas podem ser resolvidos rapidamente e outros exigem download, atualização, reinicialização ou análise adicional. A janela agendada não é garantia de conclusão: ele explica quando o atendimento pode ser organizado e por que urgência e agenda mudam a posição do chamado."
           ]
         },
         {
@@ -1450,7 +1450,7 @@
         {
           "titulo": "Da operação curitibana para uma rede nacional",
           "paragrafos": [
-            "A empresa começou em Curitiba em 2006 e hoje integra uma rede nacional com mais de 6 mil prestadores credenciados. No atendimento remoto, isso amplia a possibilidade de encontrar disponibilidade sem transformar a rede em uma promessa de resposta instantânea ou em número fictício de profissionais por cidade.",
+            "A operação própria atende Curitiba e Região Metropolitana; o suporte remoto fora dessa área e o encaminhamento presencial a parceiros dependem de confirmação. No atendimento remoto, isso amplia a possibilidade de encontrar disponibilidade sem transformar a rede em uma promessa de resposta instantânea ou em número fictício de profissionais por cidade.",
             "A valorização do prestador também orienta esse modelo. A referência de tarifa mínima justa reconhece o tempo de análise e responsabilidade técnica, inclusive quando o serviço é feito pela internet. Remoto não significa trabalho sem valor; significa retirar o custo de um deslocamento que não agrega quando o defeito é lógico."
           ]
         },
@@ -1469,7 +1469,7 @@
         },
         {
           "pergunta": "O suporte remoto é imediato?",
-          "resposta": "Não há promessa de atendimento instantâneo. A janela varia de 2 a 72 horas úteis conforme urgência e disponibilidade de agenda, mesmo quando não existe deslocamento."
+          "resposta": "Não há promessa de atendimento instantâneo. A janela varia conforme urgência e disponibilidade de agenda, mesmo quando não existe deslocamento."
         },
         {
           "pergunta": "O técnico consegue ver todos os meus arquivos?",
@@ -1481,7 +1481,7 @@
         },
         {
           "pergunta": "A rede nacional garante alguém disponível em Curitiba a qualquer hora?",
-          "resposta": "Não. A rede nacional tem mais de 6 mil prestadores credenciados, mas a disponibilidade local é real e variável. Por isso cada chamado recebe uma janela conforme urgência e agenda."
+          "resposta": "Não. A cobertura própria e a possibilidade de atendimento por parceiros são distintas; a disponibilidade é confirmada na triagem. Por isso cada chamado recebe uma janela conforme urgência e agenda."
         }
       ],
       "interlinks": [

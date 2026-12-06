@@ -2,7 +2,7 @@ name: Security
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'integration/oti-fila-zero-*']
   push:
     branches: [main]
   schedule:
@@ -19,7 +19,21 @@ permissions:
   security-events: write
 
 jobs:
+  isolated:
+    name: Isolated PostgreSQL + REST security proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Effective privileges, HTTP, OS token and mutation controls
+        run: node tests/security/run-isolated.mjs all
+
   audit:
+    needs: isolated
+    if: always()
     name: Dependency audit + secret scan
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -30,7 +44,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.2
       - name: Cache Bun package store
         uses: actions/cache@v4
         with:
@@ -52,8 +66,14 @@ jobs:
           bunx --bun npm audit --audit-level=high --json > audit.json || true
           node - <<'NODE'
           const r = require("./audit.json");
-          const m = r.metadata?.vulnerabilities || {};
-          const rows = Object.entries(r.vulnerabilities || {})
+          const m = r.metadata?.vulnerabilities;
+          if (r.error || r.auditReportVersion !== 2 || !m ||
+              !r.vulnerabilities || typeof r.vulnerabilities !== "object" ||
+              !["high", "critical"].every(k => Number.isInteger(m[k]) && m[k] >= 0)) {
+            console.error("npm audit did not return a complete vulnerability report; security status unknown.");
+            process.exit(1);
+          }
+          const rows = Object.entries(r.vulnerabilities)
             .filter(([, v]) => ["high", "critical"].includes(v.severity))
             .map(([name, v]) => ({
               name,
@@ -66,7 +86,11 @@ jobs:
                   ? `${v.fixAvailable.name || name}@${v.fixAvailable.version || "?"}${v.fixAvailable.isSemVerMajor ? " (major)" : ""}`
                   : "none",
             }));
-          console.log("high:", m.high || 0, "critical:", m.critical || 0);
+          if (rows.length !== m.high + m.critical) {
+            console.error("npm audit severity counts do not match the detailed report.");
+            process.exit(1);
+          }
+          console.log("high:", m.high, "critical:", m.critical);
           for (const row of rows) console.log(JSON.stringify(row));
           if ((m.high || 0) + (m.critical || 0) > 0) process.exit(1);
           NODE
@@ -78,15 +102,21 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: bash scripts/run-gitleaks-ci.sh
 
-      # 3) Static analysis on JS/TS.
+      # 3) Same diff-aware JS/TS rulesets, pinned supported scanner.
+      # The legacy agent v1 shipped 1.36.0 and swallowed invalid MEDIUM severity.
       - name: Semgrep (OWASP/React rulesets)
-        uses: returntocorp/semgrep-action@v1
-        with:
-          config: >-
+        env:
+          SEMGREP_RULES: >-
             p/owasp-top-ten
             p/javascript
             p/typescript
             p/react
+          SEMGREP_SEND_METRICS: "off"
+        run: |
+          python3 -m venv "$RUNNER_TEMP/oti-semgrep"
+          "$RUNNER_TEMP/oti-semgrep/bin/python" -m pip install 'semgrep==1.187.0'
+          "$RUNNER_TEMP/oti-semgrep/bin/semgrep" --version
+          "$RUNNER_TEMP/oti-semgrep/bin/semgrep" ci --no-suppress-errors --metrics=off
 
       # 4) Guard against regressions in security HTTP headers.
       - name: Verify security headers in public/_headers
@@ -140,23 +170,13 @@ jobs:
       - name: Verify SEO basics on the SSR homepage
         run: node scripts/with-ssr-server.mjs bun scripts/check-seo-basics.ts --ssr
 
-      # 7) Runtime data-exposure gate — proves anon cannot read private surfaces.
-      #    Runs on every PR/push and BLOCKS the merge on any regression.
-      #    Uses only the public URL + publishable/anon key (safe to expose).
-      - name: Public data exposure gate (anon key only)
+      # 7–8) Mandatory runtime proof is an independent job, so scanner
+      # failures cannot suppress evidence of effective database privileges.
+      - name: Require isolated data exposure and findings evidence
+        if: always()
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://hisepaayuwxjrnumbqeq.supabase.co' }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhpc2VwYWF5dXd4anJudW1icWVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MTU3NzcsImV4cCI6MjA5OTE5MTc3N30.d3ygLv0kgEFiT4hXlp6opB9mvOPLQSwSEKXuLIle164' }}
-        run: node scripts/check-public-data-exposure.mjs
-
-      # 8) Security-findings regression gate — fails if new findings appear for
-      #    reviews or og_validation_status vs the committed baseline.
-      - name: Security findings baseline (reviews + og_validation_status)
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://hisepaayuwxjrnumbqeq.supabase.co' }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhpc2VwYWF5dXd4anJudW1icWVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MTU3NzcsImV4cCI6MjA5OTE5MTc3N30.d3ygLv0kgEFiT4hXlp6opB9mvOPLQSwSEKXuLIle164' }}
-        run: node scripts/check-security-findings-baseline.mjs
-
+          ISOLATED_RESULT: ${{ needs.isolated.result }}
+        run: test "$ISOLATED_RESULT" = success
 
       # 9) Notificação (Slack/e-mail) em qualquer falha do job de segurança.
       - name: Notificar falha do pipeline de segurança

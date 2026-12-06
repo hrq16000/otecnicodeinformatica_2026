@@ -187,6 +187,7 @@ for (const rota of rotasComLoading) {
         const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
         return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
       });
+      console.log(`[visual-cls] ${rota.path} 1280px loading: ${cls}`);
       expect(cls, `CLS na troca esqueleto → conteúdo em ${rota.path}: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
     });
   });
@@ -373,3 +374,244 @@ test.describe("Campaign SSR without JavaScript", () => {
     });
   }
 });
+
+
+/**
+ * R3 — real SSR/slow hydration geometry at the three target viewports.
+ * Delay the same real page modules as the original gate, without stubbing
+ * responses, hiding elements, adjusting CLS_MAX or waiting away shifts.
+ */
+for (const width of widths) {
+  for (const path of ["/blog", "/servicos"]) {
+    test(`R3: ${path} preserves initial geometry at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await observarLayoutShift(page);
+      await page.route(/\/src\/pages\/|\/assets\/.*\.js|\/rest\/v1\//, async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        await route.continue();
+      });
+      const response = await page.goto(`${path}?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3`, { waitUntil: "commit" });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("h1").first()).toBeVisible({ timeout: 20000 });
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth))
+        .toBeLessThanOrEqual(width + 1);
+      const { cls, sources } = await page.evaluate(() => {
+        const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+        return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+      });
+      console.log(`[visual-cls] ${path} ${width}px loading: ${cls}`);
+      expect(cls, `CLS ${path} at ${width}px: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
+    });
+  }
+}
+
+test.describe("R3 — editorial and catalogue SSR without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("Blog includes its final masthead geometry in the document CSS", async ({ page }) => {
+    await page.goto("/blog?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3");
+    await expect(page.locator(".f5-editorial-masthead-inner")).toBeVisible();
+    const headingStyle = await page.locator(".f5-editorial-masthead h1").evaluate((el) => {
+      const style = getComputedStyle(el);
+      return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+    });
+    expect(headingStyle).toBeCloseTo(1.13, 2);
+    await expect(page.locator(".f5-editorial-masthead svg").last()).toHaveAttribute("height", "60");
+  });
+
+  test("Services keeps its optional controls unavailable without JavaScript", async ({ page }) => {
+    await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3");
+    const controls = page.locator(".oti-catalog__controls").first();
+    await expect(controls).toHaveAttribute("data-catalog-pending", "");
+    await expect(controls).toHaveCSS("display", "none");
+    await expect(controls.locator("select").first()).toBeHidden();
+    await expect(controls.locator("select").first()).toBeDisabled();
+    await expect(page.locator("#servicos-faq-busca")).toBeHidden();
+    await expect(page.locator("#servicos-faq-busca")).toBeDisabled();
+    await expect(page.locator("[data-service-id]").first()).toBeVisible();
+  });
+});
+
+
+test("Services reserves identical control geometry during delayed hydration", async ({ page }) => {
+  // Hold actual JS responses long enough to inspect the SSR state. Never
+  // replace a response or use this measurement to bypass the CLS gate.
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/src\/pages\/|\/assets\/.*\.js/, async (route) => {
+    await pending;
+    await route.continue();
+  });
+  const controls = page.locator(".oti-catalog__controls").first();
+  const size = () => controls.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return [r.width, r.height];
+  });
+  let before: number[] = [];
+  try {
+    await page.goto("/servicos?utm_source=qa&utm_medium=ci&utm_campaign=fila_zero_f3_r3", { waitUntil: "commit" });
+    await expect(controls).toHaveAttribute("data-catalog-pending", "");
+    await expect(controls).toHaveCSS("display", "grid");
+    await expect(controls).toBeHidden();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    before = await size();
+    expect(before[1]).toBeGreaterThan(0);
+  } finally {
+    release();
+  }
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  await expect(controls).not.toHaveAttribute("data-catalog-pending");
+  await expect(controls).toBeVisible();
+  await expect(controls.locator("select").first()).toBeEnabled();
+  const after = await size();
+  expect(after[0]).toBeCloseTo(before[0], 1);
+  expect(after[1]).toBeCloseTo(before[1], 1);
+});
+
+/** R6 — regressão recuperada de #522/#521, sem mudar a lógica do funil. */
+for (const width of widths) {
+  test(`R6: progresso contextual estável e preferências em ${width}px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    let external = 0;
+    await context.route(/^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//, (route) => {
+      external += 1;
+      return route.fulfill({ status: 204 });
+    });
+    await page.goto("/oferta-suporte-curitiba?utm_source=qa&utm_medium=e2e&utm_campaign=motion_r6");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible()) await reject.click();
+    const origin = page.url();
+    await page.locator('[data-cta-location="oferta_suporte_curitiba_hero"]').click();
+    const modal = page.locator('[role="dialog"][data-triage="1"]');
+    const progress = modal.getByRole("progressbar");
+    const segment = progress.locator(":scope > div > div").first();
+    await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(modal).toHaveCSS("animation-duration", "0.16s");
+    await expect(segment).toHaveCSS("transition-duration", "0.22s");
+    await modal.getByRole("radio", { name: /Para mim ou minha residência/i }).click();
+    await expect(progress).toHaveAttribute("aria-valuenow", "2");
+    await expect(progress).toHaveCSS("scale", "none");
+    await expect(progress).toHaveCSS("transform", "none");
+    await expect(modal.getByText(/Qual o equipamento/i)).toBeVisible();
+    const back = modal.getByRole("button", { name: "Voltar", exact: true });
+    await expect(back).toBeVisible();
+    await back.scrollIntoViewIfNeeded();
+    const before = await back.boundingBox();
+    await back.focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    await expect(back).toBeFocused();
+    const arrow = back.locator(".lucide-arrow-left");
+    await expect.poll(() => arrow.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+    expect(await back.boundingBox()).toEqual(before);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(modal).toHaveCSS("animation-name", "none");
+    await expect(segment).toHaveCSS("transition-duration", "0s");
+    await expect(arrow).toHaveCSS("transform", "none");
+    await expect(progress).toHaveAttribute("aria-valuenow", "2");
+    await back.click();
+    await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(modal.getByRole("radio", { name: /Para mim ou minha residência/i })).toHaveAttribute("aria-checked", "true");
+    // A saída com respostas exige confirmação do usuário (contrato F2).
+    // O Playwright descarta dialogs nativos por padrão; testar a recusa e o aceite reais.
+    const refused = page.waitForEvent("dialog");
+    const firstEscape = page.keyboard.press("Escape");
+    const refusal = await refused;
+    expect(refusal.type()).toBe("confirm");
+    expect(refusal.message()).toContain("Fechar a triagem?");
+    await refusal.dismiss();
+    await firstEscape;
+    await expect(modal).toBeVisible();
+
+    const accepted = page.waitForEvent("dialog");
+    const secondEscape = page.keyboard.press("Escape");
+    const confirmation = await accepted;
+    expect(confirmation.type()).toBe("confirm");
+    expect(confirmation.message()).toContain("Fechar a triagem?");
+    await confirmation.accept();
+    await secondEscape;
+    await expect(modal).toBeHidden();
+    expect(page.url()).toBe(origin);
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/atendimento?utm_source=qa&utm_medium=e2e&utm_campaign=motion_r6");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.locator("html")).toHaveAttribute("data-reduced-motion", "false");
+    const funnel = page.getByRole("region", { name: "Funil de atendimento em quatro etapas" });
+    const step = funnel.locator('[aria-current="step"]');
+    await expect(step).toHaveText("1");
+    await expect(step).toHaveCSS("transition-duration", "0.16s, 0.16s");
+    await expect(funnel).toHaveAttribute("aria-busy", "false");
+    await expect(page.getByTestId("whatsapp-float")).toHaveCount(0);
+    await expect(page.getByRole("banner").getByRole("button", { name: "Iniciar atendimento técnico" })).toBeVisible();
+    const description = funnel.getByLabel(/Conte com suas palavras/i);
+    await expect(description).toBeEnabled();
+    await description.pressSequentially("Computador lento");
+    await expect(description).toHaveValue("Computador lento");
+    const next = funnel.getByRole("button", { name: "Continuar", exact: true });
+    await expect(next).toBeEnabled();
+    await next.click();
+    await expect(step).toHaveText("2");
+    await page.locator("html").evaluate((el) => el.setAttribute("data-reduced-motion", "true"));
+    await expect.poll(() => step.evaluate((el) => parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(0.01);
+    await funnel.getByRole("button", { name: "Voltar", exact: true }).click();
+    await expect(step).toHaveText("1");
+    await expect(description).toHaveValue("Computador lento");
+    expect(external).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+/** #511 — a antiga saída não deve interromper nem competir com o CTA atual.
+ * Mantém o fluxo real; os eventos exercitam os gatilhos históricos. */
+for (const { width, path, cta } of [
+  { width: 390, path: "/", cta: "cta_final" },
+  { width: 768, path: "/oferta-suporte-curitiba", cta: "oferta_suporte_curitiba_hero" },
+  { width: 1440, path: "/", cta: "cta_final" },
+  { width: 1440, path: "/oferta-suporte-curitiba", cta: "oferta_suporte_curitiba_hero" },
+]) {
+  test(`R6: saída sem interrupção ${path} em ${width}px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    let external = 0;
+    await context.route(/^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//, (route) => {
+      external++;
+      return route.fulfill({ status: 204 });
+    });
+    await page.goto(path + "?utm_source=qa&utm_medium=e2e&utm_campaign=exit_r6");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible()) await reject.click();
+    const origin = page.url();
+    // Prazo mínimo real do gatilho legado (15 s); sem fast-forward nem skip.
+    await page.waitForTimeout(16000);
+    await page.evaluate(() => {
+      document.dispatchEvent(new MouseEvent("mouseleave", { clientY: 0, bubbles: true }));
+      document.dispatchEvent(new Event("visibilitychange"));
+      window.scrollTo(0, 1500);
+    });
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await page.waitForTimeout(150);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(150);
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    const entry = page.locator(`[data-cta-location="${cta}"]`);
+    await expect(entry).toHaveAttribute("data-wa-funnel", "required");
+    await entry.click();
+    const modal = page.locator('[role="dialog"][data-triage="1"]');
+    await expect(modal).toBeVisible();
+    await expect(page.locator('[role="dialog"]')).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(modal).toBeHidden();
+    await expect(page.locator('[data-testid="exit-intent-dialog"]')).toHaveCount(0);
+    expect(page.url()).toBe(origin);
+    expect(external).toBe(0);
+  });
+}

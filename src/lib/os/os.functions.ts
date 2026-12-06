@@ -1,18 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
+import { isValidOsNumero, normalizeOsNumero } from "./osProtocol";
 
 /**
  * Consulta pública de OS pelo código único.
  *
- * Só devolve campos operacionais (status, prazo, observações públicas).
+ * Só devolve campos operacionais (status e prazo; nenhum campo livre).
  * Nenhum dado pessoal — nome, telefone, endereço e sintomas ficam fora da
  * resposta, porque o código sozinho não é uma credencial forte.
  */
 export const consultarOsPorProtocolo = createServerFn({ method: "POST" })
   .validator((input: { protocolo: string }) => ({
-    protocolo: String(input?.protocolo ?? "").trim().toUpperCase(),
+    protocolo: normalizeOsNumero(String(input?.protocolo ?? "")),
   }))
   .handler(async ({ data }) => {
-    if (!/^OS-[A-Z]{2,4}-\d{8}-\d{3,5}$/.test(data.protocolo)) {
+    if (!isValidOsNumero(data.protocolo)) {
       return { encontrada: false as const, motivo: "formato" as const };
     }
 
@@ -20,13 +21,13 @@ export const consultarOsPorProtocolo = createServerFn({ method: "POST" })
     const { data: os, error } = await supabaseAdmin
       .from("ordens_servico")
       .select(
-        "protocolo, status, modalidade, equipamento, previsao_conclusao, observacoes_publicas, created_at, updated_at",
+        "protocolo, status, previsao_conclusao, created_at, updated_at",
       )
       .eq("protocolo", data.protocolo)
       .maybeSingle();
 
     if (error) {
-      console.error("[os] consulta por protocolo falhou:", error.message);
+      console.error("[os] consulta por protocolo falhou:");
       return { encontrada: false as const, motivo: "indisponivel" as const };
     }
     if (!os) return { encontrada: false as const, motivo: "nao_encontrada" as const };
@@ -36,10 +37,10 @@ export const consultarOsPorProtocolo = createServerFn({ method: "POST" })
       os: {
         protocolo: os.protocolo,
         status: os.status,
-        modalidade: os.modalidade,
-        equipamento: os.equipamento,
+        modalidade: null,
+        equipamento: null,
         previsaoConclusao: os.previsao_conclusao,
-        observacoesPublicas: os.observacoes_publicas,
+        observacoesPublicas: null,
         criadaEm: os.created_at,
         atualizadaEm: os.updated_at,
       },

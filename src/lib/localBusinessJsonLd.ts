@@ -124,6 +124,7 @@ export function buildLocalBusinessSchema(opts: LocalBusinessOptions = {}) {
         itemOffered: {
           "@type": "Service",
           name: s.name,
+          serviceType: s.name,
           ...(s.url ? { url: absoluteUrl(s.url) } : {}),
           provider: { "@id": `${siteConfig.baseUrl}/#organization` },
           areaServed,

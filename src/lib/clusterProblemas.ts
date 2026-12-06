@@ -291,7 +291,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
     titulo: "Arquivos apagados ou disco que não abre: o que fazer agora",
     metaTitle: "Arquivos apagados: o que fazer antes de recuperar | O Técnico",
     metaDescription:
-      "Apagou arquivos, formatou por engano ou o HD parou de abrir? Veja o que fazer logo após a perda, o que evitar e como o tipo de mídia influencia a tentativa de recuperação.",
+      "Apagou arquivos ou o HD parou de abrir? Veja como agir após a perda, quais tentativas evitar e como a mídia influencia a recuperação.",
     resumo:
       "Em recuperação de dados, a primeira decisão é parar de gravar no dispositivo. Em HDs e algumas mídias, dados apagados podem permanecer até serem sobrescritos. Em SSDs modernos, recursos como TRIM e coleta de lixo podem tornar blocos apagados indisponíveis muito antes, mesmo sem nova gravação visível. Por isso o tipo de mídia e o que aconteceu depois da perda mudam completamente a chance de recuperação.",
     waMessage:
@@ -613,7 +613,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
     titulo: "HD fazendo barulho: clique, estalo ou zumbido no disco",
     metaTitle: "HD fazendo barulho: quando parar de usar | O Técnico",
     metaDescription:
-      "Clique repetido, estalo ou zumbido vindo do HD é sinal mecânico e urgente. Entenda cada ruído, o que fazer imediatamente e o que destrói a chance de recuperar os arquivos.",
+      "HD com clique, estalo ou zumbido? Entenda os sinais de risco, quando parar de usar o disco e o que evitar para preservar os arquivos.",
     resumo:
       "Ruído novo vindo do disco rígido é o único sintoma de informática que muda a ordem das prioridades: antes de qualquer reparo vem a cópia dos dados. HD é peça mecânica com pratos girando e um braço de leitura a micrômetros da superfície — quando esse conjunto começa a fazer barulho, cada minuto ligado pode transformar um arquivo recuperável em perda definitiva.",
     waMessage:

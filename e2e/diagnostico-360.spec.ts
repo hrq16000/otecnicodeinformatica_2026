@@ -19,9 +19,9 @@ test("Diagnóstico 360°: página indexável, caminhos recíprocos e pacote ínt
   }
   const sitemap = await request.get("/sitemap-main.xml");
   expect(await sitemap.text()).toContain("/diagnostico-360</loc>");
-  const zip = await request.get("/diagnostico360/v2/OTI-Diagnostico360-R2-portatil.zip");
+  const zip = await request.get("/diagnostico360/v2/OTI-Diagnostico360-R2.1-portatil.zip");
   expect(zip.status()).toBe(200);
-  expect(createHash("sha256").update(await zip.body()).digest("hex")).toBe("e3557eeb62066307f406b52dab9661a0e7f2eb920549034d4d46b75912fd5ac5");
+  expect(createHash("sha256").update(await zip.body()).digest("hex")).toBe("67941054fa907609c32a462817406f4d8dbbd2f2e28b3623e793a9f928633d46");
 });
 
 test("Laudo manual: identificação, conclusão, orçamento e exportação", async ({ page }) => {
@@ -95,4 +95,16 @@ test("Laudo: importa módulos de coleta local e distingue dado fictício", async
   await expect(page.locator("#metrics")).toContainText("4 núcleo(s)");
   await expect(page.locator("#meta")).toContainText("Equipamento QA Modelo QA");
   expect(await page.locator("main").evaluate(el => el.scrollWidth <= document.documentElement.clientWidth)).toBeTruthy();
+});
+
+test("Laudo: rejeita comparação incompatível sem alterar o laudo atual", async ({ page }) => {
+  await page.goto("/diagnostico360/v2/laudo.html");
+  await page.locator("#client").fill("Cliente sintético");
+  await page.locator("#previous-json").setInputFiles({
+    name: "versao-incompativel.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ version: "incompatível", sections: {} })),
+  });
+  await expect(page.locator("#compare-message")).toContainText(/importação não realizada/i);
+  await expect(page.locator("#client")).toHaveValue("Cliente sintético");
 });

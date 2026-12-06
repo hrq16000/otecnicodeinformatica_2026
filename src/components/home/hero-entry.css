@@ -394,3 +394,29 @@
     min-height: 3.7rem;
   }
 }
+
+.oti-home-local-first .oti-home-chat__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-height: 12rem;
+  overflow-y: auto;
+  padding: 0.25rem 0;
+}
+.oti-home-local-first .oti-home-chat__choices button {
+  min-height: 44px;
+  border: 1px solid #426572;
+  border-radius: 0.6rem;
+  padding: 0.35rem 0.65rem;
+  color: #e9f4f5;
+  background: #1d394a;
+  font-size: 0.8rem;
+  text-align: left;
+}
+.oti-home-local-first .oti-home-chat__choices button:hover:not(:disabled) {
+  border-color: #79d8bd;
+  background: #274b59;
+}
+.oti-home-local-first .oti-home-chat__choices button:disabled {
+  opacity: 0.6;
+}

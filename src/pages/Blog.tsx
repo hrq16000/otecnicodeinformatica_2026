@@ -1,3 +1,4 @@
+import "@/components/editorial/f5-editorial.css";
 import { useEffect, useState } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { PageSEO } from "@/components/PageSEO";
@@ -5,8 +6,6 @@ import { Link } from "@/lib/router-compat";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
-import { AnimatedSection } from "@/components/AnimatedSection";
-import { FloatingParticles } from "@/components/FloatingParticles";
 import { trackPageView } from "@/lib/analytics";
 import { getApprovedSlugs } from "@/lib/blogEditorialRegistry";
 import { getEditorialCover } from "@/lib/blogEditorialCovers";
@@ -185,31 +184,31 @@ const Blog = () => {
 
       <main>
         {/* ═══════════ HERO ═══════════ */}
-        <section className="relative overflow-hidden">
+        <section className="f5-editorial-masthead relative overflow-hidden">
           <div className="absolute inset-0 premium-gradient" />
-          <FloatingParticles count={20} />
+
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px] animate-breathe" />
-            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px] animate-breathe" style={{ animationDelay: "2.5s" }} />
+            <div className="absolute top-16 left-[10%] w-[500px] h-[500px] rounded-full bg-accent/[0.07] blur-[120px]" />
+            <div className="absolute bottom-0 right-[15%] w-[400px] h-[400px] rounded-full bg-primary/[0.06] blur-[100px]" />
           </div>
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: "32px 32px" }} />
 
-          <div className="container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24 px-4">
-            <AnimatedSection animation="fade-up">
-              <div className="max-w-3xl mx-auto text-center">
+          <div className="f5-editorial-masthead-inner container mx-auto relative z-10 pt-14 pb-20 md:pt-20 md:pb-24 px-4">
+            <div>
+              <div className="max-w-3xl mx-auto text-left">
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm font-medium text-white/90 mb-6 border border-white/15">
                   <BookOpen className="h-4 w-4 text-accent" />
                   <span>Guias técnicos</span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white leading-tight mb-5">
+                <h1 className="f5-editorial-title text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white leading-tight mb-5">
                   Central de conhecimento em informática
                 </h1>
-                <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
+                <p className="f5-editorial-lead text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed">
                   Explicações práticas para entender, prevenir e resolver problemas de computador,
                   notebook, Windows, Wi-Fi e dados — sem transformar toda dúvida em venda.
                 </p>
-                <div className="glow-separator max-w-[200px] mx-auto mt-6" />
-                <div className="mt-7 grid grid-cols-3 gap-3 text-left text-white/80 sm:max-w-xl sm:mx-auto">
+                <div className="glow-separator max-w-[200px] mt-6" />
+                <div className="mt-7 grid grid-cols-1 gap-2 text-left text-white/90 min-[360px]:grid-cols-3 sm:max-w-xl">
                   <span className="rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-xs leading-relaxed">
                     <strong className="block text-base text-white">{approvedSlugs.length}+</strong>
                     guias revisados
@@ -224,10 +223,10 @@ const Blog = () => {
                   </span>
                 </div>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
           <div className="absolute bottom-0 left-0 right-0">
-            <svg viewBox="0 0 1440 60" fill="none" className="w-full" preserveAspectRatio="none">
+            <svg aria-hidden="true" width={1440} height={60} viewBox="0 0 1440 60" fill="none" className="block h-auto w-full" preserveAspectRatio="none">
               <path d="M0 60L48 52C96 44 192 28 288 22C384 16 480 20 576 28C672 36 768 48 864 50C960 52 1056 44 1152 36C1248 28 1344 20 1392 16L1440 12V60H0Z" className="fill-background" />
             </svg>
           </div>
@@ -237,8 +236,8 @@ const Blog = () => {
         <section className="py-16 md:py-20 bg-background">
           <div className="container mx-auto px-4">
             {!hasApproved ? (
-              <AnimatedSection>
-                <div className="max-w-2xl mx-auto text-center rounded-2xl border border-border bg-card p-8 md:p-12 shadow-sm">
+              <div>
+                <div className="f5-editorial-card max-w-2xl mx-auto text-center rounded-2xl border border-border bg-card p-8 md:p-12 shadow-sm">
                   <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 mb-6">
                     <Clock className="h-7 w-7 text-accent" />
                   </div>
@@ -268,9 +267,9 @@ const Blog = () => {
                     </Link>
                   </div>
                 </div>
-              </AnimatedSection>
+              </div>
             ) : (
-              <AnimatedSection>
+              <div>
                 <div className="max-w-6xl mx-auto">
                   <div className="max-w-3xl mb-9">
                     <span className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Por onde começar</span>
@@ -288,7 +287,7 @@ const Blog = () => {
                       <li key={to}>
                         <Link
                           to={to}
-                          className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-md"
+                          className="f5-editorial-card group flex h-full flex-col rounded-2xl border border-border bg-card p-5"
                         >
                           <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
                             <Icon className="h-5 w-5" aria-hidden="true" />
@@ -417,7 +416,7 @@ const Blog = () => {
                         <li key={slug}>
                           <Link
                             to={`/blog/${slug}`}
-                            className="block h-full rounded-xl border border-border bg-card overflow-hidden hover:border-accent/40 transition-colors"
+                            className="f5-editorial-card block h-full rounded-xl border border-border bg-card overflow-hidden"
                           >
                             {cover && (
                               <img
@@ -461,7 +460,7 @@ const Blog = () => {
                     </p>
                   )}
                 </div>
-              </AnimatedSection>
+              </div>
             )}
 
           </div>
@@ -469,7 +468,7 @@ const Blog = () => {
 
         <section className="border-y border-border bg-accent/[0.04] py-14">
           <div className="container mx-auto px-4">
-            <AnimatedSection>
+            <div>
               <div className="mx-auto grid max-w-5xl gap-6 rounded-2xl border border-accent/20 bg-background p-6 md:grid-cols-[1.4fr_0.8fr] md:p-8">
                 <div>
                   <span className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Orientação antes do orçamento</span>
@@ -489,14 +488,14 @@ const Blog = () => {
                   </Link>
                 </div>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </section>
 
         {/* ═══════════ POLÍTICA EDITORIAL ═══════════ */}
         <section className="py-14 bg-muted/30 border-y border-border">
           <div className="container mx-auto px-4">
-            <AnimatedSection>
+            <div>
               <div className="max-w-3xl mx-auto">
                 <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-3 flex items-center gap-3">
                   <ShieldCheck className="h-6 w-6 text-accent" />
@@ -521,14 +520,14 @@ const Blog = () => {
                   .
                 </p>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </section>
 
         {/* ═══════════ LINKS INSTITUCIONAIS ═══════════ */}
         <section className="py-14 bg-background">
           <div className="container mx-auto px-4">
-            <AnimatedSection>
+            <div>
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-6 text-center">
                   Continue por aqui
@@ -538,7 +537,7 @@ const Blog = () => {
                     <Link
                       key={to}
                       to={to}
-                      className="group flex items-start gap-4 rounded-xl border border-border bg-card p-5 hover:border-accent/40 hover:shadow-md transition-all"
+                      className="f5-editorial-card group flex items-start gap-4 rounded-xl border border-border bg-card p-5"
                     >
                       <span className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-accent/10 flex-shrink-0">
                         <Icon className="h-5 w-5 text-accent" />
@@ -553,7 +552,7 @@ const Blog = () => {
                   ))}
                 </div>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </section>
 

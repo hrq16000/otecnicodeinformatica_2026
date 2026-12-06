@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Remoção de Vírus no Centro de Curitiba | Limpeza Completa | O Técnico de Informática",
-  metaDescription: "Remoção de vírus e malware no Centro de Curitiba. Limpeza completa, proteção avançada e antivírus profissional. Atendimento conforme a agenda. A partir de R$ 79,99.",
+  metaDescription: "Remoção de vírus e malware no Centro de Curitiba. Limpeza completa, proteção avançada e antivírus profissional. Atendimento conforme a agenda. Consulte valor e disponibilidade.",
   
   servico: "Remoção de Vírus",
   servicoSlug: "remocao-virus",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Remoção de Vírus no Centro de Curitiba",
   subtitulo: "Limpeza completa de vírus, malware, ransomware e spyware. Proteção profissional com antivírus atualizado e atendimento conforme disponibilidade no Centro.",
   
-  precoBase: "R$ 79,99",
-  precoDescricao: "Inclui remoção completa, instalação de antivírus e orientação de segurança.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Seu computador está lento, abrindo propagandas ou travando no Centro de Curitiba? Nossa equipe 
     especializada em segurança digital atende toda a região central com rapidez. Removemos vírus, 
@@ -43,19 +43,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Meus arquivos serão perdidos na remoção de vírus?", 
-      resposta: "Não! Nosso processo preserva todos os seus arquivos. Em casos de ransomware, avaliamos a possibilidade de recuperação dos dados criptografados." 
+      resposta: "Não! Nosso processo preserva todos os seus arquivos. Em casos de ransomware, avaliamos a possibilidade de recuperação dos dados criptografados."
     },
     { 
       pergunta: "Quanto tempo leva a remoção de vírus?", 
-      resposta: "Em média 1 a 3 horas, dependendo da gravidade da infecção. Infecções mais complexas como ransomware podem levar mais tempo." 
+      resposta: "Em média 1 a 3 horas, dependendo da gravidade da infecção. Infecções mais complexas como ransomware podem levar mais tempo."
     },
     { 
       pergunta: "Vocês atendem empresas no Centro?", 
-      resposta: "Sim! Atendemos escritórios e empresas com prioridade. Oferecemos contratos de suporte com monitoramento contínuo de segurança." 
+      resposta: "Sim! Atendemos escritórios e empresas com prioridade. Oferecemos contratos de suporte com monitoramento contínuo de segurança."
     },
     { 
       pergunta: "O antivírus instalado é gratuito ou pago?", 
-      resposta: "Instalamos versões profissionais gratuitas de alta qualidade. Se preferir, também configuramos soluções pagas premium com desconto especial." 
+      resposta: "Instalamos versões profissionais gratuitas de alta qualidade. Se preferir, também configuramos soluções pagas, mediante autorização e orçamento de licenças."
     },
   ],
   

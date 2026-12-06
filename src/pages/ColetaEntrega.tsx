@@ -1,3 +1,5 @@
+import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
+import { REGRA_CANCELAMENTO } from "@/lib/precosConfig";
 import { SmartImage } from "@/components/SmartImage";
 import { FotoCredito } from "@/components/FotoCredito";
 import { useEffect } from "react";
@@ -23,7 +25,7 @@ import {
 } from "@/components/ui/accordion";
 import {
   COLETA_TAXA_MINIMA_LABEL,
-  DIAGNOSTICO_VALOR_LABEL,
+  COLETA_TAXA_MINIMA,
   EQUIPAMENTOS_COLETA,
   PRAZOS,
   REGRA_ESTIMATIVA_GRATIS,
@@ -38,7 +40,7 @@ const faqItems = [
   { q: "Como funciona o agendamento?", a: `Fazemos uma triagem pelo WhatsApp antes de agendar. Na coleta, identificamos o equipamento e registramos os acessórios recebidos. A taxa mínima pré-aprovada é de ${COLETA_TAXA_MINIMA_LABEL}.` },
   { q: "O reparo é executado direto?", a: "Não. Após o recebimento fazemos o diagnóstico e a execução só acontece depois da sua aprovação do valor do serviço. Peças e componentes, quando necessários, ficam fora do valor-base." },
   { q: "Qual o prazo?", a: `${PRAZOS[0].equipamentos}: ${PRAZOS[0].prazo}. ${PRAZOS[1].equipamentos}: ${PRAZOS[1].prazo}. O prazo depende do tipo de falha e da fila do laboratório.` },
-  { q: "E se eu desistir após o diagnóstico?", a: `Você paga apenas o valor do diagnóstico (${DIAGNOSTICO_VALOR_LABEL}) e agendamos a devolução do equipamento.` },
+  { q: "E se eu desistir após o diagnóstico?", a: `Aplicam-se as condições da coleta: ${REGRA_CANCELAMENTO} A cobrança e a devolução seguem o contrato aprovado.` },
 ];
 
 const ColetaEntrega = () => {
@@ -56,6 +58,37 @@ const ColetaEntrega = () => {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
   const handleCTA = (label: string) => trackCTAClick("whatsapp", `coleta-${label}`);
 
+  useJsonLdSlot(SCHEMA_SLOTS.service, {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${SITE_BASE_URL}/coleta-e-entrega#service`,
+        name: "Coleta e Entrega de Equipamentos para Reparo",
+        serviceType: "Logística reversa de equipamentos eletrônicos para conserto em bancada",
+        description: "Coleta no endereço do cliente, diagnóstico em bancada e devolução conforme o contrato aprovado, em Curitiba e região metropolitana mediante disponibilidade.",
+        areaServed: [
+          { "@type": "City", name: "Curitiba" },
+          { "@type": "AdministrativeArea", name: "Região Metropolitana de Curitiba" },
+        ],
+        provider: { "@id": `${SITE_BASE_URL}/#organization` },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "BRL",
+          url: `${SITE_BASE_URL}/coleta-e-entrega`,
+          priceSpecification: [
+            { "@type": "PriceSpecification", name: "Mínimo pré-aprovado com coleta", minPrice: COLETA_TAXA_MINIMA, priceCurrency: "BRL", description: "Mínimo pré-aprovado, não preço fechado do reparo. Acima disso, autorização do cliente." },
+          ],
+        },
+      }, SLOT_PRIORITY.page);
+  useJsonLdSlot(SCHEMA_SLOTS.faq, {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${SITE_BASE_URL}/coleta-e-entrega#faq`,
+        mainEntity: faqItems.map((f) => ({
+          "@type": "Question", name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }, SLOT_PRIORITY.page);
+
   return (
     <div className="min-h-screen bg-background">
       <LocalBusinessJsonLd
@@ -70,38 +103,8 @@ const ColetaEntrega = () => {
         ]}
       />
       <PageSEO title="Coleta e Entrega de Computador e Notebook em Curitiba" description="Coleta e entrega agendada para computadores e notebooks que precisam de diagnóstico, manutenção ou serviço técnico em bancada." path="/coleta-e-entrega" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Serviços", path: "/servicos" }, { name: "Coleta e Entrega", path: "/coleta-e-entrega" }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "@id": `${SITE_BASE_URL}/coleta-e-entrega#service`,
-        name: "Coleta e Entrega de Equipamentos para Reparo",
-        serviceType: "Logística reversa de equipamentos eletrônicos para conserto em bancada",
-        description: "Coleta no endereço do cliente, reparo em laboratório com diagnóstico completo e devolução do equipamento funcionando. Cobre Curitiba e região metropolitana.",
-        areaServed: [
-          { "@type": "City", name: "Curitiba" },
-          { "@type": "AdministrativeArea", name: "Região Metropolitana de Curitiba" },
-        ],
-        provider: { "@id": `${SITE_BASE_URL}/#organization` },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "BRL",
-          price: "299.99",
-          url: `${SITE_BASE_URL}/coleta-e-entrega`,
-          availability: "https://schema.org/InStock",
-          priceSpecification: [
-            { "@type": "PriceSpecification", name: "Reparo mínimo com coleta", price: "299.99", priceCurrency: "BRL", description: "Taxa mínima pré-aprovada. Acima disso, autorização do cliente." },
-            { "@type": "PriceSpecification", name: "Diagnóstico em bancada (se desistir)", price: "99.99", priceCurrency: "BRL" },
-          ],
-        },
-      })}} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqItems.map((f) => ({
-          "@type": "Question", name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      })}} />
+      
+      
       <JsonLdSchema />
       <Header />
       <Breadcrumbs items={[{ label: "Serviços", href: "/servicos" }, { label: "Coleta e Entrega" }]} />
@@ -197,7 +200,7 @@ const ColetaEntrega = () => {
                 {[
                   { icon: Phone, title: "1. Contato Inicial", desc: `Você descreve o problema via WhatsApp. O técnico faz uma estimativa gratuita e informa as condições. valor preciso somente com compromisso (taxa mínima ${COLETA_TAXA_MINIMA_LABEL} pré-aprovada).` },
                   { icon: Truck, title: "2. Coleta no Local", desc: "Agendamos a coleta no seu endereço, em horário conveniente. O equipamento é embalado com proteção profissional para transporte seguro." },
-                  { icon: Shield, title: "3. Diagnóstico e Aprovação", desc: `Em laboratório, o técnico realiza diagnóstico completo. Se estiver dentro do valor pré-aprovado (${COLETA_TAXA_MINIMA_LABEL}), o reparo é realizado. Acima disso, consultamos antes.` },
+                  { icon: Shield, title: "3. Diagnóstico e Aprovação", desc: `Em laboratório, o técnico realiza diagnóstico completo. Confirmamos o escopo autorizado dentro do mínimo pré-aprovado (${COLETA_TAXA_MINIMA_LABEL}). Acima disso, consultamos antes.` },
                   { icon: Package, title: "4. Entrega com Garantia", desc: "Equipamento reparado, testado e devolvido no seu endereço. Garantia por escrito de todo o serviço realizado." },
                 ].map((step, i) => {
                   const Icon = step.icon;
@@ -289,14 +292,14 @@ const ColetaEntrega = () => {
               </h2>
               <div className="bg-secondary rounded-2xl p-6 md:p-8 border-2 border-accent/20 text-center">
                 <p className="text-muted-foreground mb-4">
-                  A coleta e entrega está <strong className="text-accent">inclusa no valor do reparo</strong> quando o serviço é aprovado. {REGRA_ESTIMATIVA_GRATIS}. valor preciso somente com compromisso.
+                  A coleta e entrega está <strong className="text-accent">inclusa no mínimo pré-aprovado</strong>. {REGRA_ESTIMATIVA_GRATIS}. Valor final somente após avaliação e aprovação.
                 </p>
                 <div className="bg-accent/10 rounded-xl p-4 mb-4">
                   <p className="text-sm text-foreground font-medium">
                     Taxa mínima pré-aprovada: <strong className="text-accent">{COLETA_TAXA_MINIMA_LABEL}</strong>
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Reparos dentro desse valor são executados automaticamente. Acima, consultamos antes.
+                    O escopo precisa ser aprovado antes da execução. Acima do mínimo, consultamos antes.
                   </p>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-3 mb-6">

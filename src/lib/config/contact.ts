@@ -3,12 +3,13 @@
 // FAIL CLOSED: sem número da nova operação configurado, todo CTA cai em
 // /funil-indisponivel — jamais existe fallback para o número da marca de origem.
 import { envStr } from "./env";
+import { approvedWhatsAppNumber } from "../../../config/contact-policy.mjs";
 
-const raw = envStr("VITE_WHATSAPP_NUMBER");
-const valid = Boolean(raw && /^\d{12,15}$/.test(raw));
+const raw = approvedWhatsAppNumber(envStr("VITE_WHATSAPP_NUMBER"));
+const valid = Boolean(raw);
 
 /** Número em formato wa.me (somente dígitos). Vazio = canal desligado. */
-export const WHATSAPP_NUMBER = valid ? (raw as string) : "";
+export const WHATSAPP_NUMBER = raw;
 export const WHATSAPP_CONFIGURED = valid;
 /** E.164 para JSON-LD. `undefined` some do schema ao serializar. */
 export const WHATSAPP_PHONE_E164 = valid ? `+${raw}` : undefined;

@@ -30,7 +30,7 @@ describe("chatBridge — contrato canônico", () => {
     const accepted = { ...answers, termsAccepted: Object.fromEntries(getTermsForAnswers(answers).map(t => [t.id, true])) };
     expect(stage(accepted)).toBe("review");
     const message = buildWhatsAppMessage(accepted, "QA-CHAT");
-    expect(message).toContain("Diagnóstico provável (IA): Computador não liga");
+    expect(message).toContain("Serviço sugerido (preliminar): Computador não liga");
     expect(message).toContain(PRICING.coletaMin);
     expect(message).toContain("Nível de urgência estimado (IA): alta");
   });
@@ -190,4 +190,41 @@ it("F1 replaces a tracked locality suggestion but never a visitor selection", ()
   expect(updated.fields.bairro).toBe("Pinhais, PR");
   expect(updated.fields["private-address"]).toBeUndefined();
   expect(applyEntryLocation(prior, incoming).fields.bairro).toBe("Batel, Curitiba");
+});
+
+it("R2: nova correção explícita substitui seleção confirmada, mas texto comum não", () => {
+  const prior = { ...EMPTY_ANSWERS, customerType: "residential" as const, equipment: "pc" as const,
+    symptom: "nao-liga-placa", fields: { tipo: "notebook", liga: "nao-liga", nome: "QA", bairro: "Curitiba, PR" } };
+  const description = "Corrigindo: TV sem som";
+  const input = { entrada: resolveEntry(description, {}), description };
+  expect(applyChatExtraction(prior, input).answers.equipment).toBe("pc");
+  const revised = applyChatExtraction(prior, input, { allowExplicitCorrection: true }).answers;
+  expect(revised).toMatchObject({ equipment: "tv", symptom: "sem-som", fields: { nome: "QA", bairro: "Curitiba, PR" } });
+  expect(revised.fields.liga).toBeUndefined();
+  expect(applyChatExtraction(prior, { description: "TV sem som" }, { allowExplicitCorrection: true }).answers.equipment).toBe("pc");
+});
+
+it("R2: mensagem privada preserva observação manual e só um relato atualizado", () => {
+  const first = applyChatExtraction({ ...EMPTY_ANSWERS, finalNotes: "Observação manual QA" }, { description: "Notebook lento" }).answers;
+  const second = applyChatExtraction(first, { description: "Notebook lento. Corrigindo: tela azul" }).answers;
+  const msg = buildWhatsAppMessage(second, "T-QA", "https://example.test/servicos");
+  expect(msg).toContain("Observação manual QA");
+  expect(msg).toContain("Corrigindo: tela azul");
+  expect(msg.match(/Solicitação via Triagem IA/g)).toHaveLength(1);
+});
+
+describe("R3 business dossier continuity", () => {
+  it("reuses reported environment, operational impact, and eligible modality", async () => {
+    const { resolveEntry } = await import("./entryExtraction");
+    const description = "Backup empresarial do nosso servidor. Atendimento avulso. Atendimento presencial. A empresa inteira está afetada.";
+    const entrada = resolveEntry(description, {});
+    const { answers, provenance } = applyChatExtraction(EMPTY_ANSWERS, { entrada, description });
+    expect(answers.business).toMatchObject({
+      "biz-intent": "dados", "biz-engagement": "one_time", "biz-environment": "servidor",
+      "biz-impact": "empresa-toda", "biz-modality": "visita", "biz-descricao": description,
+    });
+    expect(provenance["business.biz-modality"]?.source).toBe("explicit");
+    const changed = { ...entrada, technical: { ...entrada.technical, business: { ...entrada.technical.business, "biz-modality": "remoto" } } };
+    expect(applyChatExtraction(EMPTY_ANSWERS, { entrada: changed, description }).answers.business["biz-modality"]).toBeUndefined();
+  });
 });

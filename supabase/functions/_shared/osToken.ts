@@ -31,6 +31,7 @@ const fromB64url = (value: string) => {
 };
 
 async function key() {
+  if (!SECRET) throw new Error("missing_token_secret");
   return await crypto.subtle.importKey(
     "raw",
     enc.encode(SECRET),
@@ -40,33 +41,53 @@ async function key() {
   );
 }
 
+async function streamKey() {
+  if (!SECRET) throw new Error("missing_token_secret");
+  const raw = await crypto.subtle.digest("SHA-256", enc.encode("oti-os-stream:v2:" + SECRET));
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+
 export async function signOsToken(tel: string, scope: OsTokenScope, ttlSeconds: number) {
   const payload: Payload = { tel, scope, exp: Date.now() + ttlSeconds * 1000 };
+  if (scope === "stream") {
+    // EventSource carries its credential in a URL. Do not put readable PII in it.
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await streamKey(), enc.encode(JSON.stringify(payload)));
+    return "v2." + b64url(iv) + "." + b64url(new Uint8Array(cipher));
+  }
   const body = b64url(enc.encode(JSON.stringify(payload)));
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await key(), enc.encode(body)));
   return `${body}.${b64url(sig)}`;
 }
 
+export async function verifyOsTokenClaims(token: unknown, scope: OsTokenScope): Promise<Payload | null> {
+  if (typeof token !== "string" || token.length > 512) return null;
+  try {
+    let raw: Uint8Array;
+    if (scope === "stream") {
+      // Reject older stream tokens (they could be issued to unverified callers).
+      if (!/^v2\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) return null;
+      const [, iv, ciphertext] = token.split(".");
+      const nonce = fromB64url(iv);
+      if (nonce.length !== 12) return null;
+      raw = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce }, await streamKey(), fromB64url(ciphertext)));
+    } else {
+      if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) return null;
+      const [body, sig] = token.split(".");
+      if (!await crypto.subtle.verify("HMAC", await key(), fromB64url(sig), enc.encode(body))) return null;
+      raw = fromB64url(body);
+    }
+    const payload = JSON.parse(new TextDecoder().decode(raw)) as Payload;
+    if (!payload || payload.scope !== scope || !Number.isSafeInteger(payload.exp) || payload.exp <= Date.now()) return null;
+    if (typeof payload.tel !== "string" || normalizePhone(payload.tel) !== payload.tel) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
 export async function verifyOsToken(token: unknown, scope: OsTokenScope): Promise<string | null> {
-  if (typeof token !== "string" || !token.includes(".")) return null;
-  const [body, sig] = token.split(".");
-  if (!body || !sig) return null;
-  let ok = false;
-  try {
-    ok = await crypto.subtle.verify("HMAC", await key(), fromB64url(sig), enc.encode(body));
-  } catch {
-    return null;
-  }
-  if (!ok) return null;
-  try {
-    const payload = JSON.parse(new TextDecoder().decode(fromB64url(body))) as Payload;
-    if (payload.scope !== scope) return null;
-    if (!payload.exp || payload.exp < Date.now()) return null;
-    if (!/^\d{11}$/.test(payload.tel)) return null;
-    return payload.tel;
-  } catch {
-    return null;
-  }
+  return (await verifyOsTokenClaims(token, scope))?.tel ?? null;
 }
 
 export async function sha256(value: string) {

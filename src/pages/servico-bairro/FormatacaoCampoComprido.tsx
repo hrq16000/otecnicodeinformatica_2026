@@ -2,7 +2,7 @@ import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplat
 
 const data: ServicoBairroData = {
   metaTitle: "Formatação de Computador no Campo Comprido Curitiba | O Técnico de Informática",
-  metaDescription: "Formatação de computador e notebook no Campo Comprido, Curitiba. Windows 10/11 original, backup completo e programas. a partir de R$ 99,99.",
+  metaDescription: "Formatação de computador e notebook no Campo Comprido, Curitiba. Windows 10/11 original, backup completo e programas. Consulte valor e disponibilidade.",
   
   servico: "Formatação de Computador",
   servicoSlug: "formatacao-computador",
@@ -13,8 +13,8 @@ const data: ServicoBairroData = {
   h1: "Formatação de Computador no Campo Comprido",
   subtitulo: "Formatação completa com backup seguro e instalação de Windows original. Atendimento a domicílio no Campo Comprido.",
   
-  precoBase: "R$ 99,99",
-  precoDescricao: "Inclui Windows, drivers e programas essenciais. Atendimento a domicílio.",
+  precoBase: "Valor após avaliação",
+  precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
   
   descricaoLonga: `Precisa formatar seu computador ou notebook no Campo Comprido? Atendemos toda a região com 
     agilidade, incluindo residências próximas ao Shopping Barigüi, escritórios na Rua Eduardo 
@@ -44,19 +44,19 @@ const data: ServicoBairroData = {
   faq: [
     { 
       pergunta: "Atendem perto do Shopping Barigüi?", 
-      resposta: "Sim! Atendemos toda região do Campo Comprido, incluindo proximidades do Shopping Barigüi, Rua Eduardo Sprada e arredores." 
+      resposta: "Sim! Atendemos toda região do Campo Comprido, incluindo proximidades do Shopping Barigüi, Rua Eduardo Sprada e arredores."
     },
     { 
       pergunta: "Formatam computador gamer?", 
-      resposta: "Sim! Formatamos e otimizamos PCs gamer com drivers específicos para placa de vídeo, configurações de performance e programas essenciais para jogos." 
+      resposta: "Sim! Formatamos e otimizamos PCs gamer com drivers específicos para placa de vídeo, configurações de performance e programas essenciais para jogos."
     },
     { 
       pergunta: "Quanto tempo demora a formatação?", 
-      resposta: "Em média 1 a 2 horas, incluindo backup e instalação de todos os programas." 
+      resposta: "Em média 1 a 2 horas, incluindo backup e instalação de todos os programas."
     },
     { 
       pergunta: "Instalam dual boot Linux?", 
-      resposta: "Sim! Configuramos dual boot Windows + Linux (Ubuntu, Mint, etc.) para quem precisa dos dois sistemas." 
+      resposta: "Sim! Configuramos dual boot Windows + Linux (Ubuntu, Mint, etc.) para quem precisa dos dois sistemas."
     },
   ],
   

@@ -90,8 +90,9 @@ export const Footer = ({ editorialContext }: { editorialContext?: string } = {})
   const localBusinessSchema = useMemo(
     () => ({
       "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "ProfessionalService", "ComputerRepairService"],
+      "@type": ["LocalBusiness"],
       "@id": `${siteConfig.baseUrl}/#localbusiness`,
+      parentOrganization: { "@id": `${siteConfig.baseUrl}/#organization` },
       name: siteConfig.brandName,
       ...(siteConfig.legalName ? { legalName: siteConfig.legalName } : {}),
       foundingDate: siteConfig.foundedYear,

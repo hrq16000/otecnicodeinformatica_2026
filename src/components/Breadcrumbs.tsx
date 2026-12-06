@@ -43,22 +43,25 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
         <div className="container mx-auto px-4 py-3">
           <ol className="flex flex-wrap items-center gap-1 text-sm">
             {allItems.map((item, index) => (
-              <li key={index} className="flex items-center">
+              <li key={index} className="flex min-w-0 max-w-full items-center">
                 {index > 0 && (
-                  <ChevronRight className="h-4 w-4 text-muted-foreground mx-1" />
+                  <ChevronRight className="mx-1 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 )}
                 {item.href && index < allItems.length - 1 ? (
                   <Link
                     to={item.href}
-                    className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-colors"
+                    className="flex min-h-6 min-w-0 items-center gap-1 rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                   >
-                    {index === 0 && <Home className="h-4 w-4" />}
-                    <span>{item.label}</span>
+                    {index === 0 && <Home className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{item.label}</span>
                   </Link>
                 ) : (
-                  <span className="flex items-center gap-1 text-foreground font-medium">
-                    {index === 0 && <Home className="h-4 w-4" />}
-                    <span>{item.label}</span>
+                  <span
+                    aria-current={index === allItems.length - 1 ? "page" : undefined}
+                    className="flex min-h-6 min-w-0 items-center gap-1 font-medium text-foreground"
+                  >
+                    {index === 0 && <Home className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{item.label}</span>
                   </span>
                 )}
               </li>

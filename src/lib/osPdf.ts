@@ -26,14 +26,14 @@ export interface OsPdfData {
   observacoes?: string | null;
   etapas: OsPdfEtapa[];
   fotos: string[];
-  progresso: number;
+  progresso: number | null;
 }
 
 const fmt = (iso?: string | null) =>
   iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
 
 const rotuloStatus = (s?: string) =>
-  s === "concluida" ? "Concluída" : s === "andamento" ? "Em andamento" : "Pendente";
+  s === "concluida" ? "Concluída" : s === "andamento" ? "Em andamento" : s === "registrada" ? "Registrada" : "Pendente";
 
 /** Gera e baixa o PDF da OS. Lança erro em caso de falha na geração. */
 export async function baixarPdfOs(data: OsPdfData): Promise<void> {
@@ -49,7 +49,7 @@ export async function baixarPdfOs(data: OsPdfData): Promise<void> {
   pdf.heading("Resumo");
   pdf.keyValue("Protocolo", data.protocolo);
   pdf.keyValue("Situação", data.status);
-  pdf.keyValue("Progresso", `${data.progresso}%`);
+  pdf.keyValue("Progresso", data.progresso === null ? "Não informado" : `${data.progresso}%`);
   pdf.keyValue(
     "Equipamento",
     [data.equipamento, data.marcaModelo].filter(Boolean).join(" · ") || "—",
@@ -65,7 +65,7 @@ export async function baixarPdfOs(data: OsPdfData): Promise<void> {
     pdf.paragraph("Nenhuma etapa registrada até o momento.");
   } else {
     for (const etapa of data.etapas) {
-      const quando = etapa.em ? fmt(etapa.em) : etapa.prazo ? `Prazo: ${etapa.prazo}` : "Aguardando";
+      const quando = etapa.em ? fmt(etapa.em) : etapa.prazo ? `Prazo: ${etapa.prazo}` : etapa.status === "registrada" ? "Data não informada" : "Aguardando";
       pdf.bullet(
         `${etapa.titulo} — ${rotuloStatus(etapa.status)}`,
         `${quando}${etapa.nota ? ` · ${etapa.nota}` : ""}`,

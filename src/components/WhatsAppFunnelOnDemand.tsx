@@ -13,6 +13,7 @@ type FunnelIntent = { location?: string; message?: string };
 type FunnelWindow = Window & {
   __waFunnelQueue?: FunnelIntent[];
   __waFunnelBridgeReady?: boolean;
+  __waFunnelIntentReady?: boolean;
   __lastCtaType?: string;
   __lastCtaLocation?: string;
 };
@@ -257,7 +258,9 @@ export function WhatsAppFunnelOnDemand() {
     window.addEventListener("vite:preloadError", onFunnelPreloadError, true);
     window.addEventListener("keydown", onShortcut, true);
     window.addEventListener("hashchange", onHashChange);
+    appWindow.__waFunnelIntentReady = true;
     return () => {
+      appWindow.__waFunnelIntentReady = false;
       active = false;
       observe.disconnect();
       clearPending();

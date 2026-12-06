@@ -14,6 +14,7 @@ import {
 const MENU_SELECTOR = [
   "#site-menu:not([hidden])",
   'header [aria-haspopup][aria-expanded="true"]',
+  'header [aria-controls^="oti-mega-"][aria-expanded="true"]',
   '[aria-haspopup="menu"][aria-expanded="true"]',
   '[role="menu"][data-state="open"]',
   '[role="listbox"][data-state="open"]',

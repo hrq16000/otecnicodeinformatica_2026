@@ -80,23 +80,23 @@ const nearbyCities = [
 const faqs = [
   {
     question: "Quanto custa um valor de assistência técnica em Curitiba?",
-    answer: "O diagnóstico e o valor do atendimento são gratuitos e sem compromisso. Você só aprova o serviço se concordar com o valor e o prazo apresentados pelo técnico.",
+    answer: "A modalidade, as condições de diagnóstico, o valor e o prazo são confirmados na triagem. Nenhum serviço começa sem autorização.",
   },
   {
     question: "Vocês têm garantia no reparo de consoles (PS5, Xbox, Switch)?",
-    answer: "Sim. Todo serviço executado tem garantia de 90 dias cobrindo o defeito reparado e as peças substituídas, conforme nota fiscal e ordem de serviço.",
+    answer: "A garantia cobre a mão de obra do serviço executado, conforme registro aprovado. Peças seguem a garantia do fornecedor.",
   },
   {
     question: "Atendem em toda Curitiba e região metropolitana?",
-    answer: "Sim. Atendemos toda Curitiba e região metropolitana (São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e outras), com opção de retirada e entrega via motoboy.",
+    answer: "Curitiba e Região Metropolitana são a área da operação própria, conforme agenda e deslocamento. A coleta e entrega dependem da modalidade e da localidade.",
   },
   {
     question: "Fazem assistência técnica para clientes de outras cidades do Brasil?",
-    answer: "Sim. Recebemos aparelhos de todo o Brasil via transportadora e contamos com uma rede de parceiros técnicos para atendimento nacional. Fale com o especialista no WhatsApp para combinar a logística.",
+    answer: "A operação própria atende Curitiba e Região Metropolitana conforme agenda e deslocamento. Para outras localidades, consulte suporte remoto compatível, logística ou encaminhamento a parceiros nacionais, mediante confirmação de cobertura e condições.",
   },
   {
     question: "Quanto tempo demora o reparo de uma placa de vídeo ou console?",
-    answer: "O diagnóstico fica pronto em até 24h úteis. O reparo em si depende da complexidade — reballing de GPU, troca de leitor de PS5 e similares costumam ficar prontos em 3 a 7 dias úteis após aprovação.",
+    answer: "O prazo é informado após avaliação, conforme peça e complexidade. Reparos de placa e outros casos de bancada dependem da disponibilidade de componentes e da autorização do cliente.",
   },
   {
     question: "Usam peças originais nos reparos?",
@@ -191,11 +191,11 @@ const consoleGroups = [
 ];
 
 const differentials = [
-  { icon: Clock, title: "Diagnóstico Rápido", text: "Avaliação técnica em até 24h." },
-  { icon: ShieldCheck, title: "Garantia de 90 dias", text: "Em todo serviço executado." },
+  { icon: Clock, title: "Diagnóstico Técnico", text: "Prazo confirmado após avaliação." },
+  { icon: ShieldCheck, title: "Garantia registrada", text: "Conforme serviço executado." },
   { icon: Sparkles, title: "Peças de qualidade", text: "Componentes testados e originais." },
   { icon: CheckCircle2, title: "atendimento sem compromisso", text: "Preço justo e transparente." },
-  { icon: Wrench, title: "Atende toda Curitiba", text: "Retirada e entrega via motoboy opcional." },
+  { icon: Wrench, title: "Curitiba e região", text: "Coleta conforme cobertura e condições." },
   { icon: Star, title: "Técnico identificado", text: "Técnico identificado no atendimento." },
 ];
 
@@ -430,7 +430,7 @@ export default function AssistenciaTecnicaCuritiba() {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-2.5">
-                {["Valor do atendimento Grátis", "Garantia 90 dias", "Peças Originais", "Atende toda Curitiba"].map((t) => (
+                {["Valor aprovado antes", "Garantia conforme serviço", "Peças orçadas à parte", "Curitiba e RMC sob consulta"].map((t) => (
                   <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/15 px-3 py-1.5 text-sm text-white/90">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                     {t}

@@ -25,6 +25,20 @@ const MAX_POR_PAGINA = 3;
 
 /** Página comercial → artigos aprovados semanticamente relacionados. */
 const MAPA: Record<string, EditorialInboundLink[]> = {
+  "/conserto-impressora-curitiba": [
+    {
+      slug: "como-imprimir-pdf-windows",
+      label: "Como salvar ou imprimir em PDF no Windows sem impressora física",
+      hint: "Saída de documento em PDF por impressão virtual ou exportação preservando estrutura e acessibilidade; não instalação de impressora física nem gestão de Microsoft 365."
+    },
+  ],
+  "/quando-nao-compensa": [
+    {
+      slug: "quando-trocar-computador-ou-reparar",
+      label: "Reparar, fazer upgrade ou trocar o computador? Como comparar as três decisões",
+      hint: "Planejamento de ciclo de vida: custo total, compatibilidade, suporte e continuidade. A avaliação comercial de consertar ou não e o defeito isolado mantêm seus próprios owners."
+    },
+  ],
   "/servicos/upgrade-ssd-ram": [
     {
       slug: "ssd-nvme-nao-aparece-no-gerenciador-de-discos",
@@ -185,6 +199,11 @@ const MAPA: Record<string, EditorialInboundLink[]> = {
       slug: "como-escolher-uma-workstation",
       label: "Como escolher uma workstation profissional",
       hint: "Levantamento de requisitos antes de definir peças de uma estação de trabalho.",
+    },
+    {
+      slug: "office-365-guia-completo-empresas",
+      label: "Microsoft 365 para empresas: escolha de licença, implantação e suporte",
+      hint: "Seleção de licença, implantação e aceitação empresarial de Microsoft 365; não configuração de uma conta Outlook nem comparação pessoal de assinatura."
     },
   ],
   "/servicos/suporte-tecnico-empresarial": [
@@ -372,6 +391,11 @@ const MAPA: Record<string, EditorialInboundLink[]> = {
       slug: "windows-update-nao-funciona-o-que-verificar",
       label: "Windows Update não funciona: por onde começar",
       hint: "Triagem por estágio antes de qualquer comando, sem desativar serviços.",
+    },
+    {
+      slug: "diagnostico-tecnico-por-que-e-pago",
+      label: "Por que o diagnóstico técnico exige trabalho: como avaliar evidências antes do reparo",
+      hint: "Método de investigação e interpretação de evidências, o que pedir na conclusão e como validar resultados. Condições comerciais são exclusivas da página canônica."
     },
   ],
 };

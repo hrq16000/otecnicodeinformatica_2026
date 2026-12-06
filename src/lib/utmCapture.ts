@@ -4,31 +4,19 @@
  */
 
 const KEY = "utm_payload_v1";
-const UTM_KEYS = [
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_term",
-  "utm_content",
-  "gclid",
-] as const;
-
-export type UtmPayload = Partial<Record<(typeof UTM_KEYS)[number], string>>;
+import { cleanUrlUtms, sanitizeUtms, utmsFromSearch, type UtmPayload } from "./trackingPrivacy";
+export { sanitizeUtms } from "./trackingPrivacy";
+export type { UtmPayload } from "./trackingPrivacy";
 
 export function captureUtmsFromUrl(): UtmPayload {
   if (typeof window === "undefined") return {};
   try {
-    const sp = new URLSearchParams(window.location.search);
-    const incoming: UtmPayload = {};
-    for (const k of UTM_KEYS) {
-      const v = sp.get(k);
-      if (v) incoming[k] = v.slice(0, 200);
-    }
+    const incoming = utmsFromSearch(window.location.search);
     const existing = readUtms();
     // Primeiro hit ganha (atribuição); só sobrescreve se vier algo novo
     const merged: UtmPayload = { ...incoming, ...existing };
     if (Object.keys(merged).length > 0) {
-      sessionStorage.setItem(KEY, JSON.stringify(merged));
+      try { sessionStorage.setItem(KEY, JSON.stringify(merged)); } catch { /* still return safe campaign tokens */ }
     }
     return merged;
   } catch {
@@ -40,7 +28,13 @@ export function readUtms(): UtmPayload {
   if (typeof window === "undefined") return {};
   try {
     const raw = sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as UtmPayload) : {};
+    if (!raw) return {};
+    const safe = sanitizeUtms(JSON.parse(raw));
+    try {
+      if (Object.keys(safe).length) sessionStorage.setItem(KEY, JSON.stringify(safe));
+      else sessionStorage.removeItem(KEY);
+    } catch { /* safe result remains usable */ }
+    return safe;
   } catch {
     return {};
   }
@@ -53,6 +47,7 @@ export function readUtms(): UtmPayload {
  * (Rodada 8A: `utm_medium=organic` fixo contaminava o funil).
  */
 export function appendUtmsToUrl(url: URL): URL {
+  cleanUrlUtms(url);
   const utms = readUtms();
   for (const [k, v] of Object.entries(utms)) {
     if (v && !url.searchParams.has(k)) url.searchParams.set(k, v);

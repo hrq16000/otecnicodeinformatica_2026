@@ -1,0 +1,202 @@
+{
+  "code": "OTI-FILA-ZERO-F5-R9-20261205",
+  "base": "8cfdc56178ff7ee061f7079da366dc33364f1a36",
+  "scope": "Somente duas fotografias externas licenciadas; inventário R8 permanece histórico e inalterado. Sem aprovação automática.",
+  "licenseEvidence": {
+    "url": "https://www.pexels.com/license/",
+    "verifiedAt": "2026-12-05",
+    "summary": "Utilização gratuita em site/blog, modificação permitida, crédito não obrigatório mas recomendado; não respalda marcas/endosso e não permite redistribuição como stock."
+  },
+  "assets": [
+    {
+      "slug": "como-economizar-bateria-celular",
+      "title": "Smartphone Charging with Portable Power Bank",
+      "author": "Eleonora Vokueva",
+      "sourceUrl": "https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/",
+      "downloadUrl": "https://images.pexels.com/photos/37475677/pexels-photo-37475677.jpeg?cs=srgb&dl=pexels-eleonora-vokueva-2161345723-37475677.jpg&fm=jpg",
+      "photoId": 37475677,
+      "sourcePublishedAt": "2026-05-07",
+      "alt": "Celular com indicador de carga de 11% conectado a uma bateria portátil por cabo laranja sobre mesa de madeira",
+      "note": "Foto de referência de carregamento e indicador de bateria; não é aparelho de cliente, teste de autonomia nem recomendação de acessório.",
+      "sourceType": "PEXELS",
+      "platform": "Pexels",
+      "imageOrigin": "licensed",
+      "license": "Licença Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "attributionRequired": false,
+      "attribution": "Foto: Eleonora Vokueva (Pexels), Licença Pexels — https://www.pexels.com/photo/smartphone-charging-with-portable-power-bank-37475677/",
+      "verifiedAt": "2026-12-05",
+      "verification": "Página original da fotografia identifica autor, dimensões e licença Free; link de download original conferido. Licença oficial permite uso editorial em site/blog e alteração; crédito voluntário registrado. Não vender como stock, sugerir endosso, usar como marca nem redistribuir como banco de fotos.",
+      "transform": "Orientação EXIF aplicada, recorte retangular de pixels originais, redimensionamento Lanczos, compressão JPEG/WebP/AVIF e remoção de metadados; sem preenchimento generativo ou alteração de interface. Originais preservados na origem; somente derivados são versionados.",
+      "original": {
+        "width": 5776,
+        "height": 3248,
+        "byteLength": 1923649,
+        "sha256": "2d706349f489578052dfc50292e4c3d60f29145229ec6fbcc9e27cb60e6b7c79"
+      },
+      "cropBox": [
+        0,
+        108,
+        5776,
+        3140
+      ],
+      "variants": [
+        {
+          "path": "/blog/como-economizar-bateria-celular.jpg",
+          "format": "jpeg",
+          "width": 1200,
+          "height": 630,
+          "byteLength": 167221,
+          "sha256": "838b563deed4714e15f232cbd281b8c5a1c66bfe1a702b9ae0d132e94ed18486",
+          "gitBlobSha": "af645a9cf93bb29df24ecdb3f7fabd32dd07b662",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-economizar-bateria-celular.webp",
+          "format": "webp",
+          "width": 1200,
+          "height": 630,
+          "byteLength": 103786,
+          "sha256": "1ff5685f4829f3118d05ec886f50694eb4adaf3606606ea72f8a25da056e45e7",
+          "gitBlobSha": "25f4d0f75c5cec3ab4815f53a624f6fbf889eb11",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-economizar-bateria-celular.avif",
+          "format": "avif",
+          "width": 1200,
+          "height": 630,
+          "byteLength": 65659,
+          "sha256": "85e453a9c89f8e861756059b9f94cc508d12f737c51c0acf7a1a7a324517d798",
+          "gitBlobSha": "08830c3df79a16eef4eecd86064229197b2b3b5c",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-economizar-bateria-celular-768.jpg",
+          "format": "jpeg",
+          "width": 768,
+          "height": 403,
+          "byteLength": 65323,
+          "sha256": "fa1f1430968fd9615ea053988ee36d24734a865c3e44ff57a542fcd0b308b6a5",
+          "gitBlobSha": "5f865a0a8427cd280eaa5d94b727b501bbfac580",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-economizar-bateria-celular-768.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 403,
+          "byteLength": 38870,
+          "sha256": "6e4c3a7fd8cd1bf8ef34efdfb999284810391a2d313f0c24b219228712d09d54",
+          "gitBlobSha": "725337b20b3e05f87d9e8c0d8a36e9d89d55b724",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-economizar-bateria-celular-768.avif",
+          "format": "avif",
+          "width": 768,
+          "height": 403,
+          "byteLength": 27356,
+          "sha256": "f56921306924eeb94ded16e4a09a72231558d692519eb9e3b6191e9bdf08fc28",
+          "gitBlobSha": "88dac6b45150b510c2c1f8e5e5a5ffb96cdbb263",
+          "metadataStripped": true
+        }
+      ]
+    },
+    {
+      "slug": "como-instalar-aplicativos-celular-com-seguranca",
+      "title": "Hand Holding Smartphone with App Store Interface",
+      "author": "Andrey Matveev",
+      "sourceUrl": "https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/",
+      "downloadUrl": "https://images.pexels.com/photos/40898194/pexels-photo-40898194.jpeg?cs=srgb&dl=pexels-zeleboba-40898194.jpg&fm=jpg",
+      "photoId": 40898194,
+      "sourcePublishedAt": "2026-11-09",
+      "alt": "Mão segurando celular com tela de uma loja de aplicativos e fundo amarelo",
+      "note": "Foto de referência de uma loja de aplicativos de fabricante, em outro idioma; não mostra Play Store ou App Store da Apple, não é passo do tutorial nem endosso da loja.",
+      "sourceType": "PEXELS",
+      "platform": "Pexels",
+      "imageOrigin": "licensed",
+      "license": "Licença Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "attributionRequired": false,
+      "attribution": "Foto: Andrey Matveev (Pexels), Licença Pexels — https://www.pexels.com/photo/hand-holding-smartphone-with-app-store-interface-40898194/",
+      "verifiedAt": "2026-12-05",
+      "verification": "Página original da fotografia identifica autor, dimensões e licença Free; link de download original conferido. Licença oficial permite uso editorial em site/blog e alteração; crédito voluntário registrado. Não vender como stock, sugerir endosso, usar como marca nem redistribuir como banco de fotos.",
+      "transform": "Orientação EXIF aplicada, recorte retangular de pixels originais, redimensionamento Lanczos, compressão JPEG/WebP/AVIF e remoção de metadados; sem preenchimento generativo ou alteração de interface. Originais preservados na origem; somente derivados são versionados.",
+      "original": {
+        "width": 5760,
+        "height": 4320,
+        "byteLength": 1648455,
+        "sha256": "7b5917ae4e41782b939c5b88506135a005af5998372c53d828ad2f90cf0f68e4"
+      },
+      "cropBox": [
+        0,
+        207,
+        5760,
+        3231
+      ],
+      "variants": [
+        {
+          "path": "/blog/como-instalar-aplicativos-celular-com-seguranca.jpg",
+          "format": "jpeg",
+          "width": 1200,
+          "height": 630,
+          "byteLength": 79435,
+          "sha256": "02592d32d541c998031401053bbf41d363c8920ae4cb15fb3dbd7afaf6a396cf",
+          "gitBlobSha": "ebe0b8691a588101f91c214f05de2ddee194d2c4",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-instalar-aplicativos-celular-com-seguranca.webp",
+          "format": "webp",
+          "width": 1200,
+          "height": 630,
+          "byteLength": 40166,
+          "sha256": "312bd2c451e56291bcb241c7bb6a0f19340934dfb8dd8b5aa53b5c2600df68ae",
+          "gitBlobSha": "b40e01ff910977d1847f86967095ae123985a2ca",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-instalar-aplicativos-celular-com-seguranca.avif",
+          "format": "avif",
+          "width": 1200,
+          "height": 630,
+          "byteLength": 26796,
+          "sha256": "cf6d92446f878c17fd007c488613ad65b1451f5c7e421da7c66aa57dbd06ec64",
+          "gitBlobSha": "08de37d45cd5c869ef5184a788fe02788fbc099a",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-instalar-aplicativos-celular-com-seguranca-768.jpg",
+          "format": "jpeg",
+          "width": 768,
+          "height": 403,
+          "byteLength": 30924,
+          "sha256": "deeddac04848619531b559479a2902849571517a952da7a5388cc9387d5204de",
+          "gitBlobSha": "1f03a1aac2bf0de5f84e2a0a4928b99af63a406c",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-instalar-aplicativos-celular-com-seguranca-768.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 403,
+          "byteLength": 15664,
+          "sha256": "efb74801b03fb46ec3e365e09760f4ca62fd2b3c7115d0313d60b7ed73c26274",
+          "gitBlobSha": "08153bbe15c84c37572e9c3e22376b6d5a42d3f9",
+          "metadataStripped": true
+        },
+        {
+          "path": "/blog/como-instalar-aplicativos-celular-com-seguranca-768.avif",
+          "format": "avif",
+          "width": 768,
+          "height": 403,
+          "byteLength": 11298,
+          "sha256": "7f81038225f5e3c38b9279e31861159b461067f4ec88440fdfe71412b5a829bd",
+          "gitBlobSha": "176a3abf565dd78b6194e1642665e908719d685b",
+          "metadataStripped": true
+        }
+      ]
+    }
+  ]
+}
