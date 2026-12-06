@@ -53,6 +53,14 @@ describe("check-missing-exports — chamadas de roteador", () => {
     expect(result.stderr).toContain('usa "useParams" sem importar');
   });
 
+  it.each(["", " "])("bloqueia chamada livre após spread (%j)", (space) => {
+    const result = runGate({
+      "route.tsx": `export const getParams = () => ({ ...${space}useParams() });`,
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('usa "useParams" sem importar');
+  });
+
   it("continua bloqueando componente JSX sem import", () => {
     const result = runGate({
       "broken.tsx": 'export const App = () => <Navigate to="/" />;',
