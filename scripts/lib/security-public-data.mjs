@@ -1,5 +1,13 @@
 /** Shared, fail-closed public-data boundary. Never read or log response bodies. */
 import { readFileSync } from "node:fs";
+import {
+  PUBLIC_PROJECT_REF,
+  PublicBackendConfigError,
+  isPublicKey,
+  requirePublicCredentials,
+} from "../../config/public-backend.mjs";
+
+export { isPublicKey };
 
 const root = new URL("../../", import.meta.url);
 const read = (path) => {
@@ -14,9 +22,7 @@ const envValue = (file, key) =>
     .match(new RegExp(`^\\s*(?:export\\s+)?${key}\\s*=\\s*(.*)$`, "m"))?.[1]
     ?.trim()
     .replace(/^["']|["']$/g, "");
-const EXPECTED = /^([a-z0-9]{20})$/;
 const BLOCKED = new Set([401, 403]);
-const configurationError = (code) => Object.assign(new Error(code), { code });
 
 // Only these fixed labels may leave the credential validator.
 export function publicConfigurationReason(error) {
@@ -62,46 +68,9 @@ export function publicCredentials({
   const raw = viteOnly
     ? value("VITE_SUPABASE_URL")
     : value("VITE_SUPABASE_URL", "SUPABASE_URL");
-  if (!project || !EXPECTED.test(project))
-    throw configurationError("PROJECT_ID_INVALID");
-  if (!raw) throw configurationError("VITE_SUPABASE_URL_MISSING");
-  if (!key) throw configurationError("VITE_SUPABASE_PUBLISHABLE_KEY_MISSING");
-  let url;
-  try {
-    url = new URL(raw);
-  } catch {
-    throw configurationError("SUPABASE_URL_INVALID");
-  }
-  if (
-    url.origin !== `https://${project}.supabase.co` ||
-    url.username ||
-    url.password ||
-    url.pathname !== "/" ||
-    url.search ||
-    url.hash
-  )
-    throw configurationError("SUPABASE_PROJECT_MISMATCH");
-  if (!isPublicKey(key, project))
-    throw configurationError("SUPABASE_PUBLIC_KEY_INVALID");
-  return { origin: url.origin, key };
-}
-
-export function isPublicKey(key, project) {
-  if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) return true;
-  try {
-    const parts = key.split(".");
-    if (
-      parts.length !== 3 ||
-      !parts.every((part) => /^[A-Za-z0-9_-]+$/.test(part))
-    )
-      return false;
-    const claims = JSON.parse(
-      Buffer.from(parts[1], "base64url").toString("utf8"),
-    );
-    return claims.role === "anon" && claims.ref === project;
-  } catch {
-    return false;
-  }
+  if (project !== PUBLIC_PROJECT_REF)
+    throw new PublicBackendConfigError("PROJECT_ID_INVALID");
+  return requirePublicCredentials(raw, key);
 }
 
 const SAFE_COLUMNS =
@@ -122,13 +91,13 @@ export async function runPublicDataGate({
 } = {}) {
   let auth;
   try {
-    auth =
-      credentials ??
-      publicCredentials(
-        process.env.GITHUB_ACTIONS === "true"
-          ? { envFile: "", viteOnly: true }
-          : {},
-      );
+    auth = credentials
+      ? requirePublicCredentials(credentials.origin, credentials.key)
+      : publicCredentials(
+          process.env.GITHUB_ACTIONS === "true"
+            ? { envFile: "", viteOnly: true }
+            : {},
+        );
   } catch (error) {
     log.error(
       `[FAIL] Public Supabase configuration: ${publicConfigurationReason(error)}.`,
@@ -151,6 +120,15 @@ export async function runPublicDataGate({
         init.body = JSON.stringify({ city_slug: null, url: null });
       }
       const response = await fetcher(`${auth.origin}/rest/v1/${path}`, init);
+      if (
+        response.redirected ||
+        (response.status >= 300 && response.status < 400)
+      ) {
+        log.error(
+          `[FAIL] ${id}: redirect rejected; security status unverified.`,
+        );
+        return false;
+      }
       const status = response.status;
       const valid =
         expected === "allowed" ? status === 200 : BLOCKED.has(status);

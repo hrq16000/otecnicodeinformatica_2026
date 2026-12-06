@@ -20,7 +20,9 @@ import { useServerFn } from "@tanstack/react-start";
 import { respondToOrder, readOrdersPage, editOrder, authorizeOrderSummaryExport } from "@/lib/os/orderAttendance.functions";
 import { OrderResponseChart } from "./OrderResponseChart";
 import { orderAgeDays } from "@/lib/os/orderMetrics";
-import { buildOrderSummaryCsv, CONFIRMATION, ORDER_PAGE_SIZE, ORDER_MAX_ROWS, editOrderSchema, type OrderEdit } from "@/lib/os/orderOperations";
+import { orderMargin } from "@/lib/os/orderProfit";
+import { OrderProfitPanel } from "./OrderProfitPanel";
+import { buildOrderSummaryCsv, CONFIRMATION, FINANCIAL_UNAVAILABLE, ORDER_PAGE_SIZE, ORDER_MAX_ROWS, editOrderSchema, type OrderEdit } from "@/lib/os/orderOperations";
 import { normalizeOsHistory } from "@/lib/os/osHistory";
 import { isDeniedOrderError, isDefinitiveOrderError, UNKNOWN_ORDER_RESULT } from "@/lib/os/orderMutationReceipt";
 
@@ -40,6 +42,8 @@ interface OrdemRow {
   neighborhood_slug: string | null;
   marca_modelo: string | null;
   etapas: Json;
+  valor_cobrado: number | null;
+  custo_real: number | null;
 }
 
 const DISPLAY_PAGE_SIZE = 25;
@@ -48,7 +52,7 @@ const duration=(ms:number|null)=>ms===null?"Sem registro":`${(ms/3600000).toLoca
 type Draft = { value: string; baseline: string };
 type PendingWrite = { id:string; operationId:string; expectedUpdatedAt:string } &
   ({kind:"edit";patch:OrderEdit["patch"];confirmed:boolean}|{kind:"reply";text:string});
-const fieldPrefix: Record<keyof OrderEdit["patch"],string> = {status:"status",previsao_conclusao:"prazo",observacoes_publicas:"obs",equipamento:"equip",marca_modelo:"modelo",sintomas:"sintoma"};
+const fieldPrefix: Record<keyof OrderEdit["patch"],string> = {status:"status",previsao_conclusao:"prazo",observacoes_publicas:"obs",equipamento:"equip",marca_modelo:"modelo",sintomas:"sintoma",valor_cobrado:"valor-cobrado",custo_real:"custo-real"};
 
 /** Keep an unsaved edit separate from the latest confirmed server value. */
 function OrderDraftField({
@@ -58,6 +62,7 @@ function OrderDraftField({
   disabled,
   multiline,
   textField,
+  numeric,
   draft,
   onDraftChange,
   onSave,
@@ -68,6 +73,7 @@ function OrderDraftField({
   disabled: boolean;
   multiline?: boolean;
   textField?: boolean;
+  numeric?: boolean;
   draft: Draft | null;
   onDraftChange: (draft: Draft | null) => void;
   onSave: (value: string) => Promise<boolean>;
@@ -90,7 +96,7 @@ function OrderDraftField({
   return (
     <div className="grid gap-1.5">
       <Label htmlFor={id}>{label}</Label>
-      {multiline ? <Textarea {...props} rows={2} /> : <Input {...props} type={textField ? "text" : "date"} />}
+      {multiline ? <Textarea {...props} rows={2} /> : <Input {...props} type={numeric ? "number" : textField ? "text" : "date"} {...(numeric ? {min:0,max:99999999.99,step:0.01,inputMode:"decimal" as const} : {})} />}
       {conflict && <p role="alert" className="text-sm text-destructive">O valor foi alterado no servidor. Confira o valor atual antes de editar novamente.</p>}
       {draft && <div className="flex flex-wrap gap-2">
         <Button type="button" size="sm" variant="outline" disabled={disabled || conflict} onClick={() => void save()}>Salvar {label.toLowerCase()}</Button>
@@ -153,6 +159,7 @@ export const OrdensServicoPanel = () => {
   };
   const [page,setPage] = useState(0);
   const [snapshotReady,setSnapshotReady] = useState(false);
+  const [financialAvailable,setFinancialAvailable] = useState(false);
   const [exporting,setExporting] = useState(false);
   const sendReply=useServerFn(respondToOrder);
   const readPage=useServerFn(readOrdersPage);
@@ -167,7 +174,8 @@ export const OrdensServicoPanel = () => {
   const hasDrafts=Object.keys(drafts).length>0 || Object.values(replies).some(v=>v.trim()) || Object.keys(pending).length>0;
   useEffect(()=>{if(!hasDrafts)return;const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=""};window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn)},[hasDrafts]);
   const [now,setNow]=useState(Date.now());
-  const metricas=useMemo(()=>summarizeOrders(ordens,dias),[ordens,dias]);
+  const metricas=useMemo(()=>summarizeOrders(ordens,dias,now),[ordens,dias,now]);
+  const profitRows=useMemo(()=>ordens.filter(o=>{const created=Date.parse(o.created_at);return Number.isFinite(created)&&created>=now-dias*86400000&&created<=now}),[ordens,dias,now]);
 
   // Cada leitura tem uma geração. Uma gravação invalida leituras iniciadas
   // antes do recibo, sem comparar ou normalizar os timestamps do banco.
@@ -176,7 +184,7 @@ export const OrdensServicoPanel = () => {
 
   const clearDenied = useCallback(() => {
     ++readGeneration.current;activeRead.current=null;setCarregando(false);
-    pendingRef.current={};setPending({});setOrdens([]);setSnapshotReady(false);setSelected(null);setReplies({});setDrafts({});
+    pendingRef.current={};setPending({});setOrdens([]);setSnapshotReady(false);setFinancialAvailable(false);setSelected(null);setReplies({});setDrafts({});
     setErro("Acesso administrativo necessário.");
   },[]);
 
@@ -186,26 +194,35 @@ export const OrdensServicoPanel = () => {
     activeRead.current = generation;
     setCarregando(true);
     setErro(null);
-    const all: OrdemRow[] = [];
-    const seen = new Set<string>();
-    let total: number | null = null;
     try {
-      for (let offset = 0; offset < ORDER_MAX_ROWS; offset += ORDER_PAGE_SIZE) {
-        const result = await readPageRef.current({data:{offset}});
-        if (generation !== readGeneration.current) return;
-        if (result.kind === "denied") {clearDenied();return}
-        if (result.kind !== "ok" || !Number.isSafeInteger(result.count) || result.count < 0 || result.count > ORDER_MAX_ROWS) throw new Error("Leitura indisponível ou acima do limite de segurança.");
-        if (total === null) total = result.count;
-        if (result.count !== total || result.rows.length !== Math.min(ORDER_PAGE_SIZE,total-offset)) throw new Error("A lista mudou durante a leitura. Atualize novamente.");
-        for (const row of result.rows as OrdemRow[]) {
-          if (!row.id || seen.has(row.id)) throw new Error("A lista mudou durante a leitura. Atualize novamente.");
-          seen.add(row.id); all.push(row);
+      // Só um erro explícito de coluna financeira permite reiniciar a leitura,
+      // sob os mesmos limites e autorização antes/depois de cada página.
+      for (const includeFinancial of [true,false]) {
+        const all: OrdemRow[] = [];
+        const seen = new Set<string>();
+        let total: number | null = null;
+        let restart=false;
+        for (let offset = 0; offset < ORDER_MAX_ROWS; offset += ORDER_PAGE_SIZE) {
+          const result = await readPageRef.current({data:{offset,includeFinancial}});
+          if (generation !== readGeneration.current) return;
+          if (result.kind === "denied") {clearDenied();return}
+          if (includeFinancial && result.kind==="financial-missing") {restart=true;break}
+          if (result.kind !== "ok" || !Number.isSafeInteger(result.count) || result.count < 0 || result.count > ORDER_MAX_ROWS) throw new Error("Leitura indisponível ou acima do limite de segurança.");
+          if (total === null) total = result.count;
+          if (result.count !== total || result.rows.length !== Math.min(ORDER_PAGE_SIZE,total-offset)) throw new Error("A lista mudou durante a leitura. Atualize novamente.");
+          for (const row of result.rows as OrdemRow[]) {
+            if (!row.id || seen.has(row.id)) throw new Error("A lista mudou durante a leitura. Atualize novamente.");
+            seen.add(row.id);
+            all.push(includeFinancial?row:{...row,valor_cobrado:null,custo_real:null});
+          }
+          if (all.length === total) break;
         }
-        if (all.length === total) break;
+        if (generation !== readGeneration.current) return;
+        if (restart) continue;
+        if (total === null || all.length !== total) throw new Error("Leitura incompleta.");
+        setOrdens(all);setFinancialAvailable(includeFinancial);setSnapshotReady(true);setNow(Date.now());
+        break;
       }
-      if (generation !== readGeneration.current) return;
-      if (total === null || all.length !== total) throw new Error("Leitura incompleta.");
-      setOrdens(all);setSnapshotReady(true);setNow(Date.now());
     } catch (error) {
       if (generation === readGeneration.current) {
         const message=error instanceof Error ? error.message : "Não foi possível carregar as ordens";
@@ -285,7 +302,11 @@ export const OrdensServicoPanel = () => {
     } catch(error) {
       const msg=error instanceof Error?error.message:"";
       if(isDeniedOrderError(msg)){clearDenied();toast.error("Acesso administrativo necessário.");}
-      else if(isDefinitiveOrderError(msg)){updatePending(id,null);toast.error(msg);}
+      else if(msg===FINANCIAL_UNAVAILABLE && command.kind==="edit"){
+        updatePending(id,null);setFinancialAvailable(false);
+        setDrafts(prev=>{const next={...prev};delete next["valor-cobrado-"+id];delete next["custo-real-"+id];return next});
+        toast.error(msg);
+      } else if(isDefinitiveOrderError(msg)){updatePending(id,null);toast.error(msg);}
       else{updatePending(id,command);toast.error(UNKNOWN_ORDER_RESULT);}
       return false;
     } finally {endWrite()}
@@ -335,6 +356,7 @@ export const OrdensServicoPanel = () => {
         <h2 className="mt-5 text-lg font-semibold">Tempo médio por sintoma e bairro</h2>
         <p className="text-sm text-muted-foreground">Primeira resposta publicada na OS, desde sua criação. Conclusão: criação até serviço pronto. Não inclui mensagens externas do WhatsApp.</p>
         <OrderResponseChart rows={metricas.durations} />
+        {financialAvailable ? <OrderProfitPanel rows={profitRows} /> : <p role="status" className="text-sm text-muted-foreground">Campos financeiros indisponíveis no ambiente gerenciado; os demais dados e operações da OS permanecem disponíveis.</p>}
         <div className="overflow-x-auto"><table className="mt-3 w-full text-sm"><thead><tr className="text-left"><th>Sintoma · bairro</th><th>Primeira resposta</th><th>OS medidas</th><th>Conclusão</th><th>OS medidas</th></tr></thead><tbody>{metricas.durations.map(d=><tr key={d.key}><td className="py-2">{d.key}</td><td>{duration(d.responseMs)}</td><td>{d.responseCount}</td><td>{duration(d.completionMs)}</td><td>{d.completionCount}</td></tr>)}</tbody></table></div>
         {!metricas.durations.length && <p className="py-3 text-muted-foreground">Sem tempos registrados no período.</p>}
       </section>}
@@ -399,6 +421,7 @@ export const OrdensServicoPanel = () => {
         {displayed.map((os) => {
           const atual = knownOsStatus(os.status);
           const uncertain=pending[os.id];const editDisabled=salvando!==null || !!uncertain;
+          const margem=orderMargin(os.valor_cobrado,os.custo_real);
           return (
             <Card key={os.id} className="p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -413,6 +436,13 @@ export const OrdensServicoPanel = () => {
 
               <p className="mt-3 text-sm">{os.cliente_nome || "Cliente não informado"} · {os.marca_modelo || "Modelo não informado"}</p>
               <p className="text-sm">{os.sintomas || "Sintoma não informado"} · {os.city || "Cidade não informada"} · {os.neighborhood_slug || "Bairro não informado"}</p>
+              {financialAvailable && <>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <OrderDraftField id={`valor-cobrado-${os.id}`} label="Valor cobrado (R$)" persisted={os.valor_cobrado==null?"":String(os.valor_cobrado)} numeric disabled={editDisabled} {...draftProps(`valor-cobrado-${os.id}`)} onSave={value=>atualizar(os.id,{valor_cobrado:value===""?null:Number(value)})}/>
+                <OrderDraftField id={`custo-real-${os.id}`} label="Custo real (R$)" persisted={os.custo_real==null?"":String(os.custo_real)} numeric disabled={editDisabled} {...draftProps(`custo-real-${os.id}`)} onSave={value=>atualizar(os.id,{custo_real:value===""?null:Number(value)})}/>
+              </div>
+              <p className="mt-2 text-sm">{margem?`Lucro ${margem.lucro.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})} · margem ${margem.margem===null?"—":`${(margem.margem*100).toFixed(1)}%`}`:"Preencha valor e custo para ver o lucro"}</p>
+              </>}
               {uncertain && <div role="alert" className="mt-3 space-y-2 rounded border border-destructive/40 p-3"><p className="font-medium">Resultado da operação desconhecido.</p><p className="text-sm">A última gravação pode ter sido concluída. Não altere a solicitação; repita somente a mesma operação para obter o recibo ou concluir com a versão original. Nenhuma nova operação será criada.</p><Button type="button" variant="outline" disabled={salvando!==null} onClick={()=>void runWrite(uncertain)}>Conciliar mesma operação</Button></div>}
               <Button variant="outline" className="mt-3" disabled={salvando !== null} onClick={()=>{setSelected(selected===os.id?null:os.id);}}>Atender ordem</Button>
               {selected===os.id && <section className="mt-4 space-y-3 border-t border-border pt-4" aria-label={`Atendimento ${os.protocolo}`}>

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { EXPECTED_WHATSAPP_NUMBER } from "./site-env";
 
 /**
  * Smoke test: verifica que a home publicada carrega, expõe a versão do build
@@ -34,7 +35,7 @@ test.describe("smoke: home CTAs", () => {
     const waLinks = page.locator('a[href*="wa.me/"]');
     await expect(waLinks.first()).toBeVisible({ timeout: 8000 });
     const href = await waLinks.first().getAttribute("href");
-    expect(href).toMatch(/wa\.me\/5541997086380/);
+    expect(href).toContain(`wa.me/${EXPECTED_WHATSAPP_NUMBER}?`);
 
     // Clique não deve quebrar a página (sem navegação real — interceptamos)
     let clicked = false;

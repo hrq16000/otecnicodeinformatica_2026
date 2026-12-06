@@ -115,31 +115,53 @@ test("cópia indisponível mantém fallback sequencial e ambos os gates", () => 
   assert.match(failure.stdout, /verify=7 deploy:check=8/);
 });
 
-test("gate oficial recebe a mesma dupla pública que Security, sem credencial administrativa", () => {
-  const ci = readFileSync(
-    new URL("../.github/workflows/ci.yml", import.meta.url),
-    "utf8",
-  );
-  const security = readFileSync(
-    new URL("../.github/workflows/security.yml", import.meta.url),
-    "utf8",
-  );
-  const recurring = readFileSync(
-    new URL("../.github/workflows/security-recurring.yml", import.meta.url),
-    "utf8",
-  );
+test("gate oficial exige prova isolada de segurança sem credenciais externas", () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const ci = read("../.github/workflows/ci.yml");
+  const security = read("../.github/workflows/security.yml");
+  const recurring = read("../.github/workflows/security-recurring.yml");
+  const scripts = JSON.parse(read("../package.json")).scripts;
+  const pipeline = read("./pipelines.config.mjs");
   const gate = ci
     .split("- name: verify + deploy:check (gates oficiais)")[1]
     ?.split("\n      - name:")[0];
   assert.ok(gate, "step oficial ausente");
-  for (const name of ["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"]) {
-    const mapping = name + ": $" + "{{ secrets." + name + " }}";
-    assert.ok(gate.includes(mapping), name + " ausente no gate central");
-    assert.ok(security.includes(mapping), name + " divergente de Security");
-    assert.ok(recurring.includes(mapping), name + " divergente de recurring");
+  assert.match(gate, /run: bash scripts\/run-ci-gates\.sh/);
+  assert.match(pipeline, /script: "check:security"/);
+  assert.equal(
+    scripts["check:security"],
+    "npm run check:security-regressions && npm run check:security:isolated",
+  );
+  assert.equal(
+    scripts["check:security:isolated"],
+    "node tests/security/run-isolated.mjs all",
+  );
+  assert.match(security, /run: node tests\/security\/run-isolated\.mjs all/);
+  assert.match(security, /needs: isolated/);
+  assert.match(security, /run: test "\$ISOLATED_RESULT" = success/);
+  assert.match(
+    recurring,
+    /vitest run --project integration src\/__tests__\/security-definer-privileges\.integration\.test\.ts/,
+  );
+  assert.match(
+    recurring,
+    /playwright test --config=playwright\.security\.config\.ts/,
+  );
+  assert.match(ci, /needs: \[unit, e2e-functional, e2e-security\]/);
+  assert.match(ci, /SECURITY_RESULT: \$\{\{ needs\.e2e-security\.result \}\}/);
+  assert.match(ci, /\|\| "\$SECURITY_RESULT" != "success"/);
+  for (const source of [gate, security, recurring]) {
+    assert.doesNotMatch(
+      source,
+      /secrets\.(?:VITE_SUPABASE_(?:URL|PUBLISHABLE_KEY)|SUPABASE_SERVICE_ROLE_KEY|SUPABASE_TEST_USER_ACCESS_TOKEN)/,
+    );
   }
-  assert.doesNotMatch(
-    gate,
-    /SUPABASE_SERVICE_ROLE_KEY|SUPABASE_TEST_USER_ACCESS_TOKEN/,
+  assert.equal(
+    scripts["check:public-data-exposure"],
+    "node scripts/check-public-data-exposure.mjs",
+  );
+  assert.equal(
+    scripts["check:security-findings"],
+    "node scripts/check-security-findings-baseline.mjs",
   );
 });

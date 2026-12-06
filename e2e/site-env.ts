@@ -23,3 +23,6 @@ function readEnv(key: string): string {
 export const SITE_DOMAIN = readEnv("VITE_SITE_DOMAIN");
 export const SITE_URL = SITE_DOMAIN ? `https://${SITE_DOMAIN}` : "";
 export const WHATSAPP_NUMBER = readEnv("VITE_WHATSAPP_NUMBER");
+
+// Expectativa independente da env: não aceitar um destino divergente do proprietário.
+export const EXPECTED_WHATSAPP_NUMBER = "5541997452053";

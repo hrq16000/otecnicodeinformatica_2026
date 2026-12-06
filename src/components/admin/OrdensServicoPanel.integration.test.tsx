@@ -38,7 +38,7 @@ const initial = {
   equipamento: "Notebook", cliente_nome: null, previsao_conclusao: null,
   observacoes_publicas: null, created_at: "2026-11-29T12:00:00+00:00",
   updated_at: "2026-11-29T12:00:01.123456+00:00", sintomas: null,
-  city: null, neighborhood_slug: null, marca_modelo: null, etapas: [],
+  city: null, neighborhood_slug: null, marca_modelo: null, etapas: [], valor_cobrado: null, custo_real: null,
 };
 let row: Record<string, unknown>;
 let sequence: number;
@@ -48,6 +48,9 @@ let failNextSingle=false;
 const receipts: string[] = [];
 const appliedTokens: unknown[] = [];
 const selectedFields: string[] = [];
+const readProjections: string[] = [];
+const updatePatches: Record<string, unknown>[] = [];
+let financialWriteError: {code:string;message:string}|null = null;
 type PageResult = { data: Record<string, unknown>[] | null; error: { message: string; code?: string } | null; status?: number; count?: number|null };
 let nextPage: (() => Promise<PageResult>) | undefined;
 
@@ -68,6 +71,7 @@ function mockTable() {
       const query = {
         order: () => query,
         range: async () => {
+          readProjections.push(columns);
           const page = nextPage;
           nextPage = undefined;
           const result = page ? await page() : { data: [{ ...row }], error: null };
@@ -79,6 +83,7 @@ function mockTable() {
       return query;
     },
     update: (patch: Record<string, unknown>) => {
+      updatePatches.push(patch);
       const checks: [string, unknown][] = [];
       const query = {
         eq: (key: string, value: unknown) => { checks.push([key, value]); return query; },
@@ -86,6 +91,7 @@ function mockTable() {
           selectedFields.push(columns);
           return { maybeSingle: async () => {
             appliedTokens.push(checks.find(([key]) => key === "updated_at")?.[1]);
+            if(columns.includes("valor_cobrado")&&financialWriteError)return {data:null,error:financialWriteError};
             if (checks.some(([key, value]) => row[key] !== value)) return { data: null, error: null };
             // Model a database which returns canonical UTC with microseconds instead of client ISO milliseconds.
             const receipt = "2026-11-30T00:00:00." + String(++sequence).padStart(6, "0") + "+00:00";
@@ -116,13 +122,104 @@ beforeEach(() => {
   row = { ...initial };
   sequence = 0;
   nextPage = undefined;
-  receipts.length = appliedTokens.length = selectedFields.length = 0;
+  receipts.length = appliedTokens.length = selectedFields.length = readProjections.length = updatePatches.length = 0;
+  financialWriteError=null;
   mocks.from.mockReset().mockImplementation(mockTable);
   mocks.rpc.mockReset().mockResolvedValue({ data: true, error: null });
 });
 afterEach(()=>{cleanup();vi.unstubAllGlobals()});
 
 describe("recibo persistido da ordem administrativa (sem rede)", () => {
+  it("concilia custo e valor com rascunho, autorização e recibos CAS, sem autosave",async()=>{
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    const valor=screen.getByLabelText("Valor cobrado (R$)");
+    const custo=screen.getByLabelText("Custo real (R$)");
+    fireEvent.change(valor,{target:{value:"200"}});fireEvent.blur(valor);
+    expect(receipts).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button",{name:"Salvar valor cobrado (r$)"}));
+    await waitFor(()=>expect(receipts).toHaveLength(1));
+    await waitFor(()=>expect(screen.queryByRole("button",{name:"Salvar valor cobrado (r$)"})).toBeNull());
+    fireEvent.change(custo,{target:{value:"50"}});
+    fireEvent.click(screen.getByRole("button",{name:"Salvar custo real (r$)"}));
+    await waitFor(()=>expect(receipts).toHaveLength(2));
+    expect(row).toMatchObject({valor_cobrado:200,custo_real:50});
+    expect(appliedTokens).toEqual([initial.updated_at,receipts[0]]);
+    expect(selectedFields.every(columns=>columns.includes("valor_cobrado")&&columns.includes("custo_real"))).toBe(true);
+    expect(row.etapas).toHaveLength(2);
+    await screen.findByText(/margem 75.0%/);
+    mocks.rpc.mockResolvedValue({data:false,error:null});
+    fireEvent.change(custo,{target:{value:"55"}});
+    fireEvent.click(screen.getByRole("button",{name:"Salvar custo real (r$)"}));
+    await waitFor(()=>expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull());
+    expect(receipts).toHaveLength(2);
+  });
+  it.each([{code:"42703",message:"column ordens_servico.valor_cobrado does not exist"},{code:"PGRST204",message:"Could not find the custo_real column in the schema cache"}])("degrada apenas leitura financeira quando $code, preservando operações e autorização",async(error)=>{
+    nextPage=async()=>({data:null,error});
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    expect(screen.getByText(/Campos financeiros indisponíveis/)).toBeTruthy();
+    expect(readProjections.map(c=>c.includes("valor_cobrado"))).toEqual([true,false]);
+    expect(screen.queryByLabelText("Valor cobrado (R$)")).toBeNull();
+    const deadline=screen.getByLabelText("Previsão de conclusão");
+    fireEvent.change(deadline,{target:{value:"2026-12-05"}});
+    fireEvent.click(screen.getByRole("button",{name:"Salvar previsão de conclusão"}));
+    await waitFor(()=>expect(receipts).toHaveLength(1));
+    expect(selectedFields[0]).not.toContain("valor_cobrado");
+    expect(updatePatches[0]).not.toHaveProperty("custo_real");
+    fireEvent.click(screen.getByRole("button",{name:"Atender ordem"}));
+    fireEvent.change(screen.getByLabelText("Resposta ao cliente (pública na consulta da OS)"),{target:{value:"Resposta operacional sintética"}});
+    fireEvent.click(screen.getByRole("button",{name:"Publicar resposta"}));
+    await screen.findByText("Resposta operacional sintética",{selector:"p"});
+    expect(appliedTokens).toEqual([initial.updated_at,receipts[0]]);
+  });
+  it("não degrada uma negativa de autorização nem erro de outra coluna",async()=>{
+    nextPage=async()=>({data:null,error:{code:"42703",message:"column ordens_servico.status does not exist"}});
+    const mounted=render(<OrdensServicoPanel />);
+    await screen.findByRole("alert");
+    expect(readProjections).toHaveLength(1);
+    expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
+    mounted.unmount();readProjections.length=0;
+    nextPage=async()=>({data:null,error:{code:"42501",message:"valor_cobrado access denied"},status:403});
+    render(<OrdensServicoPanel />);
+    await screen.findByRole("alert");
+    expect(readProjections).toHaveLength(1);
+    expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
+  });
+  it("preserva a operação antiga quando uma mutação financeira recebe erro definitivo, sem repetir a escrita",async()=>{
+    row={...row,valor_cobrado:200,custo_real:50,neighborhood_slug:"Batel"};
+    financialWriteError={code:"PGRST204",message:"Could not find the custo_real column"};
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    fireEvent.click(screen.getByRole("button",{name:"Por bairro"}));
+    expect(screen.getByRole("cell",{name:"Batel"})).toBeTruthy();
+    const cost=screen.getByLabelText("Custo real (R$)");
+    fireEvent.change(cost,{target:{value:"75"}});
+    fireEvent.click(screen.getByRole("button",{name:"Salvar custo real (r$)"}));
+    await screen.findByText(/Campos financeiros indisponíveis/);
+    expect(updatePatches).toHaveLength(1);expect(receipts).toHaveLength(0);
+    expect(updatePatches[0]).toMatchObject({custo_real:75});
+    expect(updatePatches[0]).not.toHaveProperty("valor_cobrado");
+    const deadline=screen.getByLabelText("Previsão de conclusão");
+    fireEvent.change(deadline,{target:{value:"2026-12-05"}});
+    fireEvent.click(screen.getByRole("button",{name:"Salvar previsão de conclusão"}));
+    await waitFor(()=>expect(receipts).toHaveLength(1));
+    expect(updatePatches).toHaveLength(2);
+    expect(selectedFields.map(c=>c.includes("valor_cobrado"))).toEqual([true,false]);
+  });
+  it("não libera dados parciais nem esconde negativa do fallback",async()=>{
+    delete row.custo_real;
+    const mounted=render(<OrdensServicoPanel />);
+    await screen.findByRole("alert");
+    expect(readProjections).toHaveLength(1);
+    expect(screen.queryByLabelText("Valor cobrado (R$)")).toBeNull();
+    mounted.unmount();readProjections.length=0;
+    nextPage=async()=>{nextPage=async()=>({data:null,error:{code:"42501",message:"denied"},status:403});return {data:null,error:{code:"42703",message:"column custo_real does not exist"}}};
+    render(<OrdensServicoPanel />);
+    await screen.findByRole("alert");
+    expect(readProjections.map(c=>c.includes("valor_cobrado"))).toEqual([true,false]);
+    expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
+  });
   it("usa o recibo após editar o prazo e mantém duas respostas sucessivas sem refresh", async () => {
     render(<OrdensServicoPanel />);
     await screen.findByText("OS-QA-SINTETICA");

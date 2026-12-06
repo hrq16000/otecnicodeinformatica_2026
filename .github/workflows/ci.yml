@@ -131,10 +131,6 @@ jobs:
       - name: verify + deploy:check (gates oficiais)
         run: bash scripts/run-ci-gates.sh
         env:
-          # Somente o gate remoto recebe a dupla pública, nunca service_role.
-          # Mantém a mesma fonte autorizada dos workflows Security.
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN || vars.VITE_SENTRY_DSN }}
           VITE_OTLP_ENDPOINT: ${{ secrets.VITE_OTLP_ENDPOINT || vars.VITE_OTLP_ENDPOINT }}
       - name: Snapshot do inventário de afirmações (diagnóstico)
@@ -258,17 +254,10 @@ jobs:
         run: bash scripts/start-ci-preview.sh
         env:
           CI: "true"
-      - name: Run targeted E2E (whatsapp + termos + sitemap + como-funciona + segurança)
-        run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts e2e/security-data-exposure.spec.ts
+      - name: Run targeted E2E (whatsapp + termos + sitemap + como-funciona)
+        run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts
         env:
           E2E_BASE_URL: http://127.0.0.1:8080
-          # Chaves públicas do projeto; sem fallback embutido no teste.
-          E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          # Opcional: credenciais de um usuário de teste NÃO-admin (segredos de CI).
-          # Se ausentes, o bloco autenticado é pulado (o bloco anon sempre roda).
-          E2E_NONADMIN_EMAIL: ${{ secrets.E2E_NONADMIN_EMAIL }}
-          E2E_NONADMIN_PASSWORD: ${{ secrets.E2E_NONADMIN_PASSWORD }}
       # Reutiliza o mesmo build e os browsers pré-instalados; não duplica
       # as verificações HTTP de segurança nem os snapshots exclusivos Chromium.
       - name: E2E Firefox obrigatório (WhatsApp, termos, SEO e mobile)
@@ -285,12 +274,25 @@ jobs:
         env:
           E2E_BASE_URL: http://127.0.0.1:8080
 
+  e2e-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: E2E de segurança REST isolado (sem navegador ou backend real)
+        run: npx playwright test --config=playwright.security.config.ts
+
   e2e:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # A referência visual foi capturada no runner Ubuntu, não no container.
     # Mantém o nome do gate e exige sucesso do funcional, inclusive se ele falhar.
-    needs: [unit, e2e-functional]
+    needs: [unit, e2e-functional, e2e-security]
     if: ${{ always() && (needs.unit.result != 'success' || needs.unit.outputs.run_heavy != 'false') }}
     env:
       E2E_MANAGED_SERVER: "1"
@@ -300,9 +302,10 @@ jobs:
         env:
           UNIT_RESULT: ${{ needs.unit.result }}
           FUNCTIONAL_RESULT: ${{ needs.e2e-functional.result }}
+          SECURITY_RESULT: ${{ needs.e2e-security.result }}
         run: |
-          if [[ "$UNIT_RESULT" != "success" || "$FUNCTIONAL_RESULT" != "success" ]]; then
-            echo "::error::Pré-requisitos do gate E2E não aprovados: unit=$UNIT_RESULT functional=$FUNCTIONAL_RESULT"
+          if [[ "$UNIT_RESULT" != "success" || "$FUNCTIONAL_RESULT" != "success" || "$SECURITY_RESULT" != "success" ]]; then
+            echo "::error::Pré-requisitos do gate E2E não aprovados: unit=$UNIT_RESULT functional=$FUNCTIONAL_RESULT security=$SECURITY_RESULT"
             exit 1
           fi
       - uses: actions/checkout@v4
@@ -396,8 +399,6 @@ jobs:
           PW_REPORT_MODE: blob
           PW_SHARD_TAG: ${{ matrix.shard }}
           E2E_BASE_URL: http://127.0.0.1:8080
-          E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - name: Rerun seletivo apenas dos testes que falharam (evidência de flakiness)
         # Preserva o resultado original, estado e evidências em diretórios separados.
         # Não agenda a suíte inteira se o estado de falhas não estiver disponível.
@@ -431,8 +432,6 @@ jobs:
           PW_ORIGINAL_SHARD_TAG: ${{ matrix.shard }}
           PW_TOTAL_SHARDS: ${{ matrix.totalShards }}
           E2E_BASE_URL: http://127.0.0.1:8080
-          E2E_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          E2E_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - name: Upload blob report (${{ matrix.browser }}-${{ matrix.shard }})
         if: always()
         uses: actions/upload-artifact@v4

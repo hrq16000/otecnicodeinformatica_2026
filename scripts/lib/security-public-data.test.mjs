@@ -6,10 +6,13 @@ import {
   runPublicDataGate,
 } from "./security-public-data.mjs";
 
-const project = "abcdefghijklmnopqrst";
+const project = "bwyskhzxvgyvyzshxkbf";
 const config = `project_id = "${project}"`;
 const key = "sb_publishable_fixture";
-const credentials = { origin: `https://${project}.supabase.co`, key };
+const credentials = {
+  origin: "https://c--1388dd8a-c086-43a7-9919-08573f7c1e1b-prod.lovable.cloud",
+  key,
+};
 const env = {
   VITE_SUPABASE_URL: credentials.origin,
   VITE_SUPABASE_PUBLISHABLE_KEY: key,
@@ -49,9 +52,18 @@ test("accepts only project-bound and public credentials", () => {
   );
   for (const url of [
     "https://other.supabase.co",
+    `https://${project}.supabase.co`,
+    "https://c--another-prod.lovable.cloud",
+    credentials.origin + ".example.invalid",
+    credentials.origin + ":443",
+    credentials.origin + "/./",
     credentials.origin + "/rest/v1",
+    credentials.origin + "#",
+    credentials.origin + "?",
     credentials.origin + "?secret=test",
-    "http://" + project + ".supabase.co",
+    credentials.origin.replace("https:", "http:"),
+    credentials.origin.replace("https://", "https://fixture@"),
+    credentials.origin.replace("https://", "https://evil.invalid@"),
   ]) {
     assert.throws(() =>
       publicCredentials({
@@ -62,6 +74,23 @@ test("accepts only project-bound and public credentials", () => {
     );
   }
   assert.throws(() => publicCredentials({ env: {}, envFile: "", config }));
+  assert.throws(
+    () =>
+      publicCredentials({
+        env,
+        envFile: "",
+        config: 'project_id = "abcdefghijklmnopqrst"',
+      }),
+    (error) => publicConfigurationReason(error) === "PROJECT_ID_INVALID",
+  );
+  assert.deepEqual(
+    publicCredentials({
+      env: { ...env, VITE_SUPABASE_URL: credentials.origin + "/" },
+      envFile: "",
+      config,
+    }),
+    credentials,
+  );
 });
 const logs = [];
 const log = { log: (s) => logs.push(s), error: (s) => logs.push(s) };
@@ -164,4 +193,39 @@ test("reports fixed configuration codes without exposing supplied values", () =>
     publicConfigurationReason(new Error("private fixture")),
     "PUBLIC_CONFIGURATION_INVALID",
   );
+});
+
+test("validates injected credentials before any fetch and rejects redirects", async () => {
+  let calls = 0;
+  const fetcher = async () => {
+    calls++;
+    return { status: 200 };
+  };
+  for (const invalid of [
+    { ...credentials, origin: "https://arbitrary.example.invalid" },
+    { ...credentials, key: "sb_secret_fixture" },
+    { ...credentials, key: jwt("anon", "abcdefghijklmnopqrst") },
+  ]) {
+    assert.equal(
+      await runPublicDataGate({ credentials: invalid, fetcher, log }),
+      false,
+    );
+  }
+  assert.equal(calls, 0);
+  for (const response of [{ status: 307 }, { status: 200, redirected: true }]) {
+    calls = 0;
+    assert.equal(
+      await runPublicDataGate({
+        credentials,
+        log,
+        fetcher: async (_url, init) => {
+          calls++;
+          assert.equal(init.redirect, "error");
+          return response;
+        },
+      }),
+      false,
+    );
+    assert.equal(calls, 1);
+  }
 });

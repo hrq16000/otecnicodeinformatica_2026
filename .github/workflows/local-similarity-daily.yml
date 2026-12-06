@@ -14,7 +14,6 @@ jobs:
     env:
       VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
       VITE_SITE_INDEXING_ENABLED: "true"
-      VITE_WHATSAPP_NUMBER: ${{ secrets.VITE_WHATSAPP_NUMBER }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

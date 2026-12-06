@@ -5,6 +5,12 @@ import type { Json } from "@/integrations/supabase/types";
 
 export const ORDER_COLUMNS = "id,protocolo,status,modalidade,equipamento,cliente_nome,previsao_conclusao,observacoes_publicas,created_at,updated_at,sintomas,city,neighborhood_slug,marca_modelo,etapas" as const;
 export const ORDER_RECEIPT_COLUMNS = "status,previsao_conclusao,observacoes_publicas,etapas,updated_at,equipamento,marca_modelo,sintomas" as const;
+export const ORDER_FINANCIAL_COLUMNS = "id,protocolo,status,modalidade,equipamento,cliente_nome,previsao_conclusao,observacoes_publicas,created_at,updated_at,sintomas,city,neighborhood_slug,marca_modelo,etapas,valor_cobrado,custo_real" as const;
+export const ORDER_FINANCIAL_RECEIPT_COLUMNS = "status,previsao_conclusao,observacoes_publicas,etapas,updated_at,equipamento,marca_modelo,sintomas,valor_cobrado,custo_real" as const;
+export const FINANCIAL_UNAVAILABLE = "Campos financeiros indisponíveis; alteração não gravada. Atualize a lista.";
+export function missingFinancialColumn(error: { code?: string; message: string }) {
+  return (error.code === "42703" || error.code === "PGRST204") && /\b(?:valor_cobrado|custo_real)\b/.test(error.message);
+}
 export const ORDER_PAGE_SIZE = 500;
 export const ORDER_MAX_ROWS = 10_000;
 export const CONFIRMATION: Record<OsStatusId,string> = {
@@ -19,6 +25,7 @@ export const CONFIRMATION: Record<OsStatusId,string> = {
 };
 const safeText = (max: number) => z.string().trim().max(max).nullable();
 const validDate = z.string().datetime({ offset: true }).nullable();
+const monetaryValue = z.number().finite().min(0).max(99999999.99).multipleOf(0.01).nullable();
 const status = z.string().refine((v): v is OsStatusId => OS_STATUS_OPTIONS.some(o => o.value === v), "Etapa inválida");
 export const editOrderSchema = z.object({
   id: z.string().uuid(),
@@ -27,6 +34,7 @@ export const editOrderSchema = z.object({
     status: status.optional(), previsao_conclusao: validDate.optional(),
     observacoes_publicas: safeText(4000).optional(), equipamento: safeText(180).optional(),
     marca_modelo: safeText(180).optional(), sintomas: safeText(4000).optional(),
+    valor_cobrado: monetaryValue.optional(), custo_real: monetaryValue.optional(),
   }).strict().refine(p => Object.keys(p).length > 0, "Nenhuma alteração"),
   confirmed: z.boolean().optional(),
 }).strict();

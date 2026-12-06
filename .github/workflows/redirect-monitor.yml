@@ -19,7 +19,7 @@ jobs:
 
       - name: Auditar as 10 URLs mantidas (número legado)
         continue-on-error: true
-        run: node scripts/audit-kept-urls.mjs --confirm=5541997086380
+        run: node scripts/audit-kept-urls.mjs --confirm
 
       - name: Publicar relatório no resumo do job
         if: always()

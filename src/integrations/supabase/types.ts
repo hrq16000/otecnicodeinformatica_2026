@@ -516,6 +516,7 @@ export type Database = {
           city: string | null
           cliente_nome: string | null
           created_at: string
+          custo_real: number | null
           equipamento: string | null
           etapas: NonNullable<Json>
           fotos: NonNullable<Json>
@@ -534,12 +535,14 @@ export type Database = {
           status: string
           telefone: string
           updated_at: string
+          valor_cobrado: number | null
         }
         ComputedFields: never
         Insert: {
           city?: string | null
           cliente_nome?: string | null
           created_at?: string
+          custo_real?: number | null
           equipamento?: string | null
           etapas?: NonNullable<Json>
           fotos?: NonNullable<Json>
@@ -558,11 +561,13 @@ export type Database = {
           status?: string
           telefone: string
           updated_at?: string
+          valor_cobrado?: number | null
         }
         Update: {
           city?: string | null
           cliente_nome?: string | null
           created_at?: string
+          custo_real?: number | null
           equipamento?: string | null
           etapas?: NonNullable<Json>
           fotos?: NonNullable<Json>
@@ -581,6 +586,7 @@ export type Database = {
           status?: string
           telefone?: string
           updated_at?: string
+          valor_cobrado?: number | null
         }
         Relationships: [
           {
@@ -1477,6 +1483,7 @@ export type Database = {
           city: string | null
           cliente_nome: string | null
           created_at: string
+          custo_real: number | null
           equipamento: string | null
           etapas: NonNullable<Json>
           fotos: NonNullable<Json>
@@ -1495,6 +1502,7 @@ export type Database = {
           status: string
           telefone: string
           updated_at: string
+          valor_cobrado: number | null
         }
         SetofOptions: {
           from: "*"

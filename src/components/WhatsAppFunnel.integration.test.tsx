@@ -182,6 +182,7 @@ describe("Triagem V5 — PC funcionando + instalação → REMOTO", () => {
     await clickText("Agendar agora");
 
     await waitFor(() => expect(getWaUrl()).not.toBeNull(), { timeout: 3000 });
+    expect(getWaUrl()!.pathname).toBe("/5541997452053");
     const text = getWaUrl()!.searchParams.get("text") || "";
     expect(text).toMatch(/PC \/ Notebook/);
     expect(text).toMatch(/Atendimento remoto/i);
@@ -232,6 +233,7 @@ describe("Triagem V5 — TV não liga → COLETA", () => {
     await clickText("Agendar agora");
 
     await waitFor(() => expect(getWaUrl()).not.toBeNull(), { timeout: 3000 });
+    expect(getWaUrl()!.pathname).toBe("/5541997452053");
     const text = getWaUrl()!.searchParams.get("text") || "";
     expect(text).toMatch(/Coleta e entrega/i);
     expect(text).toMatch(/R\$ 299,99/);
