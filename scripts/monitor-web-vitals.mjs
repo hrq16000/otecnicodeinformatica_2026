@@ -46,7 +46,8 @@ async function measure(url) {
       LCP: num(audits["largest-contentful-paint"]?.numericValue),
       TBT: num(audits["total-blocking-time"]?.numericValue),
       CLS: num(audits["cumulative-layout-shift"]?.numericValue),
-      score: num((body?.lighthouseResult?.categories?.performance?.score ?? 0) * 100),
+      score: typeof body?.lighthouseResult?.categories?.performance?.score === "number"
+        ? num(body.lighthouseResult.categories.performance.score * 100) : null,
     },
     field: {
       LCP: field.LARGEST_CONTENTFUL_PAINT_MS?.percentile ?? null,
@@ -92,12 +93,17 @@ for (const r of results) {
   }
 }
 
+const unknown = results.filter((r) => r.error ||
+  r.field?.INP == null ||
+  (r.field?.LCP ?? r.lab?.LCP) == null ||
+  (r.field?.CLS ?? r.lab?.CLS) == null).length;
 const report = {
   generatedAt: new Date().toISOString(),
   strategy: STRATEGY,
   budget: BUDGET,
   tolerance: TOLERANCE,
   alerts,
+  unknown,
   results,
 };
 writeFileSync("reports/web-vitals.json", JSON.stringify(report, null, 2));
@@ -107,6 +113,7 @@ writeFileSync(
     `# Core Web Vitals — URLs prioritárias (${STRATEGY})`,
     ``,
     `Gerado em ${report.generatedAt}. Campo = CrUX (usuários reais); Lab = Lighthouse.`,
+    `- URLs com observação incompleta: ${unknown}/${results.length}. Ausência de métricas não comprova saúde.`,
     ``,
     `| Grupo | URL | LCP campo | INP campo | CLS campo | LCP lab | CLS lab | Score |`,
     `| --- | --- | --- | --- | --- | --- | --- | --- |`,
@@ -117,7 +124,7 @@ writeFileSync(
     ``,
     alerts.length
       ? `## ⚠️ Alertas\n\n${alerts.map((a) => `- ${a}`).join("\n")}`
-      : `Sem regressões de Web Vitals acima da tolerância.`,
+      : `Sem regressões de Web Vitals acima da tolerância nas métricas observadas.`,
   ].join("\n"),
 );
 

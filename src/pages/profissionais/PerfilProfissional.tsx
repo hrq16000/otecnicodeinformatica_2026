@@ -4,6 +4,7 @@ import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
+import { robotsContent } from "@/lib/indexingPolicy";
 import { MapPin, MessageCircle, Clock, BadgeCheck, ExternalLink } from "lucide-react";
 import {
   getPartnerBySlug,
@@ -14,12 +15,16 @@ import {
 
 /**
  * PERFIL PÚBLICO DO PROFISSIONAL PARCEIRO.
- * Só existe para parceiros com cadastro ativo; qualquer outro slug devolve 404
- * real (mesmo componente do NotFound), sem shell da Home.
+ * Só exibe parceiros ativos. Uma consulta indisponível não comprova ausência.
  */
 const PerfilProfissional = () => {
   const { slug = "" } = useParams();
-  const [estado, setEstadoCarga] = useState<"carregando" | "ok" | "ausente">("carregando");
+  return <PerfilPorSlug key={slug} slug={slug} />;
+};
+
+const PerfilPorSlug = ({ slug }: { slug: string }) => {
+  const [estado, setEstadoCarga] = useState<"carregando" | "ok" | "ausente" | "erro">("carregando");
+  const [attempt, setAttempt] = useState(0);
   const [parceiro, setParceiro] = useState<Partner | null>(null);
   const [fotos, setFotos] = useState<PartnerPhoto[]>([]);
 
@@ -33,21 +38,44 @@ const PerfilProfissional = () => {
       }
       setParceiro(p);
       setEstadoCarga("ok");
-      setFotos(await getPartnerPhotos(p.id));
-    });
+      // Falha nas fotos não invalida um perfil confirmado; não exibir fotos
+      // de uma navegação que já perdeu validade.
+      try {
+        const rows = await getPartnerPhotos(p.id);
+        if (ativo) setFotos(rows);
+      } catch {
+        if (ativo) setFotos([]);
+      }
+    }, () => { if (ativo) setEstadoCarga("erro"); });
     return () => {
       ativo = false;
     };
-  }, [slug]);
+  }, [slug, attempt]);
 
   if (estado === "ausente") return <NotFound />;
+
+  if (estado === "erro") return (
+    <div className="min-h-screen bg-background">
+      <meta name="robots" content={robotsContent(true)} />
+      <Header />
+      <main className="container mx-auto py-20">
+        <div role="alert">
+          <h1 className="font-heading text-xl font-bold">Não foi possível consultar o perfil</h1>
+          <p className="mt-3 text-muted-foreground">A consulta está indisponível. Isso não confirma a ausência do profissional.</p>
+          <button type="button" className="mt-5 min-h-12 rounded-xl border px-6 font-semibold" onClick={() => { setEstadoCarga("carregando"); setAttempt((value) => value + 1); }}>Tentar novamente</button>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
 
   if (estado === "carregando" || !parceiro) {
     return (
       <div className="min-h-screen bg-background">
+        <meta name="robots" content={robotsContent(true)} />
         <Header />
         <main className="container mx-auto py-20">
-          <p className="text-muted-foreground">Carregando perfil…</p>
+          <p role="status" className="text-muted-foreground">Carregando perfil…</p>
         </main>
       </div>
     );

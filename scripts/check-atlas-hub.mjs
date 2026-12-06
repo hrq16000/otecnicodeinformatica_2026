@@ -101,7 +101,9 @@ if (!html) {
 
 
 // ── 3. H1 e temas no SSR ─────────────────────────────────────
-if (!/<h1[^>]*>[^<]*Atlas de Informática/i.test(html)) {
+// A revisão editorial F5 da R12 preservou URL/Atlas, mas definiu o
+// título pela intenção real de busca. Exigir esse H1 visível, não o título antigo.
+if (!/<h1[^>]*>\s*Técnico de informática: o que faz, o que resolve e quando chamar\s*<\/h1>/i.test(html)) {
   erros.push("H1 do Atlas ausente do HTML servido (SSR sem JavaScript).");
 }
 for (const tema of temas) {

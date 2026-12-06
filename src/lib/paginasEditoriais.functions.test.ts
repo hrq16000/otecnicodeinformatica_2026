@@ -102,3 +102,37 @@ describe("published guide remote boundary", () => {
     expect(mocks.createClient).not.toHaveBeenCalled();
   });
 });
+
+describe("contrato editorial publicado", () => {
+  const slug = "guia-fixture";
+  const pagina = {
+    id: "fixture", slug, tipo: "sintoma", titulo: "Guia de teste",
+    meta_description: "Descrição de teste", palavras_chave: ["teste"],
+    resumo: "", conteudo: "Markdown autoral", publicado: true,
+    indexavel: false, updated_at: "2026-01-01T00:00:00Z",
+  };
+
+  it("aceita uma página publicada e preserva o indexavel false", async () => {
+    mocks.query.maybeSingle.mockResolvedValue({ data: pagina, error: null });
+    expect(await obterPaginaEditorial({ data: { slug } })).toEqual(pagina);
+  });
+
+  it.each([
+    { publicado: false },
+    { indexavel: "false" },
+    { slug: "outro-guia" },
+    { palavras_chave: "texto" },
+    { meta_description: " " },
+    { conteudo: 123 },
+  ])("recusa payload incompatível sem produzir meta/schema: %j", async (changes) => {
+    mocks.query.maybeSingle.mockResolvedValue({ data: { ...pagina, ...changes }, error: null });
+    await expect(obterPaginaEditorial({ data: { slug } })).rejects.toThrow("Conteúdo editorial indisponível");
+  });
+
+  it("distingue lista malformada de lista vazia", async () => {
+    mocks.query.order.mockResolvedValue({ data: [{ ...pagina, publicado: false }], error: null });
+    await expect(listarPaginasEditoriais()).rejects.toThrow("Conteúdo editorial indisponível");
+    mocks.query.order.mockResolvedValue({ data: [], error: null });
+    expect(await listarPaginasEditoriais()).toEqual([]);
+  });
+});

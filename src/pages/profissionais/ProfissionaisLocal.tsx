@@ -4,6 +4,7 @@ import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
+import { robotsContent } from "@/lib/indexingPolicy";
 import { MapPin } from "lucide-react";
 import { listPartners, type Partner } from "@/lib/partnersApi";
 
@@ -17,28 +18,55 @@ const titulizar = (slug: string) =>
  * PÁGINAS LOCAIS DA REDE — /profissionais/[estado] e /profissionais/[estado]/[cidade].
  *
  * Fail-closed por princípio: a página só existe quando há profissional real
- * naquele recorte. Sem parceiro, devolve 404 — nada de doorway page vazia
- * gerada em massa para SEO.
+ * naquele recorte. Sem parceiro confirmado, exibe NotFound — nada de doorway.
+ * Uma consulta indisponível não equivale a um recorte vazio.
  */
 const ProfissionaisLocal = () => {
   const { estado = "", cidade } = useParams();
+  return <ProfissionaisPorLocal key={`${estado}/${cidade ?? ""}`} estado={estado} cidade={cidade} />;
+};
+
+const ProfissionaisPorLocal = ({ estado, cidade }: { estado: string; cidade?: string }) => {
   const [parceiros, setParceiros] = useState<Partner[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void listPartners({ estado, cidade }).then(setParceiros);
-  }, [estado, cidade]);
+    let active = true;
+    void listPartners({ estado, cidade, strict: true }).then(
+      (rows) => { if (active) setParceiros(rows); },
+      () => { if (active) setLoadError(true); },
+    );
+    return () => { active = false; };
+  }, [estado, cidade, attempt]);
 
   const nomeEstado = useMemo(() => titulizar(estado), [estado]);
   const nomeCidade = useMemo(() => (cidade ? titulizar(cidade) : null), [cidade]);
   const local = nomeCidade ? `${nomeCidade} — ${nomeEstado}` : nomeEstado;
   const path = cidade ? `/profissionais/${estado}/${cidade}` : `/profissionais/${estado}`;
 
+  if (loadError) return (
+    <div className="min-h-screen bg-background">
+      <meta name="robots" content={robotsContent(true)} />
+      <Header />
+      <main className="container mx-auto py-20">
+        <div role="alert">
+          <h1 className="font-heading text-xl font-bold">Não foi possível consultar a rede</h1>
+          <p className="mt-3 text-muted-foreground">A consulta está indisponível. Não é possível confirmar a cobertura neste local.</p>
+          <button type="button" className="mt-5 min-h-12 rounded-xl border px-6 font-semibold" onClick={() => { setLoadError(false); setAttempt((value) => value + 1); }}>Tentar novamente</button>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+
   if (parceiros === null) {
     return (
       <div className="min-h-screen bg-background">
+        <meta name="robots" content={robotsContent(true)} />
         <Header />
         <main className="container mx-auto py-20">
-          <p className="text-muted-foreground">Carregando profissionais…</p>
+          <p role="status" className="text-muted-foreground">Carregando profissionais…</p>
         </main>
       </div>
     );

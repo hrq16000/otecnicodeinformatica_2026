@@ -4,7 +4,9 @@
  *
  * Valida no HTML estático das P0 + /precos-e-politicas:
  *   - FAQPage: presente, com mainEntity não vazio e respostas com texto
- *   - Service: presente, com provider apontando para a Organization oficial
+ *   - Home: catálogo ItemList de serviços e LocalBusiness da marca;
+ *   - demais P0 + preços: Service com provider Organization ou LocalBusiness
+ *     da própria rota, vinculado e consistente com a Organization oficial
  *   - Organization/LocalBusiness: @id único, name, url, telephone e areaServed
  *     idênticos em todas as páginas (NAP consistente)
  *   - ausência de rating/review inventados
@@ -78,15 +80,6 @@ for (const path of ROUTES) {
     if (empty.length) errors.push(`${path}: ${empty.length} pergunta(s) de FAQ sem resposta`);
   }
 
-  // Service
-  const services = typed("Service");
-  if (!services.length) errors.push(`${path}: Service ausente`);
-  for (const s of services) {
-    const provider = s.provider?.["@id"] ?? s.provider?.url ?? null;
-    if (provider && provider !== ORG_ID)
-      errors.push(`${path}: Service.provider "${provider}" ≠ ${ORG_ID}`);
-  }
-
   // Organization / LocalBusiness (NAP)
   const orgs = nodes.filter((n) =>
     [].concat(n["@type"] ?? []).some((t) => ["Organization", "LocalBusiness"].includes(t)),
@@ -105,6 +98,41 @@ for (const path of ROUTES) {
     napSignatures.set(path, signature);
   }
 
+  // Service: a Home é um catálogo da organização, não um serviço único.
+  // Não inventar Service ali para satisfazer o relatório. Exigir suas
+  // entidades efetivas; nas demais rotas manter Service obrigatório.
+  const services = typed("Service");
+  const localId = `${BASE_URL}${path === "/" ? "/" : path}#localbusiness`;
+  const local = typed("LocalBusiness").find((n) => n["@id"] === localId);
+  const localMatches = Boolean(local && org && org["@id"] === ORG_ID &&
+    local.parentOrganization?.["@id"] === ORG_ID &&
+    typeof org.name === "string" && org.name.trim() &&
+    typeof org.telephone === "string" && org.telephone.trim() &&
+    local.name === org.name && local.telephone === org.telephone);
+  let serviceSummary = services.length ? String(services.length) : "ausente";
+  if (path === "/") {
+    const catalog = typed("ItemList").find((n) => n["@id"] === `${BASE_URL}/#services-list`);
+    const entries = catalog?.itemListElement;
+    if (!localMatches) errors.push(`${path}: LocalBusiness da Home ausente ou divergente da Organization`);
+    if (!Array.isArray(entries) || !entries.length ||
+        catalog.numberOfItems !== entries.length ||
+        new Set(entries.map((item) => item?.url)).size !== entries.length ||
+        entries.some((item, index) => item?.["@type"] !== "ListItem" ||
+          item.position !== index + 1 || typeof item.name !== "string" || !item.name.trim() ||
+          typeof item.url !== "string" || !item.url.startsWith(`${BASE_URL}/`))) {
+      errors.push(`${path}: ItemList de serviços ausente ou inválido`);
+    } else {
+      serviceSummary = `catálogo (${entries.length} serviços)`;
+    }
+  } else if (!services.length) {
+    errors.push(`${path}: Service ausente`);
+  }
+  for (const s of services) {
+    const provider = s.provider?.["@id"] ?? s.provider?.url ?? null;
+    if (provider !== ORG_ID && !(provider === localId && localMatches))
+      errors.push(`${path}: Service.provider "${provider}" não resolve para a Organization oficial nem LocalBusiness vinculado`);
+  }
+
   // Ratings inventados
   if (nodes.some((n) => n.aggregateRating || n.review || n.reviews))
     errors.push(`${path}: contém aggregateRating/review — proibido sem prova verificável`);
@@ -112,7 +140,7 @@ for (const path of ROUTES) {
   rows.push({
     path,
     faq: faqs.length ? `${faqQuestions.length} perguntas` : "ausente",
-    service: services.length ? `${services.length}` : "ausente",
+    service: serviceSummary,
     nap: org ? "ok" : "ausente",
   });
 }
@@ -152,4 +180,4 @@ if (errors.length) {
   console.error(`\n✖ ${errors.length} problema(s):\n${errors.map((e) => `  · ${e}`).join("\n")}`);
   process.exit(1);
 }
-console.log("\n✔ FAQPage, Service e NAP/Organization consistentes nas P0 e em /precos-e-politicas.");
+console.log("\n✔ FAQPage, catálogo/Service e NAP/Organization consistentes nas P0 e em /precos-e-politicas.");

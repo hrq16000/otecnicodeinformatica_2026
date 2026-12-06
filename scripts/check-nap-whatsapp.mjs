@@ -12,11 +12,14 @@
 // Uso:
 //   node scripts/check-nap-whatsapp.mjs --confirm=<numero>
 //   node scripts/check-nap-whatsapp.mjs --confirm=<numero> --pages=/,/valores
+//   node scripts/check-nap-whatsapp.mjs --confirm-owner-policy --require-all-pages
+//     (automação: confirmação expressa versionada, sem inferir da env).
 //
 // Saída: reports/nap-whatsapp.json
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import path from "node:path";
 import { WHATSAPP_NUMBER, WHATSAPP_CONFIGURED, BRAND_NAME } from "./lib/site-env.mjs";
+import { OWNER_APPROVED_WHATSAPP_NUMBER } from "../config/contact-policy.mjs";
 
 const args = process.argv.slice(2);
 const argVal = (n) => {
@@ -32,7 +35,12 @@ if (!WHATSAPP_CONFIGURED) {
 }
 
 const OFFICIAL = WHATSAPP_NUMBER;
-const confirmed = argVal("confirm");
+const ownerPolicy = args.includes("--confirm-owner-policy");
+if (ownerPolicy && argVal("confirm") != null) {
+  console.error("BLOQUEADO: use uma única fonte de confirmação.");
+  process.exit(1);
+}
+const confirmed = ownerPolicy ? OWNER_APPROVED_WHATSAPP_NUMBER : argVal("confirm");
 if (!confirmed) {
   console.error("BLOQUEADO: confirme o número oficial com --confirm=<numero> antes de rodar o verificador.");
   process.exit(1);
@@ -127,10 +135,14 @@ for (const p of paths) {
   const html = readPage(p);
   if (html === null) {
     report.pages.push({ path: p, presente: false });
+    if (args.includes("--require-all-pages"))
+      report.violations.push(`${p}: HTML ausente para auditoria NAP`);
     continue; // rota não pré-renderizada não é objeto deste gate
   }
   const data = extract(html);
   report.pages.push({ path: p, presente: true, ...data });
+  if (args.includes("--require-all-pages") && (!data.name || !data.whatsapp.length || !data.jsonldPhones.length))
+    report.violations.push(`${p}: identidade, WhatsApp ou telefone do JSON-LD ausente no HTML`);
 
   const foraDoOficial = [...data.whatsapp, ...data.jsonldPhones].filter((n) => tail(n) !== tail(OFFICIAL));
   if (foraDoOficial.length) {
