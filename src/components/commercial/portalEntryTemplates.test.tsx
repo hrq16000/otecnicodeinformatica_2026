@@ -115,7 +115,7 @@ describe("F3: template markup and the existing fallback CTA", () => {
       ["suporte-tecnico-empresarial", HOME_PHOTOGRAPHY.redes],
     ] as const) {
       const card = root.querySelector(`[data-service-id="${slug}"]`)!.closest("article")!;
-      const img = card.querySelector("figure img")!;
+      const img = card.querySelector<HTMLImageElement>("figure img")!;
       expect(img.getAttribute("src")).toBe(photo.src);
       expect([img.width, img.height]).toEqual([photo.width, photo.height]);
       expect(img.alt).toBe(photo.alt);
