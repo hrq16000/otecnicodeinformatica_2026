@@ -1,5 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { commercialConfig } from "../config/commercial-policy.mjs";
 
 const qa = "/?utm_source=qa-fila-zero&utm_medium=test&utm_campaign=home-r15";
 const privateMarker = "qa-r15-private@example.invalid";
@@ -109,6 +110,8 @@ async function finish(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
   await expect(messagePreview).toContainText("Cliente QA");
   await expect(messagePreview).toContainText(/Curitiba/i);
   await expect(messagePreview).toContainText(/programa/i);
+  await expect(messagePreview).toContainText(commercialConfig.remoteSupport.priceLabel);
+  await expect(messagePreview).toContainText(/remoto/i);
   await expect(messagePreview).not.toContainText(privateMarker);
   expect(await page.evaluate(() => (window as QAWindow).__qaWhatsApp)).toEqual([]);
   const bounds = await funnel.boundingBox();
@@ -132,7 +135,10 @@ async function finish(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
   expect(message).toContain("Cliente QA");
   expect(message).toMatch(/Curitiba/i);
   expect(message).toMatch(/programa/i);
+  expect(message).toContain(`*Página de origem:* ${new URL(page.url()).origin}/`);
+  expect(message).toContain(commercialConfig.remoteSupport.priceLabel);
   expect(message).not.toContain(privateMarker);
+  expect(result.events.filter(event => event === "generate_lead")).toHaveLength(0);
   for (const name of ["wa_funnel_open", "triage_start", "wa_funnel_submit"]) {
     expect(result.events.filter(event => event === name), name).toHaveLength(1);
   }
