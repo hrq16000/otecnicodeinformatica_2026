@@ -81,7 +81,7 @@ const Empresas = () => {
       <Header />
 
       <main className="f3-empresas">
-        <section className="border-b border-border bg-card">
+        <section className="f3-business-hero border-b border-border bg-card">
           <div data-ai-entry-slot="business" className="container mx-auto py-12 md:py-16">
             <p className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--categoria)/0.12)] px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-[hsl(var(--categoria))]">
               <Building2 className="h-3.5 w-3.5" aria-hidden="true" />

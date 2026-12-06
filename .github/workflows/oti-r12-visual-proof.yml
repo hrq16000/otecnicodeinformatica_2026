@@ -1,0 +1,58 @@
+name: OTI R12 visual before and after
+
+on:
+  push:
+    branches: [fix/oti-r12-visual-premium]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oti-r12-visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/fix/oti-r12-visual-premium'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASELINE: 1190e9428da2769c7216ffdc85da513099540493
+      CI: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked candidate dependencies and Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Build and capture exact main baseline
+        run: |
+          git fetch --depth=1 origin "$BASELINE"
+          git worktree add --detach "$RUNNER_TEMP/oti-r12-before" "$BASELINE"
+          cd "$RUNNER_TEMP/oti-r12-before"
+          npm ci --no-audit --no-fund
+          npm run build
+          SSR_PORT=8081 node scripts/with-ssr-server.mjs --preview node "$GITHUB_WORKSPACE/scripts/r12-visual-capture.mjs" before "$RUNNER_TEMP/r12-evidence" "$BASELINE"
+      - name: Build and capture candidate
+        run: |
+          npm run build
+          node scripts/with-ssr-server.mjs --preview node scripts/r12-visual-capture.mjs after "$RUNNER_TEMP/r12-evidence" "$(git rev-parse HEAD)"
+      - name: Prove delayed image geometry and exact zero CLS
+        run: |
+          node scripts/with-ssr-server.mjs --preview bash -c 'E2E_MANAGED_SERVER=1 E2E_BASE_URL="$SSR_BASE_URL" npx playwright test e2e/visual-reduced-motion.spec.ts --project=chromium --grep "Campaign SSR without JavaScript|R12: campaign photo" --retries=0'
+      - name: Upload screenshots and measured geometry, including failed comparisons
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: oti-r12-before-after-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/r12-evidence
+            test-results
+            playwright-report
+          if-no-files-found: error
+          retention-days: 30
