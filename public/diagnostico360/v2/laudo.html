@@ -25,7 +25,7 @@
 <label><span>Ordem de serviço</span><input id="order" maxlength="80" autocomplete="off"></label>
 <label><span>Técnico responsável</span><input id="technician" maxlength="160" autocomplete="off"></label>
 <label><span>Equipamento (identificação manual)</span><input id="manual-device" maxlength="180" autocomplete="off"></label>
-<label style="grid-column:1/-1"><span>Solicitação / sintomas</span><textarea id="reason" rows="2" maxlength="1000"></textarea></label></div><p class="note no-print" id="identified-equipment"></p><p class="note" id="completeness"></p></section>
+<label style="grid-column:1/-1"><span>Solicitação / sintomas</span><textarea id="reason" rows="2" maxlength="1000"></textarea></label></div><p class="note no-print" id="identified-equipment"></p><p class="note" id="completeness"></p><p class="note only-print" id="print-source-evidence"></p></section>
 <section class="panel"><div class="eyebrow">Visão executiva</div><h2>O que foi observado</h2><div id="metrics" class="grid"></div><div id="findings"></div><p class="note">Indícios não são garantia de funcionamento. As conclusões são preliminares e devem ser confirmadas pelo técnico.</p></section>
 <section class="panel"><div class="eyebrow">Avaliação do técnico</div><h2>Achados e conclusão</h2><p class="muted">Registre o que foi realmente testado, o resultado, as limitações e a conclusão. Não assuma que um item não verificado esteja saudável.</p><label><span>Testes realizados e evidências manuais</span><textarea class="no-print" id="manual-findings" rows="4" maxlength="8000" placeholder="Método, resultado, evidência e ressalvas"></textarea></label><div class="only-print" id="manual-findings-print" style="white-space:pre-wrap"></div><label><span>Conclusão técnica e recomendação</span><textarea class="no-print" id="manual-conclusion" rows="3" maxlength="4000"></textarea></label><div class="only-print" id="manual-conclusion-print" style="white-space:pre-wrap"></div></section>
 <section class="panel"><div class="eyebrow">Evidências coletadas</div><h2>Inventário e medições</h2><div id="evidence"></div></section>
@@ -68,12 +68,18 @@ const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const records=x=>list(x).filter(record);
 const completeRecordList=x=>record(x)||(Array.isArray(x)&&x.every(record));
 const validCounter=x=>valid(x)&&Number.isSafeInteger(Number(x))&&Number(x)>=0;
+function normalizeFingerprint(v){
+ if(!record(v)||!Number.isSafeInteger(v.bytes)||v.bytes<1||v.bytes>2*1024*1024||!(v.sha256===null||typeof v.sha256==='string'&&/^[a-f0-9]{64}$/i.test(v.sha256)))return null;
+ return {sha256:v.sha256===null?null:v.sha256.toLowerCase(),bytes:v.bytes};
+}
+function describeFingerprint(v){return (v.sha256?'SHA-256 '+v.sha256:'SHA-256 indisponível')+' · '+v.bytes.toLocaleString('pt-BR')+' bytes'}
 function validateReport(v){
  if(!record(v)||!record(v.sections))throw new Error('Selecione um laudo OTI R2 JSON válido.');
  if(v.version!=='2.0.0')throw new Error('Versão de laudo incompatível. Utilize o JSON do coletor OTI R2/R2.1 (formato 2.0.0).');
  let visited=0;
  const check=(x,depth=0)=>{if(++visited>50000)throw new Error('Laudo excede o limite de elementos.');if(depth>10)throw new Error('Estrutura do laudo excede a profundidade permitida.');if(Array.isArray(x)){if(x.length>1000)throw new Error('Lista excede o limite.');x.forEach(y=>check(y,depth+1))}else if(record(x)){if(Object.keys(x).length>200)throw new Error('Objeto excede o limite.');if(Object.keys(x).some(k=>['__proto__','constructor','prototype'].includes(k)))throw new Error('Chave reservada no laudo.');Object.values(x).forEach(y=>check(y,depth+1))}else if(typeof x==='string'&&x.length>10000)throw new Error('Campo excede o limite.')};
  check(v);
+ if(v.sourceFileFingerprint!==undefined&&v.sourceFileFingerprint!==null&&!normalizeFingerprint(v.sourceFileFingerprint))throw new Error('Referência de origem do laudo inválida.');
  if((v.demo!==undefined&&typeof v.demo!=='boolean')||(v.manual!==undefined&&typeof v.manual!=='boolean')||(v.created!==undefined&&typeof v.created!=='string'))throw new Error('Metadados do laudo inválidos.');
  for(const section of Object.values(v.sections)){if(!record(section)||typeof section.status!=='string'||(section.status==='ok'&&(!Array.isArray(section.data)||section.data.some(x=>!record(x)))))throw new Error('Módulo de coleta inválido.')}
  if(v.quote!==undefined&&v.quote!==null){
@@ -98,10 +104,24 @@ async function readReportFile(file){
  try{if(globalThis.crypto?.subtle){sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')}}catch{}
  return {report,sha256,bytes:bytes.byteLength};
 }
-function initialize(report){
- const sourceEvidence=arguments[1]??null;
+function resolveSourceEvidence(report,importedEvidence){
+ const currentEvidence=normalizeFingerprint(importedEvidence);
+ const recordedEvidence=normalizeFingerprint(report.sourceFileFingerprint);
+ // Keep the original recorded reference across edited copies. A newly imported
+ // file has a separate, session-only digest; neither proves authenticity.
+ const sourceEvidence=recordedEvidence??currentEvidence;
+ const evidenceText=[];
+ if(currentEvidence)evidenceText.push('Arquivo importado nesta sessão: '+describeFingerprint(currentEvidence)+'. '+(currentEvidence.sha256?'SHA-256 calculado localmente.':'Estrutura validada; digest indisponível neste navegador.'));
+ const sameVerified=currentEvidence?.sha256&&recordedEvidence?.sha256===currentEvidence.sha256&&recordedEvidence.bytes===currentEvidence.bytes;
+ if(recordedEvidence&&!sameVerified)evidenceText.push('Referência de origem registrada no documento (não verificada nesta abertura): '+describeFingerprint(recordedEvidence)+'.');
+ if(evidenceText.length)evidenceText.push('Identifica bytes ou uma referência registrada; não autentica a coleta nem comprova integridade anterior.');
+ return {currentEvidence,sourceEvidence,evidenceText:evidenceText.join(' ')};
+}
+function initialize(report,importedEvidence=null){
+ const {currentEvidence,sourceEvidence,evidenceText}=resolveSourceEvidence(report,importedEvidence);
  document.querySelector('main').replaceWith(pristineMain.cloneNode(true));
- if(sourceEvidence)$('import-evidence').textContent=sourceEvidence.sha256?'SHA-256 local do arquivo importado: '+sourceEvidence.sha256+' · identifica os bytes; não autentica a coleta.':'SHA-256 indisponível neste navegador; arquivo validado quanto à estrutura, sem verificação de assinatura.';
+ $('import-evidence').textContent=evidenceText;
+ $('print-source-evidence').textContent=evidenceText;
  if(!report.created)report.created=report.manual?new Date().toISOString():'Data desconhecida';
  const sections=report.sections||{};
 const section=k=>sections[k]||{status:'unavailable',data:[],note:'Não executado.'};
@@ -259,7 +279,7 @@ function download(str,type,name){const a=el('a');const u=URL.createObjectURL(new
 function safeJson(x){return JSON.stringify(x).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')}
 function exportSafely(action){try{const reportData=exported();const json=serializeReport(reportData);action(reportData,json);$('export-status').textContent='Cópia preparada localmente; confirme o download no navegador.'}catch(e){$('export-status').textContent='Exportação não realizada: '+(e instanceof Error?e.message:'estrutura inválida')+'. O laudo aberto foi preservado.'}}
 $('export-json').addEventListener('click',()=>exportSafely((_data,json)=>download(json,'application/json;charset=utf-8','OTI-laudo-dados.json')));
-$('export-html').addEventListener('click',()=>exportSafely((reportData)=>{const copy=document.documentElement.cloneNode(true);copy.querySelector('#report-data').textContent=safeJson(reportData);copy.querySelector('#export-status').textContent='';copy.querySelector('#import-status').textContent='';copy.querySelector('#import-evidence').textContent='';['notice','meta','metrics','findings','evidence','quote','declined','keyboard-grid','comparison'].forEach(id=>copy.querySelector('#'+id).replaceChildren());download('<!doctype html>\n'+copy.outerHTML,'text/html;charset=utf-8','OTI-laudo-editado.html')}));
+$('export-html').addEventListener('click',()=>exportSafely((reportData)=>{const copy=document.documentElement.cloneNode(true);copy.querySelector('#report-data').textContent=safeJson(reportData);copy.querySelector('#export-status').textContent='';copy.querySelector('#import-status').textContent='';copy.querySelector('#import-evidence').textContent='';copy.querySelector('#print-source-evidence').textContent='';['notice','meta','metrics','findings','evidence','quote','declined','keyboard-grid','comparison'].forEach(id=>copy.querySelector('#'+id).replaceChildren());download('<!doctype html>\n'+copy.outerHTML,'text/html;charset=utf-8','OTI-laudo-editado.html')}));
 $('print').addEventListener('click',()=>{updateIdentity();updateTotal();window.print()});
 let importGeneration=0;
 $('current-json').addEventListener('change',async(event)=>{
@@ -272,7 +292,7 @@ $('current-json').addEventListener('change',async(event)=>{
    const v=imported.report;
    const previousReport=exported();
    try{initialize(v,{sha256:imported.sha256,bytes:imported.bytes});$('import-status').textContent='Laudo importado localmente. Revise a identificação e os dados antes de exportar.'}
-   catch{initialize(previousReport,sourceEvidence);$('import-status').textContent='Importação não realizada: estrutura incompatível. O laudo anterior foi preservado.'}
+   catch{initialize(previousReport,currentEvidence);$('import-status').textContent='Importação não realizada: estrutura incompatível. O laudo anterior foi preservado.'}
  }catch(e){if(current())$('import-status').textContent='Importação não realizada: '+e.message}
  finally{if(current())input.value=''}
 });
