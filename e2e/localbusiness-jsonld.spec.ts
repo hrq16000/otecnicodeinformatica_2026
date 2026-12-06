@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { SITE_URL } from "./site-env";
+import { SITE_URL, EXPECTED_WHATSAPP_NUMBER } from "./site-env";
 
 /**
  * Guarda de regressão estrutural do JSON-LD LocalBusiness (NAP, área atendida,
@@ -13,7 +13,7 @@ const ATENDIMENTO_PATHS = [
   "/coleta-e-entrega",
 ];
 
-const EXPECTED_PHONE = "+5541997086380";
+const EXPECTED_PHONE = `+${EXPECTED_WHATSAPP_NUMBER}`;
 const EXPECTED_CITY = "Curitiba";
 const EXPECTED_REGION = "PR";
 
