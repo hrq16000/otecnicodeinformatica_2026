@@ -93,7 +93,6 @@ html[data-reduced-motion="true"] .group .commercial-editorial-arrow {
   flex-shrink: 0;
 }
 
-
 /* The long preventive-maintenance document has many independent technical
  * sections after the process. On mobile, keep the hero and initial content
  * eager, but let the browser skip offscreen layout/paint of the deep sections
@@ -101,16 +100,21 @@ html[data-reduced-motion="true"] .group .commercial-editorial-arrow {
  * remember its measured size. SSR, links, focus and the content remain intact;
  * a directly targeted/focused section is always laid out normally. */
 @media (max-width: 767px) {
-  .commercial-preventiva > #como-funciona ~ section:not(:target):not(:focus-within) {
+  .commercial-preventiva > #como-funciona ~ section {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 480px;
   }
 
-  .commercial-preventiva > #como-funciona ~ #fluxo-preventiva:not(:target):not(:focus-within) {
+  .commercial-preventiva > #como-funciona ~ #fluxo-preventiva {
     contain-intrinsic-block-size: auto 760px;
   }
 
-  .commercial-preventiva > #como-funciona ~ #faq:not(:target):not(:focus-within) {
+  .commercial-preventiva > #como-funciona ~ #faq {
     contain-intrinsic-block-size: auto 840px;
+  }
+
+  .commercial-preventiva > #como-funciona ~ section:target,
+  .commercial-preventiva > #como-funciona ~ section:focus-within {
+    content-visibility: visible;
   }
 }
