@@ -68,3 +68,7 @@ Não houve nova evidência de fotografia/contexto/decisão comercial suficiente 
 5. Testes focais adicionados no runner existente. Sem ampliar ou relaxar gates. CI do SHA candidato necessário; resultados históricos não validam este novo commit. Acompanhar execução agendada, GSC/IA/ranking real e a linha do guia somente quando houver evidência legítima de observação, sem solicitar credenciais.
 
 Handoff F1: conciliar somente este delta isolado; preservar os 170 aprovados e 22 noindex, LPs e workflow. Fechar #508 e #209 somente após integração do delta e checks. Acompanhar #518, #409 e #32 como pendências de observação, não como fila de código impossível.
+
+## Reconciliação do estado efetivo no GitHub
+
+Após a abertura da #686, a nova consulta às 17 referências revelou encerramentos concorrentes na frente integradora: #655, #523, #514, #508, #497, #460, #429, #509, #516, #209, #104, #397 e #97 já estavam fechadas. A F4 efetivamente encerrou #49 com [comentário de evidência](https://github.com/hrq16000/otecnicodeinformatica_2026/issues/49#issuecomment-7450161036). Resultado observado: **7/7 PRs fechadas, 7/10 issues fechadas, 3 issues abertas**. O fato de #508 e #209 estarem fechadas não certifica as lacunas específicas da R12 na main; continuam rastreadas nesta PR e serão reconciliadas pela F1. Não reabrir em paralelo ou atribuir todos os fechamentos à F4. As issues #518, #409 e #32 receberam registros de condição residual. Handoff na [#658](https://github.com/hrq16000/otecnicodeinformatica_2026/pull/658#issuecomment-7450170653).
