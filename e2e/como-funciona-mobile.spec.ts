@@ -141,11 +141,29 @@ for (const [width, variant, title] of [
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       el.complete && el.naturalWidth > 0)).toBe(true);
-    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact-v2.avif" : width < 1024 ? "640.webp" : "1280.webp"}`;
+    // The mobile-device fixture retains its DPR after setViewportSize, even at
+    // 1440px. Desktop sizing is now responsive; Firefox's 1x fixture must use
+    // 960px, whereas the Pixel/WebKit high-DPR fixtures retain the 1280px photo.
+    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact-v2.avif" : width < 1024 ? "640.webp" : mobileDevice.deviceScaleFactor === 1 ? "960.webp" : "1280.webp"}`;
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       new URL(el.currentSrc).pathname)).toBe(expectedPhoto);
     expect(heroRequests).toEqual([expectedPhoto]);
-    await expect(page.locator(`head link[rel="preload"][as="image"][href="${expectedPhoto}"]`)).toHaveCount(1);
+    if (width < 1024) {
+      await expect(page.locator(`head link[rel="preload"][as="image"][href="${expectedPhoto}"]`)).toHaveCount(1);
+    } else {
+      // The href is the fallback for user agents without responsive preload;
+      // imagesrcset/sizes select the matching candidate on modern browsers.
+      const preload = page.locator('head link[rel="preload"][as="image"][media="(min-width: 1024px)"]');
+      const source = page.locator('.oti-home-premium__scene picture source[media="(min-width: 1024px)"]');
+      await expect(preload).toHaveCount(1);
+      await expect(preload).toHaveAttribute("href", "/fotos/home-2026/hero-960.webp");
+      await expect(preload).toHaveAttribute("imagesrcset", "/fotos/home-2026/hero-960.webp 960w, /fotos/home-2026/hero-1280.webp 1280w");
+      await expect(source).toHaveCount(1);
+      await expect(source).toHaveAttribute("srcset", (await preload.getAttribute("imagesrcset"))!);
+      await expect(preload).toHaveAttribute("imagesizes", "(min-width: 1536px) 800px, (min-width: 1280px) 720px, 640px");
+      await expect(source).toHaveAttribute("sizes", (await preload.getAttribute("imagesizes"))!);
+      await expect(preload).toHaveAttribute("fetchpriority", "high");
+    }
     const servicePhotos = page.locator(".oti-home-services__media img");
     await expect(servicePhotos).toHaveCount(6);
     for (const servicePhoto of await servicePhotos.all()) {

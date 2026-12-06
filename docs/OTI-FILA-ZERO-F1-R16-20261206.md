@@ -17,3 +17,7 @@ Base da integração: PR #694, SHA `578595f31de8de9d448bd047160850e55a393079`.
 ## Regressão e escopo
 
 Reforço de teste desktop DPR 1 e 2: imagem selecionada, apenas a rendição correspondente solicitada, prioridade alta, paridade do preload/picture sem JS; teste de recuperação existente agora força o erro da rendição realmente selecionada. Água Verde preserva texto, H1, canonical e JSON-LD FAQ/Breadcrumb no SSR sem JS, hidratação e CLS ≤ 0,02. Não alterar a baseline, gates, snapshots ou limites. Sem deploy, Lovable, credenciais ou banco. O resultado definitivo depende dos gates no novo SHA.
+
+### Compatibilidade com o teste funcional preexistente
+
+Na execução 47619758988, job 145988604190, 88/90 casos focais passaram; os dois casos de Home a 1440px falharam unicamente na asserção de `href` fixo do preload. A fixture `mobileDevice` continua com DPR 2,625 no Chromium (inclusive após mudar o viewport), e as asserções imediatamente anteriores comprovaram seleção do original de 1280px e exatamente uma requisição. O teste passa a exigir o `href` de fallback de 960px, a lista exata das duas rendições, paridade de `srcset`/`sizes` com o `picture`, prioridade alta e a rendição esperada para o DPR da fixture. Nenhum limite, retry, snapshot ou validação funcional foi reduzido. A matriz focal da Home nessa execução comprovou 63/63 (21 Chromium, 21 Firefox, 21 WebKit; zero skipped, flaky ou unexpected; artefato 15974894037).
