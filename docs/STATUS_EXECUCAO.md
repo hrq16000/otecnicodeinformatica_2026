@@ -616,3 +616,7 @@ Main R11 `1190e9428da2769c7216ffdc85da513099540493`; integradora anterior `5a8cf
 - **Em andamento:** branch única `fix/oti-r14-editorial-recovery`, entregar PR draft com gates oficiais no SHA efetivo antes de integração por F1. Verificações estáticas focais 3/3, blobs locais/remotos iguais; suíte remota pendente.
 - **Bloqueado:** DELETE da única referência redundante confirmada retornou HTTP 403 por restrição OAuth da organização, ambos os HEADs permanecem. 67→67 editoriais, nenhuma exclusão alegada. Demais refs preservadas; sem Lovable, banco, deploy ou merge independente.
 - **Revisão do gate:** Quality CI 47613553427 reprovou exclusivamente por Prettier no novo teste mjs (links/sitemap passaram); reformatação focal, critérios mantidos, novo SHA a validar.
+
+## 06/12/2026 — OTI-FILA-ZERO-F3-R15 (recuperação focal, HOLD para F1)
+
+PR #693 preservada; parent R14 `10b30a9e04ccc9d0e03bc9a33f768be8213d50d8`. Adaptação de três deltas técnicos no módulo suplementar (SSD ausente no Setup, tela/cabo/sensores, fila compartilhada). [Relatório R15](OTI-FILA-ZERO-F3-R15-EDITORIAL-20261206.md) · [suplemento individual](oti-fila-zero-r15-editorial-supplement.json), sem repetir R14. Três refs redundantes provadas, Git dry-run exit 128 sem autenticação; recusa OAuth 403 anterior. Editorial 67→67, 0 exclusões; outras refs 216→214 por atividade concorrente. Sem sobreposição #688, sem indexação alterada. Aguardar gates do novo HEAD e integração F1; nenhuma publicação/merge independente.

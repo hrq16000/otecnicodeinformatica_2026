@@ -5037,7 +5037,7 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
     factChecked: true,
     factCheckedAt: "2026-10-01",
     notes:
-      "Revisão material em 2026-10-01 guiada por sinal real de página no GSC: 2 impressões, 0 cliques e posição média 9 entre 2026-04-01 e 2026-09-28. Nenhuma query individual foi exposta e nenhuma foi inventada. A versão suplementar aprofunda decisão de instalação limpa, requisitos, backup validado, BitLocker, mídia oficial, seleção segura de disco/partições, ativação, drivers oficiais, validação pós-instalação e critérios de parada. Sem ativador, crack, bypass de requisitos ou ISO modificada.",
+      "Revisão material em 2026-10-01 guiada por sinal real de página no GSC: 2 impressões, 0 cliques e posição média 9 entre 2026-04-01 e 2026-09-28. Nenhuma query individual foi exposta e nenhuma foi inventada. A versão suplementar aprofunda decisão de instalação limpa, requisitos, backup validado, BitLocker, mídia oficial, seleção segura de disco/partições, ativação, drivers oficiais, validação pós-instalação e critérios de parada. Sem ativador, crack, bypass de requisitos ou ISO modificada. R15 (06/12/2026): recupera verificação de SSD ausente no instalador antes de gravar dados, ponte para diagnóstico dedicado e critérios de parada por instabilidade. Revisão do delta histórico; fonte e data de fact-check anteriores preservadas.",
   },
   "quando-trocar-hd-por-ssd": {
     slug: "quando-trocar-hd-por-ssd",
@@ -5137,7 +5137,7 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
     factChecked: true,
     factCheckedAt: "2026-10-01",
     notes:
-      "Revisão material em 2026-10-01 guiada pelo GSC: 23 impressões, 0 cliques e posição média ~25,35 entre 2026-04-01 e 2026-09-28. Queries reais incluem 'como trocar a tela do notebook', 'como trocar tela de notebook', 'troca de tela de notebook', 'troca tela notebook', 'trocar tela do notebook' e variações. A versão suplementar aprofunda diagnóstico antes da compra, compatibilidade por painel/conector/resolução/fixação/touch, desenergização e isolamento de bateria, cabo/dobradiça, teste antes do fechamento e critérios de parada. Fontes oficiais Dell e Lenovo ficam visíveis; nenhuma query adicional foi inventada.",
+      "Revisão material em 2026-10-01 guiada pelo GSC: 23 impressões, 0 cliques e posição média ~25,35 entre 2026-04-01 e 2026-09-28. Queries reais incluem 'como trocar a tela do notebook', 'como trocar tela de notebook', 'troca de tela de notebook', 'troca tela notebook', 'trocar tela do notebook' e variações. A versão suplementar aprofunda diagnóstico antes da compra, compatibilidade por painel/conector/resolução/fixação/touch, desenergização e isolamento de bateria, cabo/dobradiça, teste antes do fechamento e critérios de parada. Fontes oficiais Dell e Lenovo ficam visíveis; nenhuma query adicional foi inventada. R15 (06/12/2026): recupera registro do caminho do cabo e testes de movimento da tampa, toque e suspensão, respeitando manual e isolamento da alimentação. Revisão do delta histórico; fonte e data de fact-check anteriores preservadas.",
   },
   "como-limpar-notebook-por-dentro": {
     slug: "como-limpar-notebook-por-dentro",
@@ -5459,7 +5459,7 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
     factChecked: true,
     factCheckedAt: "2026-10-01",
     notes:
-      "Revisão material em 2026-10-01 guiada pelo GSC: 5 impressões, 0 cliques e posição média ~47,8 entre 2026-04-01 e 2026-09-28. Queries reais expostas: 'como tirar impressora do offline' e 'porque a impressora fica offline'. A versão suplementar separa energia/USB/rede de fila/spooler, compara IP real com porta cadastrada, trata DHCP/reserva, isolamento de clientes, filas duplicadas, driver e impressora padrão sem canibalizar o guia específico de spooler. Fontes Microsoft visíveis; nenhuma query inventada.",
+      "Revisão material em 2026-10-01 guiada pelo GSC: 5 impressões, 0 cliques e posição média ~47,8 entre 2026-04-01 e 2026-09-28. Queries reais expostas: 'como tirar impressora do offline' e 'porque a impressora fica offline'. A versão suplementar separa energia/USB/rede de fila/spooler, compara IP real com porta cadastrada, trata DHCP/reserva, isolamento de clientes, filas duplicadas, driver e impressora padrão sem canibalizar o guia específico de spooler. Fontes Microsoft visíveis; nenhuma query inventada. R15 (06/12/2026): recupera diagnóstico da fila compartilhada por host/servidor e limite de autorização em rede gerenciada. Revisão do delta histórico; fonte e data de fact-check anteriores preservadas.",
   },
   "fila-de-impressao-travada-spooler-windows": {
     slug: "fila-de-impressao-travada-spooler-windows",

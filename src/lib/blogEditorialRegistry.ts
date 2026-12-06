@@ -143,14 +143,14 @@ const WAVE_4Y: EditorialApproval[] = [
     status: "approved",
     authorType: "organization",
     authorId: INSTITUTIONAL_AUTHOR.id,
-    reviewedAt: "2026-10-01",
+    reviewedAt: "2026-12-06",
     approvedAt: "2026-08-12",
     imageOrigin: "licensed",
     imageLicense: "CC0 1.0",
     imageAttribution:
       "Foto: Gregory Karastergios (Wikimedia Commons), CC0 1.0 — https://commons.wikimedia.org/w/index.php?curid=113932150",
     notes:
-      "Revisão material em 2026-10-01 guiada pelo GSC: 23 impressões, 0 cliques e posição média ~25,35 entre 2026-04-01 e 2026-09-28. Queries reais cobrem 'como trocar a tela do notebook', 'como trocar tela de notebook', 'troca de tela de notebook', 'troca tela notebook' e variações. A versão suplementar preserva a URL e aprofunda compatibilidade do painel, conector/resolução/fixação/touch, desenergização, cabo/dobradiça, validação antes do fechamento e critérios de parada, com fontes oficiais Dell e Lenovo.",
+      "Revisão material em 2026-10-01 guiada pelo GSC: 23 impressões, 0 cliques e posição média ~25,35 entre 2026-04-01 e 2026-09-28. Queries reais cobrem 'como trocar a tela do notebook', 'como trocar tela de notebook', 'troca de tela de notebook', 'troca tela notebook' e variações. A versão suplementar preserva a URL e aprofunda compatibilidade do painel, conector/resolução/fixação/touch, desenergização, cabo/dobradiça, validação antes do fechamento e critérios de parada, com fontes oficiais Dell e Lenovo. R15 (06/12/2026): recupera registro do caminho do cabo e testes de movimento da tampa, toque e suspensão, respeitando manual e isolamento da alimentação.",
   },
 ];
 
@@ -745,14 +745,14 @@ const WAVE_10E: EditorialApproval[] = [
     status: "approved",
     authorType: "organization",
     authorId: INSTITUTIONAL_AUTHOR.id,
-    reviewedAt: "2026-10-01",
+    reviewedAt: "2026-12-06",
     approvedAt: "2026-08-26",
     imageOrigin: "licensed",
     imageLicense: "CC BY-SA 2.0",
     imageAttribution:
       "Foto: Cheon Fong Liew (Wikimedia Commons), CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Dell_Color_Laser_Network_Printer_1320cn_ports.jpg",
     notes:
-      "Revisão material em 2026-10-01 guiada pelo GSC: 5 impressões, 0 cliques e posição média ~47,8 entre 2026-04-01 e 2026-09-28. Queries reais: 'como tirar impressora do offline' e 'porque a impressora fica offline'. A versão suplementar preserva a URL e aprofunda energia, USB/rede, IP/porta, fila, driver e seleção da impressora correta sem duplicar o guia de spooler.",
+      "Revisão material em 2026-10-01 guiada pelo GSC: 5 impressões, 0 cliques e posição média ~47,8 entre 2026-04-01 e 2026-09-28. Queries reais: 'como tirar impressora do offline' e 'porque a impressora fica offline'. A versão suplementar preserva a URL e aprofunda energia, USB/rede, IP/porta, fila, driver e seleção da impressora correta sem duplicar o guia de spooler. R15 (06/12/2026): recupera diagnóstico da fila compartilhada por host/servidor e limite de autorização em rede gerenciada.",
   },
   {
     slug: "fila-de-impressao-travada-spooler-windows",
@@ -1705,14 +1705,14 @@ const WAVE_12B: EditorialApproval[] = [
     status: "approved",
     authorType: "organization",
     authorId: INSTITUTIONAL_AUTHOR.id,
-    reviewedAt: "2026-10-01",
+    reviewedAt: "2026-12-06",
     approvedAt: "2026-08-12",
     imageOrigin: "licensed",
     imageLicense: "CC BY 2.0",
     imageAttribution:
       "Foto: Shixart1985 (Wikimedia Commons), CC BY 2.0 — https://commons.wikimedia.org/w/index.php?curid=194512723",
     notes:
-      "Revisão material em 2026-10-01 guiada por GSC real de página: 2 impressões, 0 cliques e posição média 9 no período fechado até 2026-09-28. Sem query individual exposta; nenhuma foi inventada. A versão suplementar preserva a URL e aprofunda requisitos, backup, BitLocker, mídia oficial, partições, ativação, drivers e critérios de parada.",
+      "Revisão material em 2026-10-01 guiada por GSC real de página: 2 impressões, 0 cliques e posição média 9 no período fechado até 2026-09-28. Sem query individual exposta; nenhuma foi inventada. A versão suplementar preserva a URL e aprofunda requisitos, backup, BitLocker, mídia oficial, partições, ativação, drivers e critérios de parada. R15 (06/12/2026): recupera verificação de SSD ausente no instalador antes de gravar dados, ponte para diagnóstico dedicado e critérios de parada por instabilidade.",
   },
 ];
 
