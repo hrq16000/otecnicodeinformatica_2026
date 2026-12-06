@@ -64,7 +64,7 @@ export function parseBusinessHours(spec) {
   for (const part of String(spec).split(";")) {
     const m = part
       .trim()
-      .match(/^([A-Za-z,\-]+)\s+(\d{2}:\d{2})-(\d{2}:\d{2})$/);
+      .match(/^([A-Za-z,-]+)\s+(\d{2}:\d{2})-(\d{2}:\d{2})$/);
     if (!m) continue;
     const days = [];
     for (const token of m[1].split(",")) {
