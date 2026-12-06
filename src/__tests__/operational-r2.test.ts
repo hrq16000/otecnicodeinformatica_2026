@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createHash, createHmac, webcrypto } from "node:crypto";
 import { transpileModule, ModuleKind, ScriptTarget } from "typescript";
 import { runInNewContext } from "node:vm";
+import { loadDiagnostico360Editor } from "./helpers/diagnostico360-editor";
 import { confirmOsCode, generateOsCode } from "../../supabase/functions/_shared/osVerification";
 import { isCompleteOperationalRead, readOperationalPages, slaCompliance } from "@/lib/admin/operationalSnapshot";
 import { normalizeOsHistory, osHistoryProgress } from "@/lib/os/osHistory";
@@ -60,13 +61,7 @@ describe("indicadores administrativos", () => {
 });
 
 describe("Diagnóstico 360° — validação do editor real e pacote congelado", () => {
-  const html = readFileSync("public/diagnostico360/v2/laudo.html", "utf8");
-  const start = html.indexOf("const record=x=>");
-  const end = html.indexOf("function initialize(report)", start);
-  const validation = runInNewContext(html.slice(start, end) + "\nvalidateReport") as (input: unknown) => unknown;
-  const numericStart = html.indexOf("const valid=x=>");
-  const numericEnd = html.indexOf("const num=", numericStart);
-  const numeric = runInNewContext(html.slice(numericStart, numericEnd) + "\nvalid") as (input: unknown) => boolean;
+  const { validateReport: validation, valid: numeric } = loadDiagnostico360Editor();
   const report = { version: "2.0.0", sections: {} };
   it("rejeita versão incompatível e estrutura de orçamento inválida sem inventar valores", () => {
     expect(validation(report)).toEqual(report);
