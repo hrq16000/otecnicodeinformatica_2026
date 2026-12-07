@@ -318,7 +318,7 @@ export const CIDADES: Record<string, CidadeData> = {
       "Sem promessa de valor fechado por telefone: primeiro avaliamos o equipamento, depois apresentamos o valor do atendimento para você decidir.",
     ],
     contextoLocal: [
-      "Centro, Maracanã, Osasco/Roça Grande, Estrada da Ribeira e Rodovia da Uva são referências públicas para situar o endereço em Colombo, não oficinas ou filiais da marca. Problemas de software e configuração podem começar remotamente; a necessidade de visita ou bancada depende do defeito.",
+      "Para situar o endereço em Colombo, informe o bairro e, se necessário, uma referência territorial, como Centro, Maracanã, Osasco/Roça Grande, Estrada da Ribeira ou Rodovia da Uva. Problemas de software e configuração podem começar remotamente; a necessidade de visita ou bancada depende do defeito.",
       "Se houver reparos anteriores, informe quais peças ou procedimentos foram realizados. Em caso de parafuso ausente, dobradiça forçada ou aquecimento após manutenção, a avaliação registra o estado observado antes de propor uma intervenção. A garantia segue o serviço executado e a condição registrada no orçamento aprovado.",
     ],
     logisticaLocal: [
