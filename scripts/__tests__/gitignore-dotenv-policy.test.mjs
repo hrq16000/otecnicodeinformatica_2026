@@ -33,4 +33,18 @@ describe("política preventiva de arquivos dotenv", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("mantém as chaves públicas do exemplo local como marcadores explícitos", () => {
+    const template = readFileSync(
+      new URL("../../.env.local.example", import.meta.url),
+      "utf8",
+    );
+    const assignments = template
+      .split(/\r?\n/)
+      .filter((line) => /^(?:VITE_)?SUPABASE_PUBLISHABLE_KEY=/.test(line));
+    expect(assignments).toEqual([
+      "VITE_SUPABASE_PUBLISHABLE_KEY=REPLACE_WITH_LOCAL_PUBLISHABLE_KEY",
+      "SUPABASE_PUBLISHABLE_KEY=REPLACE_WITH_LOCAL_PUBLISHABLE_KEY",
+    ]);
+  });
 });

@@ -39,11 +39,11 @@ A página do Jardim Independência foi reescrita para ter uma função editorial
     "Suporte remoto",
     "Configuração de rede e periféricos"
   ],
-  conteudoExclusivo: `Quando o computador liga, mas uma função específica para
+  conteudoExclusivo: `Quando o computador liga, mas uma função específica deixa de responder, o diagnóstico começa pelo que ainda funciona.
 
-Uma impressora offline não exige o mesmo diagnóstico de um Windows que não inicia. Uma webcam ausente pode ser driver, permissão ou conexão USB. Um programa que fecha sozinho pode estar relacionado a atualização, perfil do usuário ou arquivos do próprio aplicativo.
+Se outro computador imprime, investigue fila, porta e driver da estação afetada. Se nenhum dispositivo imprime, a rede e o próprio equipamento entram no diagnóstico. Para webcam, microfone e áudio, compare se o periférico é reconhecido pelo Windows e em outra porta USB, sem desmontar o equipamento.
 
-O objetivo da triagem é isolar a função afetada antes de alterar o restante do sistema. Se o problema puder ser reproduzido com o computador conectado, o suporte remoto pode ser suficiente para verificar configuração e software. Se houver falha física, a modalidade muda.
+Se apenas um programa fecha sozinho, verifique a mensagem de erro, atualização recente, perfil do usuário e dependências do aplicativo antes de considerar reinstalar o sistema. A triagem isola a função afetada; suporte remoto pode ajudar quando o computador está conectado, enquanto falhas físicas exigem outra modalidade.
 
 No Jardim Independência, essa abordagem evita transformar qualquer erro de software em formatação completa e dá à página uma intenção técnica diferente das rotas focadas em armazenamento ou hardware.`,
   problemasComuns: [

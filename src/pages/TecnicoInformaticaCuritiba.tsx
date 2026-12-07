@@ -49,14 +49,14 @@ const PROBLEMAS = [
   {
     titulo: "Computador lento ou travando",
     texto:
-      "Lentidão costuma somar disco saturado, programas iniciando junto com o sistema, pouca memória e, em máquinas antigas, desgaste térmico. O diagnóstico separa o que é software do que é limitação de hardware antes de qualquer serviço.",
+      "Lentidão pode envolver armazenamento, programas que iniciam com o sistema, memória ou temperatura. Se o Windows ainda inicia, observe quando o problema aparece e, se possível, o uso de CPU, memória e disco no Gerenciador de Tarefas. O diagnóstico identifica o gargalo antes de formatar ou comprar peças.",
     href: "/servicos/manutencao-de-computador",
     anchor: "manutenção de computador",
   },
   {
     titulo: "Notebook que não liga ou fica sem vídeo",
     texto:
-      "Equipamento que não dá sinal, liga e apaga ou acende sem imagem exige teste de fonte, bateria, memória e placa. Esse tipo de verificação normalmente não termina em uma visita: costuma seguir para bancada.",
+      "Equipamento que não dá sinal, liga e apaga ou acende sem imagem exige testes de alimentação, bateria, memória e placa. Informe LEDs, bipes, queda, líquido ou cheiro de queimado; evite insistir em tentativas de ligar. Suspeita elétrica ou desmontagem exige avaliação de bancada.",
     href: "/servicos/manutencao-de-notebook",
     anchor: "manutenção de notebook",
   },
@@ -84,7 +84,7 @@ const PROBLEMAS = [
   {
     titulo: "Arquivos sumidos ou disco não reconhecido",
     texto:
-      "Quando o disco some da BIOS, faz ruído ou some com as pastas, cada nova tentativa de uso pode reduzir a chance de leitura. Nesses casos o equipamento deve ser desligado e avaliado, sem improviso.",
+      "Se o disco some da BIOS, faz ruído ou perde acesso aos arquivos, novas tentativas podem reduzir a chance de leitura. Evite gravar arquivos ou instalar programas de recuperação no mesmo disco; desligue o equipamento e solicite avaliação, sem improviso.",
     href: "/servicos/recuperacao-de-dados",
     anchor: "recuperação de dados",
   },
@@ -113,7 +113,7 @@ const MODALIDADES = [
     icon: Home,
     titulo: "Atendimento no seu endereço",
     texto:
-      "Indicado quando o problema pode ser avaliado com o equipamento no lugar: configuração, rede, impressora, sistema e ajustes de uso.",
+      "Indicado quando a avaliação depende do ambiente: configuração, rede, impressora, sistema e ajustes de uso. Em Wi-Fi, compare a conexão perto do roteador, em outro aparelho e, quando possível, por cabo, para separar cobertura, dispositivo e conexão.",
     href: "/atendimento-domicilio",
     linkLabel: "Ver como funciona o atendimento em domicílio",
   },

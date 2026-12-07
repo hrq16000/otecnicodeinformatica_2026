@@ -147,6 +147,69 @@ export const ALLOWED_SOURCE_HOSTS = [
 // FONTES CONSULTADAS (URLs confirmadas em 2026-07-12).
 // ─────────────────────────────────────────────────────────────
 export const EDITORIAL_SOURCES: Record<string, EditorialSource> = {
+  "seagate-smart-warning-20261101": {
+    id: "seagate-smart-warning-20261101",
+    title: "My system reported a S.M.A.R.T. error on the drive",
+    publisher: "Seagate Support",
+    url: "https://www.seagate.com/support/kb/my-system-reported-a-smart-error-on-the-drive-184619en/",
+    accessedAt: "2026-11-01",
+    sourceType: "official",
+    supports: ["Um alerta SMART requer preservação dos dados; ele não permite prever precisamente quando a unidade falhará."],
+  },
+  "seagate-smart-interpretation-20261101": {
+    id: "seagate-smart-interpretation-20261101",
+    title: "How do I interpret SMART diagnostic utilities results?",
+    publisher: "Seagate Support",
+    url: "https://www.seagate.com/em/en/support/kb/how-do-i-interpret-smart-diagnostic-utilities-results-203971en/",
+    accessedAt: "2026-11-01",
+    sourceType: "official",
+    supports: ["Atributos e limiares dependem da implementação do fabricante; valores de ferramentas de terceiros não devem ser interpretados como regras universais."],
+  },
+  "ms-migration-external-20261102": {
+    id: "ms-migration-external-20261102", title: "Mover arquivos usando armazenamento externo", publisher: "Microsoft Support",
+    url: "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/move-your-files-to-a-new-windows-pc-using-an-external-storage-device",
+    accessedAt: "2026-11-02", sourceType: "official", supports: ["Copiar arquivos de diferentes pastas e conferir o destino antes de ejetar a unidade."],
+  },
+  "ms-migration-onedrive-20261102": {
+    id: "ms-migration-onedrive-20261102", title: "Migrar arquivos com OneDrive", publisher: "Microsoft Support",
+    url: "https://support.microsoft.com/pt-br/onedrive/windows/move-files-to-a-new-windows-pc-using-onedrive",
+    accessedAt: "2026-11-02", sourceType: "official", supports: ["Confirmar envio pela Web e usar a mesma conta no computador novo."],
+  },
+  "ms-migration-on-demand-20261102": {
+    id: "ms-migration-on-demand-20261102", title: "Arquivos Sob Demanda do OneDrive", publisher: "Microsoft Support",
+    url: "https://support.microsoft.com/pt-br/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows",
+    accessedAt: "2026-11-02", sourceType: "official", supports: ["Itens somente online, disponibilidade offline e propagação de exclusões sincronizadas."],
+  },
+  "ms-migration-apps-20261102": {
+    id: "ms-migration-apps-20261102", title: "Backup e restauração com Backup do Windows", publisher: "Microsoft Support",
+    url: "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup",
+    accessedAt: "2026-11-02", sourceType: "official", supports: ["Restauração de atalhos e preferências não equivale a instalar todos os aplicativos."],
+  },
+  "ms-migration-hash-20261102": {
+    id: "ms-migration-hash-20261102", title: "Get-FileHash", publisher: "Microsoft Learn",
+    url: "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-7.5",
+    accessedAt: "2026-11-02", sourceType: "official", supports: ["Comparação do conteúdo de arquivos por SHA-256, com caminhos literais."],
+  },
+  "ms-migration-reset-20261102": {
+    id: "ms-migration-reset-20261102", title: "Restaurar o computador: opções e limites", publisher: "Microsoft Support",
+    url: "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/reset-your-pc",
+    accessedAt: "2026-11-02", sourceType: "official", supports: ["Backup e chave de recuperação antes de redefinir; limpeza doméstica não atende padrões industriais de eliminação."],
+  },
+  "wifi-windows-20261104": {
+    id: "wifi-windows-20261104", title: "Diagnóstico de Wi-Fi no Windows", publisher: "Microsoft Support",
+    url: "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+    accessedAt: "2026-11-04", sourceType: "official", supports: ["Verificação de rádio, adaptador, driver e frequência no Windows."],
+  },
+  "wifi-scan-intel-20261104": {
+    id: "wifi-scan-intel-20261104", title: "Redes ausentes na lista de Wi-Fi", publisher: "Intel Support",
+    url: "https://www.intel.com/content/www/us/en/support/articles/000059260/wireless.html",
+    accessedAt: "2026-11-04", sourceType: "official", supports: ["Relação entre canal, DFS e detecção em adaptadores Intel."],
+  },
+  "wifi-6ghz-intel-20261104": {
+    id: "wifi-6ghz-intel-20261104", title: "Requisitos para Wi-Fi em 6 GHz", publisher: "Intel Support",
+    url: "https://www.intel.com/content/www/us/en/support/articles/000059385/wireless/intel-wi-fi-6e-products.html",
+    accessedAt: "2026-11-04", sourceType: "official", supports: ["Compatibilidade de adaptador, sistema, driver e regras locais em 6 GHz."],
+  },
   "r8-f2-linux-vs-windows-diferencas-qual-escolher-1": {
     id: "r8-f2-linux-vs-windows-diferencas-qual-escolher-1",
     publisher: "Microsoft",
@@ -5501,13 +5564,12 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
   },
   "disco-com-setores-defeituosos-smart-o-que-fazer": {
     slug: "disco-com-setores-defeituosos-smart-o-que-fazer",
-    sources: [],
+    sources: ["seagate-smart-warning-20261101", "seagate-smart-interpretation-20261101", "ms-chkdsk-2026", "gnu-ddrescue-manual-2026", "seagate-noisy-drive-2026"],
     technicalReview: "reviewed",
     factChecked: true,
-    factCheckedAt: "2026-08-26",
-    stableKnowledge: true,
+    factCheckedAt: "2026-11-01",
     notes:
-      "Revisão concluída (Onda 10C, Lote 3): leitura de contadores SMART por tendência, ordem copiar → investigar → substituir, imagem bit a bit e regra explícita de que CHKDSK não é recomendação padrão em mídia com ruído, SMART crítico, desconexões ou dados importantes. Sem marca comercial e sem promessa. Conhecimento técnico estável — sem fonte visível.",
+      "Revisão material em 2026-11-01 na fonte base canônica: remove espera por dias em falha ativa, corte universal de 90% para SSD, ruído como diagnóstico definitivo e clonagem como obrigação doméstica. Distingue leitura, reparo lógico e resgate; CRC histórico não deve ser zerado. Cinco fontes primárias visíveis e cinco FAQs com fonte única. Aprovação e indexabilidade existentes preservadas, sem nova promoção.",
   },
   "computador-sem-som-o-que-verificar": {
     slug: "computador-sem-som-o-que-verificar",
@@ -5751,13 +5813,12 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
   },
   "como-migrar-arquivos-para-um-computador-novo": {
     slug: "como-migrar-arquivos-para-um-computador-novo",
-    sources: [],
+    sources: ["ms-migration-external-20261102", "ms-migration-onedrive-20261102", "ms-migration-on-demand-20261102", "ms-migration-apps-20261102", "ms-migration-hash-20261102", "ms-migration-reset-20261102"],
     technicalReview: "reviewed",
     factChecked: true,
-    factCheckedAt: "2026-09-03",
-    stableKnowledge: true,
+    factCheckedAt: "2026-11-02",
     notes:
-      "Revisão concluída (Onda 11E): inventário do que costuma ficar de fora, comparação objetiva entre métodos de transferência, conferência por quantidade e tamanho antes do descarte, retenção temporária do equipamento antigo e limpeza completa da unidade antes de venda ou doação. Conhecimento técnico estável — sem fonte visível.",
+      "Revisão material em 2026-11-02: inventário e critérios de aceite, cópia sem recorte, arquivos somente online, aplicativos e dados próprios, limites de contagem/tamanho e hash, backup independente e sanitização proporcional. Seis fontes Microsoft visíveis e cinco FAQs técnicas. URL e aprovação existentes preservadas.",
   },
   "teclado-de-notebook-nao-funciona-o-que-verificar": {
     slug: "teclado-de-notebook-nao-funciona-o-que-verificar",
@@ -5799,13 +5860,12 @@ export const ARTICLE_SOURCE_MANIFEST: Record<string, ArticleSourceManifest> = {
   },
   "rede-wifi-nao-aparece-na-lista-o-que-verificar": {
     slug: "rede-wifi-nao-aparece-na-lista-o-que-verificar",
-    sources: [],
+    sources: ["wifi-windows-20261104", "wifi-scan-intel-20261104", "wifi-6ghz-intel-20261104"],
     technicalReview: "reviewed",
     factChecked: true,
-    factCheckedAt: "2026-09-03",
-    stableKnowledge: true,
+    factCheckedAt: "2026-11-04",
     notes:
-      "Revisão concluída (Onda 11G): separação entre nenhuma rede visível e uma rede específica invisível, papel da banda de 5 GHz e do canal, SSID oculto, teste cruzado com outro dispositivo e limite entre configuração e defeito de adaptador. Conhecimento técnico estável — sem fonte visível.",
+      "Revisão material: comparação controlada entre aparelhos, distinção entre detecção e autenticação, bandas e DFS sem lista regional genérica, critérios de parada e fontes primárias visíveis.",
   },
   "arquivo-corrompido-nao-abre-o-que-fazer": {
     slug: "arquivo-corrompido-nao-abre-o-que-fazer",

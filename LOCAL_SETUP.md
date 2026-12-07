@@ -37,9 +37,17 @@ Serviços expostos:
 cp .env.local.example .env.local
 ```
 
-Os valores já apontam para `http://127.0.0.1:54321` com a `anon key` padrão do
-Supabase local. As chaves de analytics, Ads e observabilidade ficam vazias
-de propósito (fail-closed).
+Os endereços já apontam para `http://127.0.0.1:54321`. O exemplo contém
+somente marcadores de configuração, não chaves em formato JWT. Em uma
+instância descartável **local**, substitua `REPLACE_WITH_LOCAL_PUBLISHABLE_KEY`
+nas duas variáveis de chave pública pelo valor público emitido pelo próprio
+ambiente local. Não use nenhuma chave de produção ou de outro projeto e não
+versione `.env.local`. As chaves de analytics, Ads e observabilidade ficam
+vazias de propósito (fail-closed).
+
+Este guia é opcional para desenvolvimento local, não é acesso ao backend
+Lovable Cloud do OTI. Os gates obrigatórios de segurança usam o runner isolado
+descrito em [SECURITY.md](SECURITY.md) e não exigem esta configuração.
 
 ## 4. Rodar o frontend
 
