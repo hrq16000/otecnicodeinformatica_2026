@@ -1,5 +1,6 @@
 import { funnelTelemetryPath } from "./funnelOrigin";
 import { safeTrackingPath } from "./trackingPrivacy";
+import { NATIONAL_CAMPAIGN_PATH } from "./nationalCampaignTelemetry";
 /**
  * ============================================================================
  * RODADA 6 — CONTRATO CENTRAL DE ANALYTICS (SEO → FUNIL → LEAD → RESULTADO)
@@ -76,6 +77,7 @@ export type IntentCategory = (typeof INTENT_CATEGORIES)[number];
  * runtime. Rotas sem intenção declarada devolvem `undefined`.
  */
 export function intentFromPath(pathname: string): IntentCategory | undefined {
+  if (pathname === NATIONAL_CAMPAIGN_PATH) return "commercial";
   const family = routeFamilyFromPath(pathname);
   switch (family) {
     case "home":
