@@ -144,7 +144,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      ...(matches.some((match) => match.routeId === "/oferta-suporte-brasil")
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/oferta-suporte-brasil")
         ? []
         : [
             {
@@ -156,7 +156,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-adsense-account", content: "ca-pub-3762170279587706" },
       { name: "author", content: "O Técnico de Informática" },
       // The national offer is not a Curitiba location page.
-      ...(matches.some((match) => match.routeId === "/oferta-suporte-brasil")
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/oferta-suporte-brasil")
         ? []
         : [
             { name: "geo.region", content: "BR-PR" },
@@ -169,7 +169,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "msapplication-TileColor", content: "#0b2733" },
       { name: "application-name", content: "O Técnico de Informática" },
       // National PageSEO owns the exclusive JPEG metadata; avoid duplicate PNG defaults.
-      ...(matches.some((match) => match.routeId === "/oferta-suporte-brasil")
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/oferta-suporte-brasil")
         ? []
         : [
             { property: "og:image:alt", content: "O Técnico de Informática" },
