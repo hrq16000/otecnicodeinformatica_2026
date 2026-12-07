@@ -1,4 +1,5 @@
 import { commercialConfig } from "@/lib/config/commercial";
+import { eutBridgeLinks } from "@/lib/config/eutBridgeLinks";
 import { PortalEntry } from "@/components/commercial/PortalEntry";
 import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
@@ -113,7 +114,7 @@ const faqs = [
   {
     question: "Existe garantia igual em toda a área atendida?",
     answer:
-      "A garantia da mão de obra segue o serviço executado e a condição registrada no orçamento aprovado. Peças seguem a garantia do fornecedor ou fabricante.",
+      "No atendimento direto, a garantia da mão de obra segue o serviço executado e a condição registrada no orçamento aprovado. Peças seguem a garantia do fornecedor ou fabricante. Em caso de encaminhamento, confirme as condições com o profissional antes do aceite.",
   },
 ];
 
@@ -389,8 +390,11 @@ const AreasAtendidas = () => {
               Confirme a cobertura do seu endereço
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Diga o bairro ou a cidade e descreva o problema. A triagem informa a modalidade indicada, a
-              janela de agenda real e o que será avaliado antes de qualquer valor.
+              Diga o bairro ou a cidade e descreva o problema. A triagem informa a modalidade indicada e confirma a agenda quando disponível. Se não houver atendimento compatível confirmado, você pode{" "}
+              <a href={eutBridgeLinks.tecnicos} className="font-medium text-foreground underline underline-offset-4 hover:text-accent">
+                buscar prestadores independentes no Encontre um Técnico
+              </a>
+              , outro portal. Essa consulta não confirma disponibilidade nem agenda.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <button
