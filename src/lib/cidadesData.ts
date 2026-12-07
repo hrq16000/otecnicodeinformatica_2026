@@ -313,24 +313,24 @@ export const CIDADES: Record<string, CidadeData> = {
       "Suporte técnico em informática em Colombo, com triagem por WhatsApp, valor transparente e garantia sobre o serviço realizado.",
     whatsappMessage: "Olá! Preciso de um técnico de informática em Colombo. Pode me orientar?",
     proposta: [
-      "Colombo é uma das cidades mais populosas da região metropolitana de Curitiba, com bairros residenciais extensos. Boa parte dos moradores trabalha ou estuda usando o computador, então lentidão, vírus e sistema travado atrapalham diretamente a rotina.",
-      "Atendemos Colombo com atendimento a domicílio ou por coleta e entrega. Os problemas mais comuns — formatação, remoção de vírus, upgrade de SSD, reparo de notebook e Wi-Fi — costumam ser tratados de forma direta; casos de bancada seguem para a oficina.",
+      "Colombo reúne áreas urbanas e rurais na região metropolitana de Curitiba. O bairro e o endereço ajudam a organizar a cobertura; o equipamento, o sintoma e os testes é que orientam o diagnóstico.",
+      "Atendemos Colombo com triagem para definir suporte remoto, atendimento a domicílio ou coleta e entrega. Em computadores e notebooks, avaliamos armazenamento, memória, temperatura e sistema antes de recomendar formatação, upgrade ou troca de peça.",
       "Sem promessa de valor fechado por telefone: primeiro avaliamos o equipamento, depois apresentamos o valor do atendimento para você decidir.",
     ],
     contextoLocal: [
-      "Colombo tem grande extensão territorial e bairros com perfil bem distinto entre si, do comércio mais adensado próximo à divisa com Curitiba às regiões residenciais mais afastadas. Isso torna a definição da modalidade de atendimento parte do diagnóstico: casos de software e configuração costumam ser resolvidos remotamente, enquanto defeitos de hardware pedem avaliação presencial ou coleta para bancada.",
+      "Para situar o endereço em Colombo, informe o bairro e, se necessário, uma referência territorial, como Centro, Maracanã, Osasco/Roça Grande, Estrada da Ribeira ou Rodovia da Uva. Problemas de software e configuração podem começar remotamente; a necessidade de visita ou bancada depende do defeito.",
       "Se houver reparos anteriores, informe quais peças ou procedimentos foram realizados. Em caso de parafuso ausente, dobradiça forçada ou aquecimento após manutenção, a avaliação registra o estado observado antes de propor uma intervenção. A garantia segue o serviço executado e a condição registrada no orçamento aprovado.",
     ],
     logisticaLocal: [
-      "Colombo se estende por uma área grande e com relevo irregular, e a diferença de tempo entre atender perto da divisa com Curitiba e atender em um bairro mais afastado é considerável. O endereço e o ponto de referência são confirmados na triagem justamente para dimensionar deslocamento com honestidade, em vez de prometer uma janela curta que não se sustenta.",
-      "O padrão de chamado da cidade tem forte presença residencial e de pequeno comércio: computador de família com anos de uso, notebook único que atende estudo e trabalho, roteador do provedor instalado na entrada da casa e cobertura de sinal ruim nos fundos. Nesses cenários, upgrade para SSD, limpeza interna com revisão térmica e reorganização da rede costumam entregar mais resultado por real investido do que a substituição do equipamento.",
+      "O endereço completo e o ponto de referência são confirmados na triagem para planejar a modalidade e o deslocamento. Agenda e prazo dependem do endereço e do diagnóstico; não há promessa fixa de chegada associada a Colombo.",
+      "Se apenas um notebook perde conexão, compare com os demais aparelhos antes de alterar o roteador. Quando vários dispositivos falham no mesmo ponto do imóvel, avalie cobertura, obstáculos e conexão principal. Se o SSD ou HD apresenta erro de leitura ou travamento durante cópia, a preservação dos arquivos tem prioridade sobre o desempenho.",
       "Em Colombo, quando o chamado é em bairro mais afastado, o custo de deslocamento é calculado e informado antes do agendamento, com a quilometragem considerada de forma transparente. Se a avaliação remota indicar que o problema não exige presença física, o cliente é orientado a não pagar por uma visita desnecessária.",
     ],
     perfilLocal: [
-      "Bairros residenciais extensos e população em crescimento",
-      "Muitos moradores em home office e estudo remoto",
-      "Demanda por formatação, limpeza de vírus e upgrade",
-      "Redes Wi-Fi que precisam cobrir casas maiores",
+      "Cobertura organizada por endereço e referência pública",
+      "Triagem para uso residencial e profissional",
+      "Diagnóstico antes de formatação, remoção de vírus ou upgrade",
+      "Diagnóstico de Wi-Fi por dispositivo e ambiente",
     ],
     quandoChamar: [
       { title: "Notebook travando", desc: "Trava ou aquece durante o trabalho e o estudo." },
@@ -439,23 +439,23 @@ export const CIDADES: Record<string, CidadeData> = {
     whatsappMessage: "Olá! Preciso de um técnico de informática em Campo Largo. Pode me orientar?",
     proposta: [
       "Campo Largo tem território amplo, com áreas urbanas, comércio local e regiões mais afastadas. Esse espalhamento torna o atendimento planejado ainda mais importante: combinamos tudo antes pelo WhatsApp para organizar visita ou coleta sem desperdício de tempo.",
-      "Atendemos residências e comércios da cidade com atendimento a domicílio ou por coleta e entrega. Formatação, remoção de vírus, upgrade de SSD, reparo de notebook e Wi-Fi instável estão entre os serviços mais pedidos, e reparos de bancada seguem para a oficina.",
+      "Atendemos residências e comércios da cidade com avaliação de formatação, remoção de vírus, upgrade de SSD, reparo de notebook e Wi-Fi. A triagem define se o caso pode começar remotamente, precisa de visita ou deve seguir para bancada.",
       "Como em toda a região, o método é o mesmo: entender o problema primeiro, avaliar o valor depois e executar apenas com a sua aprovação.",
     ],
     contextoLocal: [
-      "Para atendimento em Campo Largo, confirme a localidade e a possibilidade de deslocamento antes do agendamento. Em queixas de internet, teste se a interrupção afeta apenas o computador ou também outros aparelhos. Essa informação ajuda a distinguir falha do dispositivo, rede interna e conexão externa, sem presumir a tecnologia de acesso do imóvel.",
-      "Entre os equipamentos atendidos, predominam desktops e notebooks de uso doméstico com vários anos de serviço, além de impressoras multifuncionais. Para esses casos, o roteiro é o mesmo aplicado no restante da região: cópia dos arquivos importantes antes de qualquer intervenção, diagnóstico para identificar a causa e valor informado só depois — com coleta sem custo quando o reparo exige bancada.",
+      "Centro, Vila Elizabeth, Ferraria e Bateias são referências para confirmar a localização do chamado em Campo Largo, não pontos físicos da marca. Em queixas de internet, compare outros aparelhos para distinguir falha do dispositivo, rede interna e conexão externa, sem presumir a tecnologia de acesso do imóvel.",
+      "Em desktops, notebooks e impressoras, o roteiro parte do sintoma e dos testes. Se o computador está lento, investigue armazenamento, memória, temperatura e software. Havendo erro de leitura ou ruído no disco, evite novas gravações e priorize a preservação dos arquivos; o diagnóstico identifica a causa e o valor antes da execução — com coleta sem custo quando o reparo exige bancada.",
     ],
     logisticaLocal: [
-      "Campo Largo é a mais distante entre as cidades atendidas, e isso muda a forma de trabalhar. O deslocamento é informado separadamente e aprovado antes, e sempre que o caso permite priorizamos resolver por acesso remoto, sem custo de viagem para o cliente. Quando a visita é necessária, o agendamento tende a ser em bloco, para que uma única ida cubra tudo o que puder ser resolvido no endereço.",
+      "A localização do endereço em Campo Largo ajuda a planejar o atendimento. O deslocamento é informado separadamente e aprovado antes; quando o caso permite, priorizamos o acesso remoto, sem custo de viagem para o cliente. A visita é combinada conforme o problema, o endereço e a agenda.",
       "Para residências e pequenos negócios, organize a manutenção considerando os equipamentos essenciais, o estado da refrigeração, as cópias de dados e o tempo em que cada máquina pode ficar indisponível. Uma substituição planejada deve considerar diagnóstico, compatibilidade e possibilidade de restauração, antes de aprovar qualquer compra. A visita ou o remoto depende da triagem e da agenda.",
-      "Como a distância encarece o retorno, em Campo Largo a avaliação procura resolver o conjunto de pendências em uma única ida: além do defeito relatado, verificamos temperatura, armazenamento, estado da fonte e situação do backup, e informamos o que ainda pode falhar em curto prazo para que a decisão seja tomada de uma vez.",
+      "Informe as pendências e prioridades na triagem. Na avaliação, a necessidade de verificar temperatura, armazenamento, alimentação e backup depende do equipamento e dos sintomas; os sinais observados orientam o escopo, sem previsão de falhas ou prazo fixo.",
     ],
     perfilLocal: [
       "Território amplo, com áreas urbanas e mais afastadas",
       "Comércio local e usuários residenciais",
-      "Demanda por formatação, upgrade e limpeza de vírus",
-      "Redes Wi-Fi que precisam cobrir casas e pontos comerciais",
+      "Diagnóstico antes de formatação, upgrade ou remoção de vírus",
+      "Avaliação de redes Wi-Fi em residências e comércios",
     ],
     bairrosIndexaveis: [
       { label: "Bateias", to: "/bairros/bateias", desc: "diagnóstico de informática em Bateias com foco em desempenho, inicialização, rede e preservação de dados" },
@@ -482,7 +482,7 @@ export const CIDADES: Record<string, CidadeData> = {
     faqs: [
       { question: "Vocês atendem em Campo Largo mesmo em regiões mais afastadas?", answer: "Combinamos tudo antes pelo WhatsApp para avaliar a melhor forma: atendimento a domicílio ou coleta e entrega. Não prometemos tempo fixo de chegada porque depende da localização e da agenda." },
       { question: "Qual o valor da visita técnica?", answer: NOTA_VISITA_PRESENCIAL },
-      { question: "Fazem formatação e upgrade de SSD?", answer: "Sim, são serviços muito pedidos: formatação com backup e a troca por SSD com aumento de memória, que aceleram máquinas antigas." },
+      { question: "Fazem formatação e upgrade de SSD?", answer: "Sim. Antes de recomendar formatação, SSD ou memória, verificamos o gargalo e a condição dos dados. A melhoria depende do estado e da compatibilidade do equipamento." },
       { question: "Atendem comércios e escritórios?", answer: "Sim. Damos suporte a computadores, impressoras de rede e Wi-Fi de lojas e escritórios, de forma pontual ou recorrente sob consulta." },
       { question: "Recuperam arquivos de HD com defeito?", answer: "Fazemos a tentativa de recuperação de dados. Não há garantia, pois depende do estado da mídia, e informamos as chances antes de iniciar." },
     ],

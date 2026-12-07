@@ -71,7 +71,7 @@ export const WhatsAppFloat = ({
         "wa-float-offset fixed min-h-12 items-center justify-center gap-2",
         isHome
           ? "right-3 z-40 h-12 w-12 sm:right-6 sm:w-auto"
-          : "right-4 z-[95] sm:right-6",
+          : "wa-float-action right-4 z-[95] sm:right-6",
         blocked ? "hidden" : "flex",
         "bg-[hsl(var(--whatsapp))] hover:bg-[hsl(var(--whatsapp-hover))] text-white",
         isHome ? "rounded-full p-0 sm:px-4" : "rounded-full pl-4 pr-5 py-3",

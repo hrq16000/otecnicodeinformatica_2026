@@ -126,3 +126,31 @@ html[data-reduced-motion="true"] .group .commercial-editorial-arrow {
     content-visibility: visible;
   }
 }
+
+/* Backup has a long, fully server-rendered technical document. Keep the
+ * initial commercial entry eager and defer only offscreen layout/paint after
+ * the process, matching the existing preventive-maintenance contract. */
+@media (max-width: 767px) {
+  .commercial-backup > #como-funciona ~ section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 480px;
+  }
+
+  .commercial-backup > #como-funciona ~ #fluxo-backup {
+    contain-intrinsic-block-size: auto 760px;
+  }
+
+  .commercial-backup > #como-funciona ~ #faq {
+    contain-intrinsic-block-size: auto 840px;
+  }
+
+  .commercial-backup > #como-funciona ~ #politica-atendimento {
+    content-visibility: visible;
+    contain-intrinsic-block-size: none;
+  }
+
+  .commercial-backup > #como-funciona ~ section:target,
+  .commercial-backup > #como-funciona ~ section:focus-within {
+    content-visibility: visible;
+  }
+}

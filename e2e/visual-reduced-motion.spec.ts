@@ -1115,3 +1115,105 @@ test("R17: Tela Azul paints SSR text independently of noncritical photo and cine
   await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
   await expect(page.locator(cinematic)).toHaveCount(1);
 });
+
+// Replay the actual campaign SSR up to the end of the float icon, before its
+// label is parsed. A local parser barrier preserves all real CSS and markup.
+test("R23: campaign float reserves its full desktop width during partial SSR", async ({ page, baseURL }) => {
+  const url = new URL("/oferta-suporte-curitiba?utm_source=qa&utm_medium=e2e&utm_campaign=r23_float", baseURL);
+  await page.setViewportSize({ width: 1440, height: 844 });
+  await observarLayoutShift(page);
+  let release!: () => void;
+  let pause!: () => void;
+  const hold = new Promise<void>((resolve) => { release = resolve; });
+  const paused = new Promise<void>((resolve) => { pause = resolve; });
+
+  await page.route("**/*", (route) =>
+    new URL(route.request().url()).origin === url.origin
+      && ["GET", "HEAD"].includes(route.request().method()) ? route.continue() : route.abort());
+  await page.route("**/__r23-float-hold.js", async (route) => {
+    pause();
+    await hold;
+    await route.fulfill({
+      status: 200,
+      contentType: "application/javascript",
+      body: "document.currentScript?.remove();",
+    });
+  });
+  await page.route(url.href, async (route) => {
+    const response = await route.fetch();
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    const icon = /<a\b[^>]*data-testid="whatsapp-float"[^>]*>[\s\S]*?<\/svg>/;
+    expect(html.match(icon)?.[0]).toContain("lucide-message-circle");
+    const headers = response.headers();
+    delete headers["content-length"];
+    delete headers["content-encoding"];
+    delete headers["transfer-encoding"];
+    await route.fulfill({
+      status: 200,
+      headers,
+      body: html.replace(icon, '$&<script src="/__r23-float-hold.js"></script>'),
+    });
+  });
+
+  const button = page.getByTestId("whatsapp-float");
+  try {
+    expect((await page.goto(url.href, { waitUntil: "commit" }))?.status()).toBe(200);
+    await paused;
+    await expect(button).toBeVisible();
+    await expect(button.locator("span")).toHaveCount(0);
+    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const before = await button.boundingBox();
+    expect(before).not.toBeNull();
+
+    release();
+    await expect(button.getByText("Fale com Técnico")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const after = await button.boundingBox();
+    expect(after).not.toBeNull();
+    for (const key of ["x", "width", "height"] as const) {
+      expect(Math.abs(after![key] - before![key]), `float geometry ${key}`).toBeLessThanOrEqual(0.5);
+    }
+    await expect(button).toHaveAttribute("data-wa-funnel", "required");
+    await expect(button).toHaveAttribute("href", "/contato");
+    await expect(button).toHaveAccessibleName("Iniciar atendimento técnico");
+  } finally {
+    release();
+  }
+});
+
+test("R23: backup mobile defers only deep layout and keeps SSR anchors and CTA", async ({ browser, baseURL }) => {
+  const url = new URL("/servicos/backup-para-empresas?utm_source=qa&utm_medium=e2e&utm_campaign=r23_tbt", baseURL);
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+  });
+  try {
+    await context.route("**/*", (route) =>
+      new URL(route.request().url()).origin === url.origin
+        && ["GET", "HEAD"].includes(route.request().method()) ? route.continue() : route.abort());
+    const page = await context.newPage();
+    expect((await page.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+    await expect(page.locator("main.commercial-backup > section.commercial-hero")).toHaveCSS("content-visibility", "visible");
+    await expect(page.locator("#como-funciona")).toHaveCSS("content-visibility", "visible");
+    await expect(page.locator("#politica-atendimento")).toHaveCSS("content-visibility", "visible");
+    await expect(page.locator("#fluxo-backup")).toHaveCSS("content-visibility", "auto");
+    await expect(page.locator("#fluxo-backup li")).toHaveCount(8);
+    expect(await page.locator("#faq h3").count()).toBeGreaterThan(0);
+    expect(await page.locator('script[type="application/ld+json"]').allTextContents()).toEqual(
+      expect.arrayContaining([expect.stringContaining('"FAQPage"')]),
+    );
+    const sticky = page.locator('[data-testid="mobile-servico-funnel-bar"] a');
+    await expect(sticky).toHaveAttribute("data-wa-funnel", "required");
+    await expect(sticky).toHaveAttribute("data-wa-message", /\/servicos\/backup-para-empresas/);
+    await page.locator('nav[aria-label="Nesta página"] a[href="#fluxo-backup"]').click();
+    await expect(page.locator("#fluxo-backup")).toHaveCSS("content-visibility", "visible");
+    await expect(page.locator("#fluxo-backup h2")).toBeInViewport();
+    await expect(page.locator("#fluxo-backup li")).toHaveCount(8);
+    await expect(sticky).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
