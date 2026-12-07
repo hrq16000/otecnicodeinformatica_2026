@@ -41,6 +41,20 @@ import {
 } from "./triageConfig";
 import { buildTrackingLine } from "@/lib/whatsappTemplates";
 import { parseExplicitLocality } from "@/lib/geoContext";
+import { nationalCoverage, NATIONAL_COVERAGE_MESSAGES, parseNationalLocality } from "./nationalSupport";
+
+function isNationalLocalityOwn(a: TriageAnswers): boolean {
+  const locality = parseNationalLocality(a.fields.bairro ?? "");
+  return Boolean(locality && nationalCoverage(locality) === "own");
+}
+
+const nationalNetwork = (a: TriageAnswers) => a.nationalSupport && a.equipment === "outro" &&
+  ["internet", "wi-fi"].includes(a.fields["equip-nome"]?.toLowerCase() ?? "");
+const nationalPrinter = (a: TriageAnswers) => a.nationalSupport && a.equipment === "outro" &&
+  a.fields["equip-nome"]?.toLowerCase() === "impressora";
+const nationalQualification = (a: TriageAnswers, f: Field): Field => a.nationalSupport && f.id === "bairro"
+  ? { ...f, label: "Cidade e UF", placeholder: "Ex.: Recife, PE", helper: "Informe a cidade e a UF do atendimento; disponibilidade ainda não confirmada." }
+  : f;
 
 // ─────────────────────────────────────────────────────────────
 // ETAPAS — a sequência depende do ramo (PF × PJ), mas o motor é o mesmo.
@@ -132,8 +146,8 @@ export function getIdentityFields(a: TriageAnswers): Field[] {
   const eq = getEquipment(a.equipment);
   if (!eq) return [];
   return [
-    ...QUALIFICATION_FIELDS,
-    ...visible(eq.identityFields, a),
+    ...QUALIFICATION_FIELDS.map(f => nationalQualification(a, f)),
+    ...visible(eq.identityFields, a).filter(f => !nationalNetwork(a) || f.id === "equip-nome"),
     eq.symptomField,
     ...privateAddressFields(a),
   ];
@@ -200,10 +214,12 @@ export function getBusinessContextFields(a: TriageAnswers): Field[] {
 
 /** Etapa "business-modality": modalidade condicional + localização. */
 export function getBusinessModalityFields(a: TriageAnswers): Field[] {
-  const options = getBusinessModalityValues(a.business["biz-intent"], a.business["biz-engagement"]);
+  const options = getBusinessModalityValues(a.business["biz-intent"], a.business["biz-engagement"])
+    .map(option => a.nationalSupport && option.value === "coleta" && !isNationalLocalityOwn(a)
+      ? { ...option, label: "Avaliação de bancada — logística a confirmar" } : option);
   return [
     { ...BUSINESS_FIELDS.modality, options },
-    QUALIFICATION_BAIRRO,
+    nationalQualification(a, QUALIFICATION_BAIRRO),
     ...privateAddressFields(a),
   ];
 }
@@ -230,6 +246,14 @@ export function getBusinessEnvironmentLabels(a: TriageAnswers): string[] {
 const PC_NOT_WORKING = ["nao-liga", "liga-nao-inicia", "liga-desliga"];
 
 export function determineServiceRoute(a: TriageAnswers): ServiceRoute {
+  const indicated = determineTechnicalRoute(a);
+  // Collection ranges and terms are specific to Curitiba/RMC. A national
+  // request elsewhere is a consultation for bench/logistics, not a booking.
+  return a.nationalSupport && indicated === "coleta" && !isNationalLocalityOwn(a)
+    ? "orientacao" : indicated;
+}
+
+function determineTechnicalRoute(a: TriageAnswers): ServiceRoute {
   // Ramo empresarial: a modalidade é escolhida entre as opções compatíveis.
   if (isBusiness(a)) {
     const chosen = a.business["biz-modality"] as ServiceRoute | undefined;
@@ -239,6 +263,11 @@ export function determineServiceRoute(a: TriageAnswers): ServiceRoute {
   }
   const eq = getEquipment(a.equipment);
   if (!eq) return "coleta";
+  if (nationalNetwork(a)) return "visita";
+  if (nationalPrinter(a)) return "orientacao";
+  // Data recovery can require specialist evaluation; no destructive or
+  // guaranteed procedure is implied by an initial national request.
+  if (a.nationalSupport && eq.id === "pc" && a.symptom === "recuperar-arquivos") return "orientacao";
   // Equipamentos com rota fixa → sempre coleta.
   if (eq.forcedRoute) return eq.forcedRoute;
 
@@ -272,6 +301,21 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
   const meta = getSymptomMeta(a);
   const equipLabel = eq?.label ?? "equipamento";
 
+  if (a.nationalSupport && route === "orientacao" && !isRecurring(a)) {
+    const bench = determineTechnicalRoute(a) === "coleta";
+    return {
+      route,
+      routeLabel: bench ? "Avaliação de bancada — logística a confirmar" : "Avaliação técnica antes de definir a modalidade",
+      minPrice: ROUTE_MIN_PRICE.orientacao,
+      prazo: ROUTE_PRAZO.orientacao,
+      explanation: bench
+        ? "O equipamento pode necessitar de reparo em bancada. Consulte a logística, o orçamento e a especialidade antes de autorizar retirada ou envio; não há coleta confirmada."
+        : nationalPrinter(a)
+          ? "Precisamos distinguir configuração/conexão de falha física da impressora. A avaliação confirma se cabe suporte remoto, visita ou bancada."
+          : "O escopo e a complexidade precisam de avaliação técnica. Nenhuma visita, coleta ou resultado está confirmado.",
+    };
+  }
+
   if (isBusiness(a)) {
     const recurring = isRecurring(a);
     const explanation = recurring
@@ -300,7 +344,8 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
       `${PRICING.remotoObs} A triagem confirma se o problema é compatível com software/configuração, com equipamento ligado e internet estável.`;
   } else if (route === "visita") {
     explanation =
-      `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`;
+      `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.` +
+      (nationalNetwork(a) ? " A avaliação identifica se a falha é da rede local ou do provedor. A visita está sujeita à confirmação." : "");
   } else if (meta?.category) {
     explanation = `Os sintomas informados têm indício de ${meta.category}. O valor depende de avaliação técnica e este equipamento precisa ser encaminhado por coleta e entrega. O valor mínimo é de ${PRICING.coletaMin}, com peças não inclusas.`;
   } else {
@@ -386,8 +431,7 @@ export function getTermsForRoute(route: ServiceRoute): TermItem[] {
  * por ciência neutra de que escopo e valores dependem de avaliação.
  */
 export function getTermsForAnswers(a: TriageAnswers): TermItem[] {
-  if (isRecurring(a)) {
-    return [
+  const terms = isRecurring(a) ? [
       {
         id: "ciencia-geral",
         text: "Esta triagem é obrigatória e registra minha ciência de que o WhatsApp será aberto apenas para agendar o entendimento inicial da necessidade da empresa.",
@@ -396,9 +440,15 @@ export function getTermsForAnswers(a: TriageAnswers): TermItem[] {
         id: "pj-recorrente",
         text: `${RECURRING_NOTICE} Estou ciente de que não há plano, escopo, prazo de resposta ou valor definidos nesta etapa.`,
       },
-    ];
+    ] : getTermsForRoute(determineServiceRoute(a));
+  if (a.nationalSupport) {
+    terms[0] = { ...terms[0], text: "Esta triagem registra minha ciência sobre a modalidade indicada e as condições apresentadas. O WhatsApp será aberto somente para consultar o atendimento compatível." };
+    terms.push({
+    id: "brasil-disponibilidade",
+    text: "Estou ciente de que a triagem é uma solicitação de avaliação, não uma visita, coleta ou agenda confirmada. Modalidade, disponibilidade local, deslocamento, logística e orçamento devem ser confirmados antes da execução.",
+    });
   }
-  return getTermsForRoute(determineServiceRoute(a));
+  return terms;
 }
 
 
@@ -422,6 +472,7 @@ function fieldValue(a: TriageAnswers, f: Field): string {
 function fieldComplete(a: TriageAnswers, f: Field): boolean {
   if (!f.required) return true;
   const v = fieldValue(a, f).trim();
+  if (a.nationalSupport && f.id === "bairro") return Boolean(parseNationalLocality(v));
   if (!v) return false;
   if (f.minLength && v.length < f.minLength) return false;
   if (f.options) return (f.type === "multi" ? v.split(",").map(s => s.trim()) : [v])
@@ -432,6 +483,7 @@ function fieldComplete(a: TriageAnswers, f: Field): boolean {
 /** Mensagem acionável: diz o que falta, não só que falta algo. */
 export function fieldErrorMessage(a: TriageAnswers, f: Field): string {
   const v = fieldValue(a, f).trim();
+  if (a.nationalSupport && f.id === "bairro") return "Informe a cidade e uma UF válida, exemplo: Recife, PE.";
   if (!v) {
     const escolher = f.type === "single" || f.type === "chips" || f.type === "multi";
     return escolher ? `Escolha uma opção em "${f.label}".` : `Preencha "${f.label}" para continuar.`;
@@ -510,6 +562,7 @@ export function resetForEquipment(a: TriageAnswers, next: TriageAnswers["equipme
   if (a.equipment === next) return a;
   return {
     ...EMPTY_ANSWERS,
+    ...(a.nationalSupport ? { nationalSupport: true as const } : {}),
     customerType: a.customerType, // ramo PF/PJ é anterior ao equipamento
     equipment: next,
     urgency: a.urgency, // urgência é neutra, pode ser preservada
@@ -532,6 +585,7 @@ export function resetForCustomerType(a: TriageAnswers, next: CustomerType): Tria
   if (a.customerType === next) return a;
   return {
     ...EMPTY_ANSWERS,
+    ...(a.nationalSupport ? { nationalSupport: true as const } : {}),
     customerType: next,
     urgency: a.urgency,
     fields: {
@@ -599,6 +653,8 @@ export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
   const eq = getEquipment(a.equipment);
   const rules = getPricingRules(a);
   const rows: SummaryRow[] = [];
+  const locality = a.nationalSupport ? parseNationalLocality(a.fields.bairro ?? "") : undefined;
+  if (locality) rows.push({ label: "Cobertura a consultar", value: NATIONAL_COVERAGE_MESSAGES[nationalCoverage(locality)] });
 
   if (isBusiness(a)) {
     rows.push({ label: "Tipo de atendimento", value: "Empresa / organização" });
@@ -617,7 +673,7 @@ export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
     if (a.business["biz-descricao"]) {
       rows.push({ label: "Descrição", value: a.business["biz-descricao"].trim() });
     }
-    if (a.fields.bairro) rows.push({ label: "Bairro/cidade", value: a.fields.bairro });
+    if (a.fields.bairro) rows.push({ label: a.nationalSupport ? "Cidade/UF" : "Bairro/cidade", value: a.fields.bairro });
   if (privateAddressFields(a).length) rows.push({ label: "Endereço informado", value: a.fields["private-address"] });
     if (a.urgency) {
       const u = URGENCY_LABEL(a.urgency);
@@ -632,9 +688,13 @@ export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
   }
 
   if (a.fields.nome) rows.push({ label: "Nome", value: a.fields.nome });
-  if (a.fields.bairro) rows.push({ label: "Bairro/cidade", value: a.fields.bairro });
+  if (a.fields.bairro) rows.push({ label: a.nationalSupport ? "Cidade/UF" : "Bairro/cidade", value: a.fields.bairro });
   if (privateAddressFields(a).length) rows.push({ label: "Endereço informado", value: a.fields["private-address"] });
   if (eq) rows.push({ label: "Equipamento", value: eq.label });
+  if (a.nationalSupport && a.equipment === "pc" && a.fields.tipo) {
+    const type = eq?.identityFields.find(f => f.id === "tipo")?.options?.find(o => o.value === a.fields.tipo);
+    if (type) rows.push({ label: "Tipo de equipamento", value: type.label });
+  }
 
 
   const marca = a.fields.marca || a.fields.console || a.fields["equip-nome"];
@@ -776,6 +836,7 @@ export function normalizeAnswers(input: unknown): TriageAnswers {
 
   const base: TriageAnswers = {
     ...EMPTY_ANSWERS,
+    ...(a.nationalSupport === true ? { nationalSupport: true as const } : {}),
     customerType,
     equipment,
     fields,
