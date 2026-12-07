@@ -148,11 +148,17 @@ export const RedeETriagemSection = () => {
         style={{ animationDelay: "1.5s" }}
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-cover bg-center opacity-25 lg:block"
-        style={{
-          backgroundImage: "url('/fotos/estacao-trabalho-desktop.webp')",
-        }}
+      {/* Decorative photograph below the fold: keep the same crop and
+          opacity, but let native lazy loading defer its network/decode work. */}
+      <img
+        className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover object-center opacity-25 lg:block"
+        src="/fotos/estacao-trabalho-desktop.webp"
+        alt=""
+        width={1024}
+        height={765}
+        loading="lazy"
+        decoding="async"
+        fetchPriority="low"
         aria-hidden="true"
       />
       <div

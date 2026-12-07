@@ -169,11 +169,35 @@ for (const [width, variant, title] of [
     for (const servicePhoto of await servicePhotos.all()) {
       await servicePhoto.scrollIntoViewIfNeeded();
       await expect(servicePhoto).toHaveAttribute("src", /^\/fotos\/home-2026\//);
-      await expect.poll(() => servicePhoto.evaluate((el: HTMLImageElement) =>
-        el.complete && el.naturalWidth === 768 && el.naturalHeight === 432)).toBe(true);
+      const compact = width >= 1024 && mobileDevice.deviceScaleFactor === 1;
+      const original = (await servicePhoto.getAttribute("src"))!;
+      const expected = compact ? original.replace(/\.webp$/, "-480.webp") : original;
+      await expect(servicePhoto).toHaveAttribute("loading", "lazy");
+      await expect(servicePhoto).toHaveAttribute("fetchpriority", "low");
+      await expect.poll(() => servicePhoto.evaluate((el: HTMLImageElement) => ({
+        src: el.currentSrc ? new URL(el.currentSrc).pathname : "",
+        complete: el.complete,
+        width: el.naturalWidth,
+        height: el.naturalHeight,
+      }))).toEqual({
+        src: expected, complete: true,
+        width: compact ? 480 : 768,
+        height: compact ? 270 : 432,
+      });
     }
     expect(new Set(await servicePhotos.evaluateAll(imgs =>
       imgs.map(img => img.getAttribute("src")))).size).toBe(6);
+    const bridgePhoto = page.locator('#encontre-tecnico-perto img[src="/fotos/estacao-trabalho-desktop.webp"]');
+    await expect(bridgePhoto).toHaveCount(1);
+    await expect(bridgePhoto).toHaveAttribute("loading", "lazy");
+    await expect(bridgePhoto).toHaveAttribute("fetchpriority", "low");
+    await expect(bridgePhoto).toHaveAttribute("alt", "");
+    if (width >= 1024) {
+      await bridgePhoto.scrollIntoViewIfNeeded();
+      await expect(bridgePhoto).toBeVisible();
+      await expect.poll(() => bridgePhoto.evaluate((el: HTMLImageElement) =>
+        el.complete && el.naturalWidth === 1024 && el.naturalHeight === 765)).toBe(true);
+    }
     await expect(photo).toHaveCSS("animation-name", "none");
     await expect(photo).toHaveCSS("transform", "none");
     await expect(page.locator(".oti-home-premium canvas, .oti-core__canvas")).toHaveCount(0);

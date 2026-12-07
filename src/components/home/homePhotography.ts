@@ -29,6 +29,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   computadores: {
     src: `${root}/computadores.webp`,
+    desktopCard: `${root}/computadores-480.webp`,
     width: 768,
     height: 432,
     alt: "Notebook moderno em uma mesa de trabalho, com a tela ligada",
@@ -39,6 +40,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   sistemas: {
     src: `${root}/sistemas.webp`,
+    desktopCard: `${root}/sistemas-480.webp`,
     width: 768,
     height: 432,
     alt: "Notebook atual exibindo a área de trabalho do Windows 11",
@@ -49,6 +51,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   upgrade: {
     src: `${root}/upgrades.webp`,
+    desktopCard: `${root}/upgrades-480.webp`,
     width: 768,
     height: 432,
     alt: "Instalação de SSD M.2 no interior de um notebook",
@@ -59,6 +62,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   montagem: {
     src: `${root}/montagem.webp`,
+    desktopCard: `${root}/montagem-480.webp`,
     width: 768,
     height: 432,
     alt: "Interior de um PC gamer moderno com refrigeração líquida e iluminação RGB",
@@ -69,6 +73,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   dados: {
     src: `${root}/backup.webp`,
+    desktopCard: `${root}/backup-480.webp`,
     width: 768,
     height: 432,
     alt: "Unidade de armazenamento portátil conectada a um notebook",
@@ -79,6 +84,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   redes: {
     src: `${root}/redes.webp`,
+    desktopCard: `${root}/redes-480.webp`,
     width: 768,
     height: 432,
     alt: "Cabos Ethernet azuis conectados às portas de um switch de rede",

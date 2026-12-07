@@ -92,10 +92,14 @@
   background: hsl(var(--muted));
 }
 
+.oti-home-services__media picture,
 .oti-home-services__media img {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.oti-home-services__media img {
   object-fit: cover;
 }
 
