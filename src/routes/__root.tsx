@@ -168,7 +168,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // mesma geometria no SSR, antes de baixar/hidratar os chunks de rota.
       // Tela Azul never renders the cinematic surface. Keep its first paint
       // independent of this request; all other route heads retain the link.
-      ...(matches.some((match) => match.routeId === "/problemas_/tela-azul")
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/problemas_/tela-azul")
         ? []
         : [{ rel: "stylesheet", href: cinematicCss }]),
       // O cabeçalho usa logo-dark.webp e já o solicita no HTML SSR.
