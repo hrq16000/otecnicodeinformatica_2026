@@ -885,6 +885,14 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           preserve a configuração funcional. Mudanças de modo de boot e armazenamento podem impedir a inicialização.
         </p>
 
+        <p>
+          Se o instalador não exibir o SSD esperado, confirme primeiro se a unidade é detectada na BIOS/UEFI, sem
+          gravar no disco. Se aparece no firmware, mas não no instalador, verifique se o fabricante do equipamento
+          exige um driver oficial para a controladora de armazenamento. Não altere o modo da controladora por tentativa
+          nem exclua partições de outro disco. Consulte o roteiro de diagnóstico de{" "}
+          <a href="/blog/ssd-nao-aparece-no-instalador-do-windows">SSD ausente no instalador do Windows</a>.
+        </p>
+
         <h2>10. A ativação normalmente depende da licença já vinculada</h2>
         <p>
           Em muitos equipamentos, a ativação digital volta automaticamente quando a mesma edição é instalada e o
@@ -933,7 +941,8 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           <li>O BitLocker está ativo e a chave de recuperação não foi localizada.</li>
           <li>O instalador não reconhece o armazenamento e você não conhece a controladora/driver necessário.</li>
           <li>O equipamento não atende aos requisitos oficiais e a solução exigiria bypass não suportado.</li>
-          <li>Há sinais de falha física no SSD/HD.</li>
+          <li>Há sinais de falha física no SSD/HD, ou a unidade desaparece intermitentemente.</li>
+          <li>O computador trava, reinicia ou superaquece repetidamente durante a instalação; investigue o hardware antes de tentar reinstalar de novo.</li>
         </ul>
 
         <h2>Perguntas frequentes</h2>
@@ -2074,6 +2083,11 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           são uma solução segura para incompatibilidade de painel.
         </p>
 
+        <p>
+          Antes de retirar o painel antigo, registre a passagem do cabo e a posição das fitas ou travas, conforme o
+          manual. Preserve o roteamento e a folga previstos para o movimento da dobradiça; não puxe o cabo pelos fios.
+        </p>
+
         <h2>8. Touchscreen pode ser conjunto completo</h2>
         <p>
           Em alguns notebooks, painel LCD/OLED, vidro e digitalizador formam um conjunto. Em outros, as peças são
@@ -2090,7 +2104,10 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           integrados na tampa quando existirem.
         </p>
         <p>
-          Não deixe conectores expostos encostarem em metal durante esse teste.
+          Não deixe conectores expostos encostarem em metal durante esse teste. Com o conjunto fixado de acordo com
+          o manual, observe se a imagem permanece estável no movimento normal da tampa. Verifique o toque e o sensor de
+          fechamento/suspensão quando esses recursos existirem. Se for necessário ajustar o cabo ou a moldura, desligue
+          e isole novamente a alimentação antes de manuseá-los.
         </p>
 
         <h2>10. Se a tela acende, mas fica preta</h2>
@@ -3821,6 +3838,13 @@ export const blogSupplementalPosts: Record<string, BlogPostContent> = {
           <li>USB funciona em outro PC: porta, driver ou configuração local ganham força.</li>
           <li>Rede funciona por IP em outro PC, mas não no primeiro: investigue firewall, fila e porta local.</li>
         </ul>
+
+        <p>
+          Se a fila é compartilhada por outro computador ou servidor de impressão, confirme se esse host está ligado,
+          acessível e ainda oferece o compartilhamento. O estado offline pode refletir a indisponibilidade do host,
+          mesmo com a impressora funcionando. Em ambiente gerenciado, encaminhe a verificação ao responsável pela rede:
+          não remova drivers ou filas compartilhadas nem altere políticas de impressão sem autorização.
+        </p>
 
         <h2>Critérios de parada</h2>
         <ul>

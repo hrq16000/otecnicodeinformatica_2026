@@ -1,0 +1,166 @@
+{
+  "record": "OTI-FILA-ZERO-F3-R15",
+  "main": "20a5f9d3a315eb7e3a93744aa3726688b4882091",
+  "previous_head": "10b30a9e04ccc9d0e03bc9a33f768be8213d50d8",
+  "pr": 693,
+  "pr688_head": "26ef075a11a6b5a6d5a6a3b10d40bcda50ae06e6",
+  "prior_inventory": "docs/oti-fila-zero-r14-editorial-inventory.json",
+  "before_repo_refs": 216,
+  "after_repo_refs": 214,
+  "concurrent_other_refs_delta": -2,
+  "before_editorial": 67,
+  "after_editorial": 67,
+  "changed_editorial_heads": 0,
+  "deleted": 0,
+  "eligible_for_ref_deletion": [
+    {
+      "branch": "seo/blog-borda-primeira-pagina-rebase-20260928",
+      "sha": "7a8ef83fb8a74c56b2db035a012f860e0a7ca7db",
+      "retained": "seo/blog-tv-wifi-formatacao-gsc-20260928",
+      "retained_sha": "7a8ef83fb8a74c56b2db035a012f860e0a7ca7db",
+      "proof": "HEAD idêntico",
+      "prs": [
+        250
+      ],
+      "result": "R14 DELETE API HTTP 403 OAuth restriction; R15 git push --dry-run exit 128 (no authentication); ref confirmed intact",
+      "protected": false,
+      "active_rules": 0,
+      "open_pr_head": 0,
+      "open_pr_base": 0,
+      "active_workflow_runs": 0,
+      "operational_references": 0,
+      "deleted": false
+    },
+    {
+      "branch": "seo/ssh-linux-qualificacao-20260927",
+      "sha": "2814d3cce919e5ba07e5a99a3db3fe36f3a0d8f8",
+      "retained": "seo/comandos-linux-qualificacao-20260927",
+      "retained_sha": "443b09c65d6248b57a2cdbff7f7fc048a7ac852d",
+      "proof": "git merge-base --is-ancestor via apt-dnf",
+      "prs": [
+        90,
+        91
+      ],
+      "result": "Not sent: same Git write authentication unavailable. Ref confirmed intact.",
+      "protected": false,
+      "active_rules": 0,
+      "open_pr_head": 0,
+      "open_pr_base": 0,
+      "active_workflow_runs": 0,
+      "operational_references": 0,
+      "deleted": false
+    },
+    {
+      "branch": "seo/apt-dnf-linux-qualificacao-20260927",
+      "sha": "49cd8efc6b37f0bb94320a89a1afac6a683854ad",
+      "retained": "seo/comandos-linux-qualificacao-20260927",
+      "retained_sha": "443b09c65d6248b57a2cdbff7f7fc048a7ac852d",
+      "proof": "git merge-base --is-ancestor",
+      "prs": [
+        91,
+        92
+      ],
+      "result": "Not sent: same Git write authentication unavailable. Ref confirmed intact.",
+      "protected": false,
+      "active_rules": 0,
+      "open_pr_head": 0,
+      "open_pr_base": 0,
+      "active_workflow_runs": 0,
+      "operational_references": 0,
+      "deleted": false
+    }
+  ],
+  "history_retained": true,
+  "r14_decision_counts": {
+    "HOLD EXTERNO": 3,
+    "RECUPERADA PARCIAL": 7,
+    "RESERVADA #688": 1,
+    "SUBSTITUÍDA COM EVIDÊNCIA": 1,
+    "OWNER ATUAL PRESERVADO": 9,
+    "SUBSTITUIÇÃO TÉCNICA": 3,
+    "DUPLICADA — DELETE BLOQUEADO": 1,
+    "REFERÊNCIA RETIDA": 1,
+    "HOLD LOCAL": 15,
+    "MAIORIA ABSORVIDA": 11,
+    "HOLD GATES": 1,
+    "HOLD ARQUITETURA": 3,
+    "HOLD HUB": 2,
+    "HOLD LINUX": 2,
+    "HOLD INDEXAÇÃO": 7
+  },
+  "new_recoveries": [
+    {
+      "branch": "seo/windows11-instalacao-limpa-gsc-20261001",
+      "head": "459fb7c838d4c2114747d30c6e75af94077a8eff",
+      "merge_base": "5ba53920afdf6cc6ab9caa908c4f1e1a8450a63e",
+      "decision": "delta editorial útil recuperado no módulo suplementar; preservar até integração efetiva",
+      "historical_prs": [
+        317
+      ]
+    },
+    {
+      "branch": "editorial/tela-notebook-gsc-20260926",
+      "head": "5874befeee94e622167823b9ba06715a8928a8e3",
+      "merge_base": "06b5fc4574f7c236ed77e67b5d0a7cffae5ab5dd",
+      "decision": "delta editorial útil recuperado no módulo suplementar; preservar até integração efetiva",
+      "historical_prs": [
+        82
+      ]
+    },
+    {
+      "branch": "seo/impressora-offline-gsc-20260930",
+      "head": "4c89e4d20dc93e66ea33897071d2bba46914730d",
+      "merge_base": "fcad1c1137bbf3d178ed88b985206c7216c6287f",
+      "decision": "delta editorial útil recuperado no módulo suplementar; preservar até integração efetiva",
+      "historical_prs": [
+        307
+      ]
+    }
+  ],
+  "r14_recoveries_retained": [
+    {
+      "branch": "editorial/104-2fa-mfa-base-atual",
+      "sha": "2ceb8efdfc45ecc0aaea4849c038a2b1239291ff",
+      "decision": "R14 incorporou delta útil; restante tem equivalência editorial ou foi substituído, preservar até revisão integração F1"
+    },
+    {
+      "branch": "editorial/104-2fa-mfa-recuperacao-faq",
+      "sha": "017d3a25a3cb53a1612bfe6b05f6bf599cc68757",
+      "decision": "R14 incorporou delta útil; restante tem equivalência editorial ou foi substituído, preservar até revisão integração F1"
+    },
+    {
+      "branch": "seo/conserto-impressora-curitiba-gsc-20260928",
+      "sha": "f58b6ace4864c8d6f46d4b48bb41f9c47c7455ca",
+      "decision": "R14 incorporou delta útil; restante tem equivalência editorial ou foi substituído, preservar até revisão integração F1"
+    },
+    {
+      "branch": "seo/consolidar-pendencias-gsc-main2-20260928",
+      "sha": "1c425a0f7bf67e845899886909e0ddaec290bd2f",
+      "decision": "R14 incorporou delta útil; restante tem equivalência editorial ou foi substituído, preservar até revisão integração F1"
+    },
+    {
+      "branch": "seo/impressora-curitiba-main-atual-20260928",
+      "sha": "850070256ca8e675fecfa35c0c0e2e98c2ef252e",
+      "decision": "R14 incorporou delta útil; restante tem equivalência editorial ou foi substituído, preservar até revisão integração F1"
+    },
+    {
+      "branch": "seo/problemas-wifi-desliga-main-20260928",
+      "sha": "ad1c7042880a0f23c05f102ab3442ee65e3bc1c1",
+      "decision": "R14 incorporou delta útil; restante tem equivalência editorial ou foi substituído, preservar até revisão integração F1"
+    },
+    {
+      "branch": "seo/wifi-desliga-main-atual-20260928",
+      "sha": "c9be61759a68a5a74f020d989a768b1af57b04c3",
+      "decision": "R14 incorporou delta útil; restante tem equivalência editorial ou foi substituído, preservar até revisão integração F1"
+    }
+  ],
+  "substituted_editorial": {
+    "branch": "editorial/retomada-arquivo-corrompido-20261114",
+    "head": "48e7b1742d0364533c6cdd69b8a62fdd58966672",
+    "body_added_lines_missing": 0,
+    "identical_test_files": 5,
+    "identical_document_files": 1,
+    "remaining": "old CI/E2E/image audit; not proved fully discardable, preserve"
+  },
+  "others": "carry R14 decisions incl. #688 reserved; no new content or deletion without evidence"
+}

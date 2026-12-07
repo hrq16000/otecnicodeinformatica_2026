@@ -32,11 +32,21 @@ describe("Recuperação da Conta Google no guia de 2FA", () => {
     for (const source of google) expect(html).toContain(source.url);
   });
 
-  it("gera cinco FAQs estruturadas, preserva as quatro de recuperação e não duplica o bloco", () => {
+  it("gera sete FAQs estruturadas, preserva as quatro de recuperação e acrescenta os métodos sem duplicar o bloco", () => {
     const items = extractEmbeddedFaq(post.content);
     const article = renderToStaticMarkup(post.content);
-    expect(items).toHaveLength(5);
-    expect(items.map((item) => item.q)).toContain("SMS é inútil como segundo fator?");
+    expect(items).toHaveLength(7);
+    expect(items.map((item) => item.q)).toEqual([
+      "Posso reaproveitar um código alternativo da Conta Google?",
+      "Recuperar o mesmo número transfere os códigos do Authenticator?",
+      "Preciso sair do Gmail para testar o celular novo?",
+      "E se perdi o celular usado na conta de trabalho ou escola?",
+      "SMS é inútil como segundo fator?",
+      "O aplicativo autenticador funciona sem internet?",
+      "Passkey e chave física são a mesma coisa?",
+    ]);
+    expect(items[5].a).toContain("um código pode ser capturado por uma página falsa");
+    expect(items[6].a).toContain("A forma de recuperar o acesso varia");
     expect(renderToStaticMarkup(<BlogPostFAQ slug={slug} category={post.category} embeddedItems={items} />)).toBe("");
     const schema = jsonLd.slot.mock.calls.at(-1)?.[1];
     expect(schema?.["@type"]).toBe("FAQPage");

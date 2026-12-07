@@ -429,7 +429,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
       {
         titulo: "Fonte de alimentação degradada ou subdimensionada",
-        desc: "Fonte que entrega tensão instável sob carga derruba a máquina sem registrar erro nenhum no sistema. Verificamos tensão sob carga real, não apenas se a fonte 'liga'.",
+        desc: "Uma fonte instável sob carga pode desligar a máquina sem deixar um erro útil no sistema. O diagnóstico considera o comportamento sob carga e, quando aplicável, a comparação controlada com uma fonte compatível de referência; girar a ventoinha não comprova que a fonte esteja saudável.",
       },
       {
         titulo: "Energia elétrica do ambiente",
@@ -443,7 +443,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
     antesDeChamar: [
       "Anote se o desligamento acontece sempre em atividade pesada ou também com a máquina ociosa — essa distinção já separa causa térmica de causa elétrica.",
       "Confira se as ventoinhas giram e se sai ar quente pela traseira; ruído alto e constante é sinal de esforço térmico.",
-      "Teste em outra tomada, sem régua e sem extensão, para descartar a instalação elétrica.",
+      "Se não houver cheiro, estalo, marcas de aquecimento ou dano no cabo, compare outra tomada compatível e em bom estado, sem régua ou extensão. Isso ajuda a separar uma hipótese externa, mas não comprova a segurança da instalação elétrica.",
       "Verifique se o gabinete está encostado na parede ou dentro de nicho fechado, sem espaço para o ar sair.",
       "Se houver cheiro de queimado ou estalo, não ligue de novo: desligue da tomada e trate como caso de bancada.",
     ],
@@ -451,7 +451,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       "Não insista em apertar o botão de ligar várias vezes seguidas quando a máquina não responde.",
       "Não formate: desligamento por temperatura ou fonte volta igual depois da formatação, e os dados já terão ido embora.",
       "Ao usar ar comprimido, mantenha a ventoinha imobilizada; deixá-la girar livremente em alta rotação pode danificar o conjunto.",
-      "Não substitua a fonte por outra genérica sem conferir potência e conectores; fonte errada leva placa-mãe junto.",
+      "Confira potência, conectores e compatibilidade antes de substituir a fonte. Uma fonte inadequada pode causar instabilidade ou danificar componentes. Não abra a fonte de alimentação.",
     ],
     modalidades: [
       {
@@ -474,11 +474,11 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
       {
         q: "Só limpar por dentro resolve?",
-        a: "Resolve quando a causa é térmica e o dissipador está entupido. Se a fonte estiver degradada ou a memória instável, a limpeza melhora por alguns dias e o problema volta.",
+        a: "Pode resolver quando a obstrução da refrigeração é a causa confirmada. Se a falha estiver na fonte, memória ou placa, a limpeza não corrige o defeito. Confirme o comportamento após a intervenção.",
       },
       {
         q: "Posso continuar usando até resolver?",
-        a: "Desligamentos inesperados podem interromper gravações e corromper arquivos ou o sistema. Faça backup do que for importante e evite uso pesado até identificar a causa, especialmente se houver cheiro, estalo, aquecimento anormal ou dificuldade para religar.",
+        a: "Desligamentos inesperados podem interromper gravações e corromper arquivos. Com cheiro de queimado, estalo, aquecimento anormal, líquido ou dificuldade para religar, interrompa o uso e não energize para fazer backup. Sem esses sinais, preserve os dados somente se houver condição segura de uso; evite carga elevada e ciclos de teste repetidos até a avaliação.",
       },
       {
         q: "Como vocês descobrem se é a fonte?",

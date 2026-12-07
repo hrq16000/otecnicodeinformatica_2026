@@ -35,6 +35,7 @@ import "@/components/contextual-navigation-motion.css";
 import { createCatalogModel, matchesCatalogFaq } from "@/features/service-catalog/js/catalog-renderer.js";
 import { buildCatalogFaqSchema } from "@/features/service-catalog/js/schema-ldjson.js";
 import { commercialConfig } from "@/lib/config/commercial";
+import { MODALIDADES, type ModalidadeAtendimento } from "@/lib/precosConfig";
 import { matchesCatalogServiceSearch } from "@/features/service-catalog/service-search";
 import { HOME_PHOTOGRAPHY } from "@/components/home/homePhotography";
 import { foto } from "@/lib/fotosLicenciadas";
@@ -43,6 +44,25 @@ import { IMAGES } from "@/lib/images";
 import { creditFor } from "@/lib/imageCredits";
 import "@/features/service-catalog/css/catalog-faq.css";
 import "@/features/motion-f3/commercial-editorial.css";
+
+// Orientação técnica reaproveitada de 1a47ef38, sem uma segunda tabela comercial.
+const MODALITY_GUIDES: Record<ModalidadeAtendimento["id"], { href: string; label: string; condition: string }> = {
+  "suporte-remoto": {
+    href: "/atendimento-remoto",
+    label: "Entender suporte remoto",
+    condition: "O equipamento precisa iniciar o sistema e manter conexão estável. Não substitui testes físicos.",
+  },
+  "visita-2h": {
+    href: "/atendimento-domicilio",
+    label: "Entender visita técnica",
+    condition: "A necessidade deve permitir execução no endereço. A triagem confirma o escopo e o deslocamento.",
+  },
+  "coleta-diagnostico": {
+    href: "/coleta-e-entrega",
+    label: "Entender coleta e bancada",
+    condition: "Indicada quando é necessária desmontagem, ferramenta específica ou análise física em bancada.",
+  },
+};
 
 const EXISTING_FAQS = [
   {
@@ -475,6 +495,37 @@ const Servicos = () => {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Orientação por modalidade: a triagem continua sendo a única entrada de atendimento. */}
+      <section aria-labelledby="modalidades-servicos" className="py-14 md:py-16 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-5xl">
+            <h2 id="modalidades-servicos" className="font-heading text-2xl font-bold text-foreground md:text-3xl">
+              Suporte remoto, visita técnica ou bancada?
+            </h2>
+            <p className="mt-3 max-w-3xl text-muted-foreground">
+              Compare as opções pelo sintoma e pelas condições do equipamento. A triagem confirma a modalidade adequada.
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {MODALIDADES.map((modalidade) => {
+                const guide = MODALITY_GUIDES[modalidade.id];
+                return (
+                  <article key={modalidade.id} className="flex min-w-0 flex-col rounded-xl border border-border bg-card p-5">
+                    <h3 className="font-heading text-lg font-bold text-foreground">{modalidade.titulo}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{modalidade.indicadoQuando}</p>
+                    <p className="mt-4 flex-1 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+                      <strong className="text-foreground">Condição técnica: </strong>{guide.condition}
+                    </p>
+                    <Link to={guide.href} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-accent underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                      {guide.label} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

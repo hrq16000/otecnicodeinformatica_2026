@@ -93,7 +93,7 @@ export function PoliticaAtendimentoBloco({
           <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
             {REGRA_CANCELAMENTO} Peças não estão inclusas nos valores de visita ou
             diagnóstico. Condições completas em{" "}
-            <a href="/precos-e-politicas" className="underline underline-offset-2">
+            <a href="/precos-e-politicas" className="bg-secondary text-secondary-foreground underline underline-offset-2">
               preços e políticas
             </a>
             .

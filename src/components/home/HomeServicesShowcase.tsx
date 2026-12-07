@@ -16,6 +16,7 @@ type ShowcaseService = {
   description: string;
   photo: {
     src: string;
+    desktopCard: string;
     alt: string;
     width: number;
     height: number;
@@ -186,15 +187,24 @@ export function HomeServicesShowcase() {
                 aria-labelledby={`showcase-${service.id}`}
               >
                 <div className="oti-home-services__media">
-                  <img
-                    src={service.photo.src}
-                    alt={service.photo.alt}
-                    width={service.photo.width}
-                    height={service.photo.height}
-                    loading="lazy"
-                    decoding="async"
-                    fetchPriority="low"
-                  />
+                  <picture>
+                    {/* Three-column desktop cards need fewer decoded pixels
+                        at 1x. Preserve the original for mobile and higher DPR. */}
+                    <source
+                      media="(min-width: 1024px) and (max-resolution: 1dppx)"
+                      srcSet={service.photo.desktopCard}
+                      type="image/webp"
+                    />
+                    <img
+                      src={service.photo.src}
+                      alt={service.photo.alt}
+                      width={service.photo.width}
+                      height={service.photo.height}
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
+                    />
+                  </picture>
                 </div>
                 <div className="oti-home-services__body">
                   <h3 id={`showcase-${service.id}`}>{service.title}</h3>

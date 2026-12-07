@@ -374,7 +374,12 @@ const ClusterProblemaPage = () => {
         <PortalEntry entry={entry} />
 
         {dados.foto && (
-          <FotoLicenciadaImg slug={dados.foto} className="mt-8" />
+          <FotoLicenciadaImg
+            slug={dados.foto}
+            className="mt-8"
+            optimizedSrc={dados.slug === "tela-azul" && dados.foto === "placa-eletronica"
+              ? "/fotos/placa-eletronica-1024.webp" : undefined}
+          />
         )}
 
         {dados.evidencia ? (

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { ServicoLandingLayout } from "@/components/servico/ServicoLandingLayout";
 import { VISUAL_3S_SERVICO_SLUGS } from "@/lib/visualEmpresarial3s";
 import { visual3T } from "@/lib/visualEmpresarial3t";
@@ -52,7 +52,13 @@ const SuporteEmpresarialBlocos = suporteSsr?.SuporteEmpresarialBlocos
  * SERVICOS_LOCAL adiciona conteúdo local, FAQ de intenção local e
  * links internos contextuais para reforço de SEO local em Curitiba.
  */
-const ServicoCore = ({ slug }: { slug: keyof typeof SERVICOS_CORE }) => {
+const ServicoCore = ({
+  slug,
+  serviceEntry,
+}: {
+  slug: keyof typeof SERVICOS_CORE;
+  serviceEntry?: ReactNode;
+}) => {
   const base = SERVICOS_CORE[slug];
   if (!base) return null;
 
@@ -253,7 +259,14 @@ const ServicoCore = ({ slug }: { slug: keyof typeof SERVICOS_CORE }) => {
         ...blocos3t,
         ...blocos3u,
         ...blocos4a,
-        extra: extraFinal,
+        extra: serviceEntry ? (
+          <>
+            {serviceEntry}
+            {extraFinal}
+          </>
+        ) : (
+          extraFinal
+        ),
       }}
     />
   );

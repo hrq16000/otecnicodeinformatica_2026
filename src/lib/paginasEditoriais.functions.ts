@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
+import { guideIsComplete } from "@/lib/editorialGuide";
 import type { Database } from "@/integrations/supabase/types";
 import {
   createPublicSupabaseFetch,
@@ -22,6 +23,20 @@ export type PaginaEditorial = {
 
 const CAMPOS =
   "id, slug, tipo, titulo, meta_description, palavras_chave, resumo, conteudo, publicado, indexavel, updated_at";
+
+/** Não emitir meta/schema indexável a partir de payload inconsistente. */
+function paginaPublicadaValida(row: unknown, slug?: string): row is PaginaEditorial {
+  if (!row || typeof row !== "object") return false;
+  const p = row as Record<string, unknown>;
+  return typeof p.id === "string" && p.id.length > 0 &&
+    typeof p.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug) &&
+    p.slug.length <= 180 && (slug == null || p.slug === slug) &&
+    typeof p.tipo === "string" && ["sintoma", "solucao", "cidade"].includes(p.tipo) &&
+    typeof p.resumo === "string" && typeof p.updated_at === "string" &&
+    p.publicado === true && typeof p.indexavel === "boolean" &&
+    Array.isArray(p.palavras_chave) && p.palavras_chave.every((k) => typeof k === "string") &&
+    guideIsComplete({ titulo: p.titulo, meta_description: p.meta_description, conteudo: p.conteudo });
+}
 
 /** Cliente publicável somente-leitura (RLS anon: apenas páginas publicadas). */
 function clientePublico() {
@@ -56,7 +71,9 @@ export const obterPaginaEditorial = createServerFn({ method: "GET" })
       .eq("publicado", true)
       .maybeSingle();
     if (error) throw new Error("Conteúdo editorial indisponível");
-    return (linha as PaginaEditorial | null) ?? null;
+    if (linha == null) return null;
+    if (!paginaPublicadaValida(linha, data.slug)) throw new Error("Conteúdo editorial indisponível");
+    return linha;
   });
 
 export const listarPaginasEditoriais = createServerFn({
@@ -68,5 +85,7 @@ export const listarPaginasEditoriais = createServerFn({
     .eq("publicado", true)
     .order("updated_at", { ascending: false });
   if (error) throw new Error("Conteúdo editorial indisponível");
-  return (data as PaginaEditorial[] | null) ?? [];
+  if (data == null || !Array.isArray(data) || !data.every((row) => paginaPublicadaValida(row)))
+    throw new Error("Conteúdo editorial indisponível");
+  return data;
 });

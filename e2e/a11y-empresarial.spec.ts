@@ -49,6 +49,21 @@ test.describe("Rodada 3U — acessibilidade empresarial", () => {
           );
         }
         expect(blocking, `violações axe em ${path}`).toEqual([]);
+
+        if (path === "/servicos/manutencao-preventiva-empresas" && vp.width === 360) {
+          // Keep the policy's true background/layout available, including
+          // before scrolling; other deep sections can still defer rendering.
+          const policy = page.locator("#politica-atendimento");
+          const link = policy.locator('a[href="/precos-e-politicas"]');
+          await expect(policy).toHaveCSS("content-visibility", "visible");
+          await expect(page.locator("#fluxo-preventiva")).toHaveCSS("content-visibility", "auto");
+          await link.scrollIntoViewIfNeeded();
+          await expect(link).toBeInViewport();
+          await expect(link).toHaveCSS(
+            "background-color",
+            await policy.evaluate((el) => getComputedStyle(el).backgroundColor),
+          );
+        }
       });
     }
   }

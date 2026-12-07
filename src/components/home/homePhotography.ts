@@ -14,6 +14,8 @@ const pexels = {
 export const HOME_PHOTOGRAPHY = {
   hero: {
     src: `${root}/hero-1280.webp`,
+    desktop: `${root}/hero-960.webp`,
+    desktopCompact: `${root}/hero-768.webp`,
     mobile: `${root}/hero-640.webp`,
     mobileAvif: `${root}/hero-640-compact-v2.avif`,
     mobileCompact: `${root}/hero-640-compact.webp`,
@@ -27,6 +29,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   computadores: {
     src: `${root}/computadores.webp`,
+    desktopCard: `${root}/computadores-480.webp`,
     width: 768,
     height: 432,
     alt: "Notebook moderno em uma mesa de trabalho, com a tela ligada",
@@ -37,6 +40,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   sistemas: {
     src: `${root}/sistemas.webp`,
+    desktopCard: `${root}/sistemas-480.webp`,
     width: 768,
     height: 432,
     alt: "Notebook atual exibindo a área de trabalho do Windows 11",
@@ -47,6 +51,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   upgrade: {
     src: `${root}/upgrades.webp`,
+    desktopCard: `${root}/upgrades-480.webp`,
     width: 768,
     height: 432,
     alt: "Instalação de SSD M.2 no interior de um notebook",
@@ -57,6 +62,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   montagem: {
     src: `${root}/montagem.webp`,
+    desktopCard: `${root}/montagem-480.webp`,
     width: 768,
     height: 432,
     alt: "Interior de um PC gamer moderno com refrigeração líquida e iluminação RGB",
@@ -67,6 +73,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   dados: {
     src: `${root}/backup.webp`,
+    desktopCard: `${root}/backup-480.webp`,
     width: 768,
     height: 432,
     alt: "Unidade de armazenamento portátil conectada a um notebook",
@@ -77,6 +84,7 @@ export const HOME_PHOTOGRAPHY = {
   },
   redes: {
     src: `${root}/redes.webp`,
+    desktopCard: `${root}/redes-480.webp`,
     width: 768,
     height: 432,
     alt: "Cabos Ethernet azuis conectados às portas de um switch de rede",
@@ -96,3 +104,12 @@ export const HOME_PHOTOGRAPHY = {
     ...pexels,
   },
 } as const;
+
+// The desktop photo occupies approximately half the capped container width.
+// Account for the cover crop: 768 px covers the 640/720px 1x slots; retain
+// 960 px for wider slots and the original 1280 px for higher DPR. Share the exact
+// responsive contract between the SSR preload and picture to avoid duplicates.
+export const HOME_HERO_DESKTOP_SRCSET =
+  `${HOME_PHOTOGRAPHY.hero.desktopCompact} 768w, ${HOME_PHOTOGRAPHY.hero.desktop} 960w, ${HOME_PHOTOGRAPHY.hero.src} 1280w`;
+export const HOME_HERO_DESKTOP_SIZES =
+  "(min-width: 1536px) 800px, (min-width: 1280px) 720px, 640px";
