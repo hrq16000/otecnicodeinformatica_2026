@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Pause, Play } from "lucide-react";
-import { HOME_PHOTOGRAPHY } from "./homePhotography";
+import {
+  HOME_HERO_DESKTOP_SIZES,
+  HOME_HERO_DESKTOP_SRCSET,
+  HOME_PHOTOGRAPHY,
+} from "./homePhotography";
 import "./hero-photo-scene.css";
 
 /** The initial SSR/LCP photograph and the existing licensed catalogue only. */
@@ -69,7 +73,7 @@ export function HeroPhotoScene() {
       if (fallbackSrc) return;
       const requested = image.currentSrc;
       setFallbackSrc(
-        requested.endsWith(photo.mobile)
+        requested.endsWith(photo.desktopCompact) || requested.endsWith(photo.desktop) || requested.endsWith(photo.mobile)
           ? photo.src
           : requested.endsWith(photo.src) || requested.endsWith(photo.mobileCompact)
             ? photo.mobile
@@ -237,6 +241,12 @@ export function HeroPhotoScene() {
             <source
               media="(max-width: 1023px)"
               srcSet={photo.mobile}
+              type="image/webp"
+            />
+            <source
+              media="(min-width: 1024px)"
+              srcSet={HOME_HERO_DESKTOP_SRCSET}
+              sizes={HOME_HERO_DESKTOP_SIZES}
               type="image/webp"
             />
           </>

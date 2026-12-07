@@ -31,11 +31,18 @@ const TOLERANCE = 0.15;
 const PSI = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
 
 async function measure(url) {
-  const params = new URLSearchParams({ url, strategy: STRATEGY, category: "performance" });
+  const params = new URLSearchParams({
+    url,
+    strategy: STRATEGY,
+    category: "performance",
+  });
   if (process.env.PSI_API_KEY) params.set("key", process.env.PSI_API_KEY);
   const res = await fetch(`${PSI}?${params}`);
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`PSI [${res.status}] ${body?.error?.message ?? "erro desconhecido"}`);
+  if (!res.ok)
+    throw new Error(
+      `PSI [${res.status}] ${body?.error?.message ?? "erro desconhecido"}`,
+    );
 
   const audits = body?.lighthouseResult?.audits ?? {};
   const field = body?.loadingExperience?.metrics ?? {};
@@ -46,7 +53,11 @@ async function measure(url) {
       LCP: num(audits["largest-contentful-paint"]?.numericValue),
       TBT: num(audits["total-blocking-time"]?.numericValue),
       CLS: num(audits["cumulative-layout-shift"]?.numericValue),
-      score: num((body?.lighthouseResult?.categories?.performance?.score ?? 0) * 100),
+      score:
+        typeof body?.lighthouseResult?.categories?.performance?.score ===
+        "number"
+          ? num(body.lighthouseResult.categories.performance.score * 100)
+          : null,
     },
     field: {
       LCP: field.LARGEST_CONTENTFUL_PAINT_MS?.percentile ?? null,
@@ -61,7 +72,9 @@ async function measure(url) {
 
 mkdirSync("reports", { recursive: true });
 const urls = priorityUrls();
-const previous = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, "utf8")) : null;
+const previous = existsSync(BASELINE)
+  ? JSON.parse(readFileSync(BASELINE, "utf8"))
+  : null;
 const prevByPath = new Map((previous?.results ?? []).map((r) => [r.path, r]));
 
 const results = [];
@@ -79,25 +92,38 @@ for (const r of results) {
   if (r.error) continue;
   const before = prevByPath.get(r.path);
   for (const metric of ["LCP", "INP", "CLS"]) {
-    const now = r.field?.[metric] ?? (metric === "INP" ? null : r.lab?.[metric]);
+    const now =
+      r.field?.[metric] ?? (metric === "INP" ? null : r.lab?.[metric]);
     if (now == null) continue;
     if (now > BUDGET[metric]) {
-      alerts.push(`${r.path} · ${metric}=${now} acima do orçamento (${BUDGET[metric]})`);
+      alerts.push(
+        `${r.path} · ${metric}=${now} acima do orçamento (${BUDGET[metric]})`,
+      );
       continue;
     }
     const past = before?.field?.[metric] ?? before?.lab?.[metric];
     if (past != null && past > 0 && now > past * (1 + TOLERANCE)) {
-      alerts.push(`${r.path} · ${metric} piorou ${past} → ${now} (> ${TOLERANCE * 100}%)`);
+      alerts.push(
+        `${r.path} · ${metric} piorou ${past} → ${now} (> ${TOLERANCE * 100}%)`,
+      );
     }
   }
 }
 
+const unknown = results.filter(
+  (r) =>
+    r.error ||
+    r.field?.INP == null ||
+    (r.field?.LCP ?? r.lab?.LCP) == null ||
+    (r.field?.CLS ?? r.lab?.CLS) == null,
+).length;
 const report = {
   generatedAt: new Date().toISOString(),
   strategy: STRATEGY,
   budget: BUDGET,
   tolerance: TOLERANCE,
   alerts,
+  unknown,
   results,
 };
 writeFileSync("reports/web-vitals.json", JSON.stringify(report, null, 2));
@@ -107,6 +133,7 @@ writeFileSync(
     `# Core Web Vitals — URLs prioritárias (${STRATEGY})`,
     ``,
     `Gerado em ${report.generatedAt}. Campo = CrUX (usuários reais); Lab = Lighthouse.`,
+    `- URLs com observação incompleta: ${unknown}/${results.length}. Ausência de métricas não comprova saúde.`,
     ``,
     `| Grupo | URL | LCP campo | INP campo | CLS campo | LCP lab | CLS lab | Score |`,
     `| --- | --- | --- | --- | --- | --- | --- | --- |`,
@@ -117,11 +144,13 @@ writeFileSync(
     ``,
     alerts.length
       ? `## ⚠️ Alertas\n\n${alerts.map((a) => `- ${a}`).join("\n")}`
-      : `Sem regressões de Web Vitals acima da tolerância.`,
+      : `Sem regressões de Web Vitals acima da tolerância nas métricas observadas.`,
   ].join("\n"),
 );
 
-console.log(`Web Vitals (${STRATEGY}): ${results.length} URLs · ${alerts.length} alerta(s)`);
+console.log(
+  `Web Vitals (${STRATEGY}): ${results.length} URLs · ${alerts.length} alerta(s)`,
+);
 alerts.forEach((a) => console.log(`  ⚠ ${a}`));
 
 if (SAVE || !previous) {
@@ -130,7 +159,9 @@ if (SAVE || !previous) {
 }
 
 if (alerts.length && ALERT) {
-  console.error(`\n✖ ALERTA: ${alerts.length} regressão(ões) de Core Web Vitals.`);
+  console.error(
+    `\n✖ ALERTA: ${alerts.length} regressão(ões) de Core Web Vitals.`,
+  );
   process.exit(1);
 }
 console.log("✔ Monitoramento de Core Web Vitals concluído.");

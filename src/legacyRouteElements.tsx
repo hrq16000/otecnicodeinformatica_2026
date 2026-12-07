@@ -4,20 +4,19 @@ import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 // Importações eager apenas no bundle SSR: evitam que os textos LCP destas
 // rotas medidas dependam da revelação de uma fronteira React.lazy em isolate frio.
 // No cliente, os mesmos módulos continuam divididos por rota.
-const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, aguaVerdeSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr, empresasSsr, ofertaSuporteCuritibaSsr] = import.meta.env.SSR
+const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr, empresasSsr, ofertaSuporteCuritibaSsr] = import.meta.env.SSR
   ? await Promise.all([
       import("./pages/TermosCondicoes"),
       import("./pages/problemas/ClusterProblemaPage"),
       import("./pages/problemas/ProblemasHub"),
       import("./pages/TecnicoInformaticaSaoJosePinhais"),
       import("./pages/bairros/Batel"),
-      import("./pages/bairros/AguaVerde"),
       import("./pages/servicos/ServicoCore"),
       import("./pages/AssistenciaTecnicaCuritiba"),
       import("./pages/Empresas"),
       import("./pages/OfertaSuporteCuritiba"),
     ])
-  : [null, null, null, null, null, null, null, null, null, null];
+  : [null, null, null, null, null, null, null, null, null];
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -339,9 +338,9 @@ const JardimMontoSantoAT = lazyPagina(() => import("./pages/bairros/JardimMontoS
 const CachoeiraAT = lazyPagina(() => import("./pages/bairros/CachoeiraAT"));
 
 // Novos bairros Curitiba
-const AguaVerde = aguaVerdeSsr
-  ? comSinkDeJsonLd(aguaVerdeSsr.default)
-  : lazyPagina(() => import("./pages/bairros/AguaVerde"));
+// The native Água Verde route owns SSR and hydration; retain this legacy
+// entry for registry consumers without eagerly preloading the page globally.
+const AguaVerde = lazyPagina(() => import("./pages/bairros/AguaVerde"));
 const Bigorrilho = lazyPagina(() => import("./pages/bairros/Bigorrilho"));
 const Merces = lazyPagina(() => import("./pages/bairros/Merces"));
 const BoaVista = lazyPagina(() => import("./pages/bairros/BoaVista"));

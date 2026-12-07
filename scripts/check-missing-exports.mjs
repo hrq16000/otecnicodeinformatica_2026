@@ -89,19 +89,28 @@ for (const file of files) {
             return { orig, local: alias || orig };
           })
       : [];
-    const def = clause.replace(/\{[\s\S]*?\}/, "").replace(/,/g, " ").trim();
+    const def = clause
+      .replace(/\{[\s\S]*?\}/, "")
+      .replace(/,/g, " ")
+      .trim();
     if (def && !def.startsWith("*")) imported.add(def.split(/\s+/)[0]);
     for (const n of names) imported.add(n.local);
     const nsAlias = clause.match(/\*\s+as\s+([A-Za-z0-9_$]+)/);
     if (nsAlias) imported.add(nsAlias[1]);
     if (source.startsWith(".") || source.startsWith("@/")) {
-      localNamed.push({ source, names, line: raw.slice(0, m.index).split("\n").length });
+      localNamed.push({
+        source,
+        names,
+        line: raw.slice(0, m.index).split("\n").length,
+      });
     }
   }
 
   // Declarações locais que podem ter o mesmo nome de um símbolo do router.
   const declared = new Set();
-  for (const d of code.matchAll(/(?:const|let|var|function|class)\s+([A-Za-z0-9_$]+)/g)) {
+  for (const d of code.matchAll(
+    /(?:const|let|var|function|class)\s+([A-Za-z0-9_$]+)/g,
+  )) {
     declared.add(d[1]);
   }
 
@@ -109,7 +118,13 @@ for (const file of files) {
   for (const sym of ROUTER_SYMBOLS) {
     if (imported.has(sym) || declared.has(sym)) continue;
     const usedAsJsx = new RegExp(`<${sym}[\\s/>]`).test(code);
-    const usedAsCall = new RegExp(`\\b${sym}\\s*\\(`).test(code);
+    // Chamada livre exige import; Route.useParams() e namespaces são métodos.
+    const calls = code.matchAll(new RegExp(`\\b${sym}\\s*\\(`, "g"));
+    const usedAsCall = [...calls].some(({ index }) => {
+      const prefix = code.slice(0, index).trimEnd();
+      const memberAccess = prefix.endsWith(".") && !prefix.endsWith("...");
+      return code[index - 1] !== "$" && !memberAccess;
+    });
     if (usedAsJsx || usedAsCall) {
       errors.push(`${rel}: usa "${sym}" sem importar de react-router-dom`);
     }
@@ -127,7 +142,9 @@ for (const file of files) {
       join(base, "index.ts"),
       join(base, "index.tsx"),
     ];
-    const target = candidates.find((c) => existsSync(c) && statSync(c).isFile());
+    const target = candidates.find(
+      (c) => existsSync(c) && statSync(c).isFile(),
+    );
     if (!target) continue; // asset, css, ou alias externo — fora do escopo
     const targetCode = readFileSync(target, "utf8");
     // Reexportação total: não temos como resolver com segurança, pula.
@@ -135,7 +152,9 @@ for (const file of files) {
     for (const { orig } of imp.names) {
       if (orig === "default") continue;
       const patterns = [
-        new RegExp(`export\\s+(?:async\\s+)?(?:const|let|var|function|class|type|interface|enum)\\s+${orig}\\b`),
+        new RegExp(
+          `export\\s+(?:async\\s+)?(?:const|let|var|function|class|type|interface|enum)\\s+${orig}\\b`,
+        ),
         new RegExp(`export\\s+(?:type\\s+)?\\{[^}]*\\b${orig}\\b[^}]*\\}`),
         new RegExp(`export\\s+default\\s+.*\\b${orig}\\b`),
       ];
@@ -151,8 +170,12 @@ for (const file of files) {
 console.log("── Gate de imports/exports ausentes ──");
 console.log(`  arquivos analisados: ${files.length}`);
 if (errors.length) {
-  console.error(`\n✖ ${errors.length} problema(s) que virariam erro em runtime:`);
+  console.error(
+    `\n✖ ${errors.length} problema(s) que virariam erro em runtime:`,
+  );
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log("✔ nenhum símbolo de rota ausente e nenhum import nomeado quebrado.");
+console.log(
+  "✔ nenhum símbolo de rota ausente e nenhum import nomeado quebrado.",
+);

@@ -141,21 +141,63 @@ for (const [width, variant, title] of [
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       el.complete && el.naturalWidth > 0)).toBe(true);
-    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact-v2.avif" : width < 1024 ? "640.webp" : "1280.webp"}`;
+    // The mobile-device fixture retains its DPR after setViewportSize, even at
+    // 1440px. Desktop sizing is now responsive; Firefox's 1x fixture must use
+    // 768px, whereas the Pixel/WebKit high-DPR fixtures retain the 1280px photo.
+    const expectedPhoto = `/fotos/home-2026/hero-${width < 720 ? "640-compact-v2.avif" : width < 1024 ? "640.webp" : mobileDevice.deviceScaleFactor === 1 ? "768.webp" : "1280.webp"}`;
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) =>
       new URL(el.currentSrc).pathname)).toBe(expectedPhoto);
     expect(heroRequests).toEqual([expectedPhoto]);
-    await expect(page.locator(`head link[rel="preload"][as="image"][href="${expectedPhoto}"]`)).toHaveCount(1);
+    if (width < 1024) {
+      await expect(page.locator(`head link[rel="preload"][as="image"][href="${expectedPhoto}"]`)).toHaveCount(1);
+    } else {
+      // The href is the fallback for user agents without responsive preload;
+      // imagesrcset/sizes select the matching candidate on modern browsers.
+      const preload = page.locator('head link[rel="preload"][as="image"][media="(min-width: 1024px)"]');
+      const source = page.locator('.oti-home-premium__scene picture source[media="(min-width: 1024px)"]');
+      await expect(preload).toHaveCount(1);
+      await expect(preload).toHaveAttribute("href", "/fotos/home-2026/hero-960.webp");
+      await expect(preload).toHaveAttribute("imagesrcset", "/fotos/home-2026/hero-768.webp 768w, /fotos/home-2026/hero-960.webp 960w, /fotos/home-2026/hero-1280.webp 1280w");
+      await expect(source).toHaveCount(1);
+      await expect(source).toHaveAttribute("srcset", (await preload.getAttribute("imagesrcset"))!);
+      await expect(preload).toHaveAttribute("imagesizes", "(min-width: 1536px) 800px, (min-width: 1280px) 720px, 640px");
+      await expect(source).toHaveAttribute("sizes", (await preload.getAttribute("imagesizes"))!);
+      await expect(preload).toHaveAttribute("fetchpriority", "high");
+    }
     const servicePhotos = page.locator(".oti-home-services__media img");
     await expect(servicePhotos).toHaveCount(6);
     for (const servicePhoto of await servicePhotos.all()) {
       await servicePhoto.scrollIntoViewIfNeeded();
       await expect(servicePhoto).toHaveAttribute("src", /^\/fotos\/home-2026\//);
-      await expect.poll(() => servicePhoto.evaluate((el: HTMLImageElement) =>
-        el.complete && el.naturalWidth === 768 && el.naturalHeight === 432)).toBe(true);
+      const compact = width >= 1024 && mobileDevice.deviceScaleFactor === 1;
+      const original = (await servicePhoto.getAttribute("src"))!;
+      const expected = compact ? original.replace(/\.webp$/, "-480.webp") : original;
+      await expect(servicePhoto).toHaveAttribute("loading", "lazy");
+      await expect(servicePhoto).toHaveAttribute("fetchpriority", "low");
+      await expect.poll(() => servicePhoto.evaluate((el: HTMLImageElement) => ({
+        src: el.currentSrc ? new URL(el.currentSrc).pathname : "",
+        complete: el.complete,
+        width: el.naturalWidth,
+        height: el.naturalHeight,
+      }))).toEqual({
+        src: expected, complete: true,
+        width: compact ? 480 : 768,
+        height: compact ? 270 : 432,
+      });
     }
     expect(new Set(await servicePhotos.evaluateAll(imgs =>
       imgs.map(img => img.getAttribute("src")))).size).toBe(6);
+    const bridgePhoto = page.locator('#encontre-tecnico-perto img[src="/fotos/estacao-trabalho-desktop.webp"]');
+    await expect(bridgePhoto).toHaveCount(1);
+    await expect(bridgePhoto).toHaveAttribute("loading", "lazy");
+    await expect(bridgePhoto).toHaveAttribute("fetchpriority", "low");
+    await expect(bridgePhoto).toHaveAttribute("alt", "");
+    if (width >= 1024) {
+      await bridgePhoto.scrollIntoViewIfNeeded();
+      await expect(bridgePhoto).toBeVisible();
+      await expect.poll(() => bridgePhoto.evaluate((el: HTMLImageElement) =>
+        el.complete && el.naturalWidth === 1024 && el.naturalHeight === 765)).toBe(true);
+    }
     await expect(photo).toHaveCSS("animation-name", "none");
     await expect(photo).toHaveCSS("transform", "none");
     await expect(page.locator(".oti-home-premium canvas, .oti-core__canvas")).toHaveCount(0);

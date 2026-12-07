@@ -131,7 +131,7 @@ window.gtag('js', new Date());
 `.trim();
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
@@ -166,7 +166,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       // CSS editorial pequeno e escopado: a triagem da campanha precisa da
       // mesma geometria no SSR, antes de baixar/hidratar os chunks de rota.
-      { rel: "stylesheet", href: cinematicCss },
+      // Tela Azul never renders the cinematic surface. Keep its first paint
+      // independent of this request; all other route heads retain the link.
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/problemas_/tela-azul")
+        ? []
+        : [{ rel: "stylesheet", href: cinematicCss }]),
       // O cabeçalho usa logo-dark.webp e já o solicita no HTML SSR.
       // Não pré-carregar logo.webp: duplicava 37 KB antes do LCP da Home.
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },

@@ -140,3 +140,18 @@ describe("problem-lot1-conteudo", () => {
     }
   });
 });
+
+describe("R14 — recuperação editorial do desligamento inesperado", () => {
+  const problema = LOTE.find((item) => item.slug === "computador-desliga-sozinho")!;
+  it("não trata instabilidade da fonte como diagnóstico fechado nem recomenda abri-la", () => {
+    const fonte = problema.causas.find((causa) => causa.titulo.includes("Fonte de alimentação"))!;
+    expect(fonte.desc).toContain("pode desligar");
+    expect(fonte.desc).toContain("fonte compatível de referência");
+    expect(problema.naoFaca.some((texto) => texto.includes("Não abra a fonte de alimentação"))).toBe(true);
+  });
+  it("não manda religar a máquina para backup quando existem sinais de risco", () => {
+    const pergunta = problema.faq.find((item) => item.q === "Posso continuar usando até resolver?")!;
+    expect(pergunta.a).toContain("interrompa o uso e não energize para fazer backup");
+    expect(pergunta.a).toContain("somente se houver condição segura de uso");
+  });
+});

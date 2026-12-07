@@ -6280,6 +6280,10 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
 
         <h3>SMS é inútil como segundo fator?</h3>
         <p>Não. Quando é a única opção, acrescenta uma barreira em relação à senha isolada. Porém, depende da segurança da linha e não é resistente a phishing; migre para um método mais forte quando o serviço permitir.</p>
+        <h3>O aplicativo autenticador funciona sem internet?</h3>
+        <p>Códigos TOTP normalmente são gerados no aparelho sem depender de sinal no momento da entrada. O serviço ainda precisa ser alcançado para validar a autenticação. Não confunda TOTP com notificações de aprovação; um código pode ser capturado por uma página falsa, e a troca de aparelho exige recuperação planejada.</p>
+        <h3>Passkey e chave física são a mesma coisa?</h3>
+        <p>Não são sinônimos. Uma passkey é uma credencial criptográfica que pode ficar vinculada a um dispositivo, em uma chave de segurança compatível ou sincronizada por um provedor. A forma de recuperar o acesso varia. Confirme quais métodos reserva o serviço aceita antes de perder ou apagar o dispositivo.</p>
         <EditorialReferences slug="como-configurar-2fa-em-tudo" />
       </>
     ),

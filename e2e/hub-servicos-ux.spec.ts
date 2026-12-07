@@ -128,3 +128,27 @@ test("hub: busca local combina filtros e restaura catálogo sem navegação", as
   await page.getByRole("button", { name: "Limpar filtros" }).click();
   await expect(cards).toHaveCount(original);
 });
+
+for (const width of [390, 768, 1440]) {
+  test(`hub: compara modalidades com links internos e teclado (${width}px)`, async ({ page, context, baseURL }) => {
+    await context.route("**/*", route => new URL(route.request().url()).origin === new URL(baseURL!).origin
+      ? route.continue() : route.abort());
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(HUB, { waitUntil: "domcontentloaded" });
+    const region = page.getByRole("region", { name: "Suporte remoto, visita técnica ou bancada?" });
+    await expect(region).toBeVisible();
+    const links = region.getByRole("link");
+    await expect(links).toHaveCount(3);
+    for (const [index, href] of ["/atendimento-remoto", "/atendimento-domicilio", "/coleta-e-entrega"].entries()) {
+      await expect(links.nth(index)).toHaveAttribute("href", href);
+    }
+    await links.first().focus();
+    await expect(links.first()).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(links.nth(1)).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(links.nth(2)).toBeFocused();
+    expect(await region.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    expect(await region.locator("form, button, [data-wa-funnel]").count()).toBe(0);
+  });
+}

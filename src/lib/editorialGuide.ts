@@ -1,6 +1,8 @@
 /** Contrato do único renderer de guias publicados: sem HTML bruto ou URLs ativas inseguras. */
-export function guideIsComplete(guide: { titulo: string; meta_description: string; conteudo: string }) {
-  return Boolean(guide.titulo?.trim() && guide.meta_description?.trim() && guide.conteudo?.trim());
+export function guideIsComplete(guide: { titulo: unknown; meta_description: unknown; conteudo: unknown }) {
+  return [guide.titulo, guide.meta_description, guide.conteudo].every(
+    (field) => typeof field === "string" && field.trim().length > 0,
+  );
 }
 
 export function safeGuideUrl(raw: string): string {
