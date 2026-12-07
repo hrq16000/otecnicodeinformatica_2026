@@ -1,136 +1,21 @@
-# O Técnico de Informática
+# OTI R22-F5 — arquivo histórico residual (07/12/2026)
 
-Portal técnico de informática. Domínio canônico:
-**https://otecnicodeinformatica.com.br**
+Referência exclusivamente de backup. Os commits originais estão preservados como pais desta revisão, com seus ancestrais, árvores e blobs. Nenhum merge na main; **não** abrir PR, executar workflows históricos, aplicar migrations ou publicar daqui. Árvore deliberadamente limitada a este manifesto, sem workflows, runtime, dados operacionais ou credenciais. Não substituir evidências de produção.
 
-- Marca oficial: **O Técnico de Informática**
-- Branch principal: **main**
-- Contrato operacional do repositório: [`AGENTS.md`](./AGENTS.md)
-- Runbook de publicação: [`docs/runbook-deploy.md`](./docs/runbook-deploy.md)
+Main de comparação: `2fa51fada27d1869b9e717ffa5ceaef522896c0f`. PRs abertas consultadas #699, #700 e #701 têm base main e outros HEADs. Nenhum dos HEADs abaixo possui runs pendentes nos eventos push, pull_request, schedule e workflow_dispatch nesta consulta. A existência de históricos exclusivos não é alegação de equivalência integral de código; a redundância é **da referência nominal após arquivo verificável**, não dos commits. Preservar o arquivo e recuperar seletivamente pelo SHA original conforme necessidade. Exclusão do nome depende de revalidação imediata dos refs e controles da plataforma.
 
-## Como o código chega ao ar
+| Referência original | HEAD exato | Destino do histórico |
+|---|---|---|
+| `chore/brand-isolation-image-hygiene-20260925` | `2f54ac779bf936b9c384542018761414fab14da7` | #56 encerrada; gate vigente cobre artefatos e docs e ponte autorizada. Escopo histórico de scripts difere; preserve integralmente para recuperação seletiva, sem reintroduzir gate antigo. |
+| `chore/partner-export-dryrun-20261111` | `a26276df5be5ab8b0d71c79a0b77b3b5f5f2131a` | #422 encerrada; pré-triagem histórica, #421 depende de exportação/consentimento. Nenhuma importação; código e fixtures recuperáveis pelo SHA. |
+| `codex/onda-11a-wifi-diagnostico` | `38d1b19419d2080ab406d5fc0d7641d572d639ba` | Inventário/guia e conteúdo histórico exclusivo; nenhuma PR ativa; conservar autoria integral no commit original. |
+| `codex/onda-11a4-ci-linux` | `233f04f77f0a3b78c91770512d31d8f5201a6d1b` | #5 encerrada como stale/superseded; 51 commits exclusivos e CI antigo preservados; não integrar automaticamente. |
+| `codex/qualificacao-manutencao-preventiva` | `0f6888e756f9ca7bcdf0634dae9efe1be15a8283` | #23 encerrada como stale/superseded; revisão e mídia histórica preservadas. |
+| `codex/ssd-installer-editorial-20260925` | `e40bfcaf7b73ae2fe6c2502ca026df319ed4ec1f` | #54 encerrada; artigo canônico na main evoluiu, foto e passos originais seguem recuperáveis no SHA. |
+| `docs/f4-governanca-seo-isolada-20261202` | `fa52afdd27aacebdf35bca3007bddd31dd422307` | #514 encerrada após recuperação seletiva na #658; ledger/documentos históricos preservados. |
+| `docs/missao-visibilidade-google-ia-20260928` | `74400eff150ac2cf7219e13c5d1e9ce283cabb60` | #210 encerrada sem merge; baseline antigo e proposta exclusivos não devem ser tratados como vigentes; preservar. |
+| `docs/politica-nacional-chamados-20261031` | `a02b66bf15fba598c00a712aeb7455260820f62d` | #400 encerrada; 180 commits exclusivos, proposta e migrations históricas, #399 pendente; não aplicar nem publicar. |
+| `docs/shared-reference-intelligence-20261120` | `a57a38a530aeb3bf6de3067c3b102e87a8489092` | #460 encerrada por substituição funcional #658; skill portátil e histórico exatos preservados, não instalar. |
+| `governanca/373-copy-claims-negativos` | `e5aa883497a4c112750a3b73ab4cc7e4076e8942` | #374 encerrada; #411/#426 substituição da copy; #376/#378 encerradas, HEAD de #374 ancestral de #378. Cadeia histórica íntegra; não confundir com homologação dos gates. |
 
-1. O código é mantido no **GitHub** (`main` é a referência).
-2. O Lovable **pode refletir** alterações do repositório no ambiente de preview.
-3. A **publicação pública precisa ser confirmada no ambiente de deploy**
-   (Publish → Update, mais o workflow de borda quando houver mudança de rota).
-4. **Build verde não é deploy público.** Um build/gates em verde só indica que a
-   rodada está apta a ser publicada.
-5. **Indexação pelo Google não pode ser garantida.** Submissão de sitemap e
-   IndexNow são pedidos de rastreamento, não promessa de indexação.
-
-Não existe deploy automático a partir de push: nenhum merge em `main` publica o
-site sozinho.
-
-## Desenvolvimento local
-
-```sh
-npm i
-npm run dev
-```
-
-Requisitos: Node.js e npm ([instalar com nvm](https://github.com/nvm-sh/nvm#installing-and-updating)).
-Variáveis de ambiente: copie `.env.example` para `.env`. Sem env configurada o
-recurso correspondente fica **desligado** (fail-closed), nunca com fallback.
-
-## Validação obrigatória antes de publicar
-
-Três comandos oficiais, nesta ordem (eles orquestram todos os gates):
-
-```sh
-npm run verify        # lint, testes, rotas, links, órfãs, marca, E-E-A-T, segurança
-npm run build         # prebuild + vite build (SSR) + postbuild
-npm run deploy:check  # robots, GEO, schema.org, JSON-LD, imagens, indexação
-npm run test:a11y     # quando houver ambiente de browser
-```
-
-Listar/filtrar passos: `npm run verify:list`, `npm run verify -- --only <script>`,
-`npm run deploy:check -- --with-optional`. Detalhes em
-[`docs/comandos-oficiais.md`](./docs/comandos-oficiais.md). Os scripts
-individuais (`check:*`, `report:*`) seguem disponíveis para diagnóstico.
-
-Preços, garantias e promessas têm fonte única em `src/lib/config/commercial.ts`
-(resumidos em [`AGENTS.md`](./AGENTS.md#8-preços-garantia-e-promessas-fonte-única)).
-As afirmações de confiança são inventariadas por `npm run report:afirmacoes` e
-acompanhadas em `/admin/afirmacoes`.
-
-Qualquer falha bloqueia a publicação. Regras de conteúdo, indexação, autoria e
-proibições estão em [`AGENTS.md`](./AGENTS.md).
-
-## Stack
-
-Vite · TypeScript · React · TanStack Start/Router · shadcn-ui · Tailwind CSS ·
-backend gerenciado (Postgres + auth + storage).
-
-## Domínio
-
-Configuração de domínio no ambiente de deploy (Project → Settings → Domains).
-Domínios de outras marcas do ecossistema não podem aparecer em código ou
-conteúdo — gate `npm run check:brand-isolation`.
-
-
-## Security regression gates
-
-The database security posture for `reviews` and `og_validation_status` is guarded
-by two automated gates that use **only** the public URL + publishable/anon key
-(never the service_role key, never PII):
-
-```sh
-# Run both gates locally with clear per-invariant output (✓ / ✗)
-npm run check:security
-
-# Or run each individually
-npm run check:public-data-exposure   # anon cannot read client_phone / select=* / og_validation_status
-npm run check:security-findings      # fails if a NEW finding appears vs the committed baseline
-```
-
-Example output (all invariants holding):
-
-```text
-Public data exposure gate (anon key only)
-
-  ✓ R1  anon can read safe public review columns (200)
-  ✓ R2  anon cannot read client_phone (401)
-  ✓ R3  anon cannot select=* on reviews (401)
-  ✓ O1  anon cannot read og_validation_status (401)
-  ✓ O2  anon cannot INSERT into og_validation_status (401)
-
-OK: all public-data-exposure invariants hold.
-```
-
-If a private surface becomes reachable, the failing line is printed as
-`✗ <id>  CONTRACT VIOLATED: ...` / `✗ <finding>  NEW FINDING: ...` and the
-process exits non-zero. Both gates run in CI on **every pull request**
-(`.github/workflows/security.yml`) and block the merge on any regression, and
-`check:security-findings` also runs during `prebuild` so a regression fails the
-build. They skip gracefully (exit 0) when run offline / without env.
-
-### Manual check: authenticated non-admin sees zero reviews (no committed credentials)
-
-The gates above only cover the anonymous role. Verifying that a **logged-in
-non-admin** user gets zero rows and no `client_phone` requires a real session,
-which cannot be automated without storing credentials. Do this by hand — never
-commit any e-mail, password, or token:
-
-1. Create a throwaway non-admin account **outside the repo** (do not add it to
-   the `user_roles` table). Keep the credentials only in your password manager.
-2. Sign in through the running app (`npm run dev`) as that user.
-3. Open the browser DevTools console on any app page and run:
-
-   ```js
-   // Uses the app's already-authenticated Supabase client — no keys typed here.
-   const { data, error } = await window.supabase?.from("reviews").select("*");
-   console.log({ rows: data?.length ?? 0, error });
-   ```
-
-   If `window.supabase` is not exposed, run the same query from a component
-   during development instead.
-4. **Expected result:** `rows: 0` and no `client_phone` values anywhere in
-   `data`, because the only `authenticated` SELECT policies require
-   `has_role('admin')`. A non-zero row count or any `client_phone` value is a
-   regression — stop and fix the RLS policy before shipping.
-5. Sign out and delete the throwaway account when finished.
-
-> Do not paste credentials into any script, test, `.env`, or commit. The manual
-> step exists precisely so no login secret ever enters version control.
-
+Fora do lote: `chore/ci-artifact-hygiene-20261111` (F3), main, backups, sincronizações, PRs ativas e arquivo F3. Nenhum conteúdo comercial, fonte externa ou dado de produção foi acessado.
