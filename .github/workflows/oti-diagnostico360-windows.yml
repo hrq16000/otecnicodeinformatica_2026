@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/oti-diagnostico360/**'
       - 'scripts/build-oti360-native.py'
+      - 'scripts/test-oti360-roundtrip.mjs'
       - '.github/workflows/oti-diagnostico360-windows.yml'
       - 'public/diagnostico360/**'
   workflow_dispatch:
@@ -73,3 +74,15 @@ jobs:
             Write-Host ("{0}: {1}, {2} registros" -f $property.Name,$property.Value.status,@($property.Value.data).Count)
           }
           Write-Host 'PASS: 17 módulos, inventário real da VM, testes limitados, laudo HTML/JSON idêntico.'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Validar ciclo completo do laudo no Chromium offline
+        shell: powershell
+        run: |
+          npm.cmd ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'Instalação das dependências fixadas falhou.' }
+          npx.cmd --no-install playwright install chromium
+          if ($LASTEXITCODE -ne 0) { throw 'Chromium não instalado.' }
+          node scripts/test-oti360-roundtrip.mjs (Join-Path $env:RUNNER_TEMP 'oti360-reports')
+          if ($LASTEXITCODE -ne 0) { throw 'Ciclo completo do laudo falhou.' }
