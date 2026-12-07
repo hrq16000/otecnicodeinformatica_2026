@@ -105,7 +105,7 @@ const ComoFunciona = () => {
                 Da sua mensagem à entrega do equipamento
               </h1>
               <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
-                Um processo previsível em quatro etapas: você descreve o problema, fazemos a triagem, apresentamos diagnóstico e valor, e só então executamos.
+                No atendimento direto, o processo tem quatro etapas: você descreve o problema, fazemos a triagem, apresentamos diagnóstico e valor, e só então executamos.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="heroWhatsapp" size="lg" className="text-base md:text-lg px-8" asChild onClick={() => handleCTA("hero")}>
@@ -321,7 +321,7 @@ const ComoFunciona = () => {
                 Regiões Atendidas pelo Técnico de Informática
               </h2>
               <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto reveal-text" data-reveal-delay="100">
-                Nosso atendimento técnico cobre Curitiba e toda a região metropolitana. Atendemos a domicílio ou remotamente, com agilidade e profissionalismo.
+                A operação própria atende Curitiba e Região Metropolitana, conforme confirmação do endereço, da modalidade e da agenda. Em outras localidades, consulte a possibilidade de suporte remoto compatível ou de atendimento por parceiro; nenhuma dessas opções é garantida antes da confirmação.
               </p>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 {regioes.map((r, i) => (
@@ -337,7 +337,7 @@ const ComoFunciona = () => {
                 ))}
               </div>
               <p className="text-center text-sm text-muted-foreground mt-6">
-                Também atendemos bairros específicos. <Link to="/servicos" className="text-accent hover:underline font-medium">Veja a cobertura completa →</Link>
+                Seu município ou bairro não está na lista? <Link to="/areas-atendidas" className="text-accent hover:underline font-medium">Consulte as áreas e a disponibilidade →</Link>
               </p>
             </div>
           </div>
@@ -896,14 +896,14 @@ const faqItems = [
   { question: "Quanto custa a visita técnica?", answer: NOTA_VISITA_PRESENCIAL },
   { question: "O valor pode mudar depois da avaliação?", answer: "Sim, mas somente com sua aprovação prévia. Se durante o atendimento identificarmos algo que altere o escopo ou o valor, consultamos você antes de prosseguir. Nosso compromisso é transparência total — nenhum serviço adicional é executado sem sua autorização." },
   { question: "Precisa pagar antes do atendimento?", answer: "Não. O pagamento é feito após a conclusão do serviço. Aceitamos PIX (preferencial), dinheiro, cartão de crédito e débito. Para empresas com contrato, oferecemos pagamento faturado." },
-  { question: "Em quanto tempo conseguem atender?", answer: "Na maioria dos casos, sim. Nosso objetivo é atender conforme a disponibilidade da agenda, dependendo da disponibilidade de agenda e da sua localização. Entre em contato via WhatsApp para verificar a disponibilidade." },
-  { question: "O serviço tem garantia?", answer: "Sim. Todos os serviços possuem garantia por escrito de 90 dias em mão de obra sobre o ponto reparado ou o serviço executado. Peças possuem garantia do fabricante. Se algo der errado dentro do prazo, voltamos para resolver sem custo adicional." },
+  { question: "Em quanto tempo conseguem atender?", answer: "O prazo depende da modalidade, do endereço e da agenda. A triagem confirma as opções para seu caso; fora da operação própria, a disponibilidade do profissional também precisa ser confirmada." },
+  { question: "O serviço tem garantia?", answer: "No atendimento direto, a garantia por escrito é de 90 dias em mão de obra sobre o ponto reparado ou o serviço executado. Peças possuem garantia do fabricante. Se houver encaminhamento a um profissional independente, confirme as condições da garantia com ele antes de aceitar." },
   { question: "Faz atendimento remoto?", answer: "Sim. Para problemas de software, configurações e muitos outros casos, realizamos atendimento remoto seguro. O técnico acessa seu computador de forma controlada e resolve o problema enquanto você acompanha em tempo real. É rápido, prático e mais econômico." },
   { question: "Atende empresas?", answer: "Sim. Temos planos específicos para empresas de todos os portes. Oferecemos suporte contínuo, manutenção preventiva, gestão de TI e atendimento prioritário. Emitimos nota fiscal de serviço e de produto." },
   { question: "Quais formas de pagamento são aceitas?", answer: "Aceitamos PIX (forma preferencial), dinheiro, cartão de crédito e débito. Para empresas com contrato mensal, oferecemos pagamento faturado com boleto ou transferência." },
   { question: "Precisa agendar ou atende por ordem de chegada?", answer: "Inicie a triagem para combinar o agendamento. Horários, materiais, deslocamento e disponibilidade são confirmados antes da autorização; consulte as condições por faixa de horário na página de preços e políticas." },
   { question: "O técnico leva peças para o atendimento?", answer: "Sim, quando possível. Se na pré-avaliação identificarmos a necessidade de peças específicas (como SSD, memória RAM, cabos), o técnico já leva os componentes para o atendimento. Peças especiais ou sob encomenda podem necessitar de agendamento adicional." },
-  { question: "Qual a área de cobertura do atendimento?", answer: "Atendemos Curitiba e toda a região metropolitana, incluindo São José dos Pinhais, Pinhais, Araucária e Campo Largo. Para bairros mais distantes, pode haver uma taxa adicional de deslocamento, sempre informada previamente." },
+  { question: "Qual a área de cobertura do atendimento?", answer: "A operação própria atende Curitiba e Região Metropolitana, conforme endereço, modalidade, agenda e deslocamento. Para outras localidades, consulte a possibilidade de suporte remoto ou de encaminhamento a parceiro. Sem confirmação, não há atendimento agendado." },
   { question: "Como funciona o atendimento a domicílio?", answer: "O técnico vai até sua casa ou escritório com todas as ferramentas necessárias. Realiza o diagnóstico e o reparo no local, sem que você precise levar o equipamento a uma loja. Atendimento prático, rápido e profissional." },
 ];
 

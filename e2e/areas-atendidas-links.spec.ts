@@ -50,3 +50,22 @@ for (const vp of VIEWPORTS) {
     });
   });
 }
+
+// SSR: a ausência de cobertura não pode terminar em um beco sem saída.
+// Somente inspeciona HTML e links; não abre o portal externo nem envia dados.
+test("consulta sem cobertura confirmada oferece continuidade no HTML SSR", async ({ request }) => {
+  const como = await request.get("/como-funciona");
+  expect(como.status()).toBe(200);
+  const comoHtml = await como.text();
+  expect(comoHtml).toContain("A operação própria atende Curitiba e Região Metropolitana, conforme confirmação");
+  expect(comoHtml).not.toContain("Nosso atendimento técnico cobre Curitiba e toda a região metropolitana");
+  expect(comoHtml).toMatch(/href="\/areas-atendidas"[^>]*>Consulte as áreas e a disponibilidade/);
+
+  const areas = await request.get("/areas-atendidas");
+  expect(areas.status()).toBe(200);
+  const areasHtml = await areas.text();
+  expect(areasHtml).toContain("Se não houver atendimento compatível confirmado");
+  expect(areasHtml).toMatch(/href="https:\/\/www\.encontreumtecnico\.com\.br\/tecnicos"[^>]*>buscar prestadores independentes no Encontre um Técnico/);
+  expect(areasHtml).toContain("Essa consulta não confirma disponibilidade nem agenda.");
+  expect(areasHtml).toContain('data-wa-funnel="required"');
+});
