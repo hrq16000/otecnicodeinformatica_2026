@@ -14,12 +14,15 @@ export const FotoLicenciadaImg = ({
   imgClassName = "",
   legenda,
   priority = false,
+  optimizedSrc,
 }: {
   slug: string;
   className?: string;
   imgClassName?: string;
   legenda?: string;
   priority?: boolean;
+  /** Optional same-photo derivative; keep the licensed source as src fallback. */
+  optimizedSrc?: string;
 }) => {
   const f = foto(slug);
   if (!f) return null;
@@ -28,6 +31,8 @@ export const FotoLicenciadaImg = ({
     <figure className={`overflow-hidden rounded-2xl border border-border bg-card ${className}`}>
       <SmartImage
         src={f.src}
+        srcSet={optimizedSrc ? `${optimizedSrc} 1x` : undefined}
+        fetchPriority={optimizedSrc && !priority ? "low" : undefined}
         alt={f.alt}
         priority={priority}
         width={1024}

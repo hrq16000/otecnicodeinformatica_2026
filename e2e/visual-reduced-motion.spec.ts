@@ -979,3 +979,72 @@ test("R16: preventiva mobile preserves SSR content, anchors and sticky CTA", asy
   await expect(page.locator("#faq h2")).toBeInViewport();
   await expect(page.locator(sticky)).toBeVisible();
 });
+
+// R17: the measured FCP is the editorial lead, not the licensed photo.
+// The text/schema must be available without JavaScript or the photo, and
+// cinematic styling must remain available on the Home after SPA navigation.
+test("R17: Tela Azul paints SSR text independently of noncritical photo and cinematic CSS", async ({ page, browser, baseURL }) => {
+  const url = new URL("/problemas/tela-azul?utm_source=qa&utm_medium=e2e&utm_campaign=r17_fcp", baseURL);
+  const original = "/fotos/placa-eletronica.jpg";
+  const optimized = "/fotos/placa-eletronica-1024.webp";
+  const imageSelector = `img[src="${original}"]`;
+  const cinematic = 'head link[rel="stylesheet"][href*="cinematic"]';
+  const keepLocal = (route: import("@playwright/test").Route) =>
+    new URL(route.request().url()).origin === url.origin
+      && ["GET", "HEAD"].includes(route.request().method()) ? route.continue() : route.abort();
+  const ssr = await browser.newContext({
+    viewport: { width: 412, height: 823 },
+    deviceScaleFactor: 1.75,
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+  });
+  let lead: string;
+  try {
+    await ssr.route("**/*", keepLocal);
+    await ssr.route("**/fotos/placa-eletronica*", route => route.abort());
+    const staticPage = await ssr.newPage();
+    expect((await staticPage.goto(url.href, { waitUntil: "domcontentloaded" }))?.status()).toBe(200);
+    await expect(staticPage.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(staticPage.getByRole("heading", { level: 1 })).toContainText("Tela azul no Windows");
+    await expect(staticPage.locator(".f5-editorial-lead")).toBeVisible();
+    lead = (await staticPage.locator(".f5-editorial-lead").innerText()).trim();
+    expect(lead.length).toBeGreaterThan(100);
+    await expect(staticPage.locator(cinematic)).toHaveCount(0);
+    await expect(staticPage.locator(imageSelector)).toHaveAttribute("srcset", `${optimized} 1x`);
+    await expect(staticPage.locator('link[rel="canonical"]')).toHaveCount(1);
+    const schema = (await staticPage.locator('script[type="application/ld+json"]').allTextContents()).join("\n");
+    for (const type of ["FAQPage", "TechArticle", "ImageObject", "BreadcrumbList"]) expect(schema).toContain(`"${type}"`);
+    expect(schema).toContain(original);
+  } finally {
+    await ssr.close();
+  }
+
+  await page.setViewportSize({ width: 412, height: 823 });
+  await page.context().route("**/*", keepLocal);
+  await observarLayoutShift(page);
+  const requests: string[] = [];
+  page.on("request", request => {
+    const path = new URL(request.url()).pathname;
+    if (path === original || path === optimized) requests.push(path);
+  });
+  expect((await page.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+  await expect(page.locator(".f5-editorial-lead")).toHaveText(lead);
+  await expect(page.locator(cinematic)).toHaveCount(0);
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__)).toBeLessThanOrEqual(CLS_MAX);
+  const image = page.locator(imageSelector);
+  await expect(image).toHaveAttribute("loading", "lazy");
+  await expect(image).toHaveAttribute("fetchpriority", "low");
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) =>
+    el.complete && el.naturalWidth > 0 ? new URL(el.currentSrc).pathname : "")).toBe(optimized);
+  expect(requests).toEqual([optimized]);
+  await expect(image.locator("xpath=ancestor::figure").locator("figcaption")).toContainText("Steve A Johnson");
+  const consent = page.getByRole("button", { name: /^Recusar$/i });
+  if (await consent.isVisible()) await consent.click();
+  await page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "Início", exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
+  await expect(page.locator(cinematic)).toHaveCount(1);
+});

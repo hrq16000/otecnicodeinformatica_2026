@@ -200,3 +200,18 @@ describe("triageMachine — preços e limites comerciais", () => {
     expect(terms).not.toContain("30 minutos");
   });
 });
+
+describe("cabeamento contextual", () => {
+  it("pede os pontos de rede e encaminha para visita, sem perguntas de bancada", () => {
+    const answers = base({
+      equipment: "cabeamento",
+      symptom: "Dois pontos entre o escritório e a sala",
+      fields: { nome: "Pessoa QA", bairro: "Batel, Curitiba" },
+    });
+    expect(determineServiceRoute(answers)).toBe("visita");
+    expect(getIdentityFields(answers).map((field) => field.id)).toEqual([
+      "nome", "bairro", "symptom",
+    ]);
+    expect(buildWhatsAppMessage(answers, "QA-CABEAMENTO")).toContain("Dois pontos");
+  });
+});
