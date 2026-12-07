@@ -8568,6 +8568,9 @@ Import-Csv "C:\\usuarios.csv" | ForEach-Object {
         <p>Estar associado ao Wi‑Fi não significa que a TV conseguiu chegar à internet. Compare outro aparelho conectado ao mesmo roteador naquele momento. Se todos ficam sem internet, a causa pode estar no roteador, modem/ONU ou provedor. Se apenas a TV falha, reiniciar a conexão da TV, renovar a rede salva e atualizar o software do aparelho passam a ser verificações mais relevantes.</p>
         <p>Alterar DNS manualmente pode ser um teste em casos específicos, mas não deve ser o primeiro reflexo: ele não corrige sinal fraco, senha, falha de associação nem queda do link do provedor.</p>
 
+        <p>Se os aplicativos falham mesmo com a TV conectada, confira data, hora e fuso do aparelho: um relógio muito incorreto pode impedir a validação de certificados de serviços protegidos, sem significar que o Wi‑Fi caiu.</p>
+        <p>Quando possível, compare também com um hotspot temporário do celular. Se a TV navega nele, a investigação se concentra na rede doméstica e na compatibilidade com o roteador; se falha nas duas redes, investigue a configuração, o software e o aparelho. O teste não condena o módulo sozinho e pode consumir dados móveis.</p>
+
         <h2>5. Cabo Ethernet é uma comparação controlada, não um veredito automático</h2>
         <p>Se a TV possui Ethernet, o cabo ajuda a retirar o rádio Wi‑Fi da equação. <strong>Se por cabo funciona e por Wi‑Fi não, isso estreita o diagnóstico para o caminho sem fio, mas não prova sozinho que o módulo Wi‑Fi queimou.</strong> Ainda podem existir diferenças de configuração, compatibilidade, cobertura ou software.</p>
         <p>O hardware da TV ganha peso na hipótese quando a falha persiste em redes conhecidas como funcionais, perto do roteador, com configuração compatível e após atualização do sistema, enquanto a interface cabeada permanece estável.</p>
