@@ -419,27 +419,19 @@ const PILOT_FAQ: Record<string, FAQItem[]> = {
     },
   ],
   "disco-com-setores-defeituosos-smart-o-que-fazer": [
-    {
-      q: "Devo rodar CHKDSK quando o SMART acusa problema?",
-      a: "Não como primeira ação. Em disco com ruído, SMART crítico, desconexões ou dados sem cópia, o CHKDSK força leituras e escritas em áreas frágeis e pode inviabilizar a recuperação. Copie os arquivos primeiro; o CHKDSK só cabe em disco saudável com corrupção lógica.",
-    },
-    {
-      q: "O que significa setor realocado?",
-      a: "É um setor que o disco marcou como ruim e substituiu por outro da reserva interna. Qualquer valor acima de zero pede backup imediato, e um contador que cresce indica degradação em curso.",
-    },
-    {
-      q: "O SMART diz OK. Posso confiar?",
-      a: "Nem sempre. O veredito geral costuma continuar aprovado mesmo com contadores críticos subindo. Observe a tendência dos indicadores em duas leituras separadas por alguns dias.",
-    },
-    {
-      q: "Qual é a ordem correta de trabalho?",
-      a: "Parar de usar o disco, copiar primeiro o que é essencial para outra unidade, fazer imagem bit a bit quando a leitura falhar, e só então investigar a mídia e decidir a substituição.",
-    },
-    {
-      q: "Erro de CRC no SMART significa disco ruim?",
-      a: "Normalmente não. Esse contador aponta erros no enlace de dados, quase sempre cabo ou porta. Troque o cabo, zere a observação e reavalie.",
-    },
-  ],
+  { q: "Devo rodar CHKDSK quando o SMART acusa problema?", a: "Não como primeira ação. Preserve os dados e diferencie falha física de inconsistência lógica. Opções de reparo alteram o volume; CHKDSK não conserta eletrônica, cabeças ou células." },
+  { q: "SMART aprovado garante que o disco está saudável?", a: "Não. O resultado não certifica todos os dados nem exclui falha de comunicação. Combine o relatório com modelo, sintomas e cópia recuperável; não espere dias para confirmar uma falha ativa." },
+  { q: "Um contador de CRC confirma defeito na mídia?", a: "Não sozinho. Ele pode apontar problemas de enlace, como cabo ou porta. Registre o total anterior e observe novos erros após uma correção segura; o histórico pode continuar diferente de zero." },
+  { q: "Existe uma porcentagem universal para substituir SSD?", a: "Não use um corte genérico. Porcentagem usada, vida restante e reserva são campos diferentes. Consulte a documentação do modelo e associe alertas a sintomas, carga de trabalho e política de backup." },
+  { q: "Devo tentar clonar qualquer disco que está falhando?", a: "Não automaticamente. Uma imagem também lê o original e pode agravar uma situação instável ou sobrescrever o destino errado. Com dados únicos, ruído preocupante ou perda de detecção, interrompa as tentativas e avalie recuperação especializada." },
+],
+  "como-migrar-arquivos-para-um-computador-novo": [
+  { q: "Copiar Documentos transfere todos os meus dados?", a: "Não. Inclua outras pastas, outros usuários autorizados, dados de aplicativos, correio local e arquivos somente online. Use um inventário com origem, destino e teste de abertura para cada conjunto." },
+  { q: "Quantidade e tamanho iguais garantem uma cópia íntegra?", a: "Não. São verificações iniciais. Abra os arquivos críticos e, em origem saudável, compare hashes SHA-256 de arquivos fechados quando necessário. Um hash igual não comprova que o inventário está completo nem corrige corrupção já existente." },
+  { q: "Os arquivos do OneDrive já estão disponíveis sem internet?", a: "Não necessariamente. Itens somente online precisam ser baixados. Para o conjunto necessário offline, use Sempre manter neste dispositivo, aguarde a conclusão e teste sem rede. Excluir um item sincronizado pode apagá-lo também da nuvem e dos outros dispositivos." },
+  { q: "Posso transferir programas copiando suas pastas?", a: "Isso não substitui a instalação. Reinstale pela fonte oficial, confira licenças e migre os dados conforme o fornecedor. Sistemas com bancos de dados em uso exigem backup e restauração próprios." },
+  { q: "Quando posso apagar ou vender o computador antigo?", a: "Depois de resolver o inventário, testar dados e aplicativos e validar uma cópia independente recuperável. O prazo em dias não substitui esses critérios. A limpeza doméstica do Windows não equivale a sanitização certificada para exigências empresariais." },
+],
   "computador-sem-som-o-que-verificar": [
     {
       q: "Por que meu computador ficou sem som de repente?",
@@ -1193,23 +1185,23 @@ const PILOT_FAQ: Record<string, FAQItem[]> = {
   "rede-wifi-nao-aparece-na-lista-o-que-verificar": [
     {
       q: "Nenhuma rede aparece. Por onde começar?",
-      a: "Pelo dispositivo. Verifique o atalho físico de Wi-Fi do notebook, o modo avião e se o adaptador está habilitado nas configurações de rede. Se o adaptador nem consta na lista do sistema, a suspeita passa a ser driver ou hardware.",
+      a: "Compare com outro aparelho no mesmo local. Se só um não lista redes, confira Wi-Fi, modo avião e estado do adaptador. Adaptador ausente no Gerenciador de Dispositivos significa que o Windows não o detectou, mas não confirma defeito físico.",
     },
     {
       q: "As redes dos vizinhos aparecem e a minha não. O que isso indica?",
-      a: "Indica que o rádio do dispositivo está funcionando e a investigação se desloca para o roteador: equipamento fora do ar, nome de rede oculto, mudança recente de canal ou rede transmitindo apenas em 5 GHz.",
+      a: "O aparelho detecta algum sinal. Compare com outro dispositivo perto do ponto de acesso: se só um não vê o nome, confira banda, canal e compatibilidade; se nenhum vê, confirme rádio, alimentação e SSID com o administrador.",
     },
     {
-      q: "Por que a rede de 5 GHz não aparece no computador antigo?",
-      a: "Porque adaptadores que operam somente em 2,4 GHz não conseguem listar redes de 5 GHz. Não é defeito, é limitação de banda do adaptador — um adaptador USB compatível resolve sem trocar o roteador.",
+      q: "Por que a rede de 5 GHz ou 6 GHz não aparece?",
+      a: "O aparelho precisa detectar a banda e o canal usados. Um adaptador só de 2,4 GHz não lista 5 GHz. Em 6 GHz, verifique também sistema, driver e disponibilidade regional; o rótulo Wi-Fi 6 não basta.",
     },
     {
-      q: "Ocultar o nome da rede deixa a conexão mais segura?",
-      a: "Não de forma relevante. A rede continua detectável por ferramentas comuns e a ocultação atrapalha a conexão de dispositivos legítimos, que passam a exigir cadastro manual de nome e senha.",
+      q: "Esquecer a rede ajuda quando o nome não aparece?",
+      a: "Não é o primeiro teste para SSID ausente. Faz mais sentido quando o nome aparece, mas a autenticação falha após uma mudança. Confirme antes que tem autorização e os dados para cadastrar o perfil novamente.",
     },
     {
-      q: "A rede aparece, some e volta. É o mesmo problema?",
-      a: "Não. Rede intermitente é questão de cobertura ou interferência: distância, paredes, posicionamento do roteador e concorrência de canal. Rede que nunca aparece é questão de visibilidade, que tem verificações próprias.",
+      q: "A rede aparece perto do roteador e some no cômodo. O que testar?",
+      a: "Repita a comparação nos dois lugares sem mudar configurações. Se a diferença se repete, cobertura é uma hipótese. Se some também perto do ponto de acesso em vários aparelhos, registre horários e investigue rádio, reinícios ou mudança de canal.",
     },
   ],
   "arquivo-corrompido-nao-abre-o-que-fazer": [

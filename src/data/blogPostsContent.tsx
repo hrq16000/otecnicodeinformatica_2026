@@ -10839,17 +10839,19 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
     category: "Diagnóstico",
     content: (
       <>
-        <p className="lead">Alerta de SMART, lentidão em rajadas, travamentos ao abrir pastas grandes e arquivos que somem: o padrão sugere mídia degradando. A decisão mais importante nesse momento não é qual ferramenta rodar — é a ordem das ações.</p>
+        <p className="lead"><strong>Alerta SMART exige preservar os dados antes de tentar corrigir o disco.</strong> SMART é telemetria do dispositivo, não um diagnóstico completo nem uma previsão exata de quando ele vai parar. Combine o aviso com o modelo, a interface, os sintomas e a existência de outra cópia dos arquivos.</p>
+        <p>Revisão técnica e consulta de fontes: <time dateTime="2026-11-01">1º de novembro de 2026</time>. Data original de publicação preservada.</p>
 
         <h2>Resposta curta</h2>
-        <p>Em disco suspeito de falha física, a prioridade é <strong>preservar os dados</strong>, nessa ordem: copiar o que importa (ou fazer imagem bit a bit), só então investigar a mídia e, por último, decidir entre substituir ou descartar. Rodar utilitário de correção antes da cópia inverte a prioridade e pode custar os arquivos.</p>
+        <p>Primeiro decida se a leitura ainda pode ser tentada com segurança. Se a unidade está estável e legível, preserve os arquivos importantes em outro destino. Se desaparece, produz ruído novo preocupante, congela o computador ou contém dados únicos de alto valor, interrompa as tentativas e avalie recuperação especializada. Fazer uma imagem não é automaticamente seguro: também exige ler o original e identificar corretamente origem e destino.</p>
 
         <aside className="rounded-lg border border-border bg-muted/40 p-4 not-prose my-6">
-          <p className="m-0 text-sm"><strong>Por que CHKDSK não é receita padrão:</strong> o CHKDSK corrige estruturas do sistema de arquivos e, com a opção de reparo de setores, força leituras repetidas e escritas em áreas já frágeis. Em mídia com ruído mecânico, SMART crítico, desconexões ou arquivos insubstituíveis, isso pode transformar um disco parcialmente legível em disco irrecuperável. Nesses casos, não rode. Ele faz sentido em disco saudável cujo problema é corrupção lógica após queda de energia ou desligamento forçado — não em disco morrendo.</p>
+          <p className="m-0 text-sm"><strong>Por que CHKDSK não é receita padrão:</strong> sem parâmetros ele informa o estado do volume; opções de reparo alteram o sistema de arquivos. A opção <code>/r</code> inclui <code>/f</code> e acrescenta busca por setores defeituosos e recuperação de informações legíveis. Isso não repara eletrônica, cabeças ou células. Havendo erros de entrada/saída ou suspeita física, preserve uma cópia antes de reparos lógicos; não inicie uma varredura extensa só para confirmar um aviso já relevante.</p>
         </aside>
 
         <h2>Como ler o SMART sem se enganar</h2>
-        <p>O SMART é um conjunto de contadores mantidos pelo próprio disco. Vale mais observar a <strong>tendência</strong> dos contadores em duas leituras separadas por alguns dias do que o veredito de "OK" que muitos programas exibem — disco em falha frequentemente ainda reporta status geral aprovado.</p>
+        <p>Registre fabricante, modelo, capacidade, interface, ferramenta e horário. Diferencie valor bruto, valor normalizado e limiar: nem todo número grande representa uma contagem simples de defeitos. A interpretação depende do dispositivo e do fabricante. Um relatório de HD SATA não deve ser aplicado automaticamente a SSD SATA ou NVMe.</p>
+        <p>Uma tendência pode ajudar quando a unidade está estável e os dados já estão protegidos. <strong>Não espere dias por uma segunda leitura se há falha ativa ou arquivos sem cópia.</strong> O estado geral aprovado não certifica todos os dados; a ausência de telemetria, por exemplo em uma ponte USB incompatível, também não significa ausência de problema.</p>
         <table>
           <thead>
             <tr>
@@ -10859,29 +10861,30 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Reallocated Sectors (HD)</td><td>Setores realocados pela reserva interna</td><td>Qualquer valor acima de zero pede backup imediato; valor que cresce indica degradação ativa</td></tr>
-            <tr><td>Current Pending Sector</td><td>Setores instáveis aguardando decisão</td><td>Sinal forte de mídia em falha; não rodar correção antes de copiar</td></tr>
-            <tr><td>Uncorrectable Sector Count</td><td>Leituras que falharam definitivamente</td><td>Dados nessas áreas já podem estar perdidos</td></tr>
-            <tr><td>UltraDMA CRC Error</td><td>Erros no enlace de dados</td><td>Normalmente cabo ou porta, não a mídia: trocar cabo e reavaliar</td></tr>
-            <tr><td>Percentage Used / Media Wearout (SSD)</td><td>Desgaste das células</td><td>Acima de 90% planeje substituição, mesmo sem sintoma</td></tr>
-            <tr><td>Available Spare (SSD)</td><td>Reserva de blocos livre</td><td>Queda abaixo do limiar do fabricante é aviso de fim de vida</td></tr>
+            <tr><td>Realocados / pendentes em HD</td><td>Indicadores de remapeamento ou leitura instável, conforme implementação</td><td>Consulte o modelo e combine evolução com erros observados; não force escrita para tentar zerar o contador</td></tr>
+            <tr><td>Erros não corrigíveis</td><td>Falhas de leitura registradas</td><td>Não identificam sozinhos quais arquivos foram afetados; compare logs e valide a cópia</td></tr>
+            <tr><td>CRC / interface SATA</td><td>Falhas de comunicação no enlace</td><td>Investigue cabo, porta e conexão; registre o histórico, pois o total pode não zerar após corrigir a conexão</td></tr>
+            <tr><td>Desgaste e reserva em SSD</td><td>Estimativas e alertas cujo sentido depende do campo e do modelo</td><td>Não misture porcentagem usada com vida restante nem aplique corte universal de 90%; consulte a ferramenta oficial</td></tr>
           </tbody>
         </table>
 
         <h2>Ordem correta de trabalho</h2>
         <ol>
-          <li><strong>Pare de usar o disco</strong> para tarefas comuns. Cada hora ligada em mídia degradando consome chance de leitura.</li>
-          <li><strong>Copie o essencial primeiro</strong> — documentos, fotos e projetos —, do menor para o maior, para um destino diferente. Nunca copie para o próprio disco suspeito.</li>
-          <li><strong>Se o volume de dados for grande ou a leitura falhar</strong>, o passo certo é imagem bit a bit em uma unidade sadia, e trabalhar sobre a cópia.</li>
-          <li><strong>Só depois</strong> avalie a mídia: leitura de SMART, teste de superfície somente leitura, teste estendido do fabricante.</li>
-          <li><strong>Decida a substituição</strong> com o dado em mãos. Disco com setores pendentes ou realocados crescendo não volta a ser confiável — mesmo que o sistema pareça normal.</li>
+          <li><strong>Reduza o uso:</strong> não instale ferramentas no disco suspeito, não formate e não execute correções automáticas antes de decidir a preservação.</li>
+          <li><strong>Confira a cópia existente:</strong> veja quais dados faltam e se o backup pode ser aberto sem acessar novamente o original.</li>
+          <li><strong>Escolha a estratégia:</strong> cópia seletiva pode servir em unidade estável; imagem com registro de progresso é uma técnica para cenários apropriados, não uma obrigação de tentativa doméstica.</li>
+          <li><strong>Valide o destino:</strong> confirme capacidade, identificação e ausência de dados que poderiam ser sobrescritos. Guarde a chave de criptografia quando necessária.</li>
+          <li><strong>Trabalhe sobre a cópia:</strong> faça reparos lógicos nela quando cabíveis e mantenha o original preservado.</li>
+          <li><strong>Teste somente se houver utilidade:</strong> após proteger os dados, um diagnóstico do fabricante pode apoiar substituição ou garantia; teste longo não é etapa obrigatória antes de retirar uma unidade instável.</li>
         </ol>
 
         <h2>Quando o CHKDSK cabe</h2>
-        <p>Cabe quando o disco está saudável no SMART, sem ruído, sem desconexões, e o sintoma é claramente lógico: pastas com nomes truncados após queda de energia, volume marcado como sujo, erro de sistema de arquivos em unidade secundária sem dados críticos. Mesmo aí, faça backup antes. Se qualquer sinal físico estiver presente, ele fica de fora.</p>
+        <p>Pode ser pertinente para inconsistências do sistema de arquivos, após preservar dados e avaliar se o armazenamento está estável. Um desligamento inesperado é contexto, não prova de que a falha seja apenas lógica. Volume RAW ou pasta inacessível também não autoriza uma receita universal. Escolha a operação pelo problema identificado e pelo efeito sobre os dados, não apenas pelo status geral do SMART.</p>
+        <h2>Imagem, clonagem e recuperação não são a mesma coisa</h2>
+        <p>Uma clonagem comum pode insistir em áreas ruins e não oferecer controle suficiente de retomada. Ferramentas de resgate, como GNU ddrescue, usam registro de progresso para priorizar partes legíveis e permitir retomada. Mesmo assim, um erro ao escolher o destino pode destruir outra unidade. Este guia não oferece uma linha pronta de comando: o inventário dos discos e o valor dos dados vêm antes da execução.</p>
 
         <h2>Ruído mecânico é caso à parte</h2>
-        <p>Clique repetitivo, estalo cadenciado ou arranhado indicam problema mecânico. Nesses casos, ligar o disco de novo para "tentar mais uma vez" é o comportamento mais caro possível. O detalhamento está em <Link to="/problemas/hd-fazendo-barulho" className="text-accent">HD fazendo barulho</Link> e o procedimento seguro em <Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">como recuperar dados de HD com defeito</Link>.</p>
+        <p>Um som isolado não identifica a peça defeituosa. Porém, ruído novo intenso junto com perda de detecção ou leitura é motivo para parar, sobretudo sem backup. Não abra o HD, não use congelamento nem repita ciclos de energia por tentativa. Compare os sinais descritos em <Link to="/problemas/hd-fazendo-barulho" className="text-accent">HD fazendo barulho</Link> e os limites de <Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">recuperação de HD com defeito</Link>.</p>
 
         <h2>Depois da troca</h2>
         <p>Substituído o disco, o passo que evita a repetição do episódio é a rotina de cópia — descrita em <Link to="/blog/backup-como-proteger-seus-arquivos" className="text-accent">backup: como proteger seus arquivos</Link>. Sobre quando a troca compensa em relação ao equipamento, veja <Link to="/blog/quando-trocar-hd-por-ssd" className="text-accent">quando trocar o HD por SSD</Link>.</p>
@@ -10894,6 +10897,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame antes de rodar qualquer utilitário se os arquivos não existirem em outro lugar. Serviço correspondente em <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>; avaliação do conjunto em <Link to="/diagnostico-tecnico" className="text-accent">diagnóstico técnico</Link>.</p>
+        <EditorialReferences slug="disco-com-setores-defeituosos-smart-o-que-fazer" />
       </>
     ),
   },
@@ -12317,10 +12321,10 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
     category: "Procedimentos Técnicos",
     content: (
       <>
-        <p className="lead">A perda de arquivo na troca de computador raramente acontece na cópia. Acontece antes, no inventário incompleto, e depois, quando o equipamento antigo é formatado ou vendido sem que ninguém tenha conferido o que realmente foi para o novo.</p>
+        <p className="lead">Trocar de computador exige mais que copiar Documentos. Arquivos fora das pastas habituais, dados de aplicativos e itens apenas online podem ficar para trás. Nenhum método promete perda zero: o objetivo é manter uma origem recuperável e demonstrar que o trabalho funciona no destino antes de apagar qualquer coisa.</p>
 
         <h2>Resposta curta</h2>
-        <p>Liste o que precisa ir, copie por um caminho só, confira arquivo por pasta comparando quantidade e tamanho, use o computador novo por alguns dias com o antigo ainda intacto e só então apague a máquina anterior. Migração não termina na cópia: termina na conferência.</p>
+        <p>Faça um inventário, prepare uma cópia independente e transfira por etapas registradas. Use copiar, não recortar. Confira o conteúdo no novo computador, teste os programas com seus dados e configure um backup recuperável. Só libere o antigo quando os critérios estiverem cumpridos; esperar um número fixo de dias não substitui a validação.</p>
 
         <h2>O inventário que quase sempre falta</h2>
         <ul>
@@ -12331,7 +12335,8 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
           <li>Licenças, chaves de ativação e instaladores que não estão mais disponíveis para download.</li>
           <li>Fotos e vídeos em cartões, celulares e discos externos que orbitam o mesmo computador.</li>
         </ul>
-        <p>Escreva essa lista antes de começar. Ela é o critério de conferência no fim — sem ela, "acho que veio tudo" é a única resposta possível.</p>
+        <p>Para cada item, registre origem, destino, responsável e teste de abertura. Inclua outros usuários do computador apenas com autorização. Separe dados pessoais dos corporativos: conta pessoal de nuvem, pendrive e compartilhamento de rede podem não ser destinos autorizados pela organização.</p>
+        <p>Confirme que consegue acessar as contas e os meios de recuperação sem depender exclusivamente da máquina antiga. Para discos criptografados, localize a chave de recuperação antes de remover a unidade ou redefinir o Windows. Não desative proteções para facilitar a cópia e não registre senhas, chaves ou códigos de recuperação na planilha de inventário.</p>
 
         <h2>Métodos e quando cada um serve</h2>
         <table>
@@ -12341,36 +12346,64 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
           <tbody>
             <tr><td>Disco externo ou pendrive</td><td>Volume moderado e sem rede confiável entre as máquinas</td><td>Depende de espaço livre e de mídia em bom estado</td></tr>
             <tr><td>Rede local (pasta compartilhada)</td><td>Os dois computadores ficam no mesmo local e ligados</td><td>Velocidade cai muito em Wi-Fi fraco</td></tr>
-            <tr><td>Nuvem</td><td>Poucos gigabytes e necessidade de acesso imediato no novo equipamento</td><td>Upload longo e limite de espaço do plano</td></tr>
-            <tr><td>Ligar o disco antigo direto no computador novo</td><td>O equipamento antigo não liga mais, mas o disco está íntegro</td><td>Exige abrir a máquina ou usar gaveta compatível</td></tr>
+            <tr><td>Nuvem</td><td>Conta autorizada, capacidade suficiente e conexão adequada ao volume</td><td>Exige confirmar envio, conta correta e disponibilidade local quando necessária</td></tr>
+            <tr><td>Acessar o disco antigo por adaptador</td><td>Computador não inicia, mas a unidade foi avaliada como estável</td><td>Compatibilidade física, criptografia e falha da mídia podem impedir ou tornar arriscado o acesso</td></tr>
           </tbody>
         </table>
-        <p>Escolher um caminho e mantê-lo evita o pior cenário da migração: metade dos arquivos em um pendrive, metade na nuvem e nenhuma lista do que está onde. Se o disco antigo apresentar lentidão extrema ou ruído durante a cópia, o assunto passa a ser <Link to="/blog/disco-com-setores-defeituosos-smart-o-que-fazer" className="text-accent">disco com setores defeituosos</Link>.</p>
+        <p>É possível combinar métodos, desde que cada lote tenha destino e resultado registrados. Não formate uma unidade que contém a única cópia só porque o Windows ofereceu essa opção. Em rede local, use acesso restrito e remova o compartilhamento temporário depois; não exponha a pasta à internet nem desligue o firewall como atalho.</p>
+
+        <h2>OneDrive: aparecer na pasta não significa estar baixado</h2>
+        <p>Confirme que os arquivos foram enviados e aparecem na conta correta pela Web antes de depender da nuvem. No novo computador, entre nessa mesma conta. Uma listagem com nomes não comprova disponibilidade offline: itens somente online precisam ser baixados para abrir sem conexão.</p>
+        <p>Para o conjunto que precisa funcionar offline, selecione <strong>Sempre manter neste dispositivo</strong>, aguarde a conclusão sem erros e teste a abertura sem rede. Verifique antes o espaço livre. Não exclua itens sincronizados na máquina antiga para “limpar só aquele PC”: a exclusão pode se propagar à nuvem e aos outros dispositivos. Faça uma cópia independente antes de qualquer limpeza.</p>
+
+        <h2>Aplicativos, e-mail e licenças têm migração própria</h2>
+        <p>Copiar a pasta de um programa não equivale a instalá-lo. Reinstale por fonte oficial, confirme compatibilidade e verifique as regras de ativação do fornecedor. O Backup do Windows pode restaurar preferências e atalhos de aplicativos, mas isso não garante que todo programa esteja instalado nem que todos os seus dados tenham sido transferidos.</p>
+        <p>Para sistemas de gestão, exporte ou faça backup pelo procedimento do fabricante e teste a restauração antes da mudança definitiva. Feche os aplicativos para copiar arquivos que possam estar em uso; bancos de dados ativos precisam de um procedimento próprio, não de uma cópia improvisada de pasta. Verifique correio local, anexos, modelos, certificados e arquivos de trabalho recentes. Importe favoritos e senhas somente pelo mecanismo confiável do navegador ou gerenciador; uma exportação de senhas pode ficar legível e exige proteção e remoção segura após o uso.</p>
 
         <h2>Conferência antes do descarte</h2>
-        <p>Compare, pasta a pasta, a quantidade de itens e o tamanho total entre origem e destino. Abra alguns arquivos grandes e alguns antigos — corrupção silenciosa costuma aparecer justamente neles. Só depois disso o computador antigo pode ser formatado, doado ou vendido. Manter a máquina antiga intacta por uma ou duas semanas custa nada e resolve o esquecimento tardio.</p>
+        <p>Quantidade e tamanho ajudam a encontrar omissões, mas não provam igualdade do conteúdo. Registre erros e itens ignorados; não os trate como transferência concluída. Abra documentos críticos no programa de destino, confira fotos e vídeos e execute uma tarefa real de trabalho. Uma amostra bem-sucedida não certifica todos os arquivos.</p>
+        <p>Em uma origem saudável, arquivos críticos já salvos e fechados podem ser comparados por SHA-256. No PowerShell, troque os caminhos abaixo pelos de um mesmo arquivo na origem e na cópia. O comando lê o arquivo; não faz reparo nem transferência.</p>
+        <pre><code>{'Get-FileHash -LiteralPath "C:\\Dados\\contrato.pdf" -Algorithm SHA256\nGet-FileHash -LiteralPath "E:\\Migracao\\contrato.pdf" -Algorithm SHA256'}</code></pre>
+        <p>Compare os valores Hash. Se diferirem, investigue versão, caminho, alteração durante a cópia ou erro de transferência antes de aceitar o lote. Hash igual confirma a comparação daquele conteúdo, não que o arquivo já estava íntegro na origem nem que o inventário está completo. Não faça leituras adicionais de verificação em disco com sinais de falha: a prioridade passa a ser preservar dados.</p>
+        <ul>
+          <li>Todo item do inventário tem destino identificado e pendências resolvidas.</li>
+          <li>Arquivos críticos abrem, programas funcionam com os dados e contas são acessíveis.</li>
+          <li>Há uma cópia independente recuperável, além do computador novo.</li>
+          <li>O responsável pelos dados aprovou a conferência antes de autorizar apagar o antigo.</li>
+        </ul>
 
         <h2>A cópia da migração não é o backup</h2>
         <p>Terminada a transferência, o computador novo fica com uma cópia única dos dados — exatamente a situação que a rotina de backup existe para evitar. O passo seguinte é configurar versões locais, descrito em <Link to="/blog/historico-de-arquivos-windows-como-configurar" className="text-accent">Histórico de Arquivos do Windows</Link>, e verificar o resultado conforme <Link to="/blog/como-testar-restauracao-de-backup" className="text-accent">como testar se o backup realmente funciona</Link>. A escolha do destino está em <Link to="/decisoes/nuvem-ou-hd-externo" className="text-accent">nuvem ou HD externo</Link>.</p>
 
         <h2>Antes de repassar o equipamento antigo</h2>
-        <p>Apagar arquivos e esvaziar a lixeira não remove o conteúdo do disco. Para doação ou venda, o procedimento correto é a limpeza completa da unidade, e não a exclusão manual das pastas. Para máquinas que serão reaproveitadas na casa ou no escritório, o caminho de reinstalação preservando dados está em <Link to="/blog/como-formatar-pc-sem-perder-arquivos" className="text-accent">como formatar o PC sem perder arquivos</Link>.</p>
+        <p>Excluir pastas e esvaziar a lixeira não é sanitização. Depois de validar a migração e o backup, o Windows oferece Remover tudo com limpeza de dados para repasse doméstico. A Microsoft ressalva que essa função não atende a padrões governamentais e industriais de eliminação. Dados empresariais, sensíveis ou sujeitos a política específica exigem procedimento de sanitização apropriado à mídia e à organização; não prometa irrecuperabilidade com uma redefinição comum.</p>
+        <p>Desconecte os discos de backup antes de iniciar qualquer apagamento e confirme a unidade selecionada. Reinstalar preservando arquivos não prepara uma máquina para outra pessoa. O contexto e os limites estão em <Link to="/blog/como-formatar-pc-sem-perder-arquivos" className="text-accent">reinstalação sem depender de uma única cópia</Link>.</p>
 
         <h2>O que NÃO fazer</h2>
         <ul>
           <li>Formatar o computador antigo antes de conferir tudo o que foi copiado.</li>
-          <li>Confiar em "copiar e colar" sem conferir quantidade e tamanho no destino.</li>
+          <li>Tratar quantidade e tamanho iguais como prova completa de integridade.</li>
           <li>Usar pendrive antigo e sem espaço como mídia única de transferência.</li>
           <li>Esquecer perfis de e-mail, favoritos e licenças por focar só em documentos.</li>
-          <li>Interromper a cópia na metade e recomeçar por outro caminho.</li>
+          <li>Ignorar arquivos não baixados, erros de cópia ou bancos de dados ainda em uso.</li>
           <li>Vender ou doar o equipamento sem limpeza completa da unidade.</li>
         </ul>
 
         <h2>Quando parar</h2>
-        <p>Pare se a cópia acusar erro de leitura repetido, se o disco de origem emitir ruído incomum ou se o sistema pedir formatação da mídia. Insistir em copiar de um disco com falha reduz a chance de recuperação posterior.</p>
+        <p>Interrompa as tentativas diante de erros de leitura repetidos, desaparecimento da unidade, ruído preocupante ou pedido de formatação de mídia com dados necessários. Não rode reparos, benchmarks ou sucessivas tentativas de cópia sobre a única origem. A decisão depende dos sintomas e do valor dos dados, conforme o guia de <Link to="/blog/disco-com-setores-defeituosos-smart-o-que-fazer" className="text-accent">SMART e preservação de dados</Link>. Pare também se faltar autorização, acesso legítimo à criptografia ou procedimento para o sistema empresarial.</p>
 
         <h2>Valide o trabalho real antes de entregar a máquina anterior</h2>
         <p>Monte uma lista curta de tarefas essenciais: abrir documentos de trabalho, localizar conversas arquivadas, acessar o sistema da empresa, usar certificados e recuperar configurações autorizadas. Algumas aplicações guardam dados fora da pasta Documentos ou dependem de autenticação, licença e exportação própria. Copiar a pasta de instalação não significa migrar a aplicação. Confirme cada tarefa no destino com a conta correta e preserve uma cópia independente enquanto a validação estiver incompleta. Só apague a origem depois de autorização do responsável pelos dados e confirmação de que não há obrigação de retenção.</p>
+
+        <h2>Fontes primárias consultadas</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/move-your-files-to-a-new-windows-pc-using-an-external-storage-device" target="_blank" rel="noopener noreferrer">Microsoft: transferência por armazenamento externo</a>.</li>
+          <li><a href="https://support.microsoft.com/pt-br/onedrive/windows/move-files-to-a-new-windows-pc-using-onedrive" target="_blank" rel="noopener noreferrer">Microsoft: migração usando OneDrive</a>.</li>
+          <li><a href="https://support.microsoft.com/pt-br/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows" target="_blank" rel="noopener noreferrer">Microsoft: Arquivos Sob Demanda e exclusão sincronizada</a>.</li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup" target="_blank" rel="noopener noreferrer">Microsoft: escopo do Backup do Windows</a>.</li>
+          <li><a href="https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-7.5" target="_blank" rel="noopener noreferrer">Microsoft Learn: Get-FileHash</a>.</li>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/reset-your-pc" target="_blank" rel="noopener noreferrer">Microsoft: redefinição e limites da limpeza de dados</a>.</li>
+        </ul>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando o computador antigo não ligar mais, quando houver erro de leitura em arquivos importantes ou quando a migração envolver sistemas de trabalho, e-mails locais e vários equipamentos. A tentativa em disco com falha está descrita em <Link to="/blog/como-recuperar-dados-hd-com-defeito" className="text-accent">recuperação de dados em HD com defeito</Link> e o serviço em <Link to="/servicos/recuperacao-de-dados" className="text-accent">recuperação de dados</Link>. Para ambiente com equipe, o desdobramento é <Link to="/servicos/backup-para-empresas" className="text-accent">backup para empresas</Link>.</p>
@@ -12686,7 +12719,7 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         <p className="lead">Uma rede que não aparece na lista é um problema de visibilidade do sinal, não de velocidade. Antes de reiniciar tudo ou comprar equipamento novo, vale responder a uma pergunta: sumiu <strong>só a sua rede</strong> ou sumiram <strong>todas</strong>?</p>
 
         <h2>Resposta curta</h2>
-        <p>Se nenhuma rede aparece, o problema está no dispositivo — adaptador desligado, modo avião ativo ou driver com falha. Se as redes dos vizinhos aparecem e a sua não, o problema está no roteador, na banda em que ele transmite ou no fato de o nome da rede estar oculto.</p>
+        <p>SSID é o nome da rede. Se ele não aparece, investigue a detecção antes de testar senha, DNS ou velocidade. Compare dois aparelhos no mesmo local, perto do ponto de acesso, no mesmo horário. Se só um não vê a rede, investigue a compatibilidade entre aparelho e ponto de acesso. Se nenhum vê, confirme alimentação, rádio e configuração do ponto de acesso, sem presumir que o equipamento esteja queimado.</p>
 
         <h2>Dois cenários, dois caminhos</h2>
         <table>
@@ -12694,33 +12727,33 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
             <tr><th>Situação</th><th>Onde investigar</th><th>Primeiro teste</th></tr>
           </thead>
           <tbody>
-            <tr><td>Nenhuma rede na lista</td><td>Dispositivo</td><td>Verificar o botão ou atalho de Wi-Fi e o modo avião</td></tr>
-            <tr><td>Outras redes sim, a sua não</td><td>Roteador</td><td>Verificar se outro dispositivo enxerga a rede</td></tr>
-            <tr><td>Aparece e some alternadamente</td><td>Alcance ou interferência</td><td>Aproximar-se do roteador e observar</td></tr>
-            <tr><td>Some só no computador novo</td><td>Banda ou canal</td><td>Verificar se a rede é de 5 GHz</td></tr>
+            <tr><td>Só um aparelho não lista nenhuma rede</td><td>Rádio, adaptador ou driver</td><td>Verificar Wi-Fi e modo avião onde outro aparelho lista redes</td></tr>
+            <tr><td>Só um aparelho não lista a rede desejada</td><td>Compatibilidade ou sinal recebido</td><td>Comparar modelos, bandas e canal no mesmo local</td></tr>
+            <tr><td>Nenhum aparelho próximo lista a rede desejada</td><td>Ponto de acesso ou nome oculto</td><td>Confirmar SSID, alimentação e rádio com o administrador</td></tr>
+            <tr><td>Rede aparece perto, mas some no cômodo</td><td>Cobertura como hipótese inicial</td><td>Repetir o teste em dois locais sem mudar configurações</td></tr>
           </tbody>
         </table>
 
         <h2>Quando nenhuma rede aparece</h2>
         <p>Comece pelo mais simples: muitos notebooks têm um atalho de teclado que desliga o rádio Wi-Fi, e o modo avião faz o mesmo pelo sistema. Em seguida, confirme se o adaptador está habilitado nas configurações de rede. Se ele nem aparece na lista de adaptadores, o caminho passa a ser driver ou hardware.</p>
-        <p>Um teste rápido separa configuração de defeito: conecte um adaptador Wi-Fi USB. Se as redes surgem com ele, o rádio interno é o suspeito. Se nada aparece nem assim, o problema está no sistema. Quando existe cabo disponível, vale validar a conexão pelo caminho descrito em <Link to="/blog/computador-nao-conecta-na-internet-por-cabo" className="text-accent">computador que não conecta por cabo</Link>, garantindo que a internet em si está funcionando.</p>
+        <p>No Windows, abra o Gerenciador de Dispositivos e confira o nome e o estado do adaptador sem fio. Se houver erro, anote o código e consulte Windows Update ou o fabricante do computador para o modelo exato. Se não estiver listado, o Windows não o detectou: isso não prova defeito físico. Se já tiver um adaptador USB compatível, compare no mesmo local; ele funcionar indica uma diferença entre os dois caminhos, mas não distingue sozinho hardware, driver e banda. O <Link to="/blog/computador-nao-conecta-na-internet-por-cabo" className="text-accent">teste por cabo</Link> ajuda a avaliar a conexão cabeada, não a emissão do SSID.</p>
 
         <h2>Quando só a sua rede sumiu</h2>
         <p>Verifique nesta ordem:</p>
         <ol>
-          <li><strong>Outro dispositivo enxerga a rede?</strong> Se o celular vê e o computador não, o roteador está transmitindo — a limitação é do dispositivo.</li>
-          <li><strong>A rede é de 5 GHz?</strong> Adaptadores antigos operam apenas em 2,4 GHz e simplesmente não listam redes de 5 GHz. Não é defeito: é incompatibilidade de banda.</li>
-          <li><strong>O nome da rede está oculto?</strong> Redes com difusão de nome desativada não aparecem na lista e precisam ser adicionadas manualmente, informando nome e senha.</li>
-          <li><strong>O roteador está ligado e com as luzes normais?</strong> Queda de energia às vezes deixa o equipamento em estado inconsistente.</li>
-          <li><strong>Houve mudança recente de canal?</strong> Alguns canais da faixa de 5 GHz exigem verificação de radar e ficam indisponíveis por alguns minutos após ligar.</li>
+          <li><strong>O outro aparelho vê o nome agora?</strong> Confira pela lista atual, não pelo histórico de redes salvas. Se ele vê o SSID, há sinal detectável para aquele aparelho, não necessariamente para todos os modelos.</li>
+          <li><strong>Qual é a banda?</strong> Um cliente só de 2,4 GHz não detecta uma rede exclusivamente de 5 GHz. Para 6 GHz, confirme suporte no ponto de acesso e no cliente, além de sistema, driver e disponibilidade regional. Wi-Fi 6 no nome comercial não comprova suporte a 6 GHz.</li>
+          <li><strong>O nome está oculto de propósito?</strong> Confirme com o administrador o nome exato e o tipo de segurança antes de adicionar manualmente. Não tente adivinhar dados nem desative a criptografia.</li>
+          <li><strong>O rádio da banda está habilitado?</strong> Confira o estado do ponto de acesso com seu administrador. Em redes mesh ou com o mesmo nome em várias bandas, ver um nome único não prova que todos os rádios estejam ativos.</li>
+          <li><strong>O canal mudou?</strong> Em determinados canais de 5 GHz, o DFS pode atrasar a transmissão ou provocar mudança de canal ao detectar radar. Anote canal, região configurada e horário; não copie uma lista estrangeira de canais nem altere o país para contornar limites.</li>
         </ol>
         <p>A configuração de nome, senha, banda e canal está detalhada em <Link to="/blog/como-configurar-roteador-wifi-iniciantes" className="text-accent">como configurar o roteador Wi-Fi</Link>.</p>
 
         <h2>Alcance não é o mesmo que ausência</h2>
-        <p>Rede que aparece fraca, some e volta é um problema de cobertura, não de visibilidade. Nesse caso, o assunto é posicionamento, obstáculos e eventual ampliação, tratado em <Link to="/blog/como-configurar-repetidor-wifi" className="text-accent">configuração de repetidor</Link>. Rede visível que conecta mas navega mal é outro problema ainda: a separação entre provedor e equipamento está em <Link to="/blog/internet-lenta-provedor-ou-roteador" className="text-accent">internet lenta: provedor ou roteador</Link>.</p>
+        <p>Se o nome aparece perto do roteador, mas some sempre no mesmo cômodo, investigue obstáculos e posicionamento antes de considerar um <Link to="/blog/como-configurar-repetidor-wifi" className="text-accent">repetidor</Link>. Se some até perto do equipamento em vários aparelhos, anote horários e verifique reinicializações ou mudanças de canal. Se o nome aparece e o aparelho conecta, mas navega mal, siga o diagnóstico de <Link to="/blog/internet-lenta-provedor-ou-roteador" className="text-accent">internet lenta: provedor ou roteador</Link>.</p>
 
-        <h2>Rede esquecida e perfil corrompido</h2>
-        <p>Quando a rede aparece para outros dispositivos e o computador insiste em ignorá-la, remover o perfil salvo e conectar de novo costuma resolver. O perfil guarda banda, segurança e senha; se qualquer um desses parâmetros mudou no roteador, o dispositivo pode se comportar de forma estranha até que o registro antigo seja apagado.</p>
+        <h2>Quando esquecer a rede faz sentido</h2>
+        <p>Esquecer a rede é um teste para um nome que aparece, mas deixou de autenticar após mudança de senha ou configuração. Não faz o rádio voltar a detectar uma banda incompatível. Antes de remover o perfil, confirme que pode configurá-lo de novo; em rede de trabalho, consulte o administrador.</p>
 
         <h2>O que NÃO fazer</h2>
         <ul>
@@ -12733,10 +12766,19 @@ bcdboot C:\\Windows /s S: /f UEFI`}</code></pre>
         </ul>
 
         <h2>Quando parar</h2>
-        <p>Pare antes de alterar configurações de provedor, de mexer em equipamento fornecido pela operadora em regime de comodato ou de trocar credenciais de conexão sem tê-las anotadas. Também pare se o roteador estiver quente demais, com luzes apagadas ou reiniciando sozinho: isso é falha de equipamento.</p>
+        <p>Pare antes de mudar equipamento gerenciado, credenciais ou configurações sem autorização e sem possibilidade de voltar. Se houver cheiro de queimado ou aquecimento anormal, não continue testando. Luzes apagadas ou reinícios recorrentes justificam verificar alimentação e equipamento com o responsável; não fecham o diagnóstico por si só.</p>
 
-        <h2>Teste com um segundo dispositivo sem reconfigurar a rede</h2>
-        <p>Em um local onde outro aparelho normalmente enxerga o mesmo Wi-Fi, compare as listas no mesmo ponto físico. Se o segundo encontra o nome e o primeiro não, registre quais bandas e modos são suportados pelo adaptador; se nenhum encontra, confira o equipamento que anuncia a rede. Em ambiente administrado por empresa ou provedor, não restaure o roteador para testar uma hipótese: isso pode apagar configuração e interromper outros usuários. Uma rede com nome oculto exige parâmetros conhecidos e autorização, não adivinhação de credenciais. Faça uma mudança por vez e anote o resultado.</p>
+        <p>Em ambiente administrado por empresa ou provedor, não restaure o roteador para testar uma hipótese: isso pode apagar configuração e interromper outros usuários.</p>
+
+        <h2>O que anotar antes de pedir ajuda</h2>
+        <p>Registre modelo dos aparelhos, versão do sistema, resultado perto e longe, banda ou canal confirmados e horário do teste. Não envie senha nem capturas com dados de redes de terceiros. Esse registro permite repetir o teste antes de comprar um adaptador ou trocar o roteador.</p>
+
+        <h2>Fontes primárias consultadas</h2>
+        <ul>
+          <li><a href="https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows" target="_blank" rel="noopener noreferrer">Microsoft Support — Diagnóstico de Wi-Fi no Windows</a>.</li>
+          <li><a href="https://www.intel.com/content/www/us/en/support/articles/000059260/wireless.html" target="_blank" rel="noopener noreferrer">Intel Support — Redes ausentes na lista de Wi-Fi</a>.</li>
+          <li><a href="https://www.intel.com/content/www/us/en/support/articles/000059385/wireless/intel-wi-fi-6e-products.html" target="_blank" rel="noopener noreferrer">Intel Support — Requisitos para Wi-Fi em 6 GHz</a>.</li>
+        </ul>
 
         <h2>Quando chamar um técnico</h2>
         <p>Chame quando a rede sumir para todos os dispositivos, quando houver necessidade de reconfigurar o equipamento do provedor ou quando o ambiente exigir cobertura planejada em mais de um ponto. O serviço correspondente é <Link to="/servicos/redes-e-wifi" className="text-accent">redes e Wi-Fi</Link>; para ambiente com equipe e vários equipamentos, o desdobramento é <Link to="/servicos/suporte-tecnico-empresarial" className="text-accent">suporte técnico empresarial</Link>.</p>
