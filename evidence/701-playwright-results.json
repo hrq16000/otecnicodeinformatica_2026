@@ -1,0 +1,444 @@
+{
+  "config": {
+    "configFile": "/__w/otecnicodeinformatica_2026/otecnicodeinformatica_2026/playwright.ci.config.ts",
+    "rootDir": "/__w/otecnicodeinformatica_2026/otecnicodeinformatica_2026/e2e",
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/hrq16000/otecnicodeinformatica_2026/commit/b51b49e3d22bbb0d98a3f6b0c0509616a580f118",
+        "commitHash": "b51b49e3d22bbb0d98a3f6b0c0509616a580f118",
+        "buildHref": "https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47860216985"
+      },
+      "gitCommit": {
+        "shortHash": "0e66b4c",
+        "hash": "0e66b4c636dd78b43580de6bab654914ddab16fe",
+        "subject": "fix(blog): resolve o hub na rota antes do SSR",
+        "body": "fix(blog): resolve o hub na rota antes do SSR\n\nR23-F1: reconcilia a #701 com main d9c6869. A spec focal comprovou 8/9: /blog emitia canonical e robots depois de </head> na fronteira React.lazy fria. A rota nativa preserva PageSEO e JsonLdSsrSink, sem duplicar metadados nem alterar política, layout, testes ou limites. Playwright focal no SSR dev real: 9/9, sem retries; preview Wrangler indisponível no ambiente local (uv_interface_addresses). Gates GitHub devem validar este novo SHA.",
+        "author": {
+          "name": "Henrique Rodrigues",
+          "email": "hrq16000@gmail.com",
+          "time": 1796658878000
+        },
+        "committer": {
+          "name": "Henrique Rodrigues",
+          "email": "hrq16000@gmail.com",
+          "time": 1796658878000
+        },
+        "branch": "HEAD"
+      },
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "playwright-report/chromium-r23-editorial/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report/chromium-r23-editorial/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/__w/otecnicodeinformatica_2026/otecnicodeinformatica_2026/test-results/chromium-r23-editorial",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/hrq16000/otecnicodeinformatica_2026/commit/b51b49e3d22bbb0d98a3f6b0c0509616a580f118",
+            "commitHash": "b51b49e3d22bbb0d98a3f6b0c0509616a580f118",
+            "buildHref": "https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47860216985"
+          },
+          "gitCommit": {
+            "shortHash": "0e66b4c",
+            "hash": "0e66b4c636dd78b43580de6bab654914ddab16fe",
+            "subject": "fix(blog): resolve o hub na rota antes do SSR",
+            "body": "fix(blog): resolve o hub na rota antes do SSR\n\nR23-F1: reconcilia a #701 com main d9c6869. A spec focal comprovou 8/9: /blog emitia canonical e robots depois de </head> na fronteira React.lazy fria. A rota nativa preserva PageSEO e JsonLdSsrSink, sem duplicar metadados nem alterar política, layout, testes ou limites. Playwright focal no SSR dev real: 9/9, sem retries; preview Wrangler indisponível no ambiente local (uv_interface_addresses). Gates GitHub devem validar este novo SHA.",
+            "author": {
+              "name": "Henrique Rodrigues",
+              "email": "hrq16000@gmail.com",
+              "time": 1796658878000
+            },
+            "committer": {
+              "name": "Henrique Rodrigues",
+              "email": "hrq16000@gmail.com",
+              "time": 1796658878000
+            },
+            "branch": "HEAD"
+          },
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/__w/otecnicodeinformatica_2026/otecnicodeinformatica_2026/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "blog-editorial-governance.spec.ts",
+      "file": "blog-editorial-governance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Contrato editorial: aprovados entram, rascunhos permanecem fora",
+          "file": "blog-editorial-governance.spec.ts",
+          "line": 75,
+          "column": 6,
+          "specs": [
+            {
+              "title": "hub /blog: HTML servido indexável com canônica própria",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 376,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:10.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-5c8e59bdd3178c7e3c37",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 78,
+              "column": 3
+            },
+            {
+              "title": "HTML servido /blog/erro-no-bootable-device-como-resolver: aprovado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 397,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:10.617Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-9ca14fa61594aef5a56b",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 86,
+              "column": 7
+            },
+            {
+              "title": "HTML servido /blog/como-remover-virus-windows-iniciantes: aprovado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 98,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:11.042Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-1650cff300ca8f8526cb",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 86,
+              "column": 7
+            },
+            {
+              "title": "HTML servido /blog/teclado-de-notebook-nao-funciona-o-que-verificar: aprovado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 82,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:11.066Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-24f450818e4ab2522722",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 86,
+              "column": 7
+            },
+            {
+              "title": "HTML servido /blog/computador-nao-conecta-na-internet-por-cabo: aprovado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 69,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:11.162Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-61c021e515360734b042",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 86,
+              "column": 7
+            },
+            {
+              "title": "HTML servido /blog/arquivo-corrompido-nao-abre-o-que-fazer: aprovado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 78,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:11.171Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-8fc2824969890da622e5",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 86,
+              "column": 7
+            },
+            {
+              "title": "HTML servido /blog/como-bloquear-numero-celular: não aprovado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 75,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:11.246Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-5d92e2852d8945ac1830",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 86,
+              "column": 7
+            },
+            {
+              "title": "HTML servido /blog/como-fazer-print-tela-celular: não aprovado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 63,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:11.275Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-08e4d4bb282837d7622a",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 86,
+              "column": 7
+            },
+            {
+              "title": "sitemaps publicam a amostra aprovada e excluem os rascunhos",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T15:58:11.347Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ea51d3df796aa55ca2b7-51210dab29730aba5f4e",
+              "file": "blog-editorial-governance.spec.ts",
+              "line": 94,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T15:58:09.772Z",
+    "duration": 1624.8229999999999,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

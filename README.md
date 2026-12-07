@@ -28,6 +28,13 @@ Base de inspeção `d9c6869eaf1c2031ab13c922ad68a1058983ee01` (07/12/2026). Some
 | `fix/oti-seo-eeat-sitemap-20261202` | `0397412317361a2b7b2ca151826787b612061bcf` | #489: substituição documentada F1 R12 e F2 R12; CTA/telemetria preservados. |
 | `editorial/guias-dinamicos-bateria-32` | `59f66644c04b0d85ae31e66448e6f1851d932110` | #33/#32: migration original e nova diferem somente por 3 comentários; implementação recuperada; ambiente não validado. |
 | `fix/editorial-intent-resolver-20261029` | `b96216444ed5d07028139e45d5c86e96c9009c82` | #398: retenção histórica integral; HOLD até recuperar e validar deltas SMART, migração e Wi-Fi, não presumir substituição completa. |
-| `editorial/retomada-arquivo-corrompido-20261114` | `48e7b1742d0364533c6cdd69b8a62fdd58966672` | #429: conteúdo recuperado, HOLD até merge confirmado da #701. |
+| `editorial/retomada-arquivo-corrompido-20261114` | `48e7b1742d0364533c6cdd69b8a62fdd58966672` | #429: conteúdo recuperado, Merge #701 confirmado em c5bc96c5; conteúdo e spec substituídos, histórico preservado. |
 
-Provas: #699 integrada, #701 prova SSR 47860216985 (não integrada nesta inspeção), #509 encerramento F1 R12, #32 comentário R23/7487665629. Nenhum HEAD foi presumido integrado por fechamento de PR. Exclusões exigem revalidar ref e ausência de dependência; HOLD não é autorização de descarte.
+Provas: #699 integrada, #701 prova SSR 47860216985, integrada em c5bc96c57509b16634846f5e6cca9dfb0b06f0dc, #509 encerramento F1 R12, #32 comentário R23/7487665629. Nenhum HEAD foi presumido integrado por fechamento de PR. Exclusões exigem revalidar ref e ausência de dependência; HOLD não é autorização de descarte.
+
+## Pós-merge #701 (F1)
+
+- Main `c5bc96c57509b16634846f5e6cca9dfb0b06f0dc` contém o HEAD `0e66b4c636dd78b43580de6bab654914ddab16fe` como ancestral (prova por merge-base).
+- `editorial/r22-governanca-ssr` HEAD `0e66b4c636dd78b43580de6bab654914ddab16fe` integrado.
+- `proof/r23-editorial-ssr` HEAD `b51b49e3d22bbb0d98a3f6b0c0509616a580f118` preservado como parent histórico, incluindo os commits dos dois testes anteriores. Não integrar o workflow de prova.
+- Run [47860216985](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47860216985), SUCCESS, artefato [16078232726](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/47860216985/artifacts/16078232726). O JSON original do runner está em `evidence/701-playwright-results.json`; SHA-256 `55bb26348454a334f8ba670f576c2f3e97bea5b57fe606d8f9b6a952b3391b7f`. 9 esperados/aprovados, 0 falhas, 0 skips, 0 flaky. Não repetir execução global.
