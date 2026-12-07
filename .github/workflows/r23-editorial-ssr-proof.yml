@@ -23,12 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: c6e554969649b37f7f60cd7939cb386d3e91fb2b
+          ref: 0e66b4c636dd78b43580de6bab654914ddab16fe
           persist-credentials: false
-      - name: Confirmar HEAD exato da candidata R23
+      - name: Confirmar HEAD reconciliado da PR 701
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "c6e554969649b37f7f60cd7939cb386d3e91fb2b"
+          test "$(git rev-parse HEAD)" = "0e66b4c636dd78b43580de6bab654914ddab16fe"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
@@ -50,7 +50,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r23-editorial-ssr-c6e554969649b37f7f60cd7939cb386d3e91fb2b
+          name: r23-editorial-ssr-0e66b4c636dd78b43580de6bab654914ddab16fe
           path: |
             playwright-report/chromium-r23-editorial/
             test-results/chromium-r23-editorial/

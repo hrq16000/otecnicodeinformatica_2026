@@ -2,11 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import BlogPage from "@/pages/Blog";
 import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 
-// A rota resolve seu componente antes do SSR, como os artigos em /blog/$slug.
-// O React.lazy legado pode emitir PageSEO depois de </head> no isolate frio.
-// Manter o PageSEO (inclusive sua política fail-closed) e o sink no mesmo
-// segmento resolvido evita mover metadados ou schema para outro proprietário.
-function BlogHub() {
+// Resolve the page in the route chunk before SSR. A cold legacy React.lazy
+// boundary can stream PageSEO metadata after </head>, although the full
+// document contains the tags. Keep the same metadata and JSON-LD owners.
+function BlogRoute() {
   return (
     <>
       <BlogPage />
@@ -16,5 +15,5 @@ function BlogHub() {
 }
 
 export const Route = createFileRoute("/blog")({
-  component: BlogHub,
+  component: BlogRoute,
 });
