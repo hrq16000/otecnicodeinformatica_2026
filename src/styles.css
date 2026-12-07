@@ -2550,6 +2550,17 @@ body[data-triage-open="1"] .wa-pulse {
 .wa-float-offset {
   bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
+
+/* Reserve the complete non-Home control before the SSR parser reaches its
+   label. Keep the existing mobile icon and desktop pill dimensions. */
+.wa-float-action {
+  inline-size: 3.75rem;
+}
+@media (min-width: 640px) {
+  .wa-float-action {
+    inline-size: 11.25rem;
+  }
+}
 @media (min-width: 640px) {
   .wa-float-offset {
     bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
