@@ -8181,6 +8181,8 @@ net start spooler`}</code></pre>
         </ul>
         <p>Abra alguns arquivos diretamente no destino do backup. Se eles não abrem, a cópia não está validada.</p>
 
+        <p>Se usa serviços de sincronização em nuvem, confirme pelo próprio serviço se os arquivos importantes chegaram ao destino e podem ser abertos. A sincronização pode ainda estar incompleta ou espelhar exclusões; para dados críticos, mantenha uma cópia independente do computador que será apagado. Inclua exportações específicas de aplicativos, bancos locais, perfis e máquinas virtuais quando existirem.</p>
+
         <h2>3. BitLocker vem antes de formatação, troca de disco ou firmware</h2>
         <p>Se o Windows usa BitLocker ou Criptografia do Dispositivo, confirme a chave de recuperação em um local acessível fora do computador. Alterações de hardware, firmware ou recuperação podem solicitar essa chave. Sem ela, você pode ficar sem acesso a dados que ainda estavam intactos.</p>
 

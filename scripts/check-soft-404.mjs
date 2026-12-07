@@ -11,7 +11,11 @@ import { createServer } from "./serve-dist.mjs";
 import { CURATED_PATHS } from "./lib/curated-urls.mjs";
 import { readRedirectMatrix } from "./lib/route-manifest.mjs";
 import { BASE_URL } from "./lib/site-env.mjs";
-import { resolveRemoteMonitorBase } from "./lib/edge-monitor-inventory.mjs";
+import {
+  isPermanentRedirect,
+  permanentRedirectDestination,
+  resolveRemoteMonitorBase,
+} from "./lib/edge-monitor-inventory.mjs";
 
 const args = process.argv.slice(2);
 const explicitBase = args
@@ -172,19 +176,20 @@ async function main() {
   // Teste 2 — Aliases: 301 de salto único até destino 200.
   for (const rule of manifest.redirects) {
     const r = await get(base, rule.from);
+    const location = permanentRedirectDestination(r.location, base);
     assert(
-      r.status === 301 || r.status === 308,
+      isPermanentRedirect(r.status),
       `[alias] ${rule.from} → ${r.status} (esperado 301/308)`,
     );
     assert(
-      r.location === rule.to,
+      location === rule.to,
       `[alias] ${rule.from} → Location ${r.location} (esperado ${rule.to})`,
     );
-    if (r.location === rule.to) {
-      const hop = await get(base, r.location);
+    if (isPermanentRedirect(r.status) && location === rule.to) {
+      const hop = await get(base, location);
       assert(
         hop.status === 200,
-        `[alias] destino ${r.location} → ${hop.status} (esperado 200, salto único)`,
+        `[alias] destino ${location} → ${hop.status} (esperado 200, salto único)`,
       );
     }
   }
