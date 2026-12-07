@@ -1,139 +1,33 @@
-# O Técnico de Informática
+# Arquivo histórico editorial — OTI-FILA-ZERO-R24-F4
 
-Portal técnico de informática. Domínio canônico:
-**https://otecnicodeinformatica.com.br**
+Base de inspeção `d9c6869eaf1c2031ab13c922ad68a1058983ee01` (07/12/2026). Somente GitHub. Este ref não é código executável, candidato a merge ou publicação; a árvore contém somente este manifesto e os parents preservam os HEADs originais. Recuperar por `git show <sha>:<path>` ou `git branch recovery/<nome> <sha>`. Não executar migrations nem restaurar flags de indexação ou gates antigos. A F1 mantém #701; F2/F3 e backups fora do escopo.
 
-- Marca oficial: **O Técnico de Informática**
-- Branch principal: **main**
-- Contrato operacional do repositório: [`AGENTS.md`](./AGENTS.md)
-- Runbook de publicação: [`docs/runbook-deploy.md`](./docs/runbook-deploy.md)
-- Governança das quatro frentes e diagnóstico SEO: [`docs/OTI-F4-GOV-SEO-20261202.md`](./docs/OTI-F4-GOV-SEO-20261202.md)
-- Protocolo para PRs antigas: [`docs/GITHUB_QUEUE_SAFETY.md`](./docs/GITHUB_QUEUE_SAFETY.md)
-- Curadoria opcional de ferramentas editoriais: [`docs/integrations/open-source-editorial-workflow-2026-11-18.md`](./docs/integrations/open-source-editorial-workflow-2026-11-18.md)
+| Referência original | HEAD exato | Disposição |
+|---|---|---|
+| `seo/blog-4-oportunidades-gsc-main-20260928` | `686e1cd06c8fe7326c5925cb9817966248cf9685` | revalidada R23/R24; substituída; PR #234 |
+| `seo/blog-top-opportunities-gsc-20260928` | `31db7fa3307cb84fb96939f9f74c6e7e3c66a5aa` | revalidada R23/R24; substituída; PR #215 |
+| `seo/blog-top-opportunities-gsc-main2-20260928` | `e49b1e01fc897e35ddeb18963ca27a1af25d5895` | revalidada R23/R24; substituída; PR #226 |
+| `seo/blog-top3-gsc-snippets-20260928` | `a16008c0416a3cefca2f494f70684d762d106de9` | revalidada R23/R24; substituída; PR #218 |
+| `seo/blog-tv-wifi-formatacao-gsc-20260928` | `7a8ef83fb8a74c56b2db035a012f860e0a7ca7db` | revalidada R23/R24; substituída; PR #241 |
+| `seo/comandos-linux-qualificacao-20260927` | `443b09c65d6248b57a2cdbff7f7fc048a7ac852d` | revalidada R23/R24; substituída; PR #92 |
+| `seo/linux-qualification-wave1-20260926` | `0360155c145139717988f073230eaefba56369ef` | revalidada R23/R24; substituída; PR #84 |
+| `seo/entidade-tecnico-informatica-20260924` | `a5a7d516025e43baff0979ce0650f07ce082b37a` | revalidada R23/R24; substituída; PR #35 |
+| `seo/hub-servicos-main-atual-20260928` | `77a8d8d61841e6fd3fac616146252afdb5862861` | revalidada R23/R24; substituída; PR #230 |
+| `seo/gsc-cluster-informatica-v3-20260926` | `1c9e0c52fadbdb2850d9c01c1526bd44783b247e` | revalidada R23/R24; substituída; PR #87 |
+| `editorial/ssd-installer-main-20260926` | `89c11c5fffcc8e45816cdc44463a9acbbb55e47a` | revalidada R23/R24; substituída; PR #69 |
+| `seo/blog-top2-gsc-20260928` | `cb98739c72e85f6529ab67a97b6c942f6a66c862` | revalidada R23/R24; substituída; PR #223 |
+| `editorial/r21-recuperacao-tv-formatacao` | `61556b8f0b77ee0cccef77c69c542be46fb99b55` | revalidada R23/R24; substituída; PR #699 |
+| `seo/core-notebook-pc-empresarial-gsc-20260928` | `d67a67d492d0a7fb35ce60a60eccb80fbdcdda18` | #237: delta adicional d67a67d retido; texto/h1 antigos substituídos, sem alteração de serviço. |
+| `seo/promocao-linux-onda2-20260925` | `3db5072161ed9d15ff357e4f9c86f35fc1f6a506` | Cinco owners atuais suplementares, mais completos; capas antigas e conteúdo não reintroduzidos. |
+| `fix/blog-politica-imagens-20261111` | `2502a889c6499525fd361556ea94331822b96b67` | Política pública e teste mantidos, diferença apenas formatação. |
+| `fix/editorial-supplemental-inventory-20260929` | `e01b7f7b75d186e06b688fd96928e5ad2530bc7d` | Guard renderizável e inventário da main substituem parser e precedência antigos. |
+| `fix/f4-seo-curated-context-links-509` | `ca2a1cd93acc6c0e0098c82d93a94fc94a06807d` | #523/#509: contrato SSR moderno oficial, teste contextual, mínimo 3 e evidência de encerramento F1 R12. |
+| `fix/oti-f4-editorial-audit-10c-20261202` | `3c9c1459957efa21713e399484cd45b32f4f2866` | #497: workflow/regras/testes presentes na main, formatação modernizada. |
+| `fix/recovered-blog-owners-serial3-20260929` | `d999d36b3fb7f05190e0d3a00a050ce552c530d6` | Três owners recuperadas em blogSupplementalPosts atual; código de owner separado obsoleto. |
+| `fix/restaurar-artigos-indexados-gsc-20260928` | `6a4342e068540fd96e4db6ab2a5fbcdd2720ffc8` | #217: TV/Wi-Fi, formatação, SSD/BIOS atuais; #699 incorporou deltas úteis. |
+| `fix/oti-seo-eeat-sitemap-20261202` | `0397412317361a2b7b2ca151826787b612061bcf` | #489: substituição documentada F1 R12 e F2 R12; CTA/telemetria preservados. |
+| `editorial/guias-dinamicos-bateria-32` | `59f66644c04b0d85ae31e66448e6f1851d932110` | #33/#32: migration original e nova diferem somente por 3 comentários; implementação recuperada; ambiente não validado. |
+| `fix/editorial-intent-resolver-20261029` | `b96216444ed5d07028139e45d5c86e96c9009c82` | #398: retenção histórica integral; HOLD até recuperar e validar deltas SMART, migração e Wi-Fi, não presumir substituição completa. |
+| `editorial/retomada-arquivo-corrompido-20261114` | `48e7b1742d0364533c6cdd69b8a62fdd58966672` | #429: conteúdo recuperado, HOLD até merge confirmado da #701. |
 
-## Como o código chega ao ar
-
-1. O código é mantido no **GitHub** (`main` é a referência).
-2. O Lovable **pode refletir** alterações do repositório no ambiente de preview.
-3. A **publicação pública precisa ser confirmada no ambiente de deploy**
-   (Publish → Update, mais o workflow de borda quando houver mudança de rota).
-4. **Build verde não é deploy público.** Um build/gates em verde só indica que a
-   rodada está apta a ser publicada.
-5. **Indexação pelo Google não pode ser garantida.** Submissão de sitemap e
-   IndexNow são pedidos de rastreamento, não promessa de indexação.
-
-Não existe deploy automático a partir de push: nenhum merge em `main` publica o
-site sozinho.
-
-## Desenvolvimento local
-
-```sh
-npm i
-npm run dev
-```
-
-Requisitos: Node.js e npm ([instalar com nvm](https://github.com/nvm-sh/nvm#installing-and-updating)).
-Variáveis de ambiente: copie `.env.example` para `.env`. Sem env configurada o
-recurso correspondente fica **desligado** (fail-closed), nunca com fallback.
-
-## Validação obrigatória antes de publicar
-
-Três comandos oficiais, nesta ordem (eles orquestram todos os gates):
-
-```sh
-npm run verify        # lint, testes, rotas, links, órfãs, marca, E-E-A-T, segurança
-npm run build         # prebuild + vite build (SSR) + postbuild
-npm run deploy:check  # robots, GEO, schema.org, JSON-LD, imagens, indexação
-npm run test:a11y     # quando houver ambiente de browser
-```
-
-Listar/filtrar passos: `npm run verify:list`, `npm run verify -- --only <script>`,
-`npm run deploy:check -- --with-optional`. Detalhes em
-[`docs/comandos-oficiais.md`](./docs/comandos-oficiais.md). Os scripts
-individuais (`check:*`, `report:*`) seguem disponíveis para diagnóstico.
-
-Preços, garantias e promessas têm fonte canônica em `config/commercial-policy.mjs`, consumida pelo frontend via `src/lib/config/commercial.ts` e pelos scripts Node via `scripts/lib/commercial-policy.mjs`
-(resumidos em [`AGENTS.md`](./AGENTS.md#8-preços-garantia-e-promessas-fonte-única)).
-As afirmações de confiança são inventariadas por `npm run report:afirmacoes` e
-acompanhadas em `/admin/afirmacoes`.
-
-Qualquer falha bloqueia a publicação. Regras de conteúdo, indexação, autoria e
-proibições estão em [`AGENTS.md`](./AGENTS.md).
-
-## Stack
-
-Vite · TypeScript · React · TanStack Start/Router · shadcn-ui · Tailwind CSS ·
-backend gerenciado (Postgres + auth + storage).
-
-## Domínio
-
-Configuração de domínio no ambiente de deploy (Project → Settings → Domains).
-Domínios de outras marcas do ecossistema não podem aparecer em código ou
-conteúdo — gate `npm run check:brand-isolation`.
-
-
-## Security regression gates
-
-The database security posture for `reviews` and `og_validation_status` is guarded
-by two automated gates that use **only** the public URL + publishable/anon key
-(never the service_role key, never PII):
-
-```sh
-# Run both gates locally with clear per-invariant output (✓ / ✗)
-npm run check:security
-
-# Or run each individually
-npm run check:public-data-exposure   # anon cannot read client_phone / select=* / og_validation_status
-npm run check:security-findings      # fails if a NEW finding appears vs the committed baseline
-```
-
-Example output (all invariants holding):
-
-```text
-Public data exposure gate (anon key only)
-
-  ✓ R1  anon can read safe public review columns (200)
-  ✓ R2  anon cannot read client_phone (401)
-  ✓ R3  anon cannot select=* on reviews (401)
-  ✓ O1  anon cannot read og_validation_status (401)
-  ✓ O2  anon cannot INSERT into og_validation_status (401)
-
-OK: all public-data-exposure invariants hold.
-```
-
-If a private surface becomes reachable, the failing line is printed as
-`✗ <id>  CONTRACT VIOLATED: ...` / `✗ <finding>  NEW FINDING: ...` and the
-process exits non-zero. Both gates run in CI on **every pull request**
-(`.github/workflows/security.yml`) and block the merge on any regression, and
-`check:security-findings` also runs during `prebuild` so a regression fails the
-build. They skip gracefully (exit 0) when run offline / without env.
-
-### Manual check: authenticated non-admin sees zero reviews (no committed credentials)
-
-The gates above only cover the anonymous role. Verifying that a **logged-in
-non-admin** user gets zero rows and no `client_phone` requires a real session,
-which cannot be automated without storing credentials. Do this by hand — never
-commit any e-mail, password, or token:
-
-1. Create a throwaway non-admin account **outside the repo** (do not add it to
-   the `user_roles` table). Keep the credentials only in your password manager.
-2. Sign in through the running app (`npm run dev`) as that user.
-3. Open the browser DevTools console on any app page and run:
-
-   ```js
-   // Uses the app's already-authenticated Supabase client — no keys typed here.
-   const { data, error } = await window.supabase?.from("reviews").select("*");
-   console.log({ rows: data?.length ?? 0, error });
-   ```
-
-   If `window.supabase` is not exposed, run the same query from a component
-   during development instead.
-4. **Expected result:** `rows: 0` and no `client_phone` values anywhere in
-   `data`, because the only `authenticated` SELECT policies require
-   `has_role('admin')`. A non-zero row count or any `client_phone` value is a
-   regression — stop and fix the RLS policy before shipping.
-5. Sign out and delete the throwaway account when finished.
-
-> Do not paste credentials into any script, test, `.env`, or commit. The manual
-> step exists precisely so no login secret ever enters version control.
-
+Provas: #699 integrada, #701 prova SSR 47860216985 (não integrada nesta inspeção), #509 encerramento F1 R12, #32 comentário R23/7487665629. Nenhum HEAD foi presumido integrado por fechamento de PR. Exclusões exigem revalidar ref e ausência de dependência; HOLD não é autorização de descarte.

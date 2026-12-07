@@ -1,8 +1,0 @@
-{
-  "wave": "11A.1",
-  "generatedAt": "2026-08-26T00:00:00-03:00",
-  "buildSha": "61ab5d2ce8ef3d79d9cf4ab59ef3ed330bc334ef",
-  "status": "PENDING_EXECUTION",
-  "files": [],
-  "note": "SHA-256 real e row counts finais dependem de execucao local dos exports; nenhum valor foi inventado."
-}

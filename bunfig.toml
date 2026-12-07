@@ -1,4 +1,0 @@
-[install]
-saveTextLockfile = true
-# Supply-chain guard: wait seven days before resolving newly published versions.
-minimumReleaseAge = 604800

@@ -1,1 +1,0 @@
-ALTER TABLE public.ordens_servico ADD COLUMN IF NOT EXISTS valor_cobrado numeric(10,2), ADD COLUMN IF NOT EXISTS custo_real numeric(10,2);
