@@ -493,6 +493,14 @@ export const WhatsAppFunnel = () => {
         : { ...resetForCustomerType(answers, value),
             ...(chatSessionRef.current || prefilledFirstChoice ? { finalNotes: answers.finalNotes } : {}) };
 
+      const contextualCabling = originLocation === "servico_redes_cabeamento";
+      if (contextualCabling && value === "residential" && !next.equipment) {
+        next = { ...next, equipment: "cabeamento" };
+      }
+      if (contextualCabling && value === "business" && !next.business["biz-intent"]) {
+        next = { ...next, business: { ...next.business, "biz-intent": "rede" } };
+      }
+
       const routePreset = resolveTriagePreset(entryPathRef.current || "/unknown");
       if (value === "business" && (routePreset?.businessIntent || routePreset?.businessImpact)) {
         const applied = applyChatExtraction(next, {}, { routePreset });
@@ -507,7 +515,7 @@ export const WhatsAppFunnel = () => {
       // Troca real de ramo durante uma transição pendente: cancela e reagenda.
       clearTimers();
       isTransitioning.current = false;
-      if (prefilledFirstChoice) setStep(firstMissingStep(next));
+      if (prefilledFirstChoice || contextualCabling) setStep(firstMissingStep(next));
       else advance();
     },
     [answers, commit, originLocation, advance, clearTimers],
@@ -662,7 +670,13 @@ export const WhatsAppFunnel = () => {
     } else {
       const routePreset = resolveTriagePreset(entryPathRef.current || "/unknown");
       const current = answersRef.current;
-      if (routePreset?.equipment && current.customerType !== "business" &&
+      if (loc === "servico_redes_cabeamento" && current.customerType === "residential" && !current.equipment) {
+        const next = { ...current, equipment: "cabeamento" as const };
+        answersRef.current = next;
+        setAnswers(next);
+        persist(STORAGE_KEY, next);
+        setStep(firstMissingStep(next));
+      } else if (routePreset?.equipment && current.customerType !== "business" &&
           !current.equipment) {
         // Ordinary CTAs use the same catalog preset as deep links/chat.
         const applied = applyChatExtraction(current, {}, { routePreset });
@@ -1338,7 +1352,9 @@ export const WhatsAppFunnel = () => {
                   <div className="space-y-3">
                     <p className="text-sm font-medium">Qual o equipamento?</p>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {EQUIPMENTS.map((eq) => {
+                      {EQUIPMENTS.filter(
+                        (eq) => eq.id !== "cabeamento" || originLocation === "servico_redes_cabeamento" || answers.equipment === eq.id,
+                      ).map((eq) => {
                         const Icon = EQUIPMENT_ICONS[eq.icon] || HelpCircle;
                         const active = answers.equipment === eq.id;
                         return (

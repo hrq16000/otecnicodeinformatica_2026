@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CablingCatalogEntry } from "@/components/servico/CablingCatalogEntry";
 import ServicoCore from "@/pages/servicos/ServicoCore";
 import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 
@@ -6,7 +7,7 @@ import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 function RouteComponent() {
   return (
     <>
-      <ServicoCore slug="redes-e-wifi" />
+      <ServicoCore slug="redes-e-wifi" serviceEntry={<CablingCatalogEntry />} />
       <JsonLdSsrSink />
     </>
   );
