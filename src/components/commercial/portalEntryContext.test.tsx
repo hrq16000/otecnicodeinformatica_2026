@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { createPortalEntry, CURITIBA_ACTIONS, curitibaEntry, isCommercialHeroRoute, portalCta } from "./portalEntryContext";
+import { createPortalEntry, CURITIBA_ACTIONS, brasilEntry, curitibaEntry, isCommercialHeroRoute, portalCta } from "./portalEntryContext";
 
 describe("F3: contexto público dos templates comerciais", () => {
   it("preserves all five campaign entry intents, without guessing location or modality", () => {
@@ -19,6 +19,24 @@ describe("F3: contexto público dos templates comerciais", () => {
     expect(curitibaEntry("remoto").intent).toBe("remote");
     expect(curitibaEntry("presencial").intent).toBe("onsite");
     expect(curitibaEntry("cobertura").intent).toBe("coverage");
+  });
+
+  it("routes national campaign visitors to local attendance without presuming a city", () => {
+    const entries = (Object.keys(CURITIBA_ACTIONS) as (keyof typeof CURITIBA_ACTIONS)[]).map(brasilEntry);
+    expect(new Set(entries.map(entry => entry.ctaLocation)).size).toBe(5);
+    for (const entry of entries) {
+      expect(entry.route).toBe("/oferta-suporte-brasil");
+      expect(entry.coverage).toContain("Brasil");
+      expect(entry.suggestedArea).toBeUndefined();
+      expect(entry).not.toHaveProperty("modality");
+      expect(portalCta(entry)["data-ai-entry-city"]).toBeUndefined();
+      expect(portalCta(entry)["data-ai-entry-uf"]).toBeUndefined();
+      expect(portalCta(entry)["data-wa-funnel"]).toBe("required");
+      expect(entry.message).toContain("/oferta-suporte-brasil");
+    }
+    expect(brasilEntry("hero").intent).toBe("onsite");
+    expect(brasilEntry("final").intent).toBe("onsite");
+    expect(brasilEntry("remoto").intent).toBe("remote");
   });
 
   it("keeps an advertised municipality/neighborhood as a suggestion, not a visitor answer", () => {

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { commercialConfig } from "./lib/commercial-policy.mjs";
+import { nationalSupportCampaign } from "../config/national-support-campaign.mjs";
 // AUTO-CURADO — metadata estática por rota para prerender pré-hidratação.
 // Fonte de verdade em runtime: componentes PageSEO/servicosCore/cidadesData (DOM hidratado).
 // Este mapa espelha os títulos/descrições curados apenas para crawlers SEM JS
@@ -751,6 +752,7 @@ const BASE_ROUTES = [
       },
     ],
   },
+  nationalSupportCampaign,
   {
     path: "/oferta-suporte-curitiba",
     title: "Suporte de Informática em Curitiba e Região Metropolitana",

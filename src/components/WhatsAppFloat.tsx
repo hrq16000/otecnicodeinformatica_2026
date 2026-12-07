@@ -13,6 +13,9 @@ function contextualMessage(publicPath?: string, recovering = false) {
   if (publicPath === "/oferta-suporte-curitiba") {
     return "Olá! Gostaria de avaliar as opções de suporte em Curitiba e região.";
   }
+  if (publicPath === "/oferta-suporte-brasil") {
+    return "Olá! Gostaria de consultar visita técnica de informática com um profissional local na minha cidade (oferta de suporte Brasil).";
+  }
   if (publicPath === "/empresas")
     return "Olá! Gostaria de avaliar atendimento técnico para uma empresa.";
   if (publicPath) {

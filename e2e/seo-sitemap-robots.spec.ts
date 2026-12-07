@@ -19,6 +19,7 @@ test.describe("SEO — sitemap & robots", () => {
     const urls = [...body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
     expect(urls).toContain(`${SITE_URL}/precos-e-politicas`);
     expect(urls).toContain(`${SITE_URL}/`);
+    expect(urls).toContain(`${SITE_URL}/oferta-suporte-brasil`);
     expect(urls).not.toContain(`${SITE_URL}/assistencia-tecnica-curitiba`);
     expect(urls).not.toContain(`${SITE_URL}/empresas`);
     expect(urls).not.toContain(`${SITE_URL}/termos-e-condicoes`);
@@ -26,6 +27,7 @@ test.describe("SEO — sitemap & robots", () => {
 
   for (const { path, robots, description } of [
     { path: "/empresas", robots: "noindex, follow", description: "Solicite atendimento técnico empresarial" },
+    { path: "/oferta-suporte-brasil", robots: "index, follow", description: "Solicite suporte de informática em todo o Brasil" },
     { path: "/oferta-suporte-curitiba", robots: "index, follow", description: "Suporte remoto e atendimento presencial de informática em Curitiba e RMC." },
   ]) {
     test(`${path}: robots e descrição presentes no head SSR, sem JavaScript`, async ({ request }) => {
