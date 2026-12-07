@@ -14,7 +14,7 @@ const SCREEN = `${ASSETS}/laudo-tecnico.webp`;
 const evidence = [
   { icon: Cpu, title: "Inventário de hardware", detail: "Processador, placa-mãe, BIOS, memória e adaptadores identificados pelas interfaces do Windows." },
   { icon: HardDrive, title: "Armazenamento e alertas", detail: "Volumes, espaço, indicadores SMART e contadores disponíveis; ausência de sensor não significa disco saudável." },
-  { icon: Monitor, title: "Evidências e verificação", detail: "Bateria, vídeo, rede, eventos e registro de observações. Testes ativos são opcionais, com limitações." },
+  { icon: Monitor, title: "Evidências e verificação", detail: "Bateria, vídeo, rede e eventos do coletor; verificações locais do navegador e resposta do portal, com limites explícitos." },
   { icon: FileCheck2, title: "Laudo e decisão", detail: "Organize achados, compare um JSON anterior, revise cada item do orçamento e exporte o laudo." },
 ];
 const related = [
@@ -42,10 +42,10 @@ export default function Diagnostico360() {
               <p className="mb-4 inline-flex rounded-full border border-white/30 px-3 py-1 text-xs font-semibold tracking-wide text-white">LAUDO TÉCNICO · R2.1 / 2.0.0</p>
               <h1 className="mb-4 font-heading text-4xl font-bold leading-tight md:text-5xl">OTI Diagnóstico 360°</h1>
               <p className="mb-5 max-w-xl text-lg leading-relaxed text-white/90">Um laudo que transforma inventário, evidências e observações em um plano de intervenção revisável.</p>
-              <p className="mb-6 text-sm leading-relaxed text-white/80">Crie um laudo do zero ou importe a coleta do OTI R2.1 em JSON. Registre os achados do atendimento e gere o relatório. O editor web não lê o hardware diretamente; o coletor Windows está em homologação.</p>
+              <p className="mb-6 text-sm leading-relaxed text-white/80">Crie um laudo, execute verificações reais do navegador ou importe a coleta OTI R2.1 em JSON. Registre os achados e gere o relatório. O navegador não acessa diretamente o hardware; o coletor Windows está em homologação.</p>
               <div className="flex flex-wrap gap-3">
                 <a href={`${ASSETS}/laudo.html`} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Criar laudo técnico <ArrowRight aria-hidden="true" className="h-5 w-5" /></a>
-                <a href="#beta" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-white/40 px-5 py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Conhecer kit beta</a>
+                <a href={`${ASSETS}/laudo.html#browser-diagnostics`} className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-white/40 px-5 py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Diagnóstico avançado online</a>
               </div>
             </div>
             <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-900/30">
