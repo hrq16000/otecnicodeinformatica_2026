@@ -18,7 +18,8 @@ const inputs = [
   "redirectMatrix.ts",
 ];
 const notFound =
-  '<meta name="robots" content="noindex, nofollow"><h1>Página não encontrada</h1>';
+  '<meta name="robots" content="noindex, nofollow">' +
+  "<h1>Página não encontrada</h1>";
 
 /** Run the actual daily gate against a loopback fixture, never production. */
 async function exercise(broken) {
@@ -26,7 +27,8 @@ async function exercise(broken) {
     remote: true,
   });
   assert.ok(redirects.length >= 5);
-  const aliases = new Map(redirects.map((rule, i) => [rule.from, { ...rule, i }]));
+  const aliases = new Map();
+  redirects.forEach((rule, i) => aliases.set(rule.from, { ...rule, i }));
   const valid = new Set([
     ...validExact,
     ...redirects.map((rule) => rule.to),
@@ -45,7 +47,8 @@ async function exercise(broken) {
     const url = new URL(req.url, base);
     const rule = aliases.get(url.pathname);
     const send = (status, body = "", headers = {}) => {
-      res.writeHead(status, { "Content-Type": "text/html; charset=utf-8", ...headers });
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.writeHead(status, headers);
       res.end(body);
     };
     if (rule) {
@@ -99,7 +102,7 @@ async function exercise(broken) {
   }
 }
 
-test("gate remoto aceita 301/308 relativos ou absolutos da própria origem e verifica o salto único", async () => {
+test("gate aceita 301/308 próprios e salto único", async () => {
   const { code, report } = await exercise(false);
   assert.equal(code, 0);
   assert.equal(report.mode, "remote");
@@ -108,25 +111,22 @@ test("gate remoto aceita 301/308 relativos ou absolutos da própria origem e ver
   assert.ok(report.checks > 0);
 });
 
-test("gate remoto rejeita origem/destino incorreto, 302, cadeia, soft-404 e mantém o 403 como falha", async () => {
+test("gate rejeita redirects inválidos, soft-404 e 403", async () => {
   const { code, report, redirects, chain } = await exercise(true);
   assert.equal(code, 1);
   assert.equal(report.status, "failed");
-  const failures = report.failures;
-  assert.ok(
-    failures.some((line) => line.includes(`[alias] ${redirects[1].from} → Location https://other.invalid`)),
-  );
-  assert.ok(
-    failures.some((line) => line.includes(`[alias] ${redirects[2].from} → Location /destino-errado`)),
-  );
-  assert.ok(
-    failures.some((line) => line.includes(`[alias] ${redirects[3].from} → 302`)),
-  );
-  assert.ok(
-    failures.some((line) => line.includes(`[alias] destino ${chain.to} → 301`)),
-  );
-  assert.ok(
-    failures.some((line) => line.includes("[404] /rota-inexistente-001 → 200")),
-  );
-  assert.ok(failures.some((line) => line.includes("[404] /wp-admin → 403")));
+  const expected = [
+    `[alias] ${redirects[1].from} → Location https://other.invalid`,
+    `[alias] ${redirects[2].from} → Location /destino-errado`,
+    `[alias] ${redirects[3].from} → 302`,
+    `[alias] destino ${chain.to} → 301`,
+    "[404] /rota-inexistente-001 → 200",
+    "[404] /wp-admin → 403",
+  ];
+  for (const finding of expected) {
+    assert.ok(
+      report.failures.some((line) => line.includes(finding)),
+      finding,
+    );
+  }
 });
