@@ -117,6 +117,26 @@ export function curitibaEntry(action: keyof typeof CURITIBA_ACTIONS): PortalEntr
   });
 }
 
+/** National campaign advertises local visits without assuming the visitor's city or confirmed modality. */
+export function brasilEntry(
+  action: keyof typeof CURITIBA_ACTIONS,
+): PortalEntryContext {
+  const { intent, label } = CURITIBA_ACTIONS[action];
+  return createPortalEntry({
+    surface: "campaign",
+    route: "/oferta-suporte-brasil",
+    ctaLocation: `oferta_suporte_brasil_${action}`,
+    title: "Oferta nacional de suporte de informática com técnico local",
+    coverage: "Brasil — técnico local conforme disponibilidade",
+    campaignAction: action,
+    intent: action === "hero" || action === "final" ? "onsite" : intent,
+    intentLabel:
+      action === "hero" || action === "final"
+        ? "consultar visita técnica no meu endereço e disponibilidade de profissional local"
+        : label,
+  });
+}
+
 /** PageHero is also used on legal/informational routes. Do not add commercial entry there. */
 export function isCommercialHeroRoute(path: string): boolean {
   return /^\/(?:arrumar-pc(?:\/[a-z0-9-]+)?|tecnico-informatica-[a-z0-9-]+|atendimento-domicilio|conserto-(?:tv|som|videogame|celular)(?:-curitiba|\/[a-z0-9-]+)?)\/?$/.test(path);
