@@ -295,7 +295,19 @@ for (const width of [390, 768, 1440]) {
       try {
         const page = await context.newPage();
         const seen = await isolate(context, page, baseURL!);
-        expect((await page.goto(qa))?.status()).toBe(200);
+        expect((await page.goto(qa + "#triagem"))?.status()).toBe(200);
+        const legacy = page.locator("#triagem");
+        const canonical = page.locator("#diagnostico-ia");
+        await expect(legacy).toHaveCount(1);
+        await expect(canonical).toHaveCount(1);
+        await expect(canonical).toBeInViewport();
+        const geometry = await legacy.evaluate((element) => {
+          const alias = element.getBoundingClientRect();
+          const parent = element.parentElement!.getBoundingClientRect();
+          return { offset: Math.abs(alias.top - parent.top), height: alias.height };
+        });
+        expect(geometry.offset).toBeLessThanOrEqual(1);
+        expect(geometry.height).toBe(0);
         await expect(page.getByRole("textbox", { name: "O que está acontecendo?" })).toBeDisabled();
         await expect(page.locator('noscript a[href="/atendimento"]').first()).toBeVisible();
         expect(seen).toEqual({ locality: 0, unexpectedRpc: [], whatsapp: 0, private: 0 });

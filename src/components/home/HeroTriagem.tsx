@@ -149,6 +149,8 @@ export const HeroTriagem = ({ entrySlot }: HeroTriagemProps = {}) => {
             className="oti-home-premium__entry scroll-mt-28"
             onSubmitCapture={trackAnalysis}
           >
+            {/* Compatibilidade com os links /#triagem das LPs congeladas. */}
+            <span id="triagem" aria-hidden="true" />
             {entrySlot ?? <HomeConversation locality={locality} />}
           </div>
           <HeroPhotoScene />

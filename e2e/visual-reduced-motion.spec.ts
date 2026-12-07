@@ -912,6 +912,73 @@ test("R16: redes e Wi-Fi desktop reserves the hero during partial SSR parsing", 
   }
 });
 
+// R20: Lighthouse reported a 0.086 shift on this desktop hero container
+// with fonts loaded and no unsized images. Exercise the same parser hold at
+// the measured 1350 × 940 viewport, preserving the earlier R16 test.
+test("R20: preventiva empresarial desktop reserves the hero during partial SSR parsing", async ({ page, baseURL }) => {
+  const url = new URL("/servicos/manutencao-preventiva-empresas?utm_source=qa&utm_medium=e2e&utm_campaign=r20_cls", baseURL);
+  await page.setViewportSize({ width: 1350, height: 940 });
+  await observarLayoutShift(page);
+  let release!: () => void;
+  let parsingPaused!: () => void;
+  const hold = new Promise<void>(resolve => { release = resolve; });
+  const paused = new Promise<void>(resolve => { parsingPaused = resolve; });
+
+  await page.route("**/*", route => new URL(route.request().url()).origin === url.origin
+    && ["GET", "HEAD"].includes(route.request().method()) ? route.continue() : route.abort());
+  await page.route("**/__r20-hero-hold.js", async route => {
+    parsingPaused();
+    await hold;
+    // Remove the synthetic script before React hydrates the real tree.
+    await route.fulfill({ status: 200, contentType: "application/javascript", body: "document.currentScript?.remove();" });
+  });
+  await page.route(url.href, async route => {
+    const response = await route.fetch();
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain("commercial-preventiva");
+    const h1 = /<h1\b[^>]*>[\s\S]*?<\/h1>/i;
+    expect(html.match(h1)?.[0]).toContain("Manutenção preventiva de computadores");
+    const headers = response.headers();
+    delete headers["content-length"];
+    delete headers["content-encoding"];
+    delete headers["transfer-encoding"];
+    await route.fulfill({ status: 200, headers, body: html.replace(h1, "$&<script src=\"/__r20-hero-hold.js\"></script>") });
+  });
+
+  const hero = page.locator("main.commercial-preventiva > section.commercial-hero > div.container");
+  try {
+    expect((await page.goto(url.href, { waitUntil: "commit" }))?.status()).toBe(200);
+    await paused;
+    const heading = hero.getByRole("heading", { level: 1 });
+    await expect(heading).toBeVisible();
+    await expect(hero.locator("p.tldr")).toHaveCount(0);
+    // The lower edge must already extend beyond the visible viewport, not
+    // expose the white area that appeared before the later content arrived.
+    await expect.poll(() => hero.evaluate(el => el.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(940);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const before = await heading.boundingBox();
+    expect(before).not.toBeNull();
+
+    release();
+    await expect(hero.locator("p.tldr")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await page.waitForLoadState("networkidle");
+    await expect(hero.locator('section[data-entry-surface="commercial"]')).toHaveCount(1);
+    const after = await heading.boundingBox();
+    expect(after).not.toBeNull();
+    expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
+    const { cls, sources } = await page.evaluate(() => {
+      const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+      return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+    });
+    expect(cls, `CLS after partial hero SSR: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
+  } finally {
+    release();
+  }
+});
+
 // Keep the preventive maintenance content (including deep technical blocks)
 // fully SSR-rendered while the mobile browser can defer their offscreen layout.
 // A known session also verifies the isolated post-hydration CTA update.
