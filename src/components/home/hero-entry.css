@@ -32,6 +32,11 @@
   align-self: start;
   scroll-margin-top: 4rem;
 }
+.oti-home-local-first .oti-home-premium__entry > #triagem {
+  display: block;
+  height: 0;
+  scroll-margin-top: inherit;
+}
 .oti-home-local-first .oti-home-premium__location {
   display: flex;
   align-items: center;
