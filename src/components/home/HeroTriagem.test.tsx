@@ -214,6 +214,20 @@ describe("Home — compact conversational entry", () => {
       expect(discovery).toContain(`href="${item.href}"`);
   });
 
+  it("preserves the historical #triagem anchor at the canonical SSR composer", () => {
+    const doc = new DOMParser().parseFromString(
+      renderToStaticMarkup(<HeroTriagem />),
+      "text/html",
+    );
+    const entry = doc.querySelector("#diagnostico-ia");
+    expect(entry).not.toBeNull();
+    const aliases = doc.querySelectorAll("#triagem");
+    expect(aliases).toHaveLength(1);
+    expect(aliases[0].parentElement).toBe(entry);
+    expect(aliases[0].getAttribute("aria-hidden")).toBe("true");
+    expect(entry?.querySelectorAll("form.oti-home-composer")).toHaveLength(1);
+  });
+
   it("does not duplicate the optional slot", () => {
     const { rerender } = render(
       <HeroTriagem entrySlot={<p>Slot local SSR</p>} />,
