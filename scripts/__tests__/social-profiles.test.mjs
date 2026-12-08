@@ -9,12 +9,14 @@ const expected = [
   "https://www.facebook.com/OtecnicoDaInformatica/",
 ];
 
-test("perfis oficiais em links acessíveis e schema do fallback estático", () => {
+test("perfis oficiais no fallback estático", () => {
   assert.deepEqual(socialProfiles.map(({ url }) => url), expected);
   const route = CURATED_ROUTES.find(({ path }) => path === "/");
   assert.ok(route, "rota da Home");
   const html = staticBodyFor(route);
-  const nav = html.match(/<nav aria-label="Redes sociais oficiais">([\s\S]*?)<\/nav>/);
+  const nav = html.match(
+    /<nav aria-label="Redes sociais oficiais">([\s\S]*?)<\/nav>/,
+  );
   assert.ok(nav);
   assert.deepEqual(
     Array.from(nav[1].matchAll(/href="([^"]+)"/g), (match) => match[1]),
@@ -22,7 +24,9 @@ test("perfis oficiais em links acessíveis e schema do fallback estático", () =
   );
   const schemas = jsonLdFor(route);
   const organization = schemas.find((node) => node["@type"] === "Organization");
-  const local = schemas.find((node) => [node["@type"]].flat().includes("LocalBusiness"));
+  const local = schemas.find((node) =>
+    [node["@type"]].flat().includes("LocalBusiness"),
+  );
   assert.deepEqual(organization?.sameAs, expected);
   assert.deepEqual(local?.sameAs, expected);
 });
