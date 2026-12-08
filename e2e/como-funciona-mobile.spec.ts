@@ -169,18 +169,30 @@ for (const [width, variant, title] of [
     for (const servicePhoto of await servicePhotos.all()) {
       await servicePhoto.scrollIntoViewIfNeeded();
       await expect(servicePhoto).toHaveAttribute("src", /^\/fotos\/home-2026\//);
-      const compact = width >= 1024 && mobileDevice.deviceScaleFactor === 1;
+      // All three sampled widths have cards smaller than 480 CSS pixels.
+      // 1x uses the existing compact rendition; high-DPR fixtures retain 768w.
+      const compact = mobileDevice.deviceScaleFactor === 1;
       const original = (await servicePhoto.getAttribute("src"))!;
       const expected = compact ? original.replace(/\.webp$/, "-480.webp") : original;
       await expect(servicePhoto).toHaveAttribute("loading", "lazy");
       await expect(servicePhoto).toHaveAttribute("fetchpriority", "low");
+      await expect(servicePhoto).toHaveAttribute(
+        "srcset", `${original.replace(/\.webp$/, "-480.webp")} 480w, ${original} 768w`,
+      );
+      await expect(servicePhoto).toHaveAttribute("sizes", /^auto,/);
       await expect.poll(() => servicePhoto.evaluate((el: HTMLImageElement) => ({
         src: el.currentSrc ? new URL(el.currentSrc).pathname : "",
-        complete: el.complete,
-        width: el.naturalWidth,
-        height: el.naturalHeight,
-      }))).toEqual({
-        src: expected, complete: true,
+        complete: el.complete && el.naturalWidth > 0,
+      }))).toEqual({ src: expected, complete: true });
+      // Width-descriptor images report density-corrected naturalWidth;
+      // inspect the selected file without srcset to check its real pixels.
+      const dimensions = await servicePhoto.evaluate(async (el: HTMLImageElement) => {
+        const file = new Image();
+        file.src = el.currentSrc;
+        await file.decode();
+        return { width: file.naturalWidth, height: file.naturalHeight };
+      });
+      expect(dimensions).toEqual({
         width: compact ? 480 : 768,
         height: compact ? 270 : 432,
       });
