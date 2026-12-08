@@ -1,7 +1,8 @@
+import { LocalPriorityCta } from "@/components/local/LocalPriorityJourney";
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
 import "@/components/commercial/commercial-layouts.css";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "@/lib/router-compat";
 import {
   MapPin,
@@ -20,7 +21,7 @@ import { FastHeader } from "@/components/FastHeader";
 import { Footer } from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
-import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
+import { createPortalEntry, portalCta, type PortalEntryContext } from "@/components/commercial/portalEntryContext";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 import {
@@ -35,7 +36,11 @@ import {
 const CTA_CLASS =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-accent px-7 text-base font-bold text-accent-foreground shadow-[0_14px_34px_-10px_hsl(var(--accent)/0.6)] motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]";
 
-export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
+export const CidadeLandingLayout = ({ data, priorityEntry }: {
+  data: CidadeData;
+  /** Opt-in slot for the priority São José dos Pinhais route; other city routes stay unchanged. */
+  priorityEntry?: (entry: PortalEntryContext, fallback: ReactNode) => ReactNode;
+}) => {
   const path = `/tecnico-informatica-${data.slug}`;
   const heroEntry = createPortalEntry({
     surface: "city", route: path, ctaLocation: "cidade_hero",
@@ -93,32 +98,44 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
 
         {/* Hero local */}
         <section className="commercial-hero relative overflow-hidden border-b border-border/60 bg-secondary/40">
-          <div className="container mx-auto py-12 md:py-16">
-            <div className="max-w-3xl">
+          <div className={priorityEntry ? "container mx-auto grid gap-6 py-6 md:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start" : "container mx-auto py-12 md:py-16"}>
+            <div className={priorityEntry ? "min-w-0" : "max-w-3xl"}>
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
                 <MapPin className="h-4 w-4" />
                 {data.eyebrow}
               </span>
-              <h1 className="mt-5 text-3xl font-heading font-bold leading-tight text-foreground md:text-5xl">
+              <h1 className={priorityEntry ? "mt-3 text-3xl font-heading font-bold leading-tight text-foreground lg:text-5xl" : "mt-5 text-3xl font-heading font-bold leading-tight text-foreground md:text-5xl"}>
                 {data.h1}{" "}
                 <span className="text-accent">{data.h1Accent}</span>
               </h1>
-              <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{data.subtitulo}</p>
-              <div data-ai-entry-slot="city" className="mt-8 min-w-0">
-                <a
-                  {...portalCta(heroEntry)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-wa-source="whatsapp_cta"
-                  data-city={data.cidade}
-                  onClick={() => handleCta("cidade_hero")}
-                  className={CTA_CLASS}
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  Iniciar atendimento
-                </a>
-              </div>
+              <p className={priorityEntry ? "mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg" : "mt-5 max-w-2xl text-lg text-muted-foreground"}>{data.subtitulo}</p>
+              {!priorityEntry && (
+                <div data-ai-entry-slot="city" className="mt-8 min-w-0">
+                  <a
+                    {...portalCta(heroEntry)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-wa-source="whatsapp_cta"
+                    data-city={data.cidade}
+                    onClick={() => handleCta("cidade_hero")}
+                    className={CTA_CLASS}
+                  >
+                    <MessageCircle className="h-5 w-5" />
+                    Iniciar atendimento
+                  </a>
+                </div>
+              )}
             </div>
+            {priorityEntry?.(heroEntry, (
+              <LocalPriorityCta
+                entry={heroEntry}
+                data-city={data.cidade}
+                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                Prefiro a triagem guiada
+              </LocalPriorityCta>
+            ))}
           </div>
         </section>
 
@@ -139,9 +156,11 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
               </div>
               {/* A proposta local antecede o controle compartilhado: conteúdo regional
                   continua em primeiro plano no HTML e o composer permanece acessível. */}
-              <div className="mt-8 min-w-0 max-w-3xl text-left">
-                <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
-              </div>
+              {!priorityEntry && (
+                <div className="mt-8 min-w-0 max-w-3xl text-left">
+                  <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
+                </div>
+              )}
               {data.contextoLocal?.length ? (
                 <div className="mt-8">
                   <h3 className="text-xl font-heading font-bold text-foreground">
@@ -462,10 +481,17 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                 Precisa de um técnico em {data.cidade}?
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-                Descreva o problema pelo WhatsApp. Você recebe as primeiras orientações e, se fizer sentido,
-                combinamos a avaliação do equipamento.
+                {priorityEntry
+                  ? "Descreva o problema na triagem, confirme a modalidade e revise as condições antes de agendar."
+                  : "Descreva o problema pelo WhatsApp. Você recebe as primeiras orientações e, se fizer sentido, combinamos a avaliação do equipamento."}
               </p>
               <div className="mt-7">
+                {priorityEntry ? (
+                  <LocalPriorityCta entry={{ ...heroEntry, ctaLocation: "cidade_final" }} data-city={data.cidade} className={CTA_CLASS}>
+                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    Iniciar atendimento
+                  </LocalPriorityCta>
+                ) : (
                 <a
                   {...portalCta({ ...heroEntry, ctaLocation: "cidade_final" })}
                   target="_blank"
@@ -478,6 +504,7 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
                   <MessageCircle className="h-5 w-5" />
                   Iniciar atendimento
                 </a>
+                )}
               </div>
             </div>
           </div>
