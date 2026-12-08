@@ -578,7 +578,7 @@ export async function getBlogPosts(rootDir = ".") {
   // --- Base manual (blogPostsContentBase) ---
   const basePath = path.join(rootDir, "src/data/blogPostsContent.tsx");
   const baseSrc = await fs.readFile(basePath, "utf8");
-  const entryRe = /^  "([a-z0-9-]+)":\s*\{/gm;
+  const entryRe = /^ {2}"([a-z0-9-]+)":\s*\{/gm;
   const matches = [...baseSrc.matchAll(entryRe)];
   for (let i = 0; i < matches.length; i++) {
     const slug = matches[i][1];
@@ -613,7 +613,7 @@ export async function getBlogPosts(rootDir = ".") {
     "src/data/blogSupplementalPosts.tsx",
   );
   const supplementalSrc = await fs.readFile(supplementalPath, "utf8");
-  const supplementalEntryRe = /^  "([a-z0-9-]+)":\s*\{/gm;
+  const supplementalEntryRe = /^ {2}"([a-z0-9-]+)":\s*\{/gm;
   const supplementalMatches = [
     ...supplementalSrc.matchAll(supplementalEntryRe),
   ];
@@ -1227,7 +1227,6 @@ export async function prerenderCities(distDir) {
     `[prerender-cities] wrote /blog hub + ${blogPosts.length} blog article HTML files (${approvedCount} indexáveis, ${blogPosts.length - approvedCount} noindex,follow)`,
   );
 
-  // eslint-disable-next-line no-console
   console.log(`[prerender-cities] wrote ${written} per-route index.html files`);
 }
 
