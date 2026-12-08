@@ -166,6 +166,9 @@ const SessionMobileServicoCta = ({ entry, trackingKey, etapas, ctaLabel, onTrack
 export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => {
   const isEmpresarial = data.variante === "empresarial";
   const isMontagem = data.path === "montagem-de-pc";
+  const offerPrice = isMontagem
+    ? commercialConfig.assembly.conventional.priceValue
+    : commercialConfig.diagnosis.priceValue;
   const heroEntry = createPortalEntry({
     surface: "service",
     route: `/servicos/${data.path}`,
@@ -259,7 +262,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
         serviceName={data.serviceName}
         description={data.serviceDescription}
         path={`/servicos/${data.path}`}
-        priceFrom={isMontagem ? commercialConfig.assembly.conventional.priceValue : commercialConfig.diagnosis.priceValue}
+        priceFrom={offerPrice}
         faqs={data.faqs}
         dateModified={data.dateModified}
       />
@@ -332,7 +335,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
               {isEmpresarial
                 ? heroB2B.condicoes
                 : isMontagem
-                  ? `Curitiba e região • Montagem convencional a partir de ${commercialConfig.assembly.conventional.priceLabel} (mão de obra) • Escopo a confirmar`
+                  ? `Curitiba e região • Montagem convencional a partir de R$ ${offerPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (mão de obra) • Escopo sujeito à avaliação`
                   : `Curitiba e região • A partir de ${siteConfig.minPriceLabel}${
                     data.precoNota ? ` (${data.precoNota})` : ""
                   } • Diagnóstico honesto, sem promessa falsa`}

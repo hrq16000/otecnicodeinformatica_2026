@@ -18,11 +18,23 @@ const text = (html: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-function mainLinks(html: string) {
+function mainMarkup(html: string) {
   const body = markup(html).match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] ?? "";
   expect(body, "conteúdo principal SSR").not.toBe("");
-  return [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
+  return body;
 }
+
+function mainLinks(html: string) {
+  return [...mainMarkup(html).matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map(
+    (m) => m[1],
+  );
+}
+
+type Offer = {
+  price: string;
+  priceCurrency: string;
+  priceSpecification?: { minPrice: string };
+};
 
 type Node = {
   "@type"?: string;
@@ -30,11 +42,7 @@ type Node = {
   "@id"?: string;
   url?: string;
   name?: string;
-  offers?: {
-    price: string;
-    priceCurrency: string;
-    priceSpecification?: { minPrice: string };
-  };
+  offers?: Offer;
   itemListElement?: { position: number; name: string; item?: string }[];
   mainEntity?: { name: string; acceptedAnswer: { text: string } }[];
 };
@@ -50,6 +58,24 @@ const nodes = (html: string): Node[] => {
     ),
   ].flatMap((m) => flatten(JSON.parse(m[1])));
 };
+
+// Compare the actual JSON-LD price with visible SSR, not a price-label prefix
+// or serialized hydration data; an integer label must include the cents.
+function assertVisibleOffer(html: string, offer: Offer, path: string) {
+  const price = Number(offer.price);
+  expect(Number.isFinite(price) && price > 0, path).toBe(true);
+  expect(offer.priceCurrency, path).toBe("BRL");
+  const amount = price.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const label = `R$ ${amount}`;
+  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  expect(text(mainMarkup(html)), path).toMatch(
+    new RegExp(`${escaped}(?![\\d,])`),
+  );
+  return label;
+}
 
 async function indexed(request: APIRequestContext, path: string) {
   const response = await request.get(path, { maxRedirects: 0 });
@@ -115,9 +141,10 @@ for (const item of DISCOVERY_R2) {
     expect(Number(services[0].offers?.priceSpecification?.minPrice)).toBe(
       expectedPrice,
     );
+    const visiblePrice = assertVisibleOffer(html, services[0].offers!, path);
     if (item.slug === "montagem-de-pc") {
-      expect(content).toContain(
-        commercialConfig.assembly.conventional.priceLabel,
+      expect(text(mainMarkup(html))).toContain(
+        `Montagem convencional a partir de ${visiblePrice} (mão de obra) • Escopo sujeito à avaliação`,
       );
       expect(content).toContain(commercialConfig.assembly.gamer.priceLabel);
       expect(content).toContain("mão de obra");
@@ -151,6 +178,13 @@ for (const item of DISCOVERY_R2) {
       expect(outbound, `${path} -> ${destination}`).toContain(destination);
       const target = await indexed(request, destination);
       expect(mainLinks(target), `${destination} -> ${path}`).toContain(path);
+      if (item.regional.includes(destination)) {
+        for (const node of nodes(target)) {
+          if (node.offers?.price != null) {
+            assertVisibleOffer(target, node.offers, destination);
+          }
+        }
+      }
     }
   });
 }
