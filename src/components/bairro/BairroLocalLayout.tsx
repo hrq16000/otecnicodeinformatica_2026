@@ -26,6 +26,7 @@ import { servicoByPath, type BairroLocalData } from "@/lib/bairrosData";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { BairroFotos } from "@/components/bairro/BairroFotos";
 import { fotoTecnicaDoBairro, galeriaDoBairro, type FotoCuradaDeBairro } from "@/lib/galeriaBairro";
+import { fotoCuradaDoBairro } from "@/lib/curadoriaFotograficaBairros";
 import { SintomasFrequentesBairro } from "@/components/bairro/SintomasFrequentesBairro";
 
 const CTA_CLASS =
@@ -65,7 +66,9 @@ export const BairroLocalLayout = ({
   // Imagem principal da página: atendimento real quando existir; caso
   // contrário, foto técnica licenciada. Nunca imagem de IA, nunca placeholder.
   const galeria = galeriaDoBairro(data.slug);
-  const fotoTecnica = illustrativePhoto ?? fotoTecnicaDoBairro(data.servicosPrioritarios);
+  const fallbackFoto = fotoTecnicaDoBairro(data.servicosPrioritarios);
+  const fotoCurada = illustrativePhoto ?? fotoCuradaDoBairro(data.slug, fallbackFoto?.slug);
+  const fotoTecnica = fotoCurada ?? fallbackFoto;
   const imagemPrincipal = galeria[0]
     ? {
         url: absoluteUrl(galeria[0].src),
@@ -101,7 +104,7 @@ export const BairroLocalLayout = ({
           ? {
               creditText: imagemPrincipal.credito.autor,
               license: imagemPrincipal.credito.licencaUrl,
-              acquireLicensePage: illustrativePhoto?.origem ?? absoluteUrl("/creditos-de-imagens"),
+              acquireLicensePage: fotoCurada?.origem ?? absoluteUrl("/creditos-de-imagens"),
             }
           : {}),
       }
@@ -206,7 +209,7 @@ export const BairroLocalLayout = ({
           slug={data.slug}
           nome={data.nome}
           servicosPrioritarios={data.servicosPrioritarios}
-          illustrativePhoto={illustrativePhoto}
+          illustrativePhoto={fotoCurada}
         />
 
         {/* Introdução local + operação */}

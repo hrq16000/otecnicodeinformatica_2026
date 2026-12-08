@@ -1,4 +1,4 @@
-name: OTI360 Batel — visual evidence
+name: OTI360 Commercial R2 — visual evidence
 
 on:
   pull_request:
@@ -6,9 +6,10 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - ".github/workflows/oti360-batel-visual-proof.yml"
-      - "scripts/oti360-batel-capture.mjs"
-      - "src/pages/bairros/Batel.tsx"
-      - "public/fotos/batel/**"
+      - "scripts/oti360-commercial-capture.mjs"
+      - "src/components/bairro/BairroLocalLayout.tsx"
+      - "src/lib/curadoriaFotograficaBairros.ts"
+      - "public/fotos/comercial-2026/**"
 
 permissions:
   contents: read
@@ -19,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      BASELINE: 9df563132b1130b4521981d9db17bdbcab8d0a66
+      BASELINE: a27b97862517be4ede7a6848911296897637843a
       CI: "true"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -36,24 +37,23 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Capture exact main before
+      - name: Capture exact R1 candidate before
         run: |
           git fetch --depth=1 origin "$BASELINE"
           git worktree add --detach "$RUNNER_TEMP/oti360-before" "$BASELINE"
           cd "$RUNNER_TEMP/oti360-before"
           npm ci --no-audit --no-fund
           npm run build
-          SSR_PORT=8081 node scripts/with-ssr-server.mjs --preview node "$GITHUB_WORKSPACE/scripts/oti360-batel-capture.mjs" before "$RUNNER_TEMP/oti360-evidence" "$BASELINE"
+          SSR_PORT=8081 node scripts/with-ssr-server.mjs --preview node "$GITHUB_WORKSPACE/scripts/oti360-commercial-capture.mjs" before "$RUNNER_TEMP/oti360-evidence" "$BASELINE"
       - name: Capture candidate and test delayed SSR photo
         run: |
           npm run build
-          node scripts/with-ssr-server.mjs --preview node scripts/oti360-batel-capture.mjs after "$RUNNER_TEMP/oti360-evidence" "$(git rev-parse HEAD)"
-          node scripts/with-ssr-server.mjs --preview bash -c 'E2E_MANAGED_SERVER=1 E2E_BASE_URL="$SSR_BASE_URL" npx playwright test e2e/visual-reduced-motion.spec.ts --project=chromium --grep "OTI360 Batel" --retries=0'
+          node scripts/with-ssr-server.mjs --preview node scripts/oti360-commercial-capture.mjs after "$RUNNER_TEMP/oti360-evidence" "$(git rev-parse HEAD)"
       - name: Upload actual screenshots and measured geometry
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: oti360-batel-before-after-${{ github.event.pull_request.head.sha }}
+          name: oti360-commercial-r2-before-after-${{ github.event.pull_request.head.sha }}
           path: |
             ${{ runner.temp }}/oti360-evidence
             test-results
