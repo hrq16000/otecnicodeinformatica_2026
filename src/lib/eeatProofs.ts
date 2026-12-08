@@ -14,6 +14,8 @@
  */
 import { siteConfig } from "@/lib/siteConfig";
 import { GESTOR } from "@/lib/gestorResponsavel";
+import { getPublishableCases } from "@/lib/technicalCases";
+import { GARANTIA } from "@/lib/politicaComercial";
 
 export interface ProvaVerificavel {
   /** Rótulo curto do dado. */
@@ -61,7 +63,7 @@ export const dadosVerificaveis: ProvaVerificavel[] = [
     : []),
   { label: "Modalidades", value: "A domicílio · coleta e entrega · remoto", fonte: "Operação declarada" },
   { label: "Diagnóstico a partir de", value: siteConfig.minPriceLabel, fonte: "Política de preços publicada" },
-  { label: "Garantia do serviço", value: "90 dias sobre a mão de obra", fonte: "Política publicada" },
+  { label: "Garantia do serviço", value: GARANTIA.servicoLabel, fonte: "Política publicada" },
 ];
 
 
@@ -83,8 +85,14 @@ export const equipamentosBancada: EquipamentoBancada[] = [];
 /** Equipe técnica. VAZIO até haver autorização de publicação dos nomes. */
 export const equipeTecnica: MembroEquipe[] = [];
 
-/** Casos reais anonimizados. VAZIO até haver registro de atendimento conferido. */
-export const casosReais: CasoReal[] = [];
+/** Derivado exclusivamente do registro fail-closed; sem cadastro paralelo. */
+export const casosReais: CasoReal[] = getPublishableCases().map((c) => ({
+  titulo: c.title,
+  contexto: c.reportedSymptoms.join(" "),
+  diagnostico: c.confirmedDiagnosis.join(" "),
+  desfecho: [...c.observedResult, ...c.limitations].join(" "),
+  local: c.location.city,
+}));
 
 /** Escopo técnico reaproveitado da responsabilidade técnica institucional. */
 export const escopoTecnico = GESTOR.escopoTecnico;
