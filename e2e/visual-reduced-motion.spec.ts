@@ -1217,3 +1217,84 @@ test("R23: backup mobile defers only deep layout and keeps SSR anchors and CTA",
     await context.close();
   }
 });
+
+// Fotografia editorial do Batel: a reserva do quadro deve funcionar no HTML
+// SSR mesmo antes da hidratação e sem depender do download da imagem.
+test("OTI360 Batel: geometria SSR da foto responsiva e crédito", async ({
+  browser,
+  baseURL,
+}) => {
+  for (const width of [390, 768, 1440]) {
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width, height: 900 },
+      javaScriptEnabled: false,
+      deviceScaleFactor: 1,
+      reducedMotion: "reduce",
+    });
+    let releasePhoto!: () => void;
+    const pendingPhoto = new Promise<void>((resolve) => {
+      releasePhoto = resolve;
+    });
+    try {
+      const page = await context.newPage();
+      await page.route("**/*", (route) =>
+        new URL(route.request().url()).origin === new URL(baseURL!).origin
+          ? route.continue()
+          : route.abort(),
+      );
+      await page.route(
+        /\/fotos\/batel\/diagnostico-.*\.avif$/,
+        async (route) => {
+          await pendingPhoto;
+          await route.continue();
+        },
+      );
+      const response = await page.goto("/bairros/batel", {
+        waitUntil: "domcontentloaded",
+      });
+      expect(response?.status()).toBe(200);
+      const section = page.locator('section[aria-labelledby="foto-tecnica"]');
+      const frame = section.locator("picture");
+      const photo = frame.locator("img");
+      await expect(photo).toHaveAttribute("width", "768");
+      await expect(photo).toHaveAttribute("height", "432");
+      await expect(photo).toHaveAttribute("loading", "lazy");
+      await expect(photo).toHaveAttribute("fetchpriority", "low");
+      await expect(frame.locator('source[type="image/avif"]')).toHaveAttribute(
+        "srcset",
+        /480w.*768w/,
+      );
+      await expect(photo).toHaveAttribute("srcset", /480w.*768w/);
+      await expect(section.locator("figcaption")).toContainText(
+        "IT services EU / Pexels",
+      );
+      await expect(section.locator("figcaption")).toContainText(
+        "não é registro deste atendimento",
+      );
+      await section.scrollIntoViewIfNeeded();
+      await page.evaluate(() => document.fonts.ready);
+      const before = await frame.boundingBox();
+      expect(before).not.toBeNull();
+      expect(before!.width / before!.height).toBeCloseTo(1.6, 2);
+      expect(
+        await photo.evaluate((img: HTMLImageElement) => img.complete),
+      ).toBe(false);
+      releasePhoto();
+      await photo.evaluate((img: HTMLImageElement) => img.decode());
+      const after = await frame.boundingBox();
+      expect(after).not.toBeNull();
+      for (const key of ["x", "y", "width", "height"] as const) {
+        expect(Math.abs(after![key] - before![key])).toBeLessThan(1);
+      }
+      expect(
+        await photo.evaluate(
+          (img: HTMLImageElement) => new URL(img.currentSrc).pathname,
+        ),
+      ).toMatch(/^\/fotos\/batel\/diagnostico-(480|768)\.avif$/);
+    } finally {
+      releasePhoto();
+      await context.close();
+    }
+  }
+});
