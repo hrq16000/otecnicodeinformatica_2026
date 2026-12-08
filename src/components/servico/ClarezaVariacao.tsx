@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { copyVariacao, variantePara } from "@/lib/experimentos4b";
 import { getSessionId } from "@/lib/funnelSubmission";
 import { setActiveVariant, track } from "@/lib/funnelAnalytics";
@@ -12,11 +12,15 @@ import { setActiveVariant, track } from "@/lib/funnelAnalytics";
  * serviço, preço, prazo nem garantia.
  */
 export const ClarezaVariacao = ({ path }: { path: string }) => {
-  const sessionId = typeof window === "undefined" ? "server" : getSessionId();
-  const variacao = useMemo(() => copyVariacao(path, sessionId), [path, sessionId]);
+  // The server cannot know the browser's session. Render the same seed on
+  // SSR and the first client pass; assign the real variant only after hydration.
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  useEffect(() => { setSessionId(getSessionId()); }, []);
+  const seed = sessionId ?? "server";
+  const variacao = useMemo(() => copyVariacao(path, seed), [path, seed]);
 
   useEffect(() => {
-    if (!variacao) return;
+    if (!sessionId || !variacao) return;
     setActiveVariant(variacao.id);
     track("experiment_view", {
       experiment: "clareza-dobra-4b",
@@ -24,14 +28,14 @@ export const ClarezaVariacao = ({ path }: { path: string }) => {
       cta_location: `${path}_hero`,
     });
     return () => setActiveVariant(null);
-  }, [variacao, path]);
+  }, [sessionId, variacao, path]);
 
   if (!variacao || variacao.id === "controle") return null;
 
   return (
     <p
       data-experiment="clareza-dobra-4b"
-      data-variant={variantePara(path, sessionId)}
+      data-variant={variantePara(path, seed)}
       className="mt-3 max-w-2xl text-sm font-medium text-white/80 md:text-base"
     >
       {variacao.resumoHero}

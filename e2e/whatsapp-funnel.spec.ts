@@ -778,10 +778,9 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
           } else {
             await dialog.getByRole("radio", { name: "Computador desktop" }).click();
             await dialog.getByRole("radio", { name: "Liga e inicia normalmente" }).click();
-            if (route.path.includes("pc-gamer")) {
-              const component = dialog.getByRole("radio", { name: "Trocar ou instalar componente" });
-              if (await component.isVisible()) await component.click();
-            } else {
+            // The PC gamer route already seeds trocar-componente. Do not race
+            // the automatic advance or repeat an answered field.
+            if (!route.path.includes("pc-gamer")) {
               await dialog.getByRole("radio", { name: "Remover vírus ou lentidão" }).click();
               await dialog.getByRole("radio", { name: "Há poucos dias" }).click();
             }
