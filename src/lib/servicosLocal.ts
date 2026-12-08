@@ -146,15 +146,15 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
       {
         titulo: "Upgrade de SSD e memória RAM em Curitiba",
         paragrafos: [
-          "Trocar o HD por um SSD e ampliar a memória é o upgrade com melhor custo-benefício para deixar o computador rápido em Curitiba. Se a sua máquina demora para ligar, trava ao abrir várias abas ou ainda usa HD mecânico, o ganho de velocidade com SSD é imediato e perceptível no dia a dia.",
-          "Antes de indicar qualquer peça, verificamos a compatibilidade do seu equipamento — tipo de SSD (SATA ou NVMe), limite de memória e suporte da placa. Quando possível, clonamos o Windows para o novo disco, para que você não precise reinstalar tudo nem perder seus programas e configurações.",
+          "O upgrade de SSD e memória em Curitiba começa pela identificação do gargalo. Um HD mecânico pode limitar a inicialização e a abertura de programas; já a falta de RAM aparece com frequência ao usar vários aplicativos juntos. Se a lentidão vier de temperatura, sistema ou defeito físico, comprar uma peça sem avaliar pode não resolver o problema.",
+          "Informe a marca e o modelo completo do notebook ou da placa-mãe, o armazenamento atual e o uso pretendido. Verificamos SATA ou NVMe, espaço físico, padrão e limite de memória e se existe slot livre; memória soldada pode impedir ampliação. A clonagem do Windows e a preservação de programas dependem da leitura do disco de origem e da integridade do sistema, com backup conferido antes da mudança.",
         ],
       },
       {
         titulo: "Vale a pena dar upgrade no seu computador?",
         paragrafos: [
-          "Em máquinas com bom processador que estão apenas 'lentas', o upgrade de SSD e RAM costuma valer muito mais a pena do que trocar de computador. Já em equipamentos muito antigos ou com defeito de hardware, o upgrade não faz milagre — e dizemos isso com honestidade antes de você gastar.",
-          "Atendemos upgrade de notebook e desktop em Curitiba e região metropolitana, em domicílio ou por coleta e entrega. Também avaliamos e instalamos peças que você já comprou, verificando se são realmente compatíveis com o seu equipamento.",
+          "Em uma máquina com processador adequado ao trabalho, ampliar a memória ou trocar o HD por SSD pode evitar uma substituição desnecessária. Antes de autorizar o orçamento, confira se estão discriminados peça, instalação, backup e migração ou reinstalação. Combine também quando a máquina poderá ser usada novamente e se os arquivos e programas essenciais serão conferidos na entrega. Em equipamentos antigos ou com outro defeito, a avaliação pode indicar que o investimento não compensa.",
+          "Para notebooks e desktops em Curitiba e região metropolitana, informe o município, se já possui as peças e quanto tempo pode ficar sem a máquina. Domicílio ou coleta e entrega dependem da compatibilidade, dos testes necessários e da disponibilidade confirmada. A instalação de peça fornecida pelo cliente também começa pela conferência do modelo; não compre outra peça apenas para tentar corrigir um sintoma.",
         ],
       },
     ],
@@ -165,6 +165,9 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
     ],
     linksLocais: [
       ...REGIOES,
+      { label: "Upgrade em Curitiba: peças e migração", to: "/servicos/upgrade-ssd/curitiba" },
+      { label: "Upgrade em São José dos Pinhais: avaliação e agendamento", to: "/servicos/upgrade-ssd/sao-jose-dos-pinhais" },
+      { label: "SSD ou memória RAM: critérios de decisão", to: "/decisoes/ssd-ou-memoria-ram" },
       { label: "Manutenção de notebook", to: "/servicos/manutencao-de-notebook" },
       { label: "Manutenção de computador", to: "/servicos/manutencao-de-computador" },
       { label: "Recuperação de dados", to: "/servicos/recuperacao-de-dados" },
@@ -208,15 +211,15 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
       {
         titulo: "Recuperação de dados em Curitiba: HD, SSD, pendrive e cartão",
         paragrafos: [
-          "Apagou arquivos por engano, o sistema parou de iniciar ou o disco não é mais reconhecido? Fazemos avaliação para recuperação de dados em Curitiba de HD, SSD, pendrive e cartão de memória. Importante ser transparente: recuperação de dados não é garantida, e insistir por conta própria pode reduzir muito as chances.",
-          "O primeiro passo é avaliar o dispositivo e identificar se a falha é lógica (exclusão, corrupção, formatação) ou física (dano no hardware, ruídos). Com base nisso, explicamos as chances reais antes de qualquer tentativa e trabalhamos para não agravar o estado da mídia.",
+          "A avaliação de recuperação de dados em Curitiba se destina a HD, SSD, pendrive ou cartão que contém arquivos já perdidos ou inacessíveis. Não é a mesma contratação de um backup preventivo. Informe qual mídia falhou, o último momento em que os dados estavam acessíveis e se houve exclusão, formatação, queda ou falta de reconhecimento. Não continue usando o dispositivo para tentar confirmar o defeito.",
+          "Na avaliação, diferenciamos falha lógica, como exclusão e corrupção, de indícios de dano físico, como ruídos e queda. O estado da mídia define se é possível tentar uma cópia sem agravar a falha ou se será necessário encaminhamento especializado. A recuperação não é garantida: o escopo, os riscos e a possibilidade de tentativa são apresentados antes de autorizar qualquer intervenção.",
         ],
       },
       {
         titulo: "O que fazer ao perder arquivos importantes",
         paragrafos: [
-          "Se você apagou dados ou o disco começou a falhar, pare de usar o dispositivo imediatamente. Cada novo arquivo gravado pode sobrescrever justamente o que você quer recuperar. Se o HD faz barulho, não insista em ligar — isso costuma piorar um dano físico.",
-          "Atendemos Curitiba e região com avaliação honesta e cópia cuidadosa. Quando os dados são recuperados, entregamos em mídia segura, e sempre orientamos uma rotina de backup (disco externo e nuvem) para você não passar de novo pelo susto.",
+          "Se os arquivos foram apagados, evite instalar programas de recuperação no próprio dispositivo, formatá-lo ou gravar novos dados nele. Se o HD faz ruído anormal ou sofreu impacto, não insista em ligar. Para a triagem, descreva o sintoma e os tipos de arquivo prioritários, sem enviar arquivos particulares nem senhas.",
+          "Em Curitiba e região metropolitana, confirme a forma de coleta ou entrega da mídia para avaliação, conforme município e disponibilidade. Combine a prioridade de pastas, a mídia de destino separada, os critérios de conferência dos arquivos recuperados e a devolução do dispositivo original. A entrega depende do resultado da tentativa; depois, uma rotina de backup em mídia externa e nuvem pode reduzir o risco de nova perda.",
         ],
       },
     ],
@@ -227,6 +230,10 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
     ],
     linksLocais: [
       ...REGIOES,
+      { label: "Recuperação em Curitiba: coleta e preservação da mídia", to: "/servicos/backup-recuperacao/curitiba" },
+      { label: "Recuperação em São José dos Pinhais: triagem e transporte", to: "/servicos/backup-recuperacao/sao-jose-dos-pinhais" },
+      { label: "Arquivos apagados: primeiros cuidados", to: "/problemas/arquivos-apagados" },
+      { label: "HD fazendo barulho: quando interromper o uso", to: "/problemas/hd-fazendo-barulho" },
       { label: "Manutenção de computador", to: "/servicos/manutencao-de-computador" },
       { label: "Coleta e entrega", to: "/coleta-e-entrega" },
       { label: "Formatação", to: "/servicos/formatacao" },
@@ -239,15 +246,15 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
       {
         titulo: "Configuração de redes e Wi-Fi em Curitiba",
         paragrafos: [
-          "Wi-Fi que cai, sinal fraco em alguns cômodos ou internet instável no trabalho? Fazemos configuração de rede e Wi-Fi em Curitiba avaliando o ambiente antes de indicar solução. Muitas vezes o problema não é o plano de internet, e sim o posicionamento do roteador, interferências ou excesso de dispositivos na rede.",
-          "Configuramos roteador, repetidores e sistemas mesh para ampliar a cobertura, além de cabeamento quando faz sentido para estabilidade. Atendemos casas, apartamentos, escritórios e empresas em Curitiba e região metropolitana.",
+          "A contratação de configuração de redes e Wi-Fi em Curitiba começa pelos pontos onde a conexão falha: toda a casa, um cômodo, uma estação ou vários dispositivos no escritório. Informe o modelo do roteador, quais aparelhos apresentam o sintoma e se ele também ocorre por cabo. A comparação ajuda a distinguir limitação do provedor, cobertura, interferência e falhas do equipamento antes de comprar outro roteador.",
+          "A avaliação pode indicar ajuste do roteador, repetidor, sistema mesh ou cabeamento para casas, apartamentos, escritórios e empresas. Para Curitiba e região metropolitana, confirme município, tipo de imóvel, pontos de uso e disponibilidade para medição presencial quando necessária. Configuração de equipamento existente e instalação de infraestrutura nova são escopos diferentes.",
         ],
       },
       {
         titulo: "Repetidor, mesh ou cabo: o que resolve o seu caso",
         paragrafos: [
-          "Não existe solução única para todo ambiente. Em apartamentos e casas com poucos pontos cegos, um repetidor bem posicionado pode bastar. Em imóveis maiores ou com muitas paredes, o sistema mesh costuma oferecer transição mais suave entre os cômodos. Já ambientes que exigem estabilidade máxima pedem cabeamento.",
-          "Para empresas em Curitiba, trabalhamos estabilidade, segurança e organização da rede, com atendimento pontual ou recorrente sob consulta. O diagnóstico separa o que é problema de Wi-Fi do que é limitação do provedor.",
+          "Um repetidor depende de receber sinal suficiente para retransmitir; mesh pode facilitar a circulação entre pontos de acesso, mas a comunicação entre os nós também precisa ser avaliada. Cabeamento pode ser mais adequado para equipamentos fixos e pontos que exigem estabilidade, sujeito às condições do imóvel. Não há um equipamento que garanta cobertura em qualquer planta.",
+          "Antes de aprovar o trabalho, diferencie ajustes de configuração, equipamentos, passagem de cabos e materiais. Para empresas, informe ainda os horários em que uma interrupção de rede causaria menor impacto. Combine os pontos de teste e os critérios de validação após a execução; a comparação nos mesmos locais ajuda a verificar se a intervenção resolveu o problema. Atendimento pontual ou recorrente depende do escopo e da disponibilidade.",
         ],
       },
       {
@@ -267,6 +274,10 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
     ],
     linksLocais: [
       ...REGIOES,
+      { label: "Redes em Curitiba: avaliação no imóvel", to: "/servicos/redes-wifi/curitiba" },
+      { label: "Redes em São José dos Pinhais: diagnóstico no endereço", to: "/servicos/redes-wifi/sao-jose-dos-pinhais" },
+      { label: "Wi-Fi instável: investigar o sintoma", to: "/problemas/wifi-instavel" },
+      { label: "Impressora não imprime: identificar se é conexão", to: "/problemas/impressora-nao-imprime" },
       { label: "Suporte empresarial", to: "/servicos/suporte-tecnico-empresarial" },
       { label: "Suporte para home office", to: "/servicos/suporte-home-office" },
       { label: "Equipamentos atendidos", to: "/equipamentos-atendidos" },
