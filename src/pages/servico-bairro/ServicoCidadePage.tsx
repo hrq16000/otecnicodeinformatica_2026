@@ -12,12 +12,13 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RealImageSection } from "@/components/RealImageSection";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
+import { trackPageView } from "@/lib/analytics";
 import { SERVICOS, CIDADES, getServico, getCidade, getFaqPorServico } from "@/lib/servicoCidadeData";
 import { ServiceCityLinks } from "@/components/ServiceCityLinks";
 import NotFound from "@/pages/NotFound";
 import { SITE_BASE_URL } from "@/lib/siteConfig";
-import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
+import { PortalEntryLink } from "@/components/commercial/PortalEntryLink";
 import { resolveLocal } from "@/lib/localIndexPolicy";
 import { servicoLocal } from "@/lib/servicoCuritibaBlocos";
 
@@ -84,17 +85,19 @@ const ServicoCidadePage = () => {
 
   const isSemVisita = servico.slug === "conserto-tv" || servico.slug === "conserto-celular";
   const route = `/servicos/${servico.slug}/${cidade.slug}`;
+  // The policy already maps localized aliases to the shared service catalog.
+  const catalogService = decisao.parent?.match(/^\/servicos\/([^/]+)$/)?.[1] ?? servico.servicoSlugExistente;
+  const business = ["suporte-tecnico-empresarial", "manutencao-preventiva-empresas", "backup-para-empresas"].includes(catalogService ?? "");
   const entry = createPortalEntry({
     surface: "service",
     route,
     ctaLocation: `${servico.slug}-${cidade.slug}-hero`,
     title: `${servico.nome} em ${cidade.nome}`,
-    intent: "triage",
-    serviceSlug: servico.servicoSlugExistente ?? servico.slug,
+    intent: business ? "business" : servico.slug === "atendimento-remoto" ? "remote" : "triage",
+    serviceSlug: catalogService,
+    audienceHint: business ? "business" : undefined,
     suggestedArea: { city: cidade.nome, uf: "PR" },
   });
-  const handleWhatsAppClick = (location: string) =>
-    trackCTAClick("whatsapp", location);
 
   const beneficios = isSemVisita ? [
     { icon: CheckCircle, titulo: "Atendimento sem Compromisso", descricao: "Avaliamos o equipamento e informamos o valor antes de executar" },
@@ -195,10 +198,10 @@ const ServicoCidadePage = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center reveal-text" data-reveal-delay="300">
               <Button asChild size="lg" variant="whatsapp" className="motion-surface hover:shadow-lg">
-                <a {...portalCta(entry)} onClick={() => handleWhatsAppClick(entry.ctaLocation)} target="_blank" rel="noopener noreferrer">
+                <PortalEntryLink entry={entry}>
                   <MessageCircle className="mr-2 h-5 w-5" />
                   Iniciar atendimento
-                </a>
+                </PortalEntryLink>
               </Button>
             </div>
           </div>
@@ -331,10 +334,10 @@ const ServicoCidadePage = () => {
             Descreva o problema, revise seus dados e confirme a modalidade conforme o diagnóstico e a agenda antes de seguir pelo WhatsApp.
           </p>
           <Button asChild size="lg" variant="whatsapp" className="motion-surface hover:shadow-lg reveal-text" data-reveal-delay="200">
-            <a {...portalCta({ ...entry, ctaLocation: `${servico.slug}-${cidade.slug}-final` })} onClick={() => handleWhatsAppClick(`${servico.slug}-${cidade.slug}-final`)} target="_blank" rel="noopener noreferrer">
+            <PortalEntryLink entry={{ ...entry, ctaLocation: `${servico.slug}-${cidade.slug}-final` }}>
               <MessageCircle className="mr-2 h-5 w-5" />
               Solicitar {servico.nome} em {cidade.nome}
-            </a>
+            </PortalEntryLink>
           </Button>
         </div>
       </section>

@@ -6,6 +6,9 @@ import { FotoCredito } from "@/components/FotoCredito";
 import { useEffect } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { resolveLocal } from "@/lib/localIndexPolicy";
+import { ServiceCityLinks } from "@/components/ServiceCityLinks";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
+import { PortalEntryLink } from "@/components/commercial/PortalEntryLink";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { IMAGES } from "@/lib/images";
 import { Link } from "@/lib/router-compat";
@@ -67,6 +70,20 @@ export interface ServicoBairroData {
 export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => {
   const path = `/servicos/${data.servicoSlug}/${data.bairroSlug}`;
   const canonical = `${CANONICAL_BASE}${path}`;
+  const decision = resolveLocal(path);
+  // One approved city route uses this older neighborhood template. Keep its
+  // authored content, but use the same city navigation and entry contract.
+  const cityEntry = decision.family === "SERVICO_CIDADE" && decision.indexability === "index"
+    ? createPortalEntry({
+        surface: "service",
+        route: path,
+        ctaLocation: `${data.servicoSlug}-${data.bairroSlug}-hero`,
+        title: `${data.servico} em ${data.cidade}`,
+        intent: "triage",
+        serviceSlug: decision.parent?.match(/^\/servicos\/([^/]+)$/)?.[1],
+        suggestedArea: { city: data.cidade, uf: "PR" },
+      })
+    : null;
 
   useEffect(() => {
     trackPageView(path, `${data.servico} - ${data.bairro}`);
@@ -77,7 +94,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
    * bairro, cidade, modalidade e resumo do atendimento. Exibida na página
    * antes do envio e usada como preset do funil obrigatório V5.
    */
-  const waPreview = buildCategoryMessage(
+  const waPreview = cityEntry?.message ?? buildCategoryMessage(
     {
       cat: categoriaFromServico(data.servicoSlug),
       sym: data.servico,
@@ -149,8 +166,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
 
   // Fonte única de indexabilidade: a política local é soberana.
   // Flags herdadas nos dados não podem promover uma rota fora da policy.
-  const rotaCanonica = `/servicos/${data.servicoSlug}/${data.bairroSlug}`;
-  const decisaoLocal = resolveLocal(rotaCanonica);
+  const decisaoLocal = decision;
   const noindexRota = decisaoLocal.indexability !== "index";
 
   return (
@@ -213,10 +229,18 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center reveal-text" data-reveal-delay="300">
+              {cityEntry ? (
+                <Button asChild size="lg" variant="whatsapp" className="motion-surface hover:shadow-lg">
+                  <PortalEntryLink entry={cityEntry}>
+                    <MessageCircle className="mr-2 h-5 w-5" /> Iniciar atendimento
+                  </PortalEntryLink>
+                </Button>
+              ) : (
               <Button size="lg" variant="whatsapp" onClick={handleWhatsAppClick} className="motion-surface hover:shadow-lg">
                 <MessageCircle className="mr-2 h-5 w-5" />
                 Agendar no {data.bairro}
               </Button>
+              )}
             </div>
 
             {/* Prévia da mensagem que será enviada (transparência + contexto) */}
@@ -225,7 +249,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
               data-testid="wa-message-preview"
             >
               <p className="text-white/70 text-xs uppercase tracking-wide mb-2">
-                Prévia da mensagem no WhatsApp
+                {cityEntry ? "Contexto inicial da triagem" : "Prévia da mensagem no WhatsApp"}
               </p>
               <p className="text-white/90 text-sm whitespace-pre-line">{waPreview}</p>
             </div>
@@ -431,6 +455,19 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
             <h2 className="text-3xl font-heading font-bold text-white mb-4 reveal-text">
               Precisa de {data.servico} no {data.bairro}?
             </h2>
+            {cityEntry ? (
+              <>
+                <p className="text-white/90 mb-8 max-w-2xl mx-auto reveal-text" data-reveal-delay="100">
+                  Descreva o problema e confirme a modalidade, o local e a disponibilidade antes de seguir pelo WhatsApp.
+                </p>
+                <Button asChild size="lg" variant="whatsapp" className="motion-surface hover:shadow-lg reveal-text" data-reveal-delay="200">
+                  <PortalEntryLink entry={{ ...cityEntry, ctaLocation: `${data.servicoSlug}-${data.bairroSlug}-final` }}>
+                    <MessageCircle className="mr-2 h-5 w-5" /> Solicitar atendimento
+                  </PortalEntryLink>
+                </Button>
+              </>
+            ) : (
+              <>
             <p className="text-white/90 mb-8 max-w-2xl mx-auto reveal-text" data-reveal-delay="100">
               Entre em contato agora e agende seu atendimento. Técnico especializado com chegada rápida!
             </p>
@@ -438,11 +475,16 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
               <MessageCircle className="mr-2 h-5 w-5" />
               Chamar Técnico no {data.bairro}
             </Button>
+              </>
+            )}
           </div>
         </section>
       </AnimatedSection>
 
       {/* ═══ Related links with hover effects ═══ */}
+      {cityEntry ? (
+        <ServiceCityLinks servicoSlug={data.servicoSlug} cidadeSlug={data.bairroSlug} />
+      ) : (
       <AnimatedSection>
         <section className="py-10 bg-background">
           <div className="container mx-auto px-4">
@@ -480,6 +522,8 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
           </div>
         </section>
       </AnimatedSection>
+
+      )}
 
       <BlocoInteligencia />
       </main>

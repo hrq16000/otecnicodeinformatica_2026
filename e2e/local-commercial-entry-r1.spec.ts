@@ -92,7 +92,8 @@ for (const entry of entries) {
       expect(link).toContain('data-ai-entry-area-source="route_suggestion"');
       expect(link).toContain(`data-ai-entry-city="${entry.city}"`);
       expect(link).toContain('data-ai-entry-uf="PR"');
-      expect(link).toContain('href="https://wa.me/5541997452053?text=');
+      expect(link).toContain('href="/funil-indisponivel"');
+      expect(link).toContain('data-wa-editorial-ready="0"');
       if (entry.service)
         expect(link).toContain(`data-ai-entry-service="${entry.service}"`);
       const location = link.match(/data-cta-location="([^"]+)"/)?.[1] ?? "";
@@ -141,6 +142,8 @@ for (const entry of [entries[1], entries[3]]) {
       page.locator('[role="dialog"][data-triage="1"]'),
     ).toBeVisible();
     expect(new URL(page.url()).pathname).toBe(entry.path);
+    expect(new URL(page.url()).searchParams.get("utm_campaign")).toBe("dominancia_local_r1");
+    expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("utm_payload_v1") ?? "{}"))).toMatchObject({ utm_source: "qa", utm_medium: "e2e", utm_campaign: "dominancia_local_r1" });
     expect(externalNavigations).toEqual([]);
     expect(context.pages()).toHaveLength(1);
   });

@@ -7,8 +7,9 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Printer, MessageCircle, CalendarCheck, CheckCircle, Clock, Shield, ArrowRight } from "lucide-react";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
-import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
+import { trackPageView } from "@/lib/analytics";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
+import { PortalEntryLink } from "@/components/commercial/PortalEntryLink";
 import { MODALIDADES, VALOR_VISITA_LABEL } from "@/lib/precosConfig";
 
 const PATH = "/conserto-impressora-curitiba";
@@ -84,14 +85,14 @@ const ConsertoImpressoraCuritiba = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <a {...portalCta({ ...entry, ctaLocation: "conserto-impressora-hero" })} onClick={() => trackCTAClick("whatsapp", "conserto-impressora-hero")} target="_blank" rel="noopener noreferrer">
+              <PortalEntryLink entry={{ ...entry, ctaLocation: "conserto-impressora-hero" }}>
                 <MessageCircle className="mr-2 w-5 h-5" /> Descrever problema
-              </a>
+              </PortalEntryLink>
             </Button>
             <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
-              <a {...portalCta({ ...appointmentEntry, ctaLocation: "conserto-impressora-agendar-hero" })} onClick={() => trackCTAClick("whatsapp", "conserto-impressora-agendar-hero")} target="_blank" rel="noopener noreferrer">
+              <PortalEntryLink entry={{ ...appointmentEntry, ctaLocation: "conserto-impressora-agendar-hero" }}>
                 <CalendarCheck className="mr-2 w-5 h-5" /> Consultar atendimento
-              </a>
+              </PortalEntryLink>
             </Button>
           </div>
         </div>
@@ -238,14 +239,14 @@ const ConsertoImpressoraCuritiba = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <a {...portalCta({ ...entry, ctaLocation: "conserto-impressora-final" })} onClick={() => trackCTAClick("whatsapp", "conserto-impressora-final")} target="_blank" rel="noopener noreferrer">
+              <PortalEntryLink entry={{ ...entry, ctaLocation: "conserto-impressora-final" }}>
                 <MessageCircle className="mr-2 w-5 h-5" /> Descrever problema
-              </a>
+              </PortalEntryLink>
             </Button>
             <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
-              <a {...portalCta({ ...appointmentEntry, ctaLocation: "conserto-impressora-agendar-final" })} onClick={() => trackCTAClick("whatsapp", "conserto-impressora-agendar-final")} target="_blank" rel="noopener noreferrer">
+              <PortalEntryLink entry={{ ...appointmentEntry, ctaLocation: "conserto-impressora-agendar-final" }}>
                 <CalendarCheck className="mr-2 w-5 h-5" /> Consultar atendimento
-              </a>
+              </PortalEntryLink>
             </Button>
           </div>
         </div>
