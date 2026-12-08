@@ -67,10 +67,16 @@ describe("Autoridade técnica F4 #409", () => {
         "acceptance",
         "privacy",
         "budget",
+        "authorization",
+        "evidence",
       ] as const) {
         expect(p[field].length).toBeGreaterThan(80);
       }
       expect(p.investigation.length).toBeGreaterThanOrEqual(3);
+      expect(p.preparation).toHaveLength(3);
+      expect(new Set(p.preparation).size).toBe(3);
+      for (const item of p.preparation) expect(item.length).toBeGreaterThan(80);
+      expect(p.links).toHaveLength(p.id === "dados-backup-recuperacao" ? 4 : 3);
       expect(p.links.some((link) => link.to.startsWith("/servicos/"))).toBe(
         true,
       );

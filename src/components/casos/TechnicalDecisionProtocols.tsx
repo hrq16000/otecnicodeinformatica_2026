@@ -65,15 +65,15 @@ export function TechnicalDecisionProtocols() {
             </div>
             <div>
               <dt className="font-semibold text-foreground">
-                Qual modalidade faz sentido?
-              </dt>
-              <dd>{p.modality}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-foreground">
                 Critérios de conclusão
               </dt>
               <dd>{p.acceptance}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-foreground">
+                Qual modalidade faz sentido?
+              </dt>
+              <dd>{p.modality}</dd>
             </div>
             <div>
               <dt className="font-semibold text-foreground">
@@ -86,6 +86,30 @@ export function TechnicalDecisionProtocols() {
                 Escopo e orçamento
               </dt>
               <dd>{p.budget}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-foreground">
+                O que informar para avaliar o orçamento
+              </dt>
+              <dd>
+                <ul className="mt-1 list-disc space-y-2 pl-5">
+                  {p.preparation.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-foreground">
+                Quando autorizar ou pedir nova avaliação
+              </dt>
+              <dd>{p.authorization}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-foreground">
+                Evidências que você pode conferir na conclusão
+              </dt>
+              <dd>{p.evidence}</dd>
             </div>
           </dl>
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">

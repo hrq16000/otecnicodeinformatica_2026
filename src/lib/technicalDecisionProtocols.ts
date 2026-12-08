@@ -14,6 +14,9 @@ export interface TechnicalDecisionProtocol {
   acceptance: string;
   privacy: string;
   budget: string;
+  preparation: string[];
+  authorization: string;
+  evidence: string;
   links: LinkAutoridade[];
 }
 
@@ -42,6 +45,15 @@ export const TECHNICAL_DECISION_PROTOCOLS: TechnicalDecisionProtocol[] = [
       "Restringir o acesso aos arquivos necessários, combinar backup e autorização antes de alterar partições ou reinstalar. Não coletar senhas por mensagem; se precisar de desbloqueio, combinar procedimento com o responsável.",
     budget:
       "O diagnóstico depende da condição do equipamento, do acesso às peças, da modalidade e do tempo necessário. Mão de obra, componentes e testes adicionais são discriminados na proposta; mudança de escopo exige autorização.",
+    preparation: [
+      "Informe marca e modelo exato, sistema, tarefa que falha, mensagens de erro, se iniciou após queda, atualização ou troca de peça e se o equipamento ainda liga.",
+      "Diga quais arquivos e programas precisam ser preservados, se há cópia atual e se o equipamento pode ficar indisponível para testes de bancada.",
+      "Se já comprou memória, SSD ou outra peça, informe o código do componente; não é necessário comprar outra antes da confirmação de compatibilidade.",
+    ],
+    authorization:
+      "Não autorize formatação como resposta automática à lentidão, nem um upgrade sem identificar o gargalo e conferir a compatibilidade. Peça a separação entre teste inicial, intervenção, componentes e eventual coleta. Aprove a troca somente após entender o defeito ou ganho esperado, as alternativas e o risco para dados e licenças; se surgir outra falha, reavalie o escopo antes de executar.",
+    evidence:
+      "Peça o registro da tarefa de referência e das condições de teste, do componente reconhecido ou substituído e do resultado observado após a intervenção. Se a falha não puder ser reproduzida, essa limitação deve constar da conclusão. Um relatório ou fotografia de bancada só deve representar atendimento real quando sua origem e autorização forem comprovadas.",
     links: [
       { label: "Sintoma: computador lento", to: "/problemas/computador-lento" },
       {
@@ -78,6 +90,15 @@ export const TECHNICAL_DECISION_PROTOCOLS: TechnicalDecisionProtocol[] = [
       "Evitar capturas contendo nomes de rede, IPs internos, telas de clientes ou senhas. Acesso administrativo limitado à configuração autorizada, com credenciais tratadas pelo responsável e sessão encerrada após o teste.",
     budget:
       "Número de ambientes e dispositivos, rota de cabos, necessidade de materiais, acesso e interrupção planejada determinam a proposta. Não presumir que mesh, repetidor ou troca de plano já está incluído.",
+    preparation: [
+      "Informe se o problema afeta todos os aparelhos ou apenas um, em quais cômodos e horários, se o cabo também falha e qual atividade precisa funcionar (chamada, impressão, sistema de empresa).",
+      "Identifique plano contratado, modelo dos equipamentos de rede, pontos existentes e se há paredes, pavimentos ou rota de passagem de cabo. Não envie a senha do roteador.",
+      "Indique se há restrição de acesso a ambientes ou horário em que a rede não pode ser interrompida; a visita pode depender dessa janela.",
+    ],
+    authorization:
+      "Não aprove repetidor, mesh, cabeamento ou roteador novo apenas porque uma medição foi ruim. Exija a separação entre evidência de falha do provedor, limite de cobertura e defeito da rede local. Se forem propostos materiais ou alteração da rede, confirme pontos atendidos, percurso, intervenção autorizada, configuração de retorno e teste que definirá a conclusão.",
+    evidence:
+      "Peça um registro simples dos pontos testados, dispositivo, meio (cabo ou Wi-Fi), horário e destino. Compare perda, latência e comportamento do recurso afetado antes e depois, quando viável; registre a condição que ficou fora do alcance da intervenção. A velocidade de um único teste não comprova estabilidade em toda a rede.",
     links: [
       { label: "Sintoma: Wi-Fi instável", to: "/problemas/wifi-instavel" },
       {
@@ -111,6 +132,15 @@ export const TECHNICAL_DECISION_PROTOCOLS: TechnicalDecisionProtocol[] = [
       "Combinar quais diretórios podem ser examinados, destino protegido, acesso restrito, retenção e descarte das cópias de trabalho. Não publicar arquivos, nomes, chaves, capturas ou resultado sem registro e autorização específica.",
     budget:
       "Volume e estado da mídia, tentativas anteriores, criptografia, dispositivo de destino e necessidade de encaminhamento influenciam custo e viabilidade. Delimitar diagnóstico, tentativa de recuperação, backup e eventual serviço externo em proposta aprovada, sem assegurar resultado.",
+    preparation: [
+      "Informe tipo de mídia, capacidade aproximada, se ainda é reconhecida, o que aconteceu antes da perda e quais tentativas já foram feitas. Se há ruído, cheiro ou falha física, não religue para conferir.",
+      "Liste classes de arquivos prioritárias e a última cópia conhecida, sem enviar nomes pessoais, arquivos, credenciais ou chaves. Informe se há criptografia e se o responsável dispõe de chave de recuperação.",
+      "Defina se o objetivo é recuperar arquivos perdidos, restaurar uma cópia existente ou configurar proteção futura. Informe se há destino independente disponível e quem pode autorizar o acesso.",
+    ],
+    authorization:
+      "Separe a autorização para avaliação, tentativa de recuperação e eventual restauração em novo suporte. Não autorize procedimentos que gravem no original, sem definir risco, destino e critério de parada. Resultado integral não pode ser pressuposto: antes de contratar, confirme como será demonstrado o conteúdo legível, quais limitações serão registradas e em que situação será necessário encaminhamento especializado.",
+    evidence:
+      "Peça inventário por categoria de arquivo, data ou versão, amostras restauradas em destino independente e registro de itens ilegíveis ou não recuperados. Para rotina de backup, solicite prova de restauração de uma amostra autorizada em condição controlada; não exponha dados, telas ou chaves como prova pública.",
     links: [
       {
         label: "Decisão: backup antes da manutenção",

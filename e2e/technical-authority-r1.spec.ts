@@ -64,17 +64,36 @@ test("autoridade: três protocolos visíveis no HTML SSR e destinos realmente ex
     "Critérios de conclusão",
     "Segurança dos dados",
     "Escopo e orçamento",
+    "O que informar para avaliar o orçamento",
+    "Quando autorizar ou pedir nova avaliação",
+    "Evidências que você pode conferir na conclusão",
   ]) {
     expect(
       (body.match(new RegExp(`<dt[^>]*>${title}</dt>`, "g")) ?? []).length,
     ).toBe(3);
   }
   for (const path of paths) expect(body).toContain(`href="${path}"`);
+  // Validate the existing return trail in main content, not navigation/footer:
+  // problem → service → educational scenarios → exact authority protocol.
+  const returnTrail: Record<string, string> = {
+    "/problemas/computador-lento": "/servicos/manutencao-de-notebook",
+    "/problemas/wifi-instavel": "/servicos/redes-e-wifi",
+    "/solucoes/backup": "/servicos/recuperacao-de-dados",
+    "/servicos/manutencao-de-notebook": "/problemas-reais-e-casos",
+    "/servicos/redes-e-wifi": "/problemas-reais-e-casos",
+    "/servicos/recuperacao-de-dados": "/problemas-reais-e-casos",
+  };
   for (const path of paths) {
     const destination = await request.get(`${BASE}${path}`, {
       maxRedirects: 0,
     });
     expect(destination.status(), path).toBe(200);
+    if (returnTrail[path]) {
+      const main = visible(await destination.text()).match(
+        /<main\b[^>]*>[\s\S]*?<\/main>/i,
+      )?.[0];
+      expect(main, path).toContain(`href="${returnTrail[path]}"`);
+    }
   }
 });
 
