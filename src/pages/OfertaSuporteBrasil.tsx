@@ -92,7 +92,7 @@ const steps = [
   },
 ];
 const ctaClass =
-  "inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 py-3 text-center text-base font-bold text-slate-950 shadow-lg shadow-emerald-950/25 transition-[background-color,transform] hover:bg-emerald-200 motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:w-auto";
+  "inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 py-3 text-center text-base font-bold text-slate-950 shadow-lg shadow-emerald-950/25 motion-surface hover:bg-emerald-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:w-auto";
 
 export default function OfertaSuporteBrasil() {
   const heroEntry = brasilEntry("hero");
