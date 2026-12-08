@@ -43,18 +43,24 @@ test("entradas locais não pulam triagem no HTML estático", () => {
     const route = CURATED_ROUTES.find((entry) => entry.path === path);
     assert.ok(route, path);
     const html = staticBodyFor(route);
-    const cta = html.match(/<a\b[^>]*data-cta-location="noscript_static"[^>]*>/);
+    const cta = html.match(
+      /<a\b[^>]*data-cta-location="noscript_static"[^>]*>/,
+    );
     assert.ok(cta, path);
     assert.ok(cta[0].includes('href="/funil-indisponivel"'), path);
     assert.ok(cta[0].includes('data-wa-funnel="required"'), path);
     assert.ok(cta[0].includes(`data-ai-entry-route="${path}"`), path);
     const isHomeVisit = path === "/atendimento-domicilio";
     assert.ok(
-      cta[0].includes(`data-ai-entry-intent="${isHomeVisit ? "onsite" : "triage"}"`),
+      cta[0].includes(
+        `data-ai-entry-intent="${isHomeVisit ? "onsite" : "triage"}"`,
+      ),
       path,
     );
     assert.ok(
-      cta[0].includes(`data-ai-entry-surface="${isHomeVisit ? "hub" : "city"}"`),
+      cta[0].includes(
+        `data-ai-entry-surface="${isHomeVisit ? "hub" : "city"}"`,
+      ),
       path,
     );
     assert.doesNotMatch(
@@ -71,5 +77,8 @@ test("entradas locais não pulam triagem no HTML estático", () => {
     ({ path }) => path === "/diagnostico-360",
   );
   assert.ok(diagnostic);
-  assert.match(staticBodyFor(diagnostic), /href="\/diagnostico360\/v2\/laudo\.html"/);
+  assert.match(
+    staticBodyFor(diagnostic),
+    /href="\/diagnostico360\/v2\/laudo\.html"/,
+  );
 });
