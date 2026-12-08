@@ -808,6 +808,7 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
     });
   };
   const selector = "section.commercial-hero > div.container > div.max-w-3xl > p.mt-4";
+  const cinematic = 'head link[rel="stylesheet"][href*="cinematic"]';
   const ssr = await browser.newContext({
     viewport: { width: 390, height: 900 },
     javaScriptEnabled: false,
@@ -827,6 +828,7 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
     expect(schema.join("\n")).toContain('"FAQPage"');
     expect(schema.join("\n")).toContain('"BreadcrumbList"');
     await expect(staticPage.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(staticPage.locator(cinematic)).toHaveCount(0);
   } finally {
     await ssr.close();
   }
@@ -839,9 +841,17 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.locator(selector)).toHaveText(originalText);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator(cinematic)).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
   const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
   expect(cls).toBeLessThanOrEqual(CLS_MAX);
+  // The exclusion is route-specific; the Home must reacquire cinematic CSS.
+  const consent = page.getByRole("button", { name: /^Recusar$/i });
+  if (await consent.isVisible()) await consent.click();
+  await page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "Início", exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
+  await expect(page.locator(cinematic)).toHaveCount(1);
 });
 
 // Reproduce the partial first paint seen in Lighthouse's 0.076 CLS filmstrip:

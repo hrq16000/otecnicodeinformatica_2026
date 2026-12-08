@@ -686,14 +686,34 @@ export function linksFor(path) {
   );
 }
 
-// Sem número configurado o CTA estático aponta para a rota de indisponibilidade.
+// Mesmo fallback neutro de src/lib/config/contact.ts; sem número não há
+// destino externo. As três entradas prioritárias só liberam WA após revisão.
+const CONTACT_FALLBACK_URL = "/funil-indisponivel";
+const LOCAL_TRIAGE_FALLBACK_PATHS = new Set([
+  "/tecnico-informatica-curitiba",
+  "/tecnico-informatica-sao-jose-pinhais",
+  "/atendimento-domicilio",
+]);
 const WA_BASE = SITE_CONFIG.whatsappNumber
   ? `https://wa.me/${SITE_CONFIG.whatsappNumber}`
-  : "/funil-indisponivel";
+  : CONTACT_FALLBACK_URL;
 
 function waLink(route) {
   const msg = `Olá! Vim da página ${route.path} do site O Técnico de Informática e preciso de atendimento.`;
   return `${WA_BASE}?text=${encodeURIComponent(msg)}`;
+}
+
+function staticPrimaryCta(route) {
+  if (route.path === "/diagnostico-360") {
+    return `<p><a href="/diagnostico360/v2/laudo.html" style="color:#7fd4ec">Criar laudo técnico</a></p>`;
+  }
+  if (LOCAL_TRIAGE_FALLBACK_PATHS.has(route.path)) {
+    const isHomeVisit = route.path === "/atendimento-domicilio";
+    const surface = isHomeVisit ? "hub" : "city";
+    const intent = isHomeVisit ? "onsite" : "triage";
+    return `<p style="margin:0 0 20px"><a href="${CONTACT_FALLBACK_URL}" data-cta-location="noscript_static" data-wa-funnel="required" data-ai-entry-route="${esc(route.path)}" data-ai-entry-surface="${surface}" data-ai-entry-intent="${intent}" style="background:#166534;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Como iniciar a triagem</a></p><p style="margin:0 0 16px;font-size:.95rem">Ative o JavaScript para descrever o problema, confirmar a modalidade e revisar as condições antes do contato. Sem JavaScript, consulte a orientação no link acima.</p>`;
+  }
+  return `<p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>`;
 }
 
 /**
@@ -1187,7 +1207,7 @@ export function staticBodyFor(route) {
           <h1 style="font-size:1.6rem;line-height:1.25;margin:8px 0 12px">${esc(h1)}</h1>
           <p style="margin:0 0 16px;font-size:1rem;opacity:.94">${esc(route.description)}</p>
           ${subHtml}
-          ${route.path === "/diagnostico-360" ? `<p><a href="/diagnostico360/v2/laudo.html" style="color:#7fd4ec">Criar laudo técnico</a></p>` : `<p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>`}
+          ${staticPrimaryCta(route)}
           ${visual3qHtml(route.path)}
           ${visual3sHtml(route.path)}
           ${visual3tHtml(route.path)}
