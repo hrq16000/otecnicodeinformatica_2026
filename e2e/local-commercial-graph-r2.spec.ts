@@ -1,21 +1,27 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { inspectCuratedContent } from "../scripts/lib/curated-context-links.mjs";
+import { CURATED_PATHS } from "../scripts/lib/curated-urls.mjs";
 const policy = JSON.parse(readFileSync("src/lib/localIndexPolicy.json", "utf8")) as { entities: { path: string; family: string; indexability: string; sitemap: boolean; parent?: string }[] };
 
 const localServices = policy.entities.filter((e) =>
   e.family === "SERVICO_CIDADE" && e.indexability === "index" && e.sitemap);
 const eligible = new Set(localServices.map(e => e.path));
+const curated = new Set<string>(CURATED_PATHS);
 
-test("malha SSR nas 69 rotas: navegação relacionada sem combinações não prioritárias", async ({ request }) => {
+test("malha SSR nas 69 rotas: seção editorial reconhecida pelo gate curado sem destinos não prioritários", async ({ request }) => {
   test.setTimeout(120_000);
   expect(localServices).toHaveLength(69);
   for (const service of localServices) {
     const response = await request.get(service.path, { maxRedirects: 0 });
     expect(response.status(), service.path).toBe(200);
     const html = await response.text();
-    const nav = html.match(/<nav\b[^>]*data-local-commercial-links[^>]*>[\s\S]*?<\/nav>/)?.[0];
-    expect(nav, service.path).toBeTruthy();
-    const hrefs = [...nav!.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+    // Apenas o HTML recebido por HTTP (sem execução de JS), como no gate curado.
+    const section = html.match(/<section\b[^>]*data-local-commercial-links[^>]*>[\s\S]*?<\/section>/)?.[0];
+    expect(section, service.path).toBeTruthy();
+    expect(section).toContain('aria-labelledby="service-city-related-title"');
+    expect(section).toMatch(/<h2\b[^>]*id="service-city-related-title"[^>]*>/);
+    const hrefs = [...section!.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
     const [, , slug, city] = service.path.split("/");
     const expected = localServices.filter(e => {
       const [, , otherSlug, otherCity] = e.path.split("/");
@@ -28,6 +34,14 @@ test("malha SSR nas 69 rotas: navegação relacionada sem combinações não pri
     expect(hrefs).toContain("/servicos");
     expect(hrefs).toContain("/areas-atendidas");
     expect(hrefs).toContain(`/tecnico-informatica-${city === "sao-jose-dos-pinhais" ? "sao-jose-pinhais" : city}`);
+    // Não basta existir no DOM: o extrator oficial deve reconhecer os links
+    // como conteúdo contextual, com destinos distintos no inventário curado.
+    const structure = inspectCuratedContent(html, { pagePath: service.path });
+    expect(structure.mainCount, service.path).toBe(1);
+    const contextual = structure.links.filter((destination: string) => curated.has(destination));
+    expect(contextual.length, service.path).toBeGreaterThanOrEqual(3);
+    expect(hrefs.every(href => curated.has(href)), service.path).toBe(true);
+    expect(contextual, service.path).toEqual(expect.arrayContaining(hrefs));
     const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
     const localHrefs = [...main.matchAll(/<a\b[^>]*href="(\/servicos\/[^/"?#]+\/[^/"?#]+)"/g)].map(m => m[1]);
     expect(localHrefs.filter(href => !eligible.has(href)), service.path).toEqual([]);
@@ -73,9 +87,9 @@ test("descobrir serviço não inicia contratação; hidratação mantém malha e
   });
   const path = "/servicos/redes-wifi/curitiba";
   await page.goto(path + "?utm_source=qa&utm_medium=e2e&utm_campaign=local_r2");
-  const nav = page.locator("main nav[data-local-commercial-links]");
+  const related = page.locator("main section[data-local-commercial-links]");
   const target = "/servicos/redes-wifi/sao-jose-dos-pinhais";
-  const link = nav.locator(`a[href="${target}"]`);
+  const link = related.locator(`a[href="${target}"]`);
   await expect(link).toBeVisible();
   await expect(link).not.toHaveAttribute("data-wa-funnel", "required");
   await link.click();
