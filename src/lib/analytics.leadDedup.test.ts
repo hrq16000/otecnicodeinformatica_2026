@@ -54,6 +54,21 @@ describe("trackCTAClick — dedup de lead por sessão", () => {
     expect(ids.size).toBe(2); // ids distintos por tipo de CTA
   });
 
+  it("a entrada e o encaminhamento pelo funil não são leads; o registro confirmado é a única fonte", () => {
+    const w = window as Window & { __waFunnelBridgeReady?: boolean };
+    w.__waFunnelBridgeReady = true;
+    try {
+      trackCTAClick("whatsapp", "hero");
+      trackCTAClick("whatsapp", "funnel_hero", { engagementOnly: true });
+      expect(eventsOf("generate_lead")).toHaveLength(0);
+      expect(eventsOf("cta_click")).toHaveLength(2);
+      window.gtag = vi.fn(() => { throw new Error("analytics offline"); });
+      expect(() => trackCTAClick("whatsapp", "hero", { engagementOnly: true })).not.toThrow();
+    } finally {
+      delete w.__waFunnelBridgeReady;
+    }
+  });
+
   it("chatbot NUNCA dispara generate_lead (apenas engajamento)", () => {
     trackCTAClick("chatbot", "widget");
     trackCTAClick("chatbot", "widget");

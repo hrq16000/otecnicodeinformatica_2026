@@ -2,49 +2,8 @@ import { useId } from "react";
 import { ClipboardList, Info, PencilLine } from "lucide-react";
 import { commercialConfig } from "@/lib/config/commercial";
 
-/**
- * Projeção de leitura do resultado da F1, não um contrato de cálculo.
- * O adaptador no consumidor entrega rótulos monetários já formatados e
- * a base/condições da classificação feita pelo motor. Nenhum preço default.
- */
-export type TechnicalQuotePricing =
-  | {
-      readonly kind: "initial";
-      readonly amountLabel: string;
-      readonly basis: string;
-    }
-  | {
-      readonly kind: "estimate";
-      readonly amountLabel: string;
-      readonly basis: string;
-    }
-  | { readonly kind: "assessment_required"; readonly reason: string };
-
-export type TechnicalQuoteItem = {
-  readonly id: string;
-  readonly label: string;
-  readonly detail?: string;
-  readonly pricing:
-    | { readonly kind: "estimated"; readonly amountLabel: string }
-    | { readonly kind: "included" }
-    | { readonly kind: "assessment_required" };
-};
-
-export interface TechnicalQuoteView {
-  /** Identificador opaco e não pessoal, novo a cada revisão do resultado/contexto. */
-  readonly revision: string;
-  readonly service: string | null;
-  readonly modality: string | null;
-  readonly complexity: string | null;
-  readonly pricing: TechnicalQuotePricing;
-  readonly items: readonly TechnicalQuoteItem[];
-  readonly conditions: readonly string[];
-  readonly pendingInformation: readonly {
-    id: string;
-    label: string;
-    detail?: string;
-  }[];
-}
+import type { TechnicalQuoteView, TechnicalQuotePricing, TechnicalQuoteItem } from "@/lib/commercialQuotePresentation";
+export type { TechnicalQuoteView, TechnicalQuotePricing, TechnicalQuoteItem } from "@/lib/commercialQuotePresentation";
 
 export interface TechnicalQuoteSummaryProps {
   readonly quote: TechnicalQuoteView;
@@ -54,6 +13,7 @@ export interface TechnicalQuoteSummaryProps {
   readonly onReviewedRevisionChange: (revision: string | null) => void;
   /** Volta à triagem canônica mantendo as respostas que já foram informadas. */
   readonly onEdit: () => void;
+  readonly overviewOnly?: boolean;
 }
 
 function QuotePrice({ pricing }: { pricing: TechnicalQuotePricing }) {
@@ -111,6 +71,10 @@ function ItemPrice({ pricing }: { pricing: TechnicalQuoteItem["pricing"] }) {
           Incluso no escopo informado
         </span>
       );
+    case "not_applicable":
+      return <span className="text-muted-foreground">Não aplicável</span>;
+    case "customer_supplied":
+      return <span className="text-foreground">Fornecido pelo cliente</span>;
     case "assessment_required":
       return (
         <span className="font-medium text-muted-foreground">A avaliar</span>
@@ -129,6 +93,7 @@ export function TechnicalQuoteSummary({
   reviewedRevision,
   onReviewedRevisionChange,
   onEdit,
+  overviewOnly = false,
 }: TechnicalQuoteSummaryProps) {
   const id = useId();
   const reviewed =
@@ -151,7 +116,7 @@ export function TechnicalQuoteSummary({
             id={`${id}-title`}
             className="font-heading text-xl font-bold leading-tight sm:text-2xl"
           >
-            Revisão do orçamento técnico
+            {overviewOnly ? "Referência do atendimento" : "Revisão do orçamento técnico"}
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             Confira as informações já identificadas antes de continuar o
@@ -193,7 +158,12 @@ export function TechnicalQuoteSummary({
         <QuotePrice pricing={quote.pricing} />
       </div>
 
-      <div className="mt-5 grid min-w-0 gap-4 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      {overviewOnly && (
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          {quote.pendingInformation.length ? "Ainda há informações a confirmar. Você pode continuar sem responder novamente o que já informou." : "Confira o escopo e condições na revisão final."}
+        </p>
+      )}
+      {!overviewOnly && <div className="mt-5 grid min-w-0 gap-4 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <section aria-labelledby={`${id}-items`} className="min-w-0">
           <h3
             id={`${id}-items`}
@@ -248,7 +218,7 @@ export function TechnicalQuoteSummary({
             )}
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               O orçamento final depende do equipamento, da complexidade e da
-              condição real constatada. {commercialConfig.pricingDisclaimer}
+              condição real constatada. {!quote.conditions.includes(commercialConfig.pricingDisclaimer) && commercialConfig.pricingDisclaimer}
             </p>
           </section>
 
@@ -292,9 +262,9 @@ export function TechnicalQuoteSummary({
             )}
           </section>
         </div>
-      </div>
+      </div>}
 
-      <fieldset className="mt-5 min-w-0 rounded-xl border border-border bg-background p-3 sm:p-4">
+      {!overviewOnly && <fieldset data-quote-review className="mt-5 min-w-0 rounded-xl border border-border bg-background p-3 sm:p-4">
         <legend className="px-1 font-heading text-base font-semibold">
           Sua revisão
         </legend>
@@ -331,7 +301,7 @@ export function TechnicalQuoteSummary({
           <PencilLine className="size-4 shrink-0" aria-hidden="true" />
           Ajustar dados da triagem
         </button>
-      </fieldset>
+      </fieldset>}
     </section>
   );
 }

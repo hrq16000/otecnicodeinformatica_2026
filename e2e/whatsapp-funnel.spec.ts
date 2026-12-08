@@ -361,7 +361,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await expect(dialog.getByText(/Só orçamento/i)).toHaveCount(0);
   });
 
-  test("TV não liga → coleta obrigatória com R$ 299,99 e pergunta 'quando aconteceu'", async ({ page }) => {
+  test("TV não liga → coleta obrigatória sujeita à avaliação e pergunta 'quando aconteceu'", async ({ page }) => {
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("networkidle");
     const dialog = await openFunnel(page);
@@ -380,7 +380,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await dialog.getByRole("radio", { name: /Sem pressa/i }).click();
 
     await expect(dialog.getByText(/Coleta e entrega/i).first()).toBeVisible();
-    await expect(dialog.getByText(/R\$ 299,99/i).first()).toBeVisible();
+    await expect(dialog.getByText("Orçamento sujeito à avaliação", { exact: true }).first()).toBeVisible();
   });
 
   test("PC funcionando + instalar programa → atendimento remoto", async ({ page }) => {
@@ -400,7 +400,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await dialog.getByRole("radio", { name: /Próximas 72 horas úteis/i }).click();
 
     await expect(dialog.getByText(/Atendimento remoto/i).first()).toBeVisible();
-    await expect(dialog.getByText(/Coleta e entrega/i)).toHaveCount(0);
+    await expect(dialog.getByText("Coleta e entrega", { exact: true })).toHaveCount(0);
   });
 
   test("botão flutuante abre o funil e evento preserva click_location", async ({ page }) => {
@@ -679,6 +679,7 @@ for (const width of [390, 768, 1440]) {
         () => (window as Window & { __r12Opened?: string[] }).__r12Opened,
       ),
     ).toEqual([]);
+    await funnel.getByRole("checkbox", { name: /Conferi os dados/ }).check();
     await funnel.getByRole("button", { name: "Agendar agora" }).click();
     await expect
       .poll(() =>
@@ -711,3 +712,131 @@ for (const width of [390, 768, 1440]) {
     await expect(page.getByTestId("exit-intent-dialog")).toHaveCount(0);
   });
 }
+
+test.describe("Orçamento técnico — contratação pela triagem canônica", () => {
+  for (const route of [
+    { path: "/oferta-suporte-brasil", equipment: "tv", city: "Campinas, SP", name: "parceiro a confirmar" },
+    { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "visita técnica" },
+    { path: "/servicos/conserto-tv", equipment: "tv", city: "Batel, Curitiba", name: "reparo delicado e coleta" },
+    { path: "/servicos/pc-gamer", equipment: "pc", city: "Batel, Curitiba", name: "PC gamer" },
+    { path: "/servicos/suporte-tecnico-empresarial", equipment: "business", city: "Batel, Curitiba", name: "visita empresarial" },
+  ] as const) {
+    for (const width of [390, 768, 1440]) {
+      test(`${route.name} — ${width}px: orçamento, revisão e continuidade offline`, async ({ page, context, baseURL }, info) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        const origin = new URL(baseURL!).origin;
+        const errors: string[] = [];
+        page.on("pageerror", e => errors.push(e.message));
+        await context.route("**/*", r => {
+          const req = r.request();
+          return new URL(req.url()).origin === origin && ["GET", "HEAD"].includes(req.method()) &&
+            !new URL(req.url()).pathname.startsWith("/_serverFn/") ? r.continue() : r.abort();
+        });
+        await page.addInitScript(() => {
+          const qa = window as Window & { __qaCommercialWA?: string[] };
+          qa.__qaCommercialWA = [];
+          window.open = url => { qa.__qaCommercialWA!.push(String(url)); return null; };
+          window.confirm = () => true;
+          // A broken analytics script must not stop the review or handoff.
+          window.gtag = (type, event) => {
+            if (type === "event" && typeof event === "string" && /^wa_funnel_|^wa_click$|^whatsapp_open$/.test(event)) {
+              throw new Error("Synthetic funnel telemetry unavailable");
+            }
+          };
+        });
+        expect((await page.goto(route.path + "?utm_source=qa-r2-f2&utm_medium=test#agendamento", { waitUntil: "domcontentloaded" }))?.status()).toBe(200);
+        await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+        const dialog = page.getByRole("dialog", { name: "Triagem antes do atendimento" });
+        await expect(dialog).toBeVisible();
+        if (route.equipment === "business") {
+          await dialog.getByRole("radio", { name: /Para uma empresa ou organização/i }).click();
+          await dialog.getByLabel(/Seu nome/i).fill("Pessoa QA");
+          await dialog.getByRole("radio", { name: "Resolver um problema pontual" }).click();
+          await dialog.getByRole("radio", { name: "Atendimento avulso (uma demanda agora)" }).click();
+          await dialog.getByRole("radio", { name: "2 a 5 equipamentos" }).click();
+          await dialog.getByRole("checkbox", { name: "Não existe" }).click();
+          await dialog.getByRole("radio", { name: "Algumas pessoas estão afetadas" }).click();
+          await dialog.getByLabel(/Descreva brevemente o que está acontecendo/).fill("Falha sintética em duas estações de trabalho");
+          await dialog.getByRole("button", { name: "Continuar" }).click();
+          await dialog.getByLabel(/Bairro e cidade/i).fill(route.city);
+          await dialog.getByRole("radio", { name: "Atendimento no endereço" }).click();
+          await dialog.getByRole("radio", { name: "Sem pressa" }).click();
+        } else {
+          await dialog.getByRole("radio", { name: /Para mim ou minha residência/i }).click();
+          const name = dialog.getByLabel(/Seu nome/i);
+          // Service-page presets are honored; choose equipment only if needed.
+          if (!route.path.startsWith("/servicos/")) {
+            await dialog.getByRole("button", { name: route.equipment === "tv" ? /^TV$/ : /PC \/ Notebook/i }).click();
+          }
+          await name.fill("Pessoa QA");
+          await dialog.getByLabel(/Bairro e cidade/i).fill(route.city);
+          if (route.equipment === "tv") {
+            await dialog.getByRole("radio", { name: /^LED$/ }).click();
+            await dialog.getByRole("radio", { name: /^Não liga$/ }).click();
+            await dialog.getByRole("radio", { name: /^Hoje$/ }).click();
+          } else {
+            await dialog.getByRole("radio", { name: "Computador desktop" }).click();
+            await dialog.getByRole("radio", { name: "Liga e inicia normalmente" }).click();
+            if (route.path.includes("pc-gamer")) {
+              const component = dialog.getByRole("radio", { name: "Trocar ou instalar componente" });
+              if (await component.isVisible()) await component.click();
+            } else {
+              await dialog.getByRole("radio", { name: "Remover vírus ou lentidão" }).click();
+              await dialog.getByRole("radio", { name: "Há poucos dias" }).click();
+            }
+          }
+          await dialog.getByRole("radio", { name: "Sem pressa" }).click();
+        }
+        await expect(dialog.getByRole("heading", { name: "Referência do atendimento" })).toBeVisible();
+        if (route.path.includes("pc-gamer")) {
+          await dialog.getByLabel(/Qual é o escopo da montagem/).selectOption("gamer");
+        }
+        await expect(dialog.getByText("Orçamento sujeito à avaliação", { exact: true })).toBeVisible();
+        await dialog.getByRole("button", { name: "Continuar" }).click();
+        await expect(dialog.getByText("Registro de ciência e aceite eletrônico")).toBeVisible();
+        const faixa = dialog.getByLabel(/Faixa de distância/i);
+        if (route.city === "Campinas, SP") await expect(faixa).toHaveCount(0);
+        else if (await faixa.isVisible()) await faixa.selectOption("f1");
+        for (const checkbox of await dialog.getByRole("checkbox").all()) await checkbox.check();
+        await dialog.getByRole("button", { name: "Continuar" }).click();
+        const summary = dialog.getByRole("region", { name: "Revisão do orçamento técnico" });
+        await expect(summary).toBeVisible();
+        await expect(dialog.locator("pre")).toContainText(route.city);
+        const review = summary.getByRole("checkbox", { name: /Conferi os dados/ });
+        const submit = dialog.getByRole("button", { name: "Agendar agora" });
+        await submit.click();
+        await expect(review).toBeFocused();
+        await page.keyboard.press("Space");
+        await expect(review).toBeChecked();
+        const notes = dialog.getByRole("textbox", { name: "Observação adicional" });
+        await notes.fill("QA — revisão alterada");
+        await expect(review).not.toBeChecked();
+        await review.check();
+        const preview = (await dialog.locator("pre").textContent())!;
+        expect(preview).toContain("*Resumo comercial");
+        expect(preview).not.toContain("Valor mínimo informado");
+        expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+        expect(await summary.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+        const { default: AxeBuilder } = await import("@axe-core/playwright");
+        const axe = await new AxeBuilder({ page }).include('[data-triage="1"]')
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+        expect(axe.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+        await info.attach(`orcamento-${width}.png`, { body: await page.screenshot({ animations: "disabled" }), contentType: "image/png" });
+        await submit.click();
+        await expect(dialog.getByText(/Não foi possível confirmar o registro/)).toBeVisible();
+        const urls = await page.evaluate(() => (window as Window & { __qaCommercialWA?: string[] }).__qaCommercialWA!);
+        expect(urls).toHaveLength(1);
+        const url = new URL(urls[0]);
+        expect(url.origin + url.pathname).toBe("https://wa.me/5541997452053");
+        expect(url.searchParams.get("utm_source")).toBe("qa-r2-f2");
+        const text = url.searchParams.get("text")!;
+        expect(text.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(preview.split("*Resumo comercial")[1].split("_Triagem")[0]);
+        await dialog.getByRole("button", { name: "Voltar à revisão" }).click();
+        await expect(review).not.toBeChecked();
+        expect(errors).toEqual([]);
+      });
+    }
+  }
+});

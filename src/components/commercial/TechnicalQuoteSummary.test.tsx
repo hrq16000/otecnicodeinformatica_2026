@@ -103,6 +103,7 @@ describe("TechnicalQuoteSummary — apresentação independente F2", () => {
         ...syntheticQuote,
         pricing: {
           kind: "initial",
+          reference: { kind: "initial-window", amountCents: 4200, unitMinutes: 30 },
           amountLabel: "R$ 42,00",
           basis: "Escopo inicial sintético.",
         },
@@ -156,6 +157,7 @@ describe("TechnicalQuoteSummary — apresentação independente F2", () => {
         ...syntheticQuote,
         pricing: {
           kind: "estimate",
+          reference: { kind: "starting", amountCents: 1 },
           amountLabel: " ",
           basis: "Sem valor informado.",
         },
@@ -163,7 +165,8 @@ describe("TechnicalQuoteSummary — apresentação independente F2", () => {
           {
             id: "qa-empty",
             label: "Item sem valor",
-            pricing: { kind: "estimated", amountLabel: "" },
+            detail: "Fixture de rótulo vazio.",
+            pricing: { kind: "estimated", amountLabel: "", reference: { kind: "starting", amountCents: 1 } },
           },
         ],
       }).element,

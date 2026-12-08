@@ -150,6 +150,8 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
       // closes the dialog during the bounded recording request.
       let release!: (receipt: SubmissionReceipt) => void;
       recording.promise = new Promise<SubmissionReceipt>(resolve => { release = resolve; });
+      const review = scoped.getByRole("checkbox", { name: /Conferi os dados/ });
+      await act(async () => { review.click(); });
       const submit = scoped.getByRole("button", { name: "Agendar agora" });
       await act(async () => { submit.click(); submit.click(); });
       await waitFor(() => expect(recording.calls).toHaveBeenCalledOnce());
@@ -180,6 +182,9 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
         recording.promise = Promise.resolve({ status });
         openSpy.mockReturnValueOnce(null);
       }
+      const resumedReview = within(resumed).getByRole("checkbox", { name: /Conferi os dados/ });
+      expect(resumedReview).not.toBeChecked();
+      await act(async () => { resumedReview.click(); });
       await act(async () => { resumeSubmit.click(); });
       await waitFor(() => expect(openSpy).toHaveBeenCalled());
       const href = (openSpy.mock.calls as unknown as [string | URL][])

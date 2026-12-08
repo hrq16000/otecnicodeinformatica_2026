@@ -72,6 +72,7 @@ test("cabeamento abre a triagem contextual, preserva os dados e só encaminha ap
   await page.route("**/*", (route) =>
     route.request().method() === "POST" ? route.abort() : route.fallback(),
   );
+  await dialog.getByRole("checkbox", { name: /Conferi os dados/ }).check();
   await dialog.getByRole("button", { name: "Agendar agora" }).click();
   await expect.poll(captured).not.toBeNull();
   const url = new URL((await captured())!);
