@@ -119,6 +119,7 @@ function cluster8fInboundHtml(path) {
 }
 
 import { BASE_URL, WHATSAPP_NUMBER, OPENING_HOURS } from "./lib/site-env.mjs";
+import { socialProfiles } from "../config/social-profiles.mjs";
 
 // Fail-closed: sem VITE_SITE_DOMAIN, URLs relativas (nunca o domínio herdado).
 export const SITE = BASE_URL;
@@ -132,6 +133,7 @@ export const SITE_CONFIG = {
   foundedYear: (process.env.VITE_BRAND_FOUNDED_YEAR || "").trim(),
   phoneE164: WHATSAPP_NUMBER ? `+${WHATSAPP_NUMBER}` : "",
   whatsappNumber: WHATSAPP_NUMBER,
+  sameAs: socialProfiles.map(({ url }) => url),
   primaryCity: "Curitiba",
   region: "PR",
   country: "BR",
@@ -1205,6 +1207,15 @@ export function staticBodyFor(route) {
             <li><a href="/gestor-responsavel" style="color:#7fd4ec">Gestor responsável e escopo técnico</a></li>
             <li><a href="/precos-e-politicas" style="color:#7fd4ec">Preços, garantia e políticas</a></li>
           </ul>
+          <nav aria-label="Redes sociais oficiais">
+            <h2 style="font-size:1.1rem;margin:24px 0 8px">Siga a OTI</h2>
+            <ul style="line-height:1.9;padding-left:20px">${socialProfiles
+              .map(
+                ({ label, url }) =>
+                  `<li><a href="${esc(url)}" style="color:#7fd4ec" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`,
+              )
+              .join("")}</ul>
+          </nav>
           <p style="margin-top:22px;font-size:.85rem;opacity:.85">Para uma experiência completa, ative o JavaScript no seu navegador.</p>
         </div>`;
 }
@@ -1231,6 +1242,7 @@ function localBusiness(path, { name, description, areaServed } = {}) {
       name: n,
     })),
     openingHoursSpecification: OPENING_HOURS,
+    sameAs: SITE_CONFIG.sameAs,
     ...(description ? { description } : {}),
   };
 }
@@ -1265,6 +1277,9 @@ function organization() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
+      ...(SITE_CONFIG.whatsappNumber
+        ? { url: `https://wa.me/${SITE_CONFIG.whatsappNumber}` }
+        : {}),
       availableLanguage: "Portuguese",
       areaServed: SITE_CONFIG.serviceArea.map((name) => ({
         "@type": "City",
@@ -1272,9 +1287,7 @@ function organization() {
       })),
       ...(OPENING_HOURS.length ? { hoursAvailable: OPENING_HOURS } : {}),
     },
-    ...(SITE_CONFIG.whatsappNumber
-      ? { sameAs: [`https://wa.me/${SITE_CONFIG.whatsappNumber}`] }
-      : {}),
+    sameAs: SITE_CONFIG.sameAs,
   };
 }
 
