@@ -164,6 +164,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     relacionados: [
+      { to: "/servicos/suporte-home-office", titulo: "Suporte ao posto de home office", desc: "Se a falha está apenas no equipamento usado para trabalhar, avalie acesso, aplicativos e periféricos antes de mudar a rede do imóvel." },
       { to: "/servicos/redes-e-wifi", titulo: "Redes e Wi-Fi", desc: "Escopo do serviço de rede, cobertura e configuração." },
       { to: "/problemas/impressora-nao-imprime", titulo: "Impressora não imprime em rede", desc: "Quando a fila some ou a impressora fica offline, a causa costuma ser a mesma instabilidade de rede." },
       { to: "/empresas", titulo: "Atendimento para empresas", desc: "Rede instável parando o escritório: prioridade e escopo próprios." },
@@ -494,6 +495,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     relacionados: [
+      { to: "/servicos/pc-gamer", titulo: "Manutenção de PC gamer sob carga", desc: "Quando o desligamento ocorre no jogo, avaliar fonte, refrigeração e estabilidade na configuração real é mais útil que trocar a GPU por suposição." },
       { to: "/servicos/computador-nao-liga", titulo: "Computador não liga", desc: "Quando o desligamento evolui para máquina que não dá sinal nenhum." },
       { to: "/problemas/computador-esquentando", titulo: "Computador esquentando", desc: "Quando o desligamento aparece sob carga, compare o sintoma com a trilha de temperatura." },
       { to: "/glossario/thermal-throttling", titulo: "Thermal throttling", desc: "Entenda a redução automática de desempenho por temperatura e por que ela é diferente de um corte de energia." },
@@ -936,6 +938,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     relacionados: [
+      { to: "/servicos/montagem-de-pc", titulo: "Montagem e conferência de compatibilidade", desc: "Se o sintoma começou na primeira partida de uma montagem nova, a lista de peças, cabos e firmware orienta a validação do conjunto." },
       { to: "/servicos/manutencao-de-computador", titulo: "Manutenção de computadores", desc: "Diagnóstico, limpeza técnica e troca de componentes com teste sob carga." },
       { to: "/servicos/conserto-monitor", titulo: "Conserto de monitor", desc: "Quando o teste mostra que o problema está na tela, não no gabinete." },
       { to: "/problemas/cheiro-de-queimado", titulo: "Cheiro de queimado no computador", desc: "Sinal de risco elétrico: interrompa o uso antes de continuar testando vídeo." },
@@ -1353,6 +1356,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     relacionados: [
+      { to: "/servicos/manutencao-preventiva-empresas", titulo: "Manutenção preventiva para empresas", desc: "Quando várias estações precisam de revisão planejada, inventário, janelas e relatório reduzem intervenções por palpite." },
       { to: "/servicos/manutencao-de-computador", titulo: "Manutenção de computadores", desc: "Limpeza técnica, troca de pasta térmica e medição antes e depois." },
       { to: "/problemas/computador-desliga-sozinho", titulo: "Computador desliga sozinho", desc: "Quando o calor evolui para desligamento por proteção." },
       { to: "/problemas/computador-lento", titulo: "Computador lento", desc: "Lentidão que não melhora depois da limpeza tem outra origem." },

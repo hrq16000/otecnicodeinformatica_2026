@@ -30,15 +30,27 @@ const REGIOES = [
   { label: "Araucária", to: "/tecnico-informatica-araucaria" },
 ];
 
+export const COBERTURA_COMERCIAL_R2 =
+  "Para atendimento presencial em Curitiba e Região Metropolitana, consultamos a operação própria conforme endereço, tipo de serviço e agenda. Nas demais localidades, quando necessário, consultamos a disponibilidade de parceiros; não há confirmação automática de visita.";
+
 export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
   // 1 ── FORMATAÇÃO ────────────────────────────────────────────
   formatacao: {
     blocoLocal: [
       {
+        titulo: "O que informar antes de autorizar a reinstalação",
+        paragrafos: [
+          "Tela azul depois de atualizar, aplicativo que não abre e Windows que não inicia não justificam automaticamente apagar o sistema. Informe a versão instalada, quando começou a falha e se o equipamento ainda inicia em modo normal. Se houver falha de leitura, ruído de disco ou pedido inesperado de chave BitLocker, preserve a mídia e a chave de recuperação antes de qualquer tentativa.",
+          "Reparo de inicialização, reinstalação preservando arquivos e instalação limpa têm consequências diferentes. Conferimos a compatibilidade do modelo com o sistema, os drivers, o direito de uso da licença e os programas que dependem de instalador próprio. Backup não é sinônimo de reinstalar sem risco: a cópia precisa ser legível, armazenada separadamente e conferida com o cliente.",
+          "Para avaliar o orçamento, descreva volume de dados, software de trabalho, necessidade de migração, licenças disponíveis e período em que pode ficar sem a máquina. Se o sistema liga e a conexão é estável, uma avaliação remota pode indicar reparo; reinstalação completa, disco instável ou testes físicos dependem de visita compatível ou bancada. Combine o que será restaurado e testado na entrega.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
+      {
         titulo: "Formatação de computador em Curitiba com backup dos arquivos",
         paragrafos: [
-          "Se você procura formatação de computador em Curitiba feita com cuidado, o ponto de partida é sempre o backup. Antes de reinstalar o Windows, copiamos documentos, fotos, planilhas e o que mais for importante para você, e só depois começamos a formatação de fato. Assim você não corre o risco de perder anos de arquivos por causa de uma reinstalação apressada.",
-          "Atendemos formatação de PC de mesa e formatação de notebook em Curitiba e região metropolitana, tanto em domicílio quanto por coleta e entrega. Trabalhamos com Windows 10 e Windows 11 originais, drivers atualizados e os programas essenciais do dia a dia (navegador, pacote de produtividade, leitor de PDF e antivírus) já configurados na entrega.",
+          "Se você procura formatação de computador em Curitiba feita com cuidado, o ponto de partida é sempre o backup. Antes de reinstalar o Windows, copiamos documentos, fotos, planilhas e o que mais for importante para você, e só depois começamos a formatação de fato. A cópia é conferida quando a mídia permite leitura; se os dados não puderem ser preservados, a reinstalação fica condicionada à avaliação e à autorização do cliente.",
+          "Atendemos formatação de PC de mesa e formatação de notebook em Curitiba e região metropolitana, tanto em domicílio quanto por coleta e entrega. Trabalhamos com instalações legítimas de Windows compatíveis com o equipamento e a licença válida, drivers suportados e programas essenciais conforme o escopo aprovado.",
         ],
       },
       {
@@ -50,11 +62,12 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
       },
     ],
     faqsLocais: [
-      { question: "Vocês fazem formatação de computador em domicílio em Curitiba?", answer: "Sim. Fazemos formatação a domicílio em Curitiba e região, com horário agendado, ou por coleta e entrega do equipamento quando você preferir. Em ambos os casos o backup dos seus dados é feito antes de reinstalar o sistema." },
+      { question: "Vocês fazem formatação de computador em domicílio em Curitiba?", answer: "Sim. Fazemos formatação a domicílio em Curitiba e região, com horário agendado, ou por coleta e entrega do equipamento quando você preferir. Em ambos os casos, a cópia e a conferência dependem da leitura da mídia; não reinstalamos antes de esclarecer o risco e a autorização." },
       { question: "Qual o valor da formatação de PC ou notebook em Curitiba?", answer: `Quando aplicável, o diagnóstico parte de ${VALOR_DIAGNOSTICO_LABEL} e o valor final da formatação depende do volume de backup, do tipo de equipamento e dos programas específicos que você usa. Você aprova o valor antes de qualquer serviço.` },
-      { question: "A formatação inclui a instalação do Windows e dos programas?", answer: "Sim. Entregamos com Windows 10 ou 11 ativado, drivers instalados, navegador, antivírus e pacote de produtividade configurados conforme o seu uso." },
+      { question: "A formatação inclui a instalação do Windows e dos programas?", answer: "A instalação usa versão compatível, drivers suportados e licença válida. Programas e licenças são conferidos conforme o escopo aprovado." },
     ],
     linksLocais: [
+      { label: "Formatação: backup e logística em Curitiba", to: "/servicos/formatacao-computador/curitiba" },
       ...REGIOES,
       { label: "Manutenção de computador", to: "/servicos/manutencao-de-computador" },
       { label: "Upgrade de SSD e RAM", to: "/servicos/upgrade-ssd-ram" },
@@ -65,6 +78,15 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
   // 2 ── MANUTENÇÃO DE NOTEBOOK ────────────────────────────────
   "manutencao-de-notebook": {
     blocoLocal: [
+      {
+        titulo: "Diagnóstico de notebook: energia, tela, estrutura e dados",
+        paragrafos: [
+          "Não carrega mesmo conectado, liga mas não mostra imagem, desliga durante o uso ou apresenta folga na dobradiça: descreva qual sinal aparece antes da falha. Informe modelo completo, comportamento do LED, carregador que acompanha o aparelho e se houve queda ou contato com líquido. Não force a abertura de uma tampa danificada nem energize equipamento molhado.",
+          "Um problema de carregamento não comprova bateria ruim: alimentação, conector e circuito de entrada precisam ser isolados. A troca de tela exige painel e conector compatíveis; teclado e dobradiça variam por chassi. Em modelos com componentes soldados, nem todo defeito permite substituição simples. Preservar arquivos tem prioridade quando o armazenamento está em risco.",
+          "Configuração de software pode ser avaliada remotamente se a máquina funciona; desmontagem, teste elétrico e reparo de placa exigem condições de bancada e transporte acordado. Confirme modelo, urgência, possibilidade de ficar sem o notebook, disponibilidade de peça e se a proposta discrimina diagnóstico, mão de obra, insumos e condições de entrega. Não compre peça somente com base no sintoma.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
       {
         titulo: "Conserto e assistência técnica de notebook em Curitiba",
         paragrafos: [
@@ -88,12 +110,13 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
       },
     ],
     faqsLocais: [
-      { question: "Onde consertar meu notebook em Curitiba?", answer: "Atendemos toda Curitiba e região metropolitana em domicílio ou por coleta e entrega. Basta descrever o problema pelo WhatsApp que orientamos o próximo passo e o formato de atendimento ideal." },
+      { question: "Onde consertar meu notebook em Curitiba?", answer: "Para Curitiba e região metropolitana, a operação própria confirma domicílio ou coleta e entrega conforme endereço, modelo, escopo e agenda. Descreva o problema pelo WhatsApp para combinar a modalidade." },
       { question: "Quanto custa a assistência técnica de notebook em Curitiba?", answer: `Quando aplicável, o diagnóstico parte de ${VALOR_DIAGNOSTICO_LABEL}. O valor final depende do modelo do notebook, da peça necessária (tela, teclado, bateria, dobradiça) e da complexidade do reparo. Você só aprova depois de saber o valor.` },
       { question: "Qual assistência técnica de notebook atende a minha marca?", answer: "Atendemos as principais marcas do mercado — Dell, Lenovo, Acer, Samsung, HP, Asus, Positivo, LG e Vaio — para os defeitos mais comuns de tela, teclado, bateria, aquecimento e desempenho. Modelos e peças específicas são confirmados no diagnóstico." },
       { question: "O conserto de notebook é feito conforme a disponibilidade da agenda?", answer: "Serviços simples, como limpeza interna e troca de pasta térmica, muitas vezes saem conforme a disponibilidade da agenda. Reparos que dependem de peça específica levam mais tempo, e informamos o prazo junto com o valor." },
     ],
     linksLocais: [
+      { label: "Conserto de notebook: visita e coleta em São José dos Pinhais", to: "/servicos/conserto-notebook/sao-jose-dos-pinhais" },
       ...REGIOES,
       { label: "Upgrade de SSD e RAM", to: "/servicos/upgrade-ssd-ram" },
       { label: "Formatação", to: "/servicos/formatacao" },
@@ -104,6 +127,15 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
   // 3 ── MANUTENÇÃO DE COMPUTADOR ──────────────────────────────
   "manutencao-de-computador": {
     blocoLocal: [
+      {
+        titulo: "PC de mesa instável: separar a falha antes de substituir",
+        paragrafos: [
+          "Quando o desktop não dá imagem, observe se há alimentação, se os ventiladores iniciam e se o monitor mostra sua própria mensagem. Reinícios em carga, travamento em repouso ou falha logo depois de trocar uma peça são pistas diferentes. Anote a configuração, alterações recentes e os periféricos envolvidos; cheiro de queimado exige desligar e não insistir.",
+          "O teste de fonte deve considerar conectores e capacidade para a configuração; memória, placa de vídeo e armazenamento precisam ser compatíveis e avaliados separadamente. Limpeza ou pasta térmica não substituem o teste de estabilidade, e trocar a placa-mãe sem confirmar a falha pode inviabilizar a plataforma inteira. A decisão entre reparo, troca e upgrade depende do diagnóstico e da finalidade do PC.",
+          "No endereço é possível verificar cabos, monitor e configurações compatíveis; se a falha exigir peças de teste, desmontagem ou medição elétrica, combine a coleta do gabinete e os acessórios indispensáveis. A proposta separa mão de obra, peça, transporte e teste final sob a carga que falhava. Informe a janela de parada e se há dados a preservar antes de qualquer intervenção.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
       {
         titulo: "Manutenção e conserto de computador de mesa em Curitiba",
         paragrafos: [
@@ -133,6 +165,8 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
       { question: "Quanto custa a manutenção de computador em Curitiba?", answer: `Quando aplicável, o diagnóstico parte de ${VALOR_DIAGNOSTICO_LABEL} e o valor final depende do componente afetado e da necessidade de peça. Nada é executado sem a sua aprovação.` },
     ],
     linksLocais: [
+      { label: "Conserto de PC: avaliação e logística em Curitiba", to: "/servicos/conserto-pc/curitiba" },
+      { label: "Conserto de PC: avaliação e logística em São José dos Pinhais", to: "/servicos/conserto-pc/sao-jose-dos-pinhais" },
       ...REGIOES,
       { label: "Formatação", to: "/servicos/formatacao" },
       { label: "Upgrade de SSD e RAM", to: "/servicos/upgrade-ssd-ram" },
@@ -178,26 +212,36 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
   "remocao-de-virus": {
     blocoLocal: [
       {
+        titulo: "Contenção, limpeza e recuperação de confiança no sistema",
+        paragrafos: [
+          "Lentidão repentina acompanhada de extensões desconhecidas e anúncios é diferente de arquivos que passam a exigir resgate ou contas que enviam mensagens sem autorização. Se houver indício de criptografia maliciosa, interrompa a conexão da máquina com a rede e evite conectar discos de backup; não envie arquivos particulares, códigos de autenticação ou senhas para a triagem.",
+          "Uma limpeza direcionada pode remover extensões, tarefas e configurações alteradas. Quando há evidência de comprometimento mais amplo, a decisão pode exigir reinstalação autorizada e revisão das contas em dispositivo confiável. Remover o programa não recupera necessariamente os arquivos nem invalida automaticamente sessões roubadas. Alterações em conta corporativa dependem de autorização do responsável.",
+          "Informe sistema, alertas observados, momento da infecção, outros computadores afetados e se a rede ainda é utilizável. Sessão remota acompanhada só é indicada se o sistema funciona e a conexão é estável; contenção de rede e máquina que não inicia podem exigir visita ou bancada. O orçamento distingue limpeza, reinstalação, cópia segura, licenças e eventual recuperação de dados. Combine verificação de reincidência sem promessa de imunidade.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
+      {
         titulo: "Remoção de vírus e malware em Curitiba",
         paragrafos: [
           "Pop-ups sem parar, navegador com página inicial trocada, lentidão repentina ou avisos estranhos pedindo pagamento? Fazemos remoção de vírus e malware em Curitiba com atenção aos seus dados. A limpeza é direcionada para preservar seus arquivos sempre que o estado do sistema permite.",
-          "Além de remover a infecção, reconfiguramos o navegador, tiramos extensões e redirecionamentos maliciosos e deixamos o antivírus e as boas práticas de segurança em ordem — para não acontecer de novo. Atendemos residências e empresas em Curitiba e região, em domicílio ou por coleta e entrega.",
+          "Além de remover a infecção, reconfiguramos o navegador, tiramos extensões e redirecionamentos maliciosos e deixamos o antivírus e as boas práticas de segurança em ordem — para reduzir o risco de reincidência, sem garantia de imunidade. Atendemos residências e empresas em Curitiba e região, em domicílio ou por coleta e entrega.",
         ],
       },
       {
         titulo: "Nem todo vírus exige formatação",
         paragrafos: [
-          "Muita gente acha que precisa formatar para remover vírus, mas grande parte dos casos se resolve com limpeza específica, sem perder nada. A formatação só entra quando o sistema está comprometido demais — e, mesmo nesse cenário, priorizamos o backup dos seus dados antes de qualquer coisa.",
+          "Nem toda infecção exige formatação. A limpeza específica pode preservar arquivos quando o nível de comprometimento e a integridade do sistema permitem. A formatação só entra quando o sistema está comprometido demais — e, mesmo nesse cenário, priorizamos o backup dos seus dados antes de qualquer coisa.",
           "Se você recebeu um aviso pedindo pagamento urgente ou uma ligação para 'resolver' o computador, desconfie: normalmente é golpe. Não pague nem ligue. Avaliamos o equipamento com segurança e orientamos o caminho certo.",
         ],
       },
     ],
     faqsLocais: [
       { question: "Vocês fazem remoção de vírus a domicílio em Curitiba?", answer: "Sim. Atendemos em domicílio em Curitiba e região, e também por coleta e entrega. A limpeza é feita preservando seus dados sempre que possível." },
-      { question: "Preciso formatar para remover o vírus?", answer: "Não necessariamente. Muitos casos são resolvidos com limpeza direcionada. A formatação só é indicada quando o sistema está comprometido demais, sempre com backup antes." },
+      { question: "Preciso formatar para remover o vírus?", answer: "Não necessariamente. Muitos casos são resolvidos com limpeza direcionada. A reinstalação só é indicada após avaliar comprometimento e risco aos arquivos; a cópia precisa ser preservada e conferida quando a mídia permite." },
       { question: "Meu navegador foi sequestrado, dá para resolver em Curitiba?", answer: "Sim. Removemos extensões e redirecionamentos maliciosos e reconfiguramos o navegador com segurança, deixando a máquina protegida." },
     ],
     linksLocais: [
+      { label: "Remoção de vírus: combinar contenção e atendimento em Curitiba", to: "/servicos/remocao-virus/curitiba" },
       ...REGIOES,
       { label: "Formatação", to: "/servicos/formatacao" },
       { label: "Recuperação de dados", to: "/servicos/recuperacao-de-dados" },
@@ -290,6 +334,15 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
   "suporte-tecnico-empresarial": {
     blocoLocal: [
       {
+        titulo: "Chamado empresarial: restabelecimento, causa e responsabilidade",
+        paragrafos: [
+          "Se uma impressora compartilhada parou, uma estação perdeu acesso ou vários usuários ficaram sem rede, registre quantos postos foram afetados, desde quando e o que mudou. Informe o responsável que pode autorizar acesso e qual processo está interrompido, sem enviar credenciais ou dados de clientes. Uma falha individual não deve ser tratada como indisponibilidade de toda a infraestrutura.",
+          "O suporte avulso tem um objetivo delimitado de restabelecimento; a manutenção preventiva planeja inspeções, e a rotina de backup tem critérios próprios de retenção e restauração. Para software de terceiro, isolamos o ponto de falha dentro do acesso autorizado e registramos o que depende do fornecedor, sem prometer acesso a sistemas alheios ou contornar políticas da empresa.",
+          "Na contratação, combine responsáveis, quantidade de estações, permissões, janela de impacto e critério de aceite. Acesso remoto acompanhado exige sistema e conexão funcionais; alteração física de rede ou equipamentos depende de visita ou bancada. Orçamento pontual ou recorrente discrimina escopo, tempo contratado, materiais, deslocamento e adicionais; recorrência não significa atendimento ilimitado nem prazo de resposta garantido.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
+      {
         titulo: "Suporte técnico de informática para empresas em Curitiba",
         paragrafos: [
           "Empresa parada custa caro. Damos suporte técnico de TI para empresas em Curitiba: estações de trabalho da equipe, rede interna, impressoras compartilhadas e rotinas de backup. O atendimento pode ser pontual, para resolver uma emergência, ou recorrente, para prevenir problemas antes que eles parem a operação.",
@@ -299,7 +352,7 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
       {
         titulo: "Manutenção preventiva evita a emergência",
         paragrafos: [
-          "A maioria das paradas em empresas poderia ser evitada com manutenção preventiva: computadores revisados, backups testados, rede organizada e antivírus em dia. Estruturamos essa rotina conforme o tamanho da sua operação, sem vender pacote que você não precisa.",
+          "A manutenção preventiva busca reduzir paradas evitáveis por meio de computadores revisados, backups testados, rede organizada e antivírus em dia. Estruturamos essa rotina conforme o tamanho da sua operação, sem vender pacote que você não precisa.",
           "Quando a emergência acontece — rede caindo, servidor local com problema, equipe sem conseguir imprimir — priorizamos o restabelecimento conforme a disponibilidade. E depois ajudamos a organizar o ambiente para que o mesmo problema não volte.",
         ],
       },
@@ -310,6 +363,7 @@ export const SERVICOS_LOCAL: Record<string, ServicoLocalData> = {
       { question: "Atendem emergência de TI para empresa parada?", answer: "Sim. Avaliamos emergências com empresa parada e priorizamos o restabelecimento conforme a disponibilidade, e depois organizamos o ambiente para evitar recorrência." },
     ],
     linksLocais: [
+      { label: "Suporte empresarial: modalidades em São José dos Pinhais", to: "/servicos/suporte-tecnico-empresarial/sao-jose-dos-pinhais" },
       ...REGIOES,
       { label: "Redes e Wi-Fi", to: "/servicos/redes-e-wifi" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
