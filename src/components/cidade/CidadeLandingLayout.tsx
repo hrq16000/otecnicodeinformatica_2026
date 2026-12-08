@@ -98,7 +98,7 @@ export const CidadeLandingLayout = ({ data, priorityEntry }: {
 
         {/* Hero local */}
         <section className="commercial-hero relative overflow-hidden border-b border-border/60 bg-secondary/40">
-          <div className={priorityEntry ? "container mx-auto grid gap-6 py-6 md:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start" : "container mx-auto py-12 md:py-16"}>
+          <div className={priorityEntry ? "container mx-auto grid gap-4 py-4 md:gap-6 md:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start" : "container mx-auto py-12 md:py-16"}>
             <div className={priorityEntry ? "min-w-0" : "max-w-3xl"}>
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
                 <MapPin className="h-4 w-4" />
@@ -241,10 +241,10 @@ export const CidadeLandingLayout = ({ data, priorityEntry }: {
               Serviços atendidos em {data.cidade}
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Os 8 serviços principais — clique para ver os detalhes de cada um.
+              Consulte os serviços principais e, quando disponíveis, os detalhes de atendimento na cidade.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {SERVICOS_CANONICOS.map((s) => (
+              {[...(data.servicosLocais ?? []), ...SERVICOS_CANONICOS].map((s) => (
                 <Link
                   key={s.to}
                   to={s.to}

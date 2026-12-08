@@ -16,13 +16,13 @@ const suggestions = [
 ] as const;
 
 /** Local presentation only. All analysis and transitions stay in the canonical entry. */
-export function LocalPriorityJourney({ entry }: { entry: PortalEntryContext }) {
+export function LocalPriorityJourney({ entry, title = "Conte o que está acontecendo" }: { entry: PortalEntryContext; title?: string }) {
   return (
     <div data-local-priority-entry className="min-w-0">
       <ConversationalEntry
         key={entry.route}
         {...portalComposerProps(entry)}
-        title="Conte o que está acontecendo"
+        title={title}
         placeholder="Ex.: meu notebook não liga desde ontem"
         suggestions={suggestions}
       />

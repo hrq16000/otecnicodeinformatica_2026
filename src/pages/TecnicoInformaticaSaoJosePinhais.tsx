@@ -7,7 +7,7 @@ const TecnicoInformaticaSaoJosePinhais = () => (
     data={CIDADES["sao-jose-pinhais"]}
     priorityEntry={(entry, fallback) => (
       <div className="min-w-0">
-        <LocalPriorityJourney entry={entry} />
+        <LocalPriorityJourney entry={entry} title="Informe o bairro e os aparelhos afetados" />
         {fallback}
         <LocalPriorityConditions />
       </div>

@@ -106,6 +106,12 @@ const SERVICOS_PRIORITARIOS = [
   { nome: "Recuperação de dados", href: "/servicos/recuperacao-de-dados" },
   { nome: "Remoção de vírus", href: "/servicos/remocao-de-virus" },
   { nome: "Redes e Wi-Fi", href: "/servicos/redes-e-wifi" },
+  { nome: "Conserto de PC em Curitiba", href: "/servicos/conserto-pc/curitiba" },
+  { nome: "Conserto de notebook em Curitiba", href: "/servicos/conserto-notebook/curitiba" },
+  { nome: "Montagem de PC gamer e de trabalho em Curitiba", href: "/servicos/montagem-de-pc/curitiba" },
+  { nome: "Diagnóstico e revisão de PC gamer em Curitiba", href: "/servicos/pc-gamer/curitiba" },
+  { nome: "Instalação e ajuste de redes em Curitiba", href: "/servicos/redes-wifi/curitiba" },
+  { nome: "Conserto e avaliação de impressoras em Curitiba", href: "/conserto-impressora-curitiba" },
 ];
 
 const MODALIDADES = [
@@ -304,7 +310,7 @@ const TecnicoInformaticaCuritiba = () => {
 
         {/* 1. Hero local próprio */}
         <section className="border-b border-border/60 bg-secondary/40">
-          <div className="container mx-auto grid gap-6 py-6 md:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
+          <div className="container mx-auto grid gap-4 py-4 md:gap-6 md:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
             <div className="min-w-0">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
                 <MapPin className="h-4 w-4" />
@@ -315,12 +321,13 @@ const TecnicoInformaticaCuritiba = () => {
                 <span className="text-accent">computador e notebook</span>
               </h1>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                Do computador lento ao notebook que não liga: diagnóstico, manutenção, redes e suporte.
-                Confirmamos se o seu caso pede atendimento remoto, visita ou bancada antes de contratar.
+                No Centro, Batel e demais bairros da capital, investigamos falhas de Windows, energia
+                e rede. Configurações podem ser remotas; testes no imóvel pedem visita e reparos
+                físicos podem exigir bancada.
               </p>
             </div>
             <div className="min-w-0">
-              <LocalPriorityJourney entry={entry} />
+              <LocalPriorityJourney entry={entry} title="Qual falha impede o uso do seu equipamento?" />
               <div className="mt-4">
                 <LocalPriorityCta
                   entry={{ ...entry, ctaLocation: "tecnico_curitiba_hero" }}
