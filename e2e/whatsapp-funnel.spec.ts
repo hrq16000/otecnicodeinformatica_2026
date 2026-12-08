@@ -221,40 +221,196 @@ test.describe("CTA comercial contextual por página", () => {
   }
 });
 
-test.describe("Campanha nacional — visita técnica local", () => {
-  for (const width of [390, 768, 1440]) {
-    test(`preserva a cidade a confirmar e abre a triagem — ${width}px`, async ({ page, context, request }) => {
-      await page.setViewportSize({ width, height: 900 });
-      let external = 0;
-      await context.route("https://wa.me/**", (route) => {
-        external++;
-        return route.fulfill({ status: 204 });
+test.describe("Campanha nacional — qualidade e mensuração F5", () => {
+  test.use({ serviceWorkers: "block" });
+  const PATH = "/oferta-suporte-brasil";
+  const QUERY = "?utm_source=qa&utm_medium=e2e&utm_campaign=oferta_brasil&gclid=QA_BRASIL&email=qa%40example.invalid&utm_content=qa%40example.invalid";
+  const HERO = "oferta_suporte_brasil_hero";
+  const FINAL = "oferta_suporte_brasil_final";
+
+  async function events(page: Page) {
+    return page.evaluate(() => ((window as unknown as { __gtagCalls: unknown[][] }).__gtagCalls || [])
+      .filter((call) => call[0] === "event")
+      .map((call) => ({ name: String(call[1]), payload: call[2] as Record<string, unknown> })));
+  }
+
+  async function opened(page: Page) {
+    return page.evaluate(() => (window as Window & { __brasilOpened: string[] }).__brasilOpened);
+  }
+
+  test.beforeEach(async ({ page, context, baseURL }) => {
+    // Fail closed: this spec must never target a real deployment or backend.
+    const local = new URL(baseURL || "http://127.0.0.1:8080");
+    expect(["localhost", "127.0.0.1"]).toContain(local.hostname);
+    await context.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin !== local.origin || !["GET", "HEAD"].includes(route.request().method()) ||
+        /\/(?:rest\/v1|auth\/v1|functions\/v1|storage\/v1|_server)(?:\/|$)/.test(url.pathname)) {
+        return route.abort();
+      }
+      return route.continue();
+    });
+    await installGtagSpy(page);
+    await page.addInitScript(() => {
+      localStorage.setItem("lgpd_consent_v1", "denied");
+      const qa = window as Window & { __brasilOpened: string[]; __brasilGPS: number };
+      qa.__brasilOpened = [];
+      qa.__brasilGPS = 0;
+      window.open = ((url?: string | URL) => {
+        qa.__brasilOpened.push(String(url));
+        return null;
+      }) as typeof window.open;
+      Object.defineProperty(navigator.geolocation, "getCurrentPosition", {
+        value: () => { qa.__brasilGPS++; },
+        configurable: true,
       });
-      const path = "/oferta-suporte-brasil?utm_source=qa&utm_medium=e2e&utm_campaign=oferta_brasil";
-      const response = await request.get(path);
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+  });
+
+  for (const width of [390, 768, 1440]) {
+    test(`SSR, visualização, CTA hero/final e teclado — ${width}px`, async ({ page, request }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      const response = await request.get(PATH + QUERY);
       expect(response.status()).toBe(200);
       const html = await response.text();
-      expect(html).toContain("Atendimento em todo o Brasil");
-      expect(html).toContain("oferta_suporte_brasil_hero");
+      expect(html.match(/<h1\b/gi)).toHaveLength(1);
+      expect(html).toContain(HERO);
+      expect(html).toContain(FINAL);
       expect(html).toContain('data-wa-funnel="required"');
-      await page.goto(path);
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("console", (message) => {
+        // Network requests are intentionally blocked by QA; do not ignore JS/React errors.
+        if (message.type() === "error" && !/^Failed to load resource:/.test(message.text())) errors.push(message.text());
+      });
+
+      for (const location of [HERO, FINAL]) {
+        await page.goto(PATH + QUERY);
+        await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+        await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+        await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+        await expect.poll(async () => (await events(page)).filter(e => e.name === "page_view" && e.payload.route === PATH).length).toBe(1);
+        const view = (await events(page)).find(e => e.name === "page_view" && e.payload.route === PATH)!;
+        expect(view.payload).toMatchObject({ utm_source: "qa", utm_medium: "e2e", utm_campaign: "oferta_brasil", intent: "commercial" });
+        expect(view.payload).not.toHaveProperty("city");
+        expect(view.payload).not.toHaveProperty("utm_content");
+
+        const cta = page.locator(`[data-cta-location="${location}"][data-wa-funnel="required"]`);
+        await expect(cta).toBeVisible();
+        await expect(cta).toHaveAttribute("data-wa-message", /oferta-suporte-brasil/);
+        expect(await cta.getAttribute("data-ai-entry-city")).toBeNull();
+        expect(await cta.getAttribute("data-ai-entry-uf")).toBeNull();
+        await cta.scrollIntoViewIfNeeded();
+        await cta.focus();
+        await expect(cta).toBeFocused();
+        const origin = page.url();
+        await page.keyboard.press("Enter");
+        const modal = page.locator('[role="dialog"][data-triage="1"]');
+        await expect(modal).toBeVisible();
+        await expect(modal).toHaveCount(1);
+        await expect.poll(async () => (await events(page)).filter(e => e.name === "triage_start").length).toBe(1);
+        const current = await events(page);
+        expect(current.find(e => e.name === "triage_start")?.payload).toMatchObject({
+          route: PATH, cta_location: location, utm_source: "qa", utm_medium: "e2e",
+          utm_campaign: "oferta_brasil", journey_id: view.payload.journey_id,
+        });
+        expect(current.filter(e => ["whatsapp_open", "wa_click", "click_whatsapp", "generate_lead", "triage_complete"].includes(e.name))).toHaveLength(0);
+        expect(await opened(page)).toEqual([]);
+        expect(page.url()).toBe(origin);
+        if (location === HERO) {
+          const { default: AxeBuilder } = await import("@axe-core/playwright");
+          const result = await new AxeBuilder({ page }).include('[data-triage="1"]').withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+          expect(result.violations.filter(v => v.impact === "serious" || v.impact === "critical").map(v => v.id)).toEqual([]);
+        }
+        await page.keyboard.press("Escape");
+        await expect(modal).toBeHidden();
+        await expect(cta).toBeFocused();
+      }
+      expect(errors).toEqual([]);
+      expect(await page.evaluate(() => (window as Window & { __brasilGPS: number }).__brasilGPS)).toBe(0);
+    });
+
+    test(`cidade/UF voluntária, revisão e saída simulada — ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await page.goto(PATH + QUERY);
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
-      const reject = page.getByRole("button", { name: /^Recusar$/i });
-      if (await reject.isVisible().catch(() => false)) await reject.click();
-      await expect(page.getByRole("heading", { level: 1 })).toContainText("Um técnico da sua região");
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/oferta-suporte-brasil$/);
-      const cta = page.locator('a[data-cta-location="oferta_suporte_brasil_hero"]');
-      await expect(cta).toHaveAttribute("data-ai-entry-intent", "onsite");
-      await expect(cta).toHaveAttribute("data-wa-message", /oferta-suporte-brasil/);
-      expect(await cta.getAttribute("data-ai-entry-city")).toBeNull();
-      expect(await cta.getAttribute("data-ai-entry-uf")).toBeNull();
-      const origin = page.url();
+      const cta = page.locator(`[data-cta-location="${FINAL}"][data-wa-funnel="required"]`);
       await cta.click();
-      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
-      expect(page.url()).toBe(origin);
-      expect(external).toBe(0);
+      const modal = page.locator('[role="dialog"][data-triage="1"]');
+      await expect(modal).toBeVisible();
+      await chooseResidential(modal);
+      await modal.getByRole("button", { name: /PC \/ Notebook/i }).click();
+      await modal.getByRole("radio", { name: /^Notebook$/i }).click();
+      await modal.getByRole("radio", { name: /Liga e inicia normalmente/i }).click();
+      await modal.getByLabel(/Seu nome/i).fill("QA F5 Sentinela");
+      const locality = modal.locator("#bairro");
+      await expect(locality).toHaveValue("");
+      await locality.fill("São Paulo, SP");
+      await modal.getByRole("radio", { name: /Instalar ou configurar programa/i }).click();
+      await modal.getByRole("radio", { name: /Há poucos dias/i }).click();
+      await modal.getByRole("radio", { name: /Próximas 72 horas úteis/i }).click();
+      await expect(modal.getByText(/Modalidade indicada/i)).toBeVisible();
+      await modal.getByRole("button", { name: "Continuar" }).click();
+      await expect(modal.getByText(/ciência e aceite/i).first()).toBeVisible();
+      for (const checkbox of await modal.getByRole("checkbox").all()) await checkbox.click();
+      await modal.getByRole("button", { name: "Continuar" }).click();
+      await expect(modal.getByText("Triagem completa")).toBeVisible();
+      await modal.getByLabel("Observação adicional").fill("Texto privado sintético F5");
+      await modal.getByRole("button", { name: /Prévia da mensagem do WhatsApp/i }).click();
+      await expect(modal.locator("pre")).toContainText("São Paulo, SP");
+      expect(await opened(page)).toEqual([]);
+      expect((await events(page)).filter(e => ["whatsapp_open", "triage_complete", "generate_lead"].includes(e.name))).toHaveLength(0);
+
+      await modal.getByRole("button", { name: "Agendar agora" }).click();
+      await expect.poll(async () => (await opened(page)).length).toBe(1);
+      const output = new URL((await opened(page))[0]);
+      expect(output.origin + output.pathname).toBe(`https://wa.me/${EXPECTED_WHATSAPP_NUMBER}`);
+      expect(output.searchParams.get("text")).toContain("São Paulo, SP");
+      expect(output.searchParams.get("utm_source")).toBe("qa");
+      expect(output.searchParams.get("utm_medium")).toBe("e2e");
+      expect(output.searchParams.get("utm_campaign")).toBe("oferta_brasil");
+      expect(output.searchParams.get("gclid")).toBe("QA_BRASIL");
+      expect(output.searchParams.has("email")).toBe(false);
+      expect(output.searchParams.has("utm_content")).toBe(false);
+      const recorded = await events(page);
+      const started = recorded.find(e => e.name === "triage_start")!;
+      for (const name of ["triage_start", "triage_complete", "whatsapp_open"]) {
+        const matching = recorded.filter(e => e.name === name);
+        expect(matching).toHaveLength(1);
+        expect(matching[0].payload).toMatchObject({
+          route: PATH, cta_location: FINAL, journey_id: started.payload.journey_id,
+          utm_source: "qa", utm_medium: "e2e", utm_campaign: "oferta_brasil",
+        });
+      }
+      expect(recorded.filter(e => e.name === "generate_lead")).toHaveLength(0);
+      expect(JSON.stringify(recorded)).not.toMatch(/QA F5 Sentinela|Texto privado sintético F5|São Paulo, SP|example\.invalid/i);
+      expect(await page.evaluate(() => (window as Window & { __brasilGPS: number }).__brasilGPS)).toBe(0);
     });
   }
+
+  test("composer da campanha inicia triagem contextual sem abrir canal externo", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(PATH + QUERY);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const entry = page.locator('[data-portal-composer="campaign"]');
+    await expect(entry).toHaveCount(1);
+    await entry.getByRole("textbox", { name: "O que está acontecendo?" }).fill(
+      "Meu notebook liga normalmente. Preciso instalar um programa. É para mim em casa. Estou em São Paulo, SP. Preciso esta semana.",
+    );
+    await entry.getByRole("button", { name: "Analisar", exact: true }).click();
+    const chat = page.getByRole("dialog", { name: "Triagem técnica" });
+    await expect(chat).toBeVisible();
+    await expect(chat.getByRole("log")).toContainText("Quando começou?");
+    await chat.getByRole("textbox", { name: "Sua resposta" }).fill("Começou ontem");
+    await chat.getByRole("button", { name: "Enviar resposta" }).press("Enter");
+    const funnel = page.locator('[role="dialog"][data-triage="1"]');
+    await expect(funnel).toBeVisible();
+    await expect(funnel.getByRole("complementary", { name: "Continuidade da conversa" })).toContainText("Suas respostas foram reaproveitadas");
+    expect(await opened(page)).toEqual([]);
+    expect((await events(page)).filter(e => ["whatsapp_open", "generate_lead"].includes(e.name))).toHaveLength(0);
+  });
 });
 
 test.describe("Triagem V5 — funil ramificado por equipamento", () => {

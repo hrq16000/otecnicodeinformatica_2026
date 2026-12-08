@@ -144,23 +144,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      {
-        name: "keywords",
-        content:
-          "técnico de informática curitiba, assistência técnica informática curitiba, conserto de computador curitiba, formatação curitiba, remover vírus curitiba, suporte técnico curitiba, técnico notebook curitiba, manutenção de computador curitiba, técnico de informática são josé dos pinhais, assistência técnica são josé dos pinhais, técnico de informática araucária, técnico de informática campo largo, técnico de informática pinhais, atendimento a domicílio informática, conserto pc domicílio curitiba",
-      },
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/oferta-suporte-brasil")
+        ? []
+        : [
+            {
+              name: "keywords",
+              content:
+                "técnico de informática curitiba, assistência técnica informática curitiba, conserto de computador curitiba, formatação curitiba, remover vírus curitiba, suporte técnico curitiba, técnico notebook curitiba, manutenção de computador curitiba, técnico de informática são josé dos pinhais, assistência técnica são josé dos pinhais, técnico de informática araucária, técnico de informática campo largo, técnico de informática pinhais, atendimento a domicílio informática, conserto pc domicílio curitiba",
+            },
+          ]),
       { name: "google-adsense-account", content: "ca-pub-3762170279587706" },
       { name: "author", content: "O Técnico de Informática" },
-      { name: "geo.region", content: "BR-PR" },
-      { name: "geo.placename", content: "Curitiba" },
-      { name: "geo.position", content: "-25.4284;-49.2733" },
-      { name: "ICBM", content: "-25.4284, -49.2733" },
+      // The national offer is not a Curitiba location page.
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/oferta-suporte-brasil")
+        ? []
+        : [
+            { name: "geo.region", content: "BR-PR" },
+            { name: "geo.placename", content: "Curitiba" },
+            { name: "geo.position", content: "-25.4284;-49.2733" },
+            { name: "ICBM", content: "-25.4284, -49.2733" },
+          ]),
       { name: "app-version", content: "bootstrap" },
       { name: "format-detection", content: "telephone=no" },
       { name: "msapplication-TileColor", content: "#0b2733" },
       { name: "application-name", content: "O Técnico de Informática" },
-      { property: "og:image:alt", content: "O Técnico de Informática" },
-      { property: "og:image:type", content: "image/png" },
+      // National PageSEO owns the exclusive JPEG metadata; avoid duplicate PNG defaults.
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/oferta-suporte-brasil")
+        ? []
+        : [
+            { property: "og:image:alt", content: "O Técnico de Informática" },
+            { property: "og:image:type", content: "image/png" },
+          ]),
     ],
     links: [
       { rel: "stylesheet", href: appCss },

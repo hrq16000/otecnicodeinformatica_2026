@@ -17,6 +17,13 @@ import { Header } from "@/components/Header";
 import { PageSEO } from "@/components/PageSEO";
 import { PortalEntry } from "@/components/commercial/PortalEntry";
 import {
+  NationalCoverageLookup,
+  NationalServiceShortcuts,
+  useNationalSupportLocation,
+} from "@/components/commercial/NationalSupportJourney";
+import { NationalCampaignRelatedLinks } from "@/components/seo/NationalCampaignRelatedLinks";
+import { BrasilHeroPhoto, BrasilServicePhoto, BRASIL_SERVICE_PHOTOS } from "@/components/commercial/BrasilCampaignPhotography";
+import {
   brasilEntry,
   portalCta,
 } from "@/components/commercial/portalEntryContext";
@@ -43,22 +50,26 @@ const normal = attendanceRates.normal;
 const services = [
   {
     icon: Monitor,
+    photo: BRASIL_SERVICE_PHOTOS.computadores,
     title: "PC e notebook",
     description:
       "Lentidão, travamentos, falhas ao ligar e avaliação de hardware.",
   },
   {
     icon: Laptop,
+    photo: BRASIL_SERVICE_PHOTOS.sistemas,
     title: "Windows e programas",
     description: "Erros do sistema, drivers, instalações e configurações.",
   },
   {
     icon: Printer,
+    photo: BRASIL_SERVICE_PHOTOS.impressoras,
     title: "Impressoras",
     description: "Instalação, conexão, fila de impressão e periféricos.",
   },
   {
     icon: Wifi,
+    photo: BRASIL_SERVICE_PHOTOS.redes,
     title: "Internet e Wi-Fi",
     description: "Rede instável, roteadores e dispositivos sem conexão.",
   },
@@ -81,10 +92,11 @@ const steps = [
   },
 ];
 const ctaClass =
-  "inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-center font-bold text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto";
+  "inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-emerald-300 px-4 py-3 text-center text-base font-bold text-slate-950 shadow-lg shadow-emerald-950/25 transition-[background-color,transform] hover:bg-emerald-200 motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:w-auto";
 
 export default function OfertaSuporteBrasil() {
   const heroEntry = brasilEntry("hero");
+  const [locality, setLocality] = useNationalSupportLocation();
   useEffect(() => {
     trackPageView(PATH, TITLE);
   }, []);
@@ -128,93 +140,95 @@ export default function OfertaSuporteBrasil() {
           aria-labelledby="oferta-brasil-title"
         >
           <div
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.22),transparent_60%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.18),transparent_60%)]"
             aria-hidden="true"
           />
-          <div className="container mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
-            <div className="min-w-0">
-              <p className="inline-flex items-center gap-2 rounded-full border border-cyan-100/25 bg-cyan-100/10 px-4 py-2 text-xs font-bold uppercase tracking-wide text-cyan-100">
-                <MapPin className="h-4 w-4" aria-hidden="true" /> Atendimento em
-                todo o Brasil
-              </p>
-              <h1
-                id="oferta-brasil-title"
-                className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
-              >
-                Suporte de informática em todo o Brasil
-                <span className="mt-2 block text-2xl font-bold text-emerald-300 sm:text-3xl lg:text-4xl">
-                  Um técnico da sua região pode ir até você.
-                </span>
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                Computador lento, Windows com erros, impressora sem funcionar ou
-                Wi-Fi instável? Solicite uma visita técnica na sua casa ou
-                empresa, em qualquer região do Brasil, conforme disponibilidade
-                local.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-slate-200">
-                <span className="inline-flex items-center gap-2">
-                  <House
-                    className="h-5 w-5 text-emerald-300"
-                    aria-hidden="true"
-                  />{" "}
-                  No seu endereço
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck
-                    className="h-5 w-5 text-emerald-300"
-                    aria-hidden="true"
-                  />{" "}
-                  Orçamento aprovado antes
-                </span>
-              </div>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <a
-                  {...portalCta(heroEntry)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={ctaClass}
+          <div className="mx-auto max-w-7xl px-4 pb-7 pt-6 sm:px-6 sm:pb-10 sm:pt-9 lg:px-8 lg:py-14">
+            <div className="grid min-w-0 items-center gap-5 md:grid-cols-[1.08fr_0.92fr] md:gap-8 lg:gap-12">
+              <div className="min-w-0">
+                <p className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-200">
+                  <span className="h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true" />
+                  Atendimento em todo o Brasil
+                </p>
+                <h1
+                  id="oferta-brasil-title"
+                  className="mt-3 font-heading text-[2rem] font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl xl:text-[3.5rem]"
                 >
-                  <MessageCircle
-                    className="h-5 w-5 shrink-0"
-                    aria-hidden="true"
-                  />{" "}
-                  Consultar técnico na minha cidade{" "}
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
+                  Suporte de informática em todo o Brasil
+                  <span className="mt-2 block text-lg font-semibold leading-snug text-emerald-200 lg:text-2xl">
+                    Um técnico da sua região pode ir até você.
+                  </span>
+                </h1>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
+                  Computador lento, Windows com erros, impressora sem funcionar ou
+                  Wi-Fi instável? Solicite atendimento na sua casa ou empresa,
+                  conforme disponibilidade local.
+                </p>
+                <aside
+                  data-brasil-visit-price
+                  aria-label="Condições da visita técnica"
+                  className="mt-4 rounded-2xl border border-emerald-300/25 bg-white/[0.07] px-4 py-3 sm:px-5 sm:py-4"
+                >
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-200">
+                    <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Visita técnica presencial
+                  </p>
+                  <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0">
+                    <span className="text-sm font-medium text-slate-200">A partir de</span>
+                    <span className="font-heading text-[2.5rem] font-bold leading-none tracking-tight text-white sm:text-5xl">
+                      {visit.startingPriceLabel}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs font-medium leading-relaxed text-emerald-100 sm:text-sm">
+                    Até {visit.startingTimeLabel} no horário normal ({normal.windowLabel})
+                  </p>
+                </aside>
+                <div className="mt-4 flex flex-col gap-2.5">
+                  <a
+                    {...portalCta(heroEntry)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={ctaClass}
+                  >
+                    <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    Consultar técnico na minha cidade
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                  <p className="text-xs leading-relaxed text-slate-300">
+                    Valor inicial para tempo técnico no endereço, em serviços compatíveis. Agenda,
+                    deslocamento e adicionais confirmados antes do agendamento.{" "}
+                    <a href="#condicoes" className="font-semibold text-white underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+                      Confira todas as condições
+                    </a>
+                  </p>
+                </div>
               </div>
+              <BrasilHeroPhoto />
             </div>
-            <aside
-              className="min-w-0 rounded-3xl border border-emerald-200/25 bg-white/[0.07] p-5 sm:p-7"
-              aria-label="Condições da visita técnica"
-            >
-              <p className="text-sm font-bold uppercase tracking-wide text-emerald-200">
-                Visita técnica presencial
-              </p>
-              <p className="mt-4 text-sm text-slate-200">A partir de</p>
-              <p className="mt-1 text-5xl font-black tracking-tight text-white sm:text-6xl">
-                {visit.startingPriceLabel}
-              </p>
-              <p className="mt-3 text-base font-semibold text-emerald-200">
-                Até {visit.startingTimeLabel} no horário normal (
-                {normal.windowLabel})
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-slate-200">
-                O valor inicial remunera o tempo técnico no endereço, para
-                serviços compatíveis. Disponibilidade, eventual deslocamento e
-                adicionais são confirmados antes do agendamento.
-              </p>
-              <a
-                href="#condicoes"
-                className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-              >
-                Confira todas as condições
-              </a>
-            </aside>
+            <ul className="mt-6 grid gap-3 border-t border-white/15 pt-5 text-sm text-slate-100 sm:grid-cols-3 md:gap-5 lg:mt-8">
+              <li className="flex items-center gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-300/10 text-emerald-200">
+                  <House className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span><strong className="block">No seu endereço</strong><span className="text-xs text-slate-300">Visita conforme disponibilidade</span></span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-300/10 text-emerald-200">
+                  <MapPin className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span><strong className="block">Técnico da região</strong><span className="text-xs text-slate-300">Cobertura e agenda consultadas</span></span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-300/10 text-emerald-200">
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span><strong className="block">Orçamento antes da visita</strong><span className="text-xs text-slate-300">Condições para sua aprovação</span></span>
+              </li>
+            </ul>
           </div>
         </section>
         <section
-          className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16"
+          className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-16 lg:px-8"
           aria-labelledby="servicos-brasil-title"
         >
           <div className="mx-auto max-w-3xl text-center">
@@ -228,23 +242,27 @@ export default function OfertaSuporteBrasil() {
               Suporte para sua rotina, em casa ou na empresa
             </h2>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map(({ icon: Icon, title, description }) => (
+          <div className="mt-7 grid gap-4 min-[380px]:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {services.map(({ icon: Icon, photo, title, description }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-border bg-card p-5"
+                className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none"
               >
-                <span className="inline-flex rounded-xl bg-accent/10 p-3 text-accent">
-                  <Icon className="h-7 w-7" aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 font-bold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {description}
-                </p>
+                <BrasilServicePhoto photo={photo} />
+                <div className="p-3 sm:p-5">
+                  <span className="inline-flex rounded-lg bg-accent/10 p-2 text-accent">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-3 font-heading text-base font-bold leading-snug sm:text-lg">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {description}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
         </section>
+        <NationalCampaignRelatedLinks />
         <section
           className="border-y border-border bg-muted/30 py-12 md:py-16"
           aria-labelledby="cobertura-brasil-title"
@@ -311,17 +329,24 @@ export default function OfertaSuporteBrasil() {
                 </li>
               </ul>
             </div>
-            <div
-              className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6"
-              data-ai-entry-slot="campaign"
-            >
-              <h3 className="text-xl font-bold">
-                Conte o que está acontecendo
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Informe sua cidade, estado e o problema para iniciar a triagem.
-              </p>
-              <PortalEntry entry={heroEntry} />
+            <div className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <NationalCoverageLookup value={locality} onChange={setLocality} />
+              <NationalServiceShortcuts
+                locality={locality}
+                className="mt-6 border-t border-border pt-6"
+              />
+              <div
+                className="mt-6 border-t border-border pt-6"
+                data-ai-entry-slot="campaign"
+              >
+                <h3 className="text-xl font-bold">
+                  Conte o que está acontecendo
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Informe sua cidade, estado e o problema para iniciar a triagem.
+                </p>
+                <PortalEntry entry={heroEntry} />
+              </div>
             </div>
           </div>
         </section>
@@ -339,7 +364,7 @@ export default function OfertaSuporteBrasil() {
             {steps.map(({ title, description }, i) => (
               <li
                 key={title}
-                className="rounded-2xl border border-border bg-card p-5"
+                className="rounded-2xl border border-border bg-card p-5 shadow-sm"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 font-bold text-accent">
                   {i + 1}
@@ -410,7 +435,7 @@ export default function OfertaSuporteBrasil() {
             {faq.map(({ question, answer }) => (
               <details
                 key={question}
-                className="rounded-xl border border-border bg-card p-4"
+                className="rounded-xl border border-border bg-card p-4 transition-colors open:border-accent/50 motion-reduce:transition-none"
               >
                 <summary className="cursor-pointer font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   {question}

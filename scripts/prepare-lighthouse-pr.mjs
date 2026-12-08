@@ -30,6 +30,8 @@ const routesByFile = new Map([
   ["src/pages/TermosCondicoes.tsx", ["/termos-e-condicoes"]],
   ["src/routes/oferta-suporte-curitiba.tsx", ["/oferta-suporte-curitiba"]],
   ["src/pages/OfertaSuporteCuritiba.tsx", ["/oferta-suporte-curitiba"]],
+  ["src/routes/oferta-suporte-brasil.tsx", ["/oferta-suporte-brasil"]],
+  ["src/pages/OfertaSuporteBrasil.tsx", ["/oferta-suporte-brasil"]],
   ["src/routes/servicos_.manutencao-preventiva-empresas.tsx", ["/servicos/manutencao-preventiva-empresas"]],
   ["src/routes/servicos_.backup-para-empresas.tsx", ["/servicos/backup-para-empresas"]],
   ["src/routes/servicos_.redes-e-wifi.tsx", ["/servicos/redes-e-wifi"]],

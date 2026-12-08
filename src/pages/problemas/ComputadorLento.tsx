@@ -423,6 +423,13 @@ const ComputadorLento = () => {
             </Link>
             .
           </p>
+          <p className="mb-3 text-muted-foreground">
+            Se a lentidão exigir avaliação física, consulte a{" "}
+            <Link to="/oferta-suporte-brasil" className="font-medium text-accent hover:underline">
+              disponibilidade de atendimento presencial na sua região
+            </Link>
+            .
+          </p>
           <p className="text-muted-foreground">
             Quando o investimento deixa de fazer sentido diante do valor do equipamento, dizemos isso abertamente. Esse
             critério está detalhado em{" "}

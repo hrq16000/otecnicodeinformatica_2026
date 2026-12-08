@@ -6,7 +6,8 @@ import { containsTrackingPII, safeTrackingPath, sanitizeUtms, UTM_KEYS } from ".
  * Cliques em WhatsApp/Ligar também são persistidos em `click_events`
  * (Supabase) para alimentar o dashboard admin por bairro/serviço.
  */
-import { readUtms } from "./utmCapture";
+import { captureUtmsFromUrl, readUtms } from "./utmCapture";
+import { NATIONAL_CAMPAIGN_PATH, isReviewedCampaignClick, nationalCampaignCtaLocation } from "./nationalCampaignTelemetry";
 import { readAttribution } from "./attribution";
 import { getSessionId } from "./funnelSubmission";
 import {
@@ -56,7 +57,8 @@ function gtag(): GtagFn | null {
 function baseParams(extra: Record<string, unknown> = {}) {
   const location = extra.click_location || extra.cta_location || "unknown";
   const path = telemetryPath();
-  const utms = readUtms();
+  // Initial page_view can win the root's asynchronous UTM capture race.
+  const utms = path === NATIONAL_CAMPAIGN_PATH ? captureUtmsFromUrl() : readUtms();
   return {
     event_category: "wa_funnel",
     page_path: path,
@@ -302,7 +304,10 @@ export const trackFunnelSubmit = (params: {
   ctaLocation?: string;
   minimumAccepted?: boolean;
 }) => {
-  track("wa_funnel_submit", params);
+  track("wa_funnel_submit", {
+    ...params,
+    ...campaignMilestoneContext(params.ctaLocation),
+  });
   trackTriageComplete({ cta_location: params.ctaLocation || "funnel" });
   if (onceInSession(`submit:${params.ctaLocation || "unknown"}:${params.equipamento || "none"}`)) {
     persistClickEvent("funnel_stage", params.ctaLocation || "wa_funnel", readTriageFallback(), {
@@ -558,11 +563,14 @@ function contextoConversao(): Record<string, unknown> {
 }
 
 export const trackWaClick = (location: string, extra: Record<string, unknown> = {}) => {
+  // The delegated anchor listener sees the original CTA before the modal intercepts it.
+  // Do not count that click (or the already measured fallback) as a WhatsApp handoff.
+  if (telemetryPath() === NATIONAL_CAMPAIGN_PATH && !isReviewedCampaignClick(location)) return;
   const ctx = readTriageFallback();
   const conv = contextoConversao();
   track("wa_click", { cta_location: location, customer_type: resolveCustomerType(), ...ctx, ...conv, ...extra });
   // Nome canônico do contrato emitido em paralelo (conversão GA4/Ads por rota).
-  track("whatsapp_open", { cta_location: location, ...conv });
+  track("whatsapp_open", { cta_location: location, ...conv, ...campaignMilestoneContext(location) });
   registrarConversaoClique("wa_click", location, ctx, extra);
 };
 
@@ -862,9 +870,18 @@ export const registrarPageView = () => {
 
 const TRIAGE_FLAG = "triage_open_v1";
 
+function campaignMilestoneContext(location?: string): Record<string, unknown> {
+  if (telemetryPath() !== NATIONAL_CAMPAIGN_PATH) return {};
+  return {
+    cta_location: nationalCampaignCtaLocation(location),
+    journey_id: getJourneyId(),
+    landing_route: readTouchpoint("first")?.landing_route,
+  };
+}
+
 /** FASE 11 — início da triagem no vocabulário do contrato. */
 export const trackTriageStart = (ctaLocation: string) => {
-  track("triage_start", { cta_location: normalizeCtaLocation(ctaLocation), ...buildRouteContext() });
+  track("triage_start", { cta_location: normalizeCtaLocation(ctaLocation), ...buildRouteContext(), ...campaignMilestoneContext(ctaLocation) });
   try {
     sessionStorage.setItem(TRIAGE_FLAG, "1");
   } catch { /* storage bloqueado */ }
@@ -885,7 +902,11 @@ export const trackTriageStep = (params: {
 
 /** Conclusão da triagem — encerra o estado de abandono. */
 export const trackTriageComplete = (extra: Record<string, unknown> = {}) => {
-  track("triage_complete", { ...buildRouteContext(), ...extra });
+  track("triage_complete", {
+    ...buildRouteContext(),
+    ...extra,
+    ...campaignMilestoneContext(typeof extra.cta_location === "string" ? extra.cta_location : undefined),
+  });
   try {
     sessionStorage.removeItem(TRIAGE_FLAG);
   } catch { /* storage bloqueado */ }

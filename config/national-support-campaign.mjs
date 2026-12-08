@@ -1,11 +1,35 @@
 import { commercialConfig } from "./commercial-policy.mjs";
+import { nationalSupportSocial } from "./national-support-social.mjs";
 
 // Shared SSR/static SEO content; commercial values come exclusively from policy.
 export const nationalSupportCampaign = {
-  path: "/oferta-suporte-brasil",
-  title: "Suporte de informática em todo o Brasil | Visita técnica local",
-  description:
-    "Solicite suporte de informática em todo o Brasil, com visita de um técnico local conforme disponibilidade. Consulte sua cidade, condições e agende pelo WhatsApp.",
+  path: nationalSupportSocial.path,
+  title: "Técnico de informática no Brasil | Visita técnica local",
+  description: `Visita técnica local a partir de ${commercialConfig.presentialVisit.startingPriceLabel} (até ${commercialConfig.presentialVisit.startingTimeLabel} no horário normal). Consulte cobertura para PC, notebook, Wi-Fi e impressora.`,
+  socialImage: nationalSupportSocial,
+  relatedLinks: [
+    { path: "/servicos", label: "Conheça os serviços de informática" },
+    {
+      path: "/atendimento-remoto",
+      label: "Quando o suporte remoto é possível",
+    },
+    {
+      path: "/problemas/computador-lento",
+      label: "Computador lento: causas e diagnóstico",
+    },
+    {
+      path: "/problemas/notebook-nao-liga",
+      label: "Notebook não liga: o que verificar",
+    },
+    {
+      path: "/problemas/wifi-instavel",
+      label: "Wi-Fi instável: causas e soluções",
+    },
+    {
+      path: "/problemas/impressora-nao-imprime",
+      label: "Impressora não imprime: diagnóstico",
+    },
+  ],
   faq: [
     {
       question: "Posso solicitar atendimento em qualquer cidade do Brasil?",

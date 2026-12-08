@@ -381,6 +381,13 @@ const Servicos = () => {
             explica os sintomas atendidos, o processo e o que pode influenciar o valor do atendimento.
           </p>
           <p className="mb-8 max-w-2xl text-muted-foreground">
+            Está fora de Curitiba e RMC? Consulte a{" "}
+            <Link to="/oferta-suporte-brasil" className="font-medium text-accent hover:underline">
+              oferta nacional de visita técnica
+            </Link>
+            , com disponibilidade de profissional e deslocamento confirmados por região.
+          </p>
+          <p className="mb-8 max-w-2xl text-muted-foreground">
             Procurando pelo sintoma?{" "}
             <Link to="/problemas/notebook-nao-liga" className="font-medium text-[hsl(var(--accent))] hover:underline">
               Notebook não liga: sinais, causas possíveis e diagnóstico
