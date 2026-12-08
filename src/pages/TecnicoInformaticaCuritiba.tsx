@@ -106,6 +106,12 @@ const SERVICOS_PRIORITARIOS = [
   { nome: "Recuperação de dados", href: "/servicos/recuperacao-de-dados" },
   { nome: "Remoção de vírus", href: "/servicos/remocao-de-virus" },
   { nome: "Redes e Wi-Fi", href: "/servicos/redes-e-wifi" },
+  { nome: "Conserto de PC em Curitiba", href: "/servicos/conserto-pc/curitiba" },
+  { nome: "Conserto de notebook em Curitiba", href: "/servicos/conserto-notebook/curitiba" },
+  { nome: "Montagem de PC gamer e de trabalho em Curitiba", href: "/servicos/montagem-de-pc/curitiba" },
+  { nome: "Diagnóstico e revisão de PC gamer em Curitiba", href: "/servicos/pc-gamer/curitiba" },
+  { nome: "Instalação e ajuste de redes em Curitiba", href: "/servicos/redes-wifi/curitiba" },
+  { nome: "Conserto e avaliação de impressoras em Curitiba", href: "/conserto-impressora-curitiba" },
 ];
 
 const MODALIDADES = [

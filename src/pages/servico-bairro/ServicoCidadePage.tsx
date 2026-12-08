@@ -16,12 +16,11 @@ import { trackPageView, trackCTAClick } from "@/lib/analytics";
 import { SERVICOS, CIDADES, getServico, getCidade, getFaqPorServico } from "@/lib/servicoCidadeData";
 import { ServiceCityLinks } from "@/components/ServiceCityLinks";
 import NotFound from "@/pages/NotFound";
-import { WHATSAPP_NUMBER as WA_NUMBER, SITE_BASE_URL } from "@/lib/siteConfig";
+import { SITE_BASE_URL } from "@/lib/siteConfig";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { resolveLocal } from "@/lib/localIndexPolicy";
 import { servicoLocal } from "@/lib/servicoCuritibaBlocos";
 
-
-const WHATSAPP_NUMBER = WA_NUMBER;
 
 /** Rótulo legível para links internos do bloco local (Rodada 5C). */
 const labelInterlink = (href: string) =>
@@ -84,16 +83,18 @@ const ServicoCidadePage = () => {
   const finalLabel = parentPath ? cidade.nome : `${servico.nome} — ${cidade.nome}`;
 
   const isSemVisita = servico.slug === "conserto-tv" || servico.slug === "conserto-celular";
-  const waMessage = encodeURIComponent(`Olá! Preciso de ${servico.nome} em ${cidade.nome}. Podem me atender hoje?`);
-  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
-
-
-  const handleWhatsAppClick = () => {
-    trackCTAClick("whatsapp", `${servico.slug}-${cidade.slug}`);
-    window.open(waLink, "_blank");
-  };
-
-
+  const route = `/servicos/${servico.slug}/${cidade.slug}`;
+  const entry = createPortalEntry({
+    surface: "service",
+    route,
+    ctaLocation: `${servico.slug}-${cidade.slug}-hero`,
+    title: `${servico.nome} em ${cidade.nome}`,
+    intent: "triage",
+    serviceSlug: servico.servicoSlugExistente ?? servico.slug,
+    suggestedArea: { city: cidade.nome, uf: "PR" },
+  });
+  const handleWhatsAppClick = (location: string) =>
+    trackCTAClick("whatsapp", location);
 
   const beneficios = isSemVisita ? [
     { icon: CheckCircle, titulo: "Atendimento sem Compromisso", descricao: "Avaliamos o equipamento e informamos o valor antes de executar" },
@@ -193,9 +194,11 @@ const ServicoCidadePage = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center reveal-text" data-reveal-delay="300">
-              <Button size="lg" variant="whatsapp" onClick={handleWhatsAppClick} className="motion-surface hover:shadow-lg">
-                <MessageCircle className="mr-2 h-5 w-5" />
-                {isSemVisita ? "Solicitar atendimento" : "Chamar pelo WhatsApp"}
+              <Button asChild size="lg" variant="whatsapp" className="motion-surface hover:shadow-lg">
+                <a {...portalCta(entry)} onClick={() => handleWhatsAppClick(entry.ctaLocation)} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="mr-2 h-5 w-5" />
+                  Iniciar atendimento
+                </a>
               </Button>
             </div>
           </div>
@@ -235,7 +238,7 @@ const ServicoCidadePage = () => {
           </h2>
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {[
-              { step: "1", titulo: "Chame no WhatsApp", desc: `Descreva o problema e informe sua localização em ${cidade.nome}` },
+              { step: "1", titulo: "Inicie a triagem", desc: `Descreva o problema e confirme a cidade do atendimento` },
               { step: "2", titulo: "Modalidade e agenda", desc: `Definimos o formato de atendimento e o horário disponível em ${cidade.nome}` },
               { step: "3", titulo: "Diagnóstico e execução", desc: "Você recebe o diagnóstico e aprova o escopo antes da execução" },
             ].map((p, i) => (
@@ -325,11 +328,13 @@ const ServicoCidadePage = () => {
             Precisa de {servico.nome} em {cidade.nome}?
           </h2>
           <p className="text-white/90 mb-8 max-w-2xl mx-auto reveal-text" data-reveal-delay="100">
-            Entre em contato pelo WhatsApp para descrever o problema e definir a modalidade de atendimento conforme o diagnóstico e a agenda.
+            Descreva o problema, revise seus dados e confirme a modalidade conforme o diagnóstico e a agenda antes de seguir pelo WhatsApp.
           </p>
-          <Button size="lg" variant="whatsapp" onClick={handleWhatsAppClick} className="motion-surface hover:shadow-lg reveal-text" data-reveal-delay="200">
-            <MessageCircle className="mr-2 h-5 w-5" />
-            Agendar {servico.nome} em {cidade.nome}
+          <Button asChild size="lg" variant="whatsapp" className="motion-surface hover:shadow-lg reveal-text" data-reveal-delay="200">
+            <a {...portalCta({ ...entry, ctaLocation: `${servico.slug}-${cidade.slug}-final` })} onClick={() => handleWhatsAppClick(`${servico.slug}-${cidade.slug}-final`)} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Solicitar {servico.nome} em {cidade.nome}
+            </a>
           </Button>
         </div>
       </section>

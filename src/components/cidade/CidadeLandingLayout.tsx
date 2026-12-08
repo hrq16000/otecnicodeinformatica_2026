@@ -222,10 +222,10 @@ export const CidadeLandingLayout = ({ data }: { data: CidadeData }) => {
               Serviços atendidos em {data.cidade}
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Os 8 serviços principais — clique para ver os detalhes de cada um.
+              Consulte os serviços principais e, quando disponíveis, os detalhes de atendimento na cidade.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {SERVICOS_CANONICOS.map((s) => (
+              {[...(data.servicosLocais ?? []), ...SERVICOS_CANONICOS].map((s) => (
                 <Link
                   key={s.to}
                   to={s.to}

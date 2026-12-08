@@ -8,10 +8,9 @@ import { Button } from "@/components/ui/button";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Printer, MessageCircle, CalendarCheck, CheckCircle, Clock, Shield, ArrowRight } from "lucide-react";
 import { trackPageView, trackCTAClick } from "@/lib/analytics";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { MODALIDADES, VALOR_VISITA_LABEL } from "@/lib/precosConfig";
 
-const WHATSAPP = WA_NUMBER;
 const PATH = "/conserto-impressora-curitiba";
 
 const TITLE = "Assistência Técnica e Conserto de Impressora em Curitiba";
@@ -34,16 +33,19 @@ const ConsertoImpressoraCuritiba = () => {
     trackPageView(PATH, "Conserto de Impressora Curitiba");
   }, []);
 
-  const waClick = () => {
-    trackCTAClick("whatsapp", "conserto-impressora");
-    const msg = encodeURIComponent("Olá! Minha impressora está com problema, gostaria de agendar atendimento.");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
-  };
-  const callClick = () => {
-    trackCTAClick("whatsapp", "conserto-impressora-agendar");
-    const msg = encodeURIComponent("Olá! Quero agendar conserto de impressora em Curitiba.");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
-  };
+  const entry = createPortalEntry({
+    surface: "service",
+    route: PATH,
+    ctaLocation: "conserto-impressora-hero",
+    title: "Conserto de impressora em Curitiba",
+    intent: "triage",
+    suggestedArea: { city: "Curitiba", uf: "PR" },
+  });
+  const appointmentEntry = createPortalEntry({
+    ...entry,
+    ctaLocation: "conserto-impressora-agendar-hero",
+    intentLabel: "consultar agenda e modalidade para avaliar a impressora",
+  });
 
   return (
     <div className="min-h-screen bg-background">
@@ -81,11 +83,15 @@ const ConsertoImpressoraCuritiba = () => {
             configuração de defeito físico antes de indicar peça ou reparo.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={waClick} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <MessageCircle className="mr-2 w-5 h-5" /> WhatsApp agora
+            <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <a {...portalCta({ ...entry, ctaLocation: "conserto-impressora-hero" })} onClick={() => trackCTAClick("whatsapp", "conserto-impressora-hero")} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 w-5 h-5" /> Descrever problema
+              </a>
             </Button>
-            <Button size="lg" variant="outline" onClick={callClick} className="bg-white text-primary hover:bg-white/90">
-              <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+            <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <a {...portalCta({ ...appointmentEntry, ctaLocation: "conserto-impressora-agendar-hero" })} onClick={() => trackCTAClick("whatsapp", "conserto-impressora-agendar-hero")} target="_blank" rel="noopener noreferrer">
+                <CalendarCheck className="mr-2 w-5 h-5" /> Consultar atendimento
+              </a>
             </Button>
           </div>
         </div>
@@ -231,11 +237,15 @@ const ConsertoImpressoraCuritiba = () => {
             Faça a triagem pelo sintoma e confirme a disponibilidade de atendimento antes do deslocamento.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={waClick} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <MessageCircle className="mr-2 w-5 h-5" /> Falar no WhatsApp
+            <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <a {...portalCta({ ...entry, ctaLocation: "conserto-impressora-final" })} onClick={() => trackCTAClick("whatsapp", "conserto-impressora-final")} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 w-5 h-5" /> Descrever problema
+              </a>
             </Button>
-            <Button size="lg" variant="outline" onClick={callClick} className="bg-white text-primary hover:bg-white/90">
-              <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+            <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <a {...portalCta({ ...appointmentEntry, ctaLocation: "conserto-impressora-agendar-final" })} onClick={() => trackCTAClick("whatsapp", "conserto-impressora-agendar-final")} target="_blank" rel="noopener noreferrer">
+                <CalendarCheck className="mr-2 w-5 h-5" /> Consultar atendimento
+              </a>
             </Button>
           </div>
         </div>
