@@ -1,0 +1,2387 @@
+{
+  "schemaVersion": 1,
+  "program": "OTI-DOMINANCIA-LOCAL-20261208",
+  "issue": 409,
+  "asOf": "2026-12-08",
+  "timezone": "America/Sao_Paulo",
+  "gitMainSha": "9df563132b1130b4521981d9db17bdbcab8d0a66",
+  "publishedSha": null,
+  "publicationEvidenceStatus": "UNAVAILABLE_483",
+  "baseline": {
+    "startInclusive": "2026-11-08",
+    "endInclusive": "2026-12-05",
+    "days": 28,
+    "status": "UNAVAILABLE",
+    "precedingComparableCandidate": {
+      "startInclusive": "2026-10-11",
+      "endInclusive": "2026-11-07"
+    },
+    "reason": "Janela solicitada, não medida; sem extração diária completa, amostra comparável e SHA publicado comprovado. Ajustar data de corte somente conforme disponibilidade real, registrando versão.",
+    "organicTop3Share": null,
+    "organicTop10Share": null,
+    "mapsPresenceShare": null,
+    "impressions": null,
+    "clicks": null,
+    "ctr": null,
+    "triageStarts": null,
+    "abandonmentByStep": null,
+    "contactIntent": null,
+    "qualifiedConfirmedLeads": null,
+    "confirmedConversions": null
+  },
+  "sources": [
+    {
+      "source": "Google Search Console / rank-tracking",
+      "status": "UNAVAILABLE",
+      "evidence": "actions/runs/47934930881/job/147032939044 — GSC_UNAVAILABLE e GSC_INCOMPLETE",
+      "owner": "Dominância F2 / #518"
+    },
+    {
+      "source": "SERP comparativa orgânica e Maps",
+      "status": "UNAVAILABLE",
+      "evidence": "Sem amostra por consulta, área, dispositivo, data e marca no GitHub inspecionado; benchmark #720 é qualitativo.",
+      "owner": "Dominância F2"
+    },
+    {
+      "source": "Bing",
+      "status": "UNAVAILABLE",
+      "evidence": "Sem exportação de 28 dias no GitHub.",
+      "owner": "Dominância F2"
+    },
+    {
+      "source": "report-acquisition-performance / eventos consentidos",
+      "status": "UNAVAILABLE",
+      "evidence": "docs/relatorios/aquisicao-baseline.md é histórica (14/08/2026, 30 dias), não baseline atual.",
+      "owner": "Comercial F2/F5; Dominância F3"
+    },
+    {
+      "source": "lead_submitted / os_created comprovados",
+      "status": "UNAVAILABLE",
+      "evidence": "Sem exportação operacional validada no GitHub; fonte privada fora do escopo.",
+      "owner": "Comercial F5"
+    },
+    {
+      "source": "report-content-performance",
+      "status": "UNAVAILABLE",
+      "evidence": "Sem relatório 28 dias completo, atribuível a versão servida.",
+      "owner": "Comercial F5 / Dominância F4"
+    },
+    {
+      "source": "manifesto/artefato publicado",
+      "status": "UNAVAILABLE",
+      "evidence": "#483; weekly 47934930881 status HTTP falhou, health-check 404/manifesto UNKNOWN",
+      "owner": "#483 / #518 / Dominância F5"
+    }
+  ],
+  "measurement": {
+    "organic": "Melhor posição orgânica de cada marca em uma amostra válida dos 10 resultados, sem anúncios, Maps ou módulos patrocinados. Comparar frequência de top3/top10 por marca sobre mesmas amostras válidas; ausência comprovada = false, estado não observado = null.",
+    "maps": "Amostra separada, mesmo ponto aproximado/grade, dispositivo, data, raio e método, sem anúncios. Denominador = amostras Maps completas; não inferir ranking pelo website.",
+    "gsc": "Somente propriedade OTI; query/page/device/date; CTR = soma cliques / soma impressões, null quando denominador desconhecido ou zero. Município da consulta não equivale a localização real.",
+    "cohorts": "Atribuição agregada landing canônica × canal orgânico × dispositivo (se disponível) × data × cidade confirmada/unknown (não cidade de landing) × versão. Não unir consulta GSC com jornada individual. Sem evidência de coorte não atribuir conversões por consulta.",
+    "abandonment": "Denominador: jornadas elegíveis distintas que entraram na etapa; numerador: abandono explícito e sem progressão posterior na janela observada; excluir jornadas ainda abertas/censuradas, deduplicar stage/event; taxa null se denominador não comprovado. Separar etapa de revisão e intenção de contato.",
+    "conversion": "Distinguir triage_start, triage_step, revisão, triage_complete, whatsapp_open/wa_click de lead_submitted persistido e os_created confirmado. Não contar aliases/duplicatas, QA ou eventos simulados como conversão. Supressão de células pequenas (k=5), sem PII/identificadores."
+  },
+  "samplePlan": {
+    "municipalities": [
+      "Curitiba",
+      "São José dos Pinhais"
+    ],
+    "devices": [
+      "mobile",
+      "desktop"
+    ],
+    "frequency": "repetição em cada data comparável; mesma amostra por marca, registrar horário, método, profundidade e condição",
+    "queries": [
+      "técnico de informática",
+      "assistência técnica de computador",
+      "atendimento de informática domiciliar",
+      "manutenção de notebook",
+      "montagem de PC gamer",
+      "instalação de redes Wi-Fi",
+      "conserto de impressora",
+      "suporte técnico empresarial"
+    ],
+    "notes": "Amostra planejada, não observada; F2 valida URLs, intenções e cobertura. RMC adicional somente após confirmação; não inferir cobertura de rota."
+  },
+  "rows": [
+    {
+      "id": "tecnico-ctba-mobile",
+      "query": "técnico de informática Curitiba",
+      "intent": "local",
+      "municipality": "Curitiba",
+      "device": "mobile",
+      "canonicalCandidate": "/tecnico-informatica-curitiba",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "assistencia-ctba-mobile",
+      "query": "assistência técnica de computador Curitiba",
+      "intent": "local",
+      "municipality": "Curitiba",
+      "device": "mobile",
+      "canonicalCandidate": "/tecnico-informatica-curitiba",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "visita-ctba-mobile",
+      "query": "atendimento de informática domiciliar Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "mobile",
+      "canonicalCandidate": "/atendimento-domicilio",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "notebook-ctba-mobile",
+      "query": "manutenção de notebook Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "mobile",
+      "canonicalCandidate": "/servicos/manutencao-de-notebook",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "gamer-ctba-mobile",
+      "query": "montagem de PC gamer Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "mobile",
+      "canonicalCandidate": "/servicos/pc-gamer",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "wifi-ctba-mobile",
+      "query": "instalação de redes Wi-Fi Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "mobile",
+      "canonicalCandidate": "/servicos/redes-e-wifi",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "impressora-ctba-mobile",
+      "query": "conserto de impressora Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "mobile",
+      "canonicalCandidate": "/conserto-impressora-curitiba",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "empresa-ctba-mobile",
+      "query": "suporte técnico empresarial Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "mobile",
+      "canonicalCandidate": "/servicos/suporte-tecnico-empresarial",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "tecnico-ctba-desktop",
+      "query": "técnico de informática Curitiba",
+      "intent": "local",
+      "municipality": "Curitiba",
+      "device": "desktop",
+      "canonicalCandidate": "/tecnico-informatica-curitiba",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "assistencia-ctba-desktop",
+      "query": "assistência técnica de computador Curitiba",
+      "intent": "local",
+      "municipality": "Curitiba",
+      "device": "desktop",
+      "canonicalCandidate": "/tecnico-informatica-curitiba",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "visita-ctba-desktop",
+      "query": "atendimento de informática domiciliar Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "desktop",
+      "canonicalCandidate": "/atendimento-domicilio",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "notebook-ctba-desktop",
+      "query": "manutenção de notebook Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "desktop",
+      "canonicalCandidate": "/servicos/manutencao-de-notebook",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "gamer-ctba-desktop",
+      "query": "montagem de PC gamer Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "desktop",
+      "canonicalCandidate": "/servicos/pc-gamer",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "wifi-ctba-desktop",
+      "query": "instalação de redes Wi-Fi Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "desktop",
+      "canonicalCandidate": "/servicos/redes-e-wifi",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "impressora-ctba-desktop",
+      "query": "conserto de impressora Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "desktop",
+      "canonicalCandidate": "/conserto-impressora-curitiba",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "empresa-ctba-desktop",
+      "query": "suporte técnico empresarial Curitiba",
+      "intent": "transacional",
+      "municipality": "Curitiba",
+      "device": "desktop",
+      "canonicalCandidate": "/servicos/suporte-tecnico-empresarial",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "tecnico-sjp-mobile",
+      "query": "técnico de informática São José dos Pinhais",
+      "intent": "local",
+      "municipality": "São José dos Pinhais",
+      "device": "mobile",
+      "canonicalCandidate": "/tecnico-informatica-sao-jose-pinhais",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "assistencia-sjp-mobile",
+      "query": "assistência técnica de computador São José dos Pinhais",
+      "intent": "local",
+      "municipality": "São José dos Pinhais",
+      "device": "mobile",
+      "canonicalCandidate": "/tecnico-informatica-sao-jose-pinhais",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "visita-sjp-mobile",
+      "query": "atendimento de informática domiciliar São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "mobile",
+      "canonicalCandidate": "/atendimento-domicilio",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "notebook-sjp-mobile",
+      "query": "manutenção de notebook São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "mobile",
+      "canonicalCandidate": "/servicos/conserto-pc-notebook/sao-jose-dos-pinhais",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "gamer-sjp-mobile",
+      "query": "montagem de PC gamer São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "mobile",
+      "canonicalCandidate": "/servicos/pc-gamer",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "wifi-sjp-mobile",
+      "query": "instalação de redes Wi-Fi São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "mobile",
+      "canonicalCandidate": "/servicos/redes-wifi/sao-jose-dos-pinhais",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "impressora-sjp-mobile",
+      "query": "conserto de impressora São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "mobile",
+      "canonicalCandidate": null,
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "empresa-sjp-mobile",
+      "query": "suporte técnico empresarial São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "mobile",
+      "canonicalCandidate": "/servicos/suporte-tecnico-empresarial",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "tecnico-sjp-desktop",
+      "query": "técnico de informática São José dos Pinhais",
+      "intent": "local",
+      "municipality": "São José dos Pinhais",
+      "device": "desktop",
+      "canonicalCandidate": "/tecnico-informatica-sao-jose-pinhais",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "assistencia-sjp-desktop",
+      "query": "assistência técnica de computador São José dos Pinhais",
+      "intent": "local",
+      "municipality": "São José dos Pinhais",
+      "device": "desktop",
+      "canonicalCandidate": "/tecnico-informatica-sao-jose-pinhais",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "visita-sjp-desktop",
+      "query": "atendimento de informática domiciliar São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "desktop",
+      "canonicalCandidate": "/atendimento-domicilio",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "notebook-sjp-desktop",
+      "query": "manutenção de notebook São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "desktop",
+      "canonicalCandidate": "/servicos/conserto-pc-notebook/sao-jose-dos-pinhais",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "gamer-sjp-desktop",
+      "query": "montagem de PC gamer São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "desktop",
+      "canonicalCandidate": "/servicos/pc-gamer",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "wifi-sjp-desktop",
+      "query": "instalação de redes Wi-Fi São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "desktop",
+      "canonicalCandidate": "/servicos/redes-wifi/sao-jose-dos-pinhais",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "impressora-sjp-desktop",
+      "query": "conserto de impressora São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "desktop",
+      "canonicalCandidate": null,
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "id": "empresa-sjp-desktop",
+      "query": "suporte técnico empresarial São José dos Pinhais",
+      "intent": "transacional",
+      "municipality": "São José dos Pinhais",
+      "device": "desktop",
+      "canonicalCandidate": "/servicos/suporte-tecnico-empresarial",
+      "canonicalStatus": "PENDING_F2_HTTP_SSR_CANONICAL_COVERAGE",
+      "sampleDate": null,
+      "sampleId": null,
+      "samplingLocality": null,
+      "publishedSha": null,
+      "organicSource": null,
+      "mapsSource": null,
+      "comparison": [
+        {
+          "brand": "OTI",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "TCG Link",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A52",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        },
+        {
+          "brand": "A72",
+          "organicRank": null,
+          "organicTop3": null,
+          "organicTop10": null,
+          "mapsRank": null,
+          "mapsPresence": null,
+          "organicObservedAbsence": null,
+          "mapsObservedAbsence": null
+        }
+      ],
+      "otiGsc": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "source": null,
+        "coverage": null
+      },
+      "otiConversionCohortRef": null,
+      "triageStarts": null,
+      "stepAbandonment": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "confirmedConversions": null,
+      "status": "UNOBSERVED"
+    }
+  ],
+  "observedSamples": [],
+  "aggregateConversionCohorts": [],
+  "decision": {
+    "status": "NOT_DEMONSTRATED",
+    "rule": "Dois períodos equivalentes de 28 dias com publicação comprovada, amostragem comparável, vantagem ao mesmo tempo em presença orgânica, aquisição e conversão confirmadas versus baseline; Maps separado. Dados de conversão e GSC de concorrentes não são observáveis na propriedade OTI; não alegar vitória nesses indicadores privados.",
+    "approval": "F1 + proprietário das fontes validam cobertura, denominadores, comparabilidade e ausência de degradação dos gates; issue #409 permanece aberta."
+  }
+}
