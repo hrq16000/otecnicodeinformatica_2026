@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Wrench,
 } from "lucide-react";
+import { TechnicalDecisionProtocols } from "@/components/casos/TechnicalDecisionProtocols";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -137,6 +138,8 @@ const AutoridadeTecnica = () => {
             ))}
           </ul>
         </nav>
+
+        <p className="mb-8 text-sm"><a href="#protocolos-tecnicos" className="font-semibold text-accent underline">Ir aos protocolos de diagnóstico e decisão</a></p>
 
         <section aria-labelledby="metodo" className="mb-12">
           <h2 id="metodo" className="mb-4 scroll-mt-24 font-heading text-2xl font-bold text-foreground">
@@ -288,6 +291,8 @@ const AutoridadeTecnica = () => {
           </section>
         ))}
 
+        <TechnicalDecisionProtocols />
+
         <section aria-labelledby="limites" className="mb-12 rounded-xl border border-border bg-secondary/40 p-6">
           <h2 id="limites" className="scroll-mt-24 font-heading text-xl font-bold text-foreground">
             Limites declarados
@@ -303,7 +308,7 @@ const AutoridadeTecnica = () => {
             ))}
           </ul>
           <p className="mt-4 text-xs text-muted-foreground">
-            Conteúdo original revisado na bancada · última revisão editorial em{" "}
+            Conteúdo original · revisão editorial dos clusters em{" "}
             {AUTORIDADE_REVISADO_EM.split("-").reverse().join("/")}.
           </p>
         </section>
