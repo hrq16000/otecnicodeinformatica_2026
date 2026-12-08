@@ -2,11 +2,12 @@ import { useId } from "react";
 import { ClipboardList, Info, PencilLine } from "lucide-react";
 import { commercialConfig } from "@/lib/config/commercial";
 
-import type { TechnicalQuoteView, TechnicalQuotePricing, TechnicalQuoteItem } from "@/lib/commercialQuotePresentation";
+import type { TechnicalQuotePricing, TechnicalQuoteItem } from "@/lib/commercialQuotePresentation";
+import type { FunnelQuoteView } from "./funnelModalityPresentation";
 export type { TechnicalQuoteView, TechnicalQuotePricing, TechnicalQuoteItem } from "@/lib/commercialQuotePresentation";
 
 export interface TechnicalQuoteSummaryProps {
-  readonly quote: TechnicalQuoteView;
+  readonly quote: FunnelQuoteView;
   /** Mantido pelo funil existente; nunca reaproveitar a revisão de outra versão. */
   readonly reviewedRevision: string | null;
   /** Confere o resumo apresentado, sem aprovar execução ou autorizar envio. */
@@ -140,12 +141,22 @@ export function TechnicalQuoteSummary({
           </div>
           <div className="border-t border-border pt-3">
             <dt className="text-xs font-semibold text-muted-foreground">
-              Modalidade
+              Modalidade técnica indicada
             </dt>
             <dd className="mt-1 text-sm font-medium text-foreground">
               {quote.modality?.trim() || "A confirmar"}
             </dd>
           </div>
+          {quote.modalityStatus && <>
+            <div>
+              <dt className="text-xs font-semibold text-muted-foreground">Modalidade comercial</dt>
+              <dd className="mt-1 text-xs leading-relaxed">{quote.modalityStatus.commercial}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold text-muted-foreground">Disponibilidade e logística</dt>
+              <dd className="mt-1 text-xs leading-relaxed">{quote.modalityStatus.availability}</dd>
+            </div>
+          </>}
           <div>
             <dt className="text-xs font-semibold text-muted-foreground">
               Complexidade

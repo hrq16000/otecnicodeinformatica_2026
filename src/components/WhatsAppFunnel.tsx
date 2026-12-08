@@ -60,6 +60,7 @@ import { ColetaGateCard, type ColetaGateState } from "@/components/funnel/Coleta
 import { categoriaPorEquipamento } from "@/lib/operacaoCategorias";
 import { TechnicalQuoteSummary } from "@/components/commercial/TechnicalQuoteSummary";
 import { serializeTechnicalQuote } from "@/components/commercial/technicalQuotePresentation";
+import { projectFunnelModality } from "@/components/commercial/funnelModalityPresentation";
 import { estimateTriageBudget } from "@/lib/technicalBudgetTriage";
 import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
 import type { ConversationalEntry as QuoteEntry } from "@/lib/funnel/entryContract";
@@ -336,8 +337,8 @@ export const WhatsAppFunnel = () => {
   // submission use the same message including public CTA and logistics.
   const [criteriosOk, setCriteriosOk] = useState(false);
   const [coleta, setColeta] = useState<ColetaGateState>({ prerequisitos: [], status: "", ok: false });
-  const knownLocality = parseExplicitLocality(answers.fields.bairro || "").locality;
-  const requiresLocalCollection = rules.route === "coleta" && !!knownLocality;
+  const knownLocality = !!parseExplicitLocality(answers.fields.bairro || "").locality;
+  const requiresLocalCollection = rules.route === "coleta" && knownLocality;
   const routeSlug = entryPathRef.current?.match(/^\/servicos\/([a-z0-9-]+)\/?$/)?.[1];
   const quote = useMemo(() => {
     const result = estimateTriageBudget({
@@ -352,8 +353,7 @@ export const WhatsAppFunnel = () => {
     const serviceName = result.kind === "assembly" && confirmedBudgetFacts.assemblyType
       ? confirmedBudgetFacts.assemblyType === "gamer" ? "Montagem completa de PC gamer" : "Montagem completa convencional"
       : catalog.services.find(service => service.path === `/servicos/${view.service}`)?.name;
-    const modality = result.modality && ({ remoto: "Atendimento remoto", visita: "Visita técnica",
-      coleta: "Coleta e entrega", bancada: "Avaliação em bancada" }[result.modality]);
+    const modality = projectFunnelModality(answers, result, knownLocality);
     const logistics = requiresLocalCollection && coleta.faixa
       ? [`Faixa de coleta informada: ${coleta.faixa.nome}. Janelas: ${coleta.faixa.janelas}; disponibilidade e retirada a confirmar.`]
       : rules.route === "coleta" ? ["Coleta e entrega dependem da confirmação de cobertura e logística; nenhuma retirada agendada."] : [];
@@ -361,13 +361,12 @@ export const WhatsAppFunnel = () => {
       ...view,
       service: serviceName ?? (view.service === "cabeamento-rede" ? "Cabeamento de rede" : null)
         ?? (isBusiness(answers) ? "Atendimento empresarial — escopo a confirmar" : getSymptomLabel(answers) || null),
-      modality: result.modality === "coleta" && !requiresLocalCollection
-        ? "Logística e modalidade a confirmar" : modality ?? (answers.customerType && rules.route === "orientacao" ? rules.routeLabel : null),
+      ...modality,
       complexity: result.complexity === "simple" ? "Simples" : result.complexity === "complex" ? "Complexa" : null,
       conditions: [...new Set([...view.conditions, ...logistics, ...terms.map(term => term.text),
         "As referências não são aditivas nem autorizam execução."])],
     };
-  }, [answers, revision, requiresLocalCollection, coleta.faixa, terms, routeSlug, confirmedBudgetFacts, rules.route, rules.routeLabel]);
+  }, [answers, revision, requiresLocalCollection, knownLocality, coleta.faixa, terms, routeSlug, confirmedBudgetFacts, rules.route]);
   const assemblyContext = routeSlug === "pc-gamer" || routeSlug === "montagem-de-pc";
   const selectAssemblyScope = (value: string) => {
     invalidateReview();
@@ -578,7 +577,8 @@ export const WhatsAppFunnel = () => {
       delete suggestedRef.current[key];
       if (value) provenanceRef.current[key] = { source: "confirmed", confirmed: true };
       else delete provenanceRef.current[key];
-      if (value && (id === "tipo" || id === "liga") && answersRef.current.equipment) {
+      if (value && (id === "tipo" || id === "liga" ||
+          (id === "symptom" && answersRef.current.equipment === "cabeamento" && value.trim().length >= 6)) && answersRef.current.equipment) {
         provenanceRef.current.equipment = { source: "confirmed", confirmed: true };
         delete suggestedRef.current.equipment;
       }

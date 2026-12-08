@@ -64,6 +64,10 @@ test("cabeamento abre a triagem contextual, preserva os dados e só encaminha ap
   await expect(dialog.locator("pre")).toContainText("cabeamento de rede");
   await expect(dialog.locator("pre")).toContainText(detail);
   await expect(dialog.locator("pre")).toContainText("Batel");
+  await expect(dialog.locator("pre")).toContainText("*Modalidade indicada:* Visita técnica");
+  await expect(dialog.locator("pre")).toContainText("*Modalidade comercial:*");
+  await expect(dialog.locator("pre")).toContainText("*Disponibilidade e logística:*");
+  const preview = (await dialog.locator("pre").textContent())!;
   const captured = () =>
     page.locator("html").getAttribute("data-qa-captured-whatsapp");
   expect(await captured()).toBeNull();
@@ -79,4 +83,6 @@ test("cabeamento abre a triagem contextual, preserva os dados e só encaminha ap
   expect(url.host).toBe("wa.me");
   expect(url.pathname).toBe("/" + EXPECTED_WHATSAPP_NUMBER);
   expect(url.searchParams.get("text")).toContain(detail);
+  expect(url.searchParams.get("text")!.split("*Resumo comercial")[1].split("_Triagem")[0])
+    .toBe(preview.split("*Resumo comercial")[1].split("_Triagem")[0]);
 });

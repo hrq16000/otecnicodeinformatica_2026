@@ -127,6 +127,10 @@ test.describe("Entrada editorial da triagem", () => {
 
   test("rodapé usa ponte já instalada quando CTA local ainda não está pronto", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
+    // Respect the browser's reduced-motion setting; keep a real pointer click.
+    // Position first, then simulate the interval, so a layout update during
+    // scroll/fonts cannot replace the element carrying the readiness marker.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await installGtagSpy(page);
     await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
     await page.goto(article + UTM_QS);
@@ -135,8 +139,9 @@ test.describe("Entrada editorial da triagem", () => {
     await page.waitForFunction(() => (window as unknown as { __waFunnelIntentReady?: boolean }).__waFunnelIntentReady === true);
     // Simula o intervalo local no DOM já hidratado: a captura precisa
     // consumir o clique sem também chamar o handler React (replay duplo).
-    await entry.evaluate((button) => button.setAttribute("data-wa-editorial-ready", "0"));
     await positionEditorialFooter(entry);
+    await entry.evaluate((button) => button.setAttribute("data-wa-editorial-ready", "0"));
+    await expect(entry).toHaveAttribute("data-wa-editorial-ready", "0");
     await entry.click();
     await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(1);
     await expect.poll(() => page.evaluate(() => {
@@ -226,9 +231,27 @@ test.describe("Campanha nacional — visita técnica local", () => {
     test(`preserva a cidade a confirmar e abre a triagem — ${width}px`, async ({ page, context, request }) => {
       await page.setViewportSize({ width, height: 900 });
       let external = 0;
-      await context.route("https://wa.me/**", (route) => {
-        external++;
-        return route.fulfill({ status: 204 });
+      const local = new URL(test.info().project.use.baseURL || "http://127.0.0.1:8080");
+      expect(["localhost", "127.0.0.1"]).toContain(local.hostname);
+      await context.route("**/*", route => {
+        const url = new URL(route.request().url());
+        const method = route.request().method();
+        if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") external++;
+        // #713: only click telemetry and its CORS preflight are simulated.
+        if (url.pathname === "/rest/v1/click_events" && ["OPTIONS", "POST"].includes(method)) {
+          return route.fulfill({
+            status: method === "OPTIONS" ? 204 : 201,
+            headers: {
+              "access-control-allow-origin": local.origin,
+              "access-control-allow-methods": "OPTIONS, POST",
+              "access-control-allow-headers": "apikey, authorization, content-type, prefer, x-client-info, accept-profile, content-profile, x-supabase-api-version",
+            },
+            body: "",
+          });
+        }
+        if (url.origin !== local.origin || !["GET", "HEAD"].includes(method) ||
+            /\/(?:rest\/v1|auth\/v1|functions\/v1|storage\/v1|_serverFn)(?:\/|$)/.test(url.pathname)) return route.abort();
+        return route.continue();
       });
       const path = "/oferta-suporte-brasil?utm_source=qa&utm_medium=e2e&utm_campaign=oferta_brasil";
       const response = await request.get(path);
@@ -715,11 +738,13 @@ for (const width of [390, 768, 1440]) {
 
 test.describe("Orçamento técnico — contratação pela triagem canônica", () => {
   for (const route of [
-    { path: "/oferta-suporte-brasil", equipment: "tv", city: "Campinas, SP", name: "parceiro a confirmar" },
-    { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "visita técnica" },
-    { path: "/servicos/conserto-tv", equipment: "tv", city: "Batel, Curitiba", name: "reparo delicado e coleta" },
-    { path: "/servicos/pc-gamer", equipment: "pc", city: "Batel, Curitiba", name: "PC gamer" },
-    { path: "/servicos/suporte-tecnico-empresarial", equipment: "business", city: "Batel, Curitiba", name: "visita empresarial" },
+    { path: "/oferta-suporte-brasil", equipment: "tv", city: "Campinas, SP", name: "parceiro a confirmar", modality: "Coleta e entrega" },
+    { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "visita técnica", modality: "Visita técnica" },
+    { path: "/servicos/conserto-tv", equipment: "tv", city: "Batel, Curitiba", name: "reparo delicado e coleta", modality: "Coleta e entrega" },
+    { path: "/servicos/pc-gamer", equipment: "pc", city: "Batel, Curitiba", name: "PC gamer", modality: "Coleta e entrega" },
+    { path: "/servicos/suporte-tecnico-empresarial", equipment: "business", city: "Batel, Curitiba", name: "visita empresarial", modality: "Visita técnica" },
+    { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "impressora", modality: "Visita técnica" },
+    { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "notebook remoto", modality: "Atendimento remoto" },
   ] as const) {
     for (const width of [390, 768, 1440]) {
       test(`${route.name} — ${width}px: orçamento, revisão e continuidade offline`, async ({ page, context, baseURL }, info) => {
@@ -776,13 +801,14 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
             await dialog.getByRole("radio", { name: /^Não liga$/ }).click();
             await dialog.getByRole("radio", { name: /^Hoje$/ }).click();
           } else {
-            await dialog.getByRole("radio", { name: "Computador desktop" }).click();
+            await dialog.getByRole("radio", { name: route.name === "notebook remoto" ? "Notebook" : "Computador desktop" }).click();
             await dialog.getByRole("radio", { name: "Liga e inicia normalmente" }).click();
             // The PC gamer route already seeds trocar-componente. Do not race
             // the automatic advance or repeat an answered field.
             if (!route.path.includes("pc-gamer")) {
-              await dialog.getByRole("radio", { name: "Remover vírus ou lentidão" }).click();
-              await dialog.getByRole("radio", { name: "Há poucos dias" }).click();
+              await dialog.getByRole("radio", { name: route.name === "impressora" ? "Configurar impressora ou periférico" :
+                route.name === "notebook remoto" ? "Instalar ou configurar programa" : "Remover vírus ou lentidão" }).click();
+              if (route.name !== "impressora") await dialog.getByRole("radio", { name: "Há poucos dias" }).click();
             }
           }
           await dialog.getByRole("radio", { name: "Sem pressa" }).click();
@@ -792,6 +818,10 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
           await dialog.getByLabel(/Qual é o escopo da montagem/).selectOption("gamer");
         }
         await expect(dialog.getByText("Orçamento sujeito à avaliação", { exact: true })).toBeVisible();
+        await expect(dialog.getByText(route.modality, { exact: true })).toBeVisible();
+        await expect(dialog.getByText("Modalidade comercial", { exact: true })).toBeVisible();
+        await expect(dialog.getByText("Disponibilidade e logística", { exact: true })).toBeVisible();
+        if (route.city === "Campinas, SP") await expect(dialog.getByText(/Nenhuma retirada agendada/)).toBeVisible();
         await dialog.getByRole("button", { name: "Continuar" }).click();
         await expect(dialog.getByText("Registro de ciência e aceite eletrônico")).toBeVisible();
         const faixa = dialog.getByLabel(/Faixa de distância/i);
@@ -814,6 +844,9 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
         await review.check();
         const preview = (await dialog.locator("pre").textContent())!;
         expect(preview).toContain("*Resumo comercial");
+        expect(preview).toContain(`*Modalidade indicada:* ${route.modality}`);
+        expect(preview).toContain("*Modalidade comercial:*");
+        expect(preview).toContain("*Disponibilidade e logística:*");
         expect(preview).not.toContain("Valor mínimo informado");
         expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
         expect(await summary.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);

@@ -94,10 +94,10 @@ async function clickText(label: string | RegExp) {
 }
 
 /** Preenche a qualificação obrigatória (nome + bairro) da etapa de identidade. */
-async function fillQualification() {
+async function fillQualification(city = "Batel, Curitiba") {
   const d = dialog();
   const inputs = Array.from(d.querySelectorAll<HTMLInputElement>("input[type='text'], input:not([type])"));
-  const values = ["Cliente Teste", "Batel, Curitiba"];
+  const values = ["Cliente Teste", city];
   for (let i = 0; i < inputs.length && i < values.length; i += 1) {
     await act(async () => {
       fireEvent.change(inputs[i], { target: { value: values[i] } });
@@ -255,6 +255,69 @@ describe("Triagem V5 — TV não liga → COLETA", () => {
     expect(text).not.toMatch(/Valor mínimo informado/);
     await expectRecordedReview(text, "TV", "nao-liga", true);
   });
+});
+
+describe("R3 — modalidade técnica independente da confirmação comercial", () => {
+  it("TV sem cidade confirmada conserva coleta sem prometer retirada e invalida revisão após edição", async () => {
+    renderFunnel();
+    await openFunnel();
+    await clickText("TV");
+    await waitFor(() => expect(dialog().textContent).toMatch(/O que aconteceu/i));
+    await clickText("LED");
+    await fillQualification("Batel");
+    await clickText("Não liga");
+    await waitFor(() => expect(dialog().textContent).toMatch(/urgência/i));
+    await clickText("Hoje");
+    await clickText("Sem pressa");
+    await waitFor(() => expect(within(dialog()).getByText("Coleta e entrega", { exact: true })).toBeVisible());
+    expect(dialog().textContent).toContain("Nenhuma retirada agendada");
+    expect(dialog().textContent).toContain("Orçamento sujeito à avaliação");
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/ciência e aceite/i));
+    expect(within(dialog()).queryByLabelText(/Faixa de distância/i)).not.toBeInTheDocument();
+    await checkAllTerms();
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i));
+    const review = within(dialog()).getByRole("checkbox", { name: /Conferi os dados/ });
+    await act(async () => { review.click(); });
+    expect(review).toBeChecked();
+    await act(async () => {
+      fireEvent.change(within(dialog()).getByRole("textbox", { name: "Observação adicional" }), { target: { value: "QA revisado" } });
+    });
+    expect(review).not.toBeChecked();
+    await clickText("Agendar agora");
+    expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
+    await act(async () => { review.click(); });
+    const preview = dialog().querySelector("pre")!.textContent!;
+    expect(preview).toContain("*Modalidade indicada:* Coleta e entrega");
+    expect(preview).toContain("Nenhuma retirada agendada");
+    await clickText("Agendar agora");
+    await waitFor(() => expect(getWaUrl()).not.toBeNull());
+    const sent = getWaUrl()!.searchParams.get("text")!;
+    expect(sent.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(preview.split("*Resumo comercial")[1].split("_Triagem")[0]);
+  }, 20000);
+
+  it("cabeamento contextual com escopo preenchido conserva a visita técnica e orçamento manual", async () => {
+    window.history.replaceState(null, "", "/servicos/redes-e-wifi");
+    renderFunnel();
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "servico_redes_cabeamento", message: "Contexto: cabeamento de rede" } }));
+    });
+    await screen.findByRole("dialog");
+    await clickText(/Para mim ou minha residência/i);
+    await waitFor(() => expect(within(dialog()).getByLabelText(/Onde você precisa instalar os pontos de rede/i)).toBeVisible());
+    await fillQualification();
+    await act(async () => { fireEvent.change(within(dialog()).getByLabelText(/Onde você precisa instalar os pontos de rede/i), { target: { value: "Dois pontos entre escritório e sala" } }); });
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/urgência/i));
+    await clickText("Esta semana");
+    await waitFor(() => expect(within(dialog()).getByText("Visita técnica", { exact: true })).toBeVisible());
+    expect(dialog().textContent).toContain("Orçamento sujeito à avaliação");
+    expect(dialog().textContent).toContain("deslocamento");
+    expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
+  }, 20000);
 });
 
 describe("Triagem V5 — guard de submit", () => {

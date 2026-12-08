@@ -1,8 +1,8 @@
 // Only message serialization; prices and the presentation contract are owned by F1.
-import type { TechnicalQuoteView } from "@/lib/commercialQuotePresentation";
+import type { FunnelQuoteView } from "./funnelModalityPresentation";
 
 /** The same projection drives both the visible summary and the reviewed handoff. */
-export function serializeTechnicalQuote(quote: TechnicalQuoteView): string {
+export function serializeTechnicalQuote(quote: FunnelQuoteView): string {
   const price = quote.pricing.kind === "assessment_required"
     ? `Orçamento sujeito à avaliação — ${quote.pricing.reason}`
     : `${quote.pricing.kind === "initial" ? "Valor inicial" : "Estimativa orientativa"}: ${quote.pricing.amountLabel} — ${quote.pricing.basis}`;
@@ -10,6 +10,10 @@ export function serializeTechnicalQuote(quote: TechnicalQuoteView): string {
     "*Resumo comercial (não é autorização de execução)*",
     `*Serviço identificado:* ${quote.service || "Ainda não identificado"}`,
     `*Modalidade indicada:* ${quote.modality || "A confirmar"}`,
+    ...(quote.modalityStatus ? [
+      `*Modalidade comercial:* ${quote.modalityStatus.commercial}`,
+      `*Disponibilidade e logística:* ${quote.modalityStatus.availability}`,
+    ] : []),
     `*Complexidade:* ${quote.complexity || "A confirmar"}`,
     price,
     "*Itens do atendimento:*",
