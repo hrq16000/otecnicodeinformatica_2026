@@ -22,7 +22,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     trackingKey: "formatacao",
     metaTitle: "Formatação de PC e Notebook em Curitiba | Windows",
     metaDescription:
-      "Formatação de PC e notebook em Curitiba com avaliação de backup, compatibilidade do Windows, drivers e licenças. Diagnóstico conforme modalidade aprovada. Atendimento via WhatsApp.",
+      "Formatação de PC e notebook em Curitiba: avaliação de backup, compatibilidade do Windows, drivers e licenças. Diagnóstico na modalidade aprovada. WhatsApp.",
     serviceName: "Formatação de Computador e Notebook",
     serviceDescription:
       "Formatação com avaliação de backup prévio, instalação legítima do Windows compatível, drivers e programas conforme o escopo aprovado, em Curitiba e região.",
