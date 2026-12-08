@@ -18,24 +18,33 @@ import {
 import { SERVICOS_CORE_ORDER } from "@/lib/servicosCore";
 import catalog from "@/features/service-catalog/data/services-catalog.json";
 
-export type BudgetKind =
-  "initial-visit" | "diagnosis" | "assembly" | "specialized" | "custom";
-export type BudgetModality = "remoto" | "visita" | "coleta" | "bancada";
-export type BudgetEquipment =
-  | "pc"
-  | "notebook"
-  | "impressora"
-  | "rede"
-  | "impressora-3d"
-  | "tv"
-  | "monitor"
-  | "placa"
-  | "celular"
-  | "surface"
-  | "som"
-  | "videogame"
-  | "outro";
-export type SupplyStatus = "not-needed" | "customer-supplied" | "needed";
+import {
+  BUDGET_CONTRACT_VERSION,
+  BUDGET_KINDS as KINDS,
+  BUDGET_EQUIPMENT as EQUIPMENT,
+  BUDGET_MODALITIES as MODALITIES,
+  BUDGET_REASONS as REASONS,
+  MAX_REFERENCE_CENTS,
+  type BudgetKind,
+  type BudgetModality,
+  type BudgetEquipment,
+  type SupplyStatus,
+  type BudgetItem,
+  type BudgetReasonCode,
+  type PriceReference,
+  type TechnicalBudget,
+} from "./commercialQuoteContract";
+export type {
+  BudgetKind,
+  BudgetModality,
+  BudgetEquipment,
+  SupplyStatus,
+  BudgetItem,
+  BudgetItemKind,
+  BudgetReasonCode,
+  PriceReference,
+  TechnicalBudget,
+} from "./commercialQuoteContract";
 
 export interface TechnicalBudgetInput {
   /** Exact canonical slug or ID from the existing service catalogue. */
@@ -50,6 +59,8 @@ export interface TechnicalBudgetInput {
   localMinute?: number;
   /** Must be explicit; a missing value is not assumed to be false. */
   emergency?: boolean;
+  /** Requested deadline from triage, independent of policy emergency. */
+  requestedUrgency?: "72h" | "semana" | "sem-pressa";
   /** If confirmed a holiday or special day, there is no approved special tariff. */
   specialDay?: boolean;
   equipmentWorks?: boolean;
@@ -63,131 +74,24 @@ export interface TechnicalBudgetInput {
   standardTravelConfirmed?: boolean;
   parts?: SupplyStatus;
   materials?: SupplyStatus;
+  consumables?: SupplyStatus;
+  risk?: "ordinary" | "delicate";
+  /** Explicitly confirmed purpose: bench diagnosis or collection logistics only. */
+  collectionScopeConfirmed?: boolean;
+  /** Conflicting or invalid evidence must never produce a monetary reference. */
+  evidenceConflict?: boolean;
 }
 
-/** Monetary references in integer BRL cents; never a payable amount. */
-export type PriceReference =
-  | {
-      kind: "starting" | "minimum" | "diagnosis" | "travel";
-      amountCents: number;
-    }
-  | {
-      kind: "initial-window" | "hourly";
-      amountCents: number;
-      unitMinutes: number;
-    }
-  | {
-      kind: "hourly-range";
-      minAmountCents: number;
-      maxAmountCents: number;
-      unitMinutes: number;
-    };
-
-export type BudgetItemKind = "labor" | "travel" | "parts" | "materials";
-export interface BudgetItem {
-  kind: BudgetItemKind;
-  label: string;
-  status:
-    | "reference"
-    | "manual"
-    | "included"
-    | "not-applicable"
-    | "customer-supplied";
-  reference: PriceReference | null;
-  /** References are non-additive; never sum items into an approved price. */
-  condition: string;
-}
-
-const REASONS = {
-  service: "Identificar o serviço no catálogo existente.",
-  kind: "Confirmar a finalidade do orçamento.",
-  equipment: "Confirmar o equipamento e sua compatibilidade.",
-  complexity: "Avaliar a complexidade e o risco técnico.",
-  modality: "Confirmar a modalidade adequada ao serviço.",
-  coverage:
-    "Confirmar cobertura e aplicação da política comercial local; parceiros exigem avaliação própria.",
-  time: "Confirmar o horário local do atendimento.",
-  urgency: "Confirmar a urgência expressamente.",
-  unpricedWindow: "A faixa informada não tem tarifa ordinária definida.",
-  specialDay: "Não há tarifa específica aprovada para dia especial ou feriado.",
-  scheduleBoundary:
-    "O atendimento previsto atravessa uma mudança de faixa; confirmar a proposta sem combinar tarifas.",
-  incompatible:
-    "O escopo ou o estado do equipamento não confirma atendimento inicial compatível.",
-  internet: "Confirmar conexão estável para o suporte remoto.",
-  duration: "Confirmar o tempo técnico necessário.",
-  normalContinuation:
-    "Tempo acima do limite inicial exige nova proposta; não há tarifa automática de continuidade.",
-  hourlyApproval:
-    "Confirmar duração e valor antes da execução; não há regra automática de fracionamento de hora.",
-  overnightRate: "Definir tecnicamente a tarifa dentro da faixa da madrugada.",
-  diagnostic:
-    "Confirmar diagnóstico, escopo do reparo e eventual abatimento; não somar mínimos automaticamente.",
-  assembly:
-    "Confirmar configuração, compatibilidade, montagem e escopo; a referência não é preço fechado.",
-  assemblyType: "Confirmar se a montagem é convencional ou gamer.",
-  specialized: "Avaliar o serviço especializado e seu escopo real.",
-  custom: "Elaborar orçamento personalizado após avaliação técnica.",
-  nonAttendanceSchedule:
-    "Confirmar horário e urgência do serviço; não aplicar tarifas horárias de visita automaticamente.",
-  travel:
-    "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional.",
-  collection: "Confirmar disponibilidade e logística de coleta e entrega.",
-  parts:
-    "Identificar peças e compatibilidade; definir valores separadamente quando necessário.",
-  materials:
-    "Identificar materiais, consumíveis e licenças; definir valores separadamente quando necessário.",
-} as const;
-
-export type BudgetReasonCode = keyof typeof REASONS;
-
-export interface TechnicalBudget {
-  status: "reference" | "manual-assessment";
-  kind: BudgetKind | null;
-  serviceSlug: string | null;
-  equipment: BudgetEquipment | null;
-  modality: BudgetModality | null;
-  complexity: "simple" | "complex" | null;
-  currency: string;
-  timezone: typeof commercialConfig.attendanceRates.timezone;
-  /** Main service reference only; no total or payment authorization. */
-  reference: PriceReference | null;
-  items: BudgetItem[];
-  conditions: string[];
-  manualReasons: { code: BudgetReasonCode; message: string }[];
-  requiresApproval: true;
-}
-
-function findService(id: string | undefined): string | null {
+export function resolveBudgetService(id: string | undefined): string | null {
   if (typeof id !== "string" || !id.trim()) return null;
   const match = catalog.services.find((service) => service.id === id);
   const slug = match ? match.path.slice("/servicos/".length) : id;
-  return SERVICOS_CORE_ORDER.find((entry) => entry === slug) ?? null;
+  return (
+    SERVICOS_CORE_ORDER.find((entry) => entry === slug) ??
+    (slug === "cabeamento-rede" ? slug : null)
+  );
 }
 
-const KINDS = [
-  "initial-visit",
-  "diagnosis",
-  "assembly",
-  "specialized",
-  "custom",
-] as const;
-const EQUIPMENT = [
-  "pc",
-  "notebook",
-  "impressora",
-  "rede",
-  "impressora-3d",
-  "tv",
-  "monitor",
-  "placa",
-  "celular",
-  "surface",
-  "som",
-  "videogame",
-  "outro",
-] as const;
-const MODALITIES = ["remoto", "visita", "coleta", "bancada"] as const;
 const SPECIALIZED = [
   "conserto-tv",
   "conserto-placa",
@@ -219,12 +123,16 @@ function validLocalMinute(value: unknown): value is number {
 }
 
 function supplyItem(
-  kind: "parts" | "materials",
+  kind: "parts" | "materials" | "consumables",
   status: SupplyStatus | undefined,
   reasons: Set<BudgetReasonCode>,
 ): BudgetItem {
   const label =
-    kind === "parts" ? "Peças e componentes" : "Materiais e licenças";
+    kind === "parts"
+      ? "Peças e componentes"
+      : kind === "materials"
+        ? "Materiais e licenças"
+        : "Consumíveis";
   if (status === "not-needed") {
     return {
       kind,
@@ -248,27 +156,22 @@ function supplyItem(
 function travelItem(
   input: TechnicalBudgetInput,
   canApplyVisitPolicy: boolean,
-  collectionIncluded: boolean,
   reasons: Set<BudgetReasonCode>,
 ): BudgetItem {
-  const base = { kind: "travel" as const, label: "Deslocamento e logística" };
-  if (input.modality === "remoto" || input.modality === "bancada") {
+  const base = { kind: "travel" as const, label: "Deslocamento" };
+  if (
+    input.modality === "remoto" ||
+    input.modality === "bancada" ||
+    input.modality === "coleta"
+  ) {
     return {
       ...base,
       status: "not-applicable",
       reference: null,
-      condition: "Sem deslocamento técnico ao endereço nesta modalidade.",
-    };
-  }
-  if (input.modality === "coleta") {
-    reasons.add("collection");
-    return {
-      ...base,
-      status: collectionIncluded ? "included" : "manual",
-      reference: null,
-      condition: collectionIncluded
-        ? "Coleta e entrega no mínimo de referência, sujeitas à confirmação da logística."
-        : REASONS.collection,
+      condition:
+        input.modality === "coleta"
+          ? "Transporte de retirada e entrega tratado no item de logística."
+          : "Sem deslocamento técnico ao endereço nesta modalidade.",
     };
   }
   if (input.modality === "visita" && canApplyVisitPolicy) {
@@ -285,7 +188,10 @@ function travelItem(
       valorPorKm >= 0
     ) {
       const travel = calcularDeslocamento(distance);
-      if (Number.isSafeInteger(Math.round(travel.valor * 100))) {
+      if (
+        Number.isSafeInteger(Math.round(travel.valor * 100)) &&
+        toCents(travel.valor) <= MAX_REFERENCE_CENTS
+      ) {
         return {
           ...base,
           status: travel.dentroDoRaio ? "included" : "reference",
@@ -320,7 +226,7 @@ export function estimateTechnicalBudget(
     commercialConfig.policies.prazos,
     commercialConfig.policies.garantia,
   ];
-  const serviceSlug = findService(input.serviceId);
+  const serviceSlug = resolveBudgetService(input.serviceId);
   const kind = isMember(KINDS, input.kind) ? input.kind : null;
   const equipmentKnown =
     isMember(EQUIPMENT, input.equipment) && input.equipment !== "outro";
@@ -343,9 +249,37 @@ export function estimateTechnicalBudget(
   if (!modalityKnown) reasons.add("modality");
   if (!ownOperation) reasons.add("coverage");
   if (input.specialDay === true) reasons.add("specialDay");
+  if (input.risk !== "ordinary") reasons.add("risk");
+  if (input.evidenceConflict) reasons.add("evidence");
 
+  // Exact equipment requirements for dedicated services. Other catalog services
+  // can span multiple devices; compatibility still needs explicit confirmation.
+  const specificEquipment: Record<string, BudgetEquipment> = {
+    "conserto-tv": "tv",
+    "conserto-monitor": "monitor",
+    "conserto-placa": "placa",
+    "conserto-impressora-3d": "impressora-3d",
+    "montagem-de-pc": "pc",
+    "pc-gamer": "pc",
+    "manutencao-de-notebook": "notebook",
+    "cabeamento-rede": "rede",
+  };
+  const requiresEquipment = serviceSlug
+    ? specificEquipment[serviceSlug]
+    : undefined;
+  const serviceEquipmentAgrees =
+    !requiresEquipment ||
+    requiresEquipment === input.equipment ||
+    (serviceSlug === "conserto-placa" &&
+      (input.equipment === "pc" || input.equipment === "notebook"));
+  if (!serviceEquipmentAgrees) reasons.add("incompatible");
   const canReference =
-    !!serviceSlug && equipmentKnown && modalityKnown && ownOperation;
+    !!serviceSlug &&
+    equipmentKnown &&
+    modalityKnown &&
+    ownOperation &&
+    !input.evidenceConflict &&
+    serviceEquipmentAgrees;
   let reference: PriceReference | null = null;
   let laborLabel = "Mão de obra técnica";
   let laborCondition = "Escopo e valor sujeitos à avaliação técnica.";
@@ -365,6 +299,10 @@ export function estimateTechnicalBudget(
       input.equipmentWorks === true &&
       input.compatibleScopeConfirmed === true &&
       input.complexity === "simple" &&
+      input.risk === "ordinary" &&
+      serviceSlug !== "cabeamento-rede" &&
+      serviceSlug !== "manutencao-preventiva-empresas" &&
+      serviceSlug !== "backup-para-empresas" &&
       !isAssembly &&
       !isSpecialized &&
       !is3d;
@@ -373,6 +311,7 @@ export function estimateTechnicalBudget(
     if (remote && input.stableInternet !== true) reasons.add("internet");
     if (!validLocalMinute(input.localMinute)) reasons.add("time");
     if (typeof input.emergency !== "boolean") reasons.add("urgency");
+    if (!validLocalMinute(input.localMinute)) reasons.add("time");
     if (!validMinutes(input.plannedMinutes)) reasons.add("duration");
 
     const rate =
@@ -467,7 +406,11 @@ export function estimateTechnicalBudget(
       // The specialized 3D minimum is never replaced by a generic diagnosis.
       if (is3d) reasons.add("specialized");
       if (!bench && !collection) reasons.add("modality");
-      if (canReference && !is3d && (bench || collection)) {
+      if (
+        canReference &&
+        !is3d &&
+        (bench || (collection && input.collectionScopeConfirmed === true))
+      ) {
         reference = collection
           ? {
               kind: "minimum",
@@ -507,6 +450,7 @@ export function estimateTechnicalBudget(
         (serviceSlug !== "pc-gamer" || type === "gamer") &&
         (input.modality === "bancada" || input.modality === "visita") &&
         input.complexity === "simple" &&
+        input.risk === "ordinary" &&
         input.compatibleScopeConfirmed === true &&
         (type === "conventional" || type === "gamer")
       ) {
@@ -533,8 +477,41 @@ export function estimateTechnicalBudget(
         };
         laborCondition =
           "Mínimo próprio de bancada de impressora 3D: diagnóstico, calibração e ciclos de teste; peças e materiais são avaliados à parte.";
-        collectionIncluded = input.modality === "coleta";
+        // The 3D minimum does not establish a collection/transport tariff.
+        collectionIncluded = false;
       }
+    } else if (kind === "collection") {
+      laborLabel = "Coleta e entrega — avaliação técnica";
+      reasons.add("collection");
+      laborCondition = commercialConfig.policies.coleta;
+      if (
+        canReference &&
+        !is3d &&
+        input.modality === "coleta" &&
+        input.collectionScopeConfirmed === true
+      ) {
+        reference = {
+          kind: "minimum",
+          amountCents: toCents(commercialConfig.collection.minimumValue),
+        };
+        collectionIncluded = true;
+        conditions.push(commercialConfig.policies.coleta);
+      }
+    } else if (
+      kind === "maintenance" ||
+      kind === "infrastructure" ||
+      kind === "cabling" ||
+      kind === "recurring"
+    ) {
+      const labels = {
+        maintenance: "Manutenção técnica",
+        infrastructure: "Infraestrutura",
+        cabling: "Cabeamento",
+        recurring: "Suporte empresarial recorrente",
+      };
+      laborLabel = labels[kind];
+      reasons.add(kind);
+      laborCondition = REASONS[kind];
     } else {
       reasons.add("custom");
     }
@@ -551,17 +528,53 @@ export function estimateTechnicalBudget(
       reference,
       condition: laborCondition,
     },
-    travelItem(
-      input,
-      kind === "initial-visit" && reference !== null,
-      collectionIncluded,
-      reasons,
-    ),
+    travelItem(input, kind === "initial-visit" && reference !== null, reasons),
     supplyItem("parts", input.parts, reasons),
     supplyItem("materials", input.materials, reasons),
+    supplyItem("consumables", input.consumables, reasons),
+    {
+      kind: "logistics",
+      label: "Logística de coleta e entrega",
+      status:
+        input.modality === "coleta"
+          ? collectionIncluded
+            ? "included"
+            : "manual"
+          : modalityKnown
+            ? "not-applicable"
+            : "manual",
+      reference: null,
+      condition: collectionIncluded
+        ? "Coleta e entrega no mínimo de referência, sujeitas à confirmação logística."
+        : input.modality === "coleta" || !modalityKnown
+          ? REASONS.collection
+          : "Sem coleta no escopo informado.",
+    },
+    {
+      kind: "complexity",
+      label: "Complexidade técnica",
+      status: input.complexity === "simple" ? "not-applicable" : "manual",
+      reference: null,
+      condition:
+        input.complexity === "simple"
+          ? "Nenhum adicional de complexidade definido."
+          : REASONS.complexity,
+    },
+    {
+      kind: "risk",
+      label: "Risco técnico",
+      status: input.risk === "ordinary" ? "not-applicable" : "manual",
+      reference: null,
+      condition:
+        input.risk === "ordinary"
+          ? "Nenhum adicional de risco definido."
+          : REASONS.risk,
+    },
   ];
 
+  if (input.modality === "coleta" || !modalityKnown) reasons.add("collection");
   return {
+    version: BUDGET_CONTRACT_VERSION,
     status: reasons.size === 0 && reference ? "reference" : "manual-assessment",
     kind,
     serviceSlug,
@@ -571,7 +584,29 @@ export function estimateTechnicalBudget(
       input.complexity === "simple" || input.complexity === "complex"
         ? input.complexity
         : null,
-    currency: commercialConfig.currency,
+    facts: {
+      requestedUrgency: isMember(
+        ["72h", "semana", "sem-pressa"],
+        input.requestedUrgency,
+      )
+        ? input.requestedUrgency
+        : null,
+      coverage: isMember(["own-operation", "partner"], input.coverage)
+        ? input.coverage
+        : null,
+      localMinute: validLocalMinute(input.localMinute)
+        ? input.localMinute
+        : null,
+      emergency: typeof input.emergency === "boolean" ? input.emergency : null,
+      plannedMinutes: validMinutes(input.plannedMinutes)
+        ? input.plannedMinutes
+        : null,
+      risk: isMember(["ordinary", "delicate"], input.risk) ? input.risk : null,
+      assemblyType: isMember(["conventional", "gamer"], input.assemblyType)
+        ? input.assemblyType
+        : null,
+    },
+    currency: "BRL",
     timezone: commercialConfig.attendanceRates.timezone,
     reference,
     items,

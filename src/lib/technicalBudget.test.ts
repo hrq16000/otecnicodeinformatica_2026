@@ -38,6 +38,9 @@ const visit: Readonly<TechnicalBudgetInput> = Object.freeze({
   standardTravelConfirmed: true,
   parts: "not-needed",
   materials: "not-needed",
+  consumables: "not-needed",
+  risk: "ordinary",
+  collectionScopeConfirmed: true,
 });
 
 const item = (result: TechnicalBudget, kind: BudgetItemKind) =>
@@ -61,6 +64,10 @@ describe("technical budget — reference-only contract", () => {
       "travel",
       "parts",
       "materials",
+      "consumables",
+      "logistics",
+      "complexity",
+      "risk",
     ]);
     expect(item(result, "labor")?.reference).toEqual(result.reference);
     expect(item(result, "travel")?.status).toBe("included");
@@ -345,7 +352,8 @@ describe("technical budget — reference-only contract", () => {
     expect(
       collection.items.filter((entry) => entry.reference !== null),
     ).toHaveLength(1);
-    expect(item(collection, "travel")?.status).toBe("included");
+    expect(item(collection, "travel")?.status).toBe("not-applicable");
+    expect(item(collection, "logistics")?.status).toBe("included");
     expect(collection.conditions).toContain(REGRA_CANCELAMENTO);
     expect(codes(collection)).toContain("collection");
     expect(codes(collection)).toContain("diagnostic");
@@ -420,7 +428,8 @@ describe("technical budget — reference-only contract", () => {
     expect(
       result.items.filter((entry) => entry.reference !== null),
     ).toHaveLength(1);
-    expect(item(result, "travel")?.status).toBe("included");
+    expect(item(result, "travel")?.status).toBe("not-applicable");
+    expect(item(result, "logistics")?.status).toBe("manual");
     expect(result.status).toBe("manual-assessment");
     expect(
       estimateTechnicalBudget({ ...base, kind: "diagnosis" }).reference,
