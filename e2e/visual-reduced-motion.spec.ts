@@ -827,6 +827,7 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
     expect(schema.join("\n")).toContain('"FAQPage"');
     expect(schema.join("\n")).toContain('"BreadcrumbList"');
     await expect(staticPage.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(staticPage.locator('head link[rel="stylesheet"][href*="cinematic"]')).toHaveCount(0);
   } finally {
     await ssr.close();
   }
@@ -840,9 +841,80 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   await expect(page.locator(selector)).toHaveText(originalText);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await page.evaluate(() => document.fonts.ready);
-  const cls = await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__);
-  expect(cls).toBeLessThanOrEqual(CLS_MAX);
+  await expect(page.locator('head link[rel="stylesheet"][href*="cinematic"]')).toHaveCount(0);
+  const { cls, sources } = await page.evaluate(() => {
+    const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+    return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+  });
+  expect(cls, `Água Verde CLS sources: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
+  // The route-scoped exclusion must not remove styling used by the Home.
+  await page.getByRole("navigation", { name: "Breadcrumb", exact: true })
+    .getByRole("link", { name: "Início", exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('head link[rel="stylesheet"][href*="cinematic"]')).toHaveCount(1);
 });
+
+// Route-owned content must remain visible without the Fizz reveal runtime.
+for (const width of [390, 768, 1440]) {
+  test(`R3-F5: local H1, canonical and JSON-LD remain visible without JS at ${width}px`, async ({ browser, baseURL }) => {
+    const origin = new URL(baseURL!).origin;
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      javaScriptEnabled: false,
+      reducedMotion: "reduce",
+    });
+    try {
+      await context.route("**/*", (route) =>
+        new URL(route.request().url()).origin === origin &&
+        ["GET", "HEAD"].includes(route.request().method())
+          ? route.continue()
+          : route.abort(),
+      );
+      for (const [path, heading] of [
+        ["/tecnico-informatica-curitiba", /Curitiba/i],
+        ["/atendimento-domicilio", /domicílio/i],
+        ["/tecnico-informatica-sao-jose-pinhais", /São José dos Pinhais/i],
+      ] as const) {
+        const page = await context.newPage();
+        try {
+          const url = new URL(path + "?utm_source=qa&utm_medium=e2e&utm_campaign=r3_f5_ssr", origin);
+          expect((await page.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+          const h1 = page.getByRole("heading", { level: 1 });
+          await expect(h1).toHaveCount(1);
+          await expect(h1).toBeVisible();
+          await expect(h1).toContainText(heading);
+          expect(await h1.evaluate((el) => el.closest("[hidden]") === null)).toBe(true);
+          const canonical = page.locator('link[rel="canonical"]');
+          await expect(canonical).toHaveCount(1);
+          expect(new URL((await canonical.getAttribute("href"))!).pathname).toBe(path);
+          const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("\n");
+          expect(schemas).toContain('"FAQPage"');
+          expect(schemas).toContain('"BreadcrumbList"');
+        } finally {
+          await page.close();
+        }
+      }
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+// A deliberately paused parser may keep FontFaceSet.ready pending until the
+// rest of the document is parsed. Wait for the actual faces used by the hero,
+// not document-wide font/layout completion, while the barrier is held.
+async function waitForPartialHeroFonts(page: Page) {
+  const loaded = await page.evaluate(async () => {
+    const faces = await Promise.all([
+      document.fonts.load('700 32px Outfit', document.querySelector("h1")?.textContent ?? "Informática"),
+      document.fonts.load('400 16px Figtree', "Atendimento técnico em Curitiba"),
+    ]);
+    return faces.map((group) =>
+      group.length > 0 && group.every((face) => face.status === "loaded"),
+    );
+  });
+  expect(loaded).toEqual([true, true]);
+}
 
 // Reproduce the partial first paint seen in Lighthouse's 0.076 CLS filmstrip:
 // the parser has delivered the service H1 but not the rest of the hero. A
@@ -889,7 +961,7 @@ test("R16: redes e Wi-Fi desktop reserves the hero during partial SSR parsing", 
     // The lower edge must already extend beyond the visible viewport, not
     // expose the white area that appeared before the later content arrived.
     await expect.poll(() => hero.evaluate(el => el.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(930);
-    await page.evaluate(() => document.fonts.ready);
+    await waitForPartialHeroFonts(page);
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const before = await heading.boundingBox();
     expect(before).not.toBeNull();
@@ -898,6 +970,7 @@ test("R16: redes e Wi-Fi desktop reserves the hero during partial SSR parsing", 
     await expect(hero.locator("p.tldr")).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     await expect(hero.locator('section[data-entry-surface="commercial"]')).toHaveCount(1);
     const after = await heading.boundingBox();
     expect(after).not.toBeNull();
@@ -956,7 +1029,7 @@ test("R20: preventiva empresarial desktop reserves the hero during partial SSR p
     // The lower edge must already extend beyond the visible viewport, not
     // expose the white area that appeared before the later content arrived.
     await expect.poll(() => hero.evaluate(el => el.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(940);
-    await page.evaluate(() => document.fonts.ready);
+    await waitForPartialHeroFonts(page);
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const before = await heading.boundingBox();
     expect(before).not.toBeNull();
@@ -965,6 +1038,7 @@ test("R20: preventiva empresarial desktop reserves the hero during partial SSR p
     await expect(hero.locator("p.tldr")).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     await expect(hero.locator('section[data-entry-surface="commercial"]')).toHaveCount(1);
     const after = await heading.boundingBox();
     expect(after).not.toBeNull();
