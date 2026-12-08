@@ -7,8 +7,8 @@
       "nome": "Conserto de Notebook",
       "intentGlobal": "entender o serviço de manutenção de notebook: sintomas, causas, peças e procedimentos",
       "intentLocal": "contratar conserto de notebook em Curitiba: coleta, visita, prazo e como solicitar",
-      "title": "Conserto de Notebook em Curitiba | Coleta ou Visita",
-      "description": "Conserto de notebook em Curitiba com triagem por WhatsApp: coleta combinada, atendimento no endereço ou bancada. Visita conforme modalidade, horário e agenda.",
+      "title": "Conserto de Notebook em Curitiba | Diagnóstico e Reparo",
+      "description": "Notebook não liga, não carrega ou superaquece? Em Curitiba, a triagem define se o caso exige visita, coleta, bancada ou suporte remoto, conforme avaliação.",
       "h1": "Conserto de notebook em Curitiba",
       "subtitulo": "Como funciona contratar o conserto do seu notebook em Curitiba: modalidades disponíveis, logística de coleta, prazos reais e o que informar na triagem.",
       "intro": [
@@ -183,20 +183,20 @@
       "nome": "Redes e Wi-Fi",
       "intentGlobal": "entender redes e Wi-Fi: causas de instabilidade, equipamentos, cabeamento e configuração",
       "intentLocal": "contratar instalação e ajuste de rede Wi-Fi em Curitiba: visita no local, imóveis e escritórios",
-      "title": "Redes e Wi-Fi em Curitiba | Atendimento no Local",
-      "description": "Instalação e ajuste de redes e Wi-Fi em Curitiba: visita no imóvel, medição por ambiente e atendimento a escritórios. Solicite pelo WhatsApp.",
+      "title": "Redes e Wi-Fi em Curitiba | Diagnóstico e Instalação",
+      "description": "Wi-Fi instável ou sem sinal em Curitiba? Avaliamos conexão, roteador e cabeamento: ajustes remotos ou medição no imóvel conforme o problema.",
       "h1": "Redes e Wi-Fi em Curitiba",
-      "subtitulo": "Serviço de rede que só existe presencialmente: como funciona a visita, o que é medido no imóvel e como pedir para residência ou escritório em Curitiba.",
+      "subtitulo": "Diagnóstico de conectividade e instalação de rede em Curitiba: avaliação remota quando possível, visita para medir sinal, interferência e cabeamento no imóvel.",
       "intro": [
-        "Sinal que cai na sala dos fundos, videochamada que congela, TV que perde o streaming à noite e velocidade contratada que nunca chega no quarto: quase nunca é o plano da operadora, é distribuição. Parede maciça, roteador escondido atrás do sofá e canal congestionado explicam a maioria dos casos.",
-        "O levantamento em Curitiba é feito com medição em cada cômodo, leitura dos canais concorrentes do prédio e teste com cabo direto no modem, para separar o que é rede interna do que é link. A partir daí decidimos entre reposicionar, trocar equipamento, cabear ou instalar malha."
+        "Sinal que cai na sala dos fundos, videochamada que congela, TV que perde o streaming à noite e velocidade que varia conforme o cômodo: podem indicar problema na distribuição do Wi-Fi, no link da operadora ou no próprio dispositivo. Paredes, posição do roteador e canais congestionados são hipóteses a verificar.",
+        "A triagem em Curitiba começa identificando quais dispositivos e ambientes apresentam a falha. Configuração e testes básicos podem ser orientados remotamente; a medição por cômodo, a leitura de interferência e a inspeção do cabeamento exigem visita combinada quando forem necessárias."
       ],
       "blocos": [
         {
-          "titulo": "Rede é serviço presencial: por que a visita é obrigatória",
+          "titulo": "Quando o diagnóstico de rede exige visita ao imóvel",
           "paragrafos": [
-            "Diferente de formatação ou remoção de vírus, rede não se resolve por acesso remoto. O sinal depende da planta do imóvel, da espessura das paredes, da posição do roteador, do ponto de entrada da operadora e da quantidade de aparelhos conectados ao mesmo tempo. Nada disso é visível de fora.",
-            "Por isso, em Curitiba, todo chamado de Wi-Fi começa com visita: medimos o sinal ambiente por ambiente, verificamos o cabeamento existente e só então dizemos se o caso é de reposicionamento, troca de equipamento, ponto de rede novo ou repetição de sinal."
+            "Ajustes de configuração da rede podem ser avaliados remotamente quando o acesso e o problema permitem. Já a planta do imóvel, a espessura das paredes, o cabeamento e a interferência local exigem inspeção física quando afetam a distribuição do sinal.",
+            "Em Curitiba, a necessidade de visita é definida pela triagem. No local, medimos o sinal por ambiente, verificamos o cabeamento existente e avaliamos se convém reposicionar o roteador, ajustar a rede, cabear outro ponto ou instalar equipamentos adicionais."
           ]
         },
         {
@@ -231,7 +231,7 @@
       "faq": [
         {
           "pergunta": "Vocês configuram Wi-Fi no local, em Curitiba?",
-          "resposta": "Sim. Rede é um serviço presencial: medimos o sinal por ambiente e ajustamos no próprio imóvel, porque o desempenho depende da planta e da interferência local."
+          "resposta": "Sim, quando a situação exige avaliação presencial. Medimos o sinal por ambiente e ajustamos a rede no imóvel conforme a triagem e a agenda; configurações compatíveis podem ser avaliadas remotamente."
         },
         {
           "pergunta": "Atendem escritórios e pequenas empresas?",
@@ -880,10 +880,10 @@
       "nome": "Montagem de computador",
       "intentGlobal": "entender escolha de componentes, compatibilidade, dimensionamento de fonte, refrigeração e etapas técnicas da montagem",
       "intentLocal": "contratar montagem de computador em Curitiba com conferência de compatibilidade, BIOS/UEFI, fonte, refrigeração, testes e documentação das peças antes da entrega",
-      "title": "Montagem de PC em Curitiba | Compatibilidade, BIOS, fonte e testes",
-      "description": "Montagem de PC em Curitiba com conferência de CPU, placa-mãe, memória, fonte, gabinete, BIOS/UEFI e testes de estabilidade antes da entrega.",
+      "title": "Montagem de PC Gamer e Convencional em Curitiba",
+      "description": "Montagem de PC gamer e convencional em Curitiba: conferência de compatibilidade das peças, BIOS/UEFI, organização e testes antes da entrega.",
       "h1": "Montagem de PC em Curitiba",
-      "subtitulo": "Conferência de compatibilidade antes da compra, montagem em bancada, BIOS/UEFI, organização elétrica e testes para entregar uma máquina validada — não apenas ligada.",
+      "subtitulo": "Montagem de PC para jogos ou trabalho: conferência de compatibilidade antes da compra, organização elétrica, BIOS/UEFI e testes de estabilidade em bancada.",
       "intro": [
         "Montar um computador começa na lista de peças. CPU, placa-mãe, memória, fonte, gabinete, cooler, armazenamento e placa de vídeo precisam ser compatíveis entre si física, elétrica e logicamente. Uma peça 'compatível no papel' ainda pode exigir atualização de BIOS, perfil de memória específico ou espaço que o gabinete não oferece.",
         "Depois da conferência vem a montagem em bancada, com organização de cabos, primeira inicialização, ajustes necessários de BIOS/UEFI, instalação do sistema quando contratada e testes de estabilidade. A entrega acontece com o conjunto validado para o uso pretendido."

@@ -37,7 +37,7 @@ import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 const PATH = "/tecnico-informatica-curitiba";
 const TITLE = "Técnico de Informática em Curitiba | PC e Notebook";
 const DESCRIPTION =
-  "Técnico de informática em Curitiba para computador e notebook: diagnóstico, manutenção, formatação, SSD, recuperação de dados, redes e suporte remoto ou no endereço.";
+  "Técnico de informática em Curitiba para PC, notebook e redes. Descreva o problema para avaliar visita ou suporte remoto, orçamento e disponibilidade.";
 
 const CTA_CLASS =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-accent px-7 text-base font-bold text-accent-foreground shadow-[0_14px_34px_-10px_hsl(var(--accent)/0.6)] motion-surface hover:shadow-[0_18px_40px_-12px_hsl(var(--accent)/0.55)]";

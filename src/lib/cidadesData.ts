@@ -157,9 +157,9 @@ export const CIDADES: Record<string, CidadeData> = {
     slug: "sao-jose-pinhais",
     cidade: "São José dos Pinhais",
     areaName: "São José dos Pinhais",
-    metaTitle: "Técnico em São José dos Pinhais para Notebook e PC",
+    metaTitle: "Técnico de Informática em São José dos Pinhais | PC e Notebook",
     metaDescription:
-      "Técnico de informática em São José dos Pinhais: formatação, conserto de notebook e PC, upgrade de SSD, redes e suporte a empresas.",
+      "Técnico de informática em São José dos Pinhais para PC, notebook, Wi-Fi e empresas. Informe o problema e o bairro para avaliar visita, coleta ou suporte remoto.",
     eyebrow: "Atendimento em São José dos Pinhais",
     h1: "Técnico em São José dos Pinhais para notebook, PC e informática",
     h1Accent: "para casa e empresa",

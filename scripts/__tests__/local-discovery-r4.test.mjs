@@ -1,0 +1,82 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { CURATED_ROUTES } from "../curated-routes-meta.mjs";
+import { CURATED_PATHS } from "../lib/curated-urls.mjs";
+import {
+  resolveLocal,
+  SERVICO_CIDADE_INDEXAVEIS,
+} from "../lib/local-index-policy.mjs";
+
+const read = (path) => readFileSync(path, "utf8");
+const manifest = JSON.parse(
+  read("docs/seo/OTI-DOMINANCIA-LOCAL-R4-F2-INDEXACAO.json"),
+);
+const origin = "https://otecnicodeinformatica.com.br";
+
+describe("R4 — manifesto e metadados comerciais", () => {
+  it("lista somente destinos curados, com canonical self e sitemap existente", () => {
+    const paths = manifest.entries.map((entry) => entry.path);
+    expect(paths).toHaveLength(75);
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toEqual(expect.arrayContaining(SERVICO_CIDADE_INDEXAVEIS));
+    expect(manifest.status).toContain("do not submit");
+    for (const entry of manifest.entries) {
+      const decision = resolveLocal(entry.path);
+      expect(CURATED_PATHS, entry.path).toContain(entry.path);
+      expect(decision.canonical, entry.path).toBe(entry.path);
+      expect(decision.indexability, entry.path).toBe("index");
+      expect(decision.sitemap, entry.path).toBe(true);
+      expect(entry.canonical).toBe(origin + entry.path);
+      expect(entry.httpExpected).toBe(200);
+      expect(entry.indexability).toBe("index");
+      expect(read("public/" + entry.sitemap)).toContain(
+        "<loc>" + entry.canonical + "</loc>",
+      );
+    }
+    expect(paths).not.toContain("/oferta-suporte-brasil");
+    expect(manifest.dependentNationalCampaign.status).toContain("wait");
+  });
+
+  it("espelha os metadados dos três hubs e explicita a intenção de SJP", () => {
+    const hubs = [
+      [
+        "/tecnico-informatica-curitiba",
+        "src/pages/TecnicoInformaticaCuritiba.tsx",
+      ],
+      ["/tecnico-informatica-sao-jose-pinhais", "src/lib/cidadesData.ts"],
+      ["/atendimento-domicilio", "src/pages/AtendimentoDomicilio.tsx"],
+    ];
+    for (const [path, source] of hubs) {
+      const matches = CURATED_ROUTES.filter((route) => route.path === path);
+      expect(matches).toHaveLength(1);
+      expect(read(source)).toContain(JSON.stringify(matches[0].title));
+      expect(read(source)).toContain(JSON.stringify(matches[0].description));
+    }
+    const sjp = CURATED_ROUTES.find(
+      (route) => route.path === "/tecnico-informatica-sao-jose-pinhais",
+    );
+    expect(sjp.title).toContain(
+      "Técnico de Informática em São José dos Pinhais",
+    );
+  });
+
+  it("diferencia montagem gamer de diagnóstico e não exige visita para todo Wi-Fi", () => {
+    const curitiba = JSON.parse(
+      read("src/lib/servicoCuritibaBlocos.json"),
+    ).paginas;
+    const sjp = JSON.parse(read("src/lib/servicoSjpBlocos.json")).paginas;
+    for (const city of [curitiba, sjp]) {
+      expect(city["montagem-de-pc"].title).toContain("Montagem de PC Gamer");
+      expect(city["pc-gamer"].title).not.toContain("Montagem");
+      expect(city["montagem-de-pc"].path).not.toBe(city["pc-gamer"].path);
+    }
+    const wifi = curitiba["redes-wifi"];
+    expect(wifi.description).toContain("ajustes remotos ou medição no imóvel");
+    expect(wifi.faq[0].resposta).toContain("podem ser avaliadas remotamente");
+    expect(JSON.stringify(wifi)).not.toContain(
+      "todo chamado de Wi-Fi começa com visita",
+    );
+    const notebook = curitiba["conserto-notebook"];
+    expect(notebook.description).toContain("suporte remoto");
+  });
+});
