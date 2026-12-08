@@ -262,7 +262,20 @@ test.describe("Campanha nacional — qualidade e mensuração F5", () => {
     expect(["localhost", "127.0.0.1"]).toContain(local.hostname);
     await context.route("**/*", (route) => {
       const url = new URL(route.request().url());
-      if (url.origin !== local.origin || !["GET", "HEAD"].includes(route.request().method()) ||
+      const method = route.request().method();
+      // Simulate only click telemetry, including its CORS preflight, without touching the backend.
+      if (url.pathname === "/rest/v1/click_events" && ["OPTIONS", "POST"].includes(method)) {
+        return route.fulfill({
+          status: method === "OPTIONS" ? 204 : 201,
+          headers: {
+            "access-control-allow-origin": local.origin,
+            "access-control-allow-methods": "OPTIONS, POST",
+            "access-control-allow-headers": "apikey, authorization, content-type, prefer, x-client-info, accept-profile, content-profile, x-supabase-api-version",
+          },
+          body: "",
+        });
+      }
+      if (url.origin !== local.origin || !["GET", "HEAD"].includes(method) ||
         /\/(?:rest\/v1|auth\/v1|functions\/v1|storage\/v1|_server)(?:\/|$)/.test(url.pathname)) {
         return route.abort();
       }
