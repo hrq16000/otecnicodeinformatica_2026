@@ -10,7 +10,10 @@ const expected = [
 ];
 
 test("perfis oficiais no fallback estático", () => {
-  assert.deepEqual(socialProfiles.map(({ url }) => url), expected);
+  assert.deepEqual(
+    socialProfiles.map(({ url }) => url),
+    expected,
+  );
   const route = CURATED_ROUTES.find(({ path }) => path === "/");
   assert.ok(route, "rota da Home");
   const html = staticBodyFor(route);
