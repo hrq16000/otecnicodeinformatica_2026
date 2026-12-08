@@ -95,6 +95,35 @@ test("Local F3 — CTAs contextuais abrem um único modal, não WhatsApp", async
   }
 });
 
+test("Local F3 — CTA auxiliar reaproveita relato e reabertura sem nova sessão", async ({ page, context, baseURL }) => {
+  test.setTimeout(120000);
+  await isolate(context, page, baseURL!);
+  page.on("dialog", dialog => dialog.accept());
+  for (let i = 0; i < paths.length; i++) {
+    await page.setViewportSize({ width: [390, 768, 1440][i], height: 900 });
+    const composer = await open(page, paths[i]);
+    const city = i === 1 ? "São José dos Pinhais, PR" : "Batel, Curitiba";
+    const textarea = composer.locator("textarea");
+    const report = `Meu notebook não liga. É para mim em casa. Estou em ${city}${i === 1 ? "" : ", PR"}. Preciso esta semana.`;
+    await textarea.fill(report);
+    const link = page.locator(`a[data-cta-location="${ctas[i].at(-1)}"]`);
+    const modal = page.locator(dialogSelector);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await link.focus();
+      await page.keyboard.press("Enter");
+      await expect(modal).toBeVisible();
+      await expect(modal).toHaveCount(1);
+      await expect(modal.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "3");
+      await expect(modal.locator("#bairro")).toHaveValue(city);
+      await expect(modal.locator('[aria-labelledby="tipo-label"]').getByRole("radio", { name: "Notebook", exact: true })).toHaveAttribute("aria-checked", "true");
+      expect(await page.evaluate(() => (window as QAWindow).__localQaWA)).toEqual([]);
+      await page.keyboard.press("Escape");
+      await expect(modal).toBeHidden();
+      await expect(textarea).toHaveValue(report);
+    }
+  }
+});
+
 test("Local F3 — SSR sem JS oferece alternativas navegáveis", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
   try {

@@ -1,0 +1,16 @@
+--- a/src/lib/funnel/entryPrivacy.ts
++++ b/src/lib/funnel/entryPrivacy.ts
+@@ -6,10 +6,11 @@
+     .replace(/(?:\b(?:https?|ftp):\/\/|www\.)[^\s<>"']+/gi, " ")
+     .replace(/[\p{L}\p{N}._%+-]+@(?:[\p{L}\p{N}-]+\.)+[\p{L}]{2,}/gu, " ")
+     .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,63}(?:[/?#][^\s<>"']*)?/gi, " ")
++    .replace(/(?<!\d)\d{2}[.\s]?\d{3}[.\s]?\d{3}[/\s]?\d{4}[-\s]?\d{2}(?!\d)/g, " ")
++    .replace(/(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}(?!\d)/g, " ")
++    .replace(/\b(?:no|em) meu endere[cç]o(?=\s+para\s+configurar\b)/giu, "no local")
+     .replace(/\b(?:senha|password|token|cpf|cnpj|rg|email|e-mail|telefone|whatsapp|cep|meu nome|me chamo|nome\s*:|endereço|endereco|complemento|apartamento|apto|bloco)\s*(?:é|e|:|=)?\s*[^.!?;\n]+/giu, " ")
+     .replace(/\b(?:rua|avenida|travessa|alameda|rodovia)\s+[^.!?;\n]+/giu, " ")
+-    .replace(/(?<!\d)\d{2}[.\s]?\d{3}[.\s]?\d{3}[/\s]?\d{4}[-\s]?\d{2}(?!\d)/g, " ")
+-    .replace(/(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}(?!\d)/g, " ")
+     .replace(/\+\d[\d ().-]{7,24}\d(?!\d)/g, " ")
+     .replace(/(?<!\d)(?:55[ .-]?)?(?:\(\d{2}\)|\d{2})?[ .-]*9?\d{4}[ .-]?\d{4}(?!\d)/g, " ")
+     .replace(/\b\d{5}-?\d{3}\b/g, " ")

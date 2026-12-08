@@ -1,0 +1,10 @@
+--- a/src/lib/funnel/chatBridge.ts
++++ b/src/lib/funnel/chatBridge.ts
+@@ -419,6 +419,6 @@
+ /** Index understood by the canonical dialog, not a second step machine. */
+ export function firstMissingStep(answers: TriageAnswers): number {
+   const steps = getSteps(answers);
+-  const missing = steps.findIndex((_, index) => !validateStep(index, answers).ok);
++  const missing = steps.findIndex((name, index) => name === "modality" || !validateStep(index, answers).ok);
+   return missing < 0 ? steps.length - 1 : missing;
+ }
