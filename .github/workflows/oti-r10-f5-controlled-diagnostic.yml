@@ -1,4 +1,4 @@
-name: R11 F5 - desktop paired diagnostic and public SHA (not release gate)
+name: R12 F5 - controlled compositions and evidence retention (diagnostic only)
 on:
   push:
     branches: [diagnostics/oti-r10-f5-controlled-performance]
@@ -10,7 +10,11 @@ concurrency:
 jobs:
   paired:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      EVIDENCE_DIR: ${{ github.workspace }}/r12-evidence
+      MAIN: a8e0a4dc9553ec0da58aa6ff5275985b64edcdde
+      OLD_MAIN: 4cdff9bc5ee60423c2f52ae51f770f720c7906f6
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -23,50 +27,70 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Isolated builds and paired measurements
+      - name: Isolated builds and rotating measurements
         shell: bash
         run: |
           set -euo pipefail
           export LC_ALL=C
-          W="$RUNNER_TEMP/r11-builds"
-          OUT="$GITHUB_WORKSPACE/r11-evidence"
+          W="$RUNNER_TEMP/r12-builds"
+          OUT="$EVIDENCE_DIR"
           mkdir -p "$W" "$OUT"
-          MAIN=4cdff9bc5ee60423c2f52ae51f770f720c7906f6
-          CANDIDATE=f6ce412913627ef55a85d6177b6b819e7ae186f2
-          EXPECTED_TREE=1da185ae375ad7a76e6dc20feda3abc92cdd26cd
           { node --version; npm --version; bun --version; google-chrome --version; lscpu; } > "$OUT/environment.txt"
+          printf 'arm\tbase\thead\ttree\tstatus\n' > "$OUT/identity.tsv"
+          printf 'label\tarm\tprofile\troute\tsample\n' > "$OUT/expected-samples.tsv"
           prepare() {
-            local name="$1" sha="$2" merge="$3"
+            local name="$1" base="$2" sha="$3"
             git cat-file -e "$sha^{commit}"
-            git worktree add --detach "$W/$name" "$sha"
+            git cat-file -e "$base^{commit}"
+            git worktree add --detach "$W/$name" "$base"
             (
               cd "$W/$name"
-              if [ "$merge" = yes ]; then
-                git -c user.name=Diagnostic -c user.email=diagnostic@example.invalid merge --no-commit --no-ff "$MAIN"
-              else
-                git merge-base --is-ancestor "$MAIN" HEAD
+              if ! git -c user.name=Diagnostic -c user.email=diagnostic@example.invalid merge --no-commit --no-ff "$sha" > "$OUT/$name.merge.log" 2>&1; then
+                git diff --name-only --diff-filter=U > "$OUT/$name.conflicts"
+                printf '%s\t%s\t%s\t-\tCONFLICT\n' "$name" "$base" "$sha" >> "$OUT/identity.tsv"
+                exit 3
               fi
-              git rev-parse HEAD > "$OUT/$name.head"
-              git write-tree > "$OUT/$name.tree"
-              git diff HEAD --stat > "$OUT/$name.diffstat"
+              tree=$(git write-tree)
+              printf '%s\t%s\t%s\t%s\tREADY\n' "$name" "$base" "$sha" "$tree" >> "$OUT/identity.tsv"
+              git diff --cached "$base" --stat > "$OUT/$name.diffstat"
+              git diff --cached "$base" --name-status > "$OUT/$name.paths"
+              printf '%s\n' "$tree" > "$OUT/$name.tree"
+              sha256sum package-lock.json | cut -d' ' -f1 > "$OUT/$name.lock"
+              python -c 'import json; print(json.dumps(json.load(open("lighthouserc.json"))["ci"]["collect"]["settings"],sort_keys=True))' > "$OUT/$name.desktop.settings"
+              python -c 'import json; print(json.dumps(json.load(open("lighthouserc.mobile.json"))["ci"]["collect"]["settings"],sort_keys=True))' > "$OUT/$name.mobile.settings"
             )
           }
           build() {
             local name="$1"
             (
               cd "$W/$name"
-              sha256sum package-lock.json > "$OUT/$name.lock"
-              python -c 'import json; print(json.dumps(json.load(open("lighthouserc.json"))["ci"]["collect"]["settings"],sort_keys=True))' > "$OUT/$name.settings"
-              cmp "$OUT/main.settings" "$OUT/$name.settings"
-              test "$(cut -d' ' -f1 "$OUT/main.lock")" = "$(cut -d' ' -f1 "$OUT/$name.lock")"
+              cmp "$OUT/main.lock" "$OUT/$name.lock"
+              cmp "$OUT/main.desktop.settings" "$OUT/$name.desktop.settings"
+              cmp "$OUT/main.mobile.settings" "$OUT/$name.mobile.settings"
               npm ci --no-audit --no-fund
-              VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build
+              VITE_APP_VERSION="$(cat "$OUT/$name.tree")" npm run build
               npx --no-install lighthouse --version > "$OUT/$name.lighthouse"
+              cmp "$OUT/main.lighthouse" "$OUT/$name.lighthouse"
+              test "$(git write-tree)" = "$(cat "$OUT/$name.tree")"
+              git diff --name-only > "$OUT/$name.unstaged-after-build"
             ) > "$OUT/$name.build.log" 2>&1
           }
+          prepare_arm() {
+            local name="$1" base="$2" sha="$3"
+            local rc=0
+            prepare "$name" "$base" "$sha" || rc=$?
+            if [ "$rc" -eq 3 ]; then
+              echo "::notice::$name has merge conflicts; no invented resolution or measurement."
+              return 3
+            elif [ "$rc" -ne 0 ]; then
+              return "$rc"
+            fi
+            build "$name" || return 4
+          }
           measure() {
-            local name="$1" route="$2" label="$3" sample="$4"
+            local name="$1" route="$2" label="$3" sample="$4" profile="$5"
             local prefix="$OUT/$label-$name-$sample"
+            printf '%s\t%s\t%s\t%s\t%s\n' "$label" "$name" "$profile" "$route" "$sample" >> "$OUT/expected-samples.tsv"
             (
               cd "$W/$name"
               setsid npm run preview -- --port 4173 > "$prefix.server.log" 2>&1 &
@@ -79,41 +103,91 @@ jobs:
                 kill -0 "$server" 2>/dev/null || break
                 sleep 2
               done
-              if [ "$ready" != 1 ]; then cat "$prefix.server.log"; exit 1; fi
-              # Exact official desktop preset; fresh Chrome per sample, same runner.
+              test "$ready" = 1
+              curl --fail --silent --show-error -D "$prefix.ssr.headers" "http://localhost:4173$route" -o "$prefix.ssr.html"
+              local args=()
+              if [ "$profile" = desktop ]; then
+                args=(--preset=desktop)
+              else
+                args=(--form-factor=mobile --screenEmulation.mobile=true --screenEmulation.width=412 --screenEmulation.height=915 --screenEmulation.deviceScaleFactor=1.75 --throttling-method=simulate --throttling.rttMs=150 --throttling.throughputKbps=1638.4 --throttling.cpuSlowdownMultiplier=4)
+              fi
               npx --no-install lighthouse "http://localhost:4173$route" \
                 --save-assets --output=json --output-path="$prefix.report.json" \
-                --preset=desktop --chrome-flags="--no-sandbox --disable-dev-shm-usage --headless=new"
+                --chrome-flags="--no-sandbox --disable-dev-shm-usage --headless=new" "${args[@]}"
+              test -s "$prefix.report.json"
+              test -s "$prefix.report-0.devtoolslog.json"
+              test -s "$prefix.report-0.trace.json"
+              python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["configSettings"]["formFactor"]==sys.argv[2]; assert d["finalUrl"]==sys.argv[3]; assert not d.get("runtimeError")' "$prefix.report.json" "$profile" "http://localhost:4173$route"
             ) > "$prefix.measure.log" 2>&1
           }
           pair() {
-            local a="$1" b="$2" route="$3" label="$4"
+            local a="$1" b="$2" route="$3" label="$4" profile="$5"
             for i in 1 2 3; do
               if [ "$i" = 2 ]; then
-                measure "$b" "$route" "$label" "$i"
-                measure "$a" "$route" "$label" "$i"
+                measure "$b" "$route" "$label" "$i" "$profile"
+                measure "$a" "$route" "$label" "$i" "$profile"
               else
-                measure "$a" "$route" "$label" "$i"
-                measure "$b" "$route" "$label" "$i"
+                measure "$a" "$route" "$label" "$i" "$profile"
+                measure "$b" "$route" "$label" "$i" "$profile"
               fi
             done
           }
-          prepare main "$MAIN" no
+          prepare main "$MAIN" "$MAIN"
           build main
-          prepare candidate "$CANDIDATE" no
-          test "$(cat "$OUT/candidate.tree")" = "$EXPECTED_TREE"
-          # Base is already an ancestor; the official merge tree must be identical.
-          git diff --stat "$MAIN" "$CANDIDATE" > "$OUT/main-to-candidate.diffstat"
-          git diff --name-only "$MAIN" "$CANDIDATE" > "$OUT/main-to-candidate.paths"
-          build candidate
-          cmp "$OUT/main.lighthouse" "$OUT/candidate.lighthouse"
-          pair main candidate / desktop-home
-      - name: Raw reports, traces, devtools logs and build identities
+          arms=(main)
+          for spec in "seo f6ce412913627ef55a85d6177b6b819e7ae186f2" "printer 9880fef6a3f3f91a1c1da2d4c561193c0179e2d0" "commercial afc4ae4f7ba9a89789f480ff448b3cbfd2421738"; do
+            read -r name sha <<< "$spec"
+            rc=0; prepare_arm "$name" "$MAIN" "$sha" || rc=$?
+            if [ "$rc" -eq 0 ]; then arms+=("$name"); elif [ "$rc" -ne 3 ]; then exit "$rc"; fi
+          done
+          # Rotate order on the same runner. Keep all three samples.
+          n=${#arms[@]}
+          for i in 1 2 3; do
+            for ((j=0;j<n;j++)); do
+              measure "${arms[$(((j+i-1)%n))]}" / desktop-home "$i" desktop
+            done
+          done
+          rc=0; prepare_arm backup "$MAIN" dd18dfee01c654109339d2d357a93f50c19ec21c || rc=$?
+          if [ "$rc" -eq 0 ]; then pair main backup /servicos/backup-para-empresas backup mobile; elif [ "$rc" -ne 3 ]; then exit "$rc"; fi
+          rc=0; prepare_arm authority "$MAIN" b96498ef2f9bfa98309589fe61ca524e8d208c39 || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            pair main authority /bairros/agua-verde cls-current desktop
+          elif [ "$rc" -eq 3 ]; then
+            # Historical failure reproduction is separate, never substitute for current composition.
+            prepare_arm oldmain "$OLD_MAIN" "$OLD_MAIN"
+            prepare_arm authority-old "$OLD_MAIN" b96498ef2f9bfa98309589fe61ca524e8d208c39
+            pair oldmain authority-old /bairros/agua-verde cls-historical desktop
+          else
+            exit "$rc"
+          fi
+      - name: Verify inventory and hash evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$EVIDENCE_DIR"
+          python - <<'PY'
+          import csv,json,collections,pathlib
+          root=pathlib.Path(".")
+          rows=list(csv.DictReader(open("expected-samples.tsv"),delimiter="\t"))
+          groups=collections.Counter((r["label"],r["arm"]) for r in rows)
+          missing=[]
+          for r in rows:
+              prefix=f'{r["label"]}-{r["arm"]}-{r["sample"]}'
+              for suffix in (".report.json",".report-0.devtoolslog.json",".report-0.trace.json",".ssr.html",".ssr.headers"):
+                  p=root/(prefix+suffix)
+                  if not p.is_file() or p.stat().st_size==0: missing.append(str(p))
+          result={"samples":len(rows),"groups":{" / ".join(k):v for k,v in groups.items()},"missing":missing}
+          print(json.dumps(result)); root.joinpath("inventory.json").write_text(json.dumps(result,indent=2))
+          assert rows and all(v==3 for v in groups.values()) and not missing
+          PY
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - name: Upload reports traces identities and SSR
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r11-f5-desktop-paired-evidence
-          path: r10-evidence/
+          name: r12-f5-controlled-evidence
+          path: ${{ env.EVIDENCE_DIR }}
           retention-days: 7
           if-no-files-found: error
   public-version:
@@ -122,30 +196,30 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 4cdff9bc5ee60423c2f52ae51f770f720c7906f6
+          ref: a8e0a4dc9553ec0da58aa6ff5275985b64edcdde
           persist-credentials: false
       - name: Check public release identity before further checks
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p r11-public
+          mkdir -p r12-public
           BASE=https://otecnicodeinformatica.com.br
           curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
-            -D r11-public/manifest.headers "$BASE/build-version.json?t=$(date +%s)" -o r11-public/build-version.json
+            -D r12-public/manifest.headers "$BASE/build-version.json?t=$(date +%s)" -o r12-public/build-version.json
           python - <<'PY'
           import json
           from pathlib import Path
-          m=json.loads(Path("r11-public/build-version.json").read_text())
+          m=json.loads(Path("r12-public/build-version.json").read_text())
           print(m)
           version=m.get("version")
-          expected=version in ("4cdff9b","4cdff9bc","4cdff9bc5ee60423c2f52ae51f770f720c7906f6") and bool(m.get("buildTime"))
-          Path("r11-public/expected-sha").write_text("yes" if expected else "no")
+          expected=version in ("a8e0a4d","a8e0a4dc","a8e0a4dc9553ec0da58aa6ff5275985b64edcdde") and bool(m.get("buildTime"))
+          Path("r12-public/expected-sha").write_text("yes" if expected else "no")
           PY
-          if [ "$(cat r11-public/expected-sha)" != yes ]; then
+          if [ "$(cat r12-public/expected-sha)" != yes ]; then
             echo "::notice::Expected release not confirmed; do not repeat old SHA diagnostics or submit URLs."
             exit 0
           fi
-          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' "$BASE/" -o r11-public/home.html
+          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' "$BASE/" -o r12-public/home.html
           python - <<'PY'
           from html.parser import HTMLParser
           import json
@@ -168,24 +242,24 @@ jobs:
                   for v in x.values(): yield from walk(v)
               elif isinstance(x,list):
                   for v in x: yield from walk(v)
-          html=Path("r11-public/home.html").read_text()
+          html=Path("r12-public/home.html").read_text()
           p=Parser(); p.feed(html)
           expected={"https://www.instagram.com/otecnicoinformatica","https://www.facebook.com/OtecnicoDaInformatica/"}
           same=set()
           for obj in walk(p.ld):
               vals=obj.get("sameAs",[])
               same.update([vals] if isinstance(vals,str) else vals if isinstance(vals,list) else [])
-          result={"official_href":expected.issubset(p.hrefs),"official_sameAs":expected.issubset(same),"version_marker": "4cdff9bc" in html or "4cdff9b" in html}
-          print(json.dumps(result)); Path("r11-public/social.json").write_text(json.dumps(result))
+          result={"official_href":expected.issubset(p.hrefs),"official_sameAs":expected.issubset(same),"version_marker": "a8e0a4dc" in html or "a8e0a4d" in html}
+          print(json.dumps(result)); Path("r12-public/social.json").write_text(json.dumps(result))
           assert all(result.values()), "Social or version marker unconfirmed"
           PY
-          node scripts/smoke-pos-deploy.mjs --base="$BASE" | tee r11-public/smoke.txt
-          node scripts/check-sitemap-status.mjs --base="$BASE" | tee r11-public/sitemap.txt
-          cp reports/sitemap-status.json r11-public/
+          node scripts/smoke-pos-deploy.mjs --base="$BASE" | tee r12-public/smoke.txt
+          node scripts/check-sitemap-status.mjs --base="$BASE" | tee r12-public/sitemap.txt
+          cp reports/sitemap-status.json r12-public/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r11-f5-public-version
-          path: r11-public/
+          name: r12-f5-public-version
+          path: r12-public/
           retention-days: 7
           if-no-files-found: error
