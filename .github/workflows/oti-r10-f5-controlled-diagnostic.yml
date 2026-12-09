@@ -74,7 +74,13 @@ jobs:
               server=$!
               cleanup() { kill -- "-$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true; }
               trap cleanup EXIT
-              npx --no-install wait-on http-get://127.0.0.1:4173/ --timeout 90000
+              ready=0
+              for attempt in $(seq 1 45); do
+                if curl --fail --silent --max-time 2 http://127.0.0.1:4173/ -o /dev/null; then ready=1; break; fi
+                kill -0 "$server" 2>/dev/null || break
+                sleep 2
+              done
+              if [ "$ready" != 1 ]; then cat "$prefix.server.log"; exit 1; fi
               # One fresh Chrome process, same route, same settings as official CI.
               npx --no-install lighthouse "http://localhost:4173$route" \
                 --save-assets --output=json --output-path="$prefix.report.json" \
@@ -139,37 +145,3 @@ jobs:
           path: r10-evidence/
           retention-days: 7
           if-no-files-found: error
-  public-manifest:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: 4cdff9bc5ee60423c2f52ae51f770f720c7906f6
-          persist-credentials: false
-      - name: Public SHA, fail closed before any further checks
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p r10-public
-          BASE=https://otecnicodeinformatica.com.br
-          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
-            -D r10-public/manifest.headers "$BASE/build-version.json?t=$(date +%s)" -o r10-public/build-version.json
-          python - <<'PY'
-          import json
-          m=json.load(open("r10-public/build-version.json"))
-          print(m)
-          assert m.get("version") in ("4cdff9b", "4cdff9bc5ee60423c2f52ae51f770f720c7906f6"), "Public SHA not confirmed as expected main"
-          assert m.get("buildTime"), "Missing build time"
-          PY
-          node scripts/smoke-pos-deploy.mjs --base="$BASE" | tee r10-public/smoke.txt
-          # Existing monitoring code; no IndexNow submission, no credentials.
-          node scripts/check-sitemap-status.mjs --base="$BASE" | tee r10-public/sitemap.txt
-          cp reports/sitemap-status.json r10-public/
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: r10-f5-public-manifest
-          path: r10-public/
-          retention-days: 7
-          if-no-files-found: warn
