@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
-import policy from "../src/lib/localIndexPolicy.json";
+import { readFileSync } from "node:fs";
+
+const policy = JSON.parse(readFileSync(new URL("../src/lib/localIndexPolicy.json", import.meta.url), "utf8")) as {
+  entities: Array<{ path: string; family: string; indexability: string }>;
+};
 import { SITE_URL } from "./site-env";
 
 const paths = policy.entities
