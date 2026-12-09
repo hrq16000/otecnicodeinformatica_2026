@@ -1,4 +1,4 @@
-import type { TechnicalBudget } from "@/lib/commercialQuoteContract";
+import type { BudgetModality, TechnicalBudget } from "@/lib/commercialQuoteContract";
 import type { TechnicalQuoteView } from "@/lib/commercialQuotePresentation";
 import { getEquipment, ROUTE_LABEL, type TriageAnswers } from "@/lib/funnel/triageConfig";
 import { determineServiceRoute } from "@/lib/funnel/triageMachine";
@@ -9,6 +9,22 @@ const BUDGET_LABEL = {
   coleta: ROUTE_LABEL.coleta,
   bancada: "Avaliação em bancada",
 } as const;
+
+/** Options are constrained by the canonical route; preference never overrides it.
+ * An alternative requiring a different technical route remains a manual evaluation,
+ * not a confirmed budget fact. */
+export function commercialModalityOptions(answers: TriageAnswers): readonly { value: BudgetModality; label: string }[] {
+  const route = determineServiceRoute(answers);
+  const label = (value: BudgetModality, suffix: string) => ({ value, label: `${BUDGET_LABEL[value]} — ${suffix}` });
+  switch (route) {
+    case "remoto": return [label("remoto", "recomendada")];
+    case "visita": return [label("visita", "recomendada")];
+    case "coleta": return [label("coleta", "indicada; logística a confirmar"), label("bancada", "alternativa sujeita à avaliação")];
+    default:
+      if (answers.symptom === "montagem-de-pc") return [label("bancada", "a avaliar"), label("visita", "a avaliar")];
+      return [];
+  }
+}
 
 /** UI-only extension: never passes inferred facts back to the commercial motor. */
 export type FunnelQuoteView = TechnicalQuoteView & {

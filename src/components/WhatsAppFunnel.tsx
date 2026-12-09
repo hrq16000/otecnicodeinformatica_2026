@@ -292,6 +292,8 @@ export const WhatsAppFunnel = () => {
       invalidateReview();
       if (materialAnswersKey(previous) !== materialAnswersKey(next)) {
         modalityAcknowledgedRef.current = null;
+        next = { ...next, termsAccepted: {} };
+        setCriteriosOk(false);
         setConfirmedBudgetFacts(facts => retainBudgetFacts(facts, previous, next));
       }
       // The entry has already been reconciled into answers/provenance. Once
@@ -446,6 +448,8 @@ export const WhatsAppFunnel = () => {
   }, [answers, coleta, requiresLocalCollection, presetMessage, commercialSummary, quote.modality]);
   const previewMessage = useMemo(() => composeMessage("—"), [composeMessage]);
 
+  const resumeTermsReadyRef = useRef(false);
+  resumeTermsReadyRef.current = (!categoriaPorEquipamento(answers.equipment) || criteriosOk) && (!requiresLocalCollection || coleta.ok);
   const canAdvance = useMemo(() => validateStep(step, answers).ok, [step, answers]);
   const steps = useMemo(() => getSteps(answers), [answers]);
   const totalSteps = steps.length;
@@ -872,7 +876,10 @@ export const WhatsAppFunnel = () => {
         trackTriagePreset({ equipamento: applied.triagePreset.equipment,
           sintoma: applied.triagePreset.symptom, presetSource: applied.triagePreset.source });
       } else {
-        setStep(firstMissingStep(current, modalityAcknowledgedRef.current !== null && modalityAcknowledgedRef.current === currentModalityKeyRef.current));
+        const acknowledged = modalityAcknowledgedRef.current !== null && modalityAcknowledgedRef.current === currentModalityKeyRef.current;
+        const nextStep = firstMissingStep(current, acknowledged);
+        const currentSteps = getSteps(current);
+        setStep(currentSteps[nextStep] === "review" && !resumeTermsReadyRef.current ? currentSteps.indexOf("terms") : nextStep);
       }
     }
     openRef.current = true;
@@ -1549,7 +1556,7 @@ export const WhatsAppFunnel = () => {
                         })}
                       </div>
                     </div>
-                    <CommercialBudgetFacts facts={confirmedBudgetFacts} onChange={changeBudgetFacts} assembly={false} />
+                    <CommercialBudgetFacts facts={confirmedBudgetFacts} onChange={changeBudgetFacts} assembly={false} answers={answers} />
                     <TechnicalQuoteSummary quote={quote} reviewedRevision={null}
                       onReviewedRevisionChange={() => {}} onEdit={back} overviewOnly />
                     <FunnelNav onBack={back} onNext={handleNext} canNext={canAdvance} blockedMessage={invalidMessage} />
@@ -1668,7 +1675,7 @@ export const WhatsAppFunnel = () => {
                         <p className="text-xs text-muted-foreground">Se ainda não souber, continue para avaliação sem assumir um preço.</p>
                       </div>
                     )}
-                    <CommercialBudgetFacts facts={confirmedBudgetFacts} onChange={changeBudgetFacts} assembly={assemblyContext} />
+                    <CommercialBudgetFacts facts={confirmedBudgetFacts} onChange={changeBudgetFacts} assembly={assemblyContext} answers={answers} />
                     <TechnicalQuoteSummary quote={quote} reviewedRevision={null}
                       onReviewedRevisionChange={() => {}} onEdit={back} overviewOnly />
                     <FunnelNav onBack={back} onNext={handleNext} canNext nextLabel="Continuar" />

@@ -1,6 +1,6 @@
 import type { TechnicalBudgetInput } from "@/lib/technicalBudget";
 import type { TriageAnswers } from "@/lib/funnel/triageConfig";
-import type { FunnelQuoteView } from "./funnelModalityPresentation";
+import { commercialModalityOptions, type FunnelQuoteView } from "./funnelModalityPresentation";
 
 type Facts = Omit<TechnicalBudgetInput, "evidenceConflict">;
 type FactKey = keyof Facts;
@@ -50,7 +50,8 @@ const supplyOptions = [["not-needed", "Não necessário"], ["customer-supplied",
 const yesNo = [["true", "Sim, já confirmado"], ["false", "Não"]] as const;
 const controlClass = "min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm";
 
-export function CommercialBudgetFacts({ facts, onChange, assembly }: { facts: Facts; onChange: (facts: Facts) => void; assembly: boolean }) {
+export function CommercialBudgetFacts({ facts, onChange, assembly, answers }: { facts: Facts; onChange: (facts: Facts) => void; assembly: boolean; answers: TriageAnswers }) {
+  const modalityOptions = commercialModalityOptions(answers);
   function update<K extends FactKey>(key: K, value: Facts[K]) {
     const next = { ...facts, [key]: value };
     if (value === undefined) delete next[key];
@@ -76,7 +77,8 @@ export function CommercialBudgetFacts({ facts, onChange, assembly }: { facts: Fa
     <p className="text-xs text-muted-foreground">Informe apenas o que já sabe. Se não houver avaliação técnica, deixe escopo, risco e duração a confirmar. Nenhuma opção confirma agendamento ou autoriza execução.</p>
     {numeric("quantity","Quantos equipamentos precisam de atendimento?",1,10000)}
     {!assembly && select("kind","Finalidade do atendimento, se já definida",[["initial-visit","Avaliação inicial de serviço simples"],["diagnosis","Diagnóstico em bancada"],["maintenance","Manutenção"],["specialized","Serviço especializado"],["custom","Avaliação de escopo"]],v=>v as Facts["kind"])}
-    {select("modality","Modalidade pretendida para avaliação",[["bancada","Bancada"],["visita","No endereço"],["remoto","Remoto"],["coleta","Coleta e entrega"]],v=>v as Facts["modality"])}
+    {modalityOptions.length > 0 && select("modality","Modalidade pretendida para avaliação",modalityOptions.map(option => [option.value, option.label] as const),v=>v as Facts["modality"])}
+    <p className="text-xs text-muted-foreground">A indicação técnica não é substituída pela preferência. Outras modalidades dependem de reavaliação do caso; opções incompatíveis com a indicação atual não estão disponíveis para seleção. Nenhuma alternativa confirma disponibilidade.</p>
     {select("compatibleScopeConfirmed","Escopo e responsabilidades técnicas já confirmados por profissional?",yesNo,v=>v==="true")}
     {select("complexity","Complexidade já avaliada",[["simple","Simples"],["complex","Complexa"]],v=>v as Facts["complexity"])}
     {select("risk","Risco técnico já avaliado",[["ordinary","Ordinário"],["delicate","Delicado / responsabilidade especial"]],v=>v as Facts["risk"])}
