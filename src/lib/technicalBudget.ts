@@ -51,6 +51,8 @@ export interface TechnicalBudgetInput {
   serviceId?: string;
   kind?: BudgetKind;
   equipment?: BudgetEquipment;
+  /** Explicit device count. No multi-device tariff is approved. */
+  quantity?: number;
   complexity?: "simple" | "complex";
   modality?: BudgetModality;
   /** Explicitly confirmed applicability of the local commercial policy. */
@@ -244,6 +246,8 @@ export function estimateTechnicalBudget(
   if (!serviceSlug) reasons.add("service");
   if (!kind) reasons.add("kind");
   if (!equipmentKnown) reasons.add("equipment");
+  const singleDevice = input.quantity === undefined || input.quantity === 1;
+  if (!singleDevice) reasons.add("equipment");
   if (!complexityKnown || input.complexity === "complex")
     reasons.add("complexity");
   if (!modalityKnown) reasons.add("modality");
@@ -276,6 +280,7 @@ export function estimateTechnicalBudget(
   const canReference =
     !!serviceSlug &&
     equipmentKnown &&
+    singleDevice &&
     modalityKnown &&
     ownOperation &&
     !input.evidenceConflict &&
