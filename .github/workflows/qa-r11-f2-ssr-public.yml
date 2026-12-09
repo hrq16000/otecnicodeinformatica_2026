@@ -1,0 +1,118 @@
+name: QA R11 F2 - SSR e lote publico (isolado)
+on:
+  push:
+    branches: ["qa/oti-local-r11-f2-ssr-public"]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      CI: "true"
+      VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
+      VITE_SITE_INDEXING_ENABLED: "true"
+      VITE_WHATSAPP_NUMBER: "5541997452053"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      E2E_MANAGED_SERVER: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9880fef6a3f3f91a1c1da2d4c561193c0179e2d0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - run: npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+      - run: echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - name: Amostra publica sem JavaScript, sitemap e robots servidos
+        run: |
+          set -euo pipefail
+          mkdir -p r11-evidence
+          export CHROME_PATH="$(command -v google-chrome)"
+          node --input-type=module <<'JS'
+          import {chromium} from '@playwright/test';
+          import {writeFileSync} from 'node:fs';
+          const base='https://otecnicodeinformatica.com.br';
+          const headers={'cache-control':'no-cache'};
+          const batch=['/','/tecnico-informatica-curitiba','/atendimento-domicilio','/bairros/agua-verde'];
+          const sample=[...batch,'/conserto-impressora-curitiba','/servicos/manutencao-de-notebook','/servicos/manutencao-de-computador','/servicos/redes-e-wifi','/servicos/suporte-tecnico-empresarial','/servicos/conserto-pc/sao-jose-dos-pinhais','/servicos/conserto-notebook/sao-jose-dos-pinhais','/servicos/conserto-pc-notebook/centro','/empresa-de-ti-curitiba'];
+          const get=async path=>{const r=await fetch(new URL(path,base),{headers,redirect:'manual',signal:AbortSignal.timeout(20000)});return {status:r.status,body:await r.text(),robots:r.headers.get('x-robots-tag')}};
+          const manifestResp=await get('/build-version.json?t='+Date.now());
+          const manifest=manifestResp.status===200?JSON.parse(manifestResp.body):null;
+          const home=await get('/');
+          const marker=home.body.match(/__APP_VERSION__\s*=\s*["']([^"']+)["']/)?.[1]??null;
+          const robots=await get('/robots.txt');
+          const idx=await get('/sitemap.xml');
+          const locs=html=>[...html.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m=>m[1].trim());
+          const shards=idx.status===200?await Promise.all(locs(idx.body).filter(x=>x.startsWith(base+'/')).map(async url=>{const r=await get(url);return {url,status:r.status,urls:r.status===200?locs(r.body):[]}})):[];
+          const sitemap=shards.flatMap(x=>x.urls);
+          const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
+          const rows=[];
+          try {
+            for(const width of [390,768,1440]){
+              const context=await browser.newContext({javaScriptEnabled:false,viewport:{width,height:900},extraHTTPHeaders:headers,reducedMotion:'reduce'});
+              const page=await context.newPage();
+              for(const path of sample){
+                try{
+                  const res=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:25000});
+                  const html=await res.text();
+                  const details=await page.locator('h1').evaluateAll(es=>es.map(e=>({text:e.textContent?.trim(),hiddenAncestor:!!e.closest('[hidden],[aria-hidden="true"]'),fragment:e.closest('[hidden]')?.id??null,rect:{width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height},inMain:!!e.closest('main')})));
+                  const visibleH1=await page.locator('h1:visible').count();
+                  const canonical=await page.locator('link[rel="canonical"]').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+                  const metaRobots=await page.locator('meta[name="robots"],meta[name="googlebot"]').evaluateAll(es=>es.map(e=>e.getAttribute('content')));
+                  const mainVisible=await page.locator('main:visible').count();
+                  const schema=await page.locator('script[type="application/ld+json"]').allTextContents();
+                  let validSchema=true;for(const s of schema){try{JSON.parse(s)}catch{validSchema=false}}
+                  rows.push({path,width,status:res?.status(),direct:page.url()===base+path&&!res.request().redirectedFrom(),marker:html.match(/__APP_VERSION__\s*=\s*["']([^"']+)["']/)?.[1]??null,visibleH1,details,mainVisible,canonical,metaRobots,xRobots:res.headers()['x-robots-tag']??null,sitemapOccurrences:sitemap.filter(x=>x===base+path).length,validSchema,schemaCount:schema.length,visibleMainText:(await page.locator('main:visible').allInnerTexts()).join(' ').trim().length});
+                }catch(e){rows.push({path,width,error:String(e)})}
+              }
+              await context.close();
+            }
+          }finally{await browser.close()}
+          const result={manifestStatus:manifestResp.status,manifest,marker,robots:{status:robots.status,text:robots.body},sitemapStatus:idx.status,shards:shards.map(s=>({url:s.url,status:s.status,count:s.urls.length})),batch,rows};
+          writeFileSync('r11-evidence/public.json',JSON.stringify(result,null,2));
+          console.log(JSON.stringify({manifest,marker,shards:result.shards,rows:rows.map(({path,width,status,visibleH1,mainVisible,sitemapOccurrences,error})=>({path,width,status,visibleH1,mainVisible,sitemapOccurrences,error}))},null,2));
+          JS
+      - name: Build candidato exato
+        run: |
+          test "$(git rev-parse HEAD)" = "9880fef6a3f3f91a1c1da2d4c561193c0179e2d0"
+          npm run build
+      - name: Browser do candidato sem JavaScript
+        run: |
+          set -euo pipefail
+          bash scripts/start-ci-preview.sh
+          export CHROME_PATH="$(command -v google-chrome)"
+          node --input-type=module <<'JS'
+          import {chromium} from '@playwright/test';
+          import {writeFileSync} from 'node:fs';
+          const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
+          const rows=[];
+          try{
+            for(const width of [390,768,1440]){
+              const c=await browser.newContext({javaScriptEnabled:false,viewport:{width,height:900}});
+              const p=await c.newPage();
+              const res=await p.goto('http://127.0.0.1:8080/conserto-impressora-curitiba',{waitUntil:'load'});
+              const h=p.locator('main h1:visible');
+              const box=await h.first().boundingBox();
+              const schema=await p.locator('script[type="application/ld+json"]').allTextContents();
+              const collect=x=>Array.isArray(x)?x.flatMap(collect):x&&typeof x==='object'?[x,...collect(x['@graph'])]:[];
+              const faq=schema.flatMap(s=>collect(JSON.parse(s))).filter(x=>x['@type']==='FAQPage');
+              const text=await p.locator('main:visible').first().innerText();
+              rows.push({width,status:res.status(),h1:await h.allTextContents(),box,canonical:await p.locator('link[rel="canonical"]').getAttribute('href'),robots:await p.locator('meta[name="robots"]').getAttribute('content'),faqCount:faq.length,faqPairs:faq.flatMap(x=>x.mainEntity??[]).length,visibleMainLength:text.length,questionsVisible:faq.flatMap(x=>x.mainEntity??[]).every(q=>text.includes(q.name)),links:await p.locator('main a:visible').evaluateAll(es=>es.map(e=>e.getAttribute('href')))});
+              await p.screenshot({path:'r11-evidence/candidate-'+width+'.png'});
+              await c.close();
+            }
+          }finally{await browser.close()}
+          writeFileSync('r11-evidence/candidate.json',JSON.stringify(rows,null,2));
+          console.log(JSON.stringify(rows,null,2));
+          if(rows.some(x=>x.status!==200||x.h1.length!==1||!x.box?.width||!x.box?.height||x.canonical!=='https://otecnicodeinformatica.com.br/conserto-impressora-curitiba'||/noindex/i.test(x.robots??'')||x.faqCount!==1||!x.questionsVisible||!x.links.includes('/problemas/impressora-nao-imprime')))throw Error('candidate visible SSR/schema gate failed');
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: oti-r11-f2-ssr-public
+          path: r11-evidence/
+          if-no-files-found: error
+          retention-days: 7
