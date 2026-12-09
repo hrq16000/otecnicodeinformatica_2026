@@ -1,5 +1,6 @@
 import type { ServicoLandingData } from "@/components/servico/ServicoLandingLayout";
 import { PROCESSOS } from "@/lib/servicosProcessos";
+import { COBERTURA_COMERCIAL_R2 } from "@/lib/servicosLocal";
 
 // ─────────────────────────────────────────────────────────────
 // SERVIÇOS ESSENCIAIS — conteúdo próprio, local e profundo.
@@ -21,23 +22,23 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     trackingKey: "formatacao",
     metaTitle: "Formatação de PC e Notebook em Curitiba | Windows",
     metaDescription:
-      "Formatação de PC e notebook em Curitiba com backup, Windows original, drivers e programas essenciais. Diagnóstico conforme modalidade aprovada. Atendimento via WhatsApp.",
+      "Formatação de PC e notebook em Curitiba: avaliação de backup, compatibilidade do Windows, drivers e licenças. Diagnóstico na modalidade aprovada. WhatsApp.",
     serviceName: "Formatação de Computador e Notebook",
     serviceDescription:
-      "Formatação com backup prévio, Windows 10/11 original, drivers atualizados e programas essenciais, com atendimento em Curitiba e região.",
+      "Formatação com avaliação de backup prévio, instalação legítima do Windows compatível, drivers e programas conforme o escopo aprovado, em Curitiba e região.",
     eyebrow: "Formatação em Curitiba",
     h1: "Formatação de computador e notebook em Curitiba",
     h1Accent: "com backup dos seus arquivos",
     intro:
-      "Windows corrompido, cheio de erro ou que não inicia direito? A formatação reinstala o sistema do zero — com Windows original, drivers e programas essenciais. Antes de tudo fazemos o backup dos seus arquivos e, ao final, restauramos seus dados. Importante: lentidão nem sempre se resolve formatando; por isso avaliamos a causa antes. Você descreve o caso pelo WhatsApp e seguimos com o diagnóstico.",
+      "Windows corrompido, cheio de erro ou que não inicia direito? A formatação reinstala o sistema do zero — com Windows original, drivers e programas essenciais. Antes da reinstalação, avaliamos a leitura e a cópia dos arquivos; a restauração depende da integridade da cópia conferida. Importante: lentidão nem sempre se resolve formatando; por isso avaliamos a causa antes. Você descreve o caso pelo WhatsApp e seguimos com o diagnóstico.",
     whatsappMessage: "Olá! Preciso formatar meu computador/notebook. Pode me orientar?",
     incluso: [
-      { title: "Backup prévio", desc: "Salvamos documentos, fotos e arquivos importantes antes de formatar." },
-      { title: "Windows original", desc: "Instalação limpa do Windows 10 ou 11, ativado e atualizado." },
-      { title: "Drivers completos", desc: "Todos os drivers de hardware instalados e funcionando." },
+      { title: "Backup prévio", desc: "Copiamos e conferimos arquivos importantes quando a mídia permite leitura." },
+      { title: "Windows original", desc: "Instalação limpa da versão compatível, conforme licença válida e suporte do equipamento." },
+      { title: "Drivers compatíveis", desc: "Drivers oficiais disponíveis para o modelo e teste dos dispositivos incluídos no escopo." },
       { title: "Programas essenciais", desc: "Navegador, pacote de produtividade, leitor de PDF e compactador." },
       { title: "Ajuste de desempenho", desc: "Inicialização enxuta e sistema configurado para o seu uso." },
-      { title: "Restauração dos dados", desc: "Seus arquivos de volta e organizados após o procedimento." },
+      { title: "Restauração dos dados", desc: "Restauração dos arquivos da cópia conferida, conforme o escopo autorizado." },
     ],
     sinais: [
       "Windows corrompido que não inicia corretamente",
@@ -65,17 +66,20 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     },
     faqs: [
       { question: "A formatação apaga meus arquivos?", answer: "A formatação reinstala o sistema do zero. Por isso fazemos backup dos seus dados antes e restauramos depois, sempre que o equipamento permite leitura das informações." },
-      { question: "Vocês instalam Office, antivírus e drivers?", answer: "Sim. Entregamos com Windows ativado, drivers atualizados, navegador, antivírus e pacote de produtividade configurados conforme o seu uso." },
+      { question: "Vocês instalam Office, antivírus e drivers?", answer: "Instalamos os drivers suportados, navegador, proteção e programas previstos no orçamento. A ativação do Windows e do Office depende de licença válida e compatibilidade; confira previamente os instaladores e contas necessários." },
       { question: "Formatar sempre deixa o computador rápido?", answer: "Nem sempre. Formatar resolve problemas de software, mas lentidão também pode vir de HD antigo, pouca memória ou superaquecimento. Por isso avaliamos a causa antes: às vezes um SSD resolve mais que formatar." },
-      { question: "Em quanto tempo fica pronto?", answer: "Em geral de 2 a 4 horas, variando conforme o hardware e o volume de dados a copiar e restaurar." },
+      { question: "Em quanto tempo fica pronto?", answer: "O prazo é informado após avaliar hardware, volume de dados, compatibilidade e etapas necessárias; não há prazo fixo antes da avaliação." },
       { question: "Atendem em domicílio ou por coleta?", answer: "Atendemos em Curitiba e região, com opção de atendimento em domicílio ou coleta e entrega do equipamento." },
       { question: "O backup está incluído?", answer: "A cópia dos seus arquivos faz parte do procedimento sempre que o armazenamento permite leitura. Volumes muito grandes, discos com falha ou pedidos de mídia adicional são tratados como escopo à parte e informados antes da execução." },
       { question: "A licença do Windows está incluída?", answer: "Não fornecemos ativação irregular. Máquinas com licença de fábrica normalmente reativam pela chave gravada na placa; quando não existe licença válida, explicamos como regularizar antes de concluir a instalação." },
       { question: "Quais programas são instalados?", answer: "Navegador, leitor de PDF, compactador, antivírus e o pacote de produtividade compatível com o seu uso. Programas específicos de trabalho podem ser instalados desde que você forneça instalador e licença." },
-      { question: "É possível recuperar arquivos antes da formatação?", answer: "Na maioria dos casos, sim, e essa é a primeira etapa. Quando o disco apresenta setores defeituosos ou falha de leitura, a prioridade passa a ser preservar os dados, e a reinstalação só é discutida depois disso." },
+      { question: "É possível recuperar arquivos antes da formatação?", answer: "Se a mídia permite leitura, primeiro definimos quais arquivos devem ser copiados e conferimos a cópia. Com setores defeituosos ou falha de leitura, a prioridade é preservar a mídia e avaliar recuperação de dados; a reinstalação só é discutida depois disso." },
       { question: "A formatação tem garantia?", answer: "Sim, conforme o serviço executado e as condições publicadas na página de preços e políticas. A garantia cobre o serviço realizado, não novas infecções ou alterações feitas depois da entrega." },
     ],
     relacionados: [
+      { label: "Como proteger os dados antes da reinstalação", to: "/autoridade-tecnica#protocolo-dados-backup-recuperacao" },
+      { label: "Windows não inicia: distinguir falha de boot e disco", to: "/problemas/windows-nao-inicia" },
+      { label: "Formatar ou reparar: decidir antes de apagar", to: "/decisoes/formatar-ou-reparar" },
       { label: "Manutenção de computador", to: "/servicos/manutencao-de-computador" },
       { label: "Manutenção de notebook", to: "/servicos/manutencao-de-notebook" },
       { label: "Upgrade de SSD e RAM", to: "/servicos/upgrade-ssd-ram" },
@@ -131,7 +135,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { label: "Coleta e entrega do equipamento", to: "/coleta-e-entrega" },
       { label: "Preços e políticas", to: "/precos-e-politicas" },
     ],
-    dateModified: "2026-08-05",
+    dateModified: "2026-12-08",
   },
 
   // 2 ─────────────────────────────────────────────────────────
@@ -198,6 +202,10 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "A manutenção do notebook tem garantia?", answer: "Sim, conforme o serviço efetivamente executado e a peça aplicada. As condições de garantia estão descritas na página de preços e políticas." },
     ],
     relacionados: [
+      { label: "Critérios de diagnóstico e aceitação de hardware", to: "/autoridade-tecnica#protocolo-hardware-desempenho" },
+      { label: "Equipamentos: modelos de notebook", to: "/equipamentos/notebook" },
+      { label: "Notebook não carrega: sinais de energia e bateria", to: "/problemas/notebook-nao-carrega" },
+      { label: "Consertar ou substituir: comparar custo e vida útil", to: "/decisoes/consertar-ou-substituir" },
       { label: "Conserto de notebook em Curitiba", to: "/servicos/conserto-notebook/curitiba" },
       { label: "Upgrade de SSD e RAM", to: "/servicos/upgrade-ssd-ram" },
       { label: "Formatação", to: "/servicos/formatacao" },
@@ -255,7 +263,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { label: "Como funciona o atendimento", to: "/como-funciona" },
       { label: "Preços e políticas", to: "/precos-e-politicas" },
     ],
-    dateModified: "2026-09-28",
+    dateModified: "2026-12-08",
   },
 
   // 3 ─────────────────────────────────────────────────────────
@@ -319,6 +327,10 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "A manutenção do computador tem garantia?", answer: "Sim, conforme o serviço executado e a peça aplicada, nas condições publicadas na página de preços e políticas." },
     ],
     relacionados: [
+      { label: "Como isolar falhas de hardware e desempenho", to: "/autoridade-tecnica#protocolo-hardware-desempenho" },
+      { label: "Equipamentos: computadores de mesa", to: "/equipamentos/desktop" },
+      { label: "Computador não dá imagem: separar monitor e gabinete", to: "/problemas/computador-nao-da-imagem" },
+      { label: "Trocar componente ou reparar: avaliar a plataforma", to: "/decisoes/trocar-componente-ou-reparar" },
       { label: "Formatação", to: "/servicos/formatacao" },
       { label: "Montagem de PC", to: "/servicos/montagem-de-pc" },
       { label: "Manutenção de PC gamer", to: "/servicos/pc-gamer" },
@@ -378,7 +390,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { label: "Coleta e entrega do equipamento", to: "/coleta-e-entrega" },
       { label: "Preços e políticas", to: "/precos-e-politicas" },
     ],
-    dateModified: "2026-08-05",
+    dateModified: "2026-12-08",
   },
 
   // 4 ─────────────────────────────────────────────────────────
@@ -439,6 +451,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "O upgrade de SSD ou memória tem garantia?", answer: "A mão de obra segue as condições publicadas na página de preços e políticas, e a peça segue a garantia do fornecedor ou fabricante. Não existe garantia universal para qualquer falha futura do equipamento." },
     ],
     relacionados: [
+      { label: "Diagnóstico antes de aprovar o upgrade", to: "/autoridade-tecnica#protocolo-hardware-desempenho" },
       { label: "Computador lento: investigar o sintoma", to: "/problemas/computador-lento" },
       { label: "Manutenção de notebook", to: "/servicos/manutencao-de-notebook" },
       { label: "Manutenção de computador", to: "/servicos/manutencao-de-computador" },
@@ -561,6 +574,8 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     ],
 
     relacionados: [
+      { label: "Computador lento: reconhecer quando não é malware", to: "/problemas/computador-lento" },
+      { label: "Remoto ou presencial: escolher uma sessão segura", to: "/decisoes/remoto-ou-presencial" },
       { label: "Formatação", to: "/servicos/formatacao" },
       { label: "Recuperação de dados", to: "/servicos/recuperacao-de-dados" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
@@ -613,7 +628,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { label: "Coleta e entrega do equipamento", to: "/coleta-e-entrega" },
       { label: "Preços e políticas", to: "/precos-e-politicas" },
     ],
-    dateModified: "2026-08-05",
+    dateModified: "2026-12-08",
   },
 
   // 6 ─────────────────────────────────────────────────────────
@@ -674,6 +689,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "Como evitar perder dados de novo?", answer: "Mantenha cópia em mais de um lugar — disco externo e nuvem, por exemplo — e confira periodicamente se a cópia realmente abre. Também vale trocar o armazenamento quando ele já mostra sinal de desgaste, em vez de esperar a falha." },
     ],
     relacionados: [
+      { label: "Protocolo de preservação e recuperação de dados", to: "/autoridade-tecnica#protocolo-dados-backup-recuperacao" },
       { label: "Manutenção de computador", to: "/servicos/manutencao-de-computador" },
       { label: "Manutenção de notebook", to: "/servicos/manutencao-de-notebook" },
       { label: "Formatação", to: "/servicos/formatacao" },
@@ -773,7 +789,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "É necessário instalar cabeamento?", answer: "Depende do layout e do uso. Quando existe passagem viável, levar cabo até o ponto distante é a solução mais estável para setores fixos. Onde não há infraestrutura, avaliamos alternativas sem prometer obra civil." },
       { question: "É possível separar redes de funcionários e visitantes?", answer: "Sim, quando o equipamento suporta rede de visitantes ou segmentação básica. É uma separação de uso, não uma solução completa de segurança corporativa." },
       { question: "Vocês configuram impressoras de rede?", answer: "Sim, dentro do escopo de conectividade: instalação do driver oficial, endereço IP fixo, compartilhamento entre as estações, fila de impressão, descoberta na rede, digitalização em rede quando o modelo suporta e reconexão após troca de roteador. O atendimento de impressoras e periféricos nesta página se limita à configuração, comunicação e compartilhamento em rede. Defeitos mecânicos ou eletrônicos dependem de assistência específica para o equipamento." },
-      { question: "Vocês consertam impressora com defeito?", answer: "Não. Reparo mecânico, troca de cabeçote, recarga, manutenção de fusor, reparo eletrônico, conserto de placa e manutenção de plotter estão fora do escopo, assim como o fornecimento de toner e tinta. Se a avaliação apontar falha física do aparelho, informamos e orientamos a assistência do fabricante." },
+      { question: "Vocês consertam impressora com defeito?", answer: "O serviço de redes não inclui reparo mecânico ou eletrônico de impressora, troca de cabeçote ou fusor, recarga, plotter nem consumíveis. Se houver falha física, consulte a página específica de conserto de impressoras em Curitiba para confirmar modelo, cobertura e disponibilidade; quando o reparo não estiver no escopo, a assistência apropriada ou do fabricante é indicada." },
       { question: "Dá para compartilhar uma pasta ou um disco na rede?", answer: "Sim, para compartilhamento simples entre os computadores do ambiente ou disco ligado ao roteador, dentro do que a estrutura atual permite. Servidor de arquivos com permissões por setor é escopo do suporte técnico empresarial." },
       { question: "Passam cabo de rede?", answer: "Quando faz sentido para estabilidade, avaliamos e realizamos o cabeamento e a organização dos pontos." },
       { question: "O valor pode ser definido sem avaliar o local?", answer: "Não para ambientes empresariais. Cobertura, número de pontos e infraestrutura existente só ficam claros com levantamento no local ou com informações detalhadas da planta e do uso." },
@@ -784,6 +800,10 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "Por que a impressora some da rede depois de trocar o roteador?", answer: "Quase sempre porque o endereço do aparelho mudou ou a rede recebeu outro nome e senha. A correção é reservar um endereço fixo para a impressora e reapontar as estações — é configuração de rede, não defeito do equipamento." },
     ],
     relacionados: [
+      { label: "Critérios de diagnóstico e validação de redes", to: "/autoridade-tecnica#protocolo-redes-wifi" },
+      { label: "Impressora com falha física: avaliação específica", to: "/conserto-impressora-curitiba" },
+      { label: "Equipamentos: impressoras", to: "/equipamentos/impressora" },
+      { label: "Equipamentos: roteadores", to: "/equipamentos/roteador" },
       { label: "Suporte técnico empresarial", to: "/servicos/suporte-tecnico-empresarial" },
       { label: "Suporte para home office", to: "/servicos/suporte-home-office" },
       { label: "Equipamentos atendidos", to: "/equipamentos-atendidos" },
@@ -826,7 +846,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
           "O atendimento de impressoras e periféricos nesta página se limita à configuração, comunicação e compartilhamento em rede. Defeitos mecânicos ou eletrônicos dependem de assistência específica para o equipamento. Isso significa que trabalhamos com o aparelho que já funciona e precisa ser encontrado, compartilhado ou reconectado — não com reparo do equipamento em si.",
           "O que resolvemos: impressora já funcional que sumiu da rede, compartilhamento entre os computadores da casa ou do escritório, instalação do driver oficial do fabricante, fila de impressão travada, endereço IP fixo para o aparelho parar de trocar de número, descoberta na rede quando um computador enxerga e o outro não, comunicação entre dispositivos e reconexão depois da troca de roteador ou de senha do Wi-Fi. Quando o modelo suporta, também configuramos a conexão Wi-Fi do próprio aparelho e a digitalização em rede.",
           "Armazenamento simples em rede — uma pasta compartilhada entre as estações ou um disco ligado ao roteador — entra no mesmo escopo de conectividade, dentro do que a estrutura atual permite. Estruturas maiores, com servidor de arquivos e controle de permissões por setor, são avaliadas no suporte técnico empresarial.",
-          "O que está fora, sem exceção: reparo mecânico, troca de cabeçote, recarga, manutenção de fusor, reparo eletrônico, conserto de placa, manutenção de plotter, suporte universal a equipamento antigo e fornecimento de toner ou tinta. Se a avaliação indicar falha física do aparelho, dizemos isso com clareza e orientamos a procurar a assistência do fabricante, em vez de cobrar por uma tentativa que não resolve.",
+          "Antes de alterar a rede, uma página de autoteste da impressora, quando o modelo permite, ajuda a distinguir falha do equipamento de falha de comunicação. Depois, verifique endereço, driver e fila e combine uma impressão de teste a partir da estação afetada. Reparo mecânico ou eletrônico, cabeçote, fusor, placa, plotter, recarga e consumíveis não fazem parte do serviço de redes. Para suspeita de defeito físico, consulte a assistência específica de impressoras, com escopo e disponibilidade confirmados, ou o fabricante.",
         ],
       },
       {
@@ -915,6 +935,9 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     ],
 
     relacionados: [
+      { label: "Protocolo de rede: critérios para restabelecimento", to: "/autoridade-tecnica#protocolo-redes-wifi" },
+      { label: "Impressora não imprime: separar fila, rede e equipamento", to: "/problemas/impressora-nao-imprime" },
+      { label: "Remoto ou presencial: avaliar acesso e impacto", to: "/decisoes/remoto-ou-presencial" },
       { label: "Suporte empresarial em Curitiba", to: "/servicos/suporte-tecnico-empresarial/curitiba" },
       { label: "Empresa de TI em Curitiba", to: "/empresa-de-ti-curitiba" },
       { label: "Manutenção preventiva para empresas", to: "/servicos/manutencao-preventiva-empresas" },
@@ -971,7 +994,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
       { label: "Preços e políticas", to: "/precos-e-politicas" },
     ],
-    dateModified: "2026-09-26",
+    dateModified: "2026-12-08",
   },
 
   // 9 ─────────────────────────────────────────────────────────
@@ -1029,7 +1052,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "Com que frequência a manutenção deve ser feita?", answer: "Depende do ambiente. Escritório limpo e com máquinas novas costuma trabalhar bem com revisões semestrais; ambiente com poeira, uso pesado ou equipamentos antigos pede intervalos mais curtos. A frequência é definida após a primeira inspeção, não por regra fixa." },
       { question: "A manutenção preventiva evita todos os defeitos?", answer: "Não. Ela reduz riscos previsíveis — disco no limite, superaquecimento, atualização pendente, desgaste visível — mas não elimina falhas inesperadas nem substitui backup, segurança e renovação de equipamentos. Componente eletrônico pode falhar sem aviso." },
       { question: "O serviço pode ser feito fora do horário comercial?", answer: "Pode ser agendado fora do horário de maior movimento conforme a disponibilidade da agenda. Não mantemos plantão nem equipe em turno noturno, então esse formato é combinado caso a caso antes da execução." },
-      { question: "É necessário parar todos os computadores?", answer: "Não. Trabalhamos por lotes, começando pelas máquinas menos críticas, para que a operação continue. Cada equipamento fica indisponível apenas durante a própria inspeção." },
+      { question: "É necessário parar todos os computadores?", answer: "Planejamos a inspeção por lotes e janelas autorizadas, começando pelas máquinas menos críticas quando viável. Reparo, atualização ou peça podem ampliar a indisponibilidade; combine dependências, horário e plano de retorno antes de intervir." },
       { question: "Limpeza está sempre incluída?", answer: "Não. A limpeza interna é executada quando a inspeção indica necessidade — poeira acumulada, temperatura alta, ventoinha ruidosa. Abrir equipamento sem motivo não melhora nada e ainda gera risco desnecessário." },
       { question: "As peças trocadas durante a preventiva estão incluídas?", answer: "Não. Memória, SSD, fonte, ventoinha e demais componentes são tratados à parte. Quando a inspeção indica troca, informamos o motivo e o custo antes, e nada é substituído sem a sua autorização." },
       { question: "É fornecido relatório?", answer: "Sim. Entregamos a lista dos equipamentos inspecionados com os riscos encontrados e as recomendações em ordem de prioridade, para que a empresa decida o que fazer agora e o que pode esperar." },
@@ -1038,6 +1061,9 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "Vocês cuidam do backup durante a preventiva?", answer: "Conferimos o que existe hoje e apontamos as falhas do processo. Estruturar cópias, definir retenção e testar restauração é escopo da página de backup para empresas, contratado à parte." },
     ],
     relacionados: [
+      { label: "Critérios de inspeção e aceitação de hardware", to: "/autoridade-tecnica#protocolo-hardware-desempenho" },
+      { label: "Computador esquentando: reconhecer o risco térmico", to: "/problemas/computador-esquentando" },
+      { label: "Backup antes da manutenção: conferir a cópia", to: "/decisoes/backup-antes-da-manutencao" },
       { label: "Suporte técnico empresarial", to: "/servicos/suporte-tecnico-empresarial" },
       { label: "Backup para empresas", to: "/servicos/backup-para-empresas" },
       { label: "Redes e Wi-Fi", to: "/servicos/redes-e-wifi" },
@@ -1048,10 +1074,19 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     ],
     blocoLocal: [
       {
+        titulo: "Planejar a preventiva para reduzir o impacto na operação",
+        paragrafos: [
+          "Máquinas lentas, ventiladores ruidosos, alertas de armazenamento e reinícios recorrentes em um setor indicam o que investigar, não autorização para trocar todos os componentes. Comece com inventário de modelos, sistemas, criticidade, data da última manutenção e dependências de cada estação. Separe equipamento com falha ativa do lote que ainda funciona.",
+          "Uma preventiva pode revisar ventilação, atualização compatível, saúde do armazenamento e pontos de risco; componentes soldados, lacres, garantia do fabricante e políticas de TI limitam intervenções. Verifique se existe cópia recuperável antes de reiniciar ou desmontar. Se uma falha exigir reparo corretivo, registre o achado e solicite avaliação separada, em vez de incluí-la silenciosamente no plano.",
+          "Combine lotes de estações, janela de intervenção, responsáveis e validação de acesso a aplicativos essenciais após cada etapa. Revisões de software são possíveis à distância quando os requisitos de acesso se cumprem; limpeza e inspeção física pedem presença ou bancada. Quantidade de equipamentos, complexidade, periodicidade, materiais e deslocamento definem o orçamento; o relatório registra pendências, não promete ausência futura de falhas.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
+      {
         titulo: "Por que preventiva empresarial não é a mesma coisa que consertar quando quebra",
         paragrafos: [
           "Reparo é reativo: alguém abre chamado porque a máquina parou, o técnico diagnostica e resolve aquele equipamento. Preventiva é planejada: olhamos o conjunto antes de qualquer falha, procurando os sinais que antecedem parada — disco chegando ao limite, temperatura fora do normal, atualização travada, memória insuficiente para o que o usuário realmente executa.",
-          "A diferença aparece no custo da interrupção. Um HD que falha no meio do fechamento do mês para o setor inteiro e ainda coloca arquivos em risco. O mesmo disco, identificado com antecedência pela leitura de saúde, vira uma troca agendada em horário combinado, com dados migrados sem correria.",
+          "O custo da interrupção depende do processo afetado. Um alerta de saúde do disco pode justificar priorizar a cópia dos dados e planejar uma troca em janela combinada; uma leitura normal não exclui falha futura. Se já houver erro de leitura, não force a migração: avalie a preservação e a recuperação antes da troca.",
           "Por isso a preventiva não substitui a manutenção corretiva de um equipamento específico, e a página de manutenção de computador continua sendo o caminho quando a máquina já apresenta defeito. Uma organiza a rotina; a outra resolve o problema que já existe.",
         ],
       },
@@ -1060,7 +1095,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
         paragrafos: [
           "O inventário é o começo de tudo e costuma ser o que a empresa mais sente falta: quantas máquinas existem, qual a configuração de cada uma, quem usa, há quanto tempo estão em serviço e quais ainda rodam HD mecânico. Sem esse mapa, toda decisão de investimento vira palpite e toda compra de emergência sai mais cara.",
           "Com o inventário em mãos, a inspeção ganha objetivo. Verificamos espaço livre e saúde do armazenamento dentro do que as ferramentas disponíveis conseguem ler, consumo de memória no uso real, temperatura e ventilação, estado da inicialização, programas acumulados que ninguém usa mais e atualizações pendentes do sistema.",
-          "O resultado vira um relatório curto e priorizado: o que representa risco imediato de parada ou de perda de arquivo, o que deve ser resolvido nos próximos meses e o que apenas merece acompanhamento. Nada de lista genérica — cada item cita o equipamento e o motivo técnico.",
+          "O relatório prioriza risco imediato de parada ou perda de arquivo, intervenções programáveis e acompanhamento. Cada item identifica o equipamento, motivo técnico, teste realizado, pendência ou limitação. Depois da intervenção autorizada, confira a inicialização e uma tarefa real de trabalho pertinente, sem tratar inspeção como reparo concluído.",
           "Esse documento é também a base da conversa sobre renovação. Quando o custo de manter uma máquina antiga se aproxima do valor de substituí-la, dizemos com clareza, incluindo o cenário de migração dos dados e dos programas de trabalho.",
         ],
       },
@@ -1074,12 +1109,14 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       },
     ],
     linksLocais: [
+      { label: "Preventiva empresarial: janelas de trabalho em Curitiba", to: "/servicos/manutencao-preventiva-empresas/curitiba" },
+      { label: "Preventiva empresarial: janelas de trabalho em São José dos Pinhais", to: "/servicos/manutencao-preventiva-empresas/sao-jose-dos-pinhais" },
       { label: "Empresa de TI em Curitiba", to: "/empresa-de-ti-curitiba" },
       { label: "Atendimento técnico em Curitiba", to: "/tecnico-informatica-curitiba" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
       { label: "Como funciona o atendimento", to: "/como-funciona" },
     ],
-    dateModified: "2026-08-06",
+    dateModified: "2026-12-08",
   },
 
   // 10 ────────────────────────────────────────────────────────
@@ -1136,7 +1173,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     faqs: [
       { question: "Google Drive ou OneDrive já são backup?", answer: "Não por si só. Esses serviços são de sincronização: se um arquivo é apagado, corrompido ou criptografado por um vírus na máquina, a alteração se propaga para a nuvem. Eles ajudam quando o versionamento e a lixeira estão configurados e conhecidos, mas continuam sendo uma camada, não o backup completo." },
       { question: "Quantas cópias a empresa deve ter?", answer: "A prática mais aceita é manter pelo menos duas cópias além do original, em mídias ou serviços diferentes, e uma delas fora do ambiente físico da empresa. Adaptamos essa regra ao volume, aa verba disponível para infraestrutura e à criticidade dos arquivos." },
-      { question: "O backup precisa ficar fora da empresa?", answer: "Uma das cópias sim. Incêndio, furto, dano elétrico e infecção que se espalha pela rede atingem tudo que está no mesmo local e conectado. A cópia externa é justamente o que sobra quando o pior acontece no endereço." },
+      { question: "O backup precisa ficar fora da empresa?", answer: "É recomendável manter uma cópia separada do local e protegida contra acesso indevido ou exclusão simultânea. Incêndio, furto, dano elétrico e infecção podem atingir originais e cópias conectadas; a localização externa por si só não garante uma restauração." },
       { question: "Como saber se a restauração funciona?", answer: "Testando. Selecionamos uma amostra representativa, restauramos em local separado e conferimos se os arquivos abrem íntegros. Backup nunca testado é apenas uma suposição, e é assim que a maioria das empresas descobre o problema no pior momento." },
       { question: "Backup protege contra ransomware?", answer: "Ajuda, e é a defesa mais efetiva na prática, desde que exista cópia desconectada ou com versionamento que o ataque não consiga alterar. Cópia permanentemente conectada à mesma rede pode ser criptografada junto. Não prometemos proteção absoluta contra ataque." },
       { question: "Quem deve ter acesso?", answer: "O menor número possível de pessoas, com responsável nomeado e substituto definido. Acesso amplo à rotina de cópia aumenta o risco de exclusão acidental e de exposição de dados sensíveis." },
@@ -1146,6 +1183,9 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "Com que frequência a cópia deve ser feita?", answer: "Pela pergunta inversa: quanto trabalho a empresa aceita refazer. Se refazer um dia inteiro é inviável, a rotina precisa ser diária ou mais frequente. Definimos frequência e retenção junto com você, em vez de aplicar um padrão único." },
     ],
     relacionados: [
+      { label: "Critérios de restauração e proteção dos dados", to: "/autoridade-tecnica#protocolo-dados-backup-recuperacao" },
+      { label: "Arquivos apagados: separar incidente de prevenção", to: "/problemas/arquivos-apagados" },
+      { label: "Nuvem ou HD externo: escolher cópias complementares", to: "/decisoes/nuvem-ou-hd-externo" },
       { label: "Suporte técnico empresarial", to: "/servicos/suporte-tecnico-empresarial" },
       { label: "Recuperação de dados", to: "/servicos/recuperacao-de-dados" },
       { label: "Manutenção preventiva para empresas", to: "/servicos/manutencao-preventiva-empresas" },
@@ -1154,6 +1194,15 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { label: "Como funciona", to: "/como-funciona" },
     ],
     blocoLocal: [
+      {
+        titulo: "Orçar backup por objetivo de recuperação, não por capacidade isolada",
+        paragrafos: [
+          "Arquivos só em uma estação, sincronização que replica exclusão, cópia que nunca foi aberta e falta de versões são riscos diferentes. Liste quais pastas e sistemas precisam voltar, o volume de dados, quanto muda por dia e quem pode restaurar. Defina com o responsável quanto de trabalho pode ser perdido e quanto tempo a operação tolera sem acesso; não basta comprar armazenamento.",
+          "A rotina precisa distinguir sincronização, cópia versionada e cópia separada da origem. A retenção depende da ferramenta, conexão e capacidade; uma cópia continuamente conectada pode ser atingida pela mesma infecção. Combine testes de restauração com arquivos de amostra, permissões mínimas e registro do resultado. Não envie bases sensíveis ou credenciais pelo WhatsApp. Dados já perdidos exigem triagem de recuperação, não uma nova rotina de backup.",
+          "Avaliação de configuração pode ocorrer remotamente com acesso autorizado e conexão estável; mídia física, volume grande ou redes restritas podem exigir janela no local. Volume, frequência, retenção, armazenamento contratado, tempo de transferência e testes de restauração compõem o orçamento. A proposta deve dizer quem monitora falhas e o que será conferido, sem prometer recuperação integral ou conformidade automática.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
       {
         titulo: "Sincronizar não é copiar: a confusão que mais causa perda de arquivo",
         paragrafos: [
@@ -1165,8 +1214,8 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       {
         titulo: "Camadas de cópia, frequência e retenção no cenário de uma pequena empresa",
         paragrafos: [
-          "A cópia local é a mais rápida para restaurar e resolve os incidentes mais comuns: exclusão acidental, arquivo corrompido, falha de uma estação. Ela precisa ficar em disco ou dispositivo diferente do que guarda os originais — cópia na mesma máquina desaparece junto com ela.",
-          "A cópia externa é a que sobrevive ao incidente do endereço: furto, incêndio, dano elétrico, infecção que se espalha pela rede. Pode ser um disco que sai da empresa em rodízio ou um serviço em nuvem contratado, desde que a rotina seja verificada e não dependa de alguém lembrar de executar manualmente.",
+          "Uma cópia local separada pode reduzir o tempo de restauração, conforme o volume, a mídia e a conexão. Ajuda em exclusão acidental, corrupção de arquivo ou falha de estação desde que a versão necessária esteja íntegra e acessível. Guardar a cópia no mesmo dispositivo dos originais não protege contra a perda desse dispositivo.",
+          "A cópia externa busca proteger contra incidentes no endereço, como furto, incêndio ou dano elétrico. Pode ser mídia em rodízio ou serviço em nuvem contratado; se houver risco de exclusão simultânea ou ransomware, avalie isolamento, histórico de versões e permissões. A rotina precisa de verificação e responsáveis definidos.",
           "Frequência e retenção saem de duas perguntas: quanto trabalho a empresa aceita refazer se perder o dia, e por quanto tempo pode precisar de uma versão antiga. Fiscal e contábil normalmente exigem histórico longo; arquivos operacionais do dia a dia costumam pedir alta frequência com retenção mais curta.",
           "Fecha o desenho a definição de responsáveis: quem executa, quem confere, quem é avisado se a rotina falhar e quem tem acesso aos dados sensíveis. Rotina sem dono é rotina que para sem ninguém perceber, e só aparece no dia da emergência.",
         ],
@@ -1175,18 +1224,20 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
         titulo: "Backup previne, recuperação de dados é a tentativa depois da perda",
         paragrafos: [
           "São serviços diferentes e é importante não confundir. Backup atua antes: organiza cópias para que a perda tenha um custo pequeno e previsível. Recuperação de dados atua depois, quando o disco falhou, o arquivo sumiu ou o sistema não inicia, e o resultado nunca é garantido — depende do estado físico e lógico da mídia.",
-          "Toda empresa que passa por uma recuperação bem-sucedida faz a mesma pergunta ao final: como evitar isso de novo. A resposta é sempre a rotina de cópia. Toda empresa que passa por uma recuperação sem sucesso descobre o custo real de não ter tido essa rotina.",
+          "Para aceitar a implantação, combine uma restauração de amostra em destino separado, sem sobrescrever arquivos de produção. Confira data da versão, abertura dos arquivos e permissões com usuário autorizado; registre tempo medido, lacunas e responsável pelo acompanhamento. Um teste de amostra não comprova a recuperação integral de todos os dados.",
           "Também deixamos claro o que não fazemos: não prometemos proteção absoluta, resultado assegurado na recuperação de arquivos, conformidade automática com a LGPD, armazenamento ilimitado nem monitoramento contínuo da rotina sem contratação específica. O escopo é definido após o diagnóstico e executado mediante a sua autorização.",
         ],
       },
     ],
     linksLocais: [
+      { label: "Backup empresarial: implantação em Curitiba", to: "/servicos/backup-para-empresas/curitiba" },
+      { label: "Backup empresarial: implantação em São José dos Pinhais", to: "/servicos/backup-para-empresas/sao-jose-dos-pinhais" },
       { label: "Empresa de TI em Curitiba", to: "/empresa-de-ti-curitiba" },
       { label: "Recuperação de dados", to: "/servicos/recuperacao-de-dados" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
       { label: "Como funciona o atendimento", to: "/como-funciona" },
     ],
-    dateModified: "2026-08-06",
+    dateModified: "2026-12-08",
   },
 
   // 11 ────────────────────────────────────────────────────────
@@ -1251,6 +1302,8 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "Como funciona a disponibilidade de agenda?", answer: "Os horários variam conforme a agenda e a modalidade escolhida. Não prometemos disponibilidade imediata: descreva o caso pela triagem no WhatsApp para conferirmos os horários realmente livres e combinarmos o atendimento." },
     ],
     relacionados: [
+      { label: "Wi-Fi instável: verificar a conexão do posto de trabalho", to: "/problemas/wifi-instavel" },
+      { label: "Remoto ou presencial: saber quando a sessão é viável", to: "/decisoes/remoto-ou-presencial" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
       { label: "Atendimento em domicílio", to: "/atendimento-domicilio" },
       { label: "Redes e Wi-Fi", to: "/servicos/redes-e-wifi" },
@@ -1263,6 +1316,15 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     ],
 
     blocoLocal: [
+      {
+        titulo: "Preparar a triagem do posto remoto sem expor contas",
+        paragrafos: [
+          "Se a reunião congela, a VPN desconecta ou câmera e microfone não aparecem, compare outro aparelho na mesma rede e confirme se o problema ocorre apenas em uma aplicação. Registre modelo do computador, aplicativo, mensagem de erro e conexão de trabalho, sem compartilhar senhas, códigos de verificação ou informações corporativas.",
+          "Configurar permissões e drivers no equipamento pessoal é diferente de alterar política de VPN, certificado ou conta administrada pela empresa. Para o segundo caso, o setor responsável precisa autorizar e fornecer suas instruções. Se a limitação está no provedor ou no sistema do empregador, documentamos o ponto de falha; não prometemos corrigir a infraestrutura de terceiros. Cobertura de Wi-Fi no imóvel exige avaliação própria de rede.",
+          "Se o computador liga, carrega o sistema e mantém conexão, a sessão remota acompanhada pode resolver configuração compatível. Falha física, ausência de conexão ou necessidade de medição no imóvel exigem outra modalidade confirmada. Informe horário das reuniões e possibilidade de janela: orçamento considera escopo, tempo, urgência, deslocamento e periféricos/peças se necessários. Depois, teste a chamada e o aplicativo que motivaram o atendimento.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
       {
         titulo: "A dependência tecnológica de quem trabalha em casa",
         paragrafos: [
@@ -1327,12 +1389,14 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     ],
 
     linksLocais: [
+      { label: "Home office: atendimento do posto de trabalho em Curitiba", to: "/servicos/suporte-home-office/curitiba" },
+      { label: "Home office: atendimento do posto de trabalho em São José dos Pinhais", to: "/servicos/suporte-home-office/sao-jose-dos-pinhais" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
       { label: "Atendimento em domicílio", to: "/atendimento-domicilio" },
       { label: "Segurança dos dados", to: "/seguranca-dos-dados" },
       { label: "Equipamentos atendidos", to: "/equipamentos-atendidos" },
     ],
-    dateModified: "2026-08-06",
+    dateModified: "2026-12-08",
   },
 
   // 12 ────────────────────────────────────────────────────────
@@ -1409,6 +1473,10 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     ],
 
     relacionados: [
+      { label: "Montagem: peças e testes em Curitiba", to: "/servicos/montagem-de-pc/curitiba" },
+      { label: "Montagem: peças e testes em São José dos Pinhais", to: "/servicos/montagem-de-pc/sao-jose-dos-pinhais" },
+      { label: "Computador recém-montado sem imagem: identificar o ponto da partida", to: "/problemas/computador-nao-da-imagem" },
+      { label: "Montar ou comprar pronto: dimensionar a configuração", to: "/decisoes/montar-ou-comprar-pronto" },
       { label: "Montagem de PC Gamer", to: "/servicos/pc-gamer" },
       { label: "Manutenção de computador", to: "/servicos/manutencao-de-computador" },
       { label: "Upgrade de SSD e memória", to: "/servicos/upgrade-ssd-ram" },
@@ -1422,6 +1490,15 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       ...LINKS_BASE,
     ],
     blocoLocal: [
+      {
+        titulo: "Lista de materiais e testes que precisam entrar na proposta de montagem",
+        paragrafos: [
+          "Para uma configuração nova ou recém-montada que não dá imagem, envie os modelos completos de placa-mãe, processador, memória, fonte, gabinete, armazenamento e vídeo, indicando peças novas ou reaproveitadas. Informe o uso, programas exigentes, monitores e conexões necessárias. Não energize uma combinação de cabos modulares de fontes diferentes: o encaixe físico não comprova pinagem compatível.",
+          "Antes de instalar, confira socket e versão de firmware, tipo de memória, altura do cooler, comprimento da GPU, conectores e capacidade da fonte, espaço para armazenamento e ventilação. Atualização de firmware só com compatibilidade confirmada e motivo técnico. Se alguma peça não atende à configuração ou tem dano anterior, não force a montagem; a troca de componente e a garantia do fornecedor permanecem separadas.",
+          "A proposta de montagem discrimina modalidade convencional ou gamer, organização, sistema e licenças quando solicitados, componentes, insumos e testes acordados. Montagem física e validação sob carga dependem de bancada ou condições adequadas no endereço; triagem de compatibilidade pode começar por fotos e lista de peças. Combine detecção de armazenamento, memória, portas e teste de estabilidade antes da entrega. Para PC gamer já em uso com perda de fluidez nos jogos, a intenção é manutenção e diagnóstico, não uma nova montagem.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
       {
         titulo: "Para quem esta montagem é indicada",
         paragrafos: [
@@ -1473,7 +1550,7 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       },
     ],
 
-    dateModified: "2026-08-06",
+    dateModified: "2026-12-08",
   },
 
   // 13 ─────────────────────────────────────────────────────────
@@ -1902,6 +1979,9 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       { question: "Quanto tempo demora?", answer: "Depende da profundidade do diagnóstico. Instabilidade intermitente exige teste prolongado, então o prazo só é confirmado por escrito depois da avaliação em bancada — sem promessa antes disso." },
     ],
     relacionados: [
+      { label: "Diagnóstico diferencial e validação de hardware", to: "/autoridade-tecnica#protocolo-hardware-desempenho" },
+      { label: "Computador desliga sozinho: investigar a falha sob carga", to: "/problemas/computador-desliga-sozinho" },
+      { label: "Trocar componente ou reparar: evitar upgrade prematuro", to: "/decisoes/trocar-componente-ou-reparar" },
       { label: "Montagem de PC (máquina nova)", to: "/servicos/montagem-de-pc" },
       { label: "Manutenção de computador", to: "/servicos/manutencao-de-computador" },
       { label: "Upgrade de SSD e RAM", to: "/servicos/upgrade-ssd-ram" },
@@ -1913,17 +1993,26 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
     ],
     blocoLocal: [
       {
-        titulo: "Queda de desempenho quase nunca começa na placa de vídeo",
+        titulo: "PC gamer já montado: investigar desempenho sem comprar por palpite",
         paragrafos: [
-          "A sequência que mais aparece na bancada é sempre a mesma: a máquina rodava bem, passou a engasgar, e a primeira ideia é trocar a placa de vídeo. Quando medimos, o gargalo costuma estar em outro lugar — temperatura em carga que obriga o hardware a reduzir a própria frequência, fonte que não sustenta o pico de consumo, armazenamento no fim da vida ou sistema disputado por processos em segundo plano.",
-          "Reduzir a frequência para se proteger do calor é comportamento normal de projeto, não defeito. O problema é o motivo: dissipador saturado de poeira, pasta térmica ressecada, almofadas térmicas endurecidas na placa de vídeo, ventoinha travada ou fluxo de ar do gabinete empurrando ar quente de volta para dentro. Nesses casos, revisão térmica devolve desempenho sem trocar nenhuma peça cara.",
+          "Queda de FPS só depois de alguns minutos, perda de fluidez em um jogo específico, desligamento sob carga e artefatos na tela exigem investigações diferentes. Informe títulos, resolução, configurações gráficas, configuração completa do PC e mudanças recentes de driver ou peças. Quando houver artefatos permanentes ou cheiro de queimado, interrompa os testes em carga.",
+          "Avaliar uso de CPU e GPU, temperatura, frequência, memória e alimentação ajuda a distinguir limitação de desempenho, refrigeração e instabilidade. Nenhuma temperatura única vale para todo modelo: compare a especificação do fabricante e o comportamento sob carga. Trocar a GPU sem confirmar o gargalo pode exigir também nova fonte e gabinete; overclock ou alteração de firmware não substituem diagnóstico.",
+          "A configuração de software pode ser analisada remotamente se o sistema e a conexão estão estáveis; falhas de energia, refrigeração ou montagem requerem testes físicos. Para aprovar a proposta, separe diagnóstico, manutenção, eventual peça, materiais e teste comparável ao cenário relatado, com a mesma configuração de jogo sempre que possível. Não há promessa de FPS; montagem de um computador novo é serviço distinto.",
+          COBERTURA_COMERCIAL_R2,
+        ],
+      },
+      {
+        titulo: "Queda de desempenho: medir antes de trocar a placa de vídeo",
+        paragrafos: [
+          "Se a máquina passou a engasgar, informe jogo, resolução, qualidade gráfica e quando o sintoma começou. Compare se a falha ocorre em um ou vários jogos e se acompanha alterações de driver ou hardware. Temperatura, frequência, memória, armazenamento, alimentação e processos em segundo plano são hipóteses a distinguir antes de recomendar uma GPU.",
+          "Reduzir frequência por proteção térmica é comportamento de projeto; é preciso investigar se há dissipador obstruído, interface térmica degradada, ventoinha ou fluxo de ar inadequado. A revisão térmica depende da causa e do equipamento. Compare o mesmo cenário antes e depois, com limites seguros de temperatura e estabilidade; não há promessa de FPS.",
           "Só depois de eliminar temperatura, energia e software é que a conversa sobre peça nova faz sentido. Com a medição na mesa, a decisão deixa de ser palpite: você vê o que está limitando a máquina e escolhe onde colocar o dinheiro.",
         ],
       },
       {
         titulo: "Fonte, energia e desligamento no meio da partida",
         paragrafos: [
-          "Desligar do nada em jogo pesado, e não em uso comum, é assinatura de limite de energia. Conjunto atualizado ao longo do tempo — placa de vídeo mais forte, mais ventoinhas, mais armazenamento — sobre uma fonte dimensionada para a máquina antiga é o cenário típico. A máquina liga, trabalha bem em tarefas leves e cai exatamente quando o consumo sobe.",
+          "Desligar sob carga pode resultar de alimentação, proteção térmica, falha de componente ou instabilidade de configuração. Histórico de upgrades ajuda a investigar potência, conectores e compatibilidade da fonte, mas não basta para condená-la. Se houver cheiro de queimado ou desligamentos de proteção repetidos, interrompa os testes até a avaliação.",
           "Avaliamos a fonte pelo conjunto real instalado, pelos conectores exigidos pela placa de vídeo e pelo comportamento sob carga. Também conferimos a rede elétrica do local: régua sobrecarregada, extensão inadequada e oscilação da instalação produzem exatamente o mesmo sintoma e não se resolvem trocando componente.",
           "Quando a troca de fonte é indicada, ela vem com a justificativa do porquê, o modelo compatível e o valor aprovado antes da execução. Fonte não é item para economizar: é a peça que sustenta todas as outras.",
         ],
@@ -1946,12 +2035,14 @@ export const SERVICOS_CORE: Record<string, ServicoLandingData> = {
       },
     ],
     linksLocais: [
+      { label: "PC gamer: diagnóstico e atendimento em Curitiba", to: "/servicos/pc-gamer/curitiba" },
+      { label: "PC gamer: diagnóstico e atendimento em São José dos Pinhais", to: "/servicos/pc-gamer/sao-jose-dos-pinhais" },
       { label: "Atendimento técnico em Curitiba", to: "/tecnico-informatica-curitiba" },
       { label: "Coleta e entrega do equipamento", to: "/coleta-e-entrega" },
       { label: "Equipamentos atendidos", to: "/equipamentos-atendidos" },
       { label: "Preços e políticas", to: "/precos-e-politicas" },
     ],
-    dateModified: "2026-08-11",
+    dateModified: "2026-12-08",
   },
 
   // 17 ─────────────────────────────────────────────────────────

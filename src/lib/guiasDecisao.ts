@@ -109,6 +109,7 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
       },
     ],
     links: [
+      { rotulo: "Avaliação para formatação", to: "/servicos/formatacao", contexto: "Quando a reinstalação foi indicada, combinar cópia conferida, compatibilidade, licenças e restauração." },
       {
         rotulo: "Checklist antes de formatar",
         to: "/ferramentas/checklist-antes-de-formatar",
@@ -292,6 +293,7 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
       },
     ],
     links: [
+      { rotulo: "Manutenção e diagnóstico de notebook", to: "/servicos/manutencao-de-notebook", contexto: "Avaliar chassi, peças compatíveis, alimentação e condição do armazenamento antes de decidir pela troca do aparelho." },
       {
         rotulo: "Quando o reparo não compensa",
         to: "/quando-nao-compensa",
@@ -386,6 +388,8 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
       },
     ],
     links: [
+      { rotulo: "Suporte técnico empresarial", to: "/servicos/suporte-tecnico-empresarial", contexto: "Para chamado da equipe, delimitar acesso autorizado, impacto e responsabilidades entre suporte e fornecedor." },
+      { rotulo: "Suporte técnico para home office", to: "/servicos/suporte-home-office", contexto: "Para um posto de trabalho, separar ajustes de software, conexão e falhas físicas antes de escolher a sessão." },
       {
         rotulo: "Suporte remoto",
         to: "/atendimento-remoto",
@@ -580,6 +584,7 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
       },
     ],
     links: [
+      { rotulo: "Manutenção preventiva em empresas", to: "/servicos/manutencao-preventiva-empresas", contexto: "Associar cópia conferida a inventário, janela de manutenção e validação por lote de estações." },
       {
         rotulo: "Verificador de backup",
         to: "/ferramentas/verificador-de-backup",
@@ -963,6 +968,8 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
       },
     ],
     links: [
+      { rotulo: "Diagnóstico do computador de mesa", to: "/servicos/manutencao-de-computador", contexto: "Isolar a falha em fonte, memória, armazenamento ou vídeo antes de comprar componente." },
+      { rotulo: "Diagnóstico de PC gamer em uso", to: "/servicos/pc-gamer", contexto: "Medir a causa de instabilidade ou perda de fluidez antes de investir em placa de vídeo, fonte ou refrigeração." },
       {
         rotulo: "Consertar ou substituir o equipamento",
         to: "/decisoes/consertar-ou-substituir",
