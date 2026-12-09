@@ -1,0 +1,153 @@
+name: R10 F5 - public parity read-only (not release gate)
+on:
+  push:
+    branches: [diagnostics/oti-r10-f5-public-parity]
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b2586f1b007ca2bd6c018ebe2cf978fc588bc09a
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Confirm served version and exact public HTTP contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p r10-public
+          python - <<'PY'
+          import concurrent.futures as cf
+          import json, pathlib, re, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          BASE="https://otecnicodeinformatica.com.br"
+          OUT=pathlib.Path("r10-public")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs): return None
+          def read(path, body=True):
+              req=urllib.request.Request(BASE+path, headers={"Cache-Control":"no-cache","User-Agent":"OTI-release-verification/1.0"})
+              try: resp=urllib.request.build_opener(NoRedirect()).open(req, timeout=25)
+              except urllib.error.HTTPError as e: resp=e
+              with resp:
+                  return resp.code, dict(resp.headers.items()), resp.read(8*1024*1024).decode("utf-8","replace") if body else ""
+          def meta(h,k):
+              return next((v for n,v in h.items() if n.lower()==k.lower()),"")
+          class HTML(HTMLParser):
+              void=set("area base br col embed hr img input link meta param source track wbr".split())
+              def __init__(self, text):
+                  super().__init__(convert_charrefs=True); self.stack=[]; self.h1=[]; self.h1text=[]; self.visible_home=False; self.canonical=[]; self.robots=[]; self.schemas=[]; self.links=[]; self.feed(text)
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs); hidden=bool(self.stack and self.stack[-1][1]) or "hidden" in a or a.get("aria-hidden")=="true" or bool(re.search(r"(display\s*:\s*none|visibility\s*:\s*hidden)",a.get("style","") or "",re.I))
+                  if tag=="h1" and not hidden: self.h1.append("")
+                  if tag=="a" and a.get("href"):
+                      self.links.append(a["href"])
+                      if a["href"]=="/" and not hidden: self.visible_home=True
+                  if tag=="meta" and (a.get("name") or "").lower()=="robots": self.robots.append(a.get("content",""))
+                  if tag=="link" and "canonical" in (a.get("rel") or "").lower().split(): self.canonical.append(a.get("href",""))
+                  if tag=="script" and a.get("type")=="application/ld+json": self.schemas.append("")
+                  if tag not in self.void: self.stack.append((tag,hidden,a))
+              def handle_startendtag(self,tag,attrs):
+                  self.handle_starttag(tag,attrs)
+                  if tag not in self.void: self.handle_endtag(tag)
+              def handle_endtag(self,tag):
+                  for i in range(len(self.stack)-1,-1,-1):
+                      if self.stack[i][0]==tag: del self.stack[i:]; break
+              def handle_data(self,data):
+                  if self.stack and not self.stack[-1][1] and any(t=="h1" for t,_,_ in self.stack) and self.h1: self.h1[-1]+=data
+                  if self.stack and self.stack[-1][0]=="script" and self.stack[-1][2].get("type")=="application/ld+json" and self.schemas: self.schemas[-1]+=data
+          code,h,body=read("/build-version.json?t="+str(int(time.time())))
+          assert code==200, ("manifest_http",code)
+          manifest=json.loads(body)
+          code,homeheaders,home=read("/")
+          version=manifest.get("version")
+          marker=re.search(r'__APP_VERSION__\s*=\s*["\x27]([^"\x27]+)["\x27]',home)
+          identity={"manifest":manifest,"home_http":code,"bundle_marker":marker.group(1) if marker else None,"manifest_cache":meta(h,"cf-cache-status"),"home_cache":meta(homeheaders,"cf-cache-status")}
+          (OUT/"identity.json").write_text(json.dumps(identity,indent=2))
+          print("IDENTITY",json.dumps(identity),flush=True)
+          assert version in ("b2586f1","b2586f1b007ca2bd6c018ebe2cf978fc588bc09a","4cdff9b","4cdff9bc5ee60423c2f52ae51f770f720c7906f6") and manifest.get("buildTime"),"unrecognized version"
+          assert code==200 and marker and marker.group(1)==version,"manifest / HTML mismatch"
+          (OUT/"identity.ok").touch()
+          missing=["/servicos/formatacao/bairro-que-nao-existe-xyz","/servicos/formatacao/centro-inexistente-xyz","/marcas/marca-inexistente-xyz","/marcas/dell-inexistente","/problemas/problema-inexistente-xyz","/problemas/tela-azul-inexistente-xyz","/procedimentos/procedimento-inexistente-xyz","/procedimentos/reballing-inexistente-xyz","/blog/post-que-nao-existe-2026"]
+          controls=["/marcas/dell","/problemas/upgrade-deu-problema","/procedimentos/reballing-bga-curitiba","/blog/quando-trocar-hd-por-ssd","/servicos/formatacao-computador/curitiba","/servicos/formatacao-computador/cic"]
+          sensitive=["/wp-admin","/wp-login.php","/.env"]
+          commercial=["/","/tecnico-informatica-curitiba","/tecnico-informatica-sao-jose-pinhais","/atendimento-domicilio","/oferta-suporte-brasil","/bairros/agua-verde","/conserto-impressora-curitiba","/servicos/manutencao-de-notebook","/servicos/pc-gamer","/servicos/montagem-de-pc","/servicos/redes-e-wifi","/servicos/suporte-tecnico-empresarial","/servicos/manutencao-preventiva-empresas","/servicos/backup-para-empresas"]
+          def inspect(args):
+              kind,path=args
+              try:
+                  code,headers,body=read(path,kind!="sensitive")
+                  row={"kind":kind,"path":path,"status":code}
+                  if kind=="sensitive": row["ok"]=code==403; return row
+                  html=HTML(body)
+                  row.update(h1=[x.strip() for x in html.h1],robots=html.robots,canonical=html.canonical,schema_count=len(html.schemas),x_robots=meta(headers,"x-robots-tag"))
+                  if kind=="missing":
+                      row["recovery_link"]=html.visible_home
+                      row["ok"]=code==404 and any("Página não encontrada" in x for x in html.h1) and any(set(x.lower().replace(" ","").split(","))=={"noindex","nofollow"} for x in html.robots) and not html.canonical and not html.schemas and html.visible_home
+                  elif kind=="control": row["ok"]=code==200
+                  else:
+                      schema_valid=bool(html.schemas)
+                      for item in html.schemas:
+                          try: json.loads(item)
+                          except Exception: schema_valid=False
+                      row.update(schema_valid=schema_valid,internal_links=sum(x.startswith("/") and not x.startswith("//") or x.startswith(BASE+"/") for x in html.links))
+                      row["ok"]=code==200 and any(x.strip() for x in html.h1) and html.canonical==[BASE+path] and not any("noindex" in x.lower() for x in html.robots+[row["x_robots"]]) and schema_valid and row["internal_links"]>0
+                  return row
+              except Exception as e: return {"kind":kind,"path":path,"ok":False,"error":str(e)}
+          inputs=[("missing",p+q) for p in missing for q in ("","?utm_source=qa&utm_medium=e2e")]+[("control",p) for p in controls]+[("sensitive",p) for p in sensitive]+[("commercial",p) for p in commercial]
+          with cf.ThreadPoolExecutor(max_workers=4) as pool: rows=list(pool.map(inspect,inputs))
+          def xmlpaths(text):
+              root=ET.fromstring(text); kind=root.tag.rsplit("}",1)[-1]
+              child="url" if kind=="urlset" else "sitemap"
+              assert kind in ("urlset","sitemapindex")
+              return kind,[x.find("{*}loc").text.strip() for x in root.findall("{*}"+child)]
+          indexes=["/sitemap.xml","/sitemap-index.xml"]
+          refs=[]
+          allowed=xmlpaths(pathlib.Path("public/sitemap-index.xml").read_text())[1]
+          inventory={"ok":False}
+          try:
+              for idx in indexes:
+                  c,_,b=read(idx); assert c==200
+                  k,locs=xmlpaths(b); assert k=="sitemapindex" and set(locs)==set(allowed); refs+=locs
+              urls=[]
+              for url in sorted(set(refs)):
+                  assert url.startswith(BASE+"/") and url in allowed
+                  c,_,b=read(url[len(BASE):]); assert c==200
+                  k,locs=xmlpaths(b); assert k=="urlset"; urls+=locs
+              unique=set(urls)
+              inventory={"unique_pages":len(unique),"index_refs":len(refs),"duplicates":len(urls)-len(unique),"ok":len(unique)==472 and len(refs)==16 and len(urls)==len(unique)}
+              for row in rows:
+                  if row["kind"]=="commercial":
+                      row["in_sitemap"]=BASE+row["path"] in unique
+                      row["ok"]=row["ok"] and row["in_sitemap"]
+          except Exception as e: inventory["error"]=str(e)
+          parsed=HTML(home)
+          social={"instagram":"https://www.instagram.com/otecnicoinformatica","facebook":"https://www.facebook.com/Otecnicodeinformatica"}
+          official={k:{"html_link":v.rstrip("/") in [x.rstrip("/") for x in parsed.links],"schema":any(v.rstrip("/").lower() in x.lower() for x in parsed.schemas)} for k,v in social.items()}
+          result={"identity":identity,"rows":rows,"inventory":inventory,"official_social_literal_check":official,"summary":{k:{"pass":sum(x["ok"] for x in rows if x["kind"]==k),"total":sum(x["kind"]==k for x in rows)} for k in ("missing","control","sensitive","commercial")}}
+          (OUT/"parity.json").write_text(json.dumps(result,indent=2,ensure_ascii=False))
+          print("PARITY",json.dumps({"summary":result["summary"],"inventory":inventory,"social":official},ensure_ascii=False),flush=True)
+          for row in rows: print(json.dumps(row,ensure_ascii=False),flush=True)
+          assert inventory["ok"] and all(x["ok"] for x in rows),"public parity incomplete"
+          PY
+      - name: Existing public smoke and sitemap monitor (no submissions)
+        if: always()
+        shell: bash
+        run: |
+          set -uo pipefail
+          [ -f r10-public/identity.ok ] || { echo "Public identity unconfirmed; skip"; exit 1; }
+          status=0
+          node scripts/smoke-pos-deploy.mjs --base=https://otecnicodeinformatica.com.br | tee r10-public/smoke.txt || status=1
+          node scripts/check-sitemap-status.mjs --base=https://otecnicodeinformatica.com.br | tee r10-public/sitemap.txt || status=1
+          if [ -f reports/sitemap-status.json ]; then cp reports/sitemap-status.json r10-public/; fi
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r10-f5-public-parity
+          path: r10-public/
+          retention-days: 7
+          if-no-files-found: error
