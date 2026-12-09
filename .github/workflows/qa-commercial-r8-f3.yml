@@ -1,4 +1,4 @@
-name: QA comercial R9 F3 (isolado)
+name: QA comercial R11 F3 (isolado)
 
 on:
   push:
@@ -70,6 +70,24 @@ jobs:
           PW_BROWSER: firefox
         run: |
           npx --no-install playwright test --config=playwright.ci.config.ts e2e/commercial-r8-journey.spec.ts --retries=0 --trace=retain-on-failure
+      - name: Contrato #527 chromium
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        env:
+          PW_BROWSER: chromium
+          PW_SHARD_TAG: r11-home-527
+        run: npx --no-install playwright test --config=playwright.ci.config.ts e2e/home-chat-triagem.spec.ts --retries=0 --trace=retain-on-failure
+      - name: Contrato #527 firefox
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        env:
+          PW_BROWSER: firefox
+          PW_SHARD_TAG: r11-home-527
+        run: npx --no-install playwright test --config=playwright.ci.config.ts e2e/home-chat-triagem.spec.ts --retries=0 --trace=retain-on-failure
+      - name: Contrato #527 webkit
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        env:
+          PW_BROWSER: webkit
+          PW_SHARD_TAG: r11-home-527
+        run: npx --no-install playwright test --config=playwright.ci.config.ts e2e/home-chat-triagem.spec.ts --retries=0 --trace=retain-on-failure
       - name: Evidencias
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
