@@ -41,10 +41,7 @@ export const OPENING_HOURS = () =>
   }));
 
 export function buildOrganizationSchema() {
-  const sameAs = [
-    ...siteConfig.sameAs,
-    ...(siteConfig.whatsappConfigured ? [`https://wa.me/${siteConfig.whatsappNumber}`] : []),
-  ];
+  const sameAs = siteConfig.sameAs;
   const openingHours = OPENING_HOURS();
   return {
     "@context": "https://schema.org",
@@ -63,6 +60,7 @@ export function buildOrganizationSchema() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
+      ...(siteConfig.whatsappConfigured ? { url: `https://wa.me/${siteConfig.whatsappNumber}` } : {}),
       availableLanguage: "Portuguese",
       areaServed: siteConfig.serviceArea.map((name) => ({ "@type": "City", name })),
       ...(openingHours.length ? { hoursAvailable: openingHours } : {}),
