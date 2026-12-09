@@ -1,265 +1,116 @@
-name: R12 F5 - controlled compositions and evidence retention (diagnostic only)
+name: R12 F5 - targeted public release verification (diagnostic only)
 on:
   push:
     branches: [diagnostics/oti-r10-f5-controlled-performance]
 permissions:
   contents: read
-concurrency:
-  group: oti-r10-f5-controlled-diagnostic
-  cancel-in-progress: false
 jobs:
-  paired:
+  public-parity:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     env:
-      EVIDENCE_DIR: ${{ github.workspace }}/r12-evidence
-      MAIN: a8e0a4dc9553ec0da58aa6ff5275985b64edcdde
-      OLD_MAIN: 4cdff9bc5ee60423c2f52ae51f770f720c7906f6
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        with:
-          bun-version: 1.4.2
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: "22"
-          cache: npm
-      - name: Isolated builds and rotating measurements
-        shell: bash
-        run: |
-          set -euo pipefail
-          export LC_ALL=C
-          W="$RUNNER_TEMP/r12-builds"
-          OUT="$EVIDENCE_DIR"
-          mkdir -p "$W" "$OUT"
-          { node --version; npm --version; bun --version; google-chrome --version; lscpu; } > "$OUT/environment.txt"
-          printf 'arm\tbase\thead\ttree\tstatus\n' > "$OUT/identity.tsv"
-          printf 'label\tarm\tprofile\troute\tsample\n' > "$OUT/expected-samples.tsv"
-          prepare() {
-            local name="$1" base="$2" sha="$3"
-            git cat-file -e "$sha^{commit}"
-            git cat-file -e "$base^{commit}"
-            git worktree add --detach "$W/$name" "$base"
-            (
-              cd "$W/$name"
-              if ! git -c user.name=Diagnostic -c user.email=diagnostic@example.invalid merge --no-commit --no-ff "$sha" > "$OUT/$name.merge.log" 2>&1; then
-                git diff --name-only --diff-filter=U > "$OUT/$name.conflicts"
-                printf '%s\t%s\t%s\t-\tCONFLICT\n' "$name" "$base" "$sha" >> "$OUT/identity.tsv"
-                exit 3
-              fi
-              tree=$(git write-tree)
-              printf '%s\t%s\t%s\t%s\tREADY\n' "$name" "$base" "$sha" "$tree" >> "$OUT/identity.tsv"
-              git diff --cached "$base" --stat > "$OUT/$name.diffstat"
-              git diff --cached "$base" --name-status > "$OUT/$name.paths"
-              printf '%s\n' "$tree" > "$OUT/$name.tree"
-              sha256sum package-lock.json | cut -d' ' -f1 > "$OUT/$name.lock"
-              python -c 'import json; print(json.dumps(json.load(open("lighthouserc.json"))["ci"]["collect"]["settings"],sort_keys=True))' > "$OUT/$name.desktop.settings"
-              python -c 'import json; print(json.dumps(json.load(open("lighthouserc.mobile.json"))["ci"]["collect"]["settings"],sort_keys=True))' > "$OUT/$name.mobile.settings"
-            )
-          }
-          build() {
-            local name="$1"
-            (
-              cd "$W/$name"
-              cmp "$OUT/main.lock" "$OUT/$name.lock"
-              cmp "$OUT/main.desktop.settings" "$OUT/$name.desktop.settings"
-              cmp "$OUT/main.mobile.settings" "$OUT/$name.mobile.settings"
-              npm ci --no-audit --no-fund
-              VITE_APP_VERSION="$(cat "$OUT/$name.tree")" npm run build
-              npx --no-install lighthouse --version > "$OUT/$name.lighthouse"
-              cmp "$OUT/main.lighthouse" "$OUT/$name.lighthouse"
-              test "$(git write-tree)" = "$(cat "$OUT/$name.tree")"
-              git diff --name-only > "$OUT/$name.unstaged-after-build"
-            ) > "$OUT/$name.build.log" 2>&1
-          }
-          prepare_arm() {
-            local name="$1" base="$2" sha="$3"
-            local rc=0
-            prepare "$name" "$base" "$sha" || rc=$?
-            if [ "$rc" -eq 3 ]; then
-              echo "::notice::$name has merge conflicts; no invented resolution or measurement."
-              return 3
-            elif [ "$rc" -ne 0 ]; then
-              return "$rc"
-            fi
-            build "$name" || return 4
-          }
-          measure() {
-            local name="$1" route="$2" label="$3" sample="$4" profile="$5"
-            local prefix="$OUT/$label-$name-$sample"
-            printf '%s\t%s\t%s\t%s\t%s\n' "$label" "$name" "$profile" "$route" "$sample" >> "$OUT/expected-samples.tsv"
-            (
-              cd "$W/$name"
-              setsid npm run preview -- --port 4173 > "$prefix.server.log" 2>&1 &
-              server=$!
-              cleanup() { kill -- "-$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true; }
-              trap cleanup EXIT
-              ready=0
-              for attempt in $(seq 1 45); do
-                if curl --fail --silent --max-time 2 http://127.0.0.1:4173/ -o /dev/null; then ready=1; break; fi
-                kill -0 "$server" 2>/dev/null || break
-                sleep 2
-              done
-              test "$ready" = 1
-              curl --fail --silent --show-error -D "$prefix.ssr.headers" "http://localhost:4173$route" -o "$prefix.ssr.html"
-              local args=()
-              if [ "$profile" = desktop ]; then
-                args=(--preset=desktop)
-              else
-                args=(--form-factor=mobile --screenEmulation.mobile=true --screenEmulation.width=412 --screenEmulation.height=915 --screenEmulation.deviceScaleFactor=1.75 --throttling-method=simulate --throttling.rttMs=150 --throttling.throughputKbps=1638.4 --throttling.cpuSlowdownMultiplier=4)
-              fi
-              npx --no-install lighthouse "http://localhost:4173$route" \
-                --save-assets --output=json --output-path="$prefix.report.json" \
-                --chrome-flags="--no-sandbox --disable-dev-shm-usage --headless=new" "${args[@]}"
-              test -s "$prefix.report.json"
-              test -s "$prefix.report-0.devtoolslog.json"
-              test -s "$prefix.report-0.trace.json"
-              python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["configSettings"]["formFactor"]==sys.argv[2]; assert d["finalUrl"]==sys.argv[3]; assert not d.get("runtimeError")' "$prefix.report.json" "$profile" "http://localhost:4173$route"
-            ) > "$prefix.measure.log" 2>&1
-          }
-          pair() {
-            local a="$1" b="$2" route="$3" label="$4" profile="$5"
-            for i in 1 2 3; do
-              if [ "$i" = 2 ]; then
-                measure "$b" "$route" "$label" "$i" "$profile"
-                measure "$a" "$route" "$label" "$i" "$profile"
-              else
-                measure "$a" "$route" "$label" "$i" "$profile"
-                measure "$b" "$route" "$label" "$i" "$profile"
-              fi
-            done
-          }
-          prepare main "$MAIN" "$MAIN"
-          build main
-          arms=(main)
-          for spec in "seo f6ce412913627ef55a85d6177b6b819e7ae186f2" "printer 9880fef6a3f3f91a1c1da2d4c561193c0179e2d0" "commercial afc4ae4f7ba9a89789f480ff448b3cbfd2421738"; do
-            read -r name sha <<< "$spec"
-            rc=0; prepare_arm "$name" "$MAIN" "$sha" || rc=$?
-            if [ "$rc" -eq 0 ]; then arms+=("$name"); elif [ "$rc" -ne 3 ]; then exit "$rc"; fi
-          done
-          # Rotate order on the same runner. Keep all three samples.
-          n=${#arms[@]}
-          for i in 1 2 3; do
-            for ((j=0;j<n;j++)); do
-              measure "${arms[$(((j+i-1)%n))]}" / desktop-home "$i" desktop
-            done
-          done
-          rc=0; prepare_arm backup "$MAIN" dd18dfee01c654109339d2d357a93f50c19ec21c || rc=$?
-          if [ "$rc" -eq 0 ]; then pair main backup /servicos/backup-para-empresas backup mobile; elif [ "$rc" -ne 3 ]; then exit "$rc"; fi
-          rc=0; prepare_arm authority "$MAIN" b96498ef2f9bfa98309589fe61ca524e8d208c39 || rc=$?
-          if [ "$rc" -eq 0 ]; then
-            pair main authority /bairros/agua-verde cls-current desktop
-          elif [ "$rc" -eq 3 ]; then
-            # Historical failure reproduction is separate, never substitute for current composition.
-            prepare_arm oldmain "$OLD_MAIN" "$OLD_MAIN"
-            prepare_arm authority-old "$OLD_MAIN" b96498ef2f9bfa98309589fe61ca524e8d208c39
-            pair oldmain authority-old /bairros/agua-verde cls-historical desktop
-          else
-            exit "$rc"
-          fi
-      - name: Verify inventory and hash evidence
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$EVIDENCE_DIR"
-          python - <<'PY'
-          import csv,json,collections,pathlib
-          root=pathlib.Path(".")
-          rows=list(csv.DictReader(open("expected-samples.tsv"),delimiter="\t"))
-          groups=collections.Counter((r["label"],r["arm"]) for r in rows)
-          missing=[]
-          for r in rows:
-              prefix=f'{r["label"]}-{r["arm"]}-{r["sample"]}'
-              for suffix in (".report.json",".report-0.devtoolslog.json",".report-0.trace.json",".ssr.html",".ssr.headers"):
-                  p=root/(prefix+suffix)
-                  if not p.is_file() or p.stat().st_size==0: missing.append(str(p))
-          result={"samples":len(rows),"groups":{" / ".join(k):v for k,v in groups.items()},"missing":missing}
-          print(json.dumps(result)); root.joinpath("inventory.json").write_text(json.dumps(result,indent=2))
-          assert rows and all(v==3 for v in groups.values()) and not missing
-          PY
-          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-      - name: Upload reports traces identities and SSR
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: r12-f5-controlled-evidence
-          path: ${{ env.EVIDENCE_DIR }}
-          retention-days: 7
-          if-no-files-found: error
-  public-version:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+      EVIDENCE_DIR: ${{ github.workspace }}/r12-public-parity
+      BASE: https://otecnicodeinformatica.com.br
+      EXPECTED: a8e0a4dc9553ec0da58aa6ff5275985b64edcdde
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: a8e0a4dc9553ec0da58aa6ff5275985b64edcdde
           persist-credentials: false
-      - name: Check public release identity before further checks
+      - name: Confirm published identity before checking changed pages
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p r12-public
-          BASE=https://otecnicodeinformatica.com.br
-          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
-            -D r12-public/manifest.headers "$BASE/build-version.json?t=$(date +%s)" -o r12-public/build-version.json
+          mkdir -p "$EVIDENCE_DIR"
+          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' "$BASE/build-version.json?t=$(date +%s)" -o "$EVIDENCE_DIR/build-version.json"
           python - <<'PY'
-          import json
-          from pathlib import Path
-          m=json.loads(Path("r12-public/build-version.json").read_text())
+          import json,os,pathlib
+          root=pathlib.Path(os.environ["EVIDENCE_DIR"])
+          m=json.loads((root/"build-version.json").read_text()); v=m.get("version","")
+          assert len(v)>=7 and os.environ["EXPECTED"].startswith(v) and m.get("buildTime"), m
           print(m)
-          version=m.get("version")
-          expected=version in ("a8e0a4d","a8e0a4dc","a8e0a4dc9553ec0da58aa6ff5275985b64edcdde") and bool(m.get("buildTime"))
-          Path("r12-public/expected-sha").write_text("yes" if expected else "no")
           PY
-          if [ "$(cat r12-public/expected-sha)" != yes ]; then
-            echo "::notice::Expected release not confirmed; do not repeat old SHA diagnostics or submit URLs."
-            exit 0
-          fi
-          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' "$BASE/" -o r12-public/home.html
-          python - <<'PY'
-          from html.parser import HTMLParser
-          import json
-          from pathlib import Path
-          class Parser(HTMLParser):
-              def __init__(self):
-                  super().__init__(); self.hrefs=set(); self.ld=[]; self.current=None
-              def handle_starttag(self, tag, attrs):
-                  a=dict(attrs)
-                  if tag=="a": self.hrefs.add(a.get("href"))
-                  if tag=="script" and a.get("type")=="application/ld+json": self.current=""
-              def handle_data(self, data):
-                  if self.current is not None: self.current+=data
-              def handle_endtag(self, tag):
-                  if tag=="script" and self.current is not None:
-                      self.ld.append(json.loads(self.current)); self.current=None
-          def walk(x):
-              if isinstance(x,dict):
-                  yield x
-                  for v in x.values(): yield from walk(v)
-              elif isinstance(x,list):
-                  for v in x: yield from walk(v)
-          html=Path("r12-public/home.html").read_text()
-          p=Parser(); p.feed(html)
-          expected={"https://www.instagram.com/otecnicoinformatica","https://www.facebook.com/OtecnicoDaInformatica/"}
-          same=set()
-          for obj in walk(p.ld):
-              vals=obj.get("sameAs",[])
-              same.update([vals] if isinstance(vals,str) else vals if isinstance(vals,list) else [])
-          result={"official_href":expected.issubset(p.hrefs),"official_sameAs":expected.issubset(same),"version_marker": "a8e0a4dc" in html or "a8e0a4d" in html}
-          print(json.dumps(result)); Path("r12-public/social.json").write_text(json.dumps(result))
-          assert all(result.values()), "Social or version marker unconfirmed"
-          PY
-          node scripts/smoke-pos-deploy.mjs --base="$BASE" | tee r12-public/smoke.txt
-          node scripts/check-sitemap-status.mjs --base="$BASE" | tee r12-public/sitemap.txt
-          cp reports/sitemap-status.json r12-public/
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          name: r12-f5-public-version
-          path: r12-public/
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Read-only public checks (no recrawl or lead submission)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import {chromium} from '@playwright/test';
+          import fs from 'node:fs';
+          const base=process.env.BASE, out=process.env.EVIDENCE_DIR, expected=process.env.EXPECTED;
+          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+          const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},serviceWorkers:'block'});
+          const results={missing:[],controls:[],security:[],pages:[],social:null,identity:null};
+          const missing=['/servicos/formatacao/bairro-que-nao-existe-xyz','/servicos/formatacao/centro-inexistente-xyz','/marcas/marca-inexistente-xyz','/marcas/dell-inexistente','/problemas/problema-inexistente-xyz','/problemas/tela-azul-inexistente-xyz','/procedimentos/procedimento-inexistente-xyz','/procedimentos/reballing-inexistente-xyz','/blog/post-que-nao-existe-2026'];
+          const controls=['/marcas/dell','/problemas/upgrade-deu-problema','/procedimentos/reballing-bga-curitiba','/blog/quando-trocar-hd-por-ssd','/servicos/formatacao-computador/curitiba','/servicos/formatacao-computador/cic'];
+          const changed={
+            '/problemas/computador-desliga-sozinho':['O que faz um computador desligar sozinho sem aviso?'],
+            '/problemas/wifi-instavel':['O que faz o Wi-Fi cair sozinho várias vezes por dia?'],
+            '/problemas/impressora-nao-imprime':['O que verificar quando a impressora não quer imprimir?','Como descobrir se a impressora offline perdeu a conexão?','Por que a impressora imprime uma página de teste mas não o documento?','Onde pedir ajuda para uma impressora que não imprime em casa ou no escritório?']
+          };
+          const old=['/','/tecnico-informatica-curitiba','/atendimento-domicilio','/bairros/agua-verde'];
+          const excluded=['/conserto-impressora-curitiba','/servicos/conserto-pc/sao-jose-dos-pinhais','/empresa-de-ti-curitiba'];
+          const safeName=p=>p.replace(/[^a-z0-9-]/gi,'_')||'home';
+          try {
+            for(const p of missing) for(const q of ['','?utm_source=qa&utm_medium=e2e']){
+              const r=await ctx.request.get(base+p+q,{maxRedirects:0,timeout:30000}), html=await r.text();
+              results.missing.push({path:p+q,status:r.status(),recovery:html.includes('Página não encontrada'),robots:/noindex,\s*nofollow/i.test(html),noCanonical:!/<link\b[^>]*rel=["']canonical["']/i.test(html),noSchema:!/<script\b[^>]*type=["']application\/ld\+json["']/i.test(html)});
+            }
+            for(const p of controls){const r=await ctx.request.get(base+p,{maxRedirects:0,timeout:30000});results.controls.push({path:p,status:r.status()});}
+            for(const p of ['/wp-admin','/wp-login.php','/.env']){const r=await ctx.request.get(base+p,{maxRedirects:0,timeout:30000});results.security.push({path:p,status:r.status()});}
+            // Read only the versioned sitemap shards; do not submit or request indexing.
+            const sitemap=new Set();
+            for(const n of ['main','servicos','regioes','bairros','problemas','equipamentos','solucoes','editorial']){
+              const r=await ctx.request.get(base+'/sitemap-'+n+'.xml',{timeout:30000});
+              if(r.status()!==200) throw Error('sitemap shard '+n+' '+r.status());
+              for(const m of (await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g)) sitemap.add(m[1].trim());
+            }
+            for(const p of [...Object.keys(changed),...old,...excluded]){
+              for(const width of [390,768,1440]){
+                const page=await ctx.newPage(); await page.setViewportSize({width,height:900});
+                try{
+                  const r=await page.goto(base+p,{waitUntil:'domcontentloaded',timeout:30000});
+                  const data=await page.evaluate((questions)=>{
+                    const visible=e=>{if(!e)return false;const b=e.getBoundingClientRect(),s=getComputedStyle(e);return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&!e.closest('[hidden]')};
+                    const schema=[];let schemaValid=true;
+                    for(const e of document.querySelectorAll('script[type="application/ld+json"]'))try{schema.push(JSON.parse(e.textContent))}catch{schemaValid=false}
+                    const nodes=[];const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){nodes.push(o);Object.values(o).forEach(walk)}};walk(schema);
+                    const faqs=nodes.filter(n=>n['@type']==='FAQPage'||(Array.isArray(n['@type'])&&n['@type'].includes('FAQPage')));
+                    const pairs=faqs.flatMap(n=>n.mainEntity||[]);
+                    const text=document.querySelector('main')?.textContent||'';
+                    const answers=questions.map(q=>({question:q,body:text.includes(q),schema:pairs.filter(x=>x.name===q).length,answer:pairs.find(x=>x.name===q)?.acceptedAnswer?.text?.length||0}));
+                    const same=nodes.flatMap(n=>Array.isArray(n.sameAs)?n.sameAs:typeof n.sameAs==='string'?[n.sameAs]:[]);
+                    const hrefs=[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));
+                    return {h1:[...document.querySelectorAll('h1')].filter(visible).map(e=>e.textContent),main:[...document.querySelectorAll('main')].some(visible),mainChars:text.trim().length,canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content||'',schemaValid,schemaCount:nodes.length,faqCount:faqs.length,answers,links:hrefs.filter(h=>h?.startsWith('/')&&!h.startsWith('//')).length,same,hrefs};
+                  },changed[p]||[]);
+                  const status=r?.status(),xrobots=r?.headers()['x-robots-tag']||'';
+                  const row={path:p,width,status,final:page.url(),h1:data.h1,main:data.main,mainChars:data.mainChars,canonical:data.canonical,robots:data.robots,xrobots,schemaValid:data.schemaValid,schemaCount:data.schemaCount,faqCount:data.faqCount,answers:data.answers,internalLinks:data.links,sitemap:sitemap.has(base+p)};
+                  row.eligible=status===200&&page.url()===base+p&&row.h1.length>0&&row.main&&row.mainChars>0&&row.canonical===base+p&&!/noindex|nofollow/i.test(row.robots+' '+xrobots)&&row.schemaValid&&row.schemaCount>0&&row.internalLinks>0&&row.sitemap&&row.answers.every(x=>x.body&&x.schema===1&&x.answer>=80);
+                  results.pages.push(row);
+                  if(p==='/'&&width===390){const official=['https://www.instagram.com/otecnicoinformatica','https://www.facebook.com/OtecnicoDaInformatica/'];results.social={href:official.every(x=>data.hrefs.includes(x)),sameAs:official.every(x=>data.same.includes(x))};const html=await page.content();results.identity=html.includes(expected.slice(0,7));}
+                  await page.screenshot({path:out+'/'+safeName(p)+'-'+width+'.png',fullPage:false});
+                }finally{await page.close()}
+              }
+            }
+            const recovery=await ctx.newPage(); await recovery.goto(base+'/marcas/marca-inexistente-xyz');results.recovery={h1:await recovery.getByRole('heading',{level:1,name:'Página não encontrada'}).isVisible(),link:await recovery.locator('a[href="/"]').first().isVisible()};await recovery.close();
+          } finally {
+            fs.writeFileSync(out+'/public-parity.json',JSON.stringify(results,null,2)); console.log(JSON.stringify({missing:results.missing,controls:results.controls,security:results.security,social:results.social,identity:results.identity,recovery:results.recovery,pages:results.pages.map(p=>({path:p.path,width:p.width,eligible:p.eligible,answers:p.answers}))}));
+            await browser.close();
+          }
+          const changedOK=Object.keys(changed).every(p=>results.pages.filter(r=>r.path===p&&r.eligible).length===3);
+          const ok=results.missing.length===18&&results.missing.every(r=>r.status===404&&r.recovery&&r.robots&&r.noCanonical&&r.noSchema)&&results.controls.length===6&&results.controls.every(r=>r.status===200)&&results.security.length===3&&results.security.every(r=>r.status===403)&&results.social?.href&&results.social?.sameAs&&results.identity&&results.recovery?.h1&&results.recovery?.link&&changedOK;
+          if(!ok)process.exitCode=1;
+          JS
+      - name: Preserve public evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r12-f5-public-parity
+          path: ${{ env.EVIDENCE_DIR }}
           retention-days: 7
           if-no-files-found: error
