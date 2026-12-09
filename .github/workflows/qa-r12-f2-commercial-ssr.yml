@@ -1,0 +1,107 @@
+name: QA R12 F2 - malha comercial SSR isolada
+on:
+  push:
+    branches: ["qa/oti-local-r12-f2-commercial-ssr"]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
+      VITE_SITE_INDEXING_ENABLED: "true"
+      VITE_WHATSAPP_NUMBER: "5541997452053"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a73e3da57b57133475d28f06028d5e53a01b640e
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - run: npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+      - run: echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - name: Build candidato
+        run: |
+          test "$(git rev-parse HEAD)" = "a73e3da57b57133475d28f06028d5e53a01b640e"
+          npm run build
+      - name: Malha 69 e hub - publico e candidato
+        run: |
+          set -euo pipefail
+          mkdir -p r12-evidence
+          bash scripts/start-ci-preview.sh
+          export CHROME_PATH="$(command -v google-chrome)"
+          node --input-type=module <<'JS'
+          import {chromium} from '@playwright/test';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const policy=JSON.parse(readFileSync('src/lib/localIndexPolicy.json','utf8'));
+          const paths=policy.entities.filter(x=>x.family==='SERVICO_CIDADE'&&x.indexability==='index').map(x=>x.path);
+          if(paths.length!==69||new Set(paths).size!==69)throw Error('inventory mismatch '+paths.length);
+          const hub='/empresa-de-ti-curitiba';
+          const publicBase='https://otecnicodeinformatica.com.br', local='http://127.0.0.1:8080';
+          const batch=['/','/tecnico-informatica-curitiba','/atendimento-domicilio','/bairros/agua-verde'];
+          const headers={'cache-control':'no-cache'};
+          const fetchDoc=async path=>{const res=await fetch(publicBase+path,{redirect:'manual',headers,signal:AbortSignal.timeout(20000)});return {status:res.status,body:await res.text()}};
+          let identity={};
+          try{
+            const v=await fetchDoc('/build-version.json?t='+Date.now()),index=await fetchDoc('/sitemap.xml'),robots=await fetchDoc('/robots.txt');
+            const locs=s=>[...s.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m=>m[1].trim());
+            const shards=await Promise.all(locs(index.body).filter(u=>u.startsWith(publicBase+'/')).map(async u=>{const d=await fetchDoc(new URL(u).pathname);return {status:d.status,url:u,locs:locs(d.body)}}));
+            identity={manifestStatus:v.status,manifest:JSON.parse(v.body),indexStatus:index.status,robotsStatus:robots.status,robots:robots.body,shards:shards.map(x=>({url:x.url,status:x.status,count:x.locs.length})),locs:shards.flatMap(x=>x.locs)};
+          }catch(e){identity={error:String(e)}}
+          const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
+          const collect=x=>Array.isArray(x)?x.flatMap(collect):x&&typeof x==='object'?[x,...collect(x['@graph'])]:[];
+          const rows=[];
+          async function inspect(base,path,width){
+            const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce',viewport:{width,height:900},extraHTTPHeaders:headers});
+            const page=await context.newPage();
+            try{
+              const res=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:20000});
+              const html=await res.text();
+              const nodes=await page.locator('main h1').evaluateAll(es=>es.map(e=>({text:e.textContent?.trim(),hidden:!!e.closest('[hidden],[aria-hidden="true"]'),rect:{w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}})));
+              const main=await page.locator('main:visible').allInnerTexts();
+              const schemas=await page.locator('script[type="application/ld+json"]').allTextContents();
+              const parsed=schemas.flatMap(s=>collect(JSON.parse(s)));
+              const faq=parsed.filter(x=>x['@type']==='FAQPage');
+              const q=faq.flatMap(x=>x.mainEntity??[]).map(x=>x.name);
+              const canon=await page.locator('link[rel="canonical"]').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+              const robots=await page.locator('meta[name="robots"],meta[name="googlebot"]').evaluateAll(es=>es.map(e=>e.getAttribute('content')));
+              const row={base,path,width,status:res.status(),direct:!res.request().redirectedFrom(),nodes,h1Visible:await page.locator('main h1:visible').count(),mainLength:main.join(' ').trim().length,canonical:canon,robots,xRobots:res.headers()['x-robots-tag'],schema:parsed.length,faqCount:faq.length,faqUnique:new Set(q).size===q.length,questionsVisible:q.every(x=>main.join(' ').includes(x)),links:await page.locator('main a:visible').count(),marker:html.match(/__APP_VERSION__\s*=\s*["']([^"']+)["']/)?.[1]??null,sitemapOccurrences:identity.locs?.filter(x=>x===publicBase+path).length};
+              rows.push(row);
+            }catch(e){rows.push({base,path,width,error:String(e)})}finally{await context.close()}
+          }
+          try{
+            const queue=[...paths,hub].map(path=>[publicBase,path,390]);
+            for(const width of [390,768,1440])for(const path of [...paths,hub])queue.push([local,path,width]);
+            for(const width of [390,768,1440])for(const path of batch)queue.push([publicBase,path,width]);
+            for(let i=0;i<queue.length;i+=4)await Promise.all(queue.slice(i,i+4).map(x=>inspect(...x)));
+            const controls=[];
+            for(const path of ['/servicos/servico-inexistente-xyz/curitiba','/servicos/conserto-pc/cidade-inexistente-xyz','/servicos/servico-inexistente-xyz/cidade-inexistente-xyz']){
+              for(const suffix of ['', '?utm_source=qa']){const res=await fetch(local+path+suffix,{redirect:'manual'});const html=await res.text();controls.push({path:path+suffix,status:res.status,robots:/noindex/i.test(html),recovery:html.includes('Página não encontrada')});}
+            }
+            const hydration=[];
+            for(const path of [hub,'/servicos/conserto-pc/sao-jose-dos-pinhais']){
+              const c=await browser.newContext({viewport:{width:390,height:900}}),p=await c.newPage(),errors=[];
+              p.on('pageerror',e=>errors.push(String(e)));
+              p.on('console',m=>{if(m.type()==='error'&&/hydration|hydrating|React error/i.test(m.text()))errors.push(m.text())});
+              await p.goto(local+path,{waitUntil:'load'});await p.waitForTimeout(1500);
+              hydration.push({path,h1:await p.locator('main h1:visible').count(),errors});
+              await c.close();
+            }
+            const good=x=>!x.error&&x.status===200&&x.direct&&x.h1Visible===1&&x.nodes?.some(n=>!n.hidden&&n.rect.w>0&&n.rect.h>0)&&x.mainLength>100&&x.canonical?.length===1&&x.canonical[0]===publicBase+x.path&&!/noindex/i.test([...(x.robots??[]),x.xRobots??''].join(' '))&&x.schema>0&&x.faqCount<=1&&x.faqUnique&&x.questionsVisible&&x.links>0;
+            const failures=rows.filter(x=>!good(x));
+            const summary={identity:{...identity,locs:undefined,totalLocs:identity.locs?.length},publicFailures:failures.filter(x=>x.base===publicBase),candidateFailures:failures.filter(x=>x.base===local),candidatePass:rows.filter(x=>x.base===local&&good(x)).length,batch:rows.filter(x=>x.base===publicBase&&batch.includes(x.path)),controls,hydration};
+            writeFileSync('r12-evidence/results.json',JSON.stringify({identity,rows,controls,hydration,summary},null,2));console.log(JSON.stringify(summary,null,2));
+            if(summary.candidatePass!==210||controls.some(x=>x.status!==404||!x.robots||!x.recovery)||hydration.some(x=>x.h1!==1||x.errors.length))throw Error('SSR candidate gate failed');
+          }finally{await browser.close()}
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: oti-r12-f2-commercial-ssr
+          path: r12-evidence/
+          retention-days: 7
+          if-no-files-found: error
