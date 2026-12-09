@@ -174,26 +174,13 @@ export async function requestPreciseLocation(authorized = false): Promise<GeoCon
 
 // Localidade de atendimento escrita pelo visitante. Não usa IP, GPS,
 // busca externa ou inferência do modelo. Cobertura limitada ao catálogo local.
-import { CURITIBA_BAIRROS_NOMES, CIDADES_RMC_NOMES } from "./bairrosSelect";
+import { FUNCTIONAL_CURITIBA_OPTIONS as CURITIBA_BAIRROS_NOMES, RMC_MUNICIPALITY_IDS, RMC_MUNICIPALITY_NAMES } from "./territorialCatalog";
 import type { EntryLocality, EntryPrivateAddress } from "./funnel/entryContract";
 import type { ServiceRoute } from "./funnel/triageConfig";
 import { normalizeEntryText } from "./funnel/entryPrivacy";
 
-const municipalityIds: Record<string, string> = {
-  Curitiba: "4106902",
-  "Almirante Tamandaré": "4100400",
-  "Araucária": "4101804",
-  "Campina Grande do Sul": "4104006",
-  "Campo Largo": "4104204",
-  "Campo Magro": "4104253",
-  Colombo: "4105805",
-  "Fazenda Rio Grande": "4107652",
-  Pinhais: "4119152",
-  Piraquara: "4119509",
-  "Quatro Barras": "4120804",
-  "São José dos Pinhais": "4125506",
-};
-const cities = ["Curitiba", ...CIDADES_RMC_NOMES];
+const municipalityIds = RMC_MUNICIPALITY_IDS;
+const cities = RMC_MUNICIPALITY_NAMES;
 const UFS = "ac al ap am ba ce df es go ma mt ms mg pa pb pr pe pi rj rn rs ro rr sc sp se to".split(" ");
 const localityNormalize = (value: string) => normalizeEntryText(value)
   .replace(/\b(?:em|no|na)\s+/g, " ")
