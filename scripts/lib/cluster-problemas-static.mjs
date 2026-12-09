@@ -417,8 +417,7 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
       ],
       image: {
         src: "/casos-reais/windows-erro-0xc0000428.jpg",
-        alt:
-          "Tela de Recuperação do Windows informando falha de assinatura digital e código 0xc0000428",
+        alt: "Tela de Recuperação do Windows informando falha de assinatura digital e código 0xc0000428",
         width: 1152,
         height: 1536,
         caption:
