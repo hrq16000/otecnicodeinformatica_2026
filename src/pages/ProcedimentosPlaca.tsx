@@ -234,7 +234,7 @@ const ProcedimentosPlaca = () => {
                   { label: "Diagnóstico Técnico", to: "/diagnostico-tecnico" },
                   { label: "Coleta e Entrega", to: "/coleta-e-entrega" },
                   { label: "Quando Não Compensa", to: "/quando-nao-compensa" },
-                  { label: "Problemas Reais e Casos", to: "/problemas-reais-e-casos" },
+                  { label: "Cenários educativos de diagnóstico", to: "/problemas-reais-e-casos" },
                 ].map((link) => (
                   <Link
                     key={link.to}

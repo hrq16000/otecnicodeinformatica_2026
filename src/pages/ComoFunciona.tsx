@@ -471,10 +471,10 @@ const ComoFunciona = () => {
           <div className="container mx-auto">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">
-                Cenários Reais: Do Simples ao Complexo
+                Cenários ilustrativos: do simples ao complexo
               </h2>
               <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Nem todo problema é o que parece. Veja como diferentes níveis de complexidade afetam o diagnóstico, o tempo e o custo.
+                Nem todo problema é o que parece. Estes exemplos são hipóteses, não resultados de atendimentos. Veja como diferentes níveis de complexidade afetam o diagnóstico, o tempo e o custo.
               </p>
               <div className="space-y-4">
                 {[
@@ -482,7 +482,7 @@ const ComoFunciona = () => {
                     nivel: "Simples",
                     cor: "text-accent",
                     bgCor: "bg-accent/10",
-                    exemplo: "Computador lento → SSD cheio + muitos programas na inicialização",
+                    exemplo: "Computador lento → investigar espaço em disco e programas na inicialização",
                     tempo: "Conforme avaliação",
                     solucao: "Limpeza de disco, otimização de inicialização, upgrade de SSD se necessário",
                     custo: "Conforme modalidade e horário",
@@ -491,7 +491,7 @@ const ComoFunciona = () => {
                     nivel: "Médio",
                     cor: "text-yellow-800 dark:text-yellow-300",
                     bgCor: "bg-yellow-500/10",
-                    exemplo: "Notebook não liga → Fonte defeituosa + bateria viciada",
+                    exemplo: "Notebook não liga → investigar carregador, bateria e alimentação",
                     tempo: "Após avaliação ou coleta para bancada",
                     solucao: "Diagnóstico detalhado, troca de fonte/carregador, avaliação de bateria",
                     custo: "Valor aprovado antes da execução",
@@ -500,9 +500,9 @@ const ComoFunciona = () => {
                     nivel: "Complexo",
                     cor: "text-destructive",
                     bgCor: "bg-destructive/5",
-                    exemplo: "PC com artefatos visuais → GPU com desgaste por superaquecimento crônico",
+                    exemplo: "PC com artefatos visuais → investigar cabo, driver, temperatura e GPU",
                     tempo: "Conforme peça e complexidade",
-                    solucao: "Diagnóstico de placa, teste de GPU, possível reballing ou substituição",
+                    solucao: "Diagnóstico de GPU e demais componentes; reparo ou substituição somente após confirmação",
                     custo: "Proposta após diagnóstico",
                   },
                 ].map((c, i) => (
@@ -520,7 +520,7 @@ const ComoFunciona = () => {
                 ))}
               </div>
               <p className="text-center text-sm text-muted-foreground mt-6">
-                <Link to="/problemas-reais-e-casos" className="text-accent hover:underline font-medium">Ver mais casos reais detalhados →</Link>
+                <Link to="/problemas-reais-e-casos" className="text-accent hover:underline font-medium">Ver cenários educativos e critérios de diagnóstico →</Link>
               </p>
             </div>
           </div>
