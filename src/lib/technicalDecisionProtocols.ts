@@ -1,5 +1,5 @@
 // Protocolos editoriais condicionais, não registros de atendimentos nem inventário de bancada.
-import type { LinkAutoridade } from "@/lib/autoridadeTecnica";
+import type { FonteOficial, LinkAutoridade } from "@/lib/autoridadeTecnica";
 
 export interface TechnicalDecisionProtocol {
   id: string;
@@ -18,6 +18,7 @@ export interface TechnicalDecisionProtocol {
   authorization: string;
   evidence: string;
   links: LinkAutoridade[];
+  sources?: FonteOficial[];
 }
 
 export const TECHNICAL_DECISION_PROTOCOLS: TechnicalDecisionProtocol[] = [
@@ -152,6 +153,156 @@ export const TECHNICAL_DECISION_PROTOCOLS: TechnicalDecisionProtocol[] = [
       },
       { label: "Recuperação de dados", to: "/servicos/recuperacao-de-dados" },
       { label: "Backup e proteção de dados", to: "/solucoes/backup" },
+    ],
+  },
+  {
+    id: "eletronica-especializada",
+    clusterId: "hardware-desempenho",
+    title: "MacBook, iPhone, GPU, TV e console: localizar a falha antes do reparo",
+    symptoms:
+      "Ausência de carga, reinício, tela apagada, artefatos de vídeo, perda de sinal HDMI e desligamento sob uso são sintomas distintos. Registre o modelo, o estado dos indicadores, a última alteração e se há sinal de vida ou dano externo.",
+    hypotheses:
+      "No MacBook e iPhone, fonte, cabo, porta, bateria, tela e circuito de alimentação podem produzir sinais semelhantes. Em GPU, driver, monitor, cabo, temperatura, alimentação e memória de vídeo podem causar instabilidade. Em TV e console, entrada selecionada, cadeia HDMI, software, refrigeração e circuitos internos precisam ser diferenciados.",
+    investigation: [
+      "Sem sinais de dano ou líquido, compare tomada, cabo e carregador compatíveis e íntegros, conforme o manual do modelo. Registre se a carga aparece, se há alerta de líquido ou se apenas a tela permanece apagada; não conclua falha da placa lógica pela ausência de carga.",
+      "Para GPU, TV ou console, confira a entrada selecionada e compare cabo e tela compatíveis em conexão direta. Observe se a distorção ocorre no menu do equipamento, na partida ou apenas em determinado aplicativo; a comparação reduz hipóteses, mas não comprova falha de chip ou memória.",
+      "Se o sistema estiver estável e sem sinais de risco, registre versão do software ou driver, momento da falha e comportamento em uso habitual. Não provoque repetidamente desligamentos, não execute testes de estresse e não altere firmware para tentar reproduzir uma falha física.",
+    ],
+    stop: "Interrompa o uso diante de líquido, bateria deformada, cheiro de queimado, fumaça, estalos ou aquecimento anormal. Não carregue portas molhadas, não aplique calor, não use arroz, não abra fontes, televisores ou baterias e não tente soldagem ou reflow doméstico.",
+    decision:
+      "Somente indique a substituição de acessório quando o teste comparativo sustentar essa hipótese. Avaliação de placa exige distinguir circuito, conector, componente e condições de operação; não autorize reballing ou troca de chip apenas por ausência de vídeo. Compare viabilidade, disponibilidade de peças, dados e custo da alternativa.",
+    modality:
+      "A orientação remota pode esclarecer sinais externos e configurações quando o aparelho funciona com segurança. A inspeção física ou análise eletrônica requer profissional com meios adequados ao modelo. Confirme previamente se o caso pode ser atendido diretamente ou deve ser encaminhado; esta orientação não declara laboratório próprio ou autorização de fabricante.",
+    acceptance:
+      "Combine o teste correspondente à falha original: carga estável, imagem em fonte conhecida, comunicação ou funcionamento em condição comparável. Registre sintomas não reproduzidos e limitações; ligar uma vez não demonstra que uma falha intermitente foi eliminada.",
+    privacy:
+      "Não entregue senha de conta, código de autenticação ou chave de recuperação por mensagem. Combine com o responsável o acesso mínimo necessário, a preservação de arquivos e a autorização antes de restauração, apagamento ou troca que possa afetar dados.",
+    budget:
+      "Defina avaliação, eventual encaminhamento, componentes e mão de obra separadamente. A viabilidade do reparo eletrônico depende do modelo, condição, disponibilidade de peças e diagnóstico; não presuma preço, prazo ou recuperação integral.",
+    preparation: [
+      "Informe modelo exato, sintomas, indicadores, histórico de queda ou líquido e se o equipamento ainda responde, sem enviar senhas ou identificadores privados.",
+      "Informe quais acessórios compatíveis foram comparados, em que entrada ou tela a falha aparece e se ela ocorre antes ou depois da inicialização.",
+      "Informe a prioridade dos dados, a existência de backup e se o equipamento pode ficar indisponível para uma avaliação física autorizada.",
+    ],
+    authorization:
+      "Autorize primeiro a avaliação e só depois a intervenção proposta. Exija que a hipótese seja distinguida de uma falha confirmada e que sejam definidos risco aos dados, alternativa de substituição, procedimento de aceite e eventual encaminhamento especializado.",
+    evidence:
+      "Peça o registro das condições de teste, acessórios comparados e resultado antes e depois, com as limitações explícitas. Fotografias e resultados de atendimentos somente podem ser publicados com evidência e autorização.",
+    links: [
+      {
+        label: "Sintoma: computador não dá imagem",
+        to: "/problemas/computador-nao-da-imagem",
+      },
+      {
+        label: "Decisão: trocar componente ou reparar",
+        to: "/decisoes/trocar-componente-ou-reparar",
+      },
+      {
+        label: "Manutenção de computador, quando aplicável",
+        to: "/servicos/manutencao-de-computador",
+      },
+    ],
+    sources: [
+      {
+        titulo: "Apple — adaptador USB-C do Mac não carrega",
+        url: "https://support.apple.com/pt-br/102464",
+        nota: "Verificação de alimentação e acessórios compatíveis.",
+      },
+      {
+        titulo: "Apple — alerta de líquido no MacBook",
+        url: "https://support.apple.com/pt-br/120854",
+        nota: "Limites de segurança para portas molhadas.",
+      },
+      {
+        titulo: "Apple — alerta de líquido no iPhone",
+        url: "https://support.apple.com/pt-br/102643",
+        nota: "Interrupção da carga e cuidados com o conector.",
+      },
+      {
+        titulo: "Apple — iPhone não carrega",
+        url: "https://support.apple.com/pt-br/108805",
+        nota: "Investigação de alimentação e carregamento.",
+      },
+      {
+        titulo: "AMD — investigação de falhas de inicialização",
+        url: "https://www.amd.com/en/resources/support-articles/faqs/PIBRMATS1.html",
+        nota: "Diferencia monitor, cabo e placa de vídeo.",
+      },
+      {
+        titulo: "AMD — investigação de instabilidade",
+        url: "https://www.amd.com/en/resources/support-articles/faqs/TS-TIPS.html",
+        nota: "Hipóteses de software, alimentação e componentes.",
+      },
+      {
+        titulo: "PlayStation — problemas de imagem e som no PS5",
+        url: "https://www.playstation.com/pt-br/support/hardware/ps5-picture-sound-issues/",
+        nota: "Verificação de conexão e saída HDMI.",
+      },
+      {
+        titulo: "Samsung — TV com tela preta e som",
+        url: "https://www.samsung.com/br/support/tv-audio-video/tv-samsung-com-tela-preta-e-som-funcionando-o-que-pode-ser-e-como-resolver/",
+        nota: "Diferencia entrada, conexão e falha de imagem.",
+      },
+    ],
+  },
+  {
+    id: "continuidade-empresarial",
+    clusterId: "produtividade-empresas",
+    title: "TI empresarial: recuperar a operação sem ampliar a falha",
+    symptoms:
+      "Uma estação parada, impressão indisponível para vários usuários, perda de acesso a arquivos compartilhados ou backup sem restauração comprovada têm impactos diferentes. Identifique o processo interrompido e as dependências antes de alterar equipamentos.",
+    hypotheses:
+      "Falha isolada de estação, permissão, aplicação, fila de impressão, rede local, provedor ou serviço externo podem produzir indisponibilidade semelhante. Uma falha simultânea em várias estações indica investigar dependências compartilhadas, mas não identifica automaticamente o componente defeituoso.",
+    investigation: [
+      "Mapear estações afetadas, serviços compartilhados, horários, última alteração, responsável e dependências externas. Comparar uma estação funcional com outra afetada sem coletar dados privados.",
+      "Registrar estado de rede, acesso ao aplicativo e fila de impressão antes de reiniciar serviços compartilhados. Diferenciar incidente localizado de falha coletiva e acionar o fornecedor responsável pelo sistema quando necessário.",
+      "Confirmar a existência e a data da cópia independente, responsável pelo acesso e possibilidade de restauração em destino separado. Testar com autorização e amostra representativa, sem sobrescrever dados de produção.",
+    ],
+    stop: "Não alterar firewall, servidor, contas administrativas, permissões ou sistema de produção sem autorização, cópia adequada e janela combinada. Suspeita de incidente de segurança exige preservar evidências e isolar conforme o procedimento do responsável.",
+    decision:
+      "Suporte pontual trata um incidente delimitado. Manutenção preventiva organiza riscos recorrentes, inventário e verificações programadas. Acompanhamento recorrente depende de escopo negociado e responsáveis definidos; não pressupõe contrato ou SLA publicado.",
+    modality:
+      "O remoto pode investigar software e configurações quando o acesso autorizado funciona. A visita permite verificar estações, rede física e periféricos. Falha física pode exigir bancada ou fornecedor externo; a modalidade depende do impacto e da autorização.",
+    acceptance:
+      "Validar com o responsável o processo de negócio afetado, as estações relevantes e o resultado de uma tarefa real. Registrar mudanças, dependências restantes, procedimento de retorno e pendências; não encerrar apenas porque uma estação voltou a ligar.",
+    privacy:
+      "Usar acesso mínimo autorizado, evitar senhas por mensagem, limitar exposição de arquivos e registros, e definir quem pode acessar, manter ou descartar cópias e evidências. Não publicar informações do ambiente do cliente.",
+    budget:
+      "Separar diagnóstico, intervenção, componentes, deslocamento e participação de fornecedores externos. Confirmar janela, quantidade de estações, criticidade e limite de atuação antes de estimar a proposta.",
+    preparation: [
+      "Informe quantos postos estão afetados, qual processo está interrompido, quando começou e se há estações ou serviços que continuam funcionando.",
+      "Identifique quem pode aprovar alterações, a janela de manutenção disponível, o fornecedor do sistema e se há restrições de acesso ao ambiente.",
+      "Informe se há backup independente, data da última restauração comprovada e quais processos devem ser restabelecidos primeiro, sem compartilhar credenciais.",
+    ],
+    authorization:
+      "Aprovar a intervenção por etapa, com escopo, responsável, impacto previsto e condição de retorno. Se uma ação puder interromper outros usuários ou envolver fornecedor externo, reavaliar e obter autorização antes de prosseguir.",
+    evidence:
+      "Registrar a condição inicial, mudanças autorizadas, teste funcional por processo e estação afetada, resultado da restauração quando aplicável e pendências aceitas pelo responsável. Não apresentar casos hipotéticos como resultados reais.",
+    links: [
+      {
+        label: "Suporte técnico empresarial",
+        to: "/servicos/suporte-tecnico-empresarial",
+      },
+      {
+        label: "Backup para empresas",
+        to: "/servicos/backup-para-empresas",
+      },
+      {
+        label: "Verificador de backup",
+        to: "/ferramentas/verificador-de-backup",
+      },
+    ],
+    sources: [
+      {
+        titulo: "NIST — planejamento de contingência",
+        url: "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+        nota: "Planejamento, dependências e testes de recuperação.",
+      },
+      {
+        titulo: "CERT.br — fascículos da Cartilha de Segurança",
+        url: "https://cartilha.cert.br/fasciculos/",
+        nota: "Orientação sobre cópias de segurança e proteção de dados.",
+      },
     ],
   },
 ];

@@ -50,11 +50,13 @@ function fixture(): TechnicalCase {
 }
 
 describe("Autoridade técnica F4 #409", () => {
-  it("retains three independent, complete decision protocols tied to existing clusters", () => {
+  it("retains five independent, complete decision protocols tied to existing clusters", () => {
     expect(TECHNICAL_DECISION_PROTOCOLS.map((p) => p.id)).toEqual([
       "hardware-desempenho",
       "redes-wifi",
       "dados-backup-recuperacao",
+      "eletronica-especializada",
+      "continuidade-empresarial",
     ]);
     for (const p of TECHNICAL_DECISION_PROTOCOLS) {
       expect(CLUSTERS_AUTORIDADE.some((c) => c.id === p.clusterId)).toBe(true);
@@ -81,6 +83,27 @@ describe("Autoridade técnica F4 #409", () => {
         true,
       );
     }
+  });
+
+  it("grounds the new protocols in primary sources and explicit limitations", () => {
+    for (const id of ["eletronica-especializada", "continuidade-empresarial"]) {
+      const protocol = TECHNICAL_DECISION_PROTOCOLS.find((p) => p.id === id);
+      expect(protocol).toBeDefined();
+      expect(protocol?.sources?.length).toBeGreaterThanOrEqual(2);
+      const urls = protocol?.sources?.map((source) => source.url) ?? [];
+      expect(new Set(urls).size).toBe(urls.length);
+      expect(urls.every((url) => url.startsWith("https://"))).toBe(true);
+    }
+    const premium = TECHNICAL_DECISION_PROTOCOLS.find(
+      (p) => p.id === "eletronica-especializada",
+    );
+    expect(premium?.stop).toContain("não tente soldagem");
+    expect(premium?.modality).toContain("não declara laboratório próprio");
+    const enterprise = TECHNICAL_DECISION_PROTOCOLS.find(
+      (p) => p.id === "continuidade-empresarial",
+    );
+    expect(enterprise?.decision).toContain("não pressupõe contrato ou SLA");
+    expect(enterprise?.investigation.join(" ")).toContain("destino separado");
   });
 
   it("does not expose a parallel case inventory in E-E-A-T", () => {
