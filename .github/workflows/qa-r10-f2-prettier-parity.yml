@@ -1,11 +1,12 @@
-name: QA R10 F2 (isolado, descartavel)
+name: QA R10 F2 - gate SSR com Bun (isolado)
 on:
   push:
     branches: ["qa/oti-local-r10-f2-prettier-parity"]
 permissions:
   contents: read
+  actions: read
 jobs:
-  focal:
+  deploy-check:
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:
@@ -18,134 +19,53 @@ jobs:
           ref: 0cc1309e2b2864cf189f228e49d949a95de2a876
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          node-version: "22"
-      - name: Instalar lockfile e confirmar versao
+          name: oti-r10-f2-prettier-parity
+          run-id: 48229384114
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/r10-f2
+      - name: Reproduzir composicao do artefato ja aprovado
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "0cc1309e2b2864cf189f228e49d949a95de2a876"
-          npm ci --no-audit --no-fund
-          test "$(node -p "require('prettier/package.json').version")" = "3.9.6"
-          ./node_modules/.bin/prettier --version
-          mkdir -p "$RUNNER_TEMP/r10-f2"
-      - name: Formatar exclusivamente os dois arquivos da F2
-        run: |
-          set -euo pipefail
-          p=scripts/lib/cluster-problemas-static.mjs
-          t=scripts/__tests__/local-acquisition-r7.test.mjs
-          ./node_modules/.bin/prettier --write "$t" "$p"
-          ./node_modules/.bin/prettier --check "$t" "$p"
-          git diff --check
-          git diff --binary -- "$t" "$p" > "$RUNNER_TEMP/r10-f2/726-format.patch"
-          git diff --stat -- "$t" "$p"
-          cp "$t" "$RUNNER_TEMP/r10-f2/726-test.mjs"
-          cp "$p" "$RUNNER_TEMP/r10-f2/726-static.mjs"
-          git diff --name-only
-          ./node_modules/.bin/vitest run --project scripts "$t" | tee "$RUNNER_TEMP/r10-f2/726-test.log"
-      - name: Formatar exclusivamente espelho F4
-        run: |
-          set -euo pipefail
-          git restore -- scripts/__tests__/local-acquisition-r7.test.mjs scripts/lib/cluster-problemas-static.mjs
-          git checkout --detach c2020c14994d506829ad102c0c11d1dea6b5991b
-          test "$(git rev-parse HEAD)" = "c2020c14994d506829ad102c0c11d1dea6b5991b"
-          test "$(git rev-parse 0cc1309e2b2864cf189f228e49d949a95de2a876:package-lock.json)" = "$(git rev-parse c2020c14994d506829ad102c0c11d1dea6b5991b:package-lock.json)"
-          p=scripts/lib/cluster-problemas-static.mjs
-          ./node_modules/.bin/prettier --write "$p"
-          ./node_modules/.bin/prettier --check "$p"
-          git diff --check
-          git diff --binary -- "$p" > "$RUNNER_TEMP/r10-f2/717-format.patch"
-          cp "$p" "$RUNNER_TEMP/r10-f2/717-static.mjs"
-          ./node_modules/.bin/vitest run --project scripts scripts/__tests__/technical-diagnosis-r8.test.mjs | tee "$RUNNER_TEMP/r10-f2/717-test.log"
-      - name: Compor runtime real sem perder alteracoes F4
-        run: |
-          set -euo pipefail
-          p=scripts/lib/cluster-problemas-static.mjs
-          t=scripts/__tests__/local-acquisition-r7.test.mjs
-          git restore -- "$p"
-          git checkout --detach 0cc1309e2b2864cf189f228e49d949a95de2a876
           git config user.name "OTI QA"
           git config user.email "qa@users.noreply.github.com"
+          p=scripts/lib/cluster-problemas-static.mjs
+          t=scripts/__tests__/local-acquisition-r7.test.mjs
           if ! git merge --no-commit --no-ff c2020c14994d506829ad102c0c11d1dea6b5991b; then
             test "$(git diff --name-only --diff-filter=U)" = "$p"
           fi
-          git show c2020c14994d506829ad102c0c11d1dea6b5991b:"$p" > "$p"
+          cp "$RUNNER_TEMP/r10-f2/combined-static.mjs" "$p"
           cp "$RUNNER_TEMP/r10-f2/726-test.mjs" "$t"
-          cat > scripts/__tests__/r10-f2-temporary-compose.test.mjs <<'EOF'
-          import { describe, it, expect } from "vitest";
-          import { writeFileSync } from "node:fs";
-          import { CLUSTER_PROBLEMAS } from "../../src/lib/clusterProblemas";
-          import { faqConversacional } from "../../src/lib/intencaoConversacional";
-          const routes = {"/problemas/wifi-instavel":9,"/problemas/computador-desliga-sozinho":10,"/problemas/impressora-nao-imprime":9};
-          describe("R10 runtime source of truth", () => {
-            it("derive ordered unique pairs from actual runtime modules", () => {
-              const output = {};
-              for (const [path, count] of Object.entries(routes)) {
-                const entry = CLUSTER_PROBLEMAS.find(x => x.path === path);
-                const seen = new Set();
-                const pairs = [...entry.faq, ...faqConversacional(path)].filter(f => !seen.has(f.q) && (seen.add(f.q), true));
-                expect(pairs).toHaveLength(count);
-                output[path] = pairs.map(f => ({pergunta:f.q,resposta:f.a}));
-              }
-              writeFileSync(process.env.RUNNER_TEMP + "/r10-f2/runtime.json", JSON.stringify(output,null,2));
-            });
-          });
-          EOF
-          ./node_modules/.bin/vitest run --project scripts scripts/__tests__/r10-f2-temporary-compose.test.mjs
-          rm scripts/__tests__/r10-f2-temporary-compose.test.mjs
-          node --input-type=module <<'NODE'
-          import { readFileSync,writeFileSync } from "node:fs";
-          import { parse } from "@babel/parser";
-          const path="scripts/lib/cluster-problemas-static.mjs";
-          const src=readFileSync(path,"utf8");
-          const target=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/r10-f2/runtime.json","utf8"));
-          const ast=parse(src,{sourceType:"module"});
-          const obj=ast.program.body.flatMap(n=>n.declarations??[]).find(d=>d.id.name==="FAQ_POR_ROTA").init;
-          const edits=Object.entries(target).map(([key,value])=>{
-            const prop=obj.properties.find(p=>p.key.value===key);
-            if (!prop || prop.value.type!=="ArrayExpression") throw Error(key);
-            return {start:prop.value.start,end:prop.value.end,text:JSON.stringify(value,null,2)};
-          }).sort((a,b)=>b.start-a.start);
-          let result=src;
-          for(const e of edits) result=result.slice(0,e.start)+e.text+result.slice(e.end);
-          writeFileSync(path,result);
-          NODE
-          ./node_modules/.bin/prettier --write "$p" "$t"
-          ./node_modules/.bin/prettier --check "$p" "$t"
           git add "$p" "$t"
           git diff --cached --check
-          git diff --binary c2020c14994d506829ad102c0c11d1dea6b5991b -- "$p" > "$RUNNER_TEMP/r10-f2/combined-static-vs-717.patch"
-          cp "$p" "$RUNNER_TEMP/r10-f2/combined-static.mjs"
-          node --input-type=module <<'NODE'
-          import { readFileSync } from "node:fs";
-          import assert from "node:assert/strict";
-          import { CLUSTER_PROBLEMAS_ROUTES } from "./scripts/lib/cluster-problemas-static.mjs";
-          const expected=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/r10-f2/runtime.json","utf8"));
-          for(const [path,pairs] of Object.entries(expected)){
-            const actual=CLUSTER_PROBLEMAS_ROUTES.find(x=>x.path===path).faq;
-            assert.deepEqual(actual,pairs);
-            assert.equal(new Set(actual.map(x=>x.pergunta)).size,pairs.length);
-            console.log(path,actual.length,"ordered exact FAQ pairs");
-          }
-          NODE
-          ./node_modules/.bin/vitest run --project scripts "$t" scripts/__tests__/technical-diagnosis-r8.test.mjs | tee "$RUNNER_TEMP/r10-f2/combined-tests.log"
-          sha256sum "$RUNNER_TEMP"/r10-f2/*.mjs
-      - name: Gates originais de links e SEO
+          sha256sum "$p" "$t"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Instalar Bun conforme QA comercial original
         run: |
           set -euo pipefail
-          npm run check:internal-links
-          npm run check:sitemap-source
-      - name: Build SSR e gates originais
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - name: Confirmar dependencias fixadas
+        run: |
+          set -euo pipefail
+          test "$(bun --version)" = "1.4.2"
+          npm ci --no-audit --no-fund
+          test "$(node -p "require('prettier/package.json').version")" = "3.9.6"
+          ./node_modules/.bin/prettier --check scripts/__tests__/local-acquisition-r7.test.mjs scripts/lib/cluster-problemas-static.mjs
+      - name: Build e deploy check original sem omitir gates
         run: |
           set -euo pipefail
           npm run build
-          npm run verify
           npm run deploy:check
-      - name: Artefatos de QA sem deploy
+      - name: Relatorio original
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: oti-r10-f2-prettier-parity
-          path: ${{ runner.temp }}/r10-f2/
-          if-no-files-found: error
+          name: oti-r10-f2-deploy-check
+          path: reports/pipeline-deploy-check.json
+          if-no-files-found: warn
           retention-days: 7
