@@ -66,7 +66,9 @@ apresentada como atendimento.
 
 Cada foto exige: `alt` descritivo, legenda factual, classificação (`kind`),
 EXIF removido/revisado e indicação explícita de "imagem do atendimento" ou
-"imagem ilustrativa".
+"imagem ilustrativa". A validação exige pelo menos três fotos distintas do
+atendimento e duas verificações realizadas; ilustrações não contam como prova.
+A aprovação do registro é indispensável também para resumos E-E-A-T.
 
 ## 5. Privacidade
 

@@ -37,23 +37,45 @@ const Stars = ({ value }: { value: number }) => (
 const Depoimentos = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
   const [bairro, setBairro] = useState("");
   const [servico, setServico] = useState("");
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data } = await supabase
-        .from("reviews_public")
-        .select(
-          "id, author_name, rating, comment, service_slug, city, neighborhood, review_date",
-        )
-        // A vitrine reviews_public já expõe só avaliações verificadas e publicadas.
-        .order("review_date", { ascending: false })
-        .limit(120);
-      if (!cancelled) {
-        setReviews((data as Review[]) ?? []);
-        setLoading(false);
+      try {
+        const { data, error } = await supabase
+          .from("reviews_public")
+          .select(
+            "id, author_name, rating, comment, service_slug, city, neighborhood, review_date",
+          )
+          // A vitrine reviews_public já expõe só avaliações verificadas e publicadas.
+          .order("review_date", { ascending: false })
+          .limit(120);
+        if (!cancelled) {
+          setReviews(
+            error
+              ? []
+              : ((data as Review[]) ?? []).filter(
+                  (r) =>
+                    r.id &&
+                    r.author_name?.trim() &&
+                    r.comment?.trim() &&
+                    Number.isInteger(r.rating) &&
+                    r.rating >= 1 &&
+                    r.rating <= 5,
+                ),
+          );
+          setUnavailable(Boolean(error));
+          setLoading(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setReviews([]);
+          setUnavailable(true);
+          setLoading(false);
+        }
       }
     })();
     return () => {
@@ -62,11 +84,17 @@ const Depoimentos = () => {
   }, []);
 
   const bairros = useMemo(
-    () => Array.from(new Set(reviews.map((r) => r.neighborhood).filter(Boolean) as string[])).sort(),
+    () =>
+      Array.from(
+        new Set(reviews.map((r) => r.neighborhood).filter(Boolean) as string[]),
+      ).sort(),
     [reviews],
   );
   const servicos = useMemo(
-    () => Array.from(new Set(reviews.map((r) => r.service_slug).filter(Boolean) as string[])).sort(),
+    () =>
+      Array.from(
+        new Set(reviews.map((r) => r.service_slug).filter(Boolean) as string[]),
+      ).sort(),
     [reviews],
   );
 
@@ -118,14 +146,17 @@ const Depoimentos = () => {
     const msg = encodeURIComponent(
       "Olá! Vi os depoimentos no site e quero um diagnóstico do meu equipamento.",
     );
-    window.open(`https://wa.me/${(siteConfig.phoneE164 ?? "").replace(/\D/g, "")}?text=${msg}`, "_blank");
+    window.open(
+      `https://wa.me/${(siteConfig.phoneE164 ?? "").replace(/\D/g, "")}?text=${msg}`,
+      "_blank",
+    );
   };
 
   return (
     <>
       <PageSEO
         title="Depoimentos de clientes | O Técnico de Informática"
-        description="Avaliações verificadas de clientes atendidos em Curitiba e região. Filtre por bairro e por serviço e veja o que foi resolvido em cada atendimento."
+        description="Consulte avaliações publicadas com autorização, quando disponíveis. Conheça os critérios de publicação e como registrar uma avaliação após o atendimento."
         path={PATH}
         breadcrumbs={[
           { name: "Início", path: "/" },
@@ -140,16 +171,18 @@ const Depoimentos = () => {
               Depoimentos de clientes em Curitiba e região
             </h1>
             <p className="text-muted-foreground max-w-3xl">
-              Publicamos apenas avaliações enviadas por clientes reais, com autorização
-              expressa de publicação. Nada é gerado automaticamente e nenhuma nota é
-              inventada. Use os filtros abaixo para ver atendimentos no seu bairro ou no
-              tipo de serviço que você precisa.
+              Publicamos apenas avaliações enviadas por clientes reais, com
+              autorização expressa de publicação. Nada é gerado automaticamente
+              e nenhuma nota é inventada. Quando houver registros disponíveis,
+              os filtros permitem consultar avaliações por bairro e serviço.
             </p>
           </header>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-8">
             <label className="flex-1">
-              <span className="block text-sm text-muted-foreground mb-1">Bairro</span>
+              <span className="block text-sm text-muted-foreground mb-1">
+                Bairro
+              </span>
               <select
                 value={bairro}
                 onChange={(e) => setBairro(e.target.value)}
@@ -164,7 +197,9 @@ const Depoimentos = () => {
               </select>
             </label>
             <label className="flex-1">
-              <span className="block text-sm text-muted-foreground mb-1">Serviço</span>
+              <span className="block text-sm text-muted-foreground mb-1">
+                Serviço
+              </span>
               <select
                 value={servico}
                 onChange={(e) => setServico(e.target.value)}
@@ -191,11 +226,19 @@ const Depoimentos = () => {
                 <div key={i} className="skel h-40 rounded-xl" />
               ))}
             </div>
+          ) : unavailable ? (
+            <p
+              role="status"
+              className="rounded-xl border border-border bg-card p-6 text-muted-foreground"
+            >
+              Não foi possível consultar as avaliações neste momento. Isso não
+              indica ausência de avaliações.
+            </p>
           ) : filtradas.length === 0 ? (
             <div className="rounded-xl border border-border bg-card p-6">
               <p className="text-muted-foreground">
                 {reviews.length === 0
-                  ? "Ainda não há avaliações publicadas com autorização do cliente. Assim que os primeiros clientes autorizarem a publicação, os depoimentos aparecem aqui — sem nota fictícia e sem texto genérico."
+                  ? "Nenhuma avaliação disponível nesta consulta. Não exibimos nota ou depoimento sem registro publicado."
                   : "Nenhuma avaliação para esse filtro. Tente outro bairro ou serviço."}
               </p>
             </div>
@@ -214,15 +257,22 @@ const Depoimentos = () => {
                     <div>
                       <div className="font-semibold text-foreground flex items-center gap-1">
                         {r.author_name}
-                        <ShieldCheck className="w-4 h-4 text-green-600" aria-label="Verificado" />
+                        <ShieldCheck
+                          className="w-4 h-4 text-green-600"
+                          aria-label="Verificado"
+                        />
                       </div>
                       <Stars value={r.rating} />
                     </div>
                   </div>
-                  <p className="text-muted-foreground text-sm mb-3">{r.comment}</p>
+                  <p className="text-muted-foreground text-sm mb-3">
+                    {r.comment}
+                  </p>
                   <p className="text-xs text-muted-foreground/80">
                     {[r.neighborhood, r.city].filter(Boolean).join(" · ")}
-                    {r.service_slug ? ` · ${r.service_slug.replace(/-/g, " ")}` : ""}
+                    {r.service_slug
+                      ? ` · ${r.service_slug.replace(/-/g, " ")}`
+                      : ""}
                   </p>
                 </article>
               ))}
@@ -234,8 +284,10 @@ const Depoimentos = () => {
               Foi atendido e quer registrar sua avaliação?
             </h2>
             <p className="text-muted-foreground mb-4">
-              Você recebe o link no WhatsApp após o atendimento, mas também pode avaliar
-              direto pelo site. Veja o passo a passo em{" "}
+              Após um atendimento real, a solicitação de avaliação pode ser
+              enviada pelo WhatsApp. A avaliação é voluntária, independentemente
+              da nota, e também pode ser registrada pelo site. Veja o passo a
+              passo em{" "}
               <Link to="/como-avaliar" className="text-primary underline">
                 como avaliar
               </Link>

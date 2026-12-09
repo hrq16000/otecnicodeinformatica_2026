@@ -18,6 +18,7 @@ import eeatConfig from "@/lib/config/eeat";
 import geographyConfig from "@/lib/config/geography";
 import { BASE_URL, DOMAIN, SITE_CONFIGURED as DOMAIN_CONFIGURED, absoluteUrl as buildAbsoluteUrl } from "@/lib/config/domain";
 import { whatsappLink as buildWhatsappLink } from "@/lib/config/contact";
+import { socialProfiles } from "../../config/social-profiles.mjs";
 
 // ── Marca ────────────────────────────────────────────────────
 export const BRAND_NAME = brandConfig.brandName;
@@ -91,7 +92,8 @@ export const siteConfig = {
   serviceArea: geographyConfig.serviceArea,
 
   // Presença externa (só o que for comprovadamente da nova marca)
-  sameAs: [] as string[],
+  socialProfiles,
+  sameAs: socialProfiles.map(({ url }) => url),
 
   // Interlink de ecossistema — controlado, contextual, NUNCA em massa.
   ecosystemLinks: [] as Array<{ label: string; url: string }>,

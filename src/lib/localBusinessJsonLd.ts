@@ -93,14 +93,7 @@ export function buildLocalBusinessSchema(opts: LocalBusinessOptions = {}) {
     currenciesAccepted: "BRL",
     paymentAccepted: "PIX, Cartão de Crédito, Cartão de Débito, Dinheiro, Transferência Bancária",
     foundingDate: siteConfig.foundedYear,
-    ...(siteConfig.whatsappConfigured || siteConfig.sameAs.length
-      ? {
-          sameAs: [
-            ...siteConfig.sameAs,
-            ...(siteConfig.whatsappConfigured ? [`https://wa.me/${siteConfig.whatsappNumber}`] : []),
-          ],
-        }
-      : {}),
+    ...(siteConfig.sameAs.length ? { sameAs: siteConfig.sameAs } : {}),
   };
 
   if (opts.name) schema.name = opts.name;
