@@ -43,7 +43,7 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
     path: "/problemas/wifi-instavel",
     title: "Wi-Fi caindo ou lento: causas e o que checar",
     description:
-      "Wi-Fi que cai, fica lento em alguns cômodos ou desconecta sozinho quase nunca é problema do plano. Veja as causas reais, o que testar antes e quando chamar técnico.",
+      "Internet lenta ou com queda toda hora? Veja como separar sinal fraco do Wi-Fi, roteador e operadora com testes simples, antes de trocar plano ou aparelho.",
     h1: "Wi-Fi caindo ou lento em parte da casa ou do escritório",
     subtitulo:
       "Cobertura, equipamento e provedor falham de formas diferentes — e cada uma pede uma solução diferente.",
@@ -51,21 +51,21 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
       {
         titulo: "Onde o sinal realmente se perde",
         paragrafos: [
-          "Na maior parte dos atendimentos de Wi-Fi instável, o plano contratado está entregando o que promete: o sinal é que não chega. A investigação separa a internet que entra no imóvel, o equipamento que distribui o sinal e o caminho físico até o aparelho que reclama.",
-          "Queda em cômodos específicos indica atenuação por parede, laje ou estrutura metálica. Desconexão em horários parecidos aponta interferência ou reinício automático do equipamento da operadora. Conectar “sem internet” coloca a suspeita entre roteador e provedor. E quando o celular vai bem e o computador não, o problema é do dispositivo — driver, adaptador antigo ou faixa 2.4 GHz saturada.",
+          "A investigação separa o dispositivo, a distribuição sem fio, o roteador, a rede cabeada e a infraestrutura externa. A lentidão ou queda isolada não confirma a origem.",
+          "Quedas em cômodos específicos sugerem obstáculos ou cobertura; horários recorrentes sugerem interferência, congestionamento ou instabilidade externa. Compare aparelhos, banda, driver, roteador e cabeamento antes de atribuir a falha.",
         ],
       },
       {
         titulo: "Testes que você pode fazer antes de chamar",
         paragrafos: [
-          "Meça a velocidade ao lado do roteador e depois no cômodo problemático: a diferença já separa cobertura de provedor. Ligue um notebook por cabo — se por cabo a navegação fica boa, a internet está chegando e o gargalo é a distribuição sem fio. Anote o horário das quedas por alguns dias e lembre se a rede piorou após alguma mudança recente.",
+          "Compare o mesmo aparelho perto do roteador e no cômodo afetado, em condições semelhantes. A diferença orienta a hipótese de cobertura, mas não identifica sozinha a causa: compare outro dispositivo, a rede local, o cabeamento, o roteador e, quando possível, o link externo. Anote horários e mudanças recentes.",
           "O que evitar: resetar o roteador da operadora sem as credenciais, empilhar repetidores em sequência (cada salto divide a banda) e trocar de plano antes do diagnóstico — se o gargalo é cobertura, mais megas continuam não chegando ao cômodo.",
         ],
       },
       {
         titulo: "Como o atendimento resolve",
         paragrafos: [
-          "Ajuste de canal, separação das faixas 2.4/5 GHz, DNS e configuração de repetidor são feitos em suporte remoto quando ainda existe conexão utilizável. Medição de sinal cômodo a cômodo, teste de cabeamento e definição de onde vale instalar ponto adicional exigem atendimento no endereço.",
+          "Ajustes lógicos podem começar remotamente com conexão utilizável e acesso autorizado. Medição de cobertura, cabeamento e interferência física pode exigir visita. Confirme a causa e o escopo antes do orçamento; valide comparando os mesmos pontos e dispositivos.",
           "Escritório com muitos dispositivos, impressora em rede e sistema em nuvem entra em projeto de rede empresarial: segmentação, cabeamento e equipamento adequado no lugar de repetidor doméstico.",
         ],
       },
@@ -456,27 +456,27 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
       "Documento fica na fila, a impressora aparece offline ou sai página em branco?",
     h1: "Impressora não imprime mesmo aparecendo conectada",
     subtitulo:
-      "Na maior parte dos casos o equipamento está bom: o que falha é o caminho entre o computador e ele.",
+      "Impressora que não imprime pode ter falha no mecanismo, nos consumíveis, na fila, no driver, na porta ou na comunicação. Um autoteste pelo painel, quando disponível, ajuda a separar essas hipóteses, mas não comprova todo o funcionamento nem descarta falhas intermitentes.",
     blocos: [
       {
-        titulo: "O padrão da falha já indica a origem",
+        titulo: "O padrão da falha orienta as hipóteses",
         paragrafos: [
-          "Documento que entra na fila e não sai aponta para serviço de impressão travado ou trabalho corrompido preso na frente dos demais. Impressora que aparece offline mesmo ligada é, quase sempre, endereço de rede: depois de uma queda de energia o roteador entrega outro IP e o computador continua procurando no endereço antigo.",
-          "Página em branco ou borrada muda o diagnóstico para o lado físico — bico entupido, toner mal assentado ou cilindro no fim. E quando um computador imprime e outro não, o equipamento está saudável: a investigação se concentra em driver, permissão de compartilhamento, firewall e em qual rede cada máquina está.",
+          "Documento preso na fila sugere investigar o serviço de impressão, porta e comunicação. Pode ocorrer por mudança de endereço, porta incorreta, fila em modo offline, perda de conexão, suspensão ou falha de comunicação. Compare o endereço e a conectividade antes de alterar a configuração.",
+          "Verifique o consumível, o mecanismo e as configurações de impressão; uma página interna em branco ou borrada reforça hipóteses físicas, sem identificar automaticamente a peça. Quando um aparelho imprime, aquela combinação funcionou naquele momento. Investigue driver, fila, porta, permissões, firewall e rede da estação afetada, sem descartar falha intermitente da impressora.",
         ],
       },
       {
         titulo: "Testes que você pode fazer antes de chamar",
         paragrafos: [
-          "Imprima a página de teste pelo painel da própria impressora: se ela sair, o problema não é o equipamento. Cancele tudo o que está na fila e envie um único arquivo simples. Confira no painel qual rede a impressora está usando, inclusive quando existem duas redes Wi-Fi no imóvel, e desligue o equipamento da tomada por um minuto para reiniciar o firmware interno.",
+          "Imprima a página de teste pelo painel da própria impressora, se o modelo permitir. Se ela sair, o mecanismo funcionou naquele teste; ainda podem existir falhas intermitentes, de conexão, driver, fila ou porta. Compare com uma impressão da estação afetada. Confira a rede e envie um arquivo simples após revisar a fila. Após encerrar trabalhos e desligar conforme o manual, reiniciar a impressora pode eliminar travamentos temporários de comunicação; se o sintoma voltar, investigue a causa.",
           "O que evitar: instalar vários drivers da mesma impressora tentando adivinhar qual funciona, lavar cabeça de impressão em água corrente, puxar papel preso no sentido contrário ao de saída e desinstalar a impressora com trabalho travado na fila — o resíduo continua lá e o novo cadastro nasce com erro.",
         ],
       },
       {
         titulo: "Como o atendimento resolve",
         paragrafos: [
-          "Limpeza de fila, reinstalação correta do driver, correção de porta, compartilhamento e ajuste de firewall são resolvidos por suporte remoto na maioria dos casos domésticos e de escritório pequeno. Quando a impressora é de rede, o atendimento no endereço trata cabeamento, reserva de endereço fixo no roteador e as várias estações que imprimem no mesmo equipamento.",
-          "Se o teste interno da própria impressora também falha — página em branco, ruído de engrenagem, papel amassando sempre no mesmo ponto — a avaliação é feita em bancada, com o equipamento aberto e o custo informado antes. Em modelos de entrada, comparamos abertamente o preço da peça com o de um aparelho novo em vez de empurrar reparo que não compensa.",
+          "A avaliação de fila, driver, porta e compartilhamento pode começar remotamente quando houver conexão utilizável, acesso autorizado e ausência de sinal de risco físico. A visita pode ser necessária para testar cabeamento, conectividade e várias estações. Uma impressora com endereço dinâmico pode mudar de IP. Reserva DHCP ou endereço configurado de forma compatível pode ajudar se a mudança for a causa confirmada; antes, verifique fila, porta, conexão e possíveis conflitos de endereço.",
+          "Falha no teste interno, ruído de engrenagem ou atolamento recorrente pode exigir bancada. O diagnóstico antecede a abertura e o orçamento de reparo; compare peça, consumível e condição do equipamento com o custo de substituição. Valide com tarefa real e registre pendências.",
         ],
       },
     ],
@@ -519,10 +519,10 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
 /** FAQ espelhada (mesma copy do TS) — paridade FAQPage estático × conteúdo visível. */
 const FAQ_POR_ROTA = {
   "/problemas/wifi-instavel": [
-    { pergunta: "Trocar o roteador resolve Wi-Fi que cai?", resposta: "Resolve quando o equipamento é o gargalo — modelo antigo, sem 5 GHz ou com defeito. Não resolve quando o problema é posicionamento, cabo ou interferência. Por isso o diagnóstico vem antes da indicação de compra." },
-    { pergunta: "Mesh é melhor que repetidor?", resposta: "Em geral sim, porque os pontos trabalham como uma rede só e o aparelho troca de ponto sem cair. Mas mesh também depende de bom posicionamento e, quando possível, de ligação por cabo entre os pontos." },
-    { pergunta: "Preciso trocar meu plano de internet?", resposta: "Só se o teste com cabo mostrar que a velocidade contratada não está chegando. Se por cabo o resultado é bom, o plano não é o problema." },
-    { pergunta: "Dá para resolver sem visita?", resposta: "Parte dos casos sim — configuração e ajuste de canal são feitos remotamente. Cobertura, cabeamento e interferência física exigem medição no local." },
+    { pergunta: "Trocar o roteador resolve Wi-Fi que cai?", resposta: "Pode resolver quando o equipamento é o gargalo, por limitação, falha ou incompatibilidade. Se a causa for posicionamento, cabeamento, interferência ou configuração, a troca isolada pode não corrigir o problema. Por isso o diagnóstico vem antes da indicação de compra." },
+    { pergunta: "Mesh é melhor que repetidor?", resposta: "Mesh pode oferecer gerenciamento e roaming mais integrados que um repetidor simples, mas não é automaticamente melhor em todo ambiente. Posicionamento, qualidade do backhaul, compatibilidade dos dispositivos e possibilidade de cabeamento determinam o resultado." },
+    { pergunta: "Preciso trocar meu plano de internet?", resposta: "A comparação por cabo ajuda a separar o link da distribuição sem fio. Se o desempenho cabeado também fica abaixo do esperado, provedor, modem/roteador e cabeamento entram na investigação. Se por cabo está consistente e o Wi-Fi piora à distância, cobertura e interferência ganham prioridade." },
+    { pergunta: "Dá para resolver sem visita?", resposta: "Parte dos casos pode ser tratada remotamente, especialmente configuração e testes lógicos. Cobertura, cabeamento e interferência física normalmente exigem medição no local para uma conclusão confiável." },
     { pergunta: "Vocês vendem o equipamento?", resposta: "Indicamos o que atende ao caso e você decide onde comprar. Se preferir, a instalação e a configuração ficam por nossa conta depois que o equipamento chegar." },
   ],
   "/problemas/tela-azul": [
@@ -600,11 +600,11 @@ const FAQ_POR_ROTA = {
     { pergunta: "O calor pode ter estragado alguma peça?", resposta: "Exposição prolongada acelera o desgaste de bateria, capacitores e do próprio disco. Verificamos a saúde da unidade e da bateria junto da limpeza e informamos o que encontramos, sem transformar isso em venda automática de peça." },
   ],
   "/problemas/impressora-nao-imprime": [
-    { pergunta: "A impressora aparece offline mesmo ligada. O que é?", resposta: "Na quase totalidade dos casos é endereço de rede: o computador procura a impressora onde ela não está mais. Reservar um endereço fixo para o equipamento no roteador encerra o problema de forma permanente." },
-    { pergunta: "Vale a pena consertar impressora antiga?", resposta: "Depende do custo da peça e do consumível. Em modelos de entrada, uma cabeça de impressão nova costuma custar perto de um equipamento novo — e informamos isso antes, em vez de empurrar reparo que não compensa." },
-    { pergunta: "Reinstalar o driver resolve?", resposta: "Resolve quando a causa é driver corrompido ou duplicado. Não resolve endereço de rede instável nem bico entupido: nesses casos o sintoma volta em poucos dias." },
-    { pergunta: "Dá para imprimir do celular também?", resposta: "Sim, desde que celular e impressora estejam na mesma rede e o equipamento suporte impressão sem fio. Configuramos isso junto com as estações, sem custo adicional de deslocamento quando já estamos no local." },
-    { pergunta: "Vocês atendem impressora de escritório com várias estações?", resposta: "Atendemos. Nesses casos a correção envolve rede: endereço fixo, compartilhamento, permissões e, quando faz sentido, um servidor de impressão simples para não depender de um computador ligado." },
+    { pergunta: "A impressora aparece offline mesmo ligada. O que é?", resposta: "Offline é um estado de comunicação, não um diagnóstico. Confira a rede, a fila, a porta, o driver e o endereço da impressora. Uma reserva de IP pode ajudar quando a mudança de endereço for a causa confirmada; não resolve falhas de mecanismo, driver ou conexão. Valide com uma impressão da estação afetada." },
+    { pergunta: "Vale a pena consertar impressora antiga?", resposta: "Depende do diagnóstico, da disponibilidade e compatibilidade da peça, do custo de consumíveis, da condição do equipamento e do custo de substituição. Compare essas alternativas antes de autorizar o reparo." },
+    { pergunta: "Reinstalar o driver resolve?", resposta: "Pode resolver quando a causa é driver incompatível, corrompido ou duplicado. Não corrige automaticamente porta, endereço de rede, consumível ou defeito físico. Confirme com uma tarefa real após a intervenção." },
+    { pergunta: "Dá para imprimir do celular também?", resposta: "Depende do modelo, do suporte à impressão móvel e da rede utilizada. Configuração adicional pode ser incluída no escopo autorizado; confirme compatibilidade e orçamento antes de ampliar o serviço." },
+    { pergunta: "Vocês atendem impressora de escritório com várias estações?", resposta: "A avaliação pode envolver rede, fila, porta, compartilhamento e permissões. Informe modelo, estações afetadas e impacto na operação; confirme modalidade e orçamento. A conclusão deve incluir teste nas estações afetadas, registro de pendências e aceite do responsável." },
   ],
   "/problemas/teclado-notebook-nao-funciona": [
     { pergunta: "Dá para trocar só uma tecla?", resposta: "Quando o problema é o clipe ou a borracha, sim — em vários modelos a tecla avulsa existe. Se a trilha da membrana rompeu, a substituição é do teclado inteiro, porque a falha está na camada interna." },
