@@ -7,7 +7,7 @@ describe("territorial catalog independent of editorial and availability", () => 
   it("keeps 29 IBGE municipalities and 75 distinct official Curitiba neighborhoods", () => {
     expect(RMC_MUNICIPALITIES).toHaveLength(29);
     expect(new Set(RMC_MUNICIPALITIES.map(r => r.ibge)).size).toBe(29);
-    expect(RMC_MUNICIPALITIES.every(r => /^41\\d{5}$/.test(r.ibge))).toBe(true);
+    expect(RMC_MUNICIPALITIES.every(r => /^41[0-9]{5}$/.test(r.ibge))).toBe(true);
     expect(CURITIBA_OFFICIAL_NEIGHBORHOODS).toHaveLength(75);
     expect(new Set(CURITIBA_OFFICIAL_NEIGHBORHOODS.map(r => r.id)).size).toBe(75);
     expect(CURITIBA_SEARCH_REFERENCES.map(r => r.kind)).toEqual(["alias", "alias"]);
