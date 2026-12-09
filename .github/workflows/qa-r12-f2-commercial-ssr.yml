@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a73e3da57b57133475d28f06028d5e53a01b640e
+          ref: 07205fca1595314f40d8e90c635c779dc1ff914f
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -26,7 +26,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Build candidato
         run: |
-          test "$(git rev-parse HEAD)" = "a73e3da57b57133475d28f06028d5e53a01b640e"
+          test "$(git rev-parse HEAD)" = "07205fca1595314f40d8e90c635c779dc1ff914f"
           npm run build
       - name: Malha 69 e hub - publico e candidato
         run: |
@@ -74,16 +74,16 @@ jobs:
             }catch(e){rows.push({base,path,width,error:String(e)})}finally{await context.close()}
           }
           try{
-            const queue=[...paths,hub].map(path=>[publicBase,path,390]);
+            const queue=[];
             for(const width of [390,768,1440])for(const path of [...paths,hub])queue.push([local,path,width]);
-            for(const width of [390,768,1440])for(const path of batch)queue.push([publicBase,path,width]);
+            // Public batch and baseline already recorded in run 48359818504.
             for(let i=0;i<queue.length;i+=4)await Promise.all(queue.slice(i,i+4).map(x=>inspect(...x)));
             const controls=[];
             for(const path of ['/servicos/servico-inexistente-xyz/curitiba','/servicos/conserto-pc/cidade-inexistente-xyz','/servicos/servico-inexistente-xyz/cidade-inexistente-xyz']){
               for(const suffix of ['', '?utm_source=qa']){const res=await fetch(local+path+suffix,{redirect:'manual'});const html=await res.text();controls.push({path:path+suffix,status:res.status,robots:/noindex/i.test(html),recovery:html.includes('Página não encontrada')});}
             }
             const hydration=[];
-            for(const path of [hub,'/servicos/conserto-pc/sao-jose-dos-pinhais']){
+            for(const path of [hub,'/servicos/conserto-pc/sao-jose-dos-pinhais','/servicos/redes-wifi/sao-jose-dos-pinhais']){
               const c=await browser.newContext({viewport:{width:390,height:900}}),p=await c.newPage(),errors=[];
               p.on('pageerror',e=>errors.push(String(e)));
               p.on('console',m=>{if(m.type()==='error'&&/hydration|hydrating|React error/i.test(m.text()))errors.push(m.text())});
