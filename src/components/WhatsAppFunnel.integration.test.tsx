@@ -94,10 +94,10 @@ async function clickText(label: string | RegExp) {
 }
 
 /** Preenche a qualificação obrigatória (nome + bairro) da etapa de identidade. */
-async function fillQualification() {
+async function fillQualification(city = "Batel, Curitiba") {
   const d = dialog();
   const inputs = Array.from(d.querySelectorAll<HTMLInputElement>("input[type='text'], input:not([type])"));
-  const values = ["Cliente Teste", "Batel, Curitiba"];
+  const values = ["Cliente Teste", city];
   for (let i = 0; i < inputs.length && i < values.length; i += 1) {
     await act(async () => {
       fireEvent.change(inputs[i], { target: { value: values[i] } });
@@ -169,7 +169,7 @@ describe("Triagem V5 — PC funcionando + instalação → REMOTO", () => {
 
     // auto-advance → modalidade
     await waitFor(() => expect(dialog().textContent).toMatch(/Atendimento remoto/i), { timeout: 3000 });
-    expect(dialog().textContent).not.toMatch(/Coleta e entrega/i);
+    expect(within(dialog()).queryByText("Coleta e entrega", { exact: true })).not.toBeInTheDocument();
     await clickText("Continuar");
 
     // termos
@@ -180,10 +180,18 @@ describe("Triagem V5 — PC funcionando + instalação → REMOTO", () => {
     // revisão
     await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i), { timeout: 3000 });
     await clickText("Agendar agora");
+    expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
+    const review = within(dialog()).getByRole("checkbox", { name: /Conferi os dados/ });
+    expect(review).toHaveFocus();
+    await act(async () => { review.click(); });
+    const preview = dialog().querySelector("pre")!.textContent!;
+    await clickText("Agendar agora");
 
     await waitFor(() => expect(getWaUrl()).not.toBeNull(), { timeout: 3000 });
     expect(getWaUrl()!.pathname).toBe("/5541997452053");
     const text = getWaUrl()!.searchParams.get("text") || "";
+    expect(text.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(preview.split("*Resumo comercial")[1].split("_Triagem")[0]);
     expect(text).toMatch(/PC \/ Notebook/);
     expect(text).toMatch(/Atendimento remoto/i);
     expect(text).toMatch(/72 horas úteis/i);
@@ -192,7 +200,7 @@ describe("Triagem V5 — PC funcionando + instalação → REMOTO", () => {
 });
 
 describe("Triagem V5 — TV não liga → COLETA", () => {
-  it("exige aceites de coleta e gera mensagem com R$ 299,99", { timeout: 20000 }, async () => {
+  it("exige aceites de coleta e gera mensagem sujeita à avaliação", { timeout: 20000 }, async () => {
     renderFunnel();
     await openFunnel();
 
@@ -211,7 +219,7 @@ describe("Triagem V5 — TV não liga → COLETA", () => {
     await clickText("Sem pressa");
 
     await waitFor(() => expect(dialog().textContent).toMatch(/Coleta e entrega/i), { timeout: 3000 });
-    expect(dialog().textContent).toMatch(/R\$ 299,99/);
+    expect(dialog().textContent).toMatch(/Orçamento sujeito à avaliação/);
     await clickText("Continuar");
 
     // termos (coleta = 4) + ciência dos critérios (3X) + 5 pré-requisitos do gate de coleta
@@ -231,14 +239,85 @@ describe("Triagem V5 — TV não liga → COLETA", () => {
 
     await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i), { timeout: 3000 });
     await clickText("Agendar agora");
+    expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
+    const review = within(dialog()).getByRole("checkbox", { name: /Conferi os dados/ });
+    expect(review).toHaveFocus();
+    await act(async () => { review.click(); });
+    const preview = dialog().querySelector("pre")!.textContent!;
+    await clickText("Agendar agora");
 
     await waitFor(() => expect(getWaUrl()).not.toBeNull(), { timeout: 3000 });
     expect(getWaUrl()!.pathname).toBe("/5541997452053");
     const text = getWaUrl()!.searchParams.get("text") || "";
     expect(text).toMatch(/Coleta e entrega/i);
-    expect(text).toMatch(/R\$ 299,99/);
+    expect(text).toMatch(/Orçamento sujeito à avaliação/);
+    expect(text).not.toMatch(/Valor mínimo informado/);
     await expectRecordedReview(text, "TV", "nao-liga", true);
   });
+});
+
+describe("R3 — modalidade técnica independente da confirmação comercial", () => {
+  it("TV sem cidade confirmada conserva coleta sem prometer retirada e invalida revisão após edição", async () => {
+    renderFunnel();
+    await openFunnel();
+    await clickText("TV");
+    await waitFor(() => expect(dialog().textContent).toMatch(/O que aconteceu/i));
+    await clickText("LED");
+    await fillQualification("Batel");
+    await clickText("Não liga");
+    await waitFor(() => expect(dialog().textContent).toMatch(/urgência/i));
+    await clickText("Hoje");
+    await clickText("Sem pressa");
+    await waitFor(() => expect(within(dialog()).getByText("Coleta e entrega", { exact: true })).toBeVisible());
+    expect(dialog().textContent).toContain("Nenhuma retirada agendada");
+    expect(dialog().textContent).toContain("Orçamento sujeito à avaliação");
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/ciência e aceite/i));
+    expect(within(dialog()).queryByLabelText(/Faixa de distância/i)).not.toBeInTheDocument();
+    await checkAllTerms();
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i));
+    const review = within(dialog()).getByRole("checkbox", { name: /Conferi os dados/ });
+    await act(async () => { review.click(); });
+    expect(review).toBeChecked();
+    await act(async () => {
+      fireEvent.change(within(dialog()).getByRole("textbox", { name: "Observação adicional" }), { target: { value: "QA revisado" } });
+    });
+    expect(review).not.toBeChecked();
+    await clickText("Agendar agora");
+    expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
+    await act(async () => { review.click(); });
+    const preview = dialog().querySelector("pre")!.textContent!;
+    expect(preview).toContain("*Modalidade indicada:* Coleta e entrega");
+    expect(preview).toContain("Nenhuma retirada agendada");
+    await clickText("Agendar agora");
+    await waitFor(() => expect(getWaUrl()).not.toBeNull());
+    const sent = getWaUrl()!.searchParams.get("text")!;
+    expect(sent.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(preview.split("*Resumo comercial")[1].split("_Triagem")[0]);
+  }, 20000);
+
+  it("cabeamento contextual com escopo preenchido conserva a visita técnica e orçamento manual", async () => {
+    window.history.replaceState(null, "", "/servicos/redes-e-wifi");
+    renderFunnel();
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent("wa-funnel:open", { detail: { location: "servico_redes_cabeamento", message: "Contexto: cabeamento de rede" } }));
+    });
+    await screen.findByRole("dialog");
+    await clickText(/Para mim ou minha residência/i);
+    await waitFor(() => expect(within(dialog()).getByLabelText(/Onde você precisa instalar os pontos de rede/i)).toBeVisible());
+    await fillQualification();
+    await act(async () => { fireEvent.change(within(dialog()).getByLabelText(/Onde você precisa instalar os pontos de rede/i), { target: { value: "Dois pontos entre escritório e sala" } }); });
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/urgência/i));
+    await clickText("Esta semana");
+    await waitFor(() => expect(within(dialog()).getByText("Visita técnica", { exact: true })).toBeVisible());
+    expect(dialog().textContent).toContain("Orçamento sujeito à avaliação");
+    expect(dialog().textContent).toContain("deslocamento");
+    expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
+  }, 20000);
 });
 
 describe("Triagem V5 — guard de submit", () => {

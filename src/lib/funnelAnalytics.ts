@@ -201,7 +201,7 @@ export function track(name: string, params: Record<string, unknown> = {}) {
     window.__waFunnelEvents = window.__waFunnelEvents || [];
     window.__waFunnelEvents.push({ name, payload });
   }
-  g?.("event", name, payload);
+  try { g?.("event", name, payload); } catch { /* Optional telemetry cannot interrupt the funnel. */ }
   // Espelho no sink de observabilidade (fail-closed: só sai se houver env).
   if (name === "wa_click" || name === "call_click" || name === "funnel_open") {
     void import("@/lib/observability").then(({ registrarEtapaFunil }) =>

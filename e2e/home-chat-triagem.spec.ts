@@ -2,7 +2,6 @@ import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { commercialConfig } from "../config/commercial-policy.mjs";
 
 const qa = "/?utm_source=qa-fila-zero&utm_medium=test&utm_campaign=home-r15";
 const privateMarker = "qa-r15-private@example.invalid";
@@ -137,7 +136,7 @@ async function finish(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
   await expect(messagePreview).toContainText("Cliente QA");
   await expect(messagePreview).toContainText(/Curitiba/i);
   await expect(messagePreview).toContainText(/programa/i);
-  await expect(messagePreview).toContainText(commercialConfig.remoteSupport.priceLabel);
+  await expect(messagePreview).toContainText("Orçamento sujeito à avaliação");
   await expect(messagePreview).toContainText(/remoto/i);
   await expect(messagePreview).not.toContainText(privateMarker);
   expect(await page.evaluate(() => (window as QAWindow).__qaWhatsApp)).toEqual([]);
@@ -146,6 +145,18 @@ async function finish(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
   expect(bounds!.x).toBeGreaterThanOrEqual(-1);
   expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
   // The only approved handoff is captured in memory after explicit review.
+  await funnel.getByRole("button", { name: "Agendar agora" }).click();
+  await expect(funnel.getByRole("checkbox", { name: /Conferi os dados/ })).toBeFocused();
+  expect(await page.evaluate(() => (window as QAWindow).__qaWhatsApp)).toEqual([]);
+  await funnel.getByRole("checkbox", { name: /Conferi os dados/ }).press("Space");
+  const notes = funnel.getByRole("textbox", { name: "Observação adicional" });
+  const original = await notes.inputValue();
+  await notes.fill(original + " QA revisão");
+  await expect(funnel.getByRole("checkbox", { name: /Conferi os dados/ })).not.toBeChecked();
+  await notes.fill(original);
+  await expect(funnel.getByRole("checkbox", { name: /Conferi os dados/ })).not.toBeChecked();
+  await funnel.getByRole("checkbox", { name: /Conferi os dados/ }).check();
+  const reviewedText = await messagePreview.textContent();
   await funnel.getByRole("button", { name: "Agendar agora" }).click();
   await expect.poll(() => page.evaluate(() => (window as QAWindow).__qaWhatsApp.length)).toBe(1);
   const result = await page.evaluate(() => {
@@ -163,7 +174,8 @@ async function finish(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
   expect(message).toMatch(/Curitiba/i);
   expect(message).toMatch(/programa/i);
   expect(message).toContain(`*Página de origem:* ${new URL(page.url()).origin}/`);
-  expect(message).toContain(commercialConfig.remoteSupport.priceLabel);
+  expect(message).toContain("Orçamento sujeito à avaliação");
+  expect(message.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(reviewedText!.split("*Resumo comercial")[1].split("_Triagem")[0]);
   expect(message).not.toContain(privateMarker);
   expect(result.events.filter(event => event === "generate_lead")).toHaveLength(0);
   for (const name of ["wa_funnel_open", "triage_start", "wa_funnel_submit"]) {

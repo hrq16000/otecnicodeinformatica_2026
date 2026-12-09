@@ -595,7 +595,7 @@ function detailLabel(eq: EquipmentConfig, a: TriageAnswers): string {
   return parts.join(" · ");
 }
 
-export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
+export function buildTriageSummary(a: TriageAnswers, includeLegacyPricing = true): SummaryRow[] {
   const eq = getEquipment(a.equipment);
   const rules = getPricingRules(a);
   const rows: SummaryRow[] = [];
@@ -623,9 +623,11 @@ export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
       const u = URGENCY_LABEL(a.urgency);
       if (u) rows.push({ label: "Urgência", value: u });
     }
-    rows.push({ label: "Modalidade indicada", value: rules.routeLabel });
-    rows.push({ label: "Valor mínimo informado", value: rules.minPrice });
-    rows.push({ label: "Prazo informado", value: rules.prazo });
+    if (includeLegacyPricing) {
+      rows.push({ label: "Modalidade indicada", value: rules.routeLabel });
+      rows.push({ label: "Valor mínimo informado", value: rules.minPrice });
+      rows.push({ label: "Prazo informado", value: rules.prazo });
+    }
     if (isRecurring(a)) rows.push({ label: "Observação", value: RECURRING_NOTICE });
     if (a.finalNotes.trim()) rows.push({ label: "Observação adicional", value: a.finalNotes.trim() });
     return rows;
@@ -660,9 +662,11 @@ export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
     if (u) rows.push({ label: "Urgência", value: u });
   }
 
-  rows.push({ label: "Modalidade indicada", value: rules.routeLabel });
-  rows.push({ label: "Valor mínimo informado", value: rules.minPrice });
-  rows.push({ label: "Prazo informado", value: rules.prazo });
+  if (includeLegacyPricing) {
+    rows.push({ label: "Modalidade indicada", value: rules.routeLabel });
+    rows.push({ label: "Valor mínimo informado", value: rules.minPrice });
+    rows.push({ label: "Prazo informado", value: rules.prazo });
+  }
 
   if (a.finalNotes.trim()) rows.push({ label: "Observação adicional", value: a.finalNotes.trim() });
   return rows;
@@ -685,8 +689,10 @@ export function buildWhatsAppMessage(
   a: TriageAnswers,
   triageId: string,
   originUrl?: string,
+  commercialSummary?: string,
+  commercialModality?: string,
 ): string {
-  const rows = buildTriageSummary(a);
+  const rows = buildTriageSummary(a, !commercialSummary);
   const business = isBusiness(a);
   const lines: string[] = [];
   lines.push(business
@@ -702,7 +708,11 @@ export function buildWhatsAppMessage(
     lines.push(`*Página de origem:* ${originUrl}`);
   }
   lines.push("");
-  lines.push("Confirmo que li e aceitei as condições apresentadas no funil.");
+  if (commercialSummary) {
+    lines.push(commercialSummary, "", "Conferi o resumo e as condições para solicitar atendimento. A revisão não autoriza a execução de serviços.");
+  } else {
+    lines.push("Confirmo que li e aceitei as condições apresentadas no funil.");
+  }
   const obs = rows.find((r) => r.label === "Observação adicional");
   if (obs?.value.trim()) {
     lines.push("");
@@ -715,7 +725,7 @@ export function buildWhatsAppMessage(
       sym: business ? businessLabel(BUSINESS_INTENT_OPTIONS, a.business["biz-intent"]) : getEquipment(a.equipment)?.symptomField.type === "textarea" ? "outro" : getSymptomLabel(a),
       cidade: parseExplicitLocality(a.fields.bairro || "").locality?.city || "nao-informado",
       bairro: parseExplicitLocality(a.fields.bairro || "").locality?.neighborhood,
-      servico: getPricingRules(a).routeLabel,
+      servico: commercialModality ?? getPricingRules(a).routeLabel,
     }),
   );
 
