@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { EMPTY_ANSWERS, type TriageAnswers } from "@/lib/funnel/triageConfig";
 import { estimateTriageBudget } from "@/lib/technicalBudgetTriage";
 import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
-import { projectFunnelModality } from "./funnelModalityPresentation";
+import { commercialModalityOptions, projectFunnelModality } from "./funnelModalityPresentation";
 import { serializeTechnicalQuote } from "./technicalQuotePresentation";
 
 const residential = (equipment: TriageAnswers["equipment"], symptom: string, fields: TriageAnswers["fields"] = {}): TriageAnswers => ({
@@ -39,6 +39,26 @@ describe("projeção da modalidade técnica sem confirmação comercial inventad
     expect(message).toContain(`*Modalidade indicada:* ${label}`);
     expect(message).toContain("*Modalidade comercial:* A confirmar após avaliação comercial.");
     expect(message).toContain("Orçamento sujeito à avaliação");
+  });
+
+  it("limita as preferências às modalidades compatíveis com a indicação", () => {
+    expect(commercialModalityOptions(residential("pc","instalar-configurar",{liga:"liga-normal"})).map(o=>o.value)).toEqual(["remoto"]);
+    expect(commercialModalityOptions(residential("tv","nao-liga")).map(o=>o.value)).toEqual(["coleta","bancada"]);
+    expect(commercialModalityOptions(residential("pc","montagem-de-pc",{tipo:"desktop"})).map(o=>o.value)).toEqual(["bancada","visita"]);
+    expect(commercialModalityOptions(EMPTY_ANSWERS)).toEqual([]);
+  });
+
+  it("compacta somente razões repetidas mantendo condições e pendências distintas", () => {
+    const result = estimateTriageBudget({answers:residential("tv","nao-liga")});
+    const projection = {...projectTechnicalQuote(result,"qa"),...projectFunnelModality(residential("tv","nao-liga"),result,false)};
+    const message = serializeTechnicalQuote(projection);
+    for (const condition of projection.conditions) expect(message).toContain(condition);
+    for (const item of projection.items) {
+      expect(message).toContain(item.label);
+      if(item.detail) expect(message).toContain(item.detail);
+    }
+    for (const pending of projection.pendingInformation) expect(message).toContain(pending.label);
+    expect(message).toContain("Nenhuma retirada agendada");
   });
 
   it("não apresenta coleta a partir do fallback interno sem equipamento", () => {

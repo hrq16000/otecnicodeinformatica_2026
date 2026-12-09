@@ -128,10 +128,14 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
           scoped.getByRole("button", { name: label }).click();
         });
       }
-      // All technical details were prefilled; the canonical funnel skips
-      // the completed steps and goes straight to the required terms.
-      if (!/ciência e aceite/i.test(funnel.textContent ?? ""))
-        await click("Continuar");
+      // Skip only complete technical fields, never modality acknowledgement.
+      await click("Continuar");
+      const modality = await scoped.findByRole("region", { name: "Referência do atendimento" });
+      expect(within(modality).getByText("Atendimento remoto", { exact: true })).toBeVisible();
+      expect(funnel.textContent).not.toMatch(/ciência e aceite/i);
+      expect(recording.calls).not.toHaveBeenCalled();
+      expect(openSpy).not.toHaveBeenCalled();
+      await click("Continuar");
       await waitFor(() =>
         expect(funnel.textContent).toMatch(/ciência e aceite/i),
       );

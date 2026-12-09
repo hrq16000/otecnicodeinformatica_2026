@@ -40,6 +40,8 @@ export interface TriageBudgetRequest {
   entry?: ConversationalEntry;
   /** Structured facts explicitly confirmed for this revision; no AI or route values here. */
   confirmed?: Readonly<ConfirmedFacts>;
+  /** Interactive quotes require explicit single-device confirmation. */
+  requireQuantityConfirmation?: boolean;
   /** Only a suggestion: never confirms scope, coverage, time or urgency. */
   context?: { serviceId?: string };
   preset?: TriagePreset | null;
@@ -64,6 +66,7 @@ const validators: Record<FactKey, (v: unknown) => boolean> = {
   serviceId: (v) => typeof v === "string" && resolveBudgetService(v) !== null,
   kind: (v) => member(BUDGET_KINDS, v),
   equipment: (v) => member(BUDGET_EQUIPMENT, v),
+  quantity: positiveInt,
   modality: (v) => member(BUDGET_MODALITIES, v),
   complexity: (v) => member(["simple", "complex"], v),
   coverage: (v) => member(["own-operation", "partner"], v),
@@ -117,7 +120,7 @@ function equipmentFor(
       : type === "desktop" || type === "all-in-one"
         ? "pc"
         : undefined;
-  if (eq === "cabeamento") return "rede";
+  if (eq === "cabeamento" || eq === "rede") return "rede";
   if (eq === "outro") return namedEquipment(name);
   return member(BUDGET_EQUIPMENT, eq) ? eq : undefined;
 }
@@ -311,7 +314,7 @@ export function adaptTriageToBudget(
     conflict = true;
   set(
     "equipmentWorks",
-    working,
+    symptom?.value === "montagem-de-pc" ? undefined : working,
     origin("fields.liga", a.fields.liga, entry?.technical.fields.liga),
   );
 
@@ -359,7 +362,10 @@ export function adaptTriageToBudget(
       inferredKind = "maintenance";
     else if (intent) inferredKind = "custom";
   } else if (a.customerType === "residential" && a.equipment) {
-    if (a.equipment === "cabeamento") {
+    if (a.equipment === "rede") {
+      inferredService = "redes-e-wifi";
+      inferredKind = "infrastructure";
+    } else if (a.equipment === "cabeamento") {
       inferredService = "cabeamento-rede";
       inferredKind = "cabling";
     } else if (a.equipment === "pc" && symptom) {
@@ -381,6 +387,15 @@ export function adaptTriageToBudget(
         case "instalar-configurar":
           inferredKind = "initial-visit";
           break;
+        case "rede-wifi":
+          inferredService = "redes-e-wifi";
+          inferredKind = "maintenance";
+          break;
+        case "montagem-de-pc":
+          inferredService = "montagem-de-pc";
+          inferredKind = "assembly";
+          break;
+        case "upgrade-componente":
         case "impressora-periferico":
         case "virus-lentidao":
         case "windows-sistema":
@@ -538,6 +553,7 @@ export function adaptTriageToBudget(
   // A requested deadline (72h/week/no rush) is not the emergency tariff or an appointment.
   // Duration, scope compatibility, travel confirmation, risk, schedule and supplies have no
   // equivalent confirmed triage fields. They come ONLY from structured confirmed facts.
+  if (request.requireQuantityConfirmation && input.quantity !== 1) conflict = true;
   if (conflict) input.evidenceConflict = true;
   const contextSlug = resolveBudgetService(request.context?.serviceId);
   return {
