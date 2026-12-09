@@ -597,6 +597,26 @@ const FAQ_POR_ROTA = {
       resposta:
         "Indicamos o que atende ao caso e você decide onde comprar. Se preferir, a instalação e a configuração ficam por nossa conta depois que o equipamento chegar.",
     },
+    {
+      pergunta: "O que faz o Wi-Fi cair sozinho várias vezes por dia?",
+      resposta:
+        "Quedas de Wi-Fi podem vir da cobertura, interferência, adaptador, roteador ou conexão do provedor. Compare dois aparelhos no mesmo ponto e, se possível, um teste por cabo. Se todos falham também por cabo, investigue o link externo e o equipamento de rede antes de trocar roteador ou plano.",
+    },
+    {
+      pergunta: "Como saber se o problema é o roteador ou o computador?",
+      resposta:
+        "Teste com um segundo dispositivo no mesmo lugar e no mesmo horário. Se só um computador cai, investigue o adaptador e o driver dele; se todos caem juntos, o foco é roteador, cabeamento ou o link da operadora.",
+    },
+    {
+      pergunta: "Por que o Wi-Fi fica lento só em alguns cômodos?",
+      resposta:
+        "O sinal perde intensidade ao atravessar concreto, espelho e caixa d'água. A faixa de 5 GHz é mais rápida e sofre mais com obstáculos, então o mesmo roteador entrega experiências diferentes conforme o cômodo.",
+    },
+    {
+      pergunta: "Onde resolver rede Wi-Fi instável em casa ou no escritório?",
+      resposta:
+        "O ajuste começa por medição de sinal por ambiente e revisão de canal, antes de comprar repetidor. Fazemos esse levantamento presencial na área que atendemos; fora dela, as verificações acima já eliminam boa parte das causas.",
+    },
   ],
   "/problemas/tela-azul": [
     {
@@ -656,27 +676,52 @@ const FAQ_POR_ROTA = {
     {
       pergunta: "Computador que desliga sozinho é vírus?",
       resposta:
-        "Quase nunca. Vírus costuma deixar o sistema lento, exibir anúncios ou travar programas — não cortar a energia da máquina. Desligamento seco é sinal físico: temperatura, fonte ou alimentação.",
+        "Malware pode causar travamentos ou reinícios, mas um corte seco de energia deve levar primeiro à investigação de temperatura e alimentação. A distinção entre desligar completamente e reiniciar ajuda a decidir se software entra como hipótese relevante.",
     },
     {
       pergunta: "Só limpar por dentro resolve?",
       resposta:
-        "Resolve quando a causa é térmica e o dissipador está entupido. Se a fonte estiver degradada ou a memória instável, a limpeza melhora por alguns dias e o problema volta.",
+        "Pode resolver quando a obstrução da refrigeração é a causa confirmada. Se a falha estiver na fonte, memória ou placa, a limpeza não corrige o defeito. Confirme o comportamento após a intervenção.",
     },
     {
       pergunta: "Posso continuar usando até resolver?",
       resposta:
-        "Se o desligamento é térmico e esporádico, o risco é moderado. Se acontece durante gravação de arquivos, o risco de corromper dados é real — faça cópia dos arquivos importantes antes de qualquer coisa.",
+        "Desligamentos inesperados podem interromper gravações e corromper arquivos. Com cheiro de queimado, estalo, aquecimento anormal, líquido ou dificuldade para religar, interrompa o uso e não energize para fazer backup. Sem esses sinais, preserve os dados somente se houver condição segura de uso; evite carga elevada e ciclos de teste repetidos até a avaliação.",
     },
     {
       pergunta: "Como vocês descobrem se é a fonte?",
       resposta:
-        "Medindo tensão sob carga real e, quando possível, substituindo por uma fonte de teste compatível. Fonte que liga não significa fonte saudável: o defeito aparece quando o consumo sobe.",
+        "Medindo tensão sob carga real e, quando possível, substituindo por uma fonte de teste compatível. Fonte que 'liga' não significa fonte saudável: o defeito aparece justamente quando o consumo sobe.",
     },
     {
       pergunta: "Notebook também desliga sozinho por temperatura?",
       resposta:
-        "Sim, e com mais frequência que desktop, porque o espaço interno é menor. Em notebook a limpeza envolve desmontagem parcial e troca de pasta térmica — procedimento de bancada.",
+        "Pode acontecer. O espaço interno menor torna refrigeração e acúmulo de poeira relevantes, mas temperatura não deve ser assumida como causa sem observar o comportamento e medir o equipamento. Em notebook, limpeza interna e revisão térmica exigem desmontagem adequada.",
+    },
+    {
+      pergunta: "Meu PC desliga sozinho e não é temperatura. O que verificar?",
+      resposta:
+        "Comece separando corte seco de reinício. Se a temperatura está normal, verifique tomada e cabo, teste sem régua ou extensão, observe se a falha aparece sob carga e consulte o histórico de eventos do sistema. Fonte instável, memória, placa-mãe e drivers entram na investigação; trocar componentes por tentativa tende a encarecer o diagnóstico.",
+    },
+    {
+      pergunta: "O que faz um computador desligar sozinho sem aviso?",
+      resposta:
+        "Um corte de energia sem aviso pode indicar superaquecimento, fonte instável, alimentação externa ou falha de hardware. Se o computador reinicia em vez de permanecer desligado, erros do sistema e drivers também entram no diagnóstico. O sintoma sozinho não confirma a peça defeituosa.",
+    },
+    {
+      pergunta: "Por que meu computador desliga sozinho quando abro jogos?",
+      resposta:
+        "Jogos exigem picos simultâneos de processador e placa de vídeo. Uma fonte no limite ou com capacitores gastos não sustenta esse pico e corta a energia; dissipação insuficiente produz o mesmo efeito por temperatura.",
+    },
+    {
+      pergunta: "Como testar se o problema é a fonte de alimentação?",
+      resposta:
+        "Sem instrumentos, o teste possível é de exclusão: use o equipamento em outra tomada e circuito, remova periféricos, e observe se o desligamento acompanha a carga. Medição real de tensão sob carga é feita em bancada — improvisar com jumper na fonte não prova estabilidade.",
+    },
+    {
+      pergunta: "Onde consertar um PC que desliga sozinho?",
+      resposta:
+        "Procure quem teste fonte sob carga e meça temperatura antes de trocar peça. Dentro da nossa área de cobertura esse teste faz parte da triagem; fora dela, exija do técnico o mesmo critério antes de aprovar troca de componente.",
     },
   ],
   "/problemas/notebook-nao-carrega": [
@@ -916,6 +961,28 @@ const FAQ_POR_ROTA = {
       pergunta: "Vocês atendem impressora de escritório com várias estações?",
       resposta:
         "A avaliação pode envolver rede, fila, porta, compartilhamento e permissões. Informe modelo, estações afetadas e impacto na operação; confirme modalidade e orçamento. A conclusão deve incluir teste nas estações afetadas, registro de pendências e aceite do responsável.",
+    },
+    {
+      pergunta: "O que verificar quando a impressora não quer imprimir?",
+      resposta:
+        "Confira papel, consumíveis, avisos no painel e se há trabalhos presos na fila. Se o modelo permitir, imprima uma página de teste pelo painel: uma falha nesse teste sugere investigar a impressora; se funcionar, confira conexão, fila e driver do computador.",
+    },
+    {
+      pergunta: "Como descobrir se a impressora offline perdeu a conexão?",
+      resposta:
+        "Confira no painel se a impressora está conectada à rede esperada e compare com outro aparelho autorizado. Se apenas um computador falha, investigue a fila, a porta e o driver; se todos falham, avalie a conectividade e o equipamento antes de alterar endereços ou comprar peças.",
+    },
+    {
+      pergunta:
+        "Por que a impressora imprime uma página de teste mas não o documento?",
+      resposta:
+        "Uma página interna bem-sucedida indica que a impressora conseguiu executar aquele teste, mas não descarta toda falha física. Verifique se o documento foi enviado à fila correta, se existe erro no aplicativo e se a comunicação com o computador está funcionando.",
+    },
+    {
+      pergunta:
+        "Onde pedir ajuda para uma impressora que não imprime em casa ou no escritório?",
+      resposta:
+        "Se a falha estiver na fila ou no driver e houver conexão utilizável, a avaliação pode começar remotamente. Problemas compartilhados de rede podem exigir visita ao endereço; falhas no teste interno ou no mecanismo podem exigir bancada. Confirme modelo, local e disponibilidade antes de agendar.",
     },
   ],
   "/problemas/teclado-notebook-nao-funciona": [
