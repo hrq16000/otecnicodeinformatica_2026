@@ -20,6 +20,7 @@
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve, basename } from "node:path";
 import { BASE_URL, SITE_DOMAIN } from "./lib/site-env.mjs";
+import { parseSitemap, summarizeSitemapInventory, compareSitemapUrls } from "./lib/sitemap-inventory.mjs";
 
 const args = process.argv.slice(2);
 const arg = (n, d) => args.find((a) => a.startsWith(`--${n}=`))?.split("=")[1] ?? d;
@@ -43,7 +44,7 @@ if (!sitemaps.includes("sitemap-index.xml")) {
   problems.push("public/sitemap-index.xml ausente");
 }
 
-let totalUrls = 0;
+const localDocuments = new Map();
 const hoje = new Date().toISOString().slice(0, 10);
 for (const f of sitemaps) {
   const xml = readFileSync(resolve(publicDir, f), "utf8");
@@ -52,7 +53,8 @@ for (const f of sitemaps) {
     continue;
   }
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
-  totalUrls += locs.length;
+  const inventory = parseSitemap(xml);
+  if (inventory) localDocuments.set(f, inventory);
   const invalidas = locs.filter((u) => !/^https:\/\//.test(u));
   if (invalidas.length) problems.push(`${f}: ${invalidas.length} <loc> sem https absoluto`);
   const futuras = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)]
@@ -60,7 +62,8 @@ for (const f of sitemaps) {
     .filter((d) => d > hoje);
   if (futuras.length) problems.push(`${f}: ${futuras.length} <lastmod> no futuro (${futuras[0]})`);
 }
-push("sitemaps", problems.length === 0, `${sitemaps.length} arquivo(s), ${totalUrls} URL(s)`);
+const localInventory = summarizeSitemapInventory(localDocuments.values());
+push("sitemaps", problems.length === 0, `${sitemaps.length} arquivo(s), ${localInventory.urls.length} URL(s) únicas, ${localInventory.indexReferences} referência(s) de índice`);
 
 // ── 2. Chave do IndexNow (local) ──────────────────────────────
 const keyFiles = existsSync(publicDir)
@@ -82,6 +85,7 @@ push("indexnow_key_local", keyName !== null && problems.length === 0, keyName ? 
 // ── 3. Verificação remota (200) ───────────────────────────────
 let remoteKeyStatus = null;
 let remoteSitemapStatus = null;
+let remoteInventory = { status: OFFLINE ? "offline" : "unverified" };
 
 async function head(url) {
   try {
@@ -108,6 +112,46 @@ if (!OFFLINE) {
   remoteSitemapStatus = s.status;
   if (s.status !== 200) warnings.push(`sitemap-index.xml respondeu ${s.status} em ${BASE}`);
   push("sitemap_remote", s.status === 200, `HTTP ${s.status}`);
+
+  // Diagnóstico de paridade, separado do gate histórico. Nunca seguir URLs
+  // arbitrárias vindas do XML remoto: buscar exclusivamente os shards locais
+  // referenciados pelo índice canônico versionado.
+  const localIndex = localDocuments.get("sitemap-index.xml");
+  const remoteIndex = s.status === 200 ? parseSitemap(s.body) : null;
+  if (localIndex?.kind === "index" && remoteIndex?.kind === "index") {
+    const expected = new Set(localIndex.locs);
+    const actual = new Set(remoteIndex.locs);
+    const missingShards = [...expected].filter((url) => !actual.has(url));
+    const extraShards = [...actual].filter((url) => !expected.has(url));
+    const shardResults = await Promise.all(
+      [...expected].map(async (url) => {
+        const name = url.split("/").pop();
+        if (localDocuments.get(name)?.kind !== "urlset") return { name, status: 0, doc: null };
+        const response = await head(`${BASE}/${name}`);
+        const doc = response.status === 200 ? parseSitemap(response.body) : null;
+        return { name, status: response.status, doc: doc?.kind === "urlset" ? doc : null };
+      }),
+    );
+    const unavailableShards = shardResults.filter(({ doc }) => !doc).map(({ name, status }) => ({ name, status }));
+    const complete = !unavailableShards.length && !extraShards.length && !missingShards.length;
+    const remote = summarizeSitemapInventory(shardResults.flatMap(({ doc }) => doc ? [doc] : []));
+    const diff = compareSitemapUrls(localInventory, remote);
+    remoteInventory = {
+      status: complete
+        ? diff.missing.length || diff.extra.length || diff.duplicates.length || remoteIndex.locs.length !== actual.size
+          ? "different"
+          : "match"
+        : extraShards.length || missingShards.length ? "different-index" : "unverified",
+      complete,
+      observedUrls: remote.urls.length,
+      urlEntries: remote.urlEntries,
+      missingShards,
+      extraShards,
+      unavailableShards,
+      ...diff,
+    };
+  }
+  console.log(`Paridade de inventário remoto: ${remoteInventory.status}`);
 } else {
   push("remoto", true, "pulado (--offline)");
 }
@@ -123,7 +167,15 @@ const report = {
   base: BASE,
   offline: OFFLINE,
   indexNow: { key: keyName, remoteStatus: remoteKeyStatus, ok: indexNowOk },
-  sitemap: { files: sitemaps.length, urls: totalUrls, remoteStatus: remoteSitemapStatus },
+  sitemap: {
+    files: sitemaps.length,
+    urls: localInventory.urls.length,
+    urlEntries: localInventory.urlEntries,
+    indexReferences: localInventory.indexReferences,
+    duplicates: localInventory.duplicates,
+    remoteStatus: remoteSitemapStatus,
+    remoteInventory,
+  },
   checks,
   problems,
   warnings,

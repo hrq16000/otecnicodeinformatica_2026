@@ -1,5 +1,6 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import BlogPostPage from "@/pages/BlogPost";
+import NotFound from "@/pages/NotFound";
 import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 import { SITE_BASE_URL } from "@/lib/siteConfig";
 import { isEditorialApproved } from "@/lib/blogEditorialRegistry";
@@ -26,6 +27,7 @@ function BlogPost() {
 
 export const Route = createFileRoute("/blog_/$slug")({
   component: BlogPost,
+  notFoundComponent: NotFound,
   loader: async ({ params }) => {
     const redirectTarget = resolveRedirect(`/blog/${params.slug}`);
     if (redirectTarget) {
@@ -40,8 +42,8 @@ export const Route = createFileRoute("/blog_/$slug")({
       import("@/data/blogProgrammaticPosts"),
     ]);
     const posts = { ...blogPostsContentBase, ...blogSupplementalPosts, ...programmaticPosts };
-    const post = posts[params.slug] ?? null;
-    if (!post) return { post: null };
+    const post = Object.hasOwn(posts, params.slug) ? posts[params.slug] : null;
+    if (!post) throw notFound();
     return {
       post: {
         title: post.title,
