@@ -174,7 +174,7 @@ export async function requestPreciseLocation(authorized = false): Promise<GeoCon
 
 // Localidade de atendimento escrita pelo visitante. Não usa IP, GPS,
 // busca externa ou inferência do modelo. Cobertura limitada ao catálogo local.
-import { FUNCTIONAL_CURITIBA_OPTIONS as CURITIBA_BAIRROS_NOMES, RMC_MUNICIPALITY_IDS, RMC_MUNICIPALITY_NAMES } from "./territorialCatalog";
+import { FUNCTIONAL_CURITIBA_OPTIONS as CURITIBA_BAIRROS_NOMES, RMC_MUNICIPALITY_IDS, RMC_MUNICIPALITY_NAMES, SJP_MAPPED_LOCALITIES } from "./territorialCatalog";
 import type { EntryLocality, EntryPrivateAddress } from "./funnel/entryContract";
 import type { ServiceRoute } from "./funnel/triageConfig";
 import { normalizeEntryText } from "./funnel/entryPrivacy";
@@ -186,10 +186,19 @@ const localityNormalize = (value: string) => normalizeEntryText(value)
   .replace(/\b(?:em|no|na)\s+/g, " ")
   .replace(/(?:^|[,/])\s*(?:cidade|municipio|estado|uf)\s+/g, " ")
   .replace(/\bbairro\s+(?!alto(?:\s*[,/]|\s+curitiba\b|$))/g, "")
-  .replace(/parana/g, "pr").replace(/[,/–-]/g, " ").replace(/\s+/g, " ").trim();
+  .replace(/parana/g, "pr").replace(/[,/–-]/g, " ").replace(/\bsjp\b/g, "sao jose dos pinhais").replace(/\s+/g, " ").trim();
 const cityByName = (value: string) => cities.find(city => normalizeEntryText(city) === value);
 const neighborhoodByName = (value: string) =>
   CURITIBA_BAIRROS_NOMES.find(bairro => normalizeEntryText(bairro) === value);
+// These map labels are not yet classified for the EntryLocality contract.
+// Recognize qualified mentions as pending, without dropping the neighborhood.
+const isQualifiedMappedSjp = (value: string) => SJP_MAPPED_LOCALITIES.some(record =>
+  [record.name, ...record.aliases].some(name => {
+    const n = localityNormalize(name);
+    const c = "sao jose dos pinhais";
+    return [n + " " + c, c + " " + n].some(label => value === label || value === label + " pr");
+  }),
+);
 
 function resolveLocality(city: string, neighborhood?: string): EntryLocality {
   return { city, uf: "PR", ibge: municipalityIds[city], ...(neighborhood ? { neighborhood } : {}),
@@ -219,7 +228,7 @@ export function parseExplicitLocality(text: string): { locality?: EntryLocality;
   // Standalone canonical answers and address-free "Bairro, Cidade, UF".
   for (const line of normalized.split(/[.!;\n]/)) {
     const v = localityNormalize(line);
-    if (cityByName(v) || neighborhoodByName(v) || cities.some(c => UFS.some(uf => v === normalizeEntryText(c) + " " + uf)) ||
+    if (cityByName(v) || neighborhoodByName(v) || isQualifiedMappedSjp(v) || cities.some(c => UFS.some(uf => v === normalizeEntryText(c) + " " + uf)) ||
         CURITIBA_BAIRROS_NOMES.some(b => v === normalizeEntryText(b) + " curitiba" || v === normalizeEntryText(b) + " curitiba pr")) {
       fragments.push(line);
     }

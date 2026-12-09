@@ -31,4 +31,23 @@ describe("territorial catalog independent of editorial and availability", () => 
     expect(validateEntryLocality({ city: "Balsa Nova", uf: "PR", ibge: "4102307" })?.label).toBe("Balsa Nova, PR");
     expect(validateEntryLocality({ city: "Balsa Nova", uf: "PR", ibge: "4106902" })).toBeUndefined();
   });
+  it("resolves the SJP alias only in explicit locality context", () => {
+    for (const value of ["SJP", "SJP, PR", "São José dos Pinhais", "Sao Jose dos Pinhais", "moro em SJP"]) {
+      expect(parseExplicitLocality(value).locality).toMatchObject({
+        city: "São José dos Pinhais", uf: "PR", ibge: "4125506",
+      });
+    }
+    expect(parseExplicitLocality("SJP, SC").locality).toBeUndefined();
+    expect(parseExplicitLocality("Você atende SJP?").locality).toBeUndefined();
+    expect(parseExplicitLocality("Meu computador veio da loja SJP").locality).toBeUndefined();
+  });
+  it("does not silently discard or misclassify mapped SJP names", () => {
+    for (const value of ["Afonso Pena, SJP", "Afonso Pena, São José dos Pinhais", "Centro, São José dos Pinhais", "Quississana, SJP"]) {
+      expect(parseExplicitLocality(value)).toEqual({ localityPending: true });
+    }
+    expect(parseExplicitLocality("Centro")).toEqual({ localityPending: true });
+    expect(parseExplicitLocality("Centro, Curitiba").locality).toMatchObject({
+      city: "Curitiba", neighborhood: "Centro", ibge: "4106902",
+    });
+  });
 });
