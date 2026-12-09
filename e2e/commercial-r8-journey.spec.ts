@@ -165,6 +165,7 @@ for(const width of [390,768,1440]) {
         await expect(message).toContainText(city);
         await expect(message).toContainText(item.path);
         await expect(message).toContainText(/avaliação|a definir/i);
+        if(item.id==="quantidade") await expect(message).toContainText("Quantidade informada: 3");
         await review.check();
         await send.click();
         await expect.poll(async()=>(await opens(page)).length).toBe(1);
@@ -177,6 +178,7 @@ for(const width of [390,768,1440]) {
         expect(url.searchParams.get("text")).toContain(city);
         expect(url.searchParams.get("text")).toMatch(item.issue);
         expect(url.searchParams.get("text")).toContain("Observação QA R7.");
+        if(item.id==="quantidade") expect(url.searchParams.get("text")).toContain("Quantidade informada: 3");
       });
     }
   }

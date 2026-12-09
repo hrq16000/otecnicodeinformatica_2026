@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveTriagePresetHint } from "./routePresetHint";
 import { resolveEntry } from "./entryExtraction";
 import { EMPTY_ANSWERS } from "./triageConfig";
-import { materialAnswersKey, retainBudgetFacts } from "../../components/commercial/CommercialBudgetFacts";
+import { materialAnswersKey, modalityAcknowledgementKey, retainBudgetFacts } from "../../components/commercial/CommercialBudgetFacts";
 import { estimateTechnicalBudget } from "../technicalBudget";
 import { adaptTriageToBudget } from "../technicalBudgetTriage";
 
@@ -15,6 +15,24 @@ describe("R8 commercial facts and presets", () => {
     expect(resolveEntry("Quero montagem de PC gamer", {}).technical.symptom).toBe("montagem-de-pc");
     expect(resolveEntry("Preciso instalar mais RAM no computador", {}).technical.symptom).toBe("upgrade-componente");
     expect(resolveEntry("Quero trocar a RAM do computador", {}).technical.symptom).toBe("trocar-componente");
+  });
+  it("preserves plural functioning and symptoms without inventing a single device", () => {
+    const entry = resolveEntry("Tenho três computadores desktop que ligam normalmente, mas estão lentos. Quero atendimento no endereço.", {});
+    expect(entry.technical).toMatchObject({equipment:"pc", symptom:"virus-lentidao", fields:{tipo:"desktop", liga:"liga-normal"}});
+  });
+  it("does not turn a RAM suspicion into replacement or an expansion into initial assembly", () => {
+    expect(resolveEntry("Meu computador está com suspeita de defeito na RAM.", {}).technical.symptom).not.toBe("trocar-componente");
+    expect(resolveEntry("Quero adicionar memória RAM ao computador", {}).technical.symptom).toBe("upgrade-componente");
+    expect(resolveEntry("Quero substituir a memória RAM defeituosa do computador", {}).technical.symptom).toBe("trocar-componente");
+  });
+  it("binds modality to material facts, not later logistics or quote revision", () => {
+    const before = {...EMPTY_ANSWERS, fields:{nome:"A",bairro:"Curitiba"}};
+    const view = {revision:"1", service:"Notebook", modality:"Coleta e entrega", complexity:null, pricing:{kind:"assessment_required" as const,reason:"A avaliar"}, items:[], pendingInformation:[], modalityConditions:["Avaliação"], conditions:["Avaliação"]};
+    const key = modalityAcknowledgementKey(before, {}, view);
+    const logistics = {...view, revision:"2", conditions:["Avaliação","Faixa de coleta informada: f3"]};
+    expect(modalityAcknowledgementKey(before, {}, logistics)).toBe(key);
+    expect(modalityAcknowledgementKey(before, {risk:"delicate"}, logistics)).not.toBe(key);
+    expect(modalityAcknowledgementKey({...before, fields:{...before.fields,bairro:"São José dos Pinhais"}}, {}, logistics)).not.toBe(key);
   });
   it("keeps confirmed facts on a name edit and drops travel facts on locality change", () => {
     const before = {...EMPTY_ANSWERS,fields:{nome:"A",bairro:"Curitiba"}};

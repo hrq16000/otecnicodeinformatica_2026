@@ -43,8 +43,8 @@ const pcSymptoms: [string, RegExp][] = [
   ["impressora-periferico", /\b(impressora|periferico|mouse|webcam|nao imprime|impressao)\b/],
   ["recuperar-arquivos", /\b(recuperar|recuperacao de) (arquivos|dados)\b|\b(?:perdi|perda de|sumiram|desapareceu|perdeu) (?:os |meus )?(?:arquivos|dados)\b|\b(?:arquivos|dados) (?:apagados|perdidos|deletados|excluidos|corrompidos)\b/],
   ["montagem-de-pc", /\b(?:montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/],
-  ["upgrade-componente", /\b(?:upgrade|mais ram|aumentar memoria)\b/],
-  ["trocar-componente", /\b(?:trocar|substituir|instalar) (?:o |a )?(?:hd|ssd|memoria|fonte|componente)\b/],
+  ["upgrade-componente", /\b(?:upgrade|mais (?:ram|memoria)|(?:aumentar|expandir|adicionar) (?:a )?(?:ram|memoria))\b/],
+  ["trocar-componente", /\b(?:trocar|substituir) (?:o |a )?(?:hd|ssd|ram|memoria(?: ram)?|fonte|componente)\b|\binstalar (?:o |a )?(?:hd|ssd|memoria|fonte|componente)\b/],
   ["rede-wifi", /\b(?:wifi|wi fi|conexao|rede)\b/],
   ["tela-teclado-bateria", /\b(tela (?:quebrada|trincada|rachada)|teclado|bateria|nao carrega|nao esta carregando|sem carga)\b/],
   ["outro", /\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|limpeza interna|manutencao preventiva|(?:hd|ssd|disco|armazenamento) (?:nao reconhece|nao reconhecido|nao detectado|com falha|falhando|sumiu|corrompido))\b/],
@@ -65,6 +65,12 @@ const deviceSymptoms: Partial<Record<EquipmentId, [string, RegExp][]>> = {
 const NO_VIDEO = /\b(?:tela preta|sem (?:imagem|video|sinal de video)|nao (?:da|apresenta|mostra|exibe|aparece) (?:imagem|video))\b/;
 function pcSymptomMatches(text: string) {
   const symptoms = matchesFor(text, pcSymptoms);
+  // A stated expansion is not a replacement just because its action is installation.
+  // Conflicting explicit replacement + upgrade remains ambiguous for clarification.
+  if (symptoms.includes("upgrade-componente") && symptoms.includes("trocar-componente") &&
+      !matchesFor(text, [["replacement", /\b(?:trocar|substituir) (?:o |a )?(?:hd|ssd|ram|memoria|fonte|componente)\b/]]).length) {
+    symptoms.splice(symptoms.indexOf("trocar-componente"), 1);
+  }
   // A restart is a symptom, not proof of a Windows or component fault.
   if (!symptoms.includes("windows-sistema") &&
       matchesFor(text, [["outro", /\b(?:reinicia|reiniciando|reiniciou|reinicios|reiniciacoes|desliga sozinho)\b/]]).length)
@@ -151,7 +157,7 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
     const powered = /\b(?:liga|ligado|acende)\b/.test(text) && !noPower;
     const noBoot = powered && (NO_VIDEO.test(text) ||
       /\b(?:liga mas|liga e nao)\b.*\b(?:nao inicia|nao inicializa)\b/.test(text));
-    const normal = /\b(?:liga normalmente|liga e inicia|inicia normalmente|funciona normalmente)\b/.test(text);
+    const normal = /\b(?:ligam? normalmente|ligam? e iniciam?|iniciam? normalmente|funcionam? normalmente)\b/.test(text);
     if (/\b(?:liga e desliga|liga mas desliga)\b/.test(text)) data.liga = "liga-desliga";
     else if (!intermittent && !normal && noBoot && !noPower) data.liga = "liga-nao-inicia";
     else if (!intermittent && noPower && !normal && !noBoot) data.liga = "nao-liga";

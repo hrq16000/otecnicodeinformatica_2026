@@ -1,5 +1,6 @@
 import type { TechnicalBudgetInput } from "@/lib/technicalBudget";
 import type { TriageAnswers } from "@/lib/funnel/triageConfig";
+import type { FunnelQuoteView } from "./funnelModalityPresentation";
 
 type Facts = Omit<TechnicalBudgetInput, "evidenceConflict">;
 type FactKey = keyof Facts;
@@ -7,6 +8,18 @@ type FactKey = keyof Facts;
 export function materialAnswersKey(a: TriageAnswers): string {
   const fields = Object.fromEntries(Object.entries(a.fields).filter(([key]) => key !== "nome"));
   return JSON.stringify({ customerType: a.customerType, equipment: a.equipment, symptom: a.symptom, fields, business: a.business, urgency: a.urgency });
+}
+
+/** Snapshot of what was presented at modality, excluding later collection logistics.
+ * The final review still binds the complete quote, terms and collection state. */
+export function modalityAcknowledgementKey(
+  answers: TriageAnswers, facts: Facts,
+  quote: Pick<FunnelQuoteView, "modality" | "modalityStatus" | "pricing" | "service" | "complexity" | "items" | "pendingInformation"> & { modalityConditions: readonly string[] },
+): string {
+  return JSON.stringify({ technical: materialAnswersKey(answers), facts, modality: quote.modality,
+    modalityStatus: quote.modalityStatus, pricing: quote.pricing, service: quote.service,
+    complexity: quote.complexity, items: quote.items, pending: quote.pendingInformation,
+    conditions: quote.modalityConditions });
 }
 
 export function retainBudgetFacts(facts: Facts, previous: TriageAnswers, next: TriageAnswers): Facts {

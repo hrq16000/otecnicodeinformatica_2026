@@ -67,7 +67,7 @@ import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
 import type { ConversationalEntry as QuoteEntry } from "@/lib/funnel/entryContract";
 import catalog from "@/features/service-catalog/data/services-catalog.json";
 import type { TechnicalBudgetInput } from "@/lib/technicalBudget";
-import { CommercialBudgetFacts, materialAnswersKey, retainBudgetFacts } from "./commercial/CommercialBudgetFacts";
+import { CommercialBudgetFacts, materialAnswersKey, modalityAcknowledgementKey, retainBudgetFacts } from "./commercial/CommercialBudgetFacts";
 import { parseExplicitLocality } from "@/lib/geoContext";
 import { technicalOrientation } from "@/lib/funnel/entryReplies";
 
@@ -372,6 +372,8 @@ export const WhatsAppFunnel = () => {
         ?? (isBusiness(answers) ? "Atendimento empresarial — escopo a confirmar" : getSymptomLabel(answers) || null),
       ...modality,
       complexity: result.complexity === "simple" ? "Simples" : result.complexity === "complex" ? "Complexa" : null,
+      // Terms-stage logistics may refine the final review, not the modality already presented.
+      modalityConditions: [...new Set([...view.conditions, ...terms.map(term => term.text)])],
       conditions: [...new Set([...view.conditions, ...logistics, ...terms.map(term => term.text),
         confirmedBudgetFacts.quantity === undefined ? "Quantidade de equipamentos a confirmar." : `Quantidade informada: ${confirmedBudgetFacts.quantity}.`,
         "As referências não são aditivas nem autorizam execução."])],
@@ -403,7 +405,7 @@ export const WhatsAppFunnel = () => {
     persist(STORAGE_KEY, updated);
     setCriteriosOk(false);
   };
-  const modalityKey = JSON.stringify({ technical: materialAnswersKey(answers), confirmedBudgetFacts, modality: quote.modality, modalityStatus: quote.modalityStatus, pricing: quote.pricing, conditions: quote.conditions });
+  const modalityKey = modalityAcknowledgementKey(answers, confirmedBudgetFacts, quote);
   currentModalityKeyRef.current = modalityKey;
   useEffect(() => {
     const steps = getSteps(answers);
