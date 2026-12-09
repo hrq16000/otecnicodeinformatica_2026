@@ -850,11 +850,44 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   });
   expect(cls, `Água Verde CLS sources: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
   // The route-scoped exclusion must not remove styling used by the Home.
+  // A correct URL and stylesheet can coexist with a failed route error boundary.
+  const pageErrors: string[] = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error" && message.text().includes("[app:error-boundary]")) {
+      pageErrors.push(message.text());
+    }
+  });
   await page.getByRole("navigation", { name: "Breadcrumb", exact: true })
     .getByRole("link", { name: "Início", exact: true }).click();
   await expect(page).toHaveURL(new URL("/", url.origin).href);
   await expect(page.locator(cinematic)).toHaveCount(1);
   await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Assistência técnica de informática");
+  await expect(page.locator('script[data-schema-key="breadcrumb"]')).toHaveCount(0);
+  await expect(page.locator('script[data-schema-key="web-page"]')).toHaveCount(1);
+  await expect(page.locator('script[data-schema-key="faq"]')).toHaveCount(1);
+  const homeSlots = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+    nodes.map(node => ({ slot: (node as HTMLScriptElement).dataset.schemaKey, json: node.textContent ?? "" })),
+  );
+  expect(new Set(homeSlots.map(node => node.slot)).size).toBe(homeSlots.length);
+  expect(homeSlots.map(node => node.json).join("\n")).not.toContain("/bairros/agua-verde#");
+  expect(JSON.parse(homeSlots.find(node => node.slot === "web-page")!.json).url).toMatch(/\/$/);
+
+  // History traversal must not reintroduce a detached node or stale schemas.
+  await page.goBack();
+  await expect(page).toHaveURL(url.href);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Água Verde");
+  await expect(page.locator('script[data-schema-key="breadcrumb"]')).toHaveCount(1);
+  await expect.poll(async () =>
+    JSON.parse((await page.locator('script[data-schema-key="web-page"]').textContent()) ?? "{}").url,
+  ).toMatch(/\/bairros\/agua-verde$/);
+  await page.goForward();
+  await expect(page).toHaveURL(new URL("/", url.origin).href);
+  await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
+  await expect(page.locator('script[data-schema-key="breadcrumb"]')).toHaveCount(0);
+  await expect(page.locator('script[data-schema-key="web-page"]')).toHaveCount(1);
+  expect(pageErrors).toEqual([]);
 });
 
 // Route-owned content must remain visible without the Fizz reveal runtime.

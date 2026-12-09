@@ -115,6 +115,10 @@ function renderSlot(slot: SchemaSlot) {
     el.dataset.schemaKey = slot;
     document.head.appendChild(el);
   }
+  // The SSR sink owns only its opaque container. Transfer adopted scripts
+  // to the registry's head before React removes that container after
+  // hydration. Subsequent SPA routes use only this client registry.
+  if (el.closest("[data-jsonld-ssr]")) document.head.appendChild(el);
   el.text = JSON.stringify(winner.schema);
   el.dataset.schemaOwner = winner.owner;
   el.dataset.schemaPriority = String(winner.priority);
