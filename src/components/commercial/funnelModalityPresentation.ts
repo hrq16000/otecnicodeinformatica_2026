@@ -41,7 +41,9 @@ export function projectFunnelModality(
   const commercial = result.modality && BUDGET_LABEL[result.modality];
   const compatible = !!commercial && (!technicalKnown || result.modality === route ||
     (route === "coleta" && result.modality === "bancada"));
-  const modality = technical ?? (compatible ? commercial : null);
+  const modality = route === "orientacao" && answers.symptom === "montagem-de-pc"
+    ? (commercial || "Orientação — bancada ou visita a confirmar")
+    : technical ?? (compatible ? commercial : null);
   const commercialStatus = compatible
     ? `${commercial} — considerada na avaliação; contratação a confirmar.`
     : "A confirmar após avaliação comercial.";

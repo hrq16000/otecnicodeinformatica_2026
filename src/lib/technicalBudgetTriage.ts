@@ -40,6 +40,8 @@ export interface TriageBudgetRequest {
   entry?: ConversationalEntry;
   /** Structured facts explicitly confirmed for this revision; no AI or route values here. */
   confirmed?: Readonly<ConfirmedFacts>;
+  /** Interactive quotes require explicit single-device confirmation. */
+  requireQuantityConfirmation?: boolean;
   /** Only a suggestion: never confirms scope, coverage, time or urgency. */
   context?: { serviceId?: string };
   preset?: TriagePreset | null;
@@ -64,6 +66,7 @@ const validators: Record<FactKey, (v: unknown) => boolean> = {
   serviceId: (v) => typeof v === "string" && resolveBudgetService(v) !== null,
   kind: (v) => member(BUDGET_KINDS, v),
   equipment: (v) => member(BUDGET_EQUIPMENT, v),
+  quantity: positiveInt,
   modality: (v) => member(BUDGET_MODALITIES, v),
   complexity: (v) => member(["simple", "complex"], v),
   coverage: (v) => member(["own-operation", "partner"], v),
@@ -550,6 +553,7 @@ export function adaptTriageToBudget(
   // A requested deadline (72h/week/no rush) is not the emergency tariff or an appointment.
   // Duration, scope compatibility, travel confirmation, risk, schedule and supplies have no
   // equivalent confirmed triage fields. They come ONLY from structured confirmed facts.
+  if (request.requireQuantityConfirmation && input.quantity !== 1) conflict = true;
   if (conflict) input.evidenceConflict = true;
   const contextSlug = resolveBudgetService(request.context?.serviceId);
   return {
