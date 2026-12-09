@@ -136,3 +136,61 @@ test("sem JavaScript: 14 serviços e FAQ navegável por teclado", async ({ brows
     await context.close();
   }
 });
+
+
+// Slugs inexistentes devem produzir um 404 HTTP antes do streaming, não apenas
+// renderizar a recuperação em uma resposta 200. Casos do monitor 48145958614.
+const missingDynamicRoutes = [
+  "/servicos/formatacao/bairro-que-nao-existe-xyz",
+  "/servicos/formatacao/centro-inexistente-xyz",
+  "/marcas/marca-inexistente-xyz",
+  "/marcas/dell-inexistente",
+  "/problemas/problema-inexistente-xyz",
+  "/problemas/tela-azul-inexistente-xyz",
+  "/procedimentos/procedimento-inexistente-xyz",
+  "/procedimentos/reballing-inexistente-xyz",
+  "/blog/post-que-nao-existe-2026",
+];
+
+test.describe("SEO — status HTTP de slugs dinâmicos", () => {
+  for (const path of missingDynamicRoutes) {
+    test(`404 SSR sem redirecionamento: ${path}`, async ({ request }) => {
+      for (const query of ["", "?utm_source=qa&utm_medium=e2e"]) {
+        const response = await request.get(`${BASE}${path}${query}`, { maxRedirects: 0 });
+        expect(response.status()).toBe(404);
+        const html = await response.text();
+        expect(html).toContain("Página não encontrada");
+        expect(html).toMatch(/<meta\b[^>]*content=["']noindex,\s*nofollow["'][^>]*>/i);
+        expect(html).not.toMatch(/<link\b[^>]*rel=["']canonical["']/i);
+        expect(html).not.toMatch(/<script\b[^>]*type=["']application\/ld\+json["']/i);
+      }
+    });
+  }
+
+  test("recuperação permanece visível sem JavaScript", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    try {
+      const page = await context.newPage();
+      const response = await page.goto(`${BASE}/marcas/marca-inexistente-xyz`);
+      expect(response?.status()).toBe(404);
+      await expect(page.getByRole("heading", { level: 1, name: "Página não encontrada" })).toBeVisible();
+      await expect(page.locator('a[href="/"]').first()).toBeVisible();
+    } finally {
+      await context.close();
+    }
+  });
+
+  for (const path of [
+    "/marcas/dell",
+    "/problemas/upgrade-deu-problema",
+    "/procedimentos/reballing-bga-curitiba",
+    "/blog/quando-trocar-hd-por-ssd",
+    "/servicos/formatacao-computador/curitiba",
+    "/servicos/formatacao-computador/cic",
+  ]) {
+    test(`rota válida mantém HTTP 200: ${path}`, async ({ request }) => {
+      const response = await request.get(`${BASE}${path}`, { maxRedirects: 0 });
+      expect(response.status()).toBe(200);
+    });
+  }
+});

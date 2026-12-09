@@ -7,7 +7,8 @@
 // ─────────────────────────────────────────────────────────────
 import { evaluateDraft, validatePhotoMetadata, type DraftCase } from "@/lib/technicalCaseDraftStore";
 
-export const MIN_REVIEWED_PHOTOS = 3;
+import { MIN_REVIEWED_PHOTOS } from "@/lib/technicalCases";
+export { MIN_REVIEWED_PHOTOS };
 
 export interface AuditRequirement {
   id: string;

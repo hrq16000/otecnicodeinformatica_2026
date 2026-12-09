@@ -338,8 +338,8 @@ export const METODO_EDITORIAL: { titulo: string; desc: string }[] = [
     desc: "Não publicamos avaliação, depoimento, percentual de sucesso, volume de clientes ou certificação sem evidência auditável. Quando não há prova, o bloco simplesmente não existe.",
   },
   {
-    titulo: "Revisão técnica na bancada",
-    desc: "O conteúdo é revisado por quem executa o reparo. Quando a experiência prática contradiz o senso comum da internet, o texto assume a posição da bancada e explica o porquê.",
+    titulo: "Revisão e evidência técnica",
+    desc: "Distinguimos procedimentos fundamentados em documentação de resultados observados na prática. Teste ou atendimento específico só é relatado quando há registro técnico, revisão e autorização verificáveis.",
   },
 ];
 
