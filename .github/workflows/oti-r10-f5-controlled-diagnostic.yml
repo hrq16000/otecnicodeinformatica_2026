@@ -1,0 +1,175 @@
+name: R10 F5 - controlled diagnostic (not release gate)
+on:
+  push:
+    branches: [diagnostics/oti-r10-f5-controlled-performance]
+permissions:
+  contents: read
+concurrency:
+  group: oti-r10-f5-controlled-diagnostic
+  cancel-in-progress: false
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Isolated builds and paired measurements
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          W="$RUNNER_TEMP/r10-builds"
+          OUT="$GITHUB_WORKSPACE/r10-evidence"
+          mkdir -p "$W" "$OUT"
+          MAIN=4cdff9bc5ee60423c2f52ae51f770f720c7906f6
+          BACKUP=dd18dfee01c654109339d2d357a93f50c19ec21c
+          AGUA=f6ce412913627ef55a85d6177b6b819e7ae186f2
+          EMPRESAS=0cc1309e2b2864cf189f228e49d949a95de2a876
+          { node --version; npm --version; bun --version; google-chrome --version; lscpu; } > "$OUT/environment.txt"
+          prepare() {
+            local name="$1" sha="$2" merge="$3"
+            git cat-file -e "$sha^{commit}"
+            git worktree add --detach "$W/$name" "$sha"
+            (
+              cd "$W/$name"
+              if [ "$merge" = yes ]; then
+                git -c user.name=Diagnostic -c user.email=diagnostic@example.invalid merge --no-commit --no-ff "$MAIN"
+              else
+                git merge-base --is-ancestor "$MAIN" HEAD
+              fi
+              git rev-parse HEAD > "$OUT/$name.head"
+              git write-tree > "$OUT/$name.tree"
+              git diff HEAD --stat > "$OUT/$name.diffstat"
+            )
+          }
+          build() {
+            local name="$1"
+            (
+              cd "$W/$name"
+              sha256sum package-lock.json > "$OUT/$name.lock"
+              python -c 'import json; print(json.dumps(json.load(open("lighthouserc.mobile.json"))["ci"]["collect"]["settings"],sort_keys=True))' > "$OUT/$name.settings"
+              cmp "$OUT/main.settings" "$OUT/$name.settings"
+              test "$(cut -d' ' -f1 "$OUT/main.lock")" = "$(cut -d' ' -f1 "$OUT/$name.lock")"
+              npm ci --no-audit --no-fund
+              VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build
+              npx --no-install lighthouse --version > "$OUT/$name.lighthouse"
+            ) > "$OUT/$name.build.log" 2>&1
+          }
+          measure() {
+            local name="$1" route="$2" label="$3" sample="$4"
+            local prefix="$OUT/$label-$name-$sample"
+            (
+              cd "$W/$name"
+              setsid npm run preview -- --port 4173 > "$prefix.server.log" 2>&1 &
+              server=$!
+              cleanup() { kill -- "-$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true; }
+              trap cleanup EXIT
+              npx --no-install wait-on http-get://127.0.0.1:4173/ --timeout 90000
+              # One fresh Chrome process, same route, same settings as official CI.
+              npx --no-install lighthouse "http://localhost:4173$route" \
+                --save-assets --output=json --output-path="$prefix.report.json" \
+                --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
+                --form-factor=mobile --screenEmulation.mobile=true --screenEmulation.width=412 \
+                --screenEmulation.height=915 --screenEmulation.deviceScaleFactor=1.75 \
+                --throttling-method=simulate --throttling.rttMs=150 \
+                --throttling.throughputKbps=1638.4 --throttling.cpuSlowdownMultiplier=4
+            ) > "$prefix.measure.log" 2>&1
+          }
+          pair() {
+            local a="$1" b="$2" route="$3" label="$4"
+            for i in 1 2 3; do
+              if [ "$i" = 2 ]; then
+                measure "$b" "$route" "$label" "$i"
+                measure "$a" "$route" "$label" "$i"
+              else
+                measure "$a" "$route" "$label" "$i"
+                measure "$b" "$route" "$label" "$i"
+              fi
+            done
+          }
+          prepare main "$MAIN" no
+          build main
+          prepare backup "$BACKUP" no
+          build backup
+          pair main backup /servicos/backup-para-empresas backup
+          prepare agua "$AGUA" no
+          build agua
+          pair main agua /bairros/agua-verde agua
+          prepare empresas "$EMPRESAS" yes
+          build empresas
+          prepare empresas-css "$EMPRESAS" yes
+          # Scratch-only intervention: no tracked production branch changes.
+          (
+            cd "$W/empresas-css"
+            python - <<'PY'
+          from pathlib import Path
+          p = Path("src/routes/__root.tsx")
+          s = p.read_text()
+          old = 'match.routeId === "/bairros_/agua-verde",'
+          assert s.count(old) == 1, "Unexpected CSS guard"
+          p.write_text(s.replace(old, 'match.routeId === "/bairros_/agua-verde" ||\n          match.routeId === "/empresas",'))
+          PY
+            git add src/routes/__root.tsx
+            git write-tree > "$OUT/empresas-css.tree"
+            git diff --cached -- src/routes/__root.tsx > "$OUT/empresas-css.scratch.diff"
+          )
+          build empresas-css
+          # Rotate order across the three compositions; never discard an outlier.
+          for spec in "1 main empresas empresas-css" "2 empresas empresas-css main" "3 empresas-css main empresas"; do
+            read -r i first second third <<< "$spec"
+            for name in "$first" "$second" "$third"; do
+              measure "$name" /empresas empresas "$i"
+            done
+          done
+      - name: Raw reports, traces, devtools logs and build identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r10-f5-paired-evidence
+          path: r10-evidence/
+          retention-days: 7
+          if-no-files-found: error
+  public-manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4cdff9bc5ee60423c2f52ae51f770f720c7906f6
+          persist-credentials: false
+      - name: Public SHA, fail closed before any further checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p r10-public
+          BASE=https://otecnicodeinformatica.com.br
+          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
+            -D r10-public/manifest.headers "$BASE/build-version.json?t=$(date +%s)" -o r10-public/build-version.json
+          python - <<'PY'
+          import json
+          m=json.load(open("r10-public/build-version.json"))
+          print(m)
+          assert m.get("version") in ("4cdff9b", "4cdff9bc5ee60423c2f52ae51f770f720c7906f6"), "Public SHA not confirmed as expected main"
+          assert m.get("buildTime"), "Missing build time"
+          PY
+          node scripts/smoke-pos-deploy.mjs --base="$BASE" | tee r10-public/smoke.txt
+          # Existing monitoring code; no IndexNow submission, no credentials.
+          node scripts/check-sitemap-status.mjs --base="$BASE" | tee r10-public/sitemap.txt
+          cp reports/sitemap-status.json r10-public/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r10-f5-public-manifest
+          path: r10-public/
+          retention-days: 7
+          if-no-files-found: warn
