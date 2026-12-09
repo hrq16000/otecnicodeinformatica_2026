@@ -1,0 +1,53 @@
+name: OTI R10 F4 - official Prettier proof
+on:
+  push:
+    branches: [qa/oti-r10-f4-prettier-proof]
+    paths: ['.github/workflows/oti-r10-f4-prettier-proof.yml']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c2020c14994d506829ad102c0c11d1dea6b5991b
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Official formatting and focal regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          test "$(npx --no-install prettier --version)" = 3.9.6
+          npx --no-install prettier --version
+          p=scripts/lib/cluster-problemas-static.mjs
+          npx --no-install prettier --write "$p"
+          npx --no-install prettier --check "$p"
+          git diff --check
+          test "$(git diff --name-only)" = "$p"
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          import { parse } from '@babel/parser';
+          import assert from 'node:assert/strict';
+          const path = 'scripts/lib/cluster-problemas-static.mjs';
+          const canonical = source => JSON.stringify(parse(source,{sourceType:'module'}).program, (key,value) => ['start','end','loc','extra','leadingComments','trailingComments','innerComments'].includes(key) ? undefined : value);
+          assert.equal(canonical(execFileSync('git',['show','HEAD:'+path],{encoding:'utf8'})),canonical(readFileSync(path,'utf8')));
+          console.log('AST identical; strings, URLs and expressions preserved');
+          NODE
+          npx --no-install vitest run --project scripts scripts/__tests__/technical-diagnosis-r8.test.mjs
+          mkdir -p "$RUNNER_TEMP/oti-format-proof"
+          git diff -- "$p" > "$RUNNER_TEMP/oti-format-proof/prettier.diff"
+          cp "$p" "$RUNNER_TEMP/oti-format-proof/cluster-problemas-static.mjs"
+          git rev-parse HEAD > "$RUNNER_TEMP/oti-format-proof/base-sha.txt"
+          sha256sum "$p"
+          git diff -- "$p"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: oti-r10-f4-prettier-proof
+          path: ${{ runner.temp }}/oti-format-proof/
+          retention-days: 7
