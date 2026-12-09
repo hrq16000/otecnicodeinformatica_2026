@@ -24,7 +24,7 @@ import { BLOCOS_3T, CTA_3T } from "./lib/blocos-3t.mjs";
 import { BLOCOS_3U, CTA_3U } from "./lib/blocos-3u.mjs";
 import { BLOCOS_4A, CTA_4A } from "./lib/blocos-4a.mjs";
 import { SERVICO_VISUAL_3Q } from "./lib/servico-visual-3q.mjs";
-import { servicoCuritibaPorPath } from "./lib/servico-curitiba.mjs";
+import { servicoCuritibaPorPath, TODAS_PAGINAS_LOCAIS } from "./lib/servico-curitiba.mjs";
 
 // Rodada 3G/A1 — segundo link de entrada dos artigos aprovados, servido
 // no HTML estático das páginas comerciais. Espelha
@@ -571,6 +571,20 @@ const PAGE_LINKS = {
   ],
 };
 
+// Os hubs existentes também precisam expor a malha no HTML sem hidratação.
+const localCityHub = (city) =>
+  `/tecnico-informatica-${city === "sao-jose-dos-pinhais" ? "sao-jose-pinhais" : city}`;
+const cityDiscovery = (path, links) => {
+  const serviceLinks = TODAS_PAGINAS_LOCAIS
+    .filter((p) => localCityHub(p.cidadeSlug ?? "curitiba") === path)
+    .map((p) => p.path);
+  const hubLinks = path === "/areas-atendidas"
+    ? TODAS_PAGINAS_LOCAIS.map((p) => localCityHub(p.cidadeSlug ?? "curitiba"))
+    : [];
+  return [...new Set([...links, ...serviceLinks, ...hubLinks])]
+    .filter((p) => p !== path && BY_PATH.has(p));
+};
+
 export function linksFor(path) {
   const local = servicoCuritibaPorPath(path);
   if (local) {
@@ -579,9 +593,7 @@ export function linksFor(path) {
     if (links.length >= 3) return links;
   }
   if (PAGE_LINKS[path]) {
-    return [
-      ...new Set(PAGE_LINKS[path].filter((p) => p !== path && BY_PATH.has(p))),
-    ];
+    return cityDiscovery(path, PAGE_LINKS[path]);
   }
   const fam = familyOf(path);
   let out = [];
@@ -695,10 +707,10 @@ export function linksFor(path) {
     default:
       out = ["/servicos", "/como-funciona", "/faq", "/contato"];
   }
-  return [...new Set(out.filter((p) => p !== path && BY_PATH.has(p)))].slice(
+  return cityDiscovery(path, [...new Set(out.filter((p) => p !== path && BY_PATH.has(p)))].slice(
     0,
     PROBLEMA_LINKS[path]?.length ?? SERVICO_LINKS[path]?.length ?? 6,
-  );
+  ));
 }
 
 // Sem número configurado o CTA estático aponta para a rota de indisponibilidade.

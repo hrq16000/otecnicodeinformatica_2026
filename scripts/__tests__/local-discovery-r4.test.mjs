@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CURATED_ROUTES } from "../curated-routes-meta.mjs";
 import { SITE, breadcrumbFor, linksFor, jsonLdFor } from "../curated-static-body.mjs";
+import { TODAS_PAGINAS_LOCAIS } from "../lib/servico-curitiba.mjs";
 import { CURATED_PATHS } from "../lib/curated-urls.mjs";
 import {
   resolveLocal,
@@ -132,6 +133,24 @@ describe("R6 — intenção local, malha curada e paridade estática", () => {
     }
     const area = CURATED_ROUTES.find((route) => route.path === "/areas-atendidas");
     expect(read("src/pages/AreasAtendidas.tsx")).toContain(JSON.stringify(area.description));
+  });
+
+  it("mantém toda a malha local alcançável no HTML estático pelos hubs", () => {
+    const queue = ["/areas-atendidas", "/tecnico-informatica-curitiba"];
+    const visited = new Set(queue);
+    for (let i = 0; i < queue.length; i++) {
+      for (const path of linksFor(queue[i])) {
+        if (!visited.has(path)) {
+          visited.add(path);
+          queue.push(path);
+        }
+      }
+    }
+    for (const page of TODAS_PAGINAS_LOCAIS) {
+      expect(visited.has(page.path), page.path).toBe(true);
+      expect(linksFor(page.path).length).toBeGreaterThanOrEqual(3);
+    }
+    expect(TODAS_PAGINAS_LOCAIS).toHaveLength(69);
   });
 
   it("não direciona PC gamer a destino de sintoma fora do sitemap", () => {
