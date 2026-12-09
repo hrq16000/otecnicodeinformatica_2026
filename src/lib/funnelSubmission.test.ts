@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { generateWhatsAppLink } from "./funnel/chatBridge";
 import { buildSubmissionRow, createSubmissionRecorder, makeSubmissionId, receiptFromInsert, reviewMessageFits, type SubmissionPayload } from "./funnelSubmissionCore";
 
 const payload = (): SubmissionPayload & { submissionId: string } => ({
@@ -88,6 +89,6 @@ describe("R4 receipt and authorized lead identity (pure, no providers)", () => {
     const insert = vi.fn(async () => receiptFromInsert({error:null},data.submissionId));
     expect(await createSubmissionRecorder(insert)(data)).toEqual({status:"unconfirmed"});
     expect(insert).not.toHaveBeenCalled();
-    expect(new URL("https://wa.me/5541997452053?text=" + encodeURIComponent(data.waMessage)).searchParams.get("text")).toBe(data.waMessage);
+    expect(generateWhatsAppLink({message:data.waMessage, reviewConfirmed:true}, "5541997452053").searchParams.get("text")).toBe(data.waMessage);
   });
 });

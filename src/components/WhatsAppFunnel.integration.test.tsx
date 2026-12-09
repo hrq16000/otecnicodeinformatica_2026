@@ -171,7 +171,7 @@ describe("Triagem V5 — PC funcionando + instalação → REMOTO", () => {
     await waitFor(() => expect(dialog().textContent).toMatch(/Atendimento remoto/i), { timeout: 3000 });
     const modalityPreference = within(dialog()).getByRole("combobox", { name: /Modalidade pretendida para avaliação/ });
     expect(Array.from((modalityPreference as HTMLSelectElement).options).map(option => option.value)).toEqual(["unknown", "remoto"]);
-    expect(within(dialog()).getByRole("region", { name: "Referência do atendimento" }).getByText("Atendimento remoto", { exact: true })).toBeVisible();
+    expect(within(within(dialog()).getByRole("region", { name: "Referência do atendimento" })).getByText("Atendimento remoto", { exact: true })).toBeVisible();
     expect(within(dialog()).queryByText("Coleta e entrega", { exact: true })).not.toBeInTheDocument();
     await clickText("Continuar");
 
