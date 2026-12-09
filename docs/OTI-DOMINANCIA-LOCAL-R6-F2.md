@@ -42,3 +42,4 @@ As cidades nos caminhos serviço × cidade são `curitiba` e `sao-jose-dos-pinha
 ### Validação pré-commit
 
 Em snapshot de leitura dos arquivos do SHA-base mais os deltas R6, Node executou os módulos estáticos reais com VITE_SITE_DOMAIN=otecnicodeinformatica.com.br: 14/14 rotas estratégicas com metadata/H1/FAQ, canonical definido pela policy, breadcrumb de parent, interlinks autorais curados e Service JSON-LD em paridade; 69/69 rotas locais com pelo menos três links curados. Isso não substitui build, E2E, CI nem validação da release.
+A checagem adicional replicou a normalização e Jaccard de 5-gramas do teste existente de SJP (sem topônimos): nenhuma colisão de title/description Curitiba × SJP e máximo 0,025 entre os pares SJP × Curitiba / SJP × SJP, abaixo de 0,45. Mantidos os links pai/cidade. Os títulos e snippets PJ de SJP usam contexto de faturamento, expedição e janelas de manutenção, sem depender somente do topônimo.
