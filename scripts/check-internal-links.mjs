@@ -43,20 +43,24 @@ const AS_JSON = process.argv.includes("--json");
 // ── 1. Universo de rotas real ────────────────────────────────────────────────
 const universe = readRouteUniverse(ROOT);
 if (!universe.ok) {
-  console.error(`✖ [${universe.reason}] src/routes não encontrado — gate não pode concluir.`);
+  console.error(
+    `✖ [${universe.reason}] src/routes não encontrado — gate não pode concluir.`,
+  );
   process.exit(1);
 }
 const isKnownRoute = universe.isKnownRoute;
 
 // ── 2. URLs do sitemap ───────────────────────────────────────────────────────
 const sitemapFiles = readdirSync(join(ROOT, "public")).filter(
-  (f) => f.startsWith("sitemap") && f.endsWith(".xml") && f !== "sitemap-index.xml",
+  (f) =>
+    f.startsWith("sitemap") && f.endsWith(".xml") && f !== "sitemap-index.xml",
 );
 
 const sitemapUrls = [];
 for (const f of sitemapFiles) {
   const xml = readFileSync(join(ROOT, "public", f), "utf8");
-  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) sitemapUrls.push({ file: f, url: m[1].trim() });
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g))
+    sitemapUrls.push({ file: f, url: m[1].trim() });
 }
 
 // ── 3. Links internos no código ──────────────────────────────────────────────
@@ -87,7 +91,9 @@ const walk = (dir) => {
       const prefix = m[1].replace(/\/$/, "");
       if (prefix) add(`${prefix}/*`, rel);
     }
-    for (const m of code.matchAll(/(?:to|url|path|href)\s*:\s*["'](\/[^"'`\s]*)["']/g))
+    for (const m of code.matchAll(
+      /(?:to|url|path|href)\s*:\s*["'](\/[^"'`\s]*)["']/g,
+    ))
       add(normalizePath(m[1]), rel);
   }
 };
@@ -109,20 +115,30 @@ const skipped = { [REASONS.ASSET]: 0, [REASONS.PRIVATE]: 0 };
 for (const { file, url } of sitemapUrls) {
   if (url.endsWith(".xml")) continue;
   if (!url.startsWith(CANONICAL)) {
-    errors.push({ reason: REASONS.NON_CANONICAL_DOMAIN, detalhe: `[${file}] ${url}` });
+    errors.push({
+      reason: REASONS.NON_CANONICAL_DOMAIN,
+      detalhe: `[${file}] ${url}`,
+    });
     continue;
   }
   const path = normalizePath(url.slice(CANONICAL.length) || "/");
   if (!isKnownRoute(path)) {
-    errors.push({ reason: REASONS.SITEMAP_WITHOUT_ROUTE, detalhe: `[${file}] ${path}` });
+    errors.push({
+      reason: REASONS.SITEMAP_WITHOUT_ROUTE,
+      detalhe: `[${file}] ${path}`,
+    });
     continue;
   }
   if (!isLinked(path) && path !== "/") {
-    warnings.push({ reason: REASONS.ORPHAN_INDEXABLE, detalhe: `[${file}] ${path}` });
+    warnings.push({
+      reason: REASONS.ORPHAN_INDEXABLE,
+      detalhe: `[${file}] ${path}`,
+    });
   }
 }
 
-const fileExists = (p) => existsSync(join(ROOT, "public", p)) || existsSync(join(ROOT, "dist", p));
+const fileExists = (p) =>
+  existsSync(join(ROOT, "public", p)) || existsSync(join(ROOT, "dist", p));
 
 for (const [path, sources] of internalLinks) {
   if (path.endsWith("/*")) continue;
@@ -135,12 +151,18 @@ for (const [path, sources] of internalLinks) {
     skipped[REASONS.ASSET] += 1;
     // Arquivo com extensão precisa existir de fato em public/ ou dist/.
     if (STATIC_FILE_RE.test(path) && !fileExists(path)) {
-      errors.push({ reason: REASONS.MISSING_STATIC_FILE, detalhe: `${path} (em ${origem})` });
+      errors.push({
+        reason: REASONS.MISSING_STATIC_FILE,
+        detalhe: `${path} (em ${origem})`,
+      });
     }
     continue;
   }
   if (!isKnownRoute(path)) {
-    errors.push({ reason: REASONS.BROKEN_LINK, detalhe: `${path} (em ${origem})` });
+    errors.push({
+      reason: REASONS.BROKEN_LINK,
+      detalhe: `${path} (em ${origem})`,
+    });
   }
 }
 
@@ -149,7 +171,9 @@ const resumo = {
   rotasArquivo: universe.patterns.length,
   rotasEstaticas: universe.staticPaths.size,
   rotasDinamicas: universe.dynamicPatterns.length,
-  urlsSitemap: sitemapUrls.length,
+  urlsSitemap: sitemapUrls.filter(({ url }) => !url.endsWith(".xml")).length,
+  referenciasXmlSitemap: sitemapUrls.filter(({ url }) => url.endsWith(".xml"))
+    .length,
   destinosInternos: internalLinks.size,
   erros: errors.length,
   avisos: warnings.length,
@@ -163,8 +187,12 @@ if (AS_JSON) {
   console.log(
     `Rotas por arquivo: ${resumo.rotasArquivo} (${resumo.rotasEstaticas} estáticas, ${resumo.rotasDinamicas} dinâmicas)`,
   );
-  console.log(`URLs no sitemap: ${resumo.urlsSitemap} | destinos internos: ${resumo.destinosInternos}`);
-  console.log(`Ignorados: ${skipped[REASONS.ASSET]} asset(s), ${skipped[REASONS.PRIVATE]} rota(s) privada(s)`);
+  console.log(
+    `URLs no sitemap: ${resumo.urlsSitemap} | referências XML: ${resumo.referenciasXmlSitemap} | destinos internos: ${resumo.destinosInternos}`,
+  );
+  console.log(
+    `Ignorados: ${skipped[REASONS.ASSET]} asset(s), ${skipped[REASONS.PRIVATE]} rota(s) privada(s)`,
+  );
   if (warnings.length) {
     console.log(`\n⚠ ${warnings.length} aviso(s):`);
     warnings.forEach((w) => console.log(`  - [${w.reason}] ${w.detalhe}`));
@@ -180,4 +208,5 @@ if (STRICT && warnings.length) {
   console.log("\n✖ modo --strict: avisos tratados como erro.");
   process.exit(1);
 }
-if (!AS_JSON) console.log("\n✔ Nenhum link quebrado nem URL de sitemap inválida.");
+if (!AS_JSON)
+  console.log("\n✔ Nenhum link quebrado nem URL de sitemap inválida.");
