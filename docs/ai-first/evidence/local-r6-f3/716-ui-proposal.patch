@@ -1,0 +1,38 @@
+diff --git a/src/components/WhatsAppFunnel.tsx b/src/components/WhatsAppFunnel.tsx
+index a858104..00fd601 100644
+--- a/src/components/WhatsAppFunnel.tsx
++++ b/src/components/WhatsAppFunnel.tsx
+@@ -18,6 +18,7 @@ import {
+   Speaker,
+   Gamepad2,
+   HelpCircle,
++  Network,
+   type LucideIcon,
+ } from "lucide-react";
+ import { trackCTAClick } from "@/lib/analytics";
+@@ -129,6 +130,7 @@ const EQUIPMENT_ICONS: Record<string, LucideIcon> = {
+   Speaker,
+   Gamepad2,
+   HelpCircle,
++  Network,
+ };
+ const REDUCED_MOTION =
+   typeof window !== "undefined" && window.matchMedia
+@@ -367,7 +369,7 @@ export const WhatsAppFunnel = () => {
+         "As referências não são aditivas nem autorizam execução."])],
+     };
+   }, [answers, revision, requiresLocalCollection, knownLocality, coleta.faixa, terms, routeSlug, confirmedBudgetFacts, rules.route]);
+-  const assemblyContext = routeSlug === "pc-gamer" || routeSlug === "montagem-de-pc";
++  const assemblyContext = answers.symptom === "montagem-de-pc";
+   const selectAssemblyScope = (value: string) => {
+     invalidateReview();
+     setConfirmedBudgetFacts(value === "gamer" ? { serviceId: "pc-gamer", assemblyType: "gamer" }
+@@ -450,7 +452,7 @@ export const WhatsAppFunnel = () => {
+         const currentSteps = getSteps(current);
+         let target = Math.min(s + 1, currentSteps.length - 1);
+         if (chatSessionRef.current) {
+-          while (target < currentSteps.length - 1 && currentSteps[target] !== "terms" && validateStep(target, current).ok) target++;
++          while (target < currentSteps.length - 1 && currentSteps[target] !== "terms" && currentSteps[target] !== "modality" && validateStep(target, current).ok) target++;
+         }
+         return target;
+       });

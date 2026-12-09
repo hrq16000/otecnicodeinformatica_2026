@@ -1,0 +1,314 @@
+diff --git a/src/lib/funnel/chatBridge.ts b/src/lib/funnel/chatBridge.ts
+index 4a8ab73..fc43d86 100644
+--- a/src/lib/funnel/chatBridge.ts
++++ b/src/lib/funnel/chatBridge.ts
+@@ -285,7 +285,8 @@ export function applyChatExtraction(
+     mark("customerType", source("customerType"));
+   }
+   const chatEq = validEquipment(input.equipment);
+-  const routeEq = validEquipment(options.routePreset?.equipment);
++  // A validated v1 dossier has already considered route context; absence can be deliberate.
++  const routeEq = extraction.entrada?.version === 1 ? undefined : validEquipment(options.routePreset?.equipment);
+   if (next.customerType !== "business") {
+     const incomingEq = chatEq ?? routeEq;
+     const eqOrigin = chatEq ? source("equipment") : { source: "route", confirmed: false } as const;
+@@ -419,7 +420,7 @@ export function applyEntryLocation(answers: TriageAnswers, extraction: ChatExtra
+ /** Index understood by the canonical dialog, not a second step machine. */
+ export function firstMissingStep(answers: TriageAnswers): number {
+   const steps = getSteps(answers);
+-  const missing = steps.findIndex((_, index) => !validateStep(index, answers).ok);
++  const missing = steps.findIndex((name, index) => name === "modality" || !validateStep(index, answers).ok);
+   return missing < 0 ? steps.length - 1 : missing;
+ }
+ 
+@@ -431,7 +432,7 @@ const SERVICE_SYMPTOM: Partial<Record<DiagnosticoIa["servico"], string>> = {
+   "upgrade-ssd-ram": "trocar-componente",
+   "remocao-de-virus": "virus-lentidao",
+   "recuperacao-de-dados": "recuperar-arquivos",
+-  "montagem-de-pc": "trocar-componente",
++  "montagem-de-pc": "montagem-de-pc",
+   "conserto-monitor": "tela-teclado-bateria",
+ };
+ 
+diff --git a/src/lib/funnel/entryExtraction.ts b/src/lib/funnel/entryExtraction.ts
+index f487d72..5dd4b2e 100644
+--- a/src/lib/funnel/entryExtraction.ts
++++ b/src/lib/funnel/entryExtraction.ts
+@@ -42,11 +42,15 @@ const pcSymptoms: [string, RegExp][] = [
+   ["instalar-configurar", /\b(instalar|configurar) (?:um |o |a )?(programa|software|aplicativo)|\b(?:instalacao|configuracao) de (?:programa|software|aplicativo)\b/],
+   ["impressora-periferico", /\b(impressora|periferico|mouse|webcam|nao imprime|impressao)\b/],
+   ["recuperar-arquivos", /\b(recuperar|recuperacao de) (arquivos|dados)\b|\b(?:perdi|perda de|sumiram|desapareceu|perdeu) (?:os |meus )?(?:arquivos|dados)\b|\b(?:arquivos|dados) (?:apagados|perdidos|deletados|excluidos|corrompidos)\b/],
+-  ["trocar-componente", /\b(upgrade|trocar hd|trocar ssd|instalar ssd|mais ram|aumentar memoria|instalar memoria|trocar memoria|montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/],
++  ["montagem-de-pc", /\b(?:montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/],
++  ["upgrade-componente", /\b(?:upgrade|mais ram|aumentar memoria)\b/],
++  ["trocar-componente", /\b(?:trocar|substituir|instalar) (?:o |a )?(?:hd|ssd|memoria|fonte|componente)\b/],
++  ["rede-wifi", /\b(?:wifi|wi fi|conexao|rede)\b/],
+   ["tela-teclado-bateria", /\b(tela (?:quebrada|trincada|rachada)|teclado|bateria|nao carrega|nao esta carregando|sem carga)\b/],
+   ["outro", /\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|limpeza interna|manutencao preventiva|(?:hd|ssd|disco|armazenamento) (?:nao reconhece|nao reconhecido|nao detectado|com falha|falhando|sumiu|corrompido))\b/],
+ ];
+ const deviceSymptoms: Partial<Record<EquipmentId, [string, RegExp][]>> = {
++  rede: [["wifi-instavel", /\b(?:cai|caindo|falha|falhando|instavel|instabilidade|desconecta|nao conecta|sem conexao|sem acesso)\b/]],
+   tv: [["nao-liga", /\bnao liga\b/], ["tela-escura-som", /\b(?:tela (?:escura|preta)|sem imagem).{0,25}\b(?:com som|tem som)\b/],
+     ["sem-imagem", /\b(?:sem imagem|tela preta)\b/], ["tela-quebrada", /\btela (?:quebrada|trincada)\b/],
+     ["linhas", /\b(?:linhas|listras)\b/], ["manchas", /\bmanchas\b/], ["sem-som", /\bsem som\b/]],
+@@ -71,6 +75,9 @@ const serviceBySymptom: Record<string, string> = {
+   "nao-liga-placa": "computador-nao-liga", "virus-lentidao": "computador-lento",
+   "recuperar-arquivos": "recuperacao-de-dados",
+   "trocar-componente": "upgrade-ssd-ram",
++  "upgrade-componente": "upgrade-ssd-ram",
++  "montagem-de-pc": "montagem-de-pc",
++  "rede-wifi": "redes-e-wifi",
+ };
+ 
+ /** Map explicit statements and the already-existing local heuristic's evidence
+@@ -87,7 +94,8 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
+   const text = technicalPrompt(description);
+   const local = triage(text);
+   const detected = matchesFor(text, deviceRules);
+-  const equipment = one(detected) ?? (EQUIPMENTS.some(eq => eq.id === knownEquipment) ? knownEquipment as EquipmentId : detected.length === 0 && extractNamedDevice(description) ? "outro" : undefined);
++  const sharedNetwork = detected.length === 0 && /\b(?:wifi|wi fi|rede)\b/.test(text) && /\b(?:todos|varios|varias)\s+(?:os |as )?(?:aparelhos|dispositivos)\b/.test(text);
++  const equipment = one(detected) ?? (sharedNetwork ? "rede" : EQUIPMENTS.some(eq => eq.id === knownEquipment) ? knownEquipment as EquipmentId : detected.length === 0 && extractNamedDevice(description) ? "outro" : undefined);
+   const data: FlatExtraction = { equipment };
+   data.customerType = match(text, [
+     ["business", /\b(?:para (?:a |uma |minha |nossa )?empresa|empresa precisa|na empresa|da (?:minha |nossa )?empresa|(?:backup|rede|manutencao preventiva|suporte|atendimento) empresarial|nosso servidor|nosso escritorio|para (?:minha |nossa |a )?(?:loja|comercio|consultorio|negocio)|pj)\b/],
+@@ -161,11 +169,14 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
+     }
+     // Assembly is a known service, not an upgrade diagnosis. New builds do
+     // not imply that a PC already powers on or that a quote was accepted.
+-    if (data.symptom === "trocar-componente" &&
++    if (data.symptom === "montagem-de-pc" &&
+         /\b(?:montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/.test(text)) {
+-      data.servicoSlug = "montagem-de-pc";
+-      if (!data.tipo && /\b(?:pc|computador) gamer\b/.test(text)) data.tipo = "desktop";
++      data.servicoSlug = /\bgamer\b/.test(text) ? "pc-gamer" : "montagem-de-pc";
++      data.tipo ??= "desktop";
++      delete data.liga;
+     }
++  } else if (equipment === "rede" && data.symptom) {
++    data.servicoSlug = "redes-e-wifi";
+   } else if (equipment === "celular") {
+     data.tipo = match(text, [["celular", /\b(?:celular|smartphone|iphone)\b/], ["tablet", /\b(?:tablet|ipad)\b/]]);
+   } else if (equipment === "tv") {
+@@ -333,7 +344,7 @@ export function resolveEntry(
+         c => compatible(c) && ((!symptomConflict && deviceCount <= 1) || c.source === "confirmed"));
+       for (const field of ["liga","tipo"] as const) {
+         const selected = pick(field, v => Boolean(eq.identityFields.find(f => f.id === field)?.options?.some(o => o.value === v)), `fields.${field}`, c => compatible(c) && (deviceCount <= 1 || c.source === "confirmed"));
+-        if (selected) fields[field] = selected;
++        if (selected && !(field === "liga" && technical.symptom === "montagem-de-pc")) fields[field] = selected;
+       }
+       const a: TriageAnswers = { ...EMPTY_ANSWERS, equipment: equipment ?? null, symptom: technical.symptom ?? null, fields };
+       const event = getEventField(a);
+@@ -347,7 +358,7 @@ export function resolveEntry(
+         provenance["fields.__event"] = { source: "explicit", confirmed: false };
+       }
+       // No speculative route for missing PC power state when remote eligibility depends on it.
+-      if (eq.forcedRoute || (technical.symptom && (fields.liga || eq.symptomMeta[technical.symptom]?.route === "coleta"))) {
++      if (eq.forcedRoute || (technical.symptom && (fields.liga || eq.symptomMeta[technical.symptom]?.route === "coleta" || technical.symptom === "montagem-de-pc"))) {
+         technical.modality = determineServiceRoute(a);
+         provenance.modality = { source: "derived", confirmed: false };
+       }
+diff --git a/src/lib/funnel/entryPrivacy.ts b/src/lib/funnel/entryPrivacy.ts
+index 56b63e0..c8e28c2 100644
+--- a/src/lib/funnel/entryPrivacy.ts
++++ b/src/lib/funnel/entryPrivacy.ts
+@@ -6,10 +6,11 @@ export function sanitizeChatTranscript(value: unknown, max = 1200): string {
+     .replace(/(?:\b(?:https?|ftp):\/\/|www\.)[^\s<>"']+/gi, " ")
+     .replace(/[\p{L}\p{N}._%+-]+@(?:[\p{L}\p{N}-]+\.)+[\p{L}]{2,}/gu, " ")
+     .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,63}(?:[/?#][^\s<>"']*)?/gi, " ")
+-    .replace(/\b(?:senha|password|token|cpf|cnpj|rg|email|e-mail|telefone|whatsapp|cep|meu nome|me chamo|nome\s*:|endereço|endereco|complemento|apartamento|apto|bloco)\s*(?:é|e|:|=)?\s*[^.!?;\n]+/giu, " ")
+-    .replace(/\b(?:rua|avenida|travessa|alameda|rodovia)\s+[^.!?;\n]+/giu, " ")
+     .replace(/(?<!\d)\d{2}[.\s]?\d{3}[.\s]?\d{3}[/\s]?\d{4}[-\s]?\d{2}(?!\d)/g, " ")
+     .replace(/(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}(?!\d)/g, " ")
++    .replace(/\b(?:no|em) meu endere[cç]o(?=\s+para\s+configurar\b)/giu, "no local")
++    .replace(/\b(?:senha|password|token|cpf|cnpj|rg|email|e-mail|telefone|whatsapp|cep|meu nome|me chamo|nome\s*:|endereço|endereco|complemento|apartamento|apto|bloco)\s*(?:é|e|:|=)?\s*[^.!?;\n]+/giu, " ")
++    .replace(/\b(?:rua|avenida|travessa|alameda|rodovia)\s+[^.!?;\n]+/giu, " ")
+     .replace(/\+\d[\d ().-]{7,24}\d(?!\d)/g, " ")
+     .replace(/(?<!\d)(?:55[ .-]?)?(?:\(\d{2}\)|\d{2})?[ .-]*9?\d{4}[ .-]?\d{4}(?!\d)/g, " ")
+     .replace(/\b\d{5}-?\d{3}\b/g, " ")
+@@ -24,7 +25,7 @@ export const normalizeEntryText = (text: string) =>
+ /** Never send arbitrary text to the gateway, even if redaction misses a name,
+  * address, identifier, secret or injection. Only known technical terms. */
+ const TECHNICAL_WORDS = new Set((
+-  "notebook laptop desktop computadores computador pc pcs montar montagem gamer gaming modem scanner projetor nobreak presencial superficie surface tv televisao led oled lcd qled celular smartphone tablet tablets iphone ipad samsung motorola xiaomi lg apple videogame playstation xbox nintendo switch console receiver amplificador soundbar som audio monitor tela imagem video preto preta escura quebrada trincada rachada teclado bateria carregador carrega carregar carregando conector cabo placa fonte energia liga ligar ligando ligado inicia iniciar inicializa iniciando desliga desligando reinicia reiniciando trava travando lento lenta lentidao demora virus malware windows linux sistema erro azul boot formatar formatacao instalar instala configuracao configurar programa software aplicativo impressora periferico wifi wi fi rede internet roteador servidor nas backup arquivos recuperar recuperacao dados hd ssd memoria ram mais upgrade componente limpeza manutencao superaquecimento superaquece esquenta esquentando quente temperatura cooler ventoinha cheiro queimado fumaca faisca curto circuito molhou liquido agua caiu queda caiu disco leitor controle hdmi camera ruido chiado falha falhando manchas linhas listras piscando som normal normalmente funciona funcionando nao sem nem nunca mas e ou com de do da no na em para por quando se que ao sempre vezes pouco poucos muito agora hoje ontem dias semanas meses anos trabalho trabalhar empresa escritorio residencial casa uso pessoal remoto visita coleta recorrente pontual avulso preventivo melhorar preciso quero ajuda problema aconteceu acontece parou ligou volta voltou perdeu perdidos impede impedido consigo sim saber sei all in one empresarial nosso nossa sua minha meu horas uteis tres proximas esta nesta semana pressa ha algumas ontem falta tem descarrega le sozinho quebrou suporte atendimento avaliacao falhas restricao restricoes esta esta tem algumas tem comeca comecou iniciou funcionando demora micro microcomputador note maquina maquinas notebooks pcs travou travam travando congelando congelou engasga engasgando morreu apagou sinal energia quente pelando aquecendo superaquecendo temperatura termica limpeza preventiva preventivas manutencao estourou disco rigido armazenamento reconhece reconhecido detecta detectado detectando sumiu sumiram perdi perdido apagados deletados excluidos corrompidos corrompido imprimir imprime impressao scanner mouse teclado webcam cabos cabeamento ethernet lan rj switch switches conexao desconectando desconecta caindo cai cai falha sinal sem acesso instavel instabilidade logar login macos ubuntu linux operacional atualizar atualizacao atualizar drivers driver atualizacoes upgrade memoria formatacao formatar urgente urgencia emergencial emergencia imediato imediatamente agora duas dois varios varias outro outra principal primeiro apenas somente verdade corrigindo correcao desculpa errei troquei quis dizer vez inves loja comercio consultorio escritorio negocio pj pf presencial distancia video placa da apresenta apresentar aparece aparecer mostra mostrar exibe receber recebe carga carregamento tomada acende acendendo luz luzes reiniciou reiniciacoes reinicios reiniciando reiniciar reinicia trava travou travam congelou sistema comunicacao comunica comunicar conecta conectar conectado conectada conexao online offline indisponivel servidores compartilhamento compartilha central equipe todos funcionarios afetada afetado inteira inteiro toda todo pessoas pessoa varias algumas mensal periodica periodico periodicamente convencional rapida rapido remotamente entrega bancada avaliar atendimento programado programada manutencoes perder perda deletou desapareceu arquivos salvar copias copia rede empresarial corporativo corporativa configurando instalacao instalando instalados desligou desligamentos sinal inicio inicializacao iniciar inicia nao simplesmente forma momento apenas somente os meu minha nossos nossas nosso nossa ta to pra pro"
++  "notebook laptop desktop computadores computador pc pcs montar montagem gamer gaming modem scanner projetor nobreak presencial superficie surface tv televisao led oled lcd qled celular smartphone tablet tablets iphone ipad samsung motorola xiaomi lg apple videogame playstation xbox nintendo switch console receiver amplificador soundbar som audio monitor tela imagem video preto preta escura quebrada trincada rachada teclado bateria carregador carrega carregar carregando conector cabo placa fonte energia liga ligar ligando ligado inicia iniciar inicializa iniciando desliga desligando reinicia reiniciando trava travando lento lenta lentidao demora virus malware windows linux sistema erro azul boot formatar formatacao instalar instala configuracao configurar programa software aplicativo impressora periferico wifi wi fi rede internet roteador servidor nas backup arquivos recuperar recuperacao dados hd ssd memoria ram mais upgrade componente limpeza manutencao superaquecimento superaquece esquenta esquentando quente temperatura cooler ventoinha cheiro queimado fumaca faisca curto circuito molhou liquido agua caiu queda caiu disco leitor controle hdmi camera ruido chiado falha falhando manchas linhas listras piscando som normal normalmente funciona funcionando nao sem nem nunca mas e ou com de do da no na em para por quando se que ao sempre vezes pouco poucos muito agora hoje ontem dias semanas meses anos trabalho trabalhar empresa escritorio residencial casa uso pessoal remoto visita coleta recorrente pontual avulso preventivo melhorar preciso quero ajuda problema aconteceu acontece parou ligou volta voltou perdeu perdidos impede impedido consigo sim saber sei all in one empresarial nosso nossa sua minha meu horas uteis tres proximas esta nesta semana pressa ha algumas ontem falta tem descarrega le sozinho quebrou suporte atendimento avaliacao falhas restricao restricoes esta esta tem algumas tem comeca comecou iniciou funcionando demora micro microcomputador note maquina maquinas notebooks pcs travou travam travando congelando congelou engasga engasgando morreu apagou sinal energia quente pelando aquecendo superaquecendo temperatura termica limpeza preventiva preventivas manutencao estourou disco rigido armazenamento reconhece reconhecido detecta detectado detectando sumiu sumiram perdi perdido apagados deletados excluidos corrompidos corrompido imprimir imprime impressao scanner mouse teclado webcam cabos cabeamento ethernet lan rj switch switches conexao desconectando desconecta caindo cai cai falha sinal sem acesso instavel instabilidade logar login macos ubuntu linux operacional atualizar atualizacao atualizar drivers driver atualizacoes upgrade memoria formatacao formatar urgente urgencia emergencial emergencia imediato imediatamente agora duas dois varios varias outro outra principal primeiro apenas somente verdade corrigindo correcao desculpa errei troquei quis dizer vez inves loja comercio consultorio escritorio negocio pj pf presencial distancia video placa da apresenta apresentar aparece aparecer mostra mostrar exibe receber recebe carga carregamento tomada acende acendendo luz luzes reiniciou reiniciacoes reinicios reiniciando reiniciar reinicia trava travou travam congelou sistema comunicacao comunica comunicar conecta conectar conectado conectada conexao online offline indisponivel servidores compartilhamento compartilha central equipe todos funcionarios afetada afetado inteira inteiro toda todo pessoas pessoa varias algumas mensal periodica periodico periodicamente convencional rapida rapido remotamente entrega bancada avaliar atendimento programado programada manutencoes perder perda deletou desapareceu arquivos salvar copias copia rede empresarial corporativo corporativa configurando instalacao instalando instalados desligou desligamentos sinal inicio inicializacao iniciar inicia nao simplesmente forma momento apenas somente os meu minha nossos nossas nosso nossa ta to pra pro aparelhos dispositivos zero novo nova montado montada montagem pecas disponiveis tenho possui trocar troca substituicao substituir so"
+ ).split(/\s+/));
+ 
+ // Exact technical aliases only: no fuzzy matching of arbitrary words or identifiers.
+diff --git a/src/lib/funnel/routePresetHint.ts b/src/lib/funnel/routePresetHint.ts
+index c54eb69..efd7037 100644
+--- a/src/lib/funnel/routePresetHint.ts
++++ b/src/lib/funnel/routePresetHint.ts
+@@ -19,8 +19,8 @@ const RULES: Rule[] = [
+   { test: /^\/servicos\/conserto-tv/, equipment: "tv", source: "servico_tv" },
+   { test: /^\/servicos\/conserto-monitor(?:\/|$)/, equipment: "outro", namedDevice: "monitor", source: "servico_monitor" },
+   { test: /^\/servicos\/conserto-placa/, equipment: "pc", symptom: "nao-liga-placa", source: "servico_placa" },
+-  { test: /^\/servicos\/pc-gamer/, equipment: "pc", symptom: "trocar-componente", source: "servico_pc_gamer" },
+-  { test: /^\/servicos\/montagem-de-pc/, equipment: "pc", symptom: "trocar-componente", source: "servico_montagem" },
++  { test: /^\/servicos\/pc-gamer/, equipment: "pc", source: "servico_pc_gamer" },
++  { test: /^\/servicos\/montagem-de-pc/, equipment: "pc", source: "servico_montagem" },
+   // Business pages advertise a need, not a PC or an agreed contract.
+   { test: /^\/servicos\/backup-para-empresas(?:\/|$)/, businessIntent: "dados", source: "servico_pj_backup" },
+   { test: /^\/servicos\/manutencao-preventiva-empresas(?:\/|$)/, businessImpact: "preventiva", source: "servico_pj_preventiva" },
+diff --git a/src/lib/funnel/triageConfig.ts b/src/lib/funnel/triageConfig.ts
+index 7098b48..7df907c 100644
+--- a/src/lib/funnel/triageConfig.ts
++++ b/src/lib/funnel/triageConfig.ts
+@@ -94,7 +94,8 @@ export type EquipmentId =
+   | "som"
+   | "videogame"
+   | "outro"
+-  | "cabeamento";
++  | "cabeamento"
++  | "rede";
+ 
+ export type FieldType = "single" | "chips" | "text" | "textarea" | "multi";
+ 
+@@ -418,6 +419,7 @@ export const EQUIPMENTS: EquipmentConfig[] = [
+         label: "O equipamento liga?",
+         type: "single",
+         required: true,
++        visibleWhen: a => a.symptom !== "montagem-de-pc",
+         options: [
+           { value: "liga-normal", label: "Liga e inicia normalmente" },
+           { value: "liga-nao-inicia", label: "Liga, mas não inicia o sistema" },
+@@ -439,6 +441,9 @@ export const EQUIPMENTS: EquipmentConfig[] = [
+         { value: "windows-sistema", label: "Problema no Windows ou sistema" },
+         { value: "recuperar-arquivos", label: "Recuperar arquivos" },
+         { value: "trocar-componente", label: "Trocar ou instalar componente" },
++        { value: "upgrade-componente", label: "Upgrade de computador existente" },
++        { value: "montagem-de-pc", label: "Montar um computador do zero" },
++        { value: "rede-wifi", label: "Problema de conexão Wi-Fi / rede" },
+         { value: "tela-teclado-bateria", label: "Problema de tela, teclado ou bateria" },
+         { value: "nao-liga-placa", label: "Não liga ou possível defeito de placa" },
+         { value: "outro", label: "Outro" },
+@@ -451,6 +456,9 @@ export const EQUIPMENTS: EquipmentConfig[] = [
+       "windows-sistema": { route: "visita", event: "quando_comecou", category: "sistema" },
+       "recuperar-arquivos": { route: "visita", event: "quando_aconteceu", category: "dados" },
+       "trocar-componente": { route: "coleta", event: null, category: "hardware" },
++      "upgrade-componente": { route: "coleta", event: null, category: "hardware" },
++      "montagem-de-pc": { route: "orientacao", event: null, category: "montagem" },
++      "rede-wifi": { route: "visita", event: "quando_comecou", category: "rede" },
+       "tela-teclado-bateria": { route: "coleta", event: "quando_aconteceu", category: "hardware" },
+       "nao-liga-placa": { route: "coleta", event: "quando_aconteceu", category: "possível placa" },
+       "outro": { route: "visita", event: "quando_comecou" },
+@@ -470,6 +478,7 @@ export const EQUIPMENTS: EquipmentConfig[] = [
+       },
+       {
+         id: "outra-assistencia",
++        visibleWhen: a => a.symptom !== "montagem-de-pc",
+         label: "O equipamento já passou por outra assistência para este problema?",
+         type: "single",
+         required: false,
+@@ -925,6 +934,16 @@ export const EQUIPMENTS: EquipmentConfig[] = [
+     contextFields: [],
+   },
+ 
++  // A rede compartilhada não é um aparelho avulso nem uma instalação de cabos.
++  {
++    id: "rede", label: "Rede / Wi-Fi", icon: "Network", forcedRoute: "visita",
++    identityFields: [],
++    symptomField: { id: "symptom", label: "Qual problema ocorre na rede?", type: "single", required: true,
++      options: [{value: "wifi-instavel", label: "Rede instável ou sem conexão"}, {value: "outro", label: "Outro problema de rede"}] },
++    symptomMeta: { "wifi-instavel": {route: "visita", event: "quando_comecou", category: "rede"}, "outro": {route: "visita", event: null, category: "rede"} },
++    contextFields: [],
++  },
++
+   // Disponível somente na entrada contextual do serviço de cabeamento.
+   {
+     id: "cabeamento",
+diff --git a/src/lib/funnel/triageMachine.ts b/src/lib/funnel/triageMachine.ts
+index 5b433e2..1ba532e 100644
+--- a/src/lib/funnel/triageMachine.ts
++++ b/src/lib/funnel/triageMachine.ts
+@@ -238,13 +238,14 @@ export function determineServiceRoute(a: TriageAnswers): ServiceRoute {
+     return "orientacao";
+   }
+   const eq = getEquipment(a.equipment);
+-  if (!eq) return "coleta";
++  if (!eq) return "orientacao";
+   // Equipamentos com rota fixa → sempre coleta.
+   if (eq.forcedRoute) return eq.forcedRoute;
+ 
+ 
+   // PC / Notebook — única categoria com remoto/visita.
+   if (eq.id === "pc") {
++    if (a.symptom === "montagem-de-pc") return "orientacao";
+     const liga = a.fields.liga;
+     if (PC_NOT_WORKING.includes(liga)) return "coleta";
+     const meta = a.symptom ? eq.symptomMeta[a.symptom] : undefined;
+@@ -301,6 +302,8 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
+   } else if (route === "visita") {
+     explanation =
+       `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`;
++  } else if (route === "orientacao") {
++    explanation = "A modalidade e o escopo ainda precisam ser definidos; não há coleta, visita ou execução confirmada.";
+   } else if (meta?.category) {
+     explanation = `Os sintomas informados têm indício de ${meta.category}. O valor depende de avaliação técnica e este equipamento precisa ser encaminhado por coleta e entrega. O valor mínimo é de ${PRICING.coletaMin}, com peças não inclusas.`;
+   } else {
+@@ -310,7 +313,7 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
+   return {
+     route,
+     routeLabel: ROUTE_LABEL[route],
+-    minPrice: ROUTE_MIN_PRICE[route],
++    minPrice: route === "orientacao" ? "Definido após avaliação" : ROUTE_MIN_PRICE[route],
+     prazo: ROUTE_PRAZO[route],
+     priceHint: route === "coleta" ? meta?.priceHint : undefined,
+     explanation,
+@@ -566,6 +569,7 @@ export function resetForSymptom(a: TriageAnswers, nextSymptom: string): TriageAn
+     if (contextIds.has(k)) continue;
+     keptFields[k] = v;
+   }
++  if (nextSymptom === "montagem-de-pc") delete keptFields.liga;
+   return { ...a, symptom: nextSymptom, fields: keptFields };
+ }
+ 
+diff --git a/src/lib/technicalBudgetTriage.ts b/src/lib/technicalBudgetTriage.ts
+index b1e6411..14b209c 100644
+--- a/src/lib/technicalBudgetTriage.ts
++++ b/src/lib/technicalBudgetTriage.ts
+@@ -117,7 +117,7 @@ function equipmentFor(
+       : type === "desktop" || type === "all-in-one"
+         ? "pc"
+         : undefined;
+-  if (eq === "cabeamento") return "rede";
++  if (eq === "cabeamento" || eq === "rede") return "rede";
+   if (eq === "outro") return namedEquipment(name);
+   return member(BUDGET_EQUIPMENT, eq) ? eq : undefined;
+ }
+@@ -311,7 +311,7 @@ export function adaptTriageToBudget(
+     conflict = true;
+   set(
+     "equipmentWorks",
+-    working,
++    symptom?.value === "montagem-de-pc" ? undefined : working,
+     origin("fields.liga", a.fields.liga, entry?.technical.fields.liga),
+   );
+ 
+@@ -359,7 +359,10 @@ export function adaptTriageToBudget(
+       inferredKind = "maintenance";
+     else if (intent) inferredKind = "custom";
+   } else if (a.customerType === "residential" && a.equipment) {
+-    if (a.equipment === "cabeamento") {
++    if (a.equipment === "rede") {
++      inferredService = "redes-e-wifi";
++      inferredKind = "infrastructure";
++    } else if (a.equipment === "cabeamento") {
+       inferredService = "cabeamento-rede";
+       inferredKind = "cabling";
+     } else if (a.equipment === "pc" && symptom) {
+@@ -381,6 +384,15 @@ export function adaptTriageToBudget(
+         case "instalar-configurar":
+           inferredKind = "initial-visit";
+           break;
++        case "rede-wifi":
++          inferredService = "redes-e-wifi";
++          inferredKind = "maintenance";
++          break;
++        case "montagem-de-pc":
++          inferredService = "montagem-de-pc";
++          inferredKind = "assembly";
++          break;
++        case "upgrade-componente":
+         case "impressora-periferico":
+         case "virus-lentidao":
+         case "windows-sistema":

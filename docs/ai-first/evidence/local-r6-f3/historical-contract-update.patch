@@ -1,0 +1,64 @@
+diff --git a/src/lib/funnel/chatBridge.test.ts b/src/lib/funnel/chatBridge.test.ts
+index a97e011..00a772d 100644
+--- a/src/lib/funnel/chatBridge.test.ts
++++ b/src/lib/funnel/chatBridge.test.ts
+@@ -3,7 +3,7 @@ import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
+ import { applyChatExtraction, applyEntryLocation, catalogSymptom, extractDiagnosticChat, firstMissingStep, generateWhatsAppLink } from "./chatBridge";
+ import { resolveEntry } from "./entryExtraction";
+ import { EMPTY_ANSWERS, PRICING, type TriageAnswers } from "./triageConfig";
+-import { buildTriageSummary, buildWhatsAppMessage, getPricingRules, getSteps, getTermsForAnswers } from "./triageMachine";
++import { buildTriageSummary, buildWhatsAppMessage, getPricingRules, getSteps, getTermsForAnswers, validateStep } from "./triageMachine";
+ 
+ const reported = "notebook não liga e cheira queimado";
+ const ai: DiagnosticoIa = {
+@@ -16,19 +16,21 @@ const known = { customerType: "residential", fields: { nome: "Cliente QA", bairr
+ const stage = (a: TriageAnswers) => getSteps(a)[firstMissingStep(a)];
+ 
+ describe("chatBridge — contrato canônico", () => {
+-  it("aproveita diagnóstico completo, pula somente etapas válidas e usa preço oficial", () => {
++  it("aproveita diagnóstico completo mas exibe modalidade antes dos termos", () => {
+     const { answers, triagePreset } = applyChatExtraction({ ...EMPTY_ANSWERS, ...known, equipment: "pc", symptom: "nao-liga-placa", fields: { ...known.fields } }, diagnostic);
+     expect(answers.equipment).toBe("pc");
+     expect(answers.fields).toMatchObject({ tipo: "notebook", liga: "nao-liga" });
+     expect(answers.symptom).toBe("nao-liga-placa");
+-    expect(stage(answers)).toBe("terms");
++    expect(stage(answers)).toBe("modality");
+     expect(triagePreset).toEqual({ equipment: "pc", symptom: "nao-liga-placa", source: "chat_ia" });
+     expect(getPricingRules(answers)).toMatchObject({ route: "coleta", minPrice: PRICING.coletaMin });
+     expect(PRICING.coletaMin).toBe("R$ 299,99");
+     expect(JSON.stringify(buildTriageSummary(answers))).toContain(PRICING.coletaMin);
+     expect(answers.finalNotes).toContain(reported);
+     const accepted = { ...answers, termsAccepted: Object.fromEntries(getTermsForAnswers(answers).map(t => [t.id, true])) };
+-    expect(stage(accepted)).toBe("review");
++    // Restored terms alone never prove that this revision displayed the modality.
++    expect(stage(accepted)).toBe("modality");
++    expect(validateStep(getSteps(accepted).indexOf("terms"), accepted).ok).toBe(true);
+     const message = buildWhatsAppMessage(accepted, "QA-CHAT");
+     expect(message).toContain("Serviço sugerido (preliminar): Computador não liga");
+     expect(message).toContain(PRICING.coletaMin);
+diff --git a/src/lib/funnel/entryExtraction.test.ts b/src/lib/funnel/entryExtraction.test.ts
+index fea70b0..5443bba 100644
+--- a/src/lib/funnel/entryExtraction.test.ts
++++ b/src/lib/funnel/entryExtraction.test.ts
+@@ -91,8 +91,8 @@ describe("F1 locality conflicts and address", () => {
+ describe("Fila zero — relato técnico e serviço existente", () => {
+   it("classifica montagem gamer sem inventar funcionamento nem orçamento", () => {
+     const entry = resolveEntry("Quero montagem de PC gamer. É para mim em casa. Sem pressa.", {});
+-    expect(entry.technical).toMatchObject({ equipment: "pc", symptom: "trocar-componente",
+-      category: "montagem-de-pc", fields: { tipo: "desktop" }, urgency: "sem-pressa" });
++    expect(entry.technical).toMatchObject({ equipment: "pc", symptom: "montagem-de-pc",
++      purpose: "montagem-de-pc", category: "pc-gamer", fields: { tipo: "desktop" }, modality: "orientacao", urgency: "sem-pressa" });
+     expect(entry.technical.fields.liga).toBeUndefined();
+   });
+   it("identifica roteador sem presumir um computador", () => {
+@@ -116,8 +116,8 @@ describe("Fila zero R2 — classificação sem diagnóstico definitivo", () => {
+     ["PC com SSD não reconhecido", "outro"],
+     ["Perdi meus arquivos no computador", "recuperar-arquivos"],
+     ["Meu computador não imprime", "impressora-periferico"],
+-    ["Quero montagem de PC gamer", "trocar-componente"],
+-    ["Preciso instalar mais RAM no computador", "trocar-componente"],
++    ["Quero montagem de PC gamer", "montagem-de-pc"],
++    ["Preciso instalar mais RAM no computador", "upgrade-componente"],
+     ["Instalar Linux no computador", "windows-sistema"],
+     ["Meu computador com problema no mouse", "impressora-periferico"],
+     ["Manutenção preventiva do notebook", "outro"],
