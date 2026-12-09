@@ -42,11 +42,15 @@ const pcSymptoms: [string, RegExp][] = [
   ["instalar-configurar", /\b(instalar|configurar) (?:um |o |a )?(programa|software|aplicativo)|\b(?:instalacao|configuracao) de (?:programa|software|aplicativo)\b/],
   ["impressora-periferico", /\b(impressora|periferico|mouse|webcam|nao imprime|impressao)\b/],
   ["recuperar-arquivos", /\b(recuperar|recuperacao de) (arquivos|dados)\b|\b(?:perdi|perda de|sumiram|desapareceu|perdeu) (?:os |meus )?(?:arquivos|dados)\b|\b(?:arquivos|dados) (?:apagados|perdidos|deletados|excluidos|corrompidos)\b/],
-  ["trocar-componente", /\b(upgrade|trocar hd|trocar ssd|instalar ssd|mais ram|aumentar memoria|instalar memoria|trocar memoria|montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/],
+  ["montagem-de-pc", /\b(?:montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/],
+  ["upgrade-componente", /\b(?:upgrade|mais ram|aumentar memoria)\b/],
+  ["trocar-componente", /\b(?:trocar|substituir|instalar) (?:o |a )?(?:hd|ssd|memoria|fonte|componente)\b/],
+  ["rede-wifi", /\b(?:wifi|wi fi|conexao|rede)\b/],
   ["tela-teclado-bateria", /\b(tela (?:quebrada|trincada|rachada)|teclado|bateria|nao carrega|nao esta carregando|sem carga)\b/],
   ["outro", /\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|limpeza interna|manutencao preventiva|(?:hd|ssd|disco|armazenamento) (?:nao reconhece|nao reconhecido|nao detectado|com falha|falhando|sumiu|corrompido))\b/],
 ];
 const deviceSymptoms: Partial<Record<EquipmentId, [string, RegExp][]>> = {
+  rede: [["wifi-instavel", /\b(?:cai|caindo|falha|falhando|instavel|instabilidade|desconecta|nao conecta|sem conexao|sem acesso)\b/]],
   tv: [["nao-liga", /\bnao liga\b/], ["tela-escura-som", /\b(?:tela (?:escura|preta)|sem imagem).{0,25}\b(?:com som|tem som)\b/],
     ["sem-imagem", /\b(?:sem imagem|tela preta)\b/], ["tela-quebrada", /\btela (?:quebrada|trincada)\b/],
     ["linhas", /\b(?:linhas|listras)\b/], ["manchas", /\bmanchas\b/], ["sem-som", /\bsem som\b/]],
@@ -71,6 +75,9 @@ const serviceBySymptom: Record<string, string> = {
   "nao-liga-placa": "computador-nao-liga", "virus-lentidao": "computador-lento",
   "recuperar-arquivos": "recuperacao-de-dados",
   "trocar-componente": "upgrade-ssd-ram",
+  "upgrade-componente": "upgrade-ssd-ram",
+  "montagem-de-pc": "montagem-de-pc",
+  "rede-wifi": "redes-e-wifi",
 };
 
 /** Map explicit statements and the already-existing local heuristic's evidence
@@ -87,7 +94,8 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
   const text = technicalPrompt(description);
   const local = triage(text);
   const detected = matchesFor(text, deviceRules);
-  const equipment = one(detected) ?? (EQUIPMENTS.some(eq => eq.id === knownEquipment) ? knownEquipment as EquipmentId : detected.length === 0 && extractNamedDevice(description) ? "outro" : undefined);
+  const sharedNetwork = detected.length === 0 && /\b(?:wifi|wi fi|rede)\b/.test(text) && /\b(?:todos|varios|varias)\s+(?:os |as )?(?:aparelhos|dispositivos)\b/.test(text);
+  const equipment = one(detected) ?? (sharedNetwork ? "rede" : EQUIPMENTS.some(eq => eq.id === knownEquipment) ? knownEquipment as EquipmentId : detected.length === 0 && extractNamedDevice(description) ? "outro" : undefined);
   const data: FlatExtraction = { equipment };
   data.customerType = match(text, [
     ["business", /\b(?:para (?:a |uma |minha |nossa )?empresa|empresa precisa|na empresa|da (?:minha |nossa )?empresa|(?:backup|rede|manutencao preventiva|suporte|atendimento) empresarial|nosso servidor|nosso escritorio|para (?:minha |nossa |a )?(?:loja|comercio|consultorio|negocio)|pj)\b/],
@@ -161,11 +169,14 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
     }
     // Assembly is a known service, not an upgrade diagnosis. New builds do
     // not imply that a PC already powers on or that a quote was accepted.
-    if (data.symptom === "trocar-componente" &&
+    if (data.symptom === "montagem-de-pc" &&
         /\b(?:montar (?:um |o )?(?:pc|computador)|montagem (?:de |do )?(?:pc|computador))\b/.test(text)) {
-      data.servicoSlug = "montagem-de-pc";
-      if (!data.tipo && /\b(?:pc|computador) gamer\b/.test(text)) data.tipo = "desktop";
+      data.servicoSlug = /\bgamer\b/.test(text) ? "pc-gamer" : "montagem-de-pc";
+      data.tipo ??= "desktop";
+      delete data.liga;
     }
+  } else if (equipment === "rede" && data.symptom) {
+    data.servicoSlug = "redes-e-wifi";
   } else if (equipment === "celular") {
     data.tipo = match(text, [["celular", /\b(?:celular|smartphone|iphone)\b/], ["tablet", /\b(?:tablet|ipad)\b/]]);
   } else if (equipment === "tv") {
@@ -333,7 +344,7 @@ export function resolveEntry(
         c => compatible(c) && ((!symptomConflict && deviceCount <= 1) || c.source === "confirmed"));
       for (const field of ["liga","tipo"] as const) {
         const selected = pick(field, v => Boolean(eq.identityFields.find(f => f.id === field)?.options?.some(o => o.value === v)), `fields.${field}`, c => compatible(c) && (deviceCount <= 1 || c.source === "confirmed"));
-        if (selected) fields[field] = selected;
+        if (selected && !(field === "liga" && technical.symptom === "montagem-de-pc")) fields[field] = selected;
       }
       const a: TriageAnswers = { ...EMPTY_ANSWERS, equipment: equipment ?? null, symptom: technical.symptom ?? null, fields };
       const event = getEventField(a);
@@ -347,7 +358,7 @@ export function resolveEntry(
         provenance["fields.__event"] = { source: "explicit", confirmed: false };
       }
       // No speculative route for missing PC power state when remote eligibility depends on it.
-      if (eq.forcedRoute || (technical.symptom && (fields.liga || eq.symptomMeta[technical.symptom]?.route === "coleta"))) {
+      if (eq.forcedRoute || (technical.symptom && (fields.liga || eq.symptomMeta[technical.symptom]?.route === "coleta" || technical.symptom === "montagem-de-pc"))) {
         technical.modality = determineServiceRoute(a);
         provenance.modality = { source: "derived", confirmed: false };
       }

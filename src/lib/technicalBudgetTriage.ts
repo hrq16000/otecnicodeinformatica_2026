@@ -117,7 +117,7 @@ function equipmentFor(
       : type === "desktop" || type === "all-in-one"
         ? "pc"
         : undefined;
-  if (eq === "cabeamento") return "rede";
+  if (eq === "cabeamento" || eq === "rede") return "rede";
   if (eq === "outro") return namedEquipment(name);
   return member(BUDGET_EQUIPMENT, eq) ? eq : undefined;
 }
@@ -311,7 +311,7 @@ export function adaptTriageToBudget(
     conflict = true;
   set(
     "equipmentWorks",
-    working,
+    symptom?.value === "montagem-de-pc" ? undefined : working,
     origin("fields.liga", a.fields.liga, entry?.technical.fields.liga),
   );
 
@@ -359,7 +359,10 @@ export function adaptTriageToBudget(
       inferredKind = "maintenance";
     else if (intent) inferredKind = "custom";
   } else if (a.customerType === "residential" && a.equipment) {
-    if (a.equipment === "cabeamento") {
+    if (a.equipment === "rede") {
+      inferredService = "redes-e-wifi";
+      inferredKind = "infrastructure";
+    } else if (a.equipment === "cabeamento") {
       inferredService = "cabeamento-rede";
       inferredKind = "cabling";
     } else if (a.equipment === "pc" && symptom) {
@@ -381,6 +384,15 @@ export function adaptTriageToBudget(
         case "instalar-configurar":
           inferredKind = "initial-visit";
           break;
+        case "rede-wifi":
+          inferredService = "redes-e-wifi";
+          inferredKind = "maintenance";
+          break;
+        case "montagem-de-pc":
+          inferredService = "montagem-de-pc";
+          inferredKind = "assembly";
+          break;
+        case "upgrade-componente":
         case "impressora-periferico":
         case "virus-lentidao":
         case "windows-sistema":

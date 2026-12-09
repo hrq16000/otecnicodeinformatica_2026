@@ -238,13 +238,14 @@ export function determineServiceRoute(a: TriageAnswers): ServiceRoute {
     return "orientacao";
   }
   const eq = getEquipment(a.equipment);
-  if (!eq) return "coleta";
+  if (!eq) return "orientacao";
   // Equipamentos com rota fixa → sempre coleta.
   if (eq.forcedRoute) return eq.forcedRoute;
 
 
   // PC / Notebook — única categoria com remoto/visita.
   if (eq.id === "pc") {
+    if (a.symptom === "montagem-de-pc") return "orientacao";
     const liga = a.fields.liga;
     if (PC_NOT_WORKING.includes(liga)) return "coleta";
     const meta = a.symptom ? eq.symptomMeta[a.symptom] : undefined;
@@ -301,6 +302,8 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
   } else if (route === "visita") {
     explanation =
       `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`;
+  } else if (route === "orientacao") {
+    explanation = "A modalidade e o escopo ainda precisam ser definidos; não há coleta, visita ou execução confirmada.";
   } else if (meta?.category) {
     explanation = `Os sintomas informados têm indício de ${meta.category}. O valor depende de avaliação técnica e este equipamento precisa ser encaminhado por coleta e entrega. O valor mínimo é de ${PRICING.coletaMin}, com peças não inclusas.`;
   } else {
@@ -310,7 +313,7 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
   return {
     route,
     routeLabel: ROUTE_LABEL[route],
-    minPrice: ROUTE_MIN_PRICE[route],
+    minPrice: route === "orientacao" ? "Definido após avaliação" : ROUTE_MIN_PRICE[route],
     prazo: ROUTE_PRAZO[route],
     priceHint: route === "coleta" ? meta?.priceHint : undefined,
     explanation,
@@ -566,6 +569,7 @@ export function resetForSymptom(a: TriageAnswers, nextSymptom: string): TriageAn
     if (contextIds.has(k)) continue;
     keptFields[k] = v;
   }
+  if (nextSymptom === "montagem-de-pc") delete keptFields.liga;
   return { ...a, symptom: nextSymptom, fields: keptFields };
 }
 
