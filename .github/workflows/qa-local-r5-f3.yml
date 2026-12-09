@@ -45,14 +45,22 @@ jobs:
       - run: npm run build
       - name: Start single SSR preview
         run: bash scripts/start-ci-preview.sh
-      - name: Jornada focal da #724 — sem retries, tráfego QA isolado
+      - name: Teste dirigido — CTA, confirmação e hidratação atrasada
         id: focal
-        run: npx --no-install playwright test --config=playwright.ci.config.ts e2e/local-priority-journey.spec.ts
-      - name: Evidência da execução (mesmo spec existente)
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const src = fs.readFileSync("e2e/local-priority-journey.spec.ts", "utf8");
+          const delimiter = 'for (const width of [390, 768, 1440]) {';
+          if (!src.includes(delimiter)) throw new Error("helpers not found");
+          fs.writeFileSync("e2e/local-r5-f3-diagnostic.spec.ts", src.split(delimiter)[0] + "\ntest(\"QA R5 — oito CTAs, confirmação de fechamento\", async ({page,context,baseURL})=>{\n  test.setTimeout(120000); await isolate(context,page,baseURL!);\n  let accept=true, confirmations=0; const unexpected:string[]=[];\n  page.on(\"dialog\",async d=>{\n    if(d.type()!==\"confirm\"||d.message()!==\"Fechar a triagem? Suas respostas ficam disponíveis nesta página.\") {unexpected.push(d.message());await d.dismiss();return;}\n    confirmations++; if(accept) await d.accept(); else await d.dismiss();\n  });\n  for(let i=0;i<paths.length;i++) for(const location of ctas[i]){\n    await open(page,paths[i]);\n    const link=page.locator('a[data-cta-location=\"'+location+'\"]');\n    await expect(link).toHaveAttribute(\"href\",\"/funil-indisponivel\");\n    await expect(link).toHaveAttribute(\"data-wa-funnel\",\"required\");\n    await expect(link).toHaveAttribute(\"data-ai-entry-route\",paths[i]);\n    await link.focus(); await page.keyboard.press(\"Enter\");\n    const modal=page.locator(dialogSelector);\n    await expect(modal).toBeVisible(); await expect(modal).toHaveCount(1);\n    expect(await page.evaluate(()=> (window as QAWindow).__localQaWA)).toEqual([]);\n    if(i===0 && location===ctas[0][0]){\n      accept=false; await page.keyboard.press(\"Escape\");\n      await expect(modal).toBeVisible(); expect(confirmations).toBe(1); accept=true;\n    }\n    await page.keyboard.press(\"Escape\"); await expect(modal).toBeHidden();\n    expect(unexpected).toEqual([]); console.log(\"CTA \"+location+\" OK\");\n  }\n  expect(confirmations).toBeGreaterThanOrEqual(2);\n});\ntest(\"QA R5 — CTA durante hidratação atrasada em três entradas\", async ({page,context,baseURL})=>{\n  test.setTimeout(120000); await isolate(context,page,baseURL!);\n  const origin=new URL(baseURL!).origin;\n  await context.route(\"**/*\",async route=>{\n    const req=route.request();\n    if(new URL(req.url()).origin===origin && req.resourceType()===\"script\") await new Promise(r=>setTimeout(r,3000));\n    await route.fallback();\n  });\n  for(let i=0;i<paths.length;i++){\n    await page.goto(paths[i]+qa,{waitUntil:\"commit\"});\n    const link=page.locator('a[data-cta-location=\"'+ctas[i][0]+'\"]');\n    await expect(link).toBeVisible();\n    expect(await page.locator(\"html\").getAttribute(\"data-hydrated\")).not.toBe(\"1\");\n    await expect(link).toHaveAttribute(\"href\",\"/funil-indisponivel\");\n    await link.click();\n    await expect(page.locator(\"html\")).toHaveAttribute(\"data-hydrated\",\"1\",{timeout:45000});\n    const modal=page.locator(dialogSelector);\n    await expect(modal).toBeVisible({timeout:45000}); await expect(modal).toHaveCount(1);\n    expect(await page.evaluate(()=> (window as QAWindow).__localQaWA)).toEqual([]);\n    expect(new URL(page.url()).search).toBe(qa); console.log(\"Hidratação \"+paths[i]+\" OK\");\n  }\n});\n");
+          NODE
+          npx --no-install playwright test --config=playwright.ci.config.ts e2e/local-r5-f3-diagnostic.spec.ts
+      - name: Evidência da execução dirigida
         if: always() && steps.focal.outcome != 'skipped'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: local-r5-f3-9cd3de39
+          name: local-r5-f3-9cd3de39-cta-hydration
           path: |
             playwright-report/chromium-local-r5-f3/results.json
             test-results/chromium-local-r5-f3/
