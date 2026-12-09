@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CURATED_ROUTES } from "../curated-routes-meta.mjs";
+import { SITE, breadcrumbFor, linksFor, jsonLdFor } from "../curated-static-body.mjs";
 import { CURATED_PATHS } from "../lib/curated-urls.mjs";
 import {
   resolveLocal,
@@ -78,5 +79,64 @@ describe("R4 — manifesto e metadados comerciais", () => {
     );
     const notebook = curitiba["conserto-notebook"];
     expect(notebook.description).toContain("suporte remoto");
+  });
+});
+
+describe("R6 — intenção local, malha curada e paridade estática", () => {
+  const cities = [
+    JSON.parse(read("src/lib/servicoCuritibaBlocos.json")).paginas,
+    JSON.parse(read("src/lib/servicoSjpBlocos.json")).paginas,
+  ];
+  it("separa chamado empresarial e continuidade recorrente nos dois municípios", () => {
+    for (const city of cities) {
+      const incident = city["suporte-tecnico-empresarial"];
+      const recurring = city["suporte-empresas"];
+      expect(incident.title).toContain("Chamados");
+      expect(recurring.title).toContain("Recorrente");
+      expect(recurring.h1).toContain("recorrente");
+      expect(incident.interlinks).toContain(recurring.path);
+      expect(recurring.interlinks).toContain(incident.path);
+      expect(recurring.interlinks).toContain(city["manutencao-preventiva-empresas"].path);
+      expect(breadcrumbFor(recurring.path).map((item) => item.path)).toEqual([
+        "/", "/servicos", "/servicos/suporte-tecnico-empresarial", recurring.path,
+      ]);
+    }
+  });
+
+  it("reflete conteúdo, schema, breadcrumb, links e sitemap das páginas ajustadas", () => {
+    for (const city of cities) {
+      for (const slug of ["conserto-notebook", "conserto-pc", "redes-wifi", "montagem-de-pc", "pc-gamer", "suporte-empresas", "suporte-tecnico-empresarial"]) {
+        const page = city[slug];
+        const route = CURATED_ROUTES.find((item) => item.path === page.path);
+        expect(route, page.path).toBeDefined();
+        expect(route.title).toBe(page.title);
+        expect(route.description).toBe(page.description);
+        expect(route.h1).toBe(page.h1);
+        expect(route.faq).toEqual(page.faq.map((entry) => ({
+          question: entry.pergunta, answer: entry.resposta,
+        })));
+        expect(resolveLocal(page.path).canonical).toBe(page.path);
+        expect(CURATED_PATHS).toContain(page.path);
+        expect(breadcrumbFor(page.path).map((item) => item.path)).toContain(page.parent);
+        expect(linksFor(page.path)).toEqual(page.interlinks.filter((href) => CURATED_ROUTES.some((item) => item.path === href)));
+        const service = jsonLdFor(route).find((schema) => schema["@type"] === "Service");
+        expect(service.url).toBe(SITE + page.path);
+        expect(service.name).toBe(page.h1);
+        expect(service.description).toBe(page.description);
+        expect(service.areaServed).toEqual([{ "@type": "City", name: page.cidadeNome ?? "Curitiba", addressRegion: "PR", addressCountry: "BR" }]);
+      }
+    }
+    const legacy = read("src/pages/servico-bairro/RedesWifiSaoJosePinhais.tsx");
+    for (const key of ["metaTitle: seo.title", "metaDescription: seo.description", "h1: seo.h1", "faq: seo.faq", "blocos: seo.blocos", "interlinks: seo.interlinks.map"]) {
+      expect(legacy).toContain(key);
+    }
+    const area = CURATED_ROUTES.find((route) => route.path === "/areas-atendidas");
+    expect(read("src/pages/AreasAtendidas.tsx")).toContain(JSON.stringify(area.description));
+  });
+
+  it("não direciona PC gamer a destino de sintoma fora do sitemap", () => {
+    expect(cities[0]["pc-gamer"].interlinks).not.toContain("/problemas/computador-reiniciando");
+    expect(cities[0]["pc-gamer"].interlinks).toContain("/problemas/computador-desliga-sozinho");
+    expect(CURATED_PATHS).toContain("/problemas/computador-desliga-sozinho");
   });
 });

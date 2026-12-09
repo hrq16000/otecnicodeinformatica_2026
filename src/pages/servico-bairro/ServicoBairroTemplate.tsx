@@ -42,6 +42,9 @@ function categoriaFromServico(slug: string): TemplateCategory {
 export interface ServicoBairroData {
   metaTitle: string;
   metaDescription: string;
+  /** Rótulo de breadcrumb da fonte editorial; não muda o contexto comercial. */
+  breadcrumbName?: string;
+  interlinks?: { href: string; label: string }[];
   servico: string;
   servicoSlug: string;
   bairro: string;
@@ -136,11 +139,13 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${canonical}#service`,
-    name: `${data.servico} no ${data.bairro}`,
+    name: cityEntry ? data.h1 : `${data.servico} no ${data.bairro}`,
     description: data.metaDescription,
-    serviceType: data.servico,
-    provider: { "@id": `${CANONICAL_BASE}/#localbusiness` },
-    areaServed: { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
+    serviceType: cityEntry ? data.h1 : data.servico,
+    provider: { "@id": `${CANONICAL_BASE}/${cityEntry ? "#organization" : "#localbusiness"}` },
+    areaServed: cityEntry
+      ? [{ "@type": "City", name: data.cidade, addressRegion: "PR", addressCountry: "BR" }]
+      : { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
     url: canonical,
   };
 
@@ -174,7 +179,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
       <PageSEO noindex={noindexRota} title={data.metaTitle} description={data.metaDescription} path={`/servicos/${data.servicoSlug}/${data.bairroSlug}`} breadcrumbs={[
         { name: "Início", path: "/" },
         { name: "Serviços", path: "/servicos" },
-        ...(parentPath ? [{ name: data.servico, path: parentPath }] : []),
+        ...(parentPath ? [{ name: data.breadcrumbName ?? data.servico, path: parentPath }] : []),
         { name: finalLabel, path: `/servicos/${data.servicoSlug}/${data.bairroSlug}` }
       ]} />
 
@@ -184,7 +189,7 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
       <Breadcrumbs
         items={[
           { label: "Serviços", href: "/servicos" },
-          ...(parentPath ? [{ label: data.servico, href: parentPath }] : []),
+          ...(parentPath ? [{ label: data.breadcrumbName ?? data.servico, href: parentPath }] : []),
           { label: finalLabel },
         ]}
       />
@@ -483,7 +488,21 @@ export const ServicoBairroTemplate = ({ data }: { data: ServicoBairroData }) => 
 
       {/* ═══ Related links with hover effects ═══ */}
       {cityEntry ? (
-        <ServiceCityLinks servicoSlug={data.servicoSlug} cidadeSlug={data.bairroSlug} />
+        <>
+          {data.interlinks?.length ? (
+            <nav aria-label="Conteúdos relacionados" className="container mx-auto px-4 py-6 max-w-4xl">
+              <h2 className="text-lg font-heading font-bold text-foreground mb-3">Conteúdos relacionados</h2>
+              <ul className="space-y-2">
+                {data.interlinks.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link to={href} className="text-accent hover:underline">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
+          <ServiceCityLinks servicoSlug={data.servicoSlug} cidadeSlug={data.bairroSlug} />
+        </>
       ) : (
       <AnimatedSection>
         <section className="py-10 bg-background">

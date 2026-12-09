@@ -20,17 +20,8 @@ import { SITE_BASE_URL } from "@/lib/siteConfig";
 import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { PortalEntryLink } from "@/components/commercial/PortalEntryLink";
 import { resolveLocal } from "@/lib/localIndexPolicy";
-import { servicoLocal } from "@/lib/servicoCuritibaBlocos";
+import { localServiceLinkLabel, servicoLocal } from "@/lib/servicoCuritibaBlocos";
 
-
-/** Rótulo legível para links internos do bloco local (Rodada 5C). */
-const labelInterlink = (href: string) =>
-  href
-    .split("/")
-    .filter(Boolean)
-    .slice(-1)[0]
-    .replace(/-/g, " ")
-    .replace(/^\w/, (c) => c.toUpperCase());
 
 const ServicoCidadePage = () => {
   const { servico: servicoSlug, cidade: cidadeSlug } = useParams<{ servico: string; cidade: string }>();
@@ -62,12 +53,12 @@ const ServicoCidadePage = () => {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${SITE_BASE_URL}${local.path}#service`,
-    name: `${local.nome} em ${cidade.nome}`,
-    serviceType: local.nome,
+    name: local.h1,
+    serviceType: local.h1,
     description: seoDescription,
     url: `${SITE_BASE_URL}${local.path}`,
-    areaServed: { "@type": "City", name: cidade.nome, containedInPlace: { "@type": "State", name: "Paraná" } },
-    provider: { "@id": `${SITE_BASE_URL}/#localbusiness` },
+    areaServed: [{ "@type": "City", name: cidade.nome, addressRegion: "PR", addressCountry: "BR" }],
+    provider: { "@id": `${SITE_BASE_URL}/#organization` },
   } : null, SLOT_PRIORITY.page);
   useJsonLdSlot(SCHEMA_SLOTS.faq, faqs.length ? {
     "@context": "https://schema.org",
@@ -80,8 +71,13 @@ const ServicoCidadePage = () => {
     })),
   } : null, SLOT_PRIORITY.page);
   if (!servico || !cidade) return <NotFound />;
-  const parentPath = serviceBreadcrumbPath(servico.slug);
-  const finalLabel = parentPath ? cidade.nome : `${servico.nome} — ${cidade.nome}`;
+  // Os dois aliases sem pai no catálogo têm ancestral explícito na política local.
+  const parentPath = local && decisao.indexability === "index" &&
+    ["suporte-empresas", "atendimento-remoto"].includes(servico.slug)
+    ? local.parent
+    : serviceBreadcrumbPath(servico.slug);
+  const breadcrumbName = local?.nome ?? servico.nome;
+  const finalLabel = parentPath ? cidade.nome : `${breadcrumbName} — ${cidade.nome}`;
 
   const isSemVisita = servico.slug === "conserto-tv" || servico.slug === "conserto-celular";
   const route = `/servicos/${servico.slug}/${cidade.slug}`;
@@ -122,7 +118,7 @@ const ServicoCidadePage = () => {
         breadcrumbs={[
           { name: "Início", path: "/" },
           { name: "Serviços", path: "/servicos" },
-          ...(parentPath ? [{ name: servico.nome, path: parentPath }] : []),
+          ...(parentPath ? [{ name: breadcrumbName, path: parentPath }] : []),
           { name: finalLabel, path: `/servicos/${servico.slug}/${cidade.slug}` },
         ]}
       />
@@ -131,7 +127,7 @@ const ServicoCidadePage = () => {
       <Breadcrumbs
         items={[
           { label: "Serviços", href: "/servicos" },
-          ...(parentPath ? [{ label: servico.nome, href: parentPath }] : []),
+          ...(parentPath ? [{ label: breadcrumbName, href: parentPath }] : []),
           { label: finalLabel },
         ]}
       />
@@ -282,7 +278,7 @@ const ServicoCidadePage = () => {
                     <li key={href}>
                       <Link to={href} className="text-accent hover:underline inline-flex items-center gap-2">
                         <Zap className="h-4 w-4" aria-hidden="true" />
-                        {labelInterlink(href)}
+                        {localServiceLinkLabel(href)}
                       </Link>
                     </li>
                   ))}

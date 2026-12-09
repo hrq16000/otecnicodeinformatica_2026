@@ -48,7 +48,7 @@
           "titulo": "O que informar antes de solicitar",
           "paragrafos": [
             "Quatro informações encurtam bastante o atendimento: marca e modelo do notebook, o que exatamente acontece (não liga, liga e apaga, tela sem imagem, superaquecimento, lentidão), há quanto tempo o problema aparece e em que bairro de Curitiba você está. Se houver histórico de queda, líquido derramado ou reparo anterior, vale avisar — isso muda o diagnóstico e a expectativa de prazo.",
-            "Com esses dados conseguimos indicar na própria conversa a modalidade mais provável e a faixa de custo do que for aplicável, antes de qualquer deslocamento."
+            "Na triagem, diga se o LED de carga acende, se o ventilador gira, se há imagem em monitor externo ou se a falha ocorre apenas na bateria. Se houve líquido, cheiro de queimado ou conector aquecendo, interrompa o uso até avaliação; evite novas tentativas de ligar. Assim é possível discutir a preservação dos dados, a modalidade e o custo aplicável antes do deslocamento."
           ]
         },
         {
@@ -95,8 +95,8 @@
       "nome": "Conserto de PC",
       "intentGlobal": "entender a manutenção de computador de mesa: diagnóstico, componentes e procedimentos",
       "intentLocal": "contratar conserto de PC de mesa em Curitiba: atendimento no endereço, coleta do gabinete e prazos",
-      "title": "Conserto de PC em Curitiba | Atendimento no Endereço",
-      "description": "Conserto de computador de mesa em Curitiba: atendimento no seu endereço, coleta do gabinete quando necessário e orçamento antes da execução.",
+      "title": "Manutenção e Conserto de Computadores em Curitiba",
+      "description": "Manutenção de computadores em Curitiba: diagnóstico de PC lento, sem imagem ou que não liga, atendimento no endereço ou coleta conforme avaliação.",
       "h1": "Conserto de PC de mesa em Curitiba",
       "subtitulo": "Contratação do conserto de computador de mesa em Curitiba: quando o técnico vai até você, quando o gabinete é recolhido e como o custo é fechado.",
       "intro": [
@@ -108,7 +108,7 @@
           "titulo": "Desktop em Curitiba: o atendimento normalmente vai até você",
           "paragrafos": [
             "Computador de mesa raramente sai do lugar por vontade do cliente: está com monitor, cabos, impressora e, muitas vezes, ligado a uma rotina de trabalho montada no mesmo canto da casa ou da sala comercial. Por isso, em Curitiba, a modalidade padrão para desktop é o atendimento no endereço, com o técnico levando ferramentas e peças de teste.",
-            "Só recolhemos o gabinete quando o serviço exige bancada por tempo prolongado, como reparo de placa, troca de fonte com teste de carga ou recuperação de dados. Nesse caso, vai apenas o gabinete: monitor, teclado, mouse e periféricos ficam com você."
+            "Antes de deslocar o técnico, diferencie três sinais: PC sem energia (nenhuma luz ou ventoinha), gabinete ligado sem imagem, ou Windows que inicia e fica lento. Cada um exige testes diferentes de alimentação, vídeo, memória, armazenamento ou sistema. Informe também se o defeito coincide com mudança de tomada, periférico ou atualização recente. Falhas puramente de configuração podem começar remotamente; o atendimento no endereço é confirmado quando há necessidade de avaliação física."
           ]
         },
         {
@@ -615,13 +615,13 @@
       "parent": "/servicos/suporte-tecnico-empresarial",
       "nome": "Suporte técnico empresarial",
       "intentGlobal": "entender modelos de suporte, escopo de atendimento, níveis de serviço e o que um contrato de TI cobre",
-      "intentLocal": "contratar suporte técnico para uma empresa em Curitiba sabendo tempo de deslocamento, rotina de visitas e como abrir chamado no dia a dia",
-      "title": "Suporte Técnico Empresarial em Curitiba | Chamado e Visita",
-      "description": "Suporte técnico empresarial em Curitiba: abertura de chamado, triagem remota e visita ao escritório conforme o tipo de falha e a disponibilidade da agenda.",
+      "intentLocal": "abrir chamado técnico empresarial em Curitiba para recuperar uma rotina interrompida, com triagem por impacto e modalidade",
+      "title": "Suporte Técnico Empresarial em Curitiba | Chamados",
+      "description": "Suporte técnico empresarial em Curitiba: triagem de falhas em estações, impressão, acessos e rede; atendimento remoto ou visita conforme impacto e agenda.",
       "h1": "Suporte técnico empresarial em Curitiba",
       "subtitulo": "Como funciona o atendimento para empresas de Curitiba: abertura do chamado, triagem remota, critérios de visita e condições confirmadas antes do deslocamento.",
       "intro": [
-        "Escritório com dez, vinte ou cinquenta estações não sofre com um defeito espetacular: sofre com fila de pequenos chamados que ninguém resolve. Impressora fora da rede, usuário sem acesso à pasta, e-mail travado, sistema de gestão lento no fim do mês, máquina nova para configurar.",
+        "Uma impressora compartilhada parou, o usuário perdeu acesso à pasta ou o sistema de gestão não abre em uma estação? Para recuperar a rotina da empresa em Curitiba, o primeiro passo é abrir um chamado com o sintoma, a quantidade de pessoas afetadas e o processo que depende daquele equipamento. Isso diferencia incidente imediato de manutenção que pode ser agendada.",
         "O atendimento a empresas em Curitiba organiza isso por prioridade e canal único: quem abre o chamado, o que já foi tentado e qual o impacto para a operação. Nada é combinado por conversa paralela, e cada intervenção fica registrada para a próxima ocorrência ser mais rápida."
       ],
       "blocos": [
@@ -695,7 +695,8 @@
         "/empresa-de-ti-curitiba",
         "/tecnico-informatica-curitiba",
         "/areas-atendidas",
-        "/servicos/redes-wifi/curitiba"
+        "/servicos/redes-wifi/curitiba",
+        "/servicos/suporte-empresas/curitiba"
       ]
     },
     "manutencao-preventiva-empresas": {
@@ -1136,7 +1137,7 @@
         "/servicos/montagem-de-pc/curitiba",
         "/servicos/upgrade-ssd/curitiba",
         "/problemas/computador-esquentando",
-        "/problemas/computador-reiniciando",
+        "/problemas/computador-desliga-sozinho",
         "/tecnico-informatica-curitiba"
       ]
     },
@@ -1320,22 +1321,22 @@
       "path": "/servicos/suporte-empresas/curitiba",
       "parent": "/servicos/suporte-tecnico-empresarial",
       "nome": "Suporte Técnico para Empresas",
-      "intentGlobal": "entender suporte de TI para pequenas empresas: estações, rede, impressoras, acesso, backup e continuidade operacional",
-      "intentLocal": "contratar suporte de TI para empresa em Curitiba com triagem por impacto, atendimento remoto ou no local e priorização por urgência",
-      "title": "Suporte de TI para Empresas em Curitiba | Atendimento técnico",
-      "description": "Suporte de TI para pequenas empresas em Curitiba com triagem por impacto, atendimento remoto ou presencial conforme o caso e agenda por prioridade.",
-      "h1": "Suporte de TI para empresas em Curitiba",
-      "subtitulo": "Atendimento técnico para pequenas operações que precisam recuperar computadores, rede e rotinas de trabalho sem promessas de disponibilidade irreais.",
+      "intentGlobal": "planejar continuidade de TI em pequenas empresas, recorrência, inventário de estações, manutenção e documentação",
+      "intentLocal": "avaliar suporte recorrente e continuidade de TI para empresa em Curitiba, sem mensalidade ou SLA presumidos",
+      "title": "Suporte de TI Recorrente para Empresas em Curitiba",
+      "description": "Planeje suporte de TI recorrente em Curitiba: inventário, histórico de chamados, manutenção programada e escopo de atendimento sob avaliação.",
+      "h1": "Suporte de TI recorrente para empresas em Curitiba",
+      "subtitulo": "Organize o histórico de falhas, a manutenção e a continuidade da operação antes de definir um escopo recorrente de atendimento.",
       "intro": [
-        "Quando uma pequena empresa perde acesso ao sistema, à impressora compartilhada, ao e-mail ou à rede, o problema deixa de ser apenas técnico e passa a interromper uma rotina inteira. A primeira triagem precisa identificar quantas pessoas foram afetadas, se existe alternativa provisória e se o incidente pode ser resolvido remotamente antes de deslocar alguém.",
+        "Se a empresa precisa solicitar os mesmos ajustes toda semana, vale revisar o padrão de chamados antes de contratar suporte recorrente. Um inventário simples identifica estações críticas, impressoras compartilhadas, dependências de rede e o responsável por autorizar mudanças. Com o histórico, a empresa consegue separar manutenção programada de incidentes que exigem atendimento avulso.",
         "Em Curitiba, o contexto muda entre escritórios do Centro, Batel e Água Verde, lojas e serviços no Portão ou Hauer e operações na CIC e no entorno da Linha Verde. O atendimento é organizado a partir da cidade-sede e da agenda real, sem tratar cada bairro como filial nem assumir o mesmo tempo para todo chamado."
       ],
       "blocos": [
         {
-          "titulo": "Prioridade empresarial começa pelo impacto, não pelo equipamento",
+          "titulo": "O que incluir no planejamento de suporte recorrente",
           "paragrafos": [
-            "Um único computador lento pode ser inconveniente; o computador do caixa, a máquina que emite documento fiscal ou a estação que concentra arquivos pode paralisar a operação. A triagem pergunta quem está parado, qual serviço deixou de funcionar e se existe alternativa temporária. Isso permite separar urgência operacional de tarefas que podem ser agendadas sem prejudicar o negócio.",
-            "Rede, impressão, credenciais, Windows, armazenamento e periféricos são tratados como partes de um fluxo. Trocar uma peça sem entender a causa pode devolver a máquina funcionando e manter o problema de rede ou perfil de usuário que originou a interrupção."
+            "Liste as estações que não podem parar, sistemas e periféricos compartilhados, locais de armazenamento, responsáveis pelos acessos e janelas de menor movimento. Não envie senhas na primeira triagem. O inventário ajuda a definir o que pode ser atendido remotamente, o que depende de visita e o que fica fora do escopo.",
+            "Combine quem pode autorizar intervenções e como registrar causa, ação e retorno. Se o problema precisa ser resolvido agora, abra um chamado técnico empresarial; se a recorrência afeta a rotina, use o histórico para avaliar manutenção programada e uma proposta própria, sem presumir SLA ou mensalidade."
           ]
         },
         {
@@ -1400,8 +1401,9 @@
         "/servicos/suporte-tecnico-empresarial",
         "/empresa-de-ti-curitiba",
         "/atendimento-remoto",
-        "/servicos/redes-e-wifi",
-        "/precos-e-politicas"
+        "/precos-e-politicas",
+        "/servicos/suporte-tecnico-empresarial/curitiba",
+        "/servicos/manutencao-preventiva-empresas/curitiba"
       ]
     },
     "atendimento-remoto": {

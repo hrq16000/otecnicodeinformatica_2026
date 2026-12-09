@@ -19,7 +19,7 @@
       "subtitulo": "Diagnóstico de tela, carga, teclado, aquecimento, SSD, memória e Windows para decidir entre ajuste remoto, atendimento no endereço e bancada sem trocar peça por tentativa.",
       "intro": [
         "Notebook que não liga, carrega de forma intermitente, esquenta, fica lento ou apresenta falha de tela não deve receber a mesma solução automática. A triagem em São José dos Pinhais começa pelo sintoma e pelo que ainda funciona: LEDs acendem, a fonte é reconhecida, há imagem externa, o Windows inicia, o teclado responde e os arquivos importantes continuam acessíveis.",
-        "Com essas respostas, separamos software de falha física e definimos a modalidade adequada. Configuração, drivers e parte dos problemas do Windows podem começar remotamente; tela, conector, bateria, teclado, superaquecimento e componentes internos normalmente exigem inspeção física e, quando necessário, bancada."
+        "Com essas respostas, separamos software de falha física e definimos a modalidade adequada. Configuração, drivers e parte dos problemas do Windows podem começar remotamente; tela, conector, bateria, teclado, superaquecimento e componentes internos normalmente exigem inspeção física e, quando necessário, bancada. Informe o bairro e se o equipamento precisa permanecer com você por trabalho ou estudo; isso ajuda a decidir entre sessão remota, visita e coleta sob consulta."
       ],
       "blocos": [
         {
@@ -104,7 +104,7 @@
       "nome": "Conserto de PC",
       "intentGlobal": "entender a manutenção de computador de mesa: diagnóstico, componentes, limpeza e troca de peças",
       "intentLocal": "contratar conserto de computador de mesa em São José dos Pinhais com diagnóstico de fonte, vídeo, memória, armazenamento e temperatura antes de decidir entre ajuste remoto, visita ou bancada",
-      "title": "Conserto de PC em SJP | Fonte, SSD, memória e Windows",
+      "title": "Manutenção de Computadores em São José dos Pinhais",
       "description": "Conserto de PC em São José dos Pinhais: diagnóstico de fonte, vídeo, memória, SSD, temperatura, Windows e rede antes de trocar componente.",
       "h1": "Conserto de computador em São José dos Pinhais",
       "subtitulo": "Diagnóstico de fonte, vídeo, memória, armazenamento, temperatura e Windows para trocar somente o componente que o teste realmente indicar.",
@@ -181,7 +181,7 @@
       "interlinks": [
         "/servicos/manutencao-de-computador",
         "/tecnico-informatica-sao-jose-pinhais",
-        "/problemas/computador-nao-liga",
+        "/problemas/computador-desliga-sozinho",
         "/problemas/computador-lento",
         "/servicos/upgrade-ssd-ram",
         "/servicos/redes-e-wifi"
@@ -195,8 +195,8 @@
       "nome": "Redes e Wi-Fi",
       "intentGlobal": "entender projeto e correção de redes: cabeamento, roteadores, canais, repetidores e mesh",
       "intentLocal": "resolver Wi-Fi e rede em São José dos Pinhais separando link do provedor, cobertura, interferência, roteador, dispositivo e cabeamento antes de indicar equipamento",
-      "title": "Wi-Fi e Redes em SJP | Mesh, roteador, sinal e cabeamento",
-      "description": "Wi-Fi e redes em São José dos Pinhais: diagnóstico de sinal, roteador, mesh, repetidor, cabeamento e dispositivos antes de indicar equipamento.",
+      "title": "Técnico de Redes e Wi-Fi em São José dos Pinhais",
+      "description": "Diagnóstico e instalação de redes Wi-Fi em São José dos Pinhais: sinal, roteador, mesh e cabeamento; atendimento remoto ou no imóvel conforme triagem.",
       "h1": "Wi-Fi e redes em São José dos Pinhais",
       "subtitulo": "Diagnóstico para separar internet do provedor, cobertura, interferência, roteador e dispositivo antes de comprar repetidor, mesh ou trocar plano.",
       "intro": [
@@ -274,7 +274,8 @@
         "/tecnico-informatica-sao-jose-pinhais",
         "/problemas/wifi-instavel",
         "/problemas/impressora-nao-imprime",
-        "/atendimento-domicilio"
+        "/atendimento-domicilio",
+        "/servicos/conserto-pc/sao-jose-dos-pinhais"
       ]
     },
     "backup-recuperacao": {
@@ -641,22 +642,22 @@
       "path": "/servicos/suporte-empresas/sao-jose-dos-pinhais",
       "parent": "/servicos/suporte-tecnico-empresarial",
       "nome": "Suporte Técnico para Empresas",
-      "intentGlobal": "entender suporte técnico para pequenas empresas: estações, rede, impressão, acesso, backup e continuidade",
-      "intentLocal": "contratar suporte de TI para empresa em São José dos Pinhais com prioridade baseada no impacto e modalidade definida pela triagem",
-      "title": "Suporte de TI para Empresas em São José dos Pinhais",
-      "description": "Suporte de TI para pequenas empresas em São José dos Pinhais com triagem por impacto, atendimento remoto ou local e agenda definida por urgência.",
-      "h1": "Suporte de TI para empresas em São José dos Pinhais",
-      "subtitulo": "Atendimento técnico para operações locais que precisam recuperar estações, rede e acessos com prioridade baseada no impacto real.",
+      "intentGlobal": "planejar continuidade de TI em pequenas empresas, recorrência, inventário de estações, manutenção e documentação",
+      "intentLocal": "avaliar suporte recorrente e continuidade de TI para empresa em São José dos Pinhais, sem mensalidade ou SLA presumidos",
+      "title": "Suporte de TI Recorrente para Empresas em São José dos Pinhais",
+      "description": "Planeje suporte de TI recorrente em São José dos Pinhais: inventário, histórico de chamados, manutenção programada e escopo de atendimento sob avaliação.",
+      "h1": "Suporte de TI recorrente para empresas em São José dos Pinhais",
+      "subtitulo": "Organize o histórico de falhas, a manutenção e a continuidade da operação antes de definir um escopo recorrente de atendimento.",
       "intro": [
-        "Em empresa pequena, uma falha simples pode parar mais do que uma pessoa: impressora de rede, computador do caixa, estação de emissão, acesso ao sistema ou Wi‑Fi compartilhado podem concentrar tarefas críticas. A triagem empresarial precisa começar pelo impacto, não apenas pelo nome do equipamento.",
+        "Quando falhas de rede, impressão ou acesso voltam a interromper a rotina, suporte recorrente começa pela revisão do histórico: quais estações dependem de quais sistemas, em que horários o problema reaparece, quem autoriza alterações e quais rotinas podem ser agendadas. Não é necessário contratar pacote fixo para começar essa avaliação.",
         "São José dos Pinhais mistura áreas residenciais, comércio e corredores de operação próximos à BR-376 e ao Aeroporto Afonso Pena. Centro, Afonso Pena, São Pedro, Cidade Jardim e Guatupê são referências úteis para planejar deslocamento e modalidade, sempre sem presumir filial ou equipe fixa em cada ponto."
       ],
       "blocos": [
         {
-          "titulo": "Chamado crítico é o que interrompe processo essencial",
+          "titulo": "Planejar continuidade de TI sem interromper a operação",
           "paragrafos": [
-            "Uma máquina lenta com alternativa disponível tem prioridade diferente de um computador que impede faturamento, acesso a arquivos ou atendimento ao público. A triagem pergunta quantas pessoas foram afetadas, qual rotina parou e se existe contingência. Essa classificação ajuda a usar a agenda onde o impacto é maior.",
-            "Também evita trocar peça por impulso. Às vezes o sintoma aparece numa estação, mas a causa está em rede, perfil de usuário, impressora compartilhada ou servidor de arquivos. O atendimento precisa olhar o fluxo."
+            "Em comércio no Centro ou operação próxima à BR-376 e ao aeroporto, horários de faturamento, expedição ou atendimento ao público podem exigir janelas diferentes de manutenção. Identifique os equipamentos críticos, a dependência de rede e o responsável por aceitar a intervenção antes de programar uma visita.",
+            "Use um registro de ocorrências para distinguir falha isolada de problema recorrente; avalie manutenção preventiva, restauração de dados e documentação de acessos separadamente. Senhas não são necessárias na triagem inicial. Se o processo já está parado, abra um chamado técnico; uma proposta recorrente depende de escopo e disponibilidade confirmados."
           ]
         },
         {
@@ -720,9 +721,10 @@
       "interlinks": [
         "/servicos/suporte-tecnico-empresarial",
         "/atendimento-remoto",
-        "/servicos/redes-e-wifi",
         "/tecnico-informatica-sao-jose-pinhais",
-        "/precos-e-politicas"
+        "/precos-e-politicas",
+        "/servicos/suporte-tecnico-empresarial/sao-jose-dos-pinhais",
+        "/servicos/manutencao-preventiva-empresas/sao-jose-dos-pinhais"
       ],
       "cidadeSlug": "sao-jose-dos-pinhais",
       "cidadeNome": "São José dos Pinhais"
@@ -900,7 +902,7 @@
       ],
       "interlinks": [
         "/servicos/montagem-de-pc",
-        "/servicos/pc-gamer",
+        "/servicos/pc-gamer/sao-jose-dos-pinhais",
         "/servicos/upgrade-ssd-ram",
         "/tecnico-informatica-sao-jose-pinhais",
         "/precos-e-politicas"
@@ -1094,13 +1096,13 @@
       "parent": "/servicos/suporte-tecnico-empresarial",
       "nome": "Suporte técnico empresarial",
       "intentGlobal": "entender suporte técnico empresarial, organização de chamados, continuidade, documentação e manutenção da operação",
-      "intentLocal": "estruturar suporte técnico para empresa em São José dos Pinhais com triagem, prioridade, registro de chamados e continuidade entre atendimentos",
-      "title": "Suporte Técnico Empresarial em São José dos Pinhais",
-      "description": "Suporte técnico empresarial em São José dos Pinhais com triagem, prioridade por impacto, registro do atendimento e continuidade entre chamados.",
+      "intentLocal": "abrir chamado técnico empresarial em São José dos Pinhais para recuperar uma rotina interrompida, com triagem por impacto e modalidade",
+      "title": "Suporte Técnico Empresarial em São José dos Pinhais | Chamados",
+      "description": "Suporte técnico empresarial em São José dos Pinhais: triagem de falhas em estações, impressão, acessos e rede; atendimento remoto ou visita conforme impacto e agenda.",
       "h1": "Suporte técnico empresarial em São José dos Pinhais",
       "subtitulo": "Uma operação de suporte organizada por impacto, histórico e responsabilidade técnica, em vez de tratar cada incidente como um problema isolado.",
       "intro": [
-        "Empresa que abre vários chamados ao longo do mês precisa de mais do que apagar incêndios. A diferença de um suporte empresarial estruturado está em registrar o que aconteceu, saber qual máquina e usuário foram afetados e usar o histórico para evitar repetir a mesma investigação.",
+        "Se uma estação, impressora ou acesso ao sistema interrompe atendimento, faturamento ou expedição em São José dos Pinhais, abra um chamado com o processo afetado, quantas pessoas pararam e se há alternativa temporária. Assim a triagem define prioridade e evita deslocamento quando uma sessão remota autorizada pode resolver.",
         "Em São José dos Pinhais, a triagem considera impacto na operação, possibilidade de atendimento remoto e necessidade real de presença física. A localização entra na agenda quando há visita; a prioridade nasce do processo que parou, não do bairro."
       ],
       "blocos": [
@@ -1151,8 +1153,8 @@
       ],
       "faq": [
         {
-          "pergunta": "Qual a diferença entre suporte empresarial e um chamado avulso?",
-          "resposta": "O suporte empresarial trabalha também com histórico, prioridade e continuidade entre ocorrências. Um chamado avulso pode resolver um incidente sem necessariamente organizar a operação recorrente."
+          "pergunta": "O que informar quando a empresa precisa abrir um chamado?",
+          "resposta": "Informe endereço, equipamento ou sistema, mensagem de erro, pessoas afetadas e se existe alternativa. A continuidade recorrente é avaliada separadamente, a partir do histórico."
         },
         {
           "pergunta": "É preciso contratar mensalidade?",

@@ -300,6 +300,17 @@ export function breadcrumbFor(path) {
   if (fam === "servico" || fam === "servico-bairro")
     crumbs.push({ path: "/servicos", name: "Serviços" });
   if (fam === "servico-bairro") {
+    const local = servicoCuritibaPorPath(path);
+    if (local) {
+      // Os slugs locais podem divergir do catálogo (ex.: redes-wifi).
+      // Usar somente o ancestral curado e o mesmo rótulo do runtime.
+      const cidade = local.cidadeNome ?? "Curitiba";
+      const parent = local.parent;
+      const hasParent = parent !== "/servicos/conserto-celular" && BY_PATH.has(parent);
+      if (hasParent) crumbs.push({ path: parent, name: local.nome });
+      crumbs.push({ path, name: hasParent ? cidade : `${local.nome} — ${cidade}` });
+      return crumbs;
+    }
     const parent = `/servicos/${path.split("/")[2]}`;
     if (BY_PATH.has(parent))
       crumbs.push({ path: parent, name: labelFor(parent) });
@@ -561,6 +572,12 @@ const PAGE_LINKS = {
 };
 
 export function linksFor(path) {
+  const local = servicoCuritibaPorPath(path);
+  if (local) {
+    // A mesma malha autoral do runtime, sem promover destinos não curados.
+    const links = [...new Set(local.interlinks.filter((p) => p !== path && BY_PATH.has(p)))];
+    if (links.length >= 3) return links;
+  }
   if (PAGE_LINKS[path]) {
     return [
       ...new Set(PAGE_LINKS[path].filter((p) => p !== path && BY_PATH.has(p))),
