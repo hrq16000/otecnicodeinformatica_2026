@@ -233,3 +233,130 @@ test("R2: sitemap e robots preservam as 44 URLs únicas da matriz", async ({
   expect(rules).toContain(`Sitemap: ${SITE_URL}/sitemap-index.xml`);
   expect(rules).not.toMatch(/^Disallow:\s*\/\s*$/m);
 });
+
+// R6: the authority protocols already on main are reused, not copied.
+const authorityPaths = {
+  hardware: "/autoridade-tecnica#protocolo-hardware-desempenho",
+  network: "/autoridade-tecnica#protocolo-redes-wifi",
+  data: "/autoridade-tecnica#protocolo-dados-backup-recuperacao",
+} as const;
+const r6Services: { slug: string; snippet: string; links: string[] }[] = [
+  {
+    slug: "formatacao",
+    snippet: "abertura de uma amostra dos arquivos restaurados",
+    links: [authorityPaths.data],
+  },
+  {
+    slug: "manutencao-de-notebook",
+    snippet: "imagem em diferentes níveis de brilho",
+    links: [authorityPaths.hardware, "/equipamentos/notebook"],
+  },
+  {
+    slug: "manutencao-de-computador",
+    snippet: "conferir a inicialização a frio",
+    links: [authorityPaths.hardware, "/equipamentos/desktop"],
+  },
+  {
+    slug: "upgrade-ssd-ram",
+    snippet: "quando o armazenamento é o gargalo",
+    links: [authorityPaths.hardware],
+  },
+  {
+    slug: "remocao-de-virus",
+    snippet: "a limpeza não garante imunidade a novos ataques",
+    links: [],
+  },
+  { slug: "recuperacao-de-dados", snippet: "", links: [authorityPaths.data] },
+  {
+    slug: "redes-e-wifi",
+    snippet: "uma página de autoteste da impressora",
+    links: [
+      authorityPaths.network,
+      "/conserto-impressora-curitiba",
+      "/equipamentos/impressora",
+      "/equipamentos/roteador",
+    ],
+  },
+  {
+    slug: "suporte-tecnico-empresarial",
+    snippet:
+      "A causa raiz pode depender de investigação posterior ou de fornecedor externo",
+    links: [authorityPaths.network],
+  },
+  {
+    slug: "manutencao-preventiva-empresas",
+    snippet: "uma leitura normal não exclui falha futura",
+    links: [authorityPaths.hardware],
+  },
+  {
+    slug: "backup-para-empresas",
+    snippet: "restauração de amostra em destino separado",
+    links: [authorityPaths.data],
+  },
+  {
+    slug: "pc-gamer",
+    snippet: "Compare o mesmo cenário antes e depois",
+    links: [authorityPaths.hardware],
+  },
+];
+
+for (const { slug, snippet, links } of r6Services) {
+  test(`R6: ${slug} — critérios úteis no SSR e destinos existentes`, async ({
+    request,
+  }) => {
+    const path = `/servicos/${slug}`;
+    const html = await indexed(request, path);
+    if (snippet) expect(text(mainMarkup(html))).toContain(snippet);
+    const outbound = mainLinks(html);
+    for (const link of links) {
+      expect(
+        outbound.filter((to) => to === link),
+        `${path} -> ${link}`,
+      ).toHaveLength(1);
+    }
+    const faq = nodes(html).filter((node) => node["@type"] === "FAQPage");
+    expect(faq).toHaveLength(1);
+    const visibleFAQ =
+      markup(html).match(
+        /<section\b[^>]*id="faq"[^>]*>[\s\S]*?<\/section>/i,
+      )?.[0] ?? "";
+    for (const q of faq[0].mainEntity ?? []) {
+      expect(text(visibleFAQ)).toContain(text(q.name));
+      expect(text(visibleFAQ)).toContain(text(q.acceptedAnswer.text));
+    }
+  });
+}
+
+test("R6: destinos, âncoras de autoridade e retorno da assistência de impressoras", async ({
+  request,
+}) => {
+  const authority = await indexed(request, "/autoridade-tecnica");
+  for (const link of Object.values(authorityPaths)) {
+    const id = link.split("#")[1];
+    expect(mainMarkup(authority)).toContain(`id="${id}"`);
+  }
+  const authorityLinks = mainLinks(authority);
+  for (const slug of [
+    "manutencao-de-notebook",
+    "redes-e-wifi",
+    "recuperacao-de-dados",
+  ]) {
+    expect(authorityLinks).toContain(`/servicos/${slug}`);
+  }
+  const destinations = [
+    ...new Set(
+      r6Services
+        .flatMap(({ links }) => links)
+        .filter((link) => !link.includes("#")),
+    ),
+  ];
+  for (const path of destinations) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(200);
+    if (path === "/conserto-impressora-curitiba") {
+      expect(mainLinks(await response.text())).toContain(
+        "/servicos/redes-e-wifi",
+      );
+    }
+  }
+});

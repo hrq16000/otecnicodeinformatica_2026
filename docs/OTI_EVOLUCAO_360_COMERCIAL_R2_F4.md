@@ -91,3 +91,84 @@ confirmado. As seis páginas regionais da R1 permanecem intactas.
   observados eram de performance: CI (job 147233831567, delta LCP/CLS) e
   Lighthouse score gate (job 147232997717, espera de relatório). Nenhum
   budget ou baseline alterado nesta rodada; a frente de performance é F3.
+
+## OTI-DOMINANCIA-LOCAL-R6-F4 — autoridade das páginas internas (#409)
+
+Base de comparação: #717 `48baa07da9e24f067ee4f41527f4b7615bc148f0`;
+main `c882629c8354d781381865a58a75ffec83f6fcda` (inclui #722).
+A reconciliação é de história, sem conflito nas 11 alterações anteriores da
+#717. Nenhum delta próprio em Home, Hero, campanha, LP congelada, motor de
+orçamento, páginas regionais ou imagens. #721/F2 mantém a propriedade da
+landing de impressoras; esta rodada corrige exclusivamente a fronteira do
+serviço nacional de redes com essa rota existente.
+
+### Matriz comparativa de maturidade editorial e comercial
+
+Amostra das ofertas públicas próprias dos concorrentes:
+[A: TCG Link — serviços](https://www.tcglink.com.br/servicos-de-informatica-em-curitiba/),
+[B: A52 — serviços](https://tecnicoinformaticacuritiba.tec.br/),
+[C: A72 — serviços](https://a72.tec.br/). TCG também apresenta cabeamento,
+rede e atendimento em domicílio; A72 apresenta páginas por fabricante e
+upgrade. Referências são evidência do conteúdo comercial publicado, não de
+qualidade do atendimento, resultados, avaliações, cobertura efetiva ou posição
+orgânica. “Não detalhado” significa somente que o aspecto não foi constatado
+na amostra, não inexistência do serviço. Sem estimativas de demanda.
+
+Critérios: D = diagnóstico diferencial; E = escopo/procedimento; M =
+modalidade; C = compatibilidade; O = orçamento; R = limites, riscos e
+responsabilidade; V = validação pós-serviço. A avaliação da OTI é sobre
+conteúdo efetivo (core + override local). “Forte” = critérios explícitos,
+não desempenho ou competência comprovados externamente. Toda linha enumera
+a lacuna ou razão para preservar; não são páginas novas.
+
+| Especialidade | OTI R2: maturidade e lacuna | TCG Link (A) | A52 (B) | A72 (C) | R6: ação e diferenciação objetiva |
+|---|---|---|---|---|---|
+| Formatação e sistemas | D/E/M/C/O/R fortes; V insuficiente e FAQ de licença contraditória | Formatação, backup e clonagem | Formatação e Windows | Windows/macOS/Linux, drivers e backup | V: iniciar, ativar com licença válida, conferir programas, periféricos e arquivos de amostra; D/R: parar diante de falha de leitura. Protocolo de dados. |
+| Notebooks | D/E/M/C/O/R fortes; V genérico | Reparos e manutenção | Manutenção e upgrades | Páginas por modelo/marca (ex. Dell), hardware | Compatibilidade de tela e carga, bateria estufada, testes específicos (imagem, carga, dobradiça, teclas), limite registrado. Equipamento e protocolo hardware. |
+| Computadores | D/E/M/C/O fortes; R/V com generalização de falha física | Diagnóstico/reparo e artigo de sintomas | Manutenção, peças, upgrades | Hardware e suporte | Separar driver, software, disco, temperatura e alimentação; repetir cenário e inicialização a frio, sem carga em máquina sob risco. Equipamento desktop + protocolo hardware. |
+| SSD/RAM | D/E/C/M/O/R/V fortes; FAQ superestima ganho | Upgrade e clonagem | SSD/RAM, recomendações de capacidade | Upgrade SSD e benefícios | Corrige FAQ: benefício condicionado ao gargalo e à compatibilidade, não à simples compra; remete ao protocolo existente. |
+| Remoção de vírus | D/E/M/O/R fortes; V e limite de proteção imprecisos | Remoção de vírus | Antivírus/remoção | Limpeza e sistemas | Verificar navegador e proteções, troca de credenciais em dispositivo confiável quando suspeita, sem promessa de imunidade. |
+| Recuperação de dados | D/E/M/C/O/R/V fortes; elo direto de autoridade ausente | Backup/clonagem | Backup na oferta de formatação, recuperação especializada não detalhada | Recuperação quando possível | Preserva texto e limites R1; vínculo direto ao protocolo de preservação, teste e autorização; reciprocidade. |
+| Redes/Wi-Fi e fronteira com impressoras | D/E/M/C/O/R/V fortes; contradição no escopo da assistência | Cabeamento, switches, mesh, compartilhamento e impressoras | Roteadores/internet e impressoras | Rede e impressoras USB/Wi-Fi/rede | Autoteste, fila/IP/driver, impressão a partir da estação; delimita reparo físico fora do serviço de rede (não fora da OTI). Link recíproco para assistência de impressoras + fichas de equipamentos + protocolo rede. |
+| Suporte empresarial | D/E/M/C/O/R fortes; V e prevenção com promessa implícita | Residências/empresas, rede e manutenção | Atendimento e manutenção | Empresas de pequeno porte e residências | Processo afetado, aceite pelo responsável, causa raiz/terceiros, nova autorização; sem prometer resolução imediata. Protocolo rede. |
+| Preventiva empresarial | D/E/M/C/O/R fortes; V e janela com promessa de continuidade | Manutenção e empresas | Preventiva | Manutenção e suporte | Planejamento de janela, dependências, retorno, SMART não exclui falha, laudo por ativo com pendência e reteste em tarefa pertinente. Protocolo hardware. |
+| Backup empresarial | D/E/M/C/O/R fortes; V existe, generalizações imprecisas | Backup/clonagem | Backup/formatação | Backup/recuperação | Cópias local/externa condicionadas à integridade, isolamento e retenção; restauração amostral isolada, permissões, tempo efetivamente medido, lacunas e responsável. Protocolo dados. |
+| Home office | D/E/M/C/O/R/V já explícitos no bloco R2, com decisão remoto/presencial | Visitas e rede | Atendimento a domicílio e rede | Atendimento residencial e pequenas empresas | Preservar: conectividade, VPN/periféricos, privacidade, distinção provedor/equipamento, teste da tarefa, malha R2. |
+| Montagem de PC | D/E/M/C/O/R/V fortes; orçamento separado de peças, montagem e testes | Manutenção/hardware; montagem detalhada não constatada na amostra | Montagem gamer | Consultoria gamer por orçamento | Preservar: inventário de peças, compatibilidade, configuração/POST e testes; preço canônico R3 e diferença entre montagem e manutenção gamer. |
+| PC gamer | D/E/M/C/O/R/V fortes no bloco inicial; outros trechos tratavam hipóteses como certeza | Hardware/manutenção; página gamer especializada não constatada na amostra | Montagem gamer | Gamer e orientação de configuração | Investigar por jogo/carga, frequência e driver, não condenar GPU/fonte pelo sintoma; repetir cenário com limite seguro e sem promessa de FPS. Protocolo hardware. |
+
+Impressoras são especialidade transversal na matriz de 13 serviços da #717,
+mas têm landing independente `/conserto-impressora-curitiba` e ficha
+`/equipamentos/impressora`. Nenhuma edição dessas páginas pela F4.
+Diferenciar a conectividade de falha física preserva a intenção em cada rota.
+Não se afirma reparo de qualquer modelo, cabeçote, plotter, consumível ou
+cobertura automática.
+
+### Delta e validação focal
+
+- Dez serviços com ajustes de conteúdo, um adicional apenas de descoberta;
+  duas páginas comerciais maduras (home office e montagem) preservadas.
+- 10 links diretos para as três âncoras de autoridade integradas pela #722
+  e cinco links contextuais para equipamentos/assistência existentes.
+  As três ligações de volta do protocolo para notebook, redes e recuperação já
+  existem; o retorno impressoras → redes foi verificado em HTTP SSR.
+  Links regionais R2, 16 destinos da autoridade e fonte comercial canônica
+  não alterados. Não foram criadas URLs ou hubs.
+- 17/17 Vitest (descoberta R1/R2 e autoridade R1); 29/29 Playwright com
+  SSR local real (14 descoberta R1/R2, 12 novos R6 e 3 autoridade).
+  Novo teste confere conteúdo visível, canonical/robots, FAQPage, unicidade
+  de âncoras nos serviços, IDs reais e HTTP 200 dos equipamentos/assistência.
+  Os testes anteriores preservam sitemap/robots, Offer/preço BRL, Service,
+  BreadcrumbList, reciprocidade de problemas/guias/regiões e proveniência.
+- Gates locais: confiança, casos técnicos (0 casos publicáveis, como esperado),
+  links internos e sitemap (729 destinos, 480 URLs; zero quebrados),
+  qualidade de interlinks (75 links, zero avisos) e inventário de afirmações
+  (246 ocorrências, atualizado). Sem alteração dos gates.
+- #717 no HEAD anterior: 5/7 workflows, verify 36/36 e deploy:check 39/39.
+  [CI 48004201039 / job 147268204442](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/48004201039/job/147268204442):
+  budgets absolutos aprovados (78 medições), gate relativo desktop da Home:
+  LCP 1049 ms, limite 1035 ms, baseline 683 ms. Não há prova de causalidade
+  com os serviços; handoff à frente de performance/F1 no comentário
+  [#717](https://github.com/hrq16000/otecnicodeinformatica_2026/pull/717#issuecomment-7536175052).
+  A atualização não modifica Home, baseline, tolerâncias ou workflows.
+  Homologação remota e publicação não são inferidas dos testes locais.
