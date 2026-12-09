@@ -30,9 +30,11 @@ Regra do pacote: **campo sem fonte comprovada não é preenchido**. Onde falta d
 | Ano de início ("desde 1998") | Bloqueado para uso externo | Governança 4G / Parte 25 | Não |
 | Logo / capa | Existe logo da marca | Repositório | Sim |
 | Fotos da operação | Inexistentes até a captura | `src/lib/provasBancada.ts` (manifesto vazio) | Não |
-| Perfis sociais (sameAs) | Nenhum comprovadamente controlado | Parte 23 | Não |
+| Perfis sociais (sameAs) | Instagram: https://www.instagram.com/otecnicoinformatica · Facebook: https://www.facebook.com/OtecnicoDaInformatica/ | Declarados pelo proprietário em 08/12/2026; `config/social-profiles.mjs` | Sim, apenas estes dois; alteração no GBP exige confirmação operacional |
 | Atributos | Atendimento no local · Atendimento remoto · Retirada e entrega · Orçamento online | Operação atual | Sim |
 | Mensagens do perfil | Ativar, apontando para o mesmo WhatsApp | Canal único de contato | Sim |
+
+Referência complementar: [benchmark competitivo e direção visual — 08/12/2026](OTI-BENCHMARK-COMPETITIVO-20261208.md).
 
 Campos ausentes propositalmente: endereço, CEP, CNPJ, número de funcionários, área de estacionamento,
 formas de pagamento, faixa de preço. Nenhum deles tem fonte autorizada nesta fase.
