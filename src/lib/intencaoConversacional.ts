@@ -119,7 +119,7 @@ const BLOCOS: BlocoConversacional[] = [
         tipo: "o-que",
         pergunta: "O que faz um computador desligar sozinho sem aviso?",
         resposta:
-          "Desligamento instantâneo, sem tela de erro, é proteção de hardware: temperatura acima do limite, queda de tensão na fonte ou curto em algum componente. O sistema operacional nem chega a ser avisado, por isso não existe mensagem.",
+          "Um corte de energia sem aviso pode indicar superaquecimento, fonte instável, alimentação externa ou falha de hardware. Se o computador reinicia em vez de permanecer desligado, erros do sistema e drivers também entram no diagnóstico. O sintoma sozinho não confirma a peça defeituosa.",
       },
       {
         tipo: "por-que",
@@ -281,7 +281,7 @@ const BLOCOS: BlocoConversacional[] = [
         tipo: "o-que",
         pergunta: "O que faz o Wi-Fi cair sozinho várias vezes por dia?",
         resposta:
-          "Queda intermitente quase sempre vem de interferência de canal, distância com parede de concreto no caminho, roteador sobrecarregado de dispositivos ou adaptador de rede do computador entrando em economia de energia.",
+          "Quedas de Wi-Fi podem vir da cobertura, interferência, adaptador, roteador ou conexão do provedor. Compare dois aparelhos no mesmo ponto e, se possível, um teste por cabo. Se todos falham também por cabo, investigue o link externo e o equipamento de rede antes de trocar roteador ou plano.",
       },
       {
         tipo: "como",
@@ -311,6 +311,33 @@ const BLOCOS: BlocoConversacional[] = [
           "O ajuste começa por medição de sinal por ambiente e revisão de canal, antes de comprar repetidor. Fazemos esse levantamento presencial na área que atendemos; fora dela, as verificações acima já eliminam boa parte das causas.",
       },
     ],
+  },
+  {
+    "path": "/problemas/impressora-nao-imprime",
+    "titulo": "Impressora não imprime: quatro perguntas para localizar a falha",
+    "intro": "Diferencie a falha do equipamento, a comunicação com a rede e o trabalho enviado pelo computador antes de escolher o atendimento.",
+    "perguntas": [
+      {
+        "tipo": "o-que",
+        "pergunta": "O que verificar quando a impressora não quer imprimir?",
+        "resposta": "Confira papel, consumíveis, avisos no painel e se há trabalhos presos na fila. Se o modelo permitir, imprima uma página de teste pelo painel: uma falha nesse teste sugere investigar a impressora; se funcionar, confira conexão, fila e driver do computador."
+      },
+      {
+        "tipo": "como",
+        "pergunta": "Como descobrir se a impressora offline perdeu a conexão?",
+        "resposta": "Confira no painel se a impressora está conectada à rede esperada e compare com outro aparelho autorizado. Se apenas um computador falha, investigue a fila, a porta e o driver; se todos falham, avalie a conectividade e o equipamento antes de alterar endereços ou comprar peças."
+      },
+      {
+        "tipo": "por-que",
+        "pergunta": "Por que a impressora imprime uma página de teste mas não o documento?",
+        "resposta": "Uma página interna bem-sucedida indica que a impressora conseguiu executar aquele teste, mas não descarta toda falha física. Verifique se o documento foi enviado à fila correta, se existe erro no aplicativo e se a comunicação com o computador está funcionando."
+      },
+      {
+        "tipo": "onde",
+        "pergunta": "Onde pedir ajuda para uma impressora que não imprime em casa ou no escritório?",
+        "resposta": "Se a falha estiver na fila ou no driver e houver conexão utilizável, a avaliação pode começar remotamente. Problemas compartilhados de rede podem exigir visita ao endereço; falhas no teste interno ou no mecanismo podem exigir bancada. Confirme modelo, local e disponibilidade antes de agendar."
+      }
+    ]
   },
 ];
 
