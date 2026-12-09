@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { EXPECTED_WHATSAPP_NUMBER } from "./site-env";
+import { acknowledgeManualRemote, expectManualModality } from "./utils/commercial-modality";
 
 const HOME = "/";
 const UTM_QS = "?utm_source=ci&utm_medium=cpc&utm_campaign=triage_v5_e2e&gclid=CI_GCLID_777";
@@ -402,8 +403,10 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await dialog.getByRole("radio", { name: /^Hoje$/i }).click();
     await dialog.getByRole("radio", { name: /Sem pressa/i }).click();
 
-    await expect(dialog.getByText(/Coleta e entrega/i).first()).toBeVisible();
-    await expect(dialog.getByText("Orçamento sujeito à avaliação", { exact: true }).first()).toBeVisible();
+    const summary = await expectManualModality(dialog, "Coleta e entrega");
+    await expect(summary.getByText(/logística.*confirmar/i).first()).toBeVisible();
+    const preference = dialog.getByRole("combobox", { name: /Modalidade pretendida para avaliação/ });
+    expect(await preference.locator("option").evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(["unknown", "coleta", "bancada"]);
   });
 
   test("PC funcionando + instalar programa → atendimento remoto", async ({ page }) => {
@@ -422,8 +425,10 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await dialog.getByRole("radio", { name: /Há poucos dias/i }).click();
     await dialog.getByRole("radio", { name: /Próximas 72 horas úteis/i }).click();
 
-    await expect(dialog.getByText(/Atendimento remoto/i).first()).toBeVisible();
+    await expectManualModality(dialog, "Atendimento remoto");
     await expect(dialog.getByText("Coleta e entrega", { exact: true })).toHaveCount(0);
+    const preference = dialog.getByRole("combobox", { name: /Modalidade pretendida para avaliação/ });
+    expect(await preference.locator("option").evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(["unknown", "remoto"]);
   });
 
   test("botão flutuante abre o funil e evento preserva click_location", async ({ page }) => {
@@ -692,17 +697,26 @@ for (const width of [390, 768, 1440]) {
         .map((v) => v.id),
     ).toEqual([]);
     await funnel.getByRole("button", { name: "Continuar" }).click();
-    await expect(funnel.getByText(/ciência e aceite/i).first()).toBeVisible();
+    await acknowledgeManualRemote(funnel);
+    expect(await page.evaluate(() => (window as Window & { __r12Opened?: string[] }).__r12Opened)).toEqual([]);
     for (const checkbox of await funnel.getByRole("checkbox").all())
       await checkbox.click();
     await funnel.getByRole("button", { name: "Continuar" }).click();
     await expect(funnel.getByText("Triagem completa")).toBeVisible();
+    await expect(funnel.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "7");
     expect(
       await page.evaluate(
         () => (window as Window & { __r12Opened?: string[] }).__r12Opened,
       ),
     ).toEqual([]);
+    const previewButton = funnel.getByRole("button", { name: /Prévia da mensagem do WhatsApp/i });
+    if (await previewButton.getAttribute("aria-expanded") !== "true") await previewButton.click();
+    const preview = funnel.locator("pre");
+    await expect(preview).toContainText("Quantidade informada: 1");
+    await expect(preview).toContainText("Orçamento sujeito à avaliação");
+    await expect(preview).toContainText(/remoto/i);
     await funnel.getByRole("checkbox", { name: /Conferi os dados/ }).check();
+    const reviewed = (await preview.textContent())!;
     await funnel.getByRole("button", { name: "Agendar agora" }).click();
     await expect
       .poll(() =>
@@ -724,6 +738,10 @@ for (const width of [390, 768, 1440]) {
     expect(url.searchParams.get("text")).toMatch(
       /Cliente QA[\s\S]*Curitiba[\s\S]*programa/i,
     );
+    expect(url.searchParams.get("text")).toContain("Quantidade informada: 1");
+    expect(url.searchParams.get("text")!.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(reviewed.split("*Resumo comercial")[1].split("_Triagem")[0]);
+    await expect(funnel.getByText(/Não foi possível confirmar o registro/)).toBeVisible();
+    expect(JSON.parse(await page.evaluate(() => sessionStorage.getItem("wa-funnel:last-triage") || "{}")).persistence).toBe("unconfirmed");
     expect(url.searchParams.get("utm_source")).toBe("qa-fila-zero-r12");
     expect(url.searchParams.get("utm_medium")).toBe("test");
     expect(url.searchParams.get("utm_campaign")).toBe("continuity");
@@ -741,7 +759,7 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
     { path: "/oferta-suporte-brasil", equipment: "tv", city: "Campinas, SP", name: "parceiro a confirmar", modality: "Coleta e entrega" },
     { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "visita técnica", modality: "Visita técnica" },
     { path: "/servicos/conserto-tv", equipment: "tv", city: "Batel, Curitiba", name: "reparo delicado e coleta", modality: "Coleta e entrega" },
-    { path: "/servicos/pc-gamer", equipment: "pc", city: "Batel, Curitiba", name: "PC gamer", modality: "Coleta e entrega" },
+    { path: "/servicos/pc-gamer", equipment: "pc", city: "Batel, Curitiba", name: "PC gamer", modality: "Avaliação em bancada" },
     { path: "/servicos/suporte-tecnico-empresarial", equipment: "business", city: "Batel, Curitiba", name: "visita empresarial", modality: "Visita técnica" },
     { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "impressora", modality: "Visita técnica" },
     { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "notebook remoto", modality: "Atendimento remoto" },
@@ -802,10 +820,14 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
             await dialog.getByRole("radio", { name: /^Hoje$/ }).click();
           } else {
             await dialog.getByRole("radio", { name: route.name === "notebook remoto" ? "Notebook" : "Computador desktop" }).click();
-            await dialog.getByRole("radio", { name: "Liga e inicia normalmente" }).click();
-            // The PC gamer route already seeds trocar-componente. Do not race
-            // the automatic advance or repeat an answered field.
-            if (!route.path.includes("pc-gamer")) {
+            if (route.path.includes("pc-gamer")) {
+              // The route is a hint about equipment, not an agreed replacement
+              // or assembly. Explicitly request a new build; no power-state fiction.
+              await expect(dialog.getByRole("radio", { name: "Trocar ou instalar componente" })).toHaveAttribute("aria-checked", "false");
+              await dialog.getByRole("radio", { name: "Montar um computador do zero" }).click();
+              await expect(dialog.getByRole("radio", { name: "Liga e inicia normalmente" })).toHaveCount(0);
+            } else {
+              await dialog.getByRole("radio", { name: "Liga e inicia normalmente" }).click();
               await dialog.getByRole("radio", { name: route.name === "impressora" ? "Configurar impressora ou periférico" :
                 route.name === "notebook remoto" ? "Instalar ou configurar programa" : "Remover vírus ou lentidão" }).click();
               if (route.name !== "impressora") await dialog.getByRole("radio", { name: "Há poucos dias" }).click();
@@ -815,10 +837,18 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
         }
         await expect(dialog.getByRole("heading", { name: "Referência do atendimento" })).toBeVisible();
         if (route.path.includes("pc-gamer")) {
+          await expectManualModality(dialog, "Orientação — bancada ou visita a confirmar");
           await dialog.getByLabel(/Qual é o escopo da montagem/).selectOption("gamer");
+          const preference = dialog.getByRole("combobox", { name: /Modalidade pretendida para avaliação/ });
+          expect(await preference.locator("option").evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(["unknown", "bancada", "visita"]);
+          await dialog.locator('[data-budget-fact="quantity"]').fill("1");
+          await preference.selectOption("bancada");
+          await expect(preference).toHaveValue("bancada");
+          await expectManualModality(dialog, route.modality);
+          await expect(dialog.getByRole("region", { name: "Referência do atendimento" }).getByText("Coleta e entrega", { exact: true })).toHaveCount(0);
         }
         await expect(dialog.getByText("Orçamento sujeito à avaliação", { exact: true })).toBeVisible();
-        await expect(dialog.getByText(route.modality, { exact: true })).toBeVisible();
+        await expect(dialog.getByRole("region", { name: "Referência do atendimento" }).getByText(route.modality, { exact: true })).toBeVisible();
         await expect(dialog.getByText("Modalidade comercial", { exact: true })).toBeVisible();
         await expect(dialog.getByText("Disponibilidade e logística", { exact: true })).toBeVisible();
         if (route.city === "Campinas, SP") await expect(dialog.getByText(/Nenhuma retirada agendada/)).toBeVisible();
@@ -848,6 +878,10 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
         expect(preview).toContain("*Modalidade comercial:*");
         expect(preview).toContain("*Disponibilidade e logística:*");
         expect(preview).not.toContain("Valor mínimo informado");
+        if (route.path.includes("pc-gamer")) {
+          expect(preview).toContain("Quantidade informada: 1");
+          expect(preview).toMatch(/monta(?:gem|r).*computador|montagem.*gamer/i);
+        }
         expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
         expect(await summary.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
