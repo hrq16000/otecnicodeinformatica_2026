@@ -588,9 +588,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/atendimento-domicilio",
-    title: "Atendimento de Informática em Domicílio em Curitiba",
+    title: "Técnico de Informática em Domicílio em Curitiba | Visita",
     description:
-      "Atendimento técnico de informática em domicílio em Curitiba: o que resolve no local, o que exige coleta ou bancada, preparação da visita, peças e fatores de valor.",
+      "Atendimento técnico em casa ou escritório em Curitiba. Consulte o que pode ser avaliado no local, a necessidade de coleta ou bancada e as condições da visita.",
     faq: [
       {
         pergunta: "Quais serviços podem ser feitos no local?",
