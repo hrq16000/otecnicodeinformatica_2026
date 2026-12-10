@@ -1,4 +1,4 @@
-name: R17 F5 - editorial route-local boundary experiment (diagnostic only)
+name: R18 F5 - paired editorial semantic acceptance (diagnostic only)
 on:
   push:
     branches: [diagnostics/oti-r10-f5-controlled-performance]
@@ -10,9 +10,9 @@ concurrency:
 jobs:
   module-frontier:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
-      OUT: ${{ github.workspace }}/r17-editorial-boundary
+      OUT: ${{ github.workspace }}/r18-editorial-semantic
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -65,6 +65,374 @@ jobs:
           assert s.count('plugins: [imagetools()],')==1
           p.write_text('import { r17Inventory } from "./.r17-inventory";\n'+s.replace('plugins: [imagetools()],','plugins: [imagetools(), r17Inventory()],'))
           PY
+          # Identical #706 parser in both arms; source product tree remains unchanged.
+          cat > scripts/lib/schema-fingerprint.mjs <<'R18_PARSER'
+          /**
+           * FINGERPRINT SEMÂNTICO DE SCHEMA (Onda 10C · Infra 2 — Parte D).
+           *
+           * Extrai o JSON-LD do HTML SERVIDO (SSR real, não pós-hidratação), normaliza
+           * de forma determinística e devolve uma impressão digital estável.
+           *
+           * Normalização:
+           *   • parse de cada bloco <script type="application/ld+json">;
+           *   • @graph expandido em nós;
+           *   • chaves de objeto ordenadas recursivamente;
+           *   • arrays de nós ordenados por (@type, @id, name) — ordem de emissão de
+           *     blocos não é semântica; arrays internos com ordem semântica
+           *     (itemListElement, mainEntity, step) são PRESERVADOS na ordem original;
+           *   • removidos apenas campos comprovadamente voláteis por build
+           *     (nenhum hoje — a lista fica explícita e vazia por padrão).
+           *
+           * Nada é removido "para o teste passar": a lista de campos voláteis é
+           * declarada aqui e revisada manualmente.
+           */
+          import { createHash } from "node:crypto";
+          import { JSDOM } from "jsdom";
+          
+          /** Campos legitimamente voláteis entre builds (não semânticos). */
+          export const CAMPOS_VOLATEIS = new Set([]);
+          
+          /** Arrays cuja ordem É semântica e por isso nunca são reordenados. */
+          const ORDEM_SEMANTICA = new Set([
+            "itemListElement",
+            "mainEntity",
+            "step",
+            "itemListOrder",
+          ]);
+          
+          export function extrairBlocosJsonLd(html) {
+            return [
+              ...String(html).matchAll(
+                /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+              ),
+            ].map((m) => m[1].trim());
+          }
+          
+          export function parseNos(html) {
+            const nos = [];
+            for (const bruto of extrairBlocosJsonLd(html)) {
+              let json;
+              try {
+                json = JSON.parse(bruto);
+              } catch {
+                nos.push({ "@type": "PARSE_ERROR" });
+                continue;
+              }
+              const lista = Array.isArray(json) ? json : (json["@graph"] ?? [json]);
+              for (const no of lista) if (no && typeof no === "object") nos.push(no);
+            }
+            return nos;
+          }
+          
+          const ordenar = (valor, chavePai) => {
+            if (Array.isArray(valor)) {
+              const itens = valor.map((v) => ordenar(v, chavePai));
+              if (ORDEM_SEMANTICA.has(chavePai)) return itens;
+              return itens
+                .map((v) => [JSON.stringify(v), v])
+                .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+                .map(([, v]) => v);
+            }
+            if (valor && typeof valor === "object") {
+              const saida = {};
+              for (const k of Object.keys(valor).sort()) {
+                if (CAMPOS_VOLATEIS.has(k)) continue;
+                saida[k] = ordenar(valor[k], k);
+              }
+              return saida;
+            }
+            return valor;
+          };
+          
+          /** Conjunto de nós normalizado e determinístico. */
+          export function normalizarGrafo(html) {
+            const nos = parseNos(html).map((n) => ordenar(n, null));
+            return nos
+              .map((n) => [JSON.stringify(n), n])
+              .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+              .map(([, n]) => n);
+          }
+          
+          export function tiposDoGrafo(grafo) {
+            const tipos = [];
+            for (const no of grafo) {
+              const t = no["@type"];
+              for (const x of Array.isArray(t) ? t : [t]) if (x) tipos.push(x);
+            }
+            return [...new Set(tipos)].sort();
+          }
+          
+          export function schemaFingerprint(html) {
+            const grafo = normalizarGrafo(html);
+            return {
+              fingerprint: createHash("sha256")
+                .update(JSON.stringify(grafo))
+                .digest("hex")
+                .slice(0, 16),
+              blocos: extrairBlocosJsonLd(html).length,
+              nos: grafo.length,
+              tipos: tiposDoGrafo(grafo),
+              grafo,
+            };
+          }
+          
+          // Os elementos decorativos e conteúdo explicitamente oculto não são itens
+          // semânticos da FAQ/trilha. O DOM é lido sem executar scripts.
+          const OCULTO =
+            '[hidden], [aria-hidden="true" i], script, style, template, noscript';
+          const oculto = (el) => Boolean(el.closest(OCULTO));
+          
+          function textoVisivel(el) {
+            const copia = el.cloneNode(true);
+            copia.querySelectorAll(OCULTO).forEach((filho) => filho.remove());
+            return copia.textContent.replace(/\s+/g, " ").trim();
+          }
+          
+          /** FAQ do accordion e FAQ incorporada ao corpo editorial. */
+          function faqDoDom(dom) {
+            const perguntas = [];
+          
+            // O índice também usa details/summary: somente o bloco marcado é FAQ.
+            for (const summary of dom.querySelectorAll(
+              "section[data-faq-visivel] summary",
+            )) {
+              if (oculto(summary)) continue;
+              const texto = textoVisivel(summary);
+              if (texto) perguntas.push(texto);
+            }
+          
+            // Mesmo contrato do extractEmbeddedFaq: H2 "Perguntas frequentes" e
+            // H3 irmãos até o próximo H2 do corpo do artigo, sem inferir do JSON-LD.
+            for (const artigo of dom.querySelectorAll("article")) {
+              if (oculto(artigo)) continue;
+              const headings = [...artigo.children];
+              const inicio = headings.findIndex(
+                (el) =>
+                  el.tagName === "H2" &&
+                  !oculto(el) &&
+                  textoVisivel(el).toLocaleLowerCase("pt-BR") === "perguntas frequentes",
+              );
+              if (inicio < 0) continue;
+              for (const el of headings.slice(inicio + 1)) {
+                if (el.tagName === "H2") break;
+                if (el.tagName !== "H3" || oculto(el)) continue;
+                const texto = textoVisivel(el);
+                if (texto) perguntas.push(texto);
+              }
+            }
+            return perguntas;
+          }
+          
+          export function faqVisivel(html) {
+            return faqDoDom(JSDOM.fragment(String(html)));
+          }
+          
+          /** Perguntas declaradas no FAQPage do SSR. */
+          export function faqSchema(grafo) {
+            const no = grafo.find((n) => {
+              const t = n["@type"];
+              return (Array.isArray(t) ? t : [t]).includes("FAQPage");
+            });
+            if (!no) return null;
+            const entidades = Array.isArray(no.mainEntity)
+              ? no.mainEntity
+              : no.mainEntity
+                ? [no.mainEntity]
+                : [];
+            return entidades.map((q) => ({
+              q: String(q?.name ?? "").trim(),
+              a: String(q?.acceptedAnswer?.text ?? "").trim(),
+            }));
+          }
+          
+          /** Itens semânticos do breadcrumb visível, sem separadores aria-hidden. */
+          function breadcrumbDoDom(dom) {
+            const nav = dom.querySelector('nav[aria-label="breadcrumb" i]');
+            if (!nav || oculto(nav)) return [];
+            return [...nav.querySelectorAll("li")]
+              .filter((el) => !oculto(el))
+              .map(textoVisivel)
+              .filter(Boolean);
+          }
+          
+          export function breadcrumbVisivel(html) {
+            return breadcrumbDoDom(JSDOM.fragment(String(html)));
+          }
+          
+          /** Itens do BreadcrumbList no SSR. */
+          export function breadcrumbSchema(grafo) {
+            const no = grafo.find((n) => {
+              const t = n["@type"];
+              return (Array.isArray(t) ? t : [t]).includes("BreadcrumbList");
+            });
+            if (!no) return null;
+            const itens = Array.isArray(no.itemListElement) ? no.itemListElement : [];
+            return itens.map((i) => ({
+              name: String(i?.name ?? "").trim(),
+              item: i?.item ?? null,
+            }));
+          }
+          
+          /** Nó de artigo (Article/TechArticle/BlogPosting), quando existir. */
+          export function artigoDoGrafo(grafo) {
+            return (
+              grafo.find((n) => {
+                const t = n["@type"];
+                const lista = Array.isArray(t) ? t : [t];
+                return lista.some((x) =>
+                  ["Article", "TechArticle", "BlogPosting", "HowTo"].includes(x),
+                );
+              }) ?? null
+            );
+          }
+          
+          /** Relatório completo de uma página, pronto para diff entre runs/builds. */
+          export function relatorioDeSchema(html) {
+            const fp = schemaFingerprint(html);
+            const dom = JSDOM.fragment(String(html));
+            return {
+              ...fp,
+              faqVisivel: faqDoDom(dom),
+              faqSchema: faqSchema(fp.grafo),
+              breadcrumbVisivel: breadcrumbDoDom(dom),
+              breadcrumbSchema: breadcrumbSchema(fp.grafo),
+              artigo: artigoDoGrafo(fp.grafo),
+            };
+          }
+          R18_PARSER
+          cat > scripts/__tests__/schema-fingerprint.test.mjs <<'R18_TEST'
+          import { describe, expect, it } from "vitest";
+          import {
+            breadcrumbVisivel,
+            faqVisivel,
+            relatorioDeSchema,
+            schemaFingerprint,
+          } from "../lib/schema-fingerprint.mjs";
+          
+          describe("inspeção semântica do HTML editorial SSR", () => {
+            it("lê FAQ accordion sem incluir índice, sinal decorativo ou conteúdo oculto", () => {
+              const html = `<article>
+                <details><summary>Índice do artigo</summary></details>
+                <section data-faq-visivel>
+                  <details><summary><span>Como testar?</span><span aria-hidden="true">+</span></summary>
+                    <p>Uma resposta apresentada ao usuário.</p></details>
+                  <details hidden><summary>Pergunta oculta?</summary></details>
+                </section>
+              </article>`;
+              expect(faqVisivel(html)).toEqual(["Como testar?"]);
+            });
+          
+            it("lê perguntas incorporadas no artigo e encerra no H2 seguinte", () => {
+              const html = `<article>
+                <h2>Diagnóstico</h2><h3>Um subtítulo comum?</h3>
+                <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+                <h3>Entrada d&#x27;água?</h3><p>Resposta real.</p>
+                <h3>Como usar <strong>rsync</strong>?</h3><p>Outra resposta.</p>
+                <h3 hidden>Pergunta não visível?</h3>
+                <h2>Referências</h2><h3>Fonte documental</h3>
+              </article>`;
+              expect(faqVisivel(html)).toEqual(["Entrada d'água?", "Como usar rsync?"]);
+            });
+          
+            it("não deriva perguntas visíveis do JSON-LD nem de headings fora da FAQ", () => {
+              const schema = {
+                "@type": "FAQPage",
+                mainEntity: [
+                  {
+                    "@type": "Question",
+                    name: "Pergunta realmente ausente?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "Uma resposta apenas no schema.",
+                    },
+                  },
+                ],
+              };
+              const html = `<article><h2>Outras questões</h2>
+                <h3>Pergunta realmente ausente?</h3></article>
+                <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+              const resultado = relatorioDeSchema(html);
+              expect(resultado.faqVisivel).toEqual([]);
+              expect(resultado.faqSchema.map((item) => item.q)).toEqual([
+                "Pergunta realmente ausente?",
+              ]);
+              expect(resultado.fingerprint).toBe(schemaFingerprint(html).fingerprint);
+            });
+          
+            it("ignora somente separadores ocultos e preserva ordem e níveis reais", () => {
+              const trilha = (
+                extra = "",
+              ) => `<nav aria-label="breadcrumb" data-breadcrumb>
+                <ol>
+                  <li><a href="/">Início</a></li>
+                  <li aria-hidden="true">/</li>
+                  <li><a href="/blog">Blog</a></li>
+                  <li aria-hidden="true">/</li>
+                  ${extra}
+                  <li aria-current="page">Guia técnico</li>
+                </ol>
+              </nav>`;
+              expect(breadcrumbVisivel(trilha())).toEqual([
+                "Início",
+                "Blog",
+                "Guia técnico",
+              ]);
+              expect(breadcrumbVisivel(trilha("<li>Categoria</li>"))).toEqual([
+                "Início",
+                "Blog",
+                "Categoria",
+                "Guia técnico",
+              ]);
+            });
+          
+            it("não toma breadcrumb ou FAQ ocultos como evidência visível", () => {
+              const html = `<main hidden>
+                <nav aria-label="breadcrumb"><ol><li>Início</li></ol></nav>
+                <article><h2>Perguntas frequentes</h2><h3>Oculta?</h3></article>
+              </main>`;
+              expect(breadcrumbVisivel(html)).toEqual([]);
+              expect(faqVisivel(html)).toEqual([]);
+            });
+          });
+          R18_TEST
+          test "$(git hash-object scripts/lib/schema-fingerprint.mjs)" = "66eff700ef399011f6dff40526d4dc5d31b75100"
+          test "$(git hash-object scripts/__tests__/schema-fingerprint.test.mjs)" = "ce50fb4b4a0893961d227d487e16b3c80f3783b2"
+          npm exec -- vitest run scripts/__tests__/schema-fingerprint.test.mjs | tee "$OUT/parser-tests.log"
+          cat > .r18-semantic-routes.ts <<'TS'
+          import { EDITORIAL_WAVES } from "./src/lib/editorialWavesRegistry";
+          import { PROGRAMMATIC_EDITORIAL_GOVERNANCE } from "./src/lib/blogProgrammaticGovernance";
+          const routes = new Set([...EDITORIAL_WAVES.map(x=>x.url),...PROGRAMMATIC_EDITORIAL_GOVERNANCE.map(x=>"/blog/"+x.slug),"/blog/r18-f5-inexistente-7b1e5","/empresas","/bairros/agua-verde"]);
+          console.log([...routes].sort().join("\n"));
+          TS
+          bun .r18-semantic-routes.ts > "$OUT/routes.txt"
+          cat > .r18-semantic.mjs <<'JS'
+          import { JSDOM } from "jsdom";
+          import { createHash } from "node:crypto";
+          import { pathToFileURL } from "node:url";
+          import { resolve } from "node:path";
+          import { relatorioDeSchema } from "./scripts/lib/schema-fingerprint.mjs";
+          const route=process.argv[2];
+          const mod=await import(pathToFileURL(resolve("dist/server/index.mjs")).href);
+          const handler=mod.default??mod;
+          const res=await (handler.fetch??handler)(new Request("http://localhost"+route),{}, {waitUntil(){},passThroughOnException(){}});
+          const html=await res.text();
+          const dom=new JSDOM(html);const doc=dom.window.document;
+          const attrs=(el)=>Object.fromEntries([...el.attributes].map(a=>[a.name,a.value]).sort(([a],[b])=>a.localeCompare(b)));
+          const metas=[...doc.head.querySelectorAll("meta[name],meta[property],link[rel=canonical]")].map(attrs);
+          const body=doc.querySelector("main")??doc.querySelector("article")??doc.body;
+          const copy=body.cloneNode(true);copy.querySelectorAll("script,style,template").forEach(e=>e.remove());
+          const norm=s=>s.replace(/\s+/g," ").trim();
+          const sha=s=>createHash("sha256").update(s).digest("hex");
+          const schema=relatorioDeSchema(html);
+          console.log(JSON.stringify({route,status:res.status,location:res.headers.get("location"),robotsHeader:res.headers.get("x-robots-tag"),recovery:res.headers.get("x-oti-recovery"),title:doc.title,metas,bodyHash:sha(norm(copy.textContent??"")),headings:[...copy.querySelectorAll("h1,h2,h3")].map(e=>norm(e.textContent??"")),links:[...copy.querySelectorAll("a[href]")].map(e=>[e.getAttribute("href"),norm(e.textContent??"")]),images:[...copy.querySelectorAll("img")].map(e=>["src","srcset","alt","width","height","loading"].map(a=>e.getAttribute(a))),schema:schema.fingerprint}));
+          dom.window.close();
+          JS
+          collect_semantics() {
+            local dest="$1"
+            while IFS= read -r route; do
+              node .r18-semantic.mjs "$route" >> "$dest"
+            done < "$OUT/routes.txt"
+          }
           # Paired semantic control on the identical source and parser.
           mkdir -p "$OUT/control"
           VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/control/build.log" 2>&1
@@ -77,6 +445,7 @@ jobs:
           if [ -s reports/schema/editorial-schema-fingerprints.json ]; then
             cp reports/schema/editorial-schema-fingerprints.json "$OUT/control/schema.json"
           fi
+          collect_semantics "$OUT/control/semantic.jsonl"
           rm -rf dist
           rm -f reports/schema/editorial-schema-fingerprints.json
           # Scratch-only single route boundary: preserve loader/head contract and fail closed.
@@ -159,6 +528,26 @@ jobs:
           if [ -s reports/schema/editorial-schema-fingerprints.json ]; then
             cp reports/schema/editorial-schema-fingerprints.json "$OUT/schema.json"
           fi
+          collect_semantics "$OUT/semantic.jsonl"
+          python - <<'PY' | tee "$OUT/semantic-comparison.log"
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['OUT'])
+          def read(f):
+              rows=[json.loads(x) for x in f.read_text().splitlines()]
+              assert len(rows)==len({x['route'] for x in rows})
+              return {x['route']:x for x in rows}
+          a=read(p/'control/semantic.jsonl');b=read(p/'semantic.jsonl')
+          expected=set((p/'routes.txt').read_text().splitlines())
+          assert set(a)==set(b)==expected
+          diff=[{'route':r,'fields':[k for k in a[r] if a[r][k]!=b[r].get(k)]} for r in sorted(a) if a[r]!=b[r]]
+          report={'routes':len(a),'equal':len(a)-len(diff),'differences':diff,'statusCounts':{str(s):sum(x['status']==s for x in a.values()) for s in {x['status'] for x in a.values()}}}
+          (p/'semantic-comparison.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          assert not diff
+          assert not any(x['recovery'] or x['status']>=500 for x in a.values())
+          assert a['/blog/r18-f5-inexistente-7b1e5']['status']==404
+          assert any(x['status']==301 for x in a.values())
+          PY
           printf 'control=%s treatment=%s\n' "$control_rc" "$treatment_rc" | tee "$OUT/schema-status.txt"
           (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
           test -s "$OUT/control/schema.json"
@@ -169,7 +558,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r17-editorial-route-local-boundary
-          path: r17-editorial-boundary/
+          name: r18-editorial-semantic
+          path: r18-editorial-semantic/
           if-no-files-found: error
           retention-days: 7
