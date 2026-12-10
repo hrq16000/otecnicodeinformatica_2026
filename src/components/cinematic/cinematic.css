@@ -47,6 +47,19 @@
 .oti-campaign-hero[data-accent=ambar] { --campaign-accent: #f6d7a0; }
 .oti-campaign-hero .oti-campaign-accent { color: var(--campaign-accent); }
 .oti-campaign-radar { position: absolute; right: -12%; top: -15%; width: min(85vw, 45rem); aspect-ratio: 1; z-index: -1; pointer-events: none; border-radius: 50%; opacity: .42; background: repeating-radial-gradient(circle, transparent 0 50px, #59edd52c 51px 52px, transparent 53px 70px), conic-gradient(from 180deg, transparent 70%, #47d9b545 95%, #85f2d34f); mask-image: radial-gradient(circle,#000,transparent 70%); }
+/* Keep the campaign's SSR fallback geometry when Figtree/Outfit swap in.
+   Font metrics change title wrapping on narrow screens, the lead paragraph at
+   tablet width, and the quick form's labels on mobile. Reserve only those
+   measured blocks; content may still grow for zoom or translated copy. */
+@media (max-width: 639px) {
+  .oti-campaign-hero { min-height: 203.46rem; }
+  .oti-campaign-hero [data-ai-entry-slot] h1 { min-height: 14.82rem; }
+  .oti-campaign-hero .oti-quick { min-height: 53.16rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .oti-campaign-hero { min-height: 177.48rem; }
+  .oti-campaign-hero [data-ai-entry-slot] > p.mt-6 { min-height: 5.5rem; }
+}
 .oti-quick { border: 1px solid #42656a; border-radius: 1.2rem; background: #0c2630; padding: clamp(1rem,3vw,1.5rem); color: #ecf9f3; }
 .oti-quick > p { color: #c4ded8; }
 .oti-quick__options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-top: .5rem; }
