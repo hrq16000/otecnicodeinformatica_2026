@@ -14,3 +14,11 @@ Base e3ffa30f393d8cf7ff74bf3d09b1c8a02bcb00fd. #732, #736 e #737 preservadas; F1
 ## Aceite
 
 Captura antes/depois 390/768/1440 em preview SSR com SHA exato, verificando texto e figura no corpo, dimensões, fonte/crédito, presença sem JS, ausência de overflow no bloco, FAQ e canonical preservados. Não publicar sem gates. F1 coordenar com F2 e dependências anteriores; sem alterar campanha.
+
+## R18 — composição das candidatas
+
+Owner único: #741 (fonte enriquecimentoConteudo, BlocosEnriquecimento e variante RealImageInstrutiva). Não importar AppliedKnowledge, ContextualRealImage ou alterações de páginas da #742. #742 HEAD 58a506b8 é evidência e fonte de seleção, não candidata adicional para merge. HDMI, SSD M.2 e Ethernet preservados; modem histórico e foto de impressora não entram no bloco novo. Dimensões binárias comprovadas no R17 (9 arquivos; 1200×630 e 768×403). Material novo exige aceite editorial; não prova operação própria. Preservar demais materiais antigos e links; expansão hardware HOLD até homologação.
+
+#741 30db88a1 CI 6/6; prova sem JS 48486300551/job 148945923125/artifact 16371974200 falhou em notebook/lentidão 390: elemento desanexado/oculto. O mesmo teste de baseline também teve timeouts; JS estava desabilitado, portanto não atribuir à hidratação executada. #739 f40b723f remove segunda fronteira lazy nessas rotas e resolve owners no chunk route-local. Hipótese: streaming SSR com conteúdo em segmento oculto/reveal não executado; provar com HTML cru e comparação no mesmo viewport, sem aumentar timeouts. Não alterar renderer editorial nesta etapa. #742 58a506b8 prova com JS 48489211950, 12+16 aprovados, artefatos 16373942081/16374730504; não transfere aceite à composição.
+
+Main observada 9f44b4be (#732 integrada); #736 HEAD 29f2a227 revalidando; #737 HOLD campanha e conciliação F1/F5. Não esperar expansão para integrar a cadeia anterior. #739 permanece sob F2; usar composição QA isolada sem merge de branch de prova. Lacunas: LED/porta de notebook moderno, portas WAN/LAN atuais, conexões de impressora e componentes ainda sem foto instrutiva. Nenhuma foto gerada.
