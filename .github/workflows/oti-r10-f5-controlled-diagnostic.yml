@@ -10,7 +10,7 @@ concurrency:
 jobs:
   module-frontier:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       OUT: ${{ github.workspace }}/r17-editorial-boundary
     steps:
@@ -65,6 +65,20 @@ jobs:
           assert s.count('plugins: [imagetools()],')==1
           p.write_text('import { r17Inventory } from "./.r17-inventory";\n'+s.replace('plugins: [imagetools()],','plugins: [imagetools(), r17Inventory()],'))
           PY
+          # Paired semantic control on the identical source and parser.
+          mkdir -p "$OUT/control"
+          VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/control/build.log" 2>&1
+          mv "$OUT"/bundle-*.json "$OUT/control/"
+          rm -f reports/schema/editorial-schema-fingerprints.json
+          control_rc=0
+          npm run check:schema-deterministic > "$OUT/control/schema.log" 2>&1 || control_rc=$?
+          echo "$control_rc" > "$OUT/control/schema.exit"
+          tail -n 30 "$OUT/control/schema.log"
+          if [ -s reports/schema/editorial-schema-fingerprints.json ]; then
+            cp reports/schema/editorial-schema-fingerprints.json "$OUT/control/schema.json"
+          fi
+          rm -rf dist
+          rm -f reports/schema/editorial-schema-fingerprints.json
           # Scratch-only single route boundary: preserve loader/head contract and fail closed.
           python - <<'PY'
           from pathlib import Path
@@ -134,13 +148,28 @@ jobs:
           (out/'boundary-result.json').write_text(json.dumps(result,indent=2))
           print(json.dumps(result))
           PY
-          npm run check:schema-deterministic > "$OUT/schema-deterministic.log" 2>&1
+          treatment_rc=0
+          if [ -s "$OUT/control/schema.json" ]; then
+            npm run check:schema-deterministic -- --baseline="$OUT/control/schema.json" > "$OUT/schema-deterministic.log" 2>&1 || treatment_rc=$?
+          else
+            npm run check:schema-deterministic > "$OUT/schema-deterministic.log" 2>&1 || treatment_rc=$?
+          fi
+          echo "$treatment_rc" > "$OUT/schema.exit"
+          tail -n 30 "$OUT/schema-deterministic.log"
+          if [ -s reports/schema/editorial-schema-fingerprints.json ]; then
+            cp reports/schema/editorial-schema-fingerprints.json "$OUT/schema.json"
+          fi
+          printf 'control=%s treatment=%s\n' "$control_rc" "$treatment_rc" | tee "$OUT/schema-status.txt"
           (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          test -s "$OUT/control/schema.json"
+          test -s "$OUT/schema.json"
+          test "$control_rc" -eq 0
+          test "$treatment_rc" -eq 0
       - name: Preserve module attribution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: r17-editorial-route-local-boundary
-          path: r17-frontier/
+          path: r17-editorial-boundary/
           if-no-files-found: error
           retention-days: 7
