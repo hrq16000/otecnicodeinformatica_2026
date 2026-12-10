@@ -111,3 +111,11 @@ export function servicoCuritiba(servicoSlug: string, cidadeSlug: string): Servic
 export function servicoCuritibaPorPath(path: string): ServicoCuritibaPagina | null {
   return TODAS_PAGINAS_LOCAIS.find((p) => p.path === path) ?? null;
 }
+
+/** O destino local deve anunciar serviço e cidade, não apenas o último slug. */
+export function localServiceLinkLabel(path: string): string {
+  const local = servicoCuritibaPorPath(path);
+  if (local) return local.h1;
+  const slug = path.split("/").filter(Boolean).slice(-1)[0] ?? "";
+  return slug.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+}
