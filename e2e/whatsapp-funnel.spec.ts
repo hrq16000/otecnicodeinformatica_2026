@@ -490,6 +490,42 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     expect(legado[0].payload.has_preset).toBe(true);
   });
 
+  for (const width of [390, 768, 1440]) {
+    test("R14: GA4 preserva sessão opaca após falso positivo legado — " + width + "px", async ({ page, context }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await context.route(/^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/, (route) => route.abort());
+      await page.addInitScript(() => {
+        sessionStorage.setItem("funnel_session_id", "s_mxgg7ag0_12345678");
+        localStorage.setItem("lgpd_consent_v1", "denied");
+      });
+      await page.goto(HOME + UTM_QS);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      await page.getByTestId("whatsapp-float").click();
+      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible();
+      const observed = await page.evaluate(() => ({
+        session: sessionStorage.getItem("funnel_session_id"),
+        events: ((window as unknown as { __gtagCalls: unknown[][] }).__gtagCalls || [])
+          .filter((call) => call[0] === "event" && ["wa_funnel_open", "triage_start"].includes(String(call[1])))
+          .map((call) => ({ name: call[1], payload: call[2] as Record<string, unknown> })),
+      }));
+      expect(observed.session).toMatch(/^s_[a-p]{32}$/);
+      expect(observed.events.map((event) => event.name)).toEqual(["wa_funnel_open", "triage_start"]);
+      for (const { payload } of observed.events) {
+        expect(payload).toMatchObject({
+          session_id: observed.session, event_category: "wa_funnel", page_path: "/",
+          route_type: "home", utm_source: "ci", utm_medium: "cpc",
+          utm_campaign: "triage_v5_e2e", click_location: "float", cta_location: "float",
+        });
+        for (const key of ["app_version", "device", "attribution_channel", "attribution_source", "customer_type"]) {
+          expect(payload).toHaveProperty(key);
+        }
+        for (const key of ["nome", "name", "email", "telefone", "phone", "endereco", "address", "cep", "lat", "lng", "mensagem", "descricao", "answers"]) {
+          expect(payload).not.toHaveProperty(key);
+        }
+      }
+    });
+  }
+
   test("toque pré-hidratação é enfileirado e gera UMA única abertura lógica (float)", async ({ page }) => {
     // Bloqueia os bundles reais do build até comprovar o clique antes da hidratação.
     let liberarScripts!: () => void;
