@@ -15,4 +15,12 @@ describe("equipment to symptom discovery", () => {
     }
     expect(CLUSTER_EQUIPAMENTOS.find(e => e.slug === "notebook")?.relacionados.some(e => e.to === "/problemas/notebook-nao-liga")).toBe(true);
   });
+  it("connects printer equipment to its curated diagnostic owner, not only network and service pages", () => {
+    const curated = new Set((CURATED_PATHS as (string | { path: string })[]).map(p => typeof p === "string" ? p : p.path));
+    const printer = CLUSTER_EQUIPAMENTOS.find(e => e.slug === "impressora");
+    expect(printer).toBeDefined();
+    expect(curated.has("/problemas/impressora-nao-imprime")).toBe(true);
+    expect(printer?.relacionados.filter(e => e.to === "/problemas/impressora-nao-imprime")).toHaveLength(1);
+    expect(new Set(printer?.relacionados.map(e => e.to)).size).toBe(printer?.relacionados.length);
+  });
 });

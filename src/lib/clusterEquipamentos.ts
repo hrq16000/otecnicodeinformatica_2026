@@ -281,6 +281,7 @@ export const CLUSTER_EQUIPAMENTOS: ClusterEquipamento[] = [
       },
     ],
     relacionados: [
+      { to: "/problemas/impressora-nao-imprime", titulo: "Impressora offline ou não imprime", desc: "Separe fila, driver, conexão e falha do aparelho antes de reinstalar o sistema de impressão." },
       { to: "/problemas/wifi-instavel", titulo: "Wi-Fi instável", desc: "Quando o problema da impressora é, na verdade, a rede." },
       { to: "/conserto-impressora-curitiba", titulo: "Conserto e instalação de impressora", desc: "Driver, rede, compartilhamento e teste em cada estação." },
       { to: "/empresas", titulo: "Atendimento para empresas", desc: "Padronização de impressão e suporte para vários pontos." },
