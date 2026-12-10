@@ -4,6 +4,8 @@ import { estimateTriageBudget } from "@/lib/technicalBudgetTriage";
 import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
 import { commercialModalityOptions, projectFunnelModality } from "./funnelModalityPresentation";
 import { serializeTechnicalQuote } from "./technicalQuotePresentation";
+import { materialAnswersKey, retainBudgetFacts, scopeReportForReview } from "./CommercialBudgetFacts";
+import { requiresManualScopeAssessment } from "@/lib/funnel/entryExtraction";
 
 const residential = (equipment: TriageAnswers["equipment"], symptom: string, fields: TriageAnswers["fields"] = {}): TriageAnswers => ({
   ...EMPTY_ANSWERS, customerType: "residential", equipment, symptom, fields,
@@ -81,5 +83,27 @@ describe("projeção da modalidade técnica sem confirmação comercial inventad
     expect(projectFunnelModality(answers, result, false)).toMatchObject({
       modality: "Coleta e entrega", modalityStatus: { commercial: "A confirmar após avaliação comercial." },
     });
+  });
+});
+
+describe("R15 — private scope edits invalidate commercial confirmations", () => {
+  it("does not hide a new independent service behind the original report", () => {
+    const before = residential("pc", "instalar-configurar", { liga: "liga-normal", tipo: "notebook" });
+    const after = { ...before, finalNotes: "Também preciso recuperar arquivos de um HD antigo." };
+    const confirmed = { quantity: 1, compatibleScopeConfirmed: true, localMinute: 600, emergency: false, coverage: "own-operation" as const };
+    const original = "Meu notebook liga normalmente e preciso instalar um programa.";
+    expect(requiresManualScopeAssessment(scopeReportForReview(before, original))).toBe(false);
+    expect(requiresManualScopeAssessment(scopeReportForReview(after, original))).toBe(true);
+    expect(materialAnswersKey(before)).not.toBe(materialAnswersKey(after));
+    expect(retainBudgetFacts(confirmed, before, after)).toEqual({});
+    expect(retainBudgetFacts(confirmed, before, before)).toEqual(confirmed);
+    expect(estimateTriageBudget({ answers: after, confirmed, reportedScope: scopeReportForReview(after, original) }).reference).toBeNull();
+  });
+
+  it("includes the existing business and other-device private fields", () => {
+    const business: TriageAnswers = { ...EMPTY_ANSWERS, customerType: "business", business: { "biz-descricao": "O Wi-Fi caiu e ninguém consegue imprimir." } };
+    const other = residential("outro", "Equipamento com falha física e dados críticos.");
+    expect(requiresManualScopeAssessment(scopeReportForReview(business, ""))).toBe(true);
+    expect(requiresManualScopeAssessment(scopeReportForReview(other, ""))).toBe(true);
   });
 });

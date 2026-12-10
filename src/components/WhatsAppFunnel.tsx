@@ -68,7 +68,7 @@ import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
 import type { ConversationalEntry as QuoteEntry } from "@/lib/funnel/entryContract";
 import catalog from "@/features/service-catalog/data/services-catalog.json";
 import type { TechnicalBudgetInput } from "@/lib/technicalBudget";
-import { CommercialBudgetFacts, materialAnswersKey, modalityAcknowledgementKey, retainBudgetFacts } from "./commercial/CommercialBudgetFacts";
+import { CommercialBudgetFacts, materialAnswersKey, modalityAcknowledgementKey, retainBudgetFacts, scopeReportForReview } from "./commercial/CommercialBudgetFacts";
 import { parseExplicitLocality } from "@/lib/geoContext";
 import { technicalOrientation } from "@/lib/funnel/entryReplies";
 
@@ -351,7 +351,7 @@ export const WhatsAppFunnel = () => {
   const recognizedLocality = parseExplicitLocality(answers.fields.bairro || "").locality;
   const knownLocality = confirmedBudgetFacts.coverage === "own-operation" ||
     (confirmedBudgetFacts.coverage !== "partner" && isOwnOperationPolicySeat(recognizedLocality));
-  const reportedScope = chatDescriptionRef.current || answers.finalNotes;
+  const reportedScope = scopeReportForReview(answers, chatDescriptionRef.current);
   const manualScope = requiresManualScopeAssessment(reportedScope);
   const requiresLocalCollection = rules.route === "coleta" && knownLocality;
   const routeSlug = entryPathRef.current?.match(/^\/servicos\/([a-z0-9-]+)\/?$/)?.[1];

@@ -7,7 +7,19 @@ type FactKey = keyof Facts;
 
 export function materialAnswersKey(a: TriageAnswers): string {
   const fields = Object.fromEntries(Object.entries(a.fields).filter(([key]) => key !== "nome"));
-  return JSON.stringify({ customerType: a.customerType, equipment: a.equipment, symptom: a.symptom, fields, business: a.business, urgency: a.urgency });
+  return JSON.stringify({ customerType: a.customerType, equipment: a.equipment, symptom: a.symptom, fields, business: a.business, urgency: a.urgency, finalNotes: a.finalNotes });
+}
+
+/** Private scope observations only; never serialize this text into analytics or quote facts.
+ * A later note must not disappear behind a prior conversational handoff. */
+export function scopeReportForReview(answers: TriageAnswers, chatDescription: string): string {
+  const notes = answers.finalNotes
+    .split("\n")
+    .filter(line => !/^\s*•\s*(?:Serviço sugerido \(preliminar\):|\*?Nível de urgência estimado \(IA\):)/.test(line))
+    .join("\n");
+  return [chatDescription, notes, answers.business["biz-descricao"],
+    answers.equipment === "outro" ? answers.symptom : undefined]
+    .filter(Boolean).join("\n");
 }
 
 /** Snapshot of what was presented at modality, excluding later collection logistics.
@@ -23,7 +35,7 @@ export function modalityAcknowledgementKey(
 }
 
 export function retainBudgetFacts(facts: Facts, previous: TriageAnswers, next: TriageAnswers): Facts {
-  if (previous.customerType !== next.customerType || previous.equipment !== next.equipment ||
+  if (previous.finalNotes !== next.finalNotes || previous.customerType !== next.customerType || previous.equipment !== next.equipment ||
       previous.symptom !== next.symptom || previous.fields.tipo !== next.fields.tipo ||
       previous.fields.liga !== next.fields.liga) return {};
   const retained = { ...facts };

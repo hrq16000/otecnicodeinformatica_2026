@@ -446,7 +446,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     expect(opened?.payload.app_version).toBeTruthy();
   });
 
-  test("GA4: wa_funnel_open + triage_start com contrato completo, UTMs, sem PII e sem duplicação", async ({ page }) => {
+  async function assertHistoricalGa4Contract(page: Page) {
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("networkidle");
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
@@ -516,6 +516,23 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     // origem, eventos únicos e UTMs acima.
     await expect(page.getByTestId("whatsapp-float")).toHaveAttribute("data-wa-message", /página inicial/i);
     expect(legado[0].payload.has_preset).toBe(true);
+  }
+
+  test("GA4: wa_funnel_open + triage_start com contrato completo, UTMs, sem PII e sem duplicação", async ({ page }) => {
+    await assertHistoricalGa4Contract(page);
+  });
+
+  test.describe("R15 — repetição controlada do contrato GA4 histórico", () => {
+    test.describe.configure({ retries: 0 });
+    for (const width of [390, 768, 1440]) {
+      for (const attempt of [1, 2]) {
+        test(`GA4 histórico — sessão nova ${width}px / repetição ${attempt}`, async ({ page, context }) => {
+          await page.setViewportSize({ width, height: 900 });
+          await context.route(/^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/, route => route.abort());
+          await assertHistoricalGa4Contract(page);
+        });
+      }
+    }
   });
 
   for (const width of [390, 768, 1440]) {
