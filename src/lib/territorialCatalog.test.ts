@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CURITIBA_OFFICIAL_NEIGHBORHOODS, CURITIBA_SEARCH_REFERENCES, RMC_MUNICIPALITIES, SJP_MAPPED_LOCALITIES, TERRITORIAL_CATALOG } from "./territorialCatalog";
+import { CURITIBA_OFFICIAL_NEIGHBORHOODS, CURITIBA_SEARCH_REFERENCES, RMC_MUNICIPALITIES, SJP_MAPPED_LOCALITIES, TERRITORIAL_CATALOG, SJP_DISTRICT_EVIDENCE, SJP_HISTORICAL_NAMES, TERRITORIAL_SOURCES } from "./territorialCatalog";
 import { LOCALIDADES_FUNCIONAIS, CIDADES_RMC_NOMES, CURITIBA_BAIRROS_NOMES } from "./bairrosSelect";
 import { parseExplicitLocality, validateEntryLocality } from "./geoContext";
 
@@ -49,5 +49,25 @@ describe("territorial catalog independent of editorial and availability", () => 
     expect(parseExplicitLocality("Centro, Curitiba").locality).toMatchObject({
       city: "Curitiba", neighborhood: "Centro", ibge: "4106902",
     });
+  });
+  it("records municipal and legal provenance without promoting mapped records", () => {
+    expect(SJP_MAPPED_LOCALITIES.filter(r => r.documentaryKind === "bairro_lei_112_2016").map(r => r.name).sort()).toEqual(["Cachoeira", "Contenda", "Miringuava", "São Marcos"]);
+    expect(SJP_MAPPED_LOCALITIES.every(r => r.sources.includes(TERRITORIAL_SOURCES.sjpStatistics))).toBe(true);
+    expect(SJP_MAPPED_LOCALITIES.filter(r => r.documentaryKind === "bairro_denominacao_municipal")).toHaveLength(37);
+    expect(SJP_DISTRICT_EVIDENCE.districtIbge).toBe("412550615");
+    expect(SJP_DISTRICT_EVIDENCE.selectable).toBe(false);
+    expect(SJP_HISTORICAL_NAMES).toHaveLength(3);
+  });
+  it("marks natural service geography for confirmation without assigning locality", () => {
+    for (const query of [
+      "Técnico no Afonso Pena", "Assistência perto do Centro",
+      "Conserto de notebook em SJP", "Computador não liga no Boqueirão",
+      "Atendimento em Quatro Barras", "Wi-Fi na Colônia Murici",
+      "Suporte empresarial em Pinhais",
+    ]) {
+      expect(parseExplicitLocality(query)).toEqual({ localityPending: true });
+    }
+    expect(parseExplicitLocality("Computador não liga no Windows")).toEqual({ localityPending: false });
+    expect(parseExplicitLocality("Meu computador veio da loja SJP")).toEqual({ localityPending: false });
   });
 });

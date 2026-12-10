@@ -8,6 +8,9 @@ export const TERRITORIAL_SOURCES = {
   ibge: "https://www.ibge.gov.br/explica/codigos-dos-municipios.php",
   curitiba: "https://www.curitiba.pr.gov.br/noticias/populacao-recebe-noticias-personalizadas-dos-bairros-via-whatsapp/50663",
   sjp: "https://www.sjp.pr.gov.br/mapas-do-municipio/",
+  sjpStatistics: "https://www.sjp.pr.gov.br/estimativa-da-populacao-e-numero-de-domicilios-por-bairro/",
+  sjpLaw112: "https://www.sjp.pr.gov.br/wp-content/uploads/2020/05/LC-112-2016_BAIRROS.pdf",
+  sjpUrbanLaw: "https://www.sjp.pr.gov.br/legislacao-urbana/",
 } as const;
 
 export type TerritorialKind = "municipio" | "bairro" | "distrito" | "localidade" | "alias";
@@ -25,6 +28,8 @@ interface TerritorialRecord {
   sources: string[];
   referenceDate: string;
   classification: "confirmada" | "pendente";
+  /** Documentary evidence, independent of acceptance by EntryLocality. */
+  documentaryKind?: "bairro_denominacao_municipal" | "bairro_lei_112_2016";
   selectable: boolean;
   coverage: OperationalCoverage;
   modalities: readonly string[];
@@ -677,12 +682,34 @@ const sjpRows: Array<[string, string | null]> = [
     "quississana-sjp"
   ]
 ];
+// Article 1 creates Cachoeira/Miringuava; article 2 changes Contenda/São Marcos.
+const sjpLaw112Names = new Set(["Cachoeira", "Miringuava", "Contenda", "São Marcos"]);
+// The municipal population table lists all 41 map names; "Área Inst.
+// Aeroportuária" is the abbreviated table label. This is documentary
+// evidence, not an automatic legal/operational or editorial promotion.
 export const SJP_MAPPED_LOCALITIES: TerritorialRecord[] = sjpRows.map(([name, existingEditorialSlug]) => ({
   ...defaults, id: "4125506:" + name, kind: "localidade", name, municipality: "São José dos Pinhais", ibge: "4125506",
   aliases: name === "Quissisana" ? ["Quississana"] : [], existingEditorialSlug,
-  sources: [TERRITORIAL_SOURCES.sjp], classification: "pendente", selectable: false,
+  sources: [TERRITORIAL_SOURCES.sjp, TERRITORIAL_SOURCES.sjpStatistics, ...(sjpLaw112Names.has(name) ? [TERRITORIAL_SOURCES.sjpLaw112, TERRITORIAL_SOURCES.sjpUrbanLaw] : [])],
+  documentaryKind: sjpLaw112Names.has(name) ? "bairro_lei_112_2016" : "bairro_denominacao_municipal",
+  classification: "pendente", selectable: false,
 }));
 export const SJP_CLASSIFICATION_PENDING = ["Colônia Murici", "Braga", "São Francisco"] as const;
+// Historical labels are not live aliases: Colônia Rio Grande refers to
+// different areas across periods. Do not use these to confirm locality.
+export const SJP_HISTORICAL_NAMES = [
+  { current: "Colônia Rio Grande", historical: "Zaniolo" },
+  { current: "Parque da Fonte", historical: "Independência" },
+  { current: "Santo Antônio", historical: "Colônia Rio Grande" },
+] as const;
+export const SJP_DISTRICT_EVIDENCE = {
+  name: "Colônia Murici",
+  municipalityIbge: "4125506",
+  districtIbge: "412550615",
+  source: "https://geoftp.ibge.gov.br/cartas_e_mapas/mapas_para_fins_de_levantamentos_estatisticos/censo_demografico_2022/mapas_urbanos_estatisticos/PR/sao_jose_dos_pinhais_4125506/412550615/sao_jose_dos_pinhais_412550615_colonia_murici_15_mue_a0.pdf",
+  reference: "Censo 2022",
+  selectable: false,
+} as const;
 export const TERRITORIAL_CATALOG = [...RMC_MUNICIPALITIES, ...CURITIBA_OFFICIAL_NEIGHBORHOODS, ...CURITIBA_SEARCH_REFERENCES, ...SJP_MAPPED_LOCALITIES];
 export const FUNCTIONAL_CURITIBA_OPTIONS = [
   ...CURITIBA_OFFICIAL_NEIGHBORHOODS.map(r => r.name === "Cidade Industrial" ? "CIC (Cidade Industrial)" : r.name),

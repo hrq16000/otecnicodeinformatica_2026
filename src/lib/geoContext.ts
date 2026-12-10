@@ -174,7 +174,7 @@ export async function requestPreciseLocation(authorized = false): Promise<GeoCon
 
 // Localidade de atendimento escrita pelo visitante. Não usa IP, GPS,
 // busca externa ou inferência do modelo. Cobertura limitada ao catálogo local.
-import { FUNCTIONAL_CURITIBA_OPTIONS as CURITIBA_BAIRROS_NOMES, RMC_MUNICIPALITY_IDS, RMC_MUNICIPALITY_NAMES, SJP_MAPPED_LOCALITIES } from "./territorialCatalog";
+import { FUNCTIONAL_CURITIBA_OPTIONS as CURITIBA_BAIRROS_NOMES, RMC_MUNICIPALITY_IDS, RMC_MUNICIPALITY_NAMES, SJP_MAPPED_LOCALITIES, SJP_CLASSIFICATION_PENDING } from "./territorialCatalog";
 import type { EntryLocality, EntryPrivateAddress } from "./funnel/entryContract";
 import type { ServiceRoute } from "./funnel/triageConfig";
 import { normalizeEntryText } from "./funnel/entryPrivacy";
@@ -233,7 +233,20 @@ export function parseExplicitLocality(text: string): { locality?: EntryLocality;
       fragments.push(line);
     }
   }
-  if (!fragments.length) return { localityPending: false };
+  if (!fragments.length) {
+    // A service query can mention a place without confirming the customer's
+    // location. Flag a bounded catalog match for confirmation, never assign it.
+    const serviceMention = /^(?:tecnico|assistencia|conserto|computador|atendimento|wi[ -]?fi|suporte)\b/;
+    const candidates = [
+      ...cities, ...CURITIBA_BAIRROS_NOMES,
+      ...SJP_MAPPED_LOCALITIES.flatMap(record => [record.name, ...record.aliases]),
+      ...SJP_CLASSIFICATION_PENDING,
+    ].map(localityNormalize);
+    const query = localityNormalize(normalized.replace(/[?!.]+$/, ""));
+    const suffix = normalized.match(/\b(?:perto\s+d[oa]|em|no|na)\s+([^.!?;\n]+)[.!?]?$/);
+    const pending = serviceMention.test(query) && !!suffix && candidates.includes(localityNormalize(suffix[1]));
+    return { localityPending: pending };
+  }
   if (/\bnao\s+(?:moro|estou|resido|fico|sou)\s+(?:em|no|na|de|do|da)\b/.test(normalized)) return { localityPending: true };
   const foundCities = new Set<string>();
   const foundNeighborhoods = new Set<string>();
