@@ -1,0 +1,263 @@
+[
+  {
+    "path": "/tecnico-informatica-curitiba",
+    "width": 390,
+    "status": 200,
+    "field": {
+      "x": 46.796875,
+      "y": 675.984375,
+      "width": 296.40625,
+      "height": 104
+    },
+    "submit": {
+      "x": 46.796875,
+      "y": 822.09375,
+      "width": 296.40625,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "stepBefore": "3",
+    "stepReopen": "3",
+    "wa": 0
+  },
+  {
+    "path": "/tecnico-informatica-sao-jose-pinhais",
+    "width": 390,
+    "status": 200,
+    "field": {
+      "x": 46.796875,
+      "y": 713.484375,
+      "width": 296.40625,
+      "height": 104
+    },
+    "submit": {
+      "x": 46.796875,
+      "y": 859.59375,
+      "width": 296.40625,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "stepBefore": "3",
+    "stepReopen": "3",
+    "wa": 0
+  },
+  {
+    "path": "/atendimento-domicilio",
+    "width": 390,
+    "status": 200,
+    "field": {
+      "x": 46.796875,
+      "y": 617.90625,
+      "width": 296.40625,
+      "height": 104
+    },
+    "submit": {
+      "x": 46.796875,
+      "y": 764.015625,
+      "width": 296.40625,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "stepBefore": "2",
+    "stepReopen": "2",
+    "wa": 0
+  },
+  {
+    "path": "/tecnico-informatica-curitiba",
+    "width": 768,
+    "status": 200,
+    "field": {
+      "x": 49.984375,
+      "y": 603.4375,
+      "width": 668.03125,
+      "height": 104
+    },
+    "submit": {
+      "x": 457.4375,
+      "y": 718.828125,
+      "width": 260.578125,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "wa": 0
+  },
+  {
+    "path": "/tecnico-informatica-sao-jose-pinhais",
+    "width": 768,
+    "status": 200,
+    "field": {
+      "x": 49.984375,
+      "y": 603.4375,
+      "width": 668.03125,
+      "height": 104
+    },
+    "submit": {
+      "x": 457.4375,
+      "y": 718.828125,
+      "width": 260.578125,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "wa": 0
+  },
+  {
+    "path": "/atendimento-domicilio",
+    "width": 768,
+    "status": 200,
+    "field": {
+      "x": 49.984375,
+      "y": 574.1875,
+      "width": 668.03125,
+      "height": 104
+    },
+    "submit": {
+      "x": 457.4375,
+      "y": 689.578125,
+      "width": 260.578125,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "wa": 0
+  },
+  {
+    "path": "/tecnico-informatica-curitiba",
+    "width": 1440,
+    "status": 200,
+    "field": {
+      "x": 759.859375,
+      "y": 370.671875,
+      "width": 541.34375,
+      "height": 104
+    },
+    "submit": {
+      "x": 1040.625,
+      "y": 486.0625,
+      "width": 260.578125,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "wa": 0
+  },
+  {
+    "path": "/tecnico-informatica-sao-jose-pinhais",
+    "width": 1440,
+    "status": 200,
+    "field": {
+      "x": 759.859375,
+      "y": 370.671875,
+      "width": 541.34375,
+      "height": 104
+    },
+    "submit": {
+      "x": 1040.625,
+      "y": 486.0625,
+      "width": 260.578125,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "wa": 0
+  },
+  {
+    "path": "/atendimento-domicilio",
+    "width": 1440,
+    "status": 200,
+    "field": {
+      "x": 759.859375,
+      "y": 370.671875,
+      "width": 541.34375,
+      "height": 104
+    },
+    "submit": {
+      "x": 1040.625,
+      "y": 486.0625,
+      "width": 260.578125,
+      "height": 45.375
+    },
+    "composers": 1,
+    "overflow": false,
+    "keyboard": true,
+    "modals": 1,
+    "focus": true,
+    "wa": 0
+  },
+  {
+    "path": "/tecnico-informatica-curitiba",
+    "mode": "no-js",
+    "status": 200,
+    "h1Visible": true,
+    "linkVisible": true,
+    "href": "/funil-indisponivel"
+  },
+  {
+    "path": "/tecnico-informatica-sao-jose-pinhais",
+    "mode": "no-js",
+    "status": 200,
+    "h1Visible": true,
+    "linkVisible": true,
+    "href": "/funil-indisponivel"
+  },
+  {
+    "path": "/atendimento-domicilio",
+    "mode": "no-js",
+    "status": 200,
+    "h1Visible": true,
+    "linkVisible": true,
+    "href": "/funil-indisponivel"
+  },
+  {
+    "path": "/tecnico-informatica-curitiba",
+    "mode": "slow-hydration",
+    "status": 200,
+    "readiness": "0",
+    "modals": 1,
+    "wa": 0
+  },
+  {
+    "path": "/tecnico-informatica-sao-jose-pinhais",
+    "mode": "slow-hydration",
+    "status": 200,
+    "readiness": "0",
+    "modals": 1,
+    "wa": 0
+  },
+  {
+    "path": "/atendimento-domicilio",
+    "mode": "slow-hydration",
+    "status": 200,
+    "readiness": "0",
+    "modals": 1,
+    "wa": 0
+  }
+]

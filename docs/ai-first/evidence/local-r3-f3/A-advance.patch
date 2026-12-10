@@ -1,0 +1,11 @@
+--- a/src/components/WhatsAppFunnel.tsx
++++ b/src/components/WhatsAppFunnel.tsx
+@@ -450,7 +450,7 @@
+         const currentSteps = getSteps(current);
+         let target = Math.min(s + 1, currentSteps.length - 1);
+         if (chatSessionRef.current) {
+-          while (target < currentSteps.length - 1 && currentSteps[target] !== "terms" && validateStep(target, current).ok) target++;
++          while (target < currentSteps.length - 1 && currentSteps[target] !== "terms" && currentSteps[target] !== "modality" && validateStep(target, current).ok) target++;
+         }
+         return target;
+       });

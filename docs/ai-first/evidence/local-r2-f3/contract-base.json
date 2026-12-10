@@ -1,0 +1,871 @@
+{
+  "advanceSource": "while (target < currentSteps.length - 1 && currentSteps[target] !== \"terms\" && validateStep(target, current).ok) target++;",
+  "rows": [
+    {
+      "id": "lento",
+      "technicalPrompt": "meu computador desktop liga e inicia normalmente mas esta lento e travando e para em casa em preciso esta semana",
+      "redacted": "Meu computador desktop liga e inicia normalmente, mas está lento e travando. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.",
+      "explicit": {
+        "equipment": "pc",
+        "customerType": "residential",
+        "urgency": "semana",
+        "symptom": "virus-lentidao",
+        "urgencia": "media",
+        "tipo": "desktop",
+        "liga": "liga-normal",
+        "servicoSlug": "computador-lento"
+      },
+      "directEntry": {
+        "fields": {
+          "liga": "liga-normal",
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "virus-lentidao",
+        "modality": "visita",
+        "category": "computador-lento",
+        "problem": "Remover vírus ou lentidão",
+        "purpose": "virus-lentidao",
+        "functioning": "liga-normal"
+      },
+      "preset": {
+        "equipment": "pc",
+        "source": "cluster_informatica"
+      },
+      "entry": {
+        "fields": {
+          "liga": "liga-normal",
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "virus-lentidao",
+        "modality": "visita",
+        "category": "computador-lento",
+        "problem": "Remover vírus ou lentidão",
+        "purpose": "virus-lentidao",
+        "functioning": "liga-normal"
+      },
+      "locality": {
+        "city": "Curitiba",
+        "uf": "PR",
+        "ibge": "4106902",
+        "neighborhood": "Batel",
+        "label": "Batel, Curitiba"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "estimatedUrgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "modality": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "category": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "problem": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "purpose": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "functioning": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.neighborhood": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "tipo": "desktop",
+          "liga": "liga-normal",
+          "bairro": "Batel, Curitiba"
+        },
+        "business": {},
+        "symptom": "virus-lentidao",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu computador desktop liga e inicia normalmente, mas está lento e travando. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Computador lento\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "visita",
+      "failures": [
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "notebook",
+      "technicalPrompt": "meu notebook nao liga sinal de energia e para em casa em preciso esta semana",
+      "redacted": "Meu notebook não liga, nenhum sinal de energia. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.",
+      "explicit": {
+        "equipment": "pc",
+        "customerType": "residential",
+        "urgency": "semana",
+        "symptom": "nao-liga-placa",
+        "urgencia": "alta",
+        "tipo": "notebook",
+        "liga": "nao-liga",
+        "servicoSlug": "computador-nao-liga"
+      },
+      "directEntry": {
+        "fields": {
+          "liga": "nao-liga",
+          "tipo": "notebook"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "alta",
+        "equipment": "pc",
+        "symptom": "nao-liga-placa",
+        "modality": "coleta",
+        "category": "computador-nao-liga",
+        "problem": "Não liga ou possível defeito de placa",
+        "purpose": "nao-liga-placa",
+        "functioning": "nao-liga"
+      },
+      "preset": {
+        "equipment": "pc",
+        "source": "cluster_informatica"
+      },
+      "entry": {
+        "fields": {
+          "liga": "nao-liga",
+          "tipo": "notebook"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "alta",
+        "equipment": "pc",
+        "symptom": "nao-liga-placa",
+        "modality": "coleta",
+        "category": "computador-nao-liga",
+        "problem": "Não liga ou possível defeito de placa",
+        "purpose": "nao-liga-placa",
+        "functioning": "nao-liga"
+      },
+      "locality": {
+        "city": "São José dos Pinhais",
+        "uf": "PR",
+        "ibge": "4125506",
+        "label": "São José dos Pinhais, PR"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "estimatedUrgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "modality": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "category": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "problem": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "purpose": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "functioning": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "tipo": "notebook",
+          "liga": "nao-liga",
+          "bairro": "São José dos Pinhais, PR"
+        },
+        "business": {},
+        "symptom": "nao-liga-placa",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu notebook não liga, nenhum sinal de energia. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Computador não liga\n• Nível de urgência estimado (IA): alta\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "coleta",
+      "failures": [
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "impressora",
+      "technicalPrompt": "meu computador desktop liga e inicia normalmente mas impressora esta offline e nao imprime e para em casa em preciso esta semana",
+      "redacted": "Meu computador desktop liga e inicia normalmente, mas a impressora está offline e não imprime. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.",
+      "explicit": {
+        "equipment": "pc",
+        "customerType": "residential",
+        "urgency": "semana",
+        "symptom": "impressora-periferico",
+        "urgencia": "media",
+        "tipo": "desktop",
+        "liga": "liga-normal"
+      },
+      "directEntry": {
+        "fields": {
+          "liga": "liga-normal",
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "impressora-periferico",
+        "modality": "visita",
+        "problem": "Configurar impressora ou periférico",
+        "purpose": "impressora-periferico",
+        "functioning": "liga-normal"
+      },
+      "preset": null,
+      "entry": {
+        "fields": {
+          "liga": "liga-normal",
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "impressora-periferico",
+        "modality": "visita",
+        "problem": "Configurar impressora ou periférico",
+        "purpose": "impressora-periferico",
+        "functioning": "liga-normal"
+      },
+      "locality": {
+        "city": "Curitiba",
+        "uf": "PR",
+        "ibge": "4106902",
+        "neighborhood": "Batel",
+        "label": "Batel, Curitiba"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "estimatedUrgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "modality": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "problem": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "purpose": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "functioning": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.neighborhood": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "tipo": "desktop",
+          "liga": "liga-normal",
+          "bairro": "Batel, Curitiba"
+        },
+        "business": {},
+        "symptom": "impressora-periferico",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu computador desktop liga e inicia normalmente, mas a impressora está offline e não imprime. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "visita",
+      "failures": [
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "wifi",
+      "technicalPrompt": "minha conexao wi fi cai e instavel em todos os e para em casa em preciso esta semana",
+      "redacted": "Minha conexão Wi-Fi cai e fica instável em todos os aparelhos. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.",
+      "explicit": {
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "directEntry": {
+        "fields": {},
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "preset": {
+        "equipment": "pc",
+        "source": "cluster_informatica"
+      },
+      "entry": {
+        "fields": {},
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "equipment": "pc"
+      },
+      "locality": {
+        "city": "Curitiba",
+        "uf": "PR",
+        "ibge": "4106902",
+        "neighborhood": "Batel",
+        "label": "Batel, Curitiba"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "route",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.neighborhood": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "bairro": "Batel, Curitiba"
+        },
+        "business": {},
+        "symptom": null,
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Minha conexão Wi-Fi cai e fica instável em todos os aparelhos. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "route",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "visita",
+      "failures": [
+        "wifi-preset-not-explicit",
+        "wifi-unclassified",
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "visita",
+      "technicalPrompt": "preciso de visita no meu e para em casa em preciso esta semana",
+      "redacted": "Preciso de uma visita técnica no meu . É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.",
+      "explicit": {
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "directEntry": {
+        "fields": {},
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "preset": null,
+      "entry": {
+        "fields": {},
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "locality": {
+        "city": "Curitiba",
+        "uf": "PR",
+        "ibge": "4106902",
+        "neighborhood": "Batel",
+        "label": "Batel, Curitiba"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.neighborhood": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": null,
+        "fields": {
+          "bairro": "Batel, Curitiba"
+        },
+        "business": {},
+        "symptom": null,
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Preciso de uma visita técnica no meu . É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "equipment",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "coleta",
+      "failures": [
+        "equipment",
+        "tipo",
+        "symptom",
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "montagem",
+      "technicalPrompt": "quero montar computador desktop com que e para em casa em preciso esta semana",
+      "redacted": "Quero montar um computador desktop com as peças que já tenho. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.",
+      "explicit": {
+        "equipment": "pc",
+        "customerType": "residential",
+        "urgency": "semana",
+        "symptom": "trocar-componente",
+        "urgencia": "media",
+        "tipo": "desktop",
+        "servicoSlug": "montagem-de-pc"
+      },
+      "directEntry": {
+        "fields": {
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "trocar-componente",
+        "modality": "coleta",
+        "category": "montagem-de-pc",
+        "problem": "Trocar ou instalar componente",
+        "purpose": "trocar-componente"
+      },
+      "preset": {
+        "equipment": "pc",
+        "source": "cluster_informatica"
+      },
+      "entry": {
+        "fields": {
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "trocar-componente",
+        "modality": "coleta",
+        "category": "montagem-de-pc",
+        "problem": "Trocar ou instalar componente",
+        "purpose": "trocar-componente"
+      },
+      "locality": {
+        "city": "São José dos Pinhais",
+        "uf": "PR",
+        "ibge": "4125506",
+        "label": "São José dos Pinhais, PR"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "estimatedUrgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "modality": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "category": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "problem": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "purpose": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "tipo": "desktop",
+          "bairro": "São José dos Pinhais, PR"
+        },
+        "business": {},
+        "symptom": "trocar-componente",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Quero montar um computador desktop com as peças que já tenho. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Montagem de PC\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "coleta",
+      "failures": [
+        "assembly-purpose",
+        "assembly-symptom",
+        "assembly-route",
+        "modality-skip"
+      ]
+    }
+  ]
+}

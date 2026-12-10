@@ -1,5 +1,5 @@
-import { PortalEntry } from "@/components/commercial/PortalEntry";
-import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
+import { LocalPriorityJourney, LocalPriorityConditions, LocalPriorityCta } from "@/components/local/LocalPriorityJourney";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import {
@@ -24,8 +24,8 @@ import { ServicosCorrelatos } from "@/components/informatica/ServicosCorrelatos"
 import { EeatProofsSection } from "@/components/EeatProofsSection";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
-import { siteConfig, whatsappLink, absoluteUrl } from "@/lib/siteConfig";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
+import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { trackPageView } from "@/lib/analytics";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 
 /**
@@ -106,6 +106,12 @@ const SERVICOS_PRIORITARIOS = [
   { nome: "Recuperação de dados", href: "/servicos/recuperacao-de-dados" },
   { nome: "Remoção de vírus", href: "/servicos/remocao-de-virus" },
   { nome: "Redes e Wi-Fi", href: "/servicos/redes-e-wifi" },
+  { nome: "Conserto de PC em Curitiba", href: "/servicos/conserto-pc/curitiba" },
+  { nome: "Conserto de notebook em Curitiba", href: "/servicos/conserto-notebook/curitiba" },
+  { nome: "Montagem de PC gamer e de trabalho em Curitiba", href: "/servicos/montagem-de-pc/curitiba" },
+  { nome: "Diagnóstico e revisão de PC gamer em Curitiba", href: "/servicos/pc-gamer/curitiba" },
+  { nome: "Instalação e ajuste de redes em Curitiba", href: "/servicos/redes-wifi/curitiba" },
+  { nome: "Conserto e avaliação de impressoras em Curitiba", href: "/conserto-impressora-curitiba" },
 ];
 
 const MODALIDADES = [
@@ -247,11 +253,10 @@ const FAQS = [
 
 
 const TecnicoInformaticaCuritiba = () => {
-  const waHref = whatsappLink(WA_MESSAGE);
   const entry = createPortalEntry({
     surface: "city", route: "/tecnico-informatica-curitiba",
     ctaLocation: "tecnico_curitiba_hero", title: "Técnico de informática em Curitiba",
-    intent: "triage", suggestedArea: { city: "Curitiba", uf: "PR" },
+    intentLabel: WA_MESSAGE, intent: "triage", suggestedArea: { city: "Curitiba", uf: "PR" },
   });
 
 
@@ -259,7 +264,6 @@ const TecnicoInformaticaCuritiba = () => {
     trackPageView(PATH, "Técnico de Informática em Curitiba");
   }, []);
 
-  const handleCta = (location: string) => trackCTAClick("whatsapp", location);
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -306,34 +310,34 @@ const TecnicoInformaticaCuritiba = () => {
 
         {/* 1. Hero local próprio */}
         <section className="border-b border-border/60 bg-secondary/40">
-          <div className="container mx-auto py-12 md:py-16">
-            <div className="max-w-3xl">
+          <div className="container mx-auto grid gap-4 py-4 md:gap-6 md:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
+            <div className="min-w-0">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
                 <MapPin className="h-4 w-4" />
                 Curitiba e região metropolitana
               </span>
-              <h1 className="mt-5 font-heading text-3xl font-bold leading-tight text-foreground md:text-5xl">
+              <h1 className="mt-3 font-heading text-3xl font-bold leading-tight text-foreground lg:text-5xl">
                 Técnico de informática em Curitiba para{" "}
                 <span className="text-accent">computador e notebook</span>
               </h1>
-              <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-                Diagnóstico técnico, manutenção, formatação, upgrade de SSD, recuperação de dados,
-                redes e suporte — com atendimento no seu endereço, remoto ou em bancada, conforme o
-                que o problema realmente exige.
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                No Centro, Batel e demais bairros da capital, investigamos falhas de Windows, energia
+                e rede. Configurações podem ser remotas; testes no imóvel pedem visita e reparos
+                físicos podem exigir bancada.
               </p>
-              <div className="mt-8">
-                <a
-                  {...portalCta({ ...entry, ctaLocation: "tecnico_curitiba_hero" }, waHref)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-wa-source="whatsapp_cta"
-                  onClick={() => handleCta("tecnico_curitiba_hero")}
-                  className={CTA_CLASS}
+            </div>
+            <div className="min-w-0">
+              <LocalPriorityJourney entry={entry} title="Qual falha impede o uso do seu equipamento?" />
+              <div className="mt-4">
+                <LocalPriorityCta
+                  entry={{ ...entry, ctaLocation: "tecnico_curitiba_hero" }}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4"
                 >
                   <MessageCircle className="h-5 w-5" />
-                  Descrever meu problema
-                </a>
+                  Prefiro a triagem guiada
+                </LocalPriorityCta>
               </div>
+              <LocalPriorityConditions />
             </div>
           </div>
         </section>
@@ -355,10 +359,6 @@ const TecnicoInformaticaCuritiba = () => {
             </p>
           </div>
         </section>
-
-        <div className="container mx-auto max-w-3xl">
-          <PortalEntry entry={entry} />
-        </div>
 
         {/* 3. Problemas mais atendidos */}
         <section className="border-t border-border/60 bg-secondary/20 py-12 md:py-16">
@@ -788,17 +788,13 @@ const TecnicoInformaticaCuritiba = () => {
               agendamento. Peças e serviços adicionais dependem de diagnóstico e aprovação.
             </p>
             <div className="mt-8">
-              <a
-                {...portalCta({ ...entry, ctaLocation: "tecnico_curitiba_final" }, waHref)}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-wa-source="whatsapp_cta"
-                onClick={() => handleCta("tecnico_curitiba_final")}
+              <LocalPriorityCta
+                  entry={{ ...entry, ctaLocation: "tecnico_curitiba_final" }}
                 className={CTA_CLASS}
               >
                 <MessageCircle className="h-5 w-5" />
                 Iniciar triagem
-              </a>
+              </LocalPriorityCta>
             </div>
             <nav className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
               <Link to="/servicos" className="text-accent hover:underline">

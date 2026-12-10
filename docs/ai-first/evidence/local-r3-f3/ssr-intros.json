@@ -1,0 +1,17 @@
+{
+  "method": "same gate regex, first 120 terms, 4-gram Jaccard",
+  "intersection": 48,
+  "union": 181,
+  "jaccard": 0.26519337016574585,
+  "limit": 0.4,
+  "rows": [
+    {
+      "path": "/tecnico-informatica-curitiba",
+      "intro": "inicio tecnico de informatica em curitiba curitiba e regiao metropolitana tecnico de informatica em curitiba para computador e notebook no centro batel e demais bairros da capital investigamos falhas de windows energia e rede configuracoes podem ser remotas testes no imovel pedem visita e reparos fisicos podem exigir bancada central de triagem qual falha impede o uso do seu equipamento descreva o sintoma com suas palavras voce podera revisar o que foi compreendido antes de seguir para o atendimento o que esta acontecendo nao inclua senhas documentos ou dados pessoais analisar e preparar atendimento computador lento notebook nao liga impressora offline wi fi instavel montar pc do zero solicitar visita continuar sem analise opcoes de atendimento sem javascript use o"
+    },
+    {
+      "path": "/tecnico-informatica-sao-jose-pinhais",
+      "intro": "inicio servicos sao jose dos pinhais atendimento em sao jose dos pinhais tecnico em sao jose dos pinhais para notebook pc e informatica para casa e empresa cobertura propria metropolitana do afonso pena ao guatupe conforme agenda no comercio ou residencia relate os aparelhos afetados e o bairro retirada para bancada depende da distancia e da janela de coleta central de triagem informe o bairro e os aparelhos afetados descreva o sintoma com suas palavras voce podera revisar o que foi compreendido antes de seguir para o atendimento o que esta acontecendo nao inclua senhas documentos ou dados pessoais analisar e preparar atendimento computador lento notebook nao liga impressora offline wi fi instavel montar pc do zero solicitar visita continuar"
+    }
+  ]
+}

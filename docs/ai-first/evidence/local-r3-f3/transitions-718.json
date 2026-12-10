@@ -1,0 +1,1048 @@
+{
+  "rows": [
+    {
+      "id": "precedencia-confirmado",
+      "expected": "notebook, não liga, sintoma, nome, cidade e urgência preservados",
+      "actual": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "nome": "Cliente QA",
+          "bairro": "São José dos Pinhais, PR",
+          "tipo": "notebook",
+          "liga": "nao-liga"
+        },
+        "business": {},
+        "symptom": "nao-liga-placa",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Preciso de ajuda.\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "pass": true
+    },
+    {
+      "id": "correcao-explicita",
+      "expected": "desktop, liga-normal e lentidão substituem somente dependências; cidade/urgência/nome preservados",
+      "actual": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "nome": "Cliente QA",
+          "bairro": "São José dos Pinhais, PR",
+          "tipo": "desktop",
+          "liga": "liga-normal"
+        },
+        "business": {},
+        "symptom": "virus-lentidao",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Corrigindo: meu computador desktop liga e inicia normalmente, mas está lento e travando.\n• Serviço sugerido (preliminar): Computador lento\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "pass": true
+    },
+    {
+      "id": "localidade-confirmada",
+      "expected": "São José dos Pinhais, PR",
+      "actual": "São José dos Pinhais, PR",
+      "pass": true
+    },
+    {
+      "id": "A-entrada-completa",
+      "expected": "modality, inclusive quando dados anteriores já estão válidos",
+      "actual": {
+        "ready": true,
+        "missing": "terms",
+        "initial": {
+          "customerType": "residential",
+          "equipment": "pc",
+          "fields": {
+            "nome": "Cliente QA",
+            "bairro": "São José dos Pinhais, PR",
+            "tipo": "desktop",
+            "liga": "liga-normal",
+            "__event": "poucos-dias"
+          },
+          "business": {},
+          "symptom": "virus-lentidao",
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Corrigindo: meu computador desktop liga e inicia normalmente, mas está lento e travando.\n• Serviço sugerido (preliminar): Computador lento\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+        }
+      },
+      "pass": false
+    },
+    {
+      "id": "A-avanco-details",
+      "expected": "modality",
+      "actual": "terms",
+      "pass": false
+    },
+    {
+      "id": "C-visita-com-equipamento",
+      "expected": "desktop PC que liga, impressora; pedido de visita não é disponibilidade",
+      "actual": {
+        "technical": {
+          "fields": {},
+          "business": {},
+          "customerType": "residential",
+          "urgency": "semana"
+        },
+        "answers": {
+          "customerType": "residential",
+          "equipment": null,
+          "fields": {
+            "bairro": "Batel, Curitiba"
+          },
+          "business": {},
+          "symptom": null,
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Preciso de uma visita técnica no meu . É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento."
+        },
+        "sanitized": "Preciso de uma visita técnica no meu . É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana."
+      },
+      "pass": false
+    },
+    {
+      "id": "C-controle-privacidade",
+      "expected": "sem endereço, CPF ou senha; preserva sintoma",
+      "actual": "Meu ; .456.789-00; ; notebook não liga.",
+      "pass": false
+    },
+    {
+      "id": "B-rede-multi",
+      "expected": "rede compartilhada, sem pressupor PC",
+      "actual": {
+        "technical": {
+          "fields": {},
+          "business": {},
+          "customerType": "residential",
+          "urgency": "semana",
+          "equipment": "pc"
+        },
+        "answers": {
+          "customerType": "residential",
+          "equipment": "pc",
+          "fields": {
+            "bairro": "Batel, Curitiba"
+          },
+          "business": {},
+          "symptom": null,
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* O Wi-Fi cai em todos os aparelhos da casa, preciso verificar a rede. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento."
+        },
+        "provenance": {
+          "customerType": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "urgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "equipment": {
+            "source": "route",
+            "confirmed": false
+          },
+          "locality.city": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.uf": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.ibge": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.neighborhood": {
+            "source": "explicit",
+            "confirmed": false
+          }
+        },
+        "powerRequired": true,
+        "route": "visita",
+        "adapted": {
+          "input": {
+            "requestedUrgency": "semana"
+          },
+          "provenance": {
+            "requestedUrgency": "triage-explicit"
+          },
+          "hints": {
+            "serviceSlug": null,
+            "equipment": null,
+            "source": null
+          }
+        },
+        "quote": {
+          "kind": null,
+          "modality": null,
+          "status": "manual-assessment",
+          "reference": null,
+          "facts": {
+            "requestedUrgency": "semana",
+            "coverage": null,
+            "localMinute": null,
+            "emergency": null,
+            "plannedMinutes": null,
+            "risk": null,
+            "assemblyType": null
+          }
+        }
+      },
+      "pass": false
+    },
+    {
+      "id": "B-rede-unico",
+      "expected": "rede de um dispositivo, notebook conhecido",
+      "actual": {
+        "technical": {
+          "fields": {
+            "tipo": "notebook"
+          },
+          "business": {},
+          "customerType": "residential",
+          "urgency": "semana",
+          "equipment": "pc"
+        },
+        "answers": {
+          "customerType": "residential",
+          "equipment": "pc",
+          "fields": {
+            "tipo": "notebook",
+            "bairro": "Batel, Curitiba"
+          },
+          "business": {},
+          "symptom": null,
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Só meu notebook não conecta ao Wi-Fi; os outros aparelhos funcionam. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento."
+        },
+        "provenance": {
+          "customerType": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "urgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "equipment": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.tipo": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.city": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.uf": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.ibge": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.neighborhood": {
+            "source": "explicit",
+            "confirmed": false
+          }
+        },
+        "powerRequired": true,
+        "route": "visita",
+        "adapted": {
+          "input": {
+            "equipment": "notebook",
+            "requestedUrgency": "semana"
+          },
+          "provenance": {
+            "equipment": "triage-explicit",
+            "requestedUrgency": "triage-explicit"
+          },
+          "hints": {
+            "serviceSlug": null,
+            "equipment": null,
+            "source": null
+          }
+        },
+        "quote": {
+          "kind": null,
+          "modality": null,
+          "status": "manual-assessment",
+          "reference": null,
+          "facts": {
+            "requestedUrgency": "semana",
+            "coverage": null,
+            "localMinute": null,
+            "emergency": null,
+            "plannedMinutes": null,
+            "risk": null,
+            "assemblyType": null
+          }
+        }
+      },
+      "pass": false
+    },
+    {
+      "id": "D-novo-convencional",
+      "expected": "montagem inicial convencional, peças do cliente, funcionamento não aplicável",
+      "actual": {
+        "technical": {
+          "fields": {
+            "tipo": "desktop"
+          },
+          "business": {},
+          "customerType": "residential",
+          "urgency": "semana",
+          "estimatedUrgency": "media",
+          "equipment": "pc",
+          "symptom": "trocar-componente",
+          "modality": "coleta",
+          "category": "montagem-de-pc",
+          "problem": "Trocar ou instalar componente",
+          "purpose": "trocar-componente"
+        },
+        "answers": {
+          "customerType": "residential",
+          "equipment": "pc",
+          "fields": {
+            "tipo": "desktop",
+            "bairro": "Batel, Curitiba"
+          },
+          "business": {},
+          "symptom": "trocar-componente",
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Quero montar um computador desktop novo, de uso convencional, todas as peças já disponíveis. Ainda não está montado. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Montagem de PC\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+        },
+        "provenance": {
+          "customerType": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "urgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "estimatedUrgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "equipment": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "symptom": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.tipo": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "modality": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "category": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "problem": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "purpose": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.city": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.uf": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.ibge": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.neighborhood": {
+            "source": "explicit",
+            "confirmed": false
+          }
+        },
+        "powerRequired": true,
+        "route": "coleta",
+        "adapted": {
+          "input": {
+            "equipment": "pc",
+            "serviceId": "montagem-de-pc",
+            "kind": "assembly",
+            "requestedUrgency": "semana"
+          },
+          "provenance": {
+            "equipment": "triage-explicit",
+            "serviceId": "triage-explicit",
+            "kind": "triage-derived",
+            "requestedUrgency": "triage-explicit"
+          },
+          "hints": {
+            "serviceSlug": null,
+            "equipment": null,
+            "source": null
+          }
+        },
+        "quote": {
+          "kind": "assembly",
+          "modality": null,
+          "status": "manual-assessment",
+          "reference": null,
+          "facts": {
+            "requestedUrgency": "semana",
+            "coverage": null,
+            "localMinute": null,
+            "emergency": null,
+            "plannedMinutes": null,
+            "risk": null,
+            "assemblyType": null
+          }
+        }
+      },
+      "pass": false
+    },
+    {
+      "id": "D-novo-gamer",
+      "expected": "montagem inicial gamer, peças do cliente, funcionamento não aplicável",
+      "actual": {
+        "technical": {
+          "fields": {
+            "tipo": "desktop"
+          },
+          "business": {},
+          "customerType": "residential",
+          "urgency": "semana",
+          "estimatedUrgency": "media",
+          "equipment": "pc",
+          "symptom": "trocar-componente",
+          "modality": "coleta",
+          "category": "montagem-de-pc",
+          "problem": "Trocar ou instalar componente",
+          "purpose": "trocar-componente"
+        },
+        "answers": {
+          "customerType": "residential",
+          "equipment": "pc",
+          "fields": {
+            "tipo": "desktop",
+            "bairro": "Batel, Curitiba"
+          },
+          "business": {},
+          "symptom": "trocar-componente",
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Quero montar um PC gamer do zero, já tenho todas as peças. Ainda não está montado. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Montagem de PC\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+        },
+        "provenance": {
+          "customerType": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "urgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "estimatedUrgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "equipment": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "symptom": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.tipo": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "modality": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "category": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "problem": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "purpose": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.city": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.uf": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.ibge": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.neighborhood": {
+            "source": "explicit",
+            "confirmed": false
+          }
+        },
+        "powerRequired": true,
+        "route": "coleta",
+        "adapted": {
+          "input": {
+            "equipment": "pc",
+            "serviceId": "montagem-de-pc",
+            "kind": "assembly",
+            "requestedUrgency": "semana"
+          },
+          "provenance": {
+            "equipment": "triage-explicit",
+            "serviceId": "triage-explicit",
+            "kind": "triage-derived",
+            "requestedUrgency": "triage-explicit"
+          },
+          "hints": {
+            "serviceSlug": null,
+            "equipment": null,
+            "source": null
+          }
+        },
+        "quote": {
+          "kind": "assembly",
+          "modality": null,
+          "status": "manual-assessment",
+          "reference": null,
+          "facts": {
+            "requestedUrgency": "semana",
+            "coverage": null,
+            "localMinute": null,
+            "emergency": null,
+            "plannedMinutes": null,
+            "risk": null,
+            "assemblyType": null
+          }
+        }
+      },
+      "pass": false
+    },
+    {
+      "id": "D-upgrade",
+      "expected": "upgrade do PC existente, não montagem inicial",
+      "actual": {
+        "technical": {
+          "fields": {
+            "liga": "liga-normal",
+            "tipo": "desktop"
+          },
+          "business": {},
+          "customerType": "residential",
+          "urgency": "semana",
+          "estimatedUrgency": "baixa",
+          "equipment": "pc",
+          "symptom": "trocar-componente",
+          "modality": "coleta",
+          "category": "upgrade-ssd-ram",
+          "problem": "Trocar ou instalar componente",
+          "purpose": "trocar-componente",
+          "functioning": "liga-normal"
+        },
+        "answers": {
+          "customerType": "residential",
+          "equipment": "pc",
+          "fields": {
+            "tipo": "desktop",
+            "liga": "liga-normal",
+            "bairro": "Batel, Curitiba"
+          },
+          "business": {},
+          "symptom": "trocar-componente",
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Quero fazer upgrade de SSD no meu computador desktop que liga e inicia normalmente. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Upgrade de SSD e memória\n• Nível de urgência estimado (IA): baixa\nGostaria de confirmar a avaliação e agendar o atendimento."
+        },
+        "provenance": {
+          "customerType": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "urgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "estimatedUrgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "equipment": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "symptom": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.liga": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.tipo": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "modality": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "category": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "problem": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "purpose": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "functioning": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.city": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.uf": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.ibge": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.neighborhood": {
+            "source": "explicit",
+            "confirmed": false
+          }
+        },
+        "powerRequired": true,
+        "route": "coleta",
+        "adapted": {
+          "input": {
+            "equipment": "pc",
+            "equipmentWorks": true,
+            "serviceId": "upgrade-ssd-ram",
+            "kind": "maintenance",
+            "modality": "coleta",
+            "requestedUrgency": "semana"
+          },
+          "provenance": {
+            "equipment": "triage-explicit",
+            "equipmentWorks": "triage-explicit",
+            "serviceId": "triage-explicit",
+            "kind": "triage-derived",
+            "modality": "triage-derived",
+            "requestedUrgency": "triage-explicit"
+          },
+          "hints": {
+            "serviceSlug": null,
+            "equipment": null,
+            "source": null
+          }
+        },
+        "quote": {
+          "kind": "maintenance",
+          "modality": "coleta",
+          "status": "manual-assessment",
+          "reference": null,
+          "facts": {
+            "requestedUrgency": "semana",
+            "coverage": null,
+            "localMinute": null,
+            "emergency": null,
+            "plannedMinutes": null,
+            "risk": null,
+            "assemblyType": null
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "D-troca",
+      "expected": "troca de componente de PC existente, não montagem inicial",
+      "actual": {
+        "technical": {
+          "fields": {
+            "liga": "nao-liga",
+            "tipo": "desktop"
+          },
+          "business": {},
+          "customerType": "residential",
+          "urgency": "semana",
+          "estimatedUrgency": "alta",
+          "equipment": "pc",
+          "symptom": "nao-liga-placa",
+          "modality": "coleta",
+          "category": "computador-nao-liga",
+          "problem": "Não liga ou possível defeito de placa",
+          "purpose": "nao-liga-placa",
+          "functioning": "nao-liga"
+        },
+        "answers": {
+          "customerType": "residential",
+          "equipment": "pc",
+          "fields": {
+            "tipo": "desktop",
+            "liga": "nao-liga",
+            "bairro": "Batel, Curitiba"
+          },
+          "business": {},
+          "symptom": "nao-liga-placa",
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Preciso trocar a fonte do meu computador desktop que não liga. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Computador não liga\n• Nível de urgência estimado (IA): alta\nGostaria de confirmar a avaliação e agendar o atendimento."
+        },
+        "provenance": {
+          "customerType": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "urgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "estimatedUrgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "equipment": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "symptom": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.liga": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.tipo": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "modality": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "category": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "problem": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "purpose": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "functioning": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.city": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.uf": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.ibge": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.neighborhood": {
+            "source": "explicit",
+            "confirmed": false
+          }
+        },
+        "powerRequired": true,
+        "route": "coleta",
+        "adapted": {
+          "input": {
+            "equipment": "pc",
+            "equipmentWorks": false,
+            "serviceId": "manutencao-de-computador",
+            "risk": "delicate",
+            "complexity": "complex",
+            "kind": "specialized",
+            "modality": "coleta",
+            "requestedUrgency": "semana"
+          },
+          "provenance": {
+            "equipment": "triage-explicit",
+            "equipmentWorks": "triage-explicit",
+            "serviceId": "triage-derived",
+            "risk": "triage-derived",
+            "complexity": "triage-derived",
+            "kind": "triage-derived",
+            "modality": "triage-derived",
+            "requestedUrgency": "triage-explicit"
+          },
+          "hints": {
+            "serviceSlug": null,
+            "equipment": null,
+            "source": null
+          }
+        },
+        "quote": {
+          "kind": "specialized",
+          "modality": "coleta",
+          "status": "manual-assessment",
+          "reference": null,
+          "facts": {
+            "requestedUrgency": "semana",
+            "coverage": null,
+            "localMinute": null,
+            "emergency": null,
+            "plannedMinutes": null,
+            "risk": "delicate",
+            "assemblyType": null
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "D-diagnostico",
+      "expected": "diagnóstico, não montagem inicial",
+      "actual": {
+        "technical": {
+          "fields": {
+            "liga": "nao-liga",
+            "tipo": "desktop"
+          },
+          "business": {},
+          "customerType": "residential",
+          "urgency": "semana",
+          "estimatedUrgency": "alta",
+          "equipment": "pc",
+          "symptom": "nao-liga-placa",
+          "modality": "coleta",
+          "category": "computador-nao-liga",
+          "problem": "Não liga ou possível defeito de placa",
+          "purpose": "nao-liga-placa",
+          "functioning": "nao-liga"
+        },
+        "answers": {
+          "customerType": "residential",
+          "equipment": "pc",
+          "fields": {
+            "tipo": "desktop",
+            "liga": "nao-liga",
+            "bairro": "Batel, Curitiba"
+          },
+          "business": {},
+          "symptom": "nao-liga-placa",
+          "urgency": "semana",
+          "termsAccepted": {},
+          "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu computador desktop não liga, preciso de diagnóstico. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Computador não liga\n• Nível de urgência estimado (IA): alta\nGostaria de confirmar a avaliação e agendar o atendimento."
+        },
+        "provenance": {
+          "customerType": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "urgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "estimatedUrgency": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "equipment": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "symptom": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.liga": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "fields.tipo": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "modality": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "category": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "problem": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "purpose": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "functioning": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.city": {
+            "source": "explicit",
+            "confirmed": false
+          },
+          "locality.uf": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.ibge": {
+            "source": "derived",
+            "confirmed": false
+          },
+          "locality.neighborhood": {
+            "source": "explicit",
+            "confirmed": false
+          }
+        },
+        "powerRequired": true,
+        "route": "coleta",
+        "adapted": {
+          "input": {
+            "equipment": "pc",
+            "equipmentWorks": false,
+            "serviceId": "manutencao-de-computador",
+            "risk": "delicate",
+            "complexity": "complex",
+            "kind": "specialized",
+            "modality": "coleta",
+            "requestedUrgency": "semana"
+          },
+          "provenance": {
+            "equipment": "triage-explicit",
+            "equipmentWorks": "triage-explicit",
+            "serviceId": "triage-derived",
+            "risk": "triage-derived",
+            "complexity": "triage-derived",
+            "kind": "triage-derived",
+            "modality": "triage-derived",
+            "requestedUrgency": "triage-explicit"
+          },
+          "hints": {
+            "serviceSlug": null,
+            "equipment": null,
+            "source": null
+          }
+        },
+        "quote": {
+          "kind": "specialized",
+          "modality": "coleta",
+          "status": "manual-assessment",
+          "reference": null,
+          "facts": {
+            "requestedUrgency": "semana",
+            "coverage": null,
+            "localMinute": null,
+            "emergency": null,
+            "plannedMinutes": null,
+            "risk": "delicate",
+            "assemblyType": null
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "D-intencoes-distintas",
+      "expected": "upgrade, troca e diagnóstico não podem ter o mesmo propósito comercial",
+      "actual": {
+        "D-upgrade": {
+          "purpose": "trocar-componente",
+          "category": "upgrade-ssd-ram",
+          "kind": "maintenance"
+        },
+        "D-troca": {
+          "purpose": "nao-liga-placa",
+          "category": "computador-nao-liga",
+          "kind": "specialized"
+        },
+        "D-diagnostico": {
+          "purpose": "nao-liga-placa",
+          "category": "computador-nao-liga",
+          "kind": "specialized"
+        }
+      },
+      "pass": false
+    },
+    {
+      "id": "D-preco-confirmado-conventional",
+      "expected": {
+        "amountCents": 19900,
+        "modality": "bancada"
+      },
+      "actual": {
+        "kind": "assembly",
+        "modality": "bancada",
+        "reference": {
+          "kind": "starting",
+          "amountCents": 19900
+        },
+        "status": "manual-assessment"
+      },
+      "pass": true
+    },
+    {
+      "id": "D-preco-confirmado-gamer",
+      "expected": {
+        "amountCents": 34900,
+        "modality": "bancada"
+      },
+      "actual": {
+        "kind": "assembly",
+        "modality": "bancada",
+        "reference": {
+          "kind": "starting",
+          "amountCents": 34900
+        },
+        "status": "manual-assessment"
+      },
+      "pass": true
+    }
+  ]
+}
