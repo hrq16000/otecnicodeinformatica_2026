@@ -1,0 +1,62 @@
+name: R19 F2 weekly 3R focal evidence
+on:
+  push:
+    branches: [qa/oti-r19-f2-weekly-3r]
+permissions:
+  contents: read
+jobs:
+  weekly-3r:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      SSR_BASE_URL: http://127.0.0.1:8080
+      SNAPSHOT_BASE_URL: http://127.0.0.1:8080
+      VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
+      VITE_SITE_INDEXING_ENABLED: "true"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned Bun
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - name: Syntax and official formatter
+        run: |
+          mkdir -p r19-evidence
+          git rev-parse HEAD > r19-evidence/head.txt
+          node --check scripts/check-visual-wave-3r.mjs
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import prettier from 'prettier';
+          const path = 'scripts/check-visual-wave-3r.mjs';
+          const source = readFileSync(path, 'utf8');
+          const formatted = await prettier.format(source, { ...await prettier.resolveConfig(path, {editorconfig:true}), filepath:path });
+          writeFileSync('r19-evidence/3r.formatted.mjs', formatted);
+          if (formatted !== source) { console.log('PRETTIER_MISMATCH'); console.log(formatted); } else console.log('PRETTIER_OK');
+          NODE
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Real SSR gate, unchanged weekly command
+        run: |
+          set -o pipefail
+          npm run check:visual-wave-3r 2>&1 | tee r19-evidence/3r.log
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r19-f2-weekly-3r
+          path: r19-evidence/
+          if-no-files-found: error
