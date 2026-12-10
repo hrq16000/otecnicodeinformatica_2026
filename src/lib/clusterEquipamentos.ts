@@ -113,6 +113,7 @@ export const CLUSTER_EQUIPAMENTOS: ClusterEquipamento[] = [
     relacionados: [
       { to: "/problemas/computador-lento", titulo: "Computador ou notebook lento", desc: "O que realmente causa a lentidão e o que muda com SSD e memória." },
       { to: "/problemas/notebook-nao-liga", titulo: "Notebook não liga", desc: "Como separar fonte, bateria, placa e tela antes do orçamento." },
+      { to: "/problemas/computador-nao-da-imagem", titulo: "Notebook liga, mas não aparece imagem", desc: "Se há LEDs ou sinais de energia, diferencie tela, vídeo e inicialização antes de concluir que é falha de alimentação." },
       { to: "/servicos/manutencao-de-notebook", titulo: "Manutenção de notebook", desc: "Limpeza interna, pasta térmica, reparo de carga e troca de tela." },
     ],
   },
@@ -197,6 +198,7 @@ export const CLUSTER_EQUIPAMENTOS: ClusterEquipamento[] = [
     relacionados: [
       { to: "/problemas/computador-lento", titulo: "Computador lento", desc: "Onde o tempo é perdido e o que realmente muda o desempenho." },
       { to: "/problemas/tela-azul", titulo: "Tela azul no Windows", desc: "Quando é driver, quando é memória e quando é disco." },
+      { to: "/problemas/computador-nao-da-imagem", titulo: "PC ligado, mas sem imagem", desc: "Separe monitor, cabo, memória e inicialização antes de suspeitar da placa de vídeo ou comprar peças." },
       { to: "/servicos/montagem-de-pc", titulo: "Montagem e upgrade de PC", desc: "Conferência de compatibilidade, montagem e testes de estabilidade." },
     ],
   },
