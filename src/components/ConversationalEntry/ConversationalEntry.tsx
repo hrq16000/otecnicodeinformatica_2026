@@ -79,7 +79,7 @@ export function ConversationalEntry({
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<"analysis" | "handoff" | null>(null);
   const [notice, setNotice] = useState("");
-  const [catalog, setCatalog] = useState<{ href: string; label: string; summary?: string } | null>(null);
+  const [catalog, setCatalog] = useState<{ href: string; label: string; summary?: string; related?: readonly { href: string; label: string }[] } | null>(null);
   const [catalogChecked, setCatalogChecked] = useState(false);
   const [analyzedText, setAnalyzedText] = useState("");
   useEffect(() => {
@@ -109,6 +109,7 @@ export function ConversationalEntry({
     setNotice("");
     let handoff: EntryAssessment | undefined;
     let failed = false;
+    let allowAutomaticHandoff = false;
     try {
       // Knowledge is a private view of existing portal content. A question
       // during a technical assessment does not replace its answers or edits.
@@ -125,6 +126,7 @@ export function ConversationalEntry({
       setCatalog(null);
       setCatalogChecked(false);
       if (adapter) {
+        allowAutomaticHandoff = true;
         const next = await adapter.analyze({
           context, description: text, reply: reply.trim() || undefined,
           previous: assessment, edits, signal: controller.signal,
@@ -158,7 +160,7 @@ export function ConversationalEntry({
     }
     // The canonical dialog owns the final, editable review. Not a second click.
     // Runtime error recovery intentionally keeps its independent link.
-    if (adapter && !controller.signal.aborted &&
+    if (adapter && allowAutomaticHandoff && !controller.signal.aborted &&
         (context.surface !== "error" || context.ctaLocation === "recovery_not_found_entry") &&
         (handoff || failed)) {
       void continueToFunnel(handoff ?? assessment, handoff ? "" : reply.trim() || undefined, failed);
@@ -275,6 +277,7 @@ export function ConversationalEntry({
         <h3>Orientação pelo catálogo</h3>
         <p>{catalog?.summary ?? (catalog ? "Encontramos um caminho possível. Não é um diagnóstico." : "Não encontramos uma correspondência segura. Você pode editar seu relato ou seguir pelo atendimento.")}</p>
         {catalog && <a href={catalog.href}>{catalog.label} <ArrowRight size={16} aria-hidden="true" /></a>}
+        {!!catalog?.related?.length && <ul aria-label="Conteúdos e ferramentas relacionados">{catalog.related.map(link => <li key={link.href}><a href={link.href}>{link.label} <ArrowRight size={16} aria-hidden="true" /></a></li>)}</ul>}
       </div>}
       {notice && <p role="alert" className="oti-entry__notice">{notice}</p>}
       <div className="oti-entry__footer">

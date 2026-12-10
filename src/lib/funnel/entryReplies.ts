@@ -89,7 +89,8 @@ export async function knowledgeReply(text: string, route?: string) {
   if (slugs.length) {
     const terms = slugs.map(termoPorSlug).filter(t => t !== undefined);
     if (terms.length) return { href: "/glossario/" + terms[0].slug, label: terms[0].termo,
-      summary: terms.map(t => t.resumo + " " + t.riscoNota).join("\n\n") };
+      summary: terms.map(t => t.resumo + " " + t.riscoNota).join("\n\n"),
+      related: [...new Map(terms.flatMap(t => t.links).filter(link => /^\/(?:ferramentas|problemas|glossario)\//.test(link.to)).map(link => [link.to, { href: link.to, label: link.rotulo }])).values()].slice(0, 3) };
   }
   if (/\b(?:wi[ -]?fi|roteador)\b/.test(q) || route === "/problemas/wifi-instavel") {
     const { blocoConversacional } = await import("../intencaoConversacional");
@@ -100,7 +101,8 @@ export async function knowledgeReply(text: string, route?: string) {
   }
   if (/\b(?:lento|lentidao|travando)\b/.test(q) || route === "/problemas/computador-lento") {
     const ram = termoPorSlug("memoria-ram"), ssd = termoPorSlug("ssd");
-    if (ram && ssd) return { href: "/problemas/computador-lento", label: "Investigar a lentidão", summary: ram.verificacoesSeguras[0] + " " + ssd.verificacoesSeguras[0] + " Observe o momento em que ocorre a lentidão. Não compre componentes só pelo sintoma; se houver sinais de falha física ou risco aos arquivos, interrompa os testes." };
+    if (ram && ssd) return { href: "/problemas/computador-lento", label: "Investigar a lentidão", summary: ram.verificacoesSeguras[0] + " " + ssd.verificacoesSeguras[0] + " Observe o momento em que ocorre a lentidão. Não compre componentes só pelo sintoma; se houver sinais de falha física ou risco aos arquivos, interrompa os testes.",
+      related: ram.links.filter(link => link.to.startsWith("/ferramentas/")).map(link => ({ href: link.to, label: link.rotulo })) };
   }
   if (/^ja fiz os testes e nao resolveu/.test(q)) return { ...general, summary: "O resultado ainda não confirma uma causa. Se quiser, descreva quais verificações realmente fez e o que observou. Você pode consultar o conteúdo ou solicitar avaliação, sem repetir testes arriscados." };
   return general;

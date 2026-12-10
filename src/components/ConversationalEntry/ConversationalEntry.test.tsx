@@ -115,6 +115,9 @@ describe("R17 — conhecimento opcional e continuidade", () => {
     expect(document.querySelector('[data-triage="1"]')).toBeNull();
     expect(sessionStorage.length).toBe(0);
     expect(screen.getByRole("button", { name: "Solicitar atendimento (opcional)" })).toBeTruthy();
+    if (description === "Como funciona um SSD?" || description === "Meu computador está muito lento.") {
+      expect(screen.getByRole("link", { name: "SSD ou RAM: orientação inicial" }).getAttribute("href")).toBe("/ferramentas/ssd-ou-ram");
+    }
   });
   it("keeps the unanswered technical question and corrected facts during a knowledge detour", async () => {
     const analyze = vi.fn(async (_request: EntryRequest) => ({
