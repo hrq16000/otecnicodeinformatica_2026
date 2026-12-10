@@ -1,3 +1,4 @@
+import { NOTEBOOK_NAO_LIGA_META, COMPUTADOR_LENTO_META } from "../config/dedicated-problem-metadata.mjs";
 import { readFileSync } from "node:fs";
 import { commercialConfig } from "./lib/commercial-policy.mjs";
 import { nationalSupportCampaign } from "../config/national-support-campaign.mjs";
@@ -1091,10 +1092,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/problemas/computador-lento",
-    title: "Computador Lento? Diagnóstico | O Técnico de Informática",
-    description:
-      "Computador ou notebook lento para ligar e abrir programas? Veja os sintomas, as causas possíveis, quando SSD ou memória resolvem.",
-    h1: "Computador lento: sintomas, causas possíveis e o que realmente resolve",
+    title: COMPUTADOR_LENTO_META.title,
+    description: COMPUTADOR_LENTO_META.description,
+    h1: COMPUTADOR_LENTO_META.h1,
     subtitulo:
       "Lentidão quase nunca tem uma causa única: armazenamento, memória, temperatura e software se manifestam de formas diferentes e exigem soluções diferentes.",
     blocos: [
@@ -1124,10 +1124,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/problemas/notebook-nao-liga",
-    title: "Notebook Não Liga? Assistência Técnica em Curitiba",
-    description:
-      "Notebook não liga ou liga sem imagem? Entenda os sinais, as causas possíveis, os testes externos seguros e como funciona o diagnóstico técnico em Curitiba.",
-    h1: "Notebook não liga: o que pode estar acontecendo e como é feito o diagnóstico",
+    title: NOTEBOOK_NAO_LIGA_META.title,
+    description: NOTEBOOK_NAO_LIGA_META.description,
+    h1: NOTEBOOK_NAO_LIGA_META.h1,
     blocos: [
       {
         titulo: '"Não liga" e "liga sem imagem" são problemas diferentes',

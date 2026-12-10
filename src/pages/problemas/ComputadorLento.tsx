@@ -1,3 +1,4 @@
+import { COMPUTADOR_LENTO_META } from "../../../config/dedicated-problem-metadata.mjs";
 import { PortalEntry } from "@/components/commercial/PortalEntry";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
@@ -35,9 +36,8 @@ const entry = createPortalEntry({
   surface: "problem", route: PATH, ctaLocation: "problema_hero",
   title: "Computador ou notebook lento", intent: "triage", examples: ["Meu computador demora para iniciar", "Os programas travam depois de alguns minutos"],
 });
-const TITLE = "Computador lento: causas, testes e quando SSD ou RAM ajudam";
-const DESCRIPTION =
-  "Computador ou notebook lento? Veja como separar armazenamento, memória, temperatura e software antes de formatar ou fazer upgrade.";
+const TITLE = COMPUTADOR_LENTO_META.title;
+const DESCRIPTION = COMPUTADOR_LENTO_META.description;
 
 const WA_MESSAGE =
   "Olá! Vim da página sobre computador lento. Meu equipamento está lento e preciso de diagnóstico.";
@@ -237,7 +237,7 @@ const ComputadorLento = () => {
             Sintoma técnico · desempenho
           </p>
           <h1 className="mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
-            Computador lento: sintomas, causas possíveis e o que realmente resolve
+            {COMPUTADOR_LENTO_META.h1}
           </h1>
           {/* Texto integral preservado no HTML; no mobile o recorte visual mantém o CTA acima de 750 px. */}
           <p className="mb-4 line-clamp-4 text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:line-clamp-none sm:text-base">
