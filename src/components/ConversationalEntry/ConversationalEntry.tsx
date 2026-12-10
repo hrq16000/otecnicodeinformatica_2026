@@ -79,7 +79,7 @@ export function ConversationalEntry({
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<"analysis" | "handoff" | null>(null);
   const [notice, setNotice] = useState("");
-  const [catalog, setCatalog] = useState<{ href: string; label: string } | null>(null);
+  const [catalog, setCatalog] = useState<{ href: string; label: string; summary?: string } | null>(null);
   const [catalogChecked, setCatalogChecked] = useState(false);
   const [analyzedText, setAnalyzedText] = useState("");
   useEffect(() => {
@@ -110,6 +110,20 @@ export function ConversationalEntry({
     let handoff: EntryAssessment | undefined;
     let failed = false;
     try {
+      // Knowledge is a private view of existing portal content. A question
+      // during a technical assessment does not replace its answers or edits.
+      const { knowledgeReply } = await import("@/lib/funnel/entryReplies");
+      const guidance = await knowledgeReply(reply.trim() || text, context.route);
+      if (controller.signal.aborted) return;
+      if (guidance) {
+        setCatalog(guidance);
+        setCatalogChecked(true);
+        setAnalyzedText(text);
+        setReply("");
+        return;
+      }
+      setCatalog(null);
+      setCatalogChecked(false);
       if (adapter) {
         const next = await adapter.analyze({
           context, description: text, reply: reply.trim() || undefined,
@@ -259,7 +273,7 @@ export function ConversationalEntry({
       </p>
       {catalogChecked && <div className="oti-entry__result">
         <h3>Orientação pelo catálogo</h3>
-        <p>{catalog ? "Encontramos um caminho possível. Não é um diagnóstico." : "Não encontramos uma correspondência segura. Você pode editar seu relato ou seguir pelo atendimento."}</p>
+        <p>{catalog?.summary ?? (catalog ? "Encontramos um caminho possível. Não é um diagnóstico." : "Não encontramos uma correspondência segura. Você pode editar seu relato ou seguir pelo atendimento.")}</p>
         {catalog && <a href={catalog.href}>{catalog.label} <ArrowRight size={16} aria-hidden="true" /></a>}
       </div>}
       {notice && <p role="alert" className="oti-entry__notice">{notice}</p>}
@@ -267,7 +281,7 @@ export function ConversationalEntry({
         {adapter && <button type="button" className="oti-entry__primary" disabled={!hydrated || Boolean(busy)}
           data-cta-location={context.ctaLocation} data-wa-funnel="required" data-wa-message={context.message}
           onClick={() => void continueToFunnel()}>
-          {assessment ? "Revisar e continuar" : "Continuar sem análise"} <ArrowRight size={17} aria-hidden="true" />
+          {assessment ? "Revisar e continuar" : catalog?.summary ? "Solicitar atendimento (opcional)" : "Continuar sem análise"} <ArrowRight size={17} aria-hidden="true" />
         </button>}
         {!adapter && onManual && <button type="button" className="oti-entry__primary" disabled={!hydrated || Boolean(busy)}
           data-cta-location={context.ctaLocation} data-wa-funnel="required" data-wa-message={context.message}

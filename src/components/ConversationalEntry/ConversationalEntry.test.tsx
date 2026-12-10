@@ -91,3 +91,52 @@ describe("ConversationalEntry / F2", () => {
     expect(analyze.mock.calls[1][0]).toMatchObject({ reply: "Sim, liga.", previous: { question: "O equipamento liga?" } });
   });
 });
+
+describe("R17 — conhecimento opcional e continuidade", () => {
+  it.each([
+    ["Quero aprender.", "Glossário técnico"],
+    ["Como funciona um SSD?", "SSD"],
+    ["Como arrumar meu Wi-Fi?", /Wi-Fi caindo/],
+    ["Não quero chamar técnico.", "Glossário técnico"],
+    ["Já fiz os testes e não resolveu.", "Glossário técnico"],
+    ["Quanto custa uma visita?", "Preços e condições oficiais"],
+    ["Meu notebook molhou.", "Glossário técnico"],
+    ["Quero entender antes de contratar.", "Glossário técnico"],
+    ["Meu computador está muito lento.", "Investigar a lentidão"],
+  ])("keeps %s in local knowledge unless the visitor requests assistance", async (description, label) => {
+    const analyze = vi.fn(async () => ({ summary: "Pronto", fields: [] }));
+    const handoff = vi.fn(async () => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze, continue: handoff }} />);
+    fireEvent.change(screen.getByLabelText("O que está acontecendo?"), { target: { value: description } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await screen.findByRole("link", { name: label });
+    expect(analyze).not.toHaveBeenCalled();
+    expect(handoff).not.toHaveBeenCalled();
+    expect(document.querySelector('[data-triage="1"]')).toBeNull();
+    expect(sessionStorage.length).toBe(0);
+    expect(screen.getByRole("button", { name: "Solicitar atendimento (opcional)" })).toBeTruthy();
+  });
+  it("keeps the unanswered technical question and corrected facts during a knowledge detour", async () => {
+    const analyze = vi.fn(async (_request: EntryRequest) => ({
+      summary: "Relato preservado", question: "O equipamento liga?",
+      fields: [{ id: "equipment", label: "Equipamento", value: "pc", source: "suggested" as const, options: [{ value: "pc", label: "Computador" }, { value: "tv", label: "TV" }] }],
+    }));
+    const handoff = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze, continue: handoff }} />);
+    fireEvent.change(screen.getByLabelText("O que está acontecendo?"), { target: { value: "Preciso de atendimento." } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    const reply = await screen.findByLabelText("O equipamento liga?");
+    fireEvent.change(screen.getByLabelText("Equipamento"), { target: { value: "tv" } });
+    fireEvent.change(reply, { target: { value: "O que é memória RAM?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Responder" }));
+    await screen.findByRole("link", { name: "Memória RAM" });
+    expect(analyze).toHaveBeenCalledTimes(1);
+    expect(handoff).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Equipamento")).toHaveProperty("value", "tv");
+    expect(screen.getByLabelText("O equipamento liga?")).toHaveProperty("value", "");
+    fireEvent.change(screen.getByLabelText("O equipamento liga?"), { target: { value: "Sim, liga." } });
+    fireEvent.click(screen.getByRole("button", { name: "Responder" }));
+    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(2));
+    expect(analyze.mock.calls[1][0]).toMatchObject({ description: "Preciso de atendimento.", reply: "Sim, liga.", edits: { equipment: "tv" } });
+  });
+});

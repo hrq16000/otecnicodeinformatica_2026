@@ -50,3 +50,58 @@ export function technicalOrientation(
     return "Observe se o sintoma ocorre em todas as entradas. Não abra a TV; a causa precisa de avaliação.";
   return undefined;
 }
+
+
+/** Presentation routing only: the existing commercial engine still owns
+ * service eligibility, facts, modalities and the final reviewed handoff. */
+export function knowledgeIntent(text: string): "information" | "price" | "safety" | undefined {
+  const q = normalizeEntryText(text).replace(/[.!?]+$/g, "").trim();
+  if (/\b(?:molhou|molhad[oa]|bateria inchada|cheiro de queimado|fumaca|alta tensao|microsolda|disco degradado|falha fisica|dados criticos|criptografia)\b/.test(q)) return "safety";
+  if (/\b(?:nao quero (?:chamar|contratar|solicitar|pedir)|sem (?:chamar|contratar) (?:um )?tecnico|so quero (?:aprender|entender)|quero entender antes de contratar)\b/.test(q)) return "information";
+  if (/\b(?:preciso de atendimento|quero (?:agendar|contratar|atendimento|suporte)|chamar (?:um )?tecnico|solicitar (?:uma )?visita|emergencia|atendimento urgente)\b/.test(q)) return;
+  if (/^(?:quanto custa|qual (?:o )?preco|qual (?:o )?valor|quero saber (?:o )?valor)\b/.test(q)) return "price";
+  if (/^(?:quero (?:aprender|entender|comparar|resolver sozinho|investigar)|o que (?:e|significa)|como (?:funciona|arrumar|resolver|verificar|identificar|testar|saber|fazer)|por que|qual a diferenca|ja fiz os testes e nao resolveu)\b/.test(q)) return "information";
+  if (/^(?:meu )?(?:computador|pc|notebook) (?:esta |ta )?(?:muito )?(?:lento|travando)$/.test(q)) return "information";
+}
+
+/** Read approved portal sources on demand, never a second knowledge store.
+ * Only existing internal paths are returned; no visitor text goes in links. */
+export async function knowledgeReply(text: string, route?: string) {
+  const intent = knowledgeIntent(text);
+  if (!intent) return;
+  const q = normalizeEntryText(text);
+  const general = { href: "/glossario", label: "Glossário técnico", summary: "Podemos continuar pelo conhecimento técnico sem abrir atendimento. Informe a tecnologia ou a dúvida específica; não há diagnóstico confirmado." };
+  if (intent === "safety") {
+    const liquid = /\b(?:molhou|molhad[oa])\b/.test(q);
+    return { ...general, summary: liquid
+      ? technicalOrientation(undefined, "molhou")!
+      : "Interrompa tentativas invasivas. Não abra fontes, baterias ou placas, nem altere discos, criptografia ou configurações empresariais sem avaliação e autorização. Preserve os dados; não há diagnóstico confirmado. A assistência é opcional." };
+  }
+  if (intent === "price") {
+    const { commercialConfig } = await import("../config/commercial");
+    const { presentialVisit, attendanceRates } = commercialConfig;
+    return { href: "/precos-e-politicas", label: "Preços e condições oficiais", summary: /\bvisita\b/.test(q)
+      ? "Visita técnica: a partir de " + presentialVisit.startingPriceLabel + " por até " + presentialVisit.startingTimeLabel + ", no horário normal (" + attendanceRates.normal.windowLabel + "). Deslocamento, escopo e disponibilidade dependem de confirmação. Não é orçamento aprovado."
+      : "Os valores dependem da modalidade, horário e escopo. Consulte as referências oficiais antes de decidir se deseja atendimento." };
+  }
+  const { termoPorSlug } = await import("../glossarioTecnico");
+  const slugs = [/\bssd\b/.test(q) ? "ssd" : "", /\b(?:ram|memoria ram)\b/.test(q) ? "memoria-ram" : ""].filter(Boolean);
+  if (slugs.length) {
+    const terms = slugs.map(termoPorSlug).filter(t => t !== undefined);
+    if (terms.length) return { href: "/glossario/" + terms[0].slug, label: terms[0].termo,
+      summary: terms.map(t => t.resumo + " " + t.riscoNota).join("\n\n") };
+  }
+  if (/\b(?:wi[ -]?fi|roteador)\b/.test(q) || route === "/problemas/wifi-instavel") {
+    const { blocoConversacional } = await import("../intencaoConversacional");
+    const block = blocoConversacional("/problemas/wifi-instavel");
+    const answer = block?.perguntas.find(p => p.tipo === "como");
+    if (block && answer) return { href: block.path, label: block.titulo,
+      summary: answer.resposta + " " + (answer.detalhes?.itens[0] ?? "") + " Não altere configurações de rede empresarial sem autorização. Isso não confirma a causa." };
+  }
+  if (/\b(?:lento|lentidao|travando)\b/.test(q) || route === "/problemas/computador-lento") {
+    const ram = termoPorSlug("memoria-ram"), ssd = termoPorSlug("ssd");
+    if (ram && ssd) return { href: "/problemas/computador-lento", label: "Investigar a lentidão", summary: ram.verificacoesSeguras[0] + " " + ssd.verificacoesSeguras[0] + " Observe o momento em que ocorre a lentidão. Não compre componentes só pelo sintoma; se houver sinais de falha física ou risco aos arquivos, interrompa os testes." };
+  }
+  if (/^ja fiz os testes e nao resolveu/.test(q)) return { ...general, summary: "O resultado ainda não confirma uma causa. Se quiser, descreva quais verificações realmente fez e o que observou. Você pode consultar o conteúdo ou solicitar avaliação, sem repetir testes arriscados." };
+  return general;
+}

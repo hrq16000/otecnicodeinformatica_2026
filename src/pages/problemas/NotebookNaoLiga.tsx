@@ -497,7 +497,7 @@ const NotebookNaoLiga = () => {
 
         <BibliotecaPonte chave="problema:notebook-nao-liga" />
 
-        <ProximosPassos waHref={waHref} onCta={cta("proximos-passos")} ctaLocation="problema_proximos_passos" />
+        <ProximosPassos entry={entry} onCta={cta("proximos-passos")} ctaLocation="problema_proximos_passos" />
 
         <section className="rounded-xl bg-[hsl(var(--hero-bg))] p-8 text-center text-white">
           <h2 className="mb-3 text-2xl font-bold">Descreva o comportamento do seu notebook</h2>

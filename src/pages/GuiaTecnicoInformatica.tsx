@@ -949,9 +949,8 @@ const GuiaTecnicoInformatica = () => {
         </section>
 
         <ProximosPassos
-          waHref={waHref}
-          onCta={cta("proximos-passos")}
-          ctaLocation="guia_proximos_passos"
+          informational
+          passos={["Escolha um tema e consulte as verificações seguras relacionadas.", "Registre apenas os resultados que realmente observou; interrompa tentativas se houver risco aos dados ou ao equipamento.", "Compare as alternativas e decida se precisa de assistência."]}
           atalhos={[
             { to: "/problemas/notebook-nao-liga", label: "Notebook não liga" },
             { to: "/problemas/computador-lento", label: "Computador lento" },
