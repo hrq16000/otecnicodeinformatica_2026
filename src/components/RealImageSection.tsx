@@ -143,7 +143,7 @@ export const ContextualRealImage = ({ photo }: { photo: ContextualPhoto }) => (
         <a href={photo.licenseUrl} rel="nofollow noopener noreferrer" className="underline">
           {photo.license}
         </a>
-        {" · versão editorial redimensionada; imagem de referência, não bancada do OTI."}
+        {" · versão editorial recortada/redimensionada; imagem de referência, não bancada do OTI."}
       </p>
     </figcaption>
   </figure>

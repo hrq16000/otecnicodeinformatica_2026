@@ -6,13 +6,13 @@ interface Verification {
   title: string;
   check: string;
   meaning: string;
+  photo?: ContextualPhoto;
 }
 
 interface Knowledge {
   title: string;
   stop: string;
   checks: Verification[];
-  photo?: ContextualPhoto;
   next: { to: string; label: string; explanation: string };
   source: { url: string; label: string };
 }
@@ -33,6 +33,18 @@ const KNOWLEDGE: Record<string, Knowledge | undefined> = {
         title: "Há sinais de funcionamento, mas a tela permanece apagada",
         check: "Se o modelo tiver saída de vídeo externa compatível, conecte um monitor e selecione nele a entrada correta.",
         meaning: "Imagem externa sugere investigar a tela interna e seu caminho de vídeo. Sem imagem externa, ainda não é possível concluir a causa.",
+        photo: {
+          src: "/blog/monitor-sem-sinal-o-que-verificar.jpg",
+          srcSet: "/blog/monitor-sem-sinal-o-que-verificar-768.webp 768w, /blog/monitor-sem-sinal-o-que-verificar.webp 1200w",
+          alt: "Ponta de um cabo HDMI com conector metálico e contatos visíveis",
+          width: 1200,
+          height: 630,
+          caption: "Este é um conector HDMI de tamanho padrão. Se o notebook tiver saída compatível, use um cabo adequado e selecione a entrada correspondente no monitor. Alguns modelos usam outra conexão de vídeo; não force o encaixe.",
+          credit: "Kannan Shanmugam (Wikimedia Commons)",
+          source: "https://commons.wikimedia.org/wiki/File:HDMI_Cable.JPG",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        },
       },
       {
         title: "O logotipo aparece, mas o sistema não carrega",
@@ -58,6 +70,18 @@ const KNOWLEDGE: Record<string, Knowledge | undefined> = {
         title: "Memória e armazenamento",
         check: "No Windows, abra o Gerenciador de Tarefas e compare memória e disco durante a tarefa habitual.",
         meaning: "Memória perto do limite ao alternar programas sugere pressão de RAM. Disco ocupado durante abertura de arquivos sugere investigar armazenamento e processos; nenhuma leitura isolada confirma defeito.",
+        photo: {
+          src: "/blog/como-fazer-upgrade-ssd-nvme.jpg",
+          srcSet: "/blog/como-fazer-upgrade-ssd-nvme-768.webp 768w, /blog/como-fazer-upgrade-ssd-nvme.webp 1200w",
+          alt: "Dois SSDs no formato M.2, um NVMe e um SATA, lado a lado",
+          width: 1200,
+          height: 630,
+          caption: "M.2 é o formato físico; SATA e NVMe usam protocolos distintos; NVMe utiliza PCI Express. O encaixe e o tamanho, sozinhos, não garantem compatibilidade. Consulte a especificação do modelo antes de escolher um SSD.",
+          credit: "User5515 (Wikimedia Commons)",
+          source: "https://commons.wikimedia.org/wiki/File:256GB_2230_NVME_SSD_%2B_256GB_NGFF_SSD.jpg",
+          license: "CC0 1.0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        },
       },
       {
         title: "Processos e temperatura",
@@ -65,18 +89,6 @@ const KNOWLEDGE: Record<string, Knowledge | undefined> = {
         meaning: "Um processo persistente ou piora progressiva orienta investigações diferentes. Não compre componentes nem desative proteções com base em um único indicador.",
       },
     ],
-    photo: {
-      src: "/blog/como-fazer-upgrade-ssd-nvme.jpg",
-      srcSet: "/blog/como-fazer-upgrade-ssd-nvme-768.webp 768w, /blog/como-fazer-upgrade-ssd-nvme.webp 1200w",
-      alt: "Dois SSDs no formato M.2, um NVMe e um SATA, lado a lado",
-      width: 1200,
-      height: 630,
-      caption: "M.2 é o formato físico; SATA e NVMe são interfaces distintas. O encaixe e o tamanho, sozinhos, não garantem compatibilidade. Consulte a especificação do modelo antes de escolher um SSD.",
-      credit: "User5515 (Wikimedia Commons)",
-      source: "https://commons.wikimedia.org/wiki/File:256GB_2230_NVME_SSD_%2B_256GB_NGFF_SSD.jpg",
-      license: "CC0 1.0",
-      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-    },
     next: {
       to: "/ferramentas/checklist-computador-lento",
       label: "Checklist de computador lento",
@@ -100,20 +112,20 @@ const KNOWLEDGE: Record<string, Knowledge | undefined> = {
         title: "Rede sem fio versus cabo",
         check: "Se houver porta Ethernet e autorização, compare uma conexão cabeada no mesmo roteador, sem desconectar a entrada do provedor.",
         meaning: "Cabo estável e Wi-Fi instável orientam investigação da distribuição sem fio. Falha nos dois exige examinar roteador, link e dispositivo.",
+        photo: {
+          src: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
+          srcSet: "/blog/computador-nao-conecta-na-internet-por-cabo-768.webp 768w, /blog/computador-nao-conecta-na-internet-por-cabo.webp 1200w",
+          alt: "Porta Ethernet RJ-45 na lateral de um notebook Lenovo",
+          width: 1200,
+          height: 630,
+          caption: "A porta Ethernet permite testar a rede por cabo. Esta foto mostra um notebook de referência; modelos atuais podem não ter essa porta e exigir adaptador compatível. Não force o conector em uma porta diferente.",
+          credit: "Pittigrilli / Zinnmann (Wikimedia Commons)",
+          source: "https://commons.wikimedia.org/wiki/File:RJ-45_Ethernet_socket_on_Lenovo_T410_Laptop.jpg",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        },
       },
     ],
-    photo: {
-      src: "/blog/computador-nao-conecta-na-internet-por-cabo.jpg",
-      srcSet: "/blog/computador-nao-conecta-na-internet-por-cabo-768.webp 768w, /blog/computador-nao-conecta-na-internet-por-cabo.webp 1200w",
-      alt: "Porta Ethernet RJ-45 na lateral de um notebook Lenovo",
-      width: 1200,
-      height: 630,
-      caption: "A porta Ethernet permite testar a rede por cabo. Esta foto mostra um notebook de referência; modelos atuais podem não ter essa porta e exigir adaptador compatível. Não force o conector em uma porta diferente.",
-      credit: "Pittigrilli / Zinnmann (Wikimedia Commons)",
-      source: "https://commons.wikimedia.org/wiki/File:RJ-45_Ethernet_socket_on_Lenovo_T410_Laptop.jpg",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    },
     next: {
       to: "/ferramentas/roteiro-wifi-instavel",
       label: "Roteiro Wi-Fi instável",
@@ -144,18 +156,6 @@ const KNOWLEDGE: Record<string, Knowledge | undefined> = {
         meaning: "Se funcionar, confirme que a fila continua disponível. Se não, registre o estado e o erro antes de alterar driver ou configuração.",
       },
     ],
-    photo: {
-      src: "/blog/impressora-offline-como-resolver.jpg",
-      srcSet: "/blog/impressora-offline-como-resolver-768.webp 768w, /blog/impressora-offline-como-resolver.webp 1200w",
-      alt: "Painel traseiro de impressora a laser com porta de rede e cabo conectado",
-      width: 1200,
-      height: 630,
-      caption: "Exemplo de conexão Ethernet em uma impressora Dell 1320cn de geração anterior. A posição e as portas variam por modelo. Confira a conexão efetivamente utilizada; estar ligada à energia não significa estar conectada à rede.",
-      credit: "Cheon Fong Liew (Wikimedia Commons)",
-      source: "https://commons.wikimedia.org/wiki/File:Dell_Color_Laser_Network_Printer_1320cn_ports.jpg",
-      license: "CC BY-SA 2.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
-    },
     next: {
       to: "/equipamentos/impressora",
       label: "Entenda os tipos de impressora",
@@ -191,10 +191,10 @@ export function AppliedKnowledge({ slug }: { slug: string }) {
             <p className="mt-2 text-sm text-muted-foreground">
               <strong>O que o resultado significa:</strong> {step.meaning}
             </p>
+            {step.photo && <ContextualRealImage photo={step.photo} />}
           </li>
         ))}
       </ol>
-      {material.photo && <ContextualRealImage photo={material.photo} />}
       <p className="text-sm leading-relaxed text-muted-foreground">
         {material.next.explanation}{" "}
         <Link to={material.next.to} className="font-medium text-accent underline">

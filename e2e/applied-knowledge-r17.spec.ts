@@ -2,10 +2,10 @@ import { expect, test } from "@playwright/test";
 
 const BASE = process.env.E2E_BASE_URL ?? "http://localhost:8080";
 const owners = [
-  { slug: "notebook-nao-liga", photo: false },
+  { slug: "notebook-nao-liga", photo: true },
   { slug: "computador-lento", photo: true },
   { slug: "wifi-instavel", photo: true },
-  { slug: "impressora-nao-imprime", photo: true },
+  { slug: "impressora-nao-imprime", photo: false },
 ];
 
 for (const owner of owners) {
