@@ -346,11 +346,6 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
       "contexto": "servico"
     },
     {
-      "href": "/servicos/redes-e-wifi",
-      "anchor": "Avaliação de rede se a comunicação entre aparelhos falhar",
-      "contexto": "servico"
-    },
-    {
       "href": "/problemas/wifi-instavel",
       "anchor": "Compare a perda de conexão em outros dispositivos da rede",
       "contexto": "problema"

@@ -26,9 +26,11 @@ const meta = new Map(CURATED_ROUTES.map((r) => [r.path, r]));
  * precisa importar TS nem duplicar a lista.
  */
 const NOMES_BAIRROS = new Map(
-  [...readFileSync("src/lib/bairrosDirectory.ts", "utf8").matchAll(/\{\s*slug:\s*"([^"]+)",\s*nome:\s*"([^"]+)"/g)].map(
-    (m) => [m[1], m[2]],
-  ),
+  [
+    ...readFileSync("src/lib/bairrosDirectory.ts", "utf8").matchAll(
+      /\{\s*slug:\s*"([^"]+)",\s*nome:\s*"([^"]+)"/g,
+    ),
+  ].map((m) => [m[1], m[2]]),
 );
 const STOP = new Set(
   // Termos genéricos do domínio (reparo, bancada, conserto...) aparecem em
@@ -55,13 +57,17 @@ const score = (a, b) => [...a].filter((w) => b.has(w)).length;
 const assunto = (path) => {
   const t = meta.get(path)?.title ?? "";
   const base = t.split("|")[0].split(":")[0].split("?")[0].trim();
-  return base ? base.charAt(0).toLowerCase() + base.slice(1) : path.split("/").pop().replace(/-/g, " ");
+  return base
+    ? base.charAt(0).toLowerCase() + base.slice(1)
+    : path.split("/").pop().replace(/-/g, " ");
 };
 
 const sintoma = (path) => {
   const t = meta.get(path)?.h1 ?? meta.get(path)?.title ?? "";
   const base = t.split("|")[0].split(":")[0].split("?")[0].trim();
-  return base ? base.charAt(0).toLowerCase() + base.slice(1) : path.split("/").pop().replace(/-/g, " ");
+  return base
+    ? base.charAt(0).toLowerCase() + base.slice(1)
+    : path.split("/").pop().replace(/-/g, " ");
 };
 
 const usados = new Set();
@@ -96,16 +102,25 @@ for (const origem of problemas) {
   // Score 0 = nenhuma relevância semântica; sem filtro, a ordenação estável
   // escolhia serviços arbitrários (ex.: página de impressora linkando
   // formatação). Fallback: serviços generalistas, nesta ordem.
-  const FALLBACK_SERVICOS = ["/servicos/manutencao-de-computador", "/servicos/manutencao-de-notebook"];
+  const FALLBACK_SERVICOS = [
+    "/servicos/manutencao-de-computador",
+    "/servicos/manutencao-de-notebook",
+  ];
   // Afinidades curadas: onde o scoring por tokens é cego ao motivo real da
   // relação (líquido → dano de placa-mãe), a escolha é declarada aqui em vez
   // de sair arbitrária pelo empate. Só entram serviços existentes no meta.
   const PIN_SERVICOS = {
-    "/problemas/notebook-molhado": ["/servicos/conserto-placa", "/servicos/manutencao-de-notebook"],
+    "/problemas/notebook-molhado": [
+      "/servicos/conserto-placa",
+      "/servicos/manutencao-de-notebook",
+    ],
   };
   const pin = (PIN_SERVICOS[origem] ?? []).filter((p) => meta.has(p));
   const ranqueados = servicos
-    .map((path) => ({ path, s: score(tk, tokens(`${meta.get(path).title} ${meta.get(path).description}`)) }))
+    .map((path) => ({
+      path,
+      s: score(tk, tokens(`${meta.get(path).title} ${meta.get(path).description}`)),
+    }))
     .sort((a, b) => b.s - a.s);
   const servicosRel = [
     ...pin.map((path) => ({ path, s: Infinity })),
@@ -120,7 +135,13 @@ for (const origem of problemas) {
 
   const problemasRel = problemas
     .filter((p) => p !== origem)
-    .map((path) => ({ path, s: score(tk, tokens(`${meta.get(path)?.title ?? ""} ${meta.get(path)?.description ?? ""}`)) }))
+    .map((path) => ({
+      path,
+      s: score(
+        tk,
+        tokens(`${meta.get(path)?.title ?? ""} ${meta.get(path)?.description ?? ""}`),
+      ),
+    }))
     .sort((a, b) => b.s - a.s)
     .slice(0, 2);
 
@@ -128,14 +149,13 @@ for (const origem of problemas) {
   const slugBairro = bairro.split("/").pop();
   // Nome de exibição oficial (src/lib/bairrosDirectory.ts) tem prioridade;
   // o slug nunca pode vazar para a âncora visível.
-  const nomeBairro = (
+  const nomeBairro =
     NOMES_BAIRROS.get(slugBairro) ??
     (meta.get(bairro)?.title ?? slugBairro)
       .split("|")[0]
       .split(":")[0]
       .replace(/técnico de inform[áa]tica (em|no|na)\s*/i, "")
-      .trim()
-  );
+      .trim();
 
   const itens = [];
   for (const { path } of servicosRel) {
@@ -171,82 +191,81 @@ for (const origem of problemas) {
 const AFINIDADES_R17 = {
   "/problemas/notebook-nao-liga": [
     {
-      "href": "/servicos/manutencao-de-notebook",
-      "anchor": "Avaliação de alimentação e inicialização do notebook",
-      "contexto": "servico"
+      href: "/servicos/manutencao-de-notebook",
+      anchor: "Avaliação de alimentação e inicialização do notebook",
+      contexto: "servico",
     },
     {
-      "href": "/servicos/conserto-placa",
-      "anchor": "Avaliação de placa quando a falha do circuito for indicada",
-      "contexto": "servico"
+      href: "/servicos/conserto-placa",
+      anchor: "Avaliação de placa quando a falha do circuito for indicada",
+      contexto: "servico",
     },
     {
-      "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "Diferencie ausência de imagem com sinais de energia",
-      "contexto": "problema"
+      href: "/problemas/computador-nao-da-imagem",
+      anchor: "Diferencie ausência de imagem com sinais de energia",
+      contexto: "problema",
     },
     {
-      "href": "/problemas/notebook-nao-carrega",
-      "anchor": "Investigue a alimentação quando o notebook não carrega",
-      "contexto": "problema"
-    }
+      href: "/problemas/notebook-nao-carrega",
+      anchor: "Investigue a alimentação quando o notebook não carrega",
+      contexto: "problema",
+    },
   ],
   "/problemas/computador-lento": [
     {
-      "href": "/servicos/manutencao-de-computador",
-      "anchor": "Avaliação do gargalo de desempenho do computador",
-      "contexto": "servico"
+      href: "/servicos/manutencao-de-computador",
+      anchor: "Avaliação do gargalo de desempenho do computador",
+      contexto: "servico",
     },
     {
-      "href": "/servicos/upgrade-ssd-ram",
-      "anchor": "Upgrade de memória ou armazenamento quando o gargalo for confirmado",
-      "contexto": "servico"
+      href: "/servicos/upgrade-ssd-ram",
+      anchor:
+        "Upgrade de memória ou armazenamento quando o gargalo for confirmado",
+      contexto: "servico",
     },
     {
-      "href": "/problemas/hd-fazendo-barulho",
-      "anchor": "Interrompa a investigação de lentidão se o HD apresentar ruído mecânico",
-      "contexto": "problema"
+      href: "/problemas/hd-fazendo-barulho",
+      anchor:
+        "Interrompa a investigação de lentidão se o HD apresentar ruído mecânico",
+      contexto: "problema",
     },
     {
-      "href": "/problemas/computador-esquentando",
-      "anchor": "Investigue temperatura quando a lentidão aparece sob carga",
-      "contexto": "problema"
-    }
+      href: "/problemas/computador-esquentando",
+      anchor: "Investigue temperatura quando a lentidão aparece sob carga",
+      contexto: "problema",
+    },
   ],
   "/problemas/wifi-instavel": [
     {
-      "href": "/servicos/redes-e-wifi",
-      "anchor": "Diagnóstico de cobertura e estabilidade da rede sem fio",
-      "contexto": "servico"
+      href: "/servicos/redes-e-wifi",
+      anchor: "Diagnóstico de cobertura e estabilidade da rede sem fio",
+      contexto: "servico",
     },
     {
-      "href": "/servicos/suporte-home-office",
-      "anchor": "Suporte quando a conexão compromete o trabalho remoto",
-      "contexto": "servico"
+      href: "/servicos/suporte-home-office",
+      anchor: "Suporte quando a conexão compromete o trabalho remoto",
+      contexto: "servico",
     },
     {
-      "href": "/problemas/impressora-nao-imprime",
-      "anchor": "Investigue impressão quando a impressora também perde comunicação",
-      "contexto": "problema"
-    }
+      href: "/problemas/impressora-nao-imprime",
+      anchor:
+        "Investigue impressão quando a impressora também perde comunicação",
+      contexto: "problema",
+    },
   ],
   "/problemas/impressora-nao-imprime": [
     {
-      "href": "/conserto-impressora-curitiba",
-      "anchor": "Atendimento de impressora em Curitiba quando a avaliação for necessária",
-      "contexto": "servico"
+      href: "/conserto-impressora-curitiba",
+      anchor:
+        "Atendimento de impressora em Curitiba quando a avaliação for necessária",
+      contexto: "servico",
     },
     {
-      "href": "/servicos/redes-e-wifi",
-      "anchor": "Avaliação de rede se a comunicação entre aparelhos falhar",
-      "contexto": "servico"
+      href: "/problemas/wifi-instavel",
+      anchor: "Compare a perda de conexão em outros dispositivos da rede",
+      contexto: "problema",
     },
-    {
-      "href": "/problemas/wifi-instavel",
-      "anchor": "Compare a perda de conexão em outros dispositivos da rede",
-      "contexto": "problema"
-    }
-  ]
+  ],
 };
 for (const [origem, links] of Object.entries(AFINIDADES_R17)) {
   if (!problemas.includes(origem)) throw new Error("Origem não curada: " + origem);
@@ -276,11 +295,17 @@ export const interlinksDe = (path: string): InterlinkContextual[] =>
 
 const atual = existsSync(DEST) ? readFileSync(DEST, "utf8") : "";
 const totalAncoras = Object.values(blocos).flat().length;
-const distintas = new Set(Object.values(blocos).flat().map((i) => i.anchor.toLowerCase())).size;
+const distintas = new Set(
+  Object.values(blocos)
+    .flat()
+    .map((i) => i.anchor.toLowerCase()),
+).size;
 
 if (CHECK) {
   if (atual !== conteudo) {
-    console.error("✖ interlinksGerados.ts desatualizado — rode `npm run generate:interlinks`.");
+    console.error(
+      "✖ interlinksGerados.ts desatualizado — rode `npm run generate:interlinks`.",
+    );
     process.exit(1);
   }
   if (totalAncoras !== distintas) {

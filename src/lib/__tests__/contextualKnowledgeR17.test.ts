@@ -62,7 +62,6 @@ describe("R17 contextual knowledge pilot", () => {
       ],
       "/problemas/impressora-nao-imprime": [
         "/conserto-impressora-curitiba",
-        "/servicos/redes-e-wifi",
         "/problemas/wifi-instavel"
       ]
     };

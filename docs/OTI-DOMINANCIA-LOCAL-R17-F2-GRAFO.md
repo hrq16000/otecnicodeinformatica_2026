@@ -10,3 +10,10 @@ Mandatos #409/#728/#518. Base main e3ffa30f; candidata #740. #739 focal 12/12 ru
 - F3: consumir enriquecimentoDe(path).blocos, id estável, fecho.to, fecho.relacao.tipo/condicao; condição é hipótese contextual. Origem da página não confirma equipamento/condição do visitante. Sem banco ou motor paralelo.
 - 5 testes específicos aprovados no HEAD anterior (job 148944766774); a versão expandida ainda exige CI, prova SSR sem JS nos blocos e composição com #739. Auditoria global de órfãs, links quebrados, visibilidade, indexação e pares ainda depende dos gates. O teste de geração determinística precisa confirmar o artefato após reconciliação de metadata #739.
 - Nenhuma mudança em #721/#729, Home, Hero, LPs, política de indexação, infraestrutura ou publicação. Não integrar sem gates, F1 coordena.
+
+## R18-F2 — correção focal
+
+- Gate de vertical incompatível preservado integralmente: retirado /problemas/impressora-nao-imprime → /servicos/redes-e-wifi do bloco comercial. Mantidos diagnóstico coletivo em /problemas/wifi-instavel e roteiro Wi-Fi no FechoContextual. Serviço de impressora permanece como único comercial explícito.
+- Snapshots: removidos 4 vínculos locais arbitrários (Batel, Xaxim, CIC, Água Verde), exclusivamente nos quatro owners; demais 11 linhas idênticas. Serviços: removidas 8 linhas anteriores nas quatro famílias, adicionadas 7 linhas curadas. Demais 22 linhas idênticas. Não alterado o teste de incompatibilidade nem sua expressão regular.
+- Gerador: 75 → 68 links no total; 29 serviços, 28 problemas, 11 bairros. 11 fechos qualificados mantidos. Main observada 9f44b4be; #739 seis workflows verdes, prova focal 12/12 anterior. Ainda exige CI no novo SHA e composição sem JS.
+- Formatação ajustada à configuração padrão do Prettier e .editorconfig (2 espaços, LF); validação exata pelo Quality CI ainda pendente.
