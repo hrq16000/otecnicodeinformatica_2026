@@ -121,7 +121,12 @@ test.describe("R14-F2 — complementary cold SSR evidence (no runtime changes)",
           const context = await browser.newContext({ javaScriptEnabled: true, viewport: { width, height: 900 }, reducedMotion: "reduce" });
           try {
             const hydrated = await context.newPage();
-            await hydrated.goto(page.url(), { waitUntil: "load" });
+            const target = new URL(page.url());
+            target.searchParams.set("utm_source", "qa");
+            target.searchParams.set("utm_medium", "qa");
+            await context.route("**/*", route => new URL(route.request().url()).origin === target.origin
+              ? route.continue() : route.abort());
+            await hydrated.goto(target.href, { waitUntil: "load" });
             await expect(hydrated.locator("main h1")).toBeVisible();
             await expect.poll(async () => identities(await schemas(hydrated))).toEqual(identities(list));
           } finally {
