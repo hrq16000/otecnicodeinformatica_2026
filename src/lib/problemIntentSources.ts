@@ -11,8 +11,11 @@ import { CLUSTER_PROBLEMAS } from "./clusterProblemas";
 import { CURATED_PATHS } from "../../scripts/lib/curated-urls.mjs";
 import type { EntradaProblema } from "./problemIntentPolicy";
 
+import { DEDICATED_PROBLEM_OWNERS } from "../../config/dedicated-problem-metadata.mjs";
+export { DEDICATED_PROBLEM_OWNERS } from "../../config/dedicated-problem-metadata.mjs";
+
 export type EntradaInventario = EntradaProblema & {
-  origem: "problemaPagesData" | "clusterProblemas";
+  origem: "problemaPagesData" | "clusterProblemas" | "dedicatedOwner";
   /** Texto curto usado para medir sobreposição semântica entre páginas. */
   texto: string;
 };
@@ -46,6 +49,15 @@ export function problemaPagesData(): EntradaInventario[] {
       indexavel: indexaveis.has(p.path),
       texto: `${p.slug} ${p.titulo} ${p.metaDescription}`,
     })),
+    ...DEDICATED_PROBLEM_OWNERS.map((p) => ({
+      url: `/problemas/${p.slug}`,
+      origem: "dedicatedOwner" as const,
+      titulo: p.title,
+      h1: p.h1,
+      metaDescription: p.description,
+      indexavel: indexaveis.has(`/problemas/${p.slug}`),
+      texto: `${p.slug} ${p.h1} ${p.description}`,
+    })),
   ];
 
   const vistos = new Map<string, EntradaInventario>();
@@ -61,5 +73,9 @@ export function urlsDuplicadasEntreFontes(): string[] {
     contagem.set(u, (contagem.get(u) ?? 0) + 1);
   }
   for (const p of CLUSTER_PROBLEMAS) contagem.set(p.path, (contagem.get(p.path) ?? 0) + 1);
+  for (const p of DEDICATED_PROBLEM_OWNERS) {
+    const u = `/problemas/${p.slug}`;
+    contagem.set(u, (contagem.get(u) ?? 0) + 1);
+  }
   return [...contagem].filter(([, n]) => n > 1).map(([u]) => u);
 }

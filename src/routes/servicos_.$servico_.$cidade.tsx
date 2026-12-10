@@ -1,8 +1,18 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { legacyRouteElements } from "@/legacyRouteElements";
+import Page from "@/pages/servico-bairro/ServicoBairroGerado";
+import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 import NotFound from "@/pages/NotFound";
 
-const RouteComponent = legacyRouteElements["/servicos/:servico/:cidade"];
+// Own the primary content boundary in the route chunk, not the legacy lazy registry.
+// Keep the existing loader and notFound contract for both city and neighborhood slugs.
+function RouteComponent() {
+  return (
+    <>
+      <Page />
+      <JsonLdSsrSink />
+    </>
+  );
+}
 
 export const Route = createFileRoute("/servicos_/$servico_/$cidade")({
   component: RouteComponent,

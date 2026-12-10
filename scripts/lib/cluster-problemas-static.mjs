@@ -36,14 +36,14 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
           "Nem todo problema precisa de pressa, mas alguns sinais mudam a prioridade: ruído metálico ou clique repetido vindo do disco, cheiro de queimado, desligamento súbito por aquecimento e tela azul que se repete a cada poucos minutos. Nesses casos, continuar usando o equipamento aumenta o risco de perder dados de forma definitiva — a orientação é desligar e tratar a cópia dos arquivos como primeira etapa.",
           `Lentidão progressiva, travamento em um programa específico, Wi-Fi oscilante e atualização que não conclui raramente são emergência. Podem ser compatíveis com suporte remoto ou visita presencial, conforme avaliação. ${commercialConfig.remoteSupport.billingRule} ${commercialConfig.presentialVisit.billingRule}`,
         ],
-      }
+      },
     ],
   },
   {
     path: "/problemas/wifi-instavel",
     title: "Wi-Fi caindo ou lento: causas e o que checar",
     description:
-      "Wi-Fi que cai, fica lento em alguns cômodos ou desconecta sozinho quase nunca é problema do plano. Veja as causas reais, o que testar antes e quando chamar técnico.",
+      "Internet lenta ou com queda toda hora? Veja como separar sinal fraco do Wi-Fi, roteador e operadora com testes simples, antes de trocar plano ou aparelho.",
     h1: "Wi-Fi caindo ou lento em parte da casa ou do escritório",
     subtitulo:
       "Cobertura, equipamento e provedor falham de formas diferentes — e cada uma pede uma solução diferente.",
@@ -51,21 +51,21 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
       {
         titulo: "Onde o sinal realmente se perde",
         paragrafos: [
-          "Na maior parte dos atendimentos de Wi-Fi instável, o plano contratado está entregando o que promete: o sinal é que não chega. A investigação separa a internet que entra no imóvel, o equipamento que distribui o sinal e o caminho físico até o aparelho que reclama.",
-          "Queda em cômodos específicos indica atenuação por parede, laje ou estrutura metálica. Desconexão em horários parecidos aponta interferência ou reinício automático do equipamento da operadora. Conectar “sem internet” coloca a suspeita entre roteador e provedor. E quando o celular vai bem e o computador não, o problema é do dispositivo — driver, adaptador antigo ou faixa 2.4 GHz saturada.",
+          "A investigação separa o dispositivo, a distribuição sem fio, o roteador, a rede cabeada e a infraestrutura externa. A lentidão ou queda isolada não confirma a origem.",
+          "Quedas em cômodos específicos sugerem obstáculos ou cobertura; horários recorrentes sugerem interferência, congestionamento ou instabilidade externa. Compare aparelhos, banda, driver, roteador e cabeamento antes de atribuir a falha.",
         ],
       },
       {
         titulo: "Testes que você pode fazer antes de chamar",
         paragrafos: [
-          "Meça a velocidade ao lado do roteador e depois no cômodo problemático: a diferença já separa cobertura de provedor. Ligue um notebook por cabo — se por cabo a navegação fica boa, a internet está chegando e o gargalo é a distribuição sem fio. Anote o horário das quedas por alguns dias e lembre se a rede piorou após alguma mudança recente.",
+          "Compare o mesmo aparelho perto do roteador e no cômodo afetado, em condições semelhantes. A diferença orienta a hipótese de cobertura, mas não identifica sozinha a causa: compare outro dispositivo, a rede local, o cabeamento, o roteador e, quando possível, o link externo. Anote horários e mudanças recentes.",
           "O que evitar: resetar o roteador da operadora sem as credenciais, empilhar repetidores em sequência (cada salto divide a banda) e trocar de plano antes do diagnóstico — se o gargalo é cobertura, mais megas continuam não chegando ao cômodo.",
         ],
       },
       {
         titulo: "Como o atendimento resolve",
         paragrafos: [
-          "Ajuste de canal, separação das faixas 2.4/5 GHz, DNS e configuração de repetidor são feitos em suporte remoto quando ainda existe conexão utilizável. Medição de sinal cômodo a cômodo, teste de cabeamento e definição de onde vale instalar ponto adicional exigem atendimento no endereço.",
+          "Ajustes lógicos podem começar remotamente com conexão utilizável e acesso autorizado. Medição de cobertura, cabeamento e interferência física pode exigir visita. Confirme a causa e o escopo antes do orçamento; valide comparando os mesmos pontos e dispositivos.",
           "Escritório com muitos dispositivos, impressora em rede e sistema em nuvem entra em projeto de rede empresarial: segmentação, cabeamento e equipamento adequado no lugar de repetidor doméstico.",
         ],
       },
@@ -169,7 +169,8 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
   },
   {
     path: "/problemas/notebook-nao-carrega",
-    title: "Notebook não carrega: causas e o que testar | O Técnico de Informática",
+    title:
+      "Notebook não carrega: causas e o que testar | O Técnico de Informática",
     description:
       "Notebook ligado na tomada que não carrega pode ser fonte, conector, bateria ou placa. Veja como identificar cada caso, o que testar sozinho e o que evita gasto errado.",
     h1: "Notebook conectado na tomada e a bateria não carrega",
@@ -338,17 +339,68 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
     article: {
       datePublished: "2026-08-13",
       dateModified: "2026-08-31",
-      keywords: ["Windows não inicia", "erro 0xc0000428", "STATUS_INVALID_IMAGE_HASH", "assinatura digital do Windows", "Windows Recovery Environment", "Startup Repair", "BitLocker", "Secure Boot", "BCD"],
+      keywords: [
+        "Windows não inicia",
+        "erro 0xc0000428",
+        "STATUS_INVALID_IMAGE_HASH",
+        "assinatura digital do Windows",
+        "Windows Recovery Environment",
+        "Startup Repair",
+        "BitLocker",
+        "Secure Boot",
+        "BCD",
+      ],
       about: [
-        { "@type": "SoftwareApplication", name: "Microsoft Windows", applicationCategory: "OperatingSystem", operatingSystem: "Windows", sameAs: "https://www.microsoft.com/windows" },
-        { "@type": "DefinedTerm", name: "STATUS_INVALID_IMAGE_HASH", termCode: "0xC0000428", description: "Status do Windows para uma imagem cujo hash não foi encontrado nos catálogos do sistema.", inDefinedTermSet: "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55" },
+        {
+          "@type": "SoftwareApplication",
+          name: "Microsoft Windows",
+          applicationCategory: "OperatingSystem",
+          operatingSystem: "Windows",
+          sameAs: "https://www.microsoft.com/windows",
+        },
+        {
+          "@type": "DefinedTerm",
+          name: "STATUS_INVALID_IMAGE_HASH",
+          termCode: "0xC0000428",
+          description:
+            "Status do Windows para uma imagem cujo hash não foi encontrado nos catálogos do sistema.",
+          inDefinedTermSet:
+            "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55",
+        },
       ],
       mentions: [
-        { "@type": "SoftwareApplication", name: "Windows Recovery Environment", applicationCategory: "SystemApplication", operatingSystem: "Windows", sameAs: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment" },
-        { "@type": "Thing", name: "Startup Repair", sameAs: "https://support.microsoft.com/en-us/windows/experience/startup-boot/startup-repair" },
-        { "@type": "Thing", name: "BitLocker", sameAs: "https://support.microsoft.com/en-us/windows/security/encryption/bitlocker-overview" },
-        { "@type": "Thing", name: "Secure Boot", sameAs: "https://support.microsoft.com/en-us/windows/security/devicesecurity/windows-11-and-secure-boot" },
-        { "@type": "Thing", name: "Boot Configuration Data", sameAs: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di" },
+        {
+          "@type": "SoftwareApplication",
+          name: "Windows Recovery Environment",
+          applicationCategory: "SystemApplication",
+          operatingSystem: "Windows",
+          sameAs:
+            "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment",
+        },
+        {
+          "@type": "Thing",
+          name: "Startup Repair",
+          sameAs:
+            "https://support.microsoft.com/en-us/windows/experience/startup-boot/startup-repair",
+        },
+        {
+          "@type": "Thing",
+          name: "BitLocker",
+          sameAs:
+            "https://support.microsoft.com/en-us/windows/security/encryption/bitlocker-overview",
+        },
+        {
+          "@type": "Thing",
+          name: "Secure Boot",
+          sameAs:
+            "https://support.microsoft.com/en-us/windows/security/devicesecurity/windows-11-and-secure-boot",
+        },
+        {
+          "@type": "Thing",
+          name: "Boot Configuration Data",
+          sameAs:
+            "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di",
+        },
       ],
       citation: [
         "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55",
@@ -368,8 +420,10 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
         alt: "Tela de Recuperação do Windows informando falha de assinatura digital e código 0xc0000428",
         width: 1152,
         height: 1536,
-        caption: "Exemplo real do erro 0xc0000428: o Windows bloqueou uma imagem cuja assinatura ou hash não pôde ser validado.",
-        creditText: "Registro técnico fornecido para análise; metadados removidos antes da publicação.",
+        caption:
+          "Exemplo real do erro 0xc0000428: o Windows bloqueou uma imagem cuja assinatura ou hash não pôde ser validado.",
+        creditText:
+          "Registro técnico fornecido para análise; metadados removidos antes da publicação.",
       },
     },
     blocos: [
@@ -456,27 +510,27 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
       "Documento fica na fila, a impressora aparece offline ou sai página em branco?",
     h1: "Impressora não imprime mesmo aparecendo conectada",
     subtitulo:
-      "Na maior parte dos casos o equipamento está bom: o que falha é o caminho entre o computador e ele.",
+      "Impressora que não imprime pode ter falha no mecanismo, nos consumíveis, na fila, no driver, na porta ou na comunicação. Um autoteste pelo painel, quando disponível, ajuda a separar essas hipóteses, mas não comprova todo o funcionamento nem descarta falhas intermitentes.",
     blocos: [
       {
-        titulo: "O padrão da falha já indica a origem",
+        titulo: "O padrão da falha orienta as hipóteses",
         paragrafos: [
-          "Documento que entra na fila e não sai aponta para serviço de impressão travado ou trabalho corrompido preso na frente dos demais. Impressora que aparece offline mesmo ligada é, quase sempre, endereço de rede: depois de uma queda de energia o roteador entrega outro IP e o computador continua procurando no endereço antigo.",
-          "Página em branco ou borrada muda o diagnóstico para o lado físico — bico entupido, toner mal assentado ou cilindro no fim. E quando um computador imprime e outro não, o equipamento está saudável: a investigação se concentra em driver, permissão de compartilhamento, firewall e em qual rede cada máquina está.",
+          "Documento preso na fila sugere investigar o serviço de impressão, porta e comunicação. Pode ocorrer por mudança de endereço, porta incorreta, fila em modo offline, perda de conexão, suspensão ou falha de comunicação. Compare o endereço e a conectividade antes de alterar a configuração.",
+          "Verifique o consumível, o mecanismo e as configurações de impressão; uma página interna em branco ou borrada reforça hipóteses físicas, sem identificar automaticamente a peça. Quando um aparelho imprime, aquela combinação funcionou naquele momento. Investigue driver, fila, porta, permissões, firewall e rede da estação afetada, sem descartar falha intermitente da impressora.",
         ],
       },
       {
         titulo: "Testes que você pode fazer antes de chamar",
         paragrafos: [
-          "Imprima a página de teste pelo painel da própria impressora: se ela sair, o problema não é o equipamento. Cancele tudo o que está na fila e envie um único arquivo simples. Confira no painel qual rede a impressora está usando, inclusive quando existem duas redes Wi-Fi no imóvel, e desligue o equipamento da tomada por um minuto para reiniciar o firmware interno.",
+          "Imprima a página de teste pelo painel da própria impressora, se o modelo permitir. Se ela sair, o mecanismo funcionou naquele teste; ainda podem existir falhas intermitentes, de conexão, driver, fila ou porta. Compare com uma impressão da estação afetada. Confira a rede e envie um arquivo simples após revisar a fila. Após encerrar trabalhos e desligar conforme o manual, reiniciar a impressora pode eliminar travamentos temporários de comunicação; se o sintoma voltar, investigue a causa.",
           "O que evitar: instalar vários drivers da mesma impressora tentando adivinhar qual funciona, lavar cabeça de impressão em água corrente, puxar papel preso no sentido contrário ao de saída e desinstalar a impressora com trabalho travado na fila — o resíduo continua lá e o novo cadastro nasce com erro.",
         ],
       },
       {
         titulo: "Como o atendimento resolve",
         paragrafos: [
-          "Limpeza de fila, reinstalação correta do driver, correção de porta, compartilhamento e ajuste de firewall são resolvidos por suporte remoto na maioria dos casos domésticos e de escritório pequeno. Quando a impressora é de rede, o atendimento no endereço trata cabeamento, reserva de endereço fixo no roteador e as várias estações que imprimem no mesmo equipamento.",
-          "Se o teste interno da própria impressora também falha — página em branco, ruído de engrenagem, papel amassando sempre no mesmo ponto — a avaliação é feita em bancada, com o equipamento aberto e o custo informado antes. Em modelos de entrada, comparamos abertamente o preço da peça com o de um aparelho novo em vez de empurrar reparo que não compensa.",
+          "A avaliação de fila, driver, porta e compartilhamento pode começar remotamente quando houver conexão utilizável, acesso autorizado e ausência de sinal de risco físico. A visita pode ser necessária para testar cabeamento, conectividade e várias estações. Uma impressora com endereço dinâmico pode mudar de IP. Reserva DHCP ou endereço configurado de forma compatível pode ajudar se a mudança for a causa confirmada; antes, verifique fila, porta, conexão e possíveis conflitos de endereço.",
+          "Falha no teste interno, ruído de engrenagem ou atolamento recorrente pode exigir bancada. O diagnóstico antecede a abertura e o orçamento de reparo; compare peça, consumível e condição do equipamento com o custo de substituição. Valide com tarefa real e registre pendências.",
         ],
       },
     ],
@@ -515,106 +569,450 @@ export const CLUSTER_PROBLEMAS_ROUTES = [
   },
 ];
 
-
 /** FAQ espelhada (mesma copy do TS) — paridade FAQPage estático × conteúdo visível. */
 const FAQ_POR_ROTA = {
   "/problemas/wifi-instavel": [
-    { pergunta: "Trocar o roteador resolve Wi-Fi que cai?", resposta: "Resolve quando o equipamento é o gargalo — modelo antigo, sem 5 GHz ou com defeito. Não resolve quando o problema é posicionamento, cabo ou interferência. Por isso o diagnóstico vem antes da indicação de compra." },
-    { pergunta: "Mesh é melhor que repetidor?", resposta: "Em geral sim, porque os pontos trabalham como uma rede só e o aparelho troca de ponto sem cair. Mas mesh também depende de bom posicionamento e, quando possível, de ligação por cabo entre os pontos." },
-    { pergunta: "Preciso trocar meu plano de internet?", resposta: "Só se o teste com cabo mostrar que a velocidade contratada não está chegando. Se por cabo o resultado é bom, o plano não é o problema." },
-    { pergunta: "Dá para resolver sem visita?", resposta: "Parte dos casos sim — configuração e ajuste de canal são feitos remotamente. Cobertura, cabeamento e interferência física exigem medição no local." },
-    { pergunta: "Vocês vendem o equipamento?", resposta: "Indicamos o que atende ao caso e você decide onde comprar. Se preferir, a instalação e a configuração ficam por nossa conta depois que o equipamento chegar." },
+    {
+      pergunta: "Trocar o roteador resolve Wi-Fi que cai?",
+      resposta:
+        "Pode resolver quando o equipamento é o gargalo, por limitação, falha ou incompatibilidade. Se a causa for posicionamento, cabeamento, interferência ou configuração, a troca isolada pode não corrigir o problema. Por isso o diagnóstico vem antes da indicação de compra.",
+    },
+    {
+      pergunta: "Mesh é melhor que repetidor?",
+      resposta:
+        "Mesh pode oferecer gerenciamento e roaming mais integrados que um repetidor simples, mas não é automaticamente melhor em todo ambiente. Posicionamento, qualidade do backhaul, compatibilidade dos dispositivos e possibilidade de cabeamento determinam o resultado.",
+    },
+    {
+      pergunta: "Preciso trocar meu plano de internet?",
+      resposta:
+        "A comparação por cabo ajuda a separar o link da distribuição sem fio. Se o desempenho cabeado também fica abaixo do esperado, provedor, modem/roteador e cabeamento entram na investigação. Se por cabo está consistente e o Wi-Fi piora à distância, cobertura e interferência ganham prioridade.",
+    },
+    {
+      pergunta: "Dá para resolver sem visita?",
+      resposta:
+        "Parte dos casos pode ser tratada remotamente, especialmente configuração e testes lógicos. Cobertura, cabeamento e interferência física normalmente exigem medição no local para uma conclusão confiável.",
+    },
+    {
+      pergunta: "Vocês vendem o equipamento?",
+      resposta:
+        "Indicamos o que atende ao caso e você decide onde comprar. Se preferir, a instalação e a configuração ficam por nossa conta depois que o equipamento chegar.",
+    },
+    {
+      pergunta: "O que faz o Wi-Fi cair sozinho várias vezes por dia?",
+      resposta:
+        "Quedas de Wi-Fi podem vir da cobertura, interferência, adaptador, roteador ou conexão do provedor. Compare dois aparelhos no mesmo ponto e, se possível, um teste por cabo. Se todos falham também por cabo, investigue o link externo e o equipamento de rede antes de trocar roteador ou plano.",
+    },
+    {
+      pergunta: "Como saber se o problema é o roteador ou o computador?",
+      resposta:
+        "Teste com um segundo dispositivo no mesmo lugar e no mesmo horário. Se só um computador cai, investigue o adaptador e o driver dele; se todos caem juntos, o foco é roteador, cabeamento ou o link da operadora.",
+    },
+    {
+      pergunta: "Por que o Wi-Fi fica lento só em alguns cômodos?",
+      resposta:
+        "O sinal perde intensidade ao atravessar concreto, espelho e caixa d'água. A faixa de 5 GHz é mais rápida e sofre mais com obstáculos, então o mesmo roteador entrega experiências diferentes conforme o cômodo.",
+    },
+    {
+      pergunta: "Onde resolver rede Wi-Fi instável em casa ou no escritório?",
+      resposta:
+        "O ajuste começa por medição de sinal por ambiente e revisão de canal, antes de comprar repetidor. Fazemos esse levantamento presencial na área que atendemos; fora dela, as verificações acima já eliminam boa parte das causas.",
+    },
   ],
   "/problemas/tela-azul": [
-    { pergunta: "Tela azul significa que o computador vai parar de funcionar?", resposta: "Não necessariamente. Muitos casos são driver ou atualização e se resolvem sem troca de peça. O que define é o diagnóstico: memória, disco, temperatura e alimentação são verificados antes de qualquer conclusão." },
-    { pergunta: "Formatar resolve tela azul?", resposta: "Só quando a origem é o sistema. Se a causa for memória, disco ou fonte, a tela azul volta depois da formatação — e os dados já terão sido perdidos." },
-    { pergunta: "Perco meus arquivos no reparo?", resposta: "O procedimento padrão preserva os dados. Quando o disco apresenta falha física, a cópia é feita primeiro e o risco real é informado antes de qualquer intervenção — sem promessa de recuperação total." },
-    { pergunta: "O código do erro é mesmo importante?", resposta: "É o melhor atalho que existe. Códigos ligados a memória, disco e driver direcionam o teste inicial e reduzem o tempo de bancada." },
-    { pergunta: "Dá para fazer o diagnóstico remotamente?", resposta: "Quando o Windows inicia, sim: log, driver e integridade são verificados remotamente. Teste de memória e de fonte exige o equipamento em bancada." },
+    {
+      pergunta: "Tela azul significa que o computador vai parar de funcionar?",
+      resposta:
+        "Não necessariamente. Muitos casos são driver ou atualização e se resolvem sem troca de peça. O que define é o diagnóstico: memória, disco, temperatura e alimentação são verificados antes de qualquer conclusão.",
+    },
+    {
+      pergunta: "Formatar resolve tela azul?",
+      resposta:
+        "Só quando a origem é o sistema. Se a causa for memória, disco ou fonte, a tela azul volta depois da formatação — e os dados já terão sido perdidos.",
+    },
+    {
+      pergunta: "Perco meus arquivos no reparo?",
+      resposta:
+        "O procedimento padrão preserva os dados. Quando o disco apresenta falha física, a cópia é feita primeiro e o risco real é informado antes de qualquer intervenção — sem promessa de recuperação total.",
+    },
+    {
+      pergunta: "O código do erro é mesmo importante?",
+      resposta:
+        "É o melhor atalho que existe. Códigos ligados a memória, disco e driver direcionam o teste inicial e reduzem o tempo de bancada.",
+    },
+    {
+      pergunta: "Dá para fazer o diagnóstico remotamente?",
+      resposta:
+        "Quando o Windows inicia, sim: log, driver e integridade são verificados remotamente. Teste de memória e de fonte exige o equipamento em bancada.",
+    },
   ],
   "/problemas/arquivos-apagados": [
-    { pergunta: "Vocês garantem que os arquivos voltam?", resposta: "Não. Nenhuma avaliação séria garante recuperação antes de examinar o dispositivo. O que informamos é o cenário encontrado, a chance estimada e o custo — para você decidir com clareza." },
-    { pergunta: "Quanto custa recuperar dados?", resposta: "Depende do tipo de falha. Casos lógicos têm custo previsível; casos físicos dependem de peça, tempo e encaminhamento. O valor é apresentado depois da avaliação e antes de qualquer execução." },
-    { pergunta: "Programas de recuperação que baixo na internet funcionam?", resposta: "Às vezes, em exclusão simples. O risco é instalar o programa no mesmo disco e sobrescrever justamente os arquivos que você quer. Se os dados forem importantes, não é o primeiro passo indicado." },
-    { pergunta: "Quanto tempo leva?", resposta: "Varredura lógica costuma levar de horas a alguns dias, conforme o tamanho do disco. Casos físicos dependem de avaliação e de peça compatível." },
-    { pergunta: "Depois de recuperar, como evitar de novo?", resposta: "Backup em duas frentes: uma cópia local e uma em nuvem, com verificação periódica. Configuramos a rotina junto com a entrega, se você quiser." },
+    {
+      pergunta: "Vocês garantem que os arquivos voltam?",
+      resposta:
+        "Não. Nenhuma avaliação séria garante recuperação antes de examinar o dispositivo. O que informamos é o cenário encontrado, a chance estimada e o custo — para você decidir com clareza.",
+    },
+    {
+      pergunta: "Quanto custa recuperar dados?",
+      resposta:
+        "Depende do tipo de falha. Casos lógicos têm custo previsível; casos físicos dependem de peça, tempo e encaminhamento. O valor é apresentado depois da avaliação e antes de qualquer execução.",
+    },
+    {
+      pergunta: "Programas de recuperação que baixo na internet funcionam?",
+      resposta:
+        "Às vezes, em exclusão simples. O risco é instalar o programa no mesmo disco e sobrescrever justamente os arquivos que você quer. Se os dados forem importantes, não é o primeiro passo indicado.",
+    },
+    {
+      pergunta: "Quanto tempo leva?",
+      resposta:
+        "Varredura lógica costuma levar de horas a alguns dias, conforme o tamanho do disco. Casos físicos dependem de avaliação e de peça compatível.",
+    },
+    {
+      pergunta: "Depois de recuperar, como evitar de novo?",
+      resposta:
+        "Backup em duas frentes: uma cópia local e uma em nuvem, com verificação periódica. Configuramos a rotina junto com a entrega, se você quiser.",
+    },
   ],
   "/problemas/computador-desliga-sozinho": [
-    { pergunta: "Computador que desliga sozinho é vírus?", resposta: "Quase nunca. Vírus costuma deixar o sistema lento, exibir anúncios ou travar programas — não cortar a energia da máquina. Desligamento seco é sinal físico: temperatura, fonte ou alimentação." },
-    { pergunta: "Só limpar por dentro resolve?", resposta: "Resolve quando a causa é térmica e o dissipador está entupido. Se a fonte estiver degradada ou a memória instável, a limpeza melhora por alguns dias e o problema volta." },
-    { pergunta: "Posso continuar usando até resolver?", resposta: "Se o desligamento é térmico e esporádico, o risco é moderado. Se acontece durante gravação de arquivos, o risco de corromper dados é real — faça cópia dos arquivos importantes antes de qualquer coisa." },
-    { pergunta: "Como vocês descobrem se é a fonte?", resposta: "Medindo tensão sob carga real e, quando possível, substituindo por uma fonte de teste compatível. Fonte que liga não significa fonte saudável: o defeito aparece quando o consumo sobe." },
-    { pergunta: "Notebook também desliga sozinho por temperatura?", resposta: "Sim, e com mais frequência que desktop, porque o espaço interno é menor. Em notebook a limpeza envolve desmontagem parcial e troca de pasta térmica — procedimento de bancada." },
+    {
+      pergunta: "Computador que desliga sozinho é vírus?",
+      resposta:
+        "Malware pode causar travamentos ou reinícios, mas um corte seco de energia deve levar primeiro à investigação de temperatura e alimentação. A distinção entre desligar completamente e reiniciar ajuda a decidir se software entra como hipótese relevante.",
+    },
+    {
+      pergunta: "Só limpar por dentro resolve?",
+      resposta:
+        "Pode resolver quando a obstrução da refrigeração é a causa confirmada. Se a falha estiver na fonte, memória ou placa, a limpeza não corrige o defeito. Confirme o comportamento após a intervenção.",
+    },
+    {
+      pergunta: "Posso continuar usando até resolver?",
+      resposta:
+        "Desligamentos inesperados podem interromper gravações e corromper arquivos. Com cheiro de queimado, estalo, aquecimento anormal, líquido ou dificuldade para religar, interrompa o uso e não energize para fazer backup. Sem esses sinais, preserve os dados somente se houver condição segura de uso; evite carga elevada e ciclos de teste repetidos até a avaliação.",
+    },
+    {
+      pergunta: "Como vocês descobrem se é a fonte?",
+      resposta:
+        "Medindo tensão sob carga real e, quando possível, substituindo por uma fonte de teste compatível. Fonte que 'liga' não significa fonte saudável: o defeito aparece justamente quando o consumo sobe.",
+    },
+    {
+      pergunta: "Notebook também desliga sozinho por temperatura?",
+      resposta:
+        "Pode acontecer. O espaço interno menor torna refrigeração e acúmulo de poeira relevantes, mas temperatura não deve ser assumida como causa sem observar o comportamento e medir o equipamento. Em notebook, limpeza interna e revisão térmica exigem desmontagem adequada.",
+    },
+    {
+      pergunta: "Meu PC desliga sozinho e não é temperatura. O que verificar?",
+      resposta:
+        "Comece separando corte seco de reinício. Se a temperatura está normal, verifique tomada e cabo, teste sem régua ou extensão, observe se a falha aparece sob carga e consulte o histórico de eventos do sistema. Fonte instável, memória, placa-mãe e drivers entram na investigação; trocar componentes por tentativa tende a encarecer o diagnóstico.",
+    },
+    {
+      pergunta: "O que faz um computador desligar sozinho sem aviso?",
+      resposta:
+        "Um corte de energia sem aviso pode indicar superaquecimento, fonte instável, alimentação externa ou falha de hardware. Se o computador reinicia em vez de permanecer desligado, erros do sistema e drivers também entram no diagnóstico. O sintoma sozinho não confirma a peça defeituosa.",
+    },
+    {
+      pergunta: "Por que meu computador desliga sozinho quando abro jogos?",
+      resposta:
+        "Jogos exigem picos simultâneos de processador e placa de vídeo. Uma fonte no limite ou com capacitores gastos não sustenta esse pico e corta a energia; dissipação insuficiente produz o mesmo efeito por temperatura.",
+    },
+    {
+      pergunta: "Como testar se o problema é a fonte de alimentação?",
+      resposta:
+        "Sem instrumentos, o teste possível é de exclusão: use o equipamento em outra tomada e circuito, remova periféricos, e observe se o desligamento acompanha a carga. Medição real de tensão sob carga é feita em bancada — improvisar com jumper na fonte não prova estabilidade.",
+    },
+    {
+      pergunta: "Onde consertar um PC que desliga sozinho?",
+      resposta:
+        "Procure quem teste fonte sob carga e meça temperatura antes de trocar peça. Dentro da nossa área de cobertura esse teste faz parte da triagem; fora dela, exija do técnico o mesmo critério antes de aprovar troca de componente.",
+    },
   ],
   "/problemas/notebook-nao-carrega": [
-    { pergunta: "Trocar a bateria resolve notebook que não carrega?", resposta: "Só quando a bateria é a causa. Carregador defeituoso, jack trincado e circuito de carga da placa produzem o mesmo sintoma — por isso o diagnóstico vem antes da compra da peça." },
-    { pergunta: "Posso usar o notebook sem bateria, direto na tomada?", resposta: "Na maioria dos modelos sim, mas você fica exposto a qualquer oscilação de energia: uma queda breve desliga a máquina e pode corromper arquivos abertos." },
-    { pergunta: "Bateria parada em 80% é defeito?", resposta: "Nem sempre. Vários fabricantes limitam a carga para prolongar a vida útil da bateria, e isso é configurável. Conferimos a configuração antes de tratar como falha." },
-    { pergunta: "Bateria estufada é perigosa?", resposta: "Sim. Estufamento indica degradação química e risco de vazamento ou incêndio. Pare de usar, não perfure e encaminhe para troca e descarte correto." },
-    { pergunta: "Vocês vendem a bateria?", resposta: "Indicamos a peça compatível com o seu modelo e você decide onde comprar; se preferir, cuidamos da aquisição e da troca. Peça e mão de obra são informadas separadamente." },
+    {
+      pergunta: "Trocar a bateria resolve notebook que não carrega?",
+      resposta:
+        "Só quando a bateria é a causa. Carregador defeituoso, jack trincado e circuito de carga da placa produzem o mesmo sintoma — por isso o diagnóstico vem antes da compra da peça.",
+    },
+    {
+      pergunta: "Posso usar o notebook sem bateria, direto na tomada?",
+      resposta:
+        "Na maioria dos modelos sim, mas você fica exposto a qualquer oscilação de energia: uma queda breve desliga a máquina e pode corromper arquivos abertos.",
+    },
+    {
+      pergunta: "Bateria parada em 80% é defeito?",
+      resposta:
+        "Nem sempre. Vários fabricantes limitam a carga para prolongar a vida útil da bateria, e isso é configurável. Conferimos a configuração antes de tratar como falha.",
+    },
+    {
+      pergunta: "Bateria estufada é perigosa?",
+      resposta:
+        "Sim. Estufamento indica degradação química e risco de vazamento ou incêndio. Pare de usar, não perfure e encaminhe para troca e descarte correto.",
+    },
+    {
+      pergunta: "Vocês vendem a bateria?",
+      resposta:
+        "Indicamos a peça compatível com o seu modelo e você decide onde comprar; se preferir, cuidamos da aquisição e da troca. Peça e mão de obra são informadas separadamente.",
+    },
   ],
   "/problemas/hd-fazendo-barulho": [
-    { pergunta: "HD fazendo clique tem conserto?", resposta: "O disco em si raramente volta a ser confiável — o objetivo passa a ser recuperar os dados, não salvar a peça. Depois da cópia, a recomendação é substituir por um SSD e aposentar o disco com ruído." },
-    { pergunta: "Dá tempo de copiar os arquivos?", resposta: "Depende do ruído. Estalo ocasional com sistema ainda funcional geralmente permite clonagem completa. Clique repetido significa que o disco já não encontra as trilhas, e cada tentativa reduz a janela." },
-    { pergunta: "Congelar o HD funciona?", resposta: "Não. É um mito antigo que causa condensação dentro do disco e destrói o que ainda restava. Nenhum laboratório sério usa esse procedimento." },
-    { pergunta: "SSD também faz barulho?", resposta: "Não, porque não tem partes móveis. Se o ruído aparece em uma máquina só com SSD, a fonte é outra: cooler, fonte de alimentação ou drive óptico." },
-    { pergunta: "Quanto custa recuperar os dados?", resposta: "Depende do tipo de dano. Clonagem e recuperação lógica em bancada têm um custo; caso físico em sala limpa é outro patamar e é orçado à parte. Diagnóstico, mão de obra e peça são informados separadamente e nada é executado sem aprovação." },
+    {
+      pergunta: "HD fazendo clique tem conserto?",
+      resposta:
+        "O disco em si raramente volta a ser confiável — o objetivo passa a ser recuperar os dados, não salvar a peça. Depois da cópia, a recomendação é substituir por um SSD e aposentar o disco com ruído.",
+    },
+    {
+      pergunta: "Dá tempo de copiar os arquivos?",
+      resposta:
+        "Depende do ruído. Estalo ocasional com sistema ainda funcional geralmente permite clonagem completa. Clique repetido significa que o disco já não encontra as trilhas, e cada tentativa reduz a janela.",
+    },
+    {
+      pergunta: "Congelar o HD funciona?",
+      resposta:
+        "Não. É um mito antigo que causa condensação dentro do disco e destrói o que ainda restava. Nenhum laboratório sério usa esse procedimento.",
+    },
+    {
+      pergunta: "SSD também faz barulho?",
+      resposta:
+        "Não, porque não tem partes móveis. Se o ruído aparece em uma máquina só com SSD, a fonte é outra: cooler, fonte de alimentação ou drive óptico.",
+    },
+    {
+      pergunta: "Quanto custa recuperar os dados?",
+      resposta:
+        "Depende do tipo de dano. Clonagem e recuperação lógica em bancada têm um custo; caso físico em sala limpa é outro patamar e é orçado à parte. Diagnóstico, mão de obra e peça são informados separadamente e nada é executado sem aprovação.",
+    },
   ],
   "/problemas/notebook-molhado": [
-    { pergunta: "Meu notebook molhou e continua funcionando. Preciso levar?", resposta: "Sim, e de preferência logo. A corrosão avança por dias com o equipamento aparentemente normal; a limpeza feita cedo costuma custar uma fração do reparo de placa depois." },
-    { pergunta: "Arroz funciona para secar notebook?", resposta: "Não. O arroz não alcança a umidade interna, não remove resíduo de açúcar e ainda deposita pó e amido dentro do equipamento. É um mito que atrasa o único procedimento que ajuda: a limpeza técnica." },
-    { pergunta: "Quanto tempo tenho para levar?", resposta: "Água limpa dá alguma folga; café, refrigerante e outros líquidos açucarados corroem rápido e o intervalo útil é de horas. Em qualquer caso, mantenha o equipamento desligado e sem carregador até a bancada." },
-    { pergunta: "Só o teclado molhou. Precisa mexer na placa?", resposta: "Nem sempre. Em vários modelos o teclado é uma peça separada e a placa fica preservada. A desmontagem é o que confirma até onde o líquido chegou — sem abrir, é palpite." },
-    { pergunta: "Tem garantia no reparo de equipamento molhado?", resposta: "A garantia cobre o serviço executado e a peça trocada, com escopo descrito na ordem de serviço. Dano por líquido pode evoluir depois em pontos não relacionados ao reparo, e isso é explicado antes da aprovação." },
+    {
+      pergunta: "Meu notebook molhou e continua funcionando. Preciso levar?",
+      resposta:
+        "Sim, e de preferência logo. A corrosão avança por dias com o equipamento aparentemente normal; a limpeza feita cedo costuma custar uma fração do reparo de placa depois.",
+    },
+    {
+      pergunta: "Arroz funciona para secar notebook?",
+      resposta:
+        "Não. O arroz não alcança a umidade interna, não remove resíduo de açúcar e ainda deposita pó e amido dentro do equipamento. É um mito que atrasa o único procedimento que ajuda: a limpeza técnica.",
+    },
+    {
+      pergunta: "Quanto tempo tenho para levar?",
+      resposta:
+        "Água limpa dá alguma folga; café, refrigerante e outros líquidos açucarados corroem rápido e o intervalo útil é de horas. Em qualquer caso, mantenha o equipamento desligado e sem carregador até a bancada.",
+    },
+    {
+      pergunta: "Só o teclado molhou. Precisa mexer na placa?",
+      resposta:
+        "Nem sempre. Em vários modelos o teclado é uma peça separada e a placa fica preservada. A desmontagem é o que confirma até onde o líquido chegou — sem abrir, é palpite.",
+    },
+    {
+      pergunta: "Tem garantia no reparo de equipamento molhado?",
+      resposta:
+        "A garantia cobre o serviço executado e a peça trocada, com escopo descrito na ordem de serviço. Dano por líquido pode evoluir depois em pontos não relacionados ao reparo, e isso é explicado antes da aprovação.",
+    },
   ],
   "/problemas/computador-nao-da-imagem": [
-    { pergunta: "Meu computador liga e não dá imagem: é a placa de vídeo?", resposta: "Pode ser, mas é a conclusão menos provável logo de início. Cabo, entrada errada, memória com mau contato e fonte degradada aparecem com muito mais frequência. A placa de vídeo só é apontada depois de testada em outro equipamento ou substituída por uma de referência." },
-    { pergunta: "Os bipes ajudam a descobrir o problema?", resposta: "Ajudam bastante. A sequência de bipes e os LEDs de diagnóstico da placa-mãe indicam qual subsistema travou — memória, vídeo ou processador. Anotar o padrão antes de abrir chamado reduz o tempo de diagnóstico." },
-    { pergunta: "Vale a pena consertar ou é melhor trocar o computador?", resposta: "Depende da peça envolvida e da idade da máquina. Memória e fonte costumam ter custo baixo diante do valor do equipamento; placa-mãe antiga com defeito, muitas vezes não. Informamos a estimativa antes para você decidir, sem empurrar reparo inviável." },
-    { pergunta: "Perco meus arquivos nesse tipo de reparo?", resposta: "Falha de vídeo não afeta o disco na maioria dos casos, e o procedimento padrão preserva os dados. Se durante o diagnóstico o disco também apresentar problema, avisamos antes de qualquer intervenção e a cópia vem primeiro." },
-    { pergunta: "Dá para resolver sem levar o computador?", resposta: "Cabo, entrada, reencaixe e configuração resolvem uma parte relevante dos casos remotamente ou em visita. Teste de fonte sob carga e inspeção de placa exigem bancada, com instrumentos que não vão para a casa do cliente." },
+    {
+      pergunta: "Meu computador liga e não dá imagem: é a placa de vídeo?",
+      resposta:
+        "Pode ser, mas é a conclusão menos provável logo de início. Cabo, entrada errada, memória com mau contato e fonte degradada aparecem com muito mais frequência. A placa de vídeo só é apontada depois de testada em outro equipamento ou substituída por uma de referência.",
+    },
+    {
+      pergunta: "Os bipes ajudam a descobrir o problema?",
+      resposta:
+        "Ajudam bastante. A sequência de bipes e os LEDs de diagnóstico da placa-mãe indicam qual subsistema travou — memória, vídeo ou processador. Anotar o padrão antes de abrir chamado reduz o tempo de diagnóstico.",
+    },
+    {
+      pergunta: "Vale a pena consertar ou é melhor trocar o computador?",
+      resposta:
+        "Depende da peça envolvida e da idade da máquina. Memória e fonte costumam ter custo baixo diante do valor do equipamento; placa-mãe antiga com defeito, muitas vezes não. Informamos a estimativa antes para você decidir, sem empurrar reparo inviável.",
+    },
+    {
+      pergunta: "Perco meus arquivos nesse tipo de reparo?",
+      resposta:
+        "Falha de vídeo não afeta o disco na maioria dos casos, e o procedimento padrão preserva os dados. Se durante o diagnóstico o disco também apresentar problema, avisamos antes de qualquer intervenção e a cópia vem primeiro.",
+    },
+    {
+      pergunta: "Dá para resolver sem levar o computador?",
+      resposta:
+        "Cabo, entrada, reencaixe e configuração resolvem uma parte relevante dos casos remotamente ou em visita. Teste de fonte sob carga e inspeção de placa exigem bancada, com instrumentos que não vão para a casa do cliente.",
+    },
   ],
   "/problemas/cheiro-de-queimado": [
-    { pergunta: "Senti cheiro de queimado e o computador ainda liga. Posso usar?", resposta: "Não é recomendado. Cheiro indica componente fora da faixa térmica ou falha elétrica em andamento; continuar usando aumenta a chance de dano em cascata na placa e de risco elétrico. Desligue da tomada e trate como caso urgente." },
-    { pergunta: "Como sei se o problema é a fonte ou a placa-mãe?", resposta: "Pelo teste isolado. A fonte é avaliada fora do computador, com carga controlada, e a placa é inspecionada sob lupa antes de qualquer energização. Sem essa separação, trocar a fonte pode apenas repetir a queima em uma placa já comprometida." },
-    { pergunta: "Meus arquivos estão perdidos?", resposta: "Na maioria dos casos elétricos o disco continua íntegro, mesmo quando a placa não tem reparo viável. Retiramos a unidade e copiamos os dados em separado. Não prometemos recuperação total antes de examinar o dispositivo." },
-    { pergunta: "Estabilizador ou nobreak evita esse problema?", resposta: "Reduz o risco de surto pela rede, mas não substitui manutenção: poeira, fonte no fim da vida e conector com mau contato queimam mesmo com proteção instalada. Um bom filtro de linha ajuda; limpeza periódica e fonte adequada ajudam mais." },
-    { pergunta: "Vale a pena consertar um equipamento que queimou?", resposta: "Depende de qual componente foi atingido. Fonte, carregador e cabo têm custo baixo e troca direta. Placa-mãe com dano elétrico em máquina antiga costuma não compensar, e dizemos isso com clareza — diagnóstico, mão de obra e peça são informados separadamente antes de qualquer execução." },
+    {
+      pergunta:
+        "Senti cheiro de queimado e o computador ainda liga. Posso usar?",
+      resposta:
+        "Não é recomendado. Cheiro indica componente fora da faixa térmica ou falha elétrica em andamento; continuar usando aumenta a chance de dano em cascata na placa e de risco elétrico. Desligue da tomada e trate como caso urgente.",
+    },
+    {
+      pergunta: "Como sei se o problema é a fonte ou a placa-mãe?",
+      resposta:
+        "Pelo teste isolado. A fonte é avaliada fora do computador, com carga controlada, e a placa é inspecionada sob lupa antes de qualquer energização. Sem essa separação, trocar a fonte pode apenas repetir a queima em uma placa já comprometida.",
+    },
+    {
+      pergunta: "Meus arquivos estão perdidos?",
+      resposta:
+        "Na maioria dos casos elétricos o disco continua íntegro, mesmo quando a placa não tem reparo viável. Retiramos a unidade e copiamos os dados em separado. Não prometemos recuperação total antes de examinar o dispositivo.",
+    },
+    {
+      pergunta: "Estabilizador ou nobreak evita esse problema?",
+      resposta:
+        "Reduz o risco de surto pela rede, mas não substitui manutenção: poeira, fonte no fim da vida e conector com mau contato queimam mesmo com proteção instalada. Um bom filtro de linha ajuda; limpeza periódica e fonte adequada ajudam mais.",
+    },
+    {
+      pergunta: "Vale a pena consertar um equipamento que queimou?",
+      resposta:
+        "Depende de qual componente foi atingido. Fonte, carregador e cabo têm custo baixo e troca direta. Placa-mãe com dano elétrico em máquina antiga costuma não compensar, e dizemos isso com clareza — diagnóstico, mão de obra e peça são informados separadamente antes de qualquer execução.",
+    },
   ],
   "/problemas/windows-nao-inicia": [
-    { pergunta: "O erro 0xc0000428 apaga meus arquivos?", resposta: "Não por si só. O código informa uma falha de validação na inicialização, não uma exclusão de dados. Os arquivos podem continuar no volume, mas a condição do SSD ou HD e o BitLocker precisam ser verificados antes de afirmar que estão acessíveis." },
-    { pergunta: "Devo apertar F1 e entrar no Ambiente de Recuperação?", resposta: "Sim, se a tela oferece essa opção e não há sinal de falha física. No WinRE, comece por Reparo de Inicialização. Antes de desinstalar atualizações, restaurar ou usar comandos, confirme que você tem a chave do BitLocker caso o volume esteja protegido." },
-    { pergunta: "É seguro desativar a imposição de assinatura de driver?", resposta: "A opção temporária nas Configurações de Inicialização vale apenas para uma sessão e pode ajudar a confirmar que um driver bloqueia o boot. Ela não corrige a causa. Desativar a proteção permanentemente ou manter driver sem origem confiável reduz a segurança." },
-    { pergunta: "Como diferenciar arquivo de boot corrompido de SSD com defeito?", resposta: "O código não faz essa separação sozinho. Reconhecimento estável no firmware, tempo de leitura, indicadores SMART, erros de entrada e saída e repetição em outros arquivos ajudam a avaliar a unidade; logs e a resposta ao Reparo de Inicialização avaliam a camada do Windows." },
-    { pergunta: "Por que a recuperação pede a chave do BitLocker?", resposta: "O BitLocker cifra o volume para impedir leitura sem autorização. Algumas ferramentas do WinRE precisam desbloqueá-lo para acessar arquivos ou reparar o sistema. A chave pode estar na conta Microsoft, em conta corporativa, impressa ou salva pela pessoa que ativou a proteção." },
-    { pergunta: "O que significa o erro 0xc0000428 no Windows?", resposta: "O erro 0xc0000428 corresponde a STATUS_INVALID_IMAGE_HASH: durante a partida, o Windows não encontrou nos catálogos do sistema o hash necessário para validar uma imagem executável. Arquivo corrompido, catálogo incoerente e driver crítico incompatível são causas possíveis; o código não prova sozinho vírus ou SSD defeituoso." },
-    { pergunta: "Como corrigir o Windows que não inicia sem formatar?", resposta: "Comece pelas opções reversíveis do Ambiente de Recuperação: guarde a mensagem exata, localize a chave do BitLocker, execute o Reparo de Inicialização uma vez e, se houver relação temporal, desinstale a atualização recente ou use um ponto de restauração. Comandos offline só entram depois de identificar a instalação, a partição EFI e a saúde do disco." },
-    { pergunta: "Por que o Windows diz que não foi possível verificar a assinatura digital?", resposta: "Porque o conteúdo carregado no boot não correspondeu à evidência de integridade e confiança esperada pelo Windows. Isso pode acontecer quando uma atualização deixa arquivo e catálogo fora de sincronia, quando o arquivo se corrompe, quando um driver crítico é inadequado ou quando a leitura da unidade devolve dados inconsistentes." },
-    { pergunta: "Onde levar um PC que liga, mas não entra no Windows?", resposta: "Procure uma assistência que registre o código e o arquivo citado, confira BitLocker e saúde da unidade antes de escrever no disco e diferencie reparo de boot de recuperação de dados. Na nossa área de atendimento fazemos a triagem nessa ordem; fora dela, use esses critérios para avaliar o procedimento proposto pelo técnico local." },
+    {
+      pergunta: "O erro 0xc0000428 apaga meus arquivos?",
+      resposta:
+        "Não por si só. O código informa uma falha de validação na inicialização, não uma exclusão de dados. Os arquivos podem continuar no volume, mas a condição do SSD ou HD e o BitLocker precisam ser verificados antes de afirmar que estão acessíveis.",
+    },
+    {
+      pergunta: "Devo apertar F1 e entrar no Ambiente de Recuperação?",
+      resposta:
+        "Sim, se a tela oferece essa opção e não há sinal de falha física. No WinRE, comece por Reparo de Inicialização. Antes de desinstalar atualizações, restaurar ou usar comandos, confirme que você tem a chave do BitLocker caso o volume esteja protegido.",
+    },
+    {
+      pergunta: "É seguro desativar a imposição de assinatura de driver?",
+      resposta:
+        "A opção temporária nas Configurações de Inicialização vale apenas para uma sessão e pode ajudar a confirmar que um driver bloqueia o boot. Ela não corrige a causa. Desativar a proteção permanentemente ou manter driver sem origem confiável reduz a segurança.",
+    },
+    {
+      pergunta:
+        "Como diferenciar arquivo de boot corrompido de SSD com defeito?",
+      resposta:
+        "O código não faz essa separação sozinho. Reconhecimento estável no firmware, tempo de leitura, indicadores SMART, erros de entrada e saída e repetição em outros arquivos ajudam a avaliar a unidade; logs e a resposta ao Reparo de Inicialização avaliam a camada do Windows.",
+    },
+    {
+      pergunta: "Por que a recuperação pede a chave do BitLocker?",
+      resposta:
+        "O BitLocker cifra o volume para impedir leitura sem autorização. Algumas ferramentas do WinRE precisam desbloqueá-lo para acessar arquivos ou reparar o sistema. A chave pode estar na conta Microsoft, em conta corporativa, impressa ou salva pela pessoa que ativou a proteção.",
+    },
+    {
+      pergunta: "O que significa o erro 0xc0000428 no Windows?",
+      resposta:
+        "O erro 0xc0000428 corresponde a STATUS_INVALID_IMAGE_HASH: durante a partida, o Windows não encontrou nos catálogos do sistema o hash necessário para validar uma imagem executável. Arquivo corrompido, catálogo incoerente e driver crítico incompatível são causas possíveis; o código não prova sozinho vírus ou SSD defeituoso.",
+    },
+    {
+      pergunta: "Como corrigir o Windows que não inicia sem formatar?",
+      resposta:
+        "Comece pelas opções reversíveis do Ambiente de Recuperação: guarde a mensagem exata, localize a chave do BitLocker, execute o Reparo de Inicialização uma vez e, se houver relação temporal, desinstale a atualização recente ou use um ponto de restauração. Comandos offline só entram depois de identificar a instalação, a partição EFI e a saúde do disco.",
+    },
+    {
+      pergunta:
+        "Por que o Windows diz que não foi possível verificar a assinatura digital?",
+      resposta:
+        "Porque o conteúdo carregado no boot não correspondeu à evidência de integridade e confiança esperada pelo Windows. Isso pode acontecer quando uma atualização deixa arquivo e catálogo fora de sincronia, quando o arquivo se corrompe, quando um driver crítico é inadequado ou quando a leitura da unidade devolve dados inconsistentes.",
+    },
+    {
+      pergunta: "Onde levar um PC que liga, mas não entra no Windows?",
+      resposta:
+        "Procure uma assistência que registre o código e o arquivo citado, confira BitLocker e saúde da unidade antes de escrever no disco e diferencie reparo de boot de recuperação de dados. Na nossa área de atendimento fazemos a triagem nessa ordem; fora dela, use esses critérios para avaliar o procedimento proposto pelo técnico local.",
+    },
   ],
   "/problemas/computador-esquentando": [
-    { pergunta: "Qual temperatura é considerada alta?", resposta: "Depende do modelo, mas a referência prática é o comportamento: se o equipamento reduz a velocidade sozinho ou desliga por proteção, passou do limite dele. Por isso medimos antes e depois da manutenção, em vez de trabalhar com números genéricos." },
-    { pergunta: "Base refrigeradora resolve?", resposta: "Ajuda em uso pesado e em ambiente quente, principalmente por levantar o notebook e liberar a entrada de ar. Não substitui limpeza interna: se o radiador está entupido, o ar frio de fora não chega a lugar nenhum." },
-    { pergunta: "De quanto em quanto tempo fazer limpeza interna?", resposta: "Em uso doméstico comum, algo entre um e dois anos. Em ambiente com pet, obra por perto, fumo ou uso intenso de jogos, o intervalo cai bastante. Quem carrega o notebook todo dia na mochila também acumula mais rápido." },
-    { pergunta: "Trocar só a pasta térmica adianta?", resposta: "Adianta quando o radiador está limpo e a ventoinha saudável. Se o caminho do ar continua obstruído, a pasta nova baixa poucos graus e o problema volta em semanas — por isso os dois serviços costumam andar juntos." },
-    { pergunta: "O calor pode ter estragado alguma peça?", resposta: "Exposição prolongada acelera o desgaste de bateria, capacitores e do próprio disco. Verificamos a saúde da unidade e da bateria junto da limpeza e informamos o que encontramos, sem transformar isso em venda automática de peça." },
+    {
+      pergunta: "Qual temperatura é considerada alta?",
+      resposta:
+        "Depende do modelo, mas a referência prática é o comportamento: se o equipamento reduz a velocidade sozinho ou desliga por proteção, passou do limite dele. Por isso medimos antes e depois da manutenção, em vez de trabalhar com números genéricos.",
+    },
+    {
+      pergunta: "Base refrigeradora resolve?",
+      resposta:
+        "Ajuda em uso pesado e em ambiente quente, principalmente por levantar o notebook e liberar a entrada de ar. Não substitui limpeza interna: se o radiador está entupido, o ar frio de fora não chega a lugar nenhum.",
+    },
+    {
+      pergunta: "De quanto em quanto tempo fazer limpeza interna?",
+      resposta:
+        "Em uso doméstico comum, algo entre um e dois anos. Em ambiente com pet, obra por perto, fumo ou uso intenso de jogos, o intervalo cai bastante. Quem carrega o notebook todo dia na mochila também acumula mais rápido.",
+    },
+    {
+      pergunta: "Trocar só a pasta térmica adianta?",
+      resposta:
+        "Adianta quando o radiador está limpo e a ventoinha saudável. Se o caminho do ar continua obstruído, a pasta nova baixa poucos graus e o problema volta em semanas — por isso os dois serviços costumam andar juntos.",
+    },
+    {
+      pergunta: "O calor pode ter estragado alguma peça?",
+      resposta:
+        "Exposição prolongada acelera o desgaste de bateria, capacitores e do próprio disco. Verificamos a saúde da unidade e da bateria junto da limpeza e informamos o que encontramos, sem transformar isso em venda automática de peça.",
+    },
   ],
   "/problemas/impressora-nao-imprime": [
-    { pergunta: "A impressora aparece offline mesmo ligada. O que é?", resposta: "Na quase totalidade dos casos é endereço de rede: o computador procura a impressora onde ela não está mais. Reservar um endereço fixo para o equipamento no roteador encerra o problema de forma permanente." },
-    { pergunta: "Vale a pena consertar impressora antiga?", resposta: "Depende do custo da peça e do consumível. Em modelos de entrada, uma cabeça de impressão nova costuma custar perto de um equipamento novo — e informamos isso antes, em vez de empurrar reparo que não compensa." },
-    { pergunta: "Reinstalar o driver resolve?", resposta: "Resolve quando a causa é driver corrompido ou duplicado. Não resolve endereço de rede instável nem bico entupido: nesses casos o sintoma volta em poucos dias." },
-    { pergunta: "Dá para imprimir do celular também?", resposta: "Sim, desde que celular e impressora estejam na mesma rede e o equipamento suporte impressão sem fio. Configuramos isso junto com as estações, sem custo adicional de deslocamento quando já estamos no local." },
-    { pergunta: "Vocês atendem impressora de escritório com várias estações?", resposta: "Atendemos. Nesses casos a correção envolve rede: endereço fixo, compartilhamento, permissões e, quando faz sentido, um servidor de impressão simples para não depender de um computador ligado." },
+    {
+      pergunta: "A impressora aparece offline mesmo ligada. O que é?",
+      resposta:
+        "Offline é um estado de comunicação, não um diagnóstico. Confira a rede, a fila, a porta, o driver e o endereço da impressora. Uma reserva de IP pode ajudar quando a mudança de endereço for a causa confirmada; não resolve falhas de mecanismo, driver ou conexão. Valide com uma impressão da estação afetada.",
+    },
+    {
+      pergunta: "Vale a pena consertar impressora antiga?",
+      resposta:
+        "Depende do diagnóstico, da disponibilidade e compatibilidade da peça, do custo de consumíveis, da condição do equipamento e do custo de substituição. Compare essas alternativas antes de autorizar o reparo.",
+    },
+    {
+      pergunta: "Reinstalar o driver resolve?",
+      resposta:
+        "Pode resolver quando a causa é driver incompatível, corrompido ou duplicado. Não corrige automaticamente porta, endereço de rede, consumível ou defeito físico. Confirme com uma tarefa real após a intervenção.",
+    },
+    {
+      pergunta: "Dá para imprimir do celular também?",
+      resposta:
+        "Depende do modelo, do suporte à impressão móvel e da rede utilizada. Configuração adicional pode ser incluída no escopo autorizado; confirme compatibilidade e orçamento antes de ampliar o serviço.",
+    },
+    {
+      pergunta: "Vocês atendem impressora de escritório com várias estações?",
+      resposta:
+        "A avaliação pode envolver rede, fila, porta, compartilhamento e permissões. Informe modelo, estações afetadas e impacto na operação; confirme modalidade e orçamento. A conclusão deve incluir teste nas estações afetadas, registro de pendências e aceite do responsável.",
+    },
+    {
+      pergunta: "O que verificar quando a impressora não quer imprimir?",
+      resposta:
+        "Confira papel, consumíveis, avisos no painel e se há trabalhos presos na fila. Se o modelo permitir, imprima uma página de teste pelo painel: uma falha nesse teste sugere investigar a impressora; se funcionar, confira conexão, fila e driver do computador.",
+    },
+    {
+      pergunta: "Como descobrir se a impressora offline perdeu a conexão?",
+      resposta:
+        "Confira no painel se a impressora está conectada à rede esperada e compare com outro aparelho autorizado. Se apenas um computador falha, investigue a fila, a porta e o driver; se todos falham, avalie a conectividade e o equipamento antes de alterar endereços ou comprar peças.",
+    },
+    {
+      pergunta:
+        "Por que a impressora imprime uma página de teste mas não o documento?",
+      resposta:
+        "Uma página interna bem-sucedida indica que a impressora conseguiu executar aquele teste, mas não descarta toda falha física. Verifique se o documento foi enviado à fila correta, se existe erro no aplicativo e se a comunicação com o computador está funcionando.",
+    },
+    {
+      pergunta:
+        "Onde pedir ajuda para uma impressora que não imprime em casa ou no escritório?",
+      resposta:
+        "Se a falha estiver na fila ou no driver e houver conexão utilizável, a avaliação pode começar remotamente. Problemas compartilhados de rede podem exigir visita ao endereço; falhas no teste interno ou no mecanismo podem exigir bancada. Confirme modelo, local e disponibilidade antes de agendar.",
+    },
   ],
   "/problemas/teclado-notebook-nao-funciona": [
-    { pergunta: "Dá para trocar só uma tecla?", resposta: "Quando o problema é o clipe ou a borracha, sim — em vários modelos a tecla avulsa existe. Se a trilha da membrana rompeu, a substituição é do teclado inteiro, porque a falha está na camada interna." },
-    { pergunta: "Meu teclado parou depois de café. Ainda tem jeito?", resposta: "Depende de quanto tempo o resíduo ficou lá. Quanto antes o equipamento for aberto e limpo, maior a chance de salvar o teclado e, principalmente, de evitar que a corrosão alcance a placa." },
-    { pergunta: "Posso usar teclado externo em vez de trocar?", resposta: "Pode, e é uma solução legítima para quem usa o notebook parado na mesa. Só não resolve se a causa for oxidação avançando na placa — nesse caso o problema continua evoluindo por baixo." },
-    { pergunta: "Quanto tempo leva a troca?", resposta: "Com a peça em mãos, costuma ser um serviço de bancada rápido. O prazo real depende da disponibilidade do teclado para aquele modelo, informada na avaliação." },
-    { pergunta: "Teclado que digita sozinho pode ser vírus?", resposta: "É muito improvável. Digitação repetida em teclas específicas é contato preso. Antes de tratar como praga, o teste com teclado externo resolve a dúvida em um minuto." },
+    {
+      pergunta: "Dá para trocar só uma tecla?",
+      resposta:
+        "Quando o problema é o clipe ou a borracha, sim — em vários modelos a tecla avulsa existe. Se a trilha da membrana rompeu, a substituição é do teclado inteiro, porque a falha está na camada interna.",
+    },
+    {
+      pergunta: "Meu teclado parou depois de café. Ainda tem jeito?",
+      resposta:
+        "Depende de quanto tempo o resíduo ficou lá. Quanto antes o equipamento for aberto e limpo, maior a chance de salvar o teclado e, principalmente, de evitar que a corrosão alcance a placa.",
+    },
+    {
+      pergunta: "Posso usar teclado externo em vez de trocar?",
+      resposta:
+        "Pode, e é uma solução legítima para quem usa o notebook parado na mesa. Só não resolve se a causa for oxidação avançando na placa — nesse caso o problema continua evoluindo por baixo.",
+    },
+    {
+      pergunta: "Quanto tempo leva a troca?",
+      resposta:
+        "Com a peça em mãos, costuma ser um serviço de bancada rápido. O prazo real depende da disponibilidade do teclado para aquele modelo, informada na avaliação.",
+    },
+    {
+      pergunta: "Teclado que digita sozinho pode ser vírus?",
+      resposta:
+        "É muito improvável. Digitação repetida em teclas específicas é contato preso. Antes de tratar como praga, o teste com teclado externo resolve a dúvida em um minuto.",
+    },
   ],
 };
-
 
 for (const rota of CLUSTER_PROBLEMAS_ROUTES) {
   const faq = FAQ_POR_ROTA[rota.path];

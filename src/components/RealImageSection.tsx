@@ -1,5 +1,6 @@
 import { IMAGES } from "@/lib/images";
 import { creditFor } from "@/lib/imageCredits";
+import type { FotoInstrutiva } from "@/lib/enriquecimento";
 
 /** Crédito e link de licença visíveis dentro do <figcaption> (gate check:image-credits). */
 const Credito = ({ src }: { src: string }) => {
@@ -104,3 +105,34 @@ export const RealImageSection = ({
     </section>
   );
 };
+
+/** Variante instrutiva inline; os consumidores single/duo permanecem intactos. */
+export const RealImageInstrutiva = ({ foto }: { foto: FotoInstrutiva }) => (
+  <figure className="mt-5 max-w-2xl overflow-hidden rounded-xl border border-border bg-card">
+    <img
+      src={foto.src}
+      srcSet={foto.srcSet}
+      sizes="(max-width: 768px) calc(100vw - 32px), 672px"
+      width={foto.width}
+      height={foto.height}
+      alt={foto.alt}
+      loading="lazy"
+      decoding="async"
+      className="h-auto w-full object-contain"
+    />
+    <figcaption className="space-y-2 p-4 text-sm leading-relaxed text-muted-foreground">
+      <p className="text-foreground">{foto.legenda}</p>
+      <p className="text-xs">
+        Foto:{" "}
+        <a href={foto.origem} target="_blank" rel="noopener noreferrer nofollow" className="underline">
+          {foto.autor}
+        </a>{" "}
+        ·{" "}
+        <a href={foto.licencaUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline">
+          {foto.licenca}
+        </a>
+        {" · Ilustrativa, com recorte e redimensionamento do acervo editorial; não é registro de atendimento."}
+      </p>
+    </figcaption>
+  </figure>
+);
