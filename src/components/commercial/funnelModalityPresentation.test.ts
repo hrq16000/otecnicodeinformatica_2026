@@ -127,6 +127,16 @@ describe("R16 — separate commercial identity from complete reviewed message", 
       expect(retainBudgetFacts(confirmed, before, { ...before, finalNotes: changed })).toEqual({});
     }
   });
+  it("distinguishes a standalone acknowledgement from the old inline #527 suffix", () => {
+    const original = "Meu notebook liga normalmente e preciso instalar um programa.";
+    const initial = { ...before, finalNotes: original };
+    const neutral = { ...initial, finalNotes: original + "\nRevisado." };
+    const arbitrary = { ...initial, finalNotes: original + " QA revisão" };
+    expect(materialAnswersKey(neutral)).toBe(materialAnswersKey(initial));
+    expect(retainBudgetFacts(confirmed, initial, neutral)).toEqual(confirmed);
+    expect(materialAnswersKey(arbitrary)).not.toBe(materialAnswersKey(initial));
+    expect(retainBudgetFacts(confirmed, initial, arbitrary)).toEqual({});
+  });
   it("invalidates collection scope when the geographic facts change", () => {
     const next = { ...before, fields: { ...before.fields, bairro: "SJP" } };
     expect(retainBudgetFacts(confirmed, before, next)).toEqual({ quantity: 1, modality: "coleta" });

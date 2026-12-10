@@ -195,10 +195,20 @@ async function finish(page: Page, seen: Awaited<ReturnType<typeof isolate>>) {
   await funnel.getByRole("checkbox", { name: /Conferi os dados/ }).press("Space");
   const notes = funnel.getByRole("textbox", { name: "Observação adicional" });
   const original = await notes.inputValue();
-  await notes.fill(original + " QA revisão");
+  // An explicit standalone acknowledgement is a non-material edit. An
+  // arbitrary inline suffix is NOT equivalent under the R16 material contract.
+  // Actual technical additions are covered by the material TV integration
+  // and the classifier regression; do not assume the review remains mounted.
+  await notes.fill(original + "\nRevisado.");
+  await expect(progress).toHaveAttribute("aria-valuenow", "7");
   await expect(funnel.getByRole("checkbox", { name: /Conferi os dados/ })).not.toBeChecked();
+  await expect(messagePreview).toContainText("Quantidade informada: 1");
+  await expect(messagePreview).toContainText("Revisado.");
+  expect(await page.evaluate(() => (window as QAWindow).__qaWhatsApp)).toEqual([]);
   await notes.fill(original);
+  await expect(progress).toHaveAttribute("aria-valuenow", "7");
   await expect(funnel.getByRole("checkbox", { name: /Conferi os dados/ })).not.toBeChecked();
+  await expect(messagePreview).toContainText("Quantidade informada: 1");
   await funnel.getByRole("checkbox", { name: /Conferi os dados/ }).check();
   const reviewedText = await messagePreview.textContent();
   await funnel.getByRole("button", { name: "Agendar agora" }).click();
