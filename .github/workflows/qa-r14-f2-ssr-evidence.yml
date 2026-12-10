@@ -1,4 +1,4 @@
-name: R14-F2 complementary SSR evidence (diagnostic only)
+name: R15-F2 residual SSR evidence (diagnostic only)
 on:
   push:
     branches: [qa/oti-local-r14-f2-ssr-evidence]
@@ -18,7 +18,8 @@ jobs:
       E2E_MANAGED_SERVER: "1"
       E2E_BASE_URL: http://127.0.0.1:8080
       PW_BROWSER: chromium
-      PW_SHARD_TAG: r14-f2
+      PW_SHARD_TAG: r15-f2
+      OTI_R15_SSR_RESUME: "1"
       CI: "true"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -45,9 +46,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r14-f2-ssr-evidence
+          name: r15-f2-ssr-residual-evidence
           path: |
             r14-evidence/
-            playwright-report/chromium-r14-f2/results.json
-            test-results/chromium-r14-f2/
+            e2e/r14-ssr-passed.json
+            playwright-report/chromium-r15-f2/results.json
+            test-results/chromium-r15-f2/
           if-no-files-found: error

@@ -1,0 +1,342 @@
+{
+  "run": 48447790437,
+  "job": 148815897840,
+  "artifact": 16356672235,
+  "sha256": "1c2a105d3a91962c1db17e0183b01350ff05db401928a0505376abfb20bf1a05",
+  "head": "c7aef74baad48f9ff64d1d6d48524871600821cc",
+  "tree": "9524f666c66732a4c428aba2abc91e3320ffd942",
+  "passed": [
+    {
+      "path": "/empresa-de-ti-curitiba",
+      "width": 390
+    },
+    {
+      "path": "/servicos/redes-wifi/sao-jose-dos-pinhais",
+      "width": 390
+    },
+    {
+      "path": "/empresa-de-ti-curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/formatacao-computador/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/upgrade-ssd/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/remocao-virus/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-notebook/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-pc/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/redes-wifi/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-recuperacao/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-tecnico-empresarial/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/manutencao-preventiva-empresas/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-para-empresas/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/montagem-de-pc/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-home-office/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/pc-gamer/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-notebook/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-pc/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/redes-wifi/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-recuperacao/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-tv/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-celular/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-empresas/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/atendimento-remoto/curitiba",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-tv/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-celular/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/upgrade-ssd/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-empresas/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/atendimento-remoto/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/montagem-de-pc/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/pc-gamer/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-home-office/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-tecnico-empresarial/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/manutencao-preventiva-empresas/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-para-empresas/sao-jose-dos-pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-notebook/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-pc/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-tv/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-celular/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/upgrade-ssd/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-recuperacao/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-empresas/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/atendimento-remoto/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/montagem-de-pc/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/pc-gamer/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-home-office/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-tecnico-empresarial/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/manutencao-preventiva-empresas/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-para-empresas/araucaria",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-notebook/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-pc/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-tv/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-celular/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/upgrade-ssd/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-recuperacao/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-empresas/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/atendimento-remoto/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/montagem-de-pc/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/pc-gamer/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-home-office/campo-largo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-tv/pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-tecnico-empresarial/pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-recuperacao/pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/pc-gamer/pinhais",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-tv/colombo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-notebook/colombo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/conserto-pc/colombo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/suporte-tecnico-empresarial/colombo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/upgrade-ssd/colombo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/backup-recuperacao/colombo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/redes-wifi/colombo",
+      "width": 768
+    },
+    {
+      "path": "/servicos/pc-gamer/colombo",
+      "width": 768
+    },
+    {
+      "path": "/empresa-de-ti-curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/formatacao-computador/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/remocao-virus/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/upgrade-ssd/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/conserto-notebook/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/conserto-pc/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/redes-wifi/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/backup-recuperacao/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/suporte-tecnico-empresarial/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/manutencao-preventiva-empresas/curitiba",
+      "width": 1440
+    },
+    {
+      "path": "/servicos/backup-para-empresas/curitiba",
+      "width": 1440
+    }
+  ]
+}

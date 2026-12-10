@@ -10,6 +10,9 @@ const policy = JSON.parse(readFileSync(new URL("../src/lib/localIndexPolicy.json
 const paths = ["/empresa-de-ti-curitiba", ...policy.entities.filter(
   x => x.family === "SERVICO_CIDADE" && x.indexability === "index",
 ).map(x => x.path)];
+const resume = process.env.OTI_R15_SSR_RESUME === "1";
+const previous = JSON.parse(readFileSync(new URL("./r14-ssr-passed.json", import.meta.url), "utf8")) as { passed: Array<{path: string; width: number}> };
+const completed = new Set(previous.passed.map(p => p.path + "@" + p.width));
 const normalize = (s: string) => s.replace(/\s+/g, " ").trim();
 function nodes(value: unknown): Node[] {
   if (Array.isArray(value)) return value.flatMap(nodes);
@@ -50,7 +53,12 @@ async function visiblePairs(page: Page): Promise<Pair[]> {
     for (const detail of await details.all()) {
       const summary = detail.locator("summary");
       await expect(summary).toBeVisible();
-      if (await detail.getAttribute("open") === null) await summary.click();
+      if (await detail.getAttribute("open") === null) {
+        // Native keyboard activation, no DOM mutation or force click. The
+        // mobile consent overlay intercepted pointer clicks in all 68 traces.
+        await summary.press("Enter", { timeout: 3000 });
+        await expect(detail).toHaveAttribute("open", "");
+      }
       const answer = detail.locator(":scope > div");
       await expect(answer).toBeVisible();
       pairs.push({ question: normalize(await summary.innerText()), answer: normalize(await answer.innerText()) });
@@ -71,9 +79,12 @@ test.describe("R14-F2 — complementary cold SSR evidence (no runtime changes)",
   test("same inventory of 70 commercial routes", () => {
     expect(paths).toHaveLength(70);
     expect(new Set(paths).size).toBe(70);
+    expect(completed.size).toBe(83);
+    expect(previous.passed.every(p => paths.includes(p.path) && [390, 768, 1440].includes(p.width))).toBe(true);
   });
   for (const width of [390, 768, 1440]) {
     for (const path of paths) {
+      if (resume && completed.has(path + "@" + width)) continue;
       test(path + " at " + width, async ({ page, browser }) => {
         await page.setViewportSize({ width, height: 900 });
         const response = await page.goto(path, { waitUntil: "load" });
