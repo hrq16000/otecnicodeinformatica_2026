@@ -213,6 +213,16 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
           { titulo: "Velocidade varia muito", desc: "Faça medições no mesmo dispositivo, local e horário. Resultado isolado de aplicativo não define a velocidade contratada nem a causa da instabilidade." },
           { titulo: "Repetidor não é correção universal", desc: "Ele pode ampliar cobertura, mas também repetir um sinal ruim e aumentar latência. Posicione-o onde ainda exista sinal estável, não no ponto sem conexão." },
         ],
+        fecho: {
+          antes: "Se o dispositivo permanece conectado e a comunicação por IP funciona, mas os nomes não resolvem, entenda ",
+          to: "/glossario/dns",
+          anchor: "como funciona a resolução de nomes por DNS",
+          depois: " antes de alterar configurações; o teste sugere uma hipótese, não confirma a causa.",
+          relacao: {
+            tipo: "tecnologia-explica-funcionamento",
+            condicao: "Conexão local preservada e falha de resolução de nomes observada.",
+          },
+        },
       },
       {
         id: "wifi-x-internet",
@@ -848,6 +858,16 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
           { titulo: "Fica lento e quente", desc: "Meça temperatura e frequência sob o uso real, verifique ventilação e saúde do armazenamento. Limpeza não corrige automaticamente pasta térmica, sensor ou falha de ventoinha." },
           { titulo: "Upgrade possível não é upgrade recomendado", desc: "Confira limite de RAM, formato do SSD, garantia, parafusos, cabos e disponibilidade de peças. Faça backup verificado antes de desmontar ou clonar." },
         ],
+        fecho: {
+          antes: "Se há sinais de energia, mas nenhuma imagem, siga a investigação de ",
+          to: "/problemas/computador-nao-da-imagem",
+          anchor: "computador ligado sem imagem",
+          depois: " sem concluir que a tela ou a placa está defeituosa. Se houve líquido, cheiro anormal ou bateria inchada, não repita a energização.",
+          relacao: {
+            tipo: "sintoma-exige-verificacao",
+            condicao: "Há sinais de energia, mas nenhuma imagem; não há indicação de risco que exija interromper os testes.",
+          },
+        },
       },
       {
         id: "notebook-verificar",
@@ -1124,6 +1144,34 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
       },
     ],
   },
+  "/problemas/impressora-nao-imprime": {
+    blocos: [
+      {
+        id: "comunicacao-impressora-condicao-rede",
+        titulo: "Quando a falha de impressão muda a investigação da rede",
+        itens: [
+          {
+            titulo: "Somente a impressora está offline",
+            desc: "Compare o endereço informado no painel com a porta da fila na estação afetada. Não redefina o roteador nem altere a segmentação por tentativa.",
+          },
+          {
+            titulo: "Outros aparelhos também perdem conexão",
+            desc: "Registre quais dispositivos falham, em qual horário e se o cabo também é afetado. A coincidência orienta a investigação de rede, mas não exclui falhas independentes da impressora.",
+          },
+        ],
+        fecho: {
+          antes: "Quando as perdas de conexão ocorrem em vários aparelhos, use o ",
+          to: "/ferramentas/roteiro-wifi-instavel",
+          anchor: "roteiro de observação da rede Wi-Fi",
+          depois: " para separar a comunicação local da indisponibilidade externa, sem modificar a configuração corporativa sem autorização.",
+          relacao: {
+            tipo: "ferramenta-auxilia-decisao",
+            condicao: "Impressora em rede e perda de conexão também observada em outros aparelhos.",
+          },
+        },
+      },
+    ],
+  },
   "/problemas/computador-lento": {
     respostaRapida:
       "Computador lento é sintoma, não diagnóstico. O primeiro passo é observar quando a demora acontece e medir armazenamento, memória, processador, temperatura e programas em segundo plano.",
@@ -1147,6 +1195,16 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
           { titulo: "Defina o critério de sucesso", desc: "Compare o mesmo fluxo antes e depois: boot, abertura de programa e tarefa principal. Sem métrica, “ficou melhor” pode ser apenas impressão." },
           { titulo: "Formate somente com motivo", desc: "Reinstalar pode corrigir corrupção persistente, mas não resolve fonte, memória, temperatura ou armazenamento instável." },
         ],
+        fecho: {
+          antes: "Quando o gargalo medido estiver entre memória e armazenamento, compare ",
+          to: "/ferramentas/ssd-ou-ram",
+          anchor: "qual upgrade faz sentido: SSD ou RAM",
+          depois: " antes de comprar componentes; a orientação não substitui a verificação de compatibilidade.",
+          relacao: {
+            tipo: "ferramenta-auxilia-decisao",
+            condicao: "Lentidão reproduzida e suspeita de limitação por memória ou armazenamento, sem sinais de falha física.",
+          },
+        },
       },
     ],
     fontes: [
