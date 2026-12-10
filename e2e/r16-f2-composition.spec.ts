@@ -34,7 +34,27 @@ test.describe("R16 composition: affected owner SSR", () => {
     test(equipment + " SSR editorial link", async ({page}) => {
       expect((await page.goto("/equipamentos/" + equipment))?.status()).toBe(200);
       await expect(page.locator("main h1")).toBeVisible();
-      await expect(page.locator('main a[href="/problemas/' + destination + '"]')).toBeVisible();
+      const links = page.locator('main a[href="/problemas/' + destination + '"]');
+      if (equipment === "roteador") {
+        // The 4E diagnostic paragraph and the related-content card serve
+        // different reading contexts. Require both, without hiding duplicates.
+        await expect(links).toHaveCount(2);
+        const inline = page
+          .locator('main [data-bloco-4e="/equipamentos/roteador"] p')
+          .getByRole("link", { name: "quedas recorrentes de conexão", exact: true });
+        await expect(inline).toHaveCount(1);
+        await expect(inline).toHaveAttribute("href", "/problemas/wifi-instavel");
+        await expect(inline).toBeVisible();
+        const card = page
+          .locator('main section[aria-labelledby="relacionados"]')
+          .getByRole("link", { name: /^Wi-Fi caindo ou lento/ });
+        await expect(card).toHaveCount(1);
+        await expect(card).toHaveAttribute("href", "/problemas/wifi-instavel");
+        await expect(card).toBeVisible();
+      } else {
+        await expect(links).toHaveCount(1);
+        await expect(links).toBeVisible();
+      }
       await expect(page.locator("head title")).toHaveCount(1);
       await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", SITE_URL + "/equipamentos/" + equipment);
     });
