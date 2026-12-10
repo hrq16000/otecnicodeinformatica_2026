@@ -260,7 +260,7 @@ export const TECHNICAL_DECISION_PROTOCOLS: TechnicalDecisionProtocol[] = [
     ],
     stop: "Não alterar firewall, servidor, contas administrativas, permissões ou sistema de produção sem autorização, cópia adequada e janela combinada. Suspeita de incidente de segurança exige preservar evidências e isolar conforme o procedimento do responsável.",
     decision:
-      "Suporte pontual trata um incidente delimitado. Manutenção preventiva organiza riscos recorrentes, inventário e verificações programadas. Acompanhamento recorrente depende de escopo negociado e responsáveis definidos; não pressupõe contrato ou SLA publicado.",
+      "Suporte pontual trata um incidente delimitado. Manutenção preventiva organiza riscos recorrentes, inventário e verificações programadas. Acompanhamento recorrente depende de escopo negociado, responsáveis definidos e condições formalmente acordadas antes da contratação.",
     modality:
       "O remoto pode investigar software e configurações quando o acesso autorizado funciona. A visita permite verificar estações, rede física e periféricos. Falha física pode exigir bancada ou fornecedor externo; a modalidade depende do impacto e da autorização.",
     acceptance:

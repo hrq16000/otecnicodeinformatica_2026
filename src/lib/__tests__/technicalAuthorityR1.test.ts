@@ -102,7 +102,9 @@ describe("Autoridade técnica F4 #409", () => {
     const enterprise = TECHNICAL_DECISION_PROTOCOLS.find(
       (p) => p.id === "continuidade-empresarial",
     );
-    expect(enterprise?.decision).toContain("não pressupõe contrato ou SLA");
+    expect(enterprise?.decision).toContain(
+      "condições formalmente acordadas antes da contratação",
+    );
     expect(enterprise?.investigation.join(" ")).toContain("destino separado");
   });
 
