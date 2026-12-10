@@ -525,9 +525,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/tecnico-informatica-sao-jose-pinhais",
-    title: "Técnico em São José dos Pinhais para Notebook e PC",
+    title: "Técnico de Informática em São José dos Pinhais | PC e Notebook",
     description:
-      "Técnico de informática em São José dos Pinhais: formatação, conserto de notebook e PC, upgrade de SSD, redes e suporte a empresas.",
+      "Técnico de informática em São José dos Pinhais para PC, notebook, Wi-Fi e empresas. Informe o problema e o bairro para avaliar visita, coleta ou suporte remoto.",
   },
   {
     path: "/tecnico-informatica-pinhais",
