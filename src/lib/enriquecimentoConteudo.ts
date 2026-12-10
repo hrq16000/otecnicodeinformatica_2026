@@ -146,7 +146,7 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
 
   "/problemas/wifi-instavel": {
     respostaRapida:
-      "Wi-Fi que cai ou fica lento em parte do imóvel quase sempre é problema de cobertura ou de interferência, não de velocidade contratada. O teste que separa tudo é simples: se por cabo a conexão vai bem e sem fio não, o plano está entregando e a distribuição do sinal é que precisa ser corrigida.",
+      "Wi-Fi que cai em parte do imóvel pode envolver cobertura, interferência ou o dispositivo. Compare a mesma tarefa por cabo, perto do roteador e no ponto afetado. Uma conexão cabeada estável torna a distribuição sem fio uma hipótese prioritária, mas não comprova a qualidade do link em todos os horários.",
     tabelaDiagnostica: {
       titulo: "Sintoma, causa provável e o teste que confirma",
       linhas: [
@@ -181,14 +181,27 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
       {
         id: "registro-minimo-wifi",
         titulo: "Registro mínimo para comparar um problema de Wi‑Fi",
+        fotoInstrutiva: {
+          src: "/blog/computador-nao-conecta-na-internet-por-cabo.webp",
+          srcSet: "/blog/computador-nao-conecta-na-internet-por-cabo-768.webp 768w, /blog/computador-nao-conecta-na-internet-por-cabo.webp 1200w",
+          width: 1200,
+          height: 630,
+          alt: "Porta Ethernet RJ-45 de notebook com contatos metálicos visíveis",
+          legenda: "A porta Ethernet permite comparar a rede cabeada com o Wi-Fi. Esta referência física é de um notebook antigo; modelos atuais podem exigir adaptador compatível. Use uma porta LAN autorizada do roteador, sem desconectar a entrada do provedor nem forçar o encaixe.",
+          autor: "Pittigrilli / Zinnmann (Wikimedia Commons)",
+          origem: "https://commons.wikimedia.org/wiki/File:RJ-45_Ethernet_socket_on_Lenovo_T410_Laptop.jpg",
+          licenca: "CC BY-SA 4.0",
+          licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        },
         intro: "Anote os dados antes de trocar canal, resetar o roteador ou contratar outro plano. O histórico torna o defeito reproduzível.",
         itens: [
           { titulo: "Dispositivo e sistema", desc: "Registre modelo do celular ou notebook, versão do sistema, adaptador e se o teste foi feito por Wi‑Fi ou cabo." },
           { titulo: "Local e distância", desc: "Anote cômodo, número de paredes, distância aproximada e se portas ou móveis mudaram entre os testes." },
           { titulo: "Horário e duração", desc: "Informe quando começou, quanto dura a queda e se todos os dispositivos perdem conexão ao mesmo tempo." },
           { titulo: "Resultado separado", desc: "Registre acesso ao roteador, acesso a sites por nome e acesso por endereço IP. Isso ajuda a diferenciar rádio, DNS e link externo." },
-          { titulo: "Mudança realizada", desc: "Anote cada alteração, valor anterior e resultado. Se piorar, reverta para o estado conhecido em vez de acumular mudanças." },
+          { titulo: "Mudança realizada", desc: "Anote cada alteração, valor anterior e resultado. Em empresa, não reinicie ou modifique equipamentos compartilhados sem autorização. Após intervenção, repita a tarefa no ambiente afetado e registre o período observado." },
         ],
+        fecho: { antes: "Use o ", to: "/ferramentas/roteiro-wifi-instavel", anchor: "roteiro de Wi-Fi instável", depois: " para organizar as comparações antes de contratar outro plano ou equipamento." },
       },
       {
         id: "matriz-teste-wifi",
@@ -251,6 +264,13 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
             desc: "Conjunto de pontos que se comportam como uma rede única, permitindo o aparelho trocar de ponto sem cair a conexão. É diferente de repetidor, que cria um salto extra. Mesh também depende de bom posicionamento e rende bem mais quando os pontos são ligados por cabo.",
           },
         ],
+      },
+    ],
+    fontes: [
+      {
+        titulo: "Microsoft Support — diagnóstico de Wi-Fi no Windows",
+        url: "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+        nota: "Verificação de rádio, adaptador e frequência.",
       },
     ],
   },
@@ -1140,16 +1160,34 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
       {
         id: "medicao-lentidao-sem-formatar",
         titulo: "Medição mínima antes de recomendar upgrade ou formatação",
+        fotoInstrutiva: {
+          src: "/blog/como-fazer-upgrade-ssd-nvme.webp",
+          srcSet: "/blog/como-fazer-upgrade-ssd-nvme-768.webp 768w, /blog/como-fazer-upgrade-ssd-nvme.webp 1200w",
+          width: 1200,
+          height: 630,
+          alt: "Dois conectores de SSD M.2 com recortes diferentes nos contatos dourados",
+          legenda: "M.2 é o formato físico: SATA e NVMe usam protocolos distintos, e NVMe utiliza PCI Express. Observe os recortes dos conectores; formato e encaixe não garantem compatibilidade. Confirme protocolo, comprimento e suporte no manual do modelo antes de comprar.",
+          autor: "User5515 (Wikimedia Commons)",
+          origem: "https://commons.wikimedia.org/wiki/File:256GB_2230_NVME_SSD_%2B_256GB_NGFF_SSD.jpg",
+          licenca: "CC0 1.0",
+          licencaUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        },
         itens: [
           { titulo: "Reproduza o sintoma", desc: "Anote tarefa, tempo de espera e se a lentidão ocorre sempre ou apenas em horários e aplicativos específicos." },
-          { titulo: "Observe o recurso limitante", desc: "CPU, memória, disco e temperatura contam histórias diferentes. O maior percentual isolado não prova a causa." },
+          { titulo: "Observe o recurso limitante", desc: "No Windows, observe CPU, memória e disco no Gerenciador de Tarefas durante a tarefa lenta. Memória próxima do limite ao alternar programas sugere pressão de RAM; disco ocupado ao abrir arquivos orienta investigar processos e armazenamento. Piora após uso prolongado também pode exigir avaliação térmica. Nenhum percentual isolado prova defeito." },
           { titulo: "Separe software de hardware", desc: "Inicialização carregada, malware e atualização podem coexistir com HD lento, RAM insuficiente ou aquecimento. Faça testes em sequência." },
           { titulo: "Defina o critério de sucesso", desc: "Compare o mesmo fluxo antes e depois: boot, abertura de programa e tarefa principal. Sem métrica, “ficou melhor” pode ser apenas impressão." },
-          { titulo: "Formate somente com motivo", desc: "Reinstalar pode corrigir corrupção persistente, mas não resolve fonte, memória, temperatura ou armazenamento instável." },
+          { titulo: "Formate somente com motivo", desc: "Reinstalar pode corrigir corrupção persistente, mas não resolve fonte, memória, temperatura ou armazenamento instável. Se houver estalos repetidos, desconexões ou erros persistentes de leitura, interrompa o uso; não force cópias nem testes em mídia instável. Sem cópia conferida de dados críticos, preserve os arquivos antes de qualquer reinstalação." },
         ],
+        fecho: { antes: "Para comparar os recursos no seu uso real, siga o ", to: "/ferramentas/checklist-computador-lento", anchor: "checklist de desempenho", depois: " antes de decidir por uma peça ou reinstalação." },
       },
     ],
     fontes: [
+      {
+        titulo: "Seagate — identificação de sons de disco rígido",
+        url: "https://www.seagate.com/br/pt/support/kb/identifying-hard-drive-sounds-and-determining-what-they-mean/",
+        nota: "Sinais sonoros anormais e risco de uso continuado.",
+      },
       {
         titulo: "Microsoft Support — Dicas para melhorar o desempenho do PC no Windows",
         url: "https://support.microsoft.com/pt-BR/Windows/Experience/performance-optimization/tips-to-improve-pc-performance-in-windows",
@@ -1162,6 +1200,29 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
       },
     ],
   },
+  "/problemas/impressora-nao-imprime": {
+    blocos: [
+      {
+        id: "fix-impressora-comunicacao",
+        titulo: "Da conexão à tarefa de impressão",
+        intro: "Offline descreve comunicação, não a causa do defeito. Se houver cheiro de queimado, interrompa o uso e desligue somente se for seguro. Não apague filas compartilhadas, reinicie servidores ou instale drivers por tentativa.",
+        itens: [
+          { titulo: "Impressora ligada, mas offline", desc: "Confira no painel se há aviso de papel ou consumível. Se o modelo oferece página de teste interna, o resultado ajuda a separar o mecanismo da comunicação; não prova que a fila do computador funciona." },
+          { titulo: "Só uma estação falha", desc: "Compare a fila e a impressora selecionada com uma estação autorizada que imprime. Em uma fila TCP/IP, confira se o endereço corresponde ao exibido no painel. Se várias estações falham, registre a hora e o serviço compartilhado; não altere porta, endereço ou spooler sem autorização." },
+          { titulo: "Confirme a conclusão", desc: "Envie uma tarefa representativa da estação afetada e confira saída, conteúdo e estado da fila. Em ambiente empresarial, obtenha autorização e confirme as demais estações afetadas; não declare o incidente encerrado apenas porque a impressora aparece online." },
+        ],
+        fecho: { antes: "Se a comunicação falha junto com outros aparelhos, compare também o ", to: "/ferramentas/roteiro-wifi-instavel", anchor: "roteiro de Wi-Fi instável", depois: " quando a impressora usa rede sem fio." },
+      },
+    ],
+    fontes: [
+      {
+        titulo: "Microsoft Support — problemas de conexão e impressão",
+        url: "https://support.microsoft.com/pt-br/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows",
+        nota: "Separa conexão, fila, driver e estado offline.",
+      },
+    ],
+  },
+
   "/problemas/notebook-nao-liga": {
     respostaRapida:
       "Antes de pensar em formatar ou trocar peça, separe o sintoma: sem LED e sem ventoinha é um caminho de energia; LED aceso com tela preta é outro; logo do fabricante ou recuperação do Windows indicam que o notebook ligou e o problema é de inicialização.",
@@ -1178,17 +1239,35 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
       {
         id: "limite-seguro-notebook-nao-liga",
         titulo: "Quando a checagem externa termina e a avaliação começa",
-        intro: "O objetivo da primeira etapa é registrar o sintoma sem criar uma segunda falha. Abrir o equipamento, trocar bateria por tentativa ou insistir em ligar não são atalhos seguros.",
+        fotoInstrutiva: {
+          src: "/blog/monitor-sem-sinal-o-que-verificar.webp",
+          srcSet: "/blog/monitor-sem-sinal-o-que-verificar-768.webp 768w, /blog/monitor-sem-sinal-o-que-verificar.webp 1200w",
+          width: 1200,
+          height: 630,
+          alt: "Conector macho HDMI de tamanho padrão, com extremidade metálica trapezoidal",
+          legenda: "Este conector transporta vídeo para uma tela externa. Se o notebook apresenta sinais de partida e possui saída HDMI compatível, um monitor com entrada correta pode ajudar a separar a tela interna do restante do caminho de vídeo. Não force o encaixe; nem todo notebook usa esta porta.",
+          autor: "Kannan Shanmugam (Wikimedia Commons)",
+          origem: "https://commons.wikimedia.org/wiki/File:HDMI_Cable.JPG",
+          licenca: "CC BY-SA 4.0",
+          licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        },
+        intro: "Antes de testar: se houve líquido, cheiro de queimado, bateria deformada ou calor anormal, interrompa o uso. Não abra o equipamento, não troque bateria por tentativa e não insista em ligar.",
         itens: [
+          { titulo: "Há sinais de partida, mas a tela fica preta", desc: "Se não houve líquido, calor anormal ou dano físico, confira brilho e entrada de um monitor externo compatível. Imagem externa sugere investigar o caminho da tela interna; ausência de imagem externa não comprova defeito de placa nem exclui falha de POST. Registre LEDs e bipes conforme o manual." },
           { titulo: "Há energia, mas não há Windows", desc: "Se o logo aparece ou a tela de recuperação é exibida, o notebook já concluiu parte da partida. Preserve mensagens e dados: a decisão passa a ser de sistema e armazenamento, não de conector ou carregador." },
           { titulo: "BitLocker vem antes de qualquer recuperação", desc: "Algumas ferramentas do ambiente de recuperação precisam da chave para acessar o volume. Confirme que a chave de recuperação está disponível em outro dispositivo antes de tentar restaurar, redefinir ou reinstalar." },
-          { titulo: "Líquido, cheiro ou bateria inchada interrompem o teste", desc: "Desligue, remova da tomada e não use secador, arroz ou carregador alternativo. Esses sinais exigem avaliação de bancada e podem envolver risco elétrico e corrosão." },
+          { titulo: "Líquido, cheiro ou bateria inchada interrompem o teste", desc: "Desligue e desconecte da tomada somente se for seguro; não use secador, arroz ou carregador alternativo. Esses sinais exigem avaliação adequada e podem envolver risco elétrico e corrosão." },
           { titulo: "Dados importantes mudam a ordem", desc: "Quando os arquivos não têm cópia, preservar o armazenamento vem antes de qualquer reset. Reinstalação pode ser adequada depois, mas não é a primeira ação quando ainda há dúvida sobre os dados." },
         ],
-        fecho: { antes: "Quando o Windows chega à recuperação, compare as alternativas de menor impacto no guia de ", to: "/blog/windows-reparo-automatico-em-loop", anchor: "reparo automático em laço", depois: "." },
+        fecho: { antes: "Se há sinais de partida, use o ", to: "/ferramentas/roteiro-falha-de-inicializacao", anchor: "roteiro de falha de inicialização", depois: " para registrar onde o processo para." },
       },
     ],
     fontes: [
+      {
+        titulo: "HP Support — computador não liga ou não inicia",
+        url: "https://support.hp.com/us-en/document/ish_3974055-3873564-16",
+        nota: "Distingue ausência de energia, vídeo e inicialização; consultar o manual do modelo.",
+      },
       {
         titulo: "Microsoft Support — Opções de recuperação no Windows",
         url: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows",
