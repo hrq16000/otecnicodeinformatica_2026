@@ -9,7 +9,7 @@ export function TechnicalDecisionProtocols() {
         id="protocolos-tecnicos"
         className="scroll-mt-24 font-heading text-2xl font-bold text-foreground"
       >
-        Como avaliar uma proposta técnica: três protocolos de decisão
+        Como avaliar uma proposta técnica: protocolos de decisão
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         Estes roteiros orientam o diagnóstico e a contratação. São critérios
@@ -112,6 +112,29 @@ export function TechnicalDecisionProtocols() {
               <dd>{p.evidence}</dd>
             </div>
           </dl>
+          {p.sources && (
+            <div className="mt-4 text-sm">
+              <h4 className="font-semibold text-foreground">
+                Referências técnicas específicas
+              </h4>
+              <ul className="mt-2 space-y-2">
+                {p.sources.map((source) => (
+                  <li key={source.url}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-accent underline"
+                    >
+                      {source.titulo}
+                    </a>
+                    {" — "}
+                    {source.nota}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <li>
               <a

@@ -51,6 +51,20 @@ test.describe("R16 composition: affected owner SSR", () => {
         await expect(card).toHaveCount(1);
         await expect(card).toHaveAttribute("href", "/problemas/wifi-instavel");
         await expect(card).toBeVisible();
+      } else if (equipment === "notebook") {
+        await expect(links).toHaveCount(2);
+        const inline = page
+          .locator('main section[aria-labelledby="decisao-upgrade-notebook"] p')
+          .getByRole("link", { name: "computador ligado sem imagem", exact: true });
+        await expect(inline).toHaveCount(1);
+        await expect(inline).toHaveAttribute("href", "/problemas/computador-nao-da-imagem");
+        await expect(inline).toBeVisible();
+        const card = page
+          .locator('main section[aria-labelledby="relacionados"]')
+          .getByRole("link", { name: /^Notebook liga, mas não aparece imagem/ });
+        await expect(card).toHaveCount(1);
+        await expect(card).toHaveAttribute("href", "/problemas/computador-nao-da-imagem");
+        await expect(card).toBeVisible();
       } else {
         await expect(links).toHaveCount(1);
         await expect(links).toBeVisible();
