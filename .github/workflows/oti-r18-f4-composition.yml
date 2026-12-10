@@ -1,0 +1,141 @@
+name: OTI R18 F4 — composição única SSR e hidratação
+on:
+  push:
+    branches: [qa/oti-r18-f4-composition]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: before
+            sha: cfaa042d2887e1eaeb0af9919729ac08af699b23
+          - label: after
+            sha: 23e56d2557e7fde5b812429ad297625ad92b5067
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: "true"
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      QA_VARIANT: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned Bun
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Compare owners without changing production tests
+        run: |
+          cat > e2e/qa-r18-f4-composition.spec.ts <<'SPEC'
+          import { expect, test } from "@playwright/test";
+          const after = process.env.QA_VARIANT === "after";
+          const rows = [
+            ["notebook-nao-liga","limite-seguro-notebook-nao-liga","monitor-sem-sinal-o-que-verificar","/ferramentas/roteiro-falha-de-inicializacao"],
+            ["computador-lento","medicao-lentidao-sem-formatar","como-fazer-upgrade-ssd-nvme","/ferramentas/checklist-computador-lento"],
+            ["wifi-instavel","registro-minimo-wifi","computador-nao-conecta-na-internet-por-cabo","/ferramentas/roteiro-wifi-instavel"],
+            ["impressora-nao-imprime","fix-impressora-comunicacao",null,"/ferramentas/roteiro-wifi-instavel"],
+          ] as const;
+          for (const [slug,id,photoSlug,tool] of rows) {
+            for (const width of [390,768,1440]) {
+              for (const js of (after ? [false,true] : [false])) {
+                test.describe(`${slug}-${width}-js-${js}`, () => {
+                  test.use({ viewport: { width, height: 900 }, javaScriptEnabled: js, reducedMotion: "reduce" });
+                  test("SSR visible and unique, matched evidence", async ({ page, request }, info) => {
+                    const route = "/problemas/" + slug;
+                    const raw = await request.get(route, {maxRedirects:0});
+                    expect(raw.status()).toBe(200);
+                    const html = await raw.text();
+                    await info.attach("raw-ssr", {body:html,contentType:"text/html"});
+                    const proof = await page.evaluate(({html,id}) => {
+                      const doc = new DOMParser().parseFromString(html,"text/html");
+                      const sections = [...doc.querySelectorAll('section[aria-labelledby="'+id+'"]')];
+                      return {
+                        main:doc.querySelectorAll("main").length,
+                        h1:doc.querySelectorAll("main h1").length,
+                        hidden:sections.map(s=>!!s.closest('[hidden], [aria-hidden="true"], template')),
+                        count:sections.length,
+                        canonical:[...doc.querySelectorAll('link[rel="canonical"]')].map(s=>s.getAttribute("href")),
+                        robots:[...doc.querySelectorAll('meta[name="robots"]')].map(s=>s.getAttribute("content")),
+                        reveal:html.includes("function $RC")||html.includes('$RC('),
+                      };
+                    },{html,id});
+                    await info.attach("ssr-proof",{body:JSON.stringify(proof),contentType:"application/json"});
+                    expect(proof.h1).toBe(1);
+                    expect(proof.canonical).toEqual(["https://otecnicodeinformatica.com.br"+route]);
+                    expect(proof.robots).toHaveLength(1);
+                    expect(proof.robots[0]).not.toContain("noindex");
+                    if(after){
+                      expect(proof.count).toBe(1);
+                      expect(proof.hidden).toEqual([false]);
+                    }
+                    const errors:string[]=[];
+                    page.on("pageerror",e=>errors.push(e.message));
+                    const response=await page.goto(route,{waitUntil:"load"});
+                    expect(response?.status()).toBe(200);
+                    const main=page.locator("main");
+                    await expect(main.locator("h1")).toBeVisible();
+                    const section=main.locator('section[aria-labelledby="'+id+'"]');
+                    if(after){
+                      await expect(section).toHaveCount(1);
+                      await expect(section).toBeVisible();
+                      await expect(page.locator('#conhecimento-aplicado')).toHaveCount(0);
+                      const photo=section.locator("figure img");
+                      await expect(photo).toHaveCount(photoSlug?1:0);
+                      if(photoSlug){
+                        await expect(photo).toHaveAttribute("src","/blog/"+photoSlug+".webp");
+                        await expect(photo).toHaveAttribute("width","1200");
+                        await expect(photo).toHaveAttribute("height","630");
+                        await expect(photo).toHaveAttribute("alt",/.+/);
+                        await photo.scrollIntoViewIfNeeded();
+                        await expect.poll(()=>photo.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+                        await expect(section.locator('figcaption a[href*="commons.wikimedia.org"]')).toHaveCount(1);
+                        await expect(section.locator('figcaption a[href*="creativecommons.org"]')).toHaveCount(1);
+                        await expect(section.locator("figcaption")).toContainText("não é registro de atendimento");
+                      }
+                      await expect(section.locator('a[href="'+tool+'"]')).toHaveCount(1);
+                      expect((await request.get(tool,{maxRedirects:0})).status()).toBe(200);
+                      const geom=await section.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
+                      expect(geom.scroll).toBeLessThanOrEqual(geom.client+1);
+                      await section.screenshot({path:info.outputPath("section.png"),animations:"disabled"});
+                    }
+                    await page.screenshot({path:info.outputPath("page.png"),fullPage:true,animations:"disabled"});
+                    if(js) expect(errors.filter(e=>/hydrat|Minified React error/i.test(e))).toEqual([]);
+                  });
+                });
+              }
+            }
+          }
+          SPEC
+          npx --no-install playwright test e2e/qa-r18-f4-composition.spec.ts --project=chromium --retries=0 --workers=1 --reporter=list,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: proof.json
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r18-f4-composition-${{ matrix.label }}
+          path: |
+            proof.json
+            test-results/
+          if-no-files-found: error
+          retention-days: 14
