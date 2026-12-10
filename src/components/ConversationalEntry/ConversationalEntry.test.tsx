@@ -151,8 +151,9 @@ describe("R18 — resultados declarados e continuidade opcional", () => {
     expect(answer?.href).toBe("/problemas/computador-lento");
     expect(answer?.summary).toMatch(/capacidade instalada.*não confirma/);
     expect(answer?.summary).toMatch(/processos/);
-    expect(answer?.related?.map(link => link.href)).toContain("/ferramentas/ssd-ou-ram");
-    expect(answer?.related?.map(link => link.href)).toContain("/ferramentas/checklist-computador-lento");
+    if (!answer || !("related" in answer)) throw new Error("A orientação contextual deve incluir ferramentas relacionadas.");
+    expect(answer.related.map(link => link.href)).toContain("/ferramentas/ssd-ou-ram");
+    expect(answer.related.map(link => link.href)).toContain("/ferramentas/checklist-computador-lento");
   });
   it.each(["Bateria danificada", "Meu HD fazendo barulho", "Disco com ruído", "Alta tensão", "Dados críticos", "Falha elétrica", "Meu notebook molhou"])("stops risky attempts: %s", async (text) => {
     const { knowledgeIntent, knowledgeReply } = await import("@/lib/funnel/entryReplies");
