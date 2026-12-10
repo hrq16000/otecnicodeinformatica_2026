@@ -1,4 +1,7 @@
-import { NOTEBOOK_NAO_LIGA_META, COMPUTADOR_LENTO_META } from "../config/dedicated-problem-metadata.mjs";
+import {
+  NOTEBOOK_NAO_LIGA_META,
+  COMPUTADOR_LENTO_META,
+} from "../config/dedicated-problem-metadata.mjs";
 import { readFileSync } from "node:fs";
 import { commercialConfig } from "./lib/commercial-policy.mjs";
 import { nationalSupportCampaign } from "../config/national-support-campaign.mjs";
