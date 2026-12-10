@@ -1,8 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { legacyRouteElements } from "@/legacyRouteElements";
+import NotebookNaoLiga from "@/pages/problemas/NotebookNaoLiga";
+import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 
-const RouteComponent = legacyRouteElements["/problemas/notebook-nao-liga"];
+// Resolve content in the route-owned chunk, not a second React.lazy boundary.
+// Cold SSR must expose the page and metadata without a reveal script.
+function NotebookNaoLigaRoute() {
+  return (
+    <>
+      <NotebookNaoLiga />
+      <JsonLdSsrSink />
+    </>
+  );
+}
 
 export const Route = createFileRoute("/problemas_/notebook-nao-liga")({
-  component: RouteComponent,
+  component: NotebookNaoLigaRoute,
 });
