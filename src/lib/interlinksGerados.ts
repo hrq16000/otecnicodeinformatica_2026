@@ -10,83 +10,63 @@ export type InterlinkContextual = {
 export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
   "/problemas/notebook-nao-liga": [
     {
-      "href": "/servicos/formatacao",
-      "anchor": "formatação de PC e Notebook em Curitiba para quem tem notebook não liga",
-      "contexto": "servico"
-    },
-    {
       "href": "/servicos/manutencao-de-notebook",
-      "anchor": "assistência Técnica de Notebook em Curitiba para quem tem notebook não liga",
+      "anchor": "Avaliação de alimentação e inicialização do notebook",
       "contexto": "servico"
     },
     {
-      "href": "/problemas/computador-lento",
-      "anchor": "sintoma parecido: computador Lento",
-      "contexto": "problema"
+      "href": "/servicos/conserto-placa",
+      "anchor": "Avaliação de placa quando a falha do circuito for indicada",
+      "contexto": "servico"
     },
     {
       "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "sintoma parecido: computador liga e não dá imagem",
+      "anchor": "Diferencie ausência de imagem com sinais de energia",
       "contexto": "problema"
     },
     {
-      "href": "/bairros/cic",
-      "anchor": "atendimento em CIC (Cidade Industrial) para notebook não liga",
-      "contexto": "bairro"
+      "href": "/problemas/notebook-nao-carrega",
+      "anchor": "Investigue a alimentação quando o notebook não carrega",
+      "contexto": "problema"
     }
   ],
   "/problemas/computador-lento": [
     {
-      "href": "/servicos/formatacao",
-      "anchor": "formatação de PC e Notebook em Curitiba para quem tem computador lento",
-      "contexto": "servico"
-    },
-    {
       "href": "/servicos/manutencao-de-computador",
-      "anchor": "assistência Técnica de Computador em Curitiba para quem tem computador lento",
+      "anchor": "Avaliação do gargalo de desempenho do computador",
       "contexto": "servico"
     },
     {
-      "href": "/problemas/tela-azul",
-      "anchor": "sintoma parecido: tela azul no Windows",
+      "href": "/servicos/upgrade-ssd-ram",
+      "anchor": "Upgrade de memória ou armazenamento quando o gargalo for confirmado",
+      "contexto": "servico"
+    },
+    {
+      "href": "/problemas/hd-fazendo-barulho",
+      "anchor": "Interrompa a investigação de lentidão se o HD apresentar ruído mecânico",
       "contexto": "problema"
     },
     {
-      "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "compare com computador liga e não dá imagem",
+      "href": "/problemas/computador-esquentando",
+      "anchor": "Investigue temperatura quando a lentidão aparece sob carga",
       "contexto": "problema"
-    },
-    {
-      "href": "/bairros/batel",
-      "anchor": "atendimento em Batel para computador lento",
-      "contexto": "bairro"
     }
   ],
   "/problemas/wifi-instavel": [
     {
+      "href": "/servicos/redes-e-wifi",
+      "anchor": "Diagnóstico de cobertura e estabilidade da rede sem fio",
+      "contexto": "servico"
+    },
+    {
       "href": "/servicos/suporte-home-office",
-      "anchor": "suporte Técnico para Home Office em Curitiba para quem tem wi-Fi caindo ou lento em parte da casa ou do escritório",
+      "anchor": "Suporte quando a conexão compromete o trabalho remoto",
       "contexto": "servico"
     },
     {
-      "href": "/servicos/pc-gamer",
-      "anchor": "manutenção de PC Gamer em Curitiba para quem tem wi-Fi caindo ou lento em parte da casa ou do escritório",
-      "contexto": "servico"
-    },
-    {
-      "href": "/problemas/computador-desliga-sozinho",
-      "anchor": "sintoma parecido: computador desliga sozinho",
+      "href": "/problemas/impressora-nao-imprime",
+      "anchor": "Investigue impressão quando a impressora também perde comunicação",
       "contexto": "problema"
-    },
-    {
-      "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "sintoma parecido: computador liga e não dá imagem — 2",
-      "contexto": "problema"
-    },
-    {
-      "href": "/bairros/agua-verde",
-      "anchor": "atendimento em Água Verde para wi-Fi caindo ou lento em parte da casa ou do escritório",
-      "contexto": "bairro"
     }
   ],
   "/problemas/tela-azul": [
@@ -101,13 +81,13 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
       "contexto": "servico"
     },
     {
-      "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "sintoma parecido: computador liga e não dá imagem — 3",
+      "href": "/problemas/computador-lento",
+      "anchor": "Compare lentidão e travamentos que antecedem a tela azul",
       "contexto": "problema"
     },
     {
-      "href": "/problemas/computador-lento",
-      "anchor": "compare com computador Lento",
+      "href": "/problemas/windows-nao-inicia",
+      "anchor": "Se o erro impede a inicialização, investigue a partida do Windows",
       "contexto": "problema"
     },
     {
@@ -128,13 +108,13 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
       "contexto": "servico"
     },
     {
-      "href": "/problemas/computador-lento",
-      "anchor": "sintoma parecido: computador Lento — 2",
+      "href": "/problemas/hd-fazendo-barulho",
+      "anchor": "Se o HD emite ruído mecânico, interrompa as tentativas de recuperação",
       "contexto": "problema"
     },
     {
       "href": "/problemas/notebook-molhado",
-      "anchor": "sintoma parecido: notebook molhado com água ou café",
+      "anchor": "Se houve contato com líquido, preserve o equipamento desligado",
       "contexto": "problema"
     },
     {
@@ -155,13 +135,13 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
       "contexto": "servico"
     },
     {
-      "href": "/problemas/wifi-instavel",
-      "anchor": "sintoma parecido: wi-Fi caindo ou lento",
+      "href": "/problemas/computador-esquentando",
+      "anchor": "Investigue temperatura quando o desligamento ocorre sob carga",
       "contexto": "problema"
     },
     {
       "href": "/problemas/notebook-nao-carrega",
-      "anchor": "sintoma parecido: notebook não carrega",
+      "anchor": "Se o notebook desliga sem o carregador, investigue a alimentação",
       "contexto": "problema"
     },
     {
@@ -183,12 +163,12 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
     },
     {
       "href": "/problemas/computador-desliga-sozinho",
-      "anchor": "compare com computador desliga sozinho",
+      "anchor": "Se o notebook perde energia durante o uso, diferencie desligamento de falha de carga",
       "contexto": "problema"
     },
     {
-      "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "sintoma parecido: computador liga e não dá imagem — 4",
+      "href": "/problemas/notebook-nao-liga",
+      "anchor": "Se não há sinais de energia, observe os limites da checagem externa",
       "contexto": "problema"
     },
     {
@@ -210,12 +190,12 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
     },
     {
       "href": "/problemas/cheiro-de-queimado",
-      "anchor": "sintoma parecido: cheiro de queimado no computador",
+      "anchor": "Se houver também cheiro de queimado, desligue sem insistir",
       "contexto": "problema"
     },
     {
-      "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "sintoma parecido: computador liga e não dá imagem — 5",
+      "href": "/problemas/arquivos-apagados",
+      "anchor": "Se os arquivos ficaram inacessíveis, priorize a preservação dos dados",
       "contexto": "problema"
     },
     {
@@ -236,13 +216,13 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
       "contexto": "servico"
     },
     {
-      "href": "/problemas/teclado-notebook-nao-funciona",
-      "anchor": "sintoma parecido: teclado do notebook não funciona",
+      "href": "/problemas/notebook-nao-liga",
+      "anchor": "Se não há sinais de energia, investigue a alimentação antes do vídeo",
       "contexto": "problema"
     },
     {
       "href": "/problemas/computador-desliga-sozinho",
-      "anchor": "sintoma parecido: computador desliga sozinho — 2",
+      "anchor": "Se a imagem desaparece junto com o desligamento, diferencie perda de energia",
       "contexto": "problema"
     },
     {
@@ -291,12 +271,12 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
     },
     {
       "href": "/problemas/cheiro-de-queimado",
-      "anchor": "compare com cheiro de queimado no computador",
+      "anchor": "Cheiro de queimado após líquido exige interromper a energização",
       "contexto": "problema"
     },
     {
       "href": "/problemas/notebook-nao-carrega",
-      "anchor": "compare com notebook não carrega",
+      "anchor": "Se a carga falhou após o contato com líquido, não teste outro carregador",
       "contexto": "problema"
     },
     {
@@ -318,12 +298,12 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
     },
     {
       "href": "/problemas/notebook-nao-liga",
-      "anchor": "sintoma parecido: notebook Não Liga",
+      "anchor": "Diferencie falha de partida do Windows de ausência de energia",
       "contexto": "problema"
     },
     {
       "href": "/problemas/tela-azul",
-      "anchor": "compare com tela azul no Windows",
+      "anchor": "Se aparece um código de tela azul durante a partida, registre a mensagem",
       "contexto": "problema"
     },
     {
@@ -345,12 +325,12 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
     },
     {
       "href": "/problemas/computador-lento",
-      "anchor": "sintoma parecido: computador Lento — 3",
+      "anchor": "Compare a lentidão que aparece após o aquecimento",
       "contexto": "problema"
     },
     {
-      "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "sintoma parecido: computador liga e não dá imagem — 7",
+      "href": "/problemas/computador-desliga-sozinho",
+      "anchor": "Se o equipamento desliga sob carga, investigue a proteção térmica",
       "contexto": "problema"
     },
     {
@@ -361,29 +341,14 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
   ],
   "/problemas/impressora-nao-imprime": [
     {
-      "href": "/servicos/manutencao-de-computador",
-      "anchor": "assistência Técnica de Computador em Curitiba para quem tem impressora não imprime mesmo aparecendo conectada",
-      "contexto": "servico"
-    },
-    {
-      "href": "/servicos/manutencao-de-notebook",
-      "anchor": "assistência Técnica de Notebook em Curitiba para quem tem impressora não imprime mesmo aparecendo conectada",
+      "href": "/conserto-impressora-curitiba",
+      "anchor": "Atendimento de impressora em Curitiba quando a avaliação for necessária",
       "contexto": "servico"
     },
     {
       "href": "/problemas/wifi-instavel",
-      "anchor": "compare com wi-Fi caindo ou lento",
+      "anchor": "Compare a perda de conexão em outros dispositivos da rede",
       "contexto": "problema"
-    },
-    {
-      "href": "/problemas/computador-desliga-sozinho",
-      "anchor": "sintoma parecido: computador desliga sozinho — 3",
-      "contexto": "problema"
-    },
-    {
-      "href": "/bairros/xaxim",
-      "anchor": "atendimento em Xaxim para impressora não imprime mesmo aparecendo conectada",
-      "contexto": "bairro"
     }
   ],
   "/problemas/teclado-notebook-nao-funciona": [
@@ -398,13 +363,8 @@ export const INTERLINKS_GERADOS: Record<string, InterlinkContextual[]> = {
       "contexto": "servico"
     },
     {
-      "href": "/problemas/computador-nao-da-imagem",
-      "anchor": "sintoma parecido: computador liga e não dá imagem — 8",
-      "contexto": "problema"
-    },
-    {
-      "href": "/problemas/wifi-instavel",
-      "anchor": "sintoma parecido: wi-Fi caindo ou lento — 2",
+      "href": "/problemas/notebook-molhado",
+      "anchor": "Se o teclado falhou após líquido, interrompa o uso do notebook",
       "contexto": "problema"
     },
     {
