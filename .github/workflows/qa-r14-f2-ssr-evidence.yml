@@ -1,0 +1,53 @@
+name: R14-F2 complementary SSR evidence (diagnostic only)
+on:
+  push:
+    branches: [qa/oti-local-r14-f2-ssr-evidence]
+permissions:
+  contents: read
+jobs:
+  ssr-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      PW_BROWSER: chromium
+      PW_SHARD_TAG: r14-f2
+      CI: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned Bun
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          test "$("$RUNNER_TEMP/oti-bun/bin/bun" --version)" = "1.4.2"
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - name: Record exact source identity
+        run: |
+          mkdir -p r14-evidence
+          git rev-parse HEAD > r14-evidence/head.txt
+          git rev-parse HEAD^{tree} > r14-evidence/tree.txt
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Complementary SSR tests on compiled preview
+        run: npx --no-install playwright test --config=playwright.ci.config.ts e2e/commercial-cold-ssr-r14-evidence.spec.ts
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r14-f2-ssr-evidence
+          path: |
+            r14-evidence/
+            playwright-report/chromium-r14-f2/results.json
+            test-results/chromium-r14-f2/
+          if-no-files-found: error
