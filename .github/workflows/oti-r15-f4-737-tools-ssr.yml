@@ -21,10 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 0316da582a866bef5b54b633aeb83aa7fe8efa3f
+          ref: 31e631bcd1598034e3ab09ec160e557c4e2e3e96
           persist-credentials: false
       - name: Confirm exact candidate
-        run: test "$(git rev-parse HEAD)" = "0316da582a866bef5b54b633aeb83aa7fe8efa3f"
+        run: test "$(git rev-parse HEAD)" = "31e631bcd1598034e3ab09ec160e557c4e2e3e96"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
@@ -113,7 +113,7 @@ jobs:
           
           SPEC
       - name: Prova SSR e HowTo (6 + 6 + 7 passos)
-        run: npx --no-install playwright test e2e/qa-r15-tools-ssr.spec.ts --project=chromium --retries=0 --reporter=list,json
+        run: npx --no-install playwright test e2e/qa-r15-tools-ssr.spec.ts --project=chromium --retries=0 --reporter=list,json --workers=1
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: r15-f4-tools-ssr.json
       - name: Evidence
