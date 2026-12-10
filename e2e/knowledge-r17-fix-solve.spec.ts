@@ -104,7 +104,25 @@ test.describe("Conhecimento Vivo — Fix & Solve, contraste e hit-test", () => {
         ).toBe(true);
 
       const target = links.nth(selectedIndex);
-      await target.scrollIntoViewIfNeeded();
+      const initialVisibility = await target.evaluate((element) => {
+        const rects = Array.from(element.getClientRects());
+        return rects.some(
+          (rect) =>
+            rect.right > 0 &&
+            rect.left < innerWidth &&
+            rect.bottom > 0 &&
+            rect.top < innerHeight,
+        )
+          ? "in-viewport"
+          : "outside-viewport";
+      });
+      await target.evaluate((element) =>
+        element.scrollIntoView({
+          block: "center",
+          inline: "nearest",
+          behavior: "instant",
+        }),
+      );
       await page.evaluate(
         async (link) => {
           await new Promise<void>((resolve) => {
@@ -127,8 +145,6 @@ test.describe("Conhecimento Vivo — Fix & Solve, contraste e hit-test", () => {
         },
         await target.elementHandle(),
       );
-      await page.waitForTimeout(0);
-
       const hitTest = await target.evaluate((element) => {
         const rects = Array.from(element.getClientRects()).map((rect) => ({
           left: rect.left,
@@ -175,7 +191,10 @@ test.describe("Conhecimento Vivo — Fix & Solve, contraste e hit-test", () => {
           },
         };
       });
-      expect(hitTest.state, JSON.stringify(hitTest)).toBe("target");
+      expect(
+        hitTest.state,
+        JSON.stringify({ initialVisibility, ...hitTest }),
+      ).toBe("target");
 
       const tabSelector =
         "a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1'])";
