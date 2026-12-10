@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "program": "OTI-DOMINANCIA-LOCAL-20261208",
   "issue": 409,
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "timezone": "America/Sao_Paulo",
-  "gitMainSha": "9df563132b1130b4521981d9db17bdbcab8d0a66",
-  "publishedSha": null,
-  "publicationEvidenceStatus": "UNAVAILABLE_483",
+  "gitMainSha": "bddf654a476ee2c4eddb6be6bdcb453e70fd2b6f",
+  "publishedSha": "a8e0a4dc9553ec0da58aa6ff5275985b64edcdde",
+  "publicationEvidenceStatus": "LAST_VERIFIED_SHA_STALE_CURRENT_UNKNOWN",
   "baseline": {
     "startInclusive": "2026-11-08",
     "endInclusive": "2026-12-05",
@@ -16,7 +16,7 @@
       "startInclusive": "2026-10-11",
       "endInclusive": "2026-11-07"
     },
-    "reason": "Janela solicitada, não medida; sem extração diária completa, amostra comparável e SHA publicado comprovado. Ajustar data de corte somente conforme disponibilidade real, registrando versão.",
+    "reason": "Janela solicitada, não medida; sem extração diária completa e amostra comparável. Último SHA público comprovado a8e0a4d, sem prova pública do SHA atual. Ajustar data de corte somente conforme disponibilidade real, registrando versão.",
     "organicTop3Share": null,
     "organicTop10Share": null,
     "mapsPresenceShare": null,
@@ -68,8 +68,8 @@
     },
     {
       "source": "manifesto/artefato publicado",
-      "status": "UNAVAILABLE",
-      "evidence": "#483; weekly 47934930881 status HTTP falhou, health-check 404/manifesto UNKNOWN",
+      "status": "LAST_VERIFIED",
+      "evidence": "#483 artifact 16313470986/16314242584: a8e0a4d, manifesto e marker; main bddf654a sem prova pública atual; GET build-version.json e /status indisponíveis na consulta R14",
       "owner": "#483 / #518 / Dominância F5"
     }
   ],
@@ -2493,5 +2493,151 @@
     "staticMergeBlob": "7d779f25d2d41e707d9bd8d29fe70ecf03c3a448",
     "commercialResultConfirmed": null,
     "notes": "Checkpoint da candidata: #720 corrigida por delta focal F5 e fallback neutro nas 3 entradas locais; SHA desta revisão registrado no GitHub. Nenhuma observação comercial nova, nenhuma publicação comprovada. Não substitui integradores comercial/nacional."
+  },
+  "integrationCheckpointR14": {
+    "round": "R14-F1",
+    "asOf": "2026-12-09",
+    "initialMainSha": "494a689b83bdb37a90b9ce0a331cc866f17abbdf",
+    "gitMainSha": "bddf654a476ee2c4eddb6be6bdcb453e70fd2b6f",
+    "issue": 409,
+    "technical": {
+      "prsOpenInitial": 17,
+      "productPrsOpenAfterMerge": 16,
+      "merged": [
+        {
+          "pr": 730,
+          "head": "138ea6471aee0ea772a15522e824dfbe5be20e4e",
+          "merge": "bddf654a476ee2c4eddb6be6bdcb453e70fd2b6f",
+          "preMergePassed": 7,
+          "preMergeTotal": 7,
+          "qaEarlierSsrPassed": 210,
+          "qaEarlierSsrTotal": 210,
+          "serviceCityRoutes": 69,
+          "hubRoutes": 1,
+          "verifiedBlobs": 4,
+          "postMergeRunIds": [
+            48446474839,
+            48446475071,
+            48446474971,
+            48446474877
+          ],
+          "postMergeStatus": "IN_PROGRESS_AT_CHECK"
+        }
+      ],
+      "photo": {
+        "pr": 719,
+        "previousHead": "aafa7283708876a207c1ade56831996f03fb25cd",
+        "previousPassed": 8,
+        "previousTotal": 8,
+        "artifactId": 16318091226,
+        "artifactDigest": "sha256:1ee596c835e737cb70971e3873b55043f091ddc00326831d1011931133d07e38",
+        "digestMethod": "GitHub metadata; ZIP bytes and screenshots not independently inspected",
+        "head": "ca3f4bb276c35732611519da813be153a30c11b0",
+        "verifiedBlobs": 26,
+        "selectedDestinations": 11,
+        "behindMain": 0,
+        "status": "WAITING_NEW_GATES"
+      },
+      "printer": {
+        "pr": 721,
+        "sourcePr": 729,
+        "identicalBlobs": 2,
+        "sourceClosed": false,
+        "status": "WAITING_F5"
+      },
+      "commercial": {
+        "pr": 716,
+        "officialWorkflowsPassed": 7,
+        "officialWorkflowsTotal": 7,
+        "qaSharedIdenticalBlobs": 42,
+        "status": "WAITING_COMMERCIAL_INTEGRATOR"
+      }
+    },
+    "publicEvidence": {
+      "lastVerifiedSha": "a8e0a4dc9553ec0da58aa6ff5275985b64edcdde",
+      "latestObservedSha": null,
+      "expectedSha": "bddf654a476ee2c4eddb6be6bdcb453e70fd2b6f",
+      "evidenceArtifacts": [
+        16313470986,
+        16314242584
+      ],
+      "manifestCurrent": null,
+      "statusCurrent": null,
+      "markerCurrent": null,
+      "bundleIdentityCurrent": null,
+      "buildTimeCurrent": null,
+      "previousVerifiedUrls": 7,
+      "previousVerifiedViewportChecks": 21,
+      "newPublicUrlsVerified": null
+    },
+    "organic": {
+      "status": "UNKNOWN",
+      "rank": null,
+      "mapsPresence": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null,
+      "indexation": null
+    },
+    "commercial": {
+      "status": "UNKNOWN",
+      "eligibleVisits": null,
+      "triageStarts": null,
+      "reviewCompleted": null,
+      "contactIntent": null,
+      "confirmedLeads": null,
+      "linkedOrders": null,
+      "completedOrders": null
+    },
+    "actions": [
+      {
+        "owner": "#483",
+        "deficit": "Main e versão pública não reconciliadas",
+        "evidence": "#717 4/4; #730 integrada, gates push em curso",
+        "closure": "Manifesto, /status, marker SSR, bundle e horário correspondentes ao SHA homologado; validação pública sem lead real"
+      },
+      {
+        "owner": "F2/F1",
+        "deficit": "SSR regional anteriormente oculto",
+        "evidence": "QA 48364791963 210/210, CI 48369806770",
+        "closure": "Pós-merge 4/4 e SSR público nas 69 rotas + hub, sem regressão de CTA"
+      },
+      {
+        "owner": "Comercial F3/F5",
+        "deficit": "Fotografias antigas",
+        "evidence": "PR #719 8/8 no HEAD anterior; novo HEAD ca3f4bb",
+        "closure": "8/8 novos gates, integração, prova pública das 11 rotas"
+      },
+      {
+        "owner": "F5/F2",
+        "deficit": "SSR impressora e LCP desktop",
+        "evidence": "#721 1044>1035; #729 1174>1035, 2 blobs idênticos",
+        "closure": "Causa comprovada, gate oficial, integração #721, comprovação de incorporação #729"
+      },
+      {
+        "owner": "Integrador comercial/F3",
+        "deficit": "Motor e cobertura não conciliados",
+        "evidence": "#716 7/7, #727 42/42, #731 HOLD",
+        "closure": "Composição oficial, #715/#724/#713 compatíveis, nenhuma dupla emissão ou cobrança"
+      },
+      {
+        "owner": "F4",
+        "deficit": "Confiança focal #732",
+        "evidence": "CI 48370112891 failure",
+        "closure": "Correção focal, gates íntegros"
+      },
+      {
+        "owner": "F2/#518",
+        "deficit": "Ranking e aquisição não medidos",
+        "evidence": "baseline GSC indisponível",
+        "closure": "Dois períodos comparáveis e amostras controladas"
+      },
+      {
+        "owner": "Comercial F5",
+        "deficit": "Conversão confirmada desconhecida",
+        "evidence": "Sem exportação operacional",
+        "closure": "Coortes agregadas e vínculos persistidos sem PII"
+      }
+    ]
   }
 }
