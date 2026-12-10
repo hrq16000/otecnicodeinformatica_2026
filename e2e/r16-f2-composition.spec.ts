@@ -30,10 +30,13 @@ test.describe("R16 composition: affected owner SSR", () => {
       });
     }
   }
-  for (const [equipment, destination] of [["notebook","computador-nao-da-imagem"],["desktop","computador-nao-da-imagem"],["impressora","impressora-nao-imprime"]]) {
+  for (const [equipment, destination] of [["notebook","computador-nao-da-imagem"],["desktop","computador-nao-da-imagem"],["impressora","impressora-nao-imprime"],["roteador","wifi-instavel"]]) {
     test(equipment + " SSR editorial link", async ({page}) => {
       expect((await page.goto("/equipamentos/" + equipment))?.status()).toBe(200);
+      await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator('main a[href="/problemas/' + destination + '"]')).toBeVisible();
+      await expect(page.locator("head title")).toHaveCount(1);
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", SITE_URL + "/equipamentos/" + equipment);
     });
   }
 });
