@@ -1,123 +1,280 @@
-name: R14 F5 - offline artifact causal analysis (no browser or build)
+name: R15 F5 - official evidence and Empresas mobile causal pairs (diagnostic only)
 on:
   push:
     branches: [diagnostics/oti-r10-f5-controlled-performance]
 permissions:
-  actions: read
   contents: read
+  actions: read
+concurrency:
+  group: oti-r10-f5-controlled-diagnostic
+  cancel-in-progress: false
 jobs:
-  existing-artifacts:
+  official-evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
     steps:
-      - name: Read previously retained evidence only
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
+      - name: Compare retained official reports by route and profile
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p evidence
-          gh api "repos/$REPO/actions/artifacts/16317322820/zip" > evidence/r13.zip
-          echo "c1462ade619331c6281be917e5c084b31f9b4f8122dd332971f43b5e0c69dc6c  evidence/r13.zip" | sha256sum -c -
-          gh api "repos/$REPO/actions/artifacts/16319215511/zip" > evidence/731.zip
-          gh api "repos/$REPO/actions/artifacts/16318091226/zip" > evidence/719.zip
-          echo "1ee596c835e737cb70971e3873b55043f091ddc00326831d1011931133d07e38  evidence/719.zip" | sha256sum -c -
-          sha256sum evidence/*.zip
-      - name: Analyze reports and traces without rerunning samples
-        shell: bash
-        run: |
-          set -euo pipefail
+          mkdir -p official-evidence
+          cat > official-evidence/identities.tsv <<'EOF'
+          719	16355592740	ca3f4bb276c35732611519da813be153a30c11b0
+          721	16314523533	4aa0c7454d13ea76d2f759c8253b9dfd64e71b8c
+          732	16356373801	3826ff5a4e3fbf09c0e3757452ab65ed7913c313
+          735	16358591714	4ffe953a08d975706e405c7ee57fa5caa6a3f0e4
+          731	16355718900	930a95a4679346a0791948dd0c98f4c4fab2096a
+          736	16357797812	b3e667926b5a6d64e60a08fd15d7ea721d935651
+          EOF
           python - <<'PY'
-          import zipfile,json,csv,io,hashlib,pathlib,statistics,collections,re
-          z=zipfile.ZipFile('evidence/r13.zip')
-          names=z.namelist()
-          def locate(s):
-              matches=[n for n in names if n==s or n.endswith('/'+s)]
-              assert len(matches)==1,(s,matches)
-              return matches[0]
-          def raw(s): return z.read(locate(s))
-          def read(s): return raw(s).decode()
-          def parse(s): return json.loads(raw(s))
-          hashes=read('SHA256SUMS').splitlines()
-          for row in hashes:
-              sha,p=row.split(None,1)
-              assert hashlib.sha256(raw(p.lstrip('./'))).hexdigest()==sha,p
-          print('Verified internal hashes:',len(hashes))
-          ids=list(csv.DictReader(io.StringIO(read('identity.tsv')),delimiter='\t'))
-          print('IDENTITY',json.dumps(ids))
-          print('ENVIRONMENT',read('environment.txt')[:3500])
-          summary=parse('summary.json')
-          arms=list(summary)
-          lock={a:read(a+'.lock').strip() for a in arms}
-          configs={a:json.loads(read(a+'.desktop.settings')) for a in arms}
-          versions={a:read(a+'.lighthouse').strip() for a in arms}
-          assert len(set(lock.values()))==1 and len(set(versions.values()))==1 and all(v==configs[arms[0]] for v in configs.values())
-          print('CONFIG',json.dumps({'locks':lock,'versions':versions,'settings':configs[arms[0]]}))
-          def metrics(d):
-              a=d.get('audits',{})
-              def val(k): return a.get(k,{}).get('numericValue')
-              def items(k): return a.get(k,{}).get('details',{}).get('items',[])
-              m=next(iter(items('metrics')),{})
-              net=items('network-requests')
-              breakdown=a.get('lcp-breakdown-insight',{}).get('details') or a.get('lcp-lazy-loaded',{}).get('details')
-              element=a.get('largest-contentful-paint-element',{}).get('details') or a.get('lcp-discovery-insight',{}).get('details')
-              tasks=items('long-tasks')
-              return {'sim_lcp':val('largest-contentful-paint'),'obs_lcp':m.get('observedLargestContentfulPaint'),'fcp':val('first-contentful-paint'),'ttfb':val('server-response-time'),'tbt':val('total-blocking-time'),'cls':val('cumulative-layout-shift'),'cpu':d.get('environment',{}).get('benchmarkIndex'),'lcp_breakdown':breakdown,'lcp_element':element,'long_tasks':[{k:v for k,v in x.items() if k in ('duration','startTime','url')} for x in tasks],'network_count':len(net),'js_transfer':sum(x.get('transferSize',0) or 0 for x in net if x.get('resourceType')=='Script'),'css_transfer':sum(x.get('transferSize',0) or 0 for x in net if x.get('resourceType')=='Stylesheet'),'network':[{k:x.get(k) for k in ('url','resourceType','startTime','endTime','transferSize','priority')} for x in net]}
-          def trace_metrics(t):
-              events=t.get('traceEvents',[]) if isinstance(t,dict) else t
-              lcp=[e for e in events if e.get('name')=='largestContentfulPaint::Candidate' and (e.get('args',{}).get('data',{}).get('isMainFrame') or e.get('args',{}).get('data',{}).get('isOutermostMainFrame'))]
-              last=max(lcp,key=lambda e:e.get('ts',0)) if lcp else None
-              if not last: return {'lcp_event':None}
-              cutoff=last['ts']; pid=last.get('pid');tid=last.get('tid')
-              durations=collections.defaultdict(float)
-              count=collections.Counter()
-              for e in events:
-                  if e.get('pid')!=pid or e.get('tid')!=tid or e.get('ts',0)>cutoff or e.get('ph')!='X': continue
-                  if e.get('name') in ('Layout','UpdateLayoutTree','RecalculateStyles','EvaluateScript','ParseHTML','RunTask'):
-                      n=e['name'];durations[n]+=max(0,min(e.get('dur',0),cutoff-e['ts']))/1000;count[n]+=1
-              return {'lcp_event':last.get('args',{}).get('data',{}),'pre_lcp_ms':dict(durations),'counts':dict(count)}
+          import csv,json,zipfile,subprocess,pathlib,hashlib,statistics,collections
+          out=pathlib.Path('official-evidence')
           rows=[]
-          for s in csv.DictReader(io.StringIO(read('expected-samples.tsv')),delimiter='\t'):
-              prefix=f'{s["label"]}-{s["arm"]}-{s["sample"]}'
-              d=parse(prefix+'.report.json')
-              m=metrics(d);m.update(trace_metrics(parse(prefix+'.report-0.trace.json')))
-              m.update(s);rows.append(m)
-          def med(xs):
-              a=[x for x in xs if isinstance(x,(int,float))]
-              return statistics.median(a) if a else None
-          bundle={}
-          for arm in arms:
-              sizes=read(arm+'.bundle-sizes.tsv').splitlines()
-              hashes=read(arm+'.bundle-sha256').splitlines()
-              bundle[arm]={'files':len(sizes),'bytes':sum(int(x.rsplit('\t',1)[1]) for x in sizes),'hash_count':len(hashes),'tree':read(arm+'.tree').strip(),'worktree':read(arm+'.worktree').strip()}
-          for arm in arms:
-              a=[x for x in rows if x['arm']==arm]
-              keys=['sim_lcp','obs_lcp','fcp','ttfb','tbt','cls','cpu','network_count','js_transfer','css_transfer']
-              out={k:med([x.get(k) for x in a]) for k in keys}
-              out['layout_ms']=med([x.get('pre_lcp_ms',{}).get('Layout',0) for x in a])
-              out['style_ms']=med([x.get('pre_lcp_ms',{}).get('UpdateLayoutTree',0) for x in a])
-              out['long_tasks']=med([len(x['long_tasks']) for x in a])
-              out['samples']=[{k:x.get(k) for k in ('sim_lcp','obs_lcp','cpu','ttfb','pre_lcp_ms')} for x in a]
-              print('ARM',arm,json.dumps(out),json.dumps(bundle[arm]))
-          o=zipfile.ZipFile('evidence/731.zip')
-          official=[]
-          for n in o.namelist():
-              if not n.endswith('.report.json'):continue
-              d=json.loads(o.read(n))
-              if d.get('configSettings',{}).get('formFactor')=='desktop' and d.get('finalUrl','').rstrip('/')=='http://localhost:4173':
-                  official.append(metrics(d))
-          assert len(official)==3,len(official)
-          print('731 historical official',json.dumps([{k:x.get(k) for k in ('sim_lcp','obs_lcp','ttfb','cpu','js_transfer','css_transfer','network_count')} for x in official]))
-          visual=zipfile.ZipFile('evidence/719.zip')
-          print('719 archive inventory',json.dumps({'png':sum(n.endswith('.png') for n in visual.namelist()),'json':sum(n.endswith('.json') for n in visual.namelist())}))
-          pathlib.Path('evidence/analysis.json').write_text(json.dumps({'identity':ids,'lock':lock,'config':configs,'versions':versions,'bundles':bundle,'r13':rows,'731_historical':official,'719_inventory':visual.namelist()},indent=2))
+          for pr,aid,sha in csv.reader(open(out/'identities.tsv'),delimiter='\t'):
+              meta=json.loads(subprocess.check_output(['gh','api',f'repos/{__import__("os").environ["REPO"]}/actions/artifacts/{aid}']))
+              assert not meta['expired']
+              assert meta['workflow_run']['head_sha']==sha,(pr,meta['workflow_run'])
+              p=out/(pr+'.zip')
+              with p.open('wb') as f: subprocess.run(['gh','api',f'repos/{__import__("os").environ["REPO"]}/actions/artifacts/{aid}/zip'],stdout=f,check=True)
+              digest=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+              assert meta['digest']=='sha256:'+digest,(pr,digest)
+              z=zipfile.ZipFile(p)
+              selected=0
+              for n in z.namelist():
+                  if not n.endswith('.report.json'): continue
+                  d=json.loads(z.read(n))
+                  profile=d.get('configSettings',{}).get('formFactor')
+                  route=d.get('finalUrl','').rstrip('/')
+                  if (profile,route) not in [('desktop','http://localhost:4173'),('mobile','http://localhost:4173/empresas')]:continue
+                  a=d['audits']
+                  def val(k):return a.get(k,{}).get('numericValue')
+                  def items(k):return a.get(k,{}).get('details',{}).get('items',[])
+                  m=next(iter(items('metrics')),{})
+                  net=items('network-requests')
+                  def transfer(kind):return sum(x.get('transferSize',0) or 0 for x in net if x.get('resourceType')==kind)
+                  row={'pr':pr,'sha':sha,'artifact':aid,'digest':digest,'report':n,'profile':profile,'route':route,'lh':d.get('lighthouseVersion'),'ua':d.get('environment',{}).get('hostUserAgent'),'config':d.get('configSettings'),'cpu':d.get('environment',{}).get('benchmarkIndex'),'sim_lcp':val('largest-contentful-paint'),'obs_lcp':m.get('observedLargestContentfulPaint'),'fcp':val('first-contentful-paint'),'ttfb':val('server-response-time'),'cls':val('cumulative-layout-shift'),'tbt':val('total-blocking-time'),'js':transfer('Script'),'css':transfer('Stylesheet'),'fonts':transfer('Font'),'requests':len(net),'breakdown':a.get('lcp-breakdown-insight',{}).get('details'),'element':a.get('largest-contentful-paint-element',{}).get('details') or a.get('lcp-discovery-insight',{}).get('details'),'tasks':items('long-tasks'),'mainthread':items('mainthread-work-breakdown'),'bootup':items('bootup-time'),'network':net}
+                  rows.append(row);selected+=1
+              assert selected==6,(pr,selected)
+              z.close();p.unlink()
+          (out/'comparison.json').write_text(json.dumps(rows,indent=2))
+          groups=collections.defaultdict(list)
+          for x in rows:groups[(x['pr'],x['profile'])].append(x)
+          keys=['sim_lcp','obs_lcp','fcp','ttfb','cls','tbt','js','css','fonts','requests','cpu']
+          for (pr,profile),xs in groups.items():
+              assert len(xs)==3
+              summary={k:statistics.median([x[k] for x in xs if isinstance(x[k],(int,float))]) for k in keys if any(isinstance(x[k],(int,float)) for x in xs)}
+              print(pr,profile,json.dumps(summary), 'samples',json.dumps([{k:x[k] for k in ('sim_lcp','obs_lcp','cpu','ttfb')} for x in xs]))
           PY
-      - name: Preserve analysis only
+      - name: Preserve existing-report comparison
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r15-f5-official-route-profile-comparison
+          path: official-evidence/
+          if-no-files-found: error
+          retention-days: 7
+  paired:
+    needs: official-evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EVIDENCE_DIR: ${{ github.workspace }}/r15-mobile-evidence
+      MAIN: e3ffa30f393d8cf7ff74bf3d09b1c8a02bcb00fd
+      BASE: 2e22d6baf1d3e8d32733415333e5dd61a2f465d4
+      CANDIDATE: 4ffe953a08d975706e405c7ee57fa5caa6a3f0e4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Isolated builds and rotating measurements
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          W="$RUNNER_TEMP/r15-mobile-builds"
+          OUT="$EVIDENCE_DIR"
+          mkdir -p "$W" "$OUT"
+          { node --version; npm --version; bun --version; google-chrome --version; lscpu; } > "$OUT/environment.txt"
+          printf 'arm\tbase\thead\ttree\tstatus\n' > "$OUT/identity.tsv"
+          printf 'label\tarm\tprofile\troute\tsample\n' > "$OUT/expected-samples.tsv"
+          prepare() {
+            local name="$1" base="$2" sha="$3"
+            git cat-file -e "$sha^{commit}"
+            git cat-file -e "$base^{commit}"
+            git worktree add --detach "$W/$name" "$base"
+            (
+              cd "$W/$name"
+              if ! git -c user.name=Diagnostic -c user.email=diagnostic@example.invalid merge --no-commit --no-ff "$sha" > "$OUT/$name.merge.log" 2>&1; then
+                git diff --name-only --diff-filter=U > "$OUT/$name.conflicts"
+                printf '%s\t%s\t%s\t-\tCONFLICT\n' "$name" "$base" "$sha" >> "$OUT/identity.tsv"
+                exit 3
+              fi
+              tree=$(git write-tree)
+              printf '%s\t%s\t%s\t%s\tREADY\n' "$name" "$base" "$sha" "$tree" >> "$OUT/identity.tsv"
+              git diff --cached "$base" --stat > "$OUT/$name.diffstat"
+              git diff --cached "$base" --name-status > "$OUT/$name.paths"
+              printf '%s\n' "$tree" > "$OUT/$name.tree"
+              sha256sum package-lock.json | cut -d' ' -f1 > "$OUT/$name.lock"
+              python -c 'import json; print(json.dumps(json.load(open("lighthouserc.json"))["ci"]["collect"]["settings"],sort_keys=True))' > "$OUT/$name.desktop.settings"
+              python -c 'import json; print(json.dumps(json.load(open("lighthouserc.mobile.json"))["ci"]["collect"]["settings"],sort_keys=True))' > "$OUT/$name.mobile.settings"
+            )
+          }
+          build() {
+            local name="$1"
+            (
+              cd "$W/$name"
+              cmp "$OUT/main.lock" "$OUT/$name.lock"
+              cmp "$OUT/main.desktop.settings" "$OUT/$name.desktop.settings"
+              cmp "$OUT/main.mobile.settings" "$OUT/$name.mobile.settings"
+              npm ci --no-audit --no-fund
+              VITE_APP_VERSION="$(cat "$OUT/$name.tree")" npm run build
+              npx --no-install lighthouse --version > "$OUT/$name.lighthouse"
+              cmp "$OUT/main.lighthouse" "$OUT/$name.lighthouse"
+              test "$(git write-tree)" = "$(cat "$OUT/$name.tree")"
+              git diff --name-only > "$OUT/$name.unstaged-after-build"
+              git rev-parse HEAD > "$OUT/$name.checked-out-head"
+              pwd -P > "$OUT/$name.worktree"
+              find dist -type f -printf '%P\t%s\n' | sort > "$OUT/$name.bundle-sizes.tsv"
+              (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$OUT/$name.bundle-sha256"
+              cp lighthouserc.json "$OUT/$name.lighthouserc.json"
+            ) > "$OUT/$name.build.log" 2>&1
+          }
+          prepare_arm() {
+            local name="$1" base="$2" sha="$3"
+            local rc=0
+            prepare "$name" "$base" "$sha" || rc=$?
+            if [ "$rc" -eq 3 ]; then
+              echo "::notice::$name has merge conflicts; no invented resolution or measurement."
+              return 3
+            elif [ "$rc" -ne 0 ]; then
+              return "$rc"
+            fi
+            build "$name" || return 4
+          }
+          measure() {
+            local name="$1" route="$2" label="$3" sample="$4" profile="$5"
+            local prefix="$OUT/$label-$name-$sample"
+            printf '%s\t%s\t%s\t%s\t%s\n' "$label" "$name" "$profile" "$route" "$sample" >> "$OUT/expected-samples.tsv"
+            (
+              cd "$W/$name"
+              setsid npm run preview -- --port 4173 > "$prefix.server.log" 2>&1 &
+              server=$!
+              cleanup() { kill -- "-$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true; }
+              trap cleanup EXIT
+              ready=0
+              for attempt in $(seq 1 45); do
+                if curl --fail --silent --max-time 2 http://127.0.0.1:4173/ -o /dev/null; then ready=1; break; fi
+                kill -0 "$server" 2>/dev/null || break
+                sleep 2
+              done
+              test "$ready" = 1
+              curl --fail --silent --show-error -D "$prefix.ssr.headers" "http://localhost:4173$route" -o "$prefix.ssr.html"
+              local args=()
+              if [ "$profile" = desktop ]; then
+                args=(--preset=desktop)
+              else
+                args=(--form-factor=mobile --screenEmulation.mobile=true --screenEmulation.width=412 --screenEmulation.height=915 --screenEmulation.deviceScaleFactor=1.75 --throttling-method=simulate --throttling.rttMs=150 --throttling.throughputKbps=1638.4 --throttling.cpuSlowdownMultiplier=4)
+              fi
+              npx --no-install lighthouse "http://localhost:4173$route" \
+                --save-assets --output=json --output-path="$prefix.report.json" \
+                --chrome-flags="--no-sandbox --disable-dev-shm-usage --headless=new" "${args[@]}"
+              test -s "$prefix.report.json"
+              test -s "$prefix.report-0.devtoolslog.json"
+              test -s "$prefix.report-0.trace.json"
+              python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["configSettings"]["formFactor"]==sys.argv[2]; assert d["finalUrl"]==sys.argv[3]; assert not d.get("runtimeError")' "$prefix.report.json" "$profile" "http://localhost:4173$route"
+            ) > "$prefix.measure.log" 2>&1
+          }
+          pair() {
+            local a="$1" b="$2" route="$3" label="$4" profile="$5"
+            for i in 1 2 3; do
+              if [ "$i" = 2 ]; then
+                measure "$b" "$route" "$label" "$i" "$profile"
+                measure "$a" "$route" "$label" "$i" "$profile"
+              else
+                measure "$a" "$route" "$label" "$i" "$profile"
+                measure "$b" "$route" "$label" "$i" "$profile"
+              fi
+            done
+          }
+          # Hypothesis: the only production source delta in #735 changes the Empresas
+          # mobile critical path. Refutation: base and candidate overlap or only simulated
+          # estimates move with invariant observed resource/layout signatures.
+          git diff --name-status "$BASE" "$CANDIDATE" > "$OUT/base-candidate.paths"
+          git diff --name-only "$BASE" "$CANDIDATE" -- src/ | grep -v '\.test\.ts$' > "$OUT/runtime-delta.paths"
+          test "$(cat "$OUT/runtime-delta.paths")" = src/lib/funnelSubmission.ts
+          prepare main "$MAIN" "$MAIN"
+          build main
+          prepare_arm exact-base "$BASE" "$BASE"
+          prepare_arm exact-candidate "$CANDIDATE" "$CANDIDATE"
+          # Source-only control on base: verify the isolated file identity and tree
+          # without duplicating a measurement of the same production source.
+          git rev-parse "$BASE:src/lib/funnelSubmission.ts" > "$OUT/base-session.blob"
+          git rev-parse "$CANDIDATE:src/lib/funnelSubmission.ts" > "$OUT/candidate-session.blob"
+          printf '%s\n' 'Only src/lib/funnelSubmission.ts differs in non-test src; the exact candidate is the source-only runtime treatment, subject to bundle/manifest verification.' > "$OUT/isolation.txt"
+          printf '%s\n' 'Hypothesis: session delta affects pre-LCP critical path. Fixed mobile profile, fresh Chrome, same runner, alternating order. Refute deterministic claim if observed waterfall, resource identity and trace phase do not reproduce directional treatment effect; inconclusive if mixed. No external lead; no product patch or official gate change.' > "$OUT/protocol.txt"
+          arms=(exact-base exact-candidate main)
+          n=${#arms[@]}
+          for i in 1 2 3; do
+            for ((j=0;j<n;j++)); do
+              measure "${arms[$(((j+i-1)%n))]}" /empresas empresas-mobile "$i" mobile
+            done
+          done
+      - name: Verify inventory and hash evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$EVIDENCE_DIR"
+          python - <<'PY'
+          import csv,json,collections,pathlib
+          root=pathlib.Path(".")
+          rows=list(csv.DictReader(open("expected-samples.tsv"),delimiter="\t"))
+          groups=collections.Counter((r["label"],r["arm"]) for r in rows)
+          missing=[]
+          for r in rows:
+              prefix=f'{r["label"]}-{r["arm"]}-{r["sample"]}'
+              for suffix in (".report.json",".report-0.devtoolslog.json",".report-0.trace.json",".ssr.html",".ssr.headers"):
+                  p=root/(prefix+suffix)
+                  if not p.is_file() or p.stat().st_size==0: missing.append(str(p))
+          result={"samples":len(rows),"groups":{" / ".join(k):v for k,v in groups.items()},"missing":missing}
+          print(json.dumps(result)); root.joinpath("inventory.json").write_text(json.dumps(result,indent=2))
+          assert rows and all(v==3 for v in groups.values()) and not missing
+          PY
+          python - <<'PY'
+          import csv, json, pathlib, statistics, collections
+          root=pathlib.Path(".")
+          groups=collections.defaultdict(list)
+          for row in csv.DictReader(open("expected-samples.tsv"),delimiter="\t"):
+              prefix=f'{row["label"]}-{row["arm"]}-{row["sample"]}'
+              d=json.loads((root/(prefix+".report.json")).read_text())
+              a=d["audits"]
+              def numeric(key): return a.get(key,{}).get("numericValue")
+              observed=a.get("metrics",{}).get("details",{}).get("items",[{}])[0]
+              groups[row["arm"]].append({"sample":row["sample"],"lcp":numeric("largest-contentful-paint"),"fcp":numeric("first-contentful-paint"),"cls":numeric("cumulative-layout-shift"),"tbt":numeric("total-blocking-time"),"ttfb":numeric("server-response-time"),"observed_lcp":observed.get("observedLargestContentfulPaint"),"benchmark_index":d.get("environment",{}).get("benchmarkIndex"),"lcp_breakdown":a.get("lcp-breakdown-insight",{}).get("details"),"config":d.get("configSettings"),"fetch_time":d.get("fetchTime")})
+          summary={}
+          for arm, rows in groups.items():
+              values=[r["lcp"] for r in rows]
+              assert len(values)==3 and all(isinstance(x,(int,float)) for x in values)
+              summary[arm]={"samples":rows,"median_lcp":statistics.median(values),"range_lcp":max(values)-min(values),"stdev_lcp":statistics.stdev(values),"above_1667":sum(x>1667 for x in values)}
+          (root/"summary.json").write_text(json.dumps(summary,indent=2))
+          print(json.dumps({k:{x:y for x,y in v.items() if x!="samples"} for k,v in summary.items()}))
+          PY
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - name: Upload reports traces identities and SSR
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r14-f5-existing-evidence-analysis
-          path: evidence/analysis.json
-          if-no-files-found: error
+          name: r15-f5-empresas-mobile-evidence
+          path: ${{ env.EVIDENCE_DIR }}
           retention-days: 7
+          if-no-files-found: error
