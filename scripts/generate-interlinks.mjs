@@ -92,8 +92,8 @@ const unico = (texto, alternativas) => {
 
 // Destinos curados podem ter owner de metadata route-local (ex.: impressora).
 // Somente o ranking lexical exige title/description no espelho estático.
-const servicosCurados = SERVICOS.map((s) => s.path);
-const servicos = servicosCurados.filter((p) => meta.has(p));
+const servicos = SERVICOS.map((s) => s.path);
+const servicosComMeta = servicos.filter((p) => meta.has(p));
 const bairros = BAIRROS.map((b) => b.path);
 const problemas = PROBLEMAS.map((p) => p.path).filter(
   (p) => p !== "/problemas",
@@ -123,7 +123,7 @@ for (const origem of problemas) {
     ],
   };
   const pin = (PIN_SERVICOS[origem] ?? []).filter((p) => meta.has(p));
-  const ranqueados = servicos
+  const ranqueados = servicosComMeta
     .map((path) => ({
       path,
       s: score(
@@ -285,8 +285,7 @@ for (const [origem, links] of Object.entries(AFINIDADES_R17)) {
   if (!problemas.includes(origem))
     throw new Error("Origem não curada: " + origem);
   for (const link of links) {
-    const destinos =
-      link.contexto === "servico" ? servicosCurados : problemas;
+    const destinos = link.contexto === "servico" ? servicos : problemas;
     if (!destinos.includes(link.href) || link.href === origem) {
       throw new Error("Afinidade inválida: " + origem + " → " + link.href);
     }
