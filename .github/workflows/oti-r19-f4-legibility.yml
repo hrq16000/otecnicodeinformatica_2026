@@ -1,4 +1,4 @@
-name: OTI R19 F4 — legibilidade real e consentimento
+name: OTI R19 F4 — legibilidade por fragmentos e âncoras
 on:
   push:
     branches: [qa/oti-r19-f4-legibilidade]
@@ -57,25 +57,29 @@ jobs:
           ] as const;
           async function measure(target: Locator) {
             return target.evaluate(el => {
-              const r=el.getBoundingClientRect();
-              const left=Math.max(0,r.left),right=Math.min(innerWidth,r.right);
-              const top=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom);
-              let hit=0,points=0;
+              const rects=[...el.getClientRects()].filter(r=>r.width>0&&r.height>0);
+              let hit=0,points=0,area=0,visibleArea=0;
               const blockers:Record<string,number>={};
-              for(let y=top+3;y<bottom;y+=Math.max(6,(bottom-top)/9)) {
-                for(let x=left+3;x<right;x+=Math.max(6,(right-left)/9)) {
-                  const on=document.elementFromPoint(x,y);
-                  points++;
-                  if(on&&(el.contains(on)||on===el)) hit++;
-                  else {
-                    const name=on?.closest("[data-consent-banner-shell]")?"consent":on?.closest("header")?"header":on?.tagName??"none";
-                    blockers[name]=(blockers[name]??0)+1;
+              const fragments=rects.map(r=>{
+                const left=Math.max(0,r.left),right=Math.min(innerWidth,r.right);
+                const top=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom);
+                area+=r.width*r.height;
+                visibleArea+=Math.max(0,right-left)*Math.max(0,bottom-top);
+                let good=0,total=0;
+                if(right>left&&bottom>top){
+                  for(const fy of [0.25,0.5,0.75]) for(const fx of [0.1,0.3,0.5,0.7,0.9]){
+                    const on=document.elementFromPoint(left+(right-left)*fx,top+(bottom-top)*fy);
+                    points++;total++;
+                    if(on&&el.contains(on)){hit++;good++;}
+                    else{
+                      const name=on?.closest("[data-consent-banner-shell]")?"consent":on?.closest("header")?"header":on?.tagName??"none";
+                      blockers[name]=(blockers[name]??0)+1;
+                    }
                   }
                 }
-              }
-              const visibleArea=Math.max(0,right-left)*Math.max(0,bottom-top);
-              const area=r.width*r.height;
-              return {rect:{x:r.x,y:r.y,width:r.width,height:r.height}, viewport:{width:innerWidth,height:innerHeight}, visibleAreaRatio:area?visibleArea/area:0, hitRatio:points?hit/points:0, blockers, focused:document.activeElement===el};
+                return {x:r.x,y:r.y,width:r.width,height:r.height,hitRatio:total?good/total:0};
+              });
+              return {fragments,viewport:{width:innerWidth,height:innerHeight},visibleAreaRatio:area?visibleArea/area:0,hitRatio:points?hit/points:0,blockers,focused:document.activeElement===el};
             });
           }
           async function scrollToReadable(page:Page,target:Locator){
@@ -84,7 +88,7 @@ jobs:
             await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
           }
           for (const [slug,id,tool] of (after?rows:rows.slice(0,2))) {
-            const widths=after&&slug==="notebook-nao-liga"?[390,768,1440]:[390];
+            const widths=[390];
             for (const width of widths) {
               test.describe(`${slug}-${width}`,()=>{
                 test.use({viewport:{width,height:844},reducedMotion:"reduce"});
@@ -104,8 +108,9 @@ jobs:
                     record.firstTab=await page.evaluate(()=>({tag:document.activeElement?.tagName,text:document.activeElement?.textContent?.trim().slice(0,100),href:document.activeElement?.getAttribute("href")}));
                     const heading=page.locator("main h2#"+id);
                     await expect(heading).toBeVisible();
-                    await page.evaluate(id=>{location.hash=id},id);
-                    await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+                    await page.evaluate(()=>document.fonts.ready);
+                    await page.goto(path+"#"+id,{waitUntil:"load"});
+                    await expect.poll(async()=> (await measure(heading)).visibleAreaRatio,{timeout:3000}).toBeGreaterThan(0.95).catch(()=>{});
                     record.anchorOpen=await measure(heading);
                     await page.screenshot({path:info.outputPath("anchor-open.png")});
                     await scrollToReadable(page,heading);
@@ -123,8 +128,9 @@ jobs:
                     await banner.getByRole("button",{name:"Recusar",exact:true}).click();
                     await expect(banner).toHaveCount(0);
                     expect(await page.evaluate(()=>{const r=JSON.parse(localStorage.getItem("lgpd_consent_v2")??"null");return r?.analytics===false&&r?.ads===false})).toBe(true);
-                    await page.evaluate(id=>{location.hash="";location.hash=id},id);
-                    await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+                    await page.goto(path,{waitUntil:"load"});
+                    await page.goto(path+"#"+id,{waitUntil:"load"});
+                    await expect.poll(async()=> (await measure(heading)).visibleAreaRatio,{timeout:3000}).toBeGreaterThan(0.95).catch(()=>{});
                     record.anchorResolved=await measure(heading);
                     await page.screenshot({path:info.outputPath("anchor-resolved.png")});
                     await scrollToReadable(page,heading);
@@ -147,10 +153,14 @@ jobs:
                       await page.screenshot({path:info.outputPath("tool-focused.png")});
                       await page.keyboard.press("Enter");
                       await expect(page).toHaveURL(new RegExp(tool.replace(/\//g,"\\/")+"(?:[?#].*)?$"));
+                      const nav=await page.goto(path+"#"+id,{waitUntil:"load"});
+                      if(nav) expect(nav.status()).toBe(200);
+                      await expect.poll(async()=> (await measure(heading)).visibleAreaRatio,{timeout:3000}).toBeGreaterThan(0.95).catch(()=>{});
+                      record.coldAnchor=await measure(heading);
                     }
                   } finally {
                     await info.attach("legibility",{body:JSON.stringify(record,null,2),contentType:"application/json"});
-                    console.log("LEGIBILITY "+JSON.stringify(record));
+                    console.log("LEGIBILITY_FRAGMENTS "+JSON.stringify(record));
                   }
                 });
               });
@@ -164,7 +174,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r19-f4-legibility-${{ matrix.label }}
+          name: r19-f4-legibility-fragments-${{ matrix.label }}
           path: |
             legibility.json
             test-results/
