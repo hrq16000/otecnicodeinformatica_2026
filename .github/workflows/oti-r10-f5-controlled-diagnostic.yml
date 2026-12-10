@@ -1,4 +1,4 @@
-name: R18 F5 - paired editorial semantic acceptance (diagnostic only)
+name: R19 F5 - pilot interaction and incremental cost (diagnostic only)
 on:
   push:
     branches: [diagnostics/oti-r10-f5-controlled-performance]
@@ -8,557 +8,154 @@ concurrency:
   group: oti-r10-f5-controlled-diagnostic
   cancel-in-progress: false
 jobs:
-  module-frontier:
+  pilot:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: before
+            sha: cfaa042d2887e1eaeb0af9919729ac08af699b23
+          - label: after
+            sha: 23e56d2557e7fde5b812429ad297625ad92b5067
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
     env:
-      OUT: ${{ github.workspace }}/r18-editorial-semantic
+      CI: "true"
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      QA_VARIANT: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: cdde43f069bbb14e10db7c76a1fdb10e91ab2cf1
+          ref: ${{ matrix.sha }}
           persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        with:
-          bun-version: 1.4.2
+      - run: test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
           cache: npm
-      - name: Inspect emitted client modules, imports and preload references
-        shell: bash
+      - name: Install pinned Bun
         run: |
-          set -euo pipefail
-          mkdir -p "$OUT"
-          git rev-parse HEAD HEAD^{tree} > "$OUT/identity.txt"
-          sha256sum package-lock.json > "$OUT/lock.txt"
-          printf '%s\n' 'Hypothesis: global entry includes data or interaction-only modules not required for initial Empresas rendering. Control: exact #721 tree with reporting-only build hook; no transform, chunk configuration change or product patch. Compare emitted module membership, static/dynamic edges and SSR resource links to R16 retained network evidence; byte identity to R16 not assumed because build version/time differs. Refute candidate split if data is absent from entry/static dependency closure or essential to SSR/hydration. Cost one install/build; no browser/measurement; stop at one complete module inventory.' > "$OUT/protocol.txt"
-          npm ci --no-audit --no-fund
-          cat > .r17-inventory.ts <<'TS'
-          import { mkdirSync, writeFileSync } from "node:fs";
-          import { createHash } from "node:crypto";
-          import { gzipSync } from "node:zlib";
-          import type { Plugin } from "vite";
-          let serial=0;
-          export function r17Inventory(): Plugin {
-            return {
-              name: "r17-report-only-module-inventory",
-              apply: "build",
-              generateBundle(options,bundle) {
-                const out=process.env.OUT!;
-                mkdirSync(out,{recursive:true});
-                const chunks=Object.values(bundle).filter(x=>x.type==="chunk").map(c=>{
-                  if(c.type!=="chunk")throw Error("unexpected");
-                  return {fileName:c.fileName,name:c.name,isEntry:c.isEntry,isDynamicEntry:c.isDynamicEntry,facadeModuleId:c.facadeModuleId,imports:c.imports,dynamicImports:c.dynamicImports,implicitlyLoadedBefore:c.implicitlyLoadedBefore,bytes:Buffer.byteLength(c.code),gzipBytes:gzipSync(c.code).length,sha256:createHash("sha256").update(c.code).digest("hex"),modules:Object.entries(c.modules).map(([id,m])=>({id,renderedLength:m.renderedLength,originalLength:m.originalLength,renderedExports:m.renderedExports,removedExports:m.removedExports}))};
-                });
-                const modules=[...this.getModuleIds()].map(id=>{const m=this.getModuleInfo(id);return {id,isEntry:m?.isEntry,isExternal:m?.isExternal,importedIds:m?.importedIds,dynamicallyImportedIds:m?.dynamicallyImportedIds,importers:m?.importers,dynamicImporters:m?.dynamicImporters};});
-                const assets=Object.values(bundle).filter(x=>x.type==="asset").map(a=>({fileName:a.fileName,bytes:a.type==="asset"?Buffer.byteLength(a.source):0}));
-                const environment=this.environment?.name??"unknown";
-                writeFileSync(out+"/bundle-"+environment+"-"+(++serial)+".json",JSON.stringify({environment,dir:options.dir,chunks,modules,assets},null,2));
-              }
-            };
-          }
-          TS
-          python - <<'PY'
-          from pathlib import Path
-          p=Path('vite.config.ts');s=p.read_text()
-          assert s.count('plugins: [imagetools()],')==1
-          p.write_text('import { r17Inventory } from "./.r17-inventory";\n'+s.replace('plugins: [imagetools()],','plugins: [imagetools(), r17Inventory()],'))
-          PY
-          # Identical #706 parser in both arms; source product tree remains unchanged.
-          cat > scripts/lib/schema-fingerprint.mjs <<'R18_PARSER'
-          /**
-           * FINGERPRINT SEMÂNTICO DE SCHEMA (Onda 10C · Infra 2 — Parte D).
-           *
-           * Extrai o JSON-LD do HTML SERVIDO (SSR real, não pós-hidratação), normaliza
-           * de forma determinística e devolve uma impressão digital estável.
-           *
-           * Normalização:
-           *   • parse de cada bloco <script type="application/ld+json">;
-           *   • @graph expandido em nós;
-           *   • chaves de objeto ordenadas recursivamente;
-           *   • arrays de nós ordenados por (@type, @id, name) — ordem de emissão de
-           *     blocos não é semântica; arrays internos com ordem semântica
-           *     (itemListElement, mainEntity, step) são PRESERVADOS na ordem original;
-           *   • removidos apenas campos comprovadamente voláteis por build
-           *     (nenhum hoje — a lista fica explícita e vazia por padrão).
-           *
-           * Nada é removido "para o teste passar": a lista de campos voláteis é
-           * declarada aqui e revisada manualmente.
-           */
-          import { createHash } from "node:crypto";
-          import { JSDOM } from "jsdom";
-          
-          /** Campos legitimamente voláteis entre builds (não semânticos). */
-          export const CAMPOS_VOLATEIS = new Set([]);
-          
-          /** Arrays cuja ordem É semântica e por isso nunca são reordenados. */
-          const ORDEM_SEMANTICA = new Set([
-            "itemListElement",
-            "mainEntity",
-            "step",
-            "itemListOrder",
-          ]);
-          
-          export function extrairBlocosJsonLd(html) {
-            return [
-              ...String(html).matchAll(
-                /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
-              ),
-            ].map((m) => m[1].trim());
-          }
-          
-          export function parseNos(html) {
-            const nos = [];
-            for (const bruto of extrairBlocosJsonLd(html)) {
-              let json;
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Observe four new mobile interaction scenarios
+        run: |
+          mkdir -p r19-pilot
+          git rev-parse HEAD HEAD^{tree} > r19-pilot/identity.txt
+          sha256sum package-lock.json > r19-pilot/lock.txt
+          node --version > r19-pilot/node.txt
+          lscpu > r19-pilot/cpu.txt
+          cat > r19-pilot/protocol.txt <<'EOF'
+          Exact R18 composed trees, 390x900, cold context, Chromium, reduced motion, 150ms latency / 1600kbps download / 750kbps upload, CPU 4x. Local requests only. One observation per route/arm; different runners, exploratory observed metrics, not Lighthouse simulate or field CWV. Stop after 8 navigations. No product, baseline, official test or gate changes. Hypothesis: scoped Fix & Solve does not obstruct keyboard/print or retain essential content only while online. Contrast axe on main; not a full accessibility audit. Occlusion sampled before/after actual consent refusal, not hidden via CSS. Offline pulse tests already loaded content, not offline reload capability. No repeated SSR proof.
+          EOF
+          cat > e2e/qa-r19-f5-pilot.spec.ts <<'SPEC'
+          import { test, expect } from "@playwright/test";
+          import AxeBuilder from "@axe-core/playwright";
+          import { writeFileSync } from "node:fs";
+          const after = process.env.QA_VARIANT === "after";
+          const rows = [
+            ["notebook-nao-liga", "limite-seguro-notebook-nao-liga", "/ferramentas/roteiro-falha-de-inicializacao"],
+            ["computador-lento", "medicao-lentidao-sem-formatar", "/ferramentas/checklist-computador-lento"],
+            ["wifi-instavel", "registro-minimo-wifi", "/ferramentas/roteiro-wifi-instavel"],
+            ["impressora-nao-imprime", "fix-impressora-comunicacao", "/ferramentas/roteiro-wifi-instavel"],
+          ] as const;
+          test.use({ viewport: { width: 390, height: 900 }, reducedMotion: "reduce", serviceWorkers: "block" });
+          for (const [slug, id, tool] of rows) {
+            test(slug, async ({page, context}) => {
+              const out: Record<string, unknown> = {slug, variant: process.env.QA_VARIANT};
+              const issues: string[] = [];
+              const root = new URL(process.env.E2E_BASE_URL!).origin;
               try {
-                json = JSON.parse(bruto);
-              } catch {
-                nos.push({ "@type": "PARSE_ERROR" });
-                continue;
-              }
-              const lista = Array.isArray(json) ? json : (json["@graph"] ?? [json]);
-              for (const no of lista) if (no && typeof no === "object") nos.push(no);
-            }
-            return nos;
-          }
-          
-          const ordenar = (valor, chavePai) => {
-            if (Array.isArray(valor)) {
-              const itens = valor.map((v) => ordenar(v, chavePai));
-              if (ORDEM_SEMANTICA.has(chavePai)) return itens;
-              return itens
-                .map((v) => [JSON.stringify(v), v])
-                .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
-                .map(([, v]) => v);
-            }
-            if (valor && typeof valor === "object") {
-              const saida = {};
-              for (const k of Object.keys(valor).sort()) {
-                if (CAMPOS_VOLATEIS.has(k)) continue;
-                saida[k] = ordenar(valor[k], k);
-              }
-              return saida;
-            }
-            return valor;
-          };
-          
-          /** Conjunto de nós normalizado e determinístico. */
-          export function normalizarGrafo(html) {
-            const nos = parseNos(html).map((n) => ordenar(n, null));
-            return nos
-              .map((n) => [JSON.stringify(n), n])
-              .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
-              .map(([, n]) => n);
-          }
-          
-          export function tiposDoGrafo(grafo) {
-            const tipos = [];
-            for (const no of grafo) {
-              const t = no["@type"];
-              for (const x of Array.isArray(t) ? t : [t]) if (x) tipos.push(x);
-            }
-            return [...new Set(tipos)].sort();
-          }
-          
-          export function schemaFingerprint(html) {
-            const grafo = normalizarGrafo(html);
-            return {
-              fingerprint: createHash("sha256")
-                .update(JSON.stringify(grafo))
-                .digest("hex")
-                .slice(0, 16),
-              blocos: extrairBlocosJsonLd(html).length,
-              nos: grafo.length,
-              tipos: tiposDoGrafo(grafo),
-              grafo,
-            };
-          }
-          
-          // Os elementos decorativos e conteúdo explicitamente oculto não são itens
-          // semânticos da FAQ/trilha. O DOM é lido sem executar scripts.
-          const OCULTO =
-            '[hidden], [aria-hidden="true" i], script, style, template, noscript';
-          const oculto = (el) => Boolean(el.closest(OCULTO));
-          
-          function textoVisivel(el) {
-            const copia = el.cloneNode(true);
-            copia.querySelectorAll(OCULTO).forEach((filho) => filho.remove());
-            return copia.textContent.replace(/\s+/g, " ").trim();
-          }
-          
-          /** FAQ do accordion e FAQ incorporada ao corpo editorial. */
-          function faqDoDom(dom) {
-            const perguntas = [];
-          
-            // O índice também usa details/summary: somente o bloco marcado é FAQ.
-            for (const summary of dom.querySelectorAll(
-              "section[data-faq-visivel] summary",
-            )) {
-              if (oculto(summary)) continue;
-              const texto = textoVisivel(summary);
-              if (texto) perguntas.push(texto);
-            }
-          
-            // Mesmo contrato do extractEmbeddedFaq: H2 "Perguntas frequentes" e
-            // H3 irmãos até o próximo H2 do corpo do artigo, sem inferir do JSON-LD.
-            for (const artigo of dom.querySelectorAll("article")) {
-              if (oculto(artigo)) continue;
-              const headings = [...artigo.children];
-              const inicio = headings.findIndex(
-                (el) =>
-                  el.tagName === "H2" &&
-                  !oculto(el) &&
-                  textoVisivel(el).toLocaleLowerCase("pt-BR") === "perguntas frequentes",
-              );
-              if (inicio < 0) continue;
-              for (const el of headings.slice(inicio + 1)) {
-                if (el.tagName === "H2") break;
-                if (el.tagName !== "H3" || oculto(el)) continue;
-                const texto = textoVisivel(el);
-                if (texto) perguntas.push(texto);
-              }
-            }
-            return perguntas;
-          }
-          
-          export function faqVisivel(html) {
-            return faqDoDom(JSDOM.fragment(String(html)));
-          }
-          
-          /** Perguntas declaradas no FAQPage do SSR. */
-          export function faqSchema(grafo) {
-            const no = grafo.find((n) => {
-              const t = n["@type"];
-              return (Array.isArray(t) ? t : [t]).includes("FAQPage");
+                await context.route("**/*", route => new URL(route.request().url()).origin === root ? route.continue() : route.abort());
+                const cdp = await context.newCDPSession(page);
+                await cdp.send("Network.enable");
+                await cdp.send("Network.setCacheDisabled", {cacheDisabled:true});
+                await cdp.send("Network.emulateNetworkConditions", {offline:false, latency:150, downloadThroughput:200000, uploadThroughput:93750});
+                await cdp.send("Emulation.setCPUThrottlingRate", {rate:4});
+                await page.addInitScript(() => {
+                  const w = window as any;
+                  w.__r19 = {lcp:null, shifts:[]};
+                  new PerformanceObserver(list => { for(const e of list.getEntries()) w.__r19.lcp = {ms:e.startTime, element:(e as any).element?.tagName ?? null}; }).observe({type:"largest-contentful-paint", buffered:true});
+                  new PerformanceObserver(list => { for(const e of list.getEntries() as any) if(!e.hadRecentInput) w.__r19.shifts.push({ms:e.startTime,value:e.value}); }).observe({type:"layout-shift", buffered:true});
+                });
+                const res = await page.goto(root + "/problemas/" + slug, {waitUntil:"load"});
+                expect(res?.status()).toBe(200);
+                await expect(page.locator("main h1").first()).toBeVisible();
+                await page.waitForTimeout(3000);
+                out.metrics = await page.evaluate(() => {
+                  const w = window as any, shifts = w.__r19.shifts;
+                  let max=0, sum=0, start=-1, last=-1;
+                  for(const e of shifts){ if(start<0 || e.ms-last>1000 || e.ms-start>5000){start=e.ms;sum=0;} sum+=e.value;last=e.ms;max=Math.max(max,sum); }
+                  const entries=performance.getEntriesByType("resource") as PerformanceResourceTiming[];
+                  return {lcp:w.__r19.lcp, cls:max, shifts, fcp:performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? null, transfer:entries.reduce((a,e)=>a+e.transferSize,0), js:entries.filter(e=>/\.m?js(?:\?|$)/.test(e.name)).reduce((a,e)=>a+e.transferSize,0), resources:entries.length, navTransfer:(performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming)?.transferSize ?? null};
+                });
+                // Interaction diagnostics after the fixed initial metrics window.
+                await cdp.send("Emulation.setCPUThrottlingRate", {rate:1});
+                const main = page.locator("main").first();
+                const section = main.locator('section[aria-labelledby="'+id+'"]');
+                out.sectionCount = await section.count();
+                if(after && out.sectionCount!==1) issues.push("missing or duplicate pilot section");
+                if(await section.count()===1) {
+                  const link = section.locator('a[href="'+tool+'"]').first();
+                  if(await link.count()) {
+                    const sample = async () => link.evaluate(el => {
+                      el.scrollIntoView({block:"center",inline:"nearest"});
+                      const r=el.getBoundingClientRect();
+                      const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                      return {rect:{x:r.x,y:r.y,w:r.width,h:r.height}, hit:hit?.outerHTML.slice(0,250), occluded:!hit || !el.contains(hit)};
+                    });
+                    out.occlusionBeforeConsent=await sample();
+                    const decline=page.getByRole("button",{name:/^Recusar$/i});
+                    if(await decline.isVisible()) await decline.click();
+                    out.occlusionAfterConsent=await sample();
+                    await link.focus();
+                    await page.keyboard.press("Shift+Tab");
+                    await page.keyboard.press("Tab");
+                    out.keyboard=await link.evaluate(el=>({reachable:document.activeElement===el,focusVisible:el.matches(":focus-visible"),outline:getComputedStyle(el).outlineStyle,outlineWidth:getComputedStyle(el).outlineWidth}));
+                    if(!(out.keyboard as any).reachable) issues.push("keyboard did not return to pilot link");
+                    if((out.occlusionAfterConsent as any).occluded) issues.push("pilot link center obscured after consent");
+                  } else if(after) issues.push("pilot tool link missing");
+                }
+                const axe=await new AxeBuilder({page}).include("main").withRules(["color-contrast"]).analyze();
+                out.contrast={violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:axe.incomplete.length};
+                if(axe.violations.length) issues.push("main contrast violations");
+                await page.emulateMedia({media:"print"});
+                out.print=await main.evaluate((el,id)=>{
+                  const s=el.querySelector('section[aria-labelledby="'+id+'"]');
+                  const visible=(n:Element|null)=>{if(!n)return false;for(let p:Element|null=n;p;p=p.parentElement){const c=getComputedStyle(p);if(c.display==="none"||c.visibility==="hidden")return false;}return true;};
+                  return {main:visible(el),section:visible(s),textLength:s?.textContent?.trim().length??0};
+                },id);
+                if(!(out.print as any).main || (after && !(out.print as any).section)) issues.push("essential content hidden by print styles");
+                await page.emulateMedia({media:"screen"});
+                await context.setOffline(true);
+                await page.waitForTimeout(1500);
+                out.offline={mainVisible:await main.isVisible(),sectionVisible:await section.count()===1 ? await section.isVisible():null};
+                if(!(out.offline as any).mainVisible || (after && !(out.offline as any).sectionVisible)) issues.push("loaded content disappears offline");
+                await context.setOffline(false);
+                out.recovery=await page.evaluate(()=>navigator.onLine);
+                if(!out.recovery) issues.push("network did not recover");
+                await page.screenshot({path:"r19-pilot/"+slug+".png",fullPage:false});
+              } catch(e) { issues.push(String(e)); }
+              finally { out.issues=issues; writeFileSync("r19-pilot/"+slug+".json",JSON.stringify(out,null,2)); }
+              expect(issues).toEqual([]);
             });
-            if (!no) return null;
-            const entidades = Array.isArray(no.mainEntity)
-              ? no.mainEntity
-              : no.mainEntity
-                ? [no.mainEntity]
-                : [];
-            return entidades.map((q) => ({
-              q: String(q?.name ?? "").trim(),
-              a: String(q?.acceptedAnswer?.text ?? "").trim(),
-            }));
           }
-          
-          /** Itens semânticos do breadcrumb visível, sem separadores aria-hidden. */
-          function breadcrumbDoDom(dom) {
-            const nav = dom.querySelector('nav[aria-label="breadcrumb" i]');
-            if (!nav || oculto(nav)) return [];
-            return [...nav.querySelectorAll("li")]
-              .filter((el) => !oculto(el))
-              .map(textoVisivel)
-              .filter(Boolean);
-          }
-          
-          export function breadcrumbVisivel(html) {
-            return breadcrumbDoDom(JSDOM.fragment(String(html)));
-          }
-          
-          /** Itens do BreadcrumbList no SSR. */
-          export function breadcrumbSchema(grafo) {
-            const no = grafo.find((n) => {
-              const t = n["@type"];
-              return (Array.isArray(t) ? t : [t]).includes("BreadcrumbList");
-            });
-            if (!no) return null;
-            const itens = Array.isArray(no.itemListElement) ? no.itemListElement : [];
-            return itens.map((i) => ({
-              name: String(i?.name ?? "").trim(),
-              item: i?.item ?? null,
-            }));
-          }
-          
-          /** Nó de artigo (Article/TechArticle/BlogPosting), quando existir. */
-          export function artigoDoGrafo(grafo) {
-            return (
-              grafo.find((n) => {
-                const t = n["@type"];
-                const lista = Array.isArray(t) ? t : [t];
-                return lista.some((x) =>
-                  ["Article", "TechArticle", "BlogPosting", "HowTo"].includes(x),
-                );
-              }) ?? null
-            );
-          }
-          
-          /** Relatório completo de uma página, pronto para diff entre runs/builds. */
-          export function relatorioDeSchema(html) {
-            const fp = schemaFingerprint(html);
-            const dom = JSDOM.fragment(String(html));
-            return {
-              ...fp,
-              faqVisivel: faqDoDom(dom),
-              faqSchema: faqSchema(fp.grafo),
-              breadcrumbVisivel: breadcrumbDoDom(dom),
-              breadcrumbSchema: breadcrumbSchema(fp.grafo),
-              artigo: artigoDoGrafo(fp.grafo),
-            };
-          }
-          R18_PARSER
-          cat > scripts/__tests__/schema-fingerprint.test.mjs <<'R18_TEST'
-          import { describe, expect, it } from "vitest";
-          import {
-            breadcrumbVisivel,
-            faqVisivel,
-            relatorioDeSchema,
-            schemaFingerprint,
-          } from "../lib/schema-fingerprint.mjs";
-          
-          describe("inspeção semântica do HTML editorial SSR", () => {
-            it("lê FAQ accordion sem incluir índice, sinal decorativo ou conteúdo oculto", () => {
-              const html = `<article>
-                <details><summary>Índice do artigo</summary></details>
-                <section data-faq-visivel>
-                  <details><summary><span>Como testar?</span><span aria-hidden="true">+</span></summary>
-                    <p>Uma resposta apresentada ao usuário.</p></details>
-                  <details hidden><summary>Pergunta oculta?</summary></details>
-                </section>
-              </article>`;
-              expect(faqVisivel(html)).toEqual(["Como testar?"]);
-            });
-          
-            it("lê perguntas incorporadas no artigo e encerra no H2 seguinte", () => {
-              const html = `<article>
-                <h2>Diagnóstico</h2><h3>Um subtítulo comum?</h3>
-                <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
-                <h3>Entrada d&#x27;água?</h3><p>Resposta real.</p>
-                <h3>Como usar <strong>rsync</strong>?</h3><p>Outra resposta.</p>
-                <h3 hidden>Pergunta não visível?</h3>
-                <h2>Referências</h2><h3>Fonte documental</h3>
-              </article>`;
-              expect(faqVisivel(html)).toEqual(["Entrada d'água?", "Como usar rsync?"]);
-            });
-          
-            it("não deriva perguntas visíveis do JSON-LD nem de headings fora da FAQ", () => {
-              const schema = {
-                "@type": "FAQPage",
-                mainEntity: [
-                  {
-                    "@type": "Question",
-                    name: "Pergunta realmente ausente?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Uma resposta apenas no schema.",
-                    },
-                  },
-                ],
-              };
-              const html = `<article><h2>Outras questões</h2>
-                <h3>Pergunta realmente ausente?</h3></article>
-                <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
-              const resultado = relatorioDeSchema(html);
-              expect(resultado.faqVisivel).toEqual([]);
-              expect(resultado.faqSchema.map((item) => item.q)).toEqual([
-                "Pergunta realmente ausente?",
-              ]);
-              expect(resultado.fingerprint).toBe(schemaFingerprint(html).fingerprint);
-            });
-          
-            it("ignora somente separadores ocultos e preserva ordem e níveis reais", () => {
-              const trilha = (
-                extra = "",
-              ) => `<nav aria-label="breadcrumb" data-breadcrumb>
-                <ol>
-                  <li><a href="/">Início</a></li>
-                  <li aria-hidden="true">/</li>
-                  <li><a href="/blog">Blog</a></li>
-                  <li aria-hidden="true">/</li>
-                  ${extra}
-                  <li aria-current="page">Guia técnico</li>
-                </ol>
-              </nav>`;
-              expect(breadcrumbVisivel(trilha())).toEqual([
-                "Início",
-                "Blog",
-                "Guia técnico",
-              ]);
-              expect(breadcrumbVisivel(trilha("<li>Categoria</li>"))).toEqual([
-                "Início",
-                "Blog",
-                "Categoria",
-                "Guia técnico",
-              ]);
-            });
-          
-            it("não toma breadcrumb ou FAQ ocultos como evidência visível", () => {
-              const html = `<main hidden>
-                <nav aria-label="breadcrumb"><ol><li>Início</li></ol></nav>
-                <article><h2>Perguntas frequentes</h2><h3>Oculta?</h3></article>
-              </main>`;
-              expect(breadcrumbVisivel(html)).toEqual([]);
-              expect(faqVisivel(html)).toEqual([]);
-            });
-          });
-          R18_TEST
-          test "$(git hash-object scripts/lib/schema-fingerprint.mjs)" = "66eff700ef399011f6dff40526d4dc5d31b75100"
-          test "$(git hash-object scripts/__tests__/schema-fingerprint.test.mjs)" = "ce50fb4b4a0893961d227d487e16b3c80f3783b2"
-          npm exec -- vitest run scripts/__tests__/schema-fingerprint.test.mjs | tee "$OUT/parser-tests.log"
-          cat > .r18-semantic-routes.ts <<'TS'
-          import { EDITORIAL_WAVES } from "./src/lib/editorialWavesRegistry";
-          import { PROGRAMMATIC_EDITORIAL_GOVERNANCE } from "./src/lib/blogProgrammaticGovernance";
-          const routes = new Set([...EDITORIAL_WAVES.map(x=>x.url),...PROGRAMMATIC_EDITORIAL_GOVERNANCE.map(x=>"/blog/"+x.slug),"/blog/r18-f5-inexistente-7b1e5","/empresas","/bairros/agua-verde"]);
-          console.log([...routes].sort().join("\n"));
-          TS
-          bun .r18-semantic-routes.ts > "$OUT/routes.txt"
-          cat > .r18-semantic.mjs <<'JS'
-          import { JSDOM } from "jsdom";
-          import { createHash } from "node:crypto";
-          import { pathToFileURL } from "node:url";
-          import { resolve } from "node:path";
-          import { relatorioDeSchema } from "./scripts/lib/schema-fingerprint.mjs";
-          const route=process.argv[2];
-          const mod=await import(pathToFileURL(resolve("dist/server/index.mjs")).href);
-          const handler=mod.default??mod;
-          const res=await (handler.fetch??handler)(new Request("http://localhost"+route),{}, {waitUntil(){},passThroughOnException(){}});
-          const html=await res.text();
-          const dom=new JSDOM(html);const doc=dom.window.document;
-          const attrs=(el)=>Object.fromEntries([...el.attributes].map(a=>[a.name,a.value]).sort(([a],[b])=>a.localeCompare(b)));
-          const metas=[...doc.head.querySelectorAll("meta[name],meta[property],link[rel=canonical]")].map(attrs);
-          const body=doc.querySelector("main")??doc.querySelector("article")??doc.body;
-          const copy=body.cloneNode(true);copy.querySelectorAll("script,style,template").forEach(e=>e.remove());
-          const norm=s=>s.replace(/\s+/g," ").trim();
-          const sha=s=>createHash("sha256").update(s).digest("hex");
-          const schema=relatorioDeSchema(html);
-          console.log(JSON.stringify({route,status:res.status,location:res.headers.get("location"),robotsHeader:res.headers.get("x-robots-tag"),recovery:res.headers.get("x-oti-recovery"),title:doc.title,metas,bodyHash:sha(norm(copy.textContent??"")),headings:[...copy.querySelectorAll("h1,h2,h3")].map(e=>norm(e.textContent??"")),links:[...copy.querySelectorAll("a[href]")].map(e=>[e.getAttribute("href"),norm(e.textContent??"")]),images:[...copy.querySelectorAll("img")].map(e=>["src","srcset","alt","width","height","loading"].map(a=>e.getAttribute(a))),schema:schema.fingerprint}));
-          dom.window.close();
-          JS
-          collect_semantics() {
-            local dest="$1"
-            while IFS= read -r route; do
-              node .r18-semantic.mjs "$route" >> "$dest"
-            done < "$OUT/routes.txt"
-          }
-          # Paired semantic control on the identical source and parser.
-          mkdir -p "$OUT/control"
-          VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/control/build.log" 2>&1
-          mv "$OUT"/bundle-*.json "$OUT/control/"
-          rm -f reports/schema/editorial-schema-fingerprints.json
-          control_rc=0
-          npm run check:schema-deterministic > "$OUT/control/schema.log" 2>&1 || control_rc=$?
-          echo "$control_rc" > "$OUT/control/schema.exit"
-          tail -n 30 "$OUT/control/schema.log"
-          if [ -s reports/schema/editorial-schema-fingerprints.json ]; then
-            cp reports/schema/editorial-schema-fingerprints.json "$OUT/control/schema.json"
-          fi
-          collect_semantics "$OUT/control/semantic.jsonl"
-          rm -rf dist
-          rm -f reports/schema/editorial-schema-fingerprints.json
-          # Scratch-only single route boundary: preserve loader/head contract and fail closed.
-          python - <<'PY'
-          from pathlib import Path
-          p=Path('src/routes/blog_.$slug.tsx');s=p.read_text()
-          edits=[
-              ('import { isEditorialApproved } from "@/lib/blogEditorialRegistry";\n',''),
-              ('import { getEditorialCover } from "@/lib/blogEditorialCovers";\n',''),
-              ('    if (!post) throw notFound();\n    return {','    if (!post) throw notFound();\n    const [{ isEditorialApproved }, { getEditorialCover }] = await Promise.all([\n      import("@/lib/blogEditorialRegistry"),\n      import("@/lib/blogEditorialCovers"),\n    ]);\n    const approved = isEditorialApproved(params.slug);\n    const cover = getEditorialCover(params.slug);\n    return {\n      approved,\n      editorialCoverSrc: cover?.src ?? null,'),
-              ('    const approved = isEditorialApproved(slug);','    const approved = loaderData.approved;'),
-              ('    const editorialCover = getEditorialCover(slug);\n    const heroImage = editorialCover\n      ? `${SITE_BASE_URL}${editorialCover.src}`','    const editorialCoverSrc = loaderData.editorialCoverSrc;\n    const heroImage = editorialCoverSrc\n      ? `${SITE_BASE_URL}${editorialCoverSrc}`'),
-          ]
-          for a,b in edits:
-              assert s.count(a)==1, a
-              s=s.replace(a,b)
-          p.write_text(s)
-          PY
-          git diff -- 'src/routes/blog_.$slug.tsx' > "$OUT/treatment.diff"
-          git diff -- vite.config.ts > "$OUT/instrumentation.diff"
-          printf '%s\n' 'R17 treatment: exact #721 source; only blog route approval/cover imports move into its existing async loader. Same approval function, same cover resolver, redirect/notFound preserved; head receives route-local values. Control: artifact 16372088318 instrumented same SHA. Success criterion: both registries absent from initial static closure, route build succeeds and targeted SSR checks; no claim of LCP improvement or approval of official gates. No browser, no backend.' > "$OUT/protocol.txt"
-
-          VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/build.log" 2>&1
-          find dist -type f -printf '%P\t%s\n' | sort > "$OUT/dist-files.tsv"
-          python - <<'PY' | tee "$OUT/summary.log"
-          import json,os,pathlib
-          out=pathlib.Path(os.environ['OUT'])
-          targets=['enriquecimentoConteudo','atlasInformatica','interlinksGerados','blogEditorialRegistry','technicalDecisionProtocols','bibliotecaPontes','ferramentasTecnicas','problemaPagesData','blogPostsContent','SmartSearch','WhatsAppFunnel','legacyRouteElements','routeTree.gen']
-          result=[]
-          for f in sorted(out.glob('bundle-*.json')):
-              d=json.loads(f.read_text());chunks=d['chunks'];mapping={c['fileName']:c for c in chunks}
-              entries=[c for c in chunks if c['isEntry']]
-              def closure(c):
-                  seen=set();stack=[c['fileName']]
-                  while stack:
-                      k=stack.pop()
-                      if k in seen or k not in mapping:continue
-                      seen.add(k);stack+=mapping[k]['imports']
-                  return seen
-              for c in entries:
-                  reachable=closure(c)
-                  matches=[]
-                  for cc in chunks:
-                      for m in cc['modules']:
-                          if any(t in m['id'] for t in targets):
-                              matches.append({'module':m['id'],'chunk':cc['fileName'],'renderedLength':m['renderedLength'],'staticReachable':cc['fileName'] in reachable})
-                  row={'environment':d['environment'],'entry':c['fileName'],'bytes':c['bytes'],'gzipBytes':c['gzipBytes'],'staticChunks':sorted(reachable),'staticBytes':sum(mapping[k]['bytes'] for k in reachable),'entryModules':sorted(c['modules'],key=lambda x:-x['renderedLength'])[:40],'knowledgeModules':matches}
-                  result.append(row)
-                  print(json.dumps({'environment':row['environment'],'entry':row['entry'],'bytes':row['bytes'],'gzipBytes':row['gzipBytes'],'staticChunkCount':len(reachable),'staticBytes':row['staticBytes'],'topModules':[{'id':m['id'],'bytes':m['renderedLength']} for m in row['entryModules'][:15]],'knowledgeModules':matches},ensure_ascii=False))
-          (out/'summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-          assert any('client' in x['environment'].lower() or '/client' in x['entry'] for x in result), 'No identified client entry; do not infer membership'
-          PY
-          python - <<'PY' | tee "$OUT/boundary-check.log"
-          import os,json,pathlib
-          out=pathlib.Path(os.environ['OUT'])
-          rows=json.loads((out/'summary.json').read_text())
-          client=[r for r in rows if r['environment']=='client']
-          assert len(client)==1
-          row=client[0]; result={}
-          for target in ('blogEditorialRegistry.ts','blogEditorialCovers.ts'):
-              # Covers were not in the original target list; inspect all emitted client chunks.
-              bundle=json.loads(next(out.glob('bundle-client-*.json')).read_text())
-              modules=[{'chunk':c['fileName'],'bytes':m['renderedLength'],'static':c['fileName'] in row['staticChunks']} for c in bundle['chunks'] for m in c['modules'] if m['id'].endswith('/'+target)]
-              assert modules, target
-              assert all(not x['static'] for x in modules), (target,modules)
-              result[target]=modules
-          result['control']={'artifact':16372088318,'entryBytes':984409,'gzipBytes':252737,'staticBytes':1135118}
-          result['treatment']={k:row[k] for k in ('entry','bytes','gzipBytes','staticBytes')}
-          (out/'boundary-result.json').write_text(json.dumps(result,indent=2))
-          print(json.dumps(result))
-          PY
-          treatment_rc=0
-          if [ -s "$OUT/control/schema.json" ]; then
-            npm run check:schema-deterministic -- --baseline="$OUT/control/schema.json" > "$OUT/schema-deterministic.log" 2>&1 || treatment_rc=$?
-          else
-            npm run check:schema-deterministic > "$OUT/schema-deterministic.log" 2>&1 || treatment_rc=$?
-          fi
-          echo "$treatment_rc" > "$OUT/schema.exit"
-          tail -n 30 "$OUT/schema-deterministic.log"
-          if [ -s reports/schema/editorial-schema-fingerprints.json ]; then
-            cp reports/schema/editorial-schema-fingerprints.json "$OUT/schema.json"
-          fi
-          collect_semantics "$OUT/semantic.jsonl"
-          python - <<'PY' | tee "$OUT/semantic-comparison.log"
-          import json,os,pathlib
-          p=pathlib.Path(os.environ['OUT'])
-          def read(f):
-              rows=[json.loads(x) for x in f.read_text().splitlines()]
-              assert len(rows)==len({x['route'] for x in rows})
-              return {x['route']:x for x in rows}
-          a=read(p/'control/semantic.jsonl');b=read(p/'semantic.jsonl')
-          expected=set((p/'routes.txt').read_text().splitlines())
-          assert set(a)==set(b)==expected
-          diff=[{'route':r,'fields':[k for k in a[r] if a[r][k]!=b[r].get(k)]} for r in sorted(a) if a[r]!=b[r]]
-          report={'routes':len(a),'equal':len(a)-len(diff),'differences':diff,'statusCounts':{str(s):sum(x['status']==s for x in a.values()) for s in {x['status'] for x in a.values()}}}
-          (p/'semantic-comparison.json').write_text(json.dumps(report,indent=2))
-          print(json.dumps(report))
-          assert not diff
-          assert not any(x['recovery'] or x['status']>=500 for x in a.values())
-          assert a['/blog/r18-f5-inexistente-7b1e5']['status']==404
-          assert any(x['status']==301 for x in a.values())
-          PY
-          printf 'control=%s treatment=%s\n' "$control_rc" "$treatment_rc" | tee "$OUT/schema-status.txt"
-          (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
-          test -s "$OUT/control/schema.json"
-          test -s "$OUT/schema.json"
-          test "$control_rc" -eq 0
-          test "$treatment_rc" -eq 0
-      - name: Preserve module attribution evidence
+          SPEC
+          npx playwright test e2e/qa-r19-f5-pilot.spec.ts --project=chromium --retries=0 --workers=1 --reporter=list,json > r19-pilot/playwright.log 2>&1
+      - name: Retain evidence even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r18-editorial-semantic
-          path: r18-editorial-semantic/
+          name: r19-pilot-${{ matrix.label }}
+          path: r19-pilot/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
