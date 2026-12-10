@@ -22,9 +22,7 @@
  *         reports/problem-cannibalization.{json,csv}
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { problemaPagesData } from "../src/lib/problemaPagesData";
-import { CLUSTER_PROBLEMAS } from "../src/lib/clusterProblemas";
-import { CURATED_PATHS } from "./lib/curated-urls.mjs";
+import { problemaPagesData, urlsDuplicadasEntreFontes, type EntradaInventario } from "../src/lib/problemIntentSources";
 import {
   canonicalRecomendado,
   indexabilidadeRecomendada,
@@ -36,7 +34,7 @@ import {
 
 type Registro = {
   url: string;
-  origem: "problemaPagesData" | "clusterProblemas";
+  origem: EntradaInventario["origem"];
   titulo: string;
   h1: string;
   descricao: string;
@@ -128,37 +126,8 @@ const classificar = (slug: string, titulo: string) => {
 const intencaoDe = (slug: string, titulo: string) => intencaoObservada(slug, titulo);
 
 // ── Inventário ──────────────────────────────────────────────────────────────
-const curados = new Set(
-  (CURATED_PATHS as (string | { path: string })[]).map((p) => (typeof p === "string" ? p : p.path)),
-);
-
-const brutos = [
-  ...problemaPagesData.map((p) => ({
-    url: `/problemas/${p.slug}`,
-    origem: "problemaPagesData" as const,
-    titulo: p.title,
-    h1: p.h1,
-    descricao: p.metaDescription,
-    texto: `${p.slug} ${p.h1} ${p.metaDescription}`,
-  })),
-  ...CLUSTER_PROBLEMAS.map((p) => ({
-    url: p.path,
-    origem: "clusterProblemas" as const,
-    titulo: p.metaTitle,
-    h1: p.titulo,
-    descricao: p.metaDescription,
-    texto: `${p.slug} ${p.titulo} ${p.metaDescription}`,
-  })),
-];
-
-// URLs duplicadas entre as duas fontes são conflito estrutural, não editorial.
-const vistos = new Map<string, (typeof brutos)[number]>();
-const duplicadasEntreFontes: string[] = [];
-for (const item of brutos) {
-  if (vistos.has(item.url)) duplicadasEntreFontes.push(item.url);
-  else vistos.set(item.url, item);
-}
-const itens = [...vistos.values()];
+const itens = problemaPagesData().map((p) => ({ ...p, descricao: p.metaDescription }));
+const duplicadasEntreFontes = urlsDuplicadasEntreFontes();
 const tokensPorUrl = new Map(itens.map((i) => [i.url, tokens(i.texto)]));
 
 // ── Matriz de canibalização problema ↔ problema ─────────────────────────────
@@ -181,7 +150,7 @@ const registros: Registro[] = itens.map((item) => {
     intencaoPrimaria: primaria,
     intencaoSecundaria: secundaria,
     servicoRelacionado: SERVICO_POR_CLUSTER[grupo.cluster] ?? "",
-    indexavelHoje: curados.has(item.url),
+    indexavelHoje: item.indexavel,
     riscoCanibalizacao: "BAIXO",
     conflitoPrincipal: "",
     intencaoEsperada: intencaoEsperada(item.url, item.titulo),
@@ -338,7 +307,9 @@ ${contar((r) => r.taxonomia).map(([k, v]) => `| ${k} | ${v} |`).join("\n")}
 | --- | --- |
 ${contar((r) => r.intencaoPrimaria).map(([k, v]) => `| ${k} | ${v} |`).join("\n")}
 
-## Risco de canibalização
+## Risco de sobreposição lexical
+
+A similaridade de tokens é um sinal para investigação, não evidência de disputa real de consultas. As decisões abaixo são recomendações históricas da política, não alterações de canonical, robots ou sitemap.
 
 | Risco | Páginas |
 | --- | --- |
