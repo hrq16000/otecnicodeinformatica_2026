@@ -1,0 +1,172 @@
+name: OTI R19 F4 — legibilidade real e consentimento
+on:
+  push:
+    branches: [qa/oti-r19-f4-legibilidade]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: before
+            sha: 686bbf53e9061b49f077296f506b683b2e9a0162
+          - label: after
+            sha: 23e56d2557e7fde5b812429ad297625ad92b5067
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: "true"
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      QA_VARIANT: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install Bun pinned
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Focal interaction proof
+        run: |
+          cat > e2e/qa-r19-f4-legibility.spec.ts <<'SPEC'
+          import { expect, test, type Locator, type Page } from "@playwright/test";
+          const after = process.env.QA_VARIANT === "after";
+          const rows = [
+            ["notebook-nao-liga","limite-seguro-notebook-nao-liga","/ferramentas/roteiro-falha-de-inicializacao"],
+            ["computador-lento","medicao-lentidao-sem-formatar","/ferramentas/checklist-computador-lento"],
+            ["wifi-instavel","registro-minimo-wifi","/ferramentas/roteiro-wifi-instavel"],
+            ["impressora-nao-imprime","fix-impressora-comunicacao","/ferramentas/roteiro-wifi-instavel"],
+          ] as const;
+          async function measure(target: Locator) {
+            return target.evaluate(el => {
+              const r=el.getBoundingClientRect();
+              const left=Math.max(0,r.left),right=Math.min(innerWidth,r.right);
+              const top=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom);
+              let hit=0,points=0;
+              const blockers:Record<string,number>={};
+              for(let y=top+3;y<bottom;y+=Math.max(6,(bottom-top)/9)) {
+                for(let x=left+3;x<right;x+=Math.max(6,(right-left)/9)) {
+                  const on=document.elementFromPoint(x,y);
+                  points++;
+                  if(on&&(el.contains(on)||on===el)) hit++;
+                  else {
+                    const name=on?.closest("[data-consent-banner-shell]")?"consent":on?.closest("header")?"header":on?.tagName??"none";
+                    blockers[name]=(blockers[name]??0)+1;
+                  }
+                }
+              }
+              const visibleArea=Math.max(0,right-left)*Math.max(0,bottom-top);
+              const area=r.width*r.height;
+              return {rect:{x:r.x,y:r.y,width:r.width,height:r.height}, viewport:{width:innerWidth,height:innerHeight}, visibleAreaRatio:area?visibleArea/area:0, hitRatio:points?hit/points:0, blockers, focused:document.activeElement===el};
+            });
+          }
+          async function scrollToReadable(page:Page,target:Locator){
+            // Normal native scrolling only; no style changes, DOM mutation, or overlay hiding.
+            await target.evaluate(el=>el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));
+            await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+          }
+          for (const [slug,id,tool] of (after?rows:rows.slice(0,2))) {
+            const widths=after&&slug==="notebook-nao-liga"?[390,768,1440]:[390];
+            for (const width of widths) {
+              test.describe(`${slug}-${width}`,()=>{
+                test.use({viewport:{width,height:844},reducedMotion:"reduce"});
+                test("anchor, actual hit testing, consent and keyboard access",async({page,context},info)=>{
+                  // Preview only: no analytics, consent audit, or external network writes.
+                  await context.route("**/*",route=>{
+                    const u=new URL(route.request().url());
+                    return u.origin==="http://127.0.0.1:8080"?route.continue():route.abort();
+                  });
+                  const path="/problemas/"+slug;
+                  const record:Record<string,unknown>={slug,width,after};
+                  try {
+                    expect((await page.goto(path,{waitUntil:"load"}))?.status()).toBe(200);
+                    const banner=page.getByRole("dialog",{name:"Aviso de privacidade e cookies"});
+                    await expect(banner).toBeVisible();
+                    await page.keyboard.press("Tab");
+                    record.firstTab=await page.evaluate(()=>({tag:document.activeElement?.tagName,text:document.activeElement?.textContent?.trim().slice(0,100),href:document.activeElement?.getAttribute("href")}));
+                    const heading=page.locator("main h2#"+id);
+                    await expect(heading).toBeVisible();
+                    await page.evaluate(id=>{location.hash=id},id);
+                    await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+                    record.anchorOpen=await measure(heading);
+                    await page.screenshot({path:info.outputPath("anchor-open.png")});
+                    await scrollToReadable(page,heading);
+                    record.headingOpen=await measure(heading);
+                    await expect(banner).toBeVisible();
+                    await page.screenshot({path:info.outputPath("heading-open.png")});
+                    const section=page.locator('main section[aria-labelledby="'+id+'"]');
+                    const link=section.locator('a[href="'+tool+'"]');
+                    if(await link.count()===1){
+                      await scrollToReadable(page,link);
+                      record.toolOpen=await measure(link);
+                      await page.screenshot({path:info.outputPath("tool-open.png")});
+                    }
+                    // Resolve consent through the real interface; never set storage directly.
+                    await banner.getByRole("button",{name:"Recusar",exact:true}).click();
+                    await expect(banner).toHaveCount(0);
+                    expect(await page.evaluate(()=>{const r=JSON.parse(localStorage.getItem("lgpd_consent_v2")??"null");return r?.analytics===false&&r?.ads===false})).toBe(true);
+                    await page.evaluate(id=>{location.hash="";location.hash=id},id);
+                    await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+                    record.anchorResolved=await measure(heading);
+                    await page.screenshot({path:info.outputPath("anchor-resolved.png")});
+                    await scrollToReadable(page,heading);
+                    const readable=await measure(heading);
+                    record.headingResolved=readable;
+                    expect(readable.visibleAreaRatio).toBeGreaterThan(0.95);
+                    expect(readable.hitRatio).toBeGreaterThan(0.95);
+                    await page.screenshot({path:info.outputPath("heading-resolved.png")});
+                    if(after){
+                      await expect(link).toHaveCount(1);
+                      await scrollToReadable(page,link);
+                      await link.focus();
+                      await page.keyboard.press("Shift+Tab");
+                      await page.keyboard.press("Tab");
+                      await expect(link).toBeFocused();
+                      const focus=await measure(link);
+                      record.toolFocused=focus;
+                      expect(focus.visibleAreaRatio).toBeGreaterThan(0.95);
+                      expect(focus.hitRatio).toBeGreaterThan(0.95);
+                      await page.screenshot({path:info.outputPath("tool-focused.png")});
+                      await page.keyboard.press("Enter");
+                      await expect(page).toHaveURL(new RegExp(tool.replace(/\//g,"\\/")+"(?:[?#].*)?$"));
+                    }
+                  } finally {
+                    await info.attach("legibility",{body:JSON.stringify(record,null,2),contentType:"application/json"});
+                    console.log("LEGIBILITY "+JSON.stringify(record));
+                  }
+                });
+              });
+            }
+          }
+          SPEC
+          npx --no-install playwright test e2e/qa-r19-f4-legibility.spec.ts --project=chromium --retries=0 --workers=1 --reporter=list,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: legibility.json
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r19-f4-legibility-${{ matrix.label }}
+          path: |
+            legibility.json
+            test-results/
+          if-no-files-found: error
+          retention-days: 14
