@@ -1,0 +1,52 @@
+name: OTI R15 F4 — prova SSR #736
+on:
+  push:
+    branches: [qa/oti-r15-f4-736-ssr-parity]
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: "true"
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b3e667926b5a6d64e60a08fd15d7ea721d935651
+          persist-credentials: false
+      - name: Confirm exact candidate
+        run: test "$(git rev-parse HEAD)" = "b3e667926b5a6d64e60a08fd15d7ea721d935651"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install Bun pinned
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Prova integral SSR (9 + 10 + 9)
+        run: npx --no-install playwright test e2e/technical-authority-r14-parity.spec.ts --project=chromium --retries=0 --reporter=list,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: r15-f4-parity.json
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r15-f4-736-parity
+          path: |
+            r15-f4-parity.json
+            test-results/
+          if-no-files-found: warn
+          retention-days: 14
