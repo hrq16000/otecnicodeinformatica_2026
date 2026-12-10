@@ -189,6 +189,16 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
           { titulo: "Resultado separado", desc: "Registre acesso ao roteador, acesso a sites por nome e acesso por endereço IP. Isso ajuda a diferenciar rádio, DNS e link externo." },
           { titulo: "Mudança realizada", desc: "Anote cada alteração, valor anterior e resultado. Se piorar, reverta para o estado conhecido em vez de acumular mudanças." },
         ],
+        fecho: {
+          "antes": "Se a perda de conexão ocorre em momentos ou locais diferentes, organize os registros com o ",
+          "to": "/ferramentas/roteiro-wifi-instavel",
+          "anchor": "roteiro de observação da estabilidade do Wi-Fi",
+          "depois": ".",
+          "relacao": {
+            "tipo": "ferramenta-auxilia-decisao",
+            "condicao": "Instabilidade observada e condições de ocorrência ainda não separadas."
+          }
+        },
       },
       {
         id: "matriz-teste-wifi",
@@ -201,6 +211,16 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
           { titulo: "Teste 4 — horário e padrão", desc: "Registre se a queda ocorre em horários fixos, após aquecimento ou com muitos dispositivos ativos. Padrão recorrente é evidência melhor que impressão de lentidão." },
           { titulo: "Teste 5 — só depois altere configuração", desc: "Mude um item por vez, anote o valor anterior e reverta se o resultado piorar. Reset de fábrica apaga a configuração e não identifica a causa." },
         ],
+        fecho: {
+          "antes": "Quando o teste perto do equipamento melhora a conexão, avalie ",
+          "to": "/equipamentos/roteador",
+          "anchor": "posição, cobertura e configuração do roteador",
+          "depois": " antes de aumentar a velocidade contratada.",
+          "relacao": {
+            "tipo": "sintoma-exige-verificacao",
+            "condicao": "Conexão mais estável perto do roteador do que no ponto afetado."
+          }
+        },
       },
       {
         id: "mapa-causa-wifi",
@@ -873,7 +893,7 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
         id: "notebook-verificar",
         titulo: "Verificações seguras que você pode fazer antes de acionar suporte",
         intro:
-          "Nada aqui exige abrir o equipamento. São checagens que reduzem o tempo de diagnóstico e, em alguns casos, resolvem sozinhas.",
+          "Estas checagens não exigem abrir o equipamento. Se houve contato com líquido, cheiro anormal ou bateria inchada, interrompa os testes e não volte a energizar.",
         itens: [
           {
             titulo: "Descarregue a energia residual",
@@ -892,6 +912,16 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
             desc: "Códigos de tela azul, avisos de ausência de dispositivo de inicialização ou beeps na ligação são pistas objetivas. Uma foto da tela vale mais que a descrição de memória.",
           },
         ],
+        fecho: {
+          "antes": "Se houve contato com líquido, interrompa as verificações acima e siga a orientação para ",
+          "to": "/problemas/notebook-molhado",
+          "anchor": "notebook que entrou em contato com líquido",
+          "depois": " antes de considerar qualquer energização.",
+          "relacao": {
+            "tipo": "condicao-impede-procedimento",
+            "condicao": "Contato com líquido relatado ou observado; não repetir a energização."
+          }
+        },
       },
       {
         id: "notebook-upgrade",
@@ -1147,6 +1177,26 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
   "/problemas/impressora-nao-imprime": {
     blocos: [
       {
+        "id": "r17-impressora-driver-atualizacao",
+        "titulo": "Quando a impressão para após uma atualização",
+        "itens": [
+          {
+            "titulo": "Separe estação e equipamento",
+            "desc": "Registre versão, fila, porta e modelo. Um teste interno bem-sucedido não exclui falha intermitente ou problema de rede."
+          }
+        ],
+        "fecho": {
+          "antes": "Se a página de teste do próprio aparelho funciona, mas uma estação parou de imprimir após atualização, entenda ",
+          "to": "/glossario/driver",
+          "anchor": "o papel do driver na comunicação com o equipamento",
+          "depois": " antes de reinstalar componentes por tentativa.",
+          "relacao": {
+            "tipo": "tecnologia-explica-funcionamento",
+            "condicao": "Falha de impressão em estação afetada após atualização, com teste interno funcional."
+          }
+        }
+      },
+      {
         id: "comunicacao-impressora-condicao-rede",
         titulo: "Quando a falha de impressão muda a investigação da rede",
         itens: [
@@ -1185,6 +1235,46 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
       ],
     },
     blocos: [
+      {
+        "id": "r17-lento-armazenamento",
+        "titulo": "Armazenamento e tempo de resposta",
+        "itens": [
+          {
+            "titulo": "Não confunda lentidão com falha física",
+            "desc": "O tipo de armazenamento e a tarefa devem ser observados; não execute testes intensivos em uma unidade com sinais de degradação."
+          }
+        ],
+        "fecho": {
+          "antes": "Quando a demora aparece principalmente na abertura de arquivos ou programas, entenda ",
+          "to": "/glossario/ssd",
+          "anchor": "como um SSD armazena e acessa dados",
+          "depois": " antes de decidir pelo upgrade; se houver ruído mecânico ou falha de leitura, priorize a preservação.",
+          "relacao": {
+            "tipo": "tecnologia-explica-funcionamento",
+            "condicao": "Demora reproduzida na leitura ou abertura de programas, ainda sem confirmação de gargalo."
+          }
+        }
+      },
+      {
+        "id": "r17-lento-memoria",
+        "titulo": "Memória e paginação durante a tarefa",
+        "itens": [
+          {
+            "titulo": "Compare o mesmo uso",
+            "desc": "Observe memória e disco na mesma tarefa. O percentual de memória isolado não confirma defeito nem necessidade de ampliação."
+          }
+        ],
+        "fecho": {
+          "antes": "Se a lentidão aparece ao manter várias tarefas abertas, entenda o papel da ",
+          "to": "/glossario/memoria-ram",
+          "anchor": "memória RAM na execução de programas",
+          "depois": " antes de concluir que é necessário substituir a unidade de armazenamento.",
+          "relacao": {
+            "tipo": "tecnologia-explica-funcionamento",
+            "condicao": "Lentidão reproduzida com múltiplas tarefas e suspeita de pressão de memória."
+          }
+        }
+      },
       {
         id: "medicao-lentidao-sem-formatar",
         titulo: "Medição mínima antes de recomendar upgrade ou formatação",
@@ -1233,6 +1323,26 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
       ],
     },
     blocos: [
+      {
+        "id": "r17-notebook-observar-partida",
+        "titulo": "Quando há sinal de energia, observe o estágio da partida",
+        "itens": [
+          {
+            "titulo": "Energia não comprova inicialização",
+            "desc": "Registre se há LED, logotipo, mensagem de erro ou ausência de imagem; são observações diferentes."
+          }
+        ],
+        "fecho": {
+          "antes": "Quando o equipamento liga e apresenta sinais de inicialização, organize a observação com o ",
+          "to": "/ferramentas/roteiro-falha-de-inicializacao",
+          "anchor": "roteiro de falha de inicialização",
+          "depois": " sem insistir em testes diante de líquido, cheiro anormal ou bateria inchada.",
+          "relacao": {
+            "tipo": "ferramenta-auxilia-decisao",
+            "condicao": "Sinais de energia presentes e falha de partida observada, sem sinais de risco físico."
+          }
+        }
+      },
       {
         id: "limite-seguro-notebook-nao-liga",
         titulo: "Quando a checagem externa termina e a avaliação começa",

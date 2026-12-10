@@ -165,6 +165,100 @@ for (const origem of problemas) {
   blocos[origem] = itens;
 }
 
+// Afinidades de domínio R17: substituem o ranking lexical somente nos quatro
+// owners revisados. Sem bairro arbitrário quando a origem não informa localidade.
+// O restante da saída mantém o algoritmo e as reservas de âncora existentes.
+const AFINIDADES_R17 = {
+  "/problemas/notebook-nao-liga": [
+    {
+      "href": "/servicos/manutencao-de-notebook",
+      "anchor": "Avaliação de alimentação e inicialização do notebook",
+      "contexto": "servico"
+    },
+    {
+      "href": "/servicos/conserto-placa",
+      "anchor": "Avaliação de placa quando a falha do circuito for indicada",
+      "contexto": "servico"
+    },
+    {
+      "href": "/problemas/computador-nao-da-imagem",
+      "anchor": "Diferencie ausência de imagem com sinais de energia",
+      "contexto": "problema"
+    },
+    {
+      "href": "/problemas/notebook-nao-carrega",
+      "anchor": "Investigue a alimentação quando o notebook não carrega",
+      "contexto": "problema"
+    }
+  ],
+  "/problemas/computador-lento": [
+    {
+      "href": "/servicos/manutencao-de-computador",
+      "anchor": "Avaliação do gargalo de desempenho do computador",
+      "contexto": "servico"
+    },
+    {
+      "href": "/servicos/upgrade-ssd-ram",
+      "anchor": "Upgrade de memória ou armazenamento quando o gargalo for confirmado",
+      "contexto": "servico"
+    },
+    {
+      "href": "/problemas/hd-fazendo-barulho",
+      "anchor": "Interrompa a investigação de lentidão se o HD apresentar ruído mecânico",
+      "contexto": "problema"
+    },
+    {
+      "href": "/problemas/computador-esquentando",
+      "anchor": "Investigue temperatura quando a lentidão aparece sob carga",
+      "contexto": "problema"
+    }
+  ],
+  "/problemas/wifi-instavel": [
+    {
+      "href": "/servicos/redes-e-wifi",
+      "anchor": "Diagnóstico de cobertura e estabilidade da rede sem fio",
+      "contexto": "servico"
+    },
+    {
+      "href": "/servicos/suporte-home-office",
+      "anchor": "Suporte quando a conexão compromete o trabalho remoto",
+      "contexto": "servico"
+    },
+    {
+      "href": "/problemas/impressora-nao-imprime",
+      "anchor": "Investigue impressão quando a impressora também perde comunicação",
+      "contexto": "problema"
+    }
+  ],
+  "/problemas/impressora-nao-imprime": [
+    {
+      "href": "/conserto-impressora-curitiba",
+      "anchor": "Atendimento de impressora em Curitiba quando a avaliação for necessária",
+      "contexto": "servico"
+    },
+    {
+      "href": "/servicos/redes-e-wifi",
+      "anchor": "Avaliação de rede se a comunicação entre aparelhos falhar",
+      "contexto": "servico"
+    },
+    {
+      "href": "/problemas/wifi-instavel",
+      "anchor": "Compare a perda de conexão em outros dispositivos da rede",
+      "contexto": "problema"
+    }
+  ]
+};
+for (const [origem, links] of Object.entries(AFINIDADES_R17)) {
+  if (!problemas.includes(origem)) throw new Error("Origem não curada: " + origem);
+  for (const link of links) {
+    const destinos = link.contexto === "servico" ? servicos : problemas;
+    if (!destinos.includes(link.href) || link.href === origem) {
+      throw new Error("Afinidade inválida: " + origem + " → " + link.href);
+    }
+  }
+  blocos[origem] = links;
+}
+
 const conteudo = `// GERADO por scripts/generate-interlinks.mjs — não editar à mão.
 // Âncoras únicas em todo o site, derivadas do conteúdo curado de cada destino.
 
