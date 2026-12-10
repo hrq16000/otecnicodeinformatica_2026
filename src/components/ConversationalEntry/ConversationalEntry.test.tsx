@@ -181,8 +181,105 @@ describe("R18 — resultados declarados e continuidade opcional", () => {
     fireEvent.click(screen.getByRole("button", { name: "Solicitar atendimento (opcional)" }));
     await waitFor(() => expect(handoff).toHaveBeenCalledOnce());
     expect(handoff.mock.calls[0][0]).toMatchObject({
-      context, description: "Meu computador está muito lento.\nTestei o disco e não resolveu.\nResolvi.",
+      context, description: "Meu computador está muito lento.",
+      reportedResults: ["Testei o disco e não resolveu.", "Resolvi."],
     });
     expect(handoff.mock.calls[0][0].description).not.toContain("O que é memória RAM?");
+  });
+});
+
+describe("R20 F3 — relatos de segurança no handoff privado", () => {
+  const cases = [
+    "Meu notebook molhou.",
+    "Disco com ruído.",
+    "Bateria danificada.",
+    "Cheiro de queimado.",
+  ];
+
+  it("preserva o relato de risco após uma orientação informativa", async () => {
+    const handoff = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze: vi.fn(), continue: handoff }} />);
+    fireEvent.change(screen.getByLabelText("O que está acontecendo?"), { target: { value: "Quero aprender." } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await screen.findByRole("link", { name: "Glossário técnico" });
+    const followup = screen.getByLabelText("Outra dúvida ou resultado observado");
+    fireEvent.change(followup, { target: { value: "Meu notebook molhou." } });
+    fireEvent.click(screen.getByRole("button", { name: "Continuar aprendendo" }));
+    await screen.findByText(/Não tente ligar ou recarregar/);
+    fireEvent.click(screen.getByRole("button", { name: "Solicitar atendimento (opcional)" }));
+    await waitFor(() => expect(handoff).toHaveBeenCalledOnce());
+    expect(handoff.mock.calls[0][0]).toMatchObject({
+      description: "Quero aprender.", reportedResults: ["Meu notebook molhou."],
+    });
+    expect(handoff.mock.calls[0]![0].description).not.toContain("Não tente ligar");
+  });
+
+  it("preserva o relato de risco quando ele responde à pergunta de avaliação", async () => {
+    const analyze = vi.fn(async (_request: EntryRequest) => ({
+      summary: "Relato recebido.", fields: [], question: "O que aconteceu com o equipamento?",
+    }));
+    const handoff = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze, continue: handoff }} />);
+    fireEvent.change(screen.getByLabelText("O que está acontecendo?"), { target: { value: "Meu notebook apresenta falha." } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    const answer = await screen.findByLabelText("O que aconteceu com o equipamento?");
+    fireEvent.change(answer, { target: { value: "Meu notebook molhou." } });
+    fireEvent.click(screen.getByRole("button", { name: "Responder" }));
+    await screen.findByText(/Não tente ligar ou recarregar/);
+    fireEvent.click(screen.getByRole("button", { name: "Revisar e continuar" }));
+    await waitFor(() => expect(handoff).toHaveBeenCalledOnce());
+    expect(handoff.mock.calls[0]![0]).toMatchObject({
+      description: "Meu notebook apresenta falha.", reportedResults: ["Meu notebook molhou."],
+      previous: { question: "O que aconteceu com o equipamento?" },
+    });
+  });
+
+  it.each(cases)("preserva autoria do relato direto de risco: %s", async (report) => {
+    const handoff = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze: vi.fn(), continue: handoff }} />);
+    fireEvent.change(screen.getByLabelText("O que está acontecendo?"), { target: { value: report } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await screen.findByRole("link", { name: "Glossário técnico" });
+    fireEvent.click(screen.getByRole("button", { name: "Solicitar atendimento (opcional)" }));
+    await waitFor(() => expect(handoff).toHaveBeenCalledOnce());
+    expect(handoff.mock.calls[0]![0].description).toBe(report);
+    expect(handoff.mock.calls[0]![0].reportedResults).toEqual([]);
+  });
+
+  it("mantém o quinto relato crítico após quatro resultados observados", async () => {
+    const handoff = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze: vi.fn(), continue: handoff }} />);
+    fireEvent.change(screen.getByLabelText("O que está acontecendo?"), { target: { value: "Quero aprender." } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await screen.findByRole("link", { name: "Glossário técnico" });
+    const report = screen.getByLabelText("Outra dúvida ou resultado observado");
+    for (const result of ["Testei o cabo.", "Verifiquei a tomada.", "Observei a luz.", "Medi a tensão."]) {
+      fireEvent.change(report, { target: { value: result } });
+      fireEvent.click(screen.getByRole("button", { name: "Continuar aprendendo" }));
+      await screen.findByText(/Resultado informado, não verificado/);
+    }
+    fireEvent.change(screen.getByLabelText("Outra dúvida ou resultado observado"), { target: { value: "Cheiro de queimado." } });
+    fireEvent.click(screen.getByRole("button", { name: "Continuar aprendendo" }));
+    await screen.findByText(/Interrompa tentativas invasivas/);
+    fireEvent.click(screen.getByRole("button", { name: "Solicitar atendimento (opcional)" }));
+    await waitFor(() => expect(handoff).toHaveBeenCalledOnce());
+    expect(handoff.mock.calls[0]![0].reportedResults).toEqual([
+      "Testei o cabo.", "Verifiquei a tomada.", "Observei a luz.", "Medi a tensão.", "Cheiro de queimado.",
+    ]);
+  });
+
+  it("não inclui perguntas conceituais no relato transferido", async () => {
+    const handoff = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze: vi.fn(), continue: handoff }} />);
+    fireEvent.change(screen.getByLabelText("O que está acontecendo?"), { target: { value: "Quero aprender." } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await screen.findByRole("link", { name: "Glossário técnico" });
+    fireEvent.change(screen.getByLabelText("Outra dúvida ou resultado observado"), { target: { value: "O que é POST?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Continuar aprendendo" }));
+    await screen.findByRole("link", { name: "Glossário técnico" });
+    fireEvent.click(screen.getByRole("button", { name: "Solicitar atendimento (opcional)" }));
+    await waitFor(() => expect(handoff).toHaveBeenCalledOnce());
+    expect(handoff.mock.calls[0]![0].description).toBe("Quero aprender.");
+    expect(handoff.mock.calls[0]![0].reportedResults).toEqual([]);
   });
 });

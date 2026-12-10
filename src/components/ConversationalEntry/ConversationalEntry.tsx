@@ -33,6 +33,8 @@ export interface EntryAssessment {
 export interface EntryRequest {
   context: EntryContext;
   description: string;
+  /** Visitor-authored observations kept only in this mounted view. */
+  reportedResults?: readonly string[];
   reply?: string;
   previous?: EntryAssessment;
   edits: Readonly<Record<string, string>>;
@@ -57,6 +59,8 @@ export interface ConversationalEntryProps {
   onManual?: () => void;
 }
 const MAX = 1200;
+const MAX_OBSERVED_RESULTS = 4;
+interface ReportedResult { text: string; safety: boolean }
 const SOURCE_LABEL = {
   reported: "Informado no relato",
   suggested: "Sugestão — revise",
@@ -83,7 +87,7 @@ export function ConversationalEntry({
   const [catalogChecked, setCatalogChecked] = useState(false);
   const [analyzedText, setAnalyzedText] = useState("");
   // Only results explicitly reported by the visitor, in this mounted view.
-  const [reportedResults, setReportedResults] = useState<string[]>([]);
+  const [reportedResults, setReportedResults] = useState<ReportedResult[]>([]);
   useEffect(() => {
     setHydrated(true);
     return () => { request.current?.abort(); request.current = null; };
@@ -117,14 +121,21 @@ export function ConversationalEntry({
     try {
       // Knowledge is a private view of existing portal content. A question
       // during a technical assessment does not replace its answers or edits.
-      const { knowledgeReply } = await import("@/lib/funnel/entryReplies");
+      const { knowledgeIntent, knowledgeReply } = await import("@/lib/funnel/entryReplies");
       const turn = reply.trim() || text;
       if (knowledgeFollowup) {
         const normalized = turn.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
         const resolved = /^(?:resolvi|funcionou|consegui resolver|deu certo)\b/.test(normalized) && !/\b(?:nao|mas|porem|voltou|ainda)\b/.test(normalized);
         const reported = resolved || /^(?:ja fiz|testei|verifiquei|observei|medi|nao resolveu|nao funcionou)\b/.test(normalized);
         if (reported) {
-          setReportedResults(previous => [...previous, turn].slice(-4));
+          setReportedResults(previous => {
+            const next = [...previous, { text: turn, safety: false }];
+            const ordinary = next.filter(result => !result.safety);
+            if (ordinary.length <= MAX_OBSERVED_RESULTS) return next;
+            const drop = ordinary.length - MAX_OBSERVED_RESULTS;
+            let dropped = 0;
+            return next.filter(result => result.safety || dropped++ >= drop);
+          });
           setCatalog(current => current && { ...current, summary: resolved
             ? "Você informou que resolveu. Nenhum atendimento foi solicitado. Se o problema voltar, pode continuar por aqui enquanto esta página permanecer aberta."
             : "Resultado informado, não verificado pelo portal. Se não resolveu, evite repetir tentativas arriscadas. Você pode continuar aprendendo ou solicitar avaliação." });
@@ -135,6 +146,11 @@ export function ConversationalEntry({
       const guidance = await knowledgeReply(turn, context.route);
       if (controller.signal.aborted) return;
       if (guidance) {
+        // Preserve visitor-authored risk statements verbatim for human review,
+        // including uncertainty; do not discard or promote them to confirmed fields.
+        if (knowledgeIntent(turn) === "safety" && turn !== text) {
+          setReportedResults(previous => [...previous, { text: turn, safety: true }]);
+        }
         setCatalog(guidance);
         setCatalogChecked(true);
         setAnalyzedText(text);
@@ -200,7 +216,7 @@ export function ConversationalEntry({
     if (!preserveNotice) setNotice("");
     try {
       const outcome = await adapter.continue({
-        context, description: [description.trim(), ...reportedResults].filter(Boolean).join("\n"), previous, edits,
+        context, description: description.trim(), reportedResults: reportedResults.map(result => result.text), previous, edits,
         reply: pendingReply || undefined, signal: controller.signal,
       });
       if (!controller.signal.aborted && outcome !== "requested") {
