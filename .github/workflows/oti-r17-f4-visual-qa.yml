@@ -1,0 +1,133 @@
+name: OTI R17 F4 — prova visual conhecimento vivo
+on:
+  push:
+    branches: [qa/oti-r17-f4-741-visual]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e3ffa30f393d8cf7ff74bf3d09b1c8a02bcb00fd
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned Bun
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Prepare capture
+        run: |
+          mkdir -p "$RUNNER_TEMP/r17-evidence"
+          cat > r17-f4-visual.mjs <<'SCRIPT'
+          import { chromium } from "@playwright/test";
+          import { mkdir, writeFile } from "node:fs/promises";
+          import { execFileSync } from "node:child_process";
+          import assert from "node:assert/strict";
+          const [phase, output, expected] = process.argv.slice(2);
+          assert.equal(execFileSync("git", ["rev-parse", "HEAD"], {encoding:"utf8"}).trim(), expected);
+          const root = process.env.SSR_BASE_URL;
+          assert.ok(root);
+          const pilots = [
+           ["notebook-nao-liga","limite-seguro-notebook-nao-liga","monitor-sem-sinal-o-que-verificar","/ferramentas/roteiro-falha-de-inicializacao"],
+           ["computador-lento","medicao-lentidao-sem-formatar","como-fazer-upgrade-ssd-nvme","/ferramentas/checklist-computador-lento"],
+           ["wifi-instavel","registro-minimo-wifi","internet-lenta-provedor-ou-roteador","/ferramentas/roteiro-wifi-instavel"],
+           ["impressora-nao-imprime","fix-impressora-comunicacao","impressora-offline-como-resolver","/ferramentas/roteiro-wifi-instavel"],
+          ];
+          await mkdir(output, {recursive:true});
+          const browser = await chromium.launch();
+          const results = [];
+          const errors = [];
+          try {
+           for (const [slug,id,photo,tool] of pilots) {
+            for (const width of [390,768,1440]) {
+             const context = await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false,reducedMotion:"reduce",deviceScaleFactor:1});
+             const page = await context.newPage();
+             const record = {phase,slug,width,sha:expected};
+             try {
+              const response = await page.goto(root + "/problemas/" + slug,{waitUntil:"domcontentloaded"});
+              record.status=response?.status();
+              const main=page.locator("main").first();
+              record.h1=await main.locator("h1").count();
+              record.canonical=await page.locator('link[rel="canonical"]').first().getAttribute("href").catch(()=>null);
+              record.robots=await page.locator('meta[name="robots"]').first().getAttribute("content").catch(()=>null);
+              const section=page.locator('section[aria-labelledby="'+id+'"]');
+              const present=await section.count();
+              record.block=present;
+              const target=present?section:page.locator("main h1").first();
+              if(await target.count())await target.scrollIntoViewIfNeeded();
+              if(present){
+                const image=section.locator("figure img");
+                record.photo=await image.count();
+                if(record.photo){
+                  await image.scrollIntoViewIfNeeded();
+                  await image.evaluate(async img=>{await img.decode()});
+                  record.media=await image.evaluate(img=>({src:img.getAttribute("src"),currentSrc:img.currentSrc,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,width:img.getAttribute("width"),height:img.getAttribute("height"),alt:img.alt}));
+                  record.credit=await section.locator("figcaption").innerText();
+                  record.origin=await section.locator('figcaption a[href*="commons.wikimedia.org"]').count();
+                  record.license=await section.locator('figcaption a[href*="creativecommons.org"]').count();
+                  record.tool=await section.locator('a[href="'+tool+'"]').count();
+                  record.geometry=await section.evaluate(el=>({scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
+                }
+                await section.screenshot({path:output+"/"+phase+"-"+slug+"-"+width+"-section.png",animations:"disabled",timeout:15000});
+              }
+              await page.screenshot({path:output+"/"+phase+"-"+slug+"-"+width+".png",animations:"disabled",timeout:15000});
+              if(phase==="after"){
+                assert.equal(record.status,200);
+                assert.equal(record.h1,1);
+                assert.equal(record.canonical,"https://otecnicodeinformatica.com.br/problemas/"+slug);
+                assert.ok(record.robots?.includes("index")&&!record.robots.includes("noindex"));
+                assert.equal(present,1);
+                assert.equal(record.photo,1);
+                assert.equal(record.media.src,"/blog/"+photo+".webp");
+                assert.equal(record.media.width,"1200");assert.equal(record.media.height,"630");
+                assert.ok(record.media.naturalWidth>0 && record.media.naturalHeight>0);
+                assert.ok(record.media.alt);
+                assert.equal(record.origin,1);assert.equal(record.license,1);
+                assert.ok(record.credit.includes("não é registro de atendimento"));
+                assert.equal(record.tool,1);
+                assert.ok(record.geometry.scrollWidth<=record.geometry.clientWidth+1);
+              }
+             }catch(error){record.error=String(error);if(phase==="after")errors.push(slug+" "+width+": "+error);}
+             finally{results.push(record);await context.close();}
+            }
+           }
+          }finally{await browser.close();await writeFile(output+"/"+phase+".json",JSON.stringify(results,null,2));}
+          console.log(JSON.stringify(results,null,2));
+          if(errors.length)throw Error(errors.join("\n"));
+          
+          SCRIPT
+      - name: Build exact baseline and capture
+        run: |
+          test "$(git rev-parse HEAD)" = "e3ffa30f393d8cf7ff74bf3d09b1c8a02bcb00fd"
+          npm run build
+          node scripts/with-ssr-server.mjs --preview node r17-f4-visual.mjs before "$RUNNER_TEMP/r17-evidence" "e3ffa30f393d8cf7ff74bf3d09b1c8a02bcb00fd"
+      - name: Build exact candidate and capture
+        run: |
+          git fetch origin "30db88a12215172e53148bb4310d5481cc67e758"
+          git checkout --detach "30db88a12215172e53148bb4310d5481cc67e758"
+          test "$(git rev-parse HEAD)" = "30db88a12215172e53148bb4310d5481cc67e758"
+          npm run build
+          node scripts/with-ssr-server.mjs --preview node r17-f4-visual.mjs after "$RUNNER_TEMP/r17-evidence" "30db88a12215172e53148bb4310d5481cc67e758"
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r17-f4-before-after-390-768-1440
+          path: ${{ runner.temp }}/r17-evidence
+          if-no-files-found: error
+          retention-days: 30
