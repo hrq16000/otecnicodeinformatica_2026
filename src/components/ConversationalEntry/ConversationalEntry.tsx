@@ -33,6 +33,8 @@ export interface EntryAssessment {
 export interface EntryRequest {
   context: EntryContext;
   description: string;
+  /** Visitor-authored observations kept only in this mounted view. */
+  reportedResults?: readonly string[];
   reply?: string;
   previous?: EntryAssessment;
   edits: Readonly<Record<string, string>>;
@@ -57,6 +59,8 @@ export interface ConversationalEntryProps {
   onManual?: () => void;
 }
 const MAX = 1200;
+const MAX_OBSERVED_RESULTS = 4;
+interface ReportedResult { text: string; safety: boolean }
 const SOURCE_LABEL = {
   reported: "Informado no relato",
   suggested: "Sugestão — revise",
@@ -79,9 +83,11 @@ export function ConversationalEntry({
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<"analysis" | "handoff" | null>(null);
   const [notice, setNotice] = useState("");
-  const [catalog, setCatalog] = useState<{ href: string; label: string } | null>(null);
+  const [catalog, setCatalog] = useState<{ href: string; label: string; summary?: string; related?: readonly { href: string; label: string }[] } | null>(null);
   const [catalogChecked, setCatalogChecked] = useState(false);
   const [analyzedText, setAnalyzedText] = useState("");
+  // Only results explicitly reported by the visitor, in this mounted view.
+  const [reportedResults, setReportedResults] = useState<ReportedResult[]>([]);
   useEffect(() => {
     setHydrated(true);
     return () => { request.current?.abort(); request.current = null; };
@@ -96,21 +102,72 @@ export function ConversationalEntry({
     setCatalogChecked(false);
     setNotice("");
     setAnalyzedText("");
+    setReportedResults([]);
   }
 
   async function analyze(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = description.trim();
+    const knowledgeFollowup = !assessment && !!catalog?.summary && text === analyzedText && !!reply.trim();
     if (!hydrated || !text || request.current ||
-      (text === analyzedText && (!assessment?.question || !reply.trim()))) return;
+      (text === analyzedText && (!assessment?.question && !knowledgeFollowup || !reply.trim()))) return;
     const controller = new AbortController();
     request.current = controller;
     setBusy("analysis");
     setNotice("");
     let handoff: EntryAssessment | undefined;
     let failed = false;
+    let allowAutomaticHandoff = false;
     try {
+      // Knowledge is a private view of existing portal content. A question
+      // during a technical assessment does not replace its answers or edits.
+      const { knowledgeIntent, knowledgeReply } = await import("@/lib/funnel/entryReplies");
+      const turn = reply.trim() || text;
+      if (knowledgeFollowup) {
+        const normalized = turn.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+        const resolved = /^(?:resolvi|funcionou|consegui resolver|deu certo)\b/.test(normalized) && !/\b(?:nao|mas|porem|voltou|ainda)\b/.test(normalized);
+        const reported = resolved || /^(?:ja fiz|testei|verifiquei|observei|medi|nao resolveu|nao funcionou)\b/.test(normalized);
+        if (reported) {
+          setReportedResults(previous => {
+            const next = [...previous, { text: turn, safety: false }];
+            const ordinary = next.filter(result => !result.safety);
+            if (ordinary.length <= MAX_OBSERVED_RESULTS) return next;
+            const drop = ordinary.length - MAX_OBSERVED_RESULTS;
+            let dropped = 0;
+            return next.filter(result => result.safety || dropped++ >= drop);
+          });
+          setCatalog(current => current && { ...current, summary: resolved
+            ? "Você informou que resolveu. Nenhum atendimento foi solicitado. Se o problema voltar, pode continuar por aqui enquanto esta página permanecer aberta."
+            : "Resultado informado, não verificado pelo portal. Se não resolveu, evite repetir tentativas arriscadas. Você pode continuar aprendendo ou solicitar avaliação." });
+          setReply("");
+          return;
+        }
+      }
+      const guidance = await knowledgeReply(turn, context.route);
+      if (controller.signal.aborted) return;
+      if (guidance) {
+        // Preserve visitor-authored risk statements verbatim for human review,
+        // including uncertainty; do not discard or promote them to confirmed fields.
+        if (knowledgeIntent(turn) === "safety" && turn !== text) {
+          setReportedResults(previous => [...previous, { text: turn, safety: true }]);
+        }
+        setCatalog(guidance);
+        setCatalogChecked(true);
+        setAnalyzedText(text);
+        setReply("");
+        return;
+      }
+      if (knowledgeFollowup) {
+        // A question or an unknown reply is not permission for a commercial
+        // handoff. The existing explicit assistance button retains the relato.
+        setNotice("Não encontramos uma resposta segura no conteúdo disponível. Você pode continuar pesquisando ou solicitar atendimento explicitamente.");
+        setReply("");
+        return;
+      }
+      setCatalog(null);
+      setCatalogChecked(false);
       if (adapter) {
+        allowAutomaticHandoff = true;
         const next = await adapter.analyze({
           context, description: text, reply: reply.trim() || undefined,
           previous: assessment, edits, signal: controller.signal,
@@ -144,7 +201,7 @@ export function ConversationalEntry({
     }
     // The canonical dialog owns the final, editable review. Not a second click.
     // Runtime error recovery intentionally keeps its independent link.
-    if (adapter && !controller.signal.aborted &&
+    if (adapter && allowAutomaticHandoff && !controller.signal.aborted &&
         (context.surface !== "error" || context.ctaLocation === "recovery_not_found_entry") &&
         (handoff || failed)) {
       void continueToFunnel(handoff ?? assessment, handoff ? "" : reply.trim() || undefined, failed);
@@ -159,7 +216,7 @@ export function ConversationalEntry({
     if (!preserveNotice) setNotice("");
     try {
       const outcome = await adapter.continue({
-        context, description: description.trim(), previous, edits,
+        context, description: description.trim(), reportedResults: reportedResults.map(result => result.text), previous, edits,
         reply: pendingReply || undefined, signal: controller.signal,
       });
       if (!controller.signal.aborted && outcome !== "requested") {
@@ -183,7 +240,7 @@ export function ConversationalEntry({
     !(equipmentChanged && (field.id === "symptom" || field.id.startsWith("fields."))) &&
     !(customerChanged && (field.id === "equipment" || field.id === "symptom" || field.id.startsWith("fields.") || field.id.startsWith("business."))));
   const canAnalyze = hydrated && !busy && Boolean(description.trim()) &&
-    (description.trim() !== analyzedText || Boolean(assessment?.question && reply.trim()));
+    (description.trim() !== analyzedText || Boolean((assessment?.question || (!assessment && catalog?.summary)) && reply.trim()));
 
   return (
     <section className="oti-entry" aria-labelledby={uid + "-title"} data-entry-surface={context.surface}>
@@ -252,6 +309,12 @@ export function ConversationalEntry({
             </div>}
           </div>
         )}
+        {!assessment && catalog?.summary && <div className="oti-entry__question">
+          <label htmlFor={uid + "-knowledge-reply"}>Outra dúvida ou resultado observado</label>
+          <input id={uid + "-knowledge-reply"} value={reply} maxLength={MAX}
+            disabled={Boolean(busy)} autoComplete="off" onChange={event => setReply(event.target.value)} />
+          <button className="oti-entry__primary" type="submit" disabled={!canAnalyze}>Continuar aprendendo <ArrowRight size={17} aria-hidden="true" /></button>
+        </div>}
       </form>
       <p role="status" aria-live="polite" aria-atomic="true" className="oti-entry__status">
         {busy === "analysis" ? "Organizando o relato…" : busy === "handoff" ? "Abrindo a triagem…" :
@@ -259,15 +322,16 @@ export function ConversationalEntry({
       </p>
       {catalogChecked && <div className="oti-entry__result">
         <h3>Orientação pelo catálogo</h3>
-        <p>{catalog ? "Encontramos um caminho possível. Não é um diagnóstico." : "Não encontramos uma correspondência segura. Você pode editar seu relato ou seguir pelo atendimento."}</p>
+        <p>{catalog?.summary ?? (catalog ? "Encontramos um caminho possível. Não é um diagnóstico." : "Não encontramos uma correspondência segura. Você pode editar seu relato ou seguir pelo atendimento.")}</p>
         {catalog && <a href={catalog.href}>{catalog.label} <ArrowRight size={16} aria-hidden="true" /></a>}
+        {!!catalog?.related?.length && <ul aria-label="Conteúdos e ferramentas relacionados">{catalog.related.map(link => <li key={link.href}><a href={link.href}>{link.label} <ArrowRight size={16} aria-hidden="true" /></a></li>)}</ul>}
       </div>}
       {notice && <p role="alert" className="oti-entry__notice">{notice}</p>}
       <div className="oti-entry__footer">
         {adapter && <button type="button" className="oti-entry__primary" disabled={!hydrated || Boolean(busy)}
           data-cta-location={context.ctaLocation} data-wa-funnel="required" data-wa-message={context.message}
           onClick={() => void continueToFunnel()}>
-          {assessment ? "Revisar e continuar" : "Continuar sem análise"} <ArrowRight size={17} aria-hidden="true" />
+          {assessment ? "Revisar e continuar" : catalog?.summary ? "Solicitar atendimento (opcional)" : "Continuar sem análise"} <ArrowRight size={17} aria-hidden="true" />
         </button>}
         {!adapter && onManual && <button type="button" className="oti-entry__primary" disabled={!hydrated || Boolean(busy)}
           data-cta-location={context.ctaLocation} data-wa-funnel="required" data-wa-message={context.message}

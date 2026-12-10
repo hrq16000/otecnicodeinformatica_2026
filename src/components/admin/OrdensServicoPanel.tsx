@@ -22,12 +22,14 @@ import { OrderResponseChart } from "./OrderResponseChart";
 import { orderAgeDays } from "@/lib/os/orderMetrics";
 import { orderMargin } from "@/lib/os/orderProfit";
 import { OrderProfitPanel } from "./OrderProfitPanel";
+import { CommercialOrderReviewPanel } from "./CommercialOrderReviewPanel";
 import { buildOrderSummaryCsv, CONFIRMATION, FINANCIAL_UNAVAILABLE, ORDER_PAGE_SIZE, ORDER_MAX_ROWS, editOrderSchema, type OrderEdit } from "@/lib/os/orderOperations";
 import { normalizeOsHistory } from "@/lib/os/osHistory";
 import { isDeniedOrderError, isDefinitiveOrderError, UNKNOWN_ORDER_RESULT } from "@/lib/os/orderMutationReceipt";
 
 interface OrdemRow {
   id: string;
+  lead_id?: string | null;
   protocolo: string;
   status: string;
   modalidade: string | null;
@@ -446,6 +448,7 @@ export const OrdensServicoPanel = () => {
               {uncertain && <div role="alert" className="mt-3 space-y-2 rounded border border-destructive/40 p-3"><p className="font-medium">Resultado da operação desconhecido.</p><p className="text-sm">A última gravação pode ter sido concluída. Não altere a solicitação; repita somente a mesma operação para obter o recibo ou concluir com a versão original. Nenhuma nova operação será criada.</p><Button type="button" variant="outline" disabled={salvando!==null} onClick={()=>void runWrite(uncertain)}>Conciliar mesma operação</Button></div>}
               <Button variant="outline" className="mt-3" disabled={salvando !== null} onClick={()=>{setSelected(selected===os.id?null:os.id);}}>Atender ordem</Button>
               {selected===os.id && <section className="mt-4 space-y-3 border-t border-border pt-4" aria-label={`Atendimento ${os.protocolo}`}>
+                {os.lead_id ? <CommercialOrderReviewPanel key={os.id} leadId={os.lead_id} expectedOrderId={os.id} orderVersion={os.updated_at}/> : <p className="text-sm text-muted-foreground">Sem lead vinculado; contexto comercial não pode ser recuperado por inferência.</p>}
                 <h4 className="font-semibold">Dados confirmados do equipamento e relato</h4>
                 <OrderDraftField id={`equip-${os.id}`} label="Equipamento" persisted={os.equipamento??""} textField disabled={editDisabled} {...draftProps(`equip-${os.id}`)} onSave={value=>atualizar(os.id,{equipamento:value})}/>
                 <OrderDraftField id={`modelo-${os.id}`} label="Marca e modelo" persisted={os.marca_modelo??""} textField disabled={editDisabled} {...draftProps(`modelo-${os.id}`)} onSave={value=>atualizar(os.id,{marca_modelo:value})}/>

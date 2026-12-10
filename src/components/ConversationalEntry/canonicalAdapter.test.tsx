@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { ConversationalEntry as CanonicalEntry } from "@/lib/funnel/entryContract";
 import type { EntryRequest } from "./ConversationalEntry";
 import { canonicalEntryAdapter as adapter } from "./canonicalAdapter";
+import { requiresManualScopeAssessment } from "@/lib/funnel/entryExtraction";
 
 const mocks = vi.hoisted(() => ({
   analyze: vi.fn(),
@@ -43,6 +44,28 @@ describe("canonicalEntryAdapter / F1 extension", () => {
     const context = { ...request.context, surface: "error" as const, ctaLocation: "recovery_not_found_entry" };
     expect(await adapter.continue({ ...request, context, description })).toBe("requested");
     expect(mocks.open).toHaveBeenLastCalledWith({}, description, "recovery_not_found_entry");
+  });
+
+  it("hands off the exact later safety report with the assessment transcript", async () => {
+    const previous: EntryRequest["previous"] = {
+      summary: "Pergunta pendente.", question: "O que aconteceu depois?", fields: [],
+      state: { entry, messages: [{ role: "user", content: request.description }] },
+    };
+    const safetyReport = "Meu notebook molhou.";
+    expect(await adapter.continue({ ...request, previous, reportedResults: [safetyReport] })).toBe("requested");
+    const [, transcript] = mocks.open.mock.calls.at(-1)!;
+    expect(transcript).toBe(request.description + "\n" + safetyReport);
+    expect(transcript).toContain(safetyReport);
+    expect(requiresManualScopeAssessment(transcript)).toBe(true);
+    expect(JSON.stringify(mocks.open.mock.calls.at(-1))).not.toContain("Interrompa tentativas invasivas");
+  });
+
+  it("retains a visitor's uncertain wording without converting it into a confirmed field", async () => {
+    const hypothesis = "Acho que a bateria está danificada.";
+    expect(await adapter.continue({ ...request, description: hypothesis })).toBe("requested");
+    const [, transcript] = mocks.open.mock.calls.at(-1)!;
+    expect(transcript).toBe(hypothesis);
+    expect(mocks.open.mock.calls.at(-1)?.[0]).toEqual({});
   });
 
   it("uses the F3 commercial route only as a preset and retains its dynamic CTA after analysis", async () => {

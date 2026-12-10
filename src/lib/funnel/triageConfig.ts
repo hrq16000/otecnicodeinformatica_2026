@@ -94,7 +94,8 @@ export type EquipmentId =
   | "som"
   | "videogame"
   | "outro"
-  | "cabeamento";
+  | "cabeamento"
+  | "rede";
 
 export type FieldType = "single" | "chips" | "text" | "textarea" | "multi";
 
@@ -418,6 +419,7 @@ export const EQUIPMENTS: EquipmentConfig[] = [
         label: "O equipamento liga?",
         type: "single",
         required: true,
+        visibleWhen: a => a.symptom !== "montagem-de-pc",
         options: [
           { value: "liga-normal", label: "Liga e inicia normalmente" },
           { value: "liga-nao-inicia", label: "Liga, mas não inicia o sistema" },
@@ -439,6 +441,9 @@ export const EQUIPMENTS: EquipmentConfig[] = [
         { value: "windows-sistema", label: "Problema no Windows ou sistema" },
         { value: "recuperar-arquivos", label: "Recuperar arquivos" },
         { value: "trocar-componente", label: "Trocar ou instalar componente" },
+        { value: "upgrade-componente", label: "Upgrade de computador existente" },
+        { value: "montagem-de-pc", label: "Montar um computador do zero" },
+        { value: "rede-wifi", label: "Problema de conexão Wi-Fi / rede" },
         { value: "tela-teclado-bateria", label: "Problema de tela, teclado ou bateria" },
         { value: "nao-liga-placa", label: "Não liga ou possível defeito de placa" },
         { value: "outro", label: "Outro" },
@@ -451,6 +456,9 @@ export const EQUIPMENTS: EquipmentConfig[] = [
       "windows-sistema": { route: "visita", event: "quando_comecou", category: "sistema" },
       "recuperar-arquivos": { route: "visita", event: "quando_aconteceu", category: "dados" },
       "trocar-componente": { route: "coleta", event: null, category: "hardware" },
+      "upgrade-componente": { route: "coleta", event: null, category: "hardware" },
+      "montagem-de-pc": { route: "orientacao", event: null, category: "montagem" },
+      "rede-wifi": { route: "visita", event: "quando_comecou", category: "rede" },
       "tela-teclado-bateria": { route: "coleta", event: "quando_aconteceu", category: "hardware" },
       "nao-liga-placa": { route: "coleta", event: "quando_aconteceu", category: "possível placa" },
       "outro": { route: "visita", event: "quando_comecou" },
@@ -470,6 +478,7 @@ export const EQUIPMENTS: EquipmentConfig[] = [
       },
       {
         id: "outra-assistencia",
+        visibleWhen: a => a.symptom !== "montagem-de-pc",
         label: "O equipamento já passou por outra assistência para este problema?",
         type: "single",
         required: false,
@@ -922,6 +931,16 @@ export const EQUIPMENTS: EquipmentConfig[] = [
       "erro-sistema": { route: "coleta", event: "quando_comecou", category: "sistema" },
       "outro": { route: "coleta", event: "quando_comecou" },
     },
+    contextFields: [],
+  },
+
+  // A rede compartilhada não é um aparelho avulso nem uma instalação de cabos.
+  {
+    id: "rede", label: "Rede / Wi-Fi", icon: "Network", forcedRoute: "visita",
+    identityFields: [],
+    symptomField: { id: "symptom", label: "Qual problema ocorre na rede?", type: "single", required: true,
+      options: [{value: "wifi-instavel", label: "Rede instável ou sem conexão"}, {value: "outro", label: "Outro problema de rede"}] },
+    symptomMeta: { "wifi-instavel": {route: "visita", event: "quando_comecou", category: "rede"}, "outro": {route: "visita", event: null, category: "rede"} },
     contextFields: [],
   },
 

@@ -584,8 +584,7 @@ const ClusterProblemaPage = () => {
             itens={dados.relacionados.map((r) => ({ to: r.to, titulo: r.titulo, desc: r.desc }))}
           />
           <ProximosPassos
-            waHref={waHref}
-            waMessage={entry.message}
+            entry={entry}
             ctaLocation="cluster_problema_passos"
             onCta={() => trackCTAClick("whatsapp", "cluster_problema_passos")}
           />
