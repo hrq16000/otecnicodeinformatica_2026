@@ -1,20 +1,18 @@
-name: R16 F5 - exact mobile graph capture and campaign CLS attribution (diagnostic only)
+name: R17 F5 - module frontier inventory (diagnostic only)
 on:
   push:
     branches: [diagnostics/oti-r10-f5-controlled-performance]
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: oti-r10-f5-controlled-diagnostic
   cancel-in-progress: false
 jobs:
-  mobile-graph-capture:
+  module-frontier:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 20
     env:
-      OUT: ${{ github.workspace }}/r16-mobile-graph
-      CAPTURE_DIR: ${{ github.workspace }}/r16-mobile-graph/raw
+      OUT: ${{ github.workspace }}/r17-frontier
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -27,213 +25,83 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Capture three bounded local-only mobile traces and explain actual graph differences
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$OUT" "$CAPTURE_DIR"
-          git rev-parse HEAD HEAD^{tree} > "$OUT/identity.txt"
-          sha256sum package-lock.json > "$OUT/lock.txt"
-          { node --version; google-chrome --version; lscpu; } > "$OUT/environment.txt"
-          printf '%s\n' 'Hypothesis: separated observed text FCP/LCP causes larger Lantern graph and >1s simulated gap on exact #721, independent of session. Control: same build and profile; coincident observed FCP/LCP among three captures. Variable: naturally occurring timestamp split, not manipulated paint. Expected: graph identity when coincident, additional CPU/network nodes when split. Refute if parity or graph timing does not support gap; no split or no peak = inconclusive, stop at 3. Cost: one build, 3 navigations only, no gate rerun. Local-only proxy prevents browser egress, therefore not equivalent to official gate; preserve official throttling/settings and record isolation.' > "$OUT/protocol.txt"
-          npm ci --no-audit --no-fund
-          test "$(node -p "require('./node_modules/lighthouse/package.json').version")" = 13.6.0
-          VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/build.log" 2>&1
-          setsid npm run preview -- --port 4173 > "$OUT/server.log" 2>&1 &
-          server=$!
-          trap 'kill -- "-$server" 2>/dev/null || true' EXIT
-          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:4173/ -o /dev/null && break; sleep 2; done
-          curl -fsS http://127.0.0.1:4173/empresas -o "$OUT/ssr.html"
-          for i in 1 2 3; do
-            p="$CAPTURE_DIR/sample-$i"
-            npx --no-install lighthouse http://localhost:4173/empresas --save-assets --output=json --output-path="$p.report.json" --form-factor=mobile --screenEmulation.mobile=true --screenEmulation.width=412 --screenEmulation.height=915 --screenEmulation.deviceScaleFactor=1.75 --throttling-method=simulate --throttling.rttMs=150 --throttling.throughputKbps=1638.4 --throttling.cpuSlowdownMultiplier=4 --chrome-flags="--no-sandbox --disable-dev-shm-usage --headless=new --proxy-server=127.0.0.1:1 --proxy-bypass-list=localhost;127.0.0.1" > "$p.log" 2>&1
-            python - "$p" <<'PY'
-          import json,sys,urllib.parse
-          p=sys.argv[1];d=json.load(open(p+'.report.json'))
-          assert d['finalUrl']=='http://localhost:4173/empresas' and not d.get('runtimeError')
-          assert d['configSettings']['formFactor']=='mobile'
-          for e in json.load(open(p+'.report-0.devtoolslog.json')):
-              if e.get('method')=='Network.responseReceived':
-                  r=e['params']['response'];u=urllib.parse.urlsplit(r['url'])
-                  assert u.scheme not in ('http','https') or u.hostname in ('localhost','127.0.0.1') or r.get('status',0)<200,(u.hostname,r.get('status'))
-          PY
-          done
-          cat > .r16-replay.mjs <<'JS'
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import {LanternFirstContentfulPaint} from './node_modules/lighthouse/core/computed/metrics/lantern-first-contentful-paint.js';
-          import {LanternLargestContentfulPaint} from './node_modules/lighthouse/core/computed/metrics/lantern-largest-contentful-paint.js';
-          import {PageDependencyGraph} from './node_modules/lighthouse/core/computed/page-dependency-graph.js';
-          import {LoadSimulator} from './node_modules/lighthouse/core/computed/load-simulator.js';
-          import {ProcessedNavigation} from './node_modules/lighthouse/core/computed/processed-navigation.js';
-          const input=process.env.CAPTURE_DIR,out=process.env.OUT;
-          const read=p=>JSON.parse(fs.readFileSync(path.join(input,p),'utf8'));
-          const red=u=>{try{const v=new URL(u);return ['localhost','127.0.0.1'].includes(v.hostname)?v.origin+v.pathname:v.origin+'/[external]';}catch{return String(u??'').slice(0,180)}};
-          function graph(root){
-            if(!root||typeof root.traverse!=='function')return null;
-            const rows=[];
-            root.traverse(n=>{
-              const r=n.record??n.request??{};
-              rows.push({id:n.id,type:n.type,start:n.startTime,end:n.endTime,duration:n.duration,url:red(r.url),event:n.event?.name??n.parentEvent?.name,children:(n.childEvents??[]).map(e=>({name:e.name,ts:e.ts,dur:e.dur})),dependencies:[...(n.getDependencies?.()??[])].map(x=>x.id),dependents:[...(n.getDependents?.()??[])].map(x=>x.id)});
-            });
-            return rows;
-          }
-          function timings(est){
-            if(!est)return null;
-            const m=est.nodeTimings;
-            return {timeInMs:est.timeInMs,keys:Object.keys(est),nodes:m instanceof Map?[...m].map(([n,t])=>({id:n.id,type:n.type,...t})):null};
-          }
-          const all=[];
-          for(const file of fs.readdirSync(input).filter(n=>n.endsWith('.report.json')).sort()){
-            const p=file.replace('.report.json',''),lhr=read(file),trace=read(p+'.report-0.trace.json'),devtoolsLog=read(p+'.report-0.devtoolslog.json');
-            const ctx={computedCache:new Map()};
-            const data={trace,devtoolsLog,settings:lhr.configSettings,gatherContext:{gatherMode:'navigation'},URL:{requestedUrl:lhr.requestedUrl,mainDocumentUrl:lhr.mainDocumentUrl??lhr.finalUrl,finalDisplayedUrl:lhr.finalDisplayedUrl??lhr.finalUrl},SourceMaps:[],HostDPR:lhr.configSettings.screenEmulation.deviceScaleFactor,simulator:null};
-            const nav=await ProcessedNavigation.request(trace,ctx);
-            const root=await PageDependencyGraph.request({...data,fromTrace:false},ctx);
-            const simulator=await LoadSimulator.request(data,ctx);
-            const fcp=await LanternFirstContentfulPaint.request({...data,simulator},ctx);
-            const lcp=await LanternLargestContentfulPaint.request({...data,simulator},ctx);
-            const pack=x=>({timing:x.timing,keys:Object.keys(x),optimisticGraph:graph(x.optimisticGraph),pessimisticGraph:graph(x.pessimisticGraph),optimisticEstimate:timings(x.optimisticEstimate),pessimisticEstimate:timings(x.pessimisticEstimate)});
-            const row={file,observed:nav.timings,original:{fcp:lhr.audits['first-contentful-paint'].numericValue,lcp:lhr.audits['largest-contentful-paint'].numericValue},fcp:pack(fcp),lcp:pack(lcp),graph:graph(root)};
-            const parity=Math.abs(row.original.fcp-fcp.timing)<=1&&Math.abs(row.original.lcp-lcp.timing)<=1;
-            row.parity=parity;
-            fs.writeFileSync(path.join(out,p+'.graph.json'),JSON.stringify(row,null,2));
-            const nodes=x=>({opt:x.optimisticGraph?.length,pess:x.pessimisticGraph?.length,optTime:x.optimisticEstimate?.timeInMs,pessTime:x.pessimisticEstimate?.timeInMs});
-            console.log(JSON.stringify({file,parity,original:row.original,replay:{fcp:fcp.timing,lcp:lcp.timing},fcp:nodes(row.fcp),lcp:nodes(row.lcp),keys:row.lcp.keys,graph:row.graph?.length}));
-            all.push({file,parity,original:row.original,replay:{fcp:fcp.timing,lcp:lcp.timing},fcp:nodes(row.fcp),lcp:nodes(row.lcp)});
-          }
-          fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(all,null,2));
-          if(all.length!==3||all.some(x=>!x.parity||!x.fcp.opt||!x.fcp.pess||!x.lcp.opt||!x.lcp.pess))throw Error('Replay parity or graph inventory incomplete; no causal conclusion');
-          JS
-          node .r16-replay.mjs | tee "$OUT/replay.log"
-          (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
-      - name: Preserve raw traces and graph replay
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: r16-exact-721-mobile-graphs
-          path: r16-mobile-graph/
-          if-no-files-found: error
-          retention-days: 7
-  campaign-cls:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      OUT: ${{ github.workspace }}/r16-cls
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: 31e631bcd1598034e3ab09ec160e557c4e2e3e96
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        with:
-          bun-version: 1.4.2
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: "22"
-          cache: npm
-      - name: One build and controlled font-release contrast at 768px
+      - name: Inspect emitted client modules, imports and preload references
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$OUT"
-          git rev-parse HEAD > "$OUT/head.txt"
-          git rev-parse HEAD^{tree} > "$OUT/tree.txt"
+          git rev-parse HEAD HEAD^{tree} > "$OUT/identity.txt"
           sha256sum package-lock.json > "$OUT/lock.txt"
-          git rev-parse HEAD:src/pages/OfertaSuporteCuritiba.tsx HEAD:src/components/cinematic/cinematic.css HEAD:e2e/visual-reduced-motion.spec.ts > "$OUT/target-blobs.txt"
-          printf '%s\n' 'Hypothesis: font-driven parent height changes move decorative radar with top:-15% before the photo is decoded. Control: same exact build, normal fonts, same delayed photo, fresh context. Treatment: release only font responses after first paint; fixed 768x844, reduced motion. Two alternating pairs. Refute if actual radar/ancestor rect and font events do not support the relationship; no reproduction = inconclusive. Do not alter CSS or hide radar. Zero official limit unchanged. Cost: one build, four navigations, local-only intercepted network.' > "$OUT/protocol.txt"
+          printf '%s\n' 'Hypothesis: global entry includes data or interaction-only modules not required for initial Empresas rendering. Control: exact #721 tree with reporting-only build hook; no transform, chunk configuration change or product patch. Compare emitted module membership, static/dynamic edges and SSR resource links to R16 retained network evidence; byte identity to R16 not assumed because build version/time differs. Refute candidate split if data is absent from entry/static dependency closure or essential to SSR/hydration. Cost one install/build; no browser/measurement; stop at one complete module inventory.' > "$OUT/protocol.txt"
           npm ci --no-audit --no-fund
-          npx --no-install playwright install --with-deps chromium > "$OUT/browser-install.log" 2>&1
-          VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/build.log" 2>&1
-          setsid npm run preview -- --port 8080 > "$OUT/server.log" 2>&1 &
-          server=$!
-          trap 'kill -- "-$server" 2>/dev/null || true' EXIT
-          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:8080/ -o /dev/null && break; sleep 2; done
-          curl -fsS http://127.0.0.1:8080/oferta-suporte-curitiba -o "$OUT/ssr.html"
-          cat > .r16-campaign.mjs <<'JS'
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import {chromium} from '@playwright/test';
-          const out=process.env.OUT;
-          const browser=await chromium.launch({args:['--no-sandbox','--disable-dev-shm-usage']});
-          const rows=[];
-          try {
-            for(const [i,delayed] of [false,true,true,false].entries()){
-              const context=await browser.newContext({viewport:{width:768,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
-              const page=await context.newPage();
-              let fontRelease,photoRelease;
-              const fg=new Promise(r=>fontRelease=r),pg=new Promise(r=>photoRelease=r);
-              const requests=[];
-              await context.route('**/*',async route=>{
-                const u=new URL(route.request().url());
-                if(!['127.0.0.1','localhost'].includes(u.hostname)){return route.abort();}
-                const p=u.pathname;
-                if(/\/fotos\/home-2026\/hero-.*\.webp$/.test(p)){requests.push({p,kind:'photo',at:Date.now()});await pg;}
-                if(delayed&&/\.woff2?$/.test(p)){requests.push({p,kind:'font',at:Date.now()});await fg;}
-                return route.continue();
-              });
-              await page.addInitScript(()=>{
-                const q=window.__r16={shifts:[],events:[]};
-                const rect=r=>[r.x,r.y,r.width,r.height];
-                const snap=n=>{
-                  if(!(n instanceof Element))return null;
-                  const s=getComputedStyle(n);
-                  return {tag:n.tagName,cls:n.className?.toString().slice(0,180),rect:rect(n.getBoundingClientRect()),top:s.top,height:s.height,font:s.fontFamily,transform:s.transform};
-                };
-                const mark=kind=>{q.events.push({kind,t:performance.now(),font:document.fonts.status,scroll:scrollY,radar:snap(document.querySelector('.oti-campaign-radar')),parent:snap(document.querySelector('.oti-campaign-hero')),picture:snap(document.querySelector('.oti-campaign-hero aside picture'))});};
-                q.mark=mark;
-                new PerformanceObserver(l=>{for(const e of l.getEntries()){if(!e.hadRecentInput){q.shifts.push({t:e.startTime,value:e.value,sources:(e.sources??[]).map(s=>({node:snap(s.node),previous:rect(s.previousRect),current:rect(s.currentRect)}))});mark('shift');}}}).observe({type:'layout-shift',buffered:true});
-                document.fonts.addEventListener('loading',()=>mark('font-loading'));
-                document.fonts.addEventListener('loadingdone',()=>mark('font-done'));
-                document.addEventListener('DOMContentLoaded',()=>mark('domcontentloaded'));
-                new PerformanceObserver(l=>{for(const e of l.getEntries())mark(e.name)}).observe({type:'paint',buffered:true});
-              });
-              const cdp=await context.newCDPSession(page);
-              await cdp.send('Tracing.start',{categories:'devtools.timeline,disabled-by-default-devtools.timeline,loading,blink.user_timing,disabled-by-default-devtools.timeline.frame',transferMode:'ReturnAsStream'});
-              try{
-                await page.goto('http://127.0.0.1:8080/oferta-suporte-curitiba?campanha=notebook&utm_source=qa&utm_medium=ci&utm_campaign=campaign_ssr_geometry',{waitUntil:'domcontentloaded'});
-                if(delayed){await page.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length>0,{},{timeout:5000}).catch(()=>{});await page.evaluate(()=>window.__r16.mark('before-font-release'));fontRelease();}
-                else fontRelease();
-                await page.waitForFunction(()=>document.documentElement.dataset.hydrated==='1');
-                const image=page.locator('.oti-campaign-hero aside picture img');
-                await image.scrollIntoViewIfNeeded();
-                await page.waitForFunction(()=>document.querySelector('.oti-campaign-hero aside picture img')?.naturalWidth===0);
-                const measure=()=>page.evaluate(()=>Object.fromEntries([['frame','.oti-campaign-hero aside picture'],['image','.oti-campaign-hero aside picture img'],['next','#modalidades']].map(([k,s])=>{const r=document.querySelector(s).getBoundingClientRect();return [k,[r.x+scrollX,r.y+scrollY,r.width,r.height]]})));
-                const before=await measure();
-                await page.evaluate(()=>window.__r16.mark('before-photo-release'));
-                photoRelease();
-                await image.evaluate(el=>el.decode());
-                const after=await measure();
-                await page.waitForTimeout(400);
-                const q=await page.evaluate(()=>({shifts:window.__r16.shifts,events:window.__r16.events,src:document.querySelector('.oti-campaign-hero aside picture img').currentSrc}));
-                const cls=q.shifts.reduce((a,b)=>a+b.value,0);
-                const delta=Math.max(...Object.keys(before).flatMap(k=>before[k].map((x,j)=>Math.abs(x-after[k][j]))));
-                const row={i,delayed,cls,delta,before,after,requests,...q};
-                fs.writeFileSync(path.join(out,'sample-'+i+'.json'),JSON.stringify(row,null,2));
-                await page.screenshot({path:path.join(out,'sample-'+i+'.png')});
-                console.log(JSON.stringify({i,delayed,cls,delta,shifts:q.shifts,fontRequests:requests.filter(x=>x.kind==='font').length}));
-                rows.push({i,delayed,cls,delta});
-              }finally{
-                fontRelease();photoRelease();
-                const done=new Promise(r=>cdp.once('Tracing.tracingComplete',r));
-                await cdp.send('Tracing.end');
-                const {stream}=await done;
-                const fd=fs.openSync(path.join(out,'sample-'+i+'.trace.json'),'w');
-                for(;;){const v=await cdp.send('IO.read',{handle:stream});fs.writeSync(fd,v.base64Encoded?Buffer.from(v.data,'base64'):v.data);if(v.eof)break;}
-                fs.closeSync(fd);await cdp.send('IO.close',{handle:stream});
-                await context.close();
+          cat > .r17-inventory.ts <<'TS'
+          import { mkdirSync, writeFileSync } from "node:fs";
+          import { createHash } from "node:crypto";
+          import { gzipSync } from "node:zlib";
+          import type { Plugin } from "vite";
+          let serial=0;
+          export function r17Inventory(): Plugin {
+            return {
+              name: "r17-report-only-module-inventory",
+              apply: "build",
+              generateBundle(options,bundle) {
+                const out=process.env.OUT!;
+                mkdirSync(out,{recursive:true});
+                const chunks=Object.values(bundle).filter(x=>x.type==="chunk").map(c=>{
+                  if(c.type!=="chunk")throw Error("unexpected");
+                  return {fileName:c.fileName,name:c.name,isEntry:c.isEntry,isDynamicEntry:c.isDynamicEntry,facadeModuleId:c.facadeModuleId,imports:c.imports,dynamicImports:c.dynamicImports,implicitlyLoadedBefore:c.implicitlyLoadedBefore,bytes:Buffer.byteLength(c.code),gzipBytes:gzipSync(c.code).length,sha256:createHash("sha256").update(c.code).digest("hex"),modules:Object.entries(c.modules).map(([id,m])=>({id,renderedLength:m.renderedLength,originalLength:m.originalLength,renderedExports:m.renderedExports,removedExports:m.removedExports}))};
+                });
+                const modules=[...this.getModuleIds()].map(id=>{const m=this.getModuleInfo(id);return {id,isEntry:m?.isEntry,isExternal:m?.isExternal,importedIds:m?.importedIds,dynamicallyImportedIds:m?.dynamicallyImportedIds,importers:m?.importers,dynamicImporters:m?.dynamicImporters};});
+                const assets=Object.values(bundle).filter(x=>x.type==="asset").map(a=>({fileName:a.fileName,bytes:a.type==="asset"?Buffer.byteLength(a.source):0}));
+                const environment=this.environment?.name??"unknown";
+                writeFileSync(out+"/bundle-"+environment+"-"+(++serial)+".json",JSON.stringify({environment,dir:options.dir,chunks,modules,assets},null,2));
               }
-            }
-          }finally{await browser.close();}
-          fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(rows,null,2));
-          if(rows.length!==4)throw Error('Incomplete controlled experiment');
-          JS
-          node .r16-campaign.mjs | tee "$OUT/experiment.log"
-      - name: Preserve all diagnostic observations
+            };
+          }
+          TS
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('vite.config.ts');s=p.read_text()
+          assert s.count('plugins: [imagetools()],')==1
+          p.write_text('import { r17Inventory } from "./.r17-inventory";\n'+s.replace('plugins: [imagetools()],','plugins: [imagetools(), r17Inventory()],'))
+          PY
+          git diff -- vite.config.ts > "$OUT/instrumentation.diff"
+          VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/build.log" 2>&1
+          find dist -type f -printf '%P\t%s\n' | sort > "$OUT/dist-files.tsv"
+          python - <<'PY' | tee "$OUT/summary.log"
+          import json,os,pathlib
+          out=pathlib.Path(os.environ['OUT'])
+          targets=['enriquecimentoConteudo','atlasInformatica','interlinksGerados','blogEditorialRegistry','technicalDecisionProtocols','bibliotecaPontes','ferramentasTecnicas','problemaPagesData','blogPostsContent','SmartSearch','WhatsAppFunnel','legacyRouteElements','routeTree.gen']
+          result=[]
+          for f in sorted(out.glob('bundle-*.json')):
+              d=json.loads(f.read_text());chunks=d['chunks'];mapping={c['fileName']:c for c in chunks}
+              entries=[c for c in chunks if c['isEntry']]
+              def closure(c):
+                  seen=set();stack=[c['fileName']]
+                  while stack:
+                      k=stack.pop()
+                      if k in seen or k not in mapping:continue
+                      seen.add(k);stack+=mapping[k]['imports']
+                  return seen
+              for c in entries:
+                  reachable=closure(c)
+                  matches=[]
+                  for cc in chunks:
+                      for m in cc['modules']:
+                          if any(t in m['id'] for t in targets):
+                              matches.append({'module':m['id'],'chunk':cc['fileName'],'renderedLength':m['renderedLength'],'staticReachable':cc['fileName'] in reachable})
+                  row={'environment':d['environment'],'entry':c['fileName'],'bytes':c['bytes'],'gzipBytes':c['gzipBytes'],'staticChunks':sorted(reachable),'staticBytes':sum(mapping[k]['bytes'] for k in reachable),'entryModules':sorted(c['modules'],key=lambda x:-x['renderedLength'])[:40],'knowledgeModules':matches}
+                  result.append(row)
+                  print(json.dumps({'environment':row['environment'],'entry':row['entry'],'bytes':row['bytes'],'gzipBytes':row['gzipBytes'],'staticChunkCount':len(reachable),'staticBytes':row['staticBytes'],'topModules':[{'id':m['id'],'bytes':m['renderedLength']} for m in row['entryModules'][:15]],'knowledgeModules':matches},ensure_ascii=False))
+          (out/'summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          assert any('client' in x['environment'].lower() or '/client' in x['entry'] for x in result), 'No identified client entry; do not infer membership'
+          PY
+          (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Preserve module attribution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r16-campaign-cls-font-contrast
-          path: r16-cls/
+          name: r17-client-import-frontier
+          path: r17-frontier/
           if-no-files-found: error
           retention-days: 7
