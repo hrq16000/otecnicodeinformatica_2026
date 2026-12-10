@@ -77,7 +77,12 @@ jobs:
         if: always()
         run: |
           if npm run check:interlinks; then
-            echo "GENERATOR_OK"
+            cp src/lib/interlinksGerados.ts r16-evidence/interlinks-first.ts
+            npm run generate:interlinks
+            cmp r16-evidence/interlinks-first.ts src/lib/interlinksGerados.ts
+            npm run generate:interlinks
+            cmp r16-evidence/interlinks-first.ts src/lib/interlinksGerados.ts
+            echo "GENERATOR_OK_TWO_IDENTICAL_REPLAYS"
           else
             npm run generate:interlinks
             git diff -- src/lib/interlinksGerados.ts | tee r16-evidence/interlinks-regeneration.diff
