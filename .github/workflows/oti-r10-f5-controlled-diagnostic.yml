@@ -1,4 +1,4 @@
-name: R16 F5 - Lantern replay and campaign CLS attribution (diagnostic only)
+name: R16 F5 - exact mobile graph capture and campaign CLS attribution (diagnostic only)
 on:
   push:
     branches: [diagnostics/oti-r10-f5-controlled-performance]
@@ -9,40 +9,55 @@ concurrency:
   group: oti-r10-f5-controlled-diagnostic
   cancel-in-progress: false
 jobs:
-  lantern-replay:
-    runs-on: ubuntu-latest
+  mobile-graph-capture:
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      GH_TOKEN: ${{ github.token }}
-      REPO: ${{ github.repository }}
-      OUT: ${{ github.workspace }}/r16-lantern
+      OUT: ${{ github.workspace }}/r16-mobile-graph
+      CAPTURE_DIR: ${{ github.workspace }}/r16-mobile-graph/raw
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: cdde43f069bbb14e10db7c76a1fdb10e91ab2cf1
           persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
           cache: npm
-      - name: Replay retained nine traces with exact dependency graph; no browser
+      - name: Capture three bounded local-only mobile traces and explain actual graph differences
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$OUT" "$RUNNER_TEMP/r16-input"
-          git rev-parse HEAD > "$OUT/source-sha.txt"
+          mkdir -p "$OUT" "$CAPTURE_DIR"
+          git rev-parse HEAD HEAD^{tree} > "$OUT/identity.txt"
           sha256sum package-lock.json > "$OUT/lock.txt"
-          npm ci --ignore-scripts --no-audit --no-fund
+          { node --version; google-chrome --version; lscpu; } > "$OUT/environment.txt"
+          printf '%s\n' 'Hypothesis: separated observed text FCP/LCP causes larger Lantern graph and >1s simulated gap on exact #721, independent of session. Control: same build and profile; coincident observed FCP/LCP among three captures. Variable: naturally occurring timestamp split, not manipulated paint. Expected: graph identity when coincident, additional CPU/network nodes when split. Refute if parity or graph timing does not support gap; no split or no peak = inconclusive, stop at 3. Cost: one build, 3 navigations only, no gate rerun. Local-only proxy prevents browser egress, therefore not equivalent to official gate; preserve official throttling/settings and record isolation.' > "$OUT/protocol.txt"
+          npm ci --no-audit --no-fund
           test "$(node -p "require('./node_modules/lighthouse/package.json').version")" = 13.6.0
-          test "$(node -p "require('./node_modules/@paulirish/trace_engine/package.json').version")" = 0.0.67
-          gh api "repos/$REPO/actions/artifacts/16361278685/zip" > "$RUNNER_TEMP/r16-input.zip"
-          echo "988a0655aa3a5f15f76544556bb15cea3aed510db036a95b6d8669cdbf039308  $RUNNER_TEMP/r16-input.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/r16-input.zip" -d "$RUNNER_TEMP/r16-input"
-          (cd "$RUNNER_TEMP/r16-input"; sha256sum -c SHA256SUMS > "$OUT/input-hashes.txt")
-          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = "$(cat "$RUNNER_TEMP/r16-input/exact-base.lock")"
-          printf '%s\n' 'Hypothesis: FCP/LCP Lantern graphs select different CPU/network dependency paths when observed paints split. Control: same retained trace, same settings, exact installed 13.6.0 + trace_engine 0.0.67. Refutation: replay fails numeric parity or graph timing fails to explain gap; no attribution. Cost: one install, nine existing traces, no browser, no build, no external page or backend. Close after nine identities and graph/timing inventories.' > "$OUT/protocol.txt"
-          find node_modules/@paulirish/trace_engine/models/trace/lantern -type f -iname '*contentful*' -print > "$OUT/implementation-paths.txt"
-          while IFS= read -r p; do cp "$p" "$OUT/$(basename "$p")"; done < "$OUT/implementation-paths.txt"
+          VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/build.log" 2>&1
+          setsid npm run preview -- --port 4173 > "$OUT/server.log" 2>&1 &
+          server=$!
+          trap 'kill -- "-$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:4173/ -o /dev/null && break; sleep 2; done
+          curl -fsS http://127.0.0.1:4173/empresas -o "$OUT/ssr.html"
+          for i in 1 2 3; do
+            p="$CAPTURE_DIR/sample-$i"
+            npx --no-install lighthouse http://localhost:4173/empresas --save-assets --output=json --output-path="$p.report.json" --form-factor=mobile --screenEmulation.mobile=true --screenEmulation.width=412 --screenEmulation.height=915 --screenEmulation.deviceScaleFactor=1.75 --throttling-method=simulate --throttling.rttMs=150 --throttling.throughputKbps=1638.4 --throttling.cpuSlowdownMultiplier=4 --chrome-flags="--no-sandbox --disable-dev-shm-usage --headless=new --proxy-server=127.0.0.1:1 --proxy-bypass-list=localhost;127.0.0.1" > "$p.log" 2>&1
+            python - "$p" <<'PY'
+          import json,sys,urllib.parse
+          p=sys.argv[1];d=json.load(open(p+'.report.json'))
+          assert d['finalUrl']=='http://localhost:4173/empresas' and not d.get('runtimeError')
+          assert d['configSettings']['formFactor']=='mobile'
+          for e in json.load(open(p+'.report-0.devtoolslog.json')):
+              if e.get('method')=='Network.responseReceived':
+                  r=e['params']['response'];u=urllib.parse.urlsplit(r['url'])
+                  assert u.scheme not in ('http','https') or u.hostname in ('localhost','127.0.0.1') or r.get('status',0)<200,(u.hostname,r.get('status'))
+          PY
+          done
           cat > .r16-replay.mjs <<'JS'
           import fs from 'node:fs';
           import path from 'node:path';
@@ -51,7 +66,7 @@ jobs:
           import {PageDependencyGraph} from './node_modules/lighthouse/core/computed/page-dependency-graph.js';
           import {LoadSimulator} from './node_modules/lighthouse/core/computed/load-simulator.js';
           import {ProcessedNavigation} from './node_modules/lighthouse/core/computed/processed-navigation.js';
-          const input=path.join(process.env.RUNNER_TEMP,'r16-input'),out=process.env.OUT;
+          const input=process.env.CAPTURE_DIR,out=process.env.OUT;
           const read=p=>JSON.parse(fs.readFileSync(path.join(input,p),'utf8'));
           const red=u=>{try{const v=new URL(u);return ['localhost','127.0.0.1'].includes(v.hostname)?v.origin+v.pathname:v.origin+'/[external]';}catch{return String(u??'').slice(0,180)}};
           function graph(root){
@@ -88,19 +103,20 @@ jobs:
             all.push({file,parity,original:row.original,replay:{fcp:fcp.timing,lcp:lcp.timing},fcp:nodes(row.fcp),lcp:nodes(row.lcp)});
           }
           fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(all,null,2));
-          if(all.length!==9||all.some(x=>!x.parity||!x.fcp.opt||!x.fcp.pess||!x.lcp.opt||!x.lcp.pess))throw Error('Replay parity or graph inventory incomplete; no causal conclusion');
+          if(all.length!==3||all.some(x=>!x.parity||!x.fcp.opt||!x.fcp.pess||!x.lcp.opt||!x.lcp.pess))throw Error('Replay parity or graph inventory incomplete; no causal conclusion');
           JS
           node .r16-replay.mjs | tee "$OUT/replay.log"
-      - name: Preserve replay evidence
+          (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Preserve raw traces and graph replay
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r16-lantern-offline-replay
-          path: r16-lantern/
+          name: r16-exact-721-mobile-graphs
+          path: r16-mobile-graph/
           if-no-files-found: error
           retention-days: 7
   campaign-cls:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       OUT: ${{ github.workspace }}/r16-cls
@@ -127,8 +143,8 @@ jobs:
           git rev-parse HEAD:src/pages/OfertaSuporteCuritiba.tsx HEAD:src/components/cinematic/cinematic.css HEAD:e2e/visual-reduced-motion.spec.ts > "$OUT/target-blobs.txt"
           printf '%s\n' 'Hypothesis: font-driven parent height changes move decorative radar with top:-15% before the photo is decoded. Control: same exact build, normal fonts, same delayed photo, fresh context. Treatment: release only font responses after first paint; fixed 768x844, reduced motion. Two alternating pairs. Refute if actual radar/ancestor rect and font events do not support the relationship; no reproduction = inconclusive. Do not alter CSS or hide radar. Zero official limit unchanged. Cost: one build, four navigations, local-only intercepted network.' > "$OUT/protocol.txt"
           npm ci --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium > "$OUT/browser-install.log" 2>&1
           VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/build.log" 2>&1
-          npx --no-install playwright install chromium > "$OUT/browser-install.log" 2>&1
           setsid npm run preview -- --port 8080 > "$OUT/server.log" 2>&1 &
           server=$!
           trap 'kill -- "-$server" 2>/dev/null || true' EXIT
