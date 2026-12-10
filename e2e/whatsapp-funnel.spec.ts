@@ -922,8 +922,16 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
         await page.keyboard.press("Space");
         await expect(review).toBeChecked();
         const notes = dialog.getByRole("textbox", { name: "Observação adicional" });
-        await notes.fill("QA — revisão alterada");
+        // A standalone acknowledgement is non-material, but the full review
+        // must still be invalidated. Arbitrary technical text is covered by
+        // the separate material-edit regression; do not weaken that contract.
+        const originalNotes = await notes.inputValue();
+        await notes.fill([originalNotes, "Revisado."].filter(Boolean).join("\n"));
+        await expect(dialog.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "7");
         await expect(review).not.toBeChecked();
+        await expect(dialog.locator("pre")).toContainText("Revisado.");
+        await expect(dialog.locator("pre")).toContainText(`*Modalidade indicada:* ${route.modality}`);
+        expect(await page.evaluate(() => (window as Window & { __qaCommercialWA?: string[] }).__qaCommercialWA!)).toHaveLength(0);
         await review.check();
         const preview = (await dialog.locator("pre").textContent())!;
         expect(preview).toContain("*Resumo comercial");

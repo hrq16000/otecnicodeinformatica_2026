@@ -82,6 +82,8 @@ export function ConversationalEntry({
   const [catalog, setCatalog] = useState<{ href: string; label: string; summary?: string; related?: readonly { href: string; label: string }[] } | null>(null);
   const [catalogChecked, setCatalogChecked] = useState(false);
   const [analyzedText, setAnalyzedText] = useState("");
+  // Only results explicitly reported by the visitor, in this mounted view.
+  const [reportedResults, setReportedResults] = useState<string[]>([]);
   useEffect(() => {
     setHydrated(true);
     return () => { request.current?.abort(); request.current = null; };
@@ -96,13 +98,15 @@ export function ConversationalEntry({
     setCatalogChecked(false);
     setNotice("");
     setAnalyzedText("");
+    setReportedResults([]);
   }
 
   async function analyze(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = description.trim();
+    const knowledgeFollowup = !assessment && !!catalog?.summary && text === analyzedText && !!reply.trim();
     if (!hydrated || !text || request.current ||
-      (text === analyzedText && (!assessment?.question || !reply.trim()))) return;
+      (text === analyzedText && (!assessment?.question && !knowledgeFollowup || !reply.trim()))) return;
     const controller = new AbortController();
     request.current = controller;
     setBusy("analysis");
@@ -114,12 +118,33 @@ export function ConversationalEntry({
       // Knowledge is a private view of existing portal content. A question
       // during a technical assessment does not replace its answers or edits.
       const { knowledgeReply } = await import("@/lib/funnel/entryReplies");
-      const guidance = await knowledgeReply(reply.trim() || text, context.route);
+      const turn = reply.trim() || text;
+      if (knowledgeFollowup) {
+        const normalized = turn.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+        const resolved = /^(?:resolvi|funcionou|consegui resolver|deu certo)\b/.test(normalized) && !/\b(?:nao|mas|porem|voltou|ainda)\b/.test(normalized);
+        const reported = resolved || /^(?:ja fiz|testei|verifiquei|observei|medi|nao resolveu|nao funcionou)\b/.test(normalized);
+        if (reported) {
+          setReportedResults(previous => [...previous, turn].slice(-4));
+          setCatalog(current => current && { ...current, summary: resolved
+            ? "Você informou que resolveu. Nenhum atendimento foi solicitado. Se o problema voltar, pode continuar por aqui enquanto esta página permanecer aberta."
+            : "Resultado informado, não verificado pelo portal. Se não resolveu, evite repetir tentativas arriscadas. Você pode continuar aprendendo ou solicitar avaliação." });
+          setReply("");
+          return;
+        }
+      }
+      const guidance = await knowledgeReply(turn, context.route);
       if (controller.signal.aborted) return;
       if (guidance) {
         setCatalog(guidance);
         setCatalogChecked(true);
         setAnalyzedText(text);
+        setReply("");
+        return;
+      }
+      if (knowledgeFollowup) {
+        // A question or an unknown reply is not permission for a commercial
+        // handoff. The existing explicit assistance button retains the relato.
+        setNotice("Não encontramos uma resposta segura no conteúdo disponível. Você pode continuar pesquisando ou solicitar atendimento explicitamente.");
         setReply("");
         return;
       }
@@ -175,7 +200,7 @@ export function ConversationalEntry({
     if (!preserveNotice) setNotice("");
     try {
       const outcome = await adapter.continue({
-        context, description: description.trim(), previous, edits,
+        context, description: [description.trim(), ...reportedResults].filter(Boolean).join("\n"), previous, edits,
         reply: pendingReply || undefined, signal: controller.signal,
       });
       if (!controller.signal.aborted && outcome !== "requested") {
@@ -199,7 +224,7 @@ export function ConversationalEntry({
     !(equipmentChanged && (field.id === "symptom" || field.id.startsWith("fields."))) &&
     !(customerChanged && (field.id === "equipment" || field.id === "symptom" || field.id.startsWith("fields.") || field.id.startsWith("business."))));
   const canAnalyze = hydrated && !busy && Boolean(description.trim()) &&
-    (description.trim() !== analyzedText || Boolean(assessment?.question && reply.trim()));
+    (description.trim() !== analyzedText || Boolean((assessment?.question || (!assessment && catalog?.summary)) && reply.trim()));
 
   return (
     <section className="oti-entry" aria-labelledby={uid + "-title"} data-entry-surface={context.surface}>
@@ -268,6 +293,12 @@ export function ConversationalEntry({
             </div>}
           </div>
         )}
+        {!assessment && catalog?.summary && <div className="oti-entry__question">
+          <label htmlFor={uid + "-knowledge-reply"}>Outra dúvida ou resultado observado</label>
+          <input id={uid + "-knowledge-reply"} value={reply} maxLength={MAX}
+            disabled={Boolean(busy)} autoComplete="off" onChange={event => setReply(event.target.value)} />
+          <button className="oti-entry__primary" type="submit" disabled={!canAnalyze}>Continuar aprendendo <ArrowRight size={17} aria-hidden="true" /></button>
+        </div>}
       </form>
       <p role="status" aria-live="polite" aria-atomic="true" className="oti-entry__status">
         {busy === "analysis" ? "Organizando o relato…" : busy === "handoff" ? "Abrindo a triagem…" :

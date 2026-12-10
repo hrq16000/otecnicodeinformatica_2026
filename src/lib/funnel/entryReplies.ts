@@ -56,12 +56,13 @@ export function technicalOrientation(
  * service eligibility, facts, modalities and the final reviewed handoff. */
 export function knowledgeIntent(text: string): "information" | "price" | "safety" | undefined {
   const q = normalizeEntryText(text).replace(/[.!?]+$/g, "").trim();
-  if (/\b(?:molhou|molhad[oa]|bateria inchada|cheiro de queimado|fumaca|alta tensao|microsolda|disco degradado|falha fisica|dados criticos|criptografia)\b/.test(q)) return "safety";
+  if (/\b(?:molhou|molhad[oa]|bateria (?:inchada|danificada|perfurada)|cheiro de queimado|fumaca|alta tensao|microsolda|disco (?:degradado|com ruido|fazendo barulho)|hd (?:com ruido|fazendo barulho)|falha fisica|dados criticos|criptografia|choque eletrico|curto circuito|falha eletrica)\b/.test(q)) return "safety";
   if (/\b(?:nao quero (?:chamar|contratar|solicitar|pedir)|sem (?:chamar|contratar) (?:um )?tecnico|so quero (?:aprender|entender)|quero entender antes de contratar)\b/.test(q)) return "information";
   if (/\b(?:preciso de atendimento|quero (?:agendar|contratar|atendimento|suporte)|chamar (?:um )?tecnico|solicitar (?:uma )?visita|emergencia|atendimento urgente)\b/.test(q)) return;
   if (/^(?:quanto custa|qual (?:o )?preco|qual (?:o )?valor|quero saber (?:o )?valor)\b/.test(q)) return "price";
   if (/^(?:quero (?:aprender|entender|comparar|resolver sozinho|investigar)|o que (?:e|significa)|como (?:funciona|arrumar|resolver|verificar|identificar|testar|saber|fazer)|por que|qual a diferenca|ja fiz os testes e nao resolveu)\b/.test(q)) return "information";
   if (/^(?:meu )?(?:computador|pc|notebook) (?:esta |ta )?(?:muito )?(?:lento|travando)$/.test(q)) return "information";
+  if (/\b(?:por que|como|qual a causa|quero entender)\b/.test(q) && /\b(?:lento|lentidao|travando)\b/.test(q)) return "information";
 }
 
 /** Read approved portal sources on demand, never a second knowledge store.
@@ -85,8 +86,12 @@ export async function knowledgeReply(text: string, route?: string) {
       : "Os valores dependem da modalidade, horário e escopo. Consulte as referências oficiais antes de decidir se deseja atendimento." };
   }
   const { termoPorSlug } = await import("../glossarioTecnico");
+  // A symptom with a mentioned component is not a request for its definition.
+  // The existing glossary relationships supply checks and links, not diagnosis.
+  const slowdown = /\b(?:lento|lentidao|travando)\b/.test(q) || route === "/problemas/computador-lento";
+  const definition = /^(?:o que (?:e|significa)|como funciona)\b/.test(q);
   const slugs = [/\bssd\b/.test(q) ? "ssd" : "", /\b(?:ram|memoria ram)\b/.test(q) ? "memoria-ram" : ""].filter(Boolean);
-  if (slugs.length) {
+  if (slugs.length && (!slowdown || definition)) {
     const terms = slugs.map(termoPorSlug).filter(t => t !== undefined);
     if (terms.length) return { href: "/glossario/" + terms[0].slug, label: terms[0].termo,
       summary: terms.map(t => t.resumo + " " + t.riscoNota).join("\n\n"),
@@ -99,10 +104,11 @@ export async function knowledgeReply(text: string, route?: string) {
     if (block && answer) return { href: block.path, label: block.titulo,
       summary: answer.resposta + " " + (answer.detalhes?.itens[0] ?? "") + " Não altere configurações de rede empresarial sem autorização. Isso não confirma a causa." };
   }
-  if (/\b(?:lento|lentidao|travando)\b/.test(q) || route === "/problemas/computador-lento") {
-    const ram = termoPorSlug("memoria-ram"), ssd = termoPorSlug("ssd");
-    if (ram && ssd) return { href: "/problemas/computador-lento", label: "Investigar a lentidão", summary: ram.verificacoesSeguras[0] + " " + ssd.verificacoesSeguras[0] + " Observe o momento em que ocorre a lentidão. Não compre componentes só pelo sintoma; se houver sinais de falha física ou risco aos arquivos, interrompa os testes.",
-      related: ram.links.filter(link => link.to.startsWith("/ferramentas/")).map(link => ({ href: link.to, label: link.rotulo })) };
+  if (slowdown) {
+    const ram = termoPorSlug("memoria-ram"), ssd = termoPorSlug("ssd"), thermal = termoPorSlug("thermal-throttling");
+    if (ram && ssd && thermal) return { href: "/problemas/computador-lento", label: "Investigar a lentidão",
+      summary: "A capacidade instalada de RAM, por si só, não confirma nem exclui um gargalo. Compare o uso durante a tarefa em que a lentidão aparece. " + ram.verificacoesSeguras[0] + " " + ssd.verificacoesSeguras[0] + " Observe também quais processos consomem recursos. " + thermal.verificacoesSeguras[0] + " Não compre componentes só pelo sintoma; se houver sinais de falha física ou risco aos arquivos, interrompa os testes.",
+      related: [...new Map([...ram.links, ...thermal.links].filter(link => /^(?:\/ferramentas\/|\/problemas\/computador-esquentando$)/.test(link.to)).map(link => [link.to, { href: link.to, label: link.rotulo }])).values()] };
   }
   if (/^ja fiz os testes e nao resolveu/.test(q)) return { ...general, summary: "O resultado ainda não confirma uma causa. Se quiser, descreva quais verificações realmente fez e o que observou. Você pode consultar o conteúdo ou solicitar avaliação, sem repetir testes arriscados." };
   return general;

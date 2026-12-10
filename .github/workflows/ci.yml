@@ -254,6 +254,10 @@ jobs:
         run: bash scripts/start-ci-preview.sh
         env:
           CI: "true"
+      # Explicitly exercise the existing zero-retry cases before the long suite;
+      # the mandatory functional, accessibility and browser gates remain intact.
+      - name: GA4 — seis repetições controladas (390/768/1440)
+        run: npx --no-install playwright test e2e/whatsapp-funnel.spec.ts --project=chromium --grep "GA4 histórico — sessão nova" --reporter=list
       - name: Home #527 — matriz focal Chromium, Firefox e WebKit (390/768/1440)
         id: home_chat_matrix
         env:
@@ -276,7 +280,7 @@ jobs:
             test-results/*-r15-home/
           if-no-files-found: error
       - name: Run targeted E2E (whatsapp + termos + sitemap + como-funciona)
-        run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts e2e/catalogo-cabeamento.spec.ts
+        run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts e2e/catalogo-cabeamento.spec.ts --reporter=list,html
         env:
           E2E_BASE_URL: http://127.0.0.1:8080
       # Reutiliza o mesmo build e os browsers pré-instalados; não duplica

@@ -143,3 +143,45 @@ describe("R17 — conhecimento opcional e continuidade", () => {
     expect(analyze.mock.calls[1][0]).toMatchObject({ description: "Preciso de atendimento.", reply: "Sim, liga.", edits: { equipment: "tv" } });
   });
 });
+
+describe("R18 — resultados declarados e continuidade opcional", () => {
+  it("uses the symptom context instead of merely defining the mentioned component", async () => {
+    const { knowledgeReply } = await import("@/lib/funnel/entryReplies");
+    const answer = await knowledgeReply("Meu computador tem 16 GB de RAM, por que continua lento?");
+    expect(answer?.href).toBe("/problemas/computador-lento");
+    expect(answer?.summary).toMatch(/capacidade instalada.*não confirma/);
+    expect(answer?.summary).toMatch(/processos/);
+    expect(answer?.related?.map(link => link.href)).toContain("/ferramentas/ssd-ou-ram");
+    expect(answer?.related?.map(link => link.href)).toContain("/ferramentas/checklist-computador-lento");
+  });
+  it.each(["Bateria danificada", "Meu HD fazendo barulho", "Disco com ruído", "Alta tensão", "Dados críticos", "Falha elétrica", "Meu notebook molhou"])("stops risky attempts: %s", async (text) => {
+    const { knowledgeIntent, knowledgeReply } = await import("@/lib/funnel/entryReplies");
+    expect(knowledgeIntent(text)).toBe("safety");
+    expect((await knowledgeReply(text))?.summary).toMatch(/Interrompa tentativas invasivas|Não tente ligar/);
+  });
+  it("preserves the initial report and only declared results until explicit support", async () => {
+    const analyze = vi.fn(async () => ({ summary: "Pronto", fields: [] }));
+    const handoff = vi.fn(async (_request: EntryRequest) => { mountFunnel(); return "requested" as const; });
+    render(<ConversationalEntry {...props} adapter={{ analyze, continue: handoff }} />);
+    fireEvent.change(screen.getByLabelText("O que está acontecendo?"), { target: { value: "Meu computador está muito lento." } });
+    fireEvent.click(screen.getByRole("button", { name: "Analisar e preparar atendimento" }));
+    await screen.findByRole("link", { name: "Investigar a lentidão" });
+    const ask = async (value: string, expected: RegExp) => {
+      fireEvent.change(screen.getByLabelText("Outra dúvida ou resultado observado"), { target: { value } });
+      fireEvent.click(screen.getByRole("button", { name: "Continuar aprendendo" }));
+      await screen.findByText(expected);
+    };
+    await ask("O que é memória RAM?", /Memória de trabalho do computador/);
+    await ask("Testei o disco e não resolveu.", /Resultado informado, não verificado/);
+    await ask("Resolvi.", /Você informou que resolveu/);
+    expect(analyze).not.toHaveBeenCalled();
+    expect(handoff).not.toHaveBeenCalled();
+    expect(sessionStorage.length).toBe(0);
+    fireEvent.click(screen.getByRole("button", { name: "Solicitar atendimento (opcional)" }));
+    await waitFor(() => expect(handoff).toHaveBeenCalledOnce());
+    expect(handoff.mock.calls[0][0]).toMatchObject({
+      context, description: "Meu computador está muito lento.\nTestei o disco e não resolveu.\nResolvi.",
+    });
+    expect(handoff.mock.calls[0][0].description).not.toContain("O que é memória RAM?");
+  });
+});
