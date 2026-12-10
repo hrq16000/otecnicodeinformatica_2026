@@ -1,3 +1,4 @@
+import { NOTEBOOK_NAO_LIGA_META } from "../../../config/dedicated-problem-metadata.mjs";
 import { PortalEntry } from "@/components/commercial/PortalEntry";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
@@ -34,9 +35,8 @@ const entry = createPortalEntry({
   surface: "problem", route: PATH, ctaLocation: "problema_hero",
   title: "Notebook não liga", intent: "triage", examples: ["Meu notebook não acende nenhuma luz", "Liga, mas a tela fica apagada"],
 });
-const TITLE = "Notebook não liga? O que testar com segurança | O Técnico";
-const DESCRIPTION =
-  "Notebook não liga, acende a luz sem imagem ou liga e desliga? Veja testes externos seguros, causas possíveis e quando interromper as tentativas.";
+const TITLE = NOTEBOOK_NAO_LIGA_META.title;
+const DESCRIPTION = NOTEBOOK_NAO_LIGA_META.description;
 
 const WA_MESSAGE =
   "Olá! Vim da página sobre notebook que não liga. Meu notebook não está ligando e preciso de diagnóstico.";
@@ -187,7 +187,7 @@ const NotebookNaoLiga = () => {
             Sintoma técnico · notebook
           </p>
           <h1 className="mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
-            Notebook não liga: o que pode estar acontecendo e como é feito o diagnóstico
+            {NOTEBOOK_NAO_LIGA_META.h1}
           </h1>
           {/* Resumo do hero derivado da introdução aprovada — o texto completo permanece no corpo. */}
           <p className="mb-4 text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:text-base">

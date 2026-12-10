@@ -1,0 +1,70 @@
+name: R16 F2 affected composition evidence
+on:
+  push:
+    branches: [qa/oti-r16-f2-composition-721-739]
+permissions:
+  contents: read
+jobs:
+  affected-composition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      PW_BROWSER: chromium
+      PW_SHARD_TAG: r16-f2
+      VITE_SITE_DOMAIN: otecnicodeinformatica.com.br
+      VITE_SITE_INDEXING_ENABLED: "true"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned Bun
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          test "$("$RUNNER_TEMP/oti-bun/bin/bun" --version)" = "1.4.2"
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - name: Source identity and actual static generator metadata
+        run: |
+          mkdir -p r16-evidence
+          git rev-parse HEAD > r16-evidence/head.txt
+          git rev-parse HEAD^{tree} > r16-evidence/tree.txt
+          node --input-type=module <<'NODE'
+          import { deepStrictEqual } from 'node:assert/strict';
+          import { writeFileSync } from 'node:fs';
+          import { CURATED_ROUTES } from './scripts/curated-routes-meta.mjs';
+          import { DEDICATED_PROBLEM_OWNERS } from './config/dedicated-problem-metadata.mjs';
+          import prettier from 'prettier';
+          for (const owner of DEDICATED_PROBLEM_OWNERS) {
+            const found = CURATED_ROUTES.filter(x => x.path === '/problemas/' + owner.slug);
+            deepStrictEqual(found.length, 1);
+            deepStrictEqual([found[0].title, found[0].description, found[0].h1], [owner.title, owner.description, owner.h1]);
+          }
+          writeFileSync('r16-evidence/static-metadata.json', JSON.stringify(DEDICATED_PROBLEM_OWNERS, null, 2));
+          NODE
+      - name: Focused unit contracts
+        run: npx --no-install vitest run --project unit src/lib/__tests__/problemIntentSources.test.ts src/lib/__tests__/equipmentDiscoveryR15.test.ts
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Only affected metadata, equipment links and existing local contextual tests
+        run: npx --no-install playwright test --config=playwright.ci.config.ts e2e/r16-f2-composition.spec.ts e2e/local-commercial-entry-r1.spec.ts
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r16-f2-composition
+          path: |
+            r16-evidence/
+            playwright-report/chromium-r16-f2/results.json
+            test-results/chromium-r16-f2/
+          if-no-files-found: error
