@@ -17,3 +17,7 @@ Mandatos #409/#728/#518. Base main e3ffa30f; candidata #740. #739 focal 12/12 ru
 - Snapshots: removidos 4 vínculos locais arbitrários (Batel, Xaxim, CIC, Água Verde), exclusivamente nos quatro owners; demais 11 linhas idênticas. Serviços: removidas 8 linhas anteriores nas quatro famílias, adicionadas 7 linhas curadas. Demais 22 linhas idênticas. Não alterado o teste de incompatibilidade nem sua expressão regular.
 - Gerador: 75 → 68 links no total; 29 serviços, 28 problemas, 11 bairros. 11 fechos qualificados mantidos. Main observada 9f44b4be; #739 seis workflows verdes, prova focal 12/12 anterior. Ainda exige CI no novo SHA e composição sem JS.
 - Formatação ajustada à configuração padrão do Prettier e .editorconfig (2 espaços, LF); validação exata pelo Quality CI ainda pendente.
+
+### R18-F2 — geração determinística e formatação
+
+CI 48491361306/job 148962781135: 1944/1944 unitários, 65/65 integração, 16/16 interlinks e 13/13 conhecimento. QA 48491447030/job 148963065729: Prettier oficial materializado, bloqueio adicional comprovado em /conserto-impressora-curitiba, rota presente em SERVICOS e CURATED_PATHS mas ausente do espelho estático CURATED_ROUTES. Separada a elegibilidade de destino curado da disponibilidade de metadata para ranking lexical; nenhuma nova vertical autorizada. Gate comercial intacto. Validar geração e composição em novo SHA. Não alegar SSR ou publicação até prova.

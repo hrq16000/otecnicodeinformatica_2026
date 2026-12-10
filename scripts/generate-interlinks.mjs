@@ -90,14 +90,21 @@ const unico = (texto, alternativas) => {
   return final;
 };
 
-const servicos = SERVICOS.map((s) => s.path).filter((p) => meta.has(p));
+// Destinos curados podem ter owner de metadata route-local (ex.: impressora).
+// Somente o ranking lexical exige title/description no espelho estático.
+const servicosCurados = SERVICOS.map((s) => s.path);
+const servicos = servicosCurados.filter((p) => meta.has(p));
 const bairros = BAIRROS.map((b) => b.path);
-const problemas = PROBLEMAS.map((p) => p.path).filter((p) => p !== "/problemas");
+const problemas = PROBLEMAS.map((p) => p.path).filter(
+  (p) => p !== "/problemas",
+);
 
 const blocos = {};
 
 for (const origem of problemas) {
-  const tk = tokens(`${meta.get(origem)?.title ?? ""} ${meta.get(origem)?.description ?? ""}`);
+  const tk = tokens(
+    `${meta.get(origem)?.title ?? ""} ${meta.get(origem)?.description ?? ""}`,
+  );
 
   // Score 0 = nenhuma relevância semântica; sem filtro, a ordenação estável
   // escolhia serviços arbitrários (ex.: página de impressora linkando
@@ -119,7 +126,10 @@ for (const origem of problemas) {
   const ranqueados = servicos
     .map((path) => ({
       path,
-      s: score(tk, tokens(`${meta.get(path).title} ${meta.get(path).description}`)),
+      s: score(
+        tk,
+        tokens(`${meta.get(path).title} ${meta.get(path).description}`),
+      ),
     }))
     .sort((a, b) => b.s - a.s);
   const servicosRel = [
@@ -139,7 +149,9 @@ for (const origem of problemas) {
       path,
       s: score(
         tk,
-        tokens(`${meta.get(path)?.title ?? ""} ${meta.get(path)?.description ?? ""}`),
+        tokens(
+          `${meta.get(path)?.title ?? ""} ${meta.get(path)?.description ?? ""}`,
+        ),
       ),
     }))
     .sort((a, b) => b.s - a.s)
@@ -170,7 +182,9 @@ for (const origem of problemas) {
   for (const { path } of problemasRel) {
     itens.push({
       href: path,
-      anchor: unico(`sintoma parecido: ${assunto(path)}`, [`compare com ${assunto(path)}`]),
+      anchor: unico(`sintoma parecido: ${assunto(path)}`, [
+        `compare com ${assunto(path)}`,
+      ]),
       contexto: "problema",
     });
   }
@@ -268,9 +282,11 @@ const AFINIDADES_R17 = {
   ],
 };
 for (const [origem, links] of Object.entries(AFINIDADES_R17)) {
-  if (!problemas.includes(origem)) throw new Error("Origem não curada: " + origem);
+  if (!problemas.includes(origem))
+    throw new Error("Origem não curada: " + origem);
   for (const link of links) {
-    const destinos = link.contexto === "servico" ? servicos : problemas;
+    const destinos =
+      link.contexto === "servico" ? servicosCurados : problemas;
     if (!destinos.includes(link.href) || link.href === origem) {
       throw new Error("Afinidade inválida: " + origem + " → " + link.href);
     }
