@@ -1,3 +1,7 @@
+import {
+  NOTEBOOK_NAO_LIGA_META,
+  COMPUTADOR_LENTO_META,
+} from "../config/dedicated-problem-metadata.mjs";
 import { readFileSync } from "node:fs";
 import { commercialConfig } from "./lib/commercial-policy.mjs";
 import { nationalSupportCampaign } from "../config/national-support-campaign.mjs";
@@ -517,13 +521,13 @@ const BASE_ROUTES = [
     path: "/tecnico-informatica-curitiba",
     title: "Técnico de Informática em Curitiba | PC e Notebook",
     description:
-      "Técnico de informática em Curitiba para PC, notebook e redes. Descreva o problema para avaliar visita ou suporte remoto, orçamento e disponibilidade.",
+      "Atendimento técnico em Curitiba para computador, notebook, formatação, SSD, vírus, recuperação de dados, Wi-Fi e suporte para empresas.",
   },
   {
     path: "/tecnico-informatica-sao-jose-pinhais",
-    title: "Técnico de Informática em São José dos Pinhais | PC e Notebook",
+    title: "Técnico em São José dos Pinhais para Notebook e PC",
     description:
-      "Técnico de informática em São José dos Pinhais para PC, notebook, Wi-Fi e empresas. Informe o problema e o bairro para avaliar visita, coleta ou suporte remoto.",
+      "Técnico de informática em São José dos Pinhais: formatação, conserto de notebook e PC, upgrade de SSD, redes e suporte a empresas.",
   },
   {
     path: "/tecnico-informatica-pinhais",
@@ -584,9 +588,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/atendimento-domicilio",
-    title: "Técnico de Informática em Domicílio em Curitiba | Visita",
+    title: "Atendimento de Informática em Domicílio em Curitiba",
     description:
-      "Atendimento técnico em casa ou escritório em Curitiba. Consulte o que pode ser avaliado no local, a necessidade de coleta ou bancada e as condições da visita.",
+      "Atendimento técnico de informática em domicílio em Curitiba: o que resolve no local, o que exige coleta ou bancada, preparação da visita, peças e fatores de valor.",
     faq: [
       {
         pergunta: "Quais serviços podem ser feitos no local?",
@@ -884,7 +888,7 @@ const BASE_ROUTES = [
     path: "/areas-atendidas",
     title: "Áreas Atendidas em Curitiba e Região | Bairros e Cidades",
     description:
-      "Áreas atendidas em Curitiba e Região Metropolitana: confirme bairro, modalidade, agenda e cobertura própria ou por parceiro conforme o caso.",
+      "Bairros de Curitiba e cidades da região metropolitana atendidas por O Técnico de Informática, com a modalidade indicada em cada caso: no local.",
     blocos: [
       {
         titulo: "O que esta página resolve",
@@ -1091,10 +1095,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/problemas/computador-lento",
-    title: "Computador Lento? Diagnóstico | O Técnico de Informática",
-    description:
-      "Computador ou notebook lento para ligar e abrir programas? Veja os sintomas, as causas possíveis, quando SSD ou memória resolvem.",
-    h1: "Computador lento: sintomas, causas possíveis e o que realmente resolve",
+    title: COMPUTADOR_LENTO_META.title,
+    description: COMPUTADOR_LENTO_META.description,
+    h1: COMPUTADOR_LENTO_META.h1,
     subtitulo:
       "Lentidão quase nunca tem uma causa única: armazenamento, memória, temperatura e software se manifestam de formas diferentes e exigem soluções diferentes.",
     blocos: [
@@ -1124,10 +1127,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/problemas/notebook-nao-liga",
-    title: "Notebook Não Liga? Assistência Técnica em Curitiba",
-    description:
-      "Notebook não liga ou liga sem imagem? Entenda os sinais, as causas possíveis, os testes externos seguros e como funciona o diagnóstico técnico em Curitiba.",
-    h1: "Notebook não liga: o que pode estar acontecendo e como é feito o diagnóstico",
+    title: NOTEBOOK_NAO_LIGA_META.title,
+    description: NOTEBOOK_NAO_LIGA_META.description,
+    h1: NOTEBOOK_NAO_LIGA_META.h1,
     blocos: [
       {
         titulo: '"Não liga" e "liga sem imagem" são problemas diferentes',
