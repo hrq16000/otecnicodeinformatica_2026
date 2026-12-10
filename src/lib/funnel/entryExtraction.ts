@@ -90,12 +90,12 @@ export function requiresManualScopeAssessment(report: string): boolean {
   const printing = /\b(?:impressora|imprimir|impressao)\b/;
   const network = /\b(?:wi[ -]?fi|rede|internet)\b/;
   if (printing.test(text) && network.test(text)) return true;
-  const liquid = /\b(?:molhou|liquido|derramei|derramou)\b/;
+  const liquid = /\b(?:molhou|molhad[oa]|liquido|derramei|derramou)\b/;
   const data = /\b(?:arquivos|dados|backup)\b/;
   const physical = /\b(?:falha fisica|nao liga|artefatos|queda|queimado)\b/;
   if (liquid.test(text) || (physical.test(text) && data.test(text))) return true;
   if (/\b(?:gamer|jogando|jogos)\b/.test(text) &&
-      /\b(?:desliga|desligando|desligou|superaquece|temperatura elevada)\b/.test(text)) return true;
+      /\b(?:desliga|desligando|desligou|superaquece|superaquecimento|superaquecendo|temperatura elevada)\b/.test(text)) return true;
   return false;
 }
 

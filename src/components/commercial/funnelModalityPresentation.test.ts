@@ -4,7 +4,7 @@ import { estimateTriageBudget } from "@/lib/technicalBudgetTriage";
 import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
 import { commercialModalityOptions, projectFunnelModality } from "./funnelModalityPresentation";
 import { serializeTechnicalQuote } from "./technicalQuotePresentation";
-import { materialAnswersKey, retainBudgetFacts, scopeReportForReview } from "./CommercialBudgetFacts";
+import { materialAnswersKey, materialNotesKey, modalityAcknowledgementKey, retainBudgetFacts, scopeReportForReview } from "./CommercialBudgetFacts";
 import { requiresManualScopeAssessment } from "@/lib/funnel/entryExtraction";
 
 const residential = (equipment: TriageAnswers["equipment"], symptom: string, fields: TriageAnswers["fields"] = {}): TriageAnswers => ({
@@ -105,5 +105,30 @@ describe("R15 — private scope edits invalidate commercial confirmations", () =
     const other = residential("outro", "Equipamento com falha física e dados críticos.");
     expect(requiresManualScopeAssessment(scopeReportForReview(business, ""))).toBe(true);
     expect(requiresManualScopeAssessment(scopeReportForReview(other, ""))).toBe(true);
+  });
+});
+
+describe("R16 — separate commercial identity from complete reviewed message", () => {
+  const before = residential("tv", "nao-liga", { bairro: "Batel" });
+  const confirmed = { quantity: 1, modality: "coleta" as const, collectionScopeConfirmed: true };
+  it.each(["QA revisado", "  Revisado. ", "OK", "Obrigado."])("preserves compatible modality and facts for a neutral note: %s", (finalNotes) => {
+    const after = { ...before, finalNotes };
+    const quote = estimateTriageBudget({ answers: before, confirmed });
+    const projection = { ...projectTechnicalQuote(quote, "1"), ...projectFunnelModality(before, quote, false), modalityConditions: [] };
+    expect(after).not.toEqual(before);
+    expect(materialAnswersKey(after)).toBe(materialAnswersKey(before));
+    expect(modalityAcknowledgementKey(after, confirmed, projection)).toBe(modalityAcknowledgementKey(before, confirmed, projection));
+    expect(retainBudgetFacts(confirmed, before, after)).toEqual(confirmed);
+  });
+  it("normalizes only cosmetic edits, not negation, quantities or unknown scope", () => {
+    expect(materialNotesKey(" TV   não liga. ")).toBe(materialNotesKey("tv não liga"));
+    for (const changed of ["TV liga", "Duas TVs não ligam", "Trocar fonte", "Preciso de outra visita", "Não concordo", "MacBook molhou"]) {
+      expect(materialNotesKey(changed)).not.toBe(materialNotesKey("TV não liga"));
+      expect(retainBudgetFacts(confirmed, before, { ...before, finalNotes: changed })).toEqual({});
+    }
+  });
+  it("invalidates collection scope when the geographic facts change", () => {
+    const next = { ...before, fields: { ...before.fields, bairro: "SJP" } };
+    expect(retainBudgetFacts(confirmed, before, next)).toEqual({ quantity: 1, modality: "coleta" });
   });
 });

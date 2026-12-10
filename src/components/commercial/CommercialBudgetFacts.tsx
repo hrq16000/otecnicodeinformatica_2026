@@ -5,9 +5,20 @@ import { commercialModalityOptions, type FunnelQuoteView } from "./funnelModalit
 type Facts = Omit<TechnicalBudgetInput, "evidenceConflict">;
 type FactKey = keyof Facts;
 
+/** Only closed acknowledgements and cosmetic edits are non-material.
+ * Unknown prose is deliberately material: never infer that an unfamiliar
+ * technical term, negation, number or location is harmless. Full raw notes
+ * remain in the independent final review identity and outgoing message. */
+export function materialNotesKey(notes: string): string {
+  return notes.normalize("NFC").toLocaleLowerCase("pt-BR").split("\n")
+    .map(line => line.trim().replace(/\s+/g, " ").replace(/\.$/, ""))
+    .filter(line => line && !/^(?:ok|obrigad[oa]|ciente|(?:qa )?revisad[oa]|tudo certo)$/.test(line))
+    .join("\n");
+}
+
 export function materialAnswersKey(a: TriageAnswers): string {
   const fields = Object.fromEntries(Object.entries(a.fields).filter(([key]) => key !== "nome"));
-  return JSON.stringify({ customerType: a.customerType, equipment: a.equipment, symptom: a.symptom, fields, business: a.business, urgency: a.urgency, finalNotes: a.finalNotes });
+  return JSON.stringify({ customerType: a.customerType, equipment: a.equipment, symptom: a.symptom, fields, business: a.business, urgency: a.urgency, finalNotes: materialNotesKey(a.finalNotes) });
 }
 
 /** Private scope observations only; never serialize this text into analytics or quote facts.
@@ -35,12 +46,13 @@ export function modalityAcknowledgementKey(
 }
 
 export function retainBudgetFacts(facts: Facts, previous: TriageAnswers, next: TriageAnswers): Facts {
-  if (previous.finalNotes !== next.finalNotes || previous.customerType !== next.customerType || previous.equipment !== next.equipment ||
+  if (materialNotesKey(previous.finalNotes) !== materialNotesKey(next.finalNotes) || previous.customerType !== next.customerType || previous.equipment !== next.equipment ||
       previous.symptom !== next.symptom || previous.fields.tipo !== next.fields.tipo ||
       previous.fields.liga !== next.fields.liga) return {};
   const retained = { ...facts };
   if (previous.fields.bairro !== next.fields.bairro || previous.fields["private-address"] !== next.fields["private-address"]) {
     delete retained.coverage; delete retained.distanceKm; delete retained.standardTravelConfirmed;
+    delete retained.collectionScopeConfirmed;
     delete retained.localMinute; delete retained.specialDay;
   }
   if (previous.urgency !== next.urgency) {

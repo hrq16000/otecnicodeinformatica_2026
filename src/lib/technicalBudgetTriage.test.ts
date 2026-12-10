@@ -509,6 +509,11 @@ describe("R15 commercial scope and shared territorial boundary", () => {
     "Meu MacBook molhou e não posso perder os arquivos.",
     "Tenho dois notebooks com problemas diferentes.",
     "Equipamento com dados críticos e falha física.",
+    "Dois computadores com defeitos diferentes.",
+    "Notebook lento e impressora offline.",
+    "Empresa com cinco estações sem acesso a arquivos.",
+    "MacBook molhado com dados críticos.",
+    "PC gamer com superaquecimento e falha de vídeo.",
   ])("requires human evaluation instead of one automatic reference: %s", (report) => {
     expect(requiresManualScopeAssessment(report)).toBe(true);
     const q = estimateTriageBudget({ ...visit, reportedScope: report, confirmed: { ...visit.confirmed, quantity: 1 } });

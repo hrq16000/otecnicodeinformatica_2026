@@ -305,6 +305,59 @@ describe("R3 — modalidade técnica independente da confirmação comercial", (
     expect(sent.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(preview.split("*Resumo comercial")[1].split("_Triagem")[0]);
   }, 20000);
 
+  it("TV com novo risco no relato volta somente à confirmação comercial, sem perder a indicação técnica", async () => {
+    renderFunnel();
+    await openFunnel();
+    await clickText("TV");
+    await waitFor(() => expect(dialog().textContent).toMatch(/O que aconteceu/i));
+    await clickText("LED");
+    await fillQualification("Batel");
+    await clickText("Não liga");
+    await waitFor(() => expect(dialog().textContent).toMatch(/urgência/i));
+    await clickText("Hoje");
+    await clickText("Sem pressa");
+    await waitFor(() => expect(within(within(dialog()).getByRole("region", { name: "Referência do atendimento" })).getByText("Coleta e entrega", { exact: true })).toBeVisible());
+    expect(dialog().textContent).toContain("Nenhuma retirada agendada");
+    expect(dialog().textContent).toContain("Orçamento sujeito à avaliação");
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/ciência e aceite/i));
+    expect(within(dialog()).queryByLabelText(/Faixa de distância/i)).not.toBeInTheDocument();
+    await checkAllTerms();
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i));
+    const review = within(dialog()).getByRole("checkbox", { name: /Conferi os dados/ });
+    await act(async () => { review.click(); });
+    expect(review).toBeChecked();
+    await act(async () => {
+      fireEvent.change(within(dialog()).getByRole("textbox", { name: "Observação adicional" }), { target: { value: "Também preciso recuperar arquivos de um HD antigo com falha física." } });
+    });
+    await waitFor(() => expect(within(within(dialog()).getByRole("region", { name: "Referência do atendimento" })).getByText("Coleta e entrega", { exact: true })).toBeVisible());
+    expect(dialog().textContent).toContain("Nenhuma retirada agendada");
+    expect(dialog().textContent).toContain("Orçamento sujeito à avaliação");
+    expect(within(dialog()).queryByRole("button", { name: "Agendar agora" })).not.toBeInTheDocument();
+    expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/ciência e aceite/i));
+    await checkAllTerms();
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i));
+    const renewed = within(dialog()).getByRole("checkbox", { name: /Conferi os dados/ });
+    expect(renewed).not.toBeChecked();
+    expect(within(dialog()).getByRole("textbox", { name: "Observação adicional" })).toHaveValue("Também preciso recuperar arquivos de um HD antigo com falha física.");
+    await clickText("Agendar agora");
+    expect(getWaUrl()).toBeNull();
+    expect(leadInserts()).toHaveLength(0);
+    await act(async () => { renewed.click(); });
+    const preview = dialog().querySelector("pre")!.textContent!;
+    expect(preview).toContain("Nenhuma retirada agendada");
+    expect(preview).toContain("recuperar arquivos de um HD antigo");
+    await clickText("Agendar agora");
+    await waitFor(() => expect(getWaUrl()).not.toBeNull());
+    expect(getWaUrl()!.searchParams.get("text")).toContain("recuperar arquivos de um HD antigo");
+    expect(leadInserts()).toHaveLength(1);
+  }, 20000);
+
   it("cabeamento contextual com escopo preenchido conserva a visita técnica e orçamento manual", async () => {
     window.history.replaceState(null, "", "/servicos/redes-e-wifi");
     renderFunnel();

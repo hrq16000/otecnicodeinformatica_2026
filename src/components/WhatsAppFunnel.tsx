@@ -68,7 +68,7 @@ import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
 import type { ConversationalEntry as QuoteEntry } from "@/lib/funnel/entryContract";
 import catalog from "@/features/service-catalog/data/services-catalog.json";
 import type { TechnicalBudgetInput } from "@/lib/technicalBudget";
-import { CommercialBudgetFacts, materialAnswersKey, modalityAcknowledgementKey, retainBudgetFacts, scopeReportForReview } from "./commercial/CommercialBudgetFacts";
+import { CommercialBudgetFacts, materialAnswersKey, materialNotesKey, modalityAcknowledgementKey, retainBudgetFacts, scopeReportForReview } from "./commercial/CommercialBudgetFacts";
 import { parseExplicitLocality } from "@/lib/geoContext";
 import { technicalOrientation } from "@/lib/funnel/entryReplies";
 
@@ -316,7 +316,9 @@ export const WhatsAppFunnel = () => {
       }
     }
     if (previous.equipment !== next.equipment || previous.symptom !== next.symptom ||
-        previous.customerType !== next.customerType || previous.fields.bairro !== next.fields.bairro || determineServiceRoute(previous) !== determineServiceRoute(next)) {
+        previous.customerType !== next.customerType || previous.fields.bairro !== next.fields.bairro ||
+        previous.fields["private-address"] !== next.fields["private-address"] ||
+        materialNotesKey(previous.finalNotes) !== materialNotesKey(next.finalNotes) || determineServiceRoute(previous) !== determineServiceRoute(next)) {
       next = { ...next, termsAccepted: {} };
       setCriteriosOk(false);
       setColeta({ prerequisitos: [], status: "", ok: false });
