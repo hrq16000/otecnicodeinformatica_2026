@@ -1,0 +1,118 @@
+name: OTI R17 F4 — comparação visual #742
+on:
+  push:
+    branches: [qa/oti-r17-f4-742-visual]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: before
+            sha: e3ffa30f393d8cf7ff74bf3d09b1c8a02bcb00fd
+          - label: after
+            sha: 58a506b85f57b4d786197872e8866a1d40917fc4
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: "true"
+      E2E_MANAGED_SERVER: "1"
+      E2E_BASE_URL: http://127.0.0.1:8080
+      QA_VARIANT: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Verify exact checkout
+        run: test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install Bun pinned
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/oti-bun" --no-audit --no-fund bun@1.4.2
+          echo "$RUNNER_TEMP/oti-bun/bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: bash scripts/start-ci-preview.sh
+      - name: Prepare matched visual evidence
+        run: |
+          cat > e2e/qa-r17-f4-compare.spec.ts <<'SPEC'
+          import { expect, test } from "@playwright/test";
+          const variants = ["notebook-nao-liga", "computador-lento", "wifi-instavel", "impressora-nao-imprime"];
+          const after = process.env.QA_VARIANT === "after";
+          for (const slug of variants) {
+            for (const width of [390, 768, 1440]) {
+              test(`${slug} — ${width}px`, async ({ page }, info) => {
+                await page.setViewportSize({ width, height: 900 });
+                await page.emulateMedia({ reducedMotion: "reduce" });
+                const response = await page.goto("/problemas/" + slug + "?utm_source=qa&utm_medium=automated_test");
+                expect(response?.status()).toBe(200);
+                const main = page.locator("main");
+                await expect(main).toBeVisible();
+                const section = main.locator('section[aria-labelledby="conhecimento-aplicado"]');
+                await expect(section).toHaveCount(after ? 1 : 0);
+                await page.evaluate(async () => {
+                  await document.fonts.ready;
+                  for (const img of document.querySelectorAll<HTMLImageElement>("main img")) {
+                    img.loading = "eager";
+                  }
+                });
+                await page.screenshot({ path: info.outputPath("page.png"), fullPage: true, animations: "disabled" });
+                if (after) {
+                  await expect(section).toBeVisible();
+                  for (const link of await section.locator('a[href^="/"]').all()) {
+                    const href = await link.getAttribute("href");
+                    const result = await page.request.get(href!, { maxRedirects: 0 });
+                    expect(result.status(), href!).toBe(200);
+                  }
+                  const photo = section.locator("img");
+                  await expect(photo).toHaveCount(slug === "impressora-nao-imprime" ? 0 : 1);
+                  if (await photo.count()) {
+                    await photo.scrollIntoViewIfNeeded();
+                    await expect.poll(() => photo.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+                    const geometry = await photo.evaluate((el) => {
+                      const image = el as HTMLImageElement;
+                      const rect = image.getBoundingClientRect();
+                      return { width: image.naturalWidth, height: image.naturalHeight, rendered: rect.width / rect.height };
+                    });
+                    expect(Math.abs(geometry.rendered - geometry.width / geometry.height)).toBeLessThan(0.03);
+                  }
+                  await section.screenshot({ path: info.outputPath("applied.png"), animations: "disabled" });
+                }
+                expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+              });
+            }
+          }
+          SPEC
+      - name: Before or after — matched 12 views
+        run: npx --no-install playwright test e2e/qa-r17-f4-compare.spec.ts --project=chromium --retries=0 --workers=1 --reporter=list,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: visual-result.json
+      - name: Candidate SSR and responsive checks
+        if: matrix.label == 'after'
+        run: npx --no-install playwright test e2e/applied-knowledge-r17.spec.ts --project=chromium --retries=0 --workers=1 --reporter=list,json --output=test-results-focal
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: focal-result.json
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r17-f4-742-${{ matrix.label }}
+          path: |
+            visual-result.json
+            focal-result.json
+            test-results/
+            test-results-focal/
+          if-no-files-found: warn
+          retention-days: 14
