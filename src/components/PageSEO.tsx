@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { nationalSupportSocial } from "../../config/national-support-social.mjs";
 import { withOgVersion } from "@/lib/ogCacheBust";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { BRAND_NAME, BRAND_OG_PATH, SITE_BASE_URL } from "@/lib/siteConfig";
@@ -42,14 +43,17 @@ export const PageSEO = ({
   title,
   description,
   path = "",
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage,
   primaryImage,
   ogType = "website",
   noindex = false,
   breadcrumbs,
 }: PageSEOProps) => {
   const url = `${BASE_URL}${path}`;
-  const versionedOg = withOgVersion(ogImage);
+  const campaignSocial = path === nationalSupportSocial.path ? nationalSupportSocial : undefined;
+  const versionedOg = withOgVersion(
+    campaignSocial ? `${BASE_URL}${campaignSocial.image}` : (ogImage ?? DEFAULT_OG_IMAGE),
+  );
 
   // BreadcrumbList: slot único e determinístico (chave estável `breadcrumb`).
   const breadcrumbSchema = useMemo(() => {
@@ -121,6 +125,13 @@ export const PageSEO = ({
       <meta property="og:image:secure_url" content={versionedOg} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
+      {campaignSocial && (
+        <>
+          <meta property="og:image:type" content={campaignSocial.type} />
+          <meta property="og:image:alt" content={campaignSocial.alt} />
+          <meta name="twitter:image:alt" content={campaignSocial.alt} />
+        </>
+      )}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />

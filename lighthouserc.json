@@ -9,6 +9,7 @@
         "http://localhost:4173/assistencia-tecnica-curitiba",
         "http://localhost:4173/termos-e-condicoes",
         "http://localhost:4173/oferta-suporte-curitiba",
+        "http://localhost:4173/oferta-suporte-brasil",
         "http://localhost:4173/servicos/manutencao-preventiva-empresas",
         "http://localhost:4173/servicos/backup-para-empresas",
         "http://localhost:4173/servicos/redes-e-wifi",

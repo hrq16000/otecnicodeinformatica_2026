@@ -338,6 +338,14 @@ const AtendimentoRemoto = () => {
           </div>
         </section>
 
+        <p className="container mx-auto max-w-3xl px-4 pb-8 text-sm text-muted-foreground">
+          Quando a falha exige avaliação física, consulte a{" "}
+          <Link to="/oferta-suporte-brasil" className="font-semibold text-accent hover:underline">
+            visita técnica na sua região
+          </Link>
+          . A disponibilidade local e a modalidade adequada precisam ser confirmadas.
+        </p>
+
         <section id="fatores-valor" className="scroll-mt-24 py-8 md:py-10 bg-secondary">
           <div className="container mx-auto">
             <div className="max-w-3xl mx-auto">

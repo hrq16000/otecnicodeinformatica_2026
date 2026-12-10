@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { test, expect, type Page } from "@playwright/test";
+import { commercialConfig } from "../src/lib/config/commercial";
 
 /**
  * REGRESSÃO VISUAL COM prefers-reduced-motion: reduce.
@@ -1327,3 +1328,63 @@ test("R23: backup mobile defers only deep layout and keeps SSR anchors and CTA",
     await context.close();
   }
 });
+
+// OTI-BRASIL-PREMIUM-R1-F2 — campanha dedicada, sem envio de lead.
+const brasilCampaignPath = "/oferta-suporte-brasil";
+for (const width of [390, 768, 1440]) {
+  test(`oferta Brasil: preço, CTA e fotografia estáveis — ${width}px`, async ({ page, baseURL }) => {
+    const height = width === 390 ? 844 : 900;
+    await page.setViewportSize({ width, height });
+    await observarLayoutShift(page);
+    const origin = new URL(brasilCampaignPath, baseURL).origin;
+    await page.context().route("**/*", route =>
+      new URL(route.request().url()).origin === origin
+        && ["GET", "HEAD"].includes(route.request().method()) ? route.continue() : route.abort());
+    await page.goto(brasilCampaignPath);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await page.evaluate(() => document.fonts.ready);
+    const main = page.locator("main");
+    const h1 = main.getByRole("heading", { level: 1 });
+    const price = main.locator("[data-brasil-visit-price]");
+    const cta = main.locator('a[data-cta-location="oferta_suporte_brasil_hero"]');
+    const hero = main.locator("img[data-brasil-hero-photo]");
+    await expect(h1).toContainText("Suporte de informática em todo o Brasil");
+    await expect(h1).toContainText("Um técnico da sua região");
+    await expect(price).toContainText(commercialConfig.presentialVisit.startingPriceLabel);
+    await expect(price).toContainText(commercialConfig.presentialVisit.startingTimeLabel);
+    await expect(cta).toHaveAttribute("data-wa-funnel", "required");
+    await expect(cta).toHaveAttribute("data-ai-entry-route", brasilCampaignPath);
+    await expect(cta).toHaveAttribute("data-ai-entry-intent", "onsite");
+    expect(await cta.getAttribute("data-ai-entry-city")).toBeNull();
+    for (const locator of [h1, price, cta]) {
+      const box = await locator.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.y + box!.height, `primeira dobra ${width}px`).toBeLessThanOrEqual(height);
+    }
+
+    await expect(hero).toHaveAttribute("fetchpriority", "high");
+    await expect(hero).toHaveAttribute("width", "1280");
+    await expect(hero).toHaveAttribute("height", "720");
+    await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    const photoURL = await hero.evaluate((img: HTMLImageElement) => new URL(img.currentSrc).pathname);
+    expect(photoURL).toMatch(/^\/fotos\/home-2026\/hero-/);
+    if (width === 390) expect(photoURL).toMatch(/hero-640-compact/);
+    const figure = main.locator("figure").filter({ has: page.locator("img[data-brasil-hero-photo]") });
+    await expect(figure.getByText("Samsung Memory / Unsplash")).toHaveAttribute("href", /unsplash\.com\/photos\//);
+    await expect(figure.getByText("Licença Unsplash")).toHaveAttribute("href", "https://unsplash.com/license");
+
+    expect(await page.evaluate(() => (window as unknown as { __CLS__: number }).__CLS__)).toBeLessThanOrEqual(CLS_MAX);
+
+    const services = main.locator('section[aria-labelledby="servicos-brasil-title"]');
+    await expect(services.locator("article")).toHaveCount(4);
+    const images = services.locator("img");
+    await expect(images).toHaveCount(4);
+    for (const image of await images.all()) {
+      await expect(image).toHaveAttribute("loading", "lazy");
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    }
+    await expect(services.locator("figcaption")).toHaveCount(4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

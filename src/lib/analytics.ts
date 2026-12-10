@@ -1,4 +1,5 @@
 import { funnelTelemetryPath } from "./funnelOrigin";
+import { NATIONAL_CAMPAIGN_PATH, isReviewedCampaignClick, nationalCampaignCtaLocation } from "./nationalCampaignTelemetry";
 import { captureUtmsFromUrl } from "./utmCapture";
 import { safeTrackingPath, containsTrackingPII, safeAnalyticsLocation, safeTrackingLabel, safeAnalyticsReferrer } from "./trackingPrivacy";
 import { GA4_EVENTS, cityFromPath, neighborhoodSlugFromPath, normalizeTrackingLabel, routeTypeFromPath, serviceSlugFromPath, viewportBucket } from '@/lib/trackingTaxonomy';
@@ -121,7 +122,11 @@ const ensureLeadId = (ctaType: 'whatsapp' | 'phone' | 'chatbot'): { leadId: stri
 // Track CTA clicks for conversions
 export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLocation: string) => {
   // Padroniza o rótulo: sem acento, snake_case — relatórios GA4/Ads consistentes.
-  const location = normalizeTrackingLabel(containsTrackingPII(rawLocation) ? undefined : rawLocation);
+  const nationalWhatsApp = ctaType === "whatsapp" && funnelTelemetryPath() === NATIONAL_CAMPAIGN_PATH;
+  const reviewedClick = !nationalWhatsApp || isReviewedCampaignClick(rawLocation);
+  const location = nationalWhatsApp
+    ? nationalCampaignCtaLocation(rawLocation)
+    : normalizeTrackingLabel(containsTrackingPII(rawLocation) ? undefined : rawLocation);
   if (typeof window !== 'undefined') {
     window.__lastCtaType = ctaType;
     window.__lastCtaLocation = location;
@@ -134,7 +139,11 @@ export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLoca
   if (typeof window !== 'undefined' && window.gtag) {
     const utm = getUtmContext();
     const deviceCtx = getDeviceContext();
-    const { leadId, isNew } = ensureLeadId(ctaType);
+    // The national campaign counts a lead only on the existing confirmed CRM INSERT.
+    // Neither opening the modal nor attempting the reviewed WhatsApp handoff is a lead.
+    const { leadId, isNew } = nationalWhatsApp
+      ? { leadId: undefined, isNew: false }
+      : ensureLeadId(ctaType);
     const appVersion = (window as unknown as { __APP_VERSION__?: string }).__APP_VERSION__ || 'dev';
     const payload = {
       event_category: 'engagement',
@@ -161,7 +170,7 @@ export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLoca
     window.gtag('event', GA4_EVENTS.ctaClick, payload);
 
     // Eventos GA4 nomeados — facilitam Key Events e relatórios por dispositivo.
-    if (ctaType === 'whatsapp') {
+    if (ctaType === 'whatsapp' && reviewedClick) {
       window.gtag('event', GA4_EVENTS.whatsapp, payload);
     } else if (ctaType === 'phone') {
       window.gtag('event', GA4_EVENTS.call, payload);

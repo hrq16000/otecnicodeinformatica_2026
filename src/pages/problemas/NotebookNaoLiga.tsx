@@ -367,6 +367,13 @@ const NotebookNaoLiga = () => {
             </Link>
             .
           </p>
+          <p className="mt-3 text-muted-foreground">
+            Um notebook que não liga não pode receber suporte remoto. Consulte a{" "}
+            <Link to="/oferta-suporte-brasil" className="font-medium text-accent hover:underline">
+              possibilidade de avaliação por um técnico local
+            </Link>
+            , conforme cobertura e modalidade indicada para o caso.
+          </p>
         </section>
 
         {/* CTA intermediário — mesmo fluxo e contexto do hero. */}

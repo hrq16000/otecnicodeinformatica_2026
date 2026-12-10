@@ -17,6 +17,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { CURATED_ROUTES } from "./curated-routes-meta.mjs";
+import { nationalSupportCampaign } from "../config/national-support-campaign.mjs";
 import { BAIRROS_ANCORA_META } from "./lib/local-index-policy.mjs";
 import { EDITORIAL_WAVE } from "./lib/editorial-wave.mjs";
 import { imageObjectFor } from "./lib/fotos-rotas.mjs";
@@ -203,6 +204,7 @@ const SHORT_LABEL = {
   "/empresa-de-ti-curitiba": "Empresa de TI em Curitiba",
   "/atendimento-domicilio": "Atendimento em domicílio",
   "/atendimento-remoto": "Atendimento remoto",
+  "/oferta-suporte-brasil": "Suporte Brasil",
   "/coleta-e-entrega": "Coleta e entrega",
   "/diagnostico-tecnico": "Diagnóstico técnico",
   "/diagnostico-360": "OTI Diagnóstico 360°",
@@ -299,7 +301,11 @@ export function breadcrumbFor(path) {
   const fam = familyOf(path);
   const crumbs = [{ path: "/", name: "Início" }];
   if (fam === "home") return crumbs;
-  if (fam === "servico" || fam === "servico-bairro")
+  if (
+    fam === "servico" ||
+    fam === "servico-bairro" ||
+    path === nationalSupportCampaign.path
+  )
     crumbs.push({ path: "/servicos", name: "Serviços" });
   if (fam === "servico-bairro") {
     const parent = `/servicos/${path.split("/")[2]}`;
@@ -563,6 +569,11 @@ const PAGE_LINKS = {
 };
 
 export function linksFor(path) {
+  if (path === nationalSupportCampaign.path) {
+    return nationalSupportCampaign.relatedLinks
+      .map(({ path: relatedPath }) => relatedPath)
+      .filter((relatedPath) => BY_PATH.has(relatedPath));
+  }
   if (PAGE_LINKS[path]) {
     return [
       ...new Set(PAGE_LINKS[path].filter((p) => p !== path && BY_PATH.has(p))),
@@ -1193,6 +1204,14 @@ export function staticBodyFor(route) {
   const subHtml = route.subtitulo
     ? `<p style="margin:0 0 16px;font-size:.98rem;opacity:.92">${esc(route.subtitulo)}</p>`
     : "";
+  const campaignInbound = [
+    "/servicos",
+    "/atendimento-remoto",
+    "/problemas/computador-lento",
+    "/problemas/notebook-nao-liga",
+  ].includes(route.path)
+    ? `<p>Quando for necessária avaliação presencial, <a href="${nationalSupportCampaign.path}" style="color:#7fd4ec">consulte a disponibilidade de um técnico na sua região</a>.</p>`
+    : "";
   const linksHtml = links
     .map(
       (p) =>
@@ -1219,6 +1238,7 @@ export function staticBodyFor(route) {
           ${faqHtml}
           ${editorialInboundHtml(route.path)}
           ${cluster8fInboundHtml(route.path)}
+          ${campaignInbound}
           <h2 style="font-size:1.1rem;margin:24px 0 8px">Páginas relacionadas</h2>
           <ul style="line-height:1.9;padding-left:20px">${linksHtml}</ul>
           <h2 style="font-size:1.1rem;margin:24px 0 8px">Identificação e responsabilidade técnica</h2>

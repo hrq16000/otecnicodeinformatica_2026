@@ -51,7 +51,7 @@ import {
   safeFunnelOrigin,
   clearDeepLinkContext,
 } from "@/lib/triagePreset";
-import { appendUtmsToUrl, captureUtmsFromUrl, type UtmPayload } from "@/lib/utmCapture";
+import { appendUtmsToUrl, captureUtmsFromUrl, sanitizeUtms, type UtmPayload } from "@/lib/utmCapture";
 import { getSessionId, makeSubmissionId, recordSubmission, type SubmissionReceipt } from "@/lib/funnelSubmission";
 import { TriageErrorBoundary } from "@/components/funnel/TriageErrorBoundary";
 import { TriageField } from "@/components/funnel/TriageField";
@@ -108,6 +108,9 @@ import {
 } from "@/lib/funnel/chatBridge";
 
 
+import { consumeNationalSupportIntent, NATIONAL_SUPPORT_PATH, parseNationalLocality, syncNationalLocality, type NationalShortcut } from "@/lib/funnel/nationalSupport";
+import { applyNationalSupportIntent } from "@/lib/funnel/nationalSupportHandoff";
+
 const WA_HOSTS = ["wa.me", "api.whatsapp.com"];
 // O catálogo usa somente estes sete ícones. Importar `* as Icons` fazia o
 // bundle inicial incluir todo o Lucide, elevando o custo de parse/execução.
@@ -136,6 +139,16 @@ function isWhatsAppHref(href: string | null): boolean {
 }
 
 function appendUtms(url: URL, originPath?: string, utms: UtmPayload = {}) {
+  if (originPath === NATIONAL_SUPPORT_PATH) {
+    // Preserve the already sanitized acquisition (including real organic
+    // and valid dotted tokens); only the missing values use internal defaults.
+    for (const key of [...url.searchParams.keys()]) if (key !== "text") url.searchParams.delete(key);
+    for (const [key, value] of Object.entries(sanitizeUtms(utms))) if (value) url.searchParams.set(key, value);
+    if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", "site");
+    if (!url.searchParams.has("utm_medium")) url.searchParams.set("utm_medium", "cta_interno");
+    if (!url.searchParams.has("utm_campaign")) url.searchParams.set("utm_campaign", "oferta-suporte-brasil");
+    return;
+  }
   for (const [key, value] of Object.entries(utms)) if (value) url.searchParams.set(key, value);
   if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", "site");
   if (!url.searchParams.has("utm_medium")) url.searchParams.set("utm_medium", "cta_interno");
@@ -188,6 +201,7 @@ function primeiraEtapaIncompleta(a: TriageAnswers): number {
 }
 
 export const WhatsAppFunnel = () => {
+  const nationalShortcutRef = useRef<NationalShortcut | undefined>(undefined);
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
   // Private, in-memory idempotency only: reopening the same handoff is not a new review.
@@ -271,13 +285,18 @@ export const WhatsAppFunnel = () => {
       }
     }
     if (previous.equipment !== next.equipment || previous.symptom !== next.symptom ||
-        previous.customerType !== next.customerType || determineServiceRoute(previous) !== determineServiceRoute(next)) {
+        previous.customerType !== next.customerType || determineServiceRoute(previous) !== determineServiceRoute(next) ||
+        (next.nationalSupport && previous.fields.bairro !== next.fields.bairro)) {
       next = { ...next, termsAccepted: {} };
       setCriteriosOk(false);
       setColeta({ prerequisitos: [], status: "", ok: false });
     }
     answersRef.current = next;
     setAnswers(next);
+    if (next.nationalSupport && previous.fields.bairro !== next.fields.bairro) {
+      // Only edited form values, never IP or browser location.
+      syncNationalLocality(parseNationalLocality(next.fields.bairro ?? ""));
+    }
     persist(STORAGE_KEY, next);
     return next;
   }, []);
@@ -348,7 +367,8 @@ export const WhatsAppFunnel = () => {
         const currentSteps = getSteps(current);
         let target = Math.min(s + 1, currentSteps.length - 1);
         if (chatSessionRef.current) {
-          while (target < currentSteps.length - 1 && currentSteps[target] !== "terms" && validateStep(target, current).ok) target++;
+          while (target < currentSteps.length - 1 && currentSteps[target] !== "terms" &&
+              (!current.nationalSupport || currentSteps[target] !== "modality") && validateStep(target, current).ok) target++;
         }
         return target;
       });
@@ -493,6 +513,10 @@ export const WhatsAppFunnel = () => {
         : { ...resetForCustomerType(answers, value),
             ...(chatSessionRef.current || prefilledFirstChoice ? { finalNotes: answers.finalNotes } : {}) };
 
+      if (!answers.customerType && value === "business" && answers.nationalSupport) {
+        const shortcut = nationalShortcutRef.current;
+        if (shortcut) next = applyNationalSupportIntent(next, { shortcut });
+      }
       const contextualCabling = originLocation === "servico_redes_cabeamento";
       if (contextualCabling && value === "residential" && !next.equipment) {
         next = { ...next, equipment: "cabeamento" };
@@ -576,14 +600,18 @@ export const WhatsAppFunnel = () => {
     provenanceRef.current = {};
     chatSessionRef.current = false;
     lastHandoff.current = undefined;
-    entryOriginRef.current = null;
-    entryUrlRef.current = undefined;
-    entryPathRef.current = undefined;
-    entryUtmsRef.current = {};
+    const national = answersRef.current.nationalSupport === true && window.location.pathname === NATIONAL_SUPPORT_PATH;
+    nationalShortcutRef.current = undefined;
+    if (!national) {
+      entryOriginRef.current = null;
+      entryUrlRef.current = undefined;
+      entryPathRef.current = undefined;
+      entryUtmsRef.current = {};
+    }
     reviewedAttempt.current = undefined;
     submissionEpoch.current++;
     clearChatResult();
-    commit(EMPTY_ANSWERS);
+    commit(national ? { ...EMPTY_ANSWERS, nationalSupport: true } : EMPTY_ANSWERS);
     clearPersisted(STORAGE_KEY);
     clearDeepLinkContext();
     setFallback(null);
@@ -614,18 +642,54 @@ export const WhatsAppFunnel = () => {
     if (openRef.current) return;
     openerRef.current = (document.activeElement as HTMLElement) ?? null;
     const chat = consumeChatIntent(loc);
-    if (!entryOriginRef.current || (!chatSessionRef.current && chat)) {
+    const national = window.location.pathname === NATIONAL_SUPPORT_PATH;
+    const nationalIntent = national ? consumeNationalSupportIntent(loc) : undefined;
+    const changedCampaign = national !== Boolean(answersRef.current.nationalSupport);
+    if (changedCampaign) {
+      const next: TriageAnswers = { ...answersRef.current, termsAccepted: {} };
+      if (national) next.nationalSupport = true;
+      else delete next.nationalSupport;
+      answersRef.current = next;
+      setAnswers(next);
+      setCriteriosOk(false);
+      setColeta({ prerequisitos: [], status: "", ok: false });
+      nationalShortcutRef.current = undefined;
+      chatSessionRef.current = false;
+      chatDescriptionRef.current = "";
+      lastHandoff.current = undefined;
+    }
+    if (!entryOriginRef.current || changedCampaign || (!chatSessionRef.current && (chat || nationalIntent))) {
       entryOriginRef.current = loc;
       const path = safeFunnelOrigin();
       entryPathRef.current = path;
       entryUtmsRef.current = captureUtmsFromUrl();
       entryUrlRef.current = path ? `${window.location.origin}${path}` : undefined;
-      setPresetMessage(chat ? null : preset ?? null);
+      setPresetMessage(chat || nationalIntent ? null : preset ?? null);
     }
     setOriginLocation(entryOriginRef.current);
     setFallback(null);
     const signature = chat ? JSON.stringify(chat) : undefined;
-    if (chat && signature !== lastHandoff.current) {
+    if (nationalIntent) {
+      nationalShortcutRef.current = nationalIntent.shortcut;
+      setPresetMessage(null);
+      chatSessionRef.current = true; // reuse the existing "first missing" navigation
+      chatDescriptionRef.current = "";
+      lastHandoff.current = undefined;
+      clearTimers();
+      isTransitioning.current = false;
+      const integrated = applyNationalSupportIntent(answersRef.current, nationalIntent);
+      suggestedRef.current = {};
+      provenanceRef.current = {};
+      answersRef.current = integrated;
+      setAnswers(integrated);
+      if (integrated.fields.bairro) syncNationalLocality(parseNationalLocality(integrated.fields.bairro));
+      persist(STORAGE_KEY, integrated);
+      setCriteriosOk(false);
+      setColeta({ prerequisitos: [], status: "", ok: false });
+      setInvalidField(null);
+      setInvalidMessage(null);
+      setStep(firstMissingStep(integrated));
+    } else if (chat && signature !== lastHandoff.current) {
       lastHandoff.current = signature;
       chatSessionRef.current = true;
       const incomingDescription = typeof chat.description === "string" ? chat.description.trim().slice(0, 1200) : "";
@@ -656,6 +720,7 @@ export const WhatsAppFunnel = () => {
       }
       answersRef.current = integrated;
       setAnswers(integrated);
+      if (national && integrated.fields.bairro) syncNationalLocality(parseNationalLocality(integrated.fields.bairro));
       persist(STORAGE_KEY, integrated);
       setCriteriosOk(false);
       setColeta({ prerequisitos: [], status: "", ok: false });
@@ -699,9 +764,9 @@ export const WhatsAppFunnel = () => {
     // Acquisition is captured by the existing root; this bridge only consumes sanitized tags.
     // Auditoria de produção: registra ENFILEIRADO → ENVIADO do wa_funnel_open,
     // sem PII (apenas local do CTA, presença de preset e carimbos de tempo).
-    registrarAuditoriaFunnelOpen("enfileirado", entryOriginRef.current, !!preset || !!chat);
-    trackFunnelOpen(entryOriginRef.current, !!preset || !!chat);
-    registrarAuditoriaFunnelOpen("enviado", entryOriginRef.current, !!preset || !!chat);
+    registrarAuditoriaFunnelOpen("enfileirado", entryOriginRef.current, !!preset || !!chat || !!nationalIntent);
+    trackFunnelOpen(entryOriginRef.current, !!preset || !!chat || !!nationalIntent);
+    registrarAuditoriaFunnelOpen("enviado", entryOriginRef.current, !!preset || !!chat || !!nationalIntent);
 
   }, [clearTimers]);
 
@@ -1262,6 +1327,7 @@ export const WhatsAppFunnel = () => {
                         key={f.id}
                         ref={registerRef(f.id)}
                         field={f}
+                        nationalSupport={answers.nationalSupport}
                         value={f.id.startsWith("biz-") ? answers.business[f.id] ?? "" : answers.fields[f.id] ?? ""}
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
@@ -1286,6 +1352,7 @@ export const WhatsAppFunnel = () => {
                         key={f.id}
                         ref={registerRef(f.id)}
                         field={f}
+                        nationalSupport={answers.nationalSupport}
                         value={answers.business[f.id] ?? ""}
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
@@ -1305,6 +1372,7 @@ export const WhatsAppFunnel = () => {
                         key={f.id}
                         ref={registerRef(f.id)}
                         field={f}
+                        nationalSupport={answers.nationalSupport}
                         value={f.id.startsWith("biz-") ? answers.business[f.id] ?? "" : answers.fields[f.id] ?? ""}
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
@@ -1386,6 +1454,7 @@ export const WhatsAppFunnel = () => {
                         key={f.id}
                         ref={registerRef(f.id)}
                         field={f}
+                        nationalSupport={answers.nationalSupport}
                         value={f.id === "symptom" ? answers.symptom ?? "" : answers.fields[f.id] ?? ""}
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
@@ -1410,6 +1479,7 @@ export const WhatsAppFunnel = () => {
                         key={f.id}
                         ref={registerRef(f.id)}
                         field={f}
+                        nationalSupport={answers.nationalSupport}
                         value={f.id === "__event" ? answers.fields.__event ?? "" : answers.fields[f.id] ?? ""}
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
@@ -1527,7 +1597,7 @@ export const WhatsAppFunnel = () => {
                       <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-600" aria-hidden="true" />
                       <div className="text-xs leading-snug">
                         <p className="font-semibold text-foreground">Triagem completa</p>
-                        <p className="mt-0.5 text-foreground/70">Confira o resumo e agende pelo WhatsApp.</p>
+                        <p className="mt-0.5 text-foreground/70">{answers.nationalSupport ? "Confira o resumo e consulte a disponibilidade pelo WhatsApp." : "Confira o resumo e agende pelo WhatsApp."}</p>
                       </div>
                     </div>
 
@@ -1594,7 +1664,7 @@ export const WhatsAppFunnel = () => {
                         onClick={submit} disabled={submitting} aria-busy={submitting}
                         className="ml-auto gap-2 bg-[hsl(var(--whatsapp))] text-white hover:bg-[hsl(var(--whatsapp-hover))]"
                       >
-                        <MessageCircle className="h-4 w-4" /> Agendar agora
+                        <MessageCircle className="h-4 w-4" /> {answers.nationalSupport ? "Consultar pelo WhatsApp" : "Agendar agora"}
                       </Button>
                     </div>
                   </div>

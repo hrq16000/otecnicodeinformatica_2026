@@ -9,6 +9,7 @@ interface Props {
   field: Field;
   value: string;
   invalid?: boolean;
+  nationalSupport?: boolean;
   /** Mensagem de erro exibida abaixo do campo (role="alert"). */
   error?: string;
   onChange: (value: string) => void;
@@ -22,7 +23,7 @@ interface Props {
  * O container recebe a ref para foco/scroll ao validar.
  */
 export const TriageField = forwardRef<HTMLDivElement, Props>(
-  ({ field, value, invalid, error, onChange, onSelect }, ref) => {
+  ({ field, value, invalid, error, onChange, onSelect, nationalSupport }, ref) => {
     const describedById = `${field.id}-help`;
     const errorId = `${field.id}-error`;
     const describedBy = [field.helper ? describedById : null, invalid && error ? errorId : null]
@@ -154,7 +155,7 @@ export const TriageField = forwardRef<HTMLDivElement, Props>(
           </div>
         )}
 
-        {field.type === "text" && field.id === "bairro" && (
+        {field.type === "text" && field.id === "bairro" && !nationalSupport && (
           <LocalidadeInput
             id={field.id}
             value={value}
@@ -164,7 +165,7 @@ export const TriageField = forwardRef<HTMLDivElement, Props>(
           />
         )}
 
-        {field.type === "text" && field.id !== "bairro" && (
+        {field.type === "text" && (field.id !== "bairro" || nationalSupport) && (
 
           <Input
             id={field.id}

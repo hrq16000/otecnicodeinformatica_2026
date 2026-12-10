@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { act, render, screen, cleanup, waitFor, within, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "@/lib/router-compat";
 import { WhatsAppFunnel } from "./WhatsAppFunnel";
+import { NationalSupportJourney } from "./commercial/NationalSupportJourney";
 import { makeSubmissionId, recordSubmission } from "@/lib/funnelSubmission";
 
 // Use the installed SDK's real PostgREST builder (thenable + abortSignal).
@@ -60,6 +61,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   sessionStorage.clear();
   window.history.replaceState(null, "", "/");
+  document.querySelector("[data-national-test-canonical]")?.remove();
 });
 
 function renderFunnel() {
@@ -301,5 +303,76 @@ describe("Recibo real do builder, transporte sintético", () => {
     expect(leadInserts().map(([, row]) => row.id)).toEqual([id, id]);
     expect(leadInserts()[1][1]).toMatchObject({ city: "pinhais", neighborhood_slug: null });
     expect(openSpy).not.toHaveBeenCalled();
+  });
+});
+
+
+describe("Campanha Brasil — consulta contextual pelo único funil", () => {
+  it("aproveita cidade e atalho, revisa atendimento de bancada externo e só então abre o contato oficial", { timeout: 20000 }, async () => {
+    window.history.replaceState(null, "", "/oferta-suporte-brasil?utm_source=qa-brasil-f3&utm_medium=organic&utm_campaign=qa.brasil&email=qa%40example.invalid");
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = new URL("/oferta-suporte-brasil", window.location.origin).href;
+    canonical.dataset.nationalTestCanonical = "true";
+    document.head.append(canonical);
+    render(<MemoryRouter><NationalSupportJourney /><WhatsAppFunnel /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText("Cidade"), { target: { value: "Recife" } });
+    fireEvent.change(screen.getByLabelText("UF"), { target: { value: "PE" } });
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Notebook" })); });
+    await screen.findByRole("dialog");
+    await clickText(/Para mim ou minha residência/i);
+    await waitFor(() => expect(dialog().textContent).toMatch(/principal objetivo/i));
+    expect(within(dialog()).getByLabelText(/Cidade e UF/)).toHaveValue("Recife, PE");
+    expect(within(dialog()).getByRole("radio", { name: "Notebook" })).toHaveAttribute("aria-checked", "true");
+    expect(getWaUrl()).toBeNull();
+    fireEvent.change(within(dialog()).getByLabelText(/Seu nome/), { target: { value: "Cliente QA" } });
+    // Localidade editada no motor canônico deve prevalecer no resumo e na
+    // próxima entrada; não repetir nem reintroduzir o valor anterior.
+    fireEvent.change(within(dialog()).getByLabelText(/Cidade e UF/), { target: { value: "Natal, RN" } });
+    await clickText("Não liga");
+    await clickText("Não liga ou possível defeito de placa");
+    await waitFor(() => expect(dialog().textContent).toMatch(/urgência/i));
+    await clickText("Hoje");
+    await clickText("Sem pressa");
+    await waitFor(() => expect(dialog().textContent).toMatch(/Avaliação de bancada — logística a confirmar/i));
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/ciência e aceite/i));
+    expect(dialog().textContent).toContain("não uma visita, coleta ou agenda confirmada");
+    expect(within(dialog()).queryByLabelText(/Faixa de distância/i)).not.toBeInTheDocument();
+    expect(within(dialog()).getByRole("button", { name: "Continuar" })).toHaveAttribute("aria-disabled", "true");
+    // jsdom has no scrolling implementation; exercise the real blocked click.
+    const scrollDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "scrollIntoView");
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { value: vi.fn(), configurable: true });
+    try {
+      await clickText("Continuar");
+      expect(dialog().textContent).toMatch(/ciência e aceite/i);
+    } finally {
+      if (scrollDescriptor) Object.defineProperty(HTMLElement.prototype, "scrollIntoView", scrollDescriptor);
+      else Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+    }
+    expect(leadInserts()).toHaveLength(0);
+    await checkAllTerms();
+    await clickText("Continuar");
+    await waitFor(() => expect(dialog().textContent).toMatch(/Triagem completa/i));
+    expect(dialog().textContent).toContain("Natal, RN");
+    expect(dialog().textContent).toContain("técnico parceiro");
+    expect(dialog().textContent).not.toContain("Recife, PE");
+    expect(getWaUrl()).toBeNull();
+    await clickText("Consultar pelo WhatsApp");
+    await waitFor(() => expect(getWaUrl()).not.toBeNull());
+    expect(getWaUrl()!.pathname).toBe("/5541997452053");
+    const message = getWaUrl()!.searchParams.get("text")!;
+    expect(getWaUrl()!.searchParams.get("utm_source")).toBe("qa-brasil-f3");
+    expect(getWaUrl()!.searchParams.get("utm_medium")).toBe("organic");
+    expect(getWaUrl()!.searchParams.get("utm_campaign")).toBe("qa.brasil");
+    expect(getWaUrl()!.searchParams.has("email")).toBe(false);
+    expect(message).toContain("*Cidade/UF:* Natal, RN");
+    expect(message).toContain("Avaliação de bancada — logística a confirmar");
+    expect(message).toContain("técnico parceiro");
+    expect(message).not.toContain("*Coleta:*");
+    await waitFor(() => expect(leadInserts()).toHaveLength(1));
+    expect(leadInserts()[0][1]).toMatchObject({ requires_coleta: false, origin_route: "/oferta-suporte-brasil" });
+    expect(leadInserts()[0][1].wa_message).toContain("*Cidade/UF:* Natal, RN");
+    expect(JSON.stringify(sessionStorage)).not.toContain("Natal, RN");
   });
 });
