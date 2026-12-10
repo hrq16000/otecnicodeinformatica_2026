@@ -521,7 +521,7 @@ const BASE_ROUTES = [
     path: "/tecnico-informatica-curitiba",
     title: "Técnico de Informática em Curitiba | PC e Notebook",
     description:
-      "Atendimento técnico em Curitiba para computador, notebook, formatação, SSD, vírus, recuperação de dados, Wi-Fi e suporte para empresas.",
+      "Técnico de informática em Curitiba para PC, notebook e redes. Descreva o problema para avaliar visita ou suporte remoto, orçamento e disponibilidade.",
   },
   {
     path: "/tecnico-informatica-sao-jose-pinhais",
@@ -888,7 +888,7 @@ const BASE_ROUTES = [
     path: "/areas-atendidas",
     title: "Áreas Atendidas em Curitiba e Região | Bairros e Cidades",
     description:
-      "Bairros de Curitiba e cidades da região metropolitana atendidas por O Técnico de Informática, com a modalidade indicada em cada caso: no local.",
+      "Áreas atendidas em Curitiba e Região Metropolitana: confirme bairro, modalidade, agenda e cobertura própria ou por parceiro conforme o caso.",
     blocos: [
       {
         titulo: "O que esta página resolve",
