@@ -88,7 +88,7 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
         id: "disco",
         titulo: "Observe o disco no Gerenciador de Tarefas",
         descricao:
-          "Ctrl+Shift+Esc → aba Processos → coluna Disco. Logo após ligar, com o sistema 'parado', o disco deveria baixar de 10% em alguns minutos. Disco pregado em 100% por longos períodos, principalmente em HD mecânico, é o sinal clássico de gargalo de armazenamento.",
+          "Ctrl+Shift+Esc → aba Processos → coluna Disco. Observe o uso do disco durante a lentidão e quais processos o utilizam. Atividade persistente próxima do limite pode indicar gargalo, mas também pode decorrer de atualização, paginação ou falha de armazenamento; não conclua por um percentual isolado.",
         alerta:
           "Se além do 100% houver travamentos com congelamento total e ruídos do disco, pare: pode ser disco em degradação física.",
       },
@@ -96,13 +96,13 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
         id: "memoria",
         titulo: "Observe a memória no mesmo Gerenciador",
         descricao:
-          "Aba Desempenho → Memória. Reproduza seu uso normal (abas, programas do dia a dia) e veja o percentual. Acima de 90% constante, o sistema está paginando para o disco — a lentidão 'de tarde' costuma nascer aqui.",
+          "Aba Desempenho → Memória. Reproduza seu uso normal (abas, programas do dia a dia) e veja o percentual. Ocupação elevada e persistente pode sugerir pressão de memória. Compare com atividade de disco, programas em uso e momento da lentidão; o percentual isolado não comprova paginação nem indica automaticamente compra de memória.",
       },
       {
         id: "temperatura",
         titulo: "Verifique o padrão térmico",
         descricao:
-          "O desempenho cai depois que o equipamento esquenta? A ventoinha fica no máximo? As saídas de ar estão quentes demais ou bloqueadas? Lentidão com assinatura térmica (boa ao ligar, ruim depois de 20–30 min de uso) indica thermal throttling — poeira e pasta térmica, não software.",
+          "O desempenho cai depois que o equipamento esquenta? A ventoinha fica no máximo? As saídas de ar estão quentes demais ou bloqueadas? Desempenho que cai quando o equipamento aquece pode sugerir limitação térmica, mas também alimentação ou carga de software. Não force carga se houver aquecimento anormal ou desligamento.",
       },
       {
         id: "inicializacao",
@@ -155,7 +155,7 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
       "Cheiro de queimado ou desligamento súbito: pare imediatamente; o problema é elétrico/térmico, não de desempenho.",
     ],
     conclusao:
-      "Com o padrão identificado, você já sabe o que NÃO comprar — e essa é metade da economia. Se quiser confirmação antes de investir, descreva pelo WhatsApp o resultado dos passos (qual recurso satura e quando): a triagem fica muito mais precisa com essas observações em mãos.",
+      "Registre a finalidade afetada, o padrão de lentidão e os recursos observados. Após avaliação e intervenção autorizada, repita a mesma tarefa em condições comparáveis e registre tempo de execução, resposta percebida, estabilidade e limitações. Não indique formatação, upgrade ou compra apenas por um número isolado.",
     links: [
       {
         rotulo: "Computador lento: diagnóstico completo",
@@ -425,9 +425,9 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
     objetivo:
       "Avaliar a rotina de backup existente contra os cenários reais de perda: falha de disco, roubo, ransomware e erro humano. O resultado é um mapa do que está coberto e do que está exposto.",
     limites:
-      "O verificador avalia a ESTRATÉGIA, não a integridade técnica de cada arquivo — isso só um teste real de restauração revela. Ele não substitui a implantação assistida em ambiente com dados críticos de trabalho.",
+      "O verificador avalia a estratégia, não certifica a integridade de todo o conjunto. Uma amostra restaurada comprova somente o que foi testado; sistemas, permissões, chaves e cadeias de cópias podem exigir ensaio próprio em ambiente separado.",
     avisoSeguranca:
-      "Nenhuma pergunta exige mexer nos backups existentes. O único passo prático — restaurar UM arquivo de teste — deve ser feito em pasta separada, nunca por cima do original.",
+      "Nenhuma pergunta exige modificar os backups. O ensaio de restauração é para uma cópia acessível e estável, em pasta separada, nunca por cima do original. Se houver suspeita de comprometimento ou falha física, não conecte novas mídias nem inicie testes improvisados.",
     risco: "Seguro de fazer sozinho",
     passos: [
       {
@@ -458,8 +458,8 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
         id: "teste-restauracao",
         titulo: "A restauração já foi testada?",
         descricao:
-          "Escolha um arquivo qualquer do backup e restaure-o numa pasta de teste. Abra. Funcionou? Esse teste de 5 minutos é o que separa backup de esperança — cadeias incrementais corrompidas e HDs externos mortos são descobertos assim, no ensaio e não na emergência.",
-        alerta: "Se o arquivo de teste não abrir ou o destino do backup não responder, trate como incidente: seu backup atual pode não existir de fato.",
+          "Escolha um arquivo representativo de uma cópia saudável e restaure-o em destino separado. Abra no programa correspondente e confira se conteúdo, data ou versão atendem à necessidade. Registre qual cópia foi usada, o que abriu e o que não foi testado. Um arquivo íntegro não comprova a restauração de todos os dados ou de um sistema empresarial.",
+        alerta: "Se o arquivo de teste não abrir ou a mídia não responder, não sobrescreva nem repita tentativas em uma mídia instável; preserve as cópias disponíveis para avaliação.",
       },
       {
         id: "automacao",
@@ -471,8 +471,8 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
     interpretacoes: [
       {
         cenario: "As 6 respostas confortáveis: cobertura completa, cópia isolada, teste feito",
-        leitura: "Sua rotina está acima da imensa maioria — o risco residual é baixo e conhecido.",
-        proximoPasso: "Mantenha o teste de restauração na agenda (a cada poucos meses) e siga em frente.",
+        leitura: "As respostas indicam medidas úteis, mas não comprovam cobertura integral nem recuperação de sistemas. Registre o alcance do ensaio e as dependências ainda não testadas.",
+        proximoPasso: "Defina a frequência do ensaio conforme a importância e a mudança dos dados; em empresas, inclua autorização, ambiente separado e validação do processo afetado.",
       },
       {
         cenario: "Backup existe, mas nunca foi testado ou vive permanentemente conectado",
@@ -483,22 +483,22 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
       {
         cenario: "Não existe backup do que mais importa",
         leitura: "Cada dia é uma aposta contra falha de disco, roubo e golpe — e discos falham sem aviso prévio.",
-        proximoPasso: "Comece hoje pela cópia simples em HD externo; a estruturação completa pode vir depois.",
+        proximoPasso: "Se o armazenamento original está estável e não há suspeita de incidente, comece por uma cópia independente. Se houver sinais de falha física ou comprometimento, interrompa e procure avaliação antes de copiar.",
         to: "/solucoes/backup",
       },
       {
         cenario: "Dados de empresa (financeiro, clientes, fiscal) sem rotina verificada",
         leitura: "Aqui a perda tem consequência legal e operacional — o padrão exigido é outro.",
-        proximoPasso: "O serviço de backup empresarial implanta rotina com verificação periódica.",
+        proximoPasso: "Defina com o responsável o escopo da rotina, a perda de dados aceitável, a ordem de recuperação e os testes necessários antes de aprovar uma intervenção.",
         to: "/servicos/backup-para-empresas",
       },
     ],
     quandoParar: [
-      "O disco onde vivem os originais mostra qualquer sintoma (lentidão súbita, ruído, arquivos corrompidos): priorize copiar o essencial AGORA, antes de reorganizar qualquer rotina.",
+      "Disco com rangidos, estalos fortes repetidos, desconexões ou erros de leitura persistentes: interrompa o uso e não force cópias, diagnósticos ou novas energizações. Se os dados são importantes, preserve o original e procure avaliação especializada. Lentidão isolada não confirma falha física.",
       "O arquivo de teste restaurado veio corrompido: não sobrescreva nada e investigue a mídia de backup antes de confiar nela de novo.",
     ],
     conclusao:
-      "Backup é o único assunto desta biblioteca em que o atraso não perdoa: discos falham sem aviso e golpes não marcam hora. Se o verificador expôs lacunas, a correção mais barata é a que começa hoje.",
+      "Ao concluir, diferencie prevenção em armazenamento estável, restauração de uma cópia testada e recuperação de dados quando a origem falha. O registro deve informar a cópia, a amostra restaurada, o resultado e as limitações; não declare recuperação completa por um único teste.",
     links: [
       {
         rotulo: "Backup e recuperação: solução completa",
@@ -527,6 +527,11 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
         titulo: "StopRansomware (CISA)",
         url: "https://www.stopransomware.gov/",
         nota: "backups isolados como defesa central contra ransomware",
+      },
+      {
+        titulo: "Seagate — identificação de sons de disco rígido",
+        url: "https://www.seagate.com/br/pt/support/kb/identifying-hard-drive-sounds-and-determining-what-they-mean/",
+        nota: "Distingue sons normais de sinais físicos anormais e alerta para dano por uso continuado.",
       },
     ],
   },
@@ -640,14 +645,14 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
     limites:
       "Roteiro orientativo, não medição de rede profissional. Ele indica o trecho provável; problemas intermitentes de cabeamento, interferência industrial e configuração de provedor exigem verificação presencial com equipamento adequado.",
     avisoSeguranca:
-      "Todos os passos são de observação e de reinício de equipamento. Nenhum exige alterar a senha da rede, redefinir o roteador para padrão de fábrica ou mexer em configuração do provedor — redefinição apaga a configuração e costuma deixar a casa sem internet.",
+      "Os passos são de observação e, somente em rede doméstica autorizada, reinício. Não altere senhas, configurações ou equipamentos do provedor. Em empresa, não interrompa rede, telefonia, servidor ou sistema compartilhado sem autorização e janela combinada.",
     risco: "Seguro de fazer sozinho",
     passos: [
       {
         id: "quem-cai",
         titulo: "Descubra se cai para todos ou só para um aparelho",
         descricao:
-          "Com a instabilidade acontecendo, teste em outro dispositivo conectado à mesma rede: celular, TV, segundo computador. Se só um aparelho perde conexão, a investigação vira para o adaptador e o driver dele; se todos caem juntos, o trecho é roteador ou provedor.",
+          "Com a instabilidade acontecendo, teste em outro dispositivo conectado à mesma rede: celular, TV, segundo computador. Se só um aparelho perde conexão, investigue adaptador, software, posição e configuração desse dispositivo; isso não exclui o roteador. Se vários caem juntos, investigue dependências compartilhadas: roteador, ponto de acesso, cabeamento ou provedor.",
       },
       {
         id: "cabo-vs-sem-fio",
@@ -678,14 +683,14 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
         id: "reiniciar",
         titulo: "Reinicie na ordem correta e reobserve",
         descricao:
-          "Desligue o modem/roteador da tomada, aguarde os equipamentos apagarem por completo, religue e espere a sincronização terminar antes de reconectar os aparelhos. Reinício resolve estados travados; se o padrão voltar no mesmo dia, o problema é estrutural.",
+          "Desligue o modem/roteador da tomada, aguarde os equipamentos apagarem por completo, religue e espere a sincronização terminar antes de reconectar os aparelhos. Faça isso somente em rede doméstica autorizada e se não houver serviços críticos em uso. Repita a tarefa no local original; a melhora após reinício não identifica a causa nem comprova estabilidade futura.",
       },
     ],
     interpretacoes: [
       {
         cenario: "Só um computador cai; os demais aparelhos permanecem conectados",
         leitura:
-          "Aponta para o adaptador de rede desse computador ou para o driver dele — não para o roteador nem para o provedor.",
+          "Sugere uma causa relacionada ao dispositivo ou à forma como ele se conecta. Ainda é preciso comparar ambiente, faixa e comportamento em outra rede antes de concluir.",
         proximoPasso: "Verifique o driver do adaptador pelos caminhos oficiais antes de qualquer troca de equipamento.",
         to: "/glossario/driver",
       },
@@ -715,7 +720,7 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
       "Rede de empresa com servidor, firewall ou sistema de gestão envolvido — a observação doméstica não cobre esse cenário.",
     ],
     conclusao:
-      "Ao final você terá três informações objetivas: quem cai, em que trecho e com qual padrão de horário. Com isso, a conversa deixa de ser 'a internet está ruim' e passa a ser um chamado com evidência — seja para o provedor, seja para o atendimento técnico.",
+      "Ao final, registre dispositivos afetados, ambiente, tarefa, tipo de conexão e horário. Após intervenção autorizada, repita a tarefa no ambiente em que falhava e observe conexão e estabilidade durante uso representativo. Em incidente coletivo, confira também as estações e o serviço compartilhado; informe o período observado e as limitações. Um teste de velocidade isolado não encerra o diagnóstico.",
     links: [
       {
         rotulo: "Wi-Fi instável: diagnóstico do sintoma",
@@ -744,6 +749,11 @@ export const FERRAMENTAS_TECNICAS: FerramentaTecnica[] = [
         titulo: "CERT.br — Cartilha de Segurança para Internet",
         url: "https://cartilha.cert.br/",
         nota: "boas práticas de configuração segura de rede doméstica",
+      },
+      {
+        titulo: "Microsoft Support — problemas de conexão Wi-Fi no Windows",
+        url: "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+        nota: "Comparação de dispositivos e tipos de conexão para delimitar hipóteses de falha.",
       },
     ],
   },
