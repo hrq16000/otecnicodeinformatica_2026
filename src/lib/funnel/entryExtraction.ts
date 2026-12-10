@@ -77,6 +77,28 @@ function pcSymptomMatches(text: string) {
     symptoms.push("outro");
   return symptoms;
 }
+/** The single-device DTO cannot safely price every compound or delicate report.
+ * This only blocks automatic pricing; it never determines a repair or a route. */
+export function requiresManualScopeAssessment(report: string): boolean {
+  const text = normalizeEntryText(sanitizeChatTranscript(report, 7200));
+  if (!text) return false;
+  const technical = technicalPrompt(text);
+  if (pcSymptomMatches(technical).length > 1) return true;
+  if (matchesFor(technical, deviceRules).length > 1) return true;
+  const plural = /\b(?:dois|duas|tres|quatro|cinco|[2-9]\d*)\s+(?:computadores|notebooks|pcs|equipamentos|estacoes)\b/;
+  if (plural.test(text)) return true;
+  const printing = /\b(?:impressora|imprimir|impressao)\b/;
+  const network = /\b(?:wi[ -]?fi|rede|internet)\b/;
+  if (printing.test(text) && network.test(text)) return true;
+  const liquid = /\b(?:molhou|liquido|derramei|derramou)\b/;
+  const data = /\b(?:arquivos|dados|backup)\b/;
+  const physical = /\b(?:falha fisica|nao liga|artefatos|queda|queimado)\b/;
+  if (liquid.test(text) || (physical.test(text) && data.test(text))) return true;
+  if (/\b(?:gamer|jogando|jogos)\b/.test(text) &&
+      /\b(?:desliga|desligando|desligou|superaquece|temperatura elevada)\b/.test(text)) return true;
+  return false;
+}
+
 const serviceBySymptom: Record<string, string> = {
   "nao-liga-placa": "computador-nao-liga", "virus-lentidao": "computador-lento",
   "recuperar-arquivos": "recuperacao-de-dados",

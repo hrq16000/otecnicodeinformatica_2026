@@ -15,6 +15,9 @@ import type {
 } from "./funnel/entryContract";
 import type { TriagePreset } from "./funnel/routePresetHint";
 import { parseExplicitLocality, validateEntryLocality } from "./geoContext";
+import { AREA_ATENDIMENTO } from "./politicaComercial";
+import { requiresManualScopeAssessment } from "./funnel/entryExtraction";
+import type { EntryLocality } from "./funnel/entryContract";
 import {
   BUDGET_EQUIPMENT,
   BUDGET_KINDS,
@@ -42,6 +45,8 @@ export interface TriageBudgetRequest {
   confirmed?: Readonly<ConfirmedFacts>;
   /** Interactive quotes require explicit single-device confirmation. */
   requireQuantityConfirmation?: boolean;
+  /** Private report for the safety gate; never serialized into the quote. */
+  reportedScope?: string;
   /** Only a suggestion: never confirms scope, coverage, time or urgency. */
   context?: { serviceId?: string };
   preset?: TriagePreset | null;
@@ -154,7 +159,7 @@ export function adaptTriageToBudget(
   const input: TechnicalBudgetInput = {};
   const provenance: TriageBudgetAdaptation["provenance"] = {};
   const invalid = new Set<FactKey>();
-  let conflict = false;
+  let conflict = requiresManualScopeAssessment(request.reportedScope ?? "");
   function set<K extends FactKey>(
     key: K,
     value: ConfirmedFacts[K],
@@ -538,8 +543,10 @@ export function adaptTriageToBudget(
       : undefined;
   if (locality && entryLocality && locality.ibge !== entryLocality.ibge)
     conflict = true;
-  if (locality || entryLocality) {
-    if (input.coverage === "partner") conflict = true;
+  // Only the documented operating seat can supply the local policy by
+  // geography alone. Other recognized municipalities require operational
+  // confirmation; a geographic match never overrides a confirmed partner.
+  if (input.coverage === undefined && isOwnOperationPolicySeat(locality ?? entryLocality)) {
     set("coverage", "own-operation", "triage-confirmed");
   }
   const urgency = choose(
@@ -565,6 +572,11 @@ export function adaptTriageToBudget(
       source: contextSlug ? "context" : request.preset ? "preset" : null,
     },
   };
+}
+
+/** Geographic identity of the documented seat, not an availability promise. */
+export function isOwnOperationPolicySeat(locality: EntryLocality | undefined): boolean {
+  return locality?.city === AREA_ATENDIMENTO.sede;
 }
 
 export function estimateTriageBudget(request: TriageBudgetRequest) {

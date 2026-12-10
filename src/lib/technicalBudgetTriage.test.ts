@@ -20,6 +20,8 @@ import {
   priceReferenceSchema,
 } from "./commercialQuoteContract";
 import { projectTechnicalQuote } from "./commercialQuotePresentation";
+import { requiresManualScopeAssessment } from "./funnel/entryExtraction";
+import { parseExplicitLocality } from "./geoContext";
 
 const confirmedOrigin = { source: "confirmed", confirmed: true } as const;
 const prov = (...keys: string[]): EntryProvenance =>
@@ -494,5 +496,54 @@ describe("F2/F5 shared versioned contracts", () => {
     ).toBe(false);
     expect(commercialApprovalEvidenceSchema.safeParse(h).success).toBe(false);
     expect(commercialChargeEvidenceSchema.safeParse(h).success).toBe(false);
+  });
+});
+
+
+describe("R15 commercial scope and shared territorial boundary", () => {
+  it.each([
+    "Tenho três computadores. Um não liga, outro está lento e o terceiro precisa de upgrade.",
+    "O Wi-Fi da empresa caiu e ninguém consegue imprimir.",
+    "Meu notebook funciona, mas preciso trocar a bateria e recuperar arquivos de um HD antigo.",
+    "Meu PC gamer desliga quando estou jogando.",
+    "Meu MacBook molhou e não posso perder os arquivos.",
+    "Tenho dois notebooks com problemas diferentes.",
+    "Equipamento com dados críticos e falha física.",
+  ])("requires human evaluation instead of one automatic reference: %s", (report) => {
+    expect(requiresManualScopeAssessment(report)).toBe(true);
+    const q = estimateTriageBudget({ ...visit, reportedScope: report, confirmed: { ...visit.confirmed, quantity: 1 } });
+    expect(q.reference).toBeNull();
+    expect(reason(q, "evidence")).toBe(true);
+    expect(JSON.stringify(q)).not.toContain(report);
+  });
+  it("does not change an uncomplicated single-scope reference", () => {
+    const report = "Meu computador liga normalmente, preciso instalar um programa.";
+    expect(requiresManualScopeAssessment(report)).toBe(false);
+    expect(estimateTriageBudget({ ...visit, reportedScope: report }).reference).toEqual(estimateTriageBudget(visit).reference);
+  });
+  it.each(["SJP", "São José dos Pinhais", "Balsa Nova, PR", "Quatro Barras, PR"])(
+    "recognizes %s without assuming applicability of local prices",
+    (locality) => {
+      expect(parseExplicitLocality(locality).locality).toBeDefined();
+      const req = { ...visit, answers: { ...visit.answers, fields: { ...visit.answers.fields, bairro: locality } } };
+      expect(adaptTriageToBudget(req).input.coverage).toBeUndefined();
+      expect(estimateTriageBudget(req).reference).toBeNull();
+      expect(adaptTriageToBudget({ ...req, confirmed: { ...visit.confirmed, coverage: "partner" } }).input.coverage).toBe("partner");
+    },
+  );
+  it.each(["Centro, SJP", "Afonso Pena, SJP", "Colônia Murici, SJP", "Balsa Nova, SC", "São Paulo, SP"])(
+    "does not assign a local price to pending or external locality %s",
+    (locality) => {
+      expect(parseExplicitLocality(locality).locality).toBeUndefined();
+      const req = { ...visit, answers: { ...visit.answers, fields: { ...visit.answers.fields, bairro: locality } } };
+      expect(estimateTriageBudget(req).facts.coverage).toBeNull();
+      expect(estimateTriageBudget(req).reference).toBeNull();
+    },
+  );
+  it("preserves the documented seat but does not override explicit partner evidence", () => {
+    expect(estimateTriageBudget(visit).facts.coverage).toBe("own-operation");
+    const partner = { ...visit, confirmed: { ...visit.confirmed, coverage: "partner" as const } };
+    expect(estimateTriageBudget(partner).facts.coverage).toBe("partner");
+    expect(estimateTriageBudget(partner).reference).toBeNull();
   });
 });

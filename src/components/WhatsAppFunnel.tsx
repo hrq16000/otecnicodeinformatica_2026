@@ -62,7 +62,8 @@ import { categoriaPorEquipamento } from "@/lib/operacaoCategorias";
 import { TechnicalQuoteSummary } from "@/components/commercial/TechnicalQuoteSummary";
 import { serializeTechnicalQuote } from "@/components/commercial/technicalQuotePresentation";
 import { projectFunnelModality } from "@/components/commercial/funnelModalityPresentation";
-import { estimateTriageBudget } from "@/lib/technicalBudgetTriage";
+import { estimateTriageBudget, isOwnOperationPolicySeat } from "@/lib/technicalBudgetTriage";
+import { requiresManualScopeAssessment } from "@/lib/funnel/entryExtraction";
 import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
 import type { ConversationalEntry as QuoteEntry } from "@/lib/funnel/entryContract";
 import catalog from "@/features/service-catalog/data/services-catalog.json";
@@ -347,7 +348,11 @@ export const WhatsAppFunnel = () => {
   // submission use the same message including public CTA and logistics.
   const [criteriosOk, setCriteriosOk] = useState(false);
   const [coleta, setColeta] = useState<ColetaGateState>({ prerequisitos: [], status: "", ok: false });
-  const knownLocality = !!parseExplicitLocality(answers.fields.bairro || "").locality;
+  const recognizedLocality = parseExplicitLocality(answers.fields.bairro || "").locality;
+  const knownLocality = confirmedBudgetFacts.coverage === "own-operation" ||
+    (confirmedBudgetFacts.coverage !== "partner" && isOwnOperationPolicySeat(recognizedLocality));
+  const reportedScope = chatDescriptionRef.current || answers.finalNotes;
+  const manualScope = requiresManualScopeAssessment(reportedScope);
   const requiresLocalCollection = rules.route === "coleta" && knownLocality;
   const routeSlug = entryPathRef.current?.match(/^\/servicos\/([a-z0-9-]+)\/?$/)?.[1];
   const quote = useMemo(() => {
@@ -357,6 +362,7 @@ export const WhatsAppFunnel = () => {
       entry: commercialEntryRef.current,
       confirmed: confirmedBudgetFacts,
       requireQuantityConfirmation: true,
+      reportedScope,
       context: { serviceId: routeSlug },
       preset: resolveTriagePreset(entryPathRef.current || "/unknown"),
     });
@@ -370,7 +376,7 @@ export const WhatsAppFunnel = () => {
       : rules.route === "coleta" ? ["Coleta e entrega dependem da confirmação de cobertura e logística; nenhuma retirada agendada."] : [];
     return {
       ...view,
-      service: serviceName ?? (view.service === "cabeamento-rede" ? "Cabeamento de rede" : null)
+      service: (manualScope ? "Avaliação humana — escopo a esclarecer" : serviceName) ?? (view.service === "cabeamento-rede" ? "Cabeamento de rede" : null)
         ?? (isBusiness(answers) ? "Atendimento empresarial — escopo a confirmar" : getSymptomLabel(answers) || null),
       ...modality,
       complexity: result.complexity === "simple" ? "Simples" : result.complexity === "complex" ? "Complexa" : null,
@@ -378,9 +384,10 @@ export const WhatsAppFunnel = () => {
       modalityConditions: [...new Set([...view.conditions, ...terms.map(term => term.text)])],
       conditions: [...new Set([...view.conditions, ...logistics, ...terms.map(term => term.text),
         confirmedBudgetFacts.quantity === undefined ? "Quantidade de equipamentos a confirmar." : `Quantidade informada: ${confirmedBudgetFacts.quantity}.`,
+        ...(manualScope ? ["O relato pode envolver necessidades distintas ou risco técnico. Modalidade e escopo de cada necessidade serão avaliados; nenhum reparo foi contratado."] : []),
         "As referências não são aditivas nem autorizam execução."])],
     };
-  }, [answers, revision, requiresLocalCollection, knownLocality, coleta.faixa, terms, routeSlug, confirmedBudgetFacts, rules.route]);
+  }, [answers, revision, requiresLocalCollection, knownLocality, coleta.faixa, terms, routeSlug, confirmedBudgetFacts, rules.route, reportedScope, manualScope]);
   const assemblyContext = answers.symptom === "montagem-de-pc";
   const selectAssemblyScope = (value: string) => {
     invalidateReview();
