@@ -19,14 +19,21 @@ describe("problem inventory reconciles dedicated owners without changing SEO pol
       expect(avaliarIntencao(entry)).toEqual([]);
     }
   });
-  it("keeps dedicated inventory metadata synchronized with the existing page sources", () => {
+  it("uses the shared canonical metadata in React and the static runtime", () => {
     expect(DEDICATED_PROBLEM_OWNERS).toHaveLength(2);
-    for (const owner of DEDICATED_PROBLEM_OWNERS) {
+    const staticSource = readFileSync("scripts/curated-routes-meta.mjs", "utf8");
+    const names = ["NOTEBOOK_NAO_LIGA_META", "COMPUTADOR_LENTO_META"];
+    for (const [i, owner] of DEDICATED_PROBLEM_OWNERS.entries()) {
       const source = readFileSync(owner.source, "utf8");
+      const name = names[i];
       expect(source).toContain(`const PATH = "/problemas/${owner.slug}"`);
-      expect(source).toContain(`const TITLE = "${owner.title}"`);
-      expect(source).toContain(JSON.stringify(owner.description));
-      expect(source.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].trim()).toBe(owner.h1);
+      expect(source).toContain(`const TITLE = ${name}.title`);
+      expect(source).toContain(`const DESCRIPTION = ${name}.description`);
+      expect(source).toContain(`{${name}.h1}`);
+      expect(staticSource).toContain(`path: "/problemas/${owner.slug}",\n    title: ${name}.title,\n    description: ${name}.description,\n    h1: ${name}.h1,`);
+      expect(problemaPagesData().find(p => p.url === "/problemas/" + owner.slug)).toMatchObject({
+        titulo: owner.title, h1: owner.h1, metaDescription: owner.description, indexavel: true,
+      });
     }
   });
 });
