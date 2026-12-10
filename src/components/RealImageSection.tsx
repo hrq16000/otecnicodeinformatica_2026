@@ -104,3 +104,47 @@ export const RealImageSection = ({
     </section>
   );
 };
+
+/** Foto instrutiva local, com proveniência explícita e sem fallback genérico. */
+export interface ContextualPhoto {
+  src: string;
+  srcSet: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+  credit: string;
+  source: string;
+  license: string;
+  licenseUrl: string;
+}
+
+export const ContextualRealImage = ({ photo }: { photo: ContextualPhoto }) => (
+  <figure className="my-5 max-w-2xl overflow-hidden rounded-xl border border-border bg-card">
+    <img
+      src={photo.src}
+      srcSet={photo.srcSet}
+      sizes="(max-width: 767px) calc(100vw - 2rem), 672px"
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      decoding="async"
+      className="h-auto w-full object-contain"
+    />
+    <figcaption className="space-y-2 p-4 text-sm leading-relaxed text-muted-foreground">
+      <p>{photo.caption}</p>
+      <p className="text-xs">
+        Foto:{" "}
+        <a href={photo.source} rel="nofollow noopener noreferrer" className="underline">
+          {photo.credit}
+        </a>{" "}
+        ·{" "}
+        <a href={photo.licenseUrl} rel="nofollow noopener noreferrer" className="underline">
+          {photo.license}
+        </a>
+        {" · versão editorial redimensionada; imagem de referência, não bancada do OTI."}
+      </p>
+    </figcaption>
+  </figure>
+);

@@ -1,4 +1,5 @@
 import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { AppliedKnowledge } from "@/components/problemas/AppliedKnowledge";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
@@ -309,6 +310,8 @@ const NotebookNaoLiga = () => {
             ))}
           </ul>
         </section>
+
+        <AppliedKnowledge slug="notebook-nao-liga" />
 
         <section id="testes" className="mb-12 scroll-mt-24">
           <h2 className="mb-4 text-2xl font-bold text-foreground">Testes externos que você pode fazer com segurança</h2>

@@ -1,4 +1,5 @@
 import { PortalEntry } from "@/components/commercial/PortalEntry";
+import { AppliedKnowledge } from "@/components/problemas/AppliedKnowledge";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
@@ -307,6 +308,8 @@ const ComputadorLento = () => {
             .
           </p>
         </section>
+
+        <AppliedKnowledge slug="computador-lento" />
 
         <div className="mb-12">
           <ChecklistPdfCard checklist={DIAGNOSTICO_CHECKLISTS["computador-lento"]} />

@@ -1,4 +1,5 @@
 import "@/components/editorial/f5-editorial.css";
+import { AppliedKnowledge } from "@/components/problemas/AppliedKnowledge";
 import { PortalEntry } from "@/components/commercial/PortalEntry";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { useEffect, useMemo } from "react";
@@ -465,6 +466,8 @@ const ClusterProblemaPage = () => {
             </ul>
           </section>
         </div>
+
+        <AppliedKnowledge slug={dados.slug} />
 
         <section className="mt-12" aria-labelledby="modalidades">
           <h2 id="modalidades" className="mb-4 font-heading text-2xl font-bold text-foreground">
