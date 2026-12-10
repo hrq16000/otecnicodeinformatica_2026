@@ -242,7 +242,7 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
     respostaDireta:
       "Conserte quando o defeito é isolado, a peça é substituível e o custo fica bem abaixo de um equipamento equivalente. Substitua quando a soma das peças se aproxima desse valor, quando a placa limita memória e processador para o uso pretendido, ou quando há falhas em série no mesmo equipamento.",
     contexto: [
-      "A decisão entre consertar e trocar quase nunca é técnica pura: é econômica. Tecnicamente, quase tudo tem conserto. A pergunta certa é se o dinheiro do conserto compra mais tempo útil do que o mesmo dinheiro aplicado em outro equipamento.",
+      "A decisão entre consertar e trocar quase nunca é técnica pura: é econômica. Nem todo defeito é reparável com segurança ou com peças disponíveis. A pergunta certa é se o dinheiro do conserto compra mais tempo útil do que o mesmo dinheiro aplicado em outro equipamento.",
       "Um erro frequente é comparar o custo do reparo com o preço de um equipamento novo de configuração muito superior. A comparação honesta é com um equipamento equivalente ao que se tem — mesma faixa de uso, mesma capacidade.",
       "Também entra na conta o que já foi reparado antes. Um equipamento com histórico de falhas em componentes diferentes indica desgaste geral, não azar isolado.",
     ],
@@ -267,6 +267,21 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
         texto:
           "Duas ou três falhas em componentes distintos no mesmo ano são um padrão. Nesse caso o reparo é remendo, e o cálculo muda.",
       },
+      {
+        titulo: "5. Separe o equipamento da importância dos dados",
+        texto:
+          "Em MacBook, iPhone, notebook ou PC com armazenamento integrado ou criptografado, a troca de placa pode mudar o acesso aos arquivos. Antes de autorizar, informe se existe cópia conferida e se os dados são a prioridade. Não restaure o sistema nem descarte componentes sem esclarecer a possibilidade de recuperação.",
+      },
+      {
+        titulo: "6. Compare a função afetada, não apenas a peça",
+        texto:
+          "Uma tela preta em TV, monitor ou videogame pode estar no cabo, na entrada, na fonte de sinal ou no próprio aparelho. Artefatos gráficos em PC podem depender do monitor, do software, da alimentação ou da GPU. Registre o que ocorre com acessórios externos compatíveis e em bom estado, sem abrir o aparelho. A avaliação precisa confirmar a origem antes de propor troca ou reparo.",
+      },
+      {
+        titulo: "7. Defina como o resultado será conferido",
+        texto:
+          "Peça que a avaliação descreva o defeito identificado, as alternativas compatíveis e o teste funcional relacionado ao sintoma. Se a causa não puder ser isolada ou o procedimento exigir recursos especializados, confirme o encaminhamento antes de aprovar. Um teste bem-sucedido não elimina limitações que ficaram registradas.",
+      },
     ],
     custo:
       "Os valores de referência de diagnóstico e serviços ficam publicados na página de preços e políticas. O que não fazemos é aprovar reparo caro em equipamento sem futuro só porque ele é tecnicamente possível — dizer que não compensa faz parte do serviço.",
@@ -274,6 +289,8 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
       "Orçamento sem discriminação de peças e mão de obra: não aprove.",
       "Dano por líquido em placa com corrosão espalhada: a taxa de reincidência muda a conta.",
       "Equipamento cujo dado importa mais que o hardware: resolva a recuperação dos dados antes de decidir sobre a máquina.",
+      "Bateria deformada, líquido, cheiro de queimado ou aquecimento anormal: interrompa o uso e não tente abrir, carregar ou energizar novamente até orientação qualificada.",
+      "Disco com ruído mecânico ou falha de leitura repetida: não force testes, formatação ou restauração; preserve o original para avaliação.",
     ],
     perguntas: [
       {
@@ -333,7 +350,7 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
     h1: "Atendimento remoto ou presencial: qual modalidade resolve o seu problema",
     nomeCurto: "Remoto ou presencial",
     resumo:
-      "Remoto resolve o que é software em máquina que liga e conecta. Presencial é obrigatório quando a falha impede o sistema de carregar ou envolve peça, energia ou rede física.",
+      "Remoto resolve o que é software em máquina que liga e conecta. Falhas físicas exigem avaliação apropriada, que pode ser visita, bancada ou encaminhamento.",
     respostaDireta:
       "Escolha remoto quando o computador liga, entra no sistema e tem internet estável — configuração, limpeza de software, e-mail, impressora em rede, dúvidas de uso. Escolha presencial quando a máquina não liga, não completa a inicialização, faz ruído, esquenta demais ou o problema é o cabeamento e o roteador.",
     contexto: [
@@ -362,6 +379,21 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
         texto:
           "Em ambiente com dado sensível, vale combinar o escopo por escrito antes da sessão e acompanhar a tela durante todo o atendimento — em qualquer modalidade.",
       },
+      {
+        titulo: "5. Descubra se o incidente afeta uma pessoa ou várias",
+        texto:
+          "Registre quais estações falham, desde quando e quais ainda funcionam. Se várias pessoas perderam acesso ao mesmo arquivo, impressora ou sistema, a dependência pode ser compartilhada: rede, servidor, permissões, serviço externo ou fila de impressão. Um único computador afetado não confirma falha local. Compare o alcance sem alterar configurações de produção.",
+      },
+      {
+        titulo: "6. Diferencie visita de bancada",
+        texto:
+          "A visita permite avaliar cabeamento, periféricos e dependências no ambiente em que falham. Quando é necessário abrir um equipamento, medir circuitos ou avaliar dano físico, a bancada ou um encaminhamento especializado pode ser adequado. Confirme modelo, sintoma, condição dos dados e recursos necessários antes de definir o fluxo.",
+      },
+      {
+        titulo: "7. Combine o teste de conclusão e a autorização",
+        texto:
+          "Em empresas, o responsável deve definir o processo afetado, a autorização, a janela de mudança e o procedimento de retorno. Confira o resultado com uma tarefa representativa, como abrir um arquivo autorizado ou imprimir a partir das estações afetadas. Para prevenção ou acompanhamento recorrente, negocie o escopo separadamente do incidente pontual.",
+      },
     ],
     custo:
       "Presencial soma deslocamento conforme a distância; remoto não. Isso não torna o remoto mais barato quando ele não resolve: o custo maior é o do atendimento que precisa ser refeito na modalidade certa.",
@@ -369,6 +401,8 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
       "Alguém entrou em contato sem você ter pedido e quer instalar um programa de acesso remoto: encerre o contato.",
       "Pedido de senha de banco, código recebido por SMS ou instalação de aplicativo bancário durante um suporte: nenhum atendimento legítimo precisa disso.",
       "Equipamento que não liga ou reinicia sozinho: não há sessão remota possível.",
+      "Em incidente coletivo, não reinicie servidores, redefina roteadores, altere permissões ou restaure cópias sem autorização do responsável e plano de retorno.",
+      "Suspeita de comprometimento ou perda de dados: interrompa tentativas de correção improvisadas e preserve evidências para avaliação.",
     ],
     perguntas: [
       {
@@ -414,6 +448,16 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
         rotulo: "Roteiro de Wi-Fi instável",
         to: "/ferramentas/roteiro-wifi-instavel",
         contexto: "Problema de rede define sozinho se o atendimento precisa ser presencial.",
+      },
+      {
+        rotulo: "Verificador de backup",
+        to: "/ferramentas/verificador-de-backup",
+        contexto: "Conferir existência, isolamento e teste de restauração antes de uma intervenção que possa afetar dados.",
+      },
+      {
+        rotulo: "Manutenção preventiva para empresas",
+        to: "/servicos/manutencao-preventiva-empresas",
+        contexto: "Separar a avaliação pontual de riscos recorrentes e do planejamento de manutenção.",
       },
     ],
     fontes: [
