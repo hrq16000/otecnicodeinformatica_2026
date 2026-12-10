@@ -123,7 +123,7 @@ export const RealImageInstrutiva = ({ foto }: { foto: FotoInstrutiva }) => (
     <figcaption className="space-y-2 p-4 text-sm leading-relaxed text-muted-foreground">
       <p className="text-foreground">{foto.legenda}</p>
       <p className="text-xs">
-        Foto ilustrativa:{" "}
+        Foto:{" "}
         <a href={foto.origem} target="_blank" rel="noopener noreferrer nofollow" className="underline">
           {foto.autor}
         </a>{" "}
@@ -131,7 +131,7 @@ export const RealImageInstrutiva = ({ foto }: { foto: FotoInstrutiva }) => (
         <a href={foto.licencaUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline">
           {foto.licenca}
         </a>
-        {" · Recorte e redimensionamento do acervo editorial; não é registro de atendimento."}
+        {" · Ilustrativa, com recorte e redimensionamento do acervo editorial; não é registro de atendimento."}
       </p>
     </figcaption>
   </figure>

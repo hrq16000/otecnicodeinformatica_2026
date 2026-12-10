@@ -266,6 +266,13 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
         ],
       },
     ],
+    fontes: [
+      {
+        titulo: "Microsoft Support — diagnóstico de Wi-Fi no Windows",
+        url: "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+        nota: "Verificação de rádio, adaptador e frequência.",
+      },
+    ],
   },
 
 
@@ -1173,7 +1180,6 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
           { titulo: "Formate somente com motivo", desc: "Reinstalar pode corrigir corrupção persistente, mas não resolve fonte, memória, temperatura ou armazenamento instável. Se houver estalos repetidos, desconexões ou erros persistentes de leitura, interrompa o uso; não force cópias nem testes em mídia instável." },
         ],
         fecho: { antes: "Para comparar os recursos no seu uso real, siga o ", to: "/ferramentas/checklist-computador-lento", anchor: "checklist de desempenho", depois: " antes de decidir por uma peça ou reinstalação." },
-        fecho: { antes: "Para comparar os recursos no seu uso real, siga o ", to: "/ferramentas/checklist-computador-lento", anchor: "checklist de desempenho", depois: " antes de decidir por uma peça ou reinstalação." },
       },
     ],
     fontes: [
@@ -1182,10 +1188,6 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
         url: "https://www.seagate.com/br/pt/support/kb/identifying-hard-drive-sounds-and-determining-what-they-mean/",
         nota: "Sinais sonoros anormais e risco de uso continuado.",
       },
-        ],
-      },
-    ],
-    fontes: [
       {
         titulo: "Microsoft Support — Dicas para melhorar o desempenho do PC no Windows",
         url: "https://support.microsoft.com/pt-BR/Windows/Experience/performance-optimization/tips-to-improve-pc-performance-in-windows",
@@ -1269,10 +1271,15 @@ export const ENRIQUECIMENTO_1: Record<string, EnriquecimentoConteudo> = {
           { titulo: "Líquido, cheiro ou bateria inchada interrompem o teste", desc: "Desligue, remova da tomada e não use secador, arroz ou carregador alternativo. Esses sinais exigem avaliação de bancada e podem envolver risco elétrico e corrosão." },
           { titulo: "Dados importantes mudam a ordem", desc: "Quando os arquivos não têm cópia, preservar o armazenamento vem antes de qualquer reset. Reinstalação pode ser adequada depois, mas não é a primeira ação quando ainda há dúvida sobre os dados." },
         ],
-        fecho: { antes: "Quando o Windows chega à recuperação, compare as alternativas de menor impacto no guia de ", to: "/blog/windows-reparo-automatico-em-loop", anchor: "reparo automático em laço", depois: "." },
+        fecho: { antes: "Se há sinais de partida, use o ", to: "/ferramentas/roteiro-falha-de-inicializacao", anchor: "roteiro de falha de inicialização", depois: " para registrar onde o processo para." },
       },
     ],
     fontes: [
+      {
+        titulo: "HP Support — computador não liga ou não inicia",
+        url: "https://support.hp.com/us-en/document/ish_3974055-3873564-16",
+        nota: "Distingue ausência de energia, vídeo e inicialização; consultar o manual do modelo.",
+      },
       {
         titulo: "Microsoft Support — Opções de recuperação no Windows",
         url: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows",
