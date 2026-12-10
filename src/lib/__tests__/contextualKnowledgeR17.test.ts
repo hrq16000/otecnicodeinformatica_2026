@@ -74,6 +74,27 @@ describe("R17 contextual knowledge pilot", () => {
     }
   });
 
+  it("keeps reviewed diagnostic bridges separate from commercial links", () => {
+    const cases = [
+    ["/problemas/tela-azul", ["/problemas/computador-lento", "/problemas/windows-nao-inicia"]],
+    ["/problemas/arquivos-apagados", ["/problemas/hd-fazendo-barulho", "/problemas/notebook-molhado"]],
+    ["/problemas/computador-desliga-sozinho", ["/problemas/computador-esquentando", "/problemas/notebook-nao-carrega"]],
+    ["/problemas/notebook-nao-carrega", ["/problemas/computador-desliga-sozinho", "/problemas/notebook-nao-liga"]],
+    ["/problemas/hd-fazendo-barulho", ["/problemas/cheiro-de-queimado", "/problemas/arquivos-apagados"]],
+    ["/problemas/computador-nao-da-imagem", ["/problemas/notebook-nao-liga", "/problemas/computador-desliga-sozinho"]],
+    ["/problemas/notebook-molhado", ["/problemas/cheiro-de-queimado", "/problemas/notebook-nao-carrega"]],
+    ["/problemas/windows-nao-inicia", ["/problemas/notebook-nao-liga", "/problemas/tela-azul"]],
+    ["/problemas/computador-esquentando", ["/problemas/computador-lento", "/problemas/computador-desliga-sozinho"]],
+    ["/problemas/teclado-notebook-nao-funciona", ["/problemas/notebook-molhado"]],
+    ] as const;
+    for (const [origin, expected] of cases) {
+      const links = interlinksDe(origin).filter((l) => l.contexto === "problema");
+      expect(links.map((l) => l.href)).toEqual(expected);
+      expect(links.every((l) => curated.has(l.href) && l.href !== origin)).toBe(true);
+      expect(links.every((l) => !/ — \d+$/.test(l.anchor))).toBe(true);
+    }
+  });
+
   it("preserves the existing Windows recovery relationship", () => {
     const blocks = enriquecimentoDe("/problemas/notebook-nao-liga")?.blocos ?? [];
     expect(blocks.find((b) => b.id === "limite-seguro-notebook-nao-liga")?.fecho?.to).toBe(

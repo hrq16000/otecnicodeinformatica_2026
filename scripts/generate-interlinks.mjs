@@ -293,6 +293,154 @@ for (const [origem, links] of Object.entries(AFINIDADES_R17)) {
   blocos[origem] = links;
 }
 
+// R19: somente origens atingidas pela propagação da metadata dos owners.
+// Relações diagnósticas curadas não dependem de título de outra página.
+// Preservar serviço/bairro e posição do bloco; demais origens ficam intactas.
+const PONTES_R19 = {
+  "/problemas/tela-azul": [
+    {
+      href: "/problemas/computador-lento",
+      anchor: "Compare lentidão e travamentos que antecedem a tela azul",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/windows-nao-inicia",
+      anchor:
+        "Se o erro impede a inicialização, investigue a partida do Windows",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/arquivos-apagados": [
+    {
+      href: "/problemas/hd-fazendo-barulho",
+      anchor:
+        "Se o HD emite ruído mecânico, interrompa as tentativas de recuperação",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/notebook-molhado",
+      anchor: "Se houve contato com líquido, preserve o equipamento desligado",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/computador-desliga-sozinho": [
+    {
+      href: "/problemas/computador-esquentando",
+      anchor: "Investigue temperatura quando o desligamento ocorre sob carga",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/notebook-nao-carrega",
+      anchor:
+        "Se o notebook desliga sem o carregador, investigue a alimentação",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/notebook-nao-carrega": [
+    {
+      href: "/problemas/computador-desliga-sozinho",
+      anchor:
+        "Se o notebook perde energia durante o uso, diferencie desligamento de falha de carga",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/notebook-nao-liga",
+      anchor:
+        "Se não há sinais de energia, observe os limites da checagem externa",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/hd-fazendo-barulho": [
+    {
+      href: "/problemas/cheiro-de-queimado",
+      anchor: "Se houver também cheiro de queimado, desligue sem insistir",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/arquivos-apagados",
+      anchor:
+        "Se os arquivos ficaram inacessíveis, priorize a preservação dos dados",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/computador-nao-da-imagem": [
+    {
+      href: "/problemas/notebook-nao-liga",
+      anchor:
+        "Se não há sinais de energia, investigue a alimentação antes do vídeo",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/computador-desliga-sozinho",
+      anchor:
+        "Se a imagem desaparece junto com o desligamento, diferencie perda de energia",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/notebook-molhado": [
+    {
+      href: "/problemas/cheiro-de-queimado",
+      anchor: "Cheiro de queimado após líquido exige interromper a energização",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/notebook-nao-carrega",
+      anchor:
+        "Se a carga falhou após o contato com líquido, não teste outro carregador",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/windows-nao-inicia": [
+    {
+      href: "/problemas/notebook-nao-liga",
+      anchor: "Diferencie falha de partida do Windows de ausência de energia",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/tela-azul",
+      anchor:
+        "Se aparece um código de tela azul durante a partida, registre a mensagem",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/computador-esquentando": [
+    {
+      href: "/problemas/computador-lento",
+      anchor: "Compare a lentidão que aparece após o aquecimento",
+      contexto: "problema",
+    },
+    {
+      href: "/problemas/computador-desliga-sozinho",
+      anchor:
+        "Se o equipamento desliga sob carga, investigue a proteção térmica",
+      contexto: "problema",
+    },
+  ],
+  "/problemas/teclado-notebook-nao-funciona": [
+    {
+      href: "/problemas/notebook-molhado",
+      anchor: "Se o teclado falhou após líquido, interrompa o uso do notebook",
+      contexto: "problema",
+    },
+  ],
+};
+for (const [origem, links] of Object.entries(PONTES_R19)) {
+  const anteriores = blocos[origem];
+  if (!anteriores) throw new Error("Origem não curada: " + origem);
+  for (const link of links) {
+    if (!problemas.includes(link.href) || link.href === origem) {
+      throw new Error("Ponte inválida: " + origem + " → " + link.href);
+    }
+  }
+  const primeiro = anteriores.findIndex((l) => l.contexto === "problema");
+  if (primeiro < 0) throw new Error("Bloco sem problemas: " + origem);
+  blocos[origem] = [
+    ...anteriores.slice(0, primeiro),
+    ...links,
+    ...anteriores.slice(primeiro).filter((l) => l.contexto !== "problema"),
+  ];
+}
+
 const conteudo = `// GERADO por scripts/generate-interlinks.mjs — não editar à mão.
 // Âncoras únicas em todo o site, derivadas do conteúdo curado de cada destino.
 
