@@ -1,4 +1,4 @@
-name: R17 F5 - module frontier inventory (diagnostic only)
+name: R17 F5 - editorial route-local boundary experiment (diagnostic only)
 on:
   push:
     branches: [diagnostics/oti-r10-f5-controlled-performance]
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      OUT: ${{ github.workspace }}/r17-frontier
+      OUT: ${{ github.workspace }}/r17-editorial-boundary
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -65,7 +65,26 @@ jobs:
           assert s.count('plugins: [imagetools()],')==1
           p.write_text('import { r17Inventory } from "./.r17-inventory";\n'+s.replace('plugins: [imagetools()],','plugins: [imagetools(), r17Inventory()],'))
           PY
+          # Scratch-only single route boundary: preserve loader/head contract and fail closed.
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/routes/blog_.$slug.tsx');s=p.read_text()
+          edits=[
+              ('import { isEditorialApproved } from "@/lib/blogEditorialRegistry";\n',''),
+              ('import { getEditorialCover } from "@/lib/blogEditorialCovers";\n',''),
+              ('    if (!post) throw notFound();\n    return {','    if (!post) throw notFound();\n    const [{ isEditorialApproved }, { getEditorialCover }] = await Promise.all([\n      import("@/lib/blogEditorialRegistry"),\n      import("@/lib/blogEditorialCovers"),\n    ]);\n    const approved = isEditorialApproved(params.slug);\n    const cover = getEditorialCover(params.slug);\n    return {\n      approved,\n      editorialCoverSrc: cover?.src ?? null,'),
+              ('    const approved = isEditorialApproved(slug);','    const approved = loaderData.approved;'),
+              ('    const editorialCover = getEditorialCover(slug);\n    const heroImage = editorialCover\n      ? `${SITE_BASE_URL}${editorialCover.src}`','    const editorialCoverSrc = loaderData.editorialCoverSrc;\n    const heroImage = editorialCoverSrc\n      ? `${SITE_BASE_URL}${editorialCoverSrc}`'),
+          ]
+          for a,b in edits:
+              assert s.count(a)==1, a
+              s=s.replace(a,b)
+          p.write_text(s)
+          PY
+          git diff -- 'src/routes/blog_.$slug.tsx' > "$OUT/treatment.diff"
           git diff -- vite.config.ts > "$OUT/instrumentation.diff"
+          printf '%s\n' 'R17 treatment: exact #721 source; only blog route approval/cover imports move into its existing async loader. Same approval function, same cover resolver, redirect/notFound preserved; head receives route-local values. Control: artifact 16372088318 instrumented same SHA. Success criterion: both registries absent from initial static closure, route build succeeds and targeted SSR checks; no claim of LCP improvement or approval of official gates. No browser, no backend.' > "$OUT/protocol.txt"
+
           VITE_APP_VERSION="$(git rev-parse HEAD)" npm run build > "$OUT/build.log" 2>&1
           find dist -type f -printf '%P\t%s\n' | sort > "$OUT/dist-files.tsv"
           python - <<'PY' | tee "$OUT/summary.log"
@@ -96,12 +115,32 @@ jobs:
           (out/'summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
           assert any('client' in x['environment'].lower() or '/client' in x['entry'] for x in result), 'No identified client entry; do not infer membership'
           PY
+          python - <<'PY' | tee "$OUT/boundary-check.log"
+          import os,json,pathlib
+          out=pathlib.Path(os.environ['OUT'])
+          rows=json.loads((out/'summary.json').read_text())
+          client=[r for r in rows if r['environment']=='client']
+          assert len(client)==1
+          row=client[0]; result={}
+          for target in ('blogEditorialRegistry.ts','blogEditorialCovers.ts'):
+              # Covers were not in the original target list; inspect all emitted client chunks.
+              bundle=json.loads(next(out.glob('bundle-client-*.json')).read_text())
+              modules=[{'chunk':c['fileName'],'bytes':m['renderedLength'],'static':c['fileName'] in row['staticChunks']} for c in bundle['chunks'] for m in c['modules'] if m['id'].endswith('/'+target)]
+              assert modules, target
+              assert all(not x['static'] for x in modules), (target,modules)
+              result[target]=modules
+          result['control']={'artifact':16372088318,'entryBytes':984409,'gzipBytes':252737,'staticBytes':1135118}
+          result['treatment']={k:row[k] for k in ('entry','bytes','gzipBytes','staticBytes')}
+          (out/'boundary-result.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          PY
+          npm run check:schema-deterministic > "$OUT/schema-deterministic.log" 2>&1
           (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - name: Preserve module attribution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: r17-client-import-frontier
+          name: r17-editorial-route-local-boundary
           path: r17-frontier/
           if-no-files-found: error
           retention-days: 7
