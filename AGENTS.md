@@ -277,3 +277,11 @@ efetiva em produção. Um gate não executado não é um gate verde.
 - A pedido do proprietário, `/lp6` preserva a Home publicada no SHA `78526b6e56981f8cfe450ec83e6f6684c0fdaea3`. Aplicar à LP6 as mesmas regras de congelamento visual e integração canônica das LP4/LP5. Não sincronizar `src/frozen-home/lp6/**` ou `public/frozen-home/lp6/**` com a Home ativa.
 
 - LP7 (issue #639) preserva a Home publicada em `2e6c3b8`; `src/frozen-home/lp7/**` e `public/frozen-home/lp7/**` seguem o mesmo contrato de isolamento. LP6, LP7 e versões anteriores são independentes; nunca sincronizar suas apresentações com a Home ativa.
+
+## OTI Conhecimento Vivo 360° — Fix & Solve (R17, 10/12/2026)
+
+- Diretriz permanente do proprietário (#409/#728/#483/#518): conhecimento técnico distribuído nas superfícies existentes; blog e guias continuam ativos como fontes e destinos, não como eixo exclusivo. Não criar marca, portal, CMS, banco, Atlas ou motor paralelo.
+- Aprender, investigar, resolver autonomamente e contratar são intenções válidas e independentes. Preservar intenção principal, verificação segura, limites e escolha explícita; nenhuma obrigação de conversão. Serviço contextual é opcional no conteúdo informativo e respeita o contrato do funil canônico.
+- Vincular conceitos, sintomas, condições, tecnologias e decisões por relações úteis e curadas, não por densidade de palavras-chave. Usar fotografias reais próprias ou licenciadas com finalidade instrutiva, crédito, alt e dimensões; nunca simular atendimento ou capacidade.
+- Preservar todas as URLs históricas, conteúdo, canonicals, index/noindex e sitemap fail-closed. Reusar as fontes e componentes existentes; ver mapa de responsabilidades e aceites incrementais em [docs/CONTRATO_SEO_CONHECIMENTO_IA.md](docs/CONTRATO_SEO_CONHECIMENTO_IA.md). F2 malha semântica, F4 conhecimento/visual, F3 continuidade, F5 qualidade transversal, F1 integração e #483 publicação. Nenhum lote novo bloqueia a homologação de entrega anterior independente.
+- Esta norma não autoriza mudar Home, Hero, LPs congeladas, preços, banco, DNS, segurança ou thresholds; engenharia exclusivamente GitHub. Não declarar implantação, indexação, ranking ou conversão sem evidência correspondente.
