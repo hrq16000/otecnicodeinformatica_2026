@@ -926,8 +926,14 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
         // must still be invalidated. Arbitrary technical text is covered by
         // the separate material-edit regression; do not weaken that contract.
         const originalNotes = await notes.inputValue();
+        // PF has seven steps; PJ has six. In both cases the review is final.
+        const finalStep = route.equipment === "business" ? "6" : "7";
+        const progress = dialog.getByRole("progressbar");
+        await expect(progress).toHaveAttribute("aria-valuemax", finalStep);
+        await expect(progress).toHaveAttribute("aria-valuenow", finalStep);
         await notes.fill([originalNotes, "Revisado."].filter(Boolean).join("\n"));
-        await expect(dialog.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "7");
+        await expect(progress).toHaveAttribute("aria-valuemax", finalStep);
+        await expect(progress).toHaveAttribute("aria-valuenow", finalStep);
         await expect(review).not.toBeChecked();
         await expect(dialog.locator("pre")).toContainText("Revisado.");
         await expect(dialog.locator("pre")).toContainText(`*Modalidade indicada:* ${route.modality}`);
