@@ -46,6 +46,7 @@ const columns: Array<{ title: string; links: Array<{ label: string; to: string }
       { label: "Atendimento a domicílio", to: "/atendimento-domicilio" },
       { label: "Atendimento remoto", to: "/atendimento-remoto" },
       { label: "Oferta de suporte Curitiba e RMC", to: "/oferta-suporte-curitiba" },
+      { label: "Oferta de suporte em todo o Brasil", to: "/oferta-suporte-brasil" },
       { label: "Diagnóstico técnico", to: "/diagnostico-tecnico" },
       { label: "Equipamentos atendidos", to: "/equipamentos-atendidos" },
       { label: "Coleta e entrega", to: "/coleta-e-entrega" },
@@ -159,6 +160,23 @@ export const Footer = ({ editorialContext }: { editorialContext?: string } = {})
             >
               Iniciar atendimento
             </EditorialFunnelButton>
+            <nav aria-label="Redes sociais oficiais">
+              <h3 className="text-sm font-bold text-white">Siga a OTI</h3>
+              <ul className="flex flex-wrap gap-x-4">
+                {siteConfig.socialProfiles.map(({ label, url }) => (
+                  <li key={url}>
+                    <a
+                      href={url}
+                      className="inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-white/85 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           {columns.map((col) => (

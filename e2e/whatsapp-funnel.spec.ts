@@ -221,6 +221,42 @@ test.describe("CTA comercial contextual por página", () => {
   }
 });
 
+test.describe("Campanha nacional — visita técnica local", () => {
+  for (const width of [390, 768, 1440]) {
+    test(`preserva a cidade a confirmar e abre a triagem — ${width}px`, async ({ page, context, request }) => {
+      await page.setViewportSize({ width, height: 900 });
+      let external = 0;
+      await context.route("https://wa.me/**", (route) => {
+        external++;
+        return route.fulfill({ status: 204 });
+      });
+      const path = "/oferta-suporte-brasil?utm_source=qa&utm_medium=e2e&utm_campaign=oferta_brasil";
+      const response = await request.get(path);
+      expect(response.status()).toBe(200);
+      const html = await response.text();
+      expect(html).toContain("Atendimento em todo o Brasil");
+      expect(html).toContain("oferta_suporte_brasil_hero");
+      expect(html).toContain('data-wa-funnel="required"');
+      await page.goto(path);
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const reject = page.getByRole("button", { name: /^Recusar$/i });
+      if (await reject.isVisible().catch(() => false)) await reject.click();
+      await expect(page.getByRole("heading", { level: 1 })).toContainText("Um técnico da sua região");
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/oferta-suporte-brasil$/);
+      const cta = page.locator('a[data-cta-location="oferta_suporte_brasil_hero"]');
+      await expect(cta).toHaveAttribute("data-ai-entry-intent", "onsite");
+      await expect(cta).toHaveAttribute("data-wa-message", /oferta-suporte-brasil/);
+      expect(await cta.getAttribute("data-ai-entry-city")).toBeNull();
+      expect(await cta.getAttribute("data-ai-entry-uf")).toBeNull();
+      const origin = page.url();
+      await cta.click();
+      await expect(page.locator('[role="dialog"][data-triage="1"]')).toBeVisible({ timeout: 10000 });
+      expect(page.url()).toBe(origin);
+      expect(external).toBe(0);
+    });
+  }
+});
+
 test.describe("Triagem V5 — funil ramificado por equipamento", () => {
   test.beforeEach(async ({ page, context }) => {
     await installGtagSpy(page);

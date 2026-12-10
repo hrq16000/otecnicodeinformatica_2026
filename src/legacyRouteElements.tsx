@@ -69,6 +69,8 @@ const OfertaSuporteCuritiba = ofertaSuporteCuritibaSsr
   ? comSinkDeJsonLd(ofertaSuporteCuritibaSsr.default)
   : lazyPagina(() => import("./pages/OfertaSuporteCuritiba"));
 
+const OfertaSuporteBrasil = lazyPagina(() => import("./pages/OfertaSuporteBrasil"));
+
 const PrecosEPoliticas = lazyPagina(() => import("./pages/PrecosEPoliticas"));
 const TecnicoInformaticaCuritiba = lazyPagina(() => import("./pages/TecnicoInformaticaCuritiba"));
 const TecnicoInformaticaSaoJosePinhais = tecnicoSaoJoseSsr
@@ -677,6 +679,7 @@ export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/atendimento-domicilio": () => <AtendimentoDomicilio />,
   "/atendimento-remoto": () => <AtendimentoRemoto />,
   "/oferta-suporte-curitiba": () => <OfertaSuporteCuritiba />,
+  "/oferta-suporte-brasil": () => <OfertaSuporteBrasil />,
   "/arrumar-pc": () => <ArrumarPC />,
   "/arrumar-pc/online": () => <ArrumarPC />,
   "/arrumar-pc/servico/:servico/:cidade": () => <ArrumarPCServicoCidade />,

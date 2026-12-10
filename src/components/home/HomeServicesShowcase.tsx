@@ -188,15 +188,13 @@ export function HomeServicesShowcase() {
               >
                 <div className="oti-home-services__media">
                   <picture>
-                    {/* Three-column desktop cards need fewer decoded pixels
-                        at 1x. Preserve the original for mobile and higher DPR. */}
-                    <source
-                      media="(min-width: 1024px) and (max-resolution: 1dppx)"
-                      srcSet={service.photo.desktopCard}
-                      type="image/webp"
-                    />
+                    {/* Lazy images can use their actual layout width. The
+                        fallback follows the one/two/three-column grid and
+                        errs slightly larger where the CSS gap is fluid. */}
                     <img
                       src={service.photo.src}
+                      srcSet={`${service.photo.desktopCard} 480w, ${service.photo.src} 768w`}
+                      sizes="auto, (min-width: 1280px) 404px, (min-width: 1024px) calc((100vw - 60px) / 3), (min-width: 640px) calc((100vw - 46px) / 2), calc(100vw - 34px)"
                       alt={service.photo.alt}
                       width={service.photo.width}
                       height={service.photo.height}

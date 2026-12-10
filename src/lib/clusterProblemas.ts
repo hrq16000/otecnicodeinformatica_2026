@@ -117,7 +117,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     antesDeChamar: [
-      "Teste a velocidade com o aparelho ao lado do roteador e depois no cômodo que reclama — a diferença já indica se é cobertura ou provedor.",
+      "Compare o mesmo aparelho perto do roteador e no cômodo afetado, em condições semelhantes. A diferença orienta a hipótese de cobertura, mas não identifica sozinha a causa: compare outro dispositivo, a rede local, o cabeamento, o roteador e, quando possível, o link externo.",
       "Quando for possível, compare o mesmo cenário por cabo. Se o desempenho cabeado se mantém estável e o Wi‑Fi piora, cobertura, interferência, banda e configuração sem fio ganham prioridade no diagnóstico.",
       "Anote o horário das quedas por dois ou três dias. Um padrão de horário ajuda a priorizar hipóteses como interferência, congestionamento, rotina de equipamento ou instabilidade externa.",
       "Verifique se a rede piorou depois de alguma mudança: móvel novo, repetidor, troca de plano, mudança do roteador de lugar.",
@@ -164,8 +164,9 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     relacionados: [
+      { to: "/servicos/suporte-home-office", titulo: "Suporte ao posto de home office", desc: "Se a falha está apenas no equipamento usado para trabalhar, avalie acesso, aplicativos e periféricos antes de mudar a rede do imóvel." },
       { to: "/servicos/redes-e-wifi", titulo: "Redes e Wi-Fi", desc: "Escopo do serviço de rede, cobertura e configuração." },
-      { to: "/problemas/impressora-nao-imprime", titulo: "Impressora não imprime em rede", desc: "Quando a fila some ou a impressora fica offline, a causa costuma ser a mesma instabilidade de rede." },
+      { to: "/problemas/impressora-nao-imprime", titulo: "Impressora não imprime em rede", desc: "Se a impressora some junto com outros dispositivos, investigue a rede; fila, porta, driver e o próprio equipamento também podem causar falhas." },
       { to: "/empresas", titulo: "Atendimento para empresas", desc: "Rede instável parando o escritório: prioridade e escopo próprios." },
       { to: "/glossario/dns", titulo: "O que é DNS (glossário)", desc: "Conecta mas nenhum site abre? Entenda o sistema que traduz nomes em endereços antes de culpar o sinal." },
       { to: "/atendimento", titulo: "Solicitar atendimento", desc: "Funil em 4 etapas com estimativa de deslocamento." },
@@ -494,6 +495,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     relacionados: [
+      { to: "/servicos/pc-gamer", titulo: "Manutenção de PC gamer sob carga", desc: "Quando o desligamento ocorre no jogo, avaliar fonte, refrigeração e estabilidade na configuração real é mais útil que trocar a GPU por suposição." },
       { to: "/servicos/computador-nao-liga", titulo: "Computador não liga", desc: "Quando o desligamento evolui para máquina que não dá sinal nenhum." },
       { to: "/problemas/computador-esquentando", titulo: "Computador esquentando", desc: "Quando o desligamento aparece sob carga, compare o sintoma com a trilha de temperatura." },
       { to: "/glossario/thermal-throttling", titulo: "Thermal throttling", desc: "Entenda a redução automática de desempenho por temperatura e por que ela é diferente de um corte de energia." },
@@ -936,6 +938,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     relacionados: [
+      { to: "/servicos/montagem-de-pc", titulo: "Montagem e conferência de compatibilidade", desc: "Se o sintoma começou na primeira partida de uma montagem nova, a lista de peças, cabos e firmware orienta a validação do conjunto." },
       { to: "/servicos/manutencao-de-computador", titulo: "Manutenção de computadores", desc: "Diagnóstico, limpeza técnica e troca de componentes com teste sob carga." },
       { to: "/servicos/conserto-monitor", titulo: "Conserto de monitor", desc: "Quando o teste mostra que o problema está na tela, não no gabinete." },
       { to: "/problemas/cheiro-de-queimado", titulo: "Cheiro de queimado no computador", desc: "Sinal de risco elétrico: interrompa o uso antes de continuar testando vídeo." },
@@ -1353,6 +1356,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     relacionados: [
+      { to: "/servicos/manutencao-preventiva-empresas", titulo: "Manutenção preventiva para empresas", desc: "Quando várias estações precisam de revisão planejada, inventário, janelas e relatório reduzem intervenções por palpite." },
       { to: "/servicos/manutencao-de-computador", titulo: "Manutenção de computadores", desc: "Limpeza técnica, troca de pasta térmica e medição antes e depois." },
       { to: "/problemas/computador-desliga-sozinho", titulo: "Computador desliga sozinho", desc: "Quando o calor evolui para desligamento por proteção." },
       { to: "/problemas/computador-lento", titulo: "Computador lento", desc: "Lentidão que não melhora depois da limpeza tem outra origem." },
@@ -1368,7 +1372,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
     metaDescription:
       "Minha impressora não imprime: documento parado na fila, offline ou página em branco? Veja o que separa rede, driver e cabeça de impressão antes de chamar técnico.",
     resumo:
-      "Impressora que não imprime raramente está quebrada. Na maior parte dos atendimentos o equipamento imprime perfeitamente quando testado sozinho: o que falha é o caminho entre o computador e ele — fila travada, endereço de rede que mudou, driver duplicado ou porta apontando para o lugar errado.",
+      "Impressora que não imprime pode ter falha no mecanismo, nos consumíveis, na fila, no driver, na porta ou na comunicação. Um autoteste pelo painel, quando disponível, ajuda a separar essas hipóteses, mas não comprova todo o funcionamento nem descarta falhas intermitentes.",
     waMessage:
       "Olá! Vim da página sobre impressora que não imprime. Quero ajuda para colocar minha impressora para funcionar.",
     ponteEditorial: {
@@ -1380,19 +1384,19 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
     sintomas: [
       {
         titulo: "O documento entra na fila e não sai",
-        desc: "A fila aceita o trabalho e ele fica parado com status de erro ou impressão pendente. Isso indica travamento do serviço de spool ou trabalho corrompido preso na frente dos demais — não defeito mecânico.",
+        desc: "A fila aceita o trabalho e ele fica parado com status de erro ou impressão pendente. Isso sugere investigar o serviço de spool, o trabalho preso, a porta e a comunicação; o estado da fila não exclui defeito no equipamento.",
       },
       {
         titulo: "Aparece como offline mesmo ligada",
-        desc: "Clássico de impressora de rede com IP obtido automaticamente: o roteador entrega outro endereço depois de uma queda de energia e o computador continua procurando no endereço antigo.",
+        desc: "Pode ocorrer por mudança de endereço, porta incorreta, fila em modo offline, perda de conexão, suspensão ou falha de comunicação. Compare o endereço e a conectividade antes de alterar a configuração.",
       },
       {
         titulo: "Sai página em branco ou borrada",
-        desc: "Aqui o caminho está certo e o problema é físico: bico entupido em jato de tinta, toner mal assentado, cilindro no fim ou cartucho reconhecido mas vazio.",
+        desc: "Verifique o consumível, o mecanismo e as configurações de impressão; uma página interna em branco ou borrada reforça hipóteses físicas, sem identificar automaticamente a peça.",
       },
       {
         titulo: "Imprime de um computador e do outro não",
-        desc: "Quando um aparelho imprime, o equipamento está saudável. A investigação se concentra no computador que falha: driver, permissão de compartilhamento, firewall ou rede diferente (cabo × Wi-Fi × rede de visitantes).",
+        desc: "Quando um aparelho imprime, aquela combinação funcionou naquele momento. Investigue driver, fila, porta, permissões, firewall e rede da estação afetada, sem descartar falha intermitente da impressora.",
       },
       {
         titulo: "Parou depois de atualização do Windows",
@@ -1402,19 +1406,19 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
     causas: [
       {
         titulo: "Fila e serviço de impressão travados",
-        desc: "Um trabalho corrompido segura todos os seguintes. Limpar a fila e reiniciar o serviço devolve o funcionamento sem tocar no equipamento.",
+        desc: "Um trabalho corrompido segura todos os seguintes. Limpar a fila e reiniciar o serviço pode restabelecer a impressão se a causa estiver ali; confirme enviando uma tarefa de teste.",
       },
       {
         titulo: "Endereço de rede instável",
-        desc: "Impressora sem reserva de IP muda de endereço quando o roteador reinicia. A correção definitiva é fixar o endereço no roteador ou na própria impressora, não reinstalar o driver toda semana.",
+        desc: "Uma impressora com endereço dinâmico pode mudar de IP. Reserva DHCP ou endereço configurado de forma compatível pode ajudar se a mudança for a causa confirmada; antes, verifique fila, porta, conexão e possíveis conflitos de endereço.",
       },
       {
         titulo: "Driver errado, duplicado ou genérico",
-        desc: "Vários ícones da mesma impressora, driver genérico instalado por cima do oficial e porta apontando para dispositivo que não existe mais respondem por boa parte dos casos em escritório.",
+        desc: "Filas duplicadas, driver incompatível ou porta apontando para outro dispositivo são hipóteses a conferir na estação afetada.",
       },
       {
         titulo: "Rede segmentada",
-        desc: "Computador no Wi-Fi de visitantes e impressora no cabeado não se enxergam. Em empresa com faixas separadas, isso é regra de rede — e se resolve com configuração, não com troca de equipamento.",
+        desc: "Redes de visitantes ou segmentos separados podem impedir a comunicação. Confirme a política da rede e solicite autorização do responsável antes de alterar permissões ou segmentação.",
       },
       {
         titulo: "Consumível e mecânica",
@@ -1422,10 +1426,10 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
     ],
     antesDeChamar: [
-      "Imprima a página de teste pelo painel da própria impressora. Se ela sair, o equipamento está bom e o problema é o caminho até o computador.",
+      "Imprima a página de teste pelo painel da própria impressora, se o modelo permitir. Se ela sair, o mecanismo funcionou naquele teste; ainda podem existir falhas intermitentes, de conexão, driver, fila ou porta. Compare com uma impressão da estação afetada.",
       "Cancele todos os documentos da fila e envie um único arquivo simples, de uma página, para ver se ele sai.",
       "Confira no painel qual rede a impressora está usando e se é a mesma do computador — inclusive quando há duas redes Wi-Fi na casa.",
-      "Desligue a impressora da tomada por um minuto e religue: isso reinicia o firmware interno e resolve travamentos de comunicação.",
+      "Após encerrar trabalhos e desligar conforme o manual, reiniciar a impressora pode eliminar travamentos temporários de comunicação; se o sintoma voltar, investigue a causa.",
       "Veja se o problema começou junto com alguma mudança: troca de roteador, atualização, computador novo ou cartucho recém-substituído.",
     ],
     naoFaca: [
@@ -1437,7 +1441,7 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
     modalidades: [
       {
         titulo: "Suporte remoto",
-        desc: "Limpeza de fila, reinstalação correta do driver, correção de porta, compartilhamento e ajuste de firewall são resolvidos com acesso remoto na maioria dos casos domésticos e de escritório pequeno.",
+        desc: "A avaliação de fila, driver, porta e compartilhamento pode começar remotamente quando houver conexão utilizável, acesso autorizado e ausência de sinal de risco físico.",
       },
       {
         titulo: "Atendimento no endereço",
@@ -1445,29 +1449,29 @@ export const CLUSTER_PROBLEMAS: ClusterProblema[] = [
       },
       {
         titulo: "Avaliação em bancada",
-        desc: "Quando o teste interno da própria impressora falha — página em branco, ruído de engrenagem, papel amassando sempre no mesmo ponto — a avaliação é feita com o equipamento aberto, com custo informado antes.",
+        desc: "Falha no teste interno, ruído de engrenagem ou atolamento recorrente pode exigir bancada. O diagnóstico antecede a abertura e o orçamento de reparo; compare peça, consumível e condição do equipamento com o custo de substituição.",
       },
     ],
     faq: [
       {
         q: "A impressora aparece offline mesmo ligada. O que é?",
-        a: "Na quase totalidade dos casos é endereço de rede: o computador procura a impressora onde ela não está mais. Reservar um endereço fixo para o equipamento no roteador encerra o problema de forma permanente.",
+        a: "Offline é um estado de comunicação, não um diagnóstico. Confira a rede, a fila, a porta, o driver e o endereço da impressora. Uma reserva de IP pode ajudar quando a mudança de endereço for a causa confirmada; não resolve falhas de mecanismo, driver ou conexão. Valide com uma impressão da estação afetada.",
       },
       {
         q: "Vale a pena consertar impressora antiga?",
-        a: "Depende do custo da peça e do consumível. Em modelos de entrada, uma cabeça de impressão nova costuma custar perto de um equipamento novo — e informamos isso antes, em vez de empurrar reparo que não compensa.",
+        a: "Depende do diagnóstico, da disponibilidade e compatibilidade da peça, do custo de consumíveis, da condição do equipamento e do custo de substituição. Compare essas alternativas antes de autorizar o reparo.",
       },
       {
         q: "Reinstalar o driver resolve?",
-        a: "Resolve quando a causa é driver corrompido ou duplicado. Não resolve endereço de rede instável nem bico entupido: nesses casos o sintoma volta em poucos dias.",
+        a: "Pode resolver quando a causa é driver incompatível, corrompido ou duplicado. Não corrige automaticamente porta, endereço de rede, consumível ou defeito físico. Confirme com uma tarefa real após a intervenção.",
       },
       {
         q: "Dá para imprimir do celular também?",
-        a: "Sim, desde que celular e impressora estejam na mesma rede e o equipamento suporte impressão sem fio. Configuramos isso junto com as estações, sem custo adicional de deslocamento quando já estamos no local.",
+        a: "Depende do modelo, do suporte à impressão móvel e da rede utilizada. Configuração adicional pode ser incluída no escopo autorizado; confirme compatibilidade e orçamento antes de ampliar o serviço.",
       },
       {
         q: "Vocês atendem impressora de escritório com várias estações?",
-        a: "Atendemos. Nesses casos a correção envolve rede: endereço fixo, compartilhamento, permissões e, quando faz sentido, um servidor de impressão simples para não depender de um computador ligado.",
+        a: "A avaliação pode envolver rede, fila, porta, compartilhamento e permissões. Informe modelo, estações afetadas e impacto na operação; confirme modalidade e orçamento. A conclusão deve incluir teste nas estações afetadas, registro de pendências e aceite do responsável.",
       },
     ],
     relacionados: [

@@ -309,6 +309,7 @@ const desktopGrupos: MegaGrupo[] = [
           { label: "Atendimento remoto", href: "/atendimento-remoto" },
           { label: "Atendimento a domicílio", href: "/atendimento-domicilio" },
           { label: "Oferta Curitiba e RMC", href: "/oferta-suporte-curitiba" },
+          { label: "Oferta em todo o Brasil", href: "/oferta-suporte-brasil" },
           { label: "Diagnóstico técnico", href: "/diagnostico-tecnico" },
         ],
       },

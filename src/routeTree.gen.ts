@@ -57,6 +57,7 @@ import { Route as Lp6RouteImport } from './routes/lp6'
 import { Route as Lp7RouteImport } from './routes/lp7'
 import { Route as MarcasRouteImport } from './routes/marcas'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as OfertaSuporteBrasilRouteImport } from './routes/oferta-suporte-brasil'
 import { Route as OfertaSuporteCuritibaRouteImport } from './routes/oferta-suporte-curitiba'
 import { Route as OrdemDeServicoRouteImport } from './routes/ordem-de-servico'
 import { Route as ParceiroRouteImport } from './routes/parceiro'
@@ -745,6 +746,11 @@ const MarcasRoute = MarcasRouteImport.update({
 const ObrigadoRoute = ObrigadoRouteImport.update({
   id: '/obrigado',
   path: '/obrigado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaSuporteBrasilRoute = OfertaSuporteBrasilRouteImport.update({
+  id: '/oferta-suporte-brasil',
+  path: '/oferta-suporte-brasil',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OfertaSuporteCuritibaRoute = OfertaSuporteCuritibaRouteImport.update({
@@ -3184,6 +3190,7 @@ export interface FileRoutesByFullPath {
   '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-brasil': typeof OfertaSuporteBrasilRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
@@ -3679,6 +3686,7 @@ export interface FileRoutesByTo {
   '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-brasil': typeof OfertaSuporteBrasilRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
@@ -4175,6 +4183,7 @@ export interface FileRoutesById {
   '/lp7': typeof Lp7Route
   '/marcas': typeof MarcasRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-suporte-brasil': typeof OfertaSuporteBrasilRoute
   '/oferta-suporte-curitiba': typeof OfertaSuporteCuritibaRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/parceiro': typeof ParceiroRoute
@@ -4672,6 +4681,7 @@ export interface FileRouteTypes {
     | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-brasil'
     | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
@@ -5167,6 +5177,7 @@ export interface FileRouteTypes {
     | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-brasil'
     | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
@@ -5662,6 +5673,7 @@ export interface FileRouteTypes {
     | '/lp7'
     | '/marcas'
     | '/obrigado'
+    | '/oferta-suporte-brasil'
     | '/oferta-suporte-curitiba'
     | '/ordem-de-servico'
     | '/parceiro'
@@ -6158,6 +6170,7 @@ export interface RootRouteChildren {
   Lp7Route: typeof Lp7Route
   MarcasRoute: typeof MarcasRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  OfertaSuporteBrasilRoute: typeof OfertaSuporteBrasilRoute
   OfertaSuporteCuritibaRoute: typeof OfertaSuporteCuritibaRoute
   OrdemDeServicoRoute: typeof OrdemDeServicoRoute
   ParceiroRoute: typeof ParceiroRoute
@@ -6941,6 +6954,13 @@ declare module '@tanstack/react-router' {
       path: '/obrigado'
       fullPath: '/obrigado'
       preLoaderRoute: typeof ObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-suporte-brasil': {
+      id: '/oferta-suporte-brasil'
+      path: '/oferta-suporte-brasil'
+      fullPath: '/oferta-suporte-brasil'
+      preLoaderRoute: typeof OfertaSuporteBrasilRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oferta-suporte-curitiba': {
@@ -10111,6 +10131,7 @@ const rootRouteChildren: RootRouteChildren = {
   Lp7Route: Lp7Route,
   MarcasRoute: MarcasRoute,
   ObrigadoRoute: ObrigadoRoute,
+  OfertaSuporteBrasilRoute: OfertaSuporteBrasilRoute,
   OfertaSuporteCuritibaRoute: OfertaSuporteCuritibaRoute,
   OrdemDeServicoRoute: OrdemDeServicoRoute,
   ParceiroRoute: ParceiroRoute,

@@ -25,6 +25,7 @@ import {
   type EmpresarialHeroCopy,
 } from "@/lib/visualEmpresarial3s";
 import { siteConfig } from "@/lib/siteConfig";
+import { commercialConfig } from "@/lib/config/commercial";
 import { createPortalEntry, portalCta, type PortalEntryContext } from "@/components/commercial/portalEntryContext";
 import { RealImageSection, type ImageKey } from "@/components/RealImageSection";
 import { imagensParaServico } from "@/lib/servicoImagens";
@@ -164,6 +165,10 @@ const SessionMobileServicoCta = ({ entry, trackingKey, etapas, ctaLabel, onTrack
 
 export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => {
   const isEmpresarial = data.variante === "empresarial";
+  const isMontagem = data.path === "montagem-de-pc";
+  const offerPrice = isMontagem
+    ? commercialConfig.assembly.conventional.priceValue
+    : commercialConfig.diagnosis.priceValue;
   const heroEntry = createPortalEntry({
     surface: "service",
     route: `/servicos/${data.path}`,
@@ -257,7 +262,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
         serviceName={data.serviceName}
         description={data.serviceDescription}
         path={`/servicos/${data.path}`}
-        priceFrom={99.99}
+        priceFrom={offerPrice}
         faqs={data.faqs}
         dateModified={data.dateModified}
       />
@@ -329,7 +334,9 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
             <p className="mt-5 text-sm text-white/70">
               {isEmpresarial
                 ? heroB2B.condicoes
-                : `Curitiba e região • A partir de ${siteConfig.minPriceLabel}${
+                : isMontagem
+                  ? `Curitiba e região • Montagem convencional a partir de R$ ${offerPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (mão de obra) • Escopo sujeito à avaliação`
+                  : `Curitiba e região • A partir de ${siteConfig.minPriceLabel}${
                     data.precoNota ? ` (${data.precoNota})` : ""
                   } • Diagnóstico honesto, sem promessa falsa`}
             </p>
@@ -485,8 +492,10 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
               O que pode influenciar o valor
             </h2>
             <p className="mb-8 max-w-2xl text-muted-foreground">
-              Não trabalhamos com preço fechado universal. O diagnóstico começa a partir de{" "}
-              {siteConfig.minPriceLabel} e o valor final depende de fatores reais avaliados caso a caso:
+              {isMontagem
+                ? "Os valores de referência de montagem são de mão de obra; componentes, licenças e demais adicionais dependem da configuração e do orçamento aprovado. O valor final considera:"
+                : <>Não trabalhamos com preço fechado universal. O diagnóstico começa a partir de{" "}
+                  {siteConfig.minPriceLabel} e o valor final depende de fatores reais avaliados caso a caso:</>}
             </p>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {data.fatoresValor.map((item) => (

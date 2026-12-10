@@ -1,26 +1,26 @@
 {
-  "geradoEm": "2026-12-04",
-  "total": 283,
+  "geradoEm": "2026-12-08",
+  "total": 246,
   "porClasse": {
-    "COMPROVADA": 113,
+    "COMPROVADA": 105,
     "INSTITUCIONAL": 29,
-    "CONDICIONAL": 141,
+    "CONDICIONAL": 112,
     "REMOVIDA": 0,
     "PENDENTE": 0
   },
-  "urlsCuradas": 409,
+  "urlsCuradas": 472,
   "familias": [
     {
       "id": "garantia",
       "titulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "total": 113
+      "total": 105
     },
     {
       "id": "prazo-prometido",
       "titulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "total": 87
+      "total": 67
     },
     {
       "id": "identificacao-tecnico",
@@ -32,13 +32,13 @@
       "id": "todos-os-portes",
       "titulo": "Cobertura empresarial irrestrita",
       "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "total": 26
+      "total": 18
     },
     {
       "id": "experiencia-tempo",
       "titulo": "Tempo de experiência / atuação",
       "risco": "Anos de mercado divergentes entre páginas e sem fonte única.",
-      "total": 11
+      "total": 10
     },
     {
       "id": "depoimento",
@@ -91,109 +91,13 @@
       }
     },
     {
-      "path": "/conserto-celular-curitiba",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 3,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/conserto-celular/:local",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 3,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/conserto-som-curitiba",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 3,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/conserto-som/:local",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 3,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/conserto-tv-curitiba",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 3,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/conserto-tv/:local",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 3,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/conserto-videogame-curitiba",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 3,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/conserto-videogame/:local",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 3,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
       "path": "/servicos/conserto-pc-notebook/araucaria",
       "curada": false,
-      "total": 4,
+      "total": 3,
       "porClasse": {
         "COMPROVADA": 1,
         "INSTITUCIONAL": 0,
-        "CONDICIONAL": 3,
+        "CONDICIONAL": 2,
         "REMOVIDA": 0,
         "PENDENTE": 0
       }
@@ -201,29 +105,17 @@
     {
       "path": "/servicos/conserto-pc-notebook/campo-largo",
       "curada": false,
-      "total": 4,
+      "total": 3,
       "porClasse": {
         "COMPROVADA": 1,
         "INSTITUCIONAL": 0,
-        "CONDICIONAL": 3,
+        "CONDICIONAL": 2,
         "REMOVIDA": 0,
         "PENDENTE": 0
       }
     },
     {
       "path": "/servicos/conserto-pc-notebook/pinhais",
-      "curada": false,
-      "total": 4,
-      "porClasse": {
-        "COMPROVADA": 1,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 3,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/servicos/conserto-pc-notebook/sao-jose-dos-pinhais",
       "curada": false,
       "total": 3,
       "porClasse": {
@@ -259,7 +151,31 @@
       }
     },
     {
-      "path": "/assistencia-eletrodomesticos-inteligentes-curitiba",
+      "path": "/ads/tecnico-informatica-curitiba",
+      "curada": false,
+      "total": 2,
+      "porClasse": {
+        "COMPROVADA": 2,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/arrumar-pc",
+      "curada": false,
+      "total": 2,
+      "porClasse": {
+        "COMPROVADA": 2,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/arrumar-pc/online",
       "curada": false,
       "total": 2,
       "porClasse": {
@@ -296,18 +212,6 @@
     },
     {
       "path": "/servicos/conserto-pc-notebook/portao",
-      "curada": false,
-      "total": 2,
-      "porClasse": {
-        "COMPROVADA": 1,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/servicos/redes-wifi/cic",
       "curada": false,
       "total": 2,
       "porClasse": {
@@ -403,20 +307,8 @@
       }
     },
     {
-      "path": "/ads/tecnico-informatica-curitiba",
+      "path": "/assistencia-eletrodomesticos-inteligentes-curitiba",
       "curada": false,
-      "total": 1,
-      "porClasse": {
-        "COMPROVADA": 1,
-        "INSTITUCIONAL": 0,
-        "CONDICIONAL": 0,
-        "REMOVIDA": 0,
-        "PENDENTE": 0
-      }
-    },
-    {
-      "path": "/areas-atendidas",
-      "curada": true,
       "total": 1,
       "porClasse": {
         "COMPROVADA": 1,
@@ -823,13 +715,13 @@
       }
     },
     {
-      "path": "/servicos/conserto-pc-notebook/batel",
+      "path": "/servicos/conserto-pc-notebook/sao-jose-dos-pinhais",
       "curada": false,
       "total": 1,
       "porClasse": {
-        "COMPROVADA": 0,
+        "COMPROVADA": 1,
         "INSTITUCIONAL": 0,
-        "CONDICIONAL": 1,
+        "CONDICIONAL": 0,
         "REMOVIDA": 0,
         "PENDENTE": 0
       }
@@ -955,6 +847,18 @@
       }
     },
     {
+      "path": "/servicos/redes-wifi/cic",
+      "curada": false,
+      "total": 1,
+      "porClasse": {
+        "COMPROVADA": 1,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/servicos/remocao-virus/araucaria",
       "curada": false,
       "total": 1,
@@ -1052,6 +956,18 @@
     },
     {
       "path": "/anuncie",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/areas-atendidas",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2251,6 +2167,18 @@
       }
     },
     {
+      "path": "/blog/automatizar-tarefas-com-ia-n8n-make",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/backup-como-proteger-seus-arquivos",
       "curada": true,
       "total": 0,
@@ -2419,7 +2347,31 @@
       }
     },
     {
+      "path": "/blog/como-configurar-backup-automatizado",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-configurar-bios-uefi-corretamente",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-configurar-cron-jobs-linux",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2444,6 +2396,30 @@
     },
     {
       "path": "/blog/como-configurar-firewall-ufw-linux",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-configurar-rede-linux-netplan",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-configurar-rede-wifi-empresarial",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2491,7 +2467,31 @@
       }
     },
     {
+      "path": "/blog/como-configurar-servidor-web-apache-nginx-linux",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-configurar-ssh-seguro-linux",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-configurar-vlan-rede-corporativa",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2515,7 +2515,67 @@
       }
     },
     {
+      "path": "/blog/como-criar-conta-usuario-windows-criancas",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-criar-prompts-eficazes-chatgpt",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-criar-script-bash-iniciantes",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-crimpar-cabo-de-rede-rj45",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-deixar-celular-android-mais-rapido",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-deixar-computador-mais-rapido",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2539,7 +2599,31 @@
       }
     },
     {
+      "path": "/blog/como-detectar-invasao-rede",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-diagnosticar-placa-mae-defeituosa",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-economizar-bateria-celular",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2575,6 +2659,30 @@
       }
     },
     {
+      "path": "/blog/como-fazer-backup-celular-android",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-fazer-backup-completo-windows-11",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-fazer-backup-fotos-windows-iniciantes",
       "curada": true,
       "total": 0,
@@ -2588,6 +2696,54 @@
     },
     {
       "path": "/blog/como-fazer-backup-na-nuvem",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-fazer-manutencao-impressora",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-fazer-manutencao-nobreak",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-fazer-overclock-cpu-com-seguranca",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-fazer-pentest-basico-rede",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2647,7 +2803,67 @@
       }
     },
     {
+      "path": "/blog/como-imprimir-pdf-windows",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-instalar-aplicativos-celular-com-seguranca",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-instalar-impressora-windows-passo-a-passo",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-instalar-lamp-stack-ubuntu",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-instalar-linux-dual-boot-windows",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-instalar-postgresql-linux",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2695,6 +2911,18 @@
       }
     },
     {
+      "path": "/blog/como-instalar-windows-11-pc-antigo",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-limpar-notebook-por-dentro",
       "curada": true,
       "total": 0,
@@ -2731,7 +2959,67 @@
       }
     },
     {
+      "path": "/blog/como-monitorar-servidor-linux",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-monitorar-temperatura-do-computador",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-montar-pc-do-zero-guia-completo",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-montar-pc-gamer-2026",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-montar-rack-de-rede",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-mudar-nome-rede-wifi",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2791,6 +3079,18 @@
       }
     },
     {
+      "path": "/blog/como-recuperar-conta-google-bloqueada",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-recuperar-conta-hackeada",
       "curada": true,
       "total": 0,
@@ -2804,6 +3104,18 @@
     },
     {
       "path": "/blog/como-recuperar-dados-hd-com-defeito",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-recuperar-dados-hd-defeituoso",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2840,6 +3152,18 @@
     },
     {
       "path": "/blog/como-resolver-tela-azul-windows",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-rodar-ia-localmente-no-pc",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -2899,6 +3223,42 @@
       }
     },
     {
+      "path": "/blog/como-transferir-dados-celular-novo",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-treinar-ia-customizada-fine-tuning",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-trocar-papel-de-parede-tela-bloqueio-windows",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-trocar-pasta-termica-notebook",
       "curada": true,
       "total": 0,
@@ -2935,7 +3295,55 @@
       }
     },
     {
+      "path": "/blog/como-usar-docker-linux-guia-completo",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-usar-google-fotos-iniciantes",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-usar-rede-wifi-para-visitas",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/como-usar-rsync-backup-linux",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/como-usar-systemd-linux",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -3007,7 +3415,55 @@
       }
     },
     {
+      "path": "/blog/configurar-email-outlook-office-365",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/curto-circuito-placa-mae-como-identificar",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/diagnostico-tecnico-por-que-e-pago",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/dicas-manter-notebook-funcionando-bem",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/diferenca-llm-machine-learning-deep-learning",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -3032,6 +3488,18 @@
     },
     {
       "path": "/blog/dispositivo-usb-nao-reconhecido-o-que-fazer",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/distribuicoes-linux-qual-melhor-para-voce",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -3115,6 +3583,18 @@
       }
     },
     {
+      "path": "/blog/ia-para-pequenas-empresas-como-comecar",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/impressora-offline-como-resolver",
       "curada": true,
       "total": 0,
@@ -3175,7 +3655,79 @@
       }
     },
     {
+      "path": "/blog/linux-para-pc-antigo-leve-rapido",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/linux-vs-windows-diferencas-qual-escolher",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/manutencao-preventiva-computador-guia",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/manutencao-preventiva-de-computador-guia-completo",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/melhores-antivirus-2026-comparativo",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/melhores-ferramentas-ia-gratuitas-2026",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/melhores-ias-para-programacao-2026",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -3247,6 +3799,30 @@
       }
     },
     {
+      "path": "/blog/office-365-guia-completo-empresas",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/office-365-vs-office-tradicional",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/ordem-de-boot-na-bios-como-configurar",
       "curada": true,
       "total": 0,
@@ -3307,6 +3883,30 @@
       }
     },
     {
+      "path": "/blog/phishing-como-identificar-golpes",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/quando-trocar-computador-ou-reparar",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/quando-trocar-hd-por-ssd",
       "curada": true,
       "total": 0,
@@ -3355,7 +3955,31 @@
       }
     },
     {
+      "path": "/blog/seguranca-digital-empresas-guia-2024",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/servico-de-audio-do-windows-nao-esta-em-execucao",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/sinais-computador-com-virus",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -3487,7 +4111,43 @@
       }
     },
     {
+      "path": "/blog/wifi-lento-como-melhorar",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/windows-11-atualizacao-kb5074105-novidades",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/blog/windows-11-lento-como-resolver",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/blog/windows-11-vale-a-pena-atualizar",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -4280,6 +4940,18 @@
     },
     {
       "path": "/lp7",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/oferta-suporte-brasil",
       "curada": true,
       "total": 0,
       "porClasse": {
@@ -5897,7 +6569,7 @@
       "familiaTitulo": "Identificação do técnico",
       "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
       "arquivo": "src/components/GeoSpecificFAQs.tsx",
-      "linha": 44,
+      "linha": 46,
       "trecho": "answer: \"Sim! Atendemos tanto residências quanto escritórios no Batel. Para prédios, basta liberar a entrada na portaria. Técnico identificado e com todos os equipamentos.\"",
       "classificacao": "INSTITUCIONAL",
       "criterio": "Compromisso operacional do negócio, não métrica",
@@ -5962,7 +6634,7 @@
       "familiaTitulo": "Identificação do técnico",
       "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
       "arquivo": "src/components/ReviewsGrid.tsx",
-      "linha": 59,
+      "linha": 58,
       "trecho": "desc: \"Técnico identificado e diagnóstico transparente antes de qualquer serviço.\",",
       "classificacao": "INSTITUCIONAL",
       "criterio": "Compromisso operacional do negócio, não métrica",
@@ -6114,76 +6786,11 @@
       "urls": []
     },
     {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1558,
-      "trecho": "<p className=\"text-muted-foreground mb-0\">O Técnico de Informática instala câmeras Intelbras em <strong>Itapoá, Guaratuba e todo o litoral do PR</strong>. Kit completo com 4 câmera",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1596,
-      "trecho": "<p>No Brasil, a <strong>Intelbras</strong> é líder absoluta em CFTV. Oferece equipamentos de qualidade, suporte nacional, garantia real e app de acesso remoto estável. Evite marcas",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1609,
-      "trecho": "<p className=\"text-muted-foreground mb-0\">Kit completo com 4 câmeras HD, DVR 4 canais, HD de gravação, cabos, conectores e <strong>instalação profissional inclusa</strong> por R$ 1",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1684,
-      "trecho": "<p className=\"text-muted-foreground mb-0\">Kit 4 câmeras Intelbras com instalação especializada por <strong>R$ 1.350</strong>. Atendimento no litoral do Paraná conforme disponibilid",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "experiencia-tempo",
-      "familiaTitulo": "Tempo de experiência / atuação",
-      "risco": "Anos de mercado divergentes entre páginas e sem fonte única.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 1805,
-      "trecho": "um problema detectado desde 2025. A empresa afirma estar trabalhando em uma correção, mas ainda não divulgou prazo.",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Data de início da atuação técnica vem da configuração única do site, não de certificação externa",
-      "evidencia": "src/lib/siteConfig.ts (foundingDate 1998)",
-      "acao": "Só usar a data da fonte única. 'Mais de 20 anos de experiência' foi removido do copy de home por ser reivindicação solta.",
-      "urls": []
-    },
-    {
       "familia": "prazo-prometido",
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 5966,
+      "linha": 5104,
       "trecho": "<p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico ",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -6196,189 +6803,7 @@
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6174,
-      "trecho": "<p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico ",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6289,
-      "trecho": "<p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico ",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6404,
-      "trecho": "<p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Almirante Tamandaré, Araucária, Campo Largo, Campo Magro, Piraquara, Quatro Barras e Fazenda Rio Grande. Diagnóstico ",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6523,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6643,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6763,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 6883,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 7003,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 7123,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 7243,
-      "trecho": "<p>A <strong>{BRAND_NAME}</strong> oferece suporte profissional para servidores e desktops Linux em Curitiba e região. Configuração de servidores web, e-mail, samba, firewall, moni",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8344,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8470,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8694,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8820,
-      "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/data/blogPostsContent.tsx",
-      "linha": 8946,
+      "linha": 6105,
       "trecho": "<li><strong>Plano de resposta a incidentes</strong> que inclua notificação à ANPD em até 48h</li>",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -6391,7 +6816,7 @@
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/data/blogSupplementalPosts.tsx",
-      "linha": 1096,
+      "linha": 1106,
       "trecho": "Atualizar BIOS, trocar RAM, reinstalar driver e formatar no mesmo dia elimina a capacidade de saber o que resolveu",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -6404,7 +6829,7 @@
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/data/blogSupplementalPosts.tsx",
-      "linha": 7996,
+      "linha": 8007,
       "trecho": "<li><strong>Mantenha o disco antigo intacto por um período de validação.</strong> Não formate a única cópia anterior no mesmo dia em que concluiu a migração.</li>",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -6586,7 +7011,7 @@
       "familiaTitulo": "Depoimento, avaliação ou estrela",
       "risco": "Prova social só pode existir se for verificável e atribuível.",
       "arquivo": "src/hooks/useAggregateRating.ts",
-      "linha": 7,
+      "linha": 6,
       "trecho": "reviewCount: number;",
       "classificacao": "CONDICIONAL",
       "criterio": "Schema de avaliação só é emitido quando existem avaliações reais acima do mínimo",
@@ -6599,7 +7024,7 @@
       "familiaTitulo": "Depoimento, avaliação ou estrela",
       "risco": "Prova social só pode existir se for verificável e atribuível.",
       "arquivo": "src/hooks/useAggregateRating.ts",
-      "linha": 42,
+      "linha": 44,
       "trecho": "if (!cancelled) setData({ enabled: false, reviewCount: 0 });",
       "classificacao": "CONDICIONAL",
       "criterio": "Schema de avaliação só é emitido quando existem avaliações reais acima do mínimo",
@@ -6614,45 +7039,6 @@
       "arquivo": "src/lib/atlasPonteServicos.ts",
       "linha": 49,
       "trecho": "\"Backup que nunca foi restaurado é promessa, não cópia. A trilha empresarial do Atlas explica inventário, prioridade por impacto na operação e o teste de restauração que transforma",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "todos-os-portes",
-      "familiaTitulo": "Cobertura empresarial irrestrita",
-      "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
-      "arquivo": "src/lib/cidadesData.ts",
-      "linha": 116,
-      "trecho": "\"Curitiba concentra muita gente que depende do computador todos os dias: home office, faculdade, profissionais liberais e empresas de todos os portes. Quando o notebook trava, o PC",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
-      "evidencia": "Política de recusa documentada (ex.: painel de monitor/TV) em src/lib/politicaComercial.ts",
-      "acao": "Manter a ressalva de peça/viabilidade no mesmo bloco. 'Empresas de todos os portes' foi retirado.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/cidadesData.ts",
-      "linha": 179,
-      "trecho": "\"Para empresas de São José dos Pinhais, chamados repetidos no mesmo equipamento são tratados como um caso só: se o sintoma retorna dentro da garantia de 90 dias da mão de obra e se",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/lib/cidadesData.ts",
-      "linha": 322,
-      "trecho": "\"Entre os equipamentos, aparecem com frequência desktops de uso familiar prolongado e notebooks que passaram por reparos anteriores mal executados — parafusos faltando, pasta térmi",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
@@ -6690,8 +7076,8 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/lib/eeatProofs.ts",
-      "linha": 64,
-      "trecho": "{ label: \"Garantia do serviço\", value: \"90 dias sobre a mão de obra\", fonte: \"Política publicada\" },",
+      "linha": 66,
+      "trecho": "{ label: \"Garantia do serviço\", value: GARANTIA.servicoLabel, fonte: \"Política publicada\" },",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
@@ -6855,19 +7241,6 @@
       "urls": []
     },
     {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/lib/homeFaq.ts",
-      "linha": 67,
-      "trecho": "a: `O diagnóstico segue a modalidade aprovada: suporte remoto por R$ 99,99 somente se o problema compatível for resolvido em até 20 minutos; visita por ${VALOR_VISITA_LABEL} para $",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
@@ -6898,7 +7271,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 60,
+      "linha": 59,
       "trecho": "valorNota: \"com garantia de 90 dias sobre o reparo executado\",",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -6911,7 +7284,7 @@
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 66,
+      "linha": 65,
       "trecho": "\"Cancelamento sem ônus apenas se manifestado em até 24 horas após a coleta.\",",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -6924,7 +7297,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 81,
+      "linha": 80,
       "trecho": "valorNota: \"com garantia de 90 dias sobre a mão de obra do ponto reparado\",",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -6937,7 +7310,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 245,
+      "linha": 244,
       "trecho": "`Valor mínimo pré-aprovado: ${VALOR_COLETA_MINIMO_LABEL}, com garantia de 90 dias sobre o reparo executado.`,",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -6950,7 +7323,7 @@
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 271,
+      "linha": 270,
       "trecho": "\"Coleta e entrega ocorrem entre 2 e 90 dias úteis. Desistência sem ônus somente em até 24 horas após a coleta.\",",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -6963,7 +7336,7 @@
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/lib/os/modalidadeOs.ts",
-      "linha": 342,
+      "linha": 341,
       "trecho": ": `Ciente do mínimo pré-aprovado de ${m.id === \"impressora-3d\" ? VALOR_IMPRESSORA_3D_MINIMO_LABEL : VALOR_COLETA_MINIMO_LABEL}, do diagnóstico de ${VALOR_DIAGNOSTICO_LABEL} abatido",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -7807,15 +8180,32 @@
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/AreasAtendidas.tsx",
-      "linha": 183,
-      "trecho": "diagnóstico antes do valor e garantia de 90 dias na mão de obra.",
+      "arquivo": "src/pages/ArrumarPC.tsx",
+      "linha": 91,
+      "trecho": "desc: \"Pagamento de acordo com as condições aprovadas e garantia conforme o serviço executado.\",",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
       "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
       "urls": [
-        "/areas-atendidas"
+        "/arrumar-pc",
+        "/arrumar-pc/online"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/ArrumarPC.tsx",
+      "linha": 180,
+      "trecho": "subtitle=\"Atendimento conforme disponibilidade, com valor previamente aprovado e garantia conforme o serviço executado.\"",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/arrumar-pc",
+        "/arrumar-pc/online"
       ]
     },
     {
@@ -7823,22 +8213,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/AssistenciaEletrodomesticosInteligentesCuritiba.tsx",
-      "linha": 97,
-      "trecho": "<p className=\"text-muted-foreground mt-2\">Garantia de 90 dias · atendimento sem compromisso · Atendimento conforme a agenda</p>",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/assistencia-eletrodomesticos-inteligentes-curitiba"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/AssistenciaEletrodomesticosInteligentesCuritiba.tsx",
-      "linha": 155,
+      "linha": 156,
       "trecho": "{ i: <Shield className=\"w-7 h-7 text-accent\" />, t: \"Garantia de 90 dias\", d: \"Em serviços e peças, formalizada por escrito.\" },",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -7847,58 +8222,6 @@
       "urls": [
         "/assistencia-eletrodomesticos-inteligentes-curitiba"
       ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/AssistenciaTecnicaCuritiba.tsx",
-      "linha": 87,
-      "trecho": "answer: \"Sim. Todo serviço executado tem garantia de 90 dias cobrindo o defeito reparado e as peças substituídas, conforme nota fiscal e ordem de serviço.\",",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/AssistenciaTecnicaCuritiba.tsx",
-      "linha": 99,
-      "trecho": "answer: \"O diagnóstico fica pronto em até 24h úteis. O reparo em si depende da complexidade — reballing de GPU, troca de leitor de PS5 e similares costumam ficar prontos em 3 a 7 d",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/AssistenciaTecnicaCuritiba.tsx",
-      "linha": 194,
-      "trecho": "{ icon: Clock, title: \"Diagnóstico Rápido\", text: \"Avaliação técnica em até 24h.\" },",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/AssistenciaTecnicaCuritiba.tsx",
-      "linha": 195,
-      "trecho": "{ icon: ShieldCheck, title: \"Garantia de 90 dias\", text: \"Em todo serviço executado.\" },",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
     },
     {
       "familia": "identificacao-tecnico",
@@ -7911,6 +8234,19 @@
       "criterio": "Compromisso operacional do negócio, não métrica",
       "evidencia": "Responsabilidade técnica declarada em src/lib/gestorResponsavel.ts",
       "acao": "Manter. Não evoluir para 'técnico certificado' sem certificação documentada.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/AssistenciaTecnicaCuritiba.tsx",
+      "linha": 433,
+      "trecho": "{[\"Valor aprovado antes\", \"Garantia conforme serviço\", \"Peças orçadas à parte\", \"Curitiba e RMC sob consulta\"].map((t) => (",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
       "urls": []
     },
     {
@@ -8066,7 +8402,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/ColetaEntrega.tsx",
-      "linha": 201,
+      "linha": 204,
       "trecho": "{ icon: Package, title: \"4. Entrega com Garantia\", desc: \"Equipamento reparado, testado e devolvido no seu endereço. Garantia por escrito de todo o serviço realizado.\" },",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8081,7 +8417,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 783,
+      "linha": 782,
       "trecho": "{ icon: Shield, title: \"Garantia do Serviço\", text: \"Todo serviço inclui garantia por escrito de 90 dias em mão de obra sobre o ponto reparado\" },",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8096,7 +8432,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 843,
+      "linha": 842,
       "trecho": "\"Garantia por escrito de 90 dias em mão de obra sobre o serviço executado\",",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8111,7 +8447,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 889,
+      "linha": 888,
       "trecho": "{ icon: Shield, title: \"Garantia por Escrito em Todo Serviço\", desc: \"Todos os serviços possuem garantia de 90 dias em mão de obra sobre o ponto reparado. Se algo der errado dentro",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8126,8 +8462,8 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 901,
-      "trecho": "{ question: \"O serviço tem garantia?\", answer: \"Sim. Todos os serviços possuem garantia por escrito de 90 dias em mão de obra sobre o ponto reparado ou o serviço executado. Peças p",
+      "linha": 900,
+      "trecho": "{ question: \"O serviço tem garantia?\", answer: \"No atendimento direto, a garantia por escrito é de 90 dias em mão de obra sobre o ponto reparado ou o serviço executado. Peças possu",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
@@ -8141,7 +8477,7 @@
       "familiaTitulo": "Cobertura empresarial irrestrita",
       "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
       "arquivo": "src/pages/ComoFunciona.tsx",
-      "linha": 903,
+      "linha": 902,
       "trecho": "{ question: \"Atende empresas?\", answer: \"Sim. Temos planos específicos para empresas de todos os portes. Oferecemos suporte contínuo, manutenção preventiva, gestão de TI e atendime",
       "classificacao": "CONDICIONAL",
       "criterio": "Atendimento a qualquer marca vale para diagnóstico e serviços de software/hardware comum; depende de disponibilidade de peça e de o modelo permitir reparo",
@@ -8156,7 +8492,7 @@
       "familiaTitulo": "Depoimento, avaliação ou estrela",
       "risco": "Prova social só pode existir se for verificável e atribuível.",
       "arquivo": "src/pages/Depoimentos.tsx",
-      "linha": 100,
+      "linha": 128,
       "trecho": "ratingValue: r.rating,",
       "classificacao": "CONDICIONAL",
       "criterio": "Schema de avaliação só é emitido quando existem avaliações reais acima do mínimo",
@@ -8171,7 +8507,7 @@
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/pages/FAQ.tsx",
-      "linha": 108,
+      "linha": 121,
       "trecho": "answer: \"Na modalidade de diagnóstico com coleta, o cancelamento pode ser feito em até 24 horas corridas após a coleta, conforme as condições publicadas na página de termos, condiç",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -8231,7 +8567,7 @@
       "familiaTitulo": "Tempo de experiência / atuação",
       "risco": "Anos de mercado divergentes entre páginas e sem fonte única.",
       "arquivo": "src/pages/SejaParceiro.tsx",
-      "linha": 37,
+      "linha": 38,
       "trecho": "\"Experiência comprovada em manutenção de PCs, notebooks ou celulares\",",
       "classificacao": "CONDICIONAL",
       "criterio": "Data de início da atuação técnica vem da configuração única do site, não de certificação externa",
@@ -8246,7 +8582,7 @@
       "familiaTitulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
       "arquivo": "src/pages/SejaParceiro.tsx",
-      "linha": 235,
+      "linha": 234,
       "trecho": "Preencha o formulário e envie pelo WhatsApp. Nossa equipe retorna em até 24 horas.",
       "classificacao": "CONDICIONAL",
       "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
@@ -8261,7 +8597,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/Servicos.tsx",
-      "linha": 67,
+      "linha": 94,
       "trecho": "question: \"Existe garantia do serviço executado?\",",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8458,6 +8794,21 @@
       "arquivo": "src/pages/ads/TecnicoInformaticaCuritibaAds.tsx",
       "linha": 104,
       "trecho": "<h3 className=\"font-bold text-foreground\">Garantia por Escrito</h3>",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": [
+        "/ads/tecnico-informatica-curitiba"
+      ]
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/ads/TecnicoInformaticaCuritibaAds.tsx",
+      "linha": 105,
+      "trecho": "<p className=\"text-sm text-muted-foreground\">Garantia conforme o serviço executado</p>",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
@@ -8782,7 +9133,7 @@
       "familiaTitulo": "Depoimento, avaliação ou estrela",
       "risco": "Prova social só pode existir se for verificável e atribuível.",
       "arquivo": "src/pages/cftv/CFTVCityTemplate.tsx",
-      "linha": 131,
+      "linha": 132,
       "trecho": "{/* Escopo do serviço — sem depoimento: só publicamos avaliação verificável */}",
       "classificacao": "CONDICIONAL",
       "criterio": "Schema de avaliação só é emitido quando existem avaliações reais acima do mínimo",
@@ -8795,7 +9146,7 @@
       "familiaTitulo": "Identificação do técnico",
       "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
       "arquivo": "src/pages/cftv/CFTVCityTemplate.tsx",
-      "linha": 143,
+      "linha": 144,
       "trecho": "Instalação executada por técnico identificado, com o valor e o escopo informados antes de começar.",
       "classificacao": "INSTITUCIONAL",
       "criterio": "Compromisso operacional do negócio, não métrica",
@@ -8808,7 +9159,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/cftv/CFTVCityTemplate.tsx",
-      "linha": 144,
+      "linha": 145,
       "trecho": "Garantia conforme o serviço executado e o equipamento instalado, sempre registrada por escrito.",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8821,7 +9172,7 @@
       "familiaTitulo": "Contrato, mensalidade ou desconto recorrente",
       "risco": "Oferta comercial que o negócio não pratica de forma padronizada.",
       "arquivo": "src/pages/cftv/CFTVCityTemplate.tsx",
-      "linha": 145,
+      "linha": 146,
       "trecho": "Não trabalhamos com mensalidade nem com fidelidade.",
       "classificacao": "CONDICIONAL",
       "criterio": "Manutenção preventiva existe como serviço avaliado caso a caso, não como plano padronizado",
@@ -8893,107 +9244,6 @@
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/hubs/CategoryLocalTemplate.tsx",
-      "linha": 149,
-      "trecho": "subtitle={`${category.emoji} Coleta e entrega no seu endereço · diagnóstico incluso · garantia de 90 dias. Atendimento por WhatsApp em até 30 min.`}",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/conserto-celular-curitiba",
-        "/conserto-celular/:local",
-        "/conserto-som-curitiba",
-        "/conserto-som/:local",
-        "/conserto-tv-curitiba",
-        "/conserto-tv/:local",
-        "/conserto-videogame-curitiba",
-        "/conserto-videogame/:local"
-      ]
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/hubs/CategoryLocalTemplate.tsx",
-      "linha": 149,
-      "trecho": "subtitle={`${category.emoji} Coleta e entrega no seu endereço · diagnóstico incluso · garantia de 90 dias. Atendimento por WhatsApp em até 30 min.`}",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": [
-        "/conserto-celular-curitiba",
-        "/conserto-celular/:local",
-        "/conserto-som-curitiba",
-        "/conserto-som/:local",
-        "/conserto-tv-curitiba",
-        "/conserto-tv/:local",
-        "/conserto-videogame-curitiba",
-        "/conserto-videogame/:local"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/hubs/CategoryLocalTemplate.tsx",
-      "linha": 268,
-      "trecho": "{ n: \"4\", t: \"Reparo + entrega\", d: `${category.prazoEntrega} · garantia de 90 dias.` },",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/conserto-celular-curitiba",
-        "/conserto-celular/:local",
-        "/conserto-som-curitiba",
-        "/conserto-som/:local",
-        "/conserto-tv-curitiba",
-        "/conserto-tv/:local",
-        "/conserto-videogame-curitiba",
-        "/conserto-videogame/:local"
-      ]
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
-      "arquivo": "src/pages/hubs/CategoryLocalTemplate.tsx",
-      "linha": 420,
-      "trecho": "Triagem rápida pelo WhatsApp (com fotos/vídeo) → coleta agendada → diagnóstico em bancada → valor por escrito → reparo + entrega com garantia de 90 dias.",
-      "classificacao": "COMPROVADA",
-      "criterio": "Prazo e escopo vêm da fonte comercial única",
-      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
-      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/conserto-celular-curitiba",
-        "/conserto-celular/:local",
-        "/conserto-som-curitiba",
-        "/conserto-som/:local",
-        "/conserto-tv-curitiba",
-        "/conserto-tv/:local",
-        "/conserto-videogame-curitiba",
-        "/conserto-videogame/:local"
-      ]
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/hubs/categories.ts",
-      "linha": 138,
-      "trecho": "{ q: \"Quanto custa trocar a tela do iPhone?\", a: \"Depende do modelo. Após você enviar foto e modelo no WhatsApp, retornamos com valor do atendimento em até 30 min. Reparos de placa",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
-      "familia": "garantia",
-      "familiaTitulo": "Garantia",
-      "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/landing/ConsertoComputadorSJP.tsx",
       "linha": 219,
       "trecho": "description: \"Usamos componentes compatíveis e confiáveis, com garantia do serviço e da peça aplicada.\",",
@@ -9008,7 +9258,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/profissionais/PerfilProfissional.tsx",
-      "linha": 108,
+      "linha": 136,
       "trecho": "garantia do serviço são de responsabilidade do próprio profissional.",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -9061,36 +9311,6 @@
       "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
       "urls": [
         "/servicos/conserto-pc-notebook/araucaria"
-      ]
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/servico-bairro/ConsertoNotebookAraucaria.tsx",
-      "linha": 71,
-      "trecho": "tempoAtendimento: \"Diagnóstico em até 24 horas\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": [
-        "/servicos/conserto-pc-notebook/araucaria"
-      ]
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/servico-bairro/ConsertoNotebookBatel.tsx",
-      "linha": 52,
-      "trecho": "resposta: \"Reparos simples (tela, teclado, bateria) são feitos em até 24h. Reparos de placa-mãe podem levar 3-5 dias úteis.\"",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": [
-        "/servicos/conserto-pc-notebook/batel"
       ]
     },
     {
@@ -9169,21 +9389,6 @@
       ]
     },
     {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/servico-bairro/ConsertoNotebookCampoLargo.tsx",
-      "linha": 70,
-      "trecho": "tempoAtendimento: \"Diagnóstico em até 24 horas\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": [
-        "/servicos/conserto-pc-notebook/campo-largo"
-      ]
-    },
-    {
       "familia": "todos-os-portes",
       "familiaTitulo": "Cobertura empresarial irrestrita",
       "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
@@ -9229,21 +9434,6 @@
       ]
     },
     {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/servico-bairro/ConsertoNotebookPinhais.tsx",
-      "linha": 71,
-      "trecho": "tempoAtendimento: \"Diagnóstico em até 24 horas\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": [
-        "/servicos/conserto-pc-notebook/pinhais"
-      ]
-    },
-    {
       "familia": "todos-os-portes",
       "familiaTitulo": "Cobertura empresarial irrestrita",
       "risco": "“Todos os portes / todas as marcas / todos os modelos” não é sustentável.",
@@ -9284,36 +9474,6 @@
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
       "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": [
-        "/servicos/conserto-pc-notebook/sao-jose-dos-pinhais"
-      ]
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/servico-bairro/ConsertoNotebookSaoJosePinhais.tsx",
-      "linha": 34,
-      "trecho": "\"Diagnóstico em até 24 horas\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": [
-        "/servicos/conserto-pc-notebook/sao-jose-dos-pinhais"
-      ]
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/servico-bairro/ConsertoNotebookSaoJosePinhais.tsx",
-      "linha": 72,
-      "trecho": "tempoAtendimento: \"Diagnóstico em até 24 horas\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
       "urls": [
         "/servicos/conserto-pc-notebook/sao-jose-dos-pinhais"
       ]
@@ -9454,21 +9614,6 @@
       ]
     },
     {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/servico-bairro/RedesWifiCIC.tsx",
-      "linha": 73,
-      "trecho": "tempoAtendimento: \"Agendamento em até 24h\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": [
-        "/servicos/redes-wifi/cic"
-      ]
-    },
-    {
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
@@ -9479,19 +9624,6 @@
       "criterio": "Prazo e escopo vêm da fonte comercial única",
       "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
       "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
-      "urls": []
-    },
-    {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/pages/servico-bairro/RedesWifiSantaFelicidade.tsx",
-      "linha": 72,
-      "trecho": "tempoAtendimento: \"Agendamento em até 24h\",",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
       "urls": []
     },
     {
@@ -9618,8 +9750,21 @@
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
+      "arquivo": "src/pages/servico-bairro/ServicoBairroTemplate.tsx",
+      "linha": 211,
+      "trecho": "<span className=\"text-white text-sm\">Garantia conforme o serviço</span>",
+      "classificacao": "COMPROVADA",
+      "criterio": "Prazo e escopo vêm da fonte comercial única",
+      "evidencia": "src/lib/config/commercial.ts + src/lib/politicaComercial.ts (90 dias de mão de obra no ponto reparado; peças conforme fabricante)",
+      "acao": "Manter sempre escopado: nunca 'garantia em todos os serviços' sem qualificar o que é coberto.",
+      "urls": []
+    },
+    {
+      "familia": "garantia",
+      "familiaTitulo": "Garantia",
+      "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/servico-bairro/ServicoCidadePage.tsx",
-      "linha": 109,
+      "linha": 106,
       "trecho": "{ icon: Shield, titulo: \"Garantia conforme o serviço executado\", descricao: \"Garantia sobre a mão de obra do reparo executado, registrada no orçamento\" },",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -9767,7 +9912,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/servicos/MontagemPc.tsx",
-      "linha": 164,
+      "linha": 166,
       "trecho": "{ q: \"Qual a garantia?\", a: \"As peças têm garantia do fabricante. O serviço de montagem tem garantia de 90 dias.\" },",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",

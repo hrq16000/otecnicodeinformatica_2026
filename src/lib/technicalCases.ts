@@ -30,6 +30,8 @@ export const TECHNICAL_CASE_CATEGORIES = [
   "suporte-home-office",
 ] as const;
 
+export const MIN_REVIEWED_PHOTOS = 3;
+
 export type TechnicalCaseCategory = (typeof TECHNICAL_CASE_CATEGORIES)[number];
 
 export type TechnicalCaseStatus = "draft" | "review" | "approved" | "rejected";
@@ -209,17 +211,20 @@ export function validateTechnicalCase(c: TechnicalCase): CaseValidation {
   );
   req(!!c.location?.city, "localidade ampla ausente");
   req(nonEmpty(c.reportedSymptoms), "sintoma informado ausente");
-  req(nonEmpty(c.checksPerformed), "verificações realizadas ausentes");
+  req(nonEmpty(c.checksPerformed) && c.checksPerformed.length >= 2, "ao menos duas verificações realizadas obrigatórias");
   req(nonEmpty(c.confirmedDiagnosis), "diagnóstico confirmado ausente");
   req(nonEmpty(c.proceduresPerformed), "intervenção documentada ausente");
   req(nonEmpty(c.observedResult), "resultado observado ausente");
   req(nonEmpty(c.limitations), "limitações não registradas");
   req(nonEmpty(c.recommendations), "recomendações ausentes");
 
-  req(!!c.evidence?.workOrderReference, "referência interna de atendimento ausente");
+  req(!!c.evidence?.workOrderReference?.trim(), "referência interna de atendimento ausente");
   req(c.evidence?.technicalReview === true, "revisão técnica não registrada");
   req(c.evidence?.customerAuthorization === true, "autorização do cliente ausente");
 
+  const realPhotos = (c.evidence?.photos ?? []).filter((p) => p.fromService === true);
+  const uniqueRealPhotos = new Set(realPhotos.map((p) => p.fingerprint || p.src));
+  req(realPhotos.length >= MIN_REVIEWED_PHOTOS && uniqueRealPhotos.size >= MIN_REVIEWED_PHOTOS, "mínimo de três fotos distintas do atendimento não comprovado");
   for (const p of c.evidence?.photos ?? []) {
     req(!!p.src, "foto sem arquivo");
     req(!!p.alt && p.alt.trim() !== "", "foto sem alt");
