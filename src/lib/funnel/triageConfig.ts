@@ -152,6 +152,8 @@ export type CustomerType = "residential" | "business";
 export type BusinessEngagement = "one_time" | "recurring_evaluation";
 
 export interface TriageAnswers {
+  /** Browser-memory scope only; never persisted or inferred from a location. */
+  nationalSupport?: true;
   /** Ramo do funil. `null` só antes da primeira escolha. */
   customerType: CustomerType | null;
   equipment: EquipmentId | null;
