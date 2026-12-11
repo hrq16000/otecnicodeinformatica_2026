@@ -454,20 +454,25 @@ jobs:
           PW_TOTAL_SHARDS: ${{ matrix.totalShards }}
           E2E_BASE_URL: http://127.0.0.1:8080
       - name: Upload blob report (${{ matrix.browser }}-${{ matrix.shard }})
+        id: upload_matrix_blob
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: playwright-blob-${{ matrix.browser }}-${{ matrix.shard }}
           path: blob-report/
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
-      - name: Upload traces/screenshots (${{ matrix.browser }}-${{ matrix.shard }})
-        if: always()
+      # O blob já inclui os anexos do Playwright e alimenta o relatório consolidado.
+      # Guardar a pasta bruta só como fallback quando uma falha ficar sem blob.
+      - name: Upload traces/screenshots de contingência (${{ matrix.browser }}-${{ matrix.shard }})
+        if: >-
+          !cancelled() && steps.run_shard.outcome == 'failure' &&
+          steps.upload_matrix_blob.outputs.artifact-id == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: playwright-evidence-${{ matrix.browser }}-${{ matrix.shard }}
           path: test-results/
-          retention-days: 7
+          retention-days: 2
           if-no-files-found: ignore
 
   e2e-matrix-report:
@@ -529,7 +534,7 @@ jobs:
         with:
           name: playwright-report-consolidado
           path: merged-report/
-          retention-days: 14
+          retention-days: 2
 
 
   indexnow:
@@ -645,7 +650,7 @@ jobs:
         with:
           name: lighthouse-lcp-traces
           path: reports/lcp-traces/
-          retention-days: 7
+          retention-days: 2
           if-no-files-found: ignore
       - name: Upload resumo Lighthouse
         if: always()
@@ -653,6 +658,7 @@ jobs:
         with:
           name: lighthouse-summary
           path: reports/lighthouse-summary.*
+          retention-days: 2
           if-no-files-found: ignore
       - name: Upload Lighthouse reports
         if: always()
@@ -662,6 +668,7 @@ jobs:
           path: |
             .lighthouseci/
             .lighthouseci-mobile/
+          retention-days: 2
           include-hidden-files: true
           if-no-files-found: error
 
