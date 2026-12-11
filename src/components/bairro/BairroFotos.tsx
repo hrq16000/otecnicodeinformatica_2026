@@ -1,7 +1,7 @@
 import "@/components/commercial/commercial-layouts.css";
 import { Camera } from "lucide-react";
 import { SmartImage } from "@/components/SmartImage";
-import { galeriaDoBairro, fotoTecnicaDoBairro } from "@/lib/galeriaBairro";
+import { galeriaDoBairro, fotoTecnicaDoBairro, type FotoCuradaDeBairro } from "@/lib/galeriaBairro";
 
 /**
  * Seção fotográfica da página de bairro.
@@ -17,10 +17,12 @@ export const BairroFotos = ({
   slug,
   nome,
   servicosPrioritarios,
+  illustrativePhoto,
 }: {
   slug: string;
   nome: string;
   servicosPrioritarios: string[];
+  illustrativePhoto?: FotoCuradaDeBairro;
 }) => {
   const galeria = galeriaDoBairro(slug);
 
@@ -58,28 +60,48 @@ export const BairroFotos = ({
     );
   }
 
-  const foto = fotoTecnicaDoBairro(servicosPrioritarios);
+  const foto = illustrativePhoto ?? fotoTecnicaDoBairro(servicosPrioritarios);
   if (!foto) return null;
   const srcSetOtimizado = foto.src === "/fotos/bancada-tecnica.jpg"
     ? "/fotos/bancada-tecnica-mobile.webp 768w, /fotos/bancada-tecnica.jpg 1024w"
     : undefined;
 
+  const sizes = "(min-width: 1536px) 768px, (min-width: 768px) 55vw, calc(100vw - 2rem)";
+
   return (
     <section className="container mx-auto py-10 md:py-14" aria-labelledby="foto-tecnica">
       <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <figure className="commercial-photo-frame overflow-hidden rounded-xl border border-border/60 bg-card">
-          <SmartImage
-            src={foto.src}
-            srcSet={srcSetOtimizado}
-            alt={foto.alt}
-            width={foto.width}
-            height={foto.height}
-            priority
-            decoding="async"
-            sizes="(min-width: 768px) 55vw, calc(100vw - 2rem)"
-            wrapperClassName="aspect-[16/10] overflow-hidden"
-            className="h-full w-full object-cover"
-          />
+          {illustrativePhoto ? (
+            <picture className="block aspect-[16/10] overflow-hidden">
+              <source type="image/avif" srcSet={illustrativePhoto.avifSrcSet} sizes={sizes} />
+              <img
+                src={foto.src}
+                srcSet={illustrativePhoto.webpSrcSet}
+                sizes={sizes}
+                alt={foto.alt}
+                width={foto.width}
+                height={foto.height}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
+                className="block h-full w-full object-cover"
+              />
+            </picture>
+          ) : (
+            <SmartImage
+              src={foto.src}
+              srcSet={srcSetOtimizado}
+              alt={foto.alt}
+              width={foto.width}
+              height={foto.height}
+              priority
+              decoding="async"
+              sizes="(min-width: 768px) 55vw, calc(100vw - 2rem)"
+              wrapperClassName="aspect-[16/10] overflow-hidden"
+              className="h-full w-full object-cover"
+            />
+          )}
           <figcaption className="p-3 text-xs text-muted-foreground">
             Foto:{" "}
             <a href={foto.autorUrl} rel="nofollow noopener noreferrer" target="_blank" className="underline">
