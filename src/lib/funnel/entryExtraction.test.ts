@@ -91,8 +91,8 @@ describe("F1 locality conflicts and address", () => {
 describe("Fila zero — relato técnico e serviço existente", () => {
   it("classifica montagem gamer sem inventar funcionamento nem orçamento", () => {
     const entry = resolveEntry("Quero montagem de PC gamer. É para mim em casa. Sem pressa.", {});
-    expect(entry.technical).toMatchObject({ equipment: "pc", symptom: "trocar-componente",
-      category: "montagem-de-pc", fields: { tipo: "desktop" }, urgency: "sem-pressa" });
+    expect(entry.technical).toMatchObject({ equipment: "pc", symptom: "montagem-de-pc",
+      purpose: "montagem-de-pc", category: "pc-gamer", fields: { tipo: "desktop" }, modality: "orientacao", urgency: "sem-pressa" });
     expect(entry.technical.fields.liga).toBeUndefined();
   });
   it("identifica roteador sem presumir um computador", () => {
@@ -116,8 +116,8 @@ describe("Fila zero R2 — classificação sem diagnóstico definitivo", () => {
     ["PC com SSD não reconhecido", "outro"],
     ["Perdi meus arquivos no computador", "recuperar-arquivos"],
     ["Meu computador não imprime", "impressora-periferico"],
-    ["Quero montagem de PC gamer", "trocar-componente"],
-    ["Preciso instalar mais RAM no computador", "trocar-componente"],
+    ["Quero montagem de PC gamer", "montagem-de-pc"],
+    ["Preciso instalar mais RAM no computador", "upgrade-componente"],
     ["Instalar Linux no computador", "windows-sistema"],
     ["Meu computador com problema no mouse", "impressora-periferico"],
     ["Manutenção preventiva do notebook", "outro"],

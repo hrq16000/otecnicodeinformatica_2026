@@ -21,6 +21,7 @@ interface Props {
   bairro?: string | null;
   value: ColetaGateState;
   onChange: (v: ColetaGateState) => void;
+  reviewOnly?: boolean;
 }
 
 /** Pré-requisitos que o cliente precisa confirmar antes de agendar a coleta. */
@@ -47,7 +48,7 @@ const STATUS_INICIAL = MOVIMENTACOES[0];
  * Só libera o agendamento depois de registrar faixa de raio, pré-requisitos
  * e o status inicial de movimentação da OS.
  */
-export const ColetaGateCard = ({ bairro, value, onChange }: Props) => {
+export const ColetaGateCard = ({ bairro, value, onChange, reviewOnly = false }: Props) => {
   const sugerida = useMemo(() => faixaPorRegiao(bairro), [bairro]);
   const [faixaId, setFaixaId] = useState<string>(value.faixa?.id ?? sugerida?.id ?? "");
 
@@ -106,7 +107,7 @@ export const ColetaGateCard = ({ bairro, value, onChange }: Props) => {
           <p className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-border bg-background/60 p-2 text-[11px] leading-snug text-foreground/80">
             <MapPin className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" aria-hidden="true" />
             <span>
-              {faixa.taxaLabel} · Janelas: {faixa.janelas} · Retirada em até {faixa.prazoColetaDias} dia(s) útil(eis)
+              {reviewOnly ? "Deslocamento a confirmar" : faixa.taxaLabel} · Janelas: {faixa.janelas} · Retirada em até {faixa.prazoColetaDias} dia(s) útil(eis)
               após a confirmação.
             </span>
           </p>
@@ -123,17 +124,16 @@ export const ColetaGateCard = ({ bairro, value, onChange }: Props) => {
               checked={marcados.includes(p.id)}
               onCheckedChange={() => toggle(p.id)}
               className="mt-0.5"
-              aria-label={p.label}
+              aria-label={reviewOnly && p.id === "termo" ? "Estou ciente de que diagnóstico, reparo e deslocamento dependem de confirmação" : p.label}
             />
-            <span className="text-foreground/85">{p.label}</span>
+            <span className="text-foreground/85">{reviewOnly && p.id === "termo" ? "Estou ciente de que diagnóstico, reparo e deslocamento dependem de confirmação" : p.label}</span>
           </label>
         ))}
       </div>
 
       <p className="flex items-center gap-1.5 text-[11px] text-foreground/70">
         <ShieldCheck className="h-3.5 w-3.5 flex-shrink-0 text-emerald-600" aria-hidden="true" />
-        Status inicial da sua OS: <strong className="text-foreground">{STATUS_INICIAL.label}</strong> — você acompanha
-        cada movimentação até a entrega.
+        {reviewOnly ? "Status da triagem (sem ordem de serviço):" : "Status inicial da sua OS:"} <strong className="text-foreground">{STATUS_INICIAL.label}</strong> {reviewOnly ? "— retirada e execução a confirmar." : "— você acompanha cada movimentação até a entrega."}
       </p>
     </div>
   );

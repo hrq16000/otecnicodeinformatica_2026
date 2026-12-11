@@ -239,8 +239,15 @@ describe("Diagnóstico IA → modal canônico", () => {
     fireEvent.change(within(dialog).getByLabelText(/Seu nome/i), { target: { value: "Cliente QA" } });
     fireEvent.change(within(dialog).getByLabelText(/Bairro e cidade/i), { target: { value: "Batel, Curitiba" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Continuar" }));
+    // Restored technical options do not restore legal/modality acceptance.
+    const modality = await within(dialog).findByRole("region", { name: "Referência do atendimento" });
+    expect(within(modality).getByText("Coleta e entrega", { exact: true })).toBeVisible();
+    expect(dialog.textContent).not.toMatch(/ciência e aceite/i);
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(mock.record).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Continuar" }));
     await waitFor(() => expect(dialog.textContent).toMatch(/ciência e aceite/i), { timeout: 3000 });
-    expect(dialog.textContent).toMatch(/R\$ 299,99/);
+    expect(dialog.textContent).toMatch(/diagnóstico, escopo do reparo/i);
     expect(dialog.textContent).toMatch(/pré-requisitos/i);
     expect(
       within(dialog).getByRole("button", { name: "Continuar" }),
@@ -275,6 +282,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     expect(dialog.textContent).toContain(relato);
     expect(openSpy).not.toHaveBeenCalled();
     mock.record.mockClear();
+    fireEvent.click(within(dialog).getByRole("checkbox", { name: /Conferi os dados/ }));
     fireEvent.click(
       within(dialog).getByRole("button", { name: /Agendar agora/i }),
     );
@@ -283,7 +291,7 @@ describe("Diagnóstico IA → modal canônico", () => {
     const message = url.searchParams.get("text");
     expect(url.hostname).toBe("wa.me");
     expect(message).toContain(relato);
-    expect(message).toContain("R$ 299,99");
+    expect(message).toContain("Orçamento sujeito à avaliação");
     expect(message).toContain("Serviço sugerido (preliminar)");
     expect(mock.record).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(vi.mocked(window.gtag).mock.calls)).not.toContain(

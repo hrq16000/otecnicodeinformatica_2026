@@ -119,7 +119,7 @@ const ensureLeadId = (ctaType: 'whatsapp' | 'phone' | 'chatbot'): { leadId: stri
 };
 
 // Track CTA clicks for conversions
-export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLocation: string) => {
+export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLocation: string, options: { engagementOnly?: boolean } = {}) => {
   // Padroniza o rótulo: sem acento, snake_case — relatórios GA4/Ads consistentes.
   const location = normalizeTrackingLabel(containsTrackingPII(rawLocation) ? undefined : rawLocation);
   if (typeof window !== 'undefined') {
@@ -132,6 +132,11 @@ export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLoca
     };
   }
   if (typeof window !== 'undefined' && window.gtag) {
+    // The canonical funnel records leads only on a confirmed INSERT. A CTA
+    // that opens that funnel is intent, not a lead or Ads conversion.
+    const funnelIntent = ctaType === 'whatsapp' &&
+      (options.engagementOnly || (window as Window & { __waFunnelBridgeReady?: boolean }).__waFunnelBridgeReady);
+    try {
     const utm = getUtmContext();
     const deviceCtx = getDeviceContext();
     const { leadId, isNew } = ensureLeadId(ctaType);
@@ -170,7 +175,7 @@ export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLoca
     // generate_lead + conversão do Ads disparam APENAS no primeiro clique da
     // sessão (dedup via lead_id em sessionStorage). Cliques repetidos viram
     // engajamento (cta_click) e não contam como novo lead/conversão.
-    if (isNew && (ctaType === 'whatsapp' || ctaType === 'phone')) {
+    if (isNew && !funnelIntent && (ctaType === 'whatsapp' || ctaType === 'phone')) {
       window.gtag('event', GA4_EVENTS.lead, {
         ...payload,
         currency: 'BRL',
@@ -203,7 +208,7 @@ export const trackCTAClick = (ctaType: 'whatsapp' | 'phone' | 'chatbot', rawLoca
     });
 
     // Payloads are not written to the browser console.
-
+    } catch { /* Third-party analytics must not interrupt interaction. */ }
   }
 };
 

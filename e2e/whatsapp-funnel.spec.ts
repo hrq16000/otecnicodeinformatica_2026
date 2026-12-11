@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { EXPECTED_WHATSAPP_NUMBER } from "./site-env";
+import { acknowledgeManualRemote, expectManualModality } from "./utils/commercial-modality";
 
 const HOME = "/";
 const UTM_QS = "?utm_source=ci&utm_medium=cpc&utm_campaign=triage_v5_e2e&gclid=CI_GCLID_777";
@@ -127,6 +128,10 @@ test.describe("Entrada editorial da triagem", () => {
 
   test("rodapé usa ponte já instalada quando CTA local ainda não está pronto", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
+    // Respect the browser's reduced-motion setting; keep a real pointer click.
+    // Position first, then simulate the interval, so a layout update during
+    // scroll/fonts cannot replace the element carrying the readiness marker.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await installGtagSpy(page);
     await page.addInitScript(() => localStorage.setItem("lgpd_consent_v1", "denied"));
     await page.goto(article + UTM_QS);
@@ -135,8 +140,9 @@ test.describe("Entrada editorial da triagem", () => {
     await page.waitForFunction(() => (window as unknown as { __waFunnelIntentReady?: boolean }).__waFunnelIntentReady === true);
     // Simula o intervalo local no DOM já hidratado: a captura precisa
     // consumir o clique sem também chamar o handler React (replay duplo).
-    await entry.evaluate((button) => button.setAttribute("data-wa-editorial-ready", "0"));
     await positionEditorialFooter(entry);
+    await entry.evaluate((button) => button.setAttribute("data-wa-editorial-ready", "0"));
+    await expect(entry).toHaveAttribute("data-wa-editorial-ready", "0");
     await entry.click();
     await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(1);
     await expect.poll(() => page.evaluate(() => {
@@ -226,9 +232,27 @@ test.describe("Campanha nacional — visita técnica local", () => {
     test(`preserva a cidade a confirmar e abre a triagem — ${width}px`, async ({ page, context, request }) => {
       await page.setViewportSize({ width, height: 900 });
       let external = 0;
-      await context.route("https://wa.me/**", (route) => {
-        external++;
-        return route.fulfill({ status: 204 });
+      const local = new URL(test.info().project.use.baseURL || "http://127.0.0.1:8080");
+      expect(["localhost", "127.0.0.1"]).toContain(local.hostname);
+      await context.route("**/*", route => {
+        const url = new URL(route.request().url());
+        const method = route.request().method();
+        if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") external++;
+        // #713: only click telemetry and its CORS preflight are simulated.
+        if (url.pathname === "/rest/v1/click_events" && ["OPTIONS", "POST"].includes(method)) {
+          return route.fulfill({
+            status: method === "OPTIONS" ? 204 : 201,
+            headers: {
+              "access-control-allow-origin": local.origin,
+              "access-control-allow-methods": "OPTIONS, POST",
+              "access-control-allow-headers": "apikey, authorization, content-type, prefer, x-client-info, accept-profile, content-profile, x-supabase-api-version",
+            },
+            body: "",
+          });
+        }
+        if (url.origin !== local.origin || !["GET", "HEAD"].includes(method) ||
+            /\/(?:rest\/v1|auth\/v1|functions\/v1|storage\/v1|_serverFn)(?:\/|$)/.test(url.pathname)) return route.abort();
+        return route.continue();
       });
       const path = "/oferta-suporte-brasil?utm_source=qa&utm_medium=e2e&utm_campaign=oferta_brasil";
       const response = await request.get(path);
@@ -361,7 +385,7 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await expect(dialog.getByText(/Só orçamento/i)).toHaveCount(0);
   });
 
-  test("TV não liga → coleta obrigatória com R$ 299,99 e pergunta 'quando aconteceu'", async ({ page }) => {
+  test("TV não liga → coleta obrigatória sujeita à avaliação e pergunta 'quando aconteceu'", async ({ page }) => {
     await page.goto(`${HOME}${UTM_QS}`);
     await page.waitForLoadState("networkidle");
     const dialog = await openFunnel(page);
@@ -379,8 +403,10 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await dialog.getByRole("radio", { name: /^Hoje$/i }).click();
     await dialog.getByRole("radio", { name: /Sem pressa/i }).click();
 
-    await expect(dialog.getByText(/Coleta e entrega/i).first()).toBeVisible();
-    await expect(dialog.getByText(/R\$ 299,99/i).first()).toBeVisible();
+    const summary = await expectManualModality(dialog, "Coleta e entrega");
+    await expect(summary.getByText(/logística.*confirmar/i).first()).toBeVisible();
+    const preference = dialog.getByRole("combobox", { name: /Modalidade pretendida para avaliação/ });
+    expect(await preference.locator("option").evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(["unknown", "coleta", "bancada"]);
   });
 
   test("PC funcionando + instalar programa → atendimento remoto", async ({ page }) => {
@@ -399,8 +425,10 @@ test.describe("Triagem V5 — funil ramificado por equipamento", () => {
     await dialog.getByRole("radio", { name: /Há poucos dias/i }).click();
     await dialog.getByRole("radio", { name: /Próximas 72 horas úteis/i }).click();
 
-    await expect(dialog.getByText(/Atendimento remoto/i).first()).toBeVisible();
-    await expect(dialog.getByText(/Coleta e entrega/i)).toHaveCount(0);
+    await expectManualModality(dialog, "Atendimento remoto");
+    await expect(dialog.getByText("Coleta e entrega", { exact: true })).toHaveCount(0);
+    const preference = dialog.getByRole("combobox", { name: /Modalidade pretendida para avaliação/ });
+    expect(await preference.locator("option").evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(["unknown", "remoto"]);
   });
 
   test("botão flutuante abre o funil e evento preserva click_location", async ({ page }) => {
@@ -669,16 +697,26 @@ for (const width of [390, 768, 1440]) {
         .map((v) => v.id),
     ).toEqual([]);
     await funnel.getByRole("button", { name: "Continuar" }).click();
-    await expect(funnel.getByText(/ciência e aceite/i).first()).toBeVisible();
+    await acknowledgeManualRemote(funnel);
+    expect(await page.evaluate(() => (window as Window & { __r12Opened?: string[] }).__r12Opened)).toEqual([]);
     for (const checkbox of await funnel.getByRole("checkbox").all())
       await checkbox.click();
     await funnel.getByRole("button", { name: "Continuar" }).click();
     await expect(funnel.getByText("Triagem completa")).toBeVisible();
+    await expect(funnel.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "7");
     expect(
       await page.evaluate(
         () => (window as Window & { __r12Opened?: string[] }).__r12Opened,
       ),
     ).toEqual([]);
+    const previewButton = funnel.getByRole("button", { name: /Prévia da mensagem do WhatsApp/i });
+    if (await previewButton.getAttribute("aria-expanded") !== "true") await previewButton.click();
+    const preview = funnel.locator("pre");
+    await expect(preview).toContainText("Quantidade informada: 1");
+    await expect(preview).toContainText("Orçamento sujeito à avaliação");
+    await expect(preview).toContainText(/remoto/i);
+    await funnel.getByRole("checkbox", { name: /Conferi os dados/ }).check();
+    const reviewed = (await preview.textContent())!;
     await funnel.getByRole("button", { name: "Agendar agora" }).click();
     await expect
       .poll(() =>
@@ -700,6 +738,10 @@ for (const width of [390, 768, 1440]) {
     expect(url.searchParams.get("text")).toMatch(
       /Cliente QA[\s\S]*Curitiba[\s\S]*programa/i,
     );
+    expect(url.searchParams.get("text")).toContain("Quantidade informada: 1");
+    expect(url.searchParams.get("text")!.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(reviewed.split("*Resumo comercial")[1].split("_Triagem")[0]);
+    await expect(funnel.getByText(/Não foi possível confirmar o registro/)).toBeVisible();
+    expect(JSON.parse(await page.evaluate(() => sessionStorage.getItem("wa-funnel:last-triage") || "{}")).persistence).toBe("unconfirmed");
     expect(url.searchParams.get("utm_source")).toBe("qa-fila-zero-r12");
     expect(url.searchParams.get("utm_medium")).toBe("test");
     expect(url.searchParams.get("utm_campaign")).toBe("continuity");
@@ -711,3 +753,156 @@ for (const width of [390, 768, 1440]) {
     await expect(page.getByTestId("exit-intent-dialog")).toHaveCount(0);
   });
 }
+
+test.describe("Orçamento técnico — contratação pela triagem canônica", () => {
+  for (const route of [
+    { path: "/oferta-suporte-brasil", equipment: "tv", city: "Campinas, SP", name: "parceiro a confirmar", modality: "Coleta e entrega" },
+    { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "visita técnica", modality: "Visita técnica" },
+    { path: "/servicos/conserto-tv", equipment: "tv", city: "Batel, Curitiba", name: "reparo delicado e coleta", modality: "Coleta e entrega" },
+    { path: "/servicos/pc-gamer", equipment: "pc", city: "Batel, Curitiba", name: "PC gamer", modality: "Avaliação em bancada" },
+    { path: "/servicos/suporte-tecnico-empresarial", equipment: "business", city: "Batel, Curitiba", name: "visita empresarial", modality: "Visita técnica" },
+    { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "impressora", modality: "Visita técnica" },
+    { path: "/oferta-suporte-curitiba", equipment: "pc", city: "Batel, Curitiba", name: "notebook remoto", modality: "Atendimento remoto" },
+  ] as const) {
+    for (const width of [390, 768, 1440]) {
+      test(`${route.name} — ${width}px: orçamento, revisão e continuidade offline`, async ({ page, context, baseURL }, info) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        const origin = new URL(baseURL!).origin;
+        const errors: string[] = [];
+        page.on("pageerror", e => errors.push(e.message));
+        await context.route("**/*", r => {
+          const req = r.request();
+          return new URL(req.url()).origin === origin && ["GET", "HEAD"].includes(req.method()) &&
+            !new URL(req.url()).pathname.startsWith("/_serverFn/") ? r.continue() : r.abort();
+        });
+        await page.addInitScript(() => {
+          const qa = window as Window & { __qaCommercialWA?: string[] };
+          qa.__qaCommercialWA = [];
+          window.open = url => { qa.__qaCommercialWA!.push(String(url)); return null; };
+          window.confirm = () => true;
+          // A broken analytics script must not stop the review or handoff.
+          window.gtag = (type, event) => {
+            if (type === "event" && typeof event === "string" && /^wa_funnel_|^wa_click$|^whatsapp_open$/.test(event)) {
+              throw new Error("Synthetic funnel telemetry unavailable");
+            }
+          };
+        });
+        expect((await page.goto(route.path + "?utm_source=qa-r2-f2&utm_medium=test#agendamento", { waitUntil: "domcontentloaded" }))?.status()).toBe(200);
+        await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+        const dialog = page.getByRole("dialog", { name: "Triagem antes do atendimento" });
+        await expect(dialog).toBeVisible();
+        if (route.equipment === "business") {
+          await dialog.getByRole("radio", { name: /Para uma empresa ou organização/i }).click();
+          await dialog.getByLabel(/Seu nome/i).fill("Pessoa QA");
+          await dialog.getByRole("radio", { name: "Resolver um problema pontual" }).click();
+          await dialog.getByRole("radio", { name: "Atendimento avulso (uma demanda agora)" }).click();
+          await dialog.getByRole("radio", { name: "2 a 5 equipamentos" }).click();
+          await dialog.getByRole("checkbox", { name: "Não existe" }).click();
+          await dialog.getByRole("radio", { name: "Algumas pessoas estão afetadas" }).click();
+          await dialog.getByLabel(/Descreva brevemente o que está acontecendo/).fill("Falha sintética em duas estações de trabalho");
+          await dialog.getByRole("button", { name: "Continuar" }).click();
+          await dialog.getByLabel(/Bairro e cidade/i).fill(route.city);
+          await dialog.getByRole("radio", { name: "Atendimento no endereço" }).click();
+          await dialog.getByRole("radio", { name: "Sem pressa" }).click();
+        } else {
+          await dialog.getByRole("radio", { name: /Para mim ou minha residência/i }).click();
+          const name = dialog.getByLabel(/Seu nome/i);
+          // Service-page presets are honored; choose equipment only if needed.
+          if (!route.path.startsWith("/servicos/")) {
+            await dialog.getByRole("button", { name: route.equipment === "tv" ? /^TV$/ : /PC \/ Notebook/i }).click();
+          }
+          await name.fill("Pessoa QA");
+          await dialog.getByLabel(/Bairro e cidade/i).fill(route.city);
+          if (route.equipment === "tv") {
+            await dialog.getByRole("radio", { name: /^LED$/ }).click();
+            await dialog.getByRole("radio", { name: /^Não liga$/ }).click();
+            await dialog.getByRole("radio", { name: /^Hoje$/ }).click();
+          } else {
+            await dialog.getByRole("radio", { name: route.name === "notebook remoto" ? "Notebook" : "Computador desktop" }).click();
+            if (route.path.includes("pc-gamer")) {
+              // The route is a hint about equipment, not an agreed replacement
+              // or assembly. Explicitly request a new build; no power-state fiction.
+              await expect(dialog.getByRole("radio", { name: "Trocar ou instalar componente" })).toHaveAttribute("aria-checked", "false");
+              await dialog.getByRole("radio", { name: "Montar um computador do zero" }).click();
+              await expect(dialog.getByRole("radio", { name: "Liga e inicia normalmente" })).toHaveCount(0);
+            } else {
+              await dialog.getByRole("radio", { name: "Liga e inicia normalmente" }).click();
+              await dialog.getByRole("radio", { name: route.name === "impressora" ? "Configurar impressora ou periférico" :
+                route.name === "notebook remoto" ? "Instalar ou configurar programa" : "Remover vírus ou lentidão" }).click();
+              if (route.name !== "impressora") await dialog.getByRole("radio", { name: "Há poucos dias" }).click();
+            }
+          }
+          await dialog.getByRole("radio", { name: "Sem pressa" }).click();
+        }
+        await expect(dialog.getByRole("heading", { name: "Referência do atendimento" })).toBeVisible();
+        if (route.path.includes("pc-gamer")) {
+          await expectManualModality(dialog, "Orientação — bancada ou visita a confirmar");
+          await dialog.getByLabel(/Qual é o escopo da montagem/).selectOption("gamer");
+          const preference = dialog.getByRole("combobox", { name: /Modalidade pretendida para avaliação/ });
+          expect(await preference.locator("option").evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(["unknown", "bancada", "visita"]);
+          await dialog.locator('[data-budget-fact="quantity"]').fill("1");
+          await preference.selectOption("bancada");
+          await expect(preference).toHaveValue("bancada");
+          await expectManualModality(dialog, route.modality);
+          await expect(dialog.getByRole("region", { name: "Referência do atendimento" }).getByText("Coleta e entrega", { exact: true })).toHaveCount(0);
+        }
+        await expect(dialog.getByText("Orçamento sujeito à avaliação", { exact: true })).toBeVisible();
+        await expect(dialog.getByRole("region", { name: "Referência do atendimento" }).getByText(route.modality, { exact: true })).toBeVisible();
+        await expect(dialog.getByText("Modalidade comercial", { exact: true })).toBeVisible();
+        await expect(dialog.getByText("Disponibilidade e logística", { exact: true })).toBeVisible();
+        if (route.city === "Campinas, SP") await expect(dialog.getByText(/Nenhuma retirada agendada/)).toBeVisible();
+        await dialog.getByRole("button", { name: "Continuar" }).click();
+        await expect(dialog.getByText("Registro de ciência e aceite eletrônico")).toBeVisible();
+        const faixa = dialog.getByLabel(/Faixa de distância/i);
+        if (route.city === "Campinas, SP") await expect(faixa).toHaveCount(0);
+        else if (await faixa.isVisible()) await faixa.selectOption("f1");
+        for (const checkbox of await dialog.getByRole("checkbox").all()) await checkbox.check();
+        await dialog.getByRole("button", { name: "Continuar" }).click();
+        const summary = dialog.getByRole("region", { name: "Revisão do orçamento técnico" });
+        await expect(summary).toBeVisible();
+        await expect(dialog.locator("pre")).toContainText(route.city);
+        const review = summary.getByRole("checkbox", { name: /Conferi os dados/ });
+        const submit = dialog.getByRole("button", { name: "Agendar agora" });
+        await submit.click();
+        await expect(review).toBeFocused();
+        await page.keyboard.press("Space");
+        await expect(review).toBeChecked();
+        const notes = dialog.getByRole("textbox", { name: "Observação adicional" });
+        await notes.fill("QA — revisão alterada");
+        await expect(review).not.toBeChecked();
+        await review.check();
+        const preview = (await dialog.locator("pre").textContent())!;
+        expect(preview).toContain("*Resumo comercial");
+        expect(preview).toContain(`*Modalidade indicada:* ${route.modality}`);
+        expect(preview).toContain("*Modalidade comercial:*");
+        expect(preview).toContain("*Disponibilidade e logística:*");
+        expect(preview).not.toContain("Valor mínimo informado");
+        if (route.path.includes("pc-gamer")) {
+          expect(preview).toContain("Quantidade informada: 1");
+          expect(preview).toMatch(/monta(?:gem|r).*computador|montagem.*gamer/i);
+        }
+        expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+        expect(await summary.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+        const { default: AxeBuilder } = await import("@axe-core/playwright");
+        const axe = await new AxeBuilder({ page }).include('[data-triage="1"]')
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+        expect(axe.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+        await info.attach(`orcamento-${width}.png`, { body: await page.screenshot({ animations: "disabled" }), contentType: "image/png" });
+        await submit.click();
+        await expect(dialog.getByText(/Não foi possível confirmar o registro/)).toBeVisible();
+        const urls = await page.evaluate(() => (window as Window & { __qaCommercialWA?: string[] }).__qaCommercialWA!);
+        expect(urls).toHaveLength(1);
+        const url = new URL(urls[0]);
+        expect(url.origin + url.pathname).toBe("https://wa.me/5541997452053");
+        expect(url.searchParams.get("utm_source")).toBe("qa-r2-f2");
+        const text = url.searchParams.get("text")!;
+        expect(text.split("*Resumo comercial")[1].split("_Triagem")[0]).toBe(preview.split("*Resumo comercial")[1].split("_Triagem")[0]);
+        await dialog.getByRole("button", { name: "Voltar à revisão" }).click();
+        await expect(review).not.toBeChecked();
+        expect(errors).toEqual([]);
+      });
+    }
+  }
+});
