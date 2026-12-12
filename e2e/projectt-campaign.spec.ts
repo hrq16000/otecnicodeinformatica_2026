@@ -12,7 +12,6 @@ test.describe("PROJECTT security campaign", () => {
     await expect(page.locator('.scene-img[data-visual="2"]')).toHaveClass(/scene-active/);
     await expect(page.locator("#scene-number")).toHaveText("03 / 03");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await page.locator('a[data-projectt-open="true"]:visible').first().click();
     const opener = page.locator('a[data-projectt-open="true"]:visible').first();
     await opener.click();
     const dialog = page.locator('[data-projectt-funnel="1"]');
