@@ -23,6 +23,7 @@ import { Route as AvaliarRouteImport } from './routes/avaliar'
 import { Route as BairrosRouteImport } from './routes/bairros'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CftvRouteImport } from './routes/cftv'
+import { Route as SegurancaEletronicaRouteImport } from './routes/seguranca-eletronica'
 import { Route as ColetaEEntregaRouteImport } from './routes/coleta-e-entrega'
 import { Route as ColetaFormularioRouteImport } from './routes/coleta-formulario'
 import { Route as ComoAvaliarRouteImport } from './routes/como-avaliar'
@@ -574,6 +575,11 @@ const BlogRoute = BlogRouteImport.update({
 const CftvRoute = CftvRouteImport.update({
   id: '/cftv',
   path: '/cftv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SegurancaEletronicaRoute = SegurancaEletronicaRouteImport.update({
+  id: '/seguranca-eletronica',
+  path: '/seguranca-eletronica',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ColetaEEntregaRoute = ColetaEEntregaRouteImport.update({
@@ -3156,6 +3162,7 @@ export interface FileRoutesByFullPath {
   '/bairros': typeof BairrosRoute
   '/blog': typeof BlogRoute
   '/cftv': typeof CftvRoute
+  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/coleta-e-entrega': typeof ColetaEEntregaRoute
   '/coleta-formulario': typeof ColetaFormularioRoute
   '/como-avaliar': typeof ComoAvaliarRoute
@@ -3652,6 +3659,7 @@ export interface FileRoutesByTo {
   '/bairros': typeof BairrosRoute
   '/blog': typeof BlogRoute
   '/cftv': typeof CftvRoute
+  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/coleta-e-entrega': typeof ColetaEEntregaRoute
   '/coleta-formulario': typeof ColetaFormularioRoute
   '/como-avaliar': typeof ComoAvaliarRoute
@@ -4149,6 +4157,7 @@ export interface FileRoutesById {
   '/bairros': typeof BairrosRoute
   '/blog': typeof BlogRoute
   '/cftv': typeof CftvRoute
+  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/coleta-e-entrega': typeof ColetaEEntregaRoute
   '/coleta-formulario': typeof ColetaFormularioRoute
   '/como-avaliar': typeof ComoAvaliarRoute
@@ -6136,6 +6145,7 @@ export interface RootRouteChildren {
   BairrosRoute: typeof BairrosRoute
   BlogRoute: typeof BlogRoute
   CftvRoute: typeof CftvRoute
+  SegurancaEletronicaRoute: typeof SegurancaEletronicaRoute
   ColetaEEntregaRoute: typeof ColetaEEntregaRoute
   ColetaFormularioRoute: typeof ColetaFormularioRoute
   ComoAvaliarRoute: typeof ComoAvaliarRoute
@@ -6716,6 +6726,13 @@ declare module '@tanstack/react-router' {
       path: '/cftv'
       fullPath: '/cftv'
       preLoaderRoute: typeof CftvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seguranca-eletronica': {
+      id: '/seguranca-eletronica'
+      path: '/seguranca-eletronica'
+      fullPath: '/seguranca-eletronica'
+      preLoaderRoute: typeof SegurancaEletronicaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coleta-e-entrega': {
@@ -10097,6 +10114,7 @@ const rootRouteChildren: RootRouteChildren = {
   BairrosRoute: BairrosRoute,
   BlogRoute: BlogRoute,
   CftvRoute: CftvRoute,
+  SegurancaEletronicaRoute: SegurancaEletronicaRoute,
   ColetaEEntregaRoute: ColetaEEntregaRoute,
   ColetaFormularioRoute: ColetaFormularioRoute,
   ComoAvaliarRoute: ComoAvaliarRoute,

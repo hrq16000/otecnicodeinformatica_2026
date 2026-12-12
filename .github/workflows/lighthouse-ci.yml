@@ -109,12 +109,12 @@ jobs:
           const root = join(process.env.RUNNER_TEMP, 'lighthouse-reports');
           const devices = ['desktop', 'mobile'];
           const categories = ['performance', 'accessibility', 'best-practices', 'seo'];
-          // These two non-indexable conversion/overlap pages are already excluded
+          // These intentionally non-indexable conversion/overlap/campaign pages are excluded
           // from raw SEO assertions by both canonical LHCI matrices. They still
           // require their deliberate robots directive and EVERY other scored SEO
           // audit to pass. Never infer an exception from a low score or from a
           // report alone. Any expansion must go through editorial review.
-          const intentionalNoindex = new Set(['/assistencia-tecnica-curitiba', '/empresas']);
+          const intentionalNoindex = new Set(['/assistencia-tecnica-curitiba', '/empresas', '/seguranca-eletronica']);
           function seoTechnical(report, url) {
             const raw = report.categories.seo.score;
             const crawl = report.audits?.['is-crawlable'];

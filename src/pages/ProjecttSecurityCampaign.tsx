@@ -1,0 +1,233 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { PageSEO } from "@/components/PageSEO";
+import { useOverlayObstructed } from "@/components/ConsentBanner";
+import campaignMarkup from "./projectt/markup.html?raw";
+
+type FunnelIntent = { location: string; message: string };
+const DeferredProjecttFunnel = lazy(() =>
+  import("@/components/ProjecttFunnel").then(({ ProjecttFunnel }) => ({ default: ProjecttFunnel })),
+);
+const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
+const SCENES = [
+  { type: "ACESSO DIGITAL", title: "O acesso começa antes da entrada.", copy: "Convites digitais e QR Code, conforme a estrutura e a configuração do sistema." },
+  { type: "APLICATIVO", title: "A rotina na palma da mão.", copy: "Avisos, entregas, documentos e agendamentos em uma interface centralizada." },
+  { type: "GESTÃO EM NUVEM", title: "Mais visibilidade para a administração.", copy: "Cadastros, histórico e permissões de acesso conforme os recursos contratados." },
+];
+const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_residents", "service_administration", "service_digital_access", "final_cta", "footer", "sticky"]);
+
+export default function ProjecttSecurityCampaign() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [funnelIntent, setFunnelIntent] = useState<FunnelIntent | null>(null);
+  const [funnelMounted, setFunnelMounted] = useState(false);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const blocked = useOverlayObstructed();
+  const blockedRef = useRef(blocked);
+  blockedRef.current = blocked || Boolean(funnelIntent);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const controller = new AbortController();
+    const signal = controller.signal;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
+    root.classList.add("js");
+    const revealNodes = Array.from(root.querySelectorAll<HTMLElement>(".reveal"));
+    let revealObserver: IntersectionObserver | undefined;
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+      revealNodes.forEach((node) => node.classList.add("seen"));
+    } else {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("seen");
+          revealObserver?.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
+      revealNodes.forEach((node) => revealObserver?.observe(node));
+    }
+    const nav = root.querySelector<HTMLElement>(".navlinks");
+    const menuButton = root.querySelector<HTMLButtonElement>(".menu-toggle");
+    const closeMenu = () => { nav?.classList.remove("open"); menuButton?.setAttribute("aria-expanded", "false"); };
+    const activateTab = (activeTab: HTMLButtonElement) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>(".tab"));
+      tabs.forEach((tab) => {
+        const active = tab === activeTab;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        const panelId = tab.getAttribute("aria-controls");
+        if (panelId) { const panel = root.querySelector<HTMLElement>("#" + panelId); if (panel) panel.hidden = !active; }
+      });
+    };
+    const selectScene = (activeButton: HTMLButtonElement) => {
+      const index = Number(activeButton.dataset.scene);
+      const scene = SCENES[index];
+      if (!scene) return;
+      const screen = root.querySelector<HTMLElement>(".cinema-screen");
+      if (screen) screen.dataset.active = String(index);
+      root.querySelectorAll<HTMLButtonElement>(".scene-choice").forEach((button) => button.setAttribute("aria-pressed", String(button === activeButton)));
+      root.querySelectorAll<HTMLElement>(".scene-img").forEach((image) => image.classList.toggle("scene-active", Number(image.dataset.visual) === index));
+      const type = root.querySelector<HTMLElement>("#scene-type");
+      const title = root.querySelector<HTMLElement>("#scene-title");
+      const copy = root.querySelector<HTMLElement>("#scene-text");
+      const counter = root.querySelector<HTMLElement>("#scene-number");
+      if (type) type.textContent = scene.type;
+      if (title) title.textContent = scene.title;
+      if (copy) copy.textContent = scene.copy;
+      if (counter) counter.textContent = "0" + (index + 1) + " / 03";
+    };
+    const dialogOpeners = new WeakMap<HTMLDialogElement, HTMLElement>();
+    const openDialog = (trigger: HTMLElement, selector: string) => {
+      const dialog = root.querySelector<HTMLDialogElement>(selector);
+      if (!dialog) return;
+      dialogOpeners.set(dialog, trigger);
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+      const video = dialog.querySelector<HTMLVideoElement>("video");
+      if (video) { video.currentTime = 0; void video.play().catch(() => undefined); }
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const cta = target.closest<HTMLAnchorElement>('a[data-projectt-open="true"]');
+      if (cta && root.contains(cta)) {
+        event.preventDefault();
+        event.stopPropagation();
+        openerRef.current = cta;
+        const location = ALLOWED_LOCATIONS.has(cta.dataset.ctaLocation || "") ? cta.dataset.ctaLocation! : "other";
+        setFunnelMounted(true);
+        setFunnelIntent({ location, message: (cta.dataset.waMessage || DEFAULT_MESSAGE).trim().slice(0, 500) });
+        return;
+      }
+      if (target.closest(".menu-toggle")) {
+        const open = !nav?.classList.contains("open");
+        nav?.classList.toggle("open", open);
+        menuButton?.setAttribute("aria-expanded", String(open));
+        return;
+      }
+      if (target.closest(".navlinks a")) { closeMenu(); return; }
+      const tab = target.closest<HTMLButtonElement>(".tab");
+      if (tab) { activateTab(tab); return; }
+      const scene = target.closest<HTMLButtonElement>(".scene-choice");
+      if (scene) { selectScene(scene); return; }
+      const motion = target.closest<HTMLButtonElement>(".motion-toggle");
+      if (motion) {
+        const paused = root.classList.toggle("motion-paused");
+        motion.setAttribute("aria-pressed", String(paused));
+        motion.setAttribute("aria-label", paused ? "Retomar animações" : "Pausar animações");
+        const label = motion.querySelector<HTMLElement>("span");
+        if (label) label.textContent = paused ? "▶" : "Ⅱ";
+        return;
+      }
+      const demo = target.closest<HTMLElement>("[data-video]");
+      if (demo) { openDialog(demo, "#media"); return; }
+      const motionVideo = target.closest<HTMLElement>("[data-motion-video]");
+      if (motionVideo) { openDialog(motionVideo, "#product-motion"); return; }
+      const close = target.closest<HTMLButtonElement>(".media-dialog .close");
+      if (close) { const dialog = close.closest<HTMLDialogElement>("dialog"); if (dialog?.open) dialog.close(); }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+      const target = event.target;
+      if (!(target instanceof HTMLButtonElement) || !target.classList.contains("tab")) return;
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>(".tab"));
+      const index = tabs.indexOf(target);
+      if (index < 0) return;
+      let next = index;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[next]?.focus();
+      if (tabs[next]) activateTab(tabs[next]);
+    };
+    root.addEventListener("click", onClick, { signal });
+    root.addEventListener("keydown", onKeyDown, { signal });
+    const stage = root.querySelector<HTMLElement>(".stage");
+    if (stage && finePointer.matches && !reduceMotion.matches) {
+      stage.addEventListener("pointermove", (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        stage.style.setProperty("--rx", ((0.5 - y) * 2.5) + "deg");
+        stage.style.setProperty("--ry", ((x - 0.5) * 3) + "deg");
+      }, { signal });
+      stage.addEventListener("pointerleave", () => {
+        stage.style.setProperty("--rx", "0deg");
+        stage.style.setProperty("--ry", "0deg");
+      }, { signal });
+    }
+    root.querySelectorAll<HTMLDialogElement>(".media-dialog").forEach((dialog) => {
+      dialog.addEventListener("close", () => {
+        dialog.querySelector("video")?.pause();
+        dialogOpeners.get(dialog)?.focus({ preventScroll: true });
+        dialogOpeners.delete(dialog);
+      }, { signal });
+    });
+    const progress = root.querySelector<HTMLElement>(".progress");
+    const hero = root.querySelector<HTMLElement>(".hero");
+    const closing = root.querySelector<HTMLElement>(".closing");
+    const floating = root.querySelector<HTMLAnchorElement>(".floating");
+    let frame = 0;
+    const update = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      if (progress) progress.style.width = (ratio * 100) + "%";
+      const visible = Boolean(hero && closing && hero.getBoundingClientRect().bottom < 180 && closing.getBoundingClientRect().top > window.innerHeight * 0.7 && !blockedRef.current);
+      if (floating) {
+        floating.classList.toggle("off", !visible);
+        floating.tabIndex = visible ? 0 : -1;
+        floating.setAttribute("aria-hidden", String(!visible));
+      }
+    };
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => { frame = 0; update(); });
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true, signal });
+    window.addEventListener("resize", scheduleUpdate, { passive: true, signal });
+    update();
+    return () => {
+      controller.abort();
+      revealObserver?.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+      root.classList.remove("js", "motion-paused");
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const floating = root?.querySelector<HTMLAnchorElement>(".floating");
+    const hero = root?.querySelector<HTMLElement>(".hero");
+    const closing = root?.querySelector<HTMLElement>(".closing");
+    if (!floating) return;
+    const visible = Boolean(!blocked && !funnelIntent && hero && closing && hero.getBoundingClientRect().bottom < 180 && closing.getBoundingClientRect().top > window.innerHeight * 0.7);
+    floating.classList.toggle("off", !visible);
+    floating.tabIndex = visible ? 0 : -1;
+    floating.setAttribute("aria-hidden", String(!visible));
+  }, [blocked, funnelIntent]);
+
+  return (
+    <>
+      <PageSEO title="Segurança eletrônica para condomínios e empresas | OTI × PROJECTT"
+        description="Conheça a experiência PROJECTT para controle de acesso, visitantes, entregas e comunicação em condomínios, administradoras e empresas. Solicite uma avaliação técnica pela parceria OTI × PROJECTT."
+        path="/seguranca-eletronica" noindex={true}
+        ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-video-poster.webp" />
+      <div id="projectt-campaign" ref={rootRef} data-projectt-campaign="true"
+        dangerouslySetInnerHTML={{ __html: campaignMarkup }} />
+      {funnelMounted && (
+        <Suspense fallback={<div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/70 p-4"><p role="status" className="rounded-xl bg-[#081426] px-5 py-4 text-sm text-white">Preparando sua avaliação…</p></div>}>
+          <DeferredProjecttFunnel intent={funnelIntent} onClose={() => {
+          const opener = openerRef.current;
+          openerRef.current = null;
+          setFunnelIntent(null);
+          window.requestAnimationFrame(() => opener?.focus({ preventScroll: true }));
+        }} />
+        </Suspense>
+      )}
+    </>
+  );
+}
