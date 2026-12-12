@@ -16,6 +16,9 @@ import {
   QUALIFICATION_NOME,
   QUALIFICATION_BAIRRO,
   BUSINESS_FIELDS,
+  PROJECTT_FIELDS,
+  PROJECTT_TRIAGE_CONTEXT,
+  type TriageContext,
   BUSINESS_INTENT_OPTIONS,
   BUSINESS_ENGAGEMENT_OPTIONS,
   BUSINESS_DEVICE_RANGE_OPTIONS,
@@ -173,7 +176,10 @@ export function removeUnneededAddress(a: TriageAnswers): TriageAnswers {
 // CAMPOS DO RAMO EMPRESARIAL
 // ─────────────────────────────────────────────────────────────
 /** Etapa "business-need": nome, empresa, necessidade e tipo de engajamento. */
-export function getBusinessNeedFields(_a: TriageAnswers): Field[] {
+export function getBusinessNeedFields(_a: TriageAnswers, context?: TriageContext): Field[] {
+  if (context === PROJECTT_TRIAGE_CONTEXT) {
+    return [QUALIFICATION_NOME, BUSINESS_FIELDS.empresa, PROJECTT_FIELDS.establishment];
+  }
   return [
     QUALIFICATION_NOME,
     BUSINESS_FIELDS.empresa,
@@ -183,7 +189,10 @@ export function getBusinessNeedFields(_a: TriageAnswers): Field[] {
 }
 
 /** Etapa "business-context": ambiente e impacto. */
-export function getBusinessContextFields(a: TriageAnswers): Field[] {
+export function getBusinessContextFields(a: TriageAnswers, context?: TriageContext): Field[] {
+  if (context === PROJECTT_TRIAGE_CONTEXT) {
+    return [PROJECTT_FIELDS.units, PROJECTT_FIELDS.needs, PROJECTT_FIELDS.details];
+  }
   const out: Field[] = [BUSINESS_FIELDS.deviceRange, BUSINESS_FIELDS.environment];
   // Avaliação recorrente não pergunta impacto de incidente pontual.
   if (!isRecurring(a)) out.push(BUSINESS_FIELDS.impact);
@@ -199,7 +208,15 @@ export function getBusinessContextFields(a: TriageAnswers): Field[] {
 }
 
 /** Etapa "business-modality": modalidade condicional + localização. */
-export function getBusinessModalityFields(a: TriageAnswers): Field[] {
+export function getBusinessModalityFields(a: TriageAnswers, context?: TriageContext): Field[] {
+  if (context === PROJECTT_TRIAGE_CONTEXT) {
+    return [{
+      ...QUALIFICATION_BAIRRO,
+      label: "Cidade / UF do empreendimento",
+      placeholder: "Ex.: Curitiba / PR",
+      helper: "Informe a localidade do empreendimento. Não utilizamos GPS automático.",
+    }];
+  }
   const options = getBusinessModalityValues(a.business["biz-intent"], a.business["biz-engagement"]);
   return [
     { ...BUSINESS_FIELDS.modality, options },
@@ -385,7 +402,19 @@ export function getTermsForRoute(route: ServiceRoute): TermItem[] {
  * Termos efetivos considerando o ramo. PJ recorrente troca os termos de preço
  * por ciência neutra de que escopo e valores dependem de avaliação.
  */
-export function getTermsForAnswers(a: TriageAnswers): TermItem[] {
+export function getTermsForAnswers(a: TriageAnswers, context?: TriageContext): TermItem[] {
+  if (context === PROJECTT_TRIAGE_CONTEXT) {
+    return [
+      {
+        id: "projectt-purpose",
+        text: "Esta solicitação organiza as informações para uma avaliação inicial. Não representa orçamento, projeto, instalação ou garantia de disponibilidade.",
+      },
+      {
+        id: "projectt-privacy",
+        text: "Não incluí senhas, códigos de acesso ou dados pessoais de moradores e usuários. Autorizo o uso das informações para contato sobre esta solicitação, conforme a Política de Privacidade.",
+      },
+    ];
+  }
   if (isRecurring(a)) {
     return [
       {
@@ -451,7 +480,7 @@ function validateFields(a: TriageAnswers, fields: Field[]): ValidationResult | n
   return null;
 }
 
-export function validateStep(step: number, a: TriageAnswers): ValidationResult {
+export function validateStep(step: number, a: TriageAnswers, context?: TriageContext): ValidationResult {
   const name = getStepName(step, a);
   if (name === "customer") {
     return a.customerType ? { ok: true } : { ok: false, reason: "Selecione para quem é o atendimento." };
@@ -471,15 +500,15 @@ export function validateStep(step: number, a: TriageAnswers): ValidationResult {
     return { ok: true };
   }
   if (name === "business-need") {
-    return validateFields(a, getBusinessNeedFields(a)) ?? { ok: true };
+    return validateFields(a, getBusinessNeedFields(a, context)) ?? { ok: true };
   }
   if (name === "business-context") {
-    return validateFields(a, getBusinessContextFields(a)) ?? { ok: true };
+    return validateFields(a, getBusinessContextFields(a, context)) ?? { ok: true };
   }
   if (name === "business-modality") {
-    const invalid = validateFields(a, getBusinessModalityFields(a));
+    const invalid = validateFields(a, getBusinessModalityFields(a, context));
     if (invalid) return invalid;
-    if (!a.urgency) {
+    if (context !== PROJECTT_TRIAGE_CONTEXT && !a.urgency) {
       return { ok: false, firstIncomplete: "__urgency", reason: "Selecione a urgência." };
     }
     return { ok: true };
@@ -488,7 +517,7 @@ export function validateStep(step: number, a: TriageAnswers): ValidationResult {
     return { ok: true };
   }
   if (name === "terms") {
-    for (const t of getTermsForAnswers(a)) {
+    for (const t of getTermsForAnswers(a, context)) {
       if (!a.termsAccepted[t.id]) {
         return { ok: false, firstIncomplete: t.id, reason: "Confirme todos os itens para continuar." };
       }
@@ -595,10 +624,31 @@ function detailLabel(eq: EquipmentConfig, a: TriageAnswers): string {
   return parts.join(" · ");
 }
 
-export function buildTriageSummary(a: TriageAnswers): SummaryRow[] {
+export function buildTriageSummary(a: TriageAnswers, context?: TriageContext): SummaryRow[] {
   const eq = getEquipment(a.equipment);
   const rules = getPricingRules(a);
   const rows: SummaryRow[] = [];
+
+  if (context === PROJECTT_TRIAGE_CONTEXT) {
+    const optionLabel = (field: Field, raw?: string) =>
+      field.options?.find((option) => option.value === raw)?.label ?? raw ?? "";
+    const establishment = optionLabel(PROJECTT_FIELDS.establishment, a.business[PROJECTT_FIELDS.establishment.id]);
+    const units = optionLabel(PROJECTT_FIELDS.units, a.business[PROJECTT_FIELDS.units.id]);
+    const needs = (a.business[PROJECTT_FIELDS.needs.id] ?? "")
+      .split(",").map((value) => value.trim()).filter(Boolean)
+      .map((value) => optionLabel(PROJECTT_FIELDS.needs, value)).filter(Boolean);
+    rows.push({ label: "Projeto", value: "Segurança eletrônica · OTI × PROJECTT" });
+    if (a.fields.nome) rows.push({ label: "Contato", value: a.fields.nome });
+    if (a.business["biz-empresa"]) rows.push({ label: "Organização", value: a.business["biz-empresa"] });
+    if (establishment) rows.push({ label: "Tipo de empreendimento", value: establishment });
+    if (units) rows.push({ label: "Unidades / acessos", value: units });
+    if (needs.length) rows.push({ label: "Soluções de interesse", value: needs.join(" · ") });
+    if (a.business[PROJECTT_FIELDS.details.id]?.trim()) {
+      rows.push({ label: "Detalhes adicionais", value: a.business[PROJECTT_FIELDS.details.id].trim() });
+    }
+    if (a.fields.bairro) rows.push({ label: "Cidade / UF", value: a.fields.bairro });
+    return rows;
+  }
 
   if (isBusiness(a)) {
     rows.push({ label: "Tipo de atendimento", value: "Empresa / organização" });
@@ -685,7 +735,34 @@ export function buildWhatsAppMessage(
   a: TriageAnswers,
   triageId: string,
   originUrl?: string,
+  context?: TriageContext,
 ): string {
+  if (context === PROJECTT_TRIAGE_CONTEXT) {
+    const rows = buildTriageSummary(a, context);
+    const lines: string[] = [
+      "Olá! Solicito uma avaliação de segurança eletrônica pela parceria OTI × PROJECTT.",
+      "Concluí a triagem pelo site e revisei as informações abaixo.",
+      "",
+    ];
+    for (const row of rows) {
+      if (row.value.trim()) lines.push(`*${row.label}:* ${row.value}`);
+    }
+    if (originUrl) lines.push(`*Página de origem:* ${originUrl}`);
+    lines.push("");
+    lines.push("Solicito contato para avaliar escopo e próximos passos. Orçamento, projeto, prazos e disponibilidade serão definidos após análise técnica.");
+    lines.push("Confirmo que li e aceitei as condições apresentadas.");
+    const locality = parseExplicitLocality(a.fields.bairro || "").locality;
+    lines.push(buildTrackingLine({
+      cat: "empresa",
+      sym: "projectt_avaliacao",
+      cidade: locality?.city || "nao-informado",
+      bairro: locality?.neighborhood,
+      servico: "avaliacao-seguranca-eletronica",
+    }));
+    lines.push(`_Triagem ${triageId} · ${new Date().toLocaleString("pt-BR")} · v${TRIAGE_VERSION}_`);
+    return lines.join("\n");
+  }
+
   const rows = buildTriageSummary(a);
   const business = isBusiness(a);
   const lines: string[] = [];

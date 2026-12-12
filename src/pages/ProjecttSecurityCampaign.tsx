@@ -18,6 +18,7 @@ const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_card", "mid_page",
 export default function ProjecttSecurityCampaign() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [funnelIntent, setFunnelIntent] = useState<FunnelIntent | null>(null);
+  const [funnelMounted, setFunnelMounted] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
   const blocked = useOverlayObstructed();
   const blockedRef = useRef(blocked);
@@ -94,6 +95,7 @@ export default function ProjecttSecurityCampaign() {
         event.stopPropagation();
         openerRef.current = cta;
         const location = ALLOWED_LOCATIONS.has(cta.dataset.ctaLocation || "") ? cta.dataset.ctaLocation! : "other";
+        setFunnelMounted(true);
         setFunnelIntent({ location, message: (cta.dataset.waMessage || DEFAULT_MESSAGE).trim().slice(0, 500) });
         return;
       }
@@ -216,7 +218,7 @@ export default function ProjecttSecurityCampaign() {
         ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-video-poster.webp" />
       <div id="projectt-campaign" ref={rootRef} data-projectt-campaign="true"
         dangerouslySetInnerHTML={{ __html: campaignMarkup }} />
-      {funnelIntent && (
+      {funnelMounted && (
         <Suspense fallback={<div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/70 p-4"><p role="status" className="rounded-xl bg-[#081426] px-5 py-4 text-sm text-white">Preparando sua avaliação…</p></div>}>
           <DeferredProjecttFunnel intent={funnelIntent} onClose={() => {
           const opener = openerRef.current;

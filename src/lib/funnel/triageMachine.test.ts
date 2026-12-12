@@ -6,6 +6,12 @@ import {
   getDetailsFields,
   getEventField,
   getTermsForRoute,
+  getTermsForAnswers,
+  getBusinessNeedFields,
+  getBusinessContextFields,
+  getBusinessModalityFields,
+  getSteps,
+  resetForCustomerType,
   validateStep,
   resetForEquipment,
   resetForSymptom,
@@ -13,7 +19,7 @@ import {
   buildTriageSummary,
   STEPS,
 } from "./triageMachine";
-import { EMPTY_ANSWERS, type TriageAnswers } from "./triageConfig";
+import { EMPTY_ANSWERS, PROJECTT_FIELDS, PROJECTT_TRIAGE_CONTEXT, type TriageAnswers } from "./triageConfig";
 
 function base(patch: Partial<TriageAnswers>): TriageAnswers {
   return { ...EMPTY_ANSWERS, customerType: "residential", ...patch, fields: { ...(patch.fields ?? {}) } };
@@ -213,5 +219,68 @@ describe("cabeamento contextual", () => {
       "nome", "bairro", "symptom",
     ]);
     expect(buildWhatsAppMessage(answers, "QA-CABEAMENTO")).toContain("Dois pontos");
+  });
+});
+
+
+describe("triageMachine — contexto PROJECTT no motor canônico", () => {
+  const baseProjectt = resetForCustomerType(EMPTY_ANSWERS, "business");
+  const completeProjectt: TriageAnswers = {
+    ...baseProjectt,
+    fields: { nome: "Pessoa QA", bairro: "Centro, Curitiba" },
+    business: {
+      [PROJECTT_FIELDS.establishment.id]: "condominio-residencial",
+      [PROJECTT_FIELDS.units.id]: "31-60",
+      [PROJECTT_FIELDS.needs.id]: "controle-acesso,cftv",
+    },
+  };
+
+  it("reutiliza a sequência empresarial canônica e os campos específicos da campanha", () => {
+    expect(getSteps(completeProjectt)).toContain("business-need");
+    expect(getBusinessNeedFields(completeProjectt, PROJECTT_TRIAGE_CONTEXT).map((field) => field.id))
+      .toContain(PROJECTT_FIELDS.establishment.id);
+    expect(getBusinessContextFields(completeProjectt, PROJECTT_TRIAGE_CONTEXT).map((field) => field.id))
+      .toContain(PROJECTT_FIELDS.needs.id);
+    expect(getBusinessModalityFields(completeProjectt, PROJECTT_TRIAGE_CONTEXT).map((field) => field.id))
+      .toEqual(["bairro"]);
+  });
+
+  it("valida empreendimento, necessidades e localidade pela máquina canônica", () => {
+    const missingEstablishment = validateStep(1, baseProjectt, PROJECTT_TRIAGE_CONTEXT);
+    expect(missingEstablishment.ok).toBe(false);
+    expect(missingEstablishment.firstIncomplete).toBe(PROJECTT_FIELDS.establishment.id);
+
+    const missingLocality = validateStep(3, {
+      ...completeProjectt,
+      fields: { nome: "Pessoa QA" },
+    }, PROJECTT_TRIAGE_CONTEXT);
+    expect(missingLocality.ok).toBe(false);
+    expect(missingLocality.firstIncomplete).toBe("bairro");
+
+    expect(validateStep(3, completeProjectt, PROJECTT_TRIAGE_CONTEXT).ok).toBe(true);
+    expect(validateStep(4, completeProjectt, PROJECTT_TRIAGE_CONTEXT).ok).toBe(false);
+    const accepted = {
+      ...completeProjectt,
+      termsAccepted: Object.fromEntries(getTermsForAnswers(completeProjectt, PROJECTT_TRIAGE_CONTEXT).map((term) => [term.id, true])),
+    };
+    expect(validateStep(4, accepted, PROJECTT_TRIAGE_CONTEXT).ok).toBe(true);
+  });
+
+  it("gera resumo e mensagem PROJECTT sem aplicar preços do suporte de informática", () => {
+    const summary = buildTriageSummary(completeProjectt, PROJECTT_TRIAGE_CONTEXT);
+    expect(summary.find((row) => row.label === "Tipo de empreendimento")?.value).toBe("Condomínio residencial");
+    expect(summary.find((row) => row.label === "Cidade / UF")?.value).toBe("Centro, Curitiba");
+    expect(summary.some((row) => row.label === "Valor mínimo informado")).toBe(false);
+
+    const message = buildWhatsAppMessage(
+      completeProjectt,
+      "T-PROJECTT-QA",
+      "/seguranca-eletronica",
+      PROJECTT_TRIAGE_CONTEXT,
+    );
+    expect(message).toContain("OTI × PROJECTT");
+    expect(message).toContain("Controle de acesso");
+    expect(message).toContain("CFTV / câmeras");
+    expect(message).not.toMatch(/R\\$\\s?\\d/);
   });
 });

@@ -185,6 +185,7 @@ export const TriageField = forwardRef<HTMLDivElement, Props>(
             placeholder={field.placeholder}
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
+            maxLength={field.maxLength}
             onChange={(e) => onChange(e.target.value)}
           />
         )}
