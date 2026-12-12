@@ -4,7 +4,7 @@ test.describe("PROJECTT security campaign", () => {
   test("renders the campaign and opens its dedicated evaluation flow", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(String(error)));
-    await page.goto("/seguranca-eletronica", { waitUntil: "domcontentloaded" });
+    await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#projectt-campaign h1")).toContainText("Seu condomínio");
     await page.waitForFunction(() => document.querySelector("#projectt-campaign")?.classList.contains("js"));
     const finalScene = page.locator('.scene-choice[data-scene="2"]');
@@ -23,7 +23,7 @@ test.describe("PROJECTT security campaign", () => {
   });
   test("keeps reveal content visible when reduced motion is requested", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/seguranca-eletronica", { waitUntil: "domcontentloaded" });
+    await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelector("#projectt-campaign")?.classList.contains("js"));
     await expect(page.locator("#projectt-campaign .reveal").first()).toHaveClass(/seen/);
   });

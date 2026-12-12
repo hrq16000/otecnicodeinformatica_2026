@@ -21,7 +21,7 @@ const STEP_NAMES = ["projectt_type", "projectt_details", "projectt_review"];
 const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_card", "mid_page", "final_cta", "footer", "sticky", "other"]);
 function normalizeLocation(raw?: string) { return raw && ALLOWED_LOCATIONS.has(raw) ? raw : "other"; }
 
-export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onClose: () => void }) {
+export function ProjecttFunnel({ intent, onClose, onRestoreFocus }: { intent: FunnelIntent; onClose: () => void; onRestoreFocus: () => void }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [location, setLocation] = useState("hero");
@@ -163,6 +163,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) closeFunnel(); }}>
       <DialogContent id="projectt-evaluation" data-triage="1" data-projectt-funnel="1"
+        onCloseAutoFocus={(event) => { event.preventDefault(); onRestoreFocus(); }}
         className="z-[130] w-[calc(100vw-1.25rem)] max-w-[680px] max-h-[92dvh] overflow-y-auto border border-cyan-300/20 bg-[#081426] p-0 text-slate-50 shadow-2xl sm:rounded-2xl">
         <div className="border-b border-white/10 bg-gradient-to-r from-cyan-400/10 via-indigo-400/10 to-violet-400/10 px-5 py-5 sm:px-7">
           <div className="flex items-center justify-between gap-3">
@@ -245,7 +246,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
           </div>}
           {error && <p role="alert" aria-live="polite" className="rounded-lg border border-rose-300/25 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">{error}</p>}
           <div className="flex flex-col-reverse gap-2 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            {step > 0 && step < 3 ? <Button type="button" variant="ghost" onClick={() => { setError(""); setStep(step - 1); }} className="text-slate-300 hover:bg-white/10 hover:text-white">Voltar</Button> : <span/>}
+            {step > 0 && step < 3 ? <Button type="button" variant="ghost" disabled={submitting} onClick={() => { setError(""); setStep(step - 1); }} className="text-slate-300 hover:bg-white/10 hover:text-white">Voltar</Button> : <span/>}
             {step === 0 && <Button type="button" disabled={!type} onClick={goForward} className="bg-cyan-300 font-bold text-slate-950 hover:bg-cyan-200">Continuar</Button>}
             {step === 1 && <Button type="button" onClick={goForward} className="bg-cyan-300 font-bold text-slate-950 hover:bg-cyan-200">Revisar solicitação</Button>}
             {step === 2 && <Button type="button" disabled={submitting} onClick={submitReviewedRequest} className="bg-cyan-300 font-bold text-slate-950 hover:bg-cyan-200">{submitting ? "Registrando..." : "Registrar solicitação"}</Button>}
