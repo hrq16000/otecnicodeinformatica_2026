@@ -11,6 +11,20 @@ test.describe("PROJECTT security campaign", () => {
     await finalScene.click();
     await expect(page.locator('.scene-img[data-visual="2"]')).toHaveClass(/scene-active/);
     await expect(page.locator("#scene-number")).toHaveText("03 / 03");
+
+    const motionToggle = page.locator(".motion-toggle");
+    await motionToggle.click();
+    await expect(motionToggle).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#projectt-campaign")).toHaveClass(/motion-paused/);
+    const administrationTab = page.getByRole("tab", { name: /Administração/ });
+    await administrationTab.click();
+    const administrationPanel = page.locator("#panel-gestao");
+    await expect(administrationPanel).toBeVisible();
+    await expect(administrationPanel).toHaveCSS("opacity", "1");
+    await expect(administrationPanel).toHaveCSS("transform", "none");
+    await expect(administrationPanel.getByRole("link", { name: /Solicitar avaliação/ })).toBeVisible();
+    await motionToggle.click();
+
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
     const campaignCtas = page.locator('a[data-projectt-open="true"]');
