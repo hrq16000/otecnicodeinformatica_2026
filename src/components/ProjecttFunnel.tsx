@@ -75,9 +75,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
     trackFunnelClose(stepRef.current, "seguranca_eletronica");
     resetFunnelBranchContext();
     setOpen(false);
-    // The page restores focus to the exact CTA before unmounting this dialog.
-    onClose();
-  }, [onClose]);
+  }, []);
 
   useEffect(() => { openFunnel(intent); }, [intent, openFunnel]);
   useEffect(() => () => {
@@ -164,7 +162,11 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) closeFunnel(); }}>
       <DialogContent id="projectt-evaluation" data-triage="1" data-projectt-funnel="1"
-
+        onCloseAutoFocus={(event) => {
+          // Radix's default restoration targets no DialogTrigger; restore the originating campaign CTA instead.
+          event.preventDefault();
+          onClose();
+        }}
         className="z-[130] w-[calc(100vw-1.25rem)] max-w-[680px] max-h-[92dvh] overflow-y-auto border border-cyan-300/20 bg-[#081426] p-0 text-slate-50 shadow-2xl sm:rounded-2xl">
         <div className="border-b border-white/10 bg-gradient-to-r from-cyan-400/10 via-indigo-400/10 to-violet-400/10 px-5 py-5 sm:px-7">
           <div className="flex items-center justify-between gap-3">
