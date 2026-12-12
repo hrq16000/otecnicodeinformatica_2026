@@ -14,7 +14,8 @@
         "http://localhost:4173/servicos/redes-e-wifi",
         "http://localhost:4173/bairros/batel",
         "http://localhost:4173/bairros/agua-verde",
-        "http://localhost:4173/tecnico-informatica-sao-jose-pinhais"
+        "http://localhost:4173/tecnico-informatica-sao-jose-pinhais",
+        "http://localhost:4173/seguranca-eletronica"
       ],
       "startServerCommand": "npm run preview -- --port 4173",
       "startServerReadyPattern": "Ready on",
