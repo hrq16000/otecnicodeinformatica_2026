@@ -21,7 +21,7 @@ const STEP_NAMES = ["projectt_type", "projectt_details", "projectt_review"];
 const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_card", "mid_page", "final_cta", "footer", "sticky", "other"]);
 function normalizeLocation(raw?: string) { return raw && ALLOWED_LOCATIONS.has(raw) ? raw : "other"; }
 
-export function ProjecttFunnel({ intent, onClose, onRestoreFocus }: { intent: FunnelIntent; onClose: () => void; onRestoreFocus: () => void }) {
+export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onClose: () => void }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [location, setLocation] = useState("hero");
@@ -74,10 +74,10 @@ export function ProjecttFunnel({ intent, onClose, onRestoreFocus }: { intent: Fu
     document.body.removeAttribute("data-triage-open");
     trackFunnelClose(stepRef.current, "seguranca_eletronica");
     resetFunnelBranchContext();
-    // Keep this component mounted until Radix completes close autofocus.
-    // The parent is unmounted from onCloseAutoFocus after focus is scheduled.
     setOpen(false);
-  }, []);
+    // The page restores focus to the exact CTA before unmounting this dialog.
+    onClose();
+  }, [onClose]);
 
   useEffect(() => { openFunnel(intent); }, [intent, openFunnel]);
   useEffect(() => () => {
@@ -164,7 +164,7 @@ export function ProjecttFunnel({ intent, onClose, onRestoreFocus }: { intent: Fu
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) closeFunnel(); }}>
       <DialogContent id="projectt-evaluation" data-triage="1" data-projectt-funnel="1"
-        onCloseAutoFocus={(event) => { event.preventDefault(); onRestoreFocus(); onClose(); }}
+
         className="z-[130] w-[calc(100vw-1.25rem)] max-w-[680px] max-h-[92dvh] overflow-y-auto border border-cyan-300/20 bg-[#081426] p-0 text-slate-50 shadow-2xl sm:rounded-2xl">
         <div className="border-b border-white/10 bg-gradient-to-r from-cyan-400/10 via-indigo-400/10 to-violet-400/10 px-5 py-5 sm:px-7">
           <div className="flex items-center justify-between gap-3">
