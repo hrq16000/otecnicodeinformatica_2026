@@ -20,6 +20,7 @@ import {
 
 type FunnelIntent = { location?: string; message?: string } | null;
 type Attempt = { key: string; submissionId: string | undefined; triageId: string; message: string };
+type VisibleStepName = Exclude<StepName, "customer">;
 const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
 const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_card", "mid_page", "final_cta", "footer", "sticky", "other"]);
 const VISIBLE_STEP_NAMES: StepName[] = ["business-need", "business-context", "business-modality", "terms", "review"];
@@ -47,7 +48,8 @@ function getStepTitle(step: StepName): string {
 
 export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onClose: () => void }) {
   const [open, setOpen] = useState(false);
-  const [stepName, setStepName] = useState<StepName>("business-need");
+  // This is only the active canonical StepName; qualification rules remain in triageMachine.
+  const [stepName, setStepName] = useState<VisibleStepName>("business-need");
   const [answers, setAnswers] = useState<TriageAnswers>(() => resetForCustomerType(EMPTY_ANSWERS, "business"));
   const answersRef = useRef(answers);
   const [location, setLocation] = useState("hero");
@@ -63,13 +65,13 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [reviewTriageId, setReviewTriageId] = useState(() => makeTriageId());
   const openRef = useRef(false);
-  const stepRef = useRef<StepName>(stepName);
+  const stepRef = useRef<VisibleStepName>(stepName);
   stepRef.current = stepName;
   const attemptRef = useRef<Attempt | null>(null);
   const utmsRef = useRef<UtmPayload>({});
   const sessionId = useMemo(() => getSessionId(), []);
   const steps = getSteps(answers);
-  const visibleSteps = steps.filter((name) => name !== "customer");
+  const visibleSteps = steps.filter((name): name is VisibleStepName => name !== "customer");
   const visibleIndex = Math.max(0, visibleSteps.indexOf(stepName));
   const terms = getTermsForAnswers(answers, PROJECTT_TRIAGE_CONTEXT);
 
@@ -104,7 +106,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
       setStepName("business-need");
     } else if (!registered) {
       const currentSteps = getSteps(current);
-      const firstIncomplete = currentSteps.find((name, index) =>
+      const firstIncomplete = currentSteps.find((name, index): name is VisibleStepName =>
         name !== "customer" && name !== "review" && !validateStep(index, current, PROJECTT_TRIAGE_CONTEXT).ok
       );
       setStepName(firstIncomplete ?? "review");
@@ -247,7 +249,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
         marca: "PROJECTT",
         sintoma: "projectt_avaliacao",
         requiresColeta: false,
-        minimumAccepted: true,
+        minimumAccepted: true, // Existing recorder gate; PROJECTT acceptance is collected in the terms step.
         ctaLocation: location,
         waMessage: attempt.message,
         reviewedLocality: answers.fields.bairro,
@@ -346,7 +348,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
           onClose();
         }}
         onEscapeKeyDown={(event) => { if (submittingRef.current) event.preventDefault(); }}
-        className="dark z-[130] w-[calc(100vw-1.25rem)] max-w-[680px] max-h-[92dvh] overflow-y-auto border border-cyan-300/20 bg-[#081426] p-0 text-slate-50 shadow-2xl sm:rounded-2xl"
+        className="dark [&>button:last-child]:hidden z-[130] w-[calc(100vw-1.25rem)] max-w-[680px] max-h-[92dvh] overflow-y-auto border border-cyan-300/20 bg-[#081426] p-0 text-slate-50 shadow-2xl sm:rounded-2xl"
       >
         <div className="border-b border-white/10 bg-gradient-to-r from-cyan-400/10 via-indigo-400/10 to-violet-400/10 px-5 py-5 sm:px-7">
           <div className="flex items-center justify-between gap-3">
@@ -398,6 +400,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
                   {terms.map((term) => (
                     <label key={term.id} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-relaxed text-slate-200">
                       <Checkbox
+                        id={term.id}
                         checked={!!answers.termsAccepted[term.id]}
                         onCheckedChange={(value) => updateTerm(term.id, !!value)}
                         className="mt-0.5 border-white/30 data-[state=checked]:border-cyan-300 data-[state=checked]:bg-cyan-300"
