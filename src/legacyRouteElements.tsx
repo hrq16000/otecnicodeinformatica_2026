@@ -4,7 +4,7 @@ import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 // Importações eager apenas no bundle SSR: evitam que os textos LCP destas
 // rotas medidas dependam da revelação de uma fronteira React.lazy em isolate frio.
 // No cliente, os mesmos módulos continuam divididos por rota.
-const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr, empresasSsr, ofertaSuporteCuritibaSsr] = import.meta.env.SSR
+const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJoseSsr, batelSsr, servicoCoreSsr, assistenciaTecnicaCuritibaSsr, empresasSsr, ofertaSuporteCuritibaSsr, projecttSecurityCampaignSsr] = import.meta.env.SSR
   ? await Promise.all([
       import("./pages/TermosCondicoes"),
       import("./pages/problemas/ClusterProblemaPage"),
@@ -15,8 +15,9 @@ const [termosCondicoesSsr, clusterProblemaPageSsr, problemasHubSsr, tecnicoSaoJo
       import("./pages/AssistenciaTecnicaCuritiba"),
       import("./pages/Empresas"),
       import("./pages/OfertaSuporteCuritiba"),
+      import("./pages/ProjecttSecurityCampaign"),
     ])
-  : [null, null, null, null, null, null, null, null, null];
+  : [null, null, null, null, null, null, null, null, null, null];
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -602,7 +603,9 @@ const CFTVGuaratuba = lazyPagina(() => import("./pages/cftv/CFTVGuaratuba"));
 const CFTVAraucaria = lazyPagina(() => import("./pages/cftv/CFTVAraucaria"));
 const CFTVCampoLargo = lazyPagina(() => import("./pages/cftv/CFTVCampoLargo"));
 const CFTVPinhais = lazyPagina(() => import("./pages/cftv/CFTVPinhais"));
-const ProjecttSecurityCampaign = lazyPagina(() => import("./pages/ProjecttSecurityCampaign"));
+const ProjecttSecurityCampaign = projecttSecurityCampaignSsr
+  ? comSinkDeJsonLd(projecttSecurityCampaignSsr.default)
+  : lazyPagina(() => import("./pages/ProjecttSecurityCampaign"));
 
 const SocialProofProvider = lazy(() => import("@/components/social-proof").then((m) => ({ default: m.SocialProofProvider })));
 const GA4ChecklistPanel = lazy(() => import("@/components/GA4ChecklistPanel").then((m) => ({ default: m.GA4ChecklistPanel })));
