@@ -346,6 +346,16 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           onClose();
+          // Radix restores focus after its close animation. Resolve the CTA by
+          // its unique campaign location after the focus scope has unmounted.
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              const opener = Array.from(
+                document.querySelectorAll<HTMLAnchorElement>('#projectt-campaign a[data-projectt-open="true"]'),
+              ).find((anchor) => anchor.dataset.ctaLocation === location);
+              opener?.focus({ preventScroll: true });
+            });
+          });
         }}
         onEscapeKeyDown={(event) => { if (submittingRef.current) event.preventDefault(); }}
         className="dark [&>button:last-child]:hidden z-[130] w-[calc(100vw-1.25rem)] max-w-[680px] max-h-[92dvh] overflow-y-auto border border-cyan-300/20 bg-[#081426] p-0 text-slate-50 shadow-2xl sm:rounded-2xl"
