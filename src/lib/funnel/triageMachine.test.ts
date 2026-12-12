@@ -246,8 +246,7 @@ describe("triageMachine — contexto PROJECTT no motor canônico", () => {
   });
 
   it("valida empreendimento, necessidades e localidade pela máquina canônica", () => {
-    const namedProjectt = { ...baseProjectt, fields: { nome: "Pessoa QA" } };
-    const missingEstablishment = validateStep(1, namedProjectt, PROJECTT_TRIAGE_CONTEXT);
+    const missingEstablishment = validateStep(1, baseProjectt, PROJECTT_TRIAGE_CONTEXT);
     expect(missingEstablishment.ok).toBe(false);
     expect(missingEstablishment.firstIncomplete).toBe(PROJECTT_FIELDS.establishment.id);
 

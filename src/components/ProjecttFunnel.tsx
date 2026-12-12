@@ -10,7 +10,7 @@ import {
   trackFunnelBlocked, trackFunnelBranch, trackFunnelClose, trackFunnelOpen,
   trackFunnelQualification, trackFunnelStep, trackFunnelSubmit, trackWaClick,
 } from "@/lib/funnelAnalytics";
-import { getSessionId, makeSubmissionId, recordSubmission } from "@/lib/funnelSubmission";
+import { getSessionId, makeSubmissionId, recordSubmission, type SubmissionReceipt } from "@/lib/funnelSubmission";
 import { EMPTY_ANSWERS, PROJECTT_TRIAGE_CONTEXT, type Field, type TriageAnswers } from "@/lib/funnel/triageConfig";
 import {
   buildTriageSummary, buildWhatsAppMessage, getBusinessNeedFields, getBusinessContextFields,
@@ -239,7 +239,8 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
     setSubmitting(true);
     setError("");
     try {
-      const receipt = await recordSubmission({
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      const recording = recordSubmission({
         submissionId: attempt.submissionId,
         sessionId,
         equipamento: "Segurança eletrônica",
@@ -253,6 +254,13 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
         originPath,
         utms: utmsRef.current,
       });
+      const receipt: SubmissionReceipt = await Promise.race([
+        recording,
+        new Promise<SubmissionReceipt>((resolve) => {
+          timeout = setTimeout(() => resolve({ status: "unconfirmed" }), 1200);
+        }),
+      ]);
+      if (timeout) clearTimeout(timeout);
       if (receipt.status !== "persisted") {
         trackFunnelBlocked("projectt_lead_unconfirmed", "seguranca_eletronica");
         setError("Não foi possível confirmar o registro da solicitação. Suas respostas continuam aqui; tente novamente.");
