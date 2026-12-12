@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("PROJECTT security campaign", () => {
+  test("emits title, description and noindex in the server-rendered HTML", async ({ request }) => {
+    const response = await request.get("/seguranca-eletronica");
+    expect(response.ok()).toBe(true);
+    const html = await response.text();
+    expect(html).toMatch(/<title>Segurança eletrônica para condomínios e empresas \| OTI × PROJECTT<\/title>/);
+    expect(html).toMatch(/<meta name="description" content="Conheça a experiência PROJECTT/);
+    expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
+  });
+
   test("renders the campaign and uses the canonical evaluation engine", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(String(error)));
