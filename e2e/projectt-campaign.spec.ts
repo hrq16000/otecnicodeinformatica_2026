@@ -8,7 +8,7 @@ test.describe("PROJECTT security campaign", () => {
     await expect(page.locator("#projectt-campaign h1")).toContainText("Seu condomínio");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await page.waitForFunction(() => document.querySelector("#projectt-campaign")?.classList.contains("js"));
-    await page.locator('a[data-projectt-open="true"]').first().click();
+    await page.locator('a[data-projectt-open="true"]:visible').first().click();
     const dialog = page.getByRole("dialog", { name: "Qual é o seu empreendimento?" });
     await expect(dialog).toBeVisible();
     await dialog.getByRole("radio", { name: "Condomínio residencial" }).click();
