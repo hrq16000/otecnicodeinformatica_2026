@@ -4,7 +4,9 @@ const campaignLinkName = /Segurança eletrônica.*PROJECTT/i;
 
 async function expectCampaignLoaded(page: Page) {
   await expect(page).toHaveURL(/\/seguranca-eletronica(?:\?.*)?$/);
-  await expect(page.locator("#projectt-campaign h1")).toContainText("Seu condomínio");
+  await expect(
+    page.locator("#projectt-campaign h1"),
+  ).toContainText("Seu condomínio");
 }
 
 test.describe("PROJECTT campaign discovery", () => {
@@ -17,8 +19,8 @@ test.describe("PROJECTT campaign discovery", () => {
     await expectCampaignLoaded(page);
   });
 
-  test("desktop Empresas menu exposes the dedicated campaign", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test("desktop Empresas menu exposes the dedicated campaign", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "chromium", "Desktop navigation is covered by Chromium.");
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const navigation = page.getByRole("navigation", { name: "Navegação principal" });
     await navigation.getByRole("button", { name: "Empresas" }).click();
@@ -28,8 +30,8 @@ test.describe("PROJECTT campaign discovery", () => {
     await expectCampaignLoaded(page);
   });
 
-  test("mobile Home menu exposes the dedicated campaign", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  test("mobile Home menu exposes the dedicated campaign", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "Mobile navigation is covered by the Pixel project.");
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Abrir menu" }).click();
     const navigation = page.getByRole("navigation", { name: "Menu mobile" });
@@ -43,7 +45,9 @@ test.describe("PROJECTT campaign discovery", () => {
 
   test("Empresas page links to the separate PROJECTT presentation and funnel", async ({ page }) => {
     await page.goto("/empresas", { waitUntil: "domcontentloaded" });
-    const link = page.getByRole("link", { name: "Conhecer a campanha OTI × PROJECTT" });
+    const link = page.getByRole("link", {
+      name: "Conhecer a campanha OTI × PROJECTT",
+    });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "/seguranca-eletronica");
     await link.click();
