@@ -139,10 +139,12 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
     document.body.removeAttribute("data-triage-open");
     resetFunnelBranchContext();
     if (openRef.current) {
-      trackFunnelClose(visibleIndex, "seguranca_eletronica");
+      const currentSteps = getSteps(answersRef.current);
+      const currentIndex = currentSteps.indexOf(stepRef.current);
+      trackFunnelClose(Math.max(0, currentIndex - 1), "seguranca_eletronica");
       openRef.current = false;
     }
-  }, [visibleIndex]);
+  }, []);
 
   const currentFields = useMemo(() => {
     if (stepName === "business-need") return getBusinessNeedFields(answers, PROJECTT_TRIAGE_CONTEXT);
