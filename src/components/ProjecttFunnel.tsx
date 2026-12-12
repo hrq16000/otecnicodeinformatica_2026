@@ -226,7 +226,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
               <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{buildMessage()}</p>
             </div>
             <p className="text-xs leading-relaxed text-slate-400">
-              A solicitação será registrada para acompanhamento. O WhatsApp só será aberto após a confirmação do registro e por sua ação. Consulte a <a href="/politica-privacidade" className="underline underline-offset-2 hover:text-cyan-200">Política de Privacidade</a>.
+              A solicitação será registrada para acompanhamento. O WhatsApp só será aberto após a confirmação do registro e por sua ação. Consulte a <a href="/politica-de-privacidade" className="underline underline-offset-2 hover:text-cyan-200">Política de Privacidade</a>.
             </p>
           </div>}
           {step === 3 && registered && <div className="space-y-4">
