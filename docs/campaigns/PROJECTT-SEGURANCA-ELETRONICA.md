@@ -8,7 +8,17 @@
 
 ## Escopo visual
 
-A rota mantém a apresentação cinematográfica V3 original da campanha OTI × PROJECTT, com cenas, mídia, controles de movimento e CTAs contextuais. A campanha permanece `noindex`, adequada a tráfego direcionado, sem alterar a Home ou as páginas gerais de assistência técnica.
+A rota mantém a apresentação cinematográfica V3 original da campanha OTI × PROJECTT, com cenas, mídia, controles de movimento e CTAs contextuais. A campanha permanece `noindex`, adequada a tráfego direcionado, e conserva um funil próprio, separado da triagem de assistência técnica.
+
+## Descoberta e navegação
+
+A campanha possui pontos de entrada internos, sem misturar sua oferta com a triagem de informática:
+
+- Menu principal **Empresas** → coluna **Segurança eletrônica** → **Segurança eletrônica (OTI × PROJECTT)**. A mesma definição alimenta o menu desktop e as navegações mobile.
+- Home → faixa secundária **Outras especialidades** → **Segurança eletrônica (OTI × PROJECTT)**. A chamada permanece discreta e não altera o hero nem a vitrine principal de informática.
+- Página `/empresas` → card contextual **Segurança eletrônica e controle de acesso**, com destino direto à landing dedicada.
+
+Todos os pontos levam a `/seguranca-eletronica`; a qualificação só começa pelos CTAs próprios da campanha.
 
 ## Contrato do funil
 
@@ -53,4 +63,4 @@ Todos os oito CTAs possuem `data-wa-funnel="required"`, `data-wa-message` e uma 
 
 ## Estado de publicação
 
-Implementação preparada na PR #746. A integração na `main` e a publicação de produção só são consideradas concluídas após todos os gates aplicáveis aprovados e confirmação da URL pública.
+A implementação original foi integrada à `main` pela PR #746. A descoberta interna descrita acima é entregue em uma PR de continuidade. A integração de código não comprova publicação: a URL pública e o SHA efetivamente servido precisam ser confirmados separadamente.
