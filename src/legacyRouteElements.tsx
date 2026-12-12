@@ -602,6 +602,7 @@ const CFTVGuaratuba = lazyPagina(() => import("./pages/cftv/CFTVGuaratuba"));
 const CFTVAraucaria = lazyPagina(() => import("./pages/cftv/CFTVAraucaria"));
 const CFTVCampoLargo = lazyPagina(() => import("./pages/cftv/CFTVCampoLargo"));
 const CFTVPinhais = lazyPagina(() => import("./pages/cftv/CFTVPinhais"));
+const ProjecttSecurityCampaign = lazyPagina(() => import("./pages/ProjecttSecurityCampaign"));
 
 const SocialProofProvider = lazy(() => import("@/components/social-proof").then((m) => ({ default: m.SocialProofProvider })));
 const GA4ChecklistPanel = lazy(() => import("@/components/GA4ChecklistPanel").then((m) => ({ default: m.GA4ChecklistPanel })));
@@ -961,6 +962,7 @@ export const legacyRouteElements: Record<string, () => React.ReactElement> = {
   "/bairros/borda-do-campo-sjp": () => <BordaDoCampoSJP />,
   "/ads/tecnico-informatica-curitiba": () => <TecnicoInformaticaCuritibaAds />,
   "/cftv": () => <CFTVPage />,
+  "/seguranca-eletronica": () => <ProjecttSecurityCampaign />,
   "/cftv/curitiba": () => <CFTVCuritiba />,
   "/cftv/sao-jose-dos-pinhais": () => <CFTVSaoJosePinhais />,
   "/cftv/litoral": () => <CFTVLitoral />,
