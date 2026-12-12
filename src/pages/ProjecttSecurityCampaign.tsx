@@ -13,7 +13,7 @@ const SCENES = [
   { type: "APLICATIVO", title: "A rotina na palma da mão.", copy: "Avisos, entregas, documentos e agendamentos em uma interface centralizada." },
   { type: "GESTÃO EM NUVEM", title: "Mais visibilidade para a administração.", copy: "Cadastros, histórico e permissões de acesso conforme os recursos contratados." },
 ];
-const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_card", "mid_page", "final_cta", "footer", "sticky"]);
+const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_residents", "service_administration", "service_digital_access", "final_cta", "footer", "sticky"]);
 
 export default function ProjecttSecurityCampaign() {
   const rootRef = useRef<HTMLDivElement>(null);

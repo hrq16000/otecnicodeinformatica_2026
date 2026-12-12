@@ -1,30 +1,56 @@
-# Campanha OTI × PROJECTT — Segurança eletrônica
+# PROJECTT — Segurança Eletrônica
 
+**Código de rastreio:** \`PROJECTT-CINEMATIC-V3-PR746-20261212\`  
+**Repositório:** \`hrq16000/otecnicodeinformatica_2026\`  
+**PR proprietária:** [#746](https://github.com/hrq16000/otecnicodeinformatica_2026/pull/746)  
 **Rota:** \`/seguranca-eletronica\`  
-**Branch:** \`feat/projectt-security-campaign-v3-20261212\`  
-**Base:** \`9940b97f925b8df84cdfb7643496bf79907070b8\`
+**URL de produção prevista:** \`https://otecnicodeinformatica.com.br/seguranca-eletronica\`
 
-## Escopo
-- Preservar a composição Cinematic V3 e os materiais originais: logo, interfaces, imagens de demonstração e dois vídeos.
-- Servir mídia como arquivos estáticos em \`public/campaigns/projectt/assets/\`; não embutir base64 no HTML/CSS.
-- Isolar CSS e interações em \`#projectt-campaign\`; não alterar MotionProvider, estilos globais ou outras rotas.
-- Respeitar \`prefers-reduced-motion\`, SSR sem JavaScript, reveal curto e parallax apenas em desktop com ponteiro fino.
-- Manter CTA na landing e abrir formulário específico OTI × PROJECTT.
-- Registrar somente após revisão explícita; usar \`recordSubmission\` existente; abrir WhatsApp apenas por ação posterior do visitante e pela configuração oficial.
-- Preservar UTMs e origem da rota; não incluir número de WhatsApp no markup nem criar credenciais, tabelas ou backend novos.
+## Escopo visual
 
-## Qualificação
-1. Tipo de empreendimento.
-2. Cidade/UF, unidades/acessos opcionais e necessidade.
-3. Revisão do resumo e da mensagem.
-4. Registro confirmado; só então o visitante pode abrir o WhatsApp.
+A rota mantém a apresentação cinematográfica V3 original da campanha OTI × PROJECTT, com cenas, mídia, controles de movimento e CTAs contextuais. A campanha permanece \`noindex\`, adequada a tráfego direcionado, sem alterar a Home ou as páginas gerais de assistência técnica.
 
-Falha no registro mantém as respostas na tela e não declara sucesso nem abre WhatsApp.
+## Contrato do funil
 
-## SEO e publicação
-A rota permanece \`noindex\` conforme o HTML original, destinada à distribuição direta/paid media. Não adicionar ao sitemap enquanto essa política estiver vigente. Publicação depende de CI, revisão da PR e validação visual/funcional em 390, 768 e 1440; esta implementação não publica produção nem altera a Home.
+A interface de avaliação é uma apresentação própria da campanha; a qualificação não implementa uma máquina de estados paralela. Ela reutiliza o motor canônico empresarial do OTI por meio de \`PROJECTT_TRIAGE_CONTEXT\` em \`src/lib/funnel/triageMachine.ts\`.
 
-## Validação
-- Vitest: classificação e slug da rota.
-- Playwright: SSR, abertura do formulário, primeira etapa e reduced-motion.
-- CI oficial da PR: build, TypeScript, SSR, E2E, acessibilidade e gates existentes.
+- **Empreendimento e contato:** nome de contato, organização (opcional) e tipo de empreendimento.
+- **Escopo:** soluções de interesse (CFTV, controle de acesso, portaria/visitantes, interfonia, alarmes, entregas, aplicativo, integração, modernização e implantação), faixa de unidades/acessos e detalhes opcionais.
+- **Localidade:** componente oficial \`TriageField\` → \`LocalidadeInput\`, com autocomplete e alternativa por CEP; sem GPS automático.
+- **Termos e revisão:** duas confirmações contextuais, resumo completo e mensagem final visível antes do registro.
+- **Registro:** usa o \`recordSubmission\` existente, com idempotência, UTMs sanitizadas e confirmação de persistência. A mensagem de WhatsApp só é disponibilizada depois do registro confirmado e da ação explícita do visitante.
+- **Contexto comercial:** não exibe nem importa preços, SLA ou regras de assistência técnica de informática. Escopo, orçamento, prazo e disponibilidade de segurança eletrônica são definidos após avaliação.
+- **Privacidade:** texto livre não é gravado em armazenamento local do navegador. As respostas permanecem em memória enquanto a rota estiver montada; fechar e reabrir o diálogo mantém o progresso. O registro enviado pelo visitante segue o contrato de leads já existente.
+- **Fallback:** os links mantêm \`/contato\` como destino SSR/sem JavaScript; após hidratação, os CTAs abrem a apresentação PROJECTT.
+
+## Contrato dos CTAs
+
+Todos os oito CTAs possuem \`data-wa-funnel="required"\`, \`data-wa-message\` e uma localização única:
+
+| Localização | Ponto de entrada |
+|---|---|
+| \`header\` | Navegação |
+| \`hero\` | Hero principal |
+| \`service_residents\` | Solução para moradores |
+| \`service_administration\` | Solução para administradoras |
+| \`service_digital_access\` | Acesso digital |
+| \`final_cta\` | CTA de encerramento |
+| \`footer\` | Rodapé |
+| \`sticky\` | CTA flutuante |
+
+## Acessibilidade e comportamento
+
+- Dialog acessível com retorno de foco ao CTA de origem, Escape e scroll interno.
+- Estado de movimento reduzido respeitado; controles de pausa mantidos.
+- Modal responsivo, sem abrir WhatsApp antes da revisão e do registro.
+- UTMs e rota de origem preservadas até o registro e o handoff.
+
+## Evidências automatizadas
+
+- \`e2e/projectt-campaign.spec.ts\`: renderização, cenas, \`noindex\`, contrato dos oito CTAs, triagem canônica, LocalidadeInput, revisão sem handoff antecipado, retorno de foco e preservação ao fechar/reabrir.
+- \`src/lib/funnel/triageMachine.test.ts\`: campos PROJECTT, validação contextual, termos, resumo e mensagem sem preços de suporte.
+- Quality CI, TypeScript, Vitest, E2E, Lighthouse, budgets e segurança permanecem gates obrigatórios antes da integração.
+
+## Estado de publicação
+
+Implementação preparada na PR #746. A integração na \`main\` e a publicação de produção só são consideradas concluídas após todos os gates aplicáveis aprovados e confirmação da URL pública.

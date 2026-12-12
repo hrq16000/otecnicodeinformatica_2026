@@ -13,6 +13,16 @@ test.describe("PROJECTT security campaign", () => {
     await expect(page.locator("#scene-number")).toHaveText("03 / 03");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
+    const campaignCtas = page.locator('a[data-projectt-open="true"]');
+    const ctaMeta = await campaignCtas.evaluateAll((anchors) => anchors.map((anchor) => ({
+      location: anchor.getAttribute("data-cta-location"),
+      waFunnel: anchor.getAttribute("data-wa-funnel"),
+      message: anchor.getAttribute("data-wa-message"),
+    })));
+    expect(ctaMeta).toHaveLength(8);
+    expect(ctaMeta.every((item) => Boolean(item.location) && item.waFunnel === "required" && Boolean(item.message))).toBe(true);
+    expect(new Set(ctaMeta.map((item) => item.location)).size).toBe(8);
+
     const opener = page.locator('a[data-projectt-open="true"]:visible').first();
     await expect(opener).toHaveAttribute("data-wa-funnel", "required");
     await opener.click();

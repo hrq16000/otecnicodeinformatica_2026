@@ -22,8 +22,8 @@ type FunnelIntent = { location?: string; message?: string } | null;
 type Attempt = { key: string; submissionId: string | undefined; triageId: string; message: string };
 type VisibleStepName = Exclude<StepName, "customer">;
 const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
-const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_card", "mid_page", "final_cta", "footer", "sticky", "other"]);
-const VISIBLE_STEP_NAMES: StepName[] = ["business-need", "business-context", "business-modality", "terms", "review"];
+const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_residents", "service_administration", "service_digital_access", "final_cta", "footer", "sticky", "other"]);
+const VISIBLE_STEP_NAMES: VisibleStepName[] = ["business-need", "business-context", "business-modality", "terms", "review"];
 
 function normalizeLocation(raw?: string) {
   return raw && ALLOWED_LOCATIONS.has(raw) ? raw : "other";
