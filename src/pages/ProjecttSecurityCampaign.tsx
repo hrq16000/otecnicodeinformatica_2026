@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { useOverlayObstructed } from "@/components/ConsentBanner";
 import campaignMarkup from "./projectt/markup.html?raw";
-import "./projectt/ProjecttCampaign.css";
 
 type FunnelIntent = { location: string; message: string };
 const DeferredProjecttFunnel = lazy(() =>
