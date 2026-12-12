@@ -218,7 +218,12 @@ export default function ProjecttSecurityCampaign() {
         dangerouslySetInnerHTML={{ __html: campaignMarkup }} />
       {funnelIntent && (
         <Suspense fallback={<div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/70 p-4"><p role="status" className="rounded-xl bg-[#081426] px-5 py-4 text-sm text-white">Preparando sua avaliação…</p></div>}>
-          <DeferredProjecttFunnel intent={funnelIntent} onClose={() => setFunnelIntent(null)} onRestoreFocus={() => { const opener = openerRef.current; openerRef.current = null; window.requestAnimationFrame(() => opener?.focus({ preventScroll: true })); }} />
+          <DeferredProjecttFunnel intent={funnelIntent} onClose={() => {
+          const opener = openerRef.current;
+          openerRef.current = null;
+          setFunnelIntent(null);
+          window.requestAnimationFrame(() => opener?.focus({ preventScroll: true }));
+        }} />
         </Suspense>
       )}
     </>
