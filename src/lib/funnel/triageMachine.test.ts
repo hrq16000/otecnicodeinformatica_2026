@@ -282,6 +282,6 @@ describe("triageMachine — contexto PROJECTT no motor canônico", () => {
     expect(message).toContain("OTI × PROJECTT");
     expect(message).toContain("Controle de acesso");
     expect(message).toContain("CFTV / câmeras");
-    expect(message).not.toMatch(/R\\$\\s?\\d/);
+    expect(message).not.toMatch(/R\$\s?\d/);
   });
 });
