@@ -1,8 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const campaignLinkName = /Segurança eletrônica.*PROJECTT/i;
 
-async function expectCampaignLoaded(page: Parameters<typeof test>[0] extends never ? never : any) {
+async function expectCampaignLoaded(page: Page) {
   await expect(page).toHaveURL(/\/seguranca-eletronica(?:\?.*)?$/);
   await expect(page.locator("#projectt-campaign h1")).toContainText("Seu condomínio");
 }
