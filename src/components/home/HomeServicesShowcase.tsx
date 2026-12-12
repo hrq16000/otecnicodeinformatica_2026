@@ -138,7 +138,13 @@ const services: readonly ShowcaseService[] = [
 export const HOME_SERVICES_SHOWCASE_ROUTES: readonly string[] =
   services.flatMap((service) => service.links.map((link) => link.href));
 
-const otherSpecialties = [
+type OtherSpecialty = {
+  label: string;
+  href: string;
+  analyticsLocation?: string;
+};
+
+const otherSpecialties: OtherSpecialty[] = [
   ...ALEM_DA_INFORMATICA,
   { label: "Equipamentos de áudio", href: "/conserto-som-curitiba" },
   {
