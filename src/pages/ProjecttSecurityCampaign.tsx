@@ -64,7 +64,7 @@ export default function ProjecttSecurityCampaign() {
       const screen = root.querySelector<HTMLElement>(".cinema-screen");
       if (screen) screen.dataset.active = String(index);
       root.querySelectorAll<HTMLButtonElement>(".scene-choice").forEach((button) => button.setAttribute("aria-pressed", String(button === activeButton)));
-      root.querySelectorAll<HTMLElement>(".scene-img").forEach((image) => image.classList.toggle("scene-active", Number(image.dataset.sceneImage) === index));
+      root.querySelectorAll<HTMLElement>(".scene-img").forEach((image) => image.classList.toggle("scene-active", Number(image.dataset.visual) === index));
       const type = root.querySelector<HTMLElement>("#scene-type");
       const title = root.querySelector<HTMLElement>("#scene-title");
       const copy = root.querySelector<HTMLElement>("#scene-text");

@@ -6,6 +6,10 @@ test.describe("PROJECTT security campaign", () => {
     page.on("pageerror", error => errors.push(String(error)));
     await page.goto("/seguranca-eletronica", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#projectt-campaign h1")).toContainText("Seu condomínio");
+    const finalScene = page.locator('.scene-choice[data-scene="2"]');
+    await finalScene.click();
+    await expect(page.locator('.scene-img[data-visual="2"]')).toHaveClass(/scene-active/);
+    await expect(page.locator("#scene-number")).toHaveText("03 / 03");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await page.waitForFunction(() => document.querySelector("#projectt-campaign")?.classList.contains("js"));
     await page.locator('a[data-projectt-open="true"]:visible').first().click();
