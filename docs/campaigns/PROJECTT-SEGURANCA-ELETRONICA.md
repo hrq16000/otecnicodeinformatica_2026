@@ -55,6 +55,10 @@ Todos os oito CTAs possuem `data-wa-funnel="required"`, `data-wa-message` e uma 
 - Modal responsivo, sem abrir WhatsApp antes da revisão e do registro.
 - UTMs e rota de origem preservadas até o registro e o handoff.
 
+## Contrato de SSR e indexação
+
+A rota `/seguranca-eletronica` precisa emitir `title`, `description` e `robots=noindex, follow` já na primeira resposta SSR, inclusive em isolate frio. Por isso, a página é importada eager somente no bundle SSR por `legacyRouteElements`; no cliente, o carregamento continua dividido por rota. Não remover essa exceção sem substituir o gate E2E de HTML bruto e a validação Lighthouse de noindex.
+
 ## Evidências automatizadas
 
 - `e2e/projectt-campaign.spec.ts`: renderização, cenas, `noindex`, contrato dos oito CTAs, triagem canônica, LocalidadeInput, revisão sem handoff antecipado, retorno de foco e preservação ao fechar/reabrir.
