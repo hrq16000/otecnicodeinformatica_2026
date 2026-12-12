@@ -255,7 +255,9 @@ export function HomeServicesShowcase() {
                     item.analyticsLocation ?? `home_services_other_${index + 1}`
                   }
                   onClick={() =>
-                    trackHomeNavigation(item.analyticsLocation ?? "alem_da_informatica")
+                    trackHomeNavigation(
+                      item.analyticsLocation ?? "alem_da_informatica",
+                    )
                   }
                 >
                   {item.label}
