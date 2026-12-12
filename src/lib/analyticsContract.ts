@@ -53,6 +53,7 @@ export function routeFamilyFromPath(pathname: string): RouteFamily {
   if (/^\/problemas(\/|$)/.test(p)) return "problem";
   if (/^\/bairros\/[a-z0-9-]+$/.test(p)) return "neighborhood";
   if (/^\/servicos\/[^/]+\/[^/]+$/.test(p)) return "service_city";
+  if (p === "/seguranca-eletronica") return "service";
   if (/^\/servicos(\/|$)/.test(p)) return "service";
   if (/^\/(tecnico-informatica|assistencia-tecnica|arrumar-pc|cftv)-[a-z0-9-]+$/.test(p)) return "city";
   if (INSTITUTIONAL.test(p)) return "institutional";
