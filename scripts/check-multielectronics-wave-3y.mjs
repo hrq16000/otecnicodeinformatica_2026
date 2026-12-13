@@ -88,10 +88,23 @@ const FORBIDDEN_ROUTES = [
   /(?:path:\s*["']|["'])\/servicos\/caixa-de-som(?:\/|["'])/,
 ];
 for (const re of FORBIDDEN_ROUTES) {
-  if (re.test(routeSources)) errors.push(`arquitetura fora do escopo 3Y: ${re}`);
+  if (re.test(routeSources)) {
+    errors.push(`arquitetura fora do escopo 3Y: ${re}`);
+  }
 }
+const FORBIDDEN_MANIFEST_SEGMENTS = [
+  "/eletronicos",
+  "conserto-audio",
+  "conserto-som",
+  "conserto-monitor-gamer",
+  "/monitor-",
+  "caixa-de-som",
+];
 for (const { path } of SERVICOS) {
-  if (/^\/eletronicos|conserto-audio|conserto-som|conserto-monitor-gamer|\/monitor-|caixa-de-som/.test(path)) {
+  const forbidden = FORBIDDEN_MANIFEST_SEGMENTS.some((segment) =>
+    path.includes(segment),
+  );
+  if (forbidden) {
     errors.push(`rota fora do escopo 3Y no manifesto curado: ${path}`);
   }
 }
