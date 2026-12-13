@@ -1,4 +1,4 @@
-import "./projectt/cinematic.css";
+import cinematicCss from "./projectt/cinematic.css?inline";
 import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { useOverlayObstructed } from "@/components/ConsentBanner";
@@ -11,6 +11,8 @@ const DeferredProjecttFunnel = lazy(() =>
 );
 const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
 const campaignMarkupWithBrand = campaignMarkup
+  // Include the opening button styles in the first SSR paint, before hydration.
+  .replace("</style>", () => cinematicCss + "</style>")
   .replaceAll("__OTI_BRAND_LOGO__", brandConfig.logo)
   .replaceAll("__OTI_BRAND_ALT__", brandConfig.logoAlt);
 // Keep the raw HTML prop stable so React does not replace open dialogs on re-render.
@@ -127,6 +129,7 @@ export default function ProjecttSecurityCampaign() {
         players.set(dialog.id, (trigger) => {
           opener = trigger;
           scrollTop = window.scrollY;
+          trigger.focus({ preventScroll: true });
           dialog.showModal();
           start();
         });
