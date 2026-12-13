@@ -1,3 +1,4 @@
+import cinematicCss from "./projectt/cinematic.css?inline";
 import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { useOverlayObstructed } from "@/components/ConsentBanner";
@@ -10,8 +11,12 @@ const DeferredProjecttFunnel = lazy(() =>
 );
 const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
 const campaignMarkupWithBrand = campaignMarkup
+  // Include the opening button styles in the first SSR paint, before hydration.
+  .replace("</style>", () => cinematicCss + "</style>")
   .replaceAll("__OTI_BRAND_LOGO__", brandConfig.logo)
   .replaceAll("__OTI_BRAND_ALT__", brandConfig.logoAlt);
+// Keep the raw HTML prop stable so React does not replace open dialogs on re-render.
+const campaignHtml = { __html: campaignMarkupWithBrand };
 const SCENES = [
   { type: "ACESSO DIGITAL", title: "O acesso começa antes da entrada.", copy: "Convites digitais e QR Code, conforme a estrutura e a configuração do sistema." },
   { type: "APLICATIVO", title: "A rotina na palma da mão.", copy: "Avisos, entregas, documentos e agendamentos em uma interface centralizada." },
@@ -80,16 +85,130 @@ export default function ProjecttSecurityCampaign() {
       if (copy) copy.textContent = scene.copy;
       if (counter) counter.textContent = "0" + (index + 1) + " / 03";
     };
-    const dialogOpeners = new WeakMap<HTMLDialogElement, HTMLElement>();
-    const openDialog = (trigger: HTMLElement, selector: string) => {
-      const dialog = root.querySelector<HTMLDialogElement>(selector);
-      if (!dialog) return;
-      dialogOpeners.set(dialog, trigger);
-      if (typeof dialog.showModal === "function") dialog.showModal();
-      else dialog.setAttribute("open", "");
-      const video = dialog.querySelector<HTMLVideoElement>("video");
-      if (video) { video.currentTime = 0; void video.play().catch(() => undefined); }
+    const players = new Map<string, (trigger: HTMLElement) => void>();
+    root
+      .querySelectorAll<HTMLDialogElement>(".media-dialog")
+      .forEach((dialog) => {
+        const video = dialog.querySelector("video");
+        const status = dialog.querySelector<HTMLElement>('[role="status"]');
+        const poster =
+          dialog.querySelector<HTMLImageElement>("[data-fallback]");
+        const retry = dialog.querySelector<HTMLButtonElement>("[data-retry]");
+        if (!video || !status || !poster || !retry) return;
+        let opener: HTMLElement | undefined;
+        let scrollTop = 0;
+        let attempt = 0;
+        let timer: number | undefined;
+        const fail = () => {
+          if (!dialog.open || !retry.hidden) return;
+          ++attempt;
+          window.clearTimeout(timer);
+          video.pause();
+          video.hidden = true;
+          poster.hidden = false;
+          status.textContent = "Não foi possível reproduzir o vídeo.";
+          retry.hidden = false;
+        };
+        const loading = () => {
+          if (!dialog.open || !retry.hidden) return;
+          status.textContent = "Carregando vídeo…";
+          window.clearTimeout(timer);
+          timer = window.setTimeout(fail, 8000);
+        };
+        const start = () => {
+          const current = ++attempt;
+          retry.hidden = true;
+          video.hidden = false;
+          poster.hidden = true;
+          loading();
+          video.load();
+          void video.play().catch(() => {
+            if (current === attempt) fail();
+          });
+        };
+        players.set(dialog.id, (trigger) => {
+          opener = trigger;
+          scrollTop = window.scrollY;
+          trigger.focus({ preventScroll: true });
+          dialog.showModal();
+          start();
+        });
+        video.addEventListener("waiting", loading, { signal });
+        video.addEventListener(
+          "playing",
+          () => {
+            window.clearTimeout(timer);
+            status.textContent = "";
+          },
+          { signal },
+        );
+        video.addEventListener("error", fail, { signal });
+        retry.addEventListener(
+          "click",
+          () => {
+            start();
+            video.focus({ preventScroll: true });
+          },
+          { signal },
+        );
+        const stop = () => {
+          ++attempt;
+          window.clearTimeout(timer);
+          video.pause();
+        };
+        signal.addEventListener("abort", stop, { once: true });
+        dialog.addEventListener(
+          "close",
+          () => {
+            if (dialog.open) return;
+            stop();
+            opener?.focus({ preventScroll: true });
+            window.scrollTo({ top: scrollTop, behavior: "instant" });
+            opener = undefined;
+          },
+          { signal },
+        );
+      });
+    root.querySelectorAll<HTMLElement>("[data-video]").forEach((trigger) => {
+      trigger.addEventListener(
+        "click",
+        (event) => {
+          event.preventDefault();
+          players.get("media")?.(trigger);
+        },
+        { signal },
+      );
+    });
+    root.querySelectorAll<HTMLElement>("[data-motion-video]").forEach((trigger) => {
+      trigger.addEventListener(
+        "click",
+        (event) => {
+          event.preventDefault();
+          players.get("product-motion")?.(trigger);
+        },
+        { signal },
+      );
+    });
+    const skip = root.querySelector<HTMLButtonElement>(".opening-skip");
+    const finishOpening = () => {
+      if (document.activeElement === skip) {
+        root.querySelector<HTMLElement>(".hero .actions .btn")?.focus({ preventScroll: true });
+      }
+      root.classList.remove("opening");
     };
+    if (!reduceMotion.matches && window.scrollY < 20) {
+      root.classList.add("opening");
+      skip?.addEventListener("click", finishOpening, { signal });
+      const timer = window.setTimeout(() => {
+        if (document.activeElement !== skip) finishOpening();
+      }, 1250);
+      signal.addEventListener("abort", () => window.clearTimeout(timer), { once: true });
+      skip?.addEventListener("blur", () => root.classList.remove("opening"), { signal });
+    }
+
+    const choices = Array.from(root.querySelectorAll<HTMLButtonElement>(".scene-choice"));
+    const screen = root.querySelector<HTMLElement>(".cinema-screen");
+    let manualScene = false;
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -113,9 +232,10 @@ export default function ProjecttSecurityCampaign() {
       const tab = target.closest<HTMLButtonElement>(".tab");
       if (tab) { activateTab(tab); return; }
       const scene = target.closest<HTMLButtonElement>(".scene-choice");
-      if (scene) { selectScene(scene); return; }
+      if (scene) { manualScene = true; selectScene(scene); return; }
       const motion = target.closest<HTMLButtonElement>(".motion-toggle");
       if (motion) {
+        finishOpening();
         const paused = root.classList.toggle("motion-paused");
         motion.setAttribute("aria-pressed", String(paused));
         motion.setAttribute("aria-label", paused ? "Retomar animações" : "Pausar animações");
@@ -123,10 +243,6 @@ export default function ProjecttSecurityCampaign() {
         if (label) label.textContent = paused ? "▶" : "Ⅱ";
         return;
       }
-      const demo = target.closest<HTMLElement>("[data-video]");
-      if (demo) { openDialog(demo, "#media"); return; }
-      const motionVideo = target.closest<HTMLElement>("[data-motion-video]");
-      if (motionVideo) { openDialog(motionVideo, "#product-motion"); return; }
       const close = target.closest<HTMLButtonElement>(".media-dialog .close");
       if (close) { const dialog = close.closest<HTMLDialogElement>("dialog"); if (dialog?.open) dialog.close(); }
     };
@@ -152,7 +268,7 @@ export default function ProjecttSecurityCampaign() {
     const stage = root.querySelector<HTMLElement>(".stage");
     if (stage && finePointer.matches && !reduceMotion.matches) {
       stage.addEventListener("pointermove", (event: PointerEvent) => {
-        if (event.pointerType !== "mouse") return;
+        if (event.pointerType !== "mouse" || !finePointer.matches || reduceMotion.matches || root.classList.contains("motion-paused")) return;
         const rect = stage.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width;
         const y = (event.clientY - rect.top) / rect.height;
@@ -164,11 +280,18 @@ export default function ProjecttSecurityCampaign() {
         stage.style.setProperty("--ry", "0deg");
       }, { signal });
     }
-    root.querySelectorAll<HTMLDialogElement>(".media-dialog").forEach((dialog) => {
-      dialog.addEventListener("close", () => {
-        dialog.querySelector("video")?.pause();
-        dialogOpeners.get(dialog)?.focus({ preventScroll: true });
-        dialogOpeners.delete(dialog);
+    const surfaces = root.querySelectorAll<HTMLElement>(".tile, .movie, .cinema-screen, .closing-card, .showcase");
+    surfaces.forEach((surface) => {
+      surface.addEventListener("pointermove", (event) => {
+        if (!finePointer.matches || reduceMotion.matches || event.pointerType !== "mouse" ||
+          root.classList.contains("motion-paused")) return;
+        const bounds = surface.getBoundingClientRect();
+        surface.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+        surface.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+      }, { signal });
+      surface.addEventListener("pointerleave", () => {
+        surface.style.removeProperty("--light-x");
+        surface.style.removeProperty("--light-y");
       }, { signal });
     });
     const progress = root.querySelector<HTMLElement>(".progress");
@@ -177,6 +300,13 @@ export default function ProjecttSecurityCampaign() {
     const floating = root.querySelector<HTMLAnchorElement>(".floating");
     let frame = 0;
     const update = () => {
+      if (screen && !manualScene && finePointer.matches && !reduceMotion.matches &&
+        !root.classList.contains("motion-paused") && !choices.includes(document.activeElement as HTMLButtonElement)) {
+        const bounds = screen.getBoundingClientRect();
+        const center = (bounds.top + bounds.height / 2) / window.innerHeight;
+        const choice = choices[center > 0.62 ? 0 : center > 0.38 ? 1 : 2];
+        if (choice && choice.getAttribute("aria-pressed") !== "true") selectScene(choice);
+      }
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
       if (progress) progress.style.width = (ratio * 100) + "%";
@@ -198,7 +328,7 @@ export default function ProjecttSecurityCampaign() {
       controller.abort();
       revealObserver?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
-      root.classList.remove("js", "motion-paused");
+      root.classList.remove("js", "motion-paused", "opening");
     };
   }, []);
 
@@ -232,9 +362,9 @@ export default function ProjecttSecurityCampaign() {
       <PageSEO title="Segurança eletrônica para condomínios e empresas | OTI × PROJECTT"
         description="Conheça a experiência PROJECTT para controle de acesso, visitantes, entregas e comunicação em condomínios, administradoras e empresas. Solicite uma avaliação técnica pela parceria OTI × PROJECTT."
         path="/seguranca-eletronica" noindex={true}
-        ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-video-poster.webp" />
+        ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-social.png" />
       <div id="projectt-campaign" ref={rootRef} data-projectt-campaign="true" onClickCapture={handleCampaignCtaCapture}
-        dangerouslySetInnerHTML={{ __html: campaignMarkupWithBrand }} />
+        dangerouslySetInnerHTML={campaignHtml} />
       {funnelMounted && (
         <Suspense fallback={<div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/70 p-4"><p role="status" className="rounded-xl bg-[#081426] px-5 py-4 text-sm text-white">Preparando sua avaliação…</p></div>}>
           <DeferredProjecttFunnel intent={funnelIntent} onClose={() => {

@@ -1,10 +1,59 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 test.describe("PROJECTT security campaign", () => {
+  test("keeps the initial campaign layout stable", async ({ page, browserName }) => {
+    if (browserName !== "chromium") test.skip();
+    await page.addInitScript(() => {
+      const target = window as Window & {
+        __projecttLayoutShifts?: Array<{ value: number; sources: Array<{ node: string | null; previous: DOMRectReadOnly; current: DOMRectReadOnly }> }>;
+      };
+      target.__projecttLayoutShifts = [];
+      if (!PerformanceObserver.supportedEntryTypes.includes("layout-shift")) return;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as Array<PerformanceEntry & {
+          value: number;
+          hadRecentInput: boolean;
+          sources?: Array<{ node: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }>;
+        }>) {
+          if (entry.hadRecentInput) continue;
+          target.__projecttLayoutShifts?.push({
+            value: entry.value,
+            sources: (entry.sources ?? []).map((source) => ({
+              node: source.node instanceof Element
+                ? `${source.node.tagName.toLowerCase()}#${(source.node as HTMLElement).id}.${String((source.node as HTMLElement).className).replace(/\\s+/g, ".")}`
+                : null,
+              previous: source.previousRect,
+              current: source.currentRect,
+            })),
+          });
+        }
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto("/seguranca-eletronica", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1800);
+    const shifts = await page.evaluate(() => {
+      const entries = (window as Window & { __projecttLayoutShifts?: Array<{ value: number; sources: unknown[] }> }).__projecttLayoutShifts ?? [];
+      return { cls: entries.reduce((sum, entry) => sum + entry.value, 0), entries };
+    });
+    console.log("PROJECTT_LAYOUT_SHIFT_DIAGNOSTIC", JSON.stringify(shifts));
+    expect(shifts.cls).toBeLessThanOrEqual(0.1);
+  });
+
   test("emits title, description and noindex in the server-rendered HTML", async ({ request }) => {
     const response = await request.get("/seguranca-eletronica");
     expect(response.ok()).toBe(true);
     const html = await response.text();
+    const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    expect(image).toMatch(/^https:\/\/otecnicodeinformatica\.com\.br\/campaigns\/projectt\/assets\/projectt-social\.png(\?|$)/);
+    expect(html).toContain(`property="og:image:secure_url" content="${image}"`);
+    expect(html).toContain(`name="twitter:image" content="${image}"`);
+    expect(html).toContain('property="og:image:type" content="image/png"');
+    expect(html).toContain('property="og:image:width" content="1200"');
+    expect(html).toContain('property="og:image:height" content="630"');
+    const asset = await request.get(new URL(image!).pathname);
+    expect(asset.status()).toBe(200);
+    expect(asset.headers()["content-type"]).toContain("image/png");
     expect(html).toMatch(/<title>Segurança eletrônica para condomínios e empresas \| OTI × PROJECTT<\/title>/);
     expect(html).toMatch(/<meta name="description" content="Conheça a experiência PROJECTT/);
     expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
@@ -56,6 +105,16 @@ test.describe("PROJECTT security campaign", () => {
     const dialog = page.locator('[data-projectt-funnel="1"]');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("heading", { name: "Qual é o seu empreendimento?" })).toBeVisible();
+    await expect(dialog).toHaveClass(/landing-dark/);
+    const contrastTokens = await dialog.evaluate((element) => {
+      const styles = getComputedStyle(element);
+      return {
+        foreground: styles.getPropertyValue("--foreground").trim(),
+        card: styles.getPropertyValue("--card").trim(),
+      };
+    });
+    expect(contrastTokens.foreground).toBe("40 33% 97%");
+    expect(contrastTokens.card).toBe("187 40% 17%");
 
     await dialog.getByRole("radio", { name: "Condomínio residencial" }).click();
     await dialog.getByLabel("Seu nome").fill("Pessoa QA");
@@ -127,3 +186,101 @@ test.describe("PROJECTT security campaign", () => {
     await expect(page.locator("#projectt-campaign .reveal").first()).toHaveClass(/seen/);
   });
 });
+
+// The Playwright Linux image may ship Chromium without the H.264 decoder.
+async function expectPlayback(dialog: Locator) {
+  const video = dialog.locator("video");
+  const supportsAvc = await video.evaluate((v) =>
+    v.canPlayType('video/mp4; codecs="avc1.42E01E"'),
+  );
+  if (!supportsAvc) {
+    await expect.poll(() => video.evaluate((v) => v.error?.code)).toBe(4);
+    await expect(dialog.getByRole("status")).toContainText("Não foi possível");
+    await expect(dialog.locator("[data-fallback]")).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Tentar novamente" }),
+    ).toBeVisible();
+    return;
+  }
+  await expect
+    .poll(() => video.evaluate((v) => v.currentTime))
+    .toBeGreaterThan(0);
+  await expect(dialog.getByRole("status")).toBeEmpty();
+}
+
+for (const width of [1440, 390]) {
+  test.describe(`PROJECTT players at ${width}px`, () => {
+    test.use({ viewport: { width, height: 844 } });
+    test.beforeEach(async ({ page }) => {
+      await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", {
+        waitUntil: "domcontentloaded",
+      });
+      await expect(page.locator("#projectt-campaign.js")).toBeAttached({
+        timeout: 30000,
+      });
+    });
+
+    test("plays both clips and restores focus and scroll", async ({ page }) => {
+      for (const [name, id] of [
+        ["Assistir demonstração", "#media"],
+        ["Ver animação de produto", "#product-motion"],
+      ]) {
+        const trigger = page.getByRole("button", { name });
+        const dialog = page.locator(id);
+        const video = dialog.locator("video");
+        await trigger.evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+        const atClick = trigger.evaluate(
+          (el) =>
+            new Promise<number>((resolve) => {
+              el.addEventListener("click", () => resolve(scrollY), {
+                once: true,
+              });
+            }),
+        );
+        await trigger.click();
+        await expect(dialog).toBeVisible();
+        await expectPlayback(dialog);
+        if (id === "#media") await page.keyboard.press("Escape");
+        else await dialog.getByRole("button", { name: "Fechar vídeo" }).click();
+        await expect(dialog).toBeHidden();
+        await expect(video).toHaveJSProperty("paused", true);
+        await expect(trigger).toBeFocused();
+        expect(await page.evaluate(() => scrollY)).toBe(await atClick);
+      }
+    });
+
+    for (const [id, label, file] of [
+      ["#media", "Assistir demonstração", "projectt-presentation.mp4"],
+      [
+        "#product-motion",
+        "Ver animação de produto",
+        "projectt-product-motion.mp4",
+      ],
+    ]) {
+      test(`shows a poster and retries after a failed ${file}`, async ({
+        page,
+      }) => {
+        await page.route(`**/${file}`, (route) => route.abort(), { times: 1 });
+        await page.getByRole("button", { name: label }).click();
+        const dialog = page.locator(id);
+        await expect(dialog.getByRole("status")).toContainText(
+          "Não foi possível",
+        );
+        const poster = dialog.locator("[data-fallback]");
+        await expect(poster).toBeVisible();
+        await expect(poster).toHaveJSProperty("naturalWidth", 848);
+        const [response] = await Promise.all([
+          page.waitForResponse(`**/${file}`),
+          dialog.getByRole("button", { name: "Tentar novamente" }).click(),
+        ]);
+        expect(response.ok()).toBe(true);
+        expect(response.headers()["content-type"]).toContain("video/mp4");
+        await expectPlayback(dialog);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+      });
+    }
+  });
+}
