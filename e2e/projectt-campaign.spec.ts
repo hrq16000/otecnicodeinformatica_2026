@@ -208,7 +208,7 @@ async function expectPlayback(dialog: Locator) {
   await expect(dialog.getByRole("status")).toBeEmpty();
 }
 
-for (const width of [1440, 390]) {
+for (const width of [1440, 768, 390]) {
   test.describe(`PROJECTT players at ${width}px`, () => {
     test.use({ viewport: { width, height: 844 } });
     test.beforeEach(async ({ page }) => {
@@ -220,12 +220,15 @@ for (const width of [1440, 390]) {
       });
     });
 
-    test("plays both clips and restores focus and scroll", async ({ page }) => {
+    test("plays both clips from all three buttons and restores focus and scroll", async ({ page }) => {
       for (const [name, id] of [
         ["Assistir demonstração", "#media"],
         ["Ver animação de produto", "#product-motion"],
+        ["Reproduzir trecho da apresentação", "#media"],
       ]) {
         const trigger = page.getByRole("button", { name });
+        await expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+        await expect(trigger).toHaveAttribute("aria-controls", id.slice(1));
         const dialog = page.locator(id);
         const video = dialog.locator("video");
         await trigger.evaluate((el) =>

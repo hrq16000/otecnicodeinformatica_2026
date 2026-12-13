@@ -133,15 +133,27 @@ export default function ProjecttSecurityCampaign() {
           dialog.showModal();
           start();
         });
-        video.addEventListener("waiting", loading, { signal });
+        // A paused seek may emit waiting without a subsequent playing event.
+        const clearLoading = () => {
+          if (!dialog.open || !retry.hidden) return;
+          window.clearTimeout(timer);
+          status.textContent = "";
+        };
         video.addEventListener(
-          "playing",
+          "waiting",
           () => {
-            window.clearTimeout(timer);
-            status.textContent = "";
+            if (!video.paused) loading();
           },
           { signal },
         );
+        video.addEventListener(
+          "pause",
+          () => {
+            if (video.paused && !video.error) clearLoading();
+          },
+          { signal },
+        );
+        video.addEventListener("playing", clearLoading, { signal });
         video.addEventListener("error", fail, { signal });
         retry.addEventListener(
           "click",
