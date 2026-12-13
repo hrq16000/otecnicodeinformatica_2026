@@ -226,12 +226,7 @@
     content: none;
   }
 
-  #projectt-campaign :is(
-    .intro,
-    .faq-grid,
-    .closing-card,
-    .movie-copy
-  ) h2 {
+  #projectt-campaign :is(.intro, .faq-grid, .closing-card, .movie-copy) h2 {
     text-wrap: initial;
   }
 
