@@ -1274,12 +1274,15 @@ export const WhatsAppFunnel = () => {
       try { win = window.open(url.toString(), "_blank", "noopener,noreferrer"); }
       catch { win = null; }
       finally { openingReviewedRef.current = false; }
-      if (win && !attempt.handoffTracked) {
+      // The visitor explicitly confirmed the reviewed handoff. Do not infer
+      // whether the destination opened from WindowProxy: noopener/noreferrer
+      // intentionally makes window.open() return null in supported browsers.
+      if (!attempt.handoffTracked) {
         attempt.handoffTracked = true;
         try { trackWaClick(`funnel_${originLocation}`, { equipamento: answers.equipment || undefined, modalidade: rules.route }); } catch { /* optional telemetry */ }
       }
       if (!win) {
-        // Popup bloqueado: preserva triagem e oferece cópia da mensagem.
+        // A abertura não pode ser confirmada (bloqueio ou noopener): preserve a triagem e ofereça recuperação manual.
         invalidateReview();
         lastManualHandoff.current = 0;
         setFallback({ message: finalMessage, url: url.toString(), receipt: receipt.status, path: submissionPath, key });
