@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { captureUtmsFromUrl } from "@/lib/utmCapture";
 import { ALEM_DA_INFORMATICA } from "@/lib/homeContextos";
 import { HOME_PHOTOGRAPHY } from "./homePhotography";
 import "./home-services.css";
@@ -263,14 +263,20 @@ export function HomeServicesShowcase() {
               return (
                 <li key={item.href}>
                   {item.href === "/seguranca-eletronica" ? (
-                    <Link
-                      to="/seguranca-eletronica"
-                      search={(previous) => previous}
+                    <a
+                      href={item.href}
                       data-cta-location={location}
-                      onClick={track}
+                      onClick={(event) => {
+                        track();
+                        const destination = new URL(item.href, window.location.origin);
+                        for (const [key, value] of Object.entries(captureUtmsFromUrl())) {
+                          if (value) destination.searchParams.set(key, value);
+                        }
+                        event.currentTarget.href = destination.pathname + destination.search;
+                      }}
                     >
                       {item.label}
-                    </Link>
+                    </a>
                   ) : (
                     <a
                       href={item.href}
