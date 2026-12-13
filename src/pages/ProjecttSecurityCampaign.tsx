@@ -103,7 +103,6 @@ export default function ProjecttSecurityCampaign() {
           window.clearTimeout(timer);
           video.pause();
           video.hidden = true;
-          poster.src = video.poster;
           poster.hidden = false;
           status.textContent = "Não foi possível reproduzir o vídeo.";
           retry.hidden = false;

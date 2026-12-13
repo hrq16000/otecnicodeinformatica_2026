@@ -214,30 +214,34 @@ for (const width of [1440, 390]) {
 
     for (const [id, label, file] of [
       ["#media", "Assistir demonstração", "projectt-presentation.mp4"],
-      ["#product-motion", "Ver animação de produto", "projectt-product-motion.mp4"],
+      [
+        "#product-motion",
+        "Ver animação de produto",
+        "projectt-product-motion.mp4",
+      ],
     ]) {
-    test(`shows a poster and retries after a failed ${file}`, async ({ page }) => {
-      await page.route(
-        `**/${file}`,
-        (route) => route.abort(),
-        { times: 1 },
-      );
-      await page.getByRole("button", { name: label }).click();
-      const dialog = page.locator(id);
-      await expect(dialog.getByRole("status")).toContainText(
-        "Não foi possível",
-      );
-      await expect(dialog.locator("[data-fallback]")).toBeVisible();
-      const [response] = await Promise.all([
-        page.waitForResponse(`**/${file}`),
-        dialog.getByRole("button", { name: "Tentar novamente" }).click(),
-      ]);
-      expect(response.ok()).toBe(true);
-      expect(response.headers()["content-type"]).toContain("video/mp4");
-      await expectPlayback(dialog);
-      await page.keyboard.press("Escape");
-      await expect(dialog).toBeHidden();
-    });
+      test(`shows a poster and retries after a failed ${file}`, async ({
+        page,
+      }) => {
+        await page.route(`**/${file}`, (route) => route.abort(), { times: 1 });
+        await page.getByRole("button", { name: label }).click();
+        const dialog = page.locator(id);
+        await expect(dialog.getByRole("status")).toContainText(
+          "Não foi possível",
+        );
+        const poster = dialog.locator("[data-fallback]");
+        await expect(poster).toBeVisible();
+        await expect(poster).toHaveJSProperty("naturalWidth", 848);
+        const [response] = await Promise.all([
+          page.waitForResponse(`**/${file}`),
+          dialog.getByRole("button", { name: "Tentar novamente" }).click(),
+        ]);
+        expect(response.ok()).toBe(true);
+        expect(response.headers()["content-type"]).toContain("video/mp4");
+        await expectPlayback(dialog);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+      });
     }
   });
 }
