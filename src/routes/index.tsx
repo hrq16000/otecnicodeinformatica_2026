@@ -1,4 +1,3 @@
-import { fontPreloads } from "@/lib/fontPreloads";
 import { createFileRoute } from "@tanstack/react-router";
 import IndexPage from "@/pages/Index";
 import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
@@ -52,8 +51,6 @@ export const Route = createFileRoute("/")({
         media: "(min-width: 1024px)",
         fetchPriority: "high",
       },
-      fontPreloads[0],
-      { ...fontPreloads[1], fetchPriority: "low" },
     ],
   }),
   // PageSEO em src/pages/Index.tsx é a única fonte dos metadados da Home.

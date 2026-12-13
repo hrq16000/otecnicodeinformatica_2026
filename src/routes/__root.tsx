@@ -1,5 +1,4 @@
 /// <reference types="vite/client" />
-import { fontPreloads } from "@/lib/fontPreloads";
 import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   createRootRouteWithContext,
@@ -167,11 +166,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       // CSS editorial pequeno e escopado: a triagem da campanha precisa da
       // mesma geometria no SSR, antes de baixar/hidratar os chunks de rota.
-      // Home embeds these rules in SSR. Tela Azul and Água Verde need none. Keep
+      // Tela Azul and Água Verde never render a cinematic surface. Keep
       // their first paint independent of this request; other heads retain it.
       ...(matches.some(
         (match: { routeId: string }) =>
-          match.routeId === "/" ||
           match.routeId === "/problemas_/tela-azul" ||
           match.routeId === "/bairros_/agua-verde",
       )
@@ -181,10 +179,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Não pré-carregar logo.webp: duplicava 37 KB antes do LCP da Home.
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://www.google-analytics.com" },
-      // A Home declara as fontes após o preload responsivo da foto principal.
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/fonts/figtree-var.woff2",
+        crossOrigin: "anonymous",
+        // Manter a descoberta antecipada também na Home móvel: o relatório
+        // LHCI atribuiu CLS de 0,133 à chegada tardia da fonte neste viewport.
+      },
+      // On Home let the heading request Outfit via @font-face after the photo
+      // preload. Keep the body font early to stabilize the first layout.
       ...(matches.some((match: { routeId: string }) => match.routeId === "/")
         ? []
-        : fontPreloads),
+        : [
+            {
+              rel: "preload",
+              as: "font",
+              type: "font/woff2",
+              href: "/fonts/outfit-var.woff2",
+              crossOrigin: "anonymous" as const,
+            },
+          ]),
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", sizes: "192x192", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },

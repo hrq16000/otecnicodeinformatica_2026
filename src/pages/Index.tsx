@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import homeCinematicCss from "@/components/cinematic/cinematic.css?inline";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
@@ -55,7 +54,6 @@ const Index = () => {
       data-home-local-first="active"
       className="min-h-screen bg-background"
     >
-      <style dangerouslySetInnerHTML={{ __html: homeCinematicCss }} />
       <PageSEO
         title={siteConfig.homeTitle}
         description={siteConfig.homeDescription}

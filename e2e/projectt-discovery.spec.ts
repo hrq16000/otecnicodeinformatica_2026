@@ -58,8 +58,10 @@ test.describe("PROJECTT campaign discovery", () => {
       name: "Conhecer a campanha OTI × PROJECTT",
     });
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute("href", "/seguranca-eletronica");
-    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(link).toHaveAttribute("href", /^\/seguranca-eletronica\?/);
+    const href = new URL((await link.getAttribute("href"))!, page.url());
+    expect(href.searchParams.get("utm_source")).toBe("qa");
+    expect(href.searchParams.get("utm_medium")).toBe("qa");
     await link.click();
     await expectCampaignLoaded(page);
     const destination = new URL(page.url());

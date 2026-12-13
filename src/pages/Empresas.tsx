@@ -1,7 +1,7 @@
 import "@/features/motion-f3/commercial-editorial.css";
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
@@ -67,7 +67,13 @@ const businessEntry = createPortalEntry({
 });
 
 const Empresas = () => {
+  const [campaignHref, setCampaignHref] = useState("/seguranca-eletronica");
   useEffect(() => {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(captureUtmsFromUrl())) {
+      if (value) params.set(key, value);
+    }
+    if (params.size) setCampaignHref(`/seguranca-eletronica?${params}`);
     trackPageView("/empresas", "Empresas");
   }, []);
 
@@ -148,15 +154,8 @@ const Empresas = () => {
             </div>
             <Button asChild size="lg" className="w-full md:w-auto">
               <a
-                href="/seguranca-eletronica"
+                href={campaignHref}
                 data-cta-location="empresas_projectt_campaign"
-                onClick={(event) => {
-                  const destination = new URL("/seguranca-eletronica", window.location.origin);
-                  for (const [key, value] of Object.entries(captureUtmsFromUrl())) {
-                    if (value) destination.searchParams.set(key, value);
-                  }
-                  event.currentTarget.href = destination.pathname + destination.search;
-                }}
               >
                 Conhecer a campanha OTI × PROJECTT
               </a>
