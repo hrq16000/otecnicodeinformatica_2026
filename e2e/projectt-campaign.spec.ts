@@ -56,6 +56,16 @@ test.describe("PROJECTT security campaign", () => {
     const dialog = page.locator('[data-projectt-funnel="1"]');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("heading", { name: "Qual é o seu empreendimento?" })).toBeVisible();
+    await expect(dialog).toHaveClass(/landing-dark/);
+    const contrastTokens = await dialog.evaluate((element) => {
+      const styles = getComputedStyle(element);
+      return {
+        foreground: styles.getPropertyValue("--foreground").replace(/\\s+/g, " ").trim(),
+        card: styles.getPropertyValue("--card").replace(/\\s+/g, " ").trim(),
+      };
+    });
+    expect(contrastTokens.foreground).toBe("40 33% 97%");
+    expect(contrastTokens.card).toBe("187 40% 17%");
 
     await dialog.getByRole("radio", { name: "Condomínio residencial" }).click();
     await dialog.getByLabel("Seu nome").fill("Pessoa QA");
