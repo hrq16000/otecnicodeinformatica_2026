@@ -175,7 +175,7 @@
   }
 }
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     #projectt-campaign:not(.motion-paused) {
       .eyebrow::after,
       .step::before {
@@ -218,34 +218,5 @@
   #projectt-campaign.js .reveal:not(.seen) {
     opacity: 1 !important;
     transform: none !important;
-  }
-}
-/* Keep touch layouts stable while retaining the page's opening and reveal effects. */
-@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  #projectt-campaign .eyebrow::after {
-    content: none;
-  }
-
-  #projectt-campaign :is(.intro, .faq-grid, .closing-card, .movie-copy) h2 {
-    text-wrap: initial;
-  }
-
-  #projectt-campaign:not(.motion-paused) .eyebrow::after,
-  #projectt-campaign:not(.motion-paused) .step::before,
-  #projectt-campaign:not(.motion-paused) :is(
-    .cinema-screen,
-    .tile-img,
-    .demo-panel img,
-    .movie-visual,
-    .closing-card,
-    .cinema-intro,
-    .section .intro,
-    .movie-copy,
-    .step h3,
-    .faq details,
-    .portal-links,
-    .stage .device-group
-  ) {
-    animation-name: none;
   }
 }
