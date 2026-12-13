@@ -37,6 +37,8 @@ export interface CidadeData {
   logisticaLocal?: string[];
   /** Bairros âncora indexáveis ligados à cidade — somente rotas aprovadas pela policy. */
   bairrosIndexaveis?: { label: string; to: string; desc: string }[];
+  /** Destinos comerciais locais já indexáveis, distintos do catálogo geral. */
+  servicosLocais?: { label: string; to: string; desc: string }[];
   /** Quando chamar um técnico — exemplos práticos */
   quandoChamar: { title: string; desc: string }[];
   /** FAQ local — mínimo 5 por cidade, conteúdo distinto */
@@ -155,15 +157,22 @@ export const CIDADES: Record<string, CidadeData> = {
     slug: "sao-jose-pinhais",
     cidade: "São José dos Pinhais",
     areaName: "São José dos Pinhais",
-    metaTitle: "Técnico em São José dos Pinhais para Notebook e PC",
+    metaTitle: "Técnico de Informática em São José dos Pinhais | PC e Notebook",
     metaDescription:
-      "Técnico de informática em São José dos Pinhais: formatação, conserto de notebook e PC, upgrade de SSD, redes e suporte a empresas.",
+      "Técnico de informática em São José dos Pinhais para PC, notebook, Wi-Fi e empresas. Informe o problema e o bairro para avaliar visita, coleta ou suporte remoto.",
     eyebrow: "Atendimento em São José dos Pinhais",
     h1: "Técnico em São José dos Pinhais para notebook, PC e informática",
     h1Accent: "para casa e empresa",
     subtitulo:
       "Suporte técnico em São José dos Pinhais: descreva o problema para confirmar atendimento próprio, modalidade, agenda e condições do serviço.",
     whatsappMessage: "Olá! Preciso de um técnico de informática em São José dos Pinhais. Pode me orientar?",
+    servicosLocais: [
+      { label: "Conserto de PC em São José dos Pinhais", to: "/servicos/conserto-pc/sao-jose-dos-pinhais", desc: "Avaliação de falha física, visita ou bancada conforme o problema." },
+      { label: "Conserto de notebook em São José dos Pinhais", to: "/servicos/conserto-notebook/sao-jose-dos-pinhais", desc: "Diagnóstico de hardware e logística de coleta sob consulta." },
+      { label: "Montagem de PC em São José dos Pinhais", to: "/servicos/montagem-de-pc/sao-jose-dos-pinhais", desc: "Compatibilidade das peças, montagem e testes." },
+      { label: "Redes e Wi-Fi em São José dos Pinhais", to: "/servicos/redes-wifi/sao-jose-dos-pinhais", desc: "Diagnóstico de conexão e avaliação da rede no imóvel." },
+      { label: "Suporte técnico empresarial em São José dos Pinhais", to: "/servicos/suporte-tecnico-empresarial/sao-jose-dos-pinhais", desc: "Triagem por impacto e continuidade entre chamados." },
+    ],
     proposta: [
       "Em São José dos Pinhais, a triagem começa pela situação concreta: uso residencial, home office ou estação de trabalho de uma empresa. Informe o equipamento, o sintoma e o bairro para identificar a modalidade sem deslocamento desnecessário.",
       "A cidade integra a área de atendimento próprio na Região Metropolitana, conforme agenda e deslocamento. Uma configuração de sistema pode ser avaliada remotamente; falhas físicas ou de infraestrutura podem exigir visita ao endereço ou coleta para bancada, conforme diagnóstico.",

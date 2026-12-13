@@ -24,7 +24,10 @@ import { BLOCOS_3T, CTA_3T } from "./lib/blocos-3t.mjs";
 import { BLOCOS_3U, CTA_3U } from "./lib/blocos-3u.mjs";
 import { BLOCOS_4A, CTA_4A } from "./lib/blocos-4a.mjs";
 import { SERVICO_VISUAL_3Q } from "./lib/servico-visual-3q.mjs";
-import { servicoCuritibaPorPath } from "./lib/servico-curitiba.mjs";
+import {
+  servicoCuritibaPorPath,
+  TODAS_PAGINAS_LOCAIS,
+} from "./lib/servico-curitiba.mjs";
 
 // Rodada 3G/A1 — segundo link de entrada dos artigos aprovados, servido
 // no HTML estático das páginas comerciais. Espelha
@@ -302,6 +305,21 @@ export function breadcrumbFor(path) {
   if (fam === "servico" || fam === "servico-bairro")
     crumbs.push({ path: "/servicos", name: "Serviços" });
   if (fam === "servico-bairro") {
+    const local = servicoCuritibaPorPath(path);
+    if (local) {
+      // Os slugs locais podem divergir do catálogo (ex.: redes-wifi).
+      // Usar somente o ancestral curado e o mesmo rótulo do runtime.
+      const cidade = local.cidadeNome ?? "Curitiba";
+      const parent = local.parent;
+      const hasParent =
+        parent !== "/servicos/conserto-celular" && BY_PATH.has(parent);
+      if (hasParent) crumbs.push({ path: parent, name: local.nome });
+      crumbs.push({
+        path,
+        name: hasParent ? cidade : `${local.nome} — ${cidade}`,
+      });
+      return crumbs;
+    }
     const parent = `/servicos/${path.split("/")[2]}`;
     if (BY_PATH.has(parent))
       crumbs.push({ path: parent, name: labelFor(parent) });
@@ -562,11 +580,35 @@ const PAGE_LINKS = {
   ],
 };
 
+// Os hubs existentes também precisam expor a malha no HTML sem hidratação.
+const localCityHub = (city) =>
+  `/tecnico-informatica-${city === "sao-jose-dos-pinhais" ? "sao-jose-pinhais" : city}`;
+const cityDiscovery = (path, links) => {
+  const serviceLinks = TODAS_PAGINAS_LOCAIS.filter(
+    (p) => localCityHub(p.cidadeSlug ?? "curitiba") === path,
+  ).map((p) => p.path);
+  const hubLinks =
+    path === "/areas-atendidas"
+      ? TODAS_PAGINAS_LOCAIS.map((p) =>
+          localCityHub(p.cidadeSlug ?? "curitiba"),
+        )
+      : [];
+  return [...new Set([...links, ...serviceLinks, ...hubLinks])].filter(
+    (p) => p !== path && BY_PATH.has(p),
+  );
+};
+
 export function linksFor(path) {
-  if (PAGE_LINKS[path]) {
-    return [
-      ...new Set(PAGE_LINKS[path].filter((p) => p !== path && BY_PATH.has(p))),
+  const local = servicoCuritibaPorPath(path);
+  if (local) {
+    // A mesma malha autoral do runtime, sem promover destinos não curados.
+    const links = [
+      ...new Set(local.interlinks.filter((p) => p !== path && BY_PATH.has(p))),
     ];
+    if (links.length >= 3) return links;
+  }
+  if (PAGE_LINKS[path]) {
+    return cityDiscovery(path, PAGE_LINKS[path]);
   }
   const fam = familyOf(path);
   let out = [];
@@ -680,9 +722,12 @@ export function linksFor(path) {
     default:
       out = ["/servicos", "/como-funciona", "/faq", "/contato"];
   }
-  return [...new Set(out.filter((p) => p !== path && BY_PATH.has(p)))].slice(
-    0,
-    PROBLEMA_LINKS[path]?.length ?? SERVICO_LINKS[path]?.length ?? 6,
+  return cityDiscovery(
+    path,
+    [...new Set(out.filter((p) => p !== path && BY_PATH.has(p)))].slice(
+      0,
+      PROBLEMA_LINKS[path]?.length ?? SERVICO_LINKS[path]?.length ?? 6,
+    ),
   );
 }
 

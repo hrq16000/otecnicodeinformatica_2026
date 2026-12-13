@@ -521,13 +521,13 @@ const BASE_ROUTES = [
     path: "/tecnico-informatica-curitiba",
     title: "Técnico de Informática em Curitiba | PC e Notebook",
     description:
-      "Atendimento técnico em Curitiba para computador, notebook, formatação, SSD, vírus, recuperação de dados, Wi-Fi e suporte para empresas.",
+      "Técnico de informática em Curitiba para PC, notebook e redes. Descreva o problema para avaliar visita ou suporte remoto, orçamento e disponibilidade.",
   },
   {
     path: "/tecnico-informatica-sao-jose-pinhais",
-    title: "Técnico em São José dos Pinhais para Notebook e PC",
+    title: "Técnico de Informática em São José dos Pinhais | PC e Notebook",
     description:
-      "Técnico de informática em São José dos Pinhais: formatação, conserto de notebook e PC, upgrade de SSD, redes e suporte a empresas.",
+      "Técnico de informática em São José dos Pinhais para PC, notebook, Wi-Fi e empresas. Informe o problema e o bairro para avaliar visita, coleta ou suporte remoto.",
   },
   {
     path: "/tecnico-informatica-pinhais",
@@ -588,9 +588,9 @@ const BASE_ROUTES = [
   },
   {
     path: "/atendimento-domicilio",
-    title: "Atendimento de Informática em Domicílio em Curitiba",
+    title: "Técnico de Informática em Domicílio em Curitiba | Visita",
     description:
-      "Atendimento técnico de informática em domicílio em Curitiba: o que resolve no local, o que exige coleta ou bancada, preparação da visita, peças e fatores de valor.",
+      "Atendimento técnico em casa ou escritório em Curitiba. Consulte o que pode ser avaliado no local, a necessidade de coleta ou bancada e as condições da visita.",
     faq: [
       {
         pergunta: "Quais serviços podem ser feitos no local?",
@@ -888,7 +888,7 @@ const BASE_ROUTES = [
     path: "/areas-atendidas",
     title: "Áreas Atendidas em Curitiba e Região | Bairros e Cidades",
     description:
-      "Bairros de Curitiba e cidades da região metropolitana atendidas por O Técnico de Informática, com a modalidade indicada em cada caso: no local.",
+      "Áreas atendidas em Curitiba e Região Metropolitana: confirme bairro, modalidade, agenda e cobertura própria ou por parceiro conforme o caso.",
     blocos: [
       {
         titulo: "O que esta página resolve",

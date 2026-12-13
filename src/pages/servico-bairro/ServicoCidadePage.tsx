@@ -12,25 +12,16 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RealImageSection } from "@/components/RealImageSection";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
+import { trackPageView } from "@/lib/analytics";
 import { SERVICOS, CIDADES, getServico, getCidade, getFaqPorServico } from "@/lib/servicoCidadeData";
 import { ServiceCityLinks } from "@/components/ServiceCityLinks";
 import NotFound from "@/pages/NotFound";
-import { WHATSAPP_NUMBER as WA_NUMBER, SITE_BASE_URL } from "@/lib/siteConfig";
+import { SITE_BASE_URL } from "@/lib/siteConfig";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
+import { PortalEntryLink } from "@/components/commercial/PortalEntryLink";
 import { resolveLocal } from "@/lib/localIndexPolicy";
-import { servicoLocal } from "@/lib/servicoCuritibaBlocos";
+import { localServiceLinkLabel, servicoLocal } from "@/lib/servicoCuritibaBlocos";
 
-
-const WHATSAPP_NUMBER = WA_NUMBER;
-
-/** Rótulo legível para links internos do bloco local (Rodada 5C). */
-const labelInterlink = (href: string) =>
-  href
-    .split("/")
-    .filter(Boolean)
-    .slice(-1)[0]
-    .replace(/-/g, " ")
-    .replace(/^\w/, (c) => c.toUpperCase());
 
 const ServicoCidadePage = () => {
   const { servico: servicoSlug, cidade: cidadeSlug } = useParams<{ servico: string; cidade: string }>();
@@ -62,12 +53,12 @@ const ServicoCidadePage = () => {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${SITE_BASE_URL}${local.path}#service`,
-    name: `${local.nome} em ${cidade.nome}`,
-    serviceType: local.nome,
+    name: local.h1,
+    serviceType: local.h1,
     description: seoDescription,
     url: `${SITE_BASE_URL}${local.path}`,
-    areaServed: { "@type": "City", name: cidade.nome, containedInPlace: { "@type": "State", name: "Paraná" } },
-    provider: { "@id": `${SITE_BASE_URL}/#localbusiness` },
+    areaServed: [{ "@type": "City", name: cidade.nome, addressRegion: "PR", addressCountry: "BR" }],
+    provider: { "@id": `${SITE_BASE_URL}/#organization` },
   } : null, SLOT_PRIORITY.page);
   useJsonLdSlot(SCHEMA_SLOTS.faq, faqs.length ? {
     "@context": "https://schema.org",
@@ -80,20 +71,29 @@ const ServicoCidadePage = () => {
     })),
   } : null, SLOT_PRIORITY.page);
   if (!servico || !cidade) return <NotFound />;
-  const parentPath = serviceBreadcrumbPath(servico.slug);
-  const finalLabel = parentPath ? cidade.nome : `${servico.nome} — ${cidade.nome}`;
+  // Os dois aliases sem pai no catálogo têm ancestral explícito na política local.
+  const parentPath = local && decisao.indexability === "index" &&
+    ["suporte-empresas", "atendimento-remoto"].includes(servico.slug)
+    ? local.parent
+    : serviceBreadcrumbPath(servico.slug);
+  const breadcrumbName = local?.nome ?? servico.nome;
+  const finalLabel = parentPath ? cidade.nome : `${breadcrumbName} — ${cidade.nome}`;
 
   const isSemVisita = servico.slug === "conserto-tv" || servico.slug === "conserto-celular";
-  const waMessage = encodeURIComponent(`Olá! Preciso de ${servico.nome} em ${cidade.nome}. Podem me atender hoje?`);
-  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
-
-
-  const handleWhatsAppClick = () => {
-    trackCTAClick("whatsapp", `${servico.slug}-${cidade.slug}`);
-    window.open(waLink, "_blank");
-  };
-
-
+  const route = `/servicos/${servico.slug}/${cidade.slug}`;
+  // The policy already maps localized aliases to the shared service catalog.
+  const catalogService = decisao.parent?.match(/^\/servicos\/([^/]+)$/)?.[1] ?? servico.servicoSlugExistente;
+  const business = ["suporte-tecnico-empresarial", "manutencao-preventiva-empresas", "backup-para-empresas"].includes(catalogService ?? "");
+  const entry = createPortalEntry({
+    surface: "service",
+    route,
+    ctaLocation: `${servico.slug}-${cidade.slug}-hero`,
+    title: `${servico.nome} em ${cidade.nome}`,
+    intent: business ? "business" : servico.slug === "atendimento-remoto" ? "remote" : "triage",
+    serviceSlug: catalogService,
+    audienceHint: business ? "business" : undefined,
+    suggestedArea: { city: cidade.nome, uf: "PR" },
+  });
 
   const beneficios = isSemVisita ? [
     { icon: CheckCircle, titulo: "Atendimento sem Compromisso", descricao: "Avaliamos o equipamento e informamos o valor antes de executar" },
@@ -118,7 +118,7 @@ const ServicoCidadePage = () => {
         breadcrumbs={[
           { name: "Início", path: "/" },
           { name: "Serviços", path: "/servicos" },
-          ...(parentPath ? [{ name: servico.nome, path: parentPath }] : []),
+          ...(parentPath ? [{ name: breadcrumbName, path: parentPath }] : []),
           { name: finalLabel, path: `/servicos/${servico.slug}/${cidade.slug}` },
         ]}
       />
@@ -127,7 +127,7 @@ const ServicoCidadePage = () => {
       <Breadcrumbs
         items={[
           { label: "Serviços", href: "/servicos" },
-          ...(parentPath ? [{ label: servico.nome, href: parentPath }] : []),
+          ...(parentPath ? [{ label: breadcrumbName, href: parentPath }] : []),
           { label: finalLabel },
         ]}
       />
@@ -193,9 +193,11 @@ const ServicoCidadePage = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center reveal-text" data-reveal-delay="300">
-              <Button size="lg" variant="whatsapp" onClick={handleWhatsAppClick} className="motion-surface hover:shadow-lg">
-                <MessageCircle className="mr-2 h-5 w-5" />
-                {isSemVisita ? "Solicitar atendimento" : "Chamar pelo WhatsApp"}
+              <Button asChild size="lg" variant="whatsapp" className="motion-surface hover:shadow-lg">
+                <PortalEntryLink entry={entry}>
+                  <MessageCircle className="mr-2 h-5 w-5" />
+                  Iniciar atendimento
+                </PortalEntryLink>
               </Button>
             </div>
           </div>
@@ -235,7 +237,7 @@ const ServicoCidadePage = () => {
           </h2>
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {[
-              { step: "1", titulo: "Chame no WhatsApp", desc: `Descreva o problema e informe sua localização em ${cidade.nome}` },
+              { step: "1", titulo: "Inicie a triagem", desc: `Descreva o problema e confirme a cidade do atendimento` },
               { step: "2", titulo: "Modalidade e agenda", desc: `Definimos o formato de atendimento e o horário disponível em ${cidade.nome}` },
               { step: "3", titulo: "Diagnóstico e execução", desc: "Você recebe o diagnóstico e aprova o escopo antes da execução" },
             ].map((p, i) => (
@@ -276,7 +278,7 @@ const ServicoCidadePage = () => {
                     <li key={href}>
                       <Link to={href} className="text-accent hover:underline inline-flex items-center gap-2">
                         <Zap className="h-4 w-4" aria-hidden="true" />
-                        {labelInterlink(href)}
+                        {localServiceLinkLabel(href)}
                       </Link>
                     </li>
                   ))}
@@ -325,11 +327,13 @@ const ServicoCidadePage = () => {
             Precisa de {servico.nome} em {cidade.nome}?
           </h2>
           <p className="text-white/90 mb-8 max-w-2xl mx-auto reveal-text" data-reveal-delay="100">
-            Entre em contato pelo WhatsApp para descrever o problema e definir a modalidade de atendimento conforme o diagnóstico e a agenda.
+            Descreva o problema, revise seus dados e confirme a modalidade conforme o diagnóstico e a agenda antes de seguir pelo WhatsApp.
           </p>
-          <Button size="lg" variant="whatsapp" onClick={handleWhatsAppClick} className="motion-surface hover:shadow-lg reveal-text" data-reveal-delay="200">
-            <MessageCircle className="mr-2 h-5 w-5" />
-            Agendar {servico.nome} em {cidade.nome}
+          <Button asChild size="lg" variant="whatsapp" className="motion-surface hover:shadow-lg reveal-text" data-reveal-delay="200">
+            <PortalEntryLink entry={{ ...entry, ctaLocation: `${servico.slug}-${cidade.slug}-final` }}>
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Solicitar {servico.nome} em {cidade.nome}
+            </PortalEntryLink>
           </Button>
         </div>
       </section>

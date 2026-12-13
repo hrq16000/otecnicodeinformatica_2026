@@ -7,11 +7,11 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Printer, MessageCircle, CalendarCheck, CheckCircle, Clock, Shield, ArrowRight } from "lucide-react";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
+import { trackPageView } from "@/lib/analytics";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
+import { PortalEntryLink } from "@/components/commercial/PortalEntryLink";
 import { MODALIDADES, VALOR_VISITA_LABEL } from "@/lib/precosConfig";
 
-const WHATSAPP = WA_NUMBER;
 const PATH = "/conserto-impressora-curitiba";
 
 const TITLE = "Assistência Técnica e Conserto de Impressora em Curitiba";
@@ -34,16 +34,19 @@ const ConsertoImpressoraCuritiba = () => {
     trackPageView(PATH, "Conserto de Impressora Curitiba");
   }, []);
 
-  const waClick = () => {
-    trackCTAClick("whatsapp", "conserto-impressora");
-    const msg = encodeURIComponent("Olá! Minha impressora está com problema, gostaria de agendar atendimento.");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
-  };
-  const callClick = () => {
-    trackCTAClick("whatsapp", "conserto-impressora-agendar");
-    const msg = encodeURIComponent("Olá! Quero agendar conserto de impressora em Curitiba.");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
-  };
+  const entry = createPortalEntry({
+    surface: "service",
+    route: PATH,
+    ctaLocation: "conserto-impressora-hero",
+    title: "Conserto de impressora em Curitiba",
+    intent: "triage",
+    suggestedArea: { city: "Curitiba", uf: "PR" },
+  });
+  const appointmentEntry = createPortalEntry({
+    ...entry,
+    ctaLocation: "conserto-impressora-agendar-hero",
+    intentLabel: "consultar agenda e modalidade para avaliar a impressora",
+  });
 
   return (
     <div className="min-h-screen bg-background">
@@ -81,11 +84,15 @@ const ConsertoImpressoraCuritiba = () => {
             configuração de defeito físico antes de indicar peça ou reparo.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={waClick} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <MessageCircle className="mr-2 w-5 h-5" /> WhatsApp agora
+            <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <PortalEntryLink entry={{ ...entry, ctaLocation: "conserto-impressora-hero" }}>
+                <MessageCircle className="mr-2 w-5 h-5" /> Descrever problema
+              </PortalEntryLink>
             </Button>
-            <Button size="lg" variant="outline" onClick={callClick} className="bg-white text-primary hover:bg-white/90">
-              <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+            <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <PortalEntryLink entry={{ ...appointmentEntry, ctaLocation: "conserto-impressora-agendar-hero" }}>
+                <CalendarCheck className="mr-2 w-5 h-5" /> Consultar atendimento
+              </PortalEntryLink>
             </Button>
           </div>
         </div>
@@ -231,11 +238,15 @@ const ConsertoImpressoraCuritiba = () => {
             Faça a triagem pelo sintoma e confirme a disponibilidade de atendimento antes do deslocamento.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={waClick} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <MessageCircle className="mr-2 w-5 h-5" /> Falar no WhatsApp
+            <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <PortalEntryLink entry={{ ...entry, ctaLocation: "conserto-impressora-final" }}>
+                <MessageCircle className="mr-2 w-5 h-5" /> Descrever problema
+              </PortalEntryLink>
             </Button>
-            <Button size="lg" variant="outline" onClick={callClick} className="bg-white text-primary hover:bg-white/90">
-              <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+            <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <PortalEntryLink entry={{ ...appointmentEntry, ctaLocation: "conserto-impressora-agendar-final" }}>
+                <CalendarCheck className="mr-2 w-5 h-5" /> Consultar atendimento
+              </PortalEntryLink>
             </Button>
           </div>
         </div>
@@ -243,7 +254,7 @@ const ConsertoImpressoraCuritiba = () => {
 
         <section className="container mx-auto max-w-4xl px-4 py-8">
           <h2 className="text-xl font-semibold text-foreground">Informações relacionadas</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">Se a impressora liga mas não imprime, veja <Link to="/problemas/impressora-nao-imprime" className="text-accent underline">o roteiro de diagnóstico de impressão</Link>; para falhas de conexão, confira <Link to="/servicos/redes-e-wifi" className="text-accent underline">redes e Wi-Fi</Link>. Conheça também <Link to="/equipamentos/impressora" className="text-accent underline">os sintomas e modalidades para impressoras</Link> antes de solicitar avaliação.</p>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Se a impressora liga mas não imprime, veja <Link to="/problemas/impressora-nao-imprime" className="text-accent underline">o roteiro de diagnóstico de impressão</Link>; para falhas de conexão no endereço, confira <Link to="/servicos/redes-wifi/curitiba" className="text-accent underline">diagnóstico de redes e Wi-Fi em Curitiba</Link>. Se a falha aparece em apenas um computador, informe sistema, modelo e mensagem de erro; se afeta todos, informe também como a impressora está conectada à rede. Conheça também <Link to="/equipamentos/impressora" className="text-accent underline">os sintomas e modalidades para impressoras</Link> antes de solicitar avaliação.</p>
         </section>
       </main>
       <Footer />

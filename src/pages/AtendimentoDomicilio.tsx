@@ -230,7 +230,7 @@ const AtendimentoDomicilio = () => {
           { name: "Redes e Wi-Fi", url: "/servicos/redes-e-wifi" },
         ]}
       />
-      <PageSEO title="Técnico de Informática em Domicílio em Curitiba | Atendimento" description="Atendimento técnico de informática em domicílio em Curitiba para computadores, redes e situações que possam ser avaliadas no local." path="/atendimento-domicilio" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Serviços", path: "/servicos" }, { name: "Atendimento a Domicílio", path: "/atendimento-domicilio" }]} />
+      <PageSEO title="Técnico de Informática em Domicílio em Curitiba | Visita" description="Atendimento técnico em casa ou escritório em Curitiba. Consulte o que pode ser avaliado no local, a necessidade de coleta ou bancada e as condições da visita." path="/atendimento-domicilio" breadcrumbs={[{ name: "Início", path: "/" }, { name: "Serviços", path: "/servicos" }, { name: "Atendimento a Domicílio", path: "/atendimento-domicilio" }]} />
       <JsonLdSchema />
       <Header />
       <Breadcrumbs items={[{ label: "Serviços", href: "/servicos" }, { label: "Atendimento a Domicílio" }]} />

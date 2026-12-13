@@ -1,8 +1,12 @@
 import { ServicoBairroTemplate, ServicoBairroData } from "./ServicoBairroTemplate";
+import dadosSjp from "@/lib/servicoSjpBlocos.json";
+
+// A mesma fonte alimenta o prerender e esta rota legada.
+const seo = dadosSjp.paginas["redes-wifi"];
 
 const data: ServicoBairroData = {
-  metaTitle: "Redes e Wi-Fi em São José dos Pinhais | Diagnóstico",
-  metaDescription: "Diagnóstico de Wi-Fi em São José dos Pinhais: sinal, roteador, cabeamento e mesh. Escopo e disponibilidade confirmados na triagem.",
+  metaTitle: seo.title,
+  metaDescription: seo.description,
   
   servico: "Redes Wi-Fi",
   servicoSlug: "redes-wifi",
@@ -10,8 +14,15 @@ const data: ServicoBairroData = {
   bairroSlug: "sao-jose-dos-pinhais",
   cidade: "São José dos Pinhais",
   
-  h1: "Instalação de Redes Wi-Fi em São José dos Pinhais",
-  subtitulo: "Wi-Fi lento ou instável? Separe falha de sinal, roteador, internet e dispositivo antes de escolher a solução.",
+  h1: seo.h1,
+  subtitulo: seo.subtitulo,
+  blocos: seo.blocos,
+  breadcrumbName: seo.nome,
+  interlinks: seo.interlinks.map((href) => ({
+    href,
+    label: Object.values(dadosSjp.paginas).find((page) => page.path === href)?.h1 ??
+      href.split("/").filter(Boolean).slice(-1)[0].replace(/-/g, " "),
+  })),
   
   precoBase: "Valor após avaliação",
   precoDescricao: "Escopo, modalidade e adicionais são informados antes da execução.",
@@ -36,24 +47,7 @@ const data: ServicoBairroData = {
     { titulo: "Teste", descricao: "Validamos cobertura e velocidade" },
   ],
   
-  faq: [
-    { 
-      pergunta: "Vocês instalam redes Wi-Fi em empresas de SJP?", 
-      resposta: "A triagem confirma o tipo de ambiente, os dispositivos, a infraestrutura existente e a disponibilidade para avaliação da rede empresarial."
-    },
-    { 
-      pergunta: "O que é rede mesh e quando preciso?", 
-      resposta: "Uma rede mesh utiliza pontos coordenados para ampliar a cobertura. A necessidade depende de obstáculos, planta, capacidade e cabeamento, não apenas da metragem."
-    },
-    { 
-      pergunta: "Vocês fornecem o roteador?", 
-      resposta: "A avaliação verifica se o equipamento existente é compatível; qualquer necessidade de peça ou equipamento deve ser informada antes de contratar."
-    },
-    { 
-      pergunta: "Quanto tempo leva a instalação?", 
-      resposta: "O prazo depende do ambiente, quantidade de pontos, cabeamento e testes. É confirmado após definir o escopo."
-    },
-  ],
+  faq: seo.faq,
   
   pontosReferencia: [
     "Centro de São José dos Pinhais",

@@ -46,7 +46,7 @@ const REGIONAIS = [
   },
   {
     nome: "Norte",
-    bairros: ["Santa Cândida", "Boa Vista", "Bacacheri", "Bairro Alto", "Abranches", "Pilarzinho", "Ahú", "Cabral", "Juvevê", "São Lourenço", "Barreirinha", "Tarumã"],
+    bairros: ["Santa Cândida", "Boa Vista", "Bacacheri", "Tingui", "Bairro Alto", "Abranches", "Pilarzinho", "Ahú", "Cabral", "Juvevê", "São Lourenço", "Barreirinha", "Tarumã"],
     perfil: "Para falhas físicas, ruídos ou aquecimento, descreva o equipamento antes de decidir entre visita e bancada.",
   },
   {
