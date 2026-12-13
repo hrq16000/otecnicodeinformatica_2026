@@ -59,6 +59,8 @@ Todos os oito CTAs possuem `data-wa-funnel="required"`, `data-wa-message` e uma 
 
 A rota `/seguranca-eletronica` precisa emitir `title`, `description` e `robots=noindex, follow` já na primeira resposta SSR, inclusive em isolate frio. Por isso, a página é importada eager somente no bundle SSR por `legacyRouteElements`; no cliente, o carregamento continua dividido por rota. Não remover essa exceção sem substituir o gate E2E de HTML bruto e a validação Lighthouse de noindex.
 
+Como a rota é deliberadamente `noindex`, não se aplica a ela a pontuação agregada `categories:seo >= 0.90`, pois o Lighthouse reduz essa categoria ao identificar que a página não deve ser rastreada. Os perfis desktop e mobile possuem uma matriz exclusiva para essa rota: preservam integralmente os gates de performance, acessibilidade, LCP, CLS, INP, FCP, TBT e TTFB; mantêm `document-title`, `meta-description` e `canonical` como erros bloqueantes; e registram `is-crawlable` como aviso esperado. O gate E2E de HTML bruto continua bloqueando se `robots=noindex, follow` não estiver presente no SSR. A exigência SEO >= 0.90 permanece inalterada para todas as rotas indexáveis.
+
 ## Evidências automatizadas
 
 - `e2e/projectt-campaign.spec.ts`: renderização, logo institucional, cenas, `noindex`, abertura individual dos oito CTAs no funil PROJECTT, triagem canônica, LocalidadeInput, revisão sem handoff antecipado, retorno de foco e preservação ao fechar/reabrir.
