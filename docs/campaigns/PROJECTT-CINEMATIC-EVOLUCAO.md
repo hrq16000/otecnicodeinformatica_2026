@@ -208,3 +208,16 @@ A execução deve ocorrer em PRs pequenas, sem combinar diagnóstico, implementa
 - Nenhum merge ou publicação.
 
 **Próxima ação recomendada:** R1 — reproduzir e corrigir a camada audiovisual antes de iniciar a evolução estética. A imagem social fica como R2, seguida da evolução cinematográfica.
+
+
+## 9. Conciliação com a V3 original e o briefing mestre (recuperados em 13/12)
+
+A biblioteca de arquivos do projeto contém o HTML original `landing-projectt-cinematic-v3(1).html` (825.991 bytes) e o briefing `MASTER-CAMPANHA-PROJECTT-2027.md`. Eles foram consultados nesta continuidade, além do código atual da main.
+
+- **Confirmação de herança do padrão de vídeo:** no HTML original, o player `#media` já usava `media.showModal()` seguido de `video.play().catch(()=>{})`; o diálogo `#product-motion` também chamava `showModal()` e descartava a rejeição de `play()`. O runtime React atual preserva o mesmo padrão conceitual. Portanto, a falha de tratamento de erro não foi criada pela integração do funil/PR #748; ela já existia na V3 original e foi carregada para a implementação atual. Isso fortalece a prioridade de R1, mas não prova sozinho que esse seja o único gatilho do desaparecimento relatado.
+- **Preservação do original:** a extração dos vídeos para arquivos MP4 estáticos em `public/campaigns/projectt/assets/` é mantida. Não voltar a embutir vídeos Base64 no HTML; manter cache independente, carregamento sob demanda e poster.
+- **Briefing visual mestre:** atmosfera de tecnologia, segurança, modernidade e confiança; fundo azul-marinho/noturno; acentos ciano e verde-limão; condomínio contemporâneo iluminado; smartphone/interface, câmera, leitor/QR Code, portão e fachada; headline “SEU CONDOMÍNIO ESTÁ PRONTO PARA 2027?”; parceria OTI + PROJECTT equilibrada; CTA “Solicite uma avaliação personalizada”.
+- **Regra de marca:** usar a logo OTI original `logo-oti-muse-original.jpg` como fonte oficial, sem redesenho ou reinterpretação; a logo PROJECTT também não pode ser deformada. A campanha não deve usar URL escrita dentro da arte.
+- **Duas entregas sociais distintas:** manter a peça vertical para grupos/status do WhatsApp prevista no briefing mestre e criar também uma imagem horizontal 1200×630 específica para Open Graph/Twitter/preview do link. A imagem OG não substitui a peça vertical; ambas devem preservar a mesma identidade e usar logos oficiais.
+- **Acesso ao primeiro chat:** o host da conversa compartilhada não permitiu leitura pelo navegador conectado. O HTML V3 original e o briefing mestre foram recuperados pela biblioteca, permitindo conferir o comportamento original e a direção visual sem alegar acesso integral à conversa compartilhada.
+
