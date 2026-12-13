@@ -18,8 +18,13 @@ test.describe("PROJECTT campaign discovery", () => {
     // The mobile destination is exercised through its dedicated navigation test below.
     // Avoid duplicating a flaky tap on the long secondary-specialties rail.
     if (testInfo.project.name !== "mobile") {
+      // SSR exposes the anchor before its UTM handler and scroll restoration are ready.
+      await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
       await link.click();
       await expectCampaignLoaded(page);
+      const destination = new URL(page.url());
+      expect(destination.searchParams.get("utm_source")).toBe("qa");
+      expect(destination.searchParams.get("utm_medium")).toBe("qa");
     }
   });
 
