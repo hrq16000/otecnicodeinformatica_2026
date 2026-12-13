@@ -12,6 +12,8 @@ const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha
 const campaignMarkupWithBrand = campaignMarkup
   .replaceAll("__OTI_BRAND_LOGO__", brandConfig.logo)
   .replaceAll("__OTI_BRAND_ALT__", brandConfig.logoAlt);
+// Keep the raw HTML prop stable so React does not replace open dialogs on re-render.
+const campaignHtml = { __html: campaignMarkupWithBrand };
 const SCENES = [
   { type: "ACESSO DIGITAL", title: "O acesso começa antes da entrada.", copy: "Convites digitais e QR Code, conforme a estrutura e a configuração do sistema." },
   { type: "APLICATIVO", title: "A rotina na palma da mão.", copy: "Avisos, entregas, documentos e agendamentos em uma interface centralizada." },
@@ -80,16 +82,90 @@ export default function ProjecttSecurityCampaign() {
       if (copy) copy.textContent = scene.copy;
       if (counter) counter.textContent = "0" + (index + 1) + " / 03";
     };
-    const dialogOpeners = new WeakMap<HTMLDialogElement, HTMLElement>();
-    const openDialog = (trigger: HTMLElement, selector: string) => {
-      const dialog = root.querySelector<HTMLDialogElement>(selector);
-      if (!dialog) return;
-      dialogOpeners.set(dialog, trigger);
-      if (typeof dialog.showModal === "function") dialog.showModal();
-      else dialog.setAttribute("open", "");
-      const video = dialog.querySelector<HTMLVideoElement>("video");
-      if (video) { video.currentTime = 0; void video.play().catch(() => undefined); }
-    };
+    const players = new Map<string, (trigger: HTMLElement) => void>();
+    root
+      .querySelectorAll<HTMLDialogElement>(".media-dialog")
+      .forEach((dialog) => {
+        const video = dialog.querySelector("video");
+        const status = dialog.querySelector<HTMLElement>('[role="status"]');
+        const poster =
+          dialog.querySelector<HTMLImageElement>("[data-fallback]");
+        const retry = dialog.querySelector<HTMLButtonElement>("[data-retry]");
+        if (!video || !status || !poster || !retry) return;
+        let opener: HTMLElement | undefined;
+        let scrollTop = 0;
+        let attempt = 0;
+        let timer: number | undefined;
+        const fail = () => {
+          if (!dialog.open || !retry.hidden) return;
+          ++attempt;
+          window.clearTimeout(timer);
+          video.pause();
+          video.hidden = true;
+          poster.src = video.poster;
+          poster.hidden = false;
+          status.textContent = "Não foi possível reproduzir o vídeo.";
+          retry.hidden = false;
+        };
+        const loading = () => {
+          if (!dialog.open || !retry.hidden) return;
+          status.textContent = "Carregando vídeo…";
+          window.clearTimeout(timer);
+          timer = window.setTimeout(fail, 15000);
+        };
+        const start = () => {
+          const current = ++attempt;
+          retry.hidden = true;
+          video.hidden = false;
+          poster.hidden = true;
+          loading();
+          video.load();
+          void video.play().catch(() => {
+            if (current === attempt) fail();
+          });
+        };
+        players.set(dialog.id, (trigger) => {
+          opener = trigger;
+          scrollTop = window.scrollY;
+          dialog.showModal();
+          start();
+        });
+        video.addEventListener("waiting", loading, { signal });
+        video.addEventListener(
+          "playing",
+          () => {
+            window.clearTimeout(timer);
+            status.textContent = "";
+          },
+          { signal },
+        );
+        video.addEventListener("error", fail, { signal });
+        retry.addEventListener(
+          "click",
+          () => {
+            start();
+            video.focus({ preventScroll: true });
+          },
+          { signal },
+        );
+        const stop = () => {
+          ++attempt;
+          window.clearTimeout(timer);
+          video.pause();
+        };
+        signal.addEventListener("abort", stop, { once: true });
+        dialog.addEventListener(
+          "close",
+          () => {
+            if (dialog.open) return;
+            stop();
+            opener?.focus({ preventScroll: true });
+            window.scrollTo({ top: scrollTop, behavior: "instant" });
+            opener = undefined;
+          },
+          { signal },
+        );
+      });
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -124,9 +200,9 @@ export default function ProjecttSecurityCampaign() {
         return;
       }
       const demo = target.closest<HTMLElement>("[data-video]");
-      if (demo) { openDialog(demo, "#media"); return; }
+      if (demo) { players.get("media")?.(demo); return; }
       const motionVideo = target.closest<HTMLElement>("[data-motion-video]");
-      if (motionVideo) { openDialog(motionVideo, "#product-motion"); return; }
+      if (motionVideo) { players.get("product-motion")?.(motionVideo); return; }
       const close = target.closest<HTMLButtonElement>(".media-dialog .close");
       if (close) { const dialog = close.closest<HTMLDialogElement>("dialog"); if (dialog?.open) dialog.close(); }
     };
@@ -164,13 +240,6 @@ export default function ProjecttSecurityCampaign() {
         stage.style.setProperty("--ry", "0deg");
       }, { signal });
     }
-    root.querySelectorAll<HTMLDialogElement>(".media-dialog").forEach((dialog) => {
-      dialog.addEventListener("close", () => {
-        dialog.querySelector("video")?.pause();
-        dialogOpeners.get(dialog)?.focus({ preventScroll: true });
-        dialogOpeners.delete(dialog);
-      }, { signal });
-    });
     const progress = root.querySelector<HTMLElement>(".progress");
     const hero = root.querySelector<HTMLElement>(".hero");
     const closing = root.querySelector<HTMLElement>(".closing");
@@ -234,7 +303,7 @@ export default function ProjecttSecurityCampaign() {
         path="/seguranca-eletronica" noindex={true}
         ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-video-poster.webp" />
       <div id="projectt-campaign" ref={rootRef} data-projectt-campaign="true" onClickCapture={handleCampaignCtaCapture}
-        dangerouslySetInnerHTML={{ __html: campaignMarkupWithBrand }} />
+        dangerouslySetInnerHTML={campaignHtml} />
       {funnelMounted && (
         <Suspense fallback={<div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/70 p-4"><p role="status" className="rounded-xl bg-[#081426] px-5 py-4 text-sm text-white">Preparando sua avaliação…</p></div>}>
           <DeferredProjecttFunnel intent={funnelIntent} onClose={() => {

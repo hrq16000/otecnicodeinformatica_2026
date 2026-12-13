@@ -127,3 +127,71 @@ test.describe("PROJECTT security campaign", () => {
     await expect(page.locator("#projectt-campaign .reveal").first()).toHaveClass(/seen/);
   });
 });
+
+for (const width of [1440, 390]) {
+  test.describe(`PROJECTT players at ${width}px`, () => {
+    test.use({ viewport: { width, height: 844 } });
+    test.beforeEach(async ({ page }) => {
+      await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", {
+        waitUntil: "domcontentloaded",
+      });
+      await expect(page.locator("#projectt-campaign.js")).toBeAttached({
+        timeout: 30000,
+      });
+    });
+
+    test("plays both clips and restores focus and scroll", async ({ page }) => {
+      for (const [name, id] of [
+        ["Assistir demonstração", "#media"],
+        ["Ver animação de produto", "#product-motion"],
+      ]) {
+        const trigger = page.getByRole("button", { name });
+        const dialog = page.locator(id);
+        const video = dialog.locator("video");
+        await trigger.evaluate((el) =>
+          el.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+        const atClick = trigger.evaluate(
+          (el) =>
+            new Promise<number>((resolve) => {
+              el.addEventListener("click", () => resolve(scrollY), {
+                once: true,
+              });
+            }),
+        );
+        await trigger.click();
+        await expect(dialog).toBeVisible();
+        await expect
+          .poll(() => video.evaluate((v) => v.currentTime))
+          .toBeGreaterThan(0);
+        if (id === "#media") await page.keyboard.press("Escape");
+        else await dialog.getByRole("button", { name: "Fechar vídeo" }).click();
+        await expect(dialog).toBeHidden();
+        await expect(video).toHaveJSProperty("paused", true);
+        await expect(trigger).toBeFocused();
+        expect(await page.evaluate(() => scrollY)).toBe(await atClick);
+      }
+    });
+
+    test("shows a poster and retries after a failed MP4", async ({ page }) => {
+      await page.route(
+        "**/projectt-presentation.mp4",
+        (route) => route.abort(),
+        { times: 1 },
+      );
+      await page.getByRole("button", { name: "Assistir demonstração" }).click();
+      const dialog = page.locator("#media");
+      await expect(dialog.getByRole("status")).toContainText(
+        "Não foi possível",
+      );
+      await expect(dialog.locator("[data-fallback]")).toBeVisible();
+      await dialog.getByRole("button", { name: "Tentar novamente" }).click();
+      await expect
+        .poll(() => dialog.locator("video").evaluate((v) => v.currentTime))
+        .toBeGreaterThan(0);
+      await expect(dialog.getByRole("status")).toBeEmpty();
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+    });
+  });
+}
