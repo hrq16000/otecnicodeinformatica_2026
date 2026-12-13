@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 test.describe("PROJECTT security campaign", () => {
   test("emits title, description and noindex in the server-rendered HTML", async ({ request }) => {
@@ -128,6 +128,27 @@ test.describe("PROJECTT security campaign", () => {
   });
 });
 
+// The Playwright Linux image may ship Chromium without the H.264 decoder.
+async function expectPlayback(dialog: Locator) {
+  const video = dialog.locator("video");
+  const supportsAvc = await video.evaluate((v) =>
+    v.canPlayType('video/mp4; codecs="avc1.42E01E"'),
+  );
+  if (!supportsAvc) {
+    await expect.poll(() => video.evaluate((v) => v.error?.code)).toBe(4);
+    await expect(dialog.getByRole("status")).toContainText("Não foi possível");
+    await expect(dialog.locator("[data-fallback]")).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Tentar novamente" }),
+    ).toBeVisible();
+    return;
+  }
+  await expect
+    .poll(() => video.evaluate((v) => v.currentTime))
+    .toBeGreaterThan(0);
+  await expect(dialog.getByRole("status")).toBeEmpty();
+}
+
 for (const width of [1440, 390]) {
   test.describe(`PROJECTT players at ${width}px`, () => {
     test.use({ viewport: { width, height: 844 } });
@@ -161,9 +182,7 @@ for (const width of [1440, 390]) {
         );
         await trigger.click();
         await expect(dialog).toBeVisible();
-        await expect
-          .poll(() => video.evaluate((v) => v.currentTime))
-          .toBeGreaterThan(0);
+        await expectPlayback(dialog);
         if (id === "#media") await page.keyboard.press("Escape");
         else await dialog.getByRole("button", { name: "Fechar vídeo" }).click();
         await expect(dialog).toBeHidden();
@@ -185,11 +204,13 @@ for (const width of [1440, 390]) {
         "Não foi possível",
       );
       await expect(dialog.locator("[data-fallback]")).toBeVisible();
-      await dialog.getByRole("button", { name: "Tentar novamente" }).click();
-      await expect
-        .poll(() => dialog.locator("video").evaluate((v) => v.currentTime))
-        .toBeGreaterThan(0);
-      await expect(dialog.getByRole("status")).toBeEmpty();
+      const [response] = await Promise.all([
+        page.waitForResponse("**/projectt-presentation.mp4"),
+        dialog.getByRole("button", { name: "Tentar novamente" }).click(),
+      ]);
+      expect(response.ok()).toBe(true);
+      expect(response.headers()["content-type"]).toContain("video/mp4");
+      await expectPlayback(dialog);
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
     });
