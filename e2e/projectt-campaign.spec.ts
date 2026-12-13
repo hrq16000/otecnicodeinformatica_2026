@@ -18,7 +18,7 @@ test.describe("PROJECTT security campaign", () => {
     const otiLogo = page.locator("#projectt-campaign .top .brand img");
     await expect(otiLogo).toBeVisible();
     await expect(otiLogo).toHaveAttribute("alt", /O Técnico de Informática/);
-    await expect(otiLogo).toHaveAttribute("src", "/logo.webp");
+    await expect.poll(() => otiLogo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
     await page.waitForFunction(() => document.querySelector("#projectt-campaign")?.classList.contains("js"));
     const finalScene = page.locator('.scene-choice[data-scene="2"]');
     await finalScene.click();
