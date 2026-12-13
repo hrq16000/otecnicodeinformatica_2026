@@ -14,6 +14,7 @@ import { BlocosB2b4d } from "@/components/b2b/BlocosB2b4d";
 import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { Button } from "@/components/ui/button";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
+import { captureUtmsFromUrl } from "@/lib/utmCapture";
 import { trackPageView } from "@/lib/analytics";
 import { AlertTriangle, Building2, Network, Printer, ShieldCheck } from "lucide-react";
 
@@ -149,6 +150,13 @@ const Empresas = () => {
               <a
                 href="/seguranca-eletronica"
                 data-cta-location="empresas_projectt_campaign"
+                onClick={(event) => {
+                  const destination = new URL("/seguranca-eletronica", window.location.origin);
+                  for (const [key, value] of Object.entries(captureUtmsFromUrl())) {
+                    if (value) destination.searchParams.set(key, value);
+                  }
+                  event.currentTarget.href = destination.pathname + destination.search;
+                }}
               >
                 Conhecer a campanha OTI × PROJECTT
               </a>

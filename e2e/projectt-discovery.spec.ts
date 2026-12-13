@@ -59,7 +59,11 @@ test.describe("PROJECTT campaign discovery", () => {
     });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "/seguranca-eletronica");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
     await link.click();
     await expectCampaignLoaded(page);
+    const destination = new URL(page.url());
+    expect(destination.searchParams.get("utm_source")).toBe("qa");
+    expect(destination.searchParams.get("utm_medium")).toBe("qa");
   });
 });

@@ -167,10 +167,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       // CSS editorial pequeno e escopado: a triagem da campanha precisa da
       // mesma geometria no SSR, antes de baixar/hidratar os chunks de rota.
-      // Tela Azul and Água Verde never render a cinematic surface. Keep
+      // Home embeds these rules in SSR. Tela Azul and Água Verde need none. Keep
       // their first paint independent of this request; other heads retain it.
       ...(matches.some(
         (match: { routeId: string }) =>
+          match.routeId === "/" ||
           match.routeId === "/problemas_/tela-azul" ||
           match.routeId === "/bairros_/agua-verde",
       )
