@@ -45,6 +45,9 @@ export function createSubmissionRecorder(
     const id = payload.submissionId;
     if (payload.minimumAccepted !== true || !id || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))
       return Promise.resolve({ status: "unconfirmed" });
+    // The existing public INSERT limit is not authorization to corrupt the dossier.
+    // The caller still retains the full reviewed WhatsApp text on unconfirmed receipt.
+    if (!reviewMessageFits(payload.waMessage, payload.ctaLocation)) return Promise.resolve({ status: "unconfirmed" });
     const now = Date.now();
     for (const [key, attempt] of attempts) if (attempt.expiresAt <= now) attempts.delete(key);
     const known = attempts.get(id);
@@ -58,12 +61,17 @@ export function createSubmissionRecorder(
   };
 }
 
-function boundedReviewMessage(message: string, location?: string): string {
+const MAX_REVIEW_ROW_LENGTH = 4000;
+function reviewTracking(location?: string): string {
   const cta = safeTrackingLabel(location) || "unknown";
-  const tracking = `\n\n[tracking] cta_location=${cta}; minimum_accepted=true`;
-  const budget = 4000 - tracking.length;
-  const reviewed = message.length <= budget ? message : `${message.slice(0, budget - 260)}\n…\n${message.slice(-250)}`;
-  return reviewed + tracking;
+  return `\n\n[tracking] cta_location=${cta}; minimum_accepted=true`;
+}
+export function reviewMessageFits(message: string, location?: string): boolean {
+  return (message + reviewTracking(location)).length <= MAX_REVIEW_ROW_LENGTH;
+}
+function boundedReviewMessage(message: string, location?: string): string {
+  if (!reviewMessageFits(message, location)) throw new Error("Reviewed dossier exceeds existing INSERT limit");
+  return message + reviewTracking(location);
 }
 
 /** Pure projection of the authorized review to the existing lead schema. */

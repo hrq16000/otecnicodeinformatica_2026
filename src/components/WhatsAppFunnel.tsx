@@ -18,6 +18,7 @@ import {
   Speaker,
   Gamepad2,
   HelpCircle,
+  Network,
   type LucideIcon,
 } from "lucide-react";
 import { trackCTAClick } from "@/lib/analytics";
@@ -58,6 +59,17 @@ import { TriageField } from "@/components/funnel/TriageField";
 import { CriteriosAceiteCard } from "@/components/funnel/CriteriosAceiteCard";
 import { ColetaGateCard, type ColetaGateState } from "@/components/funnel/ColetaGateCard";
 import { categoriaPorEquipamento } from "@/lib/operacaoCategorias";
+import { TechnicalQuoteSummary } from "@/components/commercial/TechnicalQuoteSummary";
+import { serializeTechnicalQuote } from "@/components/commercial/technicalQuotePresentation";
+import { projectFunnelModality } from "@/components/commercial/funnelModalityPresentation";
+import { estimateTriageBudget, isOwnOperationPolicySeat } from "@/lib/technicalBudgetTriage";
+import { requiresManualScopeAssessment } from "@/lib/funnel/entryExtraction";
+import { projectTechnicalQuote } from "@/lib/commercialQuotePresentation";
+import type { ConversationalEntry as QuoteEntry } from "@/lib/funnel/entryContract";
+import catalog from "@/features/service-catalog/data/services-catalog.json";
+import type { TechnicalBudgetInput } from "@/lib/technicalBudget";
+import { CommercialBudgetFacts, materialAnswersKey, materialNotesKey, modalityAcknowledgementKey, retainBudgetFacts, scopeReportForReview } from "./commercial/CommercialBudgetFacts";
+import { parseExplicitLocality } from "@/lib/geoContext";
 import { technicalOrientation } from "@/lib/funnel/entryReplies";
 
 import {
@@ -86,6 +98,7 @@ import {
   getPricingRules,
   getStepName,
   getSteps,
+  getSymptomLabel,
   getTermsForAnswers,
   isBusiness,
   isRecurring,
@@ -119,6 +132,7 @@ const EQUIPMENT_ICONS: Record<string, LucideIcon> = {
   Speaker,
   Gamepad2,
   HelpCircle,
+  Network,
 };
 const REDUCED_MOTION =
   typeof window !== "undefined" && window.matchMedia
@@ -199,7 +213,8 @@ export const WhatsAppFunnel = () => {
   const [invalidField, setInvalidField] = useState<string | null>(null);
   const [invalidMessage, setInvalidMessage] = useState<string | null>(null);
   const [pulse, setPulse] = useState(false);
-  const [fallback, setFallback] = useState<{ message: string; url: string; receipt: SubmissionReceipt["status"] } | null>(null);
+  const [fallback, setFallback] = useState<{ message: string; url: string; receipt: SubmissionReceipt["status"]; path: string; key: string } | null>(null);
+  const lastManualHandoff = useRef(0);
   const [copied, setCopied] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
   const [previewCopied, setPreviewCopied] = useState(false);
@@ -208,13 +223,22 @@ export const WhatsAppFunnel = () => {
   const openingReviewedRef = useRef(false);
   const submissionEpoch = useRef(0);
   const [submitting, setSubmitting] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const [reviewedRevision, setReviewedRevision] = useState<string | null>(null);
+  const reviewedKeyRef = useRef<string | null>(null);
+  const invalidateReview = useCallback(() => {
+    reviewedKeyRef.current = null;
+    setReviewedRevision(null);
+    setRevision(v => v + 1);
+    submissionEpoch.current++;
+  }, []);
   useEffect(() => () => { submissionEpoch.current++; }, []);
   const entryUrlRef = useRef<string | undefined>(undefined);
   const entryPathRef = useRef<string | undefined>(undefined);
   const entryUtmsRef = useRef<UtmPayload>({});
   // Exact reviewed snapshot, private and in-memory. An unchanged reopening
   // keeps the same ID/message; an edit requires a new explicit review.
-  const reviewedAttempt = useRef<{ key: string; id: string | undefined; triageId: string; message: string } | undefined>(undefined);
+  const reviewedAttempt = useRef<{ key: string; id: string | undefined; triageId: string; message: string; handoffTracked?: boolean } | undefined>(undefined);
   const isTransitioning = useRef(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pulseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -232,6 +256,11 @@ export const WhatsAppFunnel = () => {
   const chatSessionRef = useRef(false);
   const entryOriginRef = useRef<string | null>(null);
   const chatDescriptionRef = useRef("");
+  const commercialEntryRef = useRef<QuoteEntry | undefined>(undefined);
+  const [confirmedBudgetFacts, setConfirmedBudgetFacts] = useState<Omit<TechnicalBudgetInput, "evidenceConflict">>({});
+  const modalityAcknowledgedRef = useRef<string | null>(null);
+  const currentModalityKeyRef = useRef("");
+
   useEffect(() => {
     answersRef.current = answers;
   }, [answers]);
@@ -259,8 +288,24 @@ export const WhatsAppFunnel = () => {
 
   const commit = useCallback((next: TriageAnswers) => {
     const previous = answersRef.current;
-    if (submittingRef.current && next !== previous) submissionEpoch.current++;
     next = removeUnneededAddress(next);
+    if (JSON.stringify(next) !== JSON.stringify(previous)) {
+      invalidateReview();
+      if (materialAnswersKey(previous) !== materialAnswersKey(next)) {
+        modalityAcknowledgedRef.current = null;
+        next = { ...next, termsAccepted: {} };
+        setCriteriosOk(false);
+        setConfirmedBudgetFacts(facts => retainBudgetFacts(facts, previous, next));
+      }
+      // The entry has already been reconciled into answers/provenance. Once
+      // a visitor edits technical fields, an older dossier cannot override it.
+      if (next.customerType !== previous.customerType || next.equipment !== previous.equipment ||
+          next.symptom !== previous.symptom || JSON.stringify(next.fields) !== JSON.stringify(previous.fields) ||
+          JSON.stringify(next.business) !== JSON.stringify(previous.business) || next.urgency !== previous.urgency) {
+        commercialEntryRef.current = undefined;
+        // Dependent facts are invalidated above; unrelated confirmations survive.
+      }
+    }
     for (const key of Object.keys(suggestedRef.current)) {
       const [kind, id] = key.split(".");
       const v = kind === "fields" ? next.fields[id] : kind === "business" ? next.business[id] : next[kind as "equipment" | "symptom" | "customerType" | "urgency"];
@@ -271,7 +316,9 @@ export const WhatsAppFunnel = () => {
       }
     }
     if (previous.equipment !== next.equipment || previous.symptom !== next.symptom ||
-        previous.customerType !== next.customerType || determineServiceRoute(previous) !== determineServiceRoute(next)) {
+        previous.customerType !== next.customerType || previous.fields.bairro !== next.fields.bairro ||
+        previous.fields["private-address"] !== next.fields["private-address"] ||
+        materialNotesKey(previous.finalNotes) !== materialNotesKey(next.finalNotes) || determineServiceRoute(previous) !== determineServiceRoute(next)) {
       next = { ...next, termsAccepted: {} };
       setCriteriosOk(false);
       setColeta({ prerequisitos: [], status: "", ok: false });
@@ -280,29 +327,138 @@ export const WhatsAppFunnel = () => {
     setAnswers(next);
     persist(STORAGE_KEY, next);
     return next;
-  }, []);
+  }, [invalidateReview]);
 
   // ---------- derivations ----------
   const equipment = getEquipment(answers.equipment);
   const rules = useMemo(() => getPricingRules(answers), [answers]);
-  const terms = useMemo(() => getTermsForAnswers(answers), [answers]);
+  // Keep canonical term IDs and safety gates, but do not transform commercial
+  // references into minimum charges, an approved quote or execution consent.
+  const terms = useMemo(() => getTermsForAnswers(answers).map(term => ({
+    ...term,
+    text: ({
+      "ciencia-geral": "Estou ciente de que esta triagem serve para solicitar atendimento. Modalidade, referências e disponibilidade serão confirmadas antes da execução.",
+      "coleta-min": "Estou ciente de que o diagnóstico, escopo do reparo, peças e logística precisam ser confirmados; esta leitura não autoriza o serviço.",
+      "coleta-cancel": "Estou ciente de que as condições de diagnóstico e eventual cancelamento serão esclarecidas antes de contratar.",
+      "coleta-prazo": "Estou ciente de que prazos de avaliação, coleta e entrega dependem de confirmação.",
+      "visita-valor": "Estou ciente de que horário, escopo, deslocamento e peças precisam ser definidos antes da visita.",
+      "orientacao-valor": "Estou ciente de que esta etapa é de entendimento da necessidade e que o orçamento será definido após avaliação.",
+      "remoto-valor": "Estou ciente de que o equipamento deve estar ligado, com o sistema iniciado e conexão estável. Duração, escopo e valor da sessão autorizada serão confirmados antes da execução.",
+    } as Record<string, string>)[term.id] ?? term.text,
+  })), [answers]);
   // Preserve acceptances and collection requirements; preview and final
   // submission use the same message including public CTA and logistics.
   const [criteriosOk, setCriteriosOk] = useState(false);
   const [coleta, setColeta] = useState<ColetaGateState>({ prerequisitos: [], status: "", ok: false });
+  const recognizedLocality = parseExplicitLocality(answers.fields.bairro || "").locality;
+  const knownLocality = confirmedBudgetFacts.coverage === "own-operation" ||
+    (confirmedBudgetFacts.coverage !== "partner" && isOwnOperationPolicySeat(recognizedLocality));
+  const reportedScope = scopeReportForReview(answers, chatDescriptionRef.current);
+  const manualScope = requiresManualScopeAssessment(reportedScope);
+  const requiresLocalCollection = rules.route === "coleta" && knownLocality;
+  const routeSlug = entryPathRef.current?.match(/^\/servicos\/([a-z0-9-]+)\/?$/)?.[1];
+  const quote = useMemo(() => {
+    const result = estimateTriageBudget({
+      answers,
+      provenance: provenanceRef.current,
+      entry: commercialEntryRef.current,
+      confirmed: confirmedBudgetFacts,
+      requireQuantityConfirmation: true,
+      reportedScope,
+      context: { serviceId: routeSlug },
+      preset: resolveTriagePreset(entryPathRef.current || "/unknown"),
+    });
+    const view = projectTechnicalQuote(result, String(revision));
+    const serviceName = result.kind === "assembly" && confirmedBudgetFacts.assemblyType
+      ? confirmedBudgetFacts.assemblyType === "gamer" ? "Montagem completa de PC gamer" : "Montagem completa convencional"
+      : catalog.services.find(service => service.path === `/servicos/${view.service}`)?.name;
+    const modality = projectFunnelModality(answers, result, knownLocality);
+    const logistics = requiresLocalCollection && coleta.faixa
+      ? [`Faixa de coleta informada: ${coleta.faixa.nome}. Janelas: ${coleta.faixa.janelas}; disponibilidade e retirada a confirmar.`]
+      : rules.route === "coleta" ? ["Coleta e entrega dependem da confirmação de cobertura e logística; nenhuma retirada agendada."] : [];
+    return {
+      ...view,
+      service: (manualScope ? "Avaliação humana — escopo a esclarecer" : serviceName) ?? (view.service === "cabeamento-rede" ? "Cabeamento de rede" : null)
+        ?? (isBusiness(answers) ? "Atendimento empresarial — escopo a confirmar" : getSymptomLabel(answers) || null),
+      ...modality,
+      complexity: result.complexity === "simple" ? "Simples" : result.complexity === "complex" ? "Complexa" : null,
+      // Terms-stage logistics may refine the final review, not the modality already presented.
+      modalityConditions: [...new Set([...view.conditions, ...terms.map(term => term.text)])],
+      conditions: [...new Set([...view.conditions, ...logistics, ...terms.map(term => term.text),
+        confirmedBudgetFacts.quantity === undefined ? "Quantidade de equipamentos a confirmar." : `Quantidade informada: ${confirmedBudgetFacts.quantity}.`,
+        ...(manualScope ? ["O relato pode envolver necessidades distintas ou risco técnico. Modalidade e escopo de cada necessidade serão avaliados; nenhum reparo foi contratado."] : []),
+        "As referências não são aditivas nem autorizam execução."])],
+    };
+  }, [answers, revision, requiresLocalCollection, knownLocality, coleta.faixa, terms, routeSlug, confirmedBudgetFacts, rules.route, reportedScope, manualScope]);
+  const assemblyContext = answers.symptom === "montagem-de-pc";
+  const selectAssemblyScope = (value: string) => {
+    invalidateReview();
+    modalityAcknowledgedRef.current = null;
+    setConfirmedBudgetFacts(previous => ({ ...previous,
+      serviceId: value === "gamer" ? "pc-gamer" : value === "conventional" ? "montagem-de-pc" : undefined,
+      assemblyType: value === "gamer" || value === "conventional" ? value : undefined,
+      compatibleScopeConfirmed: undefined,
+    }));
+    const updated = { ...answersRef.current, termsAccepted: {} };
+    answersRef.current = updated;
+    setAnswers(updated);
+    persist(STORAGE_KEY, updated);
+    setCriteriosOk(false);
+  };
+  const changeBudgetFacts = (next: Omit<TechnicalBudgetInput, "evidenceConflict">) => {
+    if (JSON.stringify(next) === JSON.stringify(confirmedBudgetFacts)) return;
+    modalityAcknowledgedRef.current = null;
+    invalidateReview();
+    setConfirmedBudgetFacts(next);
+    const updated = { ...answersRef.current, termsAccepted: {} };
+    answersRef.current = updated;
+    setAnswers(updated);
+    persist(STORAGE_KEY, updated);
+    setCriteriosOk(false);
+  };
+  const modalityKey = modalityAcknowledgementKey(answers, confirmedBudgetFacts, quote);
+  currentModalityKeyRef.current = modalityKey;
+  useEffect(() => {
+    const steps = getSteps(answers);
+    const stage = steps[step];
+    if ((stage === "terms" || stage === "review") && modalityAcknowledgedRef.current !== modalityKey) {
+      setStep(steps.findIndex(name => name === "modality" || name === "business-modality"));
+    }
+  }, [answers, step, modalityKey]);
+  const commercialSummary = useMemo(() => serializeTechnicalQuote(quote), [quote]);
+  const reviewKey = JSON.stringify({ answers, coleta, criteriosOk, presetMessage, originLocation,
+    path: entryPathRef.current, url: entryUrlRef.current, utms: entryUtmsRef.current, confirmedBudgetFacts, commercialSummary });
+  const reviewCurrent = reviewedRevision === quote.revision && reviewedKeyRef.current === reviewKey;
+  const confirmReview = (value: string | null) => {
+    if (value === quote.revision) {
+      reviewedKeyRef.current = reviewKey;
+      setReviewedRevision(value);
+      setInvalidMessage(null);
+    } else invalidateReview();
+  };
+  const changeCriterios = (value: boolean) => {
+    if (value !== criteriosOk) invalidateReview();
+    setCriteriosOk(value);
+  };
+  const changeColeta = (value: ColetaGateState) => {
+    if (JSON.stringify(value) !== JSON.stringify(coleta)) invalidateReview();
+    setColeta(value);
+  };
   const composeMessage = useCallback((triageId: string) => {
     const origin = entryUrlRef.current;
-    const base = buildWhatsAppMessage(answers, triageId, origin);
-    const logistics = rules.route === "coleta" && coleta.faixa ? [
-      "", `*Coleta:* ${coleta.faixa.nome} · ${coleta.faixa.taxaLabel}`,
-      `*Janelas:* ${coleta.faixa.janelas} · retirada em até ${coleta.faixa.prazoColetaDias} dia(s) útil(eis)`,
-      `*Status inicial:* ${coleta.status}`,
+    const base = buildWhatsAppMessage(answers, triageId, origin, commercialSummary, quote.modality ?? "A confirmar");
+    const logistics = requiresLocalCollection && coleta.faixa ? [
+      "", `*Coleta:* faixa informada — ${coleta.faixa.nome}, logística a confirmar`,
+      `*Janelas:* ${coleta.faixa.janelas} · retirada após confirmação`,
+      `*Status informado na triagem:* ${coleta.status} (não confirma ordem de serviço)`,
       `*Pré-requisitos confirmados:* ${coleta.prerequisitos.length} itens aceitos na triagem`,
     ].join("\n") : "";
     return [presetMessage, base + logistics].filter(Boolean).join("\n\n---\n");
-  }, [answers, coleta, rules.route, presetMessage]);
+  }, [answers, coleta, requiresLocalCollection, presetMessage, commercialSummary, quote.modality]);
   const previewMessage = useMemo(() => composeMessage("—"), [composeMessage]);
 
+  const resumeTermsReadyRef = useRef(false);
+  resumeTermsReadyRef.current = (!categoriaPorEquipamento(answers.equipment) || criteriosOk) && (!requiresLocalCollection || coleta.ok);
   const canAdvance = useMemo(() => validateStep(step, answers).ok, [step, answers]);
   const steps = useMemo(() => getSteps(answers), [answers]);
   const totalSteps = steps.length;
@@ -326,10 +482,10 @@ export const WhatsAppFunnel = () => {
 
   // ---------- navigation ----------
   const goTo = useCallback((s: number) => {
-    if (submittingRef.current) submissionEpoch.current++;
+    invalidateReview();
     setStep(Math.max(0, Math.min(s, totalSteps - 1)));
     setInvalidField(null);
-  }, [totalSteps]);
+  }, [totalSteps, invalidateReview]);
 
   const doPulse = useCallback(() => {
     setPulse(true);
@@ -348,7 +504,7 @@ export const WhatsAppFunnel = () => {
         const currentSteps = getSteps(current);
         let target = Math.min(s + 1, currentSteps.length - 1);
         if (chatSessionRef.current) {
-          while (target < currentSteps.length - 1 && currentSteps[target] !== "terms" && validateStep(target, current).ok) target++;
+          while (target < currentSteps.length - 1 && currentSteps[target] !== "terms" && currentSteps[target] !== "modality" && currentSteps[target] !== "business-modality" && validateStep(target, current).ok) target++;
         }
         return target;
       });
@@ -385,11 +541,11 @@ export const WhatsAppFunnel = () => {
     if (categoriaPorEquipamento(answers.equipment) && !criteriosOk) {
       return "Confirme a ciência dos critérios de aceite da categoria para continuar.";
     }
-    if (getPricingRules(answers).route === "coleta" && !coleta.ok) {
+    if (requiresLocalCollection && !coleta.ok) {
       return "Complete as informações de coleta (faixa de distância, pré-requisitos e status).";
     }
     return null;
-  }, [step, answers, criteriosOk, coleta.ok]);
+  }, [step, answers, criteriosOk, coleta.ok, requiresLocalCollection]);
 
   const handleNext = useCallback(() => {
     // Um toque durante o autoavanço não pode cancelar o timer que libera a etapa.
@@ -407,8 +563,32 @@ export const WhatsAppFunnel = () => {
       return;
     }
     setInvalidMessage(null);
+    const currentStep = getStepName(step, answers);
+    if (currentStep === "modality" || currentStep === "business-modality") {
+      modalityAcknowledgedRef.current = currentModalityKeyRef.current;
+    }
+    if (currentStep === "terms" && modalityAcknowledgedRef.current !== currentModalityKeyRef.current) {
+      setStep(getSteps(answers).findIndex(name => name === "modality" || name === "business-modality"));
+      setInvalidMessage("Confira a modalidade atual antes de aceitar as condições.");
+      return;
+    }
+    const fields = currentStep === "identity" ? getIdentityFields(answers)
+      : currentStep === "details" ? getDetailsFields(answers)
+      : currentStep === "business-need" ? getBusinessNeedFields(answers)
+      : currentStep === "business-context" ? getBusinessContextFields(answers)
+      : currentStep === "business-modality" ? getBusinessModalityFields(answers) : [];
+    for (const field of fields) {
+      const key = field.id === "symptom" ? "symptom" : field.id.startsWith("biz-") ? "business." + field.id : "fields." + field.id;
+      const value = field.id === "symptom" ? answers.symptom
+        : field.id.startsWith("biz-") ? answers.business[field.id] : answers.fields[field.id];
+      if (value && (field.options || ["bairro", "equip-nome"].includes(field.id))) {
+        provenanceRef.current[key] = { source: "confirmed", confirmed: true };
+        delete suggestedRef.current[key];
+      }
+    }
+    if (fields.length && currentStep !== "business-modality") { commercialEntryRef.current = undefined; invalidateReview(); }
     advance();
-  }, [step, answers, advance, focusFirstIncomplete, clearTimers, termsGuardMessage]);
+  }, [step, answers, advance, focusFirstIncomplete, clearTimers, termsGuardMessage, invalidateReview]);
 
   const back = useCallback(() => {
     clearTimers();
@@ -417,7 +597,7 @@ export const WhatsAppFunnel = () => {
   }, [step, goTo, clearTimers]);
 
   // Auto-advance depois de uma seleção que completa a etapa.
-  const AUTO_ADVANCE_STEPS = ["equipment", "identity", "details", "business-need", "business-context", "business-modality"];
+  const AUTO_ADVANCE_STEPS = ["equipment", "identity", "details", "business-need", "business-context"];
   const maybeAutoAdvance = useCallback(
     (nextAnswers: TriageAnswers) => {
       const name = getStepName(step, nextAnswers);
@@ -457,7 +637,13 @@ export const WhatsAppFunnel = () => {
       setInvalidMessage(null);
       const key = id === "symptom" ? id : id.startsWith("biz-") ? `business.${id}` : `fields.${id}`;
       delete suggestedRef.current[key];
-      delete provenanceRef.current[key];
+      if (value) provenanceRef.current[key] = { source: "confirmed", confirmed: true };
+      else delete provenanceRef.current[key];
+      if (value && (id === "tipo" || id === "liga" ||
+          (id === "symptom" && answersRef.current.equipment === "cabeamento" && value.trim().length >= 6)) && answersRef.current.equipment) {
+        provenanceRef.current.equipment = { source: "confirmed", confirmed: true };
+        delete suggestedRef.current.equipment;
+      }
       if (value) trackTriageFieldFill(id);
       let next = applyField(answersRef.current, id, value);
       if (id === "bairro" && value !== answersRef.current.fields.bairro) {
@@ -478,7 +664,7 @@ export const WhatsAppFunnel = () => {
       // `wa_funnel_branch`, descartar respostas nem cancelar o avanço já agendado
       // (clearTimers durante a transição deixava a triagem presa na etapa 0).
       delete suggestedRef.current.customerType;
-      delete provenanceRef.current.customerType;
+      provenanceRef.current.customerType = { source: "confirmed", confirmed: true };
       if (answers.customerType === value) {
         if (isTransitioning.current) return;
         clearTimers();
@@ -508,6 +694,7 @@ export const WhatsAppFunnel = () => {
         commit(next);
         suggestedRef.current = applied.suggested;
         provenanceRef.current = applied.provenance;
+        provenanceRef.current.customerType = { source: "confirmed", confirmed: true };
       } else commit(next);
       setFunnelBranchContext({ customer_type: value });
       setErrorContext({ funnel_customer_type: value });
@@ -528,7 +715,7 @@ export const WhatsAppFunnel = () => {
     (id: EquipmentId) => {
       setInvalidField(null);
       delete suggestedRef.current.equipment;
-      delete provenanceRef.current.equipment;
+      provenanceRef.current.equipment = { source: "confirmed", confirmed: true };
       let next = resetForEquipment(answers, id);
       if (chatSessionRef.current && next !== answers) {
         const description = chatDescriptionRef.current;
@@ -551,7 +738,7 @@ export const WhatsAppFunnel = () => {
     (value: string) => {
       setInvalidField(null);
       delete suggestedRef.current.urgency;
-      delete provenanceRef.current.urgency;
+      provenanceRef.current.urgency = { source: "confirmed", confirmed: true };
       const next = { ...answers, urgency: value };
       commit(next);
       maybeAutoAdvance(next);
@@ -572,6 +759,9 @@ export const WhatsAppFunnel = () => {
     clearTimers();
     isTransitioning.current = false;
     chatDescriptionRef.current = "";
+    commercialEntryRef.current = undefined;
+    setConfirmedBudgetFacts({});
+    modalityAcknowledgedRef.current = null;
     suggestedRef.current = {};
     provenanceRef.current = {};
     chatSessionRef.current = false;
@@ -612,10 +802,12 @@ export const WhatsAppFunnel = () => {
   const openFunnel = useCallback((loc: string, preset?: string) => {
     loc = /^[a-z0-9_-]{1,80}$/.test(loc) ? loc : "cta";
     if (openRef.current) return;
+    invalidateReview();
     openerRef.current = (document.activeElement as HTMLElement) ?? null;
     const chat = consumeChatIntent(loc);
-    if (!entryOriginRef.current || (!chatSessionRef.current && chat)) {
+    if (!entryOriginRef.current || entryPathRef.current !== safeFunnelOrigin() || (!chatSessionRef.current && chat)) {
       entryOriginRef.current = loc;
+      modalityAcknowledgedRef.current = null;
       const path = safeFunnelOrigin();
       entryPathRef.current = path;
       entryUtmsRef.current = captureUtmsFromUrl();
@@ -627,6 +819,8 @@ export const WhatsAppFunnel = () => {
     const signature = chat ? JSON.stringify(chat) : undefined;
     if (chat && signature !== lastHandoff.current) {
       lastHandoff.current = signature;
+      commercialEntryRef.current = chat.entrada?.version === 1 ? chat.entrada : undefined;
+      modalityAcknowledgedRef.current = null;
       chatSessionRef.current = true;
       const incomingDescription = typeof chat.description === "string" ? chat.description.trim().slice(0, 1200) : "";
       const allowExplicitCorrection = incomingDescription !== chatDescriptionRef.current;
@@ -654,6 +848,8 @@ export const WhatsAppFunnel = () => {
       if (integrated.fields["private-address"] && !applied.answers.fields["private-address"]) {
         provenanceRef.current["fields.private-address"] = { source: "explicit", confirmed: false };
       }
+      const previous = answersRef.current;
+      setConfirmedBudgetFacts(facts => retainBudgetFacts(facts, previous, integrated));
       answersRef.current = integrated;
       setAnswers(integrated);
       persist(STORAGE_KEY, integrated);
@@ -689,7 +885,10 @@ export const WhatsAppFunnel = () => {
         trackTriagePreset({ equipamento: applied.triagePreset.equipment,
           sintoma: applied.triagePreset.symptom, presetSource: applied.triagePreset.source });
       } else {
-        setStep(primeiraEtapaIncompleta(current));
+        const acknowledged = modalityAcknowledgedRef.current !== null && modalityAcknowledgedRef.current === currentModalityKeyRef.current;
+        const nextStep = firstMissingStep(current, acknowledged);
+        const currentSteps = getSteps(current);
+        setStep(currentSteps[nextStep] === "review" && !resumeTermsReadyRef.current ? currentSteps.indexOf("terms") : nextStep);
       }
     }
     openRef.current = true;
@@ -703,7 +902,7 @@ export const WhatsAppFunnel = () => {
     trackFunnelOpen(entryOriginRef.current, !!preset || !!chat);
     registrarAuditoriaFunnelOpen("enviado", entryOriginRef.current, !!preset || !!chat);
 
-  }, [clearTimers]);
+  }, [clearTimers, invalidateReview]);
 
   useEffect(() => {
     if (open && originLocation === CHAT_LOCATION) scrollToFunnelStep();
@@ -739,7 +938,7 @@ export const WhatsAppFunnel = () => {
         const u = new URL(href!, window.location.origin);
         preset = a.dataset.waMessage || u.searchParams.get("text") || undefined;
       } catch { /* noop */ }
-      trackCTAClick("whatsapp", loc);
+      trackCTAClick("whatsapp", loc, { engagementOnly: true });
       openFunnel(loc, preset);
     };
     document.addEventListener("click", handler, true);
@@ -747,7 +946,7 @@ export const WhatsAppFunnel = () => {
     const evHandler = (e: Event) => {
       const detail = (e as CustomEvent<{ location?: string; message?: string }>).detail || {};
       const loc = detail.location || "programmatic";
-      trackCTAClick("whatsapp", loc);
+      trackCTAClick("whatsapp", loc, { engagementOnly: true });
       openFunnel(loc, detail.message);
     };
     window.addEventListener("wa-funnel:open", evHandler as EventListener);
@@ -758,7 +957,7 @@ export const WhatsAppFunnel = () => {
     if (fila && fila.length) {
       const primeiro = fila[0];
       (window as unknown as { __waFunnelQueue: unknown[] }).__waFunnelQueue = [];
-      trackCTAClick("whatsapp", primeiro?.location || "float");
+      trackCTAClick("whatsapp", primeiro?.location || "float", { engagementOnly: true });
       openFunnel(primeiro?.location || "float", primeiro?.message);
     }
 
@@ -822,6 +1021,7 @@ export const WhatsAppFunnel = () => {
         let win: Window | null;
       openingReviewedRef.current = true;
       try { win = window.open(url.toString(), "_blank", "noopener,noreferrer"); }
+      catch { win = null; }
       finally { openingReviewedRef.current = false; }
         trackTriageFallbackTab({ motivo: win ? "dialog_nao_montou" : "nova_aba_bloqueada", url: url.toString() });
       }, 1200);
@@ -938,7 +1138,7 @@ export const WhatsAppFunnel = () => {
         const ok = window.confirm("Fechar a triagem? Suas respostas ficam disponíveis nesta página.");
         if (!ok) return;
       }
-      submissionEpoch.current++;
+      invalidateReview();
       trackFunnelClose(step, answers.equipment);
       clearTimers();
       isTransitioning.current = false;
@@ -950,7 +1150,17 @@ export const WhatsAppFunnel = () => {
 
   // ---------- submit ----------
   const submit = useCallback(async () => {
-    if (submittingRef.current) return;
+    if (submittingRef.current || !openRef.current) return;
+    if (modalityAcknowledgedRef.current !== currentModalityKeyRef.current) {
+      setStep(getSteps(answers).findIndex(name => name === "modality" || name === "business-modality"));
+      setInvalidMessage("Confira a modalidade atual antes de enviar.");
+      return;
+    }
+    if (!reviewCurrent || reviewedKeyRef.current !== reviewKey) {
+      setInvalidMessage("Confira os dados e confirme a revisão antes de abrir o WhatsApp.");
+      document.querySelector<HTMLInputElement>("[data-quote-review] input")?.focus();
+      return;
+    }
     if (!getTriageWhatsappNumber()) {
       setInvalidMessage("Canal de atendimento temporariamente indisponível.");
       return;
@@ -973,7 +1183,7 @@ export const WhatsAppFunnel = () => {
         return;
       }
     }
-    if ((categoriaPorEquipamento(answers.equipment) && !criteriosOk) || (rules.route === "coleta" && !coleta.ok)) {
+    if ((categoriaPorEquipamento(answers.equipment) && !criteriosOk) || (requiresLocalCollection && !coleta.ok)) {
       setStep(getSteps(answers).indexOf("terms"));
       setInvalidMessage("Confirme as condições e informações de atendimento antes de continuar.");
       return;
@@ -983,14 +1193,15 @@ export const WhatsAppFunnel = () => {
     const epoch = ++submissionEpoch.current;
     const submissionPath = window.location.pathname;
     try {
-      const key = JSON.stringify({ answers, coleta, presetMessage, originLocation, originPath: entryPathRef.current });
-      if (reviewedAttempt.current?.key !== key) {
+      const key = reviewKey;
+      const newAttempt = reviewedAttempt.current?.key !== key;
+      if (newAttempt) {
         const triageId = makeTriageId();
         reviewedAttempt.current = { key, id: makeSubmissionId(), triageId, message: composeMessage(triageId) };
       }
       const attempt = reviewedAttempt.current!;
       const { triageId, message: finalMessage } = attempt;
-      trackFunnelQualification({
+      if (newAttempt) trackFunnelQualification({
         nome: answers.fields.nome,
         bairro: undefined,
         urgencia: answers.urgency,
@@ -1010,7 +1221,7 @@ export const WhatsAppFunnel = () => {
           equipamento: equipment?.label,
           marca: answers.fields.marca || undefined,
           sintoma: business ? answers.business["biz-intent"] : answers.symptom || undefined,
-          requiresColeta: rules.route === "coleta",
+          requiresColeta: requiresLocalCollection,
           minimumAccepted: true,
           ctaLocation: originLocation,
           waMessage: finalMessage,
@@ -1029,7 +1240,7 @@ export const WhatsAppFunnel = () => {
 
       // Closing/navigating/editing during the bounded CRM wait invalidates
       // this reviewed snapshot. Never open an older WhatsApp message.
-      if (epoch !== submissionEpoch.current || !openRef.current || window.location.pathname !== submissionPath) return;
+      if (epoch !== submissionEpoch.current || reviewedKeyRef.current !== key || !openRef.current || window.location.pathname !== submissionPath) return;
       const url = buildWhatsAppLink({ message: finalMessage, reviewConfirmed: true }, getTriageWhatsappNumber());
       if (receipt.status !== "persisted") trackFunnelBlocked("insert_unconfirmed", answers.equipment);
       appendUtms(url, entryPathRef.current, entryUtmsRef.current);
@@ -1038,19 +1249,11 @@ export const WhatsAppFunnel = () => {
         ctaLocation: originLocation,
         equipamento: answers.equipment,
         sintoma: catalogSymptom(answers),
-        requiresColeta: rules.route === "coleta",
+        requiresColeta: requiresLocalCollection,
         mediaCount: 0,
         minimumAccepted: true,
       });
-      trackCTAClick("whatsapp", `funnel_${originLocation}`);
-      // Rodada 4D.1 — ponta final da mensuração: a abertura efetiva do canal
-      // WhatsApp após a triagem passa a persistir `wa_click` em click_events,
-      // permitindo calcular submit → WhatsApp. Sem alteração de UI/copy.
-      trackWaClick(`funnel_${originLocation}`, {
-        equipamento: answers.equipment || undefined,
-        modalidade: rules.route,
-      });
-
+      trackCTAClick("whatsapp", `funnel_${originLocation}`, { engagementOnly: true });
       // Contexto reduzido pós-triagem, lido pela página /obrigado.
       // Sem PII: apenas modalidade, rótulo do equipamento, triageId e origem.
       try {
@@ -1069,16 +1272,26 @@ export const WhatsAppFunnel = () => {
       let win: Window | null;
       openingReviewedRef.current = true;
       try { win = window.open(url.toString(), "_blank", "noopener,noreferrer"); }
+      catch { win = null; }
       finally { openingReviewedRef.current = false; }
+      if (win && !attempt.handoffTracked) {
+        attempt.handoffTracked = true;
+        try { trackWaClick(`funnel_${originLocation}`, { equipamento: answers.equipment || undefined, modalidade: rules.route }); } catch { /* optional telemetry */ }
+      }
       if (!win) {
         // Popup bloqueado: preserva triagem e oferece cópia da mensagem.
-        setFallback({ message: finalMessage, url: url.toString(), receipt: receipt.status });
+        invalidateReview();
+        lastManualHandoff.current = 0;
+        setFallback({ message: finalMessage, url: url.toString(), receipt: receipt.status, path: submissionPath, key });
       } else {
         clearPersisted(STORAGE_KEY);
         clearChatResult();
         answersRef.current = EMPTY_ANSWERS;
         setAnswers(EMPTY_ANSWERS);
         chatDescriptionRef.current = "";
+        commercialEntryRef.current = undefined;
+        setConfirmedBudgetFacts({});
+        modalityAcknowledgedRef.current = null;
         suggestedRef.current = {};
         provenanceRef.current = {};
         entryOriginRef.current = null;
@@ -1086,6 +1299,7 @@ export const WhatsAppFunnel = () => {
         entryPathRef.current = undefined;
         entryUtmsRef.current = {};
         reviewedAttempt.current = undefined;
+        invalidateReview();
         chatSessionRef.current = false;
         lastHandoff.current = undefined;
         setStep(0);
@@ -1105,7 +1319,7 @@ export const WhatsAppFunnel = () => {
     } finally {
       setTimeout(() => { submittingRef.current = false; setSubmitting(false); }, 300);
     }
-  }, [answers, equipment, rules, originLocation, presetMessage, sessionId, focusFirstIncomplete, criteriosOk, coleta, composeMessage, business]);
+  }, [answers, equipment, rules, originLocation, sessionId, focusFirstIncomplete, criteriosOk, coleta, composeMessage, business, reviewCurrent, reviewKey, requiresLocalCollection, invalidateReview]);
 
   const copyMessage = useCallback(async () => {
     if (!fallback) return;
@@ -1195,6 +1409,24 @@ export const WhatsAppFunnel = () => {
                 onCopy={copyMessage}
                 url={fallback.url}
                 receipt={fallback.receipt}
+                onBack={() => { invalidateReview(); setFallback(null); }}
+                onOpen={event => {
+                  const attempt = reviewedAttempt.current;
+                  if (!attempt || !openRef.current || attempt.key !== fallback.key || window.location.pathname !== fallback.path) {
+                    event.preventDefault();
+                    invalidateReview();
+                    setFallback(null);
+                    return;
+                  }
+                  if (Date.now() - lastManualHandoff.current < 1200) {
+                    event.preventDefault();
+                    return;
+                  }
+                  lastManualHandoff.current = Date.now();
+                  if (attempt.handoffTracked) return;
+                  attempt.handoffTracked = true;
+                  try { trackWaClick(`funnel_${originLocation}`, { equipamento: answers.equipment || undefined, modalidade: rules.route }); } catch { /* optional telemetry */ }
+                }}
               />
             ) : (
               <>
@@ -1333,15 +1565,9 @@ export const WhatsAppFunnel = () => {
                         })}
                       </div>
                     </div>
-                    <div className="rounded-xl border-2 border-primary/40 bg-primary/5 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-primary">Modalidade indicada</p>
-                      <p className="mt-1 text-lg font-bold text-foreground">{rules.routeLabel}</p>
-                      <p className="mt-2 text-sm leading-snug text-foreground/80">{rules.explanation}</p>
-                    </div>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      <InfoBox title="Valor mínimo" value={rules.minPrice} />
-                      <InfoBox title="Prazo estimado" value={rules.prazo} />
-                    </div>
+                    <CommercialBudgetFacts facts={confirmedBudgetFacts} onChange={changeBudgetFacts} assembly={false} answers={answers} />
+                    <TechnicalQuoteSummary quote={quote} reviewedRevision={null}
+                      onReviewedRevisionChange={() => {}} onEdit={back} overviewOnly />
                     <FunnelNav onBack={back} onNext={handleNext} canNext={canAdvance} blockedMessage={invalidMessage} />
                   </div>
                 )}
@@ -1446,20 +1672,21 @@ export const WhatsAppFunnel = () => {
                 {/* ETAPA 3 — modalidade definida */}
                 {stepName === "modality" && (
                   <div className="space-y-3">
-                    <div className="rounded-xl border-2 border-primary/40 bg-primary/5 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-primary">Modalidade indicada</p>
-                      <p className="mt-1 text-lg font-bold text-foreground">{rules.routeLabel}</p>
-                      <p className="mt-2 text-sm leading-snug text-foreground/80">{rules.explanation}</p>
-                    </div>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      <InfoBox title="Valor mínimo" value={rules.minPrice} />
-                      <InfoBox title="Prazo estimado" value={rules.prazo} />
-                    </div>
-                    {rules.priceHint && (
-                      <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs leading-snug text-foreground/80">
-                        💡 {rules.priceHint} <em>Estimativa informativa — não substitui diagnóstico.</em>
-                      </p>
+                    {assemblyContext && answers.equipment === "pc" && (
+                      <div className="space-y-2 rounded-lg border border-border p-3">
+                        <label htmlFor="assembly-scope" className="text-sm font-medium">Qual é o escopo da montagem? (opcional)</label>
+                        <select id="assembly-scope" className="min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm"
+                          data-budget-fact="assemblyType" value={confirmedBudgetFacts.assemblyType ?? ""} onChange={event => selectAssemblyScope(event.target.value)}>
+                          <option value="">A confirmar / troca de componente</option>
+                          <option value="gamer">Montagem completa de PC gamer</option>
+                          <option value="conventional">Montagem completa convencional</option>
+                        </select>
+                        <p className="text-xs text-muted-foreground">Se ainda não souber, continue para avaliação sem assumir um preço.</p>
+                      </div>
                     )}
+                    <CommercialBudgetFacts facts={confirmedBudgetFacts} onChange={changeBudgetFacts} assembly={assemblyContext} answers={answers} />
+                    <TechnicalQuoteSummary quote={quote} reviewedRevision={null}
+                      onReviewedRevisionChange={() => {}} onEdit={back} overviewOnly />
                     <FunnelNav onBack={back} onNext={handleNext} canNext nextLabel="Continuar" />
                   </div>
                 )}
@@ -1470,10 +1697,10 @@ export const WhatsAppFunnel = () => {
                     <CriteriosAceiteCard
                       equipamento={answers.equipment}
                       accepted={criteriosOk}
-                      onAcceptChange={setCriteriosOk}
+                      onAcceptChange={changeCriterios}
                     />
-                    {rules.route === "coleta" && (
-                      <ColetaGateCard bairro={answers.fields.bairro} value={coleta} onChange={setColeta} />
+                    {requiresLocalCollection && (
+                      <ColetaGateCard bairro={answers.fields.bairro} value={coleta} onChange={changeColeta} reviewOnly />
                     )}
                     <p className="text-sm font-medium">Registro de ciência e aceite eletrônico</p>
 
@@ -1501,7 +1728,7 @@ export const WhatsAppFunnel = () => {
                     </div>
                     <p className="text-[11px] text-muted-foreground">
                       Leia também os{" "}
-                      <a href="/termos-e-condicoes" data-funnel-skip="1" className="underline hover:text-foreground" onClick={() => { submissionEpoch.current++; openRef.current = false; setOpen(false); }}>
+                      <a href="/termos-e-condicoes" data-funnel-skip="1" className="underline hover:text-foreground" onClick={() => { invalidateReview(); openRef.current = false; setOpen(false); }}>
                         Termos e Condições
                       </a>.
                     </p>
@@ -1512,7 +1739,7 @@ export const WhatsAppFunnel = () => {
                       canNext={
                         canAdvance &&
                         (criteriosOk || !categoriaPorEquipamento(answers.equipment)) &&
-                        (rules.route !== "coleta" || coleta.ok)
+                        (!requiresLocalCollection || coleta.ok)
                       }
 
                       nextLabel="Continuar"
@@ -1533,10 +1760,10 @@ export const WhatsAppFunnel = () => {
 
                     <div className="rounded-lg border border-border bg-card/50 p-3">
                       <dl className="grid gap-1 text-xs">
-                        {buildTriageSummary(answers).map((r) => (
+                        {buildTriageSummary(answers, false).map((r) => (
                           <div key={r.label} className="flex gap-2">
                             <dt className="min-w-[92px] font-semibold text-foreground/70">{r.label}</dt>
-                            <dd className="flex-1 text-foreground">{r.value}</dd>
+                            <dd className="min-w-0 flex-1 break-words text-foreground">{r.value}</dd>
                           </div>
                         ))}
                       </dl>
@@ -1568,12 +1795,15 @@ export const WhatsAppFunnel = () => {
                         <span className="text-muted-foreground">{showPreview ? "ocultar" : "ver"}</span>
                       </button>
                       {showPreview && (
-                        <pre className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-md bg-background/70 p-2 text-[11px] leading-snug text-foreground/85">
+                        <pre tabIndex={0} aria-label="Texto da mensagem do WhatsApp" className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-md bg-background/70 p-2 text-[11px] leading-snug text-foreground/85">
                           {previewMessage}
                         </pre>
                       )}
                     </div>
 
+                    <TechnicalQuoteSummary quote={quote}
+                      reviewedRevision={reviewCurrent ? reviewedRevision : null}
+                      onReviewedRevisionChange={confirmReview} onEdit={back} />
                     {invalidMessage && <p role="alert" className="text-sm text-destructive">{invalidMessage}</p>}
                     <div className="flex flex-wrap items-center gap-2">
                       <Button variant="outline" size="sm" onClick={back} className="gap-1">
@@ -1644,21 +1874,14 @@ const FunnelNav = ({
   </div>
 );
 
-const InfoBox = ({ title, value }: { title: string; value: string }) => (
-  <div className="rounded-lg border border-border bg-card/50 p-3">
-    <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{title}</p>
-    <p className="mt-0.5 text-sm font-medium text-foreground">{value}</p>
-  </div>
-);
-
 const FallbackView = ({
-  copied, onCopy, url, receipt,
-}: { copied: boolean; onCopy: () => void; url: string; receipt: SubmissionReceipt["status"] }) => (
+  copied, onCopy, url, receipt, onBack, onOpen,
+}: { copied: boolean; onCopy: () => void; url: string; receipt: SubmissionReceipt["status"]; onBack: () => void; onOpen: (event: React.MouseEvent<HTMLAnchorElement>) => void }) => (
   <div className="space-y-3">
     <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs leading-snug">
-      <p className="font-semibold text-foreground">Não conseguimos abrir o WhatsApp automaticamente</p>
+      <p className="font-semibold text-foreground">A abertura do WhatsApp não pôde ser confirmada</p>
       <p className="mt-1 text-foreground/80">
-        Seu navegador pode ter bloqueado a janela. Copie a mensagem da triagem e cole no WhatsApp, ou abra pelo botão abaixo. Suas respostas continuam disponíveis nesta triagem.
+        Se o WhatsApp não abriu, copie a mensagem da triagem e cole no aplicativo, ou use o botão abaixo. Suas respostas continuam disponíveis nesta triagem.
       </p>
     </div>
     <p role="status" className="text-xs text-muted-foreground">
@@ -1668,8 +1891,9 @@ const FallbackView = ({
       <Button size="sm" onClick={onCopy} className="gap-2">
         <Copy className="h-4 w-4" /> {copied ? "Copiado!" : "Copiar mensagem"}
       </Button>
+      <Button size="sm" variant="outline" onClick={onBack}>Voltar à revisão</Button>
       <Button asChild size="sm" variant="outline" className="gap-2">
-        <a href={url} target="_blank" rel="noopener noreferrer" data-funnel-skip="1">
+        <a href={url} target="_blank" rel="noopener noreferrer" data-funnel-skip="1" onClick={onOpen}>
           <ExternalLink className="h-4 w-4" /> Abrir WhatsApp
         </a>
       </Button>

@@ -193,7 +193,7 @@ const ComputadorLento = () => {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": `${absoluteUrl(PATH)}#webpage`,
-      name: "Computador lento: sintomas, causas possíveis e o que realmente resolve",
+      name: "{COMPUTADOR_LENTO_META.h1}",
       description: DESCRIPTION,
       url: absoluteUrl(PATH),
       inLanguage: "pt-BR",
@@ -237,7 +237,7 @@ const ComputadorLento = () => {
             Sintoma técnico · desempenho
           </p>
           <h1 className="mb-3 text-[1.7rem] font-bold leading-[1.12] sm:mb-4 sm:text-3xl md:text-4xl">
-            {COMPUTADOR_LENTO_META.h1}
+            Computador lento: sintomas, causas possíveis e o que realmente resolve
           </h1>
           {/* Texto integral preservado no HTML; no mobile o recorte visual mantém o CTA acima de 750 px. */}
           <p className="mb-4 line-clamp-4 text-[0.95rem] leading-relaxed opacity-95 sm:mb-6 sm:line-clamp-none sm:text-base">
@@ -564,7 +564,7 @@ const ComputadorLento = () => {
 
         <BibliotecaPonte chave="problema:computador-lento" />
 
-        <ProximosPassos waHref={waHref} onCta={cta("proximos-passos")} ctaLocation="problema_proximos_passos" />
+        <ProximosPassos entry={entry} onCta={cta("proximos-passos")} ctaLocation="problema_proximos_passos" />
 
         <section className="rounded-xl bg-[hsl(var(--hero-bg))] p-8 text-center text-white">
           <h2 className="mb-3 text-2xl font-bold">Descreva quando a lentidão aparece</h2>

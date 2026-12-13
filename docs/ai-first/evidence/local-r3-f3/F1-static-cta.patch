@@ -1,0 +1,24 @@
+--- a/scripts/curated-static-body.mjs
++++ b/scripts/curated-static-body.mjs
+@@ -1121,6 +1121,12 @@
+ }
+
+ /** HTML estático (dentro do <noscript> do #root) específico da rota. */
++const LOCAL_PRIORITY_TRIAGE = new Set([
++  "/tecnico-informatica-curitiba",
++  "/tecnico-informatica-sao-jose-pinhais",
++  "/atendimento-domicilio",
++]);
++
+ export function staticBodyFor(route) {
+   const h1 = h1For(route);
+   const crumbs = breadcrumbFor(route.path);
+@@ -1185,7 +1191,7 @@
+           <h1 style="font-size:1.6rem;line-height:1.25;margin:8px 0 12px">${esc(h1)}</h1>
+           <p style="margin:0 0 16px;font-size:1rem;opacity:.94">${esc(route.description)}</p>
+           ${subHtml}
+-          ${route.path === "/diagnostico-360" ? `<p><a href="/diagnostico360/v2/laudo.html" style="color:#7fd4ec">Criar laudo técnico</a></p>` : `<p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>`}
++          ${route.path === "/diagnostico-360" ? `<p><a href="/diagnostico360/v2/laudo.html" style="color:#7fd4ec">Criar laudo técnico</a></p>` : LOCAL_PRIORITY_TRIAGE.has(route.path) ? `<p>Descreva o problema e revise a modalidade e as condições antes de solicitar atendimento. A triagem interativa precisa de JavaScript.</p><p style="margin:0 0 20px"><a href="/funil-indisponivel" style="color:#7fd4ec;font-weight:bold">Opções de atendimento</a></p>` : `<p style="margin:0 0 20px"><a href="${waLink(route)}" data-cta-location="noscript_static" style="background:#16a34a;color:#fff;font-weight:bold;padding:14px 26px;border-radius:12px;text-decoration:none;display:inline-block">Falar no WhatsApp</a></p>`}
+           ${visual3qHtml(route.path)}
+           ${visual3sHtml(route.path)}
+           ${visual3tHtml(route.path)}

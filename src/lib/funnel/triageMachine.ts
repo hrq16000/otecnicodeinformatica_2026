@@ -255,13 +255,14 @@ export function determineServiceRoute(a: TriageAnswers): ServiceRoute {
     return "orientacao";
   }
   const eq = getEquipment(a.equipment);
-  if (!eq) return "coleta";
+  if (!eq) return "orientacao";
   // Equipamentos com rota fixa → sempre coleta.
   if (eq.forcedRoute) return eq.forcedRoute;
 
 
   // PC / Notebook — única categoria com remoto/visita.
   if (eq.id === "pc") {
+    if (a.symptom === "montagem-de-pc") return "orientacao";
     const liga = a.fields.liga;
     if (PC_NOT_WORKING.includes(liga)) return "coleta";
     const meta = a.symptom ? eq.symptomMeta[a.symptom] : undefined;
@@ -318,6 +319,8 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
   } else if (route === "visita") {
     explanation =
       `${PRICING.visitaObs} ${PRICING.visitaDeslocamento} Peças não inclusas.`;
+  } else if (route === "orientacao") {
+    explanation = "A modalidade e o escopo ainda precisam ser definidos; não há coleta, visita ou execução confirmada.";
   } else if (meta?.category) {
     explanation = `Os sintomas informados têm indício de ${meta.category}. O valor depende de avaliação técnica e este equipamento precisa ser encaminhado por coleta e entrega. O valor mínimo é de ${PRICING.coletaMin}, com peças não inclusas.`;
   } else {
@@ -327,7 +330,7 @@ export function getPricingRules(a: TriageAnswers): PricingRules {
   return {
     route,
     routeLabel: ROUTE_LABEL[route],
-    minPrice: ROUTE_MIN_PRICE[route],
+    minPrice: route === "orientacao" ? "Definido após avaliação" : ROUTE_MIN_PRICE[route],
     prazo: ROUTE_PRAZO[route],
     priceHint: route === "coleta" ? meta?.priceHint : undefined,
     explanation,
@@ -595,6 +598,7 @@ export function resetForSymptom(a: TriageAnswers, nextSymptom: string): TriageAn
     if (contextIds.has(k)) continue;
     keptFields[k] = v;
   }
+  if (nextSymptom === "montagem-de-pc") delete keptFields.liga;
   return { ...a, symptom: nextSymptom, fields: keptFields };
 }
 
@@ -624,7 +628,8 @@ function detailLabel(eq: EquipmentConfig, a: TriageAnswers): string {
   return parts.join(" · ");
 }
 
-export function buildTriageSummary(a: TriageAnswers, context?: TriageContext): SummaryRow[] {
+export function buildTriageSummary(a: TriageAnswers, context?: TriageContext | boolean): SummaryRow[] {
+  const includeLegacyPricing = context !== false;
   const eq = getEquipment(a.equipment);
   const rules = getPricingRules(a);
   const rows: SummaryRow[] = [];
@@ -673,9 +678,11 @@ export function buildTriageSummary(a: TriageAnswers, context?: TriageContext): S
       const u = URGENCY_LABEL(a.urgency);
       if (u) rows.push({ label: "Urgência", value: u });
     }
-    rows.push({ label: "Modalidade indicada", value: rules.routeLabel });
-    rows.push({ label: "Valor mínimo informado", value: rules.minPrice });
-    rows.push({ label: "Prazo informado", value: rules.prazo });
+    if (includeLegacyPricing) {
+      rows.push({ label: "Modalidade indicada", value: rules.routeLabel });
+      rows.push({ label: "Valor mínimo informado", value: rules.minPrice });
+      rows.push({ label: "Prazo informado", value: rules.prazo });
+    }
     if (isRecurring(a)) rows.push({ label: "Observação", value: RECURRING_NOTICE });
     if (a.finalNotes.trim()) rows.push({ label: "Observação adicional", value: a.finalNotes.trim() });
     return rows;
@@ -710,9 +717,11 @@ export function buildTriageSummary(a: TriageAnswers, context?: TriageContext): S
     if (u) rows.push({ label: "Urgência", value: u });
   }
 
-  rows.push({ label: "Modalidade indicada", value: rules.routeLabel });
-  rows.push({ label: "Valor mínimo informado", value: rules.minPrice });
-  rows.push({ label: "Prazo informado", value: rules.prazo });
+  if (includeLegacyPricing) {
+    rows.push({ label: "Modalidade indicada", value: rules.routeLabel });
+    rows.push({ label: "Valor mínimo informado", value: rules.minPrice });
+    rows.push({ label: "Prazo informado", value: rules.prazo });
+  }
 
   if (a.finalNotes.trim()) rows.push({ label: "Observação adicional", value: a.finalNotes.trim() });
   return rows;
@@ -735,10 +744,11 @@ export function buildWhatsAppMessage(
   a: TriageAnswers,
   triageId: string,
   originUrl?: string,
-  context?: TriageContext,
+  commercialSummary?: string,
+  commercialModality?: string,
 ): string {
-  if (context === PROJECTT_TRIAGE_CONTEXT) {
-    const rows = buildTriageSummary(a, context);
+  if (commercialSummary === PROJECTT_TRIAGE_CONTEXT) {
+    const rows = buildTriageSummary(a, commercialSummary);
     const lines: string[] = [
       "Olá! Solicito uma avaliação de segurança eletrônica pela parceria OTI × PROJECTT.",
       "Concluí a triagem pelo site e revisei as informações abaixo.",
@@ -763,7 +773,7 @@ export function buildWhatsAppMessage(
     return lines.join("\n");
   }
 
-  const rows = buildTriageSummary(a);
+  const rows = buildTriageSummary(a, !commercialSummary);
   const business = isBusiness(a);
   const lines: string[] = [];
   lines.push(business
@@ -779,7 +789,11 @@ export function buildWhatsAppMessage(
     lines.push(`*Página de origem:* ${originUrl}`);
   }
   lines.push("");
-  lines.push("Confirmo que li e aceitei as condições apresentadas no funil.");
+  if (commercialSummary) {
+    lines.push(commercialSummary, "", "Conferi o resumo e as condições para solicitar atendimento. A revisão não autoriza a execução de serviços.");
+  } else {
+    lines.push("Confirmo que li e aceitei as condições apresentadas no funil.");
+  }
   const obs = rows.find((r) => r.label === "Observação adicional");
   if (obs?.value.trim()) {
     lines.push("");
@@ -792,7 +806,7 @@ export function buildWhatsAppMessage(
       sym: business ? businessLabel(BUSINESS_INTENT_OPTIONS, a.business["biz-intent"]) : getEquipment(a.equipment)?.symptomField.type === "textarea" ? "outro" : getSymptomLabel(a),
       cidade: parseExplicitLocality(a.fields.bairro || "").locality?.city || "nao-informado",
       bairro: parseExplicitLocality(a.fields.bairro || "").locality?.neighborhood,
-      servico: getPricingRules(a).routeLabel,
+      servico: commercialModality ?? getPricingRules(a).routeLabel,
     }),
   );
 

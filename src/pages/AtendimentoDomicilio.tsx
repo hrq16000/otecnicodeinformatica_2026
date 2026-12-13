@@ -3,10 +3,10 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
-import { PageHero } from "@/components/PageHero";
+import { LocalPriorityJourney, LocalPriorityConditions, LocalPriorityCta } from "@/components/local/LocalPriorityJourney";
+import { createPortalEntry } from "@/components/commercial/portalEntryContext";
 import { BenefitsGrid } from "@/components/BenefitsGrid";
 import { TrustSection } from "@/components/TrustSection";
-import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { PilarEditorialLinks } from "@/components/editorial/PilarEditorialLinks";
 import { InterlinkingBlock } from "@/components/InterlinkingBlock";
@@ -15,37 +15,35 @@ import { RealImageSection } from "@/components/RealImageSection";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
 import { EeatProofsSection } from "@/components/EeatProofsSection";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
-import { siteConfig, absoluteUrl } from "@/lib/siteConfig";
+import { trackPageView } from "@/lib/analytics";
+import { absoluteUrl } from "@/lib/siteConfig";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, MapPin, Clock, Shield, Home, User, Briefcase, CheckCircle, Truck, AlertTriangle, ArrowRight, Camera } from "lucide-react";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
 import { BlocosLocal4c } from "@/components/local/BlocosLocal4c";
 
-const WHATSAPP_NUMBER = WA_NUMBER;
 const WHATSAPP_MESSAGE = "Preciso verificar a possibilidade de atendimento técnico em domicílio.";
 
 const benefits = [
   {
     icon: MapPin,
     title: "Atendimento em Toda Curitiba",
-    description: "Vamos até você em qualquer bairro de Curitiba e região metropolitana. Técnico perto de você, sempre disponível.",
+    description: "Cobertura em Curitiba e na região metropolitana, sujeita à confirmação de endereço, modalidade e disponibilidade.",
   },
   {
     icon: Clock,
     title: "Horário Flexível",
-    description: "Agendamos conforme sua disponibilidade, inclusive aos sábados. Você não precisa perder um dia de trabalho.",
+    description: "A disponibilidade e a janela da visita são combinadas após a triagem.",
   },
   {
     icon: Shield,
     title: "Técnico Identificado",
-    description: "Nosso profissional chega identificado, com crachá e uniforme. Segurança e confiança para você e sua família.",
+    description: "Confirme a identificação do profissional e as condições de atendimento antes do início do serviço.",
   },
   {
     icon: Home,
     title: "Sem Deslocamento",
-    description: "Você não precisa carregar seu computador. Resolvemos tudo no conforto da sua casa ou escritório.",
+    description: "Os casos compatíveis podem ser avaliados no seu endereço; outros podem exigir coleta e bancada.",
   },
 ];
 
@@ -129,7 +127,7 @@ const faqs = [
   {
     question: "Como funciona a triagem antes da visita?",
     answer:
-      "Antes de agendar, conversamos pelo WhatsApp sobre o sintoma. Enviar informações e fotos do equipamento ajuda a avaliar se o caso é adequado para atendimento no local ou se será melhor por coleta.",
+      "Comece descrevendo o sintoma na triagem desta página. Confirme a localidade, a modalidade e as condições; revise as informações antes de continuar pelo WhatsApp.",
   },
   {
     question: "As peças estão incluídas na visita?",
@@ -211,11 +209,16 @@ const AtendimentoDomicilio = () => {
   );
 
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+  const entry = createPortalEntry({
+    surface: "hub",
+    route: "/atendimento-domicilio",
+    ctaLocation: "page_hero",
+    title: "Atendimento em domicílio",
+    intent: "onsite",
+    intentLabel: WHATSAPP_MESSAGE,
+    coverage: "Curitiba e Região Metropolitana",
+  });
 
-  const handleCTAClick = () => {
-    trackCTAClick("whatsapp", "domicilio-cta");
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -235,12 +238,31 @@ const AtendimentoDomicilio = () => {
       <Header />
       <Breadcrumbs items={[{ label: "Serviços", href: "/servicos" }, { label: "Atendimento a Domicílio" }]} />
       <main>
-        <PageHero
-          title="Atendimento técnico de informática em domicílio em Curitiba"
-          subtitle="Atendimento na sua casa ou escritório para o que pode ser avaliado no local — com triagem prévia pelo WhatsApp para indicar a melhor modalidade."
-          ctaText="Verificar atendimento em domicílio"
-          whatsappMessage={WHATSAPP_MESSAGE}
-        />
+        <section className="border-b border-border/60 bg-secondary/40">
+          <div className="container mx-auto grid gap-6 py-6 md:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
+            <div className="min-w-0">
+              <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent">
+                <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" /> Curitiba e região metropolitana
+              </p>
+              <h1 className="mt-3 font-heading text-3xl font-bold leading-tight text-foreground lg:text-5xl">
+                Atendimento técnico de informática em domicílio em Curitiba
+              </h1>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                Conte o sintoma e confirme a localidade. Avaliamos se a visita ao seu endereço é adequada
+                ou se o caso exige outra modalidade.
+              </p>
+            </div>
+            <div className="min-w-0">
+              <LocalPriorityJourney entry={entry} />
+              <div className="mt-4">
+                <LocalPriorityCta entry={entry} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4">
+                    <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" /> Prefiro a triagem guiada
+                </LocalPriorityCta>
+              </div>
+              <LocalPriorityConditions />
+            </div>
+          </div>
+        </section>
 
         <BenefitsGrid
           benefits={benefits}
@@ -305,9 +327,9 @@ const AtendimentoDomicilio = () => {
                     1
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Entre em Contato pelo WhatsApp</h3>
+                    <h3 className="font-semibold text-foreground mb-1">Descreva o problema</h3>
                     <p className="text-muted-foreground">
-                      Descreva o problema do seu computador e informe seu endereço em Curitiba. Respondemos rapidamente com disponibilidade e valor estimado.
+                      Informe o equipamento e o que está acontecendo. A triagem identifica o que já foi informado e pede apenas os dados necessários para avaliar a modalidade.
                     </p>
                   </div>
                 </div>
@@ -317,9 +339,9 @@ const AtendimentoDomicilio = () => {
                     2
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Agendamos a Visita</h3>
+                    <h3 className="font-semibold text-foreground mb-1">Confirme localidade e condições</h3>
                     <p className="text-muted-foreground">
-                      Escolha o melhor dia e horário para você. Nosso técnico chegará pontualmente, identificado e com todas as ferramentas necessárias.
+                      Confirme a cidade, a modalidade adequada e as condições comerciais, incluindo disponibilidade e eventual deslocamento.
                     </p>
                   </div>
                 </div>
@@ -329,9 +351,9 @@ const AtendimentoDomicilio = () => {
                     3
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Resolvemos na Hora</h3>
+                    <h3 className="font-semibold text-foreground mb-1">Revise e solicite atendimento</h3>
                     <p className="text-muted-foreground">
-                      A maioria dos problemas é resolvida em uma única visita. Se precisar de peças ou serviço mais complexo, informamos antes de continuar.
+                      Revise a solicitação antes de continuar pelo WhatsApp. A visita é combinada conforme disponibilidade; peças, tempo adicional ou mudança de escopo exigem aprovação.
                     </p>
                   </div>
                 </div>
@@ -339,15 +361,12 @@ const AtendimentoDomicilio = () => {
 
               <div className="text-center mt-8">
                 <Button variant="whatsapp" size="lg" asChild>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={handleCTAClick}
+                  <LocalPriorityCta
+                    entry={{ ...entry, ctaLocation: "domicilio-cta" }}
                   >
                     <MessageCircle className="h-5 w-5" />
-                    Agendar Visita Agora
-                  </a>
+                    Solicitar avaliação da visita
+                  </LocalPriorityCta>
                 </Button>
               </div>
             </div>
@@ -372,7 +391,7 @@ const AtendimentoDomicilio = () => {
                 return (
                   <div
                     key={index}
-                    className="bg-secondary rounded-xl p-6 text-center hover:shadow-lg transition-all"
+                    className="bg-secondary rounded-xl p-6 text-center hover:shadow-lg transition-shadow motion-reduce:transition-none"
                   >
                     <div className="bg-primary rounded-full p-4 w-fit mx-auto mb-4">
                       <Icon className="h-8 w-8 text-primary-foreground" />
@@ -541,7 +560,7 @@ const AtendimentoDomicilio = () => {
               <p className="mt-2 max-w-3xl text-muted-foreground">
                 Estes são os casos em que a visita técnica compensa: o problema é confirmado e tratado
                 no local, sem tirar o equipamento de casa ou do escritório. Cada item abaixo passa por
-                triagem no WhatsApp antes do agendamento.
+                triagem antes da revisão e do encaminhamento ao WhatsApp.
               </p>
 
               <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -562,18 +581,13 @@ const AtendimentoDomicilio = () => {
                   visita ou coleta antes de qualquer agendamento.
                 </p>
                 <div className="mt-4 flex justify-center">
-                  <Button variant="whatsapp" size="lg" asChild onClick={() => trackCTAClick("whatsapp", "domicilio_servicos_endereco")}>
-                    <a
-                      href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-                        "Olá! Quero saber se o meu caso resolve em atendimento no meu endereço.",
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cta-location="domicilio_servicos_endereco"
+                  <Button variant="whatsapp" size="lg" asChild>
+                    <LocalPriorityCta
+                      entry={{ ...entry, ctaLocation: "domicilio_servicos_endereco" }}
                     >
                       <MessageCircle className="h-5 w-5" />
-                      Avaliar meu caso no WhatsApp
-                    </a>
+                      Avaliar meu caso na triagem
+                    </LocalPriorityCta>
                   </Button>
                 </div>
               </div>
@@ -588,7 +602,19 @@ const AtendimentoDomicilio = () => {
         />
 
         <TrustSection />
-        <CTASection intent="location" subject="atendimento em domicílio em Curitiba e região" />
+        <section className="border-y border-border bg-muted py-10">
+          <div className="container mx-auto flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-foreground">Confirme a modalidade para o seu endereço</h2>
+              <p className="mt-2 text-muted-foreground">Revise o caso e as condições antes de solicitar a visita.</p>
+            </div>
+            <Button variant="whatsapp" size="lg" asChild>
+              <LocalPriorityCta entry={{ ...entry, ctaLocation: "final_cta_location" }}>
+                Solicitar avaliação
+              </LocalPriorityCta>
+            </Button>
+          </div>
+        </section>
         <PilarEditorialLinks pilar="/atendimento-domicilio" />
         <BlocosLocal4c path="/atendimento-domicilio" />
       </main>

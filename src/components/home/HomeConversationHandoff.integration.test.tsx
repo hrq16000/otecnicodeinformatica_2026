@@ -128,10 +128,14 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
           scoped.getByRole("button", { name: label }).click();
         });
       }
-      // All technical details were prefilled; the canonical funnel skips
-      // the completed steps and goes straight to the required terms.
-      if (!/ciência e aceite/i.test(funnel.textContent ?? ""))
-        await click("Continuar");
+      // Skip only complete technical fields, never modality acknowledgement.
+      await click("Continuar");
+      const modality = await scoped.findByRole("region", { name: "Referência do atendimento" });
+      expect(within(modality).getByText("Atendimento remoto", { exact: true })).toBeVisible();
+      expect(funnel.textContent).not.toMatch(/ciência e aceite/i);
+      expect(recording.calls).not.toHaveBeenCalled();
+      expect(openSpy).not.toHaveBeenCalled();
+      await click("Continuar");
       await waitFor(() =>
         expect(funnel.textContent).toMatch(/ciência e aceite/i),
       );
@@ -150,6 +154,8 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
       // closes the dialog during the bounded recording request.
       let release!: (receipt: SubmissionReceipt) => void;
       recording.promise = new Promise<SubmissionReceipt>(resolve => { release = resolve; });
+      const review = scoped.getByRole("checkbox", { name: /Conferi os dados/ });
+      await act(async () => { review.click(); });
       const submit = scoped.getByRole("button", { name: "Agendar agora" });
       await act(async () => { submit.click(); submit.click(); });
       await waitFor(() => expect(recording.calls).toHaveBeenCalledOnce());
@@ -180,6 +186,9 @@ describe("Home conversation → real funnel → WhatsApp preview", () => {
         recording.promise = Promise.resolve({ status });
         openSpy.mockReturnValueOnce(null);
       }
+      const resumedReview = within(resumed).getByRole("checkbox", { name: /Conferi os dados/ });
+      expect(resumedReview).not.toBeChecked();
+      await act(async () => { resumedReview.click(); });
       await act(async () => { resumeSubmit.click(); });
       await waitFor(() => expect(openSpy).toHaveBeenCalled());
       const href = (openSpy.mock.calls as unknown as [string | URL][])

@@ -1,0 +1,26 @@
+[
+  {
+    "label": "before",
+    "curitiba": "inicio tecnico de informatica em curitiba curitiba e regiao metropolitana tecnico de informatica em curitiba para computador e notebook do computador lento ao notebook que nao liga diagnostico manutencao redes e suporte confirmamos se o seu caso pede atendimento remoto visita ou bancada antes de contratar central de triagem conte o que esta acontecendo descreva o sintoma com suas palavras voce podera revisar o que foi compreendido antes de seguir para o atendimento o que esta acontecendo nao inclua senhas documentos ou dados pessoais analisar e preparar atendimento computador lento notebook nao liga impressora offline wi fi instavel montar computador solicitar visita continuar sem analise opcoes de atendimento sem javascript use o link de atendimento acima ou os caminhos de",
+    "saoJoseDosPinhais": "inicio servicos sao jose dos pinhais atendimento em sao jose dos pinhais tecnico em sao jose dos pinhais para notebook pc e informatica para casa e empresa suporte tecnico em sao jose dos pinhais descreva o problema para confirmar atendimento proprio modalidade agenda e condicoes do servico central de triagem conte o que esta acontecendo descreva o sintoma com suas palavras voce podera revisar o que foi compreendido antes de seguir para o atendimento o que esta acontecendo nao inclua senhas documentos ou dados pessoais analisar e preparar atendimento computador lento notebook nao liga impressora offline wi fi instavel montar computador solicitar visita continuar sem analise opcoes de atendimento sem javascript use o link de atendimento acima ou os caminhos",
+    "overlap": 69,
+    "union": 155,
+    "jaccard": 0.44516129032258067
+  },
+  {
+    "label": "intermediate",
+    "curitiba": "inicio tecnico de informatica em curitiba curitiba e regiao metropolitana tecnico de informatica em curitiba para computador e notebook no centro batel agua verde e demais bairros da capital comecamos pelo diagnostico do equipamento windows lento falha de energia perda de arquivos ou rede instavel configuracoes podem ser avaliadas remotamente testes no imovel pedem visita enquanto desmontagem e reparos demorados podem exigir bancada com retirada agendada informe o sintoma e o bairro para avaliar essas opcoes central de triagem conte o que esta acontecendo descreva o sintoma com suas palavras voce podera revisar o que foi compreendido antes de seguir para o atendimento o que esta acontecendo nao inclua senhas documentos ou dados pessoais analisar e preparar atendimento computador lento",
+    "saoJoseDosPinhais": "inicio servicos sao jose dos pinhais atendimento em sao jose dos pinhais tecnico em sao jose dos pinhais para notebook pc e informatica para casa e empresa afonso pena costeira guatupe e outras localidades de sao jose dos pinhais fazem parte da cobertura propria metropolitana conforme agenda no comercio ou escritorio relate se a falha afeta uma estacao varios aparelhos leitores impressao ou conectividade quando houver indicacao de bancada a retirada depende da faixa de distancia e da janela consolidada de coleta a logistica sera confirmada antes do aceite central de triagem conte o que esta acontecendo descreva o sintoma com suas palavras voce podera revisar o que foi compreendido antes de seguir para o atendimento o que esta acontecendo",
+    "overlap": 27,
+    "union": 199,
+    "jaccard": 0.135678391959799
+  },
+  {
+    "label": "final",
+    "curitiba": "inicio tecnico de informatica em curitiba curitiba e regiao metropolitana tecnico de informatica em curitiba para computador e notebook no centro batel e demais bairros da capital investigamos falhas de windows energia e rede configuracoes podem ser remotas testes no imovel pedem visita e reparos fisicos podem exigir bancada central de triagem qual falha impede o uso do seu equipamento descreva o sintoma com suas palavras voce podera revisar o que foi compreendido antes de seguir para o atendimento o que esta acontecendo nao inclua senhas documentos ou dados pessoais analisar e preparar atendimento computador lento notebook nao liga impressora offline wi fi instavel montar computador solicitar visita continuar sem analise opcoes de atendimento sem javascript use o link de",
+    "saoJoseDosPinhais": "inicio servicos sao jose dos pinhais atendimento em sao jose dos pinhais tecnico em sao jose dos pinhais para notebook pc e informatica para casa e empresa cobertura propria metropolitana do afonso pena ao guatupe conforme agenda no comercio ou residencia relate os aparelhos afetados e o bairro retirada para bancada depende da distancia e da janela de coleta central de triagem informe o bairro e os aparelhos afetados descreva o sintoma com suas palavras voce podera revisar o que foi compreendido antes de seguir para o atendimento o que esta acontecendo nao inclua senhas documentos ou dados pessoais analisar e preparar atendimento computador lento notebook nao liga impressora offline wi fi instavel montar computador solicitar visita continuar sem analise",
+    "overlap": 48,
+    "union": 181,
+    "jaccard": 0.26519337016574585
+  }
+]

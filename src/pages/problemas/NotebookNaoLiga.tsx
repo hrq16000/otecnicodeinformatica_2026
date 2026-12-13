@@ -177,7 +177,6 @@ const NotebookNaoLiga = () => {
     <div className="min-h-screen bg-background">
       <PageSEO title={TITLE} description={DESCRIPTION} path={PATH} breadcrumbs={[{ name: "Início", path: "/" }, { name: "Problemas", path: "/problemas" }, { name: "Notebook não liga", path: PATH }]} />
       <Header />
-      {/* "Problemas" é nível taxonômico, não rota: fica sem link no visual e sem URL no BreadcrumbList. */}
       <Breadcrumbs items={[{ label: "Problemas", href: "/problemas" }, { label: "Notebook não liga" }]} />
 
       <main>
@@ -497,7 +496,7 @@ const NotebookNaoLiga = () => {
 
         <BibliotecaPonte chave="problema:notebook-nao-liga" />
 
-        <ProximosPassos waHref={waHref} onCta={cta("proximos-passos")} ctaLocation="problema_proximos_passos" />
+        <ProximosPassos informational />
 
         <section className="rounded-xl bg-[hsl(var(--hero-bg))] p-8 text-center text-white">
           <h2 className="mb-3 text-2xl font-bold">Descreva o comportamento do seu notebook</h2>

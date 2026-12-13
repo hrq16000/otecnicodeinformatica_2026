@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
-import { LOCALIDADES } from "@/lib/bairrosSelect";
+import { LOCALIDADES_FUNCIONAIS } from "@/lib/bairrosSelect";
 import { catalogLocalidadeContext, rankLocalidades } from "@/lib/localidade-filter";
 import { cepToLocalidade, formatCep, isValidCep, lookupCep } from "@/lib/cepLookup";
 import { parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
@@ -34,7 +34,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
     const triggerRef = useRef<HTMLButtonElement>(null);
     const searchRef = useRef<HTMLInputElement>(null);
     const resultsRef = useRef<HTMLUListElement>(null);
-    const suggestions = manual ? rankLocalidades(LOCALIDADES, manualQuery) : [];
+    const suggestions = manual ? rankLocalidades(LOCALIDADES_FUNCIONAIS, manualQuery) : [];
     const cepRequest = useRef(0);
     const [cep, setCep] = useState("");
     const [cepStatus, setCepStatus] = useState<"idle" | "loading" | "ok" | "erro">("idle");
@@ -54,7 +54,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
       cepRequest.current++;
       setCepStatus("idle");
       onChange(option);
-      const context = catalogLocalidadeContext(LOCALIDADES, option);
+      const context = catalogLocalidadeContext(LOCALIDADES_FUNCIONAIS, option);
       if (context) setGeoFromUser(context);
       closeManual();
     };
@@ -96,7 +96,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
           onBlur={(e) => {
             const v = e.target.value.trim();
             if (!v) return;
-            const context = catalogLocalidadeContext(LOCALIDADES, v);
+            const context = catalogLocalidadeContext(LOCALIDADES_FUNCIONAIS, v);
             if (context) {
               setGeoFromUser(context);
               return;
@@ -111,7 +111,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
           className="min-h-11 text-base"
         />
         <datalist id={listId}>
-          {LOCALIDADES.map((l) => (
+          {LOCALIDADES_FUNCIONAIS.map((l) => (
             <option key={l} value={l} />
           ))}
         </datalist>
