@@ -222,7 +222,6 @@
 }
 
 
-
 /* Mobile scroll storytelling stays present but avoids transform-driven
    viewport movement during initial paint on coarse-pointer devices. */
 @keyframes pt-mobile-scroll-reveal {
