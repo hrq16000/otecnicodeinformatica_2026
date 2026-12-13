@@ -958,6 +958,11 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
         expect(axe.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
         await info.attach(`orcamento-${width}.png`, { body: await page.screenshot({ animations: "disabled" }), contentType: "image/png" });
         await submit.click();
+        const handoffEventNames = await page.evaluate(() =>
+          (window as Window & { __waFunnelEvents?: Array<{ name: string }> }).__waFunnelEvents?.map(event => event.name) ?? []
+        );
+        expect(handoffEventNames).toContain("wa_click");
+        expect(handoffEventNames).toContain("whatsapp_open");
         await expect(dialog.getByText(/Não foi possível confirmar o registro/)).toBeVisible();
         const urls = await page.evaluate(() => (window as Window & { __qaCommercialWA?: string[] }).__qaCommercialWA!);
         expect(urls).toHaveLength(1);
