@@ -677,3 +677,14 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - **Próxima ação recomendada:** R1 — reproduzir e corrigir a camada audiovisual com Playwright; não iniciar evolução estética antes de estabilizar o play.
 
 - **Conciliação adicional com os arquivos originais:** recuperados da Library `landing-projectt-cinematic-v3(1).html` e `MASTER-CAMPANHA-PROJECTT-2027.md`. O HTML original já usava `showModal()` + `video.play().catch(()=>{})` nos dois reprodutores; a falta de tratamento visível de erro é herdada da V3, não introduzida pela PR #748. O briefing mestre determina peça vertical para grupos/status, identidade azul-marinho com ciano/verde-limão, logos oficiais sem recriação e ausência de URL na arte. O plano agora separa essa peça vertical da imagem OG horizontal 1200×630 necessária à prévia do link.
+
+
+## 13/12/2026 — Protocolo cirúrgico de execução PROJECTT Cinematic V3
+
+**Protocolo:** `OTI-CHAT-20261213-PROJECTT-EXECUTION-PROTOCOL-R1`.
+
+- Definido orçamento de **3 prompts Codex como meta, 4 como teto**, enviados sequencialmente e nunca em paralelo.
+- Próximo chat inicia R0 de inspeção/orquestração sem implementação. Prompts previstos: (1) estabilidade audiovisual; (2) abertura cinematográfica e scroll storytelling; (3) profundidade 3D, tipografia e microinterações. Prompt 4 condicional para arte social OG e integração, somente se a inspeção comprovar necessidade isolada.
+- Homologação final fora do orçamento Codex; sem publicação automática. PR #750 continua docs-only, separada da futura PR de implementação.
+- **Esta rodada:** somente documentação; nenhum Codex, alteração de produto, merge ou publicação.
+- Documento: [PROJECTT-CINEMATIC-PROTOCOLO-EXECUCAO.md](campaigns/PROJECTT-CINEMATIC-PROTOCOLO-EXECUCAO.md).
