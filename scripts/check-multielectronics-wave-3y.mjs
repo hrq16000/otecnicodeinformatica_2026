@@ -43,11 +43,14 @@ const registeredRoutes = new Set(
  */
 const metaPaths = new Set(CURATED_ROUTES.map((m) => m.path));
 
-
 for (const { path, minWords } of WAVE) {
-  if (!curated.has(path)) errors.push(`${path}: fora do manifesto curado (não indexável)`);
+  if (!curated.has(path)) {
+    errors.push(`${path}: fora do manifesto curado (não indexável)`);
+  }
   if (!metaPaths.has(path)) {
-    errors.push(`${path}: sem meta estática em curated-routes-meta.mjs (rota no sitemap sem prerender)`);
+    errors.push(
+      `${path}: sem meta estática em curated-routes-meta.mjs (rota no sitemap sem prerender)`,
+    );
   }
 
   const slug = path.split("/").pop();
@@ -62,10 +65,17 @@ for (const { path, minWords } of WAVE) {
   const faqs = servicoFaqs(path) ?? [];
   const texto = [
     ...blocos.flatMap((b) => [b.titulo, ...b.paragrafos]),
-    ...faqs.flatMap((f) => [f.pergunta ?? f.question ?? "", f.resposta ?? f.answer ?? ""]),
+    ...faqs.flatMap((f) => [
+      f.pergunta ?? f.question ?? "",
+      f.resposta ?? f.answer ?? "",
+    ]),
   ].join(" ");
   const words = texto.split(/\s+/).filter(Boolean).length;
-  if (words < minWords) errors.push(`${path}: ${words} palavras editoriais (mínimo ${minWords})`);
+  if (words < minWords) {
+    errors.push(
+      `${path}: ${words} palavras editoriais (mínimo ${minWords})`,
+    );
+  }
 
   const lower = texto.toLowerCase();
   for (const [label, re] of [
@@ -74,7 +84,9 @@ for (const { path, minWords } of WAVE) {
     ["coleta", /coleta/],
     ["bancada", /bancada/],
   ]) {
-    if (!re.test(lower)) errors.push(`${path}: bloco obrigatório ausente (${label})`);
+    if (!re.test(lower)) {
+      errors.push(`${path}: bloco obrigatório ausente (${label})`);
+    }
   }
 }
 
@@ -114,4 +126,6 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`✓ Rodada 3Y — ${WAVE.length} rotas multieletrônicos válidas (conteúdo, template e escopo).`);
+console.log(
+  `✓ Rodada 3Y — ${WAVE.length} rotas multieletrônicos válidas (conteúdo, template e escopo).`,
+);
