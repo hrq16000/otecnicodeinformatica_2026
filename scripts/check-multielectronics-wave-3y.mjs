@@ -6,12 +6,12 @@
  * /servicos/conserto-monitor (única rota de monitor — sem variação por marca,
  * sintoma ou "monitor gamer").
  * O gate falha se:
- *   1. uma das duas rotas sair do manifesto curado (deixar de ser indexável);
- *   2. o conteúdo editorial ficar abaixo do mínimo (TV 1200 / Placa 900 palavras);
+ *   1. uma das três rotas sair do manifesto curado ou da árvore TanStack (deixar de ser indexável);
+ *   2. o conteúdo editorial ficar abaixo do mínimo (TV 1200 / Placa 900 / Monitor 1200 palavras);
  *   3. surgir nova arquitetura de hub (/eletronicos/*) ou rota própria para
  *      áudio/som, ou uma segunda rota de monitor, que a auditoria manteve
  *      fora do escopo;
- *   4. faltar bloco de aceite/recusa, garantia ou coleta nas duas páginas.
+ *   4. faltar bloco de aceite/recusa, garantia ou coleta em qualquer uma das três páginas.
  *
  * Uso: node scripts/check-multielectronics-wave-3y.mjs
  */
@@ -29,7 +29,12 @@ const WAVE = [
 
 const errors = [];
 const curated = new Set(SERVICOS.map((s) => s.path));
-const app = readFileSync("src/LegacyApp.tsx", "utf8");
+const legacyRoutes = readFileSync("src/legacyRouteElements.tsx", "utf8");
+const routeTree = readFileSync("src/routeTree.gen.ts", "utf8");
+const routeSources = routeTree + "\n" + legacyRoutes;
+const registeredRoutes = new Set(
+  [...routeTree.matchAll(/path:\s*["']([^"']+)["']/g)].map(([, path]) => path),
+);
 
 /**
  * Rodada 4B (P0): rota curada no sitemap sem entrada em curated-routes-meta
@@ -46,8 +51,11 @@ for (const { path, minWords } of WAVE) {
   }
 
   const slug = path.split("/").pop();
-  if (!app.includes(`<ServicoCore slug="${slug}" />`)) {
+  if (!legacyRoutes.includes(`<ServicoCore slug="${slug}" />`)) {
     errors.push(`${path}: rota não usa o template curado ServicoCore`);
+  }
+  if (!registeredRoutes.has(path)) {
+    errors.push(`${path}: ausente da árvore de rotas TanStack gerada`);
   }
 
   const blocos = servicoBlocos(path) ?? [];
@@ -72,18 +80,18 @@ for (const { path, minWords } of WAVE) {
 
 // Arquitetura: nenhum hub /eletronicos e nenhuma rota própria de monitor/áudio.
 const FORBIDDEN_ROUTES = [
-  /path="\/eletronicos/,
-  /path="\/servicos\/conserto-audio/,
-  /path="\/servicos\/conserto-som/,
-  /path="\/servicos\/conserto-monitor-gamer/,
-  /path="\/servicos\/monitor-/,
-  /path="\/servicos\/caixa-de-som/,
+  /(?:path:\s*["']|["'])\/eletronicos(?:\/|["'])/,
+  /(?:path:\s*["']|["'])\/servicos\/conserto-audio(?:\/|["'])/,
+  /(?:path:\s*["']|["'])\/servicos\/conserto-som(?:\/|["'])/,
+  /(?:path:\s*["']|["'])\/servicos\/conserto-monitor-gamer(?:\/|["'])/,
+  /(?:path:\s*["']|["'])\/servicos\/monitor-/,
+  /(?:path:\s*["']|["'])\/servicos\/caixa-de-som(?:\/|["'])/,
 ];
 for (const re of FORBIDDEN_ROUTES) {
-  if (re.test(app)) errors.push(`arquitetura fora do escopo 3Y: ${re}`);
+  if (re.test(routeSources)) errors.push(`arquitetura fora do escopo 3Y: ${re}`);
 }
 for (const { path } of SERVICOS) {
-  if (/^\/eletronicos|conserto-audio|conserto-som/.test(path)) {
+  if (/^\/eletronicos|conserto-audio|conserto-som|conserto-monitor-gamer|\/monitor-|caixa-de-som/.test(path)) {
     errors.push(`rota fora do escopo 3Y no manifesto curado: ${path}`);
   }
 }
