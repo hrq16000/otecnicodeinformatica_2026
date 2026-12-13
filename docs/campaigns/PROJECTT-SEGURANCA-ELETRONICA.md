@@ -18,7 +18,7 @@ A campanha possui pontos de entrada internos, sem misturar sua oferta com a tria
 - Home → faixa secundária **Outras especialidades** → **Segurança eletrônica (OTI × PROJECTT)**. A chamada permanece discreta e não altera o hero nem a vitrine principal de informática.
 - Página `/empresas` → card contextual **Segurança eletrônica e controle de acesso**, com destino direto à landing dedicada.
 
-Todos os pontos levam a `/seguranca-eletronica`; a qualificação só começa pelos CTAs próprios da campanha.
+Todos os pontos levam a `/seguranca-eletronica`; a qualificação só começa pelos CTAs próprios da campanha. O cabeçalho e o rodapé usam a logo oficial de `brandConfig.logo`/`brandConfig.logoAlt`; nenhum ícone improvisado substitui a marca institucional.
 
 ## Contrato do funil
 
@@ -31,7 +31,7 @@ A interface de avaliação é uma apresentação própria da campanha; a qualifi
 - **Registro:** usa o `recordSubmission` existente, com idempotência, UTMs sanitizadas e confirmação de persistência. A mensagem de WhatsApp só é disponibilizada depois do registro confirmado e da ação explícita do visitante.
 - **Contexto comercial:** não exibe nem importa preços, SLA ou regras de assistência técnica de informática. Escopo, orçamento, prazo e disponibilidade de segurança eletrônica são definidos após avaliação.
 - **Privacidade:** texto livre não é gravado em armazenamento local do navegador. As respostas permanecem em memória enquanto a rota estiver montada; fechar e reabrir o diálogo mantém o progresso. O registro enviado pelo visitante segue o contrato de leads já existente.
-- **Fallback:** os links mantêm `/contato` como destino SSR/sem JavaScript; após hidratação, os CTAs abrem a apresentação PROJECTT.
+- **Fallback:** após hidratação, o handler React em fase de captura intercepta os oito CTAs e abre o dialog PROJECTT sem navegar. O `href="#avaliacao"` permanece dentro da landing como fallback de navegação; sem JavaScript, o aviso `<noscript>` oferece o canal oficial como alternativa explícita. `/contato` nunca é o destino primário de um CTA da campanha.
 
 ## Contrato dos CTAs
 
@@ -61,7 +61,7 @@ A rota `/seguranca-eletronica` precisa emitir `title`, `description` e `robots=n
 
 ## Evidências automatizadas
 
-- `e2e/projectt-campaign.spec.ts`: renderização, cenas, `noindex`, contrato dos oito CTAs, triagem canônica, LocalidadeInput, revisão sem handoff antecipado, retorno de foco e preservação ao fechar/reabrir.
+- `e2e/projectt-campaign.spec.ts`: renderização, logo institucional, cenas, `noindex`, abertura individual dos oito CTAs no funil PROJECTT, triagem canônica, LocalidadeInput, revisão sem handoff antecipado, retorno de foco e preservação ao fechar/reabrir.
 - `src/lib/funnel/triageMachine.test.ts`: campos PROJECTT, validação contextual, termos, resumo e mensagem sem preços de suporte.
 - Quality CI, TypeScript, Vitest, E2E, Lighthouse, budgets e segurança permanecem gates obrigatórios antes da integração.
 
