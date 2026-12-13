@@ -1,3 +1,4 @@
+import "./projectt/cinematic.css";
 import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { useOverlayObstructed } from "@/components/ConsentBanner";
@@ -166,6 +167,26 @@ export default function ProjecttSecurityCampaign() {
           { signal },
         );
       });
+    const skip = root.querySelector<HTMLButtonElement>(".opening-skip");
+    const finishOpening = () => {
+      if (document.activeElement === skip) {
+        root.querySelector<HTMLElement>(".hero .actions .btn")?.focus({ preventScroll: true });
+      }
+      root.classList.remove("opening");
+    };
+    if (!reduceMotion.matches && window.scrollY < 20) {
+      root.classList.add("opening");
+      skip?.addEventListener("click", finishOpening, { signal });
+      const timer = window.setTimeout(() => {
+        if (document.activeElement !== skip) finishOpening();
+      }, 1250);
+      signal.addEventListener("abort", () => window.clearTimeout(timer), { once: true });
+      skip?.addEventListener("blur", () => root.classList.remove("opening"), { signal });
+    }
+
+    const choices = Array.from(root.querySelectorAll<HTMLButtonElement>(".scene-choice"));
+    const screen = root.querySelector<HTMLElement>(".cinema-screen");
+    let manualScene = false;
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -189,9 +210,10 @@ export default function ProjecttSecurityCampaign() {
       const tab = target.closest<HTMLButtonElement>(".tab");
       if (tab) { activateTab(tab); return; }
       const scene = target.closest<HTMLButtonElement>(".scene-choice");
-      if (scene) { selectScene(scene); return; }
+      if (scene) { manualScene = true; selectScene(scene); return; }
       const motion = target.closest<HTMLButtonElement>(".motion-toggle");
       if (motion) {
+        finishOpening();
         const paused = root.classList.toggle("motion-paused");
         motion.setAttribute("aria-pressed", String(paused));
         motion.setAttribute("aria-label", paused ? "Retomar animações" : "Pausar animações");
@@ -228,7 +250,7 @@ export default function ProjecttSecurityCampaign() {
     const stage = root.querySelector<HTMLElement>(".stage");
     if (stage && finePointer.matches && !reduceMotion.matches) {
       stage.addEventListener("pointermove", (event: PointerEvent) => {
-        if (event.pointerType !== "mouse") return;
+        if (event.pointerType !== "mouse" || !finePointer.matches || reduceMotion.matches || root.classList.contains("motion-paused")) return;
         const rect = stage.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width;
         const y = (event.clientY - rect.top) / rect.height;
@@ -240,12 +262,33 @@ export default function ProjecttSecurityCampaign() {
         stage.style.setProperty("--ry", "0deg");
       }, { signal });
     }
+    const surfaces = root.querySelectorAll<HTMLElement>(".tile, .movie, .cinema-screen, .closing-card, .showcase");
+    surfaces.forEach((surface) => {
+      surface.addEventListener("pointermove", (event) => {
+        if (!finePointer.matches || reduceMotion.matches || event.pointerType !== "mouse" ||
+          root.classList.contains("motion-paused")) return;
+        const bounds = surface.getBoundingClientRect();
+        surface.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+        surface.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+      }, { signal });
+      surface.addEventListener("pointerleave", () => {
+        surface.style.removeProperty("--light-x");
+        surface.style.removeProperty("--light-y");
+      }, { signal });
+    });
     const progress = root.querySelector<HTMLElement>(".progress");
     const hero = root.querySelector<HTMLElement>(".hero");
     const closing = root.querySelector<HTMLElement>(".closing");
     const floating = root.querySelector<HTMLAnchorElement>(".floating");
     let frame = 0;
     const update = () => {
+      if (screen && !manualScene && finePointer.matches && !reduceMotion.matches &&
+        !root.classList.contains("motion-paused") && !choices.includes(document.activeElement as HTMLButtonElement)) {
+        const bounds = screen.getBoundingClientRect();
+        const center = (bounds.top + bounds.height / 2) / window.innerHeight;
+        const choice = choices[center > 0.62 ? 0 : center > 0.38 ? 1 : 2];
+        if (choice && choice.getAttribute("aria-pressed") !== "true") selectScene(choice);
+      }
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
       if (progress) progress.style.width = (ratio * 100) + "%";
@@ -267,7 +310,7 @@ export default function ProjecttSecurityCampaign() {
       controller.abort();
       revealObserver?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
-      root.classList.remove("js", "motion-paused");
+      root.classList.remove("js", "motion-paused", "opening");
     };
   }, []);
 
@@ -301,7 +344,7 @@ export default function ProjecttSecurityCampaign() {
       <PageSEO title="Segurança eletrônica para condomínios e empresas | OTI × PROJECTT"
         description="Conheça a experiência PROJECTT para controle de acesso, visitantes, entregas e comunicação em condomínios, administradoras e empresas. Solicite uma avaliação técnica pela parceria OTI × PROJECTT."
         path="/seguranca-eletronica" noindex={true}
-        ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-video-poster.webp" />
+        ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-social.png" />
       <div id="projectt-campaign" ref={rootRef} data-projectt-campaign="true" onClickCapture={handleCampaignCtaCapture}
         dangerouslySetInnerHTML={campaignHtml} />
       {funnelMounted && (

@@ -663,3 +663,45 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - Base main `7715cffa9d2aa2ddb35775753b3384942ef447ee`, merge efetivo da #694, CI push 4/4 (47742986264, 47742986320, 47742986390, 47742986342). Única candidata #696, parent homologado `4a18827446dac82db317e62f986c1f6cb814a9cf` (8/8, Windows native + Chromium/roundtrip offline, job 146187203469); não reexecutar esse SHA.
 - Conciliação multi-pai: único conflito em `docs/STATUS_EXECUCAO.md`, resolução append-only com os dois sufixos preservados byte a byte. Os dez caminhos funcionais e de testes da #696 mantêm os blobs homologados; nenhuma alteração adicional de fluxo, ZIP, laudo, limites ou gates. ZIP R2.1 de 97.520 bytes, SHA-256 `67941054fa907609c32a462817406f4d8dbbd2f2e28b3623e793a9f928633d46`; blobs Git ZIP `62b60ee3a34618723aea5575f1289068f0c0e911`, checksum `5335656024ee861f61127706118bc6d34627fc0f`, laudo `e06b8c6bf8ad3f91e3b7f082453629fd71a90166`. Main e parent original preservados como ancestrais.
 - Validação exclusivamente dos gates do SHA reconciliado antes do merge #696 e encerramento #695. Prova em runner isolado não significa diagnóstico de hardware físico de cliente ou publicação Lovable; sem banco, credenciais ou publicação externa.
+
+
+### 13/12/2026 — OTI PROJECTT: contraste do funil de avaliação R1
+
+- **Base:** main `f9b844759d5673ae39b813eef590a4e69a05f47b`; branch `fix/projectt-funnel-contrast-20261213`.
+- **Feito (implementação):** identificada a causa do contraste insuficiente: o dialog usava `dark`, mas o tema escuro global está desativado; o escopo de tokens `.landing-dark` já existe em `src/styles.css` para superfícies de campanha. Aplicado esse escopo em `src/components/ProjecttFunnel.tsx`, ativando texto claro e superfícies escuras nos utilitários semânticos. Adicionada regressão E2E para os tokens `--foreground` e `--card` em `e2e/projectt-campaign.spec.ts`.
+- **Em andamento:** PR #749, branch `fix/projectt-funnel-contrast-20261213`; HEAD de implementação `09c3c699ca00edbd5cc9a496604c0ef61235d1c1`. CI no HEAD de implementação: 7/11 checks concluídos com sucesso na última consulta; 4 pendentes, nenhum falhou. A atualização deste checkpoint documental integra a mesma PR e exige validar o HEAD resultante, sem transferir checks entre SHAs.
+- **Pendente:** concluir gates do SHA final, integrar por PR e então sincronizar no Lovable Cloud. Publicação externa e homologação visual 390/768/1440, incluindo as cinco etapas do formulário, permanecem não confirmadas. Sem alterações em banco, credenciais, preços, conteúdo cinematográfico, CTAs ou encaminhamento.
+
+## 13/12/2026 — PROJECTT Cinematic V3: audiovisual, narrativa e imagem social
+
+**Protocolo:** `OTI-CHAT-20261213-PROJECTT-CINEMATIC-R4` · **Base:** `f9b844759d5673ae39b813eef590a4e69a05f47b` · **PR V3 de origem:** #746 integrada.
+
+- **Feito — diagnóstico documental:** leitura da rota pública via navegador conectado e inspeção de `src/pages/ProjecttSecurityCampaign.tsx`, `src/pages/projectt/markup.html`, `src/components/PageSEO.tsx`, `e2e/projectt-campaign.spec.ts` e `public/campaigns/projectt/assets/`. A página tem dois diálogos de mídia (`#media` e `#product-motion`), com abertura via `showModal()` e `video.play().catch(() => undefined)`; falha de reprodução é descartada sem fallback visível. O backdrop `#020615c9` escurece a landing enquanto o diálogo está aberto. É hipótese compatível com o sintoma relatado, ainda sem reprodução real do clique.
+- **Lacuna de teste:** o E2E atual cobre cenas, tabs, funil, CTAs e reduced-motion, mas não cobre os dois players, erro de mídia, Escape/fechamento, retorno de scroll/foco nem falha de rede/codec.
+- **Imagem social:** `PageSEO` já emite Open Graph e Twitter Card SSR. A rota aponta atualmente para `projectt-video-poster.webp`; falta uma arte social exclusiva 1200×630 composta com materiais reais aprovados e validação de acesso público/preview WhatsApp. Manter `noindex, follow` deliberado.
+- **Plano:** [PROJECTT-CINEMATIC-EVOLUCAO.md](campaigns/PROJECTT-CINEMATIC-EVOLUCAO.md) define R1 estabilidade audiovisual, R2 imagem social, R3 abertura cinematográfica, R4 scroll storytelling/profundidade, R5 tipografia/microinterações e R6 homologação/release. Regra absoluta: melhorar sem remover qualquer seção, texto, mídia, cena, CTA, funil ou link existente.
+- **Limite desta rodada:** nenhuma alteração de runtime, CSS, assets, vídeo, SEO, CTA ou funil; nenhum merge/publicação. O navegador permitiu leitura da página, mas não controle para reproduzir o clique. A conversa compartilhada indicada pelo proprietário foi bloqueada pela política do host ChatGPT no navegador; o plano usa capturas anexadas e fontes do repositório, sem alegar leitura integral do compartilhamento.
+- **Próxima ação recomendada:** R1 — reproduzir e corrigir a camada audiovisual com Playwright; não iniciar evolução estética antes de estabilizar o play.
+
+- **Conciliação adicional com os arquivos originais:** recuperados da Library `landing-projectt-cinematic-v3(1).html` e `MASTER-CAMPANHA-PROJECTT-2027.md`. O HTML original já usava `showModal()` + `video.play().catch(()=>{})` nos dois reprodutores; a falta de tratamento visível de erro é herdada da V3, não introduzida pela PR #748. O briefing mestre determina peça vertical para grupos/status, identidade azul-marinho com ciano/verde-limão, logos oficiais sem recriação e ausência de URL na arte. O plano agora separa essa peça vertical da imagem OG horizontal 1200×630 necessária à prévia do link.
+
+
+## 13/12/2026 — Protocolo cirúrgico de execução PROJECTT Cinematic V3
+
+**Protocolo:** `OTI-CHAT-20261213-PROJECTT-EXECUTION-PROTOCOL-R1`.
+
+- Definido orçamento de **3 prompts Codex como meta, 4 como teto**, enviados sequencialmente e nunca em paralelo.
+- Próximo chat inicia R0 de inspeção/orquestração sem implementação. Prompts previstos: (1) estabilidade audiovisual; (2) abertura cinematográfica e scroll storytelling; (3) profundidade 3D, tipografia e microinterações. Prompt 4 condicional para arte social OG e integração, somente se a inspeção comprovar necessidade isolada.
+- Homologação final fora do orçamento Codex; sem publicação automática. PR #750 continua docs-only, separada da futura PR de implementação.
+- **Esta rodada:** somente documentação; nenhum Codex, alteração de produto, merge ou publicação.
+- Documento: [PROJECTT-CINEMATIC-PROTOCOLO-EXECUCAO.md](campaigns/PROJECTT-CINEMATIC-PROTOCOLO-EXECUCAO.md).
+
+## 13/12/2026 — PROJECTT Cinematic V3 · candidata final
+
+`OTI-CHAT-20261213-PROJECTT-EXECUTION-PROTOCOL-R1` · Base `f9b844759d5673ae39b813eef590a4e69a05f47b`. Branch `release/projectt-cinematic-v3-20261213`. Os registros anteriores descrevem as respectivas etapas.
+
+- #751 `693b8e8e32d671cc2197f8dc1a9450808b851e25` preserva os diálogos entre renderizações. A navegação de QA aguarda a hidratação e exige os UTMs. O clique antes da hidratação pode perder a atribuição.
+- #749 `a223eb52ae2190b13b96a8eece2057d00416f5f8` incorpora o funil com contraste corrigido (blob d8a846c4). Testes c6b2969e e 031542e7 conciliados em 60d762c2 antes de ampliar a recuperação aos dois vídeos.
+- #750 `413eb3d990eb86bade015267ba3fdfbadb982f41` incorpora evolução 3dd7f5b5 e protocolo be8e201f. Preservados os dois blocos de status de 78fc05eb e 19832a4d.
+- Abertura dispensável, progressão das cenas com prioridade manual e movimento reduzido. Arte PNG 1200×630 b0473e3d com logo.webp, projectt-logo.webp e projectt-access.webp. Mantidos canonical, noindex e os oito CTAs.
+- Comparação local em 390, 768 e 1440 px. Chromium passou os dez testes da campanha, inclusive falha e nova tentativa dos dois MP4. A aprovação de integração depende do CI combinado e da prova pública em /seguranca-eletronica. Consultar a PR da branch para o SHA e a evidência posteriores ao commit.

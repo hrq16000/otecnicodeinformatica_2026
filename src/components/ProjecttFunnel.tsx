@@ -359,7 +359,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
           });
         }}
         onEscapeKeyDown={(event) => { if (submittingRef.current) event.preventDefault(); }}
-        className="dark [&>button:last-child]:hidden z-[130] w-[calc(100vw-1.25rem)] max-w-[680px] max-h-[92dvh] overflow-y-auto border border-cyan-300/20 bg-[#081426] p-0 text-slate-50 shadow-2xl sm:rounded-2xl"
+        className="landing-dark [&>button:last-child]:hidden z-[130] w-[calc(100vw-1.25rem)] max-w-[680px] max-h-[92dvh] overflow-y-auto border border-cyan-300/20 bg-[#081426] p-0 text-slate-50 shadow-2xl sm:rounded-2xl"
       >
         <div className="border-b border-white/10 bg-gradient-to-r from-cyan-400/10 via-indigo-400/10 to-violet-400/10 px-5 py-5 sm:px-7">
           <div className="flex items-center justify-between gap-3">

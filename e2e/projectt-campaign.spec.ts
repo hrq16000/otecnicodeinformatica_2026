@@ -5,6 +5,16 @@ test.describe("PROJECTT security campaign", () => {
     const response = await request.get("/seguranca-eletronica");
     expect(response.ok()).toBe(true);
     const html = await response.text();
+    const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    expect(image).toMatch(/^https:\/\/otecnicodeinformatica\.com\.br\/campaigns\/projectt\/assets\/projectt-social\.png(\?|$)/);
+    expect(html).toContain(`property="og:image:secure_url" content="${image}"`);
+    expect(html).toContain(`name="twitter:image" content="${image}"`);
+    expect(html).toContain('property="og:image:type" content="image/png"');
+    expect(html).toContain('property="og:image:width" content="1200"');
+    expect(html).toContain('property="og:image:height" content="630"');
+    const asset = await request.get(new URL(image!).pathname);
+    expect(asset.status()).toBe(200);
+    expect(asset.headers()["content-type"]).toContain("image/png");
     expect(html).toMatch(/<title>Segurança eletrônica para condomínios e empresas \| OTI × PROJECTT<\/title>/);
     expect(html).toMatch(/<meta name="description" content="Conheça a experiência PROJECTT/);
     expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
@@ -56,6 +66,16 @@ test.describe("PROJECTT security campaign", () => {
     const dialog = page.locator('[data-projectt-funnel="1"]');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("heading", { name: "Qual é o seu empreendimento?" })).toBeVisible();
+    await expect(dialog).toHaveClass(/landing-dark/);
+    const contrastTokens = await dialog.evaluate((element) => {
+      const styles = getComputedStyle(element);
+      return {
+        foreground: styles.getPropertyValue("--foreground").trim(),
+        card: styles.getPropertyValue("--card").trim(),
+      };
+    });
+    expect(contrastTokens.foreground).toBe("40 33% 97%");
+    expect(contrastTokens.card).toBe("187 40% 17%");
 
     await dialog.getByRole("radio", { name: "Condomínio residencial" }).click();
     await dialog.getByLabel("Seu nome").fill("Pessoa QA");
@@ -192,20 +212,24 @@ for (const width of [1440, 390]) {
       }
     });
 
-    test("shows a poster and retries after a failed MP4", async ({ page }) => {
+    for (const [id, label, file] of [
+      ["#media", "Assistir demonstração", "projectt-presentation.mp4"],
+      ["#product-motion", "Ver animação de produto", "projectt-product-motion.mp4"],
+    ]) {
+    test(`shows a poster and retries after a failed ${file}`, async ({ page }) => {
       await page.route(
-        "**/projectt-presentation.mp4",
+        `**/${file}`,
         (route) => route.abort(),
         { times: 1 },
       );
-      await page.getByRole("button", { name: "Assistir demonstração" }).click();
-      const dialog = page.locator("#media");
+      await page.getByRole("button", { name: label }).click();
+      const dialog = page.locator(id);
       await expect(dialog.getByRole("status")).toContainText(
         "Não foi possível",
       );
       await expect(dialog.locator("[data-fallback]")).toBeVisible();
       const [response] = await Promise.all([
-        page.waitForResponse("**/projectt-presentation.mp4"),
+        page.waitForResponse(`**/${file}`),
         dialog.getByRole("button", { name: "Tentar novamente" }).click(),
       ]);
       expect(response.ok()).toBe(true);
@@ -214,5 +238,6 @@ for (const width of [1440, 390]) {
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
     });
+    }
   });
 }
