@@ -111,7 +111,7 @@ export default function ProjecttSecurityCampaign() {
           if (!dialog.open || !retry.hidden) return;
           status.textContent = "Carregando vídeo…";
           window.clearTimeout(timer);
-          timer = window.setTimeout(fail, 15000);
+          timer = window.setTimeout(fail, 8000);
         };
         const start = () => {
           const current = ++attempt;
