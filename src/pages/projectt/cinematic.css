@@ -1,84 +1,220 @@
 /* The page is the opening scene. No splash screen or blocking overlay. */
 #projectt-campaign {
   --beam: linear-gradient(90deg, #50dcff, #aa96ff 70%, transparent);
-  .opening-skip { display:none; }
-  .hero-copy { position:relative; }
-  .eyebrow { position:relative; }
+  .opening-skip {
+    display: none;
+  }
+  .hero-copy {
+    position: relative;
+  }
+  .eyebrow {
+    position: relative;
+  }
   .eyebrow::after {
-    content:""; display:block; width:clamp(48px,7vw,98px); height:2px;
-    flex:0 1 68px; min-width:0; background:var(--beam); transform-origin:left;
+    content: "";
+    display: block;
+    width: clamp(48px, 7vw, 98px);
+    height: 2px;
+    flex: 0 1 68px;
+    min-width: 0;
+    background: var(--beam);
+    transform-origin: left;
   }
-  :is(.tile,.closing-card,.movie,.cinema-screen,.showcase):not([hidden]) {
-    background-image: radial-gradient(ellipse 380px 250px at var(--light-x,85%) var(--light-y,0%), #59dcff14, transparent);
+  :is(.tile, .closing-card, .movie, .cinema-screen, .showcase):not([hidden]) {
+    background-image: radial-gradient(
+      ellipse 380px 250px at var(--light-x, 85%) var(--light-y, 0%),
+      #59dcff14,
+      transparent
+    );
   }
-  .step { position:relative; }
+  .step {
+    position: relative;
+  }
   .step::before {
-    content:""; position:absolute; inset:-1px 0 auto; height:2px;
-    background:var(--beam); transform-origin:left;
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--beam);
+    transform-origin: left;
   }
-  :is(.btn,.tab,.scene-choice,summary):focus-visible { outline:3px solid #8feeff; outline-offset:4px; }
-  details[open] summary { color:#87edff; }
-  :is(.intro,.faq-grid,.closing-card,.movie-copy) h2 { text-wrap:balance; letter-spacing:-.04em; }
-  .scene-choice[aria-pressed="true"] i { color:#90ecff; }
+  :is(.btn, .tab, .scene-choice, summary):focus-visible {
+    outline: 3px solid #8feeff;
+    outline-offset: 4px;
+  }
+  details[open] summary {
+    color: #87edff;
+  }
+  :is(.intro, .faq-grid, .closing-card, .movie-copy) h2 {
+    text-wrap: balance;
+    letter-spacing: -0.04em;
+  }
+  .scene-choice[aria-pressed="true"] i {
+    color: #90ecff;
+  }
 }
-@keyframes pt-arrive { from { opacity:.72; translate:0 10px } }
+@keyframes pt-arrive {
+  from {
+    opacity: 0.72;
+    translate: 0 10px;
+  }
+}
 @keyframes pt-sweep {
-  from { translate:-45% 0; opacity:0 }
-  45% { opacity:1 }
-  to { translate:45% 0; opacity:0 }
+  from {
+    translate: -45% 0;
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    translate: 45% 0;
+    opacity: 0;
+  }
 }
-@keyframes pt-line { from { scale:.12 1 } to { scale:1 1 } }
-@keyframes pt-near { from { translate:0 25px; scale:.97 } to { translate:0 0; scale:1 } }
-@keyframes pt-copy { from { translate:0 16px } to { translate:0 0 } }
-@media (prefers-reduced-motion:no-preference) {
+@keyframes pt-line {
+  from {
+    scale: 0.12 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes pt-near {
+  from {
+    translate: 0 25px;
+    scale: 0.97;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes pt-copy {
+  from {
+    translate: 0 16px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
   #projectt-campaign.opening:not(.motion-paused) {
     .opening-skip {
-      display:block; position:absolute; top:8px; right:16px; z-index:4; padding:9px 14px;
-      font:600 13px/1.4 system-ui; color:white; border:1px solid #7694bc;
-      border-radius:30px; background:#0d1632; cursor:pointer;
+      display: block;
+      position: absolute;
+      top: 8px;
+      right: 16px;
+      z-index: 4;
+      padding: 9px 14px;
+      font: 600 13px/1.4 system-ui;
+      color: white;
+      border: 1px solid #7694bc;
+      border-radius: 30px;
+      background: #0d1632;
+      cursor: pointer;
     }
     .hero::after {
-      content:""; position:absolute; inset:0; pointer-events:none;
-      background:linear-gradient(115deg,transparent 35%,#62dfff17 48%,#c8faff25 49%,transparent 57%);
-      animation:pt-sweep 1.15s ease-in-out both;
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        #62dfff17 48%,
+        #c8faff25 49%,
+        transparent 57%
+      );
+      animation: pt-sweep 1.15s ease-in-out both;
     }
-    .brand,.partnership,.hero h1,.hero h1 .gradient,.stage {
-      animation:pt-arrive .58s cubic-bezier(.2,.75,.2,1) both;
+    .brand,
+    .partnership,
+    .hero h1,
+    .hero h1 .gradient,
+    .stage {
+      animation: pt-arrive 0.58s cubic-bezier(0.2, 0.75, 0.2, 1) both;
     }
-    .partnership { animation-delay:.09s }
-    .hero h1 { animation-delay:.16s }
-    .hero h1 .gradient { animation-delay:.28s }
-    .stage { animation-delay:.32s }
+    .partnership {
+      animation-delay: 0.09s;
+    }
+    .hero h1 {
+      animation-delay: 0.16s;
+    }
+    .hero h1 .gradient {
+      animation-delay: 0.28s;
+    }
+    .stage {
+      animation-delay: 0.32s;
+    }
   }
   #projectt-campaign:not(.motion-paused) {
-    details[open] > :not(summary),.scene-active img { animation:pt-arrive .32s ease-out both; }
-    :is(.step,.tile,.btn,.scene-choice,.tab,summary) { transition:translate .22s ease-out,border-color .22s,color .22s,box-shadow .22s; }
-    :is(.btn,.tab,.scene-choice):active { translate:0 2px; }
+    details[open] > :not(summary),
+    .scene-active img {
+      animation: pt-arrive 0.32s ease-out both;
+    }
+    :is(.step, .tile, .btn, .scene-choice, .tab, summary) {
+      transition:
+        translate 0.22s ease-out,
+        border-color 0.22s,
+        color 0.22s,
+        box-shadow 0.22s;
+    }
+    :is(.btn, .tab, .scene-choice):active {
+      translate: 0 2px;
+    }
   }
 }
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  #projectt-campaign:not(.motion-paused) :is(.step,.tile,.btn:not(.floating),.scene-choice,.tab):hover {
-    translate:0 -3px; border-color:#83defa;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #projectt-campaign:not(.motion-paused)
+    :is(.step, .tile, .btn:not(.floating), .scene-choice, .tab):hover {
+    translate: 0 -3px;
+    border-color: #83defa;
   }
 }
-@supports (animation-timeline:view()) {
-  @media (prefers-reduced-motion:no-preference) {
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
     #projectt-campaign:not(.motion-paused) {
-      .eyebrow::after,.step::before {
-        animation:pt-line linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;
+      .eyebrow::after,
+      .step::before {
+        animation: pt-line linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 42%;
       }
-      :is(.cinema-screen,.tile-img,.demo-panel img,.movie-visual,.closing-card) {
-        animation:pt-near linear both; animation-timeline:view(); animation-range:entry 0% cover 48%;
+      :is(
+        .cinema-screen,
+        .tile-img,
+        .demo-panel img,
+        .movie-visual,
+        .closing-card
+      ) {
+        animation: pt-near linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 48%;
       }
-      :is(.cinema-intro,.section .intro,.movie-copy,.step h3,.faq details,.portal-links) {
-        animation:pt-copy linear both; animation-timeline:view(); animation-range:entry 0% cover 32%;
+      :is(
+        .cinema-intro,
+        .section .intro,
+        .movie-copy,
+        .step h3,
+        .faq details,
+        .portal-links
+      ) {
+        animation: pt-copy linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 32%;
       }
       .stage .device-group {
-        animation:pt-near linear reverse both; animation-timeline:view(); animation-range:exit 0% exit 100%;
+        animation: pt-near linear reverse both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
       }
     }
   }
 }
-@media (prefers-reduced-motion:reduce), (pointer:coarse) {
-  #projectt-campaign.js .reveal:not(.seen) { opacity:1!important; transform:none!important; }
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  #projectt-campaign.js .reveal:not(.seen) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
