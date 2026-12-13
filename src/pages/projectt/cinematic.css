@@ -61,14 +61,14 @@
 }
 @keyframes pt-sweep {
   from {
-    translate: -45% 0;
+    background-position: 100% 0;
     opacity: 0;
   }
   45% {
     opacity: 1;
   }
   to {
-    translate: 45% 0;
+    background-position: 0 0;
     opacity: 0;
   }
 }
@@ -126,6 +126,8 @@
         #c8faff25 49%,
         transparent 57%
       );
+      background-size: 200% 100%;
+      background-position: 100% 0;
       animation: pt-sweep 1.15s ease-in-out both;
     }
     .brand,
