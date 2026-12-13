@@ -72,9 +72,7 @@ for (const { path, minWords } of WAVE) {
   ].join(" ");
   const words = texto.split(/\s+/).filter(Boolean).length;
   if (words < minWords) {
-    errors.push(
-      `${path}: ${words} palavras editoriais (mínimo ${minWords})`,
-    );
+    errors.push(`${path}: ${words} palavras editoriais (mínimo ${minWords})`);
   }
 
   const lower = texto.toLowerCase();
