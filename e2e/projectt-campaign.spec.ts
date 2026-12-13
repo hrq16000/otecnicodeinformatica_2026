@@ -60,8 +60,8 @@ test.describe("PROJECTT security campaign", () => {
     const contrastTokens = await dialog.evaluate((element) => {
       const styles = getComputedStyle(element);
       return {
-        foreground: styles.getPropertyValue("--foreground").replace(/\\s+/g, " ").trim(),
-        card: styles.getPropertyValue("--card").replace(/\\s+/g, " ").trim(),
+        foreground: styles.getPropertyValue("--foreground").trim(),
+        card: styles.getPropertyValue("--card").trim(),
       };
     });
     expect(contrastTokens.foreground).toBe("40 33% 97%");
