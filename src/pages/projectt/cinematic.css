@@ -220,3 +220,29 @@
     transform: none !important;
   }
 }
+
+
+/* Mobile scroll storytelling stays present but avoids transform-driven
+   viewport movement during initial paint on coarse-pointer devices. */
+@keyframes pt-mobile-scroll-reveal {
+  from { opacity: 0.82; }
+  to { opacity: 1; }
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  #projectt-campaign .eyebrow::after {
+    content: none;
+  }
+  #projectt-campaign :is(.intro, .faq-grid, .closing-card, .movie-copy) h2 {
+    text-wrap: initial;
+  }
+  @supports (animation-timeline: view()) {
+    #projectt-campaign:not(.motion-paused) {
+      .step::before,
+      :is(.cinema-screen, .tile-img, .demo-panel img, .movie-visual, .closing-card),
+      :is(.cinema-intro, .section .intro, .movie-copy, .step h3, .faq details, .portal-links),
+      .stage .device-group {
+        animation-name: pt-mobile-scroll-reveal;
+      }
+    }
+  }
+}
