@@ -166,6 +166,26 @@ export default function ProjecttSecurityCampaign() {
           { signal },
         );
       });
+    root.querySelectorAll<HTMLElement>("[data-video]").forEach((trigger) => {
+      trigger.addEventListener(
+        "click",
+        (event) => {
+          event.preventDefault();
+          players.get("media")?.(trigger);
+        },
+        { signal },
+      );
+    });
+    root.querySelectorAll<HTMLElement>("[data-motion-video]").forEach((trigger) => {
+      trigger.addEventListener(
+        "click",
+        (event) => {
+          event.preventDefault();
+          players.get("product-motion")?.(trigger);
+        },
+        { signal },
+      );
+    });
     const skip = root.querySelector<HTMLButtonElement>(".opening-skip");
     const finishOpening = () => {
       if (document.activeElement === skip) {
@@ -220,10 +240,6 @@ export default function ProjecttSecurityCampaign() {
         if (label) label.textContent = paused ? "▶" : "Ⅱ";
         return;
       }
-      const demo = target.closest<HTMLElement>("[data-video]");
-      if (demo) { players.get("media")?.(demo); return; }
-      const motionVideo = target.closest<HTMLElement>("[data-motion-video]");
-      if (motionVideo) { players.get("product-motion")?.(motionVideo); return; }
       const close = target.closest<HTMLButtonElement>(".media-dialog .close");
       if (close) { const dialog = close.closest<HTMLDialogElement>("dialog"); if (dialog?.open) dialog.close(); }
     };
