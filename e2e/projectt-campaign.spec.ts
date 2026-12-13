@@ -1,6 +1,45 @@
 import { expect, test, type Locator } from "@playwright/test";
 
 test.describe("PROJECTT security campaign", () => {
+  test("keeps the initial campaign layout stable", async ({ page, browserName }) => {
+    if (browserName !== "chromium") test.skip();
+    await page.addInitScript(() => {
+      const target = window as Window & {
+        __projecttLayoutShifts?: Array<{ value: number; sources: Array<{ node: string | null; previous: DOMRectReadOnly; current: DOMRectReadOnly }> }>;
+      };
+      target.__projecttLayoutShifts = [];
+      if (!PerformanceObserver.supportedEntryTypes.includes("layout-shift")) return;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as Array<PerformanceEntry & {
+          value: number;
+          hadRecentInput: boolean;
+          sources?: Array<{ node: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }>;
+        }>) {
+          if (entry.hadRecentInput) continue;
+          target.__projecttLayoutShifts?.push({
+            value: entry.value,
+            sources: (entry.sources ?? []).map((source) => ({
+              node: source.node instanceof Element
+                ? `${source.node.tagName.toLowerCase()}#${(source.node as HTMLElement).id}.${String((source.node as HTMLElement).className).replace(/\\s+/g, ".")}`
+                : null,
+              previous: source.previousRect,
+              current: source.currentRect,
+            })),
+          });
+        }
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto("/seguranca-eletronica", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1800);
+    const shifts = await page.evaluate(() => {
+      const entries = (window as Window & { __projecttLayoutShifts?: Array<{ value: number; sources: unknown[] }> }).__projecttLayoutShifts ?? [];
+      return { cls: entries.reduce((sum, entry) => sum + entry.value, 0), entries };
+    });
+    console.log("PROJECTT_LAYOUT_SHIFT_DIAGNOSTIC", JSON.stringify(shifts));
+    expect(shifts.cls).toBeLessThanOrEqual(0.1);
+  });
+
   test("emits title, description and noindex in the server-rendered HTML", async ({ request }) => {
     const response = await request.get("/seguranca-eletronica");
     expect(response.ok()).toBe(true);
