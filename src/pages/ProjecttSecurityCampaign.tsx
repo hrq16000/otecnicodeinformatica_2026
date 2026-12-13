@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { useOverlayObstructed } from "@/components/ConsentBanner";
+import brandConfig from "@/lib/config/brand";
 import campaignMarkup from "./projectt/markup.html?raw";
 
 type FunnelIntent = { location: string; message: string };
@@ -8,6 +9,9 @@ const DeferredProjecttFunnel = lazy(() =>
   import("@/components/ProjecttFunnel").then(({ ProjecttFunnel }) => ({ default: ProjecttFunnel })),
 );
 const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
+const campaignMarkupWithBrand = campaignMarkup
+  .replaceAll("__OTI_BRAND_LOGO__", brandConfig.logo)
+  .replaceAll("__OTI_BRAND_ALT__", brandConfig.logoAlt);
 const SCENES = [
   { type: "ACESSO DIGITAL", title: "O acesso começa antes da entrada.", copy: "Convites digitais e QR Code, conforme a estrutura e a configuração do sistema." },
   { type: "APLICATIVO", title: "A rotina na palma da mão.", copy: "Avisos, entregas, documentos e agendamentos em uma interface centralizada." },
@@ -210,14 +214,27 @@ export default function ProjecttSecurityCampaign() {
     floating.setAttribute("aria-hidden", String(!visible));
   }, [blocked, funnelIntent]);
 
+  const handleCampaignCtaCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const cta = target.closest<HTMLAnchorElement>('a[data-projectt-open="true"]');
+    if (!cta || !rootRef.current?.contains(cta)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openerRef.current = cta;
+    const location = ALLOWED_LOCATIONS.has(cta.dataset.ctaLocation || "") ? cta.dataset.ctaLocation! : "other";
+    setFunnelMounted(true);
+    setFunnelIntent({ location, message: (cta.dataset.waMessage || DEFAULT_MESSAGE).trim().slice(0, 500) });
+  };
+
   return (
     <>
       <PageSEO title="Segurança eletrônica para condomínios e empresas | OTI × PROJECTT"
         description="Conheça a experiência PROJECTT para controle de acesso, visitantes, entregas e comunicação em condomínios, administradoras e empresas. Solicite uma avaliação técnica pela parceria OTI × PROJECTT."
         path="/seguranca-eletronica" noindex={true}
         ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-video-poster.webp" />
-      <div id="projectt-campaign" ref={rootRef} data-projectt-campaign="true"
-        dangerouslySetInnerHTML={{ __html: campaignMarkup }} />
+      <div id="projectt-campaign" ref={rootRef} data-projectt-campaign="true" onClickCapture={handleCampaignCtaCapture}
+        dangerouslySetInnerHTML={{ __html: campaignMarkupWithBrand }} />
       {funnelMounted && (
         <Suspense fallback={<div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/70 p-4"><p role="status" className="rounded-xl bg-[#081426] px-5 py-4 text-sm text-white">Preparando sua avaliação…</p></div>}>
           <DeferredProjecttFunnel intent={funnelIntent} onClose={() => {

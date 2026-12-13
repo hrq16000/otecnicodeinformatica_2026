@@ -15,6 +15,10 @@ test.describe("PROJECTT security campaign", () => {
     page.on("pageerror", error => errors.push(String(error)));
     await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#projectt-campaign h1")).toContainText("Seu condomínio");
+    const otiLogo = page.locator("#projectt-campaign .top .brand img");
+    await expect(otiLogo).toBeVisible();
+    await expect(otiLogo).toHaveAttribute("alt", /O Técnico de Informática/);
+    await expect.poll(() => otiLogo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
     await page.waitForFunction(() => document.querySelector("#projectt-campaign")?.classList.contains("js"));
     const finalScene = page.locator('.scene-choice[data-scene="2"]');
     await finalScene.click();
@@ -92,6 +96,28 @@ test.describe("PROJECTT security campaign", () => {
     await expect(dialog).toContainText("Curitiba / PR");
     await expect(dialog).toContainText("Controle de acesso");
     expect(errors).toEqual([]);
+  });
+
+  test("all eight campaign CTAs open the dedicated PROJECTT funnel and stay on the landing", async ({ page }) => {
+    await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.querySelector("#projectt-campaign")?.classList.contains("js"));
+    const locations = [
+      "header", "hero", "service_residents", "service_administration",
+      "service_digital_access", "final_cta", "footer", "sticky",
+    ];
+    const dialog = page.locator('[data-projectt-funnel="1"]');
+
+    for (const location of locations) {
+      const cta = page.locator(`#projectt-campaign a[data-projectt-open="true"][data-cta-location="${location}"]`);
+      await expect(cta).toHaveAttribute("href", "#avaliacao");
+      await cta.evaluate((element: HTMLAnchorElement) => element.click());
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toHaveAttribute("data-cta-location", location);
+      await expect(page).toHaveURL(/\/seguranca-eletronica(?:\?.*)?$/);
+      await expect(page).not.toHaveURL(/\/contato(?:\?.*)?$/);
+      await dialog.getByRole("button", { name: "Fechar solicitação" }).click();
+      await expect(dialog).toBeHidden();
+    }
   });
 
   test("keeps reveal content visible when reduced motion is requested", async ({ page }) => {

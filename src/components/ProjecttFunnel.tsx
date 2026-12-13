@@ -343,6 +343,7 @@ export function ProjecttFunnel({ intent, onClose }: { intent: FunnelIntent; onCl
         id="projectt-evaluation"
         data-triage="1"
         data-projectt-funnel="1"
+        data-cta-location={location}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           onClose();

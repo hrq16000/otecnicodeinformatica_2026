@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { captureUtmsFromUrl } from "@/lib/utmCapture";
 import { ALEM_DA_INFORMATICA } from "@/lib/homeContextos";
 import { HOME_PHOTOGRAPHY } from "./homePhotography";
 import "./home-services.css";
@@ -253,23 +254,41 @@ export function HomeServicesShowcase() {
             </p>
           </div>
           <ul>
-            {otherSpecialties.map((item, index) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  data-cta-location={
-                    item.analyticsLocation ?? `home_services_other_${index + 1}`
-                  }
-                  onClick={() =>
-                    trackHomeNavigation(
-                      item.analyticsLocation ?? "alem_da_informatica",
-                    )
-                  }
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {otherSpecialties.map((item, index) => {
+              const location =
+                item.analyticsLocation ?? `home_services_other_${index + 1}`;
+              const track = () =>
+                trackHomeNavigation(item.analyticsLocation ?? "alem_da_informatica");
+
+              return (
+                <li key={item.href}>
+                  {item.href === "/seguranca-eletronica" ? (
+                    <a
+                      href={item.href}
+                      data-cta-location={location}
+                      onClick={(event) => {
+                        track();
+                        const destination = new URL(item.href, window.location.origin);
+                        for (const [key, value] of Object.entries(captureUtmsFromUrl())) {
+                          if (value) destination.searchParams.set(key, value);
+                        }
+                        event.currentTarget.href = destination.pathname + destination.search;
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <a
+                      href={item.href}
+                      data-cta-location={location}
+                      onClick={track}
+                    >
+                      {item.label}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
